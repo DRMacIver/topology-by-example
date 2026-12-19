@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.SPPStick.simply
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, the product of the fundamental groups of the factors, and both factors are simply connected (the suspended projective plane [by van Kampen](../suspended-projective-plane/simply-connected.md)). $\blacksquare$
+The [suspended projective plane](../suspended-projective-plane/simply-connected.md) and the [complex projective plane](../complex-projective-plane/simply-connected.md) are simply connected. Their product $Y$ is therefore simply connected, and so is the space by the [deformation retraction](index.md). $\blacksquare$

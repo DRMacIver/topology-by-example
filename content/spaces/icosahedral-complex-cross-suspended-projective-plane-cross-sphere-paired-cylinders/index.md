@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $K$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = K \times \Sigma\mathbb{RP}^2 \times S^2$ be its product with the [suspended projective plane](../suspended-projective-plane/index.md) and the [sphere](../sphere/index.md). Choose a vertex $a$ in a finite CW structure on $Y$. In the prism $Y\times[0,1]$ mark the two points $(a,0)$ and $(a,1)$. Attach a copy of the [oscillating mapping cylinder](../oscillating-cylinder/index.md) at each marked point by identifying the left endpoint of its base with that point. Give the union the quotient topology.
+Let $K$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = K \times \Sigma\mathbb{RP}^2 \times S^2$ be its product with the [suspended projective plane](../suspended-projective-plane/index.md) and the [two-sphere](../sphere/index.md). Choose a vertex $a$ in a finite CW structure on $Y$. In the prism $Y \times [0, 1]$ mark the two points $(a, 0)$ and $(a, 1)$. Attach a copy of the [oscillating mapping cylinder](../oscillating-cylinder/index.md) at each marked point by identifying the left endpoint of its base with that point. Give the union the quotient topology.
 
 ## Description
 

@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.KS3Cyl.torsion
 ---
-The deformation retraction onto $Y$ identifies the fundamental group with that of $B$. The binary icosahedral group is finite and nontrivial, so it has an element of finite order other than the identity. $\blacksquare$
+The [deformation retraction](index.md) preserves the fundamental group. The fundamental group of $B$ [has torsion](../poincare-homology-sphere-minus-open-ball/torsion-free-fundamental-group.md), so [the fundamental group of the product has torsion](../../theorems/product-torsion-free-fundamental-group.md). $\blacksquare$

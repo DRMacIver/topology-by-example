@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.KS3Osc.homology
 ---
-The [deformation retraction](index.md) identifies the homology with that of $B \times S^3$, and by the splitting $H_n(B \times S^k) \cong H_n(B) \oplus H_{n-k}(B)$ every homology group is a sum of homology groups of the [acyclic](../poincare-homology-sphere-minus-open-ball/acyclic.md) complex $B$, which are free. $\blacksquare$
+The [deformation retraction](index.md) preserves integral homology. Since $B$ is [acyclic](../poincare-homology-sphere-minus-open-ball/acyclic.md), the integral Künneth formula identifies the homology of $Y$ with that of $S^3$, which is [torsion-free](../three-sphere/torsion-free-homology.md). $\blacksquare$

@@ -15,4 +15,4 @@ Take $\mathbb{RP}^2 \times \mathbb{CP}^2$, the product of the [real projective p
 
 ## Description
 
-The product is a homogeneous compact manifold of dimension six on which every continuous self-map [has a fixed point](fixed-point-property.md).
+The product is [compact](compact.md) and [homogeneous](homogeneous.md). Every continuous self-map [has a fixed point](fixed-point-property.md).

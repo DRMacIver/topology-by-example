@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.KOsc.nonabelian
 ---
-An abelian fundamental group of a path-connected space is isomorphic to its first homology group, which vanishes for the [acyclic](acyclic.md) wedge; so the group would be trivial, contradicting [the above](simply-connected.md). $\blacksquare$
+The [deformation retraction](index.md) identifies the fundamental group with that of $B$. This group is [nonabelian](../poincare-homology-sphere-minus-open-ball/abelian-fundamental-group.md). $\blacksquare$

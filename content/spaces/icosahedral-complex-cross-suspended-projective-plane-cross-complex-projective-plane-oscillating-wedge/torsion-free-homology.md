@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.RationalProductGadgets.KSPPOsc.not_torsionFreeHomologySpace
 ---
-The [deformation retraction](index.md) identifies the homology with that of $Y$. The suspended projective plane is a retract of $Y$, so its homology, which [has torsion](../suspended-projective-plane/torsion-free-homology.md), is a direct summand of that of $Y$. $\blacksquare$
+The [deformation retraction](index.md) preserves integral homology. The suspension has [$H_2 \cong \mathbb{Z}/2$](../suspended-projective-plane/torsion-free-homology.md), which embeds in $H_2(Y)$ since [projection onto a factor has a section](../../theorems/product-torsion-free-homology-reflects.md). $\blacksquare$

@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $K \vee K$ be the [wedge of two acyclic binary icosahedral 2-complexes](../wedge-two-acyclic-icosahedral-complexes/index.md), the geometric realisation of the order complex of a finite partial order, and let $B = (K \vee K) \vee \Sigma\mathbb{RP}^2$ be its wedge with the [suspended projective plane](../suspended-projective-plane/index.md), formed by identifying a vertex of $K \vee K$ with a cone point of the suspension. Attach the closed unit interval to $B$ by identifying $0$ with the joining point.
+Let $K \vee K$ be the [wedge of two acyclic binary icosahedral 2-complexes](../wedge-two-acyclic-icosahedral-complexes/index.md), the geometric realisation of the order complex of a finite partial order, and let $B = (K \vee K) \vee \Sigma\mathbb{RP}^2$ be its wedge with the [suspended projective plane](../suspended-projective-plane/index.md), formed by identifying a vertex of $K \vee K$ with a cone point of the suspension. Attach the closed unit interval to $B$ by identifying $0$ with the joining point. Give the union the quotient topology.
 
 ## Description
 

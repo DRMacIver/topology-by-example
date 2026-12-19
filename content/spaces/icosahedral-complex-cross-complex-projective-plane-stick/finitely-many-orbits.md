@@ -3,4 +3,13 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KPStick.orbits
 ---
-Write the attaching point as $(b_1, s_1)$. Every point of $K$ is carried to one of finitely many points (the barycentres of its simplices) by the end of an isotopy that starts at the identity. The homeomorphisms of $\mathbb{CP}^2$ fixing $s_1$ act transitively on the other points, and shears $(v_0, v_1, v_2) \mapsto (v_0, v_1 + t v_0, v_2)$, conjugated by a projective transformation, give an isotopy $g_t$ from the identity that moves $s_1$. To reach $(b, s)$ with $s \neq s_1$, run the isotopy of $K$ along a Urysohn function of the second coordinate that vanishes at $s_1$, after a homeomorphism fixing $s_1$; to reach $(b, s_1)$ with $b \neq b_1$, first reach $(b, g_1^{-1}(s_1))$, then run $g$ along a Urysohn function of the first coordinate that vanishes at $b_1$. Together with the attaching point, the free end and the open arc this gives finitely many orbits. $\blacksquare$
+Triangulate $K$ with the first coordinate of the attaching point as a vertex, subdividing the
+simplex containing it and its cofaces if necessary. In each positive-dimensional simplex a
+homeomorphism fixing its boundary can move any interior point to its barycentre by coning the
+boundary from the two points. Extend over larger cofaces in order of dimension by coning, fixing
+the other simplices. This gives finitely many orbits under maps fixing the marked vertex.
+
+In the complex projective plane, changes of basis fixing the marked line act transitively on all
+other lines. Products of the resulting homeomorphisms fix the attaching point and extend by the
+identity over the arc. The arc adds at most two orbits, its interior and its free end.
+$\blacksquare$

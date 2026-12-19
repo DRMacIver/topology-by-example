@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KSP2Osc.asph
 ---
-The [deformation retraction](index.md) identifies the homotopy groups with those of $Y$, and $\pi_2$ of the product contains $\pi_2(S^2) \cong \mathbb{Z}$. $\blacksquare$
+The factor $S^2$ is [not aspherical](../sphere/aspherical.md), so [the product $Y$ is not aspherical](../../theorems/product-aspherical.md). The [deformation retraction](index.md) preserves all higher homotopy groups. $\blacksquare$

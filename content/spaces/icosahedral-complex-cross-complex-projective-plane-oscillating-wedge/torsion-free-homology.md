@@ -3,4 +3,7 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KPOsc.homology
 ---
-The [deformation retraction](index.md) identifies the homology with that of $Y$. Since $K$ is acyclic, the same Mayer–Vietoris sequence, with the splitting of the homology of a product with a sphere, gives $H_n(Y) \cong \mathbb{Z}$ for $n = 0, 2, 4$ and zero otherwise. $\blacksquare$
+The [deformation retraction](index.md) reduces the calculation to $K\times\mathbb{CP}^2$. Since
+[$K$ is acyclic](../poincare-homology-sphere-minus-open-ball/acyclic.md), projection induces an
+isomorphism in integral homology by the Künneth formula. The [homology of the
+plane](../complex-projective-plane/torsion-free-homology.md) is torsion-free. $\blacksquare$

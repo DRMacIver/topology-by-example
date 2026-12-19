@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.PK3Cyl.cw
 ---
-A product of finite CW-complexes is a CW-complex, with the products of cells as cells. $\blacksquare$
+The factors are finite CW-complexes, hence locally compact. Their [product is a CW-complex](../../theorems/product-cw-complex-locally-compact.md) with products of cells as cells. $\blacksquare$

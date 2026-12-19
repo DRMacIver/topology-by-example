@@ -3,4 +3,12 @@ value: false
 status: lean
 lean: TopologyByExample.CWGadgetVariants.EightP3Paired.hfpp
 ---
-Let $g_s$ ($0\le s\le 1$) be a continuous family of homeomorphisms of the base, with continuous inverses, such that $g_0$ fixes the marked vertex $a$ and $g_1$ has no fixed point. For $g_s$ use left translation in the real projective three-space factor along a path from the identity to another element. On the prism use $(x,t)\mapsto(g_{1-|2t-1|}(x),1-t)$: it exchanges $(a,0)$ and $(a,1)$, and a fixed point could occur only at height $1/2$, where $g_1$ acts. Extend it by exchanging the two attached cylinders. $\blacksquare$
+In the [real projective three-space
+factor](../real-projective-three-space/admits-topological-group-structure.md) choose a path from
+the identity to a different element. Let $g_s$ act by left translation along this path at time
+$s$, fixing the other coordinates.
+
+On the prism send $(x,t)$ to $(g_{1-|2t-1|}(x),1-t)$. The inverse uses the same formula with
+$g_s^{-1}$. This homeomorphism exchanges the two marked points and has no fixed point, since one
+could occur only at height $1/2$, where $g_1$ acts. Extend it by interchanging the attached
+cylinders. $\blacksquare$

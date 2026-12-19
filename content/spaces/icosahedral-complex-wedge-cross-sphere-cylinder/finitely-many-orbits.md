@@ -3,4 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS2Cyl.orbits
 ---
-Every point of $B$ is carried to one of finitely many points (the barycentres of its simplices) by the end of an isotopy that starts at the identity and fixes every vertex: inside a closed simplex, push the barycentre along a straight segment and extend radially, which is the identity on the boundary of the simplex. So $B$ has finitely many homeomorphism orbits. The sphere is homogeneous and the interval has two orbits, the endpoints and the interior; products of homeomorphisms of the factors give finitely many orbits. $\blacksquare$
+$B$ has finitely many orbits, since it is a finite simplicial complex. Within any positive-dimensional simplex, one relative interior point can be sent to another by coning the identity on the boundary from the two points. Extend this homeomorphism over the higher-dimensional simplices in order of increasing dimension by coning its boundary map from the barycentre, leaving the other simplices of the original dimension and the lower skeleton fixed.
+
+Rotations act transitively on $S^2$, and the [interval has two orbits](../unit-interval/finitely-many-orbits.md). Hence [the product has finitely many orbits](../../theorems/product-finitely-many-orbits.md). $\blacksquare$

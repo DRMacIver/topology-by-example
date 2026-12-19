@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.RationalProductGadgets.KRPOsc.qac
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $Y$, and $\mathbb{CP}^2$ is a retract of $Y$ with $H_2(\mathbb{CP}^2;\mathbb{Q}) \cong \mathbb{Q}$. $\blacksquare$
+The [deformation retraction](index.md) followed by projection makes the complex projective plane a
+retract. Its [nonzero second rational homology](../complex-projective-plane/rationally-acyclic.md)
+therefore injects into that of the space. $\blacksquare$

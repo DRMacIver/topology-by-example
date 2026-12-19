@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS3Osc.euler
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $B \times S^3$; the Euler characteristic is multiplicative for finite CW-complexes and that of $S^3$ is zero. $\blacksquare$
+The [deformation retraction](index.md) preserves Euler characteristic, and counting product cells gives multiplicativity for finite CW-complexes. The [three-sphere factor has Euler characteristic zero](../three-sphere/euler-characteristic-zero.md), so the product does too. $\blacksquare$

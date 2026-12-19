@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PPStick.hfpp
 ---
-Removing a point from a product of connected spaces with at least two points leaves it connected. So the cut points of the space are exactly the points of the arc other than its free end, and the attaching point is the only cut point every neighbourhood of which meets $Y$ outside the arc. Every homeomorphism preserves this description and so fixes the attaching point. $\blacksquare$
+The product $Y$ [has no cut point](../../theorems/product-has-cut-point-subsingleton-factor.md) since both factors have at least two points. Thus the cut points of the union form the attached arc with its free end removed. The attaching point is the unique cut point whose deletion from this set leaves it connected, so every homeomorphism fixes it. $\blacksquare$

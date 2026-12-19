@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.KOsc.orbits
 ---
-Removing a point leaves the prism connected, since it is a product of two path-connected spaces with more than one point, and the same holds for the oscillating cylinder. So the common vertex is the unique cut point and is fixed by every homeomorphism, and a homeomorphism restricts to a homeomorphism of the cylinder. The [infinitely many orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) stay distinct. $\blacksquare$
+Every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md), so it permutes the two components of its complement. If it takes one point of the punctured cylinder to another, it preserves that component and hence its closure, the whole cylinder. Thus distinct [homeomorphism orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) remain distinct away from the vertex, leaving infinitely many orbits. $\blacksquare$

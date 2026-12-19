@@ -3,4 +3,11 @@ value: true
 status: lean
 lean: TopologyByExample.ComplexPlane.plane_fixedPoint
 ---
-If a self-map multiplies the generator of rational homology in degree two by $d$, it multiplies the generator in degree four by $d^2$, so its Lefschetz number is $1+d+d^2>0$. By the Lefschetz fixed-point theorem it has a fixed point. $\blacksquare$
+The [cell structure](cw-complex.md) gives one rational cohomology generator in each of degrees
+$0$, $2$ and $4$, and none elsewhere. The class $u$ dual to a projective line has nonzero square.
+Indeed, two distinct projective lines represent the same class by a continuous change of
+coordinates and intersect transversely in one point, so the square evaluates to one on the
+fundamental class.
+
+If $f^*u=du$, then $f^*(u^2)=d^2u^2$. The Lefschetz number of $f$ is therefore $1+d+d^2>0$, so the
+Lefschetz fixed-point theorem gives a fixed point. $\blacksquare$

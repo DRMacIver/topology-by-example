@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.WedgeOsc.euler
 ---
-This space is [acyclic](acyclic.md), so its rational Betti numbers are $1, 0, 0, \ldots$ and its Euler characteristic is one. $\blacksquare$
+The space is [acyclic](acyclic.md), hence [rationally acyclic](../../theorems/acyclic-implies-rationally-acyclic.md). Its Euler characteristic is therefore [nonzero](../../theorems/rationally-acyclic-implies-not-euler-characteristic-zero.md), since only the zeroth rational Betti number contributes and equals one. $\blacksquare$

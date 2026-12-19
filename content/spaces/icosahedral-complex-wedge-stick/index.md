@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $B$ be the [wedge of two acyclic binary icosahedral 2-complexes](../wedge-two-acyclic-icosahedral-complexes/index.md), the geometric realisation of the order complex of a finite partial order, triangulated by the chains of the order. Attach the closed unit interval by identifying $0$ with a vertex of this triangulation.
+Let $B$ be the [wedge of two acyclic binary icosahedral 2-complexes](../wedge-two-acyclic-icosahedral-complexes/index.md), the geometric realisation of the order complex of a finite partial order, triangulated by the chains of the order. Attach the closed unit interval by identifying $0$ with a vertex of this triangulation. Give the union the quotient topology.
 
 ## Description
 

@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.PK3Cyl.euler
 ---
-The deformation retraction onto $Y$ identifies the rational homology with that of $Y$. The Euler characteristic is multiplicative for finite CW-complexes and that of the three-sphere is zero. $\blacksquare$
+The [deformation retraction](index.md) preserves Euler characteristic, and counting product cells gives multiplicativity for finite CW-complexes. The [three-sphere factor has Euler characteristic zero](../three-sphere/euler-characteristic-zero.md), so the product does too. $\blacksquare$

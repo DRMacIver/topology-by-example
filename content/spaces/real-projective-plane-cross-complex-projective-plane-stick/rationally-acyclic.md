@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PPStick.qac
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $Y$, and $\mathbb{CP}^2$ is a retract of $Y$ with $H_2(\mathbb{CP}^2;\mathbb{Q}) \cong \mathbb{Q}$. $\blacksquare$
+The product $Y$ [is not rationally acyclic](../real-projective-plane-cross-complex-projective-plane/rationally-acyclic.md). The [deformation retraction](index.md) preserves this property. $\blacksquare$

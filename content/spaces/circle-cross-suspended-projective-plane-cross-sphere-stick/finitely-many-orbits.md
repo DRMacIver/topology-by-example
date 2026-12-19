@@ -3,4 +3,12 @@ value: true
 status: lean
 lean: TopologyByExample.HSpaceTransferGadgets.CSP2Stick.orbits
 ---
-The stabilizer of the attaching point in the product contains the products of homeomorphisms of the three factors fixing its coordinates. The circle and the sphere are homogeneous compact manifolds; in the suspended projective plane, homeomorphisms of the projective plane fixing a point and homeomorphisms of the interval fixing a height induce homeomorphisms of the suspension fixing the corresponding point, with finitely many orbits. Together with the attaching point, the free end and the open arc this gives finitely many orbits. $\blacksquare$
+Homeomorphisms fixing a point of the circle act transitively on its complement. On the sphere and
+on the projective plane, homeomorphisms fixing a point are transitive away from it, by
+stereographic projection and by changes of basis respectively. Represent the marked suspension
+coordinate by $(p,t)$, even at a pole. Homeomorphisms fixing $p$ and increasing interval
+homeomorphisms fixing $t$ descend to the suspension with finitely many orbits, since the latter
+act transitively on each open subinterval cut out by $t$ and the endpoints.
+
+Products of these maps fix the attaching point and extend over the arc. Its interior is one orbit
+under homeomorphisms fixing both ends, so the total number of orbits is finite. $\blacksquare$

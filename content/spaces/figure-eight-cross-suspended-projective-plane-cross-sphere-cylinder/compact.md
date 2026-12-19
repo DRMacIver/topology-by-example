@@ -3,4 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.ESP2Cyl.compact
 ---
-A product of compact spaces is compact. $\blacksquare$
+All factors are compact, so [their product is compact](../../theorems/product-compact.md).
+$\blacksquare$

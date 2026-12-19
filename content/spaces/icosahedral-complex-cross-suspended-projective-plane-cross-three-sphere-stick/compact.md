@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KSP3Stick.compact
 ---
-$Y$ and the interval are compact and cover the space. $\blacksquare$
+Both summands are compact, so [their wedge at the common vertex is compact](../../theorems/wedge-compact.md). $\blacksquare$

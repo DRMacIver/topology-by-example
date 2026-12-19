@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS2Cyl.nonhomogeneous
 ---
-Suppose the cylinder were homogeneous. A compact CW-complex has an open cell of top dimension, which is an open set homeomorphic to a Euclidean ball, so by homogeneity every point is the image of the centre of such a ball under a homeomorphism. By Brouwer's fixed-point theorem, every deformation of the identity of the ball through maps close to it still covers the centre at small positive times, so every point is covered by every deformation of the identity at some positive time. But the deformation $(y, t) \mapsto (y, \max(t, s))$, $0 \le s \le 1$, misses the points of $Y \times \{0\}$ at every positive time $s$. $\blacksquare$
+An open cell of highest dimension in this finite CW-complex is open in the whole space, since the other cells form a closed subcomplex. If the cylinder were homogeneous, every point would therefore have a Euclidean neighbourhood.
+
+Centre such a chart at a point of $Y \times \{0\}$ and take a closed ball about the origin inside the chart. For small $s>0$ the map $(y,t) \mapsto (y,\max(t,s))$ takes the ball into the chart and in coordinates differs uniformly from the identity by less than the radius, by compactness. Writing $F_s$ for this coordinate map, Brouwer's theorem gives a fixed point of $x \mapsto x-F_s(x)$ on the ball. Thus $F_s$ hits the origin, although the original map misses the entire bottom of the cylinder. $\blacksquare$

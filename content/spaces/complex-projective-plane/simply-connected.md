@@ -3,4 +3,7 @@ value: true
 status: lean
 lean: TopologyByExample.ComplexPlane.plane_simplyConnected
 ---
-The plane is the union of two open sets: a neighbourhood of the line at infinity that deformation retracts onto it, and the open four-cell. Both are simply connected and their intersection is path-connected, so the plane is simply connected by van Kampen's theorem. $\blacksquare$
+Remove a point of the [open four-cell](cw-complex.md). The complement retracts by radial
+deformation onto the line at infinity, a two-sphere. It and the open four-cell are simply
+connected and meet in a punctured open ball, which is path connected. Van Kampen's theorem gives
+simple connectedness. $\blacksquare$

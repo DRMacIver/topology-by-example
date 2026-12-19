@@ -3,4 +3,8 @@ value: false
 status: lean
 lean: TopologyByExample.ComplexPlaneWitnesses.PlaneOsc.orbits
 ---
-The common vertex is the unique cut point and is fixed by every homeomorphism, so a homeomorphism maps the punctured cylinder onto itself and restricts to a homeomorphism of the cylinder. The [infinitely many orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) stay distinct. $\blacksquare$
+Every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md). Its
+complement has two components, the punctured summands. If a homeomorphism carries one point of the
+punctured cylinder to another point there, it preserves that component and hence its closure, the
+whole cylinder. Thus the [infinitely many orbits of the
+cylinder](../oscillating-cylinder/finitely-many-orbits.md) remain distinct. $\blacksquare$

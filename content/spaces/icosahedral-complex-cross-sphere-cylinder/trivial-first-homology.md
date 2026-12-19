@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.KS2Cyl.first
 ---
-The deformation retraction onto $Y$ identifies the homology with that of $B \times S^2$. Mayer–Vietoris for the cover of the sphere by two punctured spheres gives $H_n(B \times S^k) \cong H_n(B) \oplus H_{n-k}(B)$, so $H_1$ of the product is $H_1(B)$, which vanishes because $B$ is [acyclic](../poincare-homology-sphere-minus-open-ball/acyclic.md). $\blacksquare$
+The [deformation retraction](index.md) preserves first homology. The factor $B$ is [acyclic](../poincare-homology-sphere-minus-open-ball/acyclic.md). [$S^2$](../sphere/simply-connected.md) is simply connected. Thus each factor has trivial first homology by [acyclicity](../../theorems/acyclic-implies-trivial-first-homology.md) or [simple connectedness](../../theorems/simply-connected-implies-trivial-first-homology.md). The same holds for $Y$, since its first homology is the abelianisation of the product of the fundamental groups. $\blacksquare$

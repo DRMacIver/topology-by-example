@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.WedgeOsc.hspace
 ---
-The fundamental group of a path-connected H-space is abelian, and this one [is not](abelian-fundamental-group.md). $\blacksquare$
+This [connected](connected.md) [CW-complex](cw-complex.md) is [path connected](../../theorems/cw-complex-connected-implies-path-connected.md). A [path-connected H-space has abelian fundamental group](../../theorems/path-connected-h-space-implies-abelian-fundamental-group.md), whereas this group is [nonabelian](abelian-fundamental-group.md). $\blacksquare$

@@ -3,4 +3,8 @@ value: false
 status: lean
 lean: TopologyByExample.ComplexPlane.plane_not_hSpace
 ---
-A compact connected CW-complex that admits an H-space structure and is not acyclic has Euler characteristic zero, but the Euler characteristic of the plane [is three](euler-characteristic-zero.md). $\blacksquare$
+The plane has [nonzero second rational homology](rationally-acyclic.md), so it is not
+contractible. An H-space structure on this compact connected CW-complex would [force Euler
+characteristic
+zero](../../theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md), whereas
+[its Euler characteristic is three](euler-characteristic-zero.md). $\blacksquare$

@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspensionSpheres.SP2Osc.hspace
 ---
-A compact connected CW-complex that admits an H-space structure and is not contractible has Euler characteristic zero. This space is not contractible, since it is [not rationally acyclic](rationally-acyclic.md), and its Euler characteristic [is not zero](euler-characteristic-zero.md). $\blacksquare$
+The space is [not rationally acyclic](rationally-acyclic.md), so it [cannot be contractible](../../theorems/contractible-implies-rationally-acyclic.md). Its [Euler characteristic is nonzero](euler-characteristic-zero.md), whereas [a noncontractible compact connected CW H-space has Euler characteristic zero](../../theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md). $\blacksquare$

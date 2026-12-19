@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.WedgeOsc.fpp
 ---
-This space is a compact CW-complex and is [acyclic](acyclic.md), so it is rationally acyclic and its Lefschetz number is one for every self-map. By the Lefschetz fixed-point theorem every self-map has a fixed point. $\blacksquare$
+This [compact](compact.md) [CW-complex](cw-complex.md) is [acyclic](acyclic.md), hence [rationally acyclic](../../theorems/acyclic-implies-rationally-acyclic.md). It therefore has [the fixed-point property](../../theorems/cw-compact-rationally-acyclic-implies-fixed-point-property.md). $\blacksquare$

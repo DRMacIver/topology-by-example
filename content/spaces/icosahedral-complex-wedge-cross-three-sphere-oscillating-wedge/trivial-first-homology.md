@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS3Osc.first
 ---
-The [deformation retraction](index.md) identifies the homology with that of $B \times S^3$. Mayer–Vietoris for the cover of the sphere by two punctured spheres gives $H_n(B \times S^k) \cong H_n(B) \oplus H_{n-k}(B)$, so $H_1$ of the product is $H_1(B)$, which vanishes because $B$ is [acyclic](../wedge-two-acyclic-icosahedral-complexes/acyclic.md). $\blacksquare$
+The [deformation retraction](index.md) preserves first homology. Since the [three-sphere is simply connected](../three-sphere/simply-connected.md), the product formula for fundamental groups followed by abelianisation gives $H_1(Y)\cong H_1(B)$. $H_1(B)$ vanishes since $B$ is [acyclic](../wedge-two-acyclic-icosahedral-complexes/acyclic.md). $\blacksquare$

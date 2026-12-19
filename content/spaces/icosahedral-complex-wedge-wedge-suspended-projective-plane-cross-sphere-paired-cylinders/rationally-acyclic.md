@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BS2Paired.qac
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $Y$, and the sphere is a retract of $Y$ with $H_2(S^2;\mathbb{Q}) \cong \mathbb{Q}$. $\blacksquare$
+The [sphere is not rationally acyclic](../sphere/rationally-acyclic.md). Since [rational acyclicity passes to the factors of a nonempty product](../../theorems/product-rationally-acyclic-reflects.md), $Y$ is not rationally acyclic either. The [deformation retraction](index.md) preserves rational homology. $\blacksquare$

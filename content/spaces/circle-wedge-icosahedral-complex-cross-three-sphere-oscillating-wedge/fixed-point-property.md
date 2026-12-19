@@ -3,4 +3,5 @@ value: false
 status: lean
 lean: TopologyByExample.CircleWedgeGadgets.BS3Osc.fpp
 ---
-Retract onto $Y$ and then apply left translation of the three-sphere, as the group of unit quaternions, by an element other than the identity in the last factor. A fixed point would have to lie in $Y$, where the map has none. $\blacksquare$
+Retract onto $Y$ and multiply the unit quaternion in the three-sphere coordinate by $-1$. A fixed
+point would belong to $Y$, where this map has none. $\blacksquare$

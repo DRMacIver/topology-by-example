@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PPOsc.finite
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, a group of order two. $\blacksquare$
+The product $Y$ [has finite fundamental group](../real-projective-plane-cross-complex-projective-plane/finite-fundamental-group.md). The [deformation retraction](index.md) preserves this property. $\blacksquare$

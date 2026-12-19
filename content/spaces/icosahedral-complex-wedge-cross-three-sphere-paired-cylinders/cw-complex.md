@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS3Paired.cw
 ---
-The prism has a CW structure in which both marked points are vertices; attach each cylinder at a vertex. $\blacksquare$
+Both marked points are vertices of the product CW structure on the prism. The left endpoint of the base is a [vertex of the oscillating cylinder](../oscillating-cylinder/cw-complex.md). Take the cells of all the pieces, counting each identified pair of vertices just once. $\blacksquare$

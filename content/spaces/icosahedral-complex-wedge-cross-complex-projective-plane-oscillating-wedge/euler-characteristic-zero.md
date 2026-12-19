@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.WPOsc.not_eulerCharacteristicZeroSpace
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $Y$. The Euler characteristic is multiplicative for finite CW-complexes; that of $K \vee K$ is one, since it is rationally acyclic, and that of $\mathbb{CP}^2$ is three. $\blacksquare$
+The [deformation retraction](index.md) preserves Euler characteristic. $B$ has Euler characteristic one by [acyclicity](../wedge-two-acyclic-icosahedral-complexes/acyclic.md). The Euler characteristic of $\mathbb{CP}^2$ is [three](../complex-projective-plane/euler-characteristic-zero.md). By multiplicativity for finite CW-complexes, $\chi(Y) = 3$. $\blacksquare$

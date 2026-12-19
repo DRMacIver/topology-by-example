@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PPOsc.asph
 ---
-The [deformation retraction](index.md) identifies the homotopy groups with those of $Y$, and $\pi_2$ of the product contains $\pi_2(\mathbb{CP}^2) \cong \mathbb{Z}$. $\blacksquare$
+The product $Y$ [is not aspherical](../real-projective-plane-cross-complex-projective-plane/aspherical.md). The [deformation retraction](index.md) preserves this property. $\blacksquare$

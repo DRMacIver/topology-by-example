@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BPOsc.torsion
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, the product of the fundamental groups of $B$ and of the simply connected $\mathbb{CP}^2$. Collapsing the suspended projective plane to its cone point is a retraction of $B$ onto $K \vee K$, so the fundamental group of $K \vee K$ is a retract of that of $B$. It contains the binary icosahedral group, a nontrivial finite group. $\blacksquare$
+Project the [deformation retract](index.md) $Y$ onto $B$. A section of the composite retraction embeds the fundamental group of $B$ in that of the space. Collapse the suspended projective plane to the joining point to retract $B$ onto $K \vee K$. Collapsing one of the two copies of the [icosahedral complex](../poincare-homology-sphere-minus-open-ball/index.md) in $K \vee K$ retracts this wedge onto the other copy. Thus the fundamental group contains a subgroup that [has torsion](../poincare-homology-sphere-minus-open-ball/torsion-free-fundamental-group.md). $\blacksquare$

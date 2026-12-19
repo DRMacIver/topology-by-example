@@ -11,8 +11,8 @@ forms:
 ---
 ## Definition
 
-Let $B$ be the [wedge of two acyclic binary icosahedral 2-complexes](../wedge-two-acyclic-icosahedral-complexes/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = B \times S^2$ be its product with [sphere](../sphere/index.md). Choose a vertex in a finite CW structure on $Y$. Identify this vertex with the left endpoint of the base of the [oscillating mapping cylinder](../oscillating-cylinder/index.md) and give the resulting wedge the quotient topology.
+Let $B$ be the [wedge of two acyclic binary icosahedral 2-complexes](../wedge-two-acyclic-icosahedral-complexes/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = B \times S^2$ be its product with the [two-sphere](../sphere/index.md). Choose a vertex in a finite CW structure on $Y$. Identify this vertex with the left endpoint of the base of the [oscillating mapping cylinder](../oscillating-cylinder/index.md) and give the resulting wedge the quotient topology.
 
 ## Description
 
-Shrink the cylinder vertically to its base, then contract the base interval to its left endpoint. This gives a strong deformation retraction of the wedge onto $Y$. The wedge has [infinitely many homeomorphism orbits](finitely-many-orbits.md), and every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md).
+Shrink the cylinder vertically to its base, then contract the base interval to its left endpoint. This gives a strong deformation retraction of the wedge onto $Y$. The resulting space has [infinitely many homeomorphism orbits](finitely-many-orbits.md), and every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md).

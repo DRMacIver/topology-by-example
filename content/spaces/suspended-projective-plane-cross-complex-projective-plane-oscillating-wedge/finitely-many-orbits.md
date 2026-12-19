@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.SPPOsc.orbits
 ---
-The first summand is a product of connected spaces with at least two points, so removing a point leaves it connected; the same holds for the oscillating cylinder. So the common vertex is the unique cut point and is fixed by every homeomorphism. A homeomorphism therefore maps the punctured cylinder onto itself and restricts to a homeomorphism of the cylinder, so the [infinitely many orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) stay distinct. $\blacksquare$
+Every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md) and permutes the two components of its complement. The subgroup preserving both has index at most two and restricts to homeomorphisms of the cylinder. It therefore has [infinitely many orbits](../oscillating-cylinder/finitely-many-orbits.md) there. Each orbit of the full group is a union of at most two subgroup orbits. $\blacksquare$

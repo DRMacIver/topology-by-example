@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.ProjectiveWedgeGadgets.RWStick.orbits
 ---
-A homeomorphism of each copy of $\mathbb{RP}^2$ fixing the joining point gives a homeomorphism of $W$ fixing it, and extends over the arc by the identity. The projective plane is a compact connected homogeneous manifold of dimension two, so the homeomorphisms fixing a point act transitively on the rest. So the joining point, the rest of each copy of $\mathbb{RP}^2$, the free end and the open arc are finitely many sets, each contained in one orbit. $\blacksquare$
+Projective linear transformations fixing the common vertex act transitively on the remaining points of each plane, since any two distinct lines in $\mathbb R^3$ can be represented by the first two vectors of a basis. They extend by the identity on the other plane and the arc. Increasing homeomorphisms of the arc act transitively on its interior, leaving only the two endpoints to count. $\blacksquare$

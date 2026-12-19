@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $B$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = B \times S^2$ be its product with [sphere](../sphere/index.md). Choose a vertex in a finite CW structure on $Y$ and attach the closed unit interval by identifying $0$ with it.
+Let $B$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = B \times S^2$ be its product with the [two-sphere](../sphere/index.md). Choose a vertex in a finite CW structure on $Y$ and identify it with $0$ in the [closed unit interval](../unit-interval/index.md). Give the union the quotient topology.
 
 ## Description
 

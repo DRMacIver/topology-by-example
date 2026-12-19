@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspensionSpheres.PK2Cyl.not_trivialFirstHomologySpace
 ---
-The deformation retraction onto $Y$ identifies the homology with that of $Y$, and the projective plane is a retract of $Y$ with $H_1 \cong \mathbb{Z}/2$. $\blacksquare$
+The [deformation retraction](index.md) preserves homology. Projection of $Y$ onto the projective plane has a section, so the [first homology group of the projective plane](../real-projective-plane/trivial-first-homology.md), isomorphic to $\mathbb{Z}/2\mathbb{Z}$, embeds in $H_1(Y)$. $\blacksquare$

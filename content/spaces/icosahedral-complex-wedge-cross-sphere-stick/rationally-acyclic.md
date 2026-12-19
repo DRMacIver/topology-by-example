@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS2Stick.qac
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $B \times S^2$. The inclusion of the sphere at a point of $B$ followed by the projection is the identity, so $H_2(S^2;\mathbb{Q}) \cong \mathbb{Q}$ embeds in $H_2$ of the product. $\blacksquare$
+The [sphere is not rationally acyclic](../sphere/rationally-acyclic.md). Since [rational acyclicity passes to the factors of a nonempty product](../../theorems/product-rationally-acyclic-reflects.md), $Y$ is not rationally acyclic either. The [deformation retraction](index.md) preserves rational homology. $\blacksquare$

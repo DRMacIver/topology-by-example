@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.PoincareMinusBall.compact
 ---
-<!-- TODO-NEW-SPACE: prose proof to be written by the prose pass (Lean: TopologyByExample.PoincareMinusBall.compact). -->
+There are only finitely many chains in $P$. The corresponding closed simplices are compact and cover $X$. $\blacksquare$

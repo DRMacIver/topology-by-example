@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.KStick.connected
 ---
-The interval meets the connected space $B$. $\blacksquare$
+Both summands are connected, so [their wedge at the common vertex is connected](../../theorems/wedge-connected.md). $\blacksquare$

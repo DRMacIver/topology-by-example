@@ -3,4 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.ComplexPlaneWitnesses.PlaneOsc.simply
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of the [plane](../complex-projective-plane/simply-connected.md). $\blacksquare$
+The [deformation retraction](index.md) preserves the fundamental group, which is trivial since the
+[plane is simply connected](../complex-projective-plane/simply-connected.md). The space is path
+connected by construction. $\blacksquare$

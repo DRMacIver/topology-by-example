@@ -3,4 +3,5 @@ value: false
 status: lean
 lean: TopologyByExample.CircleWedgeGadgets.BS3Cyl.hfpp
 ---
-The map $(y, t) \mapsto (g(y), t)$, where $g$ applies left translation of the three-sphere, as the group of unit quaternions, by an element other than the identity in the last factor of $Y$, is a homeomorphism without fixed points. $\blacksquare$
+Multiply the unit quaternion in the three-sphere coordinate by $-1$, leaving the other coordinates
+unchanged. This involution has no fixed point. $\blacksquare$

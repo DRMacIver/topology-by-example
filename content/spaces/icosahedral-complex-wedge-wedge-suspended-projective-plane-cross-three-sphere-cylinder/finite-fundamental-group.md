@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BS3Cyl.infinite
 ---
-The deformation retraction onto $Y$ identifies the fundamental group with that of $Y$, the product of the fundamental groups of $B$ and of the simply connected three-sphere. Collapsing the suspended projective plane to its cone point is a retraction of $B$ onto $K \vee K$, so the fundamental group of $K \vee K$ is a retract of that of $B$. That group, the free product of two copies of the binary icosahedral group, is infinite. $\blacksquare$
+Project the [deformation retract](index.md) $Y$ onto $B$. A section of the composite retraction embeds the fundamental group of $B$ in that of the space. Collapse the suspended projective plane to the joining point to retract $B$ onto $K \vee K$. Thus the fundamental group contains the [infinite fundamental group of $K \vee K$](../wedge-two-acyclic-icosahedral-complexes/finite-fundamental-group.md) as a subgroup. $\blacksquare$

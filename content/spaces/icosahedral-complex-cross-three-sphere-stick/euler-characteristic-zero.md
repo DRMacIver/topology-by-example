@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.KS3Stick.euler
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $B \times S^3$; the Euler characteristic is multiplicative for finite CW-complexes and that of $S^3$ is zero. $\blacksquare$
+The [deformation retraction](index.md) preserves Euler characteristic. The Euler characteristic of $S^3$ is [zero](../three-sphere/euler-characteristic-zero.md). By multiplicativity for finite CW-complexes, $\chi(Y) = 0$. $\blacksquare$

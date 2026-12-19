@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BS3Paired.asph
 ---
-The [deformation retraction](index.md) identifies the homotopy groups with those of $Y$, and $\pi_3$ of the product contains $\pi_3(S^3) \cong \mathbb{Z}$. $\blacksquare$
+The three-sphere is [not aspherical](../three-sphere/aspherical.md), so [neither is the product](../../theorems/product-aspherical.md) onto which the space [deformation retracts](index.md). The retraction induces isomorphisms on all higher homotopy groups. $\blacksquare$

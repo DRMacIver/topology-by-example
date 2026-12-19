@@ -3,4 +3,8 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.ESP2Stick.hfpp
 ---
-Removing a point from a product of connected spaces with at least two points leaves it connected. So the cut points of the space are exactly the points of the arc other than its free end, and the attaching point is the only cut point every neighbourhood of which meets $Y$ outside the arc. Every homeomorphism preserves this description and so fixes the attaching point. $\blacksquare$
+Deleting any point of the product leaves it connected. Indeed, if we group the first two factors
+together, the coordinate slices avoiding the point are connected, cover the complement and each
+meet every such slice in the other direction. Thus the cut points of the whole space form the
+attached interval with its free end removed. The attaching point is the unique cut point that is
+not interior to this set, so every homeomorphism fixes it. $\blacksquare$

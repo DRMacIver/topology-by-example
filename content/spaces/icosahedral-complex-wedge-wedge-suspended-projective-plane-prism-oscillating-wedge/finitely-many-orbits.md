@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.PrismOsc.orbits
 ---
-Removing a point leaves the prism connected, since it is a product of two connected spaces with more than one point, and the same holds for the oscillating cylinder. So the common vertex is the unique cut point and is fixed by every homeomorphism, and a homeomorphism restricts to a homeomorphism of the cylinder. The [infinitely many orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) stay distinct. $\blacksquare$
+After deleting the [unique cut point](homeomorphism-fixed-point-property.md), the two punctured summands are the connected components. Any homeomorphism carrying one point of the punctured cylinder to another therefore preserves that component and restricts to a homeomorphism of its closure, the cylinder. Thus the [infinitely many cylinder orbits](../oscillating-cylinder/finitely-many-orbits.md) meeting this component remain distinct in the wedge. $\blacksquare$

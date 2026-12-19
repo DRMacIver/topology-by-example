@@ -3,4 +3,11 @@ value: false
 status: lean
 lean: TopologyByExample.SuspensionSpheres.CSP2Cyl.nonhomogeneous
 ---
-Suppose the cylinder were homogeneous. A compact CW-complex has an open cell of top dimension, which is an open set homeomorphic to a Euclidean ball, so by homogeneity every point is the image of the centre of such a ball under a homeomorphism. By Brouwer's fixed-point theorem, every deformation of the identity of the ball through maps close to it still covers the centre at small positive times, so every point is covered by every deformation of the identity at some positive time. But the deformation $(y, t) \mapsto (y, \max(t, s))$, $0 \le s \le 1$, misses the points of $Y \times \{0\}$ at every positive time $s$. $\blacksquare$
+If the cylinder were homogeneous, every point would have a Euclidean chart, since a cell of
+maximal dimension in this finite CW-complex is open. Take such a chart centred at a point of
+height zero, with image containing the closed unit ball.
+
+The deformation $(y,t)\mapsto(y,\max(t,s))$ misses that point for every $s>0$. For sufficiently
+small positive $s$, compactness keeps the image of the ball in the chart and its coordinate map
+$F_s$ satisfies $\|F_s(x)-x\|<1$ throughout the ball. Brouwer's theorem applied to
+$x\mapsto x-F_s(x)$ gives $F_s(x)=0$, a contradiction. $\blacksquare$

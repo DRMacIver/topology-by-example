@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.ProjectiveWedgeGadgets.RWPOsc.infinite
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, which is isomorphic to that of $W$. The two loops of order two in the two copies of $\mathbb{RP}^2$ generate the free product $\mathbb{Z}/2 * \mathbb{Z}/2$, the fundamental group of $W$; it is infinite, since the product of the two generators has infinite order. $\blacksquare$
+By the [deformation retraction](index.md) and simple connectivity of the other factor, the fundamental group is that of $W$. By van Kampen it is the free product of two copies of the [group of order two](../real-projective-plane/finite-fundamental-group.md). Every positive power of the product of the two generators is a nonempty reduced word, so this group is infinite. $\blacksquare$

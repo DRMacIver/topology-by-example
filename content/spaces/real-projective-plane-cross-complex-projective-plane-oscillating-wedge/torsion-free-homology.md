@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PPOsc.not_torsionFreeHomologySpace
 ---
-The [deformation retraction](index.md) identifies the homology with that of $Y$, and the real projective plane is a retract of $Y$ with $H_1 \cong \mathbb{Z}/2$. $\blacksquare$
+The product $Y$ [has torsion in integral homology](../real-projective-plane-cross-complex-projective-plane/torsion-free-homology.md). The [deformation retraction](index.md) preserves this property. $\blacksquare$

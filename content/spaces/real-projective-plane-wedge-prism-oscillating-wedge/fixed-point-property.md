@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.ProjectiveWedgeGadgets.RWPrismOsc.fpp
 ---
-The space is a compact CW-complex and is [rationally acyclic](rationally-acyclic.md), so the Lefschetz number of every self-map is one. By the Lefschetz fixed-point theorem every self-map has a fixed point. $\blacksquare$
+The space is a [rationally acyclic](rationally-acyclic.md) compact CW-complex. Hence it has the fixed-point property by the [Lefschetz theorem](../../theorems/cw-compact-rationally-acyclic-implies-fixed-point-property.md). $\blacksquare$

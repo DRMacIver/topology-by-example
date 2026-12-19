@@ -3,4 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KPStick.nonabelian
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, the product of the binary icosahedral group, the fundamental group of $K$, with the trivial group; that group is nonabelian (see the [definition of $K$](../poincare-homology-sphere-minus-open-ball/index.md)). $\blacksquare$
+Apply the [deformation retraction](index.md), then project onto $K$. This exhibits $K$ as a
+retract, so its [nonabelian fundamental
+group](../poincare-homology-sphere-minus-open-ball/abelian-fundamental-group.md) embeds in the
+fundamental group of the space. $\blacksquare$

@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WS2Stick.hfpp
 ---
-Removing a point from the product of two connected spaces with at least two points leaves it connected. So the cut points of the space are exactly the points of the arc other than its free end, and the attaching point is the only cut point every neighbourhood of which meets $Y$ outside the arc. Every homeomorphism preserves this description and so fixes the attaching point. $\blacksquare$
+Deleting a point of $Y$ leaves $Y$ connected. Indeed, the coordinate fibres missing the point cover the complement and fibres in different directions meet, grouping all but the last factor together. Thus the points whose deletion disconnects the space are precisely the points of the arc other than its free end. Every interior point of the arc has a neighbourhood consisting of such points. The attaching point alone has no such neighbourhood, since every neighbourhood meets the rest of $Y$, so every homeomorphism fixes it. $\blacksquare$

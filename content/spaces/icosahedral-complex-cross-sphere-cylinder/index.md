@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $B$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = B \times S^2$ be its product with [sphere](../sphere/index.md). Take the product $Y \times [0,1]$ with the [closed unit interval](../unit-interval/index.md).
+Let $B$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = B \times S^2$ be its product with the [two-sphere](../sphere/index.md). Take the product $Y \times [0, 1]$ with the [closed unit interval](../unit-interval/index.md).
 
 ## Description
 

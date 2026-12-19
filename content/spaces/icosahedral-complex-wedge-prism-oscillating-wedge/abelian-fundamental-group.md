@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.WedgeOsc.nonabelian
 ---
-An abelian fundamental group of a path-connected space is isomorphic to its first homology group, which vanishes for this [acyclic](acyclic.md) space; so the group would be trivial, and in particular [finite](finite-fundamental-group.md). $\blacksquare$
+The space [deformation retracts onto $B$](index.md). Collapsing one of the two copies of the [icosahedral complex](../poincare-homology-sphere-minus-open-ball/index.md) in $B$ retracts $B$ onto the other copy. Thus the fundamental group contains a subgroup that [is nonabelian](../poincare-homology-sphere-minus-open-ball/abelian-fundamental-group.md). $\blacksquare$

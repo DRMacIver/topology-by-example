@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PP.abelian
 ---
-The fundamental group is the product of a group of order two and the trivial group. $\blacksquare$
+The [real projective plane has fundamental group of order two](../real-projective-plane/finite-fundamental-group.md) and the [complex projective plane is simply connected](../complex-projective-plane/simply-connected.md). Thus the product has cyclic fundamental group of order two. $\blacksquare$

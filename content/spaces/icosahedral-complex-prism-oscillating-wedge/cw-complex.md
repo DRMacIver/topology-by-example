@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.KOsc.cw
 ---
-The order complex of a finite partial order is a finite simplicial complex, so $B$ is a finite CW-complex with one cell for each chain; the prism is a product of finite CW-complexes, and the wedge uses the cells of the two summands with the identified vertices counted only once. $\blacksquare$
+The [prism is a CW-complex](../../theorems/product-cw-complex-locally-compact.md) as a product of finite CW-complexes. Use the cells of the prism and the [attached cylinder](../oscillating-cylinder/cw-complex.md), counting each identified vertex once. $\blacksquare$

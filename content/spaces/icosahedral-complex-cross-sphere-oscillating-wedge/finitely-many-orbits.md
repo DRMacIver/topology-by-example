@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.KS2Osc.orbits
 ---
-The first summand is a product of two connected spaces with at least two points, so removing a point leaves it connected; the same holds for the oscillating cylinder. So the common vertex is the unique cut point and is fixed by every homeomorphism. A homeomorphism therefore maps the punctured cylinder onto itself and restricts to a homeomorphism of the cylinder, so the [infinitely many orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) stay distinct. $\blacksquare$
+Every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md), so it permutes the two components of its complement. If it takes one point of the punctured cylinder to another, it preserves that component and hence its closure, the whole cylinder. Thus distinct [homeomorphism orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) remain distinct away from the vertex, leaving infinitely many orbits. $\blacksquare$

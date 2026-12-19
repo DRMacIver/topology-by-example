@@ -3,4 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.CSP2Cyl.abelian
 ---
-The deformation retraction onto $Y$ identifies the fundamental group with that of $Y$, the product of the fundamental groups of the factors: the integers and two trivial groups. $\blacksquare$
+By the [deformation retraction](index.md), the fundamental group is that of $Y$. Both the
+[suspended projective plane](../suspended-projective-plane/simply-connected.md) and the sphere are
+simply connected, leaving just the infinite cyclic group of the circle. $\blacksquare$

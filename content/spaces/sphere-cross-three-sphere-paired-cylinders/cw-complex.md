@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.CWGadgetVariants.SphereThreePaired.cw
 ---
-The prism has a CW structure in which both marked points are vertices; attach each cylinder at a vertex. $\blacksquare$
+The prism has a CW structure in which both marked points are vertices. Attach each cylinder at a vertex. $\blacksquare$

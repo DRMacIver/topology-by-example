@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralWitnesses.WedgeOsc.torsion
 ---
-The deformation retraction identifies the fundamental group with that of $B = K \vee K$. The fundamental group of $K$ is a retract of it, through the retraction of $K \vee K$ onto one summand, and it is finite and nontrivial, hence has an element of finite order other than the identity. $\blacksquare$
+The space [deformation retracts onto $B$](index.md). Collapsing one of the two copies of the [icosahedral complex](../poincare-homology-sphere-minus-open-ball/index.md) in $B$ retracts $B$ onto the other copy. Thus the fundamental group contains a subgroup that [has torsion](../poincare-homology-sphere-minus-open-ball/torsion-free-fundamental-group.md). $\blacksquare$

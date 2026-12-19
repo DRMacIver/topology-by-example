@@ -3,4 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.ComplexPlane.plane_torsionFreeHomology
 ---
-The same Mayer–Vietoris sequence, with integer coefficients, gives homology $\mathbb{Z}$ in degrees $0$, $2$ and $4$ and zero otherwise. $\blacksquare$
+The [cell structure](cw-complex.md) has one cell in each of dimensions $0$, $2$ and $4$ and none
+in odd dimensions. All cellular differentials vanish, so the integral homology is $\mathbb{Z}$ in
+those three degrees and zero elsewhere. $\blacksquare$

@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.SuspensionSpheres.CSP2Cyl.asph
 ---
-The deformation retraction onto $Y$ identifies the homotopy groups with those of $Y$, and $\pi_2$ of the product contains $\pi_2(S^2) \cong \mathbb{Z}$. $\blacksquare$
+The [deformation retraction](index.md) followed by projection makes the sphere a retract. This
+factor [is not aspherical](../sphere/aspherical.md), whereas [retracts of aspherical spaces are
+aspherical](../../theorems/retract-aspherical.md). $\blacksquare$

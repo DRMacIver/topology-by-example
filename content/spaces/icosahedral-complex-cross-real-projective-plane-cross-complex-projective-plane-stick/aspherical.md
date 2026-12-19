@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.RationalProductGadgets.KRPStick.asph
 ---
-The [deformation retraction](index.md) identifies the homotopy groups with those of $Y$, and $\pi_2$ of the product contains $\pi_2(\mathbb{CP}^2) \cong \mathbb{Z}$. $\blacksquare$
+Follow the [deformation retraction](index.md) by projection onto the complex projective plane. The
+plane is [not aspherical](../complex-projective-plane/aspherical.md), and [retracts of aspherical
+spaces are aspherical](../../theorems/retract-aspherical.md). $\blacksquare$

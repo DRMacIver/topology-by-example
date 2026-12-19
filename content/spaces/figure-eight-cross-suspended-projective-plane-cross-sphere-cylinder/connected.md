@@ -3,4 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.ESP2Cyl.connected
 ---
-A product of connected spaces is connected. $\blacksquare$
+All factors are nonempty and connected, so [their product is
+connected](../../theorems/product-connected.md). $\blacksquare$

@@ -3,4 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.CircleWedgeGadgets.BS3Cyl.compact
 ---
-A product of compact spaces is compact. $\blacksquare$
+All factors are compact, so [their product is compact](../../theorems/product-compact.md).
+$\blacksquare$

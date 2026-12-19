@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.WPOsc.connected
 ---
-The images of the two connected summands meet at the common vertex. $\blacksquare$
+Both summands are connected, so [their wedge at the common vertex is connected](../../theorems/wedge-connected.md). $\blacksquare$

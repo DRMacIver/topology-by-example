@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KSP2Cyl.compact
 ---
-A product of compact spaces is compact. $\blacksquare$
+The factors are compact, so [their product is compact](../../theorems/product-compact.md). $\blacksquare$

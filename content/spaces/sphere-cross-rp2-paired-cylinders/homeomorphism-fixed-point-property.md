@@ -3,4 +3,8 @@ value: false
 status: lean
 lean: TopologyByExample.CWGadgetVariants.SpherePlanePaired.hfpp
 ---
-Let $g_s$ ($0\le s\le 1$) be a continuous family of homeomorphisms of the base, with continuous inverses, such that $g_0$ fixes the marked vertex $a$ and $g_1$ has no fixed point. For $g_s$ use, in the sphere factor, the reflection in the plane through the marked point and a moving point $p_s$, followed by the reflection in the line through the marked point and by the antipodal map, where $p_s$ runs from a point orthogonal to the marked point to the marked point; at $s=0$ the composite fixes the marked point and at $s=1$ it is the antipodal map. On the prism use $(x,t)\mapsto(g_{1-|2t-1|}(x),1-t)$: it exchanges $(a,0)$ and $(a,1)$, and a fixed point could occur only at height $1/2$, where $g_1$ acts. Extend it by exchanging the two attached cylinders. $\blacksquare$
+Choose an axis through the origin perpendicular to the $S^2$ coordinate of $a$. Let $g_s$ act on $S^2$ by rotation through $\pi(1-s)$ about this axis followed by the antipodal map, leaving the other factor unchanged. Then $g_0$ fixes $a$ and $g_1$ has no fixed point. On the prism $X\times[0,1]$ use the homeomorphism
+$$
+(x,t)\longmapsto (g_{1-|2t-1|}(x),1-t).
+$$
+Its inverse uses $g_s^{-1}$ in place of $g_s$. It exchanges the marked points, so it extends by interchanging the two cylinders. A fixed point would have height $1/2$, where $g_1$ acts. $\blacksquare$

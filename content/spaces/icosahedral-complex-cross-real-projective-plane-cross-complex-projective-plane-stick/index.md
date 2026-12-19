@@ -11,8 +11,16 @@ forms:
 ---
 ## Definition
 
-Let $K$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, let $B = K \times \mathbb{RP}^2$ be its product with the [real projective plane](../real-projective-plane/index.md), and let $Y = B \times \mathbb{CP}^2$ be the product of $B$ and the [complex projective plane](../complex-projective-plane/index.md). Choose a vertex in a finite CW structure on $Y$ and attach the closed unit interval by identifying $0$ with it.
+Let $K$ be the [acyclic binary icosahedral
+2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the
+order complex of a finite partial order. Let $B = K \times \mathbb{RP}^2$ be its product
+with the [real projective plane](../real-projective-plane/index.md). Let
+$Y = B \times \mathbb{CP}^2$ be the product of $B$ and the [complex projective
+plane](../complex-projective-plane/index.md). Choose a vertex in a finite CW structure on $Y$ and
+attach the closed unit interval by identifying $0$ with it. Give the union the quotient topology.
 
 ## Description
 
-Contracting the arc to its attaching point is a deformation retraction onto $Y$. Every continuous self-map [has a fixed point](fixed-point-property.md), there are [finitely many homeomorphism orbits](finitely-many-orbits.md), and the space is [not homogeneous](homogeneous.md).
+Contracting the arc to its attaching point is a deformation retraction onto $Y$. Every continuous
+self-map [has a fixed point](fixed-point-property.md), there are [finitely many homeomorphism
+orbits](finitely-many-orbits.md), and the space is [not homogeneous](homogeneous.md).

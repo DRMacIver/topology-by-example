@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BStick.infinite
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $B$. Collapsing the suspended projective plane to its cone point is a retraction of $B$ onto $K \vee K$, so the fundamental group of $K \vee K$ is a retract of that of $B$. That group, the free product of two copies of the binary icosahedral group, is infinite. $\blacksquare$
+The space [deformation retracts onto $B$](index.md). Collapse the suspended projective plane to the joining point to retract $B$ onto $K \vee K$. Thus the fundamental group contains the [infinite fundamental group of $K \vee K$](../wedge-two-acyclic-icosahedral-complexes/finite-fundamental-group.md) as a subgroup. $\blacksquare$

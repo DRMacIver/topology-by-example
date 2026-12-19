@@ -3,4 +3,9 @@ value: false
 status: lean
 lean: TopologyByExample.ComplexPlaneWitnesses.PlaneStick.hspace
 ---
-The plane is a compact homogeneous CW-complex, so an H-space structure on this space would induce one on the plane, which [has none](../complex-projective-plane/h-space.md). $\blacksquare$
+The [nonzero rational homology in positive degrees](rationally-acyclic.md) rules out
+contractibility. This compact connected CW-complex has [Euler characteristic
+three](euler-characteristic-zero.md), whereas an H-space structure would [force Euler
+characteristic
+zero](../../theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md).
+$\blacksquare$

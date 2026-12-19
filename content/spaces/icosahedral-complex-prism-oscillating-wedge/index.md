@@ -12,7 +12,7 @@ forms:
 ## Definition
 
 Let $B$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a
-finite partial order. Choose a vertex in a finite CW structure on the prism $[0,1] \times B$. Identify this vertex
+finite partial order. Choose a vertex in a finite CW structure on the prism $[0, 1] \times B$. Identify this vertex
 with the left endpoint of the base of the
 [oscillating mapping cylinder](../oscillating-cylinder/index.md)
 and give the resulting wedge the quotient topology.

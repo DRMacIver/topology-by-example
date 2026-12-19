@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspensionSpheres.PK2Osc.orbits
 ---
-The first summand is a product of connected spaces with at least two points, so removing a point leaves it connected; the same holds for the oscillating cylinder. So the common vertex is the unique cut point and is fixed by every homeomorphism. A homeomorphism therefore maps the punctured cylinder onto itself and restricts to a homeomorphism of the cylinder, so the [infinitely many orbits of the cylinder](../oscillating-cylinder/finitely-many-orbits.md) stay distinct. $\blacksquare$
+After deleting the [unique cut point](homeomorphism-fixed-point-property.md), the two punctured summands are the connected components. Any homeomorphism carrying one point of the punctured cylinder to another therefore preserves that component and restricts to a homeomorphism of its closure, the cylinder. Thus the [infinitely many cylinder orbits](../oscillating-cylinder/finitely-many-orbits.md) meeting this component remain distinct in the wedge. $\blacksquare$

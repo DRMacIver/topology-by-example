@@ -3,4 +3,12 @@ value: true
 status: lean
 lean: TopologyByExample.RationalProductGadgets.KRPStick.orbits
 ---
-Write the attaching point as $(b_1, s_1)$ with $b_1 \in K$ and $s_1 \in \mathbb{RP}^2 \times \mathbb{CP}^2$. Every point of $K$ is carried to one of finitely many points (the barycentres of its simplices) by the end of an isotopy that starts at the identity. In $\mathbb{RP}^2 \times \mathbb{CP}^2$ the homeomorphisms fixing $s_1$ act with finitely many orbits (products of homeomorphisms of the two homogeneous factors fixing the coordinates of $s_1$ already have finitely many orbits). The homeomorphisms of $\mathbb{CP}^2$ fixing a point act transitively on the other points, and shears $(v_0, v_1, v_2) \mapsto (v_0, v_1 + t v_0, v_2)$, conjugated by a projective transformation, give an isotopy $g_t$ from the identity that moves any given point. To reach $(b, s)$ with $s \neq s_1$, run the isotopy of $K$ along a Urysohn function of the second coordinate that vanishes at $s_1$, after a homeomorphism fixing $s_1$; to reach $(b, s_1)$ with $b \neq b_1$, first reach $(b, g_1^{-1}(s_1))$, a point other than $s_1$ because $g_1$ moves $s_1$, then run $g$ in the $\mathbb{CP}^2$ factor along a Urysohn function of the $K$ coordinate that vanishes at $b_1$ (this fixes $(b_1, s_1)$ because $g_0$ fixes $s_1$). Together with the attaching point, the free end and the open arc this gives finitely many orbits. $\blacksquare$
+Triangulate $K$ with the first coordinate of the attaching point as a vertex, subdividing the
+simplex containing it and its cofaces if necessary. In each positive-dimensional simplex a
+homeomorphism fixing its boundary can move any interior point to its barycentre by coning the
+boundary from the two points. Extend over larger cofaces in order of dimension by coning, fixing
+the other simplices. This gives finitely many orbits under maps fixing the marked vertex.
+
+In each projective factor, changes of basis fixing the marked line act transitively on all other
+lines. Products of the resulting homeomorphisms fix the attaching point and extend by the identity
+over the arc. The arc adds at most two orbits, its interior and its free end. $\blacksquare$

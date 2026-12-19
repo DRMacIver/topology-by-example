@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BS2Osc.not_eulerCharacteristicZeroSpace
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $Y$. The Euler characteristic is multiplicative for finite CW-complexes; that of $B$ is one, since an open cover of $B$ by two sets deformation retracting onto $K \vee K$ and $\Sigma\mathbb{RP}^2$ with contractible intersection shows, by Mayer–Vietoris, that $B$ is rationally acyclic, and that of the sphere is two. $\blacksquare$
+The [deformation retraction](index.md) preserves Euler characteristic, and counting product cells gives multiplicativity for finite CW-complexes. The reduced rational homology of the CW wedge $B$ is the direct sum of those of its summands. It vanishes since $K \vee K$ is [acyclic](../wedge-two-acyclic-icosahedral-complexes/acyclic.md) and the suspended projective plane is [rationally acyclic](../suspended-projective-plane/rationally-acyclic.md). Hence $\chi(Y)=1\cdot2=2$, using the [Euler characteristic of the sphere](../sphere/euler-characteristic-zero.md). $\blacksquare$

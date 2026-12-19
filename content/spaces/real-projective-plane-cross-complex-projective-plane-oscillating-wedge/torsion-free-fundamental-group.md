@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.PPOsc.torsion
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, a group of order two. $\blacksquare$
+The product $Y$ [has torsion in its fundamental group](../real-projective-plane-cross-complex-projective-plane/torsion-free-fundamental-group.md). The [deformation retraction](index.md) preserves this property. $\blacksquare$

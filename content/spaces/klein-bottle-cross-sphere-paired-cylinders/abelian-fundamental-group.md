@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.CWGadgetVariants.KleinSpherePaired.nonabelian
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of the [product](../klein-bottle-cross-sphere/index.md), which is that of the [Klein bottle](../klein-bottle/index.md) and is nonabelian. $\blacksquare$
+The [deformation retraction](index.md) and the [simple connectivity of the sphere](../sphere/simply-connected.md) identify the fundamental group with the [group of the Klein bottle](../klein-bottle/results/fundamental-group.md). Its generators satisfy $bab^{-1}=a^{-1}\ne a$, so they do not commute. $\blacksquare$

@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $K$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = K \times \Sigma\mathbb{RP}^2 \times S^2$ be its product with the [suspended projective plane](../suspended-projective-plane/index.md) and the [sphere](../sphere/index.md). Take the product $Y \times [0,1]$ with the [closed unit interval](../unit-interval/index.md).
+Let $K$ be the [acyclic binary icosahedral 2-complex](../poincare-homology-sphere-minus-open-ball/index.md), the geometric realisation of the order complex of a finite partial order, and let $Y = K \times \Sigma\mathbb{RP}^2 \times S^2$ be its product with the [suspended projective plane](../suspended-projective-plane/index.md) and the [two-sphere](../sphere/index.md). Take the product $Y \times [0, 1]$ with the [closed unit interval](../unit-interval/index.md).
 
 ## Description
 

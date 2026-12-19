@@ -3,4 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.AcyclicProductGadgets.KPOsc.torsion
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, the binary icosahedral group, a nontrivial finite group. $\blacksquare$
+Follow the [deformation retraction](index.md) by the map that projects onto $K$. This makes $K$ a
+retract, so the [torsion in its fundamental
+group](../poincare-homology-sphere-minus-open-ball/torsion-free-fundamental-group.md) persists.
+$\blacksquare$

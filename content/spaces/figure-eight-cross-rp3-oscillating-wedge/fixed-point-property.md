@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.CWGadgetVariants.EightP3Osc.fpp
 ---
-Retract onto the first summand and then apply a fixed-point-free self-map of the figure-eight in the first factor. A fixed point would have to lie in the first summand, where the map has none. $\blacksquare$
+Retract onto the product and apply the [fixed-point-free map of the
+figure-eight](../figure-eight/fixed-point-property.md) in the first coordinate. A fixed point
+would lie in the product, where this map has none. $\blacksquare$

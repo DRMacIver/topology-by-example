@@ -3,4 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.ESP2Stick.torsionFreeFundamentalGroupSpace
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $Y$, the product of the free group of rank two with two trivial groups, which is torsion-free. $\blacksquare$
+The [deformation retraction](index.md) leaves the fundamental group unchanged. All product factors
+except the figure-eight are simply connected, so the group is the [torsion-free fundamental group
+of the figure-eight](../figure-eight/torsion-free-fundamental-group.md). $\blacksquare$

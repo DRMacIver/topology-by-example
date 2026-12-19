@@ -3,4 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.RationalProductGadgets.KRPOsc.not_torsionFreeHomologySpace
 ---
-The [deformation retraction](index.md) identifies the homology with that of $Y$, and the real projective plane is a retract of $Y$ with $H_1 \cong \mathbb{Z}/2$. $\blacksquare$
+The [deformation retraction](index.md) followed by projection makes the real projective plane a
+retract. Its [first homology](../real-projective-plane/trivial-first-homology.md) is
+$\mathbb{Z}/2$, so the first homology of the whole space contains an element of order two.
+$\blacksquare$

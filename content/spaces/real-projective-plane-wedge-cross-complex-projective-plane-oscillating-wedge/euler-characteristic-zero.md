@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.ProjectiveWedgeGadgets.RWPOsc.not_eulerCharacteristicZeroSpace
 ---
-The [deformation retraction](index.md) identifies the rational homology with that of $Y$. The Euler characteristic is multiplicative for finite CW-complexes; that of $W$ is one, since it is rationally acyclic, and that of $\mathbb{CP}^2$ is three. $\blacksquare$
+The wedge $W$ has Euler characteristic $1+1-1=1$ by counting the common vertex only once, since each plane is [rationally acyclic](../real-projective-plane/rationally-acyclic.md). Multiplying by the Euler characteristic of the complex projective plane gives $3$ for $Y$, and the [deformation retraction](index.md) preserves this number. $\blacksquare$

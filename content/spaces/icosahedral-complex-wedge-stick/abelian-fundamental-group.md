@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IcosahedralSpheres.WedgeStick.nonabelian
 ---
-The [deformation retraction](index.md) identifies the fundamental group with that of $B$, which is the free product of two copies of the binary icosahedral group, which is infinite and nonabelian (see the [definition of $B$](../wedge-two-acyclic-icosahedral-complexes/index.md)). $\blacksquare$
+The space [deformation retracts onto $B$](index.md). Collapsing one of the two copies of the [icosahedral complex](../poincare-homology-sphere-minus-open-ball/index.md) in $B$ retracts $B$ onto the other copy. Thus the fundamental group contains a subgroup that [is nonabelian](../poincare-homology-sphere-minus-open-ball/abelian-fundamental-group.md). $\blacksquare$

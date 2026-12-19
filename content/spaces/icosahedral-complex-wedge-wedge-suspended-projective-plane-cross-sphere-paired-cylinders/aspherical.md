@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.SuspendedWedgeGadgets.BS2Paired.asph
 ---
-The [deformation retraction](index.md) identifies the homotopy groups with those of $Y$, and $\pi_2$ of the product contains $\pi_2(S^2) \cong \mathbb{Z}$. $\blacksquare$
+The sphere is [not aspherical](../sphere/aspherical.md), so [neither is the product](../../theorems/product-aspherical.md) onto which the space [deformation retracts](index.md). The retraction induces isomorphisms on all higher homotopy groups. $\blacksquare$
