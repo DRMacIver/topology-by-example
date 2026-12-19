@@ -2414,6 +2414,7 @@ public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamUnits
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.ConeBlowUp
+public import TopologyByExample.Theorems.ConeCoincidences
 public import TopologyByExample.Theorems.DoubleJonesLocal
 public import TopologyByExample.Theorems.IdempotentUltrafilter
 public import TopologyByExample.Theorems.PortBouquetSeparation
