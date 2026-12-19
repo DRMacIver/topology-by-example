@@ -291,6 +291,15 @@ maximal points of the specialisation preorder in well-filtered spaces.
 locally countable spaces.
 `Theorems/NetworkGDelta.lean` gives subparacompactness by intersecting network
 closures with closed pieces of open sets.
+`Theorems/CompactPieceSelection.lean` gives a strategy for the cross fan using
+compact pieces with countably many exceptions. The homotopy lifts in
+`Spaces/CofiniteDescendingCircles.lean` give a T₁ example separating the local
+contraction properties. `Theorems/CrossFanStars.lean` gives a star-finite
+refinement when the nonisolated points lie in a compact set.
+`Theorems/DiscreteCompactTest.lean` extracts a compact Hausdorff test from
+a convergent sequence in a well-filtered T₁ space.
+`Theorems/CechCompleteSelection.lean` obtains compact neighbourhoods from
+Čech completeness and k-Menger selections.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).

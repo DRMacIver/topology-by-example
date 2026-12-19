@@ -87,6 +87,10 @@ def check_witnesses(content, theory, rows, assumptions=()):
 
 def check(content, ranked):
     rows = read_rows("status.csv")
+    # Preserve the historical ledger. Check the later resolutions separately
+    # against both the catalogue and the now available space facts.
+    later = {"376": "cofinite-descending-circles", "401": "cofinite-descending-circles",
+             "687": "cross-fan"}
     if list(map(query, rows)) != list(map(query, ranked)):
         raise ValueError("Signed assignments changed")
     catalogue = load_open_problems_catalogue().by_id
@@ -105,7 +109,8 @@ def check(content, ranked):
         if bool(row["assumption"]) != status.startswith("conditional"):
             raise ValueError(f"Check assumptions at rank {rank}")
         if status.startswith("conditional") or status == "open":
-            if not pid or catalogue[pid].bounty != int(row["bounty"]) or catalogue[pid].is_resolved:
+            if (not pid or catalogue[pid].bounty != int(row["bounty"])
+                    or catalogue[pid].is_resolved != (rank in later)):
                 raise ValueError(f"Check open problem at rank {rank}")
         elif row["bounty"]:
             raise ValueError(f"Unexpected bounty at rank {rank}")
@@ -115,6 +120,9 @@ def check(content, ranked):
     variables, rules = pc.canonical_rules(content)
     with closing(pc.Theory(variables, rules)) as theory:
         check_witnesses(content, theory, [r for r in rows if r["outcome"] == "witness"])
+        check_witnesses(content, theory, [
+            dict(r, evidence=later[r["rank"]]) for r in rows if r["rank"] in later
+        ])
         for row in rows:
             q = query(row)
             if row["outcome"] == "impossible":
