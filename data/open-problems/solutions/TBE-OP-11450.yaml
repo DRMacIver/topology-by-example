@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11450
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LadderFan.triple783
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 5
+notes: >-
+  Under diamond the ladder fan is Fréchet–Urysohn, zero-dimensional and
+  strategically Rothberger. Its compact subsets are countable, so it
+  cannot be σ-compact. Regularity then excludes σ-relative compactness
+  and a Markov Menger strategy.

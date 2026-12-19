@@ -2154,6 +2154,16 @@ it is a Dowker space. The separate alpha-one compactification refinement is
 not asserted by these modules.
 
 
+### Countability and bounded sets in free topological groups
+
+`Theorems/FreeCountability.lean` uses word maps and real characters to
+transfer countability, separability and countable networks. The modules
+`FreeBounded`, `FreeBoundedCategory` and `FreeBoundedCriteria` treat words
+as functionals on bounded continuous real functions. They give compact
+bounds and criteria for first countability, local compactness and Baire
+category. `FreeBoundedLength` identifies the norm with reduced length in
+the abelian case. On the free group this controls length after abelianisation.
+
 ### Cover selections and cardinal characteristics
 
 `Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
@@ -2171,6 +2181,15 @@ every clopen indicator agrees. `CpClopenDensity`, `CpClopenCountability`,
 and compactness tests, including the two constant Boolean functions on the
 interval. `CpSigmaCompact` uses Baire category in the uniform norm to test
 σ-compactness of real and interval-valued pointwise function spaces.
+
+`OmegaSelectionPowers` gives the Menger and Rothberger versions of the
+finite-power criterion. `FreeSelectionWords`, `FreeSelectionReflection`
+and `FreeSelection` apply them to both Markov free groups. The `CpFan`
+modules treat ordinary and strong countable fan tightness, including
+their behaviour under constructions, the α₄ criterion for Fréchet–Urysohn
+spaces and the compact cover application. `FreeCpSelection` identifies
+the two selection principles on the groups with the corresponding fan
+tightness properties of the space of continuous real functions.
 
 `Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
 networks, local bases, separability, and pullback along injections and

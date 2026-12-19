@@ -31,3 +31,12 @@ is equivalent both to Lindelöfness of the
 [free abelian topological group](free-abelian-topological-group.md)
 and to countable tightness of the real
 [pointwise function space](pointwise-function-space.md).
+
+For Tychonoff $X$, $F(X)$ has a
+[countable network](../theorems/free-topological-group-countable-network.md)
+exactly when $X$ does, and the same holds for
+[separability](../theorems/free-topological-group-separable.md).
+As soon as $X$ has a nonisolated point, $F(X)$ is
+[meagre](../theorems/free-topological-group-baire.md),
+[has no countable local base](../theorems/free-topological-group-first-countable.md)
+and [has no compact neighbourhood](../theorems/free-topological-group-locally-compact.md).

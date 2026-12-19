@@ -687,6 +687,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
     assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
     assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)
