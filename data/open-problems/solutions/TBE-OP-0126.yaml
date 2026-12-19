@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0126
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallClosedSets.no_dow_example
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The negative side under CH, due to A. Dow, On initially κ-compact spaces
+  (1985), pp. 103–108. We prove that every first-countable Hausdorff
+  space initially compact at the continuum is compact. Close a set of size
+  at most the continuum under limits and witnesses outside countable unions
+  of basic neighbourhoods. This closed set is compact, and a finite cover
+  avoiding any omitted point contradicts the choice of witnesses. This
+  does not address the opposite consistency result.
