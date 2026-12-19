@@ -2342,6 +2342,7 @@ public import TopologyByExample.Theorems.EuclideanRecognitionBaire
 public import TopologyByExample.Theorems.EuclideanRecognitionCover
 public import TopologyByExample.Theorems.EuclideanRecognitionPosition
 public import TopologyByExample.Theorems.EuclideanRecognitionSeparation
+public import TopologyByExample.Theorems.EvaluationSobriety
 public import TopologyByExample.Theorems.EvaluationSpan
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.ExceptionalClosedPoints
