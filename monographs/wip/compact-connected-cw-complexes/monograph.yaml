@@ -29,8 +29,8 @@ summary: >-
   fixed-point dichotomies, the characterisation of homogeneous nontrivial
   connected finite graphs as the circle, and top homology obstructions for
   homogeneous complexes---restrict all compact connected CW-complexes from 524,288 truth
-  assignments to 443 candidate profiles. Examples in ZFC realise 271 of these,
-  leaving 172 unresolved. The classification is complete in covering dimension
+  assignments to 443 candidate profiles. Examples in ZFC realise 315 of these,
+  leaving 128 unresolved. The classification is complete in covering dimension
   at most one and for acyclic complexes. Higher-dimensional examples include a contractible finite
   complex with infinitely many homeomorphism orbits. Products with a sphere
   distinguish torsion in the fundamental group from torsion in homology.

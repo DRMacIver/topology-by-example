@@ -11,24 +11,23 @@ witnesses or exclusions to that count.
 Which assignments in the monograph's index of unresolved profiles occur
 on compact connected CW-complexes? The index specifies the problem for
 each assignment, including the negatives. In version 0.8.0 the bounds
-are 271 and 443. All eight candidates of dimension at most one and all
+are 315 and 443. All eight candidates of dimension at most one and all
 twelve acyclic candidates occur. The following disjoint parts of the
 remaining problem are counted at the first applicable line.
 
 | Condition | Count |
 | --- | ---: |
 | Homogeneous, Euler characteristic zero, every homeomorphism has a fixed point | 46 |
-| Other homogeneous complexes | 76 |
-| Aspherical | 12 |
-| Fixed-point property and Euler characteristic zero | 30 |
-| Remaining complexes | 8 |
+| Other homogeneous complexes | 47 |
+| Other aspherical complexes | 6 |
+| Other complexes with the fixed-point property and Euler characteristic zero | 29 |
 
-The last eight are H-spaces with torsion in integral homology. Their
-fundamental groups are either trivial or infinite torsion-free abelian.
-In each case there are four choices for finiteness of the orbit set
-and the homeomorphism fixed-point property. These counts measure what
-is missing from this study. They make no assertion about which cases
-are open in the literature.
+These counts measure what is missing from this study. They make no
+assertion about which cases are open in the literature. The 47 in
+the second line consist of seven H-space cases, twelve other
+aspherical cases, eleven further fixed-point cases and seventeen
+in which every homeomorphism has a fixed point but some continuous
+map does not.
 
 ### What the attachments settle
 
@@ -40,12 +39,28 @@ degree two instead. The two bases and two products give eight examples
 with the fixed-point property. The
 [perfect prisms](../../content/families/perfect-prisms/index.md) give
 sixteen more aspherical examples, all failing that property.
-All twelve remaining nonhomogeneous aspherical candidates require the
-fixed-point property and fail rational acyclicity. None can have a
+The [square prisms](../../content/families/square-prisms/index.md)
+supply six aspherical examples with the fixed-point property and
+Euler characteristic three. All six remaining nonhomogeneous
+aspherical candidates require the fixed-point property at Euler
+characteristic zero. None can have a
 circle retract. In particular, positive first Betti number is impossible.
 
 The [bundle over the real projective plane](../../content/spaces/dihedral-projective-bundle/index.md)
-and three products account for four more homogeneous cases.
+and three products account for four more homogeneous cases. The
+[six-square surfaces](../../content/spaces/six-square-surface/index.md)
+and their products, the [twisted sphere bundle](../../content/spaces/twisted-two-sphere-bundle/index.md)
+and the [cyclic torus bundle](../../content/spaces/cyclic-three-torus-bundle/index.md)
+with its sphere product account for eight others.
+
+The [octonion automorphism group](../../content/spaces/octonion-automorphism-group/index.md),
+two products and eight [modified prisms](../../content/families/octonion-prisms/index.md)
+supply the missing compact group cases and all eight nonhomogeneous
+H-space cases with torsion in homology. Another eighteen
+[manifold products](../../content/families/manifold-products/index.md)
+come from the order of disjoint face pairs. The construction preserves
+the fundamental group and detects integral homology torsion, while
+doubling the Euler characteristic.
 
 ## A single manifold question
 
@@ -144,36 +159,26 @@ a compatible group structure. The octonionic seven-sphere suggests the
 multiplication. Nonassociativity of this multiplication alone says nothing
 about other multiplications on the sphere.
 
-## A proposed route for TBE-OP-4980
+## Fixed points at Euler characteristic zero
 
-This question asks for the fixed-point property together with Euler
-characteristic zero. Here is an informal argument to formalise.
+The [wedge of five summands](../../content/spaces/four-square-suspension-wedge/index.md)
+answers TBE-OP-4980 affirmatively. The
+[four-square complex](../../content/spaces/four-square-complex/index.md)
+has Euler characteristic eight. The
+[suspension of the complex projective plane](../../content/spaces/suspended-complex-projective-plane/index.md)
+has Euler characteristic minus one. Their fixed-point proofs use
+different constraints on the Lefschetz number. The first uses the
+integral relation among four sphere classes, and the second uses the
+square operation modulo two. Four copies of the suspension attached
+to the first complex give Euler characteristic zero, and the
+fixed-point property passes to the wedge.
 
-Put $Y=\Sigma\mathbb{HP}^3$. Its reduced integral cohomology has a copy of
-$\mathbb Z$ in each of degrees 5, 9 and 13 and vanishes otherwise. Over
-$\mathbb F_3$ the cohomology of $\mathbb{HP}^3$ is generated by a class
-$x$ of degree four with $x^4=0$. The first Steenrod reduced power carries
-$x$ to a nonzero multiple of $x^2$ and $x^2$ to a nonzero multiple of $x^3$.
-To see this, first work on $\mathbb{HP}^\infty$ and pull back along
-$\mathbb{CP}^\infty\to\mathbb{HP}^\infty$ induced by the circle in the unit
-quaternions. The underlying complex bundle splits as a line and its dual,
-so $x$ pulls back to $-t^2$ for a suitable generator and the pullback is
-injective. Apply $P^1t=t^3$ and the Cartan formula. The coefficients 2 and
-4 are units modulo three. Restrict to quaternionic projective three-space.
-
-Reduced powers commute with suspension. Naturality now forces any self-map
-of $Y$ to have the same scalar $a$ on all three reduced groups modulo
-three. Its Lefschetz number is $1-3a=1$ modulo three. This would prove the
-fixed-point property for $Y$, whose Euler characteristic is $-2$.
-
-The complex projective plane has the fixed-point property by the
-calculation $1+d+d^2>0$. Wedge it with $Y$. For a self-map of the wedge
-that moves the gluing point, project to the summand containing its image
-and restrict to that summand. A fixed point of this map is away from the
-gluing point and is consequently a fixed point of the original map.
-The wedge has Euler characteristic $-2+3-1=0$. The missing formal inputs
-include the quaternionic calculation and natural, stable reduced powers.
-No award or witness rests on this argument.
+In the order of the property table this realises
+`0111100001111000011`. The space is simply connected, has free
+integral homology, has finitely many homeomorphism orbits and is
+not homogeneous. The other Euler-zero cases have additional
+requirements. In particular, the wedge does not settle any of the
+46 homogeneous cases in the first line.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
