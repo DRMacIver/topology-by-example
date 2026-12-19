@@ -29,6 +29,46 @@ def test_exclusion_can_kill_the_fixed_assignment():
     assert search.surviving_dimension(3, {2}, [(-1,)]) == 1
 
 
+def test_retiring_a_cube_leaves_overlapping_cubes_eligible():
+    # a ∨ (b ∧ ¬c) has one 2-cube and one maximal 1-cube.
+    base = [(1, 2), (1, -3)]
+    assert list(search.maxima(3, base)) == [{1}]
+    assert list(search.maxima(3, base, retired=[{1}])) == [{2, -3}]
+    assert list(search.maxima(3, base, retired=[{1}, {2, -3}])) == []
+    assert list(search.maxima(3, [], retired=[set()])) == []
+    assert list(search.maxima(3, base)) == [{1}]
+
+
+def test_retirement_requires_evidence_and_an_intact_cube():
+    names = ["a", "b", "c", "d"]
+    record = search.sample_record(names, {1, -2})
+    assert search.retirement(record, names, [(1,)]) is None
+    samples = record["samples"]
+    assert len(samples) == 4
+    assert {tuple(sample["true"]) for sample in samples} == {(), ("c",), ("d",), ("c", "d")}
+    record["status"] = "provisional"
+    for sample in samples:
+        sample.update(outcome="realised", evidence="construction")
+    assert search.retirement(record, names, [(1,)]) == {1, -2}
+    with pytest.raises(ValueError, match="falsified"):
+        search.retirement(record, names, [(3,)])
+    with pytest.raises(ValueError, match="partition"):
+        search.retirement(record, names + ["e"], [])
+    with pytest.raises(ValueError, match="distinct"):
+        search.retirement(dict(record, samples=samples[:-1] + [samples[0]]), names, [])
+    with pytest.raises(ValueError, match="Too few"):
+        search.retirement(dict(record, samples=samples[:-1]), names, [])
+    samples[0]["outcome"] = "unresolved"
+    with pytest.raises(ValueError, match="witness"):
+        search.retirement(record, names, [])
+    record["status"] = "certified"
+    with pytest.raises(ValueError, match="construction"):
+        search.retirement(record, names, [])
+    record["evidence"] = "uniform construction"
+    assert search.retirement(record, names, []) == {1, -2}
+    assert len(search.sample_record(names, set())["samples"]) == 5
+
+
 def test_union_of_overlapping_cubes_with_gaps_and_repeated_terms():
     # The first coordinate separates two groups. The fifth is fixed only
     # in one group, and some new clauses mention previously unused bits.
@@ -66,6 +106,12 @@ def test_census_and_replay_against_all_completions():
             assert set(map(frozenset, found)) == set(expected)
             if not found:
                 continue
+
+            retired = expected[::2]
+            remaining = [f for f in valid if not any(r <= f for r in retired)]
+            next_size = min(map(len, remaining), default=None)
+            unretired = list(search.maxima(n, base, retired=retired))
+            assert set(map(frozenset, unretired)) == {f for f in remaining if len(f) == next_size}
 
             # Blocking a projected pattern has to distinguish fixed false from free.
             projected = list(search.maxima(n, base, [1]))

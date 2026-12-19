@@ -2,12 +2,56 @@
 
 A strong cube fixes some properties so that **every** choice of the others
 satisfies the full SAT theory. We look for cubes with as many free properties
-as possible, then try to prove missing implications that rule out at least
-half the assignments in a cube.
+as possible. Any theorem excluding even one completion destroys the strong
+cube. We favour theorems that affect many cubes or exclude a large fraction
+of their assignments. The early experiments also tracked how often at least
+half of a cube was excluded.
 
 All experiments use all 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
 characterisations. A surviving assignment still needs a topological witness.
+
+## Retiring a cube from the search
+
+When searches for exclusions stall, draw five distinct completions of
+one maximum cube uniformly without replacement before looking for
+examples. If there are fewer than five completions, take all of them.
+The following creates one pending record in a fresh file.
+
+```sh
+uv run python notes/cube-shattering/search.py --draw work/attempt.jsonl
+```
+
+The top-level `true`, `false` and `free` lists partition the property
+set. Each sample lists just the free properties set to true. The rest
+of the free properties are false. Record each `outcome` and its
+`evidence` in the same file. Keep unsuccessful attempts, distinguishing
+an `unresolved` search from an `obstructed` assignment with a proof.
+
+* Leave the record `pending` while any sample lacks a witness.
+* Set `status` to `provisional` if every preselected sample is
+  `realised` with a description of its witness. This is evidence
+  for directing further searches. It gives no universal conclusion.
+* Use `certified` with a top-level `evidence` reference for a checked
+  general construction covering every completion.
+
+Pass records as JSON lines, one cube per line. The search ignores
+pending records and checks active ones against the current theory.
+A change to the property list or an exclusion cutting a retired cube
+requires reviewing that record. The search checks the record format
+and SAT conditions. Witnesses need separate mathematical review.
+
+```sh
+uv run python notes/cube-shattering/search.py --retirements work/attempt.jsonl --census
+```
+
+If $R$ is the set of signed literals fixed in a retired cube, a cube
+with fixed literals $F$ is contained in it exactly when $R\subseteq F$.
+Add $\bigvee_{r\in R}\neg s_r$ to the optimisation, where $s_r$
+selects the literal $r$ as fixed. Other cubes may still overlap this
+one. For example, retiring $a$ from $a\lor(b\land\neg c)$ leaves
+the cube $b\land\neg c$ with $a$ free. The underlying profile
+clauses, replay comparisons and global counts are unchanged.
 
 ## The first 45 implications together
 
