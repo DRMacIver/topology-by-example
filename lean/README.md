@@ -672,7 +672,9 @@ and have a non-Menger square.
   space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
   is completely or perfectly normal, and the second is normal iff the power is; and the sum
   `FR₁ ⊕ ℕ` of the first `ω₁` levels with the discrete naturals: normal, first countable,
-  separable, not Lindelöf and not countably compact in ZFC.
+  separable, not Lindelöf and not countably compact in ZFC. It also shows that the
+  Franklin–Rajagopalan space is neither paracompact nor Lindelöf and that the initial space is
+  not paracompact.
 - `TopologyByExample/Spaces/FranklinRajagopalanPowerNormal.lean`: the countable power
   `ℕ → FranklinRajagopalan` is normal in ZFC (`FranklinRajagopalanPower.instNormalSpace`), and so
   is its sum with `OnePoint RationalSequence`: disjoint closed sets have disjoint closures in the
@@ -2347,3 +2349,53 @@ remaining separable question.
   `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
   under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
   a reorganisation of Lawrence's argument.
+
+## Lipham spaces: witnesses
+
+Nondegenerate `T₁` biconnected spaces without a dispersion point realising rows of the
+`lipham-spaces` study.
+
+- `TopologyByExample/Theorems/LiphamGeneral.lean`: the core intersection property and the
+  countable dispersion sets it gives, the failures implied by a failure of the Hausdorff axiom in
+  a `T₁` space, homogeneity criteria from points not separated by disjoint neighbourhoods, a Baire
+  criterion for spaces covered by open images of Baire spaces, and the failure of first
+  countability at every point of an uncountable power of `ℕ`.
+- `TopologyByExample/Theorems/PortBouquetSeparation.lean` and `SharpBouquetSeparation.lean`: port
+  bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
+  and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
+  countable.
+- `TopologyByExample/Theorems/SeparableCdhOrbits.lean`: every homeomorphism orbit of a separable
+  countable dense homogeneous space is open, so a preconnected one is homogeneous. The
+  countable-tightness version in `TightCdhOrbits.lean` is now its corollary.
+- `TopologyByExample/Theorems/ConeBlowUp.lean`: the cone blow-up of a metric space at a point
+  with a separable fibre, generalising `MillerConeBlowUp.lean`, with the transfer and reflection
+  of separation, countability, covering, metrizability, Baire and homogeneity properties.
+- `TopologyByExample/Theorems/DoubleJonesLocal.lean`: the Jones argument localised at the upper end
+  of a deleted double Jones space.
+- `TopologyByExample/Theorems/IdempotentUltrafilter.lean`: a free idempotent ultrafilter on `ℤ`
+  contains every subgroup `nℤ`, `n ≠ 0`.
+- `TopologyByExample/Operators/SumReflection.lean`: a sum is not regular, completely regular, first
+  or second countable or Lindelöf when a summand is not, and a point of a summand with no
+  metrizable open neighbourhood has none in the sum.
+- `TopologyByExample/Spaces/LiphamFibres.lean`: facts about the library spaces used as fibres (the
+  Arens square, the deleted rational Bernstein–Niemytzki corkscrew, the Tychonoff corkscrew and
+  plank, the Sorgenfrey line, `ℕ ^ 𝔠`, the double arrow square, the rational sequence topology and
+  Pol's space, which is totally disconnected).
+- `TopologyByExample/Spaces/LiphamSharpWitnesses.lean`, `LiphamAmalgamWitnesses.lean`,
+  `LiphamPortWitnesses.lean`, `LiphamSeparationWitnesses.lean`,
+  `LiphamUniformPortWitnesses.lean` and `LiphamPolWitnesses.lean`: product-collar and port bouquets
+  over the metric bridge trees and the complete metric amalgam.
+- `TopologyByExample/Spaces/LiphamDoubledWitnesses.lean`: doubling a point of a Lipham space keeps
+  it a Lipham space; the planar Cantor tree set and the complete metric amalgam have countable
+  dispersion sets.
+- `TopologyByExample/Spaces/LiphamMultipliedWitnesses.lean`,
+  `LiphamRefinedWitnesses.lean` and `LiphamGluedWitnesses.lean`: a point replaced by many copies,
+  the topology refined at a point, and a point blown up into a fibre space, with their witnesses.
+- `TopologyByExample/Spaces/LiphamThinProductWitnesses.lean`: witnesses over the thin bridge
+  product over `σ(2 ^ ℝ)`.
+- `TopologyByExample/Spaces/LiphamConeWitnesses.lean`, `LiphamConeSums.lean`,
+  `LiphamConeFranklin.lean`, `LiphamConeDoubleArrow.lean` and `LiphamConeCorkscrew.lean`: cone
+  blow-ups of the planar Cantor tree set and the complete metric amalgam.
+- `TopologyByExample/Spaces/LiphamUltrafilter.lean`: copies of `ℤ` with the topology of a free
+  idempotent ultrafilter, indexed by `ℕ ⊕ ℝ` and glued along a sum ultrafilter; a homogeneous,
+  separable, locally connected Lipham space that is not countable dense homogeneous.
