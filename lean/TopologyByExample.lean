@@ -1793,6 +1793,8 @@ public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CoverPairs
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CpCountability
+public import TopologyByExample.Theorems.CpInterpolation
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpOmegaOneIsolatedTopRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
@@ -1800,8 +1802,11 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
+public import TopologyByExample.Theorems.CpOrdinalLinear
 public import TopologyByExample.Theorems.CpOrdinalRestriction
+public import TopologyByExample.Theorems.CpSeparable
 public import TopologyByExample.Theorems.CpTightness
+public import TopologyByExample.Theorems.CpTransfers
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.Crossing.CompactLift
 public import TopologyByExample.Theorems.Crossing.Coordinates

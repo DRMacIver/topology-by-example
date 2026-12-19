@@ -2072,6 +2072,14 @@ of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
 distinguish the pointwise function spaces on the open and closed ordinal
 intervals at ω₁, despite the continuous bijection given by restriction.
 
+`Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
+networks, local bases, separability, and pullback along injections and
+quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
+`CpTransfers.lean` applies this to category and also treats pointwise group
+operations, contractions and full products on discrete domains.
+`CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
+to the terminal ordinal is discontinuous.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
