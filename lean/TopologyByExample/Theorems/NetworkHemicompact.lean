@@ -48,11 +48,11 @@ private theorem compact_blocks {K : Set X} (hk : IsCompact K) {D : ℕ → Set X
   · exact (subset_iUnion₂ (s := fun n _ ↦ D n) n h).trans (ht.trans subset_union_right)
   exact (hN n h).trans subset_union_left
 
-/-- If a sequence of sets is eventually inside every open superset of a fixed
-compact set, some member is contained in a compact set. -/
-theorem compact_bound_of_eventually_subset (h : Wins .compact .fin .sequence X)
-    {K : Set X} (hk : IsCompact K) (A : ℕ → Set X)
-    (he : ∀ U : Set X, IsOpen U → K ⊆ U → ∀ᶠ n in atTop, A n ⊆ U) :
+/-- In a k-Menger space, if every choice of finite subsets has compactly
+bounded union, one of the original sets is compactly bounded. -/
+theorem compact_bound_of_finite_blocks (h : Wins .compact .fin .sequence X)
+    (A : ℕ → Set X) (hb : ∀ D : ℕ → Set X, (∀ n, (D n).Finite) → (∀ n, D n ⊆ A n) →
+      ∃ K : Set X, IsCompact K ∧ (⋃ n, D n) ⊆ K) :
     ∃ n, ∃ C : Set X, IsCompact C ∧ A n ⊆ C := by
   by_contra! hn
   have hes (n : ℕ) : Escapes (A n) := hn n
@@ -65,14 +65,24 @@ theorem compact_bound_of_eventually_subset (h : Wins .compact .fin .sequence X)
   obtain ⟨hf, hcov⟩ := hw V hv
   choose! y hy heq using fun n w (hw : w ∈ F V n) ↦
     show ∃ y ∈ A n, (closure ({y} : Set X))ᶜ = w from (hf n).1 hw
-  have hc := compact_blocks (D := fun n ↦ y n '' F V n) hk
-    (fun n ↦ (show (F V n).Finite from (hf n).2).image _) fun U ho hs ↦
-      (he U ho hs).mono fun n hsub ↦ image_subset_iff.mpr fun w hw ↦ hsub (hy n w hw)
+  obtain ⟨K, hc, hK⟩ := hb (fun n ↦ y n '' F V n)
+    (fun n ↦ (show (F V n).Finite from (hf n).2).image _)
+    (fun n ↦ image_subset_iff.mpr fun w hw ↦ hy n w hw)
   obtain ⟨w, hw, hsub⟩ := hcov _ hc
   obtain ⟨n, hn⟩ := mem_iUnion.mp hw
-  have hyw := hsub (.inr (mem_iUnion.mpr ⟨n, mem_image_of_mem (y n) hn⟩))
+  have hyw := hsub (hK (mem_iUnion.mpr ⟨n, mem_image_of_mem (y n) hn⟩))
   exact (show y n w ∈ (closure ({y n w} : Set X))ᶜ from (heq _ _ hn).symm ▸ hyw)
     (subset_closure rfl)
+
+/-- If a sequence of sets is eventually inside every open superset of a fixed
+compact set, some member is contained in a compact set. -/
+theorem compact_bound_of_eventually_subset (h : Wins .compact .fin .sequence X)
+    {K : Set X} (hk : IsCompact K) (A : ℕ → Set X)
+    (he : ∀ U : Set X, IsOpen U → K ⊆ U → ∀ᶠ n in atTop, A n ⊆ U) :
+    ∃ n, ∃ C : Set X, IsCompact C ∧ A n ⊆ C := by
+  refine compact_bound_of_finite_blocks h A fun D hf hs ↦
+    ⟨K ∪ ⋃ n, D n, compact_blocks hk hf ?_, subset_union_right⟩
+  exact fun U ho hU ↦ (he U ho hU).mono fun n hn ↦ (hs n).trans hn
 
 /-- Finite unions and intersections of a countable k-network give a countable
 family cofinal among compact sets after replacing bounded sets by compact bounds. -/

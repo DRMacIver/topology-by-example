@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.SparseTwin047
+public import Mathlib.Topology.Baire.Lemmas
 import TopologyByExample.Theorems.OrdinalCardinalities
 import all TopologyByExample.Theorems.CompactGameBounds
 import all TopologyByExample.Theorems.LeafBundle027
@@ -19,8 +20,9 @@ import Mathlib.Tactic.TypeStar
 
 Thin the indices of a sequence through ω₁ stages, deciding one point at
 each stage. For a sequence none of whose terms is a cluster point, the
-common cluster set is directed by coherence. This gives a winning strategy
-by playing regular open sets way below the opponent's moves. In Lindelöf
+common cluster set is directed by coherence. Play open sets way below the
+opponent's moves. They have a common point unless all are dense in one of
+them. In this last case Baire category or regular openness suffices. In Lindelöf
 spaces the same thinning gives convergent subsequences in relatively
 compact sets, and compact bounds under two k-cover game hypotheses.
 
@@ -233,30 +235,15 @@ private theorem directed_common [CoherentSpace X] (u : ℕ → X)
   exact ⟨z, ⟨above x hz.1, above y hz.2⟩,
     fun h ↦ not_omitted hφ hφa hcl (hm (le_max_left b (max i j)) h)⟩
 
-private theorem common_point [CoherentSpace X] [DSpace X]
+/-- A sequence none of whose terms are cluster points, eventually in each
+of a sequence of opens way below one another, gives a common point. -/
+theorem common_point_of_sequence [CoherentSpace X] [DSpace X]
     (hsize : Cardinal.mk X = Cardinal.aleph 1)
-    (V : ℕ → Set X) (ho : ∀ n, IsOpen (V n)) (ha : Antitone V)
-    (hr : ∀ n, interior (closure (V n)) = V n) (hne : ∀ n, (V n).Nonempty)
-    (hw : ∀ n, WayBelowOpen (V (n + 1)) (V n)) :
+    (V : ℕ → Set X) (ho : ∀ n, IsOpen (V n))
+    (hw : ∀ n, WayBelowOpen (V (n + 1)) (V n))
+    (u : ℕ → X) (he : ∀ n, ∀ᶠ k in atTop, u k ∈ V n)
+    (hmiss : ∀ i, ¬ MapClusterPt (u i) atTop u) :
     ∃ p, ∀ n, p ∈ V n := by
-  by_contra! hn
-  have step (n : ℕ) : ∃ z ∈ V n, ∃ m, z ∉ closure (V m) := by
-    obtain ⟨x, hx⟩ := hne n
-    obtain ⟨m, hm⟩ := hn x
-    have hbad : ¬ V n ⊆ closure (V m) := by
-      intro h
-      exact hm (hr m ▸ interior_maximal h (ho n) hx)
-    obtain ⟨z, hz, hz'⟩ := not_subset.mp hbad
-    exact ⟨z, hz, m, hz'⟩
-  choose u hu hsep using step
-  have he (n : ℕ) : ∀ᶠ k in atTop, u k ∈ V n :=
-    eventually_atTop.mpr ⟨n, fun k hk ↦ ha hk (hu k)⟩
-  have hmiss (i : ℕ) : ¬ MapClusterPt (u i) atTop u := by
-    intro h
-    obtain ⟨m, hm⟩ := hsep i
-    obtain ⟨k, hk, hk'⟩ := ((mapClusterPt_iff_frequently.mp h _
-      (isClosed_closure.isOpen_compl.mem_nhds hm)).and_eventually (he m)).exists
-    exact hk (subset_closure hk')
   obtain ⟨A, hA, hdec⟩ := decide_points u hsize
   let D := (⋃ a, omitted u (A a))ᶜ
   have hmeet (n) : ∃ z ∈ V n, z ∈ D := by
@@ -270,9 +257,33 @@ private theorem common_point [CoherentSpace X] [DSpace X]
   obtain ⟨p, -, hp⟩ := hmeet 0
   obtain ⟨q, hq, -⟩ := DSpace.exists_lub_and_mem_closure D ⟨p, hp⟩
     (directed_common u hmiss A hA hdec)
-  obtain ⟨n, hm⟩ := hn q
+  refine ⟨q, fun n ↦ ?_⟩
   obtain ⟨z, hz, hzd⟩ := hmeet n
-  exact hm (specLE_iff_forall_isOpen.mp (hq.1 z hzd) _ (ho n) hz)
+  exact specLE_iff_forall_isOpen.mp (hq.1 z hzd) _ (ho n) hz
+
+/-- For nested opens with each term way below the preceding one,
+either all terms meet at a point or all are dense in one of the terms. -/
+theorem common_point_or_dense [CoherentSpace X] [DSpace X]
+    (hsize : Cardinal.mk X = Cardinal.aleph 1)
+    (V : ℕ → Set X) (ho : ∀ n, IsOpen (V n)) (ha : Antitone V)
+    (hw : ∀ n, WayBelowOpen (V (n + 1)) (V n)) :
+    (∃ p, ∀ n, p ∈ V n) ∨ ∃ n, ∀ m, V n ⊆ closure (V m) := by
+  apply or_iff_not_imp_right.mpr
+  intro hsep
+  push Not at hsep
+  have step (n : ℕ) : ∃ z ∈ V n, ∃ m, z ∉ closure (V m) := by
+    obtain ⟨m, hbad⟩ := hsep n
+    obtain ⟨z, hz, hz'⟩ := not_subset.mp hbad
+    exact ⟨z, hz, m, hz'⟩
+  choose u hu hsep using step
+  have he (n : ℕ) : ∀ᶠ k in atTop, u k ∈ V n :=
+    eventually_atTop.mpr ⟨n, fun k hk ↦ ha hk (hu k)⟩
+  apply common_point_of_sequence hsize V ho hw u he
+  intro i h
+  obtain ⟨m, hm⟩ := hsep i
+  obtain ⟨k, hk, hk'⟩ := ((mapClusterPt_iff_frequently.mp h _
+    (isClosed_closure.isOpen_compl.mem_nhds hm)).and_eventually (he m)).exists
+  exact hk (subset_closure hk')
 
 end SequenceLimits
 
@@ -293,9 +304,41 @@ theorem StronglyChoquetSpace.of_coherent_alephOne [CoherentSpace X] [DSpace X]
   choose V hv hsub hr hn using h
   have ha : Antitone V := antitone_nat_of_succ_le fun n ↦ (hsub (n + 1)).trans (hn n)
   have hw (n) := WayBelowOpen.mono subset_rfl (hr (n + 1)).2.2 (interior_subset.trans (hn n))
-  obtain ⟨p, hp⟩ := SequenceLimits.common_point hsize V (fun n ↦ (hr n).1) ha
-    (fun n ↦ (hr n).2.1) (fun n ↦ ⟨x n, mem_of_mem_nhds (hv n)⟩) hw
-  exact ⟨p, fun n ↦ hsub n (hp n)⟩
+  rcases SequenceLimits.common_point_or_dense hsize V (fun n ↦ (hr n).1) ha hw with
+    ⟨p, hp⟩ | ⟨n, hd⟩
+  · exact ⟨p, fun n ↦ hsub n (hp n)⟩
+  refine ⟨x n, fun m ↦ hsub m ?_⟩
+  rw [← (hr m).2.1]
+  exact interior_maximal (hd m) (hr n).1 (mem_of_mem_nhds (hv n))
+
+/-- In a Baire coherent core-compact d-space of size ℵ₁, playing open sets way
+below the opponent's moves wins the strong Choquet game. -/
+theorem StronglyChoquetSpace.of_baire_alephOne [CoherentSpace X] [DSpace X]
+    [CoreCompactSpace X] [BaireSpace X] (hsize : Cardinal.mk X = Cardinal.aleph 1) :
+    StronglyChoquetSpace X := by
+  apply StronglyChoquetSpace.tactic (fun _ _ U V ↦ IsOpen V ∧ WayBelowOpen V (interior U))
+  · intro _ x U hu
+    obtain ⟨V, ho, hx, hw⟩ := CoreCompactSpace.exists_wayBelowOpen _ isOpen_interior x
+      (mem_interior_iff_mem_nhds.mpr hu)
+    exact ⟨V, ho.mem_nhds hx, hw.1.trans interior_subset, ho, hw⟩
+  intro x U _ _ h
+  choose V hv hsub hr hn using h
+  have ha : Antitone V := antitone_nat_of_succ_le fun n ↦ (hsub (n + 1)).trans (hn n)
+  have hw (n) := WayBelowOpen.mono subset_rfl (hr (n + 1)).2 (interior_subset.trans (hn n))
+  rcases SequenceLimits.common_point_or_dense hsize V (fun n ↦ (hr n).1) ha hw with
+    ⟨p, hp⟩ | ⟨n, hd⟩
+  · exact ⟨p, fun n ↦ hsub n (hp n)⟩
+  let W (m : ℕ) := V m ∪ (closure (V n))ᶜ
+  have dense (m : ℕ) : Dense (W m) := by
+    intro y
+    by_cases hy : y ∈ closure (V n)
+    · exact closure_mono subset_union_left (closure_minimal (hd m) isClosed_closure hy)
+    exact subset_closure (Or.inr hy)
+  have hd' := dense_iInter_of_isOpen_nat (f := W)
+    (fun m ↦ (hr m).1.union isClosed_closure.isOpen_compl) dense
+  obtain ⟨p, hp, hp'⟩ := hd'.inter_open_nonempty _ (hr n).1 ⟨x n, mem_of_mem_nhds (hv n)⟩
+  exact ⟨p, fun m ↦ hsub m ((mem_iInter.mp hp' m).resolve_right
+    fun hn' ↦ hn' (subset_closure hp))⟩
 
 namespace CoverGames.CompactBounds
 

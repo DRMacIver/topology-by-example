@@ -1112,6 +1112,7 @@ public import TopologyByExample.Theorems.AsphericalBinomialCycles
 public import TopologyByExample.Theorems.AsphericalFiniteGroupHomology
 public import TopologyByExample.Theorems.AsphericalOddHomology
 public import TopologyByExample.Theorems.BaireNetwork
+public import TopologyByExample.Theorems.ChoquetBlocks
 public import TopologyByExample.Theorems.ChoquetCompactRegions
 public import TopologyByExample.Theorems.ChoquetPiRegions
 public import TopologyByExample.Theorems.ChoquetSelectionRegions
