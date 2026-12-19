@@ -1,0 +1,12 @@
+---
+name: 'Sum of the compactified sum with $n+2$ slots of the $n$-th type and the rigid continuum cube'
+aliases: []
+construction:
+  operator: sum
+  args: [rigid-slots-growing-compactified, rigid-continuum-cube]
+forms:
+  subject: 'the sum of the compactified sum with $n+2$ slots of the $n$-th type and the rigid continuum cube'
+---
+## Definition
+
+The disjoint sum of [rigid-slots-growing-compactified](../rigid-slots-growing-compactified/index.md) and [rigid-continuum-cube](../rigid-continuum-cube/index.md).
