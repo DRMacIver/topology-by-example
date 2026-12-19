@@ -4,7 +4,7 @@
 For compact connected CW-complexes ($\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$), the
 verified implications between the nineteen properties rule out \CwExcludedCount{} of the
 $524{,}288$ Boolean assignments and leave \CwCandCount\ combinations. This chapter groups the
-exclusion theorems into four families; the complete indexed inventory of direct implications appears in
+exclusion theorems into five families. The indexed inventory of direct implications appears in
 \Cref{app:theorems}.
 
 \section{Homotopy, H-Spaces, and Fundamental-Group Collapses}
@@ -62,8 +62,9 @@ For every topological space $X$:
 \end{enumerate}
 \end{theorem}
 
-Clause~(2) holds because $\Q$ is a flat $\Z$-module, so $A \to A \otimes_{\Z} \Q$ is injective for
-every torsion-free abelian group $A$. Clause~(3) follows because a rationally acyclic space has
+For clause~(2), flatness gives $H_n(X;\Q)\cong H_n(X;\Z)\otimes_{\Z}\Q$.
+The kernel of $A\to A\otimes_{\Z}\Q$ consists of the elements killed by some nonzero
+integer, so vanishing after rationalisation forces a torsion-free group to vanish. Clause~(3) follows because a rationally acyclic space has
 $\dim_{\Q} H_0(X; \Q) = 1$ and $\dim_{\Q} H_n(X; \Q) = 0$ for all $n \ge 1$, giving $\chi(X) = 1
 \ne 0$.
 
@@ -90,8 +91,10 @@ For every compact connected $1$-dimensional CW-complex $X$:
     $\dim \le 1 \land H_1{=}0 \Rightarrow \mathrm{Ctr}$ (equivalently $r = 0$, since any bouquet
     with $r \ge 1$ retracts onto $S^1$ and has $H_1 \ne 0$).
   \item \textbf{Euler characteristic zero:} $\dim \le 1 \land \chi{=}0 \Rightarrow \mathrm{Ab}\pi_1$
-    and $\dim \le 1 \land \chi{=}0 \Rightarrow \neg(\pi_1{=}0)$ (since $\chi(\bigvee_{k=1}^r S^1)
-    = 1 - r = 0$ forces $r = 1$, i.e.\ $X \simeq S^1$ with $\pi_1 \cong \Z$).
+    and $\dim \le 1 \land \chi{=}0 \Rightarrow \neg(\pi_1{=}0)$. For nonempty $X$, $\chi(\bigvee_{k=1}^r S^1)
+    = 1 - r = 0$ forces $r = 1$, i.e.\ $X \simeq S^1$ with $\pi_1 \cong \Z$. For $X=\emptyset$,
+    $\chi=0$ and the assertion about all based fundamental groups holds vacuously.
+    Simple connectedness requires a point.
 \end{enumerate}
 \end{theorem}
 

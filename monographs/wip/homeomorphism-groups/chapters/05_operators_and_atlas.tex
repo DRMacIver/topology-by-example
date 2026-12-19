@@ -1,10 +1,10 @@
 \chapter{Operator Calculus and Landmark Space Atlas}
 \label{chap:atlas}
 
-Building the \HomeoZfcCount\ Lean-verified $\ZFC$ witnesses combines two ingredients: a general
-operator transfer calculus tracking how $\Homeo(X)$ transforms under topological constructions,
-and a curated atlas of base spaces realising distinct algebraic, orbital, and compact-open
-behaviours.
+Of the \HomeoZfcCount\ realised profiles, \HomeoConstructionCount\ are represented
+by named spaces or combinations of them. We describe how to recover information
+about $\Homeo(X)$ from the ingredients of these constructions. The remaining
+\HomeoSolutionCount\ witnesses are indexed by their existence theorems in the appendix.
 
 \section{Operator Transfers for Homeomorphism Groups}
 
@@ -19,18 +19,18 @@ possible sense:
 \begin{proposition}[Extensions preserve the topological homeomorphism group]
 \label{prop:ext-homeo}
 Let $E(X)$ denote either $\ClExt{X}$ or $\OpExt{X}$. Every autohomeomorphism of $E(X)$ fixes the
-adjoined point $\infty$, and restriction to $X$ induces a topological group isomorphism
+adjoined point $\infty$, and restriction to $X$ induces a group isomorphism
 \[
   \Homeo(E(X)) \cong \Homeo(X)
 \]
-for the compact-open topology. Consequently, $E(X)$ preserves and reflects $\mathrm{Rig}$,
+which is a homeomorphism for the compact-open topologies. Consequently, $E(X)$ preserves and reflects $\mathrm{Rig}$,
 $\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$, $\mathrm{TorH}$, $\mathrm{COGrp}$,
 $\mathrm{FinO}$, and $\mathrm{Fin}$; satisfies $\mathrm{HFPP}$ unconditionally; and for nonempty
 $X$ fails $\mathrm{Hom}$ and $\mathrm{OpO}$ (and fails $\mathrm{CDH}$ for all nonempty $X$ in
 $\ClExt{X}$ and all nonempty separable $X$ in $\OpExt{X}$).
 \end{proposition}
 
-Proposition~\ref{prop:ext-homeo} turns every verified space $X$ into two non-$\Tone$ $\Tzero$
+Proposition~\ref{prop:ext-homeo} turns every nonempty $\Tzero$ space $X$ into two non-$\Tone$ $\Tzero$
 companions inheriting the exact homeomorphism group of $X$ while forcing $\mathrm{HFPP}$ and
 destroying homogeneity and open orbits.
 
@@ -38,13 +38,12 @@ destroying homogeneity and open orbits.
 
 For a general disjoint sum $X \oplus Y$, the canonical embedding
 $\Homeo(X) \times \Homeo(Y) \hookrightarrow \Homeo(X \oplus Y)$ reflects $\mathrm{FinH}$,
-$\mathrm{CntH}$, $\mathrm{AbH}$, $\mathrm{TorH}$, and $\neg\mathrm{HFPP}$ (if both $X$ and $Y$
-admit fixed-point-free autohomeomorphisms, their sum does too). Moreover, $\mathrm{SLH}$ passes
+$\mathrm{CntH}$, $\mathrm{AbH}$ and $\mathrm{TorH}$. If both $X$ and $Y$
+admit fixed-point-free autohomeomorphisms, their sum does too. Moreover, $\mathrm{SLH}$ passes
 to arbitrary disjoint sums.
 
 Whenever a topological invariant distinguishes the two summands so that every autohomeomorphism of
-$X \oplus Y$ maps $X$ onto $X$ and $Y$ onto $Y$, the embedding becomes an isomorphism of
-topological groups $\Homeo(X \oplus Y) \cong \Homeo(X) \times \Homeo(Y)$. We have formalised two
+$X \oplus Y$ maps $X$ onto $X$ and $Y$ onto $Y$, the embedding becomes an isomorphism of groups and a homeomorphism $\Homeo(X \oplus Y) \cong \Homeo(X) \times \Homeo(Y)$. We have formalised two
 broad invariant-summand regimes:
 \begin{enumerate}
   \item $X$ is connected with at least two points and $Y$ is nonempty and totally disconnected;
@@ -59,9 +58,12 @@ $\mathrm{OpO}$ to both summands.
 
 For products $X \times Y$ of nonempty spaces, $\Homeo(X) \times \Homeo(Y) \hookrightarrow
 \Homeo(X \times Y)$ again reflects $\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$,
-$\mathrm{TorH}$, and $\neg\mathrm{HFPP}$; preserves $\mathrm{Hom}$, $\mathrm{BiH}$,
-$\mathrm{FinO}$, $\mathrm{OpO}$, and $\mathrm{Grp}$; reflects $\mathrm{UHom}$ from any
-homogeneous factor; and preserves $\mathrm{SLH}$ whenever one factor is discrete. For countable
+and $\mathrm{TorH}$. A fixed-point-free homeomorphism on either factor gives one
+on the product. Products preserve $\mathrm{Hom}$, $\mathrm{BiH}$, $\mathrm{FinO}$,
+$\mathrm{OpO}$ and $\mathrm{Grp}$. If the product is uniquely homogeneous, each
+homogeneous factor is uniquely homogeneous, since a nontrivial stabiliser in the
+factor yields one in the product. A product of a discrete space with an
+$\mathrm{SLH}$ space is $\mathrm{SLH}$ by the disjoint sum description. For countable
 powers $X^{\omega}$, a nonempty factor with a nontrivial symmetry yields $\neg\mathrm{Rig}$,
 while coordinate permutations immediately yield $\neg\mathrm{FinH}$, $\neg\mathrm{CntH}$,
 $\neg\mathrm{AbH}$, and $\neg\mathrm{TorH}$ as soon as $|X| \ge 2$.
@@ -148,3 +150,56 @@ carries $a$ to the missing point, so the puncture is rigid.
     compact and non-compact metrizable spaces with $\neg\mathrm{HFPP}$, $\neg\mathrm{FinO}$, and
     $\neg\mathrm{OpO}$.
 \end{itemize}
+
+\section{Completing the rigid profiles}
+
+There are $34$ candidate profiles with trivial homeomorphism group,
+and all $34$ occur. Two examples illustrate the different ways that
+a distinguished point can force rigidity.
+
+\subsection{An apex over a countable tree}
+
+Start with the countable rigid Hausdorff tree $T$ in which the first
+level has been made closed. Adjoin a point $p$, keeping $T$ open and
+taking as basic neighbourhoods of $p$ the sets $\{p\}\cup U$ for
+$U$ dense and open in $T$. This defines a topology since finite
+intersections of dense open sets are dense. The old points are
+nonisolated in $T$, so deleting any one of them leaves a neighbourhood
+of $p$. Thus the extension is $\Tone$.
+
+Every neighbourhood of $p$ meets every nonempty open set, which gives
+connectedness and prevents Hausdorff separation. No point of $T$ has
+this property since $T$ is Hausdorff and has more than one point.
+Consequently every homeomorphism fixes $p$ and restricts to the
+identity on $T$.
+
+Each neighbourhood of a first-level node meets its children, so the
+first level has empty interior in $T$. Its complement is dense open,
+and the first level stays closed after adjoining $p$. It is infinite
+and cannot be compact, since even the coarser tree topology has only
+finite compact sets. The extension is therefore noncompact.
+
+\subsection{A nonseparable rigid metric bouquet}
+
+Let $K$ be the rigid square and $p(t)$ the point $(0,t)$ on the left
+edge of its base square. For a compatible metric on $K$, give the
+functions $[0,1]\to K$ the uniform metric. Take those functions that
+differ from $p$ at most once. Varying the $t$-coordinate gives an
+isometric copy $K_t$ of $K$. The copies together form a connected space
+since they all contain $p$.
+
+The punctured copy $K_t\setminus\{p\}$ is open, as membership means
+$f(t)\ne p(t)$. Each such copy is separable. Every neighbourhood of
+$p$ meets all these disjoint open sets, since $p(t)$ is nonisolated in
+$K$. Thus $p$ is the unique point with no separable open neighbourhood
+and every homeomorphism fixes it.
+
+The punctured copies are connected. Removing $p(t)$ leaves the base
+square connected and leaves every attached subtree joined to it.
+Consequently the punctured copies are the components of the complement
+of $p$. Any homeomorphism between two of them extends over the deleted
+points by one-point compactification. This gives a homeomorphism of $K$,
+which is the identity by rigidity. It follows that the two deleted
+points coincide and the homeomorphism fixes the component pointwise.
+Hence the entire bouquet is rigid. Its nonseparability gives
+$\mathrm{CDH}$ vacuously.

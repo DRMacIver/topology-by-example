@@ -1,20 +1,16 @@
 \chapter{Operator Transfer Calculus and Atlas of Landmark Polish Spaces}
 \label{chap:atlas}
 
-Populating \PolishZfcCount\ distinct verified $\ZFC$ profiles out of the \PolishCandCount\
-candidates relies on two complementary engines: an expanded library of $251$ Lean-verified
-operator transfer theorems touching our thirty-one Polish properties (including $124$
-Polish-study-specific transfer laws across six Polish-preserving constructors), and an atlas of
-the base Polish spaces appearing in the certified witnesses (\Cref{app:spaces}),
-incorporating five deep flagship constructions formalised in Version~\MonographVersion.
+Each of the \PolishZfcCount\ witnesses in \Cref{app:zfc} is either a named space or
+a construction from named spaces. For example, $\R\oplus S^1$ is disconnected
+and countable dense homogeneous. In $\R\vee S^1$ the two summands meet in a point
+whose removal leaves three components. No other point has this property, so every
+homeomorphism fixes it. One countable dense set can contain the point and another
+can omit it. Thus the wedge is connected and fails countable dense homogeneity.
 
 \section{Operator Transfer Calculus}
 
-The modules
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesOperators},
-\texttt{PolishSpacesOperators2}, \texttt{PolishSpacesAtlasV3}, and
-\texttt{PolishSpacesZeroDimClose} establish transfer laws across six Polish-preserving operators:
-
+The following properties govern the constructions in the atlas.
 \begin{enumerate}
   \item \textbf{Disjoint sums ($X \oplus Y$).} The properties $\mathrm{Pct}$, $\mathrm{CDS}$,
     $\mathrm{NLC}$, $\hookrightarrow\R$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and
@@ -59,29 +55,170 @@ The modules
     non-$\mathrm{NLC}$, preserves $\mathrm{CDS}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and
     $\mathrm{WID}$ (for normal locally compact bases), and embeds in $\R$ whenever $X$ is
     countable and discrete.
-  \item \textbf{Closed-point wedges ($X \vee Y$).} Newly formalised in
-    \texttt{PolishSpacesAtlasV3} and \texttt{PolishSpacesZeroDimClose}, the wedge operator
-    preserves $\mathrm{C}$, $\mathrm{PC}$, $\mathrm{LC}$, $\mathrm{Ctr}$, $\mathrm{FPP}$,
+  \item \textbf{Closed-point wedges ($X \vee Y$).} The wedge preserves
+    $\mathrm{C}$, $\mathrm{PC}$, $\mathrm{LC}$, $\mathrm{FPP}$,
     $\mathrm{CDS}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, $\mathrm{WID}$, $\mathrm{Cmp}$,
     $\mathrm{LCmp}$, and $\sigma\mathrm{C}$ (under standard closed-point and Hausdorff
     hypotheses), reflects $\mathrm{Ctr}$, $\mathrm{FPP}$, $\mathrm{CDS}$, $\hookrightarrow\R$,
     $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and $\mathrm{WID}$, preserves crowdedness, and
     refutes $\mathrm{NLC}$, $\mathrm{Hom}$, and $\mathrm{CDH}$ whenever a crowded locally compact
     Hausdorff summand is wedged with a nowhere locally compact summand.
+
+    For two nontrivial connected summands, the glued point cuts the wedge.
+    Its removal leaves two nonempty disjoint open subspaces. Thus a
+    homogeneous Polish wedge of this kind must be homeomorphic to $\R$
+    by \Cref{sec:polish-homogeneous-cuts}. For example, the wedge of two
+    pseudo-arcs is compact and nontrivial, so it cannot be homogeneous.
+
+    Suppose both summands are contractible and one, say $Y$, carries
+    a compatible group structure. For a contraction $F_t$ of $Y$ and
+    basepoint $b$, the formula
+    \[
+      G_t(y)=F_t(y)F_t(b)^{-1}b
+    \]
+    contracts $Y$ to $b$ while fixing $b$ throughout. Extend by the
+    identity on $X$. The two maps into the space of paths agree at
+    the basepoints and hence descend to the wedge. Evaluation gives
+    a continuous homotopy since the time interval is locally compact
+    Hausdorff. Its final image lies in $X$, which we can now contract.
+    In particular, wedging the comb space with the plane gives a
+    contractible space.
+
+    The argument works whenever $Y$ admits a contraction to each
+    prescribed point fixing that point. For the interval, the square
+    and the Hilbert cube, interpolate linearly in each coordinate.
+    For the convergent bouquet of cubes, select a cube containing $b$.
+    First damp every coordinate outside that cube's block by the
+    factor $1-t$. The resulting projection has image in the chosen
+    cube, where we can interpolate to $b$. Both stages fix $b$.
+
+    Similarly, a nonidentity homeomorphism of $Y$ fixing $b$ extends
+    by the identity on $X$ and rules out rigidity of the wedge.
+    Every point of the interval has such a stabiliser. For an endpoint,
+    use an increasing piecewise linear homeomorphism moving the midpoint.
+    For an interior point, conjugate reflection by a homeomorphism
+    taking the midpoint to the prescribed point.
   \item \textbf{Uniform-height cones ($\mathrm{Cone}(X)$).} Every uniform-height cone is
     contractible and reflects rigidity to its base space $X$.
+    The apex has a basis of path connected neighbourhoods given by
+    upper bounds on height. If the cone is homogeneous, it is therefore
+    locally connected. Projecting the open part of positive height
+    onto $X$ shows that $X$ too is locally connected.
+
+    For nonempty $X$, nowhere local compactness is equivalent for $X$
+    and its cone. A compact set with interior in $X$ gives such a set in
+    the cone by taking its product with $[1/2,1]$. Conversely, every
+    nonempty open set in the cone meets a positive height. Intersect
+    a compact set with interior with a closed horizontal slice through
+    such an interior point.
 \end{enumerate}
 
-A practical engineering lesson also emerged during certification: bundling fifteen independent
-product-reflection clauses into a single multi-clause transfer file caused exponential branching in
-the generated propositional \texttt{tauto} lemmas of \texttt{WitnessCore}. Splitting those laws
-into small one- and two-clause transfer records brought elaboration time down from over seven
-minutes to under five seconds.
+\section{Cones, fixed points and dimension}
+
+\begin{theorem}
+The uniform-height cone on a totally path disconnected space has the
+fixed-point property.
+\end{theorem}
+\begin{proof}
+Suppose a continuous self-map $f$ moves the apex $v$. Let $\gamma(t)$
+be the point at height $t$ on the spine containing $f(v)$. Write $h$
+for height. The function $h(f(\gamma(t)))-t$ is positive at zero and
+nonpositive at one. Let $s$ be its first zero. Throughout $[0,s]$ the
+path $f\circ\gamma$ lies at positive height, so it projects to a path
+in the base. This projection is constant. Thus $f(\gamma(s))$ is on
+the original spine at height $s$, and $\gamma(s)$ is a fixed point.
+\end{proof}
+
+For example, the Rubin--Schori--Walsh space is totally separated.
+Its cone is a contractible Polish space with the fixed-point property
+which is strongly infinite-dimensional. Indeed, its closed copy of the
+base at height one rules out weak infinite dimension.
+
+\begin{theorem}
+Let $X,Y$ be Polish spaces. If $X$ is $\sigma$-compact and weakly
+infinite-dimensional and $Y$ is countable-dimensional, then
+$X\times Y$ is weakly infinite-dimensional.
+\end{theorem}
+\begin{proof}
+First suppose a metrizable space is covered by countably many weakly
+infinite-dimensional subspaces $S_k$. Given disjoint closed pairs
+$(A_n,B_n)$, divide the indices into infinite blocks $I_k$.
+Enlarge each pair to disjoint closed neighbourhoods $E_n,F_n$.
+For $n\in I_k$ choose disjoint relatively open sets $U_n,V_n$ in
+$S_k$ containing the respective traces of $E_n,F_n$, so that the
+unions $U_n\cup V_n$ for this block cover $S_k$.
+The sets $A_n\cup U_n$ and $B_n\cup V_n$ are separated in the ambient
+space. For instance, $\overline{U_n}$ misses $V_n$ by relative openness
+and misses $B_n$ since $U_n$ avoids $F_n$. Complete normality now gives
+disjoint open neighbourhoods of the two sets. Their unions cover the
+space as $n$ varies, so the associated partitions have empty intersection.
+
+Cover $X$ by countably many compact subspaces $K$ and $Y$ by countably
+many zero-dimensional subspaces $Z$. Each $K$ is closed in $X$.
+By the preceding argument it suffices to treat $K\times Z$.
+Given disjoint closed pairs in this product, fix $z\in Z$ and separate
+their sections by disjoint open pairs in $K$ whose unions cover $K$.
+Finitely many indices suffice for coverage by compactness. For each
+index the chosen pair still contains the corresponding sections in a
+neighbourhood of $z$, since projection onto $Z$ is closed.
+
+Use a disjoint clopen refinement of the resulting neighbourhoods on
+which all the finitely many choices work together. Such refinements
+exist because $Z$ is second countable and zero-dimensional. Take a
+countable clopen refinement and subtract earlier members from each
+member. On each piece keep the finitely many chosen pairs. For each
+unused index refine that piece separately in the same way to obtain
+valid locally constant choices for that index. These choices give
+disjoint open pairs in the product, and the finite choices on each
+piece ensure that their unions cover every fibre.
+\end{proof}
+
+Apply the product theorem to $X\times(0,1]$ and add the apex using
+the countable cover argument. For $\sigma$-compact Polish $X$, the
+cone is weakly infinite-dimensional exactly when $X$ is.
+Countable dimensionality passes both ways for every Polish base,
+by taking products of zero-dimensional pieces in one direction and
+restricting to height one in the other. For a zero-dimensional base
+the cone even has dimension at most one, by the countable closed sum
+theorem applied to the apex and the strips $X\times[1/n,1]$ for $n\ge1$.
+
+In particular, the cone on Pol's compactum is contractible and weakly
+infinite-dimensional but fails to be countable-dimensional. The last
+two properties also hold for its rigid and punctured rigid attachments.
+Each contains the cone and adds only countably many pieces of
+countable-dimensional trees.
 
 \section{Atlas of Landmark Polish Constructions}
 
-Fifty-three base Polish spaces appear in our \PolishZfcCount\ certified $\ZFC$ witnesses
-(\Cref{app:spaces}), organised below by the structural phenomena they separate.
+\Cref{app:spaces} lists the spaces used in the constructions. The examples
+below illustrate how their topological properties distinguish the profiles.
+
+\subsection{An arcless continuum with a fixed-point-free rotation}
+
+Take the iterated radial sine continuum $K$ and choose distinct points
+$p,q\in K$. In $K^4$ form the subspace $F$ of tuples having at least
+two entries equal to $p$ and at least one entry equal to $q$.
+Each ordered pair of distinct indices $i,j$ specifies a copy of $K$.
+Set coordinate $i$ equal to $q$, let coordinate $j$ vary, and set
+the others equal to $p$. These twelve compact connected sets cover $F$.
+Those with the same $i$ share a vertex, and the unions for $i$ and
+$j$ meet at the vertex with $q$ in both positions. Thus $F$ is a
+compact connected metric space.
+
+Every path in $F$ is constant, as can be checked in each coordinate.
+Nevertheless, cyclic rotation of the coordinates moves every point,
+since a fixed tuple would have all entries equal. At any given point,
+transposing two entries equal to $p$ fixes the point and moves a
+vertex. Hence the wedge of $F$ with any nonempty Polish space cannot
+be rigid.
+
+Let $D$ be a countable dispersion set of $K$. Delete from $F$ the
+countable set of tuples in $(D\cup\{p,q\})^4$. Each remaining tuple
+has exactly one entry outside $\{p,q\}$. Its index is locally constant
+and hence constant on a connected subset. That coordinate takes values
+in the totally disconnected space $K\setminus D$, and each other
+coordinate takes values in $\{p,q\}$. The connected subset therefore
+has at most one point.
 
 \subsection{Manifolds, Milnor's Hairy-Ball Theorem, and Real-Line Subspaces}
 
@@ -173,33 +310,90 @@ $\mathrm{CDS}$. $\blacksquare$
 
 \subsection{Dense Rigid Attachments and Rigid Polish Dendrites}
 
-To expand the nontrivial rigid sector ($\mathrm{Rig} \land \neg\mathrm{Disc}$) beyond
-one-dimensional dendrites, Version~\MonographVersion\ adds
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}RigidAttachments},
-introducing a general dense-attachment machine $\mathrm{RigidAttachment}(K, d)$ that grafts
-pairwise non-homeomorphic rigid dendrites of vanishing diameters onto a countable dense subset
-$D = \{d_k : k \in \N\}$ of a Polish base space $K$ inside $K \times [0, 1]^{\N}$:
+Start with a single rigid dendrite in the Hilbert cube. Its edges have
+lengths $2^{-e}$, with the spine indexed by $e=0$. Number the interior
+dyadic subdivision points of all the edges by a single index $k$, and at
+the point numbered $k$ start $k+1$ child edges in fresh coordinates.
+At the $n$-th such point on the spine take the first child edge and all
+its descendants, including their limit points. Translate this subtree
+$T_n$ so that its root is the origin.
+
+Let $K$ be a connected Polish space with at least two points.
+Choose distinct points $d_n$ dense in $K$. In $K\times[0,1]^{\N}$ put
+\[
+  \mathcal R(K)=(K\times\{0\})\cup\bigcup_n \{d_n\}\times T_n .
+\]
+Deleting the outer endpoints (tips) of all the individual edges of the
+attached trees gives the punctured attachment $\mathcal N(K)$.
+
 \begin{itemize}
   \item \textbf{Rigid compact dendrite ($D_{\mathrm{rig}}$) and open rigid dendrite
     ($D_{\mathrm{rig}} \setminus \{0\}$)} (\texttt{Spaces.RigidDendrite}): one-dimensional
     compact ($\mathrm{FPP}$) and locally compact non-compact ($\neg\mathrm{FPP}$) rigid
-    contractible dendrites whose dense branch points have distinct finite ramification orders
+    contractible spaces whose dense branch points have distinct finite ramification orders
     $k + 3$.
-  \item \textbf{Rigid square ($\mathrm{RigidSquare}$):} attaching pairwise distinct rigid stars at
+  \item \textbf{Rigid square ($\mathrm{RigidSquare}$):} attaching rigid dendrite subtrees at
     a dense countable subset of $[0, 1]^2$ produces a compact, connected, locally connected,
-    contractible, $\mathrm{FPP}$, finite-dimensional ($\dim = 2$) rigid Polish space.
+    contractible, $\mathrm{FPP}$, rigid Polish space of finite dimension greater than one.
   \item \textbf{Rigid Hilbert cube ($\mathrm{RigidHilbertCube}$):} the analogous dense attachment
     on $[0, 1]^{\N}$ yields a compact, connected, locally connected, contractible, $\mathrm{FPP}$,
     strongly infinite-dimensional ($\neg\mathrm{WID}$) rigid Polish space.
   \item \textbf{Rigid countable real power ($\mathrm{RigidRealPower}$):} performing the dense
-    attachment on $\R^{\N}$ yields a nowhere locally compact, connected, locally connected,
+    attachment on $\R^{\N}$ yields a non-$\sigma$-compact, connected, locally connected,
     contractible, strongly infinite-dimensional ($\neg\mathrm{WID}$) rigid Polish space.
 \end{itemize}
-In each case, the $k$-th attached fin contains a unique branch point of local cut-order $k + 3$
-(while points of the base manifold or Hilbert cube have no local cut points of finite order), so
-every autohomeomorphism fixes the dense attachment sequence $\{d_k\}$ pointwise and hence equals
-the identity. Combined with disjoint sums and wedges, these spaces more than double our nontrivial
-rigid coverage ($4 \to 10$ nontrivial rigid profiles, $12$ rigid profiles total).
+In either attachment write $O$ for the complement of the base. A branch
+point numbered $k$ has order $k+3$, where the order counts the connected
+components left by deleting the point. The child edges give $k+1$ pieces,
+the rest of the parent edge above the point gives one more, and the part
+towards the root contains the entire connected base. These pieces remain
+connected when the tips are removed. Every other point of $O$ has order
+at most two, so the order identifies each branch point uniquely in $O$.
+
+The base itself may have cut points of any order. To see why this causes
+no difficulty, take a self-homeomorphism $h$. The branch points are dense,
+so $O$ and $h^{-1}(O)$ are dense open sets. Every branch point in
+$h^{-1}(O)$ is fixed by $h$, since its image lies in $O$ and has the same
+order. These points are dense in the entire space, proving rigidity.
+
+The fixed-point property passes both ways between $K$ and $\mathcal R(K)$.
+One direction follows by retracting to the base. Conversely, suppose $K$
+has the property and $f$ is a continuous self-map of $\mathcal R(K)$.
+Choose a fixed point $k$ of $u\mapsto\pi_1(f(u,0))$. If $f(k,0)\ne(k,0)$,
+it lies in a tree rooted at $(k,0)$. Retract to this tree by collapsing
+everything outside it to the root. The tree is compact, and deleting its root
+leaves an open set in the attachment, so the two definitions paste
+continuously. The tree is itself a retract of the original dendrite by the
+same argument. The induced self-map of the tree therefore has a fixed point.
+It moves the root, so its fixed point has no other preimage under the
+retraction and is fixed by $f$. For example, attaching trees to the
+countable metric hedgehog gives a noncompact rigid space with the
+fixed-point property.
+
+The two constructions differ in local compactness. Away from its root each
+attached tree is open in $\mathcal R(K)$, so even over $\R^{\N}$ its points
+have compact neighbourhoods. In contrast, both the deleted tips and
+$\mathcal N(K)$ are dense in $\mathcal R(K)$. A compact neighbourhood in
+$\mathcal N(K)$ would be closed in $\mathcal R(K)$ and would contain a
+nonempty relatively open set of $\mathcal N(K)$, hence also a deleted tip.
+Thus $\mathcal N(K)$ is nowhere locally compact.
+
+\subsection{Rigid spaces with a dispersion point}
+
+Four rigid marked trees illustrate a different source of rigidity.
+Each has a dispersion point $p$ and the fixed-point property.
+Their dimensions distinguish them. The tree over the natural numbers has
+dimension one. The tree over a two-coordinate section of the
+Rubin--Schori--Walsh space has finite dimension greater than one.
+Using a sum of finite-dimensional sections gives a countable-dimensional
+space of infinite dimension, while using the whole Rubin--Schori--Walsh
+space gives a strongly infinite-dimensional example.
+
+Adjoining a single isolated point to any of the four gives a disconnected
+rigid space. Indeed the isolated point is unique and the remaining summand
+is rigid. The dimension class is unchanged. One can also take two trees
+of different dimension classes. A homeomorphism must permute the two
+connected components, and their dimensions prevent an interchange.
 
 \subsection{Classic Continua, Solenoids, and Erd\H{o}s Spaces Completed}
 

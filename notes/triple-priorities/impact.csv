@@ -1,0 +1,37 @@
+checkpoint,theorem,excluded_conjunction,zfc_removed,with_conditional_clauses_removed
+1,rothberger-gdelta-paths,gdelta-points rothberger ~totally-path-disconnected,67325474232260496,10232513111616888
+1,rothberger-gdelta-sigma-relative,gdelta-points rothberger sigma-relatively-compact ~countable,49436590357080,7745111269584
+1,rothberger-gdelta-compact-tests,gdelta-points rothberger k1-space ~countable-tightness,7949001064648,2121981232166
+2,pseudoradial-sigma-compact-implies-k1-space,~k1-space pseudoradial sigma-compact,114847464714402600,44414379131798494
+3,gdelta-space-pseudoradial-implies-sequential,gdelta-space pseudoradial ~sequential,0,0
+3,k1-space-r1-implies-k2-space,k1-space r1 ~k2-space,5880114604985820,2339315788544888
+3,well-based-r0-open-path-components-implies-first-countable,well-based r0 open-path-components ~first-countable,11835225066486700,4336355329038662
+3,para-lindelof-locally-relatively-compact-implies-strongly-paracompact,locally-relatively-compact para-lindelof ~strongly-paracompact,15435906456002074,4744559382649620
+3,hereditarily-lindelof-k3-space-implies-sequential,hereditarily-lindelof k3-space ~sequential,3568302031901866,1388908464777036
+3,hereditarily-paracompact-k3-space-implies-sequential,hereditarily-paracompact k3-space ~sequential,3977546787517934,1660409574332858
+3,countable-spread-k3-space-implies-countable-tightness,countable-spread ~countable-tightness k3-space,2361121748073012,965627033179624
+4,cut-point-separable-cardinality,cut-point-space separable ~cardinality-at-most-c,755410259650540,381165936545492
+4,cut-point-small-density-cardinality,cut-point-space density-at-most-c ~cardinality-at-most-2-to-c,353934193554040,271207538827778
+4,k2-space-p-space-implies-alexandrov,k2-space p-space ~alexandrov,11381887868230252,3442682372480723
+4,lindelof-p-space-implies-k-rothberger,lindelof p-space ~k-rothberger,12135391305282576,3716151383824959
+4,lindelof-p-space-implies-omega-rothberger,lindelof p-space ~omega-rothberger,2734061299397416,838826890099398
+4,p-space-sigma-relatively-compact-implies-markov-k-rothberger,p-space sigma-relatively-compact ~markov-k-rothberger,1191363017325812,365495924304906
+4,p-space-sigma-relatively-compact-implies-markov-rothberger,p-space sigma-relatively-compact ~markov-rothberger,426806070647584,129211281934904
+4,scott-subparacompact-implies-ultraparacompact,scott subparacompact ~ultraparacompact,22517504252027167,8516898611481701
+4,scott-subparacompact-implies-locally-relatively-compact,scott subparacompact ~locally-relatively-compact,4950079531040,1825726287952
+4,c-space-subparacompact-implies-ultraparacompact,c-space subparacompact ~ultraparacompact,12828213532216,5649439056289
+4,c-space-subparacompact-implies-locally-relatively-compact,c-space subparacompact ~locally-relatively-compact,0,0
+5,gdelta-diagonal-countable-extent-cardinality,countable-extent gdelta-diagonal ~cardinality-at-most-c,23934312800398838,16746694567033384
+5,gdelta-points-strongly-choquet-implies-sober,gdelta-points strongly-choquet ~sober,32808469907972372,6013029159143231
+5,gdelta-space-strongly-choquet-implies-quasi-sober,gdelta-space strongly-choquet ~quasi-sober,611756100735112,227954712779430
+6,coherent-k3-space-implies-kc-space,coherent k3-space ~kc-space,59725926887331122,16664135103248566
+7,hereditarily-lindelof-locally-hausdorff-implies-gdelta-points,hereditarily-lindelof locally-hausdorff ~gdelta-points,9593920284996904,2635226268203336
+7,lindelof-normal-implies-collectionwise-normal,lindelof normal ~collectionwise-normal,51394835468401396,25151477041214028
+7,open-components-ultranormal-implies-strongly-collectionwise-normal,open-components ultranormal ~strongly-collectionwise-normal,24818792369597601,8870916219261695
+8,p-space-subparacompact-implies-ultraparacompact,p-space subparacompact ~ultraparacompact,860730702496736,224972020736282
+8,sigma-locally-finite-network-unique-sequential-limits-implies-coherent,sigma-locally-finite-network unique-sequential-limits ~coherent,13626030946447008,3197324846593648
+8,open-orbits-well-filtered-implies-r0,open-orbits well-filtered ~r0,14451911124060820,6952301370424154
+8,locally-countable-weight-at-most-c-implies-cardinality-at-most-c,locally-countable weight-at-most-c ~cardinality-at-most-c,3141633298286264,1226663076222496
+final,locally-countable-open-path-components-implies-basically-disconnected,locally-countable open-path-components ~basically-disconnected,9576760977150584,3263846650792356
+final,locally-countable-locally-connected-implies-basically-disconnected,locally-countable locally-connected ~basically-disconnected,763506082180152,258408122190552
+final,gdelta-space-sigma-locally-finite-network-implies-subparacompact,gdelta-space sigma-locally-finite-network ~subparacompact,7165469862149848,1717694353781680

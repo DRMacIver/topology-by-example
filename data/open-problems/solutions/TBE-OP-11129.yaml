@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11129
+resolution: proved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CornerCubeSolution.op11129
+points: 10
+notes: >-
+  Restrict the open neighbourhoods of one corner of the three-dimensional
+  cube. Countable closed sets are preserved, so continuous self-maps are
+  continuous for the ordinary cube topology and have fixed points.
+  Polygonal arcs give local arc connectedness. An arc between opposite
+  corners would have a countable nondegenerate final segment.
