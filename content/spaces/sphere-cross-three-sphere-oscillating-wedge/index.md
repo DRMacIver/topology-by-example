@@ -1,5 +1,5 @@
 ---
-name: Product of the sphere and the three-sphere with an oscillating mapping cylinder
+name: Product of the two-sphere and the three-sphere with an oscillating mapping cylinder
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
@@ -7,7 +7,7 @@ lean:
   type: TopologyByExample.CWGadgetVariants.SphereThreeOsc
   module: TopologyByExample.Spaces.CWGadgetVariants
 forms:
-  subject: the product of the sphere and the three-sphere with an oscillating mapping cylinder
+  subject: the product of the two-sphere and the three-sphere with an oscillating mapping cylinder
 ---
 ## Definition
 

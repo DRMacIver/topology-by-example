@@ -1,5 +1,5 @@
 ---
-name: Prism over the product of sphere and real projective three-space with paired oscillating cylinders
+name: Prism over the product of the two-sphere and real projective three-space with paired oscillating cylinders
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
@@ -7,7 +7,7 @@ lean:
   type: TopologyByExample.CWGadgetVariants.SphereP3Paired
   module: TopologyByExample.Spaces.CWGadgetVariants
 forms:
-  subject: the prism over the product of sphere and real projective three-space with paired oscillating cylinders
+  subject: the prism over the product of the two-sphere and real projective three-space with paired oscillating cylinders
 ---
 ## Definition
 

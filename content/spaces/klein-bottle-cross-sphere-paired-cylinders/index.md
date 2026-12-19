@@ -1,5 +1,5 @@
 ---
-name: Prism over the product of Klein bottle and the sphere with paired oscillating cylinders
+name: Prism over the product of the Klein bottle and the two-sphere with paired oscillating cylinders
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
@@ -7,7 +7,7 @@ lean:
   type: TopologyByExample.CWGadgetVariants.KleinSpherePaired
   module: TopologyByExample.Spaces.CWGadgetVariants
 forms:
-  subject: the prism over the product of Klein bottle and the sphere with paired oscillating cylinders
+  subject: the prism over the product of the Klein bottle and the two-sphere with paired oscillating cylinders
 ---
 ## Definition
 
