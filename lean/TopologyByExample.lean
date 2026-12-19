@@ -1037,6 +1037,12 @@ public import TopologyByExample.Theorems.CurveRankCyclic
 public import TopologyByExample.Theorems.CurveRankEuler
 public import TopologyByExample.Theorems.CurveRankLoops
 public import TopologyByExample.Theorems.CurveRankTest
+public import TopologyByExample.Theorems.CantorTreePunctures
+public import TopologyByExample.Theorems.CantorTreeSeparable
+public import TopologyByExample.Theorems.CurveTests
+public import TopologyByExample.Theorems.CurveTestsModels
+public import TopologyByExample.Theorems.CurveTestsPoints
+public import TopologyByExample.Theorems.CurveTestsPower
 public import TopologyByExample.Theorems.CountableCosetSection
 public import TopologyByExample.Theorems.DispersionCosets
 public import TopologyByExample.Theorems.DispersionCosetsIff

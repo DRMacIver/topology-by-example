@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CurveTests
+public import TopologyByExample.Theorems.CurveTests
 public import TopologyByExample.Theorems.MooreFactor
 import all TopologyByExample.Theorems.MooreFactor
 import all TopologyByExample.Theorems.LoopPower

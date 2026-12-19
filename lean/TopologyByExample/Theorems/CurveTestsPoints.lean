@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CurveTestsPower
+public import TopologyByExample.Theorems.CurveTestsPower
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SpecializationContractions

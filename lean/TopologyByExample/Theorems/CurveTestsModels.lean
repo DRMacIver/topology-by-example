@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CurveTests
+public import TopologyByExample.Theorems.CurveTests
 
 /-!
 # Monotone models for compact curve tests
