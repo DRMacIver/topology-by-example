@@ -825,6 +825,7 @@ class Site:
             undefined=StrictUndefined,
             trim_blocks=True,
             lstrip_blocks=True,
+            auto_reload=False,  # (a build reads each template once: no check of its file per page)
         )
         self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
                                 LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
@@ -5750,9 +5751,14 @@ class Site:
     def write_page(self, path: str, html: str) -> PageScan:
         """Write a rendered page into the output being built and return its scan for the site check."""
         assert self._staging is not None, "prepare_output() comes before rendering"
-        p = self._staging / path
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(html, encoding="utf-8")
+        directory, _, name = path.rpartition("/")
+        made = self.__dict__.setdefault("_made_dirs", {})
+        base = made.get((self._staging, directory))
+        if base is None:
+            (self._staging / directory).mkdir(parents=True, exist_ok=True)
+            base = made[self._staging, directory] = os.path.join(self._staging, directory)
+        with open(os.path.join(base, name), "w", encoding="utf-8") as f:
+            f.write(html)
         return scan_text(html, self._scan_resources)
 
     def render(self, path: str, template: str, **ctx: Any) -> None:

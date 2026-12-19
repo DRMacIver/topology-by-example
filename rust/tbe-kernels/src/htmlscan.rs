@@ -113,14 +113,25 @@ fn is_awkward(c: char) -> bool {
         || matches!(c, '\x1c'..='\x1f')
 }
 
-/// Whether `s` has a character [`is_awkward`] rejects (by bytes when it is ASCII).
+/// Whether `s` has a character [`is_awkward`] rejects: in one pass over its bytes, decoding
+/// only where a character could be one of Unicode's spaces (their UTF-8 begins C2, E1, E2 or E3).
 fn has_awkward(s: &str) -> bool {
-    if s.is_ascii() {
-        s.bytes()
-            .any(|b| matches!(b, b'\0' | b'\x0b' | b'\x1c'..=b'\x1f'))
-    } else {
-        s.chars().any(is_awkward)
+    let b = s.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        let x = b[i];
+        if x < 0x80 {
+            if matches!(x, b'\0' | b'\x0b' | b'\x1c'..=b'\x1f') {
+                return true;
+            }
+        } else if matches!(x, 0xc2 | 0xe1 | 0xe2 | 0xe3) {
+            if s[i..].chars().next().is_some_and(is_awkward) {
+                return true;
+            }
+        }
+        i += 1;
     }
+    false
 }
 
 fn is_plain_name(name: &str) -> bool {
@@ -691,6 +702,19 @@ pub fn scan<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
         res_script: false,
     }
     .run()
+}
+
+#[cfg(test)]
+mod awkward_tests {
+    use super::*;
+
+    #[test]
+    fn has_awkward_agrees_with_the_definition_for_every_character() {
+        for c in (0..=0x10ffffu32).filter_map(char::from_u32) {
+            let s = format!("a{c}é");
+            assert_eq!(has_awkward(&s), is_awkward(c), "{:?}", c);
+        }
+    }
 }
 
 #[cfg(test)]
