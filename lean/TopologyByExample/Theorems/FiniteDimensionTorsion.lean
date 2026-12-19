@@ -44,11 +44,11 @@ universe u
 variable {E X Γ : Type u} [TopologicalSpace E] [TopologicalSpace X] [Group Γ]
   [MulAction Γ E] [AcyclicSpace E] {p : E → X} {n : ℕ}
 
-/-- Locally constant equivariant labels over a finite-dimensional space
-with compact simplex closures obstruct torsion acting on an acyclic space. -/
-theorem no_finite_action [ContinuousConstSMul Γ E]
-    (hd : CoveringDimLe X n) (hp : CoverSheetColour.LocalLabels p Γ)
-    (hc : ∀ j : ℕ, ∀ s : SheetCover.Simplex X j, IsCompact (closure (range s)))
+/-- A uniform order bound on labelled covers of finite chain supports
+obstructs torsion acting on an acyclic space. -/
+theorem no_finite_action_of_supports [ContinuousConstSMul Γ E]
+    (cover : ∀ (H : Subgroup Γ) (z : ∀ j, ConcreteChain ℤ E j),
+      ∃ C : SheetCover E H n, ∀ j ≤ n + 1, ∀ s ∈ (z j).support, ∀ y, ∃ i, s y ∈ C.U i)
     (x : E) (a : Γ) (ha : IsOfFinOrder a) : a = 1 := by
   classical
   by_contra hne
@@ -60,7 +60,7 @@ theorem no_finite_action [ContinuousConstSMul Γ E]
   have : ContinuousConstSMul H E := ⟨fun h ↦ continuous_const_smul (h : Γ)⟩
   obtain ⟨g, hg⟩ := IsCyclic.exists_monoid_generator (α := H)
   obtain ⟨z, hz, hdif⟩ := periodic_witness g x
-  obtain ⟨C, hC⟩ := support_cover hd hp H hc z
+  obtain ⟨C, hC⟩ := cover H z
   obtain ⟨w, hw, hb, hs⟩ := small_witness g x z hz hdif (n + 1) C.U C.isOpen hC
   refine no_termination hg (C.colour (constSimplex 0 x)) (fun j ↦ C.comparison g j (w j))
     n ?_ (C.comparison_zero hg _ (hs _ le_rfl)) ?_
@@ -68,6 +68,14 @@ theorem no_finite_action [ContinuousConstSMul Γ E]
   · intro j hj
     rw [C.comparison_boundary hg j _ (hs _ (Nat.succ_le_succ hj)), hb,
       C.comparison_alt hg j _ (hs _ (Nat.le_succ_of_le hj))]
+
+/-- Locally constant equivariant labels over a finite-dimensional space
+with compact simplex closures obstruct torsion acting on an acyclic space. -/
+theorem no_finite_action [ContinuousConstSMul Γ E]
+    (hd : CoveringDimLe X n) (hp : CoverSheetColour.LocalLabels p Γ)
+    (hc : ∀ j : ℕ, ∀ s : SheetCover.Simplex X j, IsCompact (closure (range s)))
+    (x : E) (a : Γ) (ha : IsOfFinOrder a) : a = 1 :=
+  no_finite_action_of_supports (n := n) (fun H ↦ support_cover hd hp H hc) x a ha
 
 /-- A quotient covering of an acyclic space has torsion-free acting group
 if the base has finite covering dimension and compact simplex closures. -/
@@ -85,6 +93,25 @@ variable {X : Type u} [TopologicalSpace X]
 abbrev CompactSimplexClosures (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ j : ℕ, ∀ s : SheetCover.Simplex X j, IsCompact (closure (range s))
 
+/-- For an aspherical space, test torsion on the acyclic path cover. -/
+theorem torsionFree_of_acyclic_cover [PathConnectedSpace X] [LocallyPathConnectedSpace X]
+    [AsphericalSpace X] (ht : SemilocallySimple X)
+    (test : ∀ y : X, AcyclicSpace (PathCover y) → ∀ a : (FundamentalGroup X y)ᵐᵒᵖ,
+      IsOfFinOrder a → a = 1) :
+    TorsionFreeFundamentalGroupSpace X := by
+  refine ⟨fun y g n hn hg ↦ ?_⟩
+  have hp := PathCover.quotientCover (x := y) ht
+  have := PathCover.simplyConnected hp.isCoveringMap
+  have ha : AsphericalSpace (PathCover y) :=
+    ⟨fun e k hk ↦ by
+      have := AsphericalSpace.out e.proj k hk
+      exact (coveringHomotopyGroupEquiv hp.isCoveringMap e hk).subsingleton⟩
+  have hf : IsOfFinOrder (MulOpposite.op g) := by
+    refine isOfFinOrder_iff_pow_eq_one.mpr ⟨n, Nat.pos_of_ne_zero hn, ?_⟩
+    rw [← MulOpposite.op_pow, hg, MulOpposite.op_one]
+  exact congrArg MulOpposite.unop
+    (test y (acyclic_of_simplyConnected_aspherical ha) (MulOpposite.op g) hf)
+
 /-- Take the path cover of a refined path component, but use local labels
 and finite covering dimension in the original space. -/
 theorem torsionFree_of_paths [FiniteDimensionalSpace X] [AsphericalSpace X]
@@ -99,19 +126,9 @@ theorem torsionFree_of_paths [FiniteDimensionalSpace X] [AsphericalSpace X]
     refine ⟨_, ho.preimage (down x).continuous, hy, ?_⟩
     intro a b p q hp hq
     exact layer_homotopic (hu _ _ hp hq)
-  refine ⟨fun y g n hn hg ↦ ?_⟩
-  have hp := PathCover.quotientCover (x := y) ht
-  have := PathCover.simplyConnected hp.isCoveringMap
-  have ha : AsphericalSpace (PathCover y) :=
-    ⟨fun e k hk ↦ by
-      have := AsphericalSpace.out e.proj k hk
-      exact (coveringHomotopyGroupEquiv hp.isCoveringMap e hk).subsingleton⟩
-  have := acyclic_of_simplyConnected_aspherical ha
-  have hf : IsOfFinOrder (MulOpposite.op g) := by
-    refine isOfFinOrder_iff_pow_eq_one.mpr ⟨n, Nat.pos_of_ne_zero hn, ?_⟩
-    rw [← MulOpposite.op_pow, hg, MulOpposite.op_one]
-  exact congrArg MulOpposite.unop
-    (no_finite_action hd (PathCover.labels hs y) hc ⟨y, .refl y⟩ (MulOpposite.op g) hf)
+  apply torsionFree_of_acyclic_cover ht
+  intro y hy
+  exact no_finite_action hd (PathCover.labels hs y) hc ⟨y, .refl y⟩
 
 section Local
 

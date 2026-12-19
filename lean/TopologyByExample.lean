@@ -330,6 +330,7 @@ public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Spaces.AttachedRays
 public import TopologyByExample.Spaces.AxisChain
 public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
@@ -961,6 +962,7 @@ public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
+public import TopologyByExample.Theorems.CompactLayerCharts
 public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestTightness
@@ -1771,6 +1773,8 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
+public import TopologyByExample.Theorems.CpOrdinalRestriction
+public import TopologyByExample.Theorems.CpTightness
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.Crossing.CompactLift
 public import TopologyByExample.Theorems.Crossing.Coordinates
@@ -2217,6 +2221,7 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
+public import TopologyByExample.Theorems.OmegaLindelofPowers
 public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenColouringFibres

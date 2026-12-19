@@ -2047,6 +2047,15 @@ not asserted by these modules.
 
 ### Cover selections and cardinal characteristics
 
+`Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
+when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
+criterion to countable tightness of spaces of continuous functions with
+pointwise convergence. The forward transfer allows any metrizable target.
+The converse uses a nonconstant path in a T₁ target and complete regularity
+of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
+distinguish the pointwise function spaces on the open and closed ordinal
+intervals at ω₁, despite the continuous bijection given by restriction.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
@@ -2512,3 +2521,16 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
   and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
   `OpenProblems/Resolved/` into the main library.
+
+## Rays with repeated attachments
+
+`Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
+the acyclic binary icosahedral complex, the suspended real projective plane,
+and a wedge of both kinds of complex. The basepoint is a zero-cell. The
+construction includes the ray itself as well as the attached copies. The
+modules give a CW structure, dimension bounds, homeomorphisms supported on
+an edge, compact-stage induction and obstructions to finite generation.
+`Theorems/CompactVanishing` tests vanishing of singular homology and simple
+connectivity on subspaces containing arbitrary compact sets.
+`Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
+generation and compute Euler characteristics without a compactness assumption.
