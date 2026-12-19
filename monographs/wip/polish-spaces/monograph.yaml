@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
-version: "0.15.0"
+version: "0.16.0"
 date: "2026-12-19"
 slice: polish-spaces
 summary: >-
@@ -18,6 +18,7 @@ summary: >-
   connectedness theorem, finite stabilisers in countable dense homogeneous spaces,
   recognition of homogeneous Polish spaces with a cut point as the real line,
   strong 2-homogeneity of connected countable dense homogeneous spaces,
+  point swaps in all homogeneous countable dense homogeneous Polish spaces,
   the open endpoint map on based paths in path connected Polish groups,
   arcs and Hilbert cubes in locally compact groups, recognition of the circle and
   the line by countable dispersion, the equivalence of countable dispersion and dimension at most one
