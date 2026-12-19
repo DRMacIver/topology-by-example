@@ -91,9 +91,9 @@ jobs:
         run: uv run pytest -n 0 tests/test_query_engine.py --durations=10
 
       - name: Tests
-        run: uv run pytest -n 3 --ignore=tests/test_query_engine.py --durations=20
-        # Each worker can retain a complete catalogue. Leave room for native
-        # solvers and use one render process for each site build.
+        run: uv run pytest -n 2 --ignore=tests/test_query_engine.py --durations=20
+        # Each worker can retain a complete catalogue. Limit concurrent copies
+        # while the site renderer and native solvers are also using memory.
         env:
           TBX_SITE_JOBS: "1"
 
