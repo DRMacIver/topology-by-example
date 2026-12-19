@@ -373,6 +373,25 @@ a module-scoped fixture is built once), except that a few single slow tests get 
 their own; the heavy groups start first. (`xdist_group` marks have no
 effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
 
+**Tests that already passed are not run again** (`tests/result_cache.py`, local runs only). Each
+passed test is remembered under a content digest of its inputs, and a later run deselects the
+tests whose digest is unchanged ("N test(s) not run" in the summary). A test module's inputs are
+the Python modules it imports, directly or through others, plus the base every test shares (the
+project files, the Rust sources and built extension, `tests/` data, templates and other non-Python
+files of `src/` and `tools/`); a module seen (by an audit hook) to read other code is keyed on all
+the code, one that reads `content/`, `data/`, `lean/`, `notes/`, `monographs/`, `journal/` or
+`staging/` (or has `integration` tests) is keyed on the data as well, one that starts another
+program is keyed on everything, and one that reads other untracked files under `work/` or
+`references/` is never cached. Results live in `work/test-cache/` for at most a week, the last
+four passing input states of each test, so undoing an edit does not run its tests again. `--no-test-cache` or `TBX_TEST_CACHE=0` runs everything;
+continuous integration (`CI` set) always does. So after an edit, `uv run pytest` runs what the
+edit can affect: nothing changed is a few seconds, a content edit reruns the data-dependent
+tests, an edit to one tool reruns the tests that import it.
+
+The real-site tests build into `work/test-site/` with the incremental site cache
+(`tests/conftest.py::real_site_dir`), so the strict build is made again only when a build input
+changed (`TBX_SITE_CACHE=0` builds into a temporary directory from scratch).
+
 The full suite includes one strict build of the published site (`tests/test_site_data.py`). The
 build checks every page and link (the builder fails on any problem; `BuildResult.checked_pages`
 is the number of pages its check resolved) and, with `scan_resources=True`, makes the

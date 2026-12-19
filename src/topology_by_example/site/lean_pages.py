@@ -41,6 +41,8 @@ import contextlib
 import dataclasses
 import hashlib
 import html
+import os
+import pickle
 import re
 import sys
 from dataclasses import dataclass, field
@@ -887,8 +889,56 @@ def _doc_text(s: str, opener: str) -> str:
 HOLDING_DIRS = ("Wip",)
 
 
+def _load_module(job: tuple[Path, str, str, Collection[str] | None], data: bytes | None = None) -> Module:
+    path, name, repo_rel, endpoints = job
+    if data is None:
+        data = path.read_bytes()
+    module = parse_module(data.decode("utf-8"), name, repo_rel, certificate_endpoints=endpoints)
+    module.raw_source = None
+    module.source_file = path
+    module.source_sha256 = hashlib.sha256(data).hexdigest()
+    return module
+
+
+def _load_modules_cached(jobs: list[tuple[Path, str, str, Collection[str] | None]], cache: Path) -> list[Module]:
+    """``[_load_module(job) for job in jobs]``, taking from the file ``cache`` the modules whose
+    source (and name, and place, and endpoints) it has parsed before with this parser, and
+    writing it again if it lacked any. A module is a function of exactly those."""
+    parser = hashlib.sha256(Path(__file__).read_bytes() + sys.version.encode()).hexdigest()
+    sources = [job[0].read_bytes() for job in jobs]
+    keys = [(name, repo_rel, hashlib.sha256(data).hexdigest(), None if endpoints is None else tuple(endpoints))
+            for (_, name, repo_rel, endpoints), data in zip(jobs, sources)]
+    cached: dict = {}
+    try:
+        with cache.open("rb") as f:
+            stored = pickle.load(f)
+        if stored.get("parser") == parser:
+            cached = stored["modules"]
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ImportError, IndexError, KeyError,
+            TypeError, ValueError):
+        cached = {}
+    out: list[Module | None] = [cached.get(key) for key in keys]
+    todo = [i for i, m in enumerate(out) if m is None]
+    if todo:
+        for i in todo:
+            out[i] = _load_module(jobs[i], sources[i])
+        try:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
+            with tmp.open("wb") as f:  # before the caller changes the modules
+                pickle.dump({"parser": parser, "modules": dict(zip(keys, out))}, f, pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, cache)
+        except OSError:
+            pass
+    for (path, *_), module in zip(jobs, out):
+        assert module is not None
+        module.source_file = path
+    return out  # type: ignore[return-value]
+
+
 def load_library(lean_dir: Path, repo_root: Path, *,
-                 certificates: Mapping[str, Collection[str]] | None = None) -> list[Module]:
+                 certificates: Mapping[str, Collection[str]] | None = None,
+                 parse_cache: Path | None = None) -> list[Module]:
     """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name, except
     those in a holding directory (:data:`HOLDING_DIRS`).
 
@@ -896,6 +946,9 @@ def load_library(lean_dir: Path, repo_root: Path, *,
     fully-qualified endpoint names. Missing/invalid registrations fail; ordinary
     modules are unaffected regardless of their size. This is a presentation
     registration, not verification evidence or a substitute for manifest checks.
+
+    ``parse_cache`` names a file that keeps the parsed modules from one call to the next
+    (:func:`_load_modules_cached`).
     """
     certificates = dict(certificates or {})
     for key in certificates:
@@ -912,6 +965,7 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if certificates:
             raise ValueError("registered certificate modules have no Lean library")
         return out
+    jobs: list[tuple[Path, str, str, Collection[str] | None]] = []
     for path in sorted(root.rglob("*.lean")):
         rel = path.relative_to(lean_dir)
         if rel.parts[1:3] == ("Generated", "Recipes"):
@@ -924,15 +978,13 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         except ValueError:
             repo_rel = path.as_posix()
         registered = rel.as_posix() in certificates
-        data = path.read_bytes()
-        module = parse_module(data.decode("utf-8"), name, repo_rel,
-            certificate_endpoints=certificates[rel.as_posix()] if registered else None)
         if registered:
             found.add(rel.as_posix())
-        module.raw_source = None
-        module.source_file = path
-        module.source_sha256 = hashlib.sha256(data).hexdigest()
-        out.append(module)
+        jobs.append((path, name, repo_rel, certificates[rel.as_posix()] if registered else None))
+    if not isinstance(parse_cache, Path):
+        out = [_load_module(job) for job in jobs]
+    else:
+        out = _load_modules_cached(jobs, parse_cache)
     missing = certificates.keys() - found
     if missing:
         raise ValueError("registered certificate modules not found: " + ", ".join(sorted(missing)))

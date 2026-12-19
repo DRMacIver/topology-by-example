@@ -12,16 +12,18 @@ tests are keyed by one of these sets of inputs (its *tier*):
   under ``src/`` and ``tools/`` is not a Python module (templates, assets, C sources);
 - ``full``: all the code: every Python module, the documentation, the workflows and the other
   tracked files outside the data directories;
-- ``all``: all the code and the data directories (``content/``, ``data/``, ``lean/``, ``notes/``,
-  ``monographs/``, ``journal/``, ``staging/``).
+- ``data``: the ``code`` inputs and the data directories (``content/``, ``data/``, ``lean/``,
+  ``notes/``, ``monographs/``, ``journal/``, ``staging/``);
+- ``all``: all the code and the data directories.
 
 A module's tier starts at ``code`` and is raised by what an audit hook sees Python do while the
 module is collected and its tests run, and it stays raised: reading a file of the repository
-outside its ``code`` inputs makes it ``full``; reading a data directory, or starting another
-program (which may read anything), makes it ``all``, as does the ``integration`` marker on a
-test. A module seen reading ``work/`` or ``references/`` (untracked files) is never cached: what
-its tests depend on is not known. Only passes are remembered, for at most :data:`MAX_AGE_DAYS`
-days.
+outside its ``code`` inputs adds all the code; reading a data directory adds the data, as does
+the ``integration`` marker on a test; starting another program (which may read anything) makes
+it ``all``. A module seen reading ``work/`` or ``references/`` (untracked files) is never
+cached: what its tests depend on is not known. Only passes are remembered, for at most
+:data:`MAX_AGE_DAYS` days: the last :data:`DIGESTS_KEPT` input states a test passed with, so that
+undoing an edit does not run it again.
 
 The cache is local (``work/test-cache/``, never committed) and is not used when ``CI`` is set,
 with ``--no-test-cache`` or with ``TBX_TEST_CACHE=0``: continuous integration always runs every
@@ -44,8 +46,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "work" / "test-cache"
 STATE_FILE = CACHE_DIR / "results.json"
-VERSION = 2
+VERSION = 3
 MAX_AGE_DAYS = 7
+DIGESTS_KEPT = 4
 
 #: the data directories: a test reading one depends on all of them
 DATA_ROOTS = ("content", "data", "lean", "notes", "monographs", "journal", "staging")
@@ -61,7 +64,7 @@ _BASE_FILES = ("pyproject.toml", "uv.lock", ".python-version")
 _EXCLUDED_DIRS = ["__pycache__", ".lake", "target", "node_modules", ".venv", ".git"]
 #: top-level entries that are not inputs at all
 _IGNORED = ("_site", "node_modules", ".venv", ".git", ".pytest_cache", ".ruff_cache", ".mypy_cache")
-TIERS = ("code", "full", "all")
+TIERS = ("code", "full", "data", "all")
 
 _ROOT_PREFIX = str(ROOT) + os.sep
 _PROCESS_EVENTS = frozenset({"subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn"})
@@ -255,12 +258,13 @@ def compute_inputs() -> dict | None:
 
     base = _hash([f"{VERSION}", str(sys.version_info[:3])] + of("base"))
     full = _hash([base] + of("py") + of("rest"))
-    everything = _hash([full] + of("data"))
+    data = of("data")
+    everything = _hash([full] + data)
     closures = import_closures(test_modules)
     keys = {}
     for test, closure in closures.items():
         code = _hash([base] + [f"{m}={digests['py:' + m]}" for m in closure])
-        keys[test] = {"code": code, "full": full, "all": everything}
+        keys[test] = {"code": code, "full": full, "data": _hash([code] + data), "all": everything}
     return {"keys": keys, "closures": closures}
 
 
@@ -285,9 +289,14 @@ def _enabled(config) -> bool:
 
 
 def _raise(a: str | None, b: str) -> str:
-    """The higher of two tiers (``never`` above all)."""
-    order = (*TIERS, "never")
-    return b if a is None or order.index(b) > order.index(a) else a
+    """The least tier that has the inputs of both (``never`` above all)."""
+    if a is None or a == b or a == "code":
+        return b
+    if b == "code":
+        return a
+    if "never" in (a, b):
+        return "never"
+    return "all"  # two different tiers above ``code``
 
 
 class ResultCache:
@@ -315,10 +324,10 @@ class ResultCache:
         if rec is None or time.time() - rec.get("time", 0) > MAX_AGE_DAYS * 86400:
             return False
         tier = rec["tier"]
-        needed = _raise(self.state["modules"].get(_file_of(nodeid)), "all" if integration else "code")
+        needed = _raise(self.state["modules"].get(_file_of(nodeid)), "data" if integration else "code")
         if needed != tier:
             return False
-        return rec["digest"] == self._digest(nodeid, tier)
+        return self._digest(nodeid, tier) in rec["digests"]
 
     @pytest.hookimpl(trylast=True)
     def pytest_collection_modifyitems(self, config, items) -> None:
@@ -340,7 +349,7 @@ class ResultCache:
         for path in _opened.get(file, ()):
             top = path.split("/", 1)[0]
             if top in DATA_ROOTS:
-                tier = _raise(tier, "all")
+                tier = _raise(tier, "data")
             elif top in UNTRACKED_ROOTS:
                 if not (_ROOT_PREFIX + path).startswith(_OWN_CACHES):
                     return "never"
@@ -418,12 +427,19 @@ class ResultCache:
         now = time.time()
         for nodeid, outcomes in self.outcomes.items():
             file = _file_of(nodeid)
-            tier = _raise(modules.get(file), "all" if nodeid in self.integration else "code")
+            tier = _raise(modules.get(file), "data" if nodeid in self.integration else "code")
             digest = None if tier == "never" else self._digest(nodeid, tier)
-            if digest is None or outcomes != ["passed", "passed", "passed"]:
+            if digest is None:
                 tests.pop(nodeid, None)
                 continue
-            tests[nodeid] = {"tier": tier, "digest": digest, "time": now}
+            rec = tests.get(nodeid)
+            kept = [d for d in rec["digests"] if d != digest] if rec is not None and rec["tier"] == tier else []
+            if outcomes == ["passed", "passed", "passed"]:
+                kept.append(digest)
+            if kept:
+                tests[nodeid] = {"tier": tier, "digests": kept[-DIGESTS_KEPT:], "time": now}
+            else:
+                tests.pop(nodeid, None)
         # forget tests whose digests are long out of date (renamed or deleted tests among them)
         for nodeid in [n for n, rec in tests.items() if now - rec.get("time", 0) > 4 * MAX_AGE_DAYS * 86400]:
             del tests[nodeid]

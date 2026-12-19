@@ -2704,7 +2704,11 @@ class Site:
         self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
         if self.lean_dir is None:
             return
-        self.lean_modules = load_library(self.lean_dir, self.repo_root)
+        # the real library's parsed modules are kept from one build to the next
+        parse_cache = None
+        if os.environ.get("TBX_SITE_CACHE", "1") != "0" and self.lean_dir == CONTENT_DIR.resolve().parent / "lean":
+            parse_cache = CONTENT_DIR.resolve().parent / "work" / "site-cache" / "lean-parse.pkl"
+        self.lean_modules = load_library(self.lean_dir, self.repo_root, parse_cache=parse_cache)
         for m in self.lean_modules:
             self.lean_module[m.name] = m
             for d in m.decls:

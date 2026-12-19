@@ -7,6 +7,7 @@ and [`../theory-pipeline.md`](../theory-pipeline.md).
 ```sh
 uv sync
 uv run pytest                                          # unit tests + data-integrity tests, in parallel (-n 0: serial, or one test)
+uv run pytest --no-test-cache                          # ... including the tests that passed with the same inputs before
 uv run pytest -m 'not integration'                      # broad synthetic development checks
 uv run python -m topology_by_example.check             # validate steen-seebach-2e (the default)
 uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction

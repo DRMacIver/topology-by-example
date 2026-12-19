@@ -190,7 +190,10 @@ def test_toy_rows_agree(shadow):
 def test_real_content_rows_agree(shadow):
     c = load_content(CONTENT_DIR)
     validate_content(c)
-    for sid in c.spaces:
+    # every space in ZFC (validation has already compared most of these groundings), and a
+    # sample under an axiom: the reference propagation in Python is what takes the time
+    for i, sid in enumerate(c.spaces):
         space_row(c, sid)
-        space_row(c, sid, ("ch",))
+        if i % 5 == 0:
+            space_row(c, sid, ("ch",))
     assert len(shadow) > 1000

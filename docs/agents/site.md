@@ -73,7 +73,22 @@ workflow), sharing the computed `Site`; otherwise (a pytest-xdist worker has exe
 thread) they are spawned and receive the `Site` pickled without its renderer and template
 environment (`Site.__getstate__`).
 
-**Memory.** Building the `Site` for the real content takes about 1.3 GB (measured 2026-12-14), and
+**Incremental build.** `site build` (unless `--clean`) and `build_site(..., incremental=True)`
+keep, under `work/site-cache/<key>/`, content digests of every build input (`site/incremental.py`:
+BLAKE3 over `content/`, the package, templates, static files, `data/`, `lean/`, `notes/`,
+monographs and the journal, computed in Rust with a stat cache, about 0.2 s), the pickled `Site`
+and the page scans. A build whose inputs are all unchanged, with its output still in place,
+returns in under a second without loading anything (`BuildResult.site` unpickles the model only
+if asked for); edits to templates, static files or journal articles re-render the affected pages;
+any other change rebuilds. The parsed Lean modules are kept separately
+(`work/site-cache/lean-parse.pkl`, keyed on each source file's hash), so a rebuild after a content
+edit does not parse the library again.
+
+While the workers render, the parent renders the native (Lean module) pages and writes the data
+files (`Site.write_data`); what that appends to the exclusions is kept after what the pages
+append, as in the serial build.
+
+**Memory.** Building the `Site` for the real content takes about 2.3 GB (measured 2026-12-19), and
 each spawned render worker holds a copy. What keeps it there:
 
 - *Derived-value caches are shared between the content views.* `full`, `pub` and `c` are filters
