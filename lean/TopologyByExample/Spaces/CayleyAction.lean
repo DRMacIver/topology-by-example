@@ -48,6 +48,16 @@ theorem shift_pow (a : G) (k : ℕ) (z : Space G n J weak) :
   | zero => rw [pow_zero, shift_one, iterate_zero_apply]
   | succ k ih => rw [pow_succ', shift_mul, ih, iterate_succ_apply']
 
+/-- The number of homeomorphisms is finite when the group is finite. -/
+theorem homeo_finite [Finite G] : FiniteHomeomorphismGroup (Space G n J weak) :=
+  ⟨Finite.of_surjective _ (shift_bijective G n J weak).2⟩
+
+/-- Even with an extra fixed vertex there are nonidentity translations. -/
+theorem homeo_nontrivial : ¬RigidSpace (Space G n J weak) := by
+  intro h
+  obtain ⟨a, b, hab⟩ := exists_pair_ne G
+  exact hab ((shift_bijective G n J weak).1 ((h.out _).trans (h.out _).symm))
+
 theorem homeo_infinite [Infinite G] : ¬FiniteHomeomorphismGroup (Space G n J weak) := by
   rintro ⟨h⟩
   exact infinite_range_of_injective (shift_bijective G n J weak).1 (Set.toFinite _)
