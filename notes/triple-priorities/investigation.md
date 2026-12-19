@@ -138,5 +138,13 @@ The diagonal argument closes a small set of centres under countable
 families of diagonal sections. The Choquet argument forces each
 nonempty irreducible closed set to be a point closure.
 
+## Sixth checkpoint
+
+Rank 394 follows from [coherent k₃-spaces being KC](../../content/theorems/coherent-k3-space-implies-kc-space.md).
+Each compact subset meets every compact Hausdorff test space in a
+compact, hence relatively closed, subset. This one implication removes
+59,725,926,887,331,122 further ZFC profiles on the same base, at least
+1.2356% of the remainder.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

@@ -278,6 +278,8 @@ cover selection and Markov strategies for P-spaces.
 compact clopen sets.
 `Theorems/DiagonalExtent.lean` and `Theorems/ChoquetSobriety.lean` apply Gδ
 hypotheses to cardinal bounds and generic points.
+`Theorems/CoherentKThree.lean` proves closedness of compact sets by testing
+on compact Hausdorff subspaces.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
