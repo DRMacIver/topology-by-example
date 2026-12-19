@@ -47,10 +47,7 @@
 <section aria-labelledby="{{ A('facts-h') }}">
   <{{ h2 }} id="{{ A('facts-h') }}">Facts</{{ h2 }}>
   <ul class="facts-list">
-  {% for cell in facts %}
-    <li>{% if cell.value == "unknown" %}Whether {{ site.predicate(cell.property, true, subject="it", root=root) }}{% else %}{{ site.predicate(cell.property, cell.value != "false", root=root, initial=true) }}{% endif %}{% if cell.value == "independent" %} (independent of ZFC){% endif %} — <a href="#{{ A('p-' ~ cell.property) }}">{{ site.how_text(cell) }}</a>{{ site.draft_html(cell.status) }}{{ site.witness_only_html(cell) }}</li>
-  {% endfor %}
-  </ul>
+{{ site.facts_list_html(rid, facts, root) }}  </ul>
 </section>
 {% endif %}
 

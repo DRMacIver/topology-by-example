@@ -2119,6 +2119,21 @@ class Site:
                 groups.setdefault(t.operator, []).append(t)
         return [(oid, groups[oid]) for oid in sorted(self.c.operators) if oid in groups]
 
+    def facts_list_html(self, sid: str, cells: list[Cell], root: str) -> Markup:
+        """The items of the list of a space's facts (``_space_body.html``): what the space is,
+        linked to the property, and how that is known, linked to the proof on the page."""
+        predicate, how_text, draft, witness, anchor = (
+            self.predicate, self.how_text, self.draft_html, self.witness_only_html, self.anchor)
+        out = []
+        for cell in cells:
+            p, value = cell.property, cell.value
+            what = (f'Whether {predicate(p, True, subject="it", root=root)}' if value == "unknown"
+                    else str(predicate(p, value != "false", root=root, initial=True)))
+            out.append(f'    <li>{what}{" (independent of ZFC)" if value == "independent" else ""} — '
+                       f'<a href="#{escape(anchor(sid, "p-" + p))}">{escape(how_text(cell))}</a>'
+                       f'{draft(cell.status)}{witness(cell)}</li>\n')
+        return Markup("".join(out))
+
     def derived_uses_html(self, cells: list[Cell], root: str) -> Markup:
         """The items of a theorem page's list of the values it gives (``theorem.html``): the
         space, and what it is shown to be, linked to the proof on the space's page."""

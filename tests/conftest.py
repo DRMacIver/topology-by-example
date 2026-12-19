@@ -10,9 +10,12 @@ from result_cache import pytest_addoption, pytest_configure, pytest_configure_no
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
-# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). Each render
-# process holds its own copy of the site (about 3 GB), so the test suite renders in one process
-# unless told otherwise: the build is slower but its memory stays near the cost of loading the site.
+# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). A pytest-xdist
+# worker has other threads, so it could only start them with ``spawn``: each would unpickle the
+# site for itself (about 9 s and 1.4 GB each, measured 2026-12-19; forked ones still take about
+# 1.2 GB each as reference counts un-share the pages), while the other test workers already use
+# every core. So the test suite renders in one process unless told otherwise; that build writes
+# and scans its pages on a thread of the extension (``build.PAGE_SINK``).
 if os.environ.get("PYTEST_XDIST_WORKER") and "TBX_SITE_JOBS" not in os.environ:
     os.environ["TBX_SITE_JOBS"] = "1"
 
