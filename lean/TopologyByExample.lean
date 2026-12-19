@@ -2025,6 +2025,7 @@ public import TopologyByExample.Theorems.KnasterQuotientLindelof
 public import TopologyByExample.Theorems.LargeStoneCech
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Main
+public import TopologyByExample.Theorems.LayerRefinement
 public import TopologyByExample.Theorems.LeafBundle001
 public import TopologyByExample.Theorems.LeafBundle002
 public import TopologyByExample.Theorems.LeafBundle003
@@ -2090,6 +2091,7 @@ public import TopologyByExample.Theorems.LocalPathlessCompactness
 public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Theorems.LocallyCompactMA
 public import TopologyByExample.Theorems.LocallyCompactTightness
+public import TopologyByExample.Theorems.LocallyCountableLayers
 public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
 public import TopologyByExample.Theorems.LuzinSets
@@ -2237,6 +2239,7 @@ public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.ParaLindelofShrinking
 public import TopologyByExample.Theorems.ParacompactClosedPoints
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.ParacompactRelative
