@@ -44,10 +44,29 @@ _PRESENTATION = frozenset({"body", "path", "name", "aliases", "references", "cro
                           "literature_search", "abbreviation", "negation", "consistency"})
 
 
+#: the values that are their own mathematical content
+_PLAIN = frozenset({str, int, bool, float, type(None)})
+#: for each class of record met: the names of its mathematical fields
+_MATHEMATICAL_FIELDS: dict[type, tuple[str, ...]] = {}
+
+
 def _mathematical(value: Any) -> Any:
+    # (asked of every value of every record, some hundreds of thousands of times for a content:
+    # the commonest kinds are told by their exact type first; the general tests follow)
+    kind = type(value)
+    if kind in _PLAIN:
+        return value
+    if kind is tuple or kind is list:
+        return [v if type(v) in _PLAIN else _mathematical(v) for v in value]
+    names = _MATHEMATICAL_FIELDS.get(kind)
+    if names is not None:
+        return {name: _mathematical(getattr(value, name)) for name in names}
     if is_dataclass(value):
-        return {f.name: _mathematical(getattr(value, f.name)) for f in fields(value)
-                if not f.name.startswith("_") and f.name not in _PRESENTATION}
+        names = tuple(f.name for f in fields(value)
+                      if not f.name.startswith("_") and f.name not in _PRESENTATION)
+        if not isinstance(value, type):
+            _MATHEMATICAL_FIELDS[kind] = names
+        return {name: _mathematical(getattr(value, name)) for name in names}
     if isinstance(value, dict):
         return {str(k): _mathematical(v) for k, v in sorted(value.items())}
     if isinstance(value, (tuple, list)):
@@ -469,9 +488,12 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
     return Open(questions[0][0]) if questions else Unresolved("candidate has no recorded unconditional witness or researched question")
 
 
-def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None):
+def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None,
+                 digest: str | None = None):
+    """``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
     from .slices import SliceReport, Unresolved, Refuted
-    problems = list(prechecked_problems) if prechecked_problems is not None else proof_problems(c, s, lean_dir)
+    problems = (list(prechecked_problems) if prechecked_problems is not None
+                else proof_problems(c, s, lean_dir, digest))
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
     for row, witness in witnesses.items():

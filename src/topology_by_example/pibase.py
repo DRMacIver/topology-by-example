@@ -132,6 +132,43 @@ def formula_properties(f: Formula) -> list[str]:
 
 def evaluate(f: Formula, values: Mapping[str, bool]) -> bool | None:
     """Three-valued evaluation: True, False, or None (unknown)."""
+    # (the deduction asks this of each theorem over and over: the atoms of a conjunction or a
+    # disjunction are read in place, and a formula of the plain classes is told by its class)
+    kind = f.__class__
+    if kind is Atom:
+        v = values.get(f.property)
+        return None if v is None else v == f.value
+    if kind is And:
+        has_none = False
+        for s in f.subs:
+            if s.__class__ is Atom:
+                v = values.get(s.property)
+                r = None if v is None else v == s.value
+            else:
+                r = evaluate(s, values)
+            if r is False:
+                return False
+            if r is None:
+                has_none = True
+        return None if has_none else True
+    if kind is Or:
+        has_none = False
+        for s in f.subs:
+            if s.__class__ is Atom:
+                v = values.get(s.property)
+                r = None if v is None else v == s.value
+            else:
+                r = evaluate(s, values)
+            if r is True:
+                return True
+            if r is None:
+                has_none = True
+        return None if has_none else False
+    return _evaluate(f, values)
+
+
+def _evaluate(f: Formula, values: Mapping[str, bool]) -> bool | None:
+    """:func:`evaluate`, for any formula (a subclass of the formula classes too)."""
     if isinstance(f, Atom):
         v = values.get(f.property)
         return None if v is None else v == f.value
@@ -248,6 +285,8 @@ class PiBase:
     _deductions: dict[str, Deduction] = field(default_factory=dict, repr=False)
     _asserted_index: tuple[int, dict[str, dict[str, bool]]] | None = field(default=None, init=False, repr=False, compare=False)
     _prover_index: tuple[int, list[PiTheorem], dict[str, list[PiTheorem]]] | None = field(default=None, init=False, repr=False, compare=False)
+    #: what the provers of this snapshot's theorems share (``Prover.parts``)
+    _prover_parts: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
     def asserted(self, space: str) -> dict[str, bool]:
         """The asserted traits of ``space``: property uid -> value."""
@@ -276,13 +315,15 @@ class PiBase:
         """Deduce every trait of ``space`` (cached)."""
         if space not in self._deductions:
             theorems, by_property = self._get_prover_index()
-            self._deductions[space] = Prover(theorems, self.asserted(space), by_property=by_property).run()
+            self._deductions[space] = Prover(theorems, self.asserted(space), by_property=by_property,
+                                             parts=self._prover_parts).run()
         return self._deductions[space]
 
     def refute(self, literals: Mapping[str, bool]) -> Proof | None:
         """If the theorems refute the conjunction ``literals``, the proof; else None."""
         theorems, by_property = self._get_prover_index()
-        return Prover(theorems, literals, by_property=by_property).run().contradiction_proof()
+        return Prover(theorems, literals, by_property=by_property,
+                      parts=self._prover_parts).run().contradiction_proof()
 
 
 # ---------------------------------------------------------------------------
@@ -632,7 +673,11 @@ def _build_by_property(theorems: Sequence[PiTheorem]) -> dict[str, list[PiTheore
 
 class Prover:
     def __init__(self, theorems: Iterable[PiTheorem], given: Mapping[str, bool], *,
-                 by_property: Mapping[str, list[PiTheorem]] | None = None):
+                 by_property: Mapping[str, list[PiTheorem]] | None = None, parts: dict | None = None):
+        #: for a theorem applied before, by ``id``: the theorem, the properties of its two sides
+        #: and the negation of its hypothesis (the same each time it is applied: several provers
+        #: of the same theorems may share them)
+        self.parts: dict[int, tuple] = {} if parts is None else parts
         self.theorems = list(theorems)
         self.by_property = by_property if by_property is not None else _build_by_property(self.theorems)
         self.values: dict[str, bool] = dict(given)
@@ -661,10 +706,16 @@ class Prover:
             raise _Contradicted(
                 Contradiction(t.uid, tuple(dict.fromkeys(formula_properties(t.when) + formula_properties(t.then))))
             )
-        if av is True:
-            self._force(t.uid, t.then, formula_properties(t.when))
-        elif cv is False:
-            self._force(t.uid, negate(t.when), formula_properties(t.then))
+        if av is True or cv is False:
+            parts = self.parts.get(id(t))
+            if parts is None or parts[0] is not t:
+                parts = self.parts[id(t)] = (t, formula_properties(t.when), formula_properties(t.then),
+                                             negate(t.when))
+            # (the lists of properties are read, never changed)
+            if av is True:
+                self._force(t.uid, t.then, parts[1])
+            else:
+                self._force(t.uid, parts[3], parts[2])
 
     def _force(self, uid: str, f: Formula, support: list[str]) -> None:
         if isinstance(f, Atom):

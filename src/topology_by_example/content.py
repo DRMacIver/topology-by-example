@@ -26,6 +26,7 @@ import contextlib
 import functools
 import gc
 import heapq
+import os
 import re
 from copy import deepcopy
 from dataclasses import dataclass, field, fields
@@ -2268,7 +2269,6 @@ def _load_space(c: Content, d: Path) -> None:
     for path in sorted(d.glob("*.md")):
         if path.name == "index.md":
             continue
-        rel = _rel(path, root)
         try:
             meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
             _check_keys(meta, VALUE_KEYS)
@@ -2306,7 +2306,7 @@ def _load_space(c: Content, d: Path) -> None:
             sp.values[path.stem] = Value(sid, path.stem, value, tuple(cases), status, lean, proof, _sources(meta),
                                          vbody, path, _references(meta), problem)
         except _Bad as exc:
-            c.problems.append(f"{rel}: {exc}")
+            c.problems.append(f"{_rel(path, root)}: {exc}")
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
         if sub.name != RESULTS_DIR:
             c.problems.append(f"{_rel(sub, root)}: a space directory holds only value files and {RESULTS_DIR}/")
@@ -2319,9 +2319,8 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
         return
     found: list[SpaceResult] = []
     for path in sorted(p for p in d.iterdir() if not p.name.startswith(".")):
-        rel = _rel(path, c.root)
         if path.is_dir() or path.suffix != ".md":
-            c.problems.append(f"{rel}: {RESULTS_DIR}/ holds only result files <id>.md")
+            c.problems.append(f"{_rel(path, c.root)}: {RESULTS_DIR}/ holds only result files <id>.md")
             continue
         try:
             meta, body = split_front_matter(path.read_text(encoding="utf-8"))
@@ -2335,7 +2334,7 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
             found.append(SpaceResult(sp.id, path.stem, _str(meta, "name"), status, lean, _str_list(meta, "axioms"),
                                      order, _sources(meta), body, path, _references(meta)))
         except _Bad as exc:
-            c.problems.append(f"{rel}: {exc}")
+            c.problems.append(f"{_rel(path, c.root)}: {exc}")
     found.sort(key=lambda r: (r.order is None, r.order or 0, r.id))
     sp.results = {r.id: r for r in found}
 
@@ -3659,7 +3658,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                     profile(premises(c, sid), items)
             except (ValueError, yaml.YAMLError) as exc:
                 problems.append(f"cardinals.yaml: {exc}")
-    rel = lambda p: str(_rel(p, c.root))  # noqa: E731
+    root_prefix = str(c.root) + os.sep
+
+    def rel(p: Path) -> str:
+        # (asked for every record, and its answer mostly unused: a path under the root, as nearly
+        # all are, is told by its text, which is the root's, a separator and the relative path)
+        text = str(p)
+        if text.startswith(root_prefix) and type(p) is type(c.root):
+            return text[len(root_prefix):]
+        return str(_rel(p, c.root))
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),
@@ -4630,10 +4637,83 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     row = space_row(c, sid)
     if pid in row.derivations or pid in c.spaces[sid].values:
         return ()
+    return _row_cases(c, sid, pid, row, {})
+
+
+def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[DerivedCase, ...]:
+    """:func:`derived_cases` of a property that ``row``, the row of ``sid`` in ZFC, gives no
+    value, the space recording none. ``state`` is the caller's, empty at first and passed again
+    for the other properties of the same space while the content is not changed: it holds what
+    is the same for all of them."""
     key = (sid, pid)
-    cache = c.__dict__.setdefault('_derived_case_cache', {})
-    if key in cache and cache[key][0] is row:
-        return cache[key][1]
+    cache = state.get("cache")
+    if cache is None:
+        cache = state["cache"] = c.__dict__.setdefault('_derived_case_cache', {})
+    hit = cache.get(key)
+    if hit is not None and hit[0] is row:
+        return hit[1]
+    sp_info = state.get("info")
+    if sp_info is None:
+        sp_info = state["info"] = _case_axioms(c, sid, row)
+    viable_aids, branch_rows = sp_info[1], sp_info[2]
+    if not viable_aids:
+        cache[key] = (row, ())
+        return ()
+
+    def reconstructible(space, prop, axioms, minimum, seen=frozenset()):
+        key = space, prop
+        if key in seen or space not in c.spaces:
+            return False
+        branch = space_row(c, space, axioms)
+        d = branch.derivations.get(prop)
+        if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
+            return False
+        if d.asserted:
+            return True
+        theorem = c.theorems.get(d.theorem)
+        if theorem is None or theorem.kind not in ("implication", "transfer"):
+            return False
+        return all(reconstructible(subj, p, axioms, minimum, seen | {key})
+                   and space_row(c, subj, axioms).derivations[p].value == value
+                   for subj, p, value in d.premises)
+
+    answer = ()
+    for aid in viable_aids:
+        literals = (aid, '~' + aid)
+        branches = branch_rows.get(aid, branch_rows)
+        if branches is branch_rows:  # not asked yet, for any property of the space
+            if any(_branch_adds_nothing(c, sid, a) for a in literals):
+                branches = None  # (a branch that decides nothing new leaves pid undecided)
+            else:
+                branches = [space_row(c, sid, (a,)) for a in literals]
+                if any(branch.contradictions for branch in branches):
+                    branches = None
+            branch_rows[aid] = branches
+        if branches is None:
+            continue
+        ds = [branch.derivations.get(pid) for branch in branches]
+        if any(d is None for d in ds):
+            continue
+        if ds[0].value == ds[1].value:
+            continue
+        if not all(reconstructible(sid, pid, (a,), STATUS_RANK[d.status])
+                   for a, d in zip(literals, ds)):
+            continue
+        pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))
+        if all(cs.status == "lean" for cs in pair):
+            answer = pair
+            break
+        if not answer:
+            answer = pair
+    cache[key] = (row, answer)
+    return answer
+
+
+def _case_axioms(c: Content, sid: str, row: Row) -> tuple:
+    """``(row, axioms, rows)`` for ``row``, the row of ``sid`` in ZFC: the axioms that, with
+    their negations, may decide a property the row leaves open, and for those of them asked
+    so far (by :func:`_row_cases`) the rows under the axiom and under its negation, or None
+    where the pair decides nothing. Kept with the row's identity, as the cases themselves."""
     ac = _axiom_cache(c)
     sp_info = ac["space_info"].get(sid)
     if sp_info is None or sp_info[0] is not row:
@@ -4694,52 +4774,9 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
                 if both_active:
                     viable_list.append(aid)
             viable = tuple(viable_list)
-        sp_info = (row, viable)
+        sp_info = (row, viable, {})
         ac["space_info"][sid] = sp_info
-    viable_aids = sp_info[1]
-    if not viable_aids:
-        cache[key] = (row, ())
-        return ()
-
-    def reconstructible(space, prop, axioms, minimum, seen=frozenset()):
-        key = space, prop
-        if key in seen or space not in c.spaces:
-            return False
-        branch = space_row(c, space, axioms)
-        d = branch.derivations.get(prop)
-        if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
-            return False
-        if d.asserted:
-            return True
-        theorem = c.theorems.get(d.theorem)
-        if theorem is None or theorem.kind not in ("implication", "transfer"):
-            return False
-        return all(reconstructible(subj, p, axioms, minimum, seen | {key})
-                   and space_row(c, subj, axioms).derivations[p].value == value
-                   for subj, p, value in d.premises)
-
-    answer = ()
-    for aid in viable_aids:
-        literals = (aid, '~' + aid)
-        if any(_branch_adds_nothing(c, sid, a) for a in literals):
-            continue  # (a branch that decides nothing new leaves pid undecided)
-        branches = [space_row(c, sid, (a,)) for a in literals]
-        ds = [branch.derivations.get(pid) for branch in branches]
-        if any(branch.contradictions for branch in branches) or any(d is None for d in ds):
-            continue
-        if ds[0].value == ds[1].value:
-            continue
-        if not all(reconstructible(sid, pid, (a,), STATUS_RANK[d.status])
-                   for a, d in zip(literals, ds)):
-            continue
-        pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))
-        if all(cs.status == "lean" for cs in pair):
-            answer = pair
-            break
-        if not answer:
-            answer = pair
-    cache[key] = (row, answer)
-    return answer
+    return sp_info
 
 
 def _undetermined(c: Content, sid: str) -> tuple[Row, list[str]]:
@@ -4749,14 +4786,17 @@ def _undetermined(c: Content, sid: str) -> tuple[Row, list[str]]:
     return row, [pid for pid in c.properties if pid not in row.derivations and pid not in values]
 
 
+@_without_collection
 def derived_case_table(c: Content, sids: Iterable[str]) -> dict[tuple[str, str], tuple[DerivedCase, ...]]:
     """:func:`derived_cases` of every property of these spaces without a value, where there are
     any: what :func:`adopt_derived_cases` takes, so that the rows under each axiom (most of the
     work of :func:`grid` and :func:`all_facts`) can be derived in other processes."""
     out = {}
     for sid in sids:
-        for pid in _undetermined(c, sid)[1]:
-            cases = derived_cases(c, sid, pid)
+        row, pids = _undetermined(c, sid)
+        state: dict = {}
+        for pid in pids:
+            cases = _row_cases(c, sid, pid, row, state)
             if cases:
                 out[sid, pid] = cases
     return out
@@ -4825,19 +4865,22 @@ def book_claims() -> dict[str, dict[tuple[int, str], Any]]:
 _BOOK_VALUE = {"has": "true", "lacks": "false"}
 
 
+@_without_collection
 def grid(c: Content, refs: References | None = None, books: Mapping | None = None) -> list[Cell]:
     """Every (space, main property) cell, in content order, with what the sources say and flags.
     Secondary properties are not columns of the grid: see :func:`facts`."""
     refs = refs or References()
     deductions: dict = {}
     cells = []
+    main_properties = c.main_properties
     for sid, sp in c.spaces.items():
         row = space_row(c, sid)
         only = witness_only(c, sid)
-        for pid, p in c.main_properties.items():
+        state: dict = {}  # of _row_cases, for this space
+        for pid, p in main_properties.items():
             v = sp.values.get(pid)
             d = row.derivations.get(pid)
-            cases = derived_cases(c, sid, pid) if v is None and d is None else ()
+            cases = _row_cases(c, sid, pid, row, state) if v is None and d is None else ()
             recorded_unknown = v is not None and v.value == "unknown"
             if v is not None and v.value == "independent":
                 value, status = "independent", v.status
@@ -4883,6 +4926,7 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
     row = space_row(c, sid, axioms)
     only = witness_only(c, sid, axioms)
     member = sp.family is not None
+    state: dict = {}  # of _row_cases, for this space (row is its row in ZFC where it is asked)
     out = []
     for pid in c.secondary_properties:
         v = sp.values.get(pid)
@@ -4892,7 +4936,7 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
         elif d is not None:
             out.append(Cell(sid, pid, "true" if d.value else "false", d.status, d, False, {}, [],
                             witness_only=pid in only))
-        elif not axioms and v is None and (cases := derived_cases(c, sid, pid)):
+        elif not axioms and v is None and (cases := _row_cases(c, sid, pid, row, state)):
             out.append(Cell(sid, pid, "independent", min((cs.status for cs in cases), key=STATUS_RANK.get),
                             None, False, {}, [], witness_only=member, cases=cases))
         elif v is not None and v.value == "unknown":

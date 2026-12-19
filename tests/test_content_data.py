@@ -36,6 +36,15 @@ def refs():
     return load_references()
 
 
+@pytest.fixture(scope="module")
+def digest(content):
+    """The hash of the content's mathematical records, which every sparse study's projection is
+    checked to have been made from: the tests of this module do not change the content."""
+    from topology_by_example.sparse_studies import input_digest
+
+    return input_digest(content)
+
+
 def test_explicit_pibase_coverage(content, refs):
     """Every assertion must have a proof or a documented opposite result."""
     from topology_by_example.pibase_coverage import coverage
@@ -96,9 +105,9 @@ def test_grid_complete(cells):
 @pytest.mark.parametrize("slice_id", sorted(
     p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
 ))
-def test_slice_check(content, slice_id):
+def test_slice_check(content, digest, slice_id):
     s = content.slices[slice_id]
-    rep = check_slice(content, s)
+    rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
         from topology_by_example.sparse_studies import enumerate_candidates
@@ -237,15 +246,18 @@ def test_skipped_branches_decide_nothing_new(content):
     from topology_by_example.content import _axiom_cache, derived_cases, space_row
     from topology_by_example.site.publish import lean_only
 
+    from topology_by_example.content import no_collection
+
     verified = lean_only(content)
-    for c in (content, verified):
-        for sid in c.spaces:
-            for pid in c.property_order:
-                derived_cases(c, sid, pid)
-        skipped = [k for k, (_, plain) in _axiom_cache(c).get("adds_nothing", {}).items() if plain]
-        assert skipped
-        for sid, literal in skipped:
-            base, branch = space_row(c, sid), space_row(c, sid, (literal,))
-            assert not branch.contradictions, (sid, literal)
-            assert ({p: d.value for p, d in branch.derivations.items()}
-                    == {p: d.value for p, d in base.derivations.items()}), (sid, literal)
+    with no_collection():  # (the rows under every axiom of every space are made and kept)
+        for c in (content, verified):
+            for sid in c.spaces:
+                for pid in c.property_order:
+                    derived_cases(c, sid, pid)
+            skipped = [k for k, (_, plain) in _axiom_cache(c).get("adds_nothing", {}).items() if plain]
+            assert skipped
+            for sid, literal in skipped:
+                base, branch = space_row(c, sid), space_row(c, sid, (literal,))
+                assert not branch.contradictions, (sid, literal)
+                assert ({p: d.value for p, d in branch.derivations.items()}
+                        == {p: d.value for p, d in base.derivations.items()}), (sid, literal)
