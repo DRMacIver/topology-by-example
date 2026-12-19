@@ -187,6 +187,21 @@ def test_markdown_random_emphasis(seed):
     assert handled > 100
 
 
+_MD_LISTS = ["- ", "- ", "* ", "+ ", "-", "a", "b c", "`x`", "*e*", "\n", "\n", "\n\n", "  ", "    ", " ", "1. ", "# ", "> ",
+             "@@TBXMATH0@@", "é", "- - ", "---", "[x]", ".", ":"]
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_markdown_random_lists(seed):
+    """Bulleted lists, densely: tight lists are in the native subset, the rest must be refused."""
+    rnd = random.Random(seed)
+    handled = 0
+    for _ in range(500):
+        text = "".join(rnd.choice(_MD_LISTS) for _ in range(rnd.randint(0, 14)))
+        handled += check_markdown(text, rnd.choice([0, 1]))
+    assert handled > 100
+
+
 _MD_LINKS = ["a", "b c", " ", "[", "]", "(", ")", "[x](y.md)", "[x](y.md#f)", "[`c`](https://e.org/a_b)",
              "[a *b*](../z.md)", "[x](<y z>)", '[x](y "t")', "[x][y]", "![i](p.png)", "[x]( y.md )", "[a](b(c)d)",
              "*", "_", "`", "\n", "\n\n", "$x_1$", "<", "&", "é", "[x](#frag)", "[x]()", "[[x](y)](z)"]

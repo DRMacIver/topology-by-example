@@ -470,6 +470,60 @@ fn render_inlines(out: &mut String, xs: &[Inline<'_>]) {
 enum Block<'a> {
     Para(&'a str),
     Heading(usize, &'a str),
+    /// a tight bulleted list: the text of each item
+    List(Vec<String>),
+}
+
+/// A bulleted item's line: the text after `[ ]{0,3}[*+-][ ]+`.
+fn bullet(line: &str) -> Option<&str> {
+    let t = line.trim_start_matches(' ');
+    if line.len() - t.len() > 3 {
+        return None;
+    }
+    let b = t.as_bytes();
+    if matches!(b.first(), Some(b'*' | b'+' | b'-')) && b.get(1) == Some(&b' ') {
+        Some(t[1..].trim_start_matches(' '))
+    } else {
+        None
+    }
+}
+
+/// A numbered item's start: digits, a full stop, a space.
+fn numbered(t: &str) -> bool {
+    let b = t.as_bytes();
+    let digits = b.iter().take_while(|c| c.is_ascii_digit()).count();
+    digits > 0 && b.get(digits) == Some(&b'.') && b.get(digits + 1) == Some(&b' ')
+}
+
+/// The items of a block that starts a bulleted list (`UListProcessor`): `None` if it does not
+/// start one, `Some(None)` if it is a list outside the subset (an item that is empty or starts a
+/// block of its own, a nested or indented line, a heading inside).
+fn bullets(block: &str) -> Option<Option<Vec<String>>> {
+    bullet(block.split('\n').next().unwrap_or(""))?;
+    let mut items: Vec<String> = Vec::new();
+    for line in block.split('\n') {
+        if let Some(text) = bullet(line) {
+            if text.is_empty()
+                || bullet(text).is_some()
+                || numbered(text)
+                || text.starts_with(['#', '>', '<'])
+                // a rule, as an item's whole text
+                || text.bytes().all(|b| matches!(b, b'|' | b':' | b'-' | b' ' | b'=' | b'*' | b'_'))
+            {
+                return Some(None);
+            }
+            items.push(text.to_string());
+            continue;
+        }
+        let t = line.trim_start_matches(' ');
+        if line.len() - t.len() > 3 || t.is_empty() || numbered(t) || t.starts_with(['#', '>', '<']) {
+            return Some(None);
+        }
+        let last = items.last_mut()?;
+        last.push('\n');
+        last.push_str(line);
+    }
+    Some(Some(items))
 }
 
 /// Does any line of the document hold a block construct outside the subset?
@@ -532,7 +586,15 @@ fn blocks(doc: &str) -> Option<Vec<Block<'_>>> {
         if block.is_empty() {
             continue;
         }
-        if special_block_start(block) {
+        if let Some(items) = bullets(block) {
+            // a list after a list is one loose list, which the subset leaves out
+            if block.contains("\n#") || matches!(out.last(), Some(Block::List(_))) {
+                return None;
+            }
+            out.push(Block::List(items?));
+            continue;
+        }
+        if special_block_start(block) || matches!(out.last(), Some(Block::List(_))) && block.starts_with(' ') {
             return None;
         }
         // `HashHeaderProcessor`: the first line starting with '#'
@@ -642,6 +704,16 @@ fn convert_with(src: &str, shift: usize, links: bool) -> Option<String> {
                 render_inlines(&mut out, &xs);
                 out.push_str("</p>");
             }
+            Block::List(items) => {
+                out.push_str("<ul>");
+                for item in items {
+                    let xs = inlines(item, links)?;
+                    out.push_str("\n<li>");
+                    render_inlines(&mut out, &xs);
+                    out.push_str("</li>");
+                }
+                out.push_str("\n</ul>");
+            }
             Block::Heading(level, text) => {
                 let xs = inlines(text, links)?;
                 let n = (level + shift).min(6);
@@ -679,7 +751,10 @@ mod tests {
         assert_eq!(convert("[a] x_y * z", 0).unwrap(), "<p>[a] x_y * z</p>");
         assert!(convert("*a **b** c*", 0).is_none());
         assert!(convert("[a](b)", 0).is_none());
-        assert!(convert("- a\n- b", 0).is_none());
+        assert_eq!(convert("- a\n- b `c`", 0).unwrap(), "<ul>\n<li>a</li>\n<li>b <code>c</code></li>\n</ul>");
+        assert!(convert("- a\n\n- b", 0).is_none());
+        assert!(convert("- a\n    - b", 0).is_none());
+        assert!(convert("1. a", 0).is_none());
         assert_eq!(
             super::convert_links("see [the `x` line](../a/b.md), *ok* [0,1]", 0).unwrap(),
             "<p>see \u{2}../a/b.md\u{3}the <code>x</code> line\u{2}\u{3}, <em>ok</em> [0,1]</p>"

@@ -1970,6 +1970,28 @@ class Site:
         out.append("      </ul>\n")
         return Markup("".join(out))
 
+    def property_column_rows(self, pid: str, root: str) -> Markup:
+        """The rows of the table of a property's value on every space (``property.html``): each
+        space (linked to the proof on its page), the value, and how it is known, as the ``how``
+        macro puts it. Made here, not in the template, for the table has a row for every space."""
+        cells, name, value_html, how_text = self.cell, self.name, self.value_html, self.how_text
+        out = []
+        for sid in self.space_order:
+            cell = cells[(sid, pid)]
+            target = escape(root + self.href("space", sid, "p-" + pid))
+            how = how_text(cell, True)
+            if cell.derivation is None and cell.value != "independent" and not cell.explained:
+                known = how
+            else:
+                known = f'<a href="{target}">{how}</a>'
+                if not cell.explained:
+                    known += str(self.draft_html(cell.status))
+            out.append(f'      <tr data-filter="{escape(self.filter_text("space", sid))}"><th scope="row">'
+                       f'<a href="{target}">{name("space", sid)}</a></th>\n'
+                       f'      <td>{value_html(cell.value)}</td>\n'
+                       f'      <td>{known}\n</td>\n      </tr>\n')
+        return Markup("".join(out))
+
     def witness_only_count(self, sid: str) -> int:
         return sum(1 for p in self.property_order if self.cell[(sid, p)].witness_only)
 
@@ -6216,6 +6238,24 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     return finish
 
 
+def _laps() -> Callable[[str], None]:
+    """With ``TBX_SITE_TIMING`` set, a function that prints the time since its last call (or since
+    this one) under a name, to stderr: where a build's time goes."""
+    import sys
+    import time
+
+    if not os.environ.get("TBX_SITE_TIMING"):
+        return lambda name: None
+    last = [time.perf_counter()]
+
+    def lap(name: str) -> None:
+        now = time.perf_counter()
+        print(f"[site] {name}: {now - last[0]:.1f}s", file=sys.stderr, flush=True)
+        last[0] = now
+
+    return lap
+
+
 def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, config: SiteConfig | None = None,
                sources: Sources | None = None, with_sources: bool = True, jobs: int | None = None,
                scan_resources: bool = False, *, incremental: bool = False,
@@ -6258,9 +6298,11 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         # taken before the build reads its inputs: an edit made while it runs is seen by the next
         fingerprints = inc_mod.compute_fingerprints(content_path, config, with_sources,
                                                     stat_cache=inc_mod._stat_cache(resolved_cache))
+    lap = _laps()
     c = load_content(content_path)
     if sources is None:
         sources = load_sources() if with_sources else Sources()
+    lap("load")
     def invalid(problems: list[str]) -> SiteError:
         return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                          + "\n  ".join(problems))
@@ -6281,6 +6323,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         if problems:  # the model of an invalid content may well fail: say what is invalid
             raise invalid(problems) from None
         raise
+    lap("model")
     if validated is not None:
         problems = validated()
         if problems:
@@ -6297,15 +6340,18 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         else:
             # the workers render while this process renders the native pages and writes the data
             parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))
+        lap("render")
         pages = site.write()
     except BaseException:
         site.discard_output()
         raise
+    lap("write")
     # every page was scanned as it was rendered: the check only resolves the links
     try:
         check = check_output(site.out, site.scans, scan_resources)
     finally:
         site.finish_cleanup()
+    lap("check")
     if check.problems:
         raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
     resources = None if check.resources is None else tuple(check.resources)

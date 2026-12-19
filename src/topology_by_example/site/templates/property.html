@@ -42,13 +42,7 @@
     <caption id="col-cap" class="sr-only">{{ site.name("property", rid) }}: its value on every space, and how it is known</caption>
     <thead><tr><th scope="col">Space</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
-    {% for sid in site.space_order %}{% set cell = site.cell[(sid, rid)] %}
-      <tr data-filter="{{ site.filter_text('space', sid) }}"><th scope="row"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ rid) }}">{{ site.name("space", sid) }}</a></th>
-      <td>{{ site.value_html(cell.value) }}</td>
-      <td>{{ m.how(cell, false) }}</td>
-      </tr>
-    {% endfor %}
-    </tbody>
+{{ site.property_column_rows(rid, root) }}    </tbody>
   </table>
   </div>
 </section>
