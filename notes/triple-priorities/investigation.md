@@ -146,5 +146,21 @@ compact, hence relatively closed, subset. This one implication removes
 59,725,926,887,331,122 further ZFC profiles on the same base, at least
 1.2356% of the remainder.
 
+## Seventh checkpoint
+
+The next three implications on the same base remove at least 1.7975%
+of the remaining ZFC profiles.
+
+| Rank | Argument | Further ZFC rows removed |
+| --- | --- | ---: |
+| 393 | [Local Hausdorffness and hereditary Lindelöfness](../../content/theorems/hereditarily-lindelof-locally-hausdorff-implies-gdelta-points.md) | 9,593,920,284,996,904 |
+| 203 | [Collectionwise normality](../../content/theorems/lindelof-normal-implies-collectionwise-normal.md) | 51,394,835,468,401,396 |
+| 956 | [Open components and ultranormality](../../content/theorems/open-components-ultranormal-implies-strongly-collectionwise-normal.md) | 24,818,792,369,597,601 |
+| | **Total** | **85,807,548,122,995,901** |
+
+A [Suslin line](../../content/spaces/suslin-line/index.md) supplies rank
+353 under the binary Souslin tree assumption. This is conditional
+evidence only.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

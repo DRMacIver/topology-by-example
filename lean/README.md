@@ -280,6 +280,8 @@ compact clopen sets.
 hypotheses to cardinal bounds and generic points.
 `Theorems/CoherentKThree.lean` proves closedness of compact sets by testing
 on compact Hausdorff subspaces.
+`Theorems/LocalGDelta.lean` obtains countable pseudocharacter from Hausdorff charts.
+`Theorems/NormalCovers.lean` treats collectionwise separation.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
