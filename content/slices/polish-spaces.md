@@ -157,6 +157,16 @@ The latter construction uses the
 [product theorem](../theorems/product-weakly-infinite-dimensional-countable-dimensional.md)
 on the part of positive height.
 
+The [arcless attachment](../operators/arcless-attachment.md) uses
+a tree of pseudo-arcs to [force rigidity](../theorems/arcless-attachment-rigidity.md)
+while preserving [total path disconnectedness](../theorems/arcless-attachment-connectedness.md),
+[dimension bounds of at least one](../theorems/arcless-attachment-dimension.md)
+and the [fixed-point property](../theorems/arcless-attachment-fixed-points.md).
+To force dimension greater than one, one can take a
+[product with a nondegenerate continuum](../theorems/product-connected-continuum-dimension.md).
+A nondegenerate connected subset in the other factor suffices, even
+if it contains no nondegenerate compact connected subset.
+
 ## Status of the classification
 
 The classification is partial. A combination left unresolved may still
