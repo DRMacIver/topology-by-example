@@ -2170,6 +2170,7 @@ public import TopologyByExample.Theorems.DenseGraphLindelof
 public import TopologyByExample.Theorems.DenseGraphPaths
 public import TopologyByExample.Theorems.DescendingSpecializations
 public import TopologyByExample.Theorems.Develop
+public import TopologyByExample.Theorems.DiagonalRoots
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
