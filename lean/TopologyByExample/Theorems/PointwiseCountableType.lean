@@ -144,6 +144,11 @@ theorem pointwiseCountableType_kMenger_iff (h : PointwiseCountableType X) :
     Wins .compact .fin .sequence X ↔ Hemicompact X :=
   kMenger_iff_hemicompact (canHitCompact_of_pointwiseCountableType h)
 
+/-- The first-countable case needs no separation assumption. -/
+theorem firstCountable_kMenger_iff [FirstCountableTopology X] :
+    Wins .compact .fin .sequence X ↔ Hemicompact X :=
+  pointwiseCountableType_kMenger_iff pointwiseCountableType_of_firstCountable
+
 /-- The Čech-complete case. -/
 theorem cechComplete_kMenger_iff [CechCompleteSpace X] :
     Wins .compact .fin .sequence X ↔ Hemicompact X :=

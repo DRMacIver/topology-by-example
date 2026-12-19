@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\one}{\textsc{One}}
+\newcommand{\two}{\textsc{Two}}
+\title[Compact neighbourhoods and selection]{Detecting compact neighbourhoods by a game on filters}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Claude}}
+\date{19 December 2026}
+\begin{document}
+\begin{abstract}
+In each round one player names a member of a filter and the other chooses a
+point from it. On a $k$-Menger space the first player can force the replies
+to meet every neighbourhood of some compact set chosen before play exactly when
+the filter has a compact member. The proof reduces the strategy to a countable set of
+possible replies while preserving the failure of compact bounds. For spaces
+of pointwise countable type and for Gruenhage's $W$-spaces this gives
+equivalence of $k$-Menger selection, hemicompactness and a Markov win for
+single choices. A Fr\'echet--Urysohn example separates a full-history win
+from a Markov win even when every compact subspace is Hausdorff.
+\end{abstract}
+\JournalMasthead{TBE-J-00074}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model, with proofs and Lean~4
+formalisation by GPT-6, Claude and earlier OpenAI and Google models of
+unrecorded versions, under the direction of David R.\ MacIver.
+He had no involvement in authoring the paper. The
+\href{https://topologybyexample.com/journal/00074/}{article page}
+provides the formal statements and citation. CC BY 4.0.}
+
+\section{Two games}
+
+Suppose a point $x$ has a compact neighbourhood $K$. Ask an opponent for a
+point of $K$ in every round. The replies will meet every open set
+containing $K$. What can be deduced if the same outcome can be
+forced by choosing successive neighbourhoods of $x$ in response to the
+points already played? The rules do not require any move to equal the
+target. Both games below have countably many rounds. A neighbourhood
+of a set is any set containing an open set that contains it.
+
+Here is the covering property we shall use. A \emph{$k$-cover} of $X$
+is a family of proper open subsets such that every compact subset of $X$
+is contained in a single member. Compactness means the finite subcover
+property throughout. In a \emph{$k$-Menger} space, given any sequence
+$(\U_n)_{n\in\N}$ of $k$-covers, there are finite $\V_n\subseteq\U_n$
+such that $\bigcup_n\V_n$ is a $k$-cover. We take $\N$ to start at zero.
+A compact space has no $k$-cover and satisfies this condition vacuously.
+No separation axiom is assumed unless specified.
+
+\begin{theorem}\label{thm:game}
+Let $\F$ be a filter on a $k$-Menger space $X$. The following are equivalent.
+\begin{enumerate}
+\item Some member of $\F$ is compact.
+\item There is a compact set $K\subseteq X$ for which the first player
+has a winning strategy in the following game. In round $n$ the first player
+names $A_n\in\F$ and the second chooses $x_n\in A_n$. The first player
+wins if every open set containing $K$ contains some $x_n$.
+\end{enumerate}
+\end{theorem}
+
+A filter here is a nonempty family closed under supersets and finite
+intersections. If it contains the empty set, the first player can end
+the game by leaving no legal reply. A strategy specifies the next move
+as a function of the finite list of previous replies. It suffices to win
+against every infinite legal play. For $\F$ the neighbourhood filter
+of $x$ the theorem answers the opening question. The target $K$ is
+fixed before play, and the compact neighbourhood obtained in the proof
+can be different from $K$.
+
+The other game concerns $k$-covers. In each round \one\ offers a
+$k$-cover and \two\ selects a single member. To win, \two\ must produce a
+$k$-cover over the course of the play. This is the \emph{$k$-Rothberger
+game}. A Markov strategy uses only the current cover and the round
+number. A strategy with full history may also use every preceding cover.
+For comparisons of compact-cover games see Caruvana and Holshouser~\cite{CH}
+and Caruvana, Clontz and Holshouser~\cite{CCH}. We give the arguments
+we need, including the Markov criterion for arbitrary spaces.
+
+\section{Unbounded sets and finite selections}
+
+Call $A\subseteq X$ \emph{bounded} if it is contained in a compact
+subset of $X$. The following device makes it possible to use omitted
+points even in the absence of closed singletons.
+
+\begin{lemma}\label{lem:thin}
+For an unbounded $A$, the family
+$\U(A)=\{X\setminus\cl{\{a\}}:a\in A\}$ is a $k$-cover.
+If $X$ is $k$-Menger, every unbounded set contains a countable
+unbounded set.
+\end{lemma}
+\begin{proof}
+For compact $C$ let $C^*$ be the intersection of all open sets
+containing $C$. It is compact. Given an open cover of $C^*$, take
+finitely many members covering $C$. Their union contains $C^*$ by
+definition. Choose $a\in A\setminus C^*$. Some open set contains
+$C$ and misses $a$, so it misses $\cl{\{a\}}$. This proves the first
+assertion.
+
+Apply $k$-Menger selection to the constant sequence $\U(A)$. For
+each selected set retain one point of $A$ defining it. If a compact
+set contained all the retained points, each selected open set would
+miss a point of that compact set. This contradicts the winning
+condition.
+\end{proof}
+
+\begin{lemma}\label{lem:sequence}
+Suppose $X$ is $k$-Menger and $K$ is compact. If $A_n\subseteq X$
+is eventually contained in every open neighbourhood of $K$, some
+$A_n$ is bounded.
+\end{lemma}
+\begin{proof}
+Otherwise choose finite subfamilies of $\U(A_n)$ forming a $k$-cover
+in aggregate. For each selected member at round $n$ put one defining
+point in a finite set $D_n\subseteq A_n$, using no other points.
+Then $K\cup\bigcup_nD_n$ is compact. Indeed, finitely many members of
+any open cover suffice for $K$, and their union also covers all but
+finitely many of the finite sets $D_n$. Yet every selected open set
+misses one of the points of this compact set.
+\end{proof}
+
+\section{Restricting the possible replies}
+
+\begin{proof}[Proof of \cref{thm:game}]
+A compact member of $\F$ can serve as target and as every move.
+Conversely let $U(t)\in\F$ be the move prescribed after the finite
+list $t$, with target $K$. Give the strategy arbitrary values in $\F$
+on histories that cannot occur. Suppose $\F$ has no compact member.
+By upward closure, every member of $\F$ is unbounded.
+
+\emph{Keeping intersections unbounded.}
+Start with $D_0=\varnothing$. Given a countable $D_m$, consider every
+finite family of lists $t_1,\ldots,t_r$ with entries in $D_m$.
+There are countably many such families, and each intersection
+$\bigcap_{i=1}^r U(t_i)$ belongs to $\F$. For each family choose a
+countable unbounded subset of the intersection by \cref{lem:thin}.
+Adjoin all those subsets to $D_m$ to obtain $D_{m+1}$.
+Put $D=\bigcup_m D_m$. For every finite family of lists in $D$,
+\[
+             D\cap\bigcap_{i=1}^r U(t_i)
+             \quad\text{is unbounded}.
+\]
+All the entries of the lists occur together in some $D_m$, so the
+trace contains the unbounded subset chosen at that stage. This also
+works for the empty family.
+
+\emph{Recovering a sequence.}
+List all finite histories in $D$ as $t_0,t_1,\ldots$, allowing
+repetitions. Let $V$ be open and contain $K$. For some $i$ we have
+$D\cap U(t_i)\subseteq V$. Otherwise the second player could reply
+at every stage in $D$ outside $V$, since all histories reached in
+this way occur on the list. This would defeat the strategy.
+
+The sets $A_n=D\cap\bigcap_{i<n}U(t_i)$ are therefore eventually
+contained in each such $V$. They are all unbounded, contrary to
+\cref{lem:sequence}.
+\end{proof}
+
+The finite intersections in this construction are essential to the
+argument. The histories on the list need not occur along a single play.
+Taking intersections allows one sequence to refine the moves at all
+these histories.
+
+\section{From neighbourhoods to a Markov strategy}
+
+A space is \emph{hemicompact} if there are compact sets $K_n$, $n\in\N$,
+such that every compact subset lies in some $K_n$. The significance of
+one move per compact set can be expressed without local assumptions.
+
+\begin{proposition}\label{prop:markov}
+A space is hemicompact if and only if \two\ has a Markov winning
+strategy in the $k$-Rothberger game.
+\end{proposition}
+\begin{proof}
+Given the $K_n$, fix for each offer at round $n$ a member containing
+$K_n$. Every compact target is covered by one of these choices.
+
+Conversely, let $S_n$ be the intersection of all possible responses of
+the Markov strategy in round $n$, taking an empty intersection to be $X$.
+Each compact $C$ is contained in some $S_n$. Otherwise \one\ can offer
+in each round a cover whose prescribed response misses part of $C$.
+The Markov restriction makes all those responses occur on a single play.
+
+If $S_n$ is unbounded, the open sets failing to contain $S_n$ form
+a $k$-cover. Indeed, if all open supersets of some compact $C$
+contained $S_n$, its compact enlargement $C^*$ from \cref{lem:thin}
+would contain $S_n$. Playing this cover in round $n$ contradicts the
+definition of $S_n$. Thus for each $n$ there is a compact $K_n$ containing
+$S_n$, which gives the required sequence.
+\end{proof}
+
+\begin{theorem}\label{thm:collapse}
+Suppose that at each $x\in X$ the first player in \cref{thm:game} can
+win for the neighbourhood filter of $x$, with some compact target
+depending on $x$. The following conditions are equivalent.
+\begin{enumerate}
+\item $X$ is $k$-Menger.
+\item $X$ is Lindel\"of and every point has a compact neighbourhood.
+\item $X$ is hemicompact.
+\item \two\ has a Markov winning strategy in the $k$-Rothberger game.
+\end{enumerate}
+They are also equivalent to each intermediate version obtained by
+allowing either one or finitely many choices, with access to the
+current cover, the latest two covers, the history or the whole
+sequence. The round number is always available.
+\end{theorem}
+\begin{proof}
+Suppose (1) holds. The compact neighbourhoods follow from \cref{thm:game}.
+For an open cover without a finite subcover, take all finite unions
+of its members. These form a $k$-cover by compactness. Apply (1)
+to the constant sequence of this cover and expand the selected unions.
+This gives countably many members of the original cover covering
+every point, proving (2).
+
+Under (2), take a countable subcover by interiors of compact
+neighbourhoods. The finite unions of the corresponding compact sets
+form a countable cofinal family by the finite subcover property.
+Include the empty union and allow repetitions in enumerating the family.
+This proves (3). Now use \cref{prop:markov}. A Markov strategy for
+single choices works under any of the indicated relaxations. Each
+relaxation gives (1) by evaluating the rule on the given sequence.
+\end{proof}
+
+\begin{corollary}\label{cor:classes}
+The equivalences in \cref{thm:collapse} hold on spaces of pointwise
+countable type, in particular on first countable and \v{C}ech-complete
+spaces. They also hold on $W$-spaces.
+\end{corollary}
+\begin{proof}
+We use \emph{pointwise countable type} to mean that each point belongs
+to a compact set $K$ with a countable outer base, that is, a sequence
+of open neighbourhoods of $K$ refining every open neighbourhood of $K$.
+We allow arbitrary spaces here. For the Hausdorff terminology see
+Engelking~\cite[Exercise 3.1.E(b)]{E}. At $x\in K$ play the members
+of this base in order. Every open neighbourhood of $K$ contains at
+least one reply. In a first countable space use $K=\{x\}$.
+
+For the \v{C}ech-complete case take a representation of $X$ as a dense
+$G_\delta$ in a compact Hausdorff space $Y$. Write $X=\bigcap_n G_n$
+with $G_n$ open in $Y$. By regularity choose open neighbourhoods $V_n$
+of $x$ in $Y$ with $\cl{V_0}\subseteq G_0$ and
+$\cl{V_{n+1}}\subseteq V_n\cap G_{n+1}$. Then
+$K=\bigcap_n\cl{V_n}$ is compact, lies in $X$ and contains $x$.
+Each $V_n$ contains $K$. Given an open $O$ in $Y$ containing $K$,
+some $\cl{V_n}$ lies in $O$, since otherwise the nested nonempty
+compact sets $\cl{V_n}\setminus O$ have a common point. Thus the
+traces $V_n\cap X$ give an outer base in $X$.
+
+In Gruenhage's definition of a $W$-space~\cite{G}, the neighbourhood
+player at each $x$ can force the replies to converge to $x$.
+This wins the required game with target $\{x\}$.
+\end{proof}
+
+\section{Why a local hypothesis matters}
+
+A full-history strategy can build a list of compact pieces during play.
+The next proposition explains how to do this even if the collection of
+pieces has no countable cofinal subfamily.
+
+\begin{proposition}\label{prop:pieces}
+Let $P$ and $K_i$ for $i$ in a nonempty index set $I$ be compact
+subsets of $X$. Suppose every compact set is contained in $P$ together
+with finitely many $K_i$, and every open neighbourhood of $P$ contains
+all but countably many of the $K_i$. Then \two\ wins the
+$k$-Rothberger game with full history.
+\end{proposition}
+\begin{proof}
+Give each round infinitely many later children so that every positive
+round has a unique parent. For example, the children of $n$ are
+$1+\langle n,j\rangle$ for $j\in\N$, using a bijective pairing of
+natural numbers with $\langle n,j\rangle\ge n$.
+
+Label round zero by the empty set. At a round with finite label
+$F\subseteq I$, choose a member of the offered cover containing
+$P\cup\bigcup_{i\in F}K_i$. List the indices of pieces it fails to
+contain on the children, repeating indices or filling unused positions
+with an arbitrary index. The child assigned $i$ has label $F\cup\{i\}$.
+Fix the choices and lists once for each possible label and offer. Thus
+every label is known when its round is reached.
+
+Given a compact target, take a finite set $T$ of indices which covers
+it together with $P$. Find a round minimising $|T\setminus F|$.
+If its selected open set misses part of the target, it fails to
+contain some $K_i$ with $i\in T\setminus F$. The corresponding child
+contradicts minimality.
+\end{proof}
+
+\begin{example}\label{ex:fan}
+There is a $T_1$ Fr\'echet--Urysohn space all of whose compact subspaces
+are Hausdorff, on which \two\ wins the $k$-Rothberger game with full
+history but has no Markov win.
+\end{example}
+
+\begin{proof}
+The \emph{cross fan} has isolated points $(i,j)\in\N\times\N^{\N}$
+and two further points $p,q$. A set containing $p$ must contain
+cofinitely many points of each row to be open. A set containing $q$
+must contain cofinitely many points of each column. These are the only
+requirements. They are preserved by arbitrary unions and finite
+intersections and give a $T_1$ topology.
+
+At $p$, a set omitting $p$ has $p$ in its closure precisely when it
+contains infinitely many points of some row. Indeed, if each row
+meets it only finitely, its complement with $q$ removed is an open
+neighbourhood of $p$. Infinitely many distinct points of one row
+give a sequence converging to $p$. Interchanging rows and columns
+proves the corresponding assertion at $q$. This is the
+Fr\'echet--Urysohn property, that every point in the closure of a set
+is a limit of a sequence in the set.
+
+The whole space is not Hausdorff. Given an open neighbourhood of $p$,
+choose $j(i)$ outside the finite set of values $f(i)$ for columns
+$f$ omitted by that neighbourhood in row $i$. The entire column
+$j$ lies in the neighbourhood and meets every neighbourhood of $q$.
+
+\emph{Compact sets.}
+The grid points of each compact set lie in the union of finitely many
+rows and finitely many columns. Otherwise, avoiding the finitely many rows and columns used
+so far, one could choose an infinite sequence of points in distinct
+rows and distinct columns. This set is closed since its complement
+meets each row and column cofinitely. It is discrete and therefore
+cannot be a closed subspace of a compact space.
+If the finite sets of rows and columns covering a compact set are
+$R$ and $C$, take $p$ together with all grid points outside the
+columns in $C$, and $q$ together with all grid points outside the
+rows in $R$. These neighbourhoods have disjoint traces on the compact
+set. Isolated points are separated from all others by the $T_1$
+property. Thus each compact subspace is Hausdorff.
+
+\emph{The two strategies.}
+Take $P=\{p,q\}$. The pieces are each row with $p$ adjoined and
+each column with $q$ adjoined. They are compact since the member of
+an open cover containing the extra point leaves at most finitely many
+points to cover. An open neighbourhood of $P$ can miss points of
+only countably many columns, as it misses finitely many points per row.
+There are only countably many rows. The finite covering assertion
+just proved supplies the remaining hypothesis of \cref{prop:pieces}.
+
+Finally, suppose compact sets $H_n$ are cofinal. For each $n$ cover
+the grid points of $H_n$ by finite sets of rows $R_n$ and columns
+$C_n$. Choose $j(n)$ outside $\{f(n):f\in C_n\}$. The compact column
+$j$ with $q$ adjoined lies in no $H_n$, since a point on it in any
+row outside $R_n$ is missed by $H_n$. This contradicts cofinality.
+By \cref{prop:markov} there is no Markov win.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CH}
+C. Caruvana and J. Holshouser,
+\emph{Closed discrete selection in the compact open topology},
+Topology Proc. \textbf{56} (2020), 25--55.
+\href{https://arxiv.org/abs/1812.06379}{arXiv:1812.06379}.
+\bibitem{CCH}
+C. Caruvana, S. Clontz and J. Holshouser,
+\emph{On traditional Menger and Rothberger variations},
+Appl. Gen. Topol. \textbf{25} (2024), 519--552.
+\href{https://doi.org/10.4995/agt.2024.21437}{doi:10.4995/agt.2024.21437}.
+\bibitem{E}
+R. Engelking, \emph{General Topology}, revised and completed edition,
+Heldermann, Berlin, 1989.
+\bibitem{G}
+G. Gruenhage, \emph{Infinite games and generalizations of first-countable
+spaces}, General Topology Appl. (1976).
+\href{https://doi.org/10.1016/0016-660X(76)90024-6}{doi:10.1016/0016-660X(76)90024-6}.
+\end{thebibliography}
+\end{document}

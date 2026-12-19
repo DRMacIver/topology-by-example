@@ -971,6 +971,7 @@ public import TopologyByExample.Theorems.HomogeneousOrder
 public import TopologyByExample.Theorems.CrossFanStars
 public import TopologyByExample.Theorems.DiscreteCompactTest
 public import TopologyByExample.Theorems.CechCompleteSelection
+public import TopologyByExample.Theorems.CompactFilterGame
 public import TopologyByExample.Theorems.CompactPieceSelection
 public import TopologyByExample.Theorems.NetworkGDelta
 public import TopologyByExample.Theorems.CountableCozero
@@ -2601,6 +2602,7 @@ public import TopologyByExample.Theorems.PiCharts
 public import TopologyByExample.Theorems.PlankCovers
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointGames
+public import TopologyByExample.Theorems.PointwiseCountableType
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedSeparators
 public import TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction
