@@ -240,30 +240,31 @@ private def prefixMark {n : ℕ} {s : Simplex X n} (g : FundamentalGroup X x) (u
   ⟨fun t ↦ (FundamentalGroup.toPath g).trans (u.val t),
     fun a b ↦ by rw [trans_assoc, u.property]⟩
 
-local instance action [AbelianFundamentalGroupSpace X] (x : X) (n : ℕ) :
+local instance action (x : X) (n : ℕ) :
     MulAction (FundamentalGroup X x) (Marked x n) where
-  smul g a := ⟨a.1, prefixMark g a.2⟩
+  smul g a := ⟨a.1, prefixMark g⁻¹ a.2⟩
   one_smul a := by
+    change (⟨a.1, prefixMark (1 : FundamentalGroup X x)⁻¹ a.2⟩ : Marked x n) = a
+    rw [inv_one]
     refine congrArg (Sigma.mk a.1) (Subtype.ext (funext fun t ↦ ?_))
     exact refl_trans _
   mul_smul g h a := by
-    rw [AbelianFundamentalGroupSpace.out x g h]
+    change (⟨a.1, prefixMark (g * h)⁻¹ a.2⟩ : Marked x n) = _
+    rw [mul_inv_rev]
     refine congrArg (Sigma.mk a.1) (Subtype.ext (funext fun t ↦ ?_))
     exact trans_assoc _ _ _
-
-variable [AbelianFundamentalGroupSpace X]
 
 local instance free (x : X) (n : ℕ) :
     IsCancelSMul (FundamentalGroup X x) (Marked x n) := by
   constructor
   intro g h a he
-  have he' : prefixMark g a.2 = prefixMark h a.2 := eq_of_heq (Sigma.mk.inj he).2
+  have he' : prefixMark g⁻¹ a.2 = prefixMark h⁻¹ a.2 := eq_of_heq (Sigma.mk.inj he).2
   let u := a.2.val (.single 0)
-  have ht : (FundamentalGroup.toPath g).trans u = (FundamentalGroup.toPath h).trans u :=
+  have ht : (FundamentalGroup.toPath g⁻¹).trans u = (FundamentalGroup.toPath h⁻¹).trans u :=
     congrArg (fun w : Mark x a.1 ↦ w.val (.single 0)) he'
   have hh := congrArg (·.trans u.symm) ht
   rw [trans_assoc, trans_assoc, trans_symm, trans_refl, trans_refl] at hh
-  exact congrArg FundamentalGroup.fromPath hh
+  exact inv_injective (congrArg FundamentalGroup.fromPath hh)
 
 omit [AsphericalSpace X] in
 private theorem fibres (n : ℕ) (a b : Marked x n) :
@@ -274,7 +275,9 @@ private theorem fibres (n : ℕ) (a b : Marked x n) :
     change s = t → _
     rintro rfl
     let p : Δ n := .single 0
-    refine ⟨FundamentalGroup.fromPath ((u.val p).trans (v.val p).symm), ?_⟩
+    let g := FundamentalGroup.fromPath ((u.val p).trans (v.val p).symm)
+    refine ⟨g⁻¹, show (⟨s, prefixMark (g⁻¹)⁻¹ v⟩ : Marked x n) = ⟨s, u⟩ from ?_⟩
+    rw [inv_inv]
     refine congrArg (Sigma.mk s) ((atPoint s p).injective ?_)
     change ((u.val p).trans (v.val p).symm).trans (v.val p) = u.val p
     rw [trans_assoc, symm_trans, trans_refl]
@@ -292,10 +295,10 @@ private theorem equivariant (n : ℕ) (g : FundamentalGroup X x) (z : Chains x (
 universe u
 
 /-- To prove a property using the singular chains of an aspherical path connected
-space with abelian fundamental group, one may work with a free, augmented acyclic
+space, one may work with a free, augmented acyclic
 complex whose orbits give the singular simplices. -/
 public theorem of_marked_chains {Y G : Type u} [TopologicalSpace Y] [PathConnectedSpace Y]
-    [AsphericalSpace Y] [CommGroup G] (y : Y) (e : G ≃* FundamentalGroup Y y) {Q : Prop}
+    [AsphericalSpace Y] [Group G] (y : Y) (e : G ≃* FundamentalGroup Y y) {Q : Prop}
     (h : ∀ (A : ℕ → Type u) [∀ n, MulAction G (A n)] [∀ n, IsCancelSMul G (A n)]
       (d : ∀ n, (A (n + 1) →₀ ℤ) →ₗ[ℤ] (A n →₀ ℤ)),
       (∀ n z, d n (d (n + 1) z) = 0) →
@@ -306,10 +309,6 @@ public theorem of_marked_chains {Y G : Type u} [TopologicalSpace Y] [PathConnect
         (∀ n, Surjective (π n)) → (∀ n a b, π n a = π n b ↔ ∃ g : G, g • b = a) →
         (∀ n z, concreteBoundary ℤ Y n (project (π (n + 1)) z) = project (π n) (d n z)) →
         Q) : Q := by
-  have : AbelianFundamentalGroupSpace Y := by
-    refine ⟨fun a g k ↦ ?_⟩
-    let f := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected a y).trans e.symm
-    exact f.injective (by rw [map_mul, map_mul, mul_comm])
   let _ : ∀ n, MulAction G (Marked y n) := fun _ ↦ MulAction.compHom _ e.toMonoidHom
   have : ∀ n, IsCancelSMul G (Marked y n) :=
     fun _ ↦ ⟨fun g k a he ↦ e.injective (IsCancelSMul.right_cancel (e g) (e k) a he)⟩
@@ -328,7 +327,7 @@ public theorem of_marked_chains {Y G : Type u} [TopologicalSpace Y] [PathConnect
 
 /-- On a path connected aspherical space with torsion-free abelian fundamental group,
 the integral singular homology is torsion-free. -/
-public theorem of_pathConnected [PathConnectedSpace X]
+public theorem of_pathConnected [PathConnectedSpace X] [AbelianFundamentalGroupSpace X]
     [TorsionFreeFundamentalGroupSpace X] : TorsionFreeHomologySpace X := by
   let x : X := Classical.arbitrary _
   let _ : CommGroup (FundamentalGroup X x) :=

@@ -395,6 +395,49 @@ is rigid. The dimension class is unchanged. One can also take two trees
 of different dimension classes. A homeomorphism must permute the two
 connected components, and their dimensions prevent an interchange.
 
+\subsection{Doubling away from a dispersion point}
+
+The choice of gluing points matters. Take two copies of a nondegenerate
+Polish space $X$ with a dispersion point $p$. Gluing the copies at $p$
+gives another space with a dispersion point. Instead, identify
+$a\ne p$ in the first copy with $b\ne p$ in the second. Choose $a\ne b$
+if $X$ is rigid and $a=b$ otherwise. Write $\Delta(X)$ for this double
+and $g$ for its gluing point.
+
+Removing any $x\ne p$ leaves $X$ connected. In a separation of
+$X\setminus\{x\}$, adjoining $x$ to either part would give a connected
+set, since a separation of the enlarged part would yield a nonempty
+proper clopen subset of $X$ missing $x$. Both enlarged parts would
+have to contain $p$. Thus the first copy minus $g$ and the entire
+second copy partition $\Delta(X)$ into two nondegenerate connected
+sets, ruling out biconnectedness. Removing $g$ and both copies of $p$
+leaves a totally disconnected space.
+
+Every homeomorphism fixes $g$. Its complement has exactly two
+nondegenerate components. Removing a point in the first copy other
+than $g$ or its dispersion point leaves the double connected. On
+removing the dispersion point of the first copy, any component missing
+the second copy is a singleton. The argument for the other copy is
+identical. Consequently a homeomorphism either preserves the two
+copies or exchanges them. In the rigid case an exchange would give a
+homeomorphism of $X$ taking $a$ to $b$, so both copies are fixed
+pointwise. For $a=b$ the interchange itself is a nonidentity
+homeomorphism.
+
+The double inherits the fixed-point property. Given a self-map $f$,
+choose a copy containing $f(g)$ and retract onto it by collapsing the
+other copy to $g$. A fixed point of the resulting map of the chosen
+copy is fixed by $f$, since only $g$ has a nonsingleton fibre and
+$f(g)$ already lies in the copy.
+
+Apply this construction to the four marked trees above and, for the
+nonrigid examples, to the complete Erd\H{o}s dispersion space and the
+finite-dimensional, countable-dimensional and strongly
+infinite-dimensional Erd\H{o}s stars. The two copies form a closed
+cover, so the dimension bounds are unchanged. This gives both a rigid
+and a nonrigid punctiform example in each of the four dimension
+classes, all with the fixed-point property and none biconnected.
+
 \subsection{Classic Continua, Solenoids, and Erd\H{o}s Spaces Completed}
 
 The module \texttt{PolishSpacesAtlasV3} (together with \texttt{RigidAttachments} and
