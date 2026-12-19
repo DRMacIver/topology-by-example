@@ -1,0 +1,15 @@
+countable-dimensional-frechet-spread-abelian-continuum
+countable-dimensional-frechet-spread-countable-continuum
+countable-dimensional-frechet-spread-dispersion-continuum
+countable-dimensional-frechet-spread-t0-continuum
+countable-dimensional-frechet-spread-torsion-continuum
+countable-dimensional-hereditarily-lindelof-abelian-continuum
+countable-dimensional-hereditarily-lindelof-countable-continuum
+countable-dimensional-hereditarily-lindelof-dispersion-continuum
+countable-dimensional-hereditarily-lindelof-sequence-continuum
+countable-dimensional-hereditarily-lindelof-t0-continuum
+countable-dimensional-hereditarily-lindelof-torsion-continuum
+gdelta-diagonal-countable-extent-cardinality
+hereditarily-separable-cardinality-at-most-c-weight-at-most-c
+semi-hausdorff-lindelof-tight-gdelta-density-cardinality
+hausdorff-lindelof-tight-gdelta-cardinality

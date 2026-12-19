@@ -2112,7 +2112,10 @@ def _list_run_artifacts(
     token: str,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
 ) -> tuple[dict[str, int], int | None]:
-    """Return ``({artifact_name: artifact_id}, min_ratelimit_remaining)``."""
+    """List unexpired artifacts of this plan, keyed by their unprefixed names."""
+    # A full rerun shares the run ID with earlier attempts. The assignment of
+    # modules to workers can change after calibration even at the same commit.
+    prefix = os.environ.get("LEAN_ARTIFACT_PREFIX", "")
     out: dict[str, int] = {}
     min_rem: int | None = None
     page = 1
@@ -2126,8 +2129,9 @@ def _list_run_artifacts(
             min_rem = rem if min_rem is None else min(min_rem, rem)
         arts = data.get("artifacts", [])
         for a in arts:
-            if not a.get("expired", False):
-                out[str(a["name"])] = int(a["id"])
+            name = str(a["name"])
+            if name.startswith(prefix) and not a.get("expired", False):
+                out[name.removeprefix(prefix)] = int(a["id"])
         total_count = int(data.get("total_count", len(arts)))
         if len(arts) < 100 or page * 100 >= total_count:
             break

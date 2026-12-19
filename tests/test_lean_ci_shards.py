@@ -359,6 +359,24 @@ def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
     assert seen_headers[1].get("If-none-match") == 'W/"abc123"'
 
 
+def test_artifacts_are_scoped_to_the_shard_plan(monkeypatch):
+    shards = _load_shards_module()
+    monkeypatch.setenv("LEAN_ARTIFACT_PREFIX", "attempt-2-")
+    artifacts = [
+        {"name": "attempt-2-lean-out-w6-01", "id": 1},
+        {"name": "attempt-1-lean-out-w6-01", "id": 2},
+        {"name": "attempt-1-lean-out-w6-02", "id": 3},
+        {"name": "lean-out-w6-03", "id": 4},
+        {"name": "attempt-2-lean-out-w6-04", "id": 5, "expired": True},
+        {"name": "attempt-2-lean-out-silo-1-16", "id": 6},
+    ]
+    monkeypatch.setattr(shards, "_github_api_json",
+                        lambda *_a, **_kw: ({"artifacts": artifacts}, 4000))
+    found, remaining = shards._list_run_artifacts("o/r", "1", "tok")
+    assert found == {"lean-out-w6-01": 1, "lean-out-silo-1-16": 6}
+    assert remaining == 4000
+
+
 def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     shards = _load_shards_module()
     src_build = tmp_path / "src_build"
@@ -572,6 +590,17 @@ def test_lean_worker_job_never_uses_venv():
     import yaml
 
     wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    plan = wf["jobs"]["lean-plan"]
+    assert plan["env"]["LEAN_ARTIFACT_PREFIX"] == "attempt-${{ github.run_attempt }}-"
+    for job in ("lean-plan", "lean-worker", "lean"):
+        config = wf["jobs"][job]
+        if job != "lean-plan":
+            assert config["env"]["LEAN_ARTIFACT_PREFIX"] == "${{ needs.lean-plan.outputs.artifact_prefix }}"
+        for step in config["steps"]:
+            for field in ("name", "pattern"):
+                value = step.get("with", {}).get(field, "")
+                if "lean-out-" in value or "lean-shard-plan" in value:
+                    assert value.startswith("${{ env.LEAN_ARTIFACT_PREFIX }}")
     worker_steps = wf["jobs"]["lean-worker"]["steps"]
     for step in worker_steps:
         run = step.get("run", "")

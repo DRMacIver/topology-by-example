@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["pyyaml>=6.0"]
-# ///
 """CLI wrapper for topology_by_example.forcing_discovery."""
 from __future__ import annotations
 
