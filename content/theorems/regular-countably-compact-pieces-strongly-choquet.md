@@ -15,6 +15,8 @@ subset of $X$. Then $X$ is [strongly Choquet](../properties/strongly-choquet.md)
 
 ## Proof
 
+Use the neighbourhood formulation of the strong Choquet game.
+
 Use the [ordinal rank](relative-piece-rank.md) for the family of
 countably compact subsets. At a move $x_n,U_n$, reply with a closed
 neighbourhood $V_n$ of $x_n$ contained in $U_n\cap W_{x_n}$.

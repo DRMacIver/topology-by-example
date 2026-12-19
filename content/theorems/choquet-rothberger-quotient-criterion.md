@@ -18,12 +18,12 @@ is [scattered](../properties/scattered.md).
 
 ## Proof
 
-The Rothberger property [implies the Menger property](rothberger-implies-menger.md)
+*Necessity.* The Rothberger property [implies the Menger property](rothberger-implies-menger.md)
 and hence [Lindelöfness](menger-implies-lindelof.md).
 Together with the strong Choquet strategy and R₁ this gives
 [scatteredness of the quotient](choquet-rothberger-scattered-quotient.md).
 
-Conversely, a scattered quotient gives a
+*Sufficiency.* A scattered quotient gives a
 [strong Choquet strategy](scattered-quotient-implies-strongly-choquet.md).
 With Lindelöfness and countable metacompactness it also gives a
 [Rothberger strategy](scattered-quotient-implies-strategically-rothberger.md),

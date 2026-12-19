@@ -1,5 +1,5 @@
 ---
-name: Countable subcovers from relatively open pieces in Gδ sets
+name: 'Countable subcovers from relatively open pieces in $G_\delta$ sets'
 kind: general
 concerns:
   properties: [countably-metacompact, lindelof]

@@ -43,12 +43,12 @@ lean_declarations:
   - TopologyByExample.CoverGames.select_compact_tuples
   - TopologyByExample.CoverGames.omegaRothberger_of_rothberger_kRothberger
 summary: >-
-  A finite-choice strategy and a single selection from each cover in any
-  prescribed sequence together yield a single-choice strategy. The result
-  works for every family of targets, with no separation assumptions.
+  A winning finite-choice strategy together with single choices covering
+  the targets for every prescribed sequence yields a winning single-choice
+  strategy. The result works for every family of targets.
 abstract: >-
   Fix any family of subsets of a space. At each turn the first player
-  presents a family of open sets containing each prescribed subset in
+  presents a nonempty family of open sets containing each prescribed subset in
   some member. The second player selects one member, aiming to cover
   the prescribed subsets in the same sense. We prove that a winning
   strategy exists exactly when finite selections suffice strategically

@@ -16,7 +16,7 @@
 \begin{document}
 \begin{abstract}
 Fix any family of subsets of a space. At each turn the first player
-presents a family of open sets containing each prescribed subset in
+presents a nonempty family of open sets containing each prescribed subset in
 some member. The second player selects one member, aiming to cover
 the prescribed subsets in the same sense. We prove that a winning
 strategy exists exactly when finite selections suffice strategically
@@ -88,7 +88,8 @@ We use the language of selection principles of Scheepers~\cite{Sch}.
 Caruvana, Clontz and Holshouser~\cite{CCH} study the relations among
 the three kinds of cover. Selection games involving prescribed sets
 occur in the duality theorem of Caruvana and Holshouser~\cite{CH},
-as presented in the applications of reflections in Clontz~\cite{Cl}.
+as presented in the section on applications of reflections in
+the revised manuscript of Clontz~\cite{Cl}.
 That formulation also asks for a basic open cover of $X$.
 For bornological covers see Chandra, Das and Alam~\cite{CDA},
 and for selection games on hyperspaces see~\cite{CHhyp,CHv}.
@@ -239,12 +240,13 @@ For each $n$ form the nonempty family $\mathcal B_n$ of all sets
  \bigcap_{s\in E_{g(n)}} A(s,f(s)),
  \qquad f:E_{g(n)}\to\{0,\ldots,g(n+1)\}.
 \]
-Its union is $V(g(n),g(n+1))$. Every point lies in the union of
-infinitely many of these families.
+Its union is $V(g(n),g(n+1))$. For every $y\in Y$ there are
+infinitely many $n$ with $y\in\bigcup\mathcal B_n$.
 
 We can take one set from each $\mathcal B_n$ and still cover $Y$.
-For each $k$ take the open cover by intersections of $k+1$ sets,
-one from each of $k+1$ distinct families indexed by $n$.
+For each $k$ take all intersections $\bigcap_{n\in F} B_n$ where
+$F\subseteq\N$ has $k+1$ elements and $B_n\in\mathcal B_n$ for $n\in F$.
+These form an open cover by the preceding observation.
 Use the Rothberger property to select one intersection for each $k$,
 covering $Y$. Fix a representation of each. In order of increasing
 $k$, assign the chosen intersection to one of its indices unused
@@ -573,8 +575,9 @@ structure in topological spaces}, preprint (2025).
 \arxiv{2511.04038}.
 
 \bibitem{Cl}
-S. Clontz, \emph{Dual selection games}, preprint (2018).
-\arxiv{1809.10783}.
+S. Clontz, \emph{Dual selection games},
+\href{https://github.com/StevenClontz/research/blob/d5ad8d09ad8b310dcb33457f132c9b329ea7e09f/articles/dual-selection-games/article.tex}{revised manuscript}
+(3 January 2020). Earlier version \arxiv{1809.10783}.
 
 \bibitem{Mez}
 R. M. Mezabarba, \emph{Pointless proofs of the Menger and Rothberger games},

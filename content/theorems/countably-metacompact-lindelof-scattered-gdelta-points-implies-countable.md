@@ -1,5 +1,5 @@
 ---
-name: Countably metacompact Lindelöf scattered spaces with Gδ points are countable
+name: 'Countably metacompact Lindelöf scattered spaces with $G_\delta$ points are countable'
 kind: implication
 hypotheses: [countably-metacompact, lindelof, scattered, gdelta-points]
 conclusion: countable

@@ -139,14 +139,14 @@ selected intersection. Start at $g(0)=0$ and take
 $g(N+1)>g(N)$ at least as large as every last index $a_{N+1}$
 selected at $N$.
 
-If $x$ misses all $B(g(n),g(n+1))$ with $n\ge m$, choose a selected
+If $x$ misses all $B(g(n),g(n+1))$ with $n\ge m$ for some $m>0$, choose a selected
 intersection containing $x$ at some $N\ge g(m)$. We have
 $a_0\ge g(m)$. Whenever $a_i\ge g(m+i)$, we must have
-$a_{i+1}>g(m+i+1)$, since otherwise
+$a_{i+1}\ge g(m+i+1)$, since otherwise
 \[
  x\in B(a_i,a_{i+1})\subseteq B(g(m+i),g(m+i+1)).
 \]
-This gives $a_{N+1}>g(m+N+1)\ge g(N+1)$, a contradiction.
+This gives $a_{N+1}\ge g(m+N+1)>g(N+1)$, a contradiction.
 
 In case (a) choose $j_n=g(n+1)$. In case (b) let $\mathcal B_n$
 consist of all sets
@@ -214,7 +214,7 @@ space, take a countable open cover $(V_n)$ with each
 $\cl{V_n}\subseteq U_n$ for a member $U_n$ of the original cover.
 Regularity provides the small neighbourhoods and Lindelöfness thins
 them out. The open sets $U_n\setminus\bigcup_{i<n}\cl{V_i}$ cover,
-as is seen by taking the first $n$ with a given point in $U_n$.
+as is seen by taking the first $n$ with a given point in $\cl{V_n}$.
 Each $V_i$ misses every such set with $n>i$. The empty space is
 immediate.
 
@@ -345,7 +345,8 @@ in only finitely many refinement members. Paracompactness implies this
 condition.
 
 \begin{lemma}\label{induct}
-Suppose $X$ is Lindelöf and countably metacompact. Let $Q$ be a
+Suppose $X$ is Lindelöf and countably metacompact. Throughout the
+induction, closed means closed in $X$. Let $Q$ be a
 property of closed subsets satisfied by $\varnothing$ and by every
 closed subset covered by countably many closed sets with $Q$.
 Suppose that for every nonempty closed $A$ one can choose an open
@@ -543,6 +544,6 @@ M. Scheepers, \emph{Selection principles and Baire spaces},
 
 \bibitem{Yengulalp}
 L. Yengulalp, \emph{Coding strategies, the Choquet game, and domain
-representability}, \href{https://zbmath.org/1348.91079}{Zbl 1348.91079}.
+representability}, cited via $\pi$-Base T000317, \href{https://zbmath.org/1348.91079}{Zbl 1348.91079}.
 \end{thebibliography}
 \end{document}

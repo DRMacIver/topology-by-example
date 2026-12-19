@@ -1,8 +1,9 @@
-Suppose someone hands you a sequence of open covers of a space, all
-at once. You can choose one member of each and cover the space.
-This is the **Rothberger property**. Now the covers come one by one,
-and each new cover can depend on the choices already made. You have
-a winning strategy if you may take finitely many members each turn.
+Suppose that for every sequence of nonempty open covers of a space
+given in advance you can choose one member of each and cover the
+space. This is the **Rothberger property**. Suppose also that when
+covers come one by one, each depending on the choices already made,
+you have a winning strategy if you may take finitely many members
+each turn.
 
 Can you still win taking just one? Yes. The difficulty is that once
 you have taken the first member of a planned finite response, the

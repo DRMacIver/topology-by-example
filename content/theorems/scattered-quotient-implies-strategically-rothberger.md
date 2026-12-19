@@ -18,8 +18,8 @@ A [countably metacompact](../properties/countably-metacompact.md)
 
 Every nonempty closed set has a nonempty
 [relatively open part](scattered-kolmogorov-quotient.md) whose points
-have the same open neighbourhoods. Each open cover has a single
-member containing this part, since a member containing any point of
+have the same open neighbourhoods. One member of any open cover
+suffices to cover this part, since a member containing any point of
 the part contains all of it. The
 [covering strategy theorem](cover-strategies-from-relative-pieces.md)
 gives the result. $\blacksquare$

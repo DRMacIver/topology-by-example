@@ -8,9 +8,9 @@ lean: TopologyByExample.scatteredBy_iff_rank
 ---
 ## Statement
 
-Let $\mathcal K$ be any family of subsets of a space $X$. Suppose
-each nonempty closed $A\subseteq X$ has a nonempty relatively open
-part contained in some $K\in\mathcal K$. This holds if and only if
+Let $\mathcal K$ be any family of subsets of a space $X$.
+Each nonempty closed $A\subseteq X$ has a nonempty relatively open
+part contained in some $K\in\mathcal K$ if and only if
 there is an ordinal-valued function $r$ on $X$ such that each $x$
 has a neighbourhood $W_x$ and a set $K_x\in\mathcal K$ satisfying
 $$
@@ -19,10 +19,10 @@ $$
 
 ## Proof
 
-Given $r$, take $x$ of minimum rank in $A$. Then $A$ meets the
+*From ranks to pieces.* Given $r$, take $x$ of minimum rank in $A$. Then $A$ meets the
 interior of $W_x$ in a subset of $K_x$.
 
-Conversely, let $\Phi(D)$ be the union of all open $W$ contained in
+*From pieces to ranks.* Let $\Phi(D)$ be the union of all open $W$ contained in
 $D\cup K$ for some $K\in\mathcal K$. Form the increasing open sets
 $$
 D_\alpha=\bigcup_{\beta<\alpha}\Phi(D_\beta).

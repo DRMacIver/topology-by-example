@@ -12,17 +12,19 @@ ask that every nonempty closed set have a nonempty relatively open
 part with compact closure.
 
 The curious step is to play the strong Choquet game with all the
-marked points in an arbitrary nonempty subset $A$. Each player takes
-a smaller neighbourhood, and the second player has to keep the point
-marked by the first. A winning strategy for the second player
-guarantees a common point of all the moves. That point could lie
+marked points in an arbitrary nonempty subset $A$. The first player
+marks a point in a neighbourhood contained in the preceding reply,
+starting with the whole space available. The second player replies
+with a neighbourhood of that point contained in the first player’s
+move. A winning strategy for the second player guarantees a common
+point of all the moves. That point could lie
 outside $A$. How can this tell us anything about $A$ itself?
 
 Suppose no nonempty relatively open part of $A$ can be put in the
 closure of one member of each open cover of $X$. At each turn we can
 then offer a cover so that, whichever member is selected, there is
 room in the current neighbourhood to mark a point of $A$ outside
-its closure. We play there. The Rothberger property supplies a play
+the closure of the selected member. We play there. The Rothberger property supplies a play
 with selections covering $X$, even as the offered covers change in
 response to the selections. The common point would escape them all.
 In a Hausdorff space the relatively open part forced by this argument

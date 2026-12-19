@@ -1105,6 +1105,7 @@ public import TopologyByExample.Theorems.AsphericalBettiNumbers
 public import TopologyByExample.Theorems.AsphericalBinomialCycles
 public import TopologyByExample.Theorems.AsphericalOddHomology
 public import TopologyByExample.Theorems.BaireNetwork
+public import TopologyByExample.Theorems.ChoquetCharacterization
 public import TopologyByExample.Theorems.ChoquetCompactRegions
 public import TopologyByExample.Theorems.ChoquetPiRegions
 public import TopologyByExample.Theorems.ChoquetSelectionRegions
@@ -3023,6 +3024,7 @@ public import TopologyByExample.Theorems.SwingleMillerMainClosures
 public import TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace
 public import TopologyByExample.Theorems.T1BiconnectedBingMainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
+public import TopologyByExample.Theorems.TargetFamilies
 public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct

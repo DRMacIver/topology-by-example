@@ -65,9 +65,10 @@ lean_declarations:
   - TopologyByExample.CScattered.sigmaCompact
   - TopologyByExample.ScatteredSpace.countable_of_gdelta_points
 summary: >-
-  Marking points in an arbitrary subset in the strong Choquet game reveals
-  pieces with compact closure or isolated points. An ordinal rank and
-  induction on closed subsets turn these pieces back into winning strategies.
+  On regular Hausdorff strongly Choquet spaces, Menger is equivalent
+  to Lindelöf and $C$-scattered, and Rothberger to Lindelöf and
+  scattered. In either case the second player has a winning strategy
+  in the corresponding covering game.
 abstract: >-
   A regular space is strongly Choquet and Menger exactly when it is
   Lindelöf and every nonempty closed subspace has a nonempty relatively

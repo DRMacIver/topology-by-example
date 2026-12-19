@@ -14,6 +14,8 @@ of $X$ is [scattered](../properties/scattered.md), then $X$ is
 
 ## Proof
 
+Use the neighbourhood formulation of the strong Choquet game.
+
 Take all subsets whose points have the same open neighbourhoods.
 By the [quotient criterion](scattered-kolmogorov-quotient.md) this
 family supplies a [rank](relative-piece-rank.md) $r$, with
