@@ -1702,6 +1702,38 @@ Adding the extra clauses of `0f53b4391` on both sides gives a reduction
 from 3,539,188,974,604,004,033 to 3,071,548,305,916,740,802 (0.204453 bits).
 All 67,320 maximum cubes in that comparison survive.
 
+## Aspherical spaces with torsion-free abelian fundamental groups
+
+This [implication](aspherical-abelian-homology.txt) takes the full ZFC
+count on `6030a1e9b` (#1181) from 3,454,367,334,150,343,210 to
+3,319,793,857,007,543,772, removing 3.89575% or 0.057328 effective bits.
+All 67,860 maximum cubes of dimension 40 survive. Including the additional
+clauses now on main at `555552869`, the counts are 3,071,548,305,916,740,802
+and 2,951,563,431,829,190,386 (0.057487 bits), with all 67,320 maximum
+cubes intact.
+
+The [proof](../../content/theorems/aspherical-torsion-free-abelian-homology.md)
+uses marked singular simplices to handle spaces with no local connectivity
+assumptions. The marked chains admit a contraction and a free action on
+the generators by the fundamental group. Passing to orbits preserves
+torsion-freeness in homology by [adjoining independent generators one at
+a time](../../content/theorems/abelian-acyclic-chains-torsion-free-homology.md).
+
+## Rothberger selections on compact sets
+
+The [five implications](rothberger-compact-tuples.txt) reduce the full ZFC count from
+3,319,793,857,007,543,772 to 3,279,982,300,230,210,760, a gain of 0.017406 effective
+bits. All 67,860 maximum cubes of dimension 40 on this branch survive.
+
+Combining Rothberger and k-Rothberger gives ω-Rothberger by
+[selecting on compact tuples](../../content/theorems/rothberger-compact-tuples.md).
+A [compact set on which selections fail](../../content/theorems/compact-small-rothberger-selections.md)
+can be split recursively to witness at least continuum many points. Below that
+cardinality, either σ-compactness or k-Rothberger suffices for Rothberger.
+[Playing in blocks](../../content/theorems/strategic-rothberger-compact-selections.md)
+also upgrades strategic Menger to strategic Rothberger at this cardinality under
+countable paracompactness or in collectionwise Hausdorff D-spaces.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1765,6 +1797,8 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dime
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-cover-selections.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-winning-strategies.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compression.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-homology.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compact-tuples.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
