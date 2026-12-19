@@ -1385,6 +1385,7 @@ public import TopologyByExample.Theorems.PathDevelopmentRoutes
 public import TopologyByExample.Theorems.PathDevelopmentTrans
 public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
+public import TopologyByExample.Theorems.SymmetricOrderTwoLifts
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
 public import TopologyByExample.Theorems.MeasurableCoverBounds
