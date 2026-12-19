@@ -1,0 +1,13 @@
+connected-euler-zero-implies-sigma-connected
+connected-fg-homology-implies-sigma-connected
+connected-locally-connected-strongly-choquet-implies-sigma-connected
+fixed-point-property-c-space-implies-van-douwen-d-space
+fixed-point-property-limit-point-compact-implies-countably-compact
+fixed-point-property-menger-implies-van-douwen-d-space
+fixed-point-property-meta-lindelof-countable-extent-implies-lindelof
+fixed-point-property-sigma-locally-finite-network-implies-van-douwen-d-space
+hereditarily-lindelof-coherent-core-compact-d-space-implies-locally-compact
+t0-torsion-finite-orbits-limit-point-compact-implies-countably-compact
+t0-torsion-finite-orbits-menger-implies-van-douwen-d-space
+t0-torsion-finite-orbits-meta-lindelof-countable-extent-implies-lindelof
+t0-torsion-finite-orbits-sigma-locally-finite-network-implies-van-douwen-d-space

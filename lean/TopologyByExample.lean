@@ -817,6 +817,10 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.ChoquetPartitions
+public import TopologyByExample.Theorems.FinitePathPartitions
+public import TopologyByExample.Theorems.FixedPointCovers
+public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1340,7 +1344,10 @@ public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCompactSaturations
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
+public import TopologyByExample.Theorems.ClosedPointCompactness
 public import TopologyByExample.Theorems.ClosedPointCovering
+public import TopologyByExample.Theorems.ClosedPointCurves
+public import TopologyByExample.Theorems.ClosedPointQuotient
 public import TopologyByExample.Theorems.ClosedPointShrinking
 public import TopologyByExample.Theorems.ClosedPointSobriety
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -1354,6 +1361,7 @@ public import TopologyByExample.Theorems.CofiniteTip
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
 public import TopologyByExample.Theorems.CoherentPaths
+public import TopologyByExample.Theorems.CoherentQuotientCurves
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -1404,6 +1412,7 @@ public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.CompactSequenceClosure
 public import TopologyByExample.Theorems.CompactSequentiality
 public import TopologyByExample.Theorems.CompactSplitting
+public import TopologyByExample.Theorems.CompactTestRetraction
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactUltrafilterNotSober
 public import TopologyByExample.Theorems.Compactness
@@ -1674,12 +1683,14 @@ public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseGraph
 public import TopologyByExample.Theorems.DenseGraphLindelof
 public import TopologyByExample.Theorems.DenseGraphPaths
+public import TopologyByExample.Theorems.DescendingSpecializations
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionPairs
+public import TopologyByExample.Theorems.DimensionSpecializations
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteCoverDimension
@@ -1696,8 +1707,10 @@ public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionGroups
 public import TopologyByExample.Theorems.DispersionHomotopy
+public import TopologyByExample.Theorems.DispersionIsolatedCardinal
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
+public import TopologyByExample.Theorems.DispersionOpenCovers
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionSetWellFiltered
@@ -1761,12 +1774,15 @@ public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteLocalCover
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteOrderRefinements
+public import TopologyByExample.Theorems.FinitePathContractions
+public import TopologyByExample.Theorems.FinitePathCriteria
 public import TopologyByExample.Theorems.FiniteRemainder
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteT0Biconnected
 public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FixedMore
+public import TopologyByExample.Theorems.FixedSpecializations
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.FortSpaces
@@ -1889,6 +1905,7 @@ public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamUnits
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalExtremal
+public import TopologyByExample.Theorems.LocalHausdorffBumps
 public import TopologyByExample.Theorems.LocalHausdorffCategory
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalOrderCover
@@ -1919,6 +1936,7 @@ public import TopologyByExample.Theorems.MediumCluster6MainClosures
 public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
+public import TopologyByExample.Theorems.MengerCategory
 public import TopologyByExample.Theorems.MengerClosed
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.MengerTree
@@ -1971,6 +1989,7 @@ public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
 public import TopologyByExample.Theorems.QuotientCardinality
 public import TopologyByExample.Theorems.QuotientRadial
+public import TopologyByExample.Theorems.QuotientSobriety
 public import TopologyByExample.Theorems.QuotientWeight
 public import TopologyByExample.Theorems.DoubleRecognition
 public import TopologyByExample.Theorems.NetworkPairs
@@ -2002,6 +2021,7 @@ public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenTraces
 public import TopologyByExample.Theorems.OrbitCoverBounds
 public import TopologyByExample.Theorems.OrbitHeight
+public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
@@ -2038,12 +2058,14 @@ public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.ParacompactClosedPoints
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.ParacompactRelative
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessClosedCover
 public import TopologyByExample.Theorems.PathlessConeTransfers
@@ -2051,6 +2073,8 @@ public import TopologyByExample.Theorems.PathlessGraph
 public import TopologyByExample.Theorems.PathlessNetwork
 public import TopologyByExample.Theorems.PathlessPlacement
 public import TopologyByExample.Theorems.PathsWithoutSequences
+public import TopologyByExample.Theorems.PerfectDiagonal
+public import TopologyByExample.Theorems.PerfectRefinements
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PiCharts
@@ -2244,8 +2268,11 @@ public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
+public import TopologyByExample.Theorems.PseudocompactMeta
+public import TopologyByExample.Theorems.PseudonormalCurves
 public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PseudonormalR0
+public import TopologyByExample.Theorems.PseudoradialSequences
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane
@@ -2266,6 +2293,7 @@ public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularKernelConnected
 public import TopologyByExample.Theorems.RegularKernels
+public import TopologyByExample.Theorems.RelativeClosedPoints
 public import TopologyByExample.Theorems.RightAttachment
 public import TopologyByExample.Theorems.RightCompact
 public import TopologyByExample.Theorems.RightDispersion
@@ -2307,6 +2335,7 @@ public import TopologyByExample.Theorems.ScottTightness
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
+public import TopologyByExample.Theorems.SelectionCompactExclusions
 public import TopologyByExample.Theorems.SemilatticeSeedCompletions
 public import TopologyByExample.Theorems.SemimetrizableProperties
 public import TopologyByExample.Theorems.SemiregularBelowMeasurable
