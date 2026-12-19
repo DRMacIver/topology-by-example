@@ -393,8 +393,12 @@ def _extract_query_from_lean_body(
     expressions: Mapping[str, str],
     body: str,
     prop_head_to_id: Mapping[str, str],
+    atoms: dict[str, tuple[str, bool] | None] | None = None,
 ) -> tuple[tuple[str, bool], ...] | None:
-    """Best-effort extraction of canonical counterexample-existence literals from a Lean Prop body."""
+    """Best-effort extraction of canonical counterexample-existence literals from a Lean Prop body.
+
+    ``atoms`` remembers the literal of each atom between calls with the same ``expressions`` and
+    ``prop_head_to_id`` (statements share most of their atoms)."""
     flat = " ".join(body.split())
     is_exists = flat.startswith("∃")
     is_forall = flat.startswith("∀")
@@ -408,6 +412,13 @@ def _extract_query_from_lean_body(
     inner = flat[comma_idx + 1 :].strip()
 
     def _match_atom(atom: str) -> tuple[str, bool] | None:
+        if atoms is None:
+            return _match_new_atom(atom)
+        if atom not in atoms:
+            atoms[atom] = _match_new_atom(atom)
+        return atoms[atom]
+
+    def _match_new_atom(atom: str) -> tuple[str, bool] | None:
         s = atom.strip()
         neg = False
         while True:
@@ -553,25 +564,41 @@ class ExistingOpenProblemsIndex:
         definitions = list(_frontier_definitions(frontier_lean_path))
         for module in MINED_SUPPLEMENTS:
             definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.parent.parent / f"{module}.lean"))
+        # Many statements mention the same few space types, so each type's property statements
+        # are rendered once; and a head's pattern is compiled once, and tried only on a statement
+        # that contains the head at all.
+        statements_of: dict[str, dict[str, list[str]]] = {}
+        atoms: dict[str, tuple[str, bool] | None] = {}
+        head_patterns = [
+            (head, re.compile(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))"), pid)
+            for head, pid in prop_head_to_id.items()
+        ]
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
-            q = _extract_query_from_lean_body(expressions, body, prop_head_to_id)
+            q = _extract_query_from_lean_body(expressions, body, prop_head_to_id, atoms)
             if q is not None:
                 self.existing_queries.append((short_name, q))
             else:
                 # Check if it's a single space-property statement `Prop SpaceType`
                 flat = " ".join(body.split())
+                head_pids: list[str] | None = None
                 for sp_lean, sid in space_lean_to_id.items():
                     if sp_lean in flat:
-                        for pid, prop in content.properties.items():
-                            if not prop.lean:
-                                continue
-                            expected = " ".join(_expr(content, pid, sp_lean).split())
-                            if expected == flat:
-                                self.existing_space_props.add((sid, pid))
-                        for head, pid in prop_head_to_id.items():
-                            if re.search(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))", flat):
-                                self.existing_space_props.add((sid, pid))
+                        statements = statements_of.get(sp_lean)
+                        if statements is None:
+                            statements = statements_of[sp_lean] = {}
+                            for pid, prop in content.properties.items():
+                                if not prop.lean:
+                                    continue
+                                expected = " ".join(_expr(content, pid, sp_lean).split())
+                                statements.setdefault(expected, []).append(pid)
+                        for pid in statements.get(flat, ()):
+                            self.existing_space_props.add((sid, pid))
+                        if head_pids is None:
+                            head_pids = [pid for head, pattern, pid in head_patterns
+                                         if head in flat and pattern.search(flat)]
+                        for pid in head_pids:
+                            self.existing_space_props.add((sid, pid))
 
         self._exact_query_set: set[frozenset[tuple[str, bool]]] = {
             frozenset(q) for _, q in self.existing_queries
@@ -1944,9 +1971,11 @@ def _lower_prose_preserving_math(text: str) -> str:
     return "".join(p if p.startswith("$") and p.endswith("$") else p.lower() for p in parts)
 
 
+_IMPORT_CANDIDATE_RE = re.compile(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)")
+
+
 def _modules_transitively_importing(lean_dir: Path, target_module: str) -> set[str]:
     """Return all ``TopologyByExample.*`` modules that transitively import ``target_module``."""
-    imp_re = re.compile(r"^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", re.M)
     rev_graph: dict[str, set[str]] = {}
     root = lean_dir / "TopologyByExample"
     if not root.is_dir():
@@ -1958,8 +1987,21 @@ def _modules_transitively_importing(lean_dir: Path, target_module: str) -> set[s
             text = lean_file.read_text(encoding="utf-8")
         except OSError:
             continue
-        for dep in imp_re.findall(text):
-            rev_graph.setdefault(dep, set()).add(mod)
+        # An import is ``^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)`` (multiline),
+        # but that pattern has no literal prefix and is tried at every line of every file. Find
+        # the candidates by the literal instead, and keep those at the start of a line, alone or
+        # after ``public`` (itself at the start of a line) and whitespace.
+        for m in _IMPORT_CANDIDATE_RE.finditer(text):
+            start = m.start()
+            if start and text[start - 1] != "\n":
+                end = start
+                while end and text[end - 1].isspace():
+                    end -= 1
+                if end == start or not text.startswith("public", max(end - 6, 0), end) or end < 6:
+                    continue
+                if end > 6 and text[end - 7] != "\n":
+                    continue
+            rev_graph.setdefault(m.group(1), set()).add(mod)
     visited: set[str] = {target_module}
     stack = [target_module]
     while stack:

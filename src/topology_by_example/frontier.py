@@ -362,6 +362,7 @@ class _CandidateEvaluator:
         self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
         self.programs: dict[tuple, tuple | None] = {}
         self._implication_bits: dict[Any, list[int] | None] = {}
+        self._implication_prefixes: dict[Any, tuple | None] = {}
         self._implications_own = all(role in (None, "result") for t in self.implications
                                      for role, _ in t.conditions)
         self._cond_snap: dict | None = None
@@ -422,8 +423,7 @@ class _CandidateEvaluator:
         if more is None:
             self.programs[key] = None
             return None
-        clauses = clauses + more
-        return self._compile(key, conditions, clauses)
+        return self._compile(key, conditions, clauses, more, own)
 
     def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
         """The clauses of ``theorems`` that apply under ``conditions``, as bitsets of literals;
@@ -449,12 +449,67 @@ class _CandidateEvaluator:
                 clauses.append(sum(1 << i for i in indices))
         return clauses
 
-    def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[int]) -> tuple | None:
+    def _implication_prefix(self, own: Any, clauses: list[int]) -> tuple | None:
+        """The part of a program that comes from the implications' clauses alone, which every
+        program with the same ``own`` conditions shares: the unit literals, the binary clauses'
+        adjacency, the distinct long clauses in order, and the long clauses each literal occurs in
+        (the last three sparse, by literal). None where a clause is empty."""
+        hit = self._implication_prefixes.get(own, _MISSING)
+        if hit is not _MISSING:
+            return hit
         unit_known = 0
-        bin_adj: list[int] = [0] * (len(conditions) * self.width)
-        long_clauses_list: list[int] = []
-        seen_long: set[int] = set()
+        bin_adj: dict[int, int] = {}
+        long_clauses: dict[int, int] = {}  # clause -> its index, in order of first occurrence
+        prefix: tuple | None = None
         for clause in clauses:
+            if not clause:
+                break
+            rem = clause & (clause - 1)
+            if not rem:
+                unit_known |= clause
+            elif not (rem & (rem - 1)):
+                a = (clause & -clause).bit_length() - 1
+                b = rem.bit_length() - 1
+                bin_adj[a ^ 1] = bin_adj.get(a ^ 1, 0) | 1 << b
+                bin_adj[b ^ 1] = bin_adj.get(b ^ 1, 0) | 1 << a
+            elif clause not in long_clauses:
+                long_clauses[clause] = len(long_clauses)
+        else:
+            # Collect each literal's clauses as a byte-wise bitset: or-ing one bit at a time into
+            # an integer as wide as the number of clauses copies the whole integer every time.
+            n_bytes = (len(long_clauses) + 7) // 8
+            occurs: dict[int, bytearray] = {}
+            for clause, j in long_clauses.items():
+                todo = clause
+                while todo:
+                    bit = todo & -todo
+                    lit = bit.bit_length() - 1
+                    arr = occurs.get(lit)
+                    if arr is None:
+                        arr = occurs[lit] = bytearray(n_bytes)
+                    arr[j >> 3] |= 1 << (j & 7)
+                    todo ^= bit
+            lit_clauses = {lit: int.from_bytes(arr, "little") for lit, arr in occurs.items()}
+            prefix = (unit_known, bin_adj, long_clauses, lit_clauses)
+        self._implication_prefixes[own] = prefix
+        return prefix
+
+    def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[int],
+                 more: list[int], own: Any) -> tuple | None:
+        """Compile the implications' ``clauses`` (shared by every program with the same ``own``
+        conditions, and compiled once for them) followed by the operator's own clauses ``more``."""
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            self.programs[key] = None
+            return None
+        unit_known, prefix_adj, prefix_long, prefix_lit_clauses = prefix
+        n_lits = len(conditions) * self.width
+        bin_adj: list[int] = [0] * n_lits
+        for lit, adj in prefix_adj.items():
+            bin_adj[lit] = adj
+        long_clauses_list: list[int] = list(prefix_long)
+        seen_long: set[int] = set()
+        for clause in more:
             if not clause:
                 self.programs[key] = None
                 return None
@@ -466,50 +521,53 @@ class _CandidateEvaluator:
                 b = rem.bit_length() - 1
                 bin_adj[a ^ 1] |= 1 << b
                 bin_adj[b ^ 1] |= 1 << a
-            elif clause not in seen_long:
+            elif clause not in prefix_long and clause not in seen_long:
                 seen_long.add(clause)
                 long_clauses_list.append(clause)
-        n_lits = len(conditions) * self.width
-        bin_closure = [1 << lit for lit in range(n_lits)]
-        for lit in range(n_lits):
-            adj = bin_adj[lit]
-            if not adj:
-                continue
-            closed = (1 << lit) | adj
-            todo = adj
-            while todo:
-                low = todo & -todo
-                todo ^= low
-                nxt = bin_adj[low.bit_length() - 1] & ~closed
-                if nxt:
-                    closed |= nxt
-                    todo |= nxt
-            bin_closure[lit] = closed
         long_clauses = tuple(long_clauses_list)
         # Bitmask of long clauses containing each literal: knowing `lit` satisfies them,
         # falsifying `lit` (i.e. knowing `lit ^ 1`) wakes them.
         lit_clauses = [0] * n_lits
-        for j, clause in enumerate(long_clauses):
+        for lit, mask in prefix_lit_clauses.items():
+            lit_clauses[lit] = mask
+        for j in range(len(prefix_long), len(long_clauses)):
             cbit = 1 << j
-            todo = clause
+            todo = long_clauses[j]
             while todo:
                 bit = todo & -todo
                 lit_clauses[bit.bit_length() - 1] |= cbit
                 todo ^= bit
+        # For each literal: the literals it forces through binary clauses (itself included), and
+        # the long clauses those satisfy and wake. A literal reached whose own closure is already
+        # final contributes that closure whole, and nothing in it needs visiting again.
+        bin_closure = [1 << lit for lit in range(n_lits)]
         sat_closure = [0] * n_lits
         wake_closure = [0] * n_lits
-        # the literals that, or whose negations, occur in a long clause: the others add nothing
-        occurring = sum(1 << lit for lit in range(n_lits) if lit_clauses[lit] or lit_clauses[lit ^ 1])
         for lit in range(n_lits):
-            s_mask = 0
-            w_mask = 0
-            todo = bin_closure[lit] & occurring
-            while todo:
-                low = todo & -todo
-                idx = low.bit_length() - 1
-                s_mask |= lit_clauses[idx]
-                w_mask |= lit_clauses[idx ^ 1]
-                todo ^= low
+            s_mask = lit_clauses[lit]
+            w_mask = lit_clauses[lit ^ 1]
+            adj = bin_adj[lit]
+            if adj:
+                closed = (1 << lit) | adj
+                todo = adj
+                while todo:
+                    low = todo & -todo
+                    idx = low.bit_length() - 1
+                    if idx < lit:
+                        done = bin_closure[idx]
+                        closed |= done
+                        todo &= ~done
+                        s_mask |= sat_closure[idx]
+                        w_mask |= wake_closure[idx]
+                        continue
+                    todo ^= low
+                    s_mask |= lit_clauses[idx]
+                    w_mask |= lit_clauses[idx ^ 1]
+                    nxt = bin_adj[idx] & ~closed
+                    if nxt:
+                        closed |= nxt
+                        todo |= nxt
+                bin_closure[lit] = closed
             sat_closure[lit] = s_mask
             wake_closure[lit] = w_mask
         unit_closed = unit_known

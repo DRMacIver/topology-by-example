@@ -237,10 +237,10 @@ def export_closure_data(content: Content, out_dir: Path, *,
     bin_path = out_dir / "closure_data.bin"
     with bin_path.open("wb") as f:
         f.write(struct.pack("<6I", n_props, len(conds), len(base_nodes), len(op_meta), len(programs), nw))
+        state_mask = (1 << (64 * nw)) - 1
         for n in base_nodes:
             state, cs = ev._input(n)
-            words = int_to_u64s(state, nw)
-            f.write(struct.pack(f"<{nw}QI", *words, fset_to_mask(cs)))
+            f.write((state & state_mask).to_bytes(8 * nw, "little") + struct.pack("<I", fset_to_mask(cs)))
         for om in op_meta:
             pids = om["prog_ids"] + [0] * (16 - len(om["prog_ids"]))
             f.write(struct.pack("<I16I", om["arity"], *pids))
@@ -257,17 +257,18 @@ def export_closure_data(content: Content, out_dir: Path, *,
             max_lw = max(max_lw, n_lit_words)
             max_cw = max(max_cw, n_clause_words)
             f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
-            f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(unit_closed, n_lit_words)))
-            f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(unit_sat, n_clause_words)))
-            f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(unit_wake, n_clause_words)))
-            for x in bin_closure:
-                f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(x, n_lit_words)))
-            for x in sat_closure:
-                f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(x, n_clause_words)))
-            for x in wake_closure:
-                f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(x, n_clause_words)))
-            for x in long_clauses:
-                f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(x, n_lit_words)))
+            # Each bitset is written as little-endian 64-bit words, which is its little-endian
+            # byte string: one conversion a bitset, not one a word. (``to_bytes`` raises on a
+            # value that does not fit, where the engine's layout would be violated anyway.)
+            lit_bytes = 8 * n_lit_words
+            clause_bytes = 8 * n_clause_words
+            f.write(unit_closed.to_bytes(lit_bytes, "little"))
+            f.write(unit_sat.to_bytes(clause_bytes, "little"))
+            f.write(unit_wake.to_bytes(clause_bytes, "little"))
+            f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in bin_closure]))
+            f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in sat_closure]))
+            f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in wake_closure]))
+            f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
 
     samples = []
     for op_i, om in enumerate(op_meta):
