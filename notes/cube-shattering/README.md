@@ -869,6 +869,33 @@ The largest surviving dimension is 37 in 1,040 cubes, 38 in 5,400,
 | Union of the original maxima | 6,704,861,634,625,536 | 6,370,087,724,384,256 | 4.99% |
 | Full profiles before operator reductions | 9,649,821,010,678,109,725 | 9,253,318,243,978,400,121 | 4.11% |
 
+## Compact Hausdorff tests and isolated points
+
+Four of the [nine implications](compact-tests.txt) apply to the
+[saved 40-dimensional cube](cube-5d75a8a24.json). In a compactly
+generated space, either countable dimension or the conjunction of
+well-filteredness and locally closed singletons gives a closedness
+criterion. Under these hypotheses countable spread forces countable
+tightness, and hereditary Lindelöfness forces sequentiality.
+The two arguments use [compact intersections](../../content/theorems/countable-closures-compact-intersections.md)
+and [subsequences](../../content/theorems/sequentially-closed-compact-intersections.md).
+
+Compact generation is free, and the further hypotheses hold on $5/8$
+of the choices of their three coordinates. Since sequentiality is
+fixed false, these cases force countable tightness and exclude
+hereditary Lindelöfness. Thus $1-(1/2)(5/8)(3/4)=49/64$ survive,
+or **841,813,590,016** assignments. This is the greatest proportional
+loss in the batch, attained by **840** cubes.
+
+The other implications concern [cozero sets missing an isolated point](../../content/theorems/cozero-closure-isolated-point.md),
+[periodic homeomorphisms](../../content/theorems/periodic-homeomorphisms-compact-open-basis.md)
+and [pseudocompact submetacompact spaces](../../content/theorems/pseudocompact-submetacompact-weakly-lindelof.md).
+All 115,170 fixed backgrounds survive. The largest remaining subcube
+has dimension 38 in 480 cases, 39 in 4,770 and 40 in **109,920**.
+The union of the old maxima falls from 5,106,615,183,212,544 to
+5,024,572,986,359,808 assignments. The full ZFC count falls from
+9,253,318,243,978,400,121 to **8,707,657,430,125,556,783**.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -898,6 +925,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dime
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/refined-paths.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures-40.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-tests.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -975,6 +1003,10 @@ theory and baseline fingerprint
 The orbits and extent comparison uses the 20,175-clause theory and
 baseline fingerprint
 `888f107825f28d330f499af9945f3b9c53f981bba36e682ccf9d05f53d4a8ecf`.
+
+The compact tests comparison uses the 20,269-clause theory and baseline
+fingerprint
+`31dfa8cfe4e56c6cf695b05cb73c1e76562bdfdc3e2df4ea6a69605cf6301b9e`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological

@@ -960,8 +960,11 @@ public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.CompactIdealLayers
 public import TopologyByExample.Theorems.CompactOpenTraces
+public import TopologyByExample.Theorems.CompactTestLayers
+public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CoreWeight
+public import TopologyByExample.Theorems.CozeroIsolation
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.OpenOrbitCellularity
@@ -1825,7 +1828,9 @@ public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
+public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PseudoRelative
+public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
