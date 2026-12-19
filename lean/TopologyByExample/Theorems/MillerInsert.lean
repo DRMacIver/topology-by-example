@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Wip.MillerTrees
+public import TopologyByExample.Theorems.MillerTrees
 import Mathlib.Topology.Piecewise
 
 /-!

@@ -20,7 +20,7 @@ priority claims.
 | 11 | Polish trees | [81, paths avoiding a prescribed set](81-polish-trees.md), #1204 merged in 844b076b1 |
 | 12 | A coherent gap and group embeddings | [82, paired tests and filters](82-gap.md) |
 | 13 | Functionally countable deleted squares | [83, matchings and deleted squares](83-deleted-squares.md) |
-| 14 | Miller's hierarchy | Separate the ordinal sum argument from the finite-height examples |
+| 14 | Miller's hierarchy | [84, ordinal sums and exact tree ranks](84-miller.md) |
 | 15 | Complementary topologies | [85, traces, trees and countable powers](85-complements.md) |
 | 16 | Scattered quotients | Trace the reflection argument through both collapses |
 | 17 | Paths in perfectly normal continua | Opposite implications for prescribed sphere fibres |

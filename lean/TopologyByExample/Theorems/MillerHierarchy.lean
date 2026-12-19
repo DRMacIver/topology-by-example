@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerComponents
-public import TopologyByExample.Wip.MillerSharp
+public import TopologyByExample.Theorems.MillerComponents
+public import TopologyByExample.Theorems.MillerSharp
 
 /-!
 # A ring of sets with strictly increasing finite levels and countably closed union

@@ -1,15 +1,15 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.MillerRings
+public import TopologyByExample.Theorems.MillerRings
 import Mathlib.Topology.Compactness.Lindelof
 
 /-!
-# A finite upper bound for the hierarchy on each tree space
+# A sharp upper bound for the hierarchy on each tree space
 
 Work first with actual tests on the leaves, without meagre changes. Recovering the root
 mark and the index of an unmarked child takes only a bounded number of operations. Once
@@ -18,21 +18,14 @@ finite bound for open sets on the children gives one on the parent, by taking ba
 neighbourhoods and passing to a countable subcover. Finally allow meagre changes.
 
 Written by OpenAI Codex (GPT-6) under the direction of Evgenii Pavlov.
+Extended by Codex (GPT-6, OpenAI's AI model) under the direction of David R. MacIver.
 -/
 
 open Set Filter Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.Miller
+namespace TopologyByExample.Miller
 
-variable {D E : Set (Set Tree)} {k : ℕ}
-
-private theorem pull_lev (f : Tree → Tree) (hf : ∀ s ∈ D, f ⁻¹' s ∈ E)
-    {s : Set Tree} (hs : s ∈ Lev D k) : f ⁻¹' s ∈ Lev E k := by
-  induction k generalizing s with
-  | zero => exact hf s hs
-  | succ k ih =>
-    obtain ⟨g, hg, rfl⟩ := hs
-    exact ⟨fun i ↦ f ⁻¹' g i, fun i ↦ ih (hg i), by simp⟩
+variable {D : Set (Set Tree)} {k : ℕ}
 
 private theorem finite_inter (h : Algebra D) (I : Finset ℕ) (f : ℕ → Set Tree)
     (hf : ∀ i ∈ I, f i ∈ Lev D k) : (⋂ i ∈ I, f i) ∈ Lev D k := by
@@ -45,13 +38,9 @@ private theorem finite_inter (h : Algebra D) (I : Finset ℕ) (f : ℕ → Set T
     exact lev_inter h (hf a (Finset.mem_insert_self _ _))
       (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
 
-private theorem nat_union (h : Algebra D) (f : ℕ → Set Tree)
-    (hf : ∀ i, f i ∈ Lev D k) : (⋃ i, f i) ∈ Lev D (k + 2) :=
-  ⟨fun i ↦ (f i)ᶜ, fun i ↦ lev_compl h (hf i), by simp⟩
-
 private theorem from_local (h : Algebra D) {s : Set Tree}
-    (hl : ∀ x : s, ∃ W, IsOpen W ∧ x.val ∈ W ∧ W ⊆ s ∧ W ∈ Lev D k) :
-    s ∈ Lev D (k + 2) := by
+    (hl : ∀ x : s, ∃ W, IsOpen W ∧ x.val ∈ W ∧ W ⊆ s ∧ W ∈ Lev D (k + 1)) :
+    s ∈ Lev D (k + 1) := by
   rcases s.eq_empty_or_nonempty with rfl | hs
   · exact lev_mono h (Nat.zero_le _) h.empty
   let _ := hs.to_subtype
@@ -59,9 +48,9 @@ private theorem from_local (h : Algebra D) {s : Set Tree}
   have hc : s ⊆ ⋃ i, W i := fun x hxs ↦ mem_iUnion.mpr ⟨⟨x, hxs⟩, hx _⟩
   obtain ⟨f, hf⟩ := (HereditarilyLindelofSpace.isLindelof s).indexed_countable_subcover W ho hc
   have he : s = ⋃ n, W (f n) := Subset.antisymm hf (iUnion_subset fun n ↦ hw _)
-  exact he.symm ▸ nat_union h (fun n ↦ W (f n)) (fun n ↦ hm _)
+  exact he.symm ▸ lev_iUnion (fun n ↦ W (f n)) (fun n ↦ hm _)
 
-private theorem open_base {s : Set Tree} (hs : IsOpen s) : s ∈ Lev (C 0) 2 := by
+private theorem open_base {s : Set Tree} (hs : IsOpen s) : s ∈ Lev (C 0) 1 := by
   apply from_local (k := 0) (algebra_C 0)
   rintro ⟨⟨b, t⟩, hx⟩
   have ho := hs.preimage (show Continuous (fun y : Tape ↦ (b, y)) from
@@ -71,7 +60,8 @@ private theorem open_base {s : Set Tree} (hs : IsOpen s) : s ∈ Lev (C 0) 2 := 
   have hw (i : ℕ) : IsClopen (W i) :=
     (isClopen_discrete (V i)).preimage ((continuous_apply i).comp continuous_snd)
   have hc := (clopen_root b).inter (isClopen_biInter_finset (s := I) fun i _ ↦ hw i)
-  refine ⟨_, hc.isOpen, ⟨rfl, mem_iInter₂.mpr fun i hi ↦ (hV i hi).2⟩, ?_, hc⟩
+  refine ⟨_, hc.isOpen, ⟨rfl, mem_iInter₂.mpr fun i hi ↦ (hV i hi).2⟩, ?_,
+    lev_mono (algebra_C 0) (Nat.zero_le 1) hc⟩
   rintro ⟨c, u⟩ ⟨hc', hu⟩
   change c = b at hc'
   subst c
@@ -104,25 +94,36 @@ private theorem restore_eq {x y : Tree} (h : y ∈ branch x) :
     simp [branch, child, root, restore] at h ⊢
   simp [← h]
 
-private theorem branch_lev {n : ℕ} (x : Tree)
-    (h : ∀ i, child i ⁻¹' root false ∈ Lev (C (n + 1)) k) :
-    branch x ∈ Lev (C (n + 1)) (k + 3) := by
-  have ha := algebra_C (n + 1)
+/-- The marked slice is a countable union of tests for an unmarked child. -/
+public theorem marked (n : ℕ) : root true ∈ Lev (C n) n := by
+  induction n with
+  | zero => exact clopen_root true
+  | succ n ih =>
+    refine ⟨fun i ↦ child i ⁻¹' root true, fun i ↦
+      pull_lev (child i) (fun _ h ↦ child_mem i h) ih, ?_⟩
+    ext ⟨_ | _, t⟩ <;> simp [root, child]
+
+private theorem unmarked (n : ℕ) : root false ∈ Lev (C n) (n + 1) := by
+  have he : root false = (root true)ᶜ := by
+    ext ⟨_ | _, t⟩ <;> simp [root]
+  rw [he]
+  exact lev_compl (algebra_C n) (marked n)
+
+private theorem branch_lev (n : ℕ) (x : Tree) :
+    branch x ∈ Lev (C (n + 1)) (n + 2) := by
   unfold branch
   split
-  · exact lev_mono ha (Nat.le_add_right k 3) (h _)
-  · have he : root false = (⋃ i, child i ⁻¹' root false)ᶜ := by
-      ext ⟨_ | _, t⟩ <;> simp [root, child]
-    rw [he]
-    exact lev_compl ha (nat_union ha _ h)
+  · apply lev_mono (algebra_C (n + 1)) (Nat.le_succ (n + 1))
+    exact pull_lev (child _) (fun _ h ↦ child_mem _ h) (unmarked n)
+  · exact unmarked (n + 1)
 
-private theorem open_step {n : ℕ} (ih : ∀ s, IsOpen s → s ∈ Lev (C n) k)
-    {s : Set Tree} (hs : IsOpen s) : s ∈ Lev (C (n + 1)) (k + 5) := by
+private theorem open_step {n : ℕ} (ih : ∀ s, IsOpen s → s ∈ Lev (C n) (n + 1))
+    {s : Set Tree} (hs : IsOpen s) : s ∈ Lev (C (n + 1)) (n + 2) := by
   have ha := algebra_C (n + 1)
   have pull (i : ℕ) {u : Set Tree} (ho : IsOpen u) :
-      child i ⁻¹' u ∈ Lev (C (n + 1)) k :=
+      child i ⁻¹' u ∈ Lev (C (n + 1)) (n + 1) :=
     pull_lev (child i) (fun _ h ↦ child_mem i h) (ih _ ho)
-  apply from_local (k := k + 3) ha
+  apply from_local (k := n + 1) ha
   rintro ⟨x, hx⟩
   have hx' : (fun i ↦ (child i x).2) ∈ restore x ⁻¹' s := by
     rwa [mem_preimage, restore_eq (mem_branch x)]
@@ -131,43 +132,40 @@ private theorem open_step {n : ℕ} (ih : ∀ s, IsOpen s → s ∈ Lev (C n) k)
   let W (i : ℕ) := child i ⁻¹' Prod.snd ⁻¹' V i
   have ho (i : ℕ) (hi : i ∈ I) : IsOpen (W i) :=
     ((hV i hi).1.preimage continuous_snd).preimage (continuous_child i)
-  have hw (i : ℕ) (hi : i ∈ I) : W i ∈ Lev (C (n + 1)) k :=
+  have hw (i : ℕ) (hi : i ∈ I) : W i ∈ Lev (C (n + 1)) (n + 1) :=
     pull i ((hV i hi).1.preimage continuous_snd)
   refine ⟨_, (branch_open x).inter (isOpen_biInter_finset ho),
     ⟨mem_branch x, mem_iInter₂.mpr fun i hi ↦ (hV i hi).2⟩, ?_,
-    lev_inter ha (branch_lev x fun i ↦ pull i (clopen_root false).isOpen)
-      (lev_mono ha (Nat.le_add_right k 3) (finite_inter ha I W hw))⟩
+    lev_inter ha (branch_lev n x)
+      (lev_mono ha (Nat.le_succ (n + 1)) (finite_inter ha I W hw))⟩
   rintro y ⟨hy, h⟩
   have hp : (fun i ↦ (child i y).2) ∈ (I : Set ℕ).pi V :=
     fun i hi ↦ mem_iInter₂.mp h i hi
   simpa only [mem_preimage, restore_eq hy] using hsub hp
 
-private theorem open_bound (n : ℕ) : ∃ k, ∀ s, IsOpen s → s ∈ Lev (C n) k := by
-  induction n with
-  | zero => exact ⟨2, fun _ ↦ open_base⟩
-  | succ n ih =>
-    obtain ⟨k, hk⟩ := ih
-    exact ⟨k + 5, fun _ ↦ open_step hk⟩
+/-- Every open set is obtained from exact leaf tests one stage above the depth. -/
+public theorem open_bound (n : ℕ) (s : Set Tree) (hs : IsOpen s) : s ∈ Lev (C n) (n + 1) := by
+  induction n generalizing s with
+  | zero => exact open_base hs
+  | succ n ih => exact open_step ih hs
 
-/-- On a tree of fixed finite height the hierarchy reaches all sets with the Baire
-property in a uniformly bounded finite number of steps. -/
-public theorem upper (n : ℕ) : ∃ m, Lev (R n) m = {s | BaireMeasurableSet s} := by
-  obtain ⟨k, hk⟩ := open_bound n
-  refine ⟨k, Set.ext fun s ↦ ⟨baire_lev, ?_⟩⟩
+/-- At one stage above depth the modified tests generate every set with the Baire property. -/
+public theorem upper (n : ℕ) : Lev (R n) (n + 1) = {s | BaireMeasurableSet s} := by
+  refine Set.ext fun s ↦ ⟨baire_lev, ?_⟩
   intro h
   obtain ⟨u, hu, he⟩ := BaireMeasurableSet.residualEq_isOpen h
   have ha := algebra_R n
-  have hu' : u ∈ Lev (R n) k :=
-    pull_lev (E := R n) id (fun t ht ↦ ⟨t, ht, .rfl⟩) (hk u hu)
+  have hu' : u ∈ Lev (R n) (n + 1) :=
+    pull_lev (E := R n) id (fun t ht ↦ ⟨t, ht, .rfl⟩) (open_bound n u hu)
   have small {t v : Set Tree} (ht : t =ᵇ v) : t \ v ∈ R n := by
     refine ⟨∅, (algebra_C n).empty, ?_⟩
     filter_upwards [ht] with x hx
     simp [hx]
-  have add : s \ u ∈ Lev (R n) k := lev_mono ha (Nat.zero_le k) (small he)
-  have keep : (u \ s)ᶜ ∈ Lev (R n) k :=
-    lev_mono ha (Nat.zero_le k) (ha.compl (small he.symm))
+  have add : s \ u ∈ Lev (R n) (n + 1) := lev_mono ha (Nat.zero_le (n + 1)) (small he)
+  have keep : (u \ s)ᶜ ∈ Lev (R n) (n + 1) :=
+    lev_mono ha (Nat.zero_le (n + 1)) (ha.compl (small he.symm))
   have eq : (s \ u) ∪ (u ∩ (u \ s)ᶜ) = s := by ext x; simp; tauto
   rw [← eq]
   exact lev_union ha add (lev_inter ha hu' keep)
 
-end TopologyByExample.OpenProblems.Resolved.Miller
+end TopologyByExample.Miller

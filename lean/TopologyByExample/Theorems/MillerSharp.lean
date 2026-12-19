@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerUpper
-public import TopologyByExample.Wip.MillerLower
-public import TopologyByExample.Wip.MillerAlt
+public import TopologyByExample.Theorems.MillerUpper
+public import TopologyByExample.Theorems.MillerLower
+public import TopologyByExample.Theorems.MillerAlt
 
 /-!
 # Exact finite ranks on the tree spaces

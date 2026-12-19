@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerAlt
+public import TopologyByExample.Theorems.MillerAlt
 public import Mathlib.Data.Sigma.Basic
 
 /-!

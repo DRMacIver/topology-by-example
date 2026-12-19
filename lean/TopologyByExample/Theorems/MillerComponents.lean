@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerOperations
+public import TopologyByExample.Theorems.MillerOperations
 
 /-!
 # Counterexamples from families of finite additive orders

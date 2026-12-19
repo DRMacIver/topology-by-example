@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerOperations
+public import TopologyByExample.Theorems.MillerOperations
 
 /-!
 # Ranks of individual slices and unbounded cuts

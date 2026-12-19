@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerRings
-public import TopologyByExample.Wip.MillerInsert
-import TopologyByExample.Wip.MillerSections
+public import TopologyByExample.Theorems.MillerRings
+public import TopologyByExample.Theorems.MillerInsert
+import TopologyByExample.Theorems.MillerSections
 
 /-!
 # A lower bound from the exceptional child

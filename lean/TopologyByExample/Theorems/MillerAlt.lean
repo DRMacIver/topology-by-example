@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerLevels
+public import TopologyByExample.Theorems.MillerLevels
 
 /-!
 # Alternating countable operations

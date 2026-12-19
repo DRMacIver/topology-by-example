@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Wip.MillerTrees
-public import TopologyByExample.Wip.MillerLevels
+public import TopologyByExample.Theorems.MillerTrees
+public import TopologyByExample.Theorems.MillerLevels
 
 /-!
 # Boolean algebras of tests on the leaves

@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MillerSum
+public import TopologyByExample.Theorems.MillerSum
 import Mathlib.Data.Set.Lattice.Image
 
 /-!
