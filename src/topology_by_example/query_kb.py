@@ -646,12 +646,21 @@ _LEAN_DECL_START_RE = re.compile(
 _FILE_TEXT_CACHE: dict[Path, list[str]] = {}
 
 
-def _extract_exact_decl_sig(mod: str, full_decl: str) -> str | None:
-    """Return the normalized signature text (between declaration name and `:=`/`where`)
-    for the exact namespace-qualified Lean theorem `full_decl` in module `mod`."""
+def _decl_sigs() -> dict[tuple[str, str], str]:
+    """The pre-indexed signatures of the hand-written library (checking that the index is
+    current walks the library, so a loop over declarations takes them once)."""
     from .content_lean import _hand_written_decl_sigs
 
-    sigs = _hand_written_decl_sigs(LEAN_DIR)
+    return _hand_written_decl_sigs(LEAN_DIR)
+
+
+def _extract_exact_decl_sig(mod: str, full_decl: str,
+                            sigs: dict[tuple[str, str], str] | None = None) -> str | None:
+    """Return the normalized signature text (between declaration name and `:=`/`where`)
+    for the exact namespace-qualified Lean theorem `full_decl` in module `mod` (``sigs``:
+    :func:`_decl_sigs`, when the caller has them)."""
+    if sigs is None:
+        sigs = _decl_sigs()
     if sigs:
         hit = sigs.get((mod, full_decl))
         if hit is not None:
@@ -792,6 +801,7 @@ def _merge_discovered_relational_transfers(
     out = list(base_transfers)
     seen = {sig_key(tr) for tr in out}
 
+    decl_sigs = _decl_sigs()
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -800,7 +810,7 @@ def _merge_discovered_relational_transfers(
         if not mods:
             continue
         mod = sorted(mods)[0]
-        sig = _extract_exact_decl_sig(mod, decl)
+        sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
             continue
         split = _split_top_level_colon(sig)
@@ -1126,6 +1136,7 @@ def _discover_operator_relations(
                 op_by_head[full_h] = (oid, full_h)
                 op_by_head[full_h.split(".")[-1]] = (oid, full_h)
 
+    decl_sigs = _decl_sigs()
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -1134,7 +1145,7 @@ def _discover_operator_relations(
         if not mods:
             continue
         mod = sorted(mods)[0]
-        sig = _extract_exact_decl_sig(mod, decl)
+        sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
             continue
         split = _split_top_level_colon(sig)

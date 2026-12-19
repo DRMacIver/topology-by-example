@@ -18,7 +18,8 @@ use rayon::prelude::*;
 pub struct Filter {
     /// directory names never entered (at any depth)
     pub exclude_dirs: Vec<String>,
-    /// if not empty: only files with one of these extensions (without the dot)
+    /// if not empty: only files with one of these extensions (without the dot; the empty
+    /// string for files with none)
     pub extensions: Vec<String>,
 }
 
@@ -46,8 +47,11 @@ fn collect(dir: &Path, filter: &Filter, out: &mut Vec<PathBuf>) -> Result<(), St
                 continue;
             }
             if !filter.extensions.is_empty() {
-                let ext = path.extension().map(|e| e.to_string_lossy().into_owned());
-                if !ext.is_some_and(|e| filter.extensions.contains(&e)) {
+                let ext = path
+                    .extension()
+                    .map(|e| e.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                if !filter.extensions.contains(&ext) {
                     continue;
                 }
             }

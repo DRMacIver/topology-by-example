@@ -323,46 +323,58 @@ def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
         name = os.path.basename(target)
         return name.endswith(".html") and name != ".html"
 
-    # How a link's path resolves depends only on the directory of the page and the path: (target,
-    # its kind on disk, whether a fragment is checked among its ids: an HTML file).
+    # What is wrong with a link (None: nothing) depends only on the link and, for a link with a
+    # path, the directory of the page; for a link within the page, the page.
     targets: dict[tuple[str, str], tuple[str, str | None, bool]] = {}
+
+    def verdict(spath: str, here: str, href: str) -> str | None:
+        if ":" in href or "?" in href or href.startswith("//"):
+            parts = urlsplit(href)
+            if parts.scheme or href.startswith("//"):
+                return None
+            upath, fragment = parts.path, parts.fragment
+        else:
+            upath, _, fragment = href.partition("#")
+        if not upath:  # a link within the page
+            k = kind(spath)
+            target, checked = spath, k == "file" and html(spath)
+        else:
+            tkey = (here, upath)
+            r = targets.get(tkey)
+            if r is None:
+                target = os.path.normpath(os.path.join(here, unquote(upath)))
+                if target not in by_str and kind(target) == "file":
+                    target = str(Path(target).resolve())
+                k = kind(target)
+                r = targets[tkey] = (target, k, k == "file" and html(target))
+            target, k, checked = r
+        if k is None:
+            return f"broken link {href!r}"
+        if k == "dir":
+            return f"link {href!r} names a directory (use index.html)"
+        if fragment and checked and unquote(fragment) not in ids_of(target):
+            return f"link {href!r}: no id {fragment!r} in {os.path.basename(target)}"
+        return None
+
+    by_dir: dict[str, dict[str, str | None]] = {}
+    missing = ""  # no verdict is the empty string
     for path, page in pages.items():
         rel = path.relative_to(out)
         problems += [f"{rel}: {x}" for x in page.problems]
         spath = str(path)
         here = os.path.dirname(spath)
-        own: tuple[str, str | None, bool] | None = None
+        with_path = by_dir.get(here)
+        if with_path is None:
+            with_path = by_dir[here] = {}
+        within: dict[str, str | None] = {}
         for href, line in page.links:
-            if ":" in href or "?" in href or href.startswith("//"):
-                parts = urlsplit(href)
-                if parts.scheme or href.startswith("//"):
-                    continue
-                upath, fragment = parts.path, parts.fragment
-            else:
-                upath, _, fragment = href.partition("#")
-            if not upath:  # a link within the page
-                if own is None:
-                    k = kind(spath)
-                    own = (spath, k, k == "file" and html(spath))
-                target, k, checked = own
-            else:
-                tkey = (here, upath)
-                r = targets.get(tkey)
-                if r is None:
-                    target = os.path.normpath(os.path.join(here, unquote(upath)))
-                    if target not in by_str and kind(target) == "file":
-                        target = str(Path(target).resolve())
-                    k = kind(target)
-                    r = targets[tkey] = (target, k, k == "file" and html(target))
-                target, k, checked = r
-            if k is None:
-                problems.append(f"{rel}:{line}: broken link {href!r}")
-                continue
-            if k == "dir":
-                problems.append(f"{rel}:{line}: link {href!r} names a directory (use index.html)")
-                continue
-            if fragment and checked and unquote(fragment) not in ids_of(target):
-                problems.append(f"{rel}:{line}: link {href!r}: no id {fragment!r} in {os.path.basename(target)}")
+            first = href[:1]
+            verdicts = within if first == "#" or first == "?" or not first else with_path
+            v = verdicts.get(href, missing)
+            if v is missing:
+                v = verdicts[href] = verdict(spath, here, href)
+            if v is not None:
+                problems.append(f"{rel}:{line}: {v}")
     return problems
 
 

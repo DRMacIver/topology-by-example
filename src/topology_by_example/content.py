@@ -3053,8 +3053,13 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         est_r_key, est_args_key, induced, excluded,
     )
     if NATIVE_PROPAGATION:
-        entry = c._combine_cache.get(cache_key)
+        groundings = c._combine_cache.get("groundings")
+        if groundings is None:
+            groundings = c._combine_cache["groundings"] = {}
+        entry = groundings.pop(cache_key, None)
         if entry is None:
+            if len(groundings) >= _GROUNDINGS_KEPT:
+                del groundings[next(iter(groundings))]  # the least recently used
             table, prop_index = _theory_table(c, induced)
             roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
             role_index = {r: i for i, r in enumerate(roles)}
@@ -3064,7 +3069,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
             ]
             grounding = table.ground(list(axioms), operator, [role_index[r] for r in arg_roles], established,
                                      induced, _COPY_SUFFIX_RE.sub("", subject))
-            entry = c._combine_cache[cache_key] = (grounding, roles, role_index, prop_index)
+            entry = (grounding, roles, role_index, prop_index)
+        groundings[cache_key] = entry
         return _combine_native(subject, facts, subj_of, *entry)
     cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
@@ -3126,6 +3132,11 @@ def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozen
                 for cl in clauses
             ]
     return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+
+
+#: how many grounded theories :func:`_combine` keeps (each is a few megabytes, and grounding one
+#: takes milliseconds; a build asks for hundreds, mostly in runs of the same one)
+_GROUNDINGS_KEPT = 64
 
 
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:

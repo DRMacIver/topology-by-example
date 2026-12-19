@@ -25,6 +25,7 @@ import threading
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from .check import PageScan
@@ -127,10 +128,15 @@ def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
     return [indices[i:i + size] for i in range(0, len(indices), size)]
 
 
-def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
+def render_pages(site: Site, jobs: int, method: str | None = None,
+                 meanwhile: Callable[[], object] | None = None) -> None:
     """Render and write every page of ``site`` (as :meth:`.Site.build_pages` does) with ``jobs``
     worker processes, recording each page's scan for the site check in ``site.scans``. Raises
-    what the serial build would raise first. ``method`` overrides :func:`start_method`."""
+    what the serial build would raise first. ``method`` overrides :func:`start_method`.
+
+    ``meanwhile`` is called in this process once the workers have their work (the rest of the
+    build that does not need their pages). What it appends to the exclusions is kept after what
+    the pages append, as if it had run after them."""
     specs = site.python_page_specs()
     seen: set[str] = set()
     stop = len(specs)  # the serial build stops at a second page with the same path
@@ -152,8 +158,20 @@ def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state,))
     try:
-        for chunk in pool.map(_render_chunk, _chunks(list(range(stop)), jobs)):
+        results = pool.map(_render_chunk, _chunks(list(range(stop)), jobs))
+        later: dict[str, list] = {}
+        if meanwhile is not None:
+            before = {f.name: len(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
+            meanwhile()
+            for name, n in before.items():
+                current = getattr(ex, name)
+                if len(current) > n:
+                    later[name] = current[n:]
+                    del current[n:]
+        for chunk in results:
             for page in chunk:
+                if page.path in scans:
+                    raise SiteError(f"two pages at {page.path}")
                 scans[page.path] = page.scan
                 for name, items in page.exclusions.items():
                     current = getattr(ex, name)
@@ -163,6 +181,9 @@ def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
                                 current.append(x)
                     else:
                         current.extend(items)
+        for name, items in later.items():
+            current = getattr(ex, name)
+            current.extend(x for x in items if name != "links" or x not in current)
     except BrokenProcessPool as exc:
         raise SiteError(f"a process rendering pages stopped unexpectedly ({exc})") from exc
     finally:
