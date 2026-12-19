@@ -1751,6 +1751,25 @@ vanishing Euler characteristic for infinite groups. Separately, the
 applies with finitely generated total homology and a nonzero positive
 rational homology group.
 
+## Finite path components and prime coefficients
+
+The [three implications](finite-path-component-homology.txt) reduce the
+full ZFC count from 3,136,608,452,904,851,791 to 3,111,933,497,768,371,999.
+They exclude 24,674,955,136,479,792 assignments (0.011394 effective bits).
+All 67,860 maximum cubes of dimension 40 on this branch survive.
+
+The [path component decomposition](../../content/theorems/finite-path-components-generated-homology.md)
+extends the finite generation result for aspherical spaces with finitely
+generated free abelian fundamental groups to finitely many components.
+Euler characteristic zero guarantees this finiteness, as does
+pseudocompactness when the path components are open.
+
+For a rationally acyclic H-space with finitely generated total homology,
+the [coefficient calculation](../../content/theorems/homology-modulo-integer-two-degrees.md)
+gives Euler characteristic one over each prime field. The trace argument
+then rules out positive-degree homology over each of these fields,
+which forces integral acyclicity.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1817,6 +1836,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/roth
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compact-tuples.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-ranks.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-path-component-homology.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

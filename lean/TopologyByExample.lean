@@ -881,6 +881,7 @@ public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
 public import TopologyByExample.Theorems.ExtremalCellularity
 public import TopologyByExample.Theorems.FanCompactCovers
+public import TopologyByExample.Theorems.FiniteComponentHomology
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.GDeltaRadial
 public import TopologyByExample.Theorems.GenericCovers
@@ -1756,6 +1757,7 @@ public import TopologyByExample.Theorems.PeriodicTranslates
 public import TopologyByExample.Theorems.PiExtent
 public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
+public import TopologyByExample.Theorems.PrimeCoefficientHomology
 public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactCozeroComponents
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
