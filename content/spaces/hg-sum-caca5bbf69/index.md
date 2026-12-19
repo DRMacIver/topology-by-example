@@ -11,7 +11,7 @@ forms:
 
 Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y$ of the following spaces.
 
-- $X$ is [the rigid dendrite sum with three slots of type $0$](../rigid-slots-three/index.md).
+- $X$ is [the rigid dendrite sum with three slots of type $0$ and no other slots](../rigid-slots-three/index.md).
 - $Y$ is [the disjoint sum of two copies of the cofinite-point extension of the Kannan–Rajagopalan–Hart space](../two-copies-of-cofinite-point-kannan-rajagopalan-hart/index.md).
 
 A set is open exactly when its intersection with each summand is open in that summand.

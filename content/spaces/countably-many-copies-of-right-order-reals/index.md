@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Let $D$ be [the countably infinite discrete space](../discrete-naturals/index.md) and let $X$ be [the right order topology on a set of reals with no least and no greatest element](../right-order-reals/index.md).
+Let $D$ be [the countably infinite discrete space](../discrete-naturals/index.md) and let $X$ be [the right order topology on $\mathbb{R}$](../right-order-reals/index.md).
 Give $D \times X$ the [product topology](../../operators/product.md). Equivalently, take one disjoint copy of $X$ for each $d \in D$. Since each singleton in $D$ is open, a set is open precisely when its trace on each copy is open there.
 
 ## Description

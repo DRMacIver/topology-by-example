@@ -11,7 +11,7 @@ forms:
 
 Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y \sqcup Z$ of the following spaces.
 
-- $X$ is [the rigid dendrite sum with two slots of type $0$](../rigid-slots-two/index.md).
+- $X$ is [the rigid dendrite sum with two slots of type $0$ and no other slots](../rigid-slots-two/index.md).
 - $Y$ is [the disjoint sum of two copies of the rigid continuum cube](../two-copies-of-rigid-continuum-cube/index.md).
 - $Z$ is [the component of the nonseparable rigid CW complex](../nonseparable-rigid-cw-complex-component/index.md).
 

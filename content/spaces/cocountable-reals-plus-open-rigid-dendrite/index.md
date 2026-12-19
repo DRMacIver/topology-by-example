@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Let $X$ be [the cocountable topology on an uncountable set](../cocountable-reals/index.md) and let $Y$ be [the open rigid dendrite](../open-rigid-dendrite/index.md).
+Let $X$ be [the cocountable topology on $\mathbb{R}$](../cocountable-reals/index.md) and let $Y$ be [the open rigid dendrite](../open-rigid-dendrite/index.md).
 In the [disjoint sum](../../operators/sum.md) $X \sqcup Y$, a set is open exactly when its intersections with $X$ and $Y$ are open in their respective spaces.
 
 ## Description

@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Let $X$ be [the Boolean incidence sum](../boolean-incidence-sum/index.md) and let $Y$ be [the right order topology on a set of reals with no least and no greatest element](../right-order-reals/index.md).
+Let $X$ be [the Boolean incidence sum](../boolean-incidence-sum/index.md) and let $Y$ be [the right order topology on $\mathbb{R}$](../right-order-reals/index.md).
 In the [disjoint sum](../../operators/sum.md) $X \sqcup Y$, a set is open exactly when its intersections with $X$ and $Y$ are open in their respective spaces.
 
 ## Description

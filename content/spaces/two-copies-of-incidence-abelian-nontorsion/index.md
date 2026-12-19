@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Let $X$ be [an incidence space of an abelian group with an element of infinite order](../incidence-abelian-nontorsion/index.md) and give $D=\{0,1\}$ the [discrete topology](../finite-discrete/index.md).
+Let $X$ be the [incidence space constructed](../incidence-abelian-nontorsion/index.md) on the additive group of integers and give $D=\{0,1\}$ the [discrete topology](../finite-discrete/index.md).
 Take the [product](../../operators/product.md) $D \times X$. A set $U$ is open precisely when $\{x \in X : (d,x) \in U\}$ is open in $X$ for every $d \in D$.
 
 ## Description

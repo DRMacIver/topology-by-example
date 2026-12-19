@@ -19,9 +19,8 @@ find a point $x$ that does not disconnect $X$. In fact no point does. Suppose th
 $X \setminus \{x\} = A \cup B$ with $A$ and $B$ disjoint, nonempty and open in $X \setminus \{x\}$, hence open in $X$
 because $\{x\}$ is closed.
 
-*Connectedness of the two sides with $x$ restored.* The set $A \cup \{x\} = X \setminus B$ is connected. Indeed, if it met disjoint open sets $U \ni x$ and $V$
-and were covered by them, its trace on $V$ would be contained in $A$, so it would equal $A \cap V$ and be open. It
-would also equal $(X \setminus B) \setminus U$ and be closed. A nonempty open and closed proper subset of $X$ is
+*Connectedness of the two sides with $x$ restored.* The set $A \cup \{x\} = X \setminus B$ is connected. Indeed, suppose that open sets $U \ni x$ and $V$ in $X$ have disjoint nonempty traces covering $X \setminus B$.
+The trace on $V$ equals $A \cap V$, so it is open in $X$. It also equals $(X \setminus B) \setminus U$, so it is closed in $X$. A nonempty open and closed proper subset of $X$ is
 impossible. Likewise $B \cup \{x\}$ is connected. Consequently a connected subset of $X \setminus \{x\}$ lies in
 $A$ or in $B$.
 
