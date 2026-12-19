@@ -1068,6 +1068,7 @@ public import TopologyByExample.Theorems.DisconnectedStabilizers
 public import TopologyByExample.Theorems.ClosedPointNetwork
 public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.AlephOneCoherence
+public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
 public import TopologyByExample.Theorems.FilteredCompactSequences
 public import TopologyByExample.Theorems.FreeGroupCovering
@@ -1158,6 +1159,7 @@ public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
 public import TopologyByExample.Theorems.PseudoradialFan
 public import TopologyByExample.Theorems.ScottCovers
+public import TopologyByExample.Theorems.RelativeGroupable
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
 public import TopologyByExample.Theorems.PCompactTests
@@ -2337,6 +2339,7 @@ public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
 public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.SemiregularStabilizers
+public import TopologyByExample.Theorems.StrategicGroupable
 public import TopologyByExample.Theorems.StrongLocalComponents
 public import TopologyByExample.Theorems.StrongLocalCones
 public import TopologyByExample.Theorems.StrongLocalConnected

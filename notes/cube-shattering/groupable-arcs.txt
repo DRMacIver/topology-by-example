@@ -1,0 +1,2 @@
+strategically-menger-implies-omega-choose-groupable
+coherent-connected-locally-arc-connected-implies-injectively-path-connected
