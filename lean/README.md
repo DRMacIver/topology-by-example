@@ -86,6 +86,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   (compact invariant sets and repeated rigid squares),
   `Theorems/RigidGapCentre`, `Spaces/RigidGapFinite{,Metric,Compact}` and
   `Spaces/RigidGapTorsion` (finite actions and metric examples),
+  `Spaces/CayleyNetwork` through `Spaces/CayleyExamples` (metrizable and weak topologies on labelled networks),
   `Theorems/CountableActionsRigidProduct` and `Spaces/OppositeOrdinalProduct`
   (products preserving the action on one factor),
   `Spaces/CountableActionsShift` (the integer action on a chain of rigid squares),
@@ -96,6 +97,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/CountableActionsSplit` (splitting product homeomorphisms),
   `Theorems/CountableActionsNoetherian` (products with a Noetherian factor),
   `Theorems/CountableActionsLines` (Noetherian planes and interchange of axes),
+  `Theorems/CountableActionsPoint` (cofinite extensions),
+  `Theorems/LocalActionsLongRay` and `Theorems/LocalActionsConnectedFibre`
+  (long rational rays and the component action),
+  `Theorems/LocalActionsPiWeight` (local motions in hyperconnected spaces),
   `Theorems/LocalActionsOrder` and `Theorems/LocalActionsMetric` (point swaps and cut points),
   `Theorems/InseparablePoint` and `Spaces/InseparablePointExamples` (constant Hausdorff images),
   `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,

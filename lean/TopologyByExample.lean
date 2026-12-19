@@ -1400,6 +1400,15 @@ public import TopologyByExample.Spaces.OppositeOrdinalProduct
 public import TopologyByExample.Spaces.RigidGapFinite
 public import TopologyByExample.Spaces.RigidGapFiniteMetric
 public import TopologyByExample.Spaces.RigidGapFiniteCompact
+public import TopologyByExample.Spaces.CayleyAction
+public import TopologyByExample.Spaces.CayleyExamples
+public import TopologyByExample.Spaces.CayleyGraph
+public import TopologyByExample.Spaces.CayleyNetwork
+public import TopologyByExample.Spaces.CayleyOpenEdges
+public import TopologyByExample.Spaces.CayleyRecognition
+public import TopologyByExample.Spaces.CayleyRelabel
+public import TopologyByExample.Spaces.CayleyTopology
+public import TopologyByExample.Spaces.CayleyWeak
 public import TopologyByExample.Spaces.RigidGapTorsion
 public import TopologyByExample.Spaces.RigidSquareBouquet
 public import TopologyByExample.Spaces.RigidTreeAttachment
@@ -1998,6 +2007,10 @@ public import TopologyByExample.Theorems.CountableActionsReflection
 public import TopologyByExample.Theorems.CountableActionsSplit
 public import TopologyByExample.Theorems.CountableActionsNoetherian
 public import TopologyByExample.Theorems.CountableActionsLines
+public import TopologyByExample.Theorems.CountableActionsPoint
+public import TopologyByExample.Theorems.LocalActionsLongRay
+public import TopologyByExample.Theorems.LocalActionsPiWeight
+public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint
 public import TopologyByExample.Theorems.DoubleReflections
 public import TopologyByExample.Theorems.ContinuumPowerCDH
