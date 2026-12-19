@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11390
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DuplicateFan.triple590
+points: 10
+notes: >-
+  The Cantor duplicate with a fan point has Gδ points and weight greater
+  than the continuum. Compactness gives the strategic k-Menger property.
