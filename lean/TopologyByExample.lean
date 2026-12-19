@@ -1621,6 +1621,7 @@ public import TopologyByExample.Spaces.WeakComb
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Spaces.WideBranchTree
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AbelianExceptionalPoints
