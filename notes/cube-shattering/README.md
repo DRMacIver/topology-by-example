@@ -1424,6 +1424,28 @@ survive. Counting the entire old union without multiplicity, the number
 of assignments falls from **2,374,790,497,173,504** to
 **2,320,776,585,805,824**.
 
+## Relative compactness and single choices
+
+Starting at `1f7e6a24d`, the [seven implications](compact-trace-extensions.txt)
+reduce the full ZFC count from **4,964,003,133,882,067,694** to
+**4,855,618,722,319,982,224**. This removes **108,384,411,562,085,470**
+assignments, or **2.183%** and **0.03185 effective bits**. All 67,980
+dimension-40 cubes remain intact.
+
+* In a $\sigma$-compact space, every sequence in a relatively compact
+  set has [infinitely many terms in a compact set](../../content/theorems/sigma-compact-infinite-compact-traces.md).
+  Hereditary Lindelöfness gives a [convergent subsequence](../../content/theorems/hereditarily-lindelof-relative-subsequence.md).
+  Applying the compact trace argument gives hemicompactness for Markov
+  $k$-Menger spaces under either hypothesis. The hereditary Lindelöf
+  consequences for Markov strategies and core compactness also follow
+  jointly from the other implications and the earlier theory.
+* Countable paracompactness or the collectionwise Hausdorff property
+  together with van Douwen's D-space property allows a winning
+  $k$-Menger strategy to be [converted to single choices](../../content/theorems/k-cover-strategy-finite-closures.md).
+  Each turn simulates a finite history. The compact intersection of
+  response closures determines what the chosen open set must contain.
+  Lindelöfness then leaves only countably many continuations to schedule.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1473,6 +1495,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-f-space-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbit-minima-and-w-spaces.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-selectors.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-extensions.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

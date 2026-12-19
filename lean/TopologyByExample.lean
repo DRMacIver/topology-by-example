@@ -1732,6 +1732,8 @@ public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
 public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
+public import TopologyByExample.Theorems.RelativeCompactTraces
+public import TopologyByExample.Theorems.SingleCompactChoices
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
