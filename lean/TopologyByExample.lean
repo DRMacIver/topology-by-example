@@ -955,6 +955,11 @@ public import TopologyByExample.Theorems.ChoquetPartitions
 public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
+public import TopologyByExample.Theorems.CompactGameBounds
+public import TopologyByExample.Theorems.CompactIdealLayers
+public import TopologyByExample.Theorems.CompactTraceSelection
+public import TopologyByExample.Theorems.CoreWeight
+public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1813,6 +1818,7 @@ public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
+public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
