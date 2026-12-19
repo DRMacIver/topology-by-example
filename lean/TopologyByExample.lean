@@ -736,6 +736,7 @@ public import TopologyByExample.Spaces.GatedTests
 public import TopologyByExample.Spaces.GatedWedge
 public import TopologyByExample.Spaces.GatedWindow
 public import TopologyByExample.Spaces.GenericLuzinSelection
+public import TopologyByExample.Spaces.GenericTails
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GoodManifoldPart01
 public import TopologyByExample.Spaces.GoodManifoldPart02
