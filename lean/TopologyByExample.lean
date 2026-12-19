@@ -916,6 +916,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.NetworkGDelta
 public import TopologyByExample.Theorems.CountableCozero
 public import TopologyByExample.Theorems.LocalWeight
 public import TopologyByExample.Theorems.FilteredOrbits

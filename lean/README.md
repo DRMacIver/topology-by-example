@@ -289,6 +289,8 @@ maximal points of the specialisation preorder in well-filtered spaces.
 `Theorems/LocalWeight.lean` bounds the size of a locally countable space from a basis.
 `Theorems/CountableCozero.lean` proves basic disconnectedness for two classes of
 locally countable spaces.
+`Theorems/NetworkGDelta.lean` gives subparacompactness by intersecting network
+closures with closed pieces of open sets.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
