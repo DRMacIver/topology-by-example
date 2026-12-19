@@ -1325,6 +1325,17 @@
   publisher: Topology and its Applications 35, 137–152
   url: https://doi.org/10.1016/0166-8641(90)90099-N
 
+- id: van-mill-2013-n-homogeneity
+  kind: reference
+  authors: [Jan van Mill]
+  title: On Countable Dense and n-homogeneity
+  year: 2013
+  journal: Canadian Mathematical Bulletin
+  volume: 56
+  number: 4
+  pages: 860–869
+  doi: 10.4153/CMB-2011-201-0
+  url: https://doi.org/10.4153/CMB-2011-201-0
 - id: van-mill-2013-unique-homogeneity
   kind: reference
   authors: [Jan van Mill]
