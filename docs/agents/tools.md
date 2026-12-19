@@ -350,6 +350,10 @@ a module flag, and is what the tests compare the kernel with:
   functions. `tests/test_site_scan.py` compares the two on snippets and random markup, and
   `tests/test_site_data.py` on a sample of the real site's pages (none may be handed back).
 
+The site's other native parts (Markdown, Lean highlighting, the catalogue's notation, the TeX
+lint's acceptor, the page renderers) are described under "Native rendering" in
+`docs/agents/site.md`; each has a Python reference or parser that a test compares it with.
+
 A change to either must keep the reference and the kernel in step (`cargo test -p tbe-kernels`
 for the Rust unit tests).
 

@@ -108,13 +108,33 @@ append, as in the serial build.
   its fast path byte for byte, and Pygments' lexer for block comments, docstrings, strings and
   simple attributes. It hands back to Python only what it does not model (a construct never
   closed, a keyword Pygments would read as a name).
+- *Catalogue notation.* `render.notation_html` renders with `_query.Notation`
+  (`tbe_kernels::notation`); Python gives it the class of each character (`str.isalnum`,
+  `str.isspace`), so the two cannot differ on Unicode. `render._notation` is the reference and
+  still makes the plain-text form; `tests/test_notation_native.py` compares them on the
+  catalogue's strings and on mutations of them.
+- *The TeX lint's common case.* `_query.plain_tex` (`tbe_kernels::texlint`) accepts a formula
+  in a small grammar that `latex2mathml` is known to parse (letters, digits, the listed symbol
+  commands, groups, one subscript and one superscript on an atom, a few commands with
+  arguments); `render.lint_tex` and the native pages ask `latex2mathml` only about the rest
+  (about one formula in thirty). It must never accept what the parser refuses:
+  `tests/test_tex_lint.py` parses random formulas of the grammar, and the content's formulas
+  with mutations, with `latex2mathml`. Widen the grammar only together with that test.
 - *Formulas.* One forked process parses every formula of the prose with `latex2mathml` while the
   model is computed (`render.valid_formulas`); the rendering processes start from what it
   accepted (`accept_formulas`) and lint only what is new to them, failing where a page shows it.
 
+The Lean module pages are rendered on a thread of their own (`native.start_lean_pages`) while
+the process renders its other pages: the native renderer holds no interpreter lock except in its
+calls back to Python (`native._Host`), and those and each Python page take `native.HOST_LOCK`,
+since the Markdown converter and the memos are not made for two threads. A serial build
+(`jobs=1`) freezes the model for the collector while it renders (`gc.freeze`), as the forked
+workers of a parallel build do.
+
 Pure `Site` helpers that the pages call hundreds of thousands of times (`name`, `plain`,
 plain `link`s, `value_html`, fixed-subject `predicate`s, `filter_text`, the `reason` of a step
-about the space itself) are remembered per rendering process (`_memo`). A helper may be given
+about the space itself, and the reason of each derived value by its cell) are remembered per
+rendering process (`_memo`). A helper may be given
 `@_memo` only if its result depends on nothing but its arguments and the finished model.
 
 A content of `VALIDATE_ASIDE_MIN_SPACES` spaces or more is validated in a forked process while
@@ -132,9 +152,11 @@ to a process only if nothing computed before it joins reads what it sets. A buil
 (the test suite's) computes everything in order in one process.
 
 **Hot loops outside the templates.** The loops that make most of a large page are `Site` methods
-returning the finished HTML, not template loops: `row_table_rows`, `cell_section_open` and
-`derived_step_html` (a space's table and derivations), `property_column_rows` (a property's
-column). Their markup is part of the page: change it there, and keep the output of a cold build
+returning the finished HTML, not template loops: `row_table_rows`, `cell_section_open`,
+`derived_step_html` and `cell_plain_html` (a space's table and derivations: the last is the whole
+section of a value with no recorded proof and no case, which most are), `property_column_rows` (a
+property's column), `derived_uses_html` (the values a theorem gives). Likewise what every page of
+a kind would compute again is computed once (`catalogue_boards`, `theorems_by_operator`). Their markup is part of the page: change it there, and keep the output of a cold build
 the same unless the change is meant.
 
 **The check.** Each page is scanned as it is written (`check.scan_text`: the Rust scanner, with
