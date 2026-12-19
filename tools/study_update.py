@@ -151,6 +151,11 @@ def _validate_spec(spec, content=None):
         raise ValueError("study properties must be nonempty distinct property ids")
     if content is not None and any(p not in content.properties for p in properties):
         raise ValueError("unknown study properties")
+    ambient = spec.get("ambient", [])
+    if (not isinstance(ambient, list) or any(not isinstance(p, str) for p in ambient)
+            or len(set(ambient)) != len(ambient)
+            or (content is not None and any(p not in content.properties for p in ambient))):
+        raise ValueError("ambient must be a list of distinct canonical property ids")
     for key in ("assume", "assumptions", "axioms"):
         if spec.get(key):
             raise ValueError("study-update currently supports only the unconditional context; "
@@ -174,10 +179,11 @@ def verify_inventory(content, inventory):
     props = inventory["properties"]
     rows = inventory["rows"]
     patterns = [r["pattern"] for r in rows]
-    check_projection(content, props, (), patterns, projection_laws(content))
+    ambient = inventory.get("ambient", ())
+    check_projection(content, props, ambient, patterns, projection_laws(content))
     for row in rows:
         for recipe in row["verified_witnesses"]:
-            if recipe_pattern(content, props, recipe)[0] != word(row["pattern"]):
+            if recipe_pattern(content, props, recipe, ambient=ambient)[0] != word(row["pattern"]):
                 raise ValueError(f"wrong pattern for {recipe}")
     return sum(bool(r["verified_witnesses"]) for r in rows)
 
@@ -212,11 +218,14 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
     spec = safe_load_yaml(spec_path.read_text(encoding="utf-8"))
     _validate_spec(spec)
     properties = spec["properties"]
+    ambient = spec.get("ambient", [])
     recipe_paths = [p for p in (spec_path.parent / spec["witness_file"] if spec.get("witness_file") else None,
                                recipes_file) if p is not None]
     input_paths = [spec_path, *recipe_paths, *([inventory_path] if inventory_path is not None else [])]
     output = _safe_paths(Path(output_dir), input_paths, content_dir, lean_dir)
     context = {"study": spec["id"], "properties": properties, "assumptions": []}
+    if ambient:
+        context["ambient"] = ambient
     with _locked(output):
         previous = _load_run(output)
         if previous is None and any((output / name).exists() for name in (*FILES, "bundle") if name != "run.json"):
@@ -296,7 +305,7 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             timings["loading"] = time.monotonic() - moment
             moment = phase("projecting")
             projection_key = json_digest({"canonical": input_digest(search.content),
-                                          "properties": properties, "sources": inputs["source_files"]})
+                                          "context": context, "sources": inputs["source_files"]})
             candidate_stage = stage_cache.get("candidates", {})
             if (candidate_stage.get("key") == projection_key and
                     _matches(output, candidate_stage.get("artifact"))):
@@ -305,8 +314,8 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 projection_reused = True
             else:
                 patterns = ["".join("1" if b else "0" for b in row)
-                            for row in canonical_patterns(search.content, properties, limit)]
-                candidate_data = {"properties": properties, "assumptions": [], "patterns": patterns,
+                            for row in canonical_patterns(search.content, properties, limit, ambient=ambient)]
+                candidate_data = {**context, "patterns": patterns,
                                   "input_sha256": digest, "evidence": "canonical Lean-status SAT projection; not kernel checked"}
                 _atomic(output / "candidates.json", candidate_data)
                 projection_reused = False
@@ -375,7 +384,9 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             before = search.evaluations
             stopped = "not-requested"
             steps_completed = 0
-            queries = [tuple((p, bit == "1") for p, bit in zip(properties, row)) for row in patterns]
+            background = tuple((p, True) for p in ambient if p not in properties)
+            queries = [background + tuple((p, bit == "1") for p, bit in zip(properties, row))
+                       for row in patterns]
             for _ in range(search_steps):
                 stopped = search.advance(max_evaluations=max_evaluations, max_states=max_states,
                                          seconds=seconds, queries=queries, stop_when_found=True,
@@ -403,7 +414,12 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 if row.contradictions:
                     raise ValueError(f"contradictory replayed witness: {name}")
                 values = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+                provenance[name]["replayed_input_sha256"] = run["canonical_input_sha256"]
+                if any(values.get(p) is False for p in ambient):
+                    provenance[name]["outside_ambient"] = True
+                    continue
                 missing = [p for p in properties if p not in values]
+                missing.extend(p for p, _ in background if p not in values)
                 if missing:
                     incomplete[name] = missing
                 else:
@@ -412,8 +428,7 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                         raise ValueError(f"witness absent from current canonical candidates: {name}: {pattern}")
                     witnesses[pattern].append(name)
                     provenance[name]["pattern"] = pattern
-                provenance[name]["replayed_input_sha256"] = run["canonical_input_sha256"]
-            inventory = {"study": spec["id"], "properties": properties, "assumptions": [],
+            inventory = {**context,
                          "candidate_count": len(patterns), "canonical_candidate_count": len(patterns),
                          "verified_patterns": sum(bool(names) for names in witnesses.values()),
                          "verified_named_patterns": sum(any(name in search.content.spaces for name in names) for names in witnesses.values()),

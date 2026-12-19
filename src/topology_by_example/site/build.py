@@ -871,14 +871,16 @@ class Site:
         all_digest = None  # input_digest(self.all), for every sparse study
         for sid, s in sorted(full.slices.items()):
             sparse_refutations = None
+            solutions = None
             if s.sparse is not None:
                 from ..sparse_studies import (check_sparse, conditional_refutations, input_digest, proof_problems,
-                                              sparse_status)
+                                              solution_catalogue, sparse_status)
                 if all_digest is None:
                     all_digest = input_digest(self.all)
                 bad = proof_problems(self.all, s, self.lean_dir, all_digest)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
+                solutions = solution_catalogue(pub, s.sparse.witnesses.values())
                 report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
                 if s.lean is None and not s.sparse.manifest.get("external_sat"):
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
@@ -890,7 +892,7 @@ class Site:
                 report = check_slice(full, s)
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
-            views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
+            views = [self._row_view(s, r, res, imp, solutions=solutions) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
             self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
@@ -1551,11 +1553,12 @@ class Site:
         missing = [t for t in e.theorems if self.full.theorems[t].status != "lean"]
         return ImpossibleView(e, not missing, [("theorem", t) for t in missing])
 
-    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None) -> RowView:
+    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None, *, solutions=None) -> RowView:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
-        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res)
+        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res,
+                           checked_study=s if solutions is not None else None, catalogue=solutions)
         entry = None
         if imp is not None:
             entry = next((i for i, x in enumerate(imp) if x.entry.violated_by(s, r)), None)

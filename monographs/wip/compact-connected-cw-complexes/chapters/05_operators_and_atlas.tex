@@ -1,10 +1,9 @@
 \chapter{Constructions and Examples}
 \label{chap:atlas}
 
-To realise the \CwCandCount\ allowed combinations of properties, this chapter combines
-constructions on CW-complexes, with their effect on the properties, with a list of compact
-connected CW-complexes serving as examples. Each statement in this chapter has a complete
-Lean~4 proof using only Lean's standard axioms.
+The examples in \Cref{app:zfc} realise \CwZfcCount\ of the \CwCandCount\ candidate profiles.
+Two useful operations are taking products and attaching an interval. The latter can change
+the action of the homeomorphism group while preserving the homotopy type.
 
 \section{Whitehead's Product Theorem and Homotopy--Homology Transfers}
 
@@ -99,3 +98,148 @@ of its orbit set. Attaching the oscillating cylinder instead retains the same
 homotopy type and again forces a fixed point for every homeomorphism, but now
 the orbit set is infinite. Both attachments still allow fixed-point-free
 continuous maps obtained by retracting to the torus and translating there.
+
+\section{Acyclic factors and four ways to change the symmetries}
+\label{sec:acyclic-products}
+
+Let $K$ denote the acyclic binary icosahedral complex, and put $W=K\vee K$.
+Let $A$ be the acyclic order complex on 84 vertices with Higman fundamental
+group. Its numbers of simplices, starting with the vertices, are
+$84,515,781,437,88$. The four positive-degree integral boundary matrices
+have ranks $83,432,349,88$ respectively, with all nonzero Smith entries
+equal to one. Collapsing a maximal tree in the edge presentation and
+eliminating generators by the triangle relations gives
+\[
+ \pi_1(A)=\langle x_i\ (i\in\Z/4)\mid
+ x_{i+1}x_i x_{i+1}^{-1}=x_i^2\rangle .
+\]
+This group is infinite, nonabelian and torsion-free. Indeed the first two
+relations amalgamate two copies of the group
+$\langle u,v\mid vuv^{-1}=u^2\rangle$ over the shared infinite cyclic
+subgroup. In this amalgam $x_0$ and $x_2$ freely generate, by normal form.
+The last two relations give a second amalgam with the same free subgroup.
+Amalgamating along it gives the displayed group. Finite-order elements
+are conjugate into vertex groups, first in these amalgams and then in
+the ascending HNN extension of $\Z$ defining each two-generator group.
+
+Write $R=\mathbb{RP}^2$, $T=\Sigma R$ and $P=\mathbb{CP}^2$.
+The factor $T$ is simply connected and has just one nonzero reduced
+integral homology group, $\Z/2$ in degree two. In particular passing
+from $A$ to $A\times T$ introduces torsion while preserving rational
+acyclicity and the fundamental group. Multiplication by $S^2$ gives
+Euler characteristic two, and multiplication by $S^3$ gives zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Thirty-one profiles from products with acyclic factors.
+An arc or one oscillating cylinder is attached at a vertex $v$ of $Y$.
+For a pair, identify the left base endpoints with $(v,0)$ and $(v,1)$
+in the prism over $Y$.}
+\label{tab:acyclic-products}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Products $Y$ & Constructions & Profiles \\
+\midrule
+$B\times S^n$, $B=A,A\times T$, $n=2,3$ & All four & 16 \\
+$B\times P$, $B=A,A\times T$ & Arc or one cylinder & 4 \\
+$A\times T,\ K\times R,\ K\times T$ & Prism or one cylinder & 6 \\
+$K\times S^1$ & Arc & 1 \\
+$W\times T\times S^n$, $n=2,3$ & Arc & 2 \\
+$W\times R\times P,\ W\times T\times P$ & Arc & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first line of \Cref{tab:acyclic-products} the sphere is a retract.
+Its antipodal map supplies a fixed-point-free continuous map in each
+case. Nevertheless the two decisions about homeomorphisms are independent.
+
+\begin{itemize}
+\item The prism $Y\times[0,1]$ and the space with an arc have finitely
+many orbits. Each factor admits a finite triangulation. After subdividing
+at the marked coordinate, homeomorphisms fixing the vertex act transitively
+within each open simplex, by coning and extending over cofaces.
+An oscillating cylinder gives infinitely many orbits, even in the pair.
+The gluing points are exactly the cut points in these cylinder attachments.
+Any homeomorphism taking one non-gluing point of a cylinder to another
+point of that cylinder preserves the cylinder, as is seen by deleting
+its gluing point and then taking the closure of the corresponding component.
+\item An arc or a single cylinder forces every homeomorphism to fix the
+gluing point. For the prism, with or without the pair of cylinders, choose
+a continuous family $g_s$ of homeomorphisms of the sphere with $g_0$ fixing
+the marked coordinate and $g_1$ antipodal. On $S^2$ rotate through $\pi s$
+in a plane containing that direction and negate the orthogonal coordinate.
+On $S^3\subset\mathbb C^2$ multiply by $e^{i\pi s}$. Acting trivially on
+the other factors, the map
+\[
+ (y,t)\longmapsto (g_{1-|2t-1|}(y),1-t)
+\]
+exchanges the marked ends and extends by exchanging the two cylinders.
+A fixed point would lie at height $1/2$, where $g_1$ has none.
+\end{itemize}
+
+The rationally acyclic products in the third line give Lefschetz number
+one. In the lines involving $P$ the rational cohomology ring is
+$\Q[u]/(u^3)$ with $|u|=2$, even after the attachments. A self-map sending
+$u$ to $du$ has Lefschetz number $1+d+d^2>0$. This proves the fixed-point
+property in each of those cases.
+
+To distinguish the lines, the $A$ products have infinite torsion-free
+fundamental group. The two $K$ products in the third line have finite
+fundamental group, and the last three lines have infinite fundamental
+group with torsion. In those last lines the circle contributes free first
+homology, $R$ contributes torsion in degree one and $T$ contributes torsion
+in degree two. The fixed-point property separates the products with $P$
+from those with a sphere. Within each line, finiteness of the fundamental
+group, vanishing of the Euler characteristic, the two tests for integral
+homology and the two decisions about homeomorphisms separate the choices.
+
+\section{Torsion in the group and in homology}
+
+Let $L=S^1\vee S^2$. With $K$ and $T$ as in \Cref{sec:acyclic-products},
+consider the four bases below. The group $G$ is binary icosahedral.
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+$B$ & $\pi_1(B)$ & $H_1(B;\Z)$ & Torsion in $H_*(B;\Z)$ \\
+\midrule
+$L$ & $\Z$ & $\Z$ & No \\
+$L\times T$ & $\Z$ & $\Z$ & Yes \\
+$M$ & $\Z\times\Z/2$ & $\Z\times\Z/2$ & Yes \\
+$L\vee K$ & $\Z*G$ & $\Z$ & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $M$ is the order complex of a poset on $0,\ldots,27$. In order from
+$5$ to $27$, the sets of immediate predecessors are as follows. We write
+$01$ for $\{0,1\}$ and use commas inside braces for larger labels.
+\[
+\begin{array}{l}
+01,\ 03,\ 03,\ 12,\ 23,\ 23,\ 24,\ 24,\ 14,\ 14,\ 34,\ 34,\ 012,\\
+\{8,12,13\},\ \{9,11,15\},\ \{10,11,16\},\ \{12,14,17\},\\
+\{5,6,13,15\},\ \{5,7,14,15\},\ \{8,9,14,16\},\\
+\{6,13,16,17\},\ \{7,14,16,17\},\ \{10,13,15,17\}.
+\end{array}
+\]
+Take the breadth-first tree of the comparability graph from $0$, visiting
+neighbours in increasing order. Set its edge labels equal to the identity
+and write $a=g_{2,8}$ and $b=g_{3,7}$. Repeatedly solve the triangle
+equations $g_{ij}g_{jk}=g_{ik}$ whenever two labels are known, scanning
+in lexicographic order. This labels all 103 edges. The only nontrivial
+relators after cyclic reduction come from $(4,11,19)$ and $(4,16,26)$
+and are $b^{-1}a^{-1}b^{-3}a^{-1}$ and $ab^{-1}a^{-1}b$. Thus $b$ and
+$ab^2$ commute and the latter has order two, with no further relations.
+
+The other three lines follow by van Kampen, abelianisation and the homology
+of a wedge or product. In particular $T$ contributes torsion in degree two
+while $G$ contributes none to the abelianisation. Each base has Euler
+characteristic one, by the wedge and product formulae and the count
+$28-103+76=1$ for $M$.
+
+Now take $B\times S^2$ and make each of the four modifications of
+\Cref{sec:acyclic-products}. The sphere is a retract, so the fixed-point
+property fails. The Euler characteristic is two, and the tests in the
+table are unchanged. The four choices of the pair
+$(\mathrm{FinO},\mathrm{HFPP})$ therefore give sixteen distinct profiles.

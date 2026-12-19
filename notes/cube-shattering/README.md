@@ -1734,6 +1734,90 @@ cardinality, either σ-compactness or k-Rothberger suffices for Rothberger.
 also upgrades strategic Menger to strategic Rothberger at this cardinality under
 countable paracompactness or in collectionwise Hausdorff D-spaces.
 
+## Homology ranks and Euler characteristic
+
+The [four implications](aspherical-abelian-ranks.txt) remove
+143,373,847,325,358,969 assignments, reducing the full ZFC count from
+3,279,982,300,230,210,760 to 3,136,608,452,904,851,791. This is a gain of
+0.064483 effective bits. All 67,860 maximum cubes of dimension 40 on this
+branch survive.
+
+For aspherical spaces, [odd homology](../../content/theorems/aspherical-odd-homology-detects-torsion.md)
+detects torsion in finitely generated abelian fundamental groups. In the
+path connected case, [binomial ranks](../../content/theorems/aspherical-abelian-binomial-cycles.md)
+also give finite generation of total homology for torsion-free groups and
+vanishing Euler characteristic for infinite groups. Separately, the
+[trace argument for H-spaces](../../content/theorems/path-connected-h-space-fg-homology-euler-zero.md)
+applies with finitely generated total homology and a nonzero positive
+rational homology group.
+
+## Finite path components and prime coefficients
+
+The [three implications](finite-path-component-homology.txt) reduce the
+full ZFC count from 3,136,608,452,904,851,791 to 3,111,933,497,768,371,999.
+They exclude 24,674,955,136,479,792 assignments (0.011394 effective bits).
+All 67,860 maximum cubes of dimension 40 on this branch survive.
+
+The [path component decomposition](../../content/theorems/finite-path-components-generated-homology.md)
+extends the finite generation result for aspherical spaces with finitely
+generated free abelian fundamental groups to finitely many components.
+Euler characteristic zero guarantees this finiteness, as does
+pseudocompactness when the path components are open.
+
+For a rationally acyclic H-space with finitely generated total homology,
+the [coefficient calculation](../../content/theorems/homology-modulo-integer-two-degrees.md)
+gives Euler characteristic one over each prime field. The trace argument
+then rules out positive-degree homology over each of these fields,
+which forces integral acyclicity.
+
+## Compact tests with closed specialisations
+
+The [56 implications](compact-curve-tests.txt) reduce the full ZFC
+count from 3,111,933,497,768,371,999 to 3,054,346,193,626,743,286.
+They remove 57,587,304,141,628,713 assignments (0.026948 effective bits).
+All 67,860 maximum cubes of dimension 40 on this branch survive.
+Including the extra clauses on main at `f41c45cf7`, the same batch
+removes 35,995,073,309,686,147 assignments (0.018899 bits), again
+leaving all 67,320 maximum cubes intact.
+
+The [compact support argument](../../content/theorems/compact-curves-aspherical.md)
+works for a single based sphere, a loop together with a contraction of
+a power, or a homology class together with a torsion relation. In each
+case the closure of the image retracts to a compact Hausdorff space of
+dimension at most one. This works even with a countable dispersion set
+in place of the dimension bound. It gives 54 implications across the
+different hypotheses supplying separation and closed specialisations.
+
+The other two implications concern copies of the Stone–Čech compactification
+of the natural numbers. In a coherent $R_0$ space, a sequence in a compact
+set that has an ambient convergent subsequence also has
+[a subsequence converging in that set](../../content/theorems/coherent-r0-subsequence-in-compact.md).
+This excludes such a copy under either pseudoradiality or sequential
+compactness.
+
+## Refining covers on compact sets in dimension one
+
+The [nine implications](order-two-refinements.txt) remove
+90,241,663,915,172,702 assignments. The full ZFC count falls from
+3,054,346,193,626,743,286 to 2,964,104,529,711,570,584
+(0.043267 effective bits). All 67,860 maximum cubes of dimension 40
+on this branch survive. Including the additional clauses from
+`f41c45cf7`, the count falls from 2,729,831,102,461,274,958 to
+2,648,982,417,874,295,624 (0.043373 bits). All 67,320 maximum cubes
+there also survive.
+
+The [compact support criterion](../../content/theorems/order-two-compact-support-torsion.md)
+gives torsion-free fundamental groups under three local conditions on
+paths and three covering hypotheses. In the meta-Lindelöf case it
+suffices to assume countable metacompactness. In the submetacompact
+and D-space cases the dimension bound and the local condition suffice.
+
+The key step is to [shrink twice](../../content/theorems/dimension-one-two-shrinkings.md)
+on a compact set whose closure need not be compact. The
+[decreasing family argument](../../content/theorems/dimension-one-bounded-core.md)
+works with finite subsets of an arbitrary cover as indices. This
+removes the need for a countable subcover on the closure.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1799,6 +1883,10 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choq
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compression.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compact-tuples.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-ranks.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-path-component-homology.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-curve-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/order-two-refinements.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

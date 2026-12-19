@@ -44,3 +44,12 @@ Follow the [sparse study guide](agents/sparse-studies.md) and rerun the
 study replay. The full test suite also checks content, source differences
 and site builds. A missing recipe stays unresolved unless a recorded
 mathematical result decides it.
+
+## Ambient hypotheses
+
+For a study such as `notes/homeomorphism-groups-study/study.yaml`, the
+`ambient: [t0]` requirement applies to every candidate and every witness.
+The search can use a space outside the ambient class as an ingredient.
+Only a construction with positive evidence for each ambient property
+can witness a profile. Changing the ambient list requires a fresh output
+directory, including when resuming a study run made before ambient support.
