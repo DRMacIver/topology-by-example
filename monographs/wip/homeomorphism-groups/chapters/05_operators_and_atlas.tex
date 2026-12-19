@@ -150,3 +150,56 @@ carries $a$ to the missing point, so the puncture is rigid.
     compact and non-compact metrizable spaces with $\neg\mathrm{HFPP}$, $\neg\mathrm{FinO}$, and
     $\neg\mathrm{OpO}$.
 \end{itemize}
+
+\section{Completing the rigid profiles}
+
+There are $34$ candidate profiles with trivial homeomorphism group,
+and all $34$ occur. Two examples illustrate the different ways that
+a distinguished point can force rigidity.
+
+\subsection{An apex over a countable tree}
+
+Start with the countable rigid Hausdorff tree $T$ in which the first
+level has been made closed. Adjoin a point $p$, keeping $T$ open and
+taking as basic neighbourhoods of $p$ the sets $\{p\}\cup U$ for
+$U$ dense and open in $T$. This defines a topology since finite
+intersections of dense open sets are dense. The old points are
+nonisolated in $T$, so deleting any one of them leaves a neighbourhood
+of $p$. Thus the extension is $\Tone$.
+
+Every neighbourhood of $p$ meets every nonempty open set, which gives
+connectedness and prevents Hausdorff separation. No point of $T$ has
+this property since $T$ is Hausdorff and has more than one point.
+Consequently every homeomorphism fixes $p$ and restricts to the
+identity on $T$.
+
+Each neighbourhood of a first-level node meets its children, so the
+first level has empty interior in $T$. Its complement is dense open,
+and the first level stays closed after adjoining $p$. It is infinite
+and cannot be compact, since even the coarser tree topology has only
+finite compact sets. The extension is therefore noncompact.
+
+\subsection{A nonseparable rigid metric bouquet}
+
+Let $K$ be the rigid square and $p(t)$ the point $(0,t)$ on the left
+edge of its base square. For a compatible metric on $K$, give the
+functions $[0,1]\to K$ the uniform metric. Take those functions that
+differ from $p$ at most once. Varying the $t$-coordinate gives an
+isometric copy $K_t$ of $K$. The copies together form a connected space
+since they all contain $p$.
+
+The punctured copy $K_t\setminus\{p\}$ is open, as membership means
+$f(t)\ne p(t)$. Each such copy is separable. Every neighbourhood of
+$p$ meets all these disjoint open sets, since $p(t)$ is nonisolated in
+$K$. Thus $p$ is the unique point with no separable open neighbourhood
+and every homeomorphism fixes it.
+
+The punctured copies are connected. Removing $p(t)$ leaves the base
+square connected and leaves every attached subtree joined to it.
+Consequently the punctured copies are the components of the complement
+of $p$. Any homeomorphism between two of them extends over the deleted
+points by one-point compactification. This gives a homeomorphism of $K$,
+which is the identity by rigidity. It follows that the two deleted
+points coincide and the homeomorphism fixes the component pointwise.
+Hence the entire bouquet is rigid. Its nonseparability gives
+$\mathrm{CDH}$ vacuously.

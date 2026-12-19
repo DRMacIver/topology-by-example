@@ -5,6 +5,9 @@ Each of the \HomeoUnresCount\ profiles below is compatible with the implications
 used in the projection. Some may follow from existing results once the examples
 or implications are worked out in greater detail. The literature and research
 directions in this chapter provide context for the verified tables.
+Of these profiles, \HomeoOpenCount\ bear on the three questions in
+\Cref{sec:homeo-open}. The other \HomeoUnassignedCount\ have no specific
+research question attached to them.
 
 \section{Disjoint Priority Triage of the Unresolved Frontier}
 
@@ -13,7 +16,7 @@ candidates into twelve pairwise disjoint sectors ordered by mathematical priorit
 
 \input{generated/frontier_triage}
 
-\section{The Finite Classification and Five Further Questions}
+\section{Finite Spaces and Examples from the Literature}
 
 \subsection{Finite \texorpdfstring{$\Tzero$}{T0} Posets and Thornton's Theorem}
 
@@ -98,3 +101,135 @@ and non-Hausdorff spaces (where $\N_{\mathrm{cof}}$ satisfies $\mathrm{COGrp}$ w
 $\R_{\mathrm{coc}}$ fails it). Sharpening the $\mathrm{COGrp}$ exclusion and transfer theory for
 products and locally compact non-locally-connected spaces is a natural priority for subsequent
 versions of this monograph.
+
+\section{Three existence questions}
+\label{sec:homeo-open}
+
+The following questions concern overlapping families of profiles. We give
+informal reductions to indicate where the existing proofs stop. None of
+these reductions contributes further exclusions to the tables.
+
+\subsection{Inversion and clopen copies}
+
+\noindent\textbf{Question
+\href{https://topologybyexample.com/problems/tbe-op-5110.html}{TBE-OP-5110}.}
+Can a disconnected strongly $2$-homogeneous space be both noncompact
+and nondiscrete while satisfying $\mathrm{COGrp}$?
+
+Such a space $X$ is totally separated by \Cref{thm:twohom-path}.
+For a homogeneous totally separated space the compact-open group
+property implies local compactness. Thus $X$ has a base of compact
+clopen neighbourhoods, and homogeneity precludes isolated points.
+
+\paragraph{The metrizable case.}
+Here every nonempty compact clopen subspace is a Cantor space. Fix a
+compact clopen neighbourhood $W$ of $x$. Continuity of inversion at the
+identity would provide finitely many tests $h[K_i]\subseteq U_i$,
+with $K_i$ compact and $U_i$ open containing $K_i$, which together force
+$h^{-1}(x)\in W$. Take a compact clopen neighbourhood $A\subseteq W$
+of $x$ contained in each $U_i$ for which $x\in K_i$ and missing all
+other $K_i$. Take a nonempty compact clopen set $B$ outside $W$ and all
+$K_i$. Map $A$ homeomorphically onto a nonempty clopen subset $D$ of
+$A$ missing $x$. Map $B$ homeomorphically onto $B\cup(A\setminus D)$
+and fix the rest of $X$. The forward tests hold, but $h^{-1}(x)\in B$.
+This proves the metrizable exclusion used in the tables.
+
+\paragraph{A reduction without metrizability.}
+The question is equivalent to asking for an infinite homogeneous
+zero-dimensional compact Hausdorff space $H$ with \emph{no} homeomorphism
+onto a proper clopen subset of itself.
+
+Indeed, assume $X$ exists and choose $W$, the tests and $A$ as above.
+A homeomorphism of $X$ carries $x$ to a point outside $W$ and all
+$K_i$. Shrink $A$ around $x$ so that its image $B$ under this map
+misses all those sets. If $A$ is homeomorphic to a proper clopen subset
+$D$ of itself, then we may arrange that $x\notin D$. To see this,
+any clopen subspace of $X$ is homogeneous. To interchange two of its
+points, take a homeomorphism sending the first to the second, restrict
+it to a small clopen neighbourhood whose image is disjoint and still
+inside the subspace, and exchange the two pieces. Apply such an
+interchange to move a point of the omitted set to $x$.
+
+Now $B$ is homeomorphic to $A$, and $A$ is the sum of a copy of $A$
+and the omitted set $A\setminus D$. Thus $B$ is homeomorphic to
+$B\cup(A\setminus D)$. The same construction as above contradicts
+continuity of inversion. Consequently $A$ itself supplies $H$. It is
+infinite because it is open and has no isolated points.
+
+Conversely suppose $H$ exists. No clopen subset of $H$ can be
+homeomorphic to a proper clopen subset of itself, since extending
+such a map by the identity would contradict the choice of $H$.
+Take the disjoint sum $X$ of countably infinitely many copies of $H$.
+It is homogeneous, noncompact and nondiscrete. The clopen exchanges
+above can be supported away from any prescribed third point. Hence
+point stabilisers are transitive on the remaining points and $X$ is
+strongly $2$-homogeneous.
+
+Composition is continuous by local compactness and Hausdorff separation.
+To check inversion at the identity, let $K\subseteq U$ with $K$ compact
+and $U$ open. Cover $K$ by finitely many clopen sets $C$ inside $U$,
+each lying in a single summand. Require $h[C]\subseteq C$ for each of
+them. These are compact-open tests, and each forces equality by the
+choice of $H$. Thus $h^{-1}[K]\subseteq U$. Left and right translations
+are homeomorphisms, so inversion is continuous everywhere.
+
+\subsection{Countably many symmetries}
+
+\noindent\textbf{Question.} Can a strongly locally homogeneous $\Tzero$
+space have countably infinitely many homeomorphisms?
+
+Its open orbits would be finite in number and individually countable.
+The countable case of the $\mathrm{SLH}$ separation theorem gives
+$R_0$, hence $\Tone$. The Hausdorff case would force finiteness.
+Two distinct points without disjoint neighbourhoods lie in one clopen
+hyperconnected component. This component is infinite and inherits
+$\mathrm{SLH}$. Its homeomorphisms extend by the identity, and its
+orbits are open, so its group is countable and transitive. We may
+therefore restrict the question to countably infinite hyperconnected
+$\Tone$ spaces.
+
+Here a countable $\pi$-base would lead to a contradiction. Suppose
+$U_n$ are nonempty open sets such that each nonempty open set contains
+one of them. Enumerate the points $x_n$ and the homeomorphisms $g_n$.
+Starting with the identity, keep a current homeomorphism $f$ and a
+finite set of inputs whose images must be preserved. If $f=g_n$,
+precompose $f$ with a nonidentity homeomorphism supported in
+\[
+   \bigcap_{i\le n}\bigl(U_i\cap f^{-1}[U_i]\bigr)
+\]
+away from the protected inputs. Hyperconnectedness and the $\Tone$
+property leave a nonempty open set after removing them, and
+$\mathrm{SLH}$ supplies the move. Protect an input witnessing
+disagreement with $g_n$, as well as $x_n$ and the current preimage
+of $x_n$.
+
+Both the maps and their inverses stabilise pointwise, giving mutually
+inverse permutations. For each $i$ they also stabilise uniformly in the
+sense of eventual equality on the whole complement of $U_i$. Every
+proper closed set lies in such a complement, so both permutations
+carry closed sets to closed sets. We have constructed a homeomorphism
+missing from the enumeration. The unresolved case lacks a countable
+$\pi$-base. Countability of the underlying set alone does not supply one.
+
+\subsection{Periodic homeomorphisms}
+
+\noindent\textbf{Question
+\href{https://topologybyexample.com/problems/tbe-op-5091.html}{TBE-OP-5091}.}
+Can a strongly locally homogeneous $\Tzero$ space with torsion
+homeomorphism group fail to be bihomogeneous?
+
+Open orbits and torsion imply $R_0$, hence $\Tone$. In the homogeneous
+case the periodic orbit argument gives bihomogeneity. More generally,
+the orbits are clopen, and some orbit must be nondiscrete since every
+discrete space is bihomogeneous. Such an orbit is itself homogeneous
+and $\mathrm{SLH}$. Its homeomorphisms extend by the identity and hence
+all have finite order.
+
+Conversely, given a nondiscrete homogeneous $\Tone$ space with
+$\mathrm{SLH}$ and torsion homeomorphism group, add a single isolated
+point as a disjoint summand. The group is unchanged since the added
+point is the unique isolated point. Strong local homogeneity persists,
+and the two orbits prevent bihomogeneity. This reduces the question
+to the existence of the nondiscrete orbit. First-countable Hausdorff
+spaces are ruled out by the finiteness theorem for $\mathrm{SLH}$
+spaces with torsion homeomorphism group.

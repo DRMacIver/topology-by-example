@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import load_content, parse_expr, space_requirements
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.slices import slice_problems
 from topology_by_example.sparse_studies import solution_id
 from topology_by_example.yaml_load import safe_load_yaml
 
@@ -254,7 +255,7 @@ def format_expr_tex(expr, space_names: dict[str, str], top: bool = True) -> str:
     return f"${sym}$({inner})"
 
 
-def generate_meta(m: dict) -> str:
+def generate_meta(m: dict, n_open: int) -> str:
     meta = safe_load_yaml((MONOGRAPH_DIR / "monograph.yaml").read_text(encoding="utf-8"))
     date_obj = dt.date.fromisoformat(str(meta["date"]))
     date_fmt = date_obj.strftime("%d %B %Y").lstrip("0")
@@ -279,6 +280,8 @@ def generate_meta(m: dict) -> str:
         f"\\newcommand{{\\HomeoZfcCount}}{{{n_zfc:,}}}",
         f"\\newcommand{{\\HomeoConstructionCount}}{{{n_zfc - n_solutions:,}}}",
         f"\\newcommand{{\\HomeoSolutionCount}}{{{n_solutions:,}}}",
+        f"\\newcommand{{\\HomeoOpenCount}}{{{n_open:,}}}",
+        f"\\newcommand{{\\HomeoUnassignedCount}}{{{n_unres - n_open:,}}}",
         f"\\newcommand{{\\HomeoUnresCount}}{{{n_unres:,}}}",
         "",
     ])
@@ -779,10 +782,19 @@ def build_all() -> dict[str, str]:
         raise ValueError("duplicate study profile")
     if not witnesses <= candidates:
         raise ValueError("witness outside the projected study")
+    study = c.slices[STUDY_ID]
+    idx = {p: i for i, p in enumerate(study.properties)}
+    # A single profile can bear on more than one question.
+    opened = set()
+    for pid, literals in slice_problems(c, study):
+        words = {w for w in candidates if all((w[idx[p]] == "1") == v for p, v in literals)}
+        if not words or words & witnesses:
+            raise ValueError(f"question {pid} is excluded or already witnessed")
+        opened.update(words)
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {
-        "meta.tex": generate_meta(m),
+        "meta.tex": generate_meta(m, len(opened)),
         "summary_tables.tex": generate_summary_tables(c, m),
         "bucket_tables.tex": generate_bucket_tables(c, m),
         "frontier_triage.tex": generate_frontier_triage(m),
