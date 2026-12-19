@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8740
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedBingSolutions.tbe_op_8740
+points: 10
+notes: >-
+  The iterated Bing space is perfectly normal and has the countable chain
+  condition. Its second level is too large for weight at most the continuum.

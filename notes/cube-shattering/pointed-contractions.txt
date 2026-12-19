@@ -1,0 +1,5 @@
+nonempty-pointed-contractions-contractible
+nonempty-pointed-contractions-h-space
+contractible-topological-group-pointed-contractions
+generic-point-pointed-contractions
+subsingleton-pointed-contractions

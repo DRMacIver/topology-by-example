@@ -89,8 +89,19 @@ def check(content, ranked):
     rows = read_rows("status.csv")
     # Preserve the historical ledger. Check the later resolutions separately
     # against both the catalogue and the now available space facts.
-    later = {"376": "cofinite-descending-circles", "401": "cofinite-descending-circles",
-             "687": "cross-fan"}
+    later = {
+        "329": "iterated-bing",
+        "376": "cofinite-descending-circles",
+        "401": "cofinite-descending-circles",
+        "473": "attached-lines-split-line-fan",
+        "501": "iterated-bing",
+        "511": "uniform-cone-bing-example-h",
+        "565": "closed-extension-sorgenfrey-line",
+        "617": "unit-pseudocircle",
+        "640": "closed-extension-sorgenfrey-line",
+        "687": "cross-fan",
+        "915": "uniform-cone-bing-example-h",
+    }
     if list(map(query, rows)) != list(map(query, ranked)):
         raise ValueError("Signed assignments changed")
     catalogue = load_open_problems_catalogue().by_id

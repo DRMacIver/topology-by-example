@@ -3,8 +3,8 @@ series: Topology by Example
 status: companion
 title: Set Theory by Example
 subtitle: Cardinal Characteristics, Combinatorial Principles, Forcing Models, and Machine-Checked Independence
-version: "0.5.1"
-date: "2026-12-17"
+version: "0.5.2"
+date: "2026-12-19"
 summary: >-
   The inaugural companion work of the Topology by Example series, providing
   the shared set-theoretic, combinatorial, and machine-checked forcing

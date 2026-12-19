@@ -77,6 +77,7 @@ COMBINED = RULES | ELEMENTARY_RULES | FOLLOW_UP | SHATTER_44
 
 # SHA-256 of sorted property names and sorted clauses before the relevant additions.
 SAVED = {
+    "37e230361d8b814f67e2c94e09e553639e8fa3b7332d5a2a456f8fcce4ee4774": "cube-5bd6f4c55.json",
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
     "c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0": "cube-26f2d88f3.json",
@@ -108,6 +109,9 @@ SAVED = {
     "8b4079cad48952a65d948f6396e4aeb03f255cd1fa30be0ece9556907175527e": "cube-ac778ae5b.json",
     "52fa507d0903c8aa186f88095f029d73b8eb8f5a1a3907f0c367047af2d71a1b": "cube-5876155fd.json",
     "ef9afff72243777c3af09e8aa6b527bbe920dea31b256fb1dda72a25caae54fc": "cube-96e5e2394.json",
+    "d4d9ce909c39c8dbaa50d7d56e3d70d6dffa6741c546dd0871ffce48770cb726": "cube-31063a49e.json",
+    "fdd033f269ec4b5d8e3abd091b3d7741d6bc9a1c850a5e18c1722b97d6f3b14c": "cube-68881dfba.json",
+    "0fc9c75765dc56cf7fb2276f0e8f4f82c9b6fe553d213357a4f1a10fd3284564": "cube-601316c44.json",
 }
 
 

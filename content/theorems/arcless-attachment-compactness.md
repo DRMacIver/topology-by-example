@@ -13,44 +13,44 @@ clauses:
   - [~arg1.separable, ~arg1.completely-metrizable, ~arg1.sigma-compact, arg1.subsingleton, result.sigma-compact]
   - [~arg1.separable, ~arg1.completely-metrizable, ~result.sigma-compact, arg1.subsingleton, arg1.sigma-compact]
 status: lean
-lean: TopologyByExample.ArclessAttachmentOp.polish_of_polish
+lean: TopologyByExample.AttachmentModel.polish_of_polish
 lean_proof: >-
   ⟨fun hs hc ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ by have := TopologyByExample.ArclessAttachmentOp.polish_of_polish hn; infer_instance),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ by have := TopologyByExample.AttachmentModel.polish_of_polish TopologyByExample.pseudoArcModel hn; infer_instance),
   fun hs hc ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ by have := TopologyByExample.ArclessAttachmentOp.polish_of_polish hn; infer_instance),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ by have := TopologyByExample.AttachmentModel.polish_of_polish TopologyByExample.pseudoArcModel hn; infer_instance),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact Classical.byContradiction (fun hn ↦ TopologyByExample.ArclessAttachmentOp.not_nowhere hn h0),
+    exact Classical.byContradiction (fun hn ↦ TopologyByExample.AttachmentModel.not_nowhere TopologyByExample.pseudoArcModel hn h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.compact_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.compact_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.compact_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.compact_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.locallyCompact_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.locallyCompact_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.locallyCompact_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.locallyCompact_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.sigmaCompact_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.sigmaCompact_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.sigmaCompact_iff hn).mp h0)⟩
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.sigmaCompact_iff TopologyByExample.pseudoArcModel hn).mp h0)⟩
 ---
 ## Statement
 
