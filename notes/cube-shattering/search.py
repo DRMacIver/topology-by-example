@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from fractions import Fraction
 from functools import cache
-from itertools import product
+from itertools import chain, product
 from pathlib import Path
 from random import SystemRandom
 
@@ -422,7 +422,7 @@ def replay(content, theory, after, args):
         for mask in fixed_sets:
             ever_fixed |= mask
         print("Always free:", n - ever_fixed.bit_count() // 2)
-        print("Union before and after:", *union_counts(n, cubes, extra))
+        print("Baseline union before and after applying the clauses:", *union_counts(n, cubes, extra))
     if args.global_count:
         if rules == ELEMENTARY_RULES:
             omit = ELEMENTARY_RULES - FIRST_NINE
@@ -456,6 +456,8 @@ def main():
     mode.add_argument("--combined", dest="rules", action="store_const", const=COMBINED,
                       help="replay all 45 implications together against the same baseline")
     mode.add_argument("--batch", type=Path, help="replay a file of theorem IDs, one per line")
+    mode.add_argument("--current-census", action="store_true",
+                      help="count current maxima and their union without replaying any batch")
     parser.add_argument("--save-maxima", type=Path, metavar="FILE",
                         help="save all current maxima as JSON lines for the next search")
     parser.add_argument("--retirements", type=Path, metavar="FILE",
@@ -469,6 +471,8 @@ def main():
     parser.add_argument("--all-contexts", action="store_true",
                         help="also require the full row to survive each conditional theory")
     args = parser.parse_args()
+    if args.current_census and args.global_count:
+        parser.error("--global-count requires a replay")
     if args.global_count and not has_pyganak():
         parser.error("--global-count requires pyganak")
     content = load_content(study_manifests=False)
@@ -484,7 +488,7 @@ def main():
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
     intact = []
-    if args.rules or args.global_count or (args.census and not args.retirements):
+    if args.rules or args.global_count or (args.census and not args.retirements and not args.current_census):
         intact = replay(content, theory, after, args)
     retired = []
     if args.retirements:
@@ -493,7 +497,8 @@ def main():
         except ValueError as exc:
             parser.error(str(exc))
         print("Active retirements:", len(retired))
-    if intact and not retired:
+    reuse = bool(intact) and not retired
+    if reuse:
         current = map(unpack, intact)
     else:
         current = maxima(theory.nvars, after, retired=retired)
@@ -501,6 +506,9 @@ def main():
     if fixed is None:
         if retired:
             print("No unretired strong cubes remain.")
+            if args.census or args.current_census:
+                print("Unretired maximum cubes: 0")
+                print("Unretired maximum-cube union: 0")
             return
         parser.error("The theory is inconsistent")
     label = "Unretired" if retired else "Current"
@@ -508,15 +516,20 @@ def main():
     if args.draw:
         with args.draw.open("x", encoding="utf-8") as out:
             print(json.dumps(sample_record(theory.all_props, fixed)), file=out)
+    census = args.census or args.current_census
+    rows = chain([fixed], current)
+    if census:
+        # When the dimension falls, the new optima need not be faces of old optima.
+        packed = intact if reuse else list(map(pack, rows))
+        print(f"{label} maximum cubes:", len(packed))
+        print(f"{label} maximum-cube union:", union_counts(theory.nvars, packed, [])[0])
+        rows = map(unpack, packed)
     if args.save_maxima:
         with args.save_maxima.open("x", encoding="utf-8") as out:
-            print(json.dumps(describe(theory.all_props, fixed)), file=out)
-            total = 1
-            for total, cube in enumerate(current, 2):
+            for total, cube in enumerate(rows, 1):
                 print(json.dumps(describe(theory.all_props, cube)), file=out)
-        print(f"{label} maximum cubes:", total)
-    elif args.census:
-        print(f"{label} maximum cubes:", 1 + sum(1 for _ in current))
+        if not census:
+            print(f"{label} maximum cubes:", total)
     print(json.dumps(describe(theory.all_props, fixed), indent=2))
 
 
