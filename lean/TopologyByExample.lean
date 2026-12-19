@@ -300,6 +300,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.AcyclicProductGadgets
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AlphaBranches
 public import TopologyByExample.Spaces.AlteredLongRay
@@ -355,6 +356,8 @@ public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWComplexPlaneWitnesses
+public import TopologyByExample.Spaces.CWGadgetVariants
 public import TopologyByExample.Spaces.CWGraphProducts
 public import TopologyByExample.Spaces.CWKlein
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -383,6 +386,7 @@ public import TopologyByExample.Spaces.ChenScott
 public import TopologyByExample.Spaces.ChenTopology
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.CircleWedgeGadgets
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.ClosedHalfPlane
@@ -665,6 +669,7 @@ public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.GraphUltrafilters
 public import TopologyByExample.Spaces.GridAttachment
 public import TopologyByExample.Spaces.Gustin
+public import TopologyByExample.Spaces.HSpaceTransferGadgets
 public import TopologyByExample.Spaces.HairyColimitSpaces
 public import TopologyByExample.Spaces.HairyGatedCompact
 public import TopologyByExample.Spaces.HairyInterval
@@ -698,6 +703,8 @@ public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
 public import TopologyByExample.Spaces.HorizontalSineNetwork
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.HyperconnectedTelophase
+public import TopologyByExample.Spaces.IcosahedralComplexCW
+public import TopologyByExample.Spaces.IcosahedralSphereGadgets
 public import TopologyByExample.Spaces.IliadisSpaces
 public import TopologyByExample.Spaces.IncidenceActions
 public import TopologyByExample.Spaces.IncidenceChain
@@ -849,6 +856,16 @@ public import TopologyByExample.Theorems.MarkerSpaceDim
 public import TopologyByExample.Theorems.MarkerSpaceFin
 public import TopologyByExample.Theorems.MarkerTree
 public import TopologyByExample.Theorems.NormInfinityExtension
+public import TopologyByExample.Spaces.ProjectiveWedgeGadgets
+public import TopologyByExample.Spaces.ProjectiveWedgeStick
+public import TopologyByExample.Spaces.RationalProductGadgets
+public import TopologyByExample.Spaces.SuspendedWedgeGadgets
+public import TopologyByExample.Spaces.SuspensionSphereGadgets
+public import TopologyByExample.Theorems.CWAcyclicProducts
+public import TopologyByExample.Theorems.CWSphereGadgets
+public import TopologyByExample.Theorems.HSpaceTransfer
+public import TopologyByExample.Theorems.OrderRealizationCW
+public import TopologyByExample.Theorems.OrderRealizationOrbits
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1701,6 +1718,7 @@ public import TopologyByExample.Theorems.CompactCircleDetection
 public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
@@ -2653,6 +2671,7 @@ public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
 public import TopologyByExample.Theorems.WedgeDimension
 public import TopologyByExample.Theorems.WedgeGames
+public import TopologyByExample.Theorems.WedgeHomology
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrderLowerSet

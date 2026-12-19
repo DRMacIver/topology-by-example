@@ -583,13 +583,16 @@ variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
 
 open RelCWComplex
 
-private def Cell (X : Type u) [TopologicalSpace X] [CWComplex (univ : Set X)] : ℕ → Type u
+/-- The cells of the suspension: two vertices, and the suspension of each cell of the base. -/
+def Cell (X : Type u) [TopologicalSpace X] [CWComplex (univ : Set X)] : ℕ → Type u
   | 0 => ULift Bool
   | n+1 => cell (univ : Set X) n
 
-private def level (r : ℝ) : I := projIcc 0 1 zero_le_one ((r+1)/2)
+/-- The height in the suspension of the first coordinate of a cube. -/
+def level (r : ℝ) : I := projIcc 0 1 zero_le_one ((r+1)/2)
 
-private def pt : {n : ℕ} → Cell X n → (Fin n → ℝ) → CWSuspension X
+/-- The characteristic maps of the cells of the suspension. -/
+def pt : {n : ℕ} → Cell X n → (Fin n → ℝ) → CWSuspension X
   | 0, i, _ => q (Classical.arbitrary X, if (show ULift Bool from i).down then 1 else 0)
   | n+1, i, v => q (RelCWComplex.map (C := (univ : Set X)) n i (Fin.tail v), level (v 0))
 
@@ -601,19 +604,19 @@ private lemma cube (v : Fin (n + 1) → ℝ) :
   simp only [mem_ball, dist_zero_right, pi_norm_lt_iff zero_lt_one, Real.norm_eq_abs,
     abs_lt, Fin.forall_fin_succ, Fin.tail]
 
-private lemma closed_cube (v : Fin (n + 1) → ℝ) :
+lemma closed_cube (v : Fin (n + 1) → ℝ) :
     v ∈ closedBall 0 1 ↔ (-1 ≤ v 0 ∧ v 0 ≤ 1) ∧ Fin.tail v ∈ closedBall 0 1 := by
   simp only [mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one,
     Real.norm_eq_abs, abs_le, Fin.forall_fin_succ, Fin.tail]
 
-private lemma level_val {r : ℝ} (h : -1 ≤ r ∧ r ≤ 1) : (level r : ℝ) = (r+1)/2 := by
+lemma level_val {r : ℝ} (h : -1 ≤ r ∧ r ≤ 1) : (level r : ℝ) = (r+1)/2 := by
   rw [level, projIcc_of_mem _ (show (r+1)/2 ∈ Icc (0:ℝ) 1 from ⟨by linarith, by linarith⟩)]
 
 private lemma inner {r : ℝ} (h : -1 < r ∧ r < 1) : level r ≠ 0 ∧ level r ≠ 1 := by
   have he := level_val ⟨h.1.le, h.2.le⟩
   constructor <;> intro e <;> rw [e] at he <;> simp at he <;> linarith
 
-private lemma same (i : Cell X n) (j : Cell X m) {v : Fin n → ℝ} {w : Fin m → ℝ}
+lemma same (i : Cell X n) (j : Cell X m) {v : Fin n → ℝ} {w : Fin m → ℝ}
     (hv : v ∈ ball 0 1) (hw : w ∈ ball 0 1) (he : pt i v = pt j w) :
     (⟨n,i⟩ : Σ l, Cell X l) = ⟨m,j⟩ := by
   cases n <;> cases m
@@ -639,7 +642,7 @@ private lemma same (i : Cell X n) (j : Cell X m) {v : Fin n → ℝ} {w : Fin m 
       (⟨p.1+1,p.2⟩ : Σ l, Cell X l)) he'
 
 
-private lemma inject (i : Cell X n) : InjOn (pt i) (ball 0 1) := by
+lemma inject (i : Cell X n) : InjOn (pt i) (ball 0 1) := by
   intro v hv w hw he
   cases n with
   | zero => exact Subsingleton.elim _ _
@@ -658,11 +661,12 @@ private lemma inject (i : Cell X n) : InjOn (pt i) (ball 0 1) := by
       exact (k.resolve_left (inner av).1).resolve_left (inner av).2
     exact (Fin.cons_self_tail v).symm.trans (by rw [h1, h2, Fin.cons_self_tail])
 
-private def chart (i : Cell X n) : PartialEquiv (Fin n → ℝ) (CWSuspension X) :=
+/-- The characteristic map of a cell, as a partial equivalence. -/
+def chart (i : Cell X n) : PartialEquiv (Fin n → ℝ) (CWSuspension X) :=
   (inject i).toPartialEquiv _ _
 
 omit [CompactSpace X] [T2Space X] in
-private lemma pt_cont (i : Cell X n) : ContinuousOn (pt i) (closedBall 0 1) := by
+lemma pt_cont (i : Cell X n) : ContinuousOn (pt i) (closedBall 0 1) := by
   cases n with
   | zero => exact continuousOn_const
   | succ n =>
@@ -674,7 +678,8 @@ private lemma pt_cont (i : Cell X n) : ContinuousOn (pt i) (closedBall 0 1) := b
     · unfold level
       fun_prop
 
-private def Lower (n : ℕ) (z : CWSuspension X) : Prop :=
+/-- Points lying in the image of the cells of dimension less than `n`. -/
+def Lower (n : ℕ) (z : CWSuspension X) : Prop :=
   ∃ m < n, ∃ (j : Cell X m) (w : Fin m → ℝ), w ∈ ball 0 1 ∧ pt j w = z
 
 
@@ -706,13 +711,13 @@ private lemma side (i : Cell X (n + 1)) (v : Fin (n + 1) → ℝ)
   · simp only [pt, Fin.tail_cons, Fin.cons_zero, he]
 
 omit [CompactSpace X] in
-private lemma boundary (i : Cell X n) (v : Fin n → ℝ)
+lemma boundary (i : Cell X n) (v : Fin n → ℝ)
     (hv : v ∈ sphere 0 1) : Lower n (pt i v) := by
   cases n with
   | zero => rw [Subsingleton.elim v 0, mem_sphere, dist_self] at hv; exact (zero_ne_one hv).elim
   | succ k => exact side i v hv
 
-private lemma chart_symm (i : Cell X n) : ContinuousOn (chart i).symm (chart i).target := by
+lemma chart_symm (i : Cell X n) : ContinuousOn (chart i).symm (chart i).target := by
   rw [continuousOn_iff_isClosed]
   intro S hs
   refine ⟨chart i '' (closedBall 0 1 ∩ S),
@@ -734,7 +739,7 @@ private lemma chart_symm (i : Cell X n) : ContinuousOn (chart i).symm (chart i).
     exact ⟨by simpa only [mem_preimage, (chart i).left_inv hv'] using hS, ht⟩
 
 /-- Suspend every cell of the base, adjoining two vertices. -/
-@[instance_reducible] private def cells : CWComplex (univ : Set (CWSuspension X)) := by
+@[instance_reducible] def cells : CWComplex (univ : Set (CWSuspension X)) := by
   letI := CWComplexes.cw_compact_finiteCells (X := X)
   refine CWComplex.mkFinite _ (Cell X) (fun _ i ↦ chart i) ?_ ?_ (fun _ _ ↦ rfl)
     (fun _ i ↦ pt_cont i) (fun _ i ↦ chart_symm i) ?_ ?_ ?_

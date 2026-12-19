@@ -1429,6 +1429,47 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
   submetrizable, by a continuous injection into a normed space built by recursion
   on the dimension of the cells.
+- Compact connected CW-complexes: general results.
+  - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
+    poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
+  - `TopologyByExample/Theorems/OrderRealizationOrbits.lean`: such a realization has finitely
+    many homeomorphism orbits, each point reached from one of finitely many representatives by
+    an isotopy starting at the identity.
+  - `TopologyByExample/Theorems/CWSphereGadgets.lean`: finite isotopy representatives,
+    stabilizer orbits of products `B × M`, homology of products with spheres, and the profile
+    of a space homotopy equivalent to a product.
+  - `TopologyByExample/Theorems/CWAcyclicProducts.lean`: Mayer–Vietoris in degree one, the
+    homology of `ℂP² × B` for acyclic `B`, the fixed-point property of `ℂP² × B` for rationally
+    acyclic compact CW-complexes `B` (Lefschetz number `1 + d + d²`), and motions of `ℂP²`.
+  - `TopologyByExample/Theorems/RationalProducts.lean`: rational acyclicity from Mayer–Vietoris
+    covers; `ℝP² × Y` and `ΣX × Y` are rationally acyclic for rationally acyclic `Y`.
+  - `TopologyByExample/Theorems/HSpaceTransfer.lean`: retractions onto a point, transfer of an
+    H-space structure without homogeneity, and Euclidean charts at every point of `ΣℝP²`.
+  - `TopologyByExample/Theorems/WedgeHomology.lean`: fundamental groups of retracts,
+    Mayer–Vietoris for one-point unions (`WedgeAt`), arcs and stabilizer orbits at the joining
+    point, torsion-free homology of a wedge, and the compact CW-complex `(K ∨ K) ∨ ΣℝP²`.
+- Compact connected CW-complexes: spaces built from mapping cylinders, attached arcs and
+  products with spheres over the bases above.
+  - `TopologyByExample/Spaces/CWGadgetVariants.lean`: free motions of spheres and groups, and
+    these constructions on ten products of graphs, surfaces, projective spaces and spheres.
+  - `TopologyByExample/Spaces/CWComplexPlaneWitnesses.lean`: `ℂP²` with an attached arc and with
+    an oscillating cylinder; the fixed-point property of the oscillating cylinder.
+  - `TopologyByExample/Spaces/IcosahedralComplexCW.lean`: the acyclic binary icosahedral
+    2-complex `K` and `K ∨ K` as compact CW-complexes, and the oscillating cylinder attached
+    to the prisms `I × K` and `I × (K ∨ K)`.
+  - `TopologyByExample/Spaces/IcosahedralSphereGadgets.lean`: `K × Sᵐ` and `(K ∨ K) × Sᵐ`.
+  - `TopologyByExample/Spaces/SuspensionSphereGadgets.lean`: `ΣℝP² × S²`, `ΣℝP² × S³`,
+    `S¹ × ΣℝP² × S²`, figure-eight `× ΣℝP² × S²` and `ℝP² × K × Sᵐ`.
+  - `TopologyByExample/Spaces/AcyclicProductGadgets.lean`: `K × ℂP²`, `(K ∨ K) × ℂP²`,
+    `ℝP² × ℂP²`, `ΣℝP² × ℂP²` and `K × ΣℝP² × Sᵐ`.
+  - `TopologyByExample/Spaces/ProjectiveWedgeGadgets.lean` and `ProjectiveWedgeStick.lean`:
+    `ℝP² ∨ ℝP²`.
+  - `TopologyByExample/Spaces/RationalProductGadgets.lean`: `K × ℝP² × ℂP²` and
+    `K × ΣℝP² × ℂP²`.
+  - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
+  - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
+    `ℂP²`, `S²` and `S³`.
+  - `TopologyByExample/Spaces/CircleWedgeGadgets.lean`: `S¹ ∨ K` and `(S¹ ∨ K) × S³`.
 
 - `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
   point that is not T₀ is indiscrete.

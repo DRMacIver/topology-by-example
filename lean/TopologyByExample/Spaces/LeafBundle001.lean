@@ -2340,6 +2340,15 @@ theorem not_simplyConnected : ¬ SimplyConnectedSpace Space := by
   exact icosahedralCode_not_simplyConnected
     ((Pi1Cert.simplyConnectedSpace_iff_of_mulEquiv (MulEquiv.refl _)).mpr hsub)
 
+instance : FiniteFundamentalGroupSpace Space := finiteFundamentalGroup
+
+/-- A one-point space would be simply connected. -/
+instance : Nontrivial Space := by
+  by_contra h
+  have : Subsingleton Space := not_nontrivial_iff_subsingleton.mp h
+  have : ContractibleSpace Space := CWComplexes.nonempty_subsingleton_contractible
+  exact not_simplyConnected CWComplexes.contractible_simplyConnected
+
 end TopologyByExample.PoincareMinusBall
 
 end
@@ -2483,7 +2492,7 @@ def leftSet : Set WedgePoset := {w | ∀ x hx, w ≠ .right x hx}
 /-- The right copy of `BasePoset` inside `WedgePoset`. -/
 def rightSet : Set WedgePoset := {w | ∀ x hx, w ≠ .left x hx}
 
-private theorem isUpperSet_leftSet : IsUpperSet leftSet := by
+theorem isUpperSet_leftSet : IsUpperSet leftSet := by
   intro a b hab ha x hx hb
   subst hb
   cases a with
@@ -2520,17 +2529,17 @@ theorem isOpenWedge : Wedge.IsOpenWedge leftSet rightSet .glue := by
       exact ⟨(fun _ _ h ↦ nomatch h), (fun _ _ h ↦ nomatch h)⟩
 
 /-- Inclusion of `BasePoset` into `WedgePoset` as the left copy. -/
-private def leftIncl (x : BasePoset) : leftSet :=
+def leftIncl (x : BasePoset) : leftSet :=
   if h : x = basePoint then ⟨.glue, fun _ _ h' ↦ nomatch h'⟩
   else ⟨.left x h, fun _ _ h' ↦ nomatch h'⟩
 
 /-- Projection of the left copy back to `BasePoset`. -/
-private def leftProj : leftSet → BasePoset
+def leftProj : leftSet → BasePoset
   | ⟨.glue, _⟩ => basePoint
   | ⟨.left x _, _⟩ => x
   | ⟨.right x hx, h⟩ => False.elim (h x hx rfl)
 
-private theorem leftIncl_le_iff (a b : BasePoset) : leftIncl a ≤ leftIncl b ↔ a ≤ b := by
+theorem leftIncl_le_iff (a b : BasePoset) : leftIncl a ≤ leftIncl b ↔ a ≤ b := by
   unfold leftIncl
   split_ifs with ha hb hb
   · subst ha; subst hb; exact iff_of_true trivial le_rfl
@@ -2541,7 +2550,7 @@ private theorem leftIncl_le_iff (a b : BasePoset) : leftIncl a ≤ leftIncl b �
   · exact Iff.rfl
 
 /-- Homeomorphism between `leftSet` and `BasePoset`. -/
-private noncomputable def leftHomeomorph : (leftSet : Set WedgePoset) ≃ₜ BasePoset := by
+noncomputable def leftHomeomorph : (leftSet : Set WedgePoset) ≃ₜ BasePoset := by
   have h1 : ∀ w : leftSet, leftIncl (leftProj w) = w := by
     rintro ⟨w, hw⟩
     cases w with
@@ -2730,6 +2739,14 @@ theorem not_finiteFundamentalGroup : ¬ FiniteFundamentalGroupSpace Space := by
         (specializationOrder WedgePoset) (Fintype.ofFinite WedgePoset) w))) :=
     Finite.of_equiv _ (fundamentalGroupMulEquiv w).toEquiv
   exact hx ▸ this
+
+/-- A one-point space would have a trivial fundamental group. -/
+instance : Nontrivial Space := by
+  by_contra h
+  have : Subsingleton Space := not_nontrivial_iff_subsingleton.mp h
+  have : ContractibleSpace Space := CWComplexes.nonempty_subsingleton_contractible
+  have : SimplyConnectedSpace Space := CWComplexes.contractible_simplyConnected
+  exact not_finiteFundamentalGroup CWComplexes.simplyConnected_finiteFundamentalGroup
 
 end TopologyByExample.WedgeTwoIcosahedral
 
