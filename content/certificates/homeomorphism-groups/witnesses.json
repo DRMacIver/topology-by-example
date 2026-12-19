@@ -1346,6 +1346,10 @@
       "recipe": "sum(cantor-set, closed-annulus)"
     },
     {
+      "pattern": "00000100001000001111000",
+      "recipe": "cantor-cube-continuum-suspension"
+    },
+    {
       "pattern": "00000100001000001111100",
       "recipe": "closed-annulus"
     },
@@ -1396,6 +1400,10 @@
     {
       "pattern": "00000100001000101110000",
       "recipe": "sum(cantor-cube-two-to-c, closed-annulus)"
+    },
+    {
+      "pattern": "00000100001000101111000",
+      "recipe": "cantor-cube-two-to-c-suspension"
     },
     {
       "pattern": "00000100001010000000000",
@@ -1452,6 +1460,10 @@
     {
       "pattern": "00000100001010001110100",
       "recipe": "sum(one-point-space, unit-interval)"
+    },
+    {
+      "pattern": "00000100001010001111000",
+      "recipe": "cantor-cube-continuum-cone"
     },
     {
       "pattern": "00000100001010001111100",
@@ -2014,6 +2026,10 @@
       "recipe": "saturated-rational-grid"
     },
     {
+      "pattern": "00000111101101011101000",
+      "recipe": "continuum-circle-cylinder"
+    },
+    {
       "pattern": "00000111101101011111000",
       "recipe": "continuum-circle-power"
     },
@@ -2040,6 +2056,10 @@
     {
       "pattern": "00000111101101111100110",
       "recipe": "discrete-naturals"
+    },
+    {
+      "pattern": "00000111101101111101000",
+      "recipe": "large-circle-cylinder"
     },
     {
       "pattern": "00000111101101111101100",

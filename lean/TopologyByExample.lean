@@ -2050,6 +2050,13 @@ public import TopologyByExample.Theorems.LocalActionsGroupComplete
 public import TopologyByExample.Theorems.LocalActionsGroup
 public import TopologyByExample.Theorems.CountableActionsThick
 public import TopologyByExample.Spaces.CayleyThickExamples
+public import TopologyByExample.Spaces.CantorFan
+public import TopologyByExample.Spaces.CantorFanAction
+public import TopologyByExample.Spaces.CantorFanPoles
+public import TopologyByExample.Spaces.CantorFanOrbits
+public import TopologyByExample.Spaces.CantorFanGroup
+public import TopologyByExample.Spaces.CantorFanExamples
+public import TopologyByExample.Spaces.CirclePowerCylinder
 public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint
