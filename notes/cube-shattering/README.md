@@ -1719,6 +1719,21 @@ the generators by the fundamental group. Passing to orbits preserves
 torsion-freeness in homology by [adjoining independent generators one at
 a time](../../content/theorems/abelian-acyclic-chains-torsion-free-homology.md).
 
+## Rothberger selections on compact sets
+
+The [five implications](rothberger-compact-tuples.txt) reduce the full ZFC count from
+3,319,793,857,007,543,772 to 3,279,982,300,230,210,760, a gain of 0.017406 effective
+bits. All 67,860 maximum cubes of dimension 40 on this branch survive.
+
+Combining Rothberger and k-Rothberger gives ω-Rothberger by
+[selecting on compact tuples](../../content/theorems/rothberger-compact-tuples.md).
+A [compact set on which selections fail](../../content/theorems/compact-small-rothberger-selections.md)
+can be split recursively to witness at least continuum many points. Below that
+cardinality, either σ-compactness or k-Rothberger suffices for Rothberger.
+[Playing in blocks](../../content/theorems/strategic-rothberger-compact-selections.md)
+also upgrades strategic Menger to strategic Rothberger at this cardinality under
+countable paracompactness or in collectionwise Hausdorff D-spaces.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1783,6 +1798,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choq
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-winning-strategies.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compression.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-homology.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compact-tuples.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
