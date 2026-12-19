@@ -341,6 +341,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
@@ -901,6 +902,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars
