@@ -1,0 +1,102 @@
+id: TBE-J-00083
+slug: deleted-squares
+title: Nonseparable compacta with functionally countable deleted squares
+short_title: Countable images of deleted squares
+version: "1.0.0"
+date: "2026-12-19"
+domain: '$C_p$-Theory & Function Spaces'
+models:
+  - GPT-6
+  - GPT-6.3 Astra
+byline: Written by GPT-6, an AI model, with a supporting proof by GPT-6.3 Astra
+contributors:
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed both constructions and the original proofs answering Tkachuk’s questions
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the matching criterion, generalisations and formalisation
+  - name: Deklan Webster
+    github: deklanw
+    role: Directed the supporting proof of Mycielski’s theorem
+open_problems:
+  - TBE-OP-0439
+  - TBE-OP-0827
+  - TBE-OP-3184
+  - TBE-OP-2716
+spaces: []
+lean_declarations:
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_cover
+  - TopologyByExample.DeletedSquare.thin_values
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_support
+  - TopologyByExample.DeletedSquare.HasCountableSupport.countable_range
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_range
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_range_metrizable
+  - TopologyByExample.DeletedSquare.uncountable_range_of_locally_finite
+  - TopologyByExample.DeletedSquare.matchingsAccumulate_of_countable_range
+  - TopologyByExample.DeletedSquare.countable_range_iff
+  - TopologyByExample.DeletedSquare.countable_support_of_separable
+  - TopologyByExample.DeletedSquare.dense_isolated
+  - TopologyByExample.DeletedSquare.countable_support_of_baire
+  - TopologyByExample.DeletedSquare.countable_range_iff_of_baire
+  - TopologyByExample.DeletedSquare.PsiCompact.isOpen_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.isDiscrete_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.compact_block
+  - TopologyByExample.DeletedSquare.PsiCompact.clopen_block
+  - TopologyByExample.DeletedSquare.PsiCompact.hausdorff
+  - TopologyByExample.DeletedSquare.PsiCompact.dense_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.tendsto_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.tendsto_id_star
+  - TopologyByExample.DeletedSquare.PsiCompact.not_ccc
+  - TopologyByExample.DeletedSquare.PsiCompact.not_separable
+  - TopologyByExample.DeletedSquare.PsiCompact.nonmetrizable
+  - TopologyByExample.DeletedSquare.PsiCompact.matchingsAccumulate
+  - TopologyByExample.DeletedSquare.PsiCompact.countable_support
+  - TopologyByExample.DeletedSquare.PsiCompact.deleted_square
+  - TopologyByExample.DeletedSquare.exists_family
+  - TopologyByExample.DeletedSquare.PsiCompact.not_tendsto_star
+  - TopologyByExample.DeletedSquare.PsiCompact.not_frechet
+  - TopologyByExample.DeletedSquare.example_space
+  - TopologyByExample.DeletedSquare.PsiCompact.frechet_of_finite_fibres
+  - TopologyByExample.DeletedSquare.PsiCompact.frechet
+  - TopologyByExample.DeletedSquare.matching_sample
+  - TopologyByExample.DeletedSquare.frechet_sequences
+  - TopologyByExample.DeletedSquare.exists_frechet_family
+  - TopologyByExample.DeletedSquare.frechet_example_space
+  - TopologyByExample.BiconnectedGroups.mycielski_in
+summary: >-
+  Two compact Hausdorff spaces have uncountably many isolated points
+  yet every continuous real function on the deleted square has countable
+  range. One is Fréchet–Urysohn. A criterion using matchings explains
+  why even maps to arbitrary metric spaces have countable range.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ two compact Hausdorff spaces with
+  uncountably many isolated points such that every continuous real
+  function on the complement of the diagonal in the square has
+  countable range. One space is Fréchet–Urysohn and the other fails
+  this property. They answer Problems 75–77 of V. V. Tkachuk.
+  For a Hausdorff Baire space with a point whose neighbourhoods have
+  countable complement, we give an exact criterion in terms of
+  accumulation of pairs of isolated points. Whenever it holds, every
+  continuous map on the deleted square to a Hausdorff space with a
+  $G_\delta$ diagonal has countable range. In fact, outside a countable
+  set of indices any two rows agree wherever both are defined, and
+  the same holds for columns.
+novelty_note: >-
+  We checked Problems 75–77 and Examples 7.11–7.12 on p. 120 of
+  V. V. Tkachuk’s 2023 survey. The Fréchet–Urysohn question here is a
+  restriction of Problem 76. Both examples and the original argument
+  for real functions come from the work directed by Evgenii Pavlov.
+  We give a matching criterion for Hausdorff Baire spaces with a point
+  whose neighbourhoods have countable complement, and prove countable
+  support for maps to Hausdorff spaces with a $G_\delta$ diagonal.
+  We searched zbMATH Open, OpenAlex, Crossref and arXiv, including
+  reviews of Tkachuk’s Corson result and work on generalized Mrówka
+  spaces, and checked the ordered case discussed by Gutiérrez-Domínguez
+  and Hernández-Gutiérrez. We found no earlier treatment of these
+  constructions in the sources checked and make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00083-v1.0.0.pdf
