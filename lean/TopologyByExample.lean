@@ -481,6 +481,7 @@ public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.CofiniteSpines
 public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CofiniteTrace
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
