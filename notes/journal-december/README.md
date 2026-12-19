@@ -11,14 +11,14 @@ priority claims.
 | 1 | Fortissimo powers | [71, memory schedules](cover-games/research.md) |
 | 2 | Replacing finite responses by single choices | [72, arbitrary targets](cover-games/research.md) |
 | 3 | Choquet spaces and covering strategies | [73, structural equivalences](cover-games/research.md) |
-| 4 | Compact-cover games | Check merge of #1190, investigate pointwise countable type |
+| 4 | Compact-cover games | [74, filters and compact sets](cover-games/compact.md), #1190 merged in 844b076b1 |
 | 5 | Complete metric biconnected space | Compare the ZFC Cantor tree with Journal 2, track separable subspaces |
 | 6 | One-dimensional compact tests | Joint treatment of homotopy and homology with both tests |
 | 7 | Countable-complement coarsening | Characterise the sequential maps and prove the two applications |
 | 8 | Finite graph recognition | Allow finite generation over one nonzero coefficient ring |
 | 9 | Groups with an essential loop | [Sections with first countable fibres](sections.md) |
 | 10 | Cardinalities of arc-connected spaces | Fill the interval by closing under arcs |
-| 11 | Polish trees | Check merge of #1204 and investigate the weaker hypotheses |
+| 11 | Polish trees | Investigate the weaker hypotheses, #1204 merged in 844b076b1 |
 | 12 | A coherent gap and group embeddings | Extract the construction and the obstruction to tightness |
 | 13 | Functionally countable deleted squares | Extract the common matching lemma and both applications |
 | 14 | Miller's hierarchy | Separate the ordinal sum argument from the finite-height examples |
@@ -31,7 +31,7 @@ priority claims.
 | 21 | Katowice | Attribute the original proof and explain the cardinal reduction |
 | 22 | Glasner | Trace the imported argument, its attribution and the link to Journal 66 |
 | 23 | Toronto spaces | Separate the countable classification and the non-T₁ theorem |
-| 24 | Marked singular chains | Build on #1184, checking any use of #1194 and #1210 separately |
+| 24 | Marked singular chains | Build on #1184 and #1194, check any use of #1210 separately |
 
 For each subject record the literature search, contributor credits, a
 claim-by-claim correspondence, kernel and catalogue checks, and independent
