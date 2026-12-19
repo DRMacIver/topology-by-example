@@ -1,0 +1,12 @@
+---
+name: 'Sum of the sum with one slot of the first type and three of each other type and the rigid continuum cube'
+aliases: []
+construction:
+  operator: sum
+  args: [rigid-slots-one-then-three, rigid-continuum-cube]
+forms:
+  subject: 'sum of the sum with one slot of the first type and three of each other type and the rigid continuum cube'
+---
+## Definition
+
+The disjoint sum of [rigid-slots-one-then-three](../rigid-slots-one-then-three/index.md) and [rigid-continuum-cube](../rigid-continuum-cube/index.md).

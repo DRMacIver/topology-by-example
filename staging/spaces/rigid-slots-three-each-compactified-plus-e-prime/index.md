@@ -1,0 +1,12 @@
+---
+name: 'Sum of the compactified sum with three slots of each type and the nonseparable rigid CW-complex component'
+aliases: []
+construction:
+  operator: sum
+  args: [rigid-slots-three-each-compactified, nonseparable-rigid-cw-complex-component]
+forms:
+  subject: 'sum of the compactified sum with three slots of each type and the nonseparable rigid CW-complex component'
+---
+## Definition
+
+The disjoint sum of [rigid-slots-three-each-compactified](../rigid-slots-three-each-compactified/index.md) and [nonseparable-rigid-cw-complex-component](../nonseparable-rigid-cw-complex-component/index.md).

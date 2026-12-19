@@ -1,0 +1,12 @@
+---
+name: 'Sum of the sum with three slots of one type and the Sierpiński space'
+aliases: []
+construction:
+  operator: sum
+  args: [rigid-slots-three, sierpinski-space]
+forms:
+  subject: 'sum of the sum with three slots of one type and the Sierpiński space'
+---
+## Definition
+
+The disjoint sum of [rigid-slots-three](../rigid-slots-three/index.md) and [sierpinski-space](../sierpinski-space/index.md).
