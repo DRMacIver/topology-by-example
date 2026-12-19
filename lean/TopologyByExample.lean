@@ -996,6 +996,7 @@ public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
 public import TopologyByExample.Theorems.AlephOneSequences
+public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetSplicing
 public import TopologyByExample.Theorems.ClosedPointBumps
@@ -1032,6 +1033,7 @@ public import TopologyByExample.Theorems.KNetworkSequential
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.OpenOrbitCellularity
+public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
@@ -1959,6 +1961,7 @@ public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
+public import TopologyByExample.Theorems.WeakBaseLimits
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
