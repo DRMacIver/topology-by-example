@@ -916,6 +916,14 @@ public import TopologyByExample.Theorems.DispersionPathComponents
 public import TopologyByExample.Theorems.DispersionPathDensity
 public import TopologyByExample.Theorems.OrbitCompactClosures
 public import TopologyByExample.Theorems.OrbitSequences
+public import TopologyByExample.Theorems.NetworkPiBase
+public import TopologyByExample.Theorems.NetworkPiCharacter
+public import TopologyByExample.Theorems.NetworkSequences
+public import TopologyByExample.Theorems.OrbitDispersion
+public import TopologyByExample.Theorems.OrbitHausdorff
+public import TopologyByExample.Theorems.OrbitInteriors
+public import TopologyByExample.Theorems.OrbitRefinements
+public import TopologyByExample.Theorems.OrbitRegular
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
