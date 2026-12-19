@@ -4,7 +4,7 @@ kind: general
 status: lean
 lean: TopologyByExample.Forcing.laverIter_localization
 references:
-  - {source: laver-1976-consistency-borel-conjecture, locator: 'pp. 159–168', note: 'fusion and finite approximations in the iteration'}
+  - {source: laver-1976-borel, locator: 'pp. 159–168', note: 'fusion and finite approximations in the iteration'}
 ---
 ## Statement
 

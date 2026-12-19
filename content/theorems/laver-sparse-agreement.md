@@ -4,7 +4,7 @@ kind: general
 status: lean
 lean: TopologyByExample.Forcing.sparseAgreementIn_laver
 references:
-  - {source: laver-1976-consistency-borel-conjecture, locator: 'pp. 159–168', note: 'localization and the argument with a fresh Laver real'}
+  - {source: laver-1976-borel, locator: 'pp. 159–168', note: 'localization and the argument with a fresh Laver real'}
 ---
 ## Statement
 
