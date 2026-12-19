@@ -924,6 +924,10 @@ public import TopologyByExample.Theorems.OrbitHausdorff
 public import TopologyByExample.Theorems.OrbitInteriors
 public import TopologyByExample.Theorems.OrbitRefinements
 public import TopologyByExample.Theorems.OrbitRegular
+public import TopologyByExample.Theorems.NetworkCompactTests
+public import TopologyByExample.Theorems.NetworkExtent
+public import TopologyByExample.Theorems.NetworkRadial
+public import TopologyByExample.Theorems.NetworkSeparation
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
