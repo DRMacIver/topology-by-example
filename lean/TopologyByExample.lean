@@ -823,6 +823,7 @@ public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
+public import TopologyByExample.Theorems.CompactLayerCharts
 public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestTightness
