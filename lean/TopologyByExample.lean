@@ -866,6 +866,7 @@ public import TopologyByExample.Spaces.LiphamPortWitnesses
 public import TopologyByExample.Spaces.LiphamRationalSheets
 public import TopologyByExample.Spaces.LiphamRefinedWitnesses
 public import TopologyByExample.Spaces.LiphamSeparationWitnesses
+public import TopologyByExample.Spaces.LiphamSharpSymmetry
 public import TopologyByExample.Spaces.LiphamSharpWitnesses
 public import TopologyByExample.Spaces.LiphamThinProductWitnesses
 public import TopologyByExample.Spaces.LiphamUltrafilter

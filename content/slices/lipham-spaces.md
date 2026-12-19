@@ -160,7 +160,7 @@ Every [separable](../properties/separable.md) [countable dense homogeneous](../p
 
 ## Examples in ZFC
 
-The examples below realise 64 distinct combinations in ZFC. Each example is followed by exactly those of the nineteen properties that it has; it lacks all the others. Among these examples every property takes both truth values except second countability and complete metrizability, which all of them lack.
+The examples below realise 75 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability and complete metrizability, which all these examples lack.
 
 ### Ultrafilter topologies
 
@@ -254,6 +254,26 @@ Copies of a metric bridge tree are attached to the points of a second space. All
 - [Sharp uniform bouquet over the deleted rational Bernstein–Niemytzki corkscrew](../spaces/sharp-uniform-metric-bridge-bouquet-deleted-rational-bernstein-niemytzki-corkscrew/index.md): Hausdorff, regular, first countable, countable dense homogeneous.
 - [Sharp uniform bouquet over the Michael line](../spaces/sharp-uniform-metric-bridge-bouquet-michael-line/index.md): Hausdorff, regular, completely regular, normal, first countable, paracompact, countable dense homogeneous.
 - [Sharp uniform bouquet over the Sorgenfrey line](../spaces/sharp-uniform-metric-bridge-bouquet-sorgenfrey-line/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, paracompact, countable dense homogeneous.
+
+### Varying the index space of a sharp bouquet
+
+Consider the sharp bouquets of the [complete metric amalgam](../operators/sharp-amalgam-bouquet.md),
+the [countable bridge tree](../operators/sharp-countable-metric-bridge-bouquet.md)
+and the [uniform bridge tree](../operators/sharp-uniform-metric-bridge-bouquet.md).
+For each of the following three index spaces the bouquets are first countable,
+nonseparable and nonmetrizable. None is paracompact, Lindelöf, locally connected
+or homogeneous. Countable dense homogeneity holds vacuously.
+
+- The [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) gives completely regular nonnormal bouquets.
+- The sum of [$\omega_1$](../spaces/omega-one/index.md) and the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) gives normal bouquets that are not perfectly normal.
+- The sum of [Pol's space](../spaces/pol-space/index.md) and the Sorgenfrey line gives perfectly normal bouquets.
+
+Only the amalgam bouquets are Baire. The amalgam and countable bridge bouquets
+have countable dispersion sets, while the uniform bridge bouquets have none.
+Using a [discrete index space of cardinality greater than the continuum](../spaces/discrete-supercontinuum/index.md)
+for the two bridge trees gives two more examples. These retain the properties of
+the perfectly normal bridge bouquets above except that both are now metrizable
+and paracompact.
 
 ### A refined product
 

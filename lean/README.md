@@ -2499,6 +2499,8 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   Arens square, the deleted rational Bernstein–Niemytzki corkscrew, the Tychonoff corkscrew and
   plank, the Sorgenfrey line, `ℕ ^ 𝔠`, the double arrow square, the rational sequence topology and
   Pol's space, which is totally disconnected).
+- `TopologyByExample/Spaces/LiphamSharpSymmetry.lean` proves nonhomogeneity of sharp
+  bouquets and metrizability of sharp bridge bouquets over discrete spaces.
 - `TopologyByExample/Spaces/LiphamSharpWitnesses.lean`, `LiphamAmalgamWitnesses.lean`,
   `LiphamPortWitnesses.lean`, `LiphamSeparationWitnesses.lean`,
   `LiphamUniformPortWitnesses.lean` and `LiphamPolWitnesses.lean`: product-collar and port bouquets
