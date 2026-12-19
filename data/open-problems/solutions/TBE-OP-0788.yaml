@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0788
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 90
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OstaszewskiCharacter.not_small_character
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Negative consistency direction only. Under Jensen's diamond, the one-point
+  compactification from Spaces.CompactHausdorffOstaszewski is hereditarily
+  separable and hereditarily normal. First countability fails only at infinity,
+  where the character is at least ℵ₁ and at most the weight, bounded by 𝔠.
+  Diamond implies CH, giving equality at infinity. The positive consistency
+  question in Nyikos's Problem 11 remains open here.
