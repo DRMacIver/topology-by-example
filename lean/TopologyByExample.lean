@@ -1941,6 +1941,7 @@ public import TopologyByExample.Theorems.CpCompact
 public import TopologyByExample.Theorems.CpCompactScattered
 public import TopologyByExample.Theorems.CpCountability
 public import TopologyByExample.Theorems.CpGamma
+public import TopologyByExample.Theorems.GerlitsNagyDelta
 public import TopologyByExample.Theorems.CpInterpolation
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpMeasureSupport
