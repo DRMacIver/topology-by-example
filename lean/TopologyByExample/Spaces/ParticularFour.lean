@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
@@ -49,3 +50,16 @@ theorem four_not_dimAtMostOne : ¬DimAtMostOneSpace (ClosedExtension (Fin 3)) :=
   omega
 
 end TopologyByExample.ClosedExtension
+
+namespace TopologyByExample.Cardinals.Unfloored.Examples
+
+/-- The particular point is dense and the three ordinary points form a closed discrete set. -/
+theorem particularPointFour : Profile (ClosedExtension (Fin 3)) 4 4 1 3 3 3 :=
+  (Table.discrete (Fin 3)).closedExtension.profile_t0 ![none] some some
+    (fun i ↦ i.getD 0) (by decide +kernel)
+
+/-- The extension has four points. -/
+theorem particularPointFour_size : Cardinal.mk (ClosedExtension (Fin 3)) = 4 := by
+  simpa using particularPointFour.size
+
+end TopologyByExample.Cardinals.Unfloored.Examples
