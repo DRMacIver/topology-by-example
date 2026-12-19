@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0623
+resolution: proved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Watson.more_than_continuum
+points: 180
+notes: >-
+  Construct 2^𝔠 pairwise T₁-complementary topologies on the reals.
+  Each countably infinite set labels a block with enough points for every
+  finite pattern of membership required in the construction. Distinct weak
+  P-points supported on the labels force common nonempty open sets to have
+  finite complement. Separating two countable families of these ultrafilters
+  allows two neighbourhoods to meet in a prescribed singleton. This uses
+  the library's linked matrix construction for weak P-points. See S. Watson,
+  Basic problems in general topology, in E. Pearl (ed.), Problems from
+  Topology Proceedings (2003), Problem 1(1).
