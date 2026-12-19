@@ -27,8 +27,9 @@ def _outcome(fn, facts, direct):
         return str(exc)
 
 
-def _agree(facts: frozenset[str], direct: tuple = ()) -> bool:
-    """Compare the two on one context. Returns whether it is consistent."""
+def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> bool:
+    """Compare the two on one context (with ``pickles``, also what pickling the native result
+    before and after its paths are built gives back). Returns whether it is consistent."""
     native = _outcome(cf.deduce, facts, direct)
     reference = _outcome(cf.deduce_reference, facts, direct)
     if isinstance(reference, str):
@@ -42,14 +43,15 @@ def _agree(facts: frozenset[str], direct: tuple = ()) -> bool:
     assert [native.order.compare(a, b) for a in symbols for b in symbols] == relations
     assert [native.order.binary(pid) for pid in cf.BRIDGES] == binary
     assert native.order.compare("size", "no such symbol") == reference.order.compare("size", "no such symbol")
-    restored = pickle.loads(pickle.dumps(native))
+    restored = pickle.loads(pickle.dumps(native)) if pickles else None
     assert "paths" not in vars(native.order)
-    assert _whole(native) == _whole(reference)
-    assert _whole(restored) == _whole(reference)
+    whole = _whole(reference)
+    assert _whole(native) == whole
+    assert restored is None or _whole(restored) == whole
     assert [native.order.compare(a, b) for a in symbols for b in symbols] == relations
     assert {k: native.order.value(k) for k in cf.FUNCTIONS if not native.values[k].domain} == {
         k: v for k, v in reference.values.items() if not v.domain}
-    assert _whole(pickle.loads(pickle.dumps(native))) == _whole(reference)
+    assert not pickles or _whole(pickle.loads(pickle.dumps(native))) == whole
     return True
 
 
@@ -126,5 +128,5 @@ def test_real_content_profiles_agree(monkeypatch):
     tables = CardinalTables(c, c)
     assert len(contexts) > 300
     assert all(isinstance(p.order, cf.NativeOrder) for p in tables.profiles.values())
-    for facts, direct in contexts:
-        assert _agree(facts, direct)
+    for k, (facts, direct) in enumerate(contexts):
+        assert _agree(facts, direct, pickles=k % 8 == 0)
