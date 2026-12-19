@@ -1561,6 +1561,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Spaces.SlalomChain
 public import TopologyByExample.Spaces.SlalomCompactum
+public import TopologyByExample.Spaces.SmallDenseCube
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.SmallSetLTwo
