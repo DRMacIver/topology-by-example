@@ -905,6 +905,16 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CpGammaProduct
+public import TopologyByExample.Theorems.CpSum
+public import TopologyByExample.Theorems.GammaPair
+public import TopologyByExample.Theorems.GammaPairCardinal
+public import TopologyByExample.Theorems.GammaPairDominating
+public import TopologyByExample.Theorems.GammaPairFiniteSelection
+public import TopologyByExample.Theorems.GammaPairPatterns
+public import TopologyByExample.Theorems.GammaPairReal
+public import TopologyByExample.Theorems.GammaPairSeparation
+public import TopologyByExample.Theorems.GammaPairTower
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
