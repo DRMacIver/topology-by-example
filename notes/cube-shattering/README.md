@@ -978,6 +978,60 @@ dimension 39. The remaining **87,900** are still strong in dimension
 counting overlaps once. The full ZFC count falls from
 8,630,806,282,177,740,635 to **8,431,439,545,730,613,118**.
 
+## Countable local π-bases and covering games
+
+At `d74915338` there are **87,900** maximum cubes. In **3,040** of
+them countable π-character, strategic $k$-Mengerness, $k$-Rothberger
+and nowhere local compactness are jointly free, as is pseudoradiality.
+Under the first three hypotheses a nonempty pseudoradial or
+compactly coherent space has a compact neighbourhood somewhere.
+The key [selection lemma](../../content/theorems/strategic-k-menger-escaping-selection.md)
+uses a winning strategy on every subsequence of a sequence of covers.
+
+The two implications score $3040/32=95$ and
+$1040/16+2000/32=127.5$. On the [saved cube](cube-d74915338.json)
+compact coherence is fixed true. Both implications together leave
+$15/16$ of this cube, or **1,030,792,151,040** assignments. This
+happens in 1,040 cases. Where both compact coherence and pseudoradiality
+are free, three of their four settings exclude the same choice of the
+other four properties, leaving $61/64$ in each of 2,000 cubes.
+
+The other two [implications](choquet-games.txt) use a least point
+in each irreducible closed subset of a strongly Choquet subparacompact
+space. Neither affects the maximum cubes. Among the 87,900 cubes
+no background is excluded and no cube is halved. In all 3,040
+affected cubes the largest surviving subcube has dimension 39,
+leaving **84,860** intact cubes of dimension 40.
+The union of the original cubes falls from 3,595,931,303,804,928 to
+**3,583,619,176,071,168** assignments. The full ZFC count falls from
+8,431,439,545,730,613,118 to **8,097,958,556,166,533,990**.
+
+### Following the original 40-dimensional cubes
+
+A cube drops out of the maximum census as soon as it loses even
+one assignment. To track the halfway threshold separately, take the
+**148,810** cubes at `b643b7654`. Restrict each successive batch of
+clauses to each original cube and count the assignments satisfying
+all the restrictions so far. Here “halved” includes any larger loss.
+
+| Last batch included | Intact | Halved so far | Newly halved |
+| --- | ---: | ---: | ---: |
+| [Compact closures](compact-closures-40.txt) | 115,170 | 520 | 520 |
+| [Compact tests](compact-tests.txt) | 109,920 | 520 | 0 |
+| [Compact regions](compact-regions.txt) | 99,600 | 520 | 0 |
+| [Discrete kernels](discrete-kernels.txt) | 87,900 | 1,850 | 1,330 |
+| [Choquet and covering games](choquet-games.txt) | 84,860 | 1,870 | 20 |
+
+Of the 1,330 cubes newly halved by discrete kernels, 870 had already
+left the maximum census. The final 20 had also left it. Ten retained
+$8463/16384$ and ten retained $8645/16384$ before the games batch.
+Multiplication by $15/16$ takes both fractions below half.
+
+Across the five batches, 64 clauses reduce the union of the original
+cubes from **6,704,861,634,625,536** to **5,814,810,905,149,440**
+assignments, counting overlaps once. No fixed background of an
+original cube becomes inconsistent.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1010,6 +1064,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-regions.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/discrete-kernels.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-games.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

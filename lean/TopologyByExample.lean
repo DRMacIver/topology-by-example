@@ -955,9 +955,11 @@ public import TopologyByExample.Theorems.ChoquetPartitions
 public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
+public import TopologyByExample.Theorems.ChoquetSplicing
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
+public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
 public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactTestLayers
