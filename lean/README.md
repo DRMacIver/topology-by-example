@@ -93,6 +93,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/CountableActionsAffine` (a noncommutative regular action),
   `Theorems/CountableActionsProduct` (hyperconnected factors),
   `Theorems/CountableActionsReflection` (compact-open topology on factors),
+  `Theorems/CountableActionsSplit` (splitting product homeomorphisms),
+  `Theorems/LocalActionsOrder` and `Theorems/LocalActionsMetric` (point swaps and cut points),
   `Theorems/InseparablePoint` and `Spaces/InseparablePointExamples` (constant Hausdorff images),
   `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,
   `Spaces/LargeCirclePower` and `Spaces/RisingRealPowers` (large products and sums),

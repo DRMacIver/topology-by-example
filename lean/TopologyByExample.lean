@@ -1995,6 +1995,7 @@ public import TopologyByExample.Theorems.CorsonPerfectlyNormal
 public import TopologyByExample.Theorems.CountableActions
 public import TopologyByExample.Theorems.CountableActionsProduct
 public import TopologyByExample.Theorems.CountableActionsReflection
+public import TopologyByExample.Theorems.CountableActionsSplit
 public import TopologyByExample.Theorems.InseparablePoint
 public import TopologyByExample.Theorems.DoubleReflections
 public import TopologyByExample.Theorems.ContinuumPowerCDH
@@ -2104,6 +2105,8 @@ public import TopologyByExample.Theorems.FiniteDimensionTorsion
 public import TopologyByExample.Theorems.FiniteHomologyModel
 public import TopologyByExample.Theorems.FiniteHomologySupport
 public import TopologyByExample.Theorems.LocalActions
+public import TopologyByExample.Theorems.LocalActionsMetric
+public import TopologyByExample.Theorems.LocalActionsOrder
 public import TopologyByExample.Theorems.LocalActionsSwaps
 public import TopologyByExample.Theorems.LocalCircleHomology
 public import TopologyByExample.Theorems.MonotoneSmallCircles
