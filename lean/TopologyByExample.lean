@@ -564,6 +564,7 @@ public import TopologyByExample.Spaces.CosetTopologyGroup.Space
 public import TopologyByExample.Spaces.CountableActionsCyclic
 public import TopologyByExample.Spaces.CountableActionsPlane
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.CountableClosureExtras
 public import TopologyByExample.Spaces.CountableClosureInterval
 public import TopologyByExample.Spaces.CountableClosureRefinement
 public import TopologyByExample.Spaces.CountableComplementExtension

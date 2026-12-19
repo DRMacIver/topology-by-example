@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CountableClosureInterval.Space
-  module: TopologyByExample.Spaces.CountableClosureInterval
+  module: TopologyByExample.Spaces.CountableClosureExtras
 forms:
   subject: the interval refined by deleting sets with countable closure
 ---
