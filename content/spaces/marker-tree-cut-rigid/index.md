@@ -38,6 +38,8 @@ with the metric inherited from the product of the $\ell^1$ space with $\mathbb{R
 
 The map $z \mapsto F(v_\varnothing(\iota(z), 0))$ embeds $Z$ as a closed subspace of $X$: the points $v_\varnothing(q)$, $q \in Q_\varnothing$, form a closed subset of $W$ whose points have norm less than $1$.
 
+Everything proved about $X$ on the following pages holds for every choice of $\iota$, of the injective map $\mu \mapsto m(\mu)$ and of the attachment points with the properties stated above.
+
 ## Description
 
 The space is [completely metrizable](completely-metrizable.md) and [separable](separable.md). The point $p$ is a [dispersion point](has-dispersion-point.md), so the space is [biconnected](biconnected.md). It is [rigid](rigid.md), has the [fixed-point property](fixed-point-property.md) and is [not countable dense homogeneous](countable-dense-homogeneous.md). It is [finite-dimensional](finite-dimensional.md), but its [dimension is greater than one](dim-at-most-one.md).

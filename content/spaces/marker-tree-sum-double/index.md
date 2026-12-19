@@ -14,7 +14,7 @@ The space is
 $$X = F\bigl(W \times \{0, 1\}\bigr) \cup \{p\}, \qquad p = (0, 0),$$
 with the metric inherited from the maximum norm. The two *sheets* $F(W \times \{0\})$ and $F(W \times \{1\})$ are copies of $W$ with a common *point at infinity* $p$. The map $F$ is a homeomorphism of $W \times \{0, 1\}$ onto $X \setminus \{p\}$, and $F(y_n) \to p$ exactly when $\lVert y_n \rVert \to \infty$.
 
-With $\iota$ the embedding of $Z$ in $\ell^\infty$ and $v_\varnothing$ the copy of the root piece used in the construction of $W$, the map $z \mapsto F\bigl(v_\varnothing(\iota(z), 0), 0\bigr)$ embeds $Z$ as a closed subspace of $X$.
+With $\iota$ the embedding of $Z$ in $\ell^\infty$ and $v_\varnothing$ the copy of the root piece used in the construction of $W$, the map $z \mapsto F\bigl(v_\varnothing(\iota(z), 0), 0\bigr)$ embeds $Z$ as a closed subspace of $X$, since the points $v_\varnothing(q)$, $q \in Q_\varnothing$, form a closed subset of $W$ whose points have norm less than $1$.
 
 ## Description
 
