@@ -2,12 +2,12 @@
 \label{ch:open-problems-lineage}
 
 \begin{summarybox}[Chapter Roadmap]
-Using only the models certified in Lean, of the $598$ candidates, $189$ have unconditional witnesses and $205$ have
-both a conditional witness and a conditional exclusion. The other $204$
-divide into $68$ with a witness only and $136$ with an exclusion only.
+Using only the models certified in Lean, of the $598$ candidates, $189$ have unconditional witnesses and $214$ have
+both a conditional witness and a conditional exclusion. The other $195$
+divide into $59$ with a witness only and $136$ with an exclusion only.
 The latter count uses Model~12 relative to a supercompact cardinal.
-Published models supply exclusions for another $41$ witnesses
-(\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial,prop:dow-cohen}).
+Published models supply exclusions for another $32$ witnesses
+(\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial}).
 Published models supply witnesses for $14$ of the $136$ in the other direction
 (\cref{sec:small-tight}). We trace these questions in
 seven sections:
@@ -17,7 +17,7 @@ seven sections:
     versus large-cardinal boundary, and the exclusion anatomy of all $136$
     unresolved rows (\cref{tab:anatomy-160}).
   \item \textbf{\Cref{sec:onesided-yes-frontier}:} the one-sided YES frontier
-    ($68$ conditional witnesses without formal exclusions).
+    ($59$ conditional witnesses without formal exclusions).
   \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
     structured subfrontiers (Triples~1, 2, 4, and~5).
   \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
@@ -64,28 +64,29 @@ proofs, as explained in \cref{ch:exclusions-frontier}.
 Tier & Evidence & Profiles & Share \\
 \midrule
 I. Unconditional & Witness in $\ZFC$ & $189$ & $31.6\%$ \\
-II. Two-sided & Conditional witness and exclusion & $205$ & $34.3\%$ \\
-III. One-sided YES & Conditional witness only & $68$ & $11.4\%$ \\
+II. Two-sided & Conditional witness and exclusion & $214$ & $35.8\%$ \\
+III. One-sided YES & Conditional witness only & $59$ & $9.9\%$ \\
 IV. One-sided NO & Conditional exclusion only & $136$ & $22.7\%$ \\
 V. Doubly open & Neither direction covered & $0$ & $0.0\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The first two tiers account for $394/598$ profiles, or $65.9\%$.
+The first two tiers account for $403/598$ profiles, or $67.4\%$.
 For a profile in Tier~III the missing step is either an unconditional
 construction or a consistent obstruction. For one in Tier~IV it is either
 a consistent construction or an unconditional obstruction.
 
-Among the $136$ profiles in Tier~IV, $127$ have exclusions in Models~1, 4,
-5a, 7a or~8. The other $9$ use Model~12. Dow--Juh\'asz applies directly
-to $3$, and \cref{thm:sequence-closure} covers the six non-$\mathrm{ccc}$
-completely normal Efimov profiles. In the published
+Among the $136$ profiles in Tier~IV, $130$ have exclusions in Models~1,
+2, 4, 5a, 7a or~8. Model~2 rules out the three large separable completely
+normal Efimov profiles of countable tightness by \cref{prop:dow-cohen}.
+For the six remaining non-$\mathrm{ccc}$ completely normal Efimov
+profiles we use \cref{thm:sequence-closure} in Model~12. In the published
         literature, Todor\v{c}evi\'c~\cite{todorcevic-1989-partition} showed
         that the Moore--Mr\'owka property ($t\le\omega \implies \mathrm{Seq}$)
         and the $\mathsf{OCA}$ consequences of \cref{thm:oca-sep-t5-tight} can
         be obtained without a supercompact cardinal (relative to pure
-        $\mathrm{Con}(\ZFC)$), so the large-cardinal assumption on those $9$
+        $\mathrm{Con}(\ZFC)$), so the large-cardinal assumption on those six
         rows is a feature of our $\mathsf{PFA}$ route rather than a known
         large-cardinal necessity.
 
@@ -106,30 +107,32 @@ Conditional exclusion (Lean~4) & Axiom regime (certified model) & Unres.\ hit & 
 \midrule
 $|X|\le\cont \implies \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) & $\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$ (Models~1, 4, 5a, 7a, 12) & $70$ & Closes Triples~1, 2, 5 (small non-$\mathrm{SeqC}$ / Efimov sector) \\
 $\mathrm{ccc} \land \Tfive \implies t\le\omega$ (\cref{thm:not-two-pow-ccc-t5-tight}) & $2^{\aleph_1}>\cont$ / $\CH$ (Models~1, 5a; pure $\mathrm{Con}(\ZFC)$) & $39$ & All $20$ separable plus all $19$ non-separable $\mathrm{ccc}$ $\Tfive$ non-tight rows ($13$ newly refuted) \\
-$t\le\omega \land w\le\cont \implies |X|\le\cont$ (\cref{thm:pfa-dow-juhasz}) & $\mathsf{PFA}$ via Dow--Juh\'asz~$2023$ (Model~12, from supercompact) & $6$ ($3$ new) & Large countably tight completely normal Efimov compacta \\
+$t\le\omega \land w\le\cont \implies |X|\le\cont$ (\cref{thm:pfa-dow-juhasz}) & $\mathsf{PFA}$ via Dow--Juh\'asz~$2023$ (Model~12, from supercompact) & $6$ & Large countably tight completely normal Efimov compacta \\
 $\mathrm{ccc} \land t\le\omega \implies \mathrm{Sep}$ (\cref{thm:ma-sapirovskii-sep}) & $\mathsf{MA}(\aleph_1)$ (\v{S}apirovski\u{\i}, Model~4) & $21$ & Non-separable $\mathrm{ccc}$ countably tight compacta \\
 $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \implies \mathrm{hPar}$ (\cref{thm:watson-fleissner-corson}) & $\diamondsuit_{\mathrm{stat}}$ in $L$ (Fleissner--Watson, Model~1) & $26$ & Closes all $26$ rows of Triples~3 and~6 (Corson/Eberlein $\Tfive$) \\
 $\mathrm{Sep} \land \Tfive \implies t\le\omega$ (\cref{thm:arhangelskii-jones-t5,thm:oca-sep-t5-tight}) & Pure $\mathsf{OCA}$ (Model~8) and $2^{\aleph_1}>\cont$ / $\CH$ (Models~1, 5a) & $20$ & All separable $\Tfive$ non-countably-tight compacta \\
 $\mathrm{hSep} \implies \Tsix$ (\cref{thm:ma-szentmiklossy-s}) & $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, Model~4) & $12$ & All candidates of Triple~5 \\
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \implies \mathrm{hSep}$ (\cref{thm:jones-scattered-hsep}) & $2^{\aleph_1}>\cont$ / $\CH$ (Jones, Models~1, 5a) & $2$ & Both remaining non-Corson scattered candidates \\
 $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ ($6$ new) & Includes all six non-$\mathrm{ccc}$ completely normal Efimov profiles \\
+$\mathrm{Sep}\land |X|>\cont \implies \beta\N$ (\cref{prop:dow-cohen}) & Two-column principle (Model~2) & $12$ & Large separable compacta omitting $\beta\N$, including three countably tight Efimov profiles \\
 \midrule
-\textbf{Pure-$\mathrm{Con}(\ZFC)$ Lean refutations} & \textbf{Models~1, 4, 5a, 7a, 8} & \textbf{$127$} ($93.4\%$) & \textbf{One-sided NO from pure $\mathrm{Con}(\ZFC)$} \\
+\textbf{Pure-$\mathrm{Con}(\ZFC)$ Lean refutations} & \textbf{Models~1, 2, 4, 5a, 7a, 8} & \textbf{$130$} ($95.6\%$) & \textbf{One-sided NO from pure $\mathrm{Con}(\ZFC)$} \\
 \textbf{All exclusions} & \textbf{Including Model~12} & \textbf{$136$} ($100\%$) & \textbf{One-sided NO} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 % ============================================================================
-\section{The One-Sided YES Frontier: Conditional Witnesses Beyond the Certified Exclusions}
+\section{Conditional Witnesses and Opposing Models}
 \label{sec:onesided-yes-frontier}
 % ============================================================================
 
-Of the $68$ witnesses in Tier~III, $41$ have opposing exclusions using
+Of the $59$ witnesses in Tier~III, $32$ have opposing exclusions using
 published models. The Lean modules \texttt{CompactModelReductions} and
 \texttt{CompactRadiality} verify the topological deductions from explicit
-hypotheses. The model constructions
-themselves are external to the forcing library.
+hypotheses. These three model constructions
+are external to the forcing library. We then treat nine additional conditional witnesses
+excluded in Model~2, which belong to Tier~II.
 
 \begin{proposition}[Dow's radial model]
 \label{prop:dow-radial}
@@ -279,15 +282,50 @@ $n\mapsto x_n$ to $\beta\N$ separates distinct ultrafilters by a pair
 on which they disagree, so is an embedding.
 \end{proof}
 
-The model input is external. The proof from the coding bound and the
-two-column principle is \texttt{Cohen.containsBetaNat} in
-\texttt{CompactCohen}. It excludes nine further profiles. Each is
+\paragraph{The model certificate.}
+The proof only needs two columns. To see how these arise, work over
+a countable transitive ground model of $\mathsf{GCH}$ and let
+$\kappa=\aleph_2$ there. Take a ground name for the entire matrix.
+Inside the ground model choose the membership antichains simultaneously
+and restrict them to each row. The countable chain condition gives each
+row countable support. Under $\CH$ thin
+these supports to a $\Delta$-system of size $\kappa$. Number each
+support and the conditions in the name by integers. Their incidence
+relations, bit assignments and the numbering of the common root can
+be recorded by one real, so $\kappa$ rows have the same record.
+Renaming according to these records fixes the root. The countable
+chain condition preserves the size of the retained set.
+
+Fix a condition $p$ in the generic filter and one entry on a retained
+row. Collect the integers with a witness in its name compatible with $p$
+and agreeing with the generic bits on the root. This set contains the
+corresponding entry on cofinally many rows. Indeed, above any cutoff
+one can copy the restriction of $p$ to that row's support onto a fresh
+support, avoiding the finitely many coordinates already used off the
+root. This requirement is dense below $p$, so the generic filter meets it. Pulling a witness
+back along the renaming then puts its integer in the collected set.
+
+For any finite choice of entries on distinct retained rows, the collected
+sets have a common integer by centredness. The witnessing conditions
+agree on the root and use disjoint coordinates elsewhere, so can be
+adjoined simultaneously to $p$. Let $D$ consist of the conditions extending
+witnesses to a common integer for this finite choice. The choice and
+$D$ belong to the ground model. Adjoining the conditions with no
+extension in $D$ gives a dense set. Every member of the generic filter
+has an extension in $D$ by the preceding argument, so the filter meets
+$D$ itself. This gives the required intersection.
+
+The certificate \texttt{cohenTwoColumnsConsistent} combines this argument
+with the coding bound and identifies the resulting sentence with the
+hypotheses of \texttt{Cohen.containsBetaNat}. The argument in the
+universe is separate from the construction of the countable transitive
+model. This gives nine further certified exclusions among the conditional witnesses. Each is
 separable, has size greater than $\cont$, and omits $\beta\N$. Three
 contain no nontrivial convergent sequence, three contain one but fail
 sequential compactness, and three are sequentially compact.
 
-Counting these four groups separately from the forcing
-certificates gives $246$ profiles with two-sided evidence and $27$
+Adding the three externally supplied models to the certified
+models gives $246$ profiles with two-sided evidence and $27$
 conditional witnesses still lacking an exclusion. These $27$ consist of
 nine large Efimov profiles, nine other large profiles failing sequential
 compactness, and nine sequentially compact profiles of uncountable
@@ -494,11 +532,11 @@ sequences. The final two examples have none.
     sequences~\cite{juhasz-szentmiklossy-1992}.
   \item \emph{Completely normal $\mathrm{ccc}$ countably tight non-$\mathrm{hSep}$
     Efimov compacta ($12$ candidates):} \textbf{Epistemic status: Tier~IV
-    (One-sided NO in Lean~4: $9$ from pure $\mathrm{Con}(\ZFC)$ and $3$ from
-    $\mathsf{PFA}$).} Six small candidates are refuted under $\mathfrak{t}=\cont$
+    with all twelve exclusions available in the ordinary models.} Six small candidates are refuted under $\mathfrak{t}=\cont$
     and $2^{\aleph_1}>\cont$, $3$ large non-separable $\mathrm{ccc}$ candidates
     are refuted under both $\mathsf{MA}(\aleph_1)$ and $\mathsf{PFA}$, and
-    $3$ large separable candidates are refuted under $\mathsf{PFA}$ by
+    $3$ large separable candidates are refuted in the Cohen model by
+    \cref{prop:dow-cohen} and under $\mathsf{PFA}$ by
     \cref{thm:pfa-dow-juhasz}. Standard Fedorchuk-style $\Diam$ constructions
     that maintain $\Tfive$ automatically force hereditary separability, leaving
     consistent realisation open.
@@ -506,9 +544,9 @@ sequences. The final two examples have none.
     \emph{any} Efimov space exists in $\ZFC$ remains
     open~\cite{hart-van-mill-2025}; in the certified inventory, every
     Efimov witness uses $\Diam$ or $\mathfrak{s} = \aleph_1 \land
-    2^{\aleph_1} = \cont$ (with $12$ large non-$\Tfive$ Efimov profiles sitting
-    in Tier~III). The Cohen model excludes three of those twelve by
-    \cref{prop:dow-cohen}.
+    2^{\aleph_1} = \cont$. The Cohen model excludes three of the twelve large
+    non-$\Tfive$ Efimov profiles of uncountable tightness in this group by \cref{prop:dow-cohen}.
+    The remaining nine lie in Tier~III.
 \end{enumerate}
 \end{openproblem}
 

@@ -79,17 +79,18 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
   (*Separation, Connectedness, and Covering*: 30 properties, complete at 1,448 ZFC + 19
   conditional), Volume 2 (*Compact Hausdorff Spaces*: 28 properties under `CompactSpace` + `T2Space`,
-  438/598 resolved + 154/160 conditionally refuted), and the WIP monographs (*Non-Hausdorff
+  462/598 witnessed and conditional exclusions for the other 136 across the library), and the WIP monographs (*Non-Hausdorff
   Topology and Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*, *Other Properties*),
   alongside the six foundational studies `S1`–`S6`.
-- **`Forcing/` (49 files, ~171k lines) & `Axioms/` (15 files, ~6.5k lines):** The countable
+- **`Forcing/` and `Axioms/`** The countable
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
   monograph *Set Theory by Example* (`v0.5.0`). Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
-  cardinal), verifies 257/330 simultaneous-satisfiability matrix cells, proves syntactic ZFC
-  independence for 19 core axioms, and certifies all 15/15 joint-consistency regimes in
-  `content/consistency.yaml`.
+  cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the
+  joint-consistency regimes in `content/consistency.yaml`. The discovery tool extends the
+  companion's 257/330 matrix with the two-column principle in Model 2. It has 258/345
+  verified entries across 23 columns.
 - **`Cardinals/` (8 files, ~12.6k lines):** Fifteen classical topological cardinal functions under
   the $\aleph_0$-floor convention, their ZFC Hasse web, the exponential inequalities of Pospíšil,
   Arhangel'skiĭ, and Hajnal–Juhász, tropical operator laws, and the Classic Six classification
@@ -1586,6 +1587,13 @@ renamings. `Delta.lean` proves the countable Δ-system theorem inside
 a transitive model of CH. `Principle.lean` uses common supports and
 identical patterns of conditions to select independent rows in a
 Cohen extension for any countable ground set of columns.
+
+`Forcing/CohenSymmetry/Model.lean` establishes the two-column principle
+and the coding of tagged subsets in the extension adding ℵ₂ Cohen reals
+to a countable transitive model of GCH. `Axioms/Independence/CohenTwoColumns.lean`
+combines its first-order sentence and faithfulness proof with this model.
+The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
+in `Theorems/Consolidated/GeneralLayer025.lean`.
 
 ## The Stone–Čech remainder
 

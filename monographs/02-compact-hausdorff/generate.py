@@ -857,11 +857,11 @@ def exclusion_index(m, conditional):
         ("thm:sequence-closure", "countable-tightness ~sequentially-compact"),
         ("thm:sequence-closure", "completely-normal ~sequentially-compact"),
         ("thm:compact-sequentiality", "countable-tightness ~sequential"),
+        ("prop:dow-cohen", "separable ~cardinality-at-most-c ~contains-beta-nat"),
         # Published models without forcing certificates must come last.
         ("prop:dow-radial", "separable radial ~countable-tightness"),
         ("prop:dow-tall", "completely-normal countable-tightness ~hereditarily-paracompact"),
         ("thm:t5-radial", "completely-normal ~radial"),
-        ("prop:dow-cohen", "separable ~cardinality-at-most-c ~contains-beta-nat"),
     ]
     props = m["properties"]
     tests = [
@@ -875,8 +875,14 @@ def exclusion_index(m, conditional):
         raise ValueError("Expected conditional-only candidate profiles")
     groups = defaultdict(list)
     counts = Counter()
+
+    def applicable_labels(pat):
+        for name, test in tests:
+            if all(pat[i] == bit for i, bit in test):
+                yield name
+
     for pat in sorted(candidates):
-        label = next((name for name, test in tests if all(pat[i] == bit for i, bit in test)), None)
+        label = next(applicable_labels(pat), None)
         if pat in zfc | EXTRA_ZFC:
             if pat in EXTRA_ZFC:
                 groups["sec:extra-zfc"].append(conditional[pat])
@@ -886,6 +892,19 @@ def exclusion_index(m, conditional):
             groups[label].append(conditional[pat])
         else:
             counts[label] += 1
+    # Model 2 also covers profiles assigned earlier to a supercompact-relative
+    # exclusion. Count ordinary models independently of the first-match order.
+    tier_iv = candidates - zfc - conditional.keys()
+    supercompact = {"thm:pfa-dow-juhasz", "thm:sequence-closure", "thm:compact-sequentiality"}
+    external = {"prop:dow-radial", "prop:dow-tall", "thm:t5-radial"}
+    matched = {pat: set(applicable_labels(pat)) for pat in tier_iv}
+    ordinary = {pat for pat, labels in matched.items() if labels - supercompact - external}
+    cohen = {pat for pat, labels in matched.items() if "prop:dow-cohen" in labels}
+    cohen_only = {pat for pat in cohen if matched[pat] - supercompact - external == {"prop:dow-cohen"}}
+    certified = sum(len(rows) for label, rows in groups.items()
+                    if label and label != "sec:extra-zfc" and label not in external)
+    if (len(ordinary), len(cohen), len(cohen_only), certified) != (130, 12, 3, 214):
+        raise ValueError("Review the ordinary-model and Cohen exclusions in the frontier chapters")
     # Check the figures quoted in the text, including the overlap with earlier exclusions.
     totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
               len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
@@ -932,7 +951,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     lines += [
         r"\section*{Which witnesses have a conditional exclusion?}",
         r"The first group also has unconditional witnesses. For each other number we list the first applicable",
-        r"exclusion in \cref{tab:strict-independence}, followed by four groups using published models.",
+        r"exclusion in \cref{tab:strict-independence}, followed by three groups using published models.",
         r"The last group has no matching exclusion.",
         r"\begingroup\small",
         r"\begin{description}",
@@ -941,7 +960,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     for label in groups:
         ids = sorted(numbers[key] for key in groups[label])
         title = rf"\Cref{{{label}}}" if label else "One-sided YES"
-        if label in {"prop:dow-radial", "prop:dow-tall", "thm:t5-radial", "prop:dow-cohen"}:
+        if label in {"prop:dow-radial", "prop:dow-tall", "thm:t5-radial"}:
             title += " (published model)"
         lines.append(rf"\item[{title} ({len(ids)})] " + ", ".join(map(str, ids)) + ".")
     lines += [r"\end{description}", r"\endgroup", ""]
