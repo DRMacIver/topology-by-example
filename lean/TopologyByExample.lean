@@ -954,6 +954,12 @@ public import TopologyByExample.Theorems.CpBoolLocalDiagonal
 public import TopologyByExample.Theorems.CpBoolMetrizable
 public import TopologyByExample.Theorems.CpBoolPSpace
 public import TopologyByExample.Theorems.CpBoolReflection
+public import TopologyByExample.Theorems.CpClopen
+public import TopologyByExample.Theorems.CpClopenConnected
+public import TopologyByExample.Theorems.CpClopenDensity
+public import TopologyByExample.Theorems.CpClopenCountability
+public import TopologyByExample.Theorems.CpClopenSeparable
+public import TopologyByExample.Theorems.CpSigmaCompact
 public import TopologyByExample.Theorems.CpBoolRestriction
 public import TopologyByExample.Theorems.CpBoolRows
 public import TopologyByExample.Theorems.CpBoolScattered
