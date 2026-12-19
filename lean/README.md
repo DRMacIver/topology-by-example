@@ -2094,6 +2094,13 @@ of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
 distinguish the pointwise function spaces on the open and closed ordinal
 intervals at ω₁, despite the continuous bijection given by restriction.
 
+The clopen image in `Theorems/CpClopen.lean` identifies points on which
+every clopen indicator agrees. `CpClopenDensity`, `CpClopenCountability`,
+`CpClopenSeparable` and `CpClopenConnected` give interpolation, countability
+and compactness tests, including the two constant Boolean functions on the
+interval. `CpSigmaCompact` uses Baire category in the uniform norm to test
+σ-compactness of real and interval-valued pointwise function spaces.
+
 `Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
 networks, local bases, separability, and pullback along injections and
 quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
