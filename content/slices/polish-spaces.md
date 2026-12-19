@@ -185,6 +185,13 @@ and a [fixed-point-free continuous map](../theorems/wedge-fixed-point-property.m
 The [frame attachment](../operators/frame-attachment.md) gives a rigid
 example with a fixed-point-free continuous map.
 
+The [Peano extension of Pol's compactum](../spaces/peano-pol-compactum/index.md)
+has the same two dimension properties and is both path connected and
+[locally connected](../spaces/peano-pol-compactum/locally-connected.md).
+Its wedge with a circle [fails the fixed-point property](../theorems/wedge-fixed-point-property.md).
+On the other hand, the cone on the arcless resolution
+[has the fixed-point property](../theorems/uniform-cone-fixed-point-property.md).
+
 The [arcless attachment](../operators/arcless-attachment.md) uses
 a tree of pseudo-arcs to [force rigidity](../theorems/arcless-attachment-rigidity.md)
 while preserving [total path disconnectedness](../theorems/arcless-attachment-connectedness.md),

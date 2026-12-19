@@ -921,6 +921,7 @@ public import TopologyByExample.Spaces.MengerRecognition
 public import TopologyByExample.Spaces.MengerRecognitionDimension
 public import TopologyByExample.Spaces.MengerRecognitionProperties
 public import TopologyByExample.Spaces.MengerRecognitionCutPoints
+public import TopologyByExample.Spaces.PeanoPol
 public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
