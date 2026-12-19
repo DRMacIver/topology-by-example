@@ -23,6 +23,8 @@ separable, and whose conclusion allows `K` to be a subsingleton.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The strengthened transfer results were written by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -181,19 +183,14 @@ theorem totallyPathDisconnected_transfer :
   · exact (PuncturedRigidAttachment.not_totallyPathDisconnectedSpace (d := d)
       ((hP fun Y _ ↦ TotallyPathDisconnectedSpace Y).1 hR)).elim
 
-/-- The punctured attachment of a space without cut points is rigid. -/
+/-- The punctured attachment is rigid. -/
 theorem rigid_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
-      Subsingleton K ∨ HasCutPoint K ∨ RigidSpace (PuncturedRigidAttachmentOp K) := by
+      Subsingleton K ∨ RigidSpace (PuncturedRigidAttachmentOp K) := by
   intro _ _ _
-  by_cases hcut : HasCutPoint K
-  · exact Or.inr (Or.inl hcut)
-  rcases setting_cases (K := K) with hK | ⟨d, hinj, hdense, hP⟩
+  rcases setting_cases (K := K) with hK | ⟨d, -, hdense, hP⟩
   · exact Or.inl hK
-  · refine Or.inr (Or.inr ((hP fun Y _ ↦ RigidSpace Y).2 ?_))
-    refine PuncturedRigidAttachment.rigidSpace (fun k ↦ ?_) hinj hdense
-    by_contra hk
-    exact hcut ⟨⟨k, hk⟩⟩
+  · exact Or.inr ((hP fun Y _ ↦ RigidSpace Y).2 (PuncturedRigidAttachment.rigidSpace hdense))
 
 /-- A countable dispersion set passes from `K` to its punctured attachment. -/
 theorem hasCountableDispersionSet_transfer :

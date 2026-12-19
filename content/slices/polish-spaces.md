@@ -87,6 +87,10 @@ space is [strongly $2$-homogeneous](../theorems/connected-locally-connected-poli
 Even without connectedness, homogeneity together with the other hypotheses
 [allows any two points to be swapped](../theorems/homogeneous-locally-connected-polish-cdh-implies-bihomogeneous.md).
 
+In any countable dense homogeneous Polish space, points in different
+components [can be separated by a clopen set](../theorems/separable-cdh-quasicomponents.md).
+In particular, total disconnectedness implies total separation in this class.
+
 Two embeddings constrain locally compact Polish groups. A nontrivial connected
 component gives [an arc through the identity](../theorems/locally-compact-group-arc.md).
 Infinite covering dimension gives [a closed Hilbert cube](../theorems/locally-compact-group-hilbert-cube.md),

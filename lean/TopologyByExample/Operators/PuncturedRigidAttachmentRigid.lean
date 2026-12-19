@@ -23,12 +23,14 @@ away from the tips are joined inside them to the edge by geodesic truncation. He
 
 * the punctured attachment over a locally connected base is locally connected;
 * removing a point splits the punctured attachment into as many pieces as it splits the
-  attachment, so a self-homeomorphism of the punctured attachment fixes every branch point of
-  every attached subtree; the punctured attachment over a Hausdorff preconnected base without
-  cut points, along an injective sequence with dense range, is rigid.
+  attachment. A self-homeomorphism fixes the dense set of branch points whose images lie off
+  the base, so the punctured attachment over a Hausdorff preconnected base is rigid whenever
+  the sequence has dense range.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The extension to bases with cut points was written by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -471,19 +473,17 @@ theorem le_of_hasOpenSplit_branchPt [T2Space K] [PreconnectedSpace K] {n k m : �
   obtain ⟨V, -, -, -, hVc, hVcov⟩ := treeBranchPt_complement_partition (d := d) hk
   exact h.le_of_preconnected_cover V hVc (fun j ↦ hVcov ▸ subset_iUnion V j) hVcov.symm.subset
 
-theorem le_two_of_hasOpenSplit [T2Space K] [PreconnectedSpace K]
-    (hKpunct : ∀ k : K, IsPreconnected ({k}ᶜ : Set K)) (hd_inj : Injective d)
-    {x : PuncturedRigidAttachment K d}
+theorem le_two_of_hasOpenSplit_off_base [T2Space K] [PreconnectedSpace K]
+    {x : PuncturedRigidAttachment K d} (hoff : x.val.val.2 ≠ 0)
     (hx : ∀ (n k : ℕ) (hk : IsTreeBranch n k), x.val ≠ treeBranchPt d n k hk) {m : ℕ}
     (h : HasOpenSplit ({x}ᶜ : Set _) m) : m ≤ 2 := by
   rw [hasOpenSplit_compl_iff] at h
-  obtain ⟨V, hVc, hVcov⟩ := nonTreeBranchPt_complement_le_two hKpunct hd_inj hx
+  obtain ⟨V, hVc, hVcov⟩ := nonTreeBranchPt_complement_le_two_off_base hoff hx
   exact h.le_of_preconnected_cover V hVc (fun j ↦ hVcov ▸ subset_iUnion V j) hVcov.symm.subset
 
-/-- The punctured attachment over a Hausdorff preconnected base without cut points, along an
-injective sequence with dense range, is rigid. -/
+/-- The punctured attachment over a Hausdorff preconnected base along a sequence with dense
+range is rigid. -/
 theorem rigidSpace [T2Space K] [PreconnectedSpace K]
-    (hKpunct : ∀ k : K, IsPreconnected ({k}ᶜ : Set K)) (hd_inj : Injective d)
     (hd_dense : Dense (range d)) : RigidSpace (PuncturedRigidAttachment K d) := by
   refine ⟨fun h ↦ ?_⟩
   have hsplit : ∀ (x : PuncturedRigidAttachment K d) (m : ℕ),
@@ -494,14 +494,15 @@ theorem rigidSpace [T2Space K] [PreconnectedSpace K]
       HasOpenSplit ({h x}ᶜ : Set _) m → HasOpenSplit ({x}ᶜ : Set _) m := fun x m hx ↦ by
     have := hx.image_homeomorph h.symm
     rwa [image_compl_eq h.symm.bijective, image_singleton, Homeomorph.symm_apply_apply] at this
-  have hfix : ∀ (n k : ℕ) (hk : IsTreeBranch n k), h (branchPt d n k hk) = branchPt d n k hk := by
-    intro n k hk
+  have hfix : ∀ (n k : ℕ) (hk : IsTreeBranch n k), (h (branchPt d n k hk)).val.val.2 ≠ 0 →
+      h (branchPt d n k hk) = branchPt d n k hk := by
+    intro n k hk hoff
     have h1 := hsplit _ _ (hasOpenSplit_branchPt (d := d) hk)
     have hmem : ∃ (n' k' : ℕ) (hk' : IsTreeBranch n' k'),
         (h (branchPt d n k hk)).val = treeBranchPt d n' k' hk' := by
       by_contra hnot
       push Not at hnot
-      have := le_two_of_hasOpenSplit hKpunct hd_inj hnot h1
+      have := le_two_of_hasOpenSplit_off_base hoff hnot h1
       omega
     obtain ⟨n', k', hk', hEq⟩ := hmem
     have hle1 : k + 3 ≤ k' + 3 := le_of_hasOpenSplit_branchPt hk' hEq h1
@@ -526,8 +527,17 @@ theorem rigidSpace [T2Space K] [PreconnectedSpace K]
     exact hzO
   apply Homeomorph.ext
   intro x
-  exact congrFun (Continuous.ext_on hdense h.continuous continuous_id
-    (fun _ ⟨n, k, hk, heq⟩ ↦ heq ▸ hfix n k hk)) x
+  let O := {x : PuncturedRigidAttachment K d | x.val.val.2 ≠ 0}
+  have ho : IsOpen O :=
+    (isClosed_eq (continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal))
+      continuous_const).isOpen_compl
+  have hd : Dense O := hdense.mono (by
+    rintro _ ⟨n, k, hk, rfl⟩
+    exact treeBranchPt_snd_ne_zero hk)
+  have hgood := hdense.inter_of_isOpen_right (hd.preimage h.isOpenMap) (ho.preimage h.continuous)
+  refine congrFun (Continuous.ext_on hgood h.continuous continuous_id ?_) x
+  rintro _ ⟨⟨n, k, hk, rfl⟩, hoff⟩
+  exact hfix n k hk hoff
 
 /-- The punctured attachment over a locally connected base is locally connected. -/
 theorem locallyConnectedSpace [LocallyConnectedSpace K] :

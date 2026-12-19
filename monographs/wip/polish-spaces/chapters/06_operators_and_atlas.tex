@@ -171,7 +171,7 @@ At the $n$-th such point on the spine take the first child edge and all
 its descendants, including their limit points. Translate this subtree
 $T_n$ so that its root is the origin.
 
-Let $K$ be a connected Polish space with at least two points and no cut point.
+Let $K$ be a connected Polish space with at least two points.
 Choose distinct points $d_n$ dense in $K$. In $K\times[0,1]^{\N}$ put
 \[
   \mathcal R(K)=(K\times\{0\})\cup\bigcup_n \{d_n\}\times T_n .
@@ -195,13 +195,33 @@ attached trees gives the punctured attachment $\mathcal N(K)$.
     attachment on $\R^{\N}$ yields a non-$\sigma$-compact, connected, locally connected,
     contractible, strongly infinite-dimensional ($\neg\mathrm{WID}$) rigid Polish space.
 \end{itemize}
-The branch points inside the attached trees are dense and have distinct
-finite orders at least three. Here the order of a point is the number of
-components of its complement. Deleting a point of the base leaves at most
-two components, since at most one tree is detached and the punctured base
-is connected. Every homeomorphism therefore fixes each branch point and,
-by density, the whole space. The same argument works after the tips are
-removed.
+In either attachment write $O$ for the complement of the base. A branch
+point numbered $k$ has order $k+3$, where the order counts the connected
+components left by deleting the point. The child edges give $k+1$ pieces,
+the rest of the parent edge above the point gives one more, and the part
+towards the root contains the entire connected base. These pieces remain
+connected when the tips are removed. Every other point of $O$ has order
+at most two, so the order identifies each branch point uniquely in $O$.
+
+The base itself may have cut points of any order. To see why this causes
+no difficulty, take a self-homeomorphism $h$. The branch points are dense,
+so $O$ and $h^{-1}(O)$ are dense open sets. Every branch point in
+$h^{-1}(O)$ is fixed by $h$, since its image lies in $O$ and has the same
+order. These points are dense in the entire space, proving rigidity.
+
+The fixed-point property passes both ways between $K$ and $\mathcal R(K)$.
+One direction follows by retracting to the base. Conversely, suppose $K$
+has the property and $f$ is a continuous self-map of $\mathcal R(K)$.
+Choose a fixed point $k$ of $u\mapsto\pi_1(f(u,0))$. If $f(k,0)\ne(k,0)$,
+it lies in a tree rooted at $(k,0)$. Retract to this tree by collapsing
+everything outside it to the root. The tree is compact, and deleting its root
+leaves an open set in the attachment, so the two definitions paste
+continuously. The tree is itself a retract of the original dendrite by the
+same argument. The induced self-map of the tree therefore has a fixed point.
+It moves the root, so its fixed point has no other preimage under the
+retraction and is fixed by $f$. For example, attaching trees to the
+countable metric hedgehog gives a noncompact rigid space with the
+fixed-point property.
 
 The two constructions differ in local compactness. Away from its root each
 attached tree is open in $\mathcal R(K)$, so even over $\R^{\N}$ its points
