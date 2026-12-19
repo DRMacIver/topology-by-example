@@ -859,6 +859,7 @@ public import TopologyByExample.Theorems.DensityBelowMeasurable
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
+public import TopologyByExample.Theorems.DimensionOneTorsion
 public import TopologyByExample.Theorems.DispersionComponents
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
