@@ -7,15 +7,12 @@ module
 
 public import TopologyByExample.Operators.DiscreteProductTransfers
 import TopologyByExample.Theorems.TinyBundle062
-import Mathlib.Topology.Algebra.Group.Subgroup
 
 /-!
 # Recovering properties of a space from a family of copies
 
 A clopen copy inherits the compact-open group property, and countably many
-copies of a connected space reflect countable dense homogeneity. A compatible
-topological group law restricts to the identity component, giving a further
-reflection even for a totally disconnected index space.
+copies of a connected space reflect countable dense homogeneity.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -35,21 +32,6 @@ private def copy (d : D) : ↥(({d} : Set D) ×ˢ (univ : Set X)) ≃ₜ X where
   right_inv _ := rfl
   continuous_toFun := continuous_snd.comp continuous_subtypeVal
   continuous_invFun := (continuous_const.prodMk continuous_id).subtype_mk _
-
-/-- A compatible group structure restricts to a copy of the connected factor. -/
-theorem group_of_prod [TotallyDisconnectedSpace D] [PreconnectedSpace X]
-    [AdmitsTopologicalGroupStructure (D × X)] : AdmitsTopologicalGroupStructure X := by
-  obtain ⟨g, hg⟩ := AdmitsTopologicalGroupStructure.out (X := D × X)
-  let _ : Group (D × X) := g
-  let _ : IsTopologicalGroup (D × X) := hg
-  let H := Subgroup.connectedComponentOfOne (D × X)
-  have h : (H : Set (D × X)) = {(1 : D × X).1} ×ˢ univ := by
-    change connectedComponent ((1 : D × X).1, (1 : D × X).2) = _
-    rw [connectedComponent_prod, connectedComponent_eq_singleton,
-      PreconnectedSpace.connectedComponent_eq_univ]
-  let e : H ≃ₜ X := (Homeomorph.setCongr h).trans (copy _)
-  have : AdmitsTopologicalGroupStructure H := ⟨inferInstance, inferInstance⟩
-  exact Homeomorph.admitsTopologicalGroupStructure_of_homeomorph e
 
 /-- Each copy is clopen and thus inherits the compact-open group property. -/
 theorem compactOpenHomeoGroup_of_prod [Nonempty D] [DiscreteTopology D]
