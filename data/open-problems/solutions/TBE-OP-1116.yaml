@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1116
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1116.disproved"
+points: 60
+notes: >-
+  The Fréchet–Urysohn group from TBE-OP-0473 has a square of uncountable
+  tightness. Passing to eventually constant sequences gives a group with a
+  coarser first-countable Hausdorff group topology. Use the two topologies
+  in opposite orders on the square. Each product is Fréchet–Urysohn,
+  while their join has uncountable tightness.
