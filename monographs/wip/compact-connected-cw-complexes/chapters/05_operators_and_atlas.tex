@@ -243,3 +243,121 @@ Now take $B\times S^2$ and make each of the four modifications of
 property fails. The Euler characteristic is two, and the tests in the
 table are unchanged. The four choices of the pair
 $(\mathrm{FinO},\mathrm{HFPP})$ therefore give sixteen distinct profiles.
+
+\section{An octahedron in the universal cover}
+
+The acyclic complex $A$ of \Cref{sec:acyclic-products} has an infinite,
+torsion-free fundamental group. These facts leave its asphericity
+undecided. We can detect a sphere by passing to its universal cover.
+
+The vertices are numbered from $0$ to $83$. The first 25 are minimal.
+The table lists the immediate predecessors of each remaining vertex.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+$v$ & Predecessors & \qquad & $v$ & Predecessors \\
+\midrule
+25 & $ 0,24 $ & & 54 & $ 20,23 $ \\
+26 & $ 2,14 $ & & 55 & $ 20,24 $ \\
+27 & $ 1,16 $ & & 56 & $ 21,23 $ \\
+28 & $ 8,24 $ & & 57 & $ 22,23 $ \\
+29 & $ 10,17 $ & & 58 & $ 21,23 $ \\
+30 & $ 12,14 $ & & 59 & $ 22,23 $ \\
+31 & $ 11,15 $ & & 60 & $ 20,24 $ \\
+32 & $ 13,15 $ & & 61 & $ 21,22,24 $ \\
+33 & $ 11,17 $ & & 62 & $ 55,60 $ \\
+34 & $ 12,17 $ & & 63 & $ 6,9,52 $ \\
+35 & $ 13,17 $ & & 64 & $ 0,10,51,52 $ \\
+36 & $ 11,24 $ & & 65 & $ 56,57,58,59 $ \\
+37 & $ 0,3,16 $ & & 66 & $ 49,50,52,55 $ \\
+38 & $ 4,5,16 $ & & 67 & $ 48,52,53,56 $ \\
+39 & $ 1,11,12 $ & & 68 & $ 12,48,51,53,59 $ \\
+40 & $ 9,12,13 $ & & 69 & $ 15,52,53,57,58 $ \\
+41 & $ 3,4,9 $ & & 70 & $ 7,16,49,50,51,60 $ \\
+42 & $ 2,5,17 $ & & 71 & $ 54,55,56,57,61 $ \\
+43 & $ 1,10,15 $ & & 72 & $ 54,58,59,60,61 $ \\
+44 & $ 11,13,14 $ & & 73 & $ 62,65,71,72 $ \\
+45 & $ 3,5,6,8 $ & & 74 & $ 62,65,66,67,68,69,70 $ \\
+46 & $ 2,4,7,13 $ & & 75 & $ 25,28,37,41,43,47,63,69 $ \\
+47 & $ 7,8,10,14 $ & & 76 & $ 27,29,30,33,43,44,68,70 $ \\
+48 & $ 18,23 $ & & 77 & $ 26,31,32,34,36,40,42,47,70 $ \\
+49 & $ 18,20 $ & & 78 & $ 6,72 $ \\
+50 & $ 19,24 $ & & 79 & $ 8,72 $ \\
+51 & $ 18,19 $ & & 80 & $ 9,14,15,16,17,71,72 $ \\
+52 & $ 18,19 $ & & 81 & $ 35,38,41,42,44,47,63,78,79 $ \\
+53 & $ 19,21,22 $ & & 82 & $ 25,27,29,31,39,40,41,42,44,45,46,47,64,67,68,69,78,80 $ \\
+83 & \multicolumn{4}{l}{$26,28,30,32,33,34,35,36,37,38,39,43,45,46,63,64,66,70,79,80$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take the breadth-first tree from
+vertex $56$, ordering neighbours increasingly. Label tree edges by $1$
+and put
+\[
+ (g_{45,83},g_{46,83},g_{11,83},g_{18,83})=(x_0,x_1,x_2^{-1},x_3).
+\]
+Scan triangles in lexicographic order, using $g_{ij}g_{jk}=g_{ik}$
+to label a third edge immediately whenever two labels are known. After
+nine scans all edges are labelled. Among chains $a<b<c<d$, the initial
+label $g_{ab}$ is trivial in 425 cases. In the other twelve, $(a,b)$
+is $(20,49)$ or $(24,50)$ and the label is $t=x_3^{-1}$.
+
+Take the octahedron with opposite pairs $(20,24),(55,60),(62,80)$.
+The edge labels on it are trivial. Over $\mathbb F_3$ take one variable
+$u_{abc}$ per triangle and impose a row for each tetrahedron,
+\[
+ \epsilon_{ab}u_{bcd}-u_{acd}+u_{abd}-u_{abc}=0,
+ \qquad \epsilon_{ab}=
+ \begin{cases}
+ -1 & \text{if }g_{ab}=t,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+The matrix has rank 348 by elimination modulo three. Adjoining the eight
+coordinate rows of the octahedron raises the rank to 356. Thus we can
+give $u$ value one on $(24,60,80)$ and zero on the other seven faces.
+
+Lift the sphere. The labels integrate on the universal cover to vertex
+values $q$, with $q(\tilde b)=q(\tilde a)g_{ab}$. This follows by
+simple connectivity and the triangle relations. Start with $q=1$ at
+the lift of $55$ in the sphere. Since $t$ has infinite order, setting
+$w(t^n)=(-1)^n$ and $w(g)=0$ off $\langle t\rangle$ gives a function
+with $w(gt)=-w(g)$. Then $w(q(\tilde a))u_{abc}$ on each lifted
+triangle is a cocycle by the tetrahedron equations. Its value on the
+lifted sphere is $\pm1$. Thus the universal cover has nonzero second
+homology and $A$ is not aspherical.
+
+Use $A$ itself and its prism with one oscillating cylinder attached at a
+vertex. These have the same homotopy type and both have the fixed-point
+property by acyclicity. The first has finitely many homeomorphism orbits
+by triangulation. The second has infinitely many by the cut point argument
+of \Cref{sec:acyclic-products}, since the prism has no cut point.
+
+\section{An aspherical product with torsion in homology}
+
+Give a torus the product cellulation of a four-edge circle and a two-edge
+circle. Divide by the simultaneous half-turn in the first circle and
+reflection fixing the two vertices in the second. The result is a Klein
+bottle, with a cellulation by four rectangles. Subdivide barycentrically
+and wedge a circle to it at a vertex. Call the resulting complex $D$.
+It is aspherical. Its universal cover is a tree of planes and lines joined
+at points. Each finite subtree gives a contractible union, and the image
+of a sphere lies in such a union by local finiteness and compactness.
+The Klein bottle contributes a summand of order two in first homology,
+by abelianising $\langle a,b\mid aba^{-1}=b^{-1}\rangle$.
+
+Let $\Theta$ be the theta graph with branch vertices $p,q$. Both $D$ and
+$\Theta$ have Euler characteristic $-1$. Thus $Y=D\times\Theta$ has
+Euler characteristic one. It is aspherical, with torsion in homology
+and an infinite nonabelian fundamental group. Cycling the three edges
+of $\Theta$ and interchanging $p$ and $q$ gives a homeomorphism without
+fixed points.
+
+As in \Cref{sec:acyclic-products}, attach an arc or one oscillating
+cylinder, or take the prism with or without two oscillating cylinders.
+In the paired case use $(v,p,0)$ and $(v,q,1)$, where $v$ is a vertex
+of $D$. The graph symmetry combined with reflection in the interval
+exchanges these points, so extends by interchanging the cylinders.
+This gives all four combinations of $\mathrm{FinO}$ and $\mathrm{HFPP}$,
+with FPP false throughout since the graph is a retract.
