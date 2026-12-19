@@ -176,6 +176,15 @@ The latter construction uses the
 [product theorem](../theorems/product-weakly-infinite-dimensional-countable-dimensional.md)
 on the part of positive height.
 
+The [arcless resolution of Pol's compactum](../spaces/arcless-pol-compactum/index.md)
+gives a connected compact example with the same two dimension properties
+in which [every path is constant](../spaces/arcless-pol-compactum/totally-path-disconnected.md).
+Its wedge with the [arcless frame](../spaces/arcless-frame/index.md)
+admits a [nonidentity homeomorphism](../theorems/wedge-nontrivial-point-stabilizers.md)
+and a [fixed-point-free continuous map](../theorems/wedge-fixed-point-property.md).
+The [frame attachment](../operators/frame-attachment.md) gives a rigid
+example with a fixed-point-free continuous map.
+
 The [arcless attachment](../operators/arcless-attachment.md) uses
 a tree of pseudo-arcs to [force rigidity](../theorems/arcless-attachment-rigidity.md)
 while preserving [total path disconnectedness](../theorems/arcless-attachment-connectedness.md),

@@ -2081,6 +2081,12 @@ and `ArclessDecomposableProperties.lean` construct the actual recursive
 inverse limit and its complete profile, including hereditary decomposability
 and singleton path components. No planar identification is asserted.
 
+`Spaces/ArclessPol.lean` resolves a fan over Pol’s compactum to obtain a connected
+compact metrizable space with singleton path components which is weakly infinite-dimensional
+and fails countable dimension. `PolFan` and `PolLayers` supply the point-finite cover,
+`SineGate` and `SineGateConnected` the interval resolution, and `Theorems/ArclessLiftDimension`
+the dimension argument.
+
 ### Order/cardinal bounds and van Douwen's space
 
 `Theorems/LocalCharacter.lean` constructs minimum-attaining neighbourhood bases.

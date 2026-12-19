@@ -3952,6 +3952,118 @@
     {
       "pattern": "0000011000011000001000000000000",
       "recipe": "sum(marked-railway(rsw-space), baire-space)"
+    },
+    {
+      "pattern": "0000010000000000010100000000001",
+      "recipe": "sum(arcless-pol-compactum, metric-fan)"
+    },
+    {
+      "pattern": "1000010000000001110000001000001",
+      "recipe": "frame-attachment(arcless-pol-compactum)"
+    },
+    {
+      "pattern": "0000010000000000000000000000001",
+      "recipe": "sum(arcless-pol-compactum, baire-space)"
+    },
+    {
+      "pattern": "0000010000000001110000000000001",
+      "recipe": "sum(arcless-pol-compactum, arcless-frame)"
+    },
+    {
+      "pattern": "0000010000000000010000000000001",
+      "recipe": "product(arcless-pol-compactum, metric-fan)"
+    },
+    {
+      "pattern": "1000010000000001110000000000001",
+      "recipe": "wedge(arcless-pol-compactum, arcless-frame)"
+    },
+    {
+      "pattern": "0000010000000000110100000000001",
+      "recipe": "sum(arcless-pol-compactum, discrete-naturals)"
+    },
+    {
+      "pattern": "1000010000000000001000001000001",
+      "recipe": "pruned-frame-attachment(arcless-pol-compactum)"
+    },
+    {
+      "pattern": "0000010000000000000100000000001",
+      "recipe": "sum(sum(arcless-pol-compactum, baire-space), metric-fan)"
+    },
+    {
+      "pattern": "0000010000000001110100001000001",
+      "recipe": "sum(frame-attachment(arcless-pol-compactum), one-point-space)"
+    },
+    {
+      "pattern": "0000010000000001110100000000001",
+      "recipe": "sum(sum(arcless-pol-compactum, arcless-frame), one-point-space)"
+    },
+    {
+      "pattern": "0000010000000000001000000000001",
+      "recipe": "sum(pruned-frame-attachment(arcless-pol-compactum), baire-space)"
+    },
+    {
+      "pattern": "1000010000000000000000000000001",
+      "recipe": "wedge(pruned-frame-attachment(arcless-pol-compactum), pseudo-arc)"
+    },
+    {
+      "pattern": "0000010000000000000000001000001",
+      "recipe": "sum(frame-attachment(arcless-pol-compactum), marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1000010000000000010000001000001",
+      "recipe": "frame-attachment(wedge(arcless-pol-compactum, deleted-arcless-comb))"
+    },
+    {
+      "pattern": "0000010000000000001000001000001",
+      "recipe": "pruned-frame-attachment(sum(arcless-pol-compactum, one-point-space))"
+    },
+    {
+      "pattern": "0000010000000000000100001000001",
+      "recipe": "sum(pruned-frame-attachment(arcless-pol-compactum), one-point-space)"
+    },
+    {
+      "pattern": "1000010000000000000000001000001",
+      "recipe": "frame-attachment(wedge(arcless-pol-compactum, marker-tree-nat-rigid))"
+    },
+    {
+      "pattern": "1000010000000000110000001000001",
+      "recipe": "frame-attachment(wedge(arcless-pol-compactum, punctured-arcless-comb))"
+    },
+    {
+      "pattern": "0000010000000000110000000000001",
+      "recipe": "product(wedge(arcless-pol-compactum, arcless-frame), discrete-naturals)"
+    },
+    {
+      "pattern": "1000010000000000001000000000001",
+      "recipe": "wedge(pruned-frame-attachment(arcless-pol-compactum), finite-erdos-star)"
+    },
+    {
+      "pattern": "1000010000000000010000000000001",
+      "recipe": "product(wedge(arcless-pol-compactum, arcless-frame), deleted-arcless-comb)"
+    },
+    {
+      "pattern": "0000010000000001110000001000001",
+      "recipe": "sum(frame-attachment(arcless-pol-compactum), frame-attachment(pseudo-arc))"
+    },
+    {
+      "pattern": "0000010000000000010000001000001",
+      "recipe": "sum(frame-attachment(arcless-pol-compactum), frame-attachment(deleted-arcless-comb))"
+    },
+    {
+      "pattern": "0000010000000000110000001000001",
+      "recipe": "sum(frame-attachment(arcless-pol-compactum), frame-attachment(punctured-arcless-comb))"
+    },
+    {
+      "pattern": "0000010000000000010100001000001",
+      "recipe": "sum(frame-attachment(wedge(arcless-pol-compactum, deleted-arcless-comb)), one-point-space)"
+    },
+    {
+      "pattern": "0000010000000000110100001000001",
+      "recipe": "sum(frame-attachment(wedge(arcless-pol-compactum, punctured-arcless-comb)), one-point-space)"
+    },
+    {
+      "pattern": "1000010000000000110000000000001",
+      "recipe": "wedge(frame-attachment(wedge(arcless-pol-compactum, punctured-arcless-comb)), arcless-frame)"
     }
   ]
 }

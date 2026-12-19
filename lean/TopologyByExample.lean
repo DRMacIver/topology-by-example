@@ -375,6 +375,7 @@ public import TopologyByExample.Spaces.ArcConnectedPSpace
 public import TopologyByExample.Spaces.ArclessComb
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
+public import TopologyByExample.Spaces.ArclessPol
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.AttachedRays
