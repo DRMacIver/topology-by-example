@@ -539,6 +539,21 @@ class OperatorEngine:
                 by_op[t.operator].append(t)
 
         n = self.theory.nvars
+        # the theory about each argument and the result, shared by the operators of an arity:
+        # arity -> (its clauses, the same in order)
+        theory_copies: dict[int, tuple[frozenset[Clause], list[Clause]]] = {}
+
+        def theory_at(arity: int) -> tuple[frozenset[Clause], list[Clause]]:
+            held = theory_copies.get(arity)
+            if held is None:
+                copies = {
+                    tuple((l + offset if l > 0 else l - offset) for l in cl)
+                    for offset in ((0, n, 2 * n) if arity == 2 else (0, n))
+                    for cl in self.theory.zfc_clauses
+                }
+                held = theory_copies[arity] = (frozenset(copies), sorted(copies))
+            return held
+
         for op_id, op in sorted(self.content.operators.items()):
             theorems = by_op.get(op_id, [])
             if not theorems:
@@ -550,9 +565,6 @@ class OperatorEngine:
             arg2_off = n if arity == 2 else None
             res_off = 2 * n if arity == 2 else n
 
-            def shift(cl: Clause, offset: int) -> Clause:
-                return tuple((l + offset if l > 0 else l - offset) for l in cl)
-
             def lit(target: str, prop: str, val: bool) -> int:
                 pv = self.theory.var[prop]
                 off = arg1_off if target == "arg1" else (arg2_off if target == "arg2" else res_off)
@@ -560,13 +572,9 @@ class OperatorEngine:
                 v = off + pv
                 return v if val else -v
 
-            clauses: set[Clause] = set()
             # Theory on arg1, arg2 (if binary), and result
-            for cl in self.theory.zfc_clauses:
-                clauses.add(shift(cl, arg1_off))
-                if arg2_off is not None:
-                    clauses.add(shift(cl, arg2_off))
-                clauses.add(shift(cl, res_off))
+            theory_set, theory_sorted = theory_at(arity)
+            clauses: set[Clause] = set()  # the transfer clauses that the theory does not hold
 
             used = 0
             for t in theorems:
@@ -630,14 +638,17 @@ class OperatorEngine:
                     for rc in raw_clauses:
                         s = set(rc)
                         if s and not any(-x in s for x in s):
-                            clauses.add(tuple(sorted(s, key=abs)))
+                            cl = tuple(sorted(s, key=abs))
+                            if cl not in theory_set:
+                                clauses.add(cl)
 
             if used:
                 self.operators[op_id] = CompiledOperator(
                     operator_id=op_id,
                     arity=arity,
                     n_props=n,
-                    clauses=tuple(sorted(clauses)),
+                    # (two sorted runs: the sort merges them)
+                    clauses=tuple(sorted(theory_sorted + sorted(clauses))),
                     arg1_offset=arg1_off,
                     arg2_offset=arg2_off,
                     result_offset=res_off,
@@ -648,7 +659,7 @@ class OperatorEngine:
         s = self._solvers.get(op_id)
         if s is None:
             op = self.operators[op_id]
-            s = Solver(name="g4", bootstrap_with=[list(cl) for cl in op.clauses])
+            s = Solver(name="g4", bootstrap_with=op.clauses)
             self._solvers[op_id] = s
         return s
 
@@ -685,11 +696,14 @@ class OperatorEngine:
         res_off = op.result_offset
         n = op.n_props
         forced: dict[str, bool] = {}
+        all_props = self.theory.all_props
+        top = res_off + n
         for l in prop_lits:
-            av = abs(l)
-            if res_off < av <= res_off + n:
-                p = self.theory.all_props[av - res_off - 1]
-                forced[p] = l > 0
+            if l > res_off:
+                if l <= top:
+                    forced[all_props[l - res_off - 1]] = True
+            elif l < -res_off and l >= -top:
+                forced[all_props[-l - res_off - 1]] = False
 
         targets = self.theory.all_props if check_props is None else check_props
         if full_sat_backbone:
@@ -1063,6 +1077,8 @@ def _unary_transfer_clauses(
     if op.arity != 1:
         raise ValueError(f"Expected unary operator, got {op_id} (arity={op.arity})")
     n = op.n_props
+    if res_offset - arg_offset == n:  # the same shift of the argument and of the result
+        return list(op.clauses) if arg_offset == 0 else _shift_clauses(op.clauses, arg_offset)
     out: list[Clause] = []
     for cl in op.clauses:
         mapped: list[int] = []
@@ -1110,11 +1126,13 @@ def verify_symbolic_reduction(
         # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n)
         base = solvers.get("clauses")
         if base is None:
-            base = solvers["clauses"] = [
+            # (each operator's clauses hold the theory of its argument and of its result, so
+            # the copies of the theory about X and about Q come more than once: kept once)
+            base = solvers["clauses"] = list(dict.fromkeys([
                 *th.zfc_clauses, *amb_units,
                 *_unary_transfer_clauses(engine, canonical_op, 0, n),
                 *_unary_transfer_clauses(engine, inverse_op, n, 2 * n),
-            ]
+            ]))
         return base
 
     def solver(name: str, tied: int | None) -> Solver:
@@ -1129,7 +1147,7 @@ def verify_symbolic_reduction(
                     a, b = th.var[p] + tied, th.var[p] + tied + 3 * n
                     clauses.append((-a, b))
                     clauses.append((-b, a))
-            s = solvers[name] = Solver(name="g4", bootstrap_with=[list(cl) for cl in clauses])
+            s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
         return s
 
     s3 = solver("s3", None)
