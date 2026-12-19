@@ -908,6 +908,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.CpGammaProduct
 public import TopologyByExample.Theorems.CpSum
 public import TopologyByExample.Theorems.GammaPair
+public import TopologyByExample.Theorems.GammaPairBoolean
 public import TopologyByExample.Theorems.GammaPairCardinal
 public import TopologyByExample.Theorems.GammaPairDominating
 public import TopologyByExample.Theorems.GammaPairFiniteSelection
