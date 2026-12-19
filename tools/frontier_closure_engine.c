@@ -436,10 +436,17 @@ static size_t reduce_undominated(State *arr, size_t n, int n_threads) {
 
 /* ==================== MODE 1: VERIFY ==================== */
 static void run_verify(void) {
+    /* Include the first carrier of each condition mask as well as the initial sample. */
+    uint32_t first[16];
+    for (uint32_t i = 0; i < n_masks; i++) first[i] = n_base;
+    for (uint32_t i = 0; i < n_base; i++) {
+        uint32_t cm = state_cm(&base_states[i]);
+        if (first[cm] == n_base) first[cm] = i;
+    }
     for (uint32_t op_i = 0; op_i < n_ops; op_i++) {
         if (ops[op_i].arity == 1) {
-            uint32_t lim = n_base < 5 ? n_base : 5;
-            for (uint32_t a_i = 0; a_i < lim; a_i++) {
+            for (uint32_t a_i = 0; a_i < n_base; a_i++) {
+                if (a_i >= 5 && a_i != first[state_cm(&base_states[a_i])]) continue;
                 uint32_t pid = ops[op_i].prog_ids[state_cm(&base_states[a_i])];
                 ArgCache a1;
                 build_arg_cache(&progs[pid], 1, &base_states[a_i], &a1);
@@ -453,8 +460,10 @@ static void run_verify(void) {
                 }
             }
         } else {
-            for (uint32_t a_i = 0; a_i < 3; a_i++) {
-                for (uint32_t b_i = 0; b_i < 3; b_i++) {
+            for (uint32_t a_i = 0; a_i < n_base; a_i++) {
+                if (a_i >= 3 && a_i != first[state_cm(&base_states[a_i])]) continue;
+                for (uint32_t b_i = 0; b_i < n_base; b_i++) {
+                    if (b_i >= 3 && b_i != first[state_cm(&base_states[b_i])]) continue;
                     uint32_t cm0 = state_cm(&base_states[a_i]), cm1 = state_cm(&base_states[b_i]);
                     uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
                     ArgCache a1, a2;
