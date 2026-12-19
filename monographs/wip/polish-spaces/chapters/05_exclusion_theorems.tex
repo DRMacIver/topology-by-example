@@ -598,6 +598,7 @@ In particular, a path connected Polish space that fails to be locally
 connected cannot support a compatible group operation.
 
 \section{Recognising the line from a cut point}
+\label{sec:polish-homogeneous-cuts}
 
 \begin{theorem}
 A connected homogeneous Polish space with a cut point is homeomorphic to $\R$.
@@ -696,19 +697,29 @@ stabiliser of that target is transitive on the connected puncture and
 can move the second point as prescribed.
 \end{proof}
 
-\begin{corollary}
-A homogeneous countable dense homogeneous Polish space with a component
-containing two distinct points is bihomogeneous.
-\end{corollary}
+\subsection{Clopen separators}
 
-\begin{proof}
-By homogeneity every component contains at least two points. The
-component theorem for second-countable countable dense homogeneous spaces
-makes each component clopen and countable dense homogeneous. Each is
-Polish since it is closed, so the preceding corollary supplies point
-swaps within a component. Extend such a swap by the identity elsewhere.
+In a separable CDH space, let $Q$ be the intersection of the clopen
+neighbourhoods of $x$. Every point of $Q$ has the same clopen
+neighbourhoods as $x$, by taking complements. If $Q$ has at least two
+points and $y$ belongs to its boundary, choose $p\in Q$ different from
+$y$. Every homeomorphism fixing $p$ preserves $Q$ and hence its boundary.
+But the boundary of this closed set is nowhere dense. The finite
+stabiliser theorem allows us to move $y$ into a countable dense subset
+of its complement while fixing $p$, a contradiction.
 
-For points in different components, take a homeomorphism carrying the
-first point to the second. Use it on the first component, its inverse on
-the second and the identity on the rest of the space.
-\end{proof}
+Thus each nontrivial quasicomponent is clopen. It is connected, since
+otherwise a clopen part containing $x$ would miss some of $Q$. The
+quasicomponents therefore coincide with the components. In particular
+a totally disconnected separable CDH space is totally separated.
+
+Consequently every homogeneous Polish CDH space is bihomogeneous.
+For distinct points in a totally separated space, choose a homeomorphism
+carrying one point
+to the other and shrink a clopen neighbourhood of the first point until
+it misses its image. Exchange these clopen sets by the given map and
+its inverse, fixing the rest. Otherwise all components are nontrivial
+by homogeneity. They are clopen and inherit the CDH property. Within
+one component extend a swap by the identity. For points in different
+components, exchange the components using a homeomorphism carrying one
+point to the other and its inverse.

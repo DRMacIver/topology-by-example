@@ -82,10 +82,20 @@ Lindelöf; restricting to this ambient class collapses the standard separation, 
 covering hierarchies and concentrates attention on homotopy, local compactness, homogeneity,
 groupability, orderability and infinite-dimensional theory.
 
-For instance, a connected locally connected countable dense homogeneous Polish
-space is [strongly $2$-homogeneous](../theorems/connected-locally-connected-polish-cdh-implies-strongly-2-homogeneous.md).
-Even without connectedness, homogeneity together with the other hypotheses
-[allows any two points to be swapped](../theorems/homogeneous-locally-connected-polish-cdh-implies-bihomogeneous.md).
+A connected countable dense homogeneous Polish
+space is [strongly $2$-homogeneous](../theorems/connected-polish-cdh-implies-strongly-2-homogeneous.md).
+More generally, any homogeneous countable dense homogeneous Polish space
+[allows any two points to be swapped](../theorems/homogeneous-polish-cdh-implies-bihomogeneous.md).
+
+In any countable dense homogeneous Polish space, points in different
+components [can be separated by a clopen set](../theorems/separable-cdh-quasicomponents.md).
+In particular, total disconnectedness implies total separation in this class.
+
+A homogeneous Polish space with a cut point is
+[homeomorphic to the real line](../theorems/homogeneous-polish-cut-point-characterisation.md).
+For example, the wedge of two [pseudo-arcs](../spaces/pseudo-arc/index.md)
+is compact and [has a cut point](../theorems/wedge-has-cut-point.md),
+so it cannot be homogeneous.
 
 Two embeddings constrain locally compact Polish groups. A nontrivial connected
 component gives [an arc through the identity](../theorems/locally-compact-group-arc.md).
