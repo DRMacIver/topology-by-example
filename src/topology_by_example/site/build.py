@@ -142,6 +142,19 @@ def _is_url(src: str) -> bool:
 
 _HAS_MATH = re.compile(r'class=\\?"math[ \\"]')
 
+
+def _has_math(html: str) -> bool:
+    """Whether :data:`_HAS_MATH` matches (by plain searches, which are much faster on a large page)."""
+    for prefix in ('class="math', 'class=\\"math'):
+        i = html.find(prefix)
+        while i >= 0:
+            i += len(prefix)
+            if html[i:i + 1] in (" ", "\\", '"'):
+                return True
+            i = html.find(prefix, i)
+    return False
+
+
 #: Display notation for operators in witness expressions: an infix symbol by operator id (as the
 #: prose writes them: $X \sqcup Y$, $X \times Y$). An operator without one is written as
 #: ``Name(arg, ...)``.
@@ -5739,7 +5752,7 @@ class Site:
 
     def _mathjax(self, html: str, root: str, *, force: bool = False) -> str:
         """Load MathJax on a page that has mathematics (including in data a script inserts)."""
-        has = force or bool(_HAS_MATH.search(html))
+        has = force or _has_math(html)
         head, note = "", ""
         if has:
             src, integrity = self.config.mathjax
@@ -5753,11 +5766,16 @@ class Site:
                     f'<script defer src="{escape(src)}"{sri}></script>')
             note = ('<noscript><p class="noscript-note">The mathematics on this page is shown as TeX source; '
                     "it is typeset by MathJax, which needs JavaScript.</p></noscript>")
-        for marker, text in (("<!--MATHJAX-->", head), ("<!--MATHJAX-NOSCRIPT-->", note)):
-            if html.count(marker) != 1:
-                raise SiteError(f"template marker {marker} must occur exactly once")
-            html = html.replace(marker, text)
-        return html
+        # one copy of the page (they are large): the markers come in this order
+        a, b = "<!--MATHJAX-->", "<!--MATHJAX-NOSCRIPT-->"
+        i = html.find(a)
+        j = html.find(b, i + len(a)) if i >= 0 else -1
+        if i < 0 or j < 0 or html.find(a, i + len(a)) >= 0 or html.find(b, j + len(b)) >= 0 or html.find(b, 0, i) >= 0:
+            for marker in (a, b):
+                if html.count(marker) != 1:
+                    raise SiteError(f"template marker {marker} must occur exactly once")
+            return html.replace(a, head).replace(b, note)
+        return "".join((html[:i], head, html[i + len(a):j], note, html[j + len(b):]))
 
     def query_space_shorthands(self) -> list[dict[str, Any]]:
         """Built-in shorthand space aliases accepted by the query engine, for the language reference."""

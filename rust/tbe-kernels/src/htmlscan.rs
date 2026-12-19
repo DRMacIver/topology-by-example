@@ -154,6 +154,56 @@ fn lower(name: &str) -> Cow<'_, str> {
     }
 }
 
+/// `html.unescape` of text whose every `&` either begins one of the common character references,
+/// ended by its semicolon, or stands before a space (or ends the text) and so is no reference;
+/// `None` for anything else, which Python decodes. `html.parser` decodes attribute values the
+/// same way in these cases.
+pub fn fast_unescape(raw: &str) -> Option<String> {
+    let mut out = String::with_capacity(raw.len());
+    let mut rest = raw;
+    while let Some(at) = rest.find('&') {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at + 1..];
+        if tail.is_empty() || tail.starts_with(' ') {
+            out.push('&');
+            rest = tail;
+            continue;
+        }
+        let end = tail.as_bytes().iter().take(10).position(|&b| b == b';')?;
+        let name = &tail[..end];
+        let ch = match name {
+            "amp" => '&',
+            "lt" => '<',
+            "gt" => '>',
+            "quot" => '"',
+            "apos" => '\'',
+            "nbsp" => '\u{a0}',
+            _ => {
+                let digits = name.strip_prefix('#')?;
+                let num = match digits.strip_prefix(['x', 'X']) {
+                    Some(hex) if !hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit()) => {
+                        u32::from_str_radix(hex, 16).ok()?
+                    }
+                    Some(_) => return None,
+                    None if !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()) => {
+                        digits.parse::<u32>().ok()?
+                    }
+                    None => return None,
+                };
+                // the code points Python maps to themselves
+                if !matches!(num, 0x20..=0x7e | 0xa0..=0xd7ff | 0xe000..=0xfdcf | 0xfdf0..=0xfffd) {
+                    return None;
+                }
+                char::from_u32(num)?
+            }
+        };
+        out.push(ch);
+        rest = &tail[end + 1..];
+    }
+    out.push_str(rest);
+    Some(out)
+}
+
 struct Scanner<'s, U, A> {
     src: &'s str,
     bytes: &'s [u8],
@@ -192,7 +242,10 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         }
         let owned;
         let text: &str = if escapable && raw.contains('&') {
-            owned = (self.unescape)(raw);
+            owned = match fast_unescape(raw) {
+                Some(v) => v,
+                None => (self.unescape)(raw),
+            };
             &owned
         } else {
             raw
@@ -303,7 +356,10 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                     }
                 };
                 value = Some(if !raw.is_empty() && raw.contains('&') {
-                    Cow::Owned((self.unescape_attr)(raw))
+                    Cow::Owned(match fast_unescape(raw) {
+                        Some(v) => v,
+                        None => (self.unescape_attr)(raw),
+                    })
                 } else {
                     Cow::Borrowed(raw)
                 });

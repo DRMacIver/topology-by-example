@@ -301,6 +301,8 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;
     m.add_function(wrap_pyfunction!(kernels::scan_html, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::fast_unescape, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::check_links, m)?)?;
     m.add_class::<kernels::PyLeanHighlighter>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::markdown, m)?)?;

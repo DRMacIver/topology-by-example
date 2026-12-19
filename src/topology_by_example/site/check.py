@@ -12,6 +12,7 @@ from __future__ import annotations
 import html.parser
 import os
 import re
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from html import unescape
 from html.parser import HTMLParser
@@ -137,6 +138,51 @@ def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     return p
 
 
+class Links:
+    """The links of a page, ``(href, line)`` in order, packed in one string (line, href, line,
+    href, ... separated by NULs): the real site has millions, and as tuples they cost seconds to
+    make, to send from the process that rendered the page and to walk. It compares equal to the
+    list of the same pairs."""
+
+    __slots__ = ("packed",)
+
+    def __init__(self, packed: str) -> None:
+        self.packed = packed
+
+    @classmethod
+    def of(cls, pairs: Iterable[tuple[str, int]]) -> Links | list[tuple[str, int]]:
+        """The pairs packed, or as a list if a URL has a NUL in it."""
+        pairs = list(pairs)
+        if any("\0" in href for href, _ in pairs):
+            return pairs
+        return cls("\0".join(f"{line}\0{href}" for href, line in pairs))
+
+    def __iter__(self) -> Iterator[tuple[str, int]]:
+        if not self.packed:
+            return iter(())
+        parts = self.packed.split("\0")
+        return zip(parts[1::2], map(int, parts[::2]))
+
+    def __len__(self) -> int:
+        return (self.packed.count("\0") + 1) // 2 if self.packed else 0
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, Links):
+            return self.packed == other.packed
+        return list(self) == other if isinstance(other, list) else NotImplemented
+
+    __hash__ = None  # type: ignore[assignment]
+
+    def __repr__(self) -> str:
+        return f"Links({list(self)!r})"
+
+    def __getstate__(self) -> str:
+        return self.packed
+
+    def __setstate__(self, packed: str) -> None:
+        self.packed = packed
+
+
 @dataclass
 class PageScan:
     """What the site check needs of one page: its ids and links (with lines), its own problems
@@ -144,7 +190,7 @@ class PageScan:
     scan, what it loads (``found``: from another host; ``local``: scheme-less)."""
 
     ids: set[str]
-    links: list[tuple[str, int]]
+    links: Links | list[tuple[str, int]]
     problems: list[str]
     found: list[tuple[int, str]] = field(default_factory=list)
     local: list[str] = field(default_factory=list)
@@ -154,7 +200,8 @@ class PageScan:
         problems = page.problems + landmark_problems(page)
         if _UNRENDERED.search("".join(page.text)):
             problems.append("unrendered template syntax in the text")
-        return cls(page.ids, page.links, problems, getattr(page, "found", []), getattr(page, "local", []))
+        links = page.links if isinstance(page.links, Links) else Links.of(page.links)
+        return cls(page.ids, links, problems, getattr(page, "found", []), getattr(page, "local", []))
 
 
 def scan_page(path: Path, resources: bool = False) -> PageScan:
@@ -178,6 +225,10 @@ def scan_text(html: str, resources: bool = False) -> PageScan:
 #: and hands any page it does not model exactly back to it. ``tests/test_site_scan.py`` and
 #: ``tests/test_site_data.py`` compare the two.
 NATIVE_SCAN = True
+
+#: Whether the links are resolved by the Rust loop (``_query.check_links``), which finds the same
+#: wrong links as the loop of :func:`_check_site` (``tests/test_site_scan.py`` compares the two).
+NATIVE_CHECK = hasattr(_query, "check_links")
 
 #: how ``html.parser`` decodes the character references of attribute values (3.14 does not decode
 #: what looks like a named reference without a semicolon followed by ``=`` or a letter)
@@ -206,7 +257,7 @@ def native_page(r: tuple) -> _NativePage:
     ids, links, problems, landmarks, joined, res = r
     p = _NativePage()
     p.ids = set(ids)
-    p.links = links
+    p.links = Links(links) if isinstance(links, str) else links
     p.landmarks = landmarks
     p.text = [joined]
     p.found = []
@@ -281,11 +332,17 @@ class CheckResult:
 def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False) -> CheckResult:
     """:func:`check_pages`, with the number of pages checked."""
     out = out.resolve()
+    # by strings: ``pathlib`` takes seconds over the pages of the real site
+    root = str(out)
+    names = sorted((os.path.join(d, f) for d, _, files in os.walk(root) for f in files if f.endswith(".html")),
+                   key=lambda name: name.split(os.sep))  # the order of the paths
     parsed = []
-    for p in sorted(out.rglob("*.html")):
-        scan = scans.get(p.relative_to(out).as_posix())
+    for name in names:
+        scan = scans.get(name[len(root) + 1:].replace(os.sep, "/"))
+        p = Path(name)
         parsed.append((p, scan if scan is not None else scan_page(p, resources)))
-    pages = {p.resolve(): page for p, page in parsed}
+    # (the output is resolved and the walk follows no link: only a linked file is elsewhere)
+    pages = {(p.resolve() if os.path.islink(p) else p): page for p, page in parsed}
     problems = _check_site(out, pages)
     if not resources:
         return CheckResult(problems, None, len(pages))
@@ -356,6 +413,26 @@ def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
             return f"link {href!r}: no id {fragment!r} in {os.path.basename(target)}"
         return None
 
+    if NATIVE_CHECK:
+        # the Rust loop finds the links that are wrong (asking this ``verdict`` about the few
+        # kinds it does not judge itself); ``verdict`` then says what is wrong with each
+        order = list(pages.items())
+        wrong: dict[int, list[tuple[int, str]]] = {}
+        for at, line, href in _query.check_links(
+                [(str(path), page.ids, page.links.packed if isinstance(page.links, Links) else page.links)
+                 for path, page in order],
+                lambda spath, here, href: verdict(spath, here, href) is not None):
+            wrong.setdefault(at, []).append((line, href))
+        prefix = str(out) + os.sep
+        for at, (path, page) in enumerate(order):
+            if not page.problems and at not in wrong:
+                continue
+            spath = str(path)
+            rel = spath[len(prefix):] if spath.startswith(prefix) else path.relative_to(out)
+            problems += [f"{rel}: {x}" for x in page.problems]
+            for line, href in wrong.get(at, ()):
+                problems.append(f"{rel}:{line}: {verdict(spath, os.path.dirname(spath), href)}")
+        return problems
     by_dir: dict[str, dict[str, str | None]] = {}
     missing = ""  # no verdict is the empty string
     for path, page in pages.items():

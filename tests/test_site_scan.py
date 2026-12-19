@@ -129,3 +129,55 @@ def test_random_pages(seed):
                 assert got == reference(text, resources), text
     # (an unclosed title, style or script swallows the rest of the page: those go to html.parser)
     assert handled > 0.8 * total
+
+
+_HREFS = ["a.html", "a.html#x", "a.html#nope", "sub/b.html", "sub/b.html#y", "../a.html", "../a.html#x",
+          "./a.html", "sub/../a.html#x", "sub", "sub/", "missing.html", "missing.html#x", "#x", "#nope", "",
+          "?q=1", "?q=1#x", "a.html?q=1#x", "https://example.org/a", "//example.org/a", "mailto:x@example.org",
+          "a%2Ehtml", "a.html#%78", "/a.html", "other.html#o", "other.html#nope", "data.json#x", "link.html#x",
+          "link.html#nope", "sub/deep/c.html#z", "deep/c.html", "../sub/b.html#y", "../../a.html", "sub/.html#x",
+          "a.html#é", "é.html", ".", "..", "sub/b.html#"]
+
+
+def test_fast_unescape_random():
+    import html
+    import html.parser
+    rng = random.Random(0)
+    atoms = ["&", "amp", "lt", "gt", "quot", "apos", "nbsp", ";", "#", "x", "X", "39", "27", "1F600", "0", "9",
+             "128", "d800", "fffe", "a0", "7f", " ", "a", "=", "<", "&amp;", "&#x27;", "&lt;", "notin;", "copy",
+             "é", "\n", "&#65;", "&#x41;", "00041", "&#0000065;"]
+    handled = 0
+    for _ in range(20000):
+        s = "".join(rng.choice(atoms) for _ in range(rng.randint(1, 7)))
+        got = check._query.fast_unescape(s)
+        if got is not None:
+            handled += 1
+            assert got == html.unescape(s) == check._UNESCAPE_ATTR(s), s
+    assert handled > 10000
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_native_link_check_random(seed, tmp_path, monkeypatch):
+    """The Rust loop of the link check reports exactly what the Python loop does."""
+    rng = random.Random(seed)
+    out = tmp_path.resolve()
+    (out / "sub" / "deep").mkdir(parents=True)
+    (out / "data.json").write_text("{}")
+    # HTML files that are not among the pages, one through a symbolic link
+    (out / "other.html").write_text('<p id="o">o</p>')
+    (out / "sub" / "real.html").write_text('<p id="x">o</p>')
+    (out / "link.html").symlink_to(out / "sub" / "real.html")
+    ids = {"a.html": {"x", "é"}, "sub/b.html": {"y"}, "sub/deep/c.html": {"z"}, "sub/.html": {"x"}, "é.html": set()}
+    pages = {}
+    for rel, own in ids.items():
+        (out / rel).write_text("")
+        links = [(rng.choice(_HREFS), rng.randint(1, 50)) for _ in range(rng.randint(0, 60))]
+        packed = check.Links.of(links)
+        assert packed == links and list(packed) == links and len(packed) == len(links)
+        pages[out / rel] = check.PageScan(set(own), packed if rng.random() < 0.7 else links,
+                                          ["a problem"] if rng.random() < 0.3 else [])
+    monkeypatch.setattr(check, "NATIVE_CHECK", False)
+    expected = check._check_site(out, pages)
+    monkeypatch.setattr(check, "NATIVE_CHECK", True)
+    assert check._check_site(out, pages) == expected
+    assert expected

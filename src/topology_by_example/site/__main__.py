@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import os
 import sys
 from pathlib import Path
 
@@ -103,4 +104,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = main()
+    # the build's model is a couple of gigabytes of small objects: leave without freeing them one by one
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)

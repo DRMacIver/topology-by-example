@@ -95,7 +95,7 @@ impl PyClauseSet {
 
 pub type ScanTuple = (
     Vec<String>,
-    Vec<(String, u32)>,
+    Py<PyAny>,
     Vec<Py<PyAny>>,
     Vec<(String, Option<String>, Option<String>, Option<String>)>,
     String,
@@ -135,6 +135,12 @@ pub fn scan_html(
     }
     let Some(sc) = result else { return Ok(None) };
     scan_to_py(py, sc).map(Some)
+}
+
+/// `tbe_kernels::htmlscan::fast_unescape`, for the tests that compare it with ``html.unescape``.
+#[pyfunction]
+pub fn fast_unescape(text: &str) -> Option<String> {
+    tbe_kernels::htmlscan::fast_unescape(text)
 }
 
 /// A native page scan as the tuple `check` takes.
@@ -189,7 +195,22 @@ pub fn scan_to_py(py: Python<'_>, sc: tbe_kernels::htmlscan::Scan) -> PyResult<S
             })
         })
         .collect::<PyResult<Vec<_>>>()?;
-    Ok((sc.ids, sc.links, problems, sc.landmarks, sc.text, res))
+    // the links packed as `site.check.Links` keeps them, unless a URL has the separator in it
+    let links = if sc.links.iter().any(|(h, _)| h.contains('\0')) {
+        sc.links.into_pyobject(py)?.into_any().unbind()
+    } else {
+        let mut packed = String::with_capacity(sc.links.iter().map(|(h, _)| h.len() + 6).sum());
+        for (k, (href, line)) in sc.links.iter().enumerate() {
+            if k > 0 {
+                packed.push('\0');
+            }
+            packed.push_str(&line.to_string());
+            packed.push('\0');
+            packed.push_str(href);
+        }
+        packed.into_pyobject(py)?.into_any().unbind()
+    };
+    Ok((sc.ids, links, problems, sc.landmarks, sc.text, res))
 }
 
 /// Fills a character table with Python's own answers for the non-ASCII characters of `texts`
@@ -414,4 +435,180 @@ pub fn reader_page_findings(
     py.detach(|| tbe_kernels::readertext::findings_of_files(&paths, &names))
         .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
         .map_err(PyValueError::new_err)
+}
+
+/// What a path names on disk: a directory, anything else, or nothing.
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Dir,
+    File,
+    Missing,
+}
+
+fn kind_of(cache: &mut rustc_hash::FxHashMap<String, Kind>, path: &str) -> Kind {
+    if let Some(k) = cache.get(path) {
+        return *k;
+    }
+    let k = match std::fs::metadata(path) {
+        Ok(m) if m.is_dir() => Kind::Dir,
+        Ok(_) => Kind::File,
+        Err(_) => Kind::Missing,
+    };
+    cache.insert(path.to_string(), k);
+    k
+}
+
+fn is_html(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    name.ends_with(".html") && name != ".html"
+}
+
+/// `os.path.normpath(os.path.join(here, rel))` for an absolute normal `here` and a relative `rel`.
+fn join_norm(here: &str, rel: &str) -> String {
+    let mut parts: Vec<&str> = here.split('/').filter(|s| !s.is_empty()).collect();
+    for seg in rel.split('/') {
+        match seg {
+            "" | "." => {}
+            ".." => {
+                parts.pop();
+            }
+            s => parts.push(s),
+        }
+    }
+    let mut out = String::with_capacity(here.len() + rel.len() + 1);
+    for p in &parts {
+        out.push('/');
+        out.push_str(p);
+    }
+    if out.is_empty() {
+        out.push('/');
+    }
+    out
+}
+
+/// The state of [`check_links`].
+struct LinkCheck<'a, 'py> {
+    pages: &'a [(String, Bound<'py, PyAny>, Bound<'py, PyAny>)],
+    index: rustc_hash::FxHashMap<&'a str, usize>,
+    kinds: rustc_hash::FxHashMap<String, Kind>,
+    /// what a path of a link names, by the directory of the page: (target, kind, page index)
+    targets: rustc_hash::FxHashMap<(usize, String), (String, Kind, Option<usize>)>,
+    by_dir: Vec<rustc_hash::FxHashMap<String, bool>>,
+    within: rustc_hash::FxHashMap<String, bool>,
+    hard: &'a Bound<'py, PyAny>,
+}
+
+impl LinkCheck<'_, '_> {
+    /// Whether the link `href` of page `at` (in directory `here`, number `dir`) is wrong.
+    fn wrong(&mut self, at: usize, dir: usize, here: &str, href: &str) -> PyResult<bool> {
+        let own = matches!(href.as_bytes().first(), None | Some(b'#') | Some(b'?'));
+        let known = if own { &self.within } else { &self.by_dir[dir] };
+        if let Some(v) = known.get(href) {
+            return Ok(*v);
+        }
+        let spath = self.pages[at].0.as_str();
+        let simple = !href.contains([':', '?', '%']) && !href.starts_with('/');
+        let v = if !simple {
+            self.hard.call1((spath, here, href))?.is_truthy()?
+        } else {
+            let (upath, fragment) = href.split_once('#').unwrap_or((href, ""));
+            let (kind, checked, page) = if upath.is_empty() {
+                let k = kind_of(&mut self.kinds, spath);
+                (k, k == Kind::File && is_html(spath), Some(at))
+            } else {
+                let key = (dir, upath.to_string());
+                if !self.targets.contains_key(&key) {
+                    let mut target = join_norm(here, upath);
+                    if !self.index.contains_key(target.as_str())
+                        && kind_of(&mut self.kinds, &target) == Kind::File
+                    {
+                        if let Ok(real) = std::fs::canonicalize(&target) {
+                            target = real
+                                .to_str()
+                                .ok_or_else(|| PyValueError::new_err("check_links: a path is not UTF-8"))?
+                                .to_string();
+                        }
+                    }
+                    let k = kind_of(&mut self.kinds, &target);
+                    let page = self.index.get(target.as_str()).copied();
+                    self.targets.insert(key.clone(), (target, k, page));
+                }
+                let (target, k, page) = &self.targets[&key];
+                (*k, *k == Kind::File && is_html(target), *page)
+            };
+            match kind {
+                Kind::Missing | Kind::Dir => true,
+                Kind::File if fragment.is_empty() || !checked => false,
+                Kind::File => match page {
+                    Some(p) => !self.pages[p].1.contains(fragment)?,
+                    // the ids of an HTML file that is not a page: Python reads it
+                    None => self.hard.call1((spath, here, href))?.is_truthy()?,
+                },
+            }
+        };
+        let known = if own { &mut self.within } else { &mut self.by_dir[dir] };
+        known.insert(href.to_string(), v);
+        Ok(v)
+    }
+}
+
+/// The links of a built site that are wrong (`site.check._check_site`): `(page index, line,
+/// href)` in order. `pages` is a list of `(path, ids, links)` with absolute normal paths and the
+/// links either a list of `(href, line)` or packed in a string (`site.check.Links`); a link
+/// this does not judge itself (one with a scheme, a query, an escape or an absolute path, or to
+/// an HTML file that is not a page) is judged by `hard(path, directory, href)`, true when wrong.
+#[pyfunction]
+pub fn check_links(
+    pages: Vec<(String, Bound<'_, PyAny>, Bound<'_, PyAny>)>,
+    hard: Bound<'_, PyAny>,
+) -> PyResult<Vec<(usize, u32, String)>> {
+    let mut check = LinkCheck {
+        pages: &pages,
+        index: pages.iter().enumerate().map(|(i, (p, _, _))| (p.as_str(), i)).collect(),
+        kinds: Default::default(),
+        targets: Default::default(),
+        by_dir: Vec::new(),
+        within: Default::default(),
+        hard: &hard,
+    };
+    let mut dirs: rustc_hash::FxHashMap<&str, usize> = Default::default();
+    let mut bad = Vec::new();
+    for (at, (spath, _, links)) in pages.iter().enumerate() {
+        if !spath.starts_with('/') {
+            return Err(PyValueError::new_err("check_links: page paths must be absolute"));
+        }
+        let here = match spath.rfind('/') {
+            Some(0) | None => "/",
+            Some(k) => &spath[..k],
+        };
+        let next = check.by_dir.len();
+        let dir = *dirs.entry(here).or_insert(next);
+        if dir == next {
+            check.by_dir.push(Default::default());
+        }
+        check.within.clear();
+        if let Ok(packed) = links.cast::<pyo3::types::PyString>() {
+            // line, href, line, href, ... separated by NULs
+            let packed = packed.to_str()?;
+            let mut parts = packed.split('\0');
+            while let Some(line) = parts.next() {
+                if packed.is_empty() {
+                    break;
+                }
+                let malformed = || PyValueError::new_err("check_links: malformed packed links");
+                let href = parts.next().ok_or_else(malformed)?;
+                if check.wrong(at, dir, here, href)? {
+                    bad.push((at, line.parse::<u32>().map_err(|_| malformed())?, href.to_string()));
+                }
+            }
+        } else {
+            for item in links.try_iter()? {
+                let (href, line): (pyo3::pybacked::PyBackedStr, u32) = item?.extract()?;
+                if check.wrong(at, dir, here, &href)? {
+                    bad.push((at, line, href.to_string()));
+                }
+            }
+        }
+    }
+    Ok(bad)
 }
