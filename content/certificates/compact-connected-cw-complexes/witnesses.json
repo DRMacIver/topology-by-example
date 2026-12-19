@@ -972,6 +972,118 @@
     {
       "pattern": "0000110111101000011",
       "recipe": "higman-four-block-complex"
+    },
+    {
+      "pattern": "0000110001000000000",
+      "recipe": "perfect-prism-two-degree-pair"
+    },
+    {
+      "pattern": "0000110001100000000",
+      "recipe": "perfect-prism-two-pair"
+    },
+    {
+      "pattern": "0000110001010000000",
+      "recipe": "perfect-prism-three-degree-pair"
+    },
+    {
+      "pattern": "0000110001110000000",
+      "recipe": "perfect-prism-three-pair"
+    },
+    {
+      "pattern": "0000110001000000010",
+      "recipe": "perfect-prism-two-degree-bare"
+    },
+    {
+      "pattern": "0000110001100000010",
+      "recipe": "perfect-prism-two-bare"
+    },
+    {
+      "pattern": "0000110001010000010",
+      "recipe": "perfect-prism-three-degree-bare"
+    },
+    {
+      "pattern": "0000110001110000010",
+      "recipe": "perfect-prism-three-bare"
+    },
+    {
+      "pattern": "0001000000000001010",
+      "recipe": "sphere-cross-dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0001000000010001010",
+      "recipe": "three-sphere-cross-dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0000110001000000001",
+      "recipe": "perfect-prism-two-degree-cylinder"
+    },
+    {
+      "pattern": "0000110001100000001",
+      "recipe": "perfect-prism-two-cylinder"
+    },
+    {
+      "pattern": "0000110001010000001",
+      "recipe": "perfect-prism-three-degree-cylinder"
+    },
+    {
+      "pattern": "0000110001110000001",
+      "recipe": "perfect-prism-three-cylinder"
+    },
+    {
+      "pattern": "0000100000001000001",
+      "recipe": "torsion-prism-plane-oscillating"
+    },
+    {
+      "pattern": "0000100010001000001",
+      "recipe": "torsion-prism-suspension-oscillating"
+    },
+    {
+      "pattern": "0000110010001000001",
+      "recipe": "torsion-prism-klein-oscillating"
+    },
+    {
+      "pattern": "0000110011001000001",
+      "recipe": "torsion-prism-torus-oscillating"
+    },
+    {
+      "pattern": "0000110001000000011",
+      "recipe": "perfect-prism-two-degree-arc"
+    },
+    {
+      "pattern": "0000110001100000011",
+      "recipe": "perfect-prism-two-arc"
+    },
+    {
+      "pattern": "0000110001010000011",
+      "recipe": "perfect-prism-three-degree-arc"
+    },
+    {
+      "pattern": "0000110001110000011",
+      "recipe": "perfect-prism-three-arc"
+    },
+    {
+      "pattern": "0000100000001000011",
+      "recipe": "torsion-prism-plane"
+    },
+    {
+      "pattern": "0000100010001000011",
+      "recipe": "torsion-prism-suspension"
+    },
+    {
+      "pattern": "0000110010001000011",
+      "recipe": "torsion-prism-klein"
+    },
+    {
+      "pattern": "0000110011001000011",
+      "recipe": "torsion-prism-torus"
+    },
+    {
+      "pattern": "0001000000001001011",
+      "recipe": "complex-projective-plane-cross-dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0001000010001001011",
+      "recipe": "dihedral-projective-bundle"
     }
   ]
 }

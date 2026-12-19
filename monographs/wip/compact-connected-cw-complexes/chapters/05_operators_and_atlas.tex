@@ -424,3 +424,178 @@ As with $A$, take both $E$ and a prism over $E$ with one oscillating
 cylinder attached. Once again these have the fixed-point property and
 differ in finiteness of their orbit sets. They realise the last two
 acyclic profiles. All twelve acyclic candidates occur.
+
+\section{Torsion from a Klein bottle and a torus}
+\label{sec:torsion-prisms}
+
+Reverse the order defining $E$ and call the resulting order $H$. This
+leaves the order complex unchanged. Let $F$ be the face order of a
+two-edge circle with vertices $a_0,a_1$ and edges $b_0,b_1$. The map
+$i:F\to H$ taking these four elements, in order, to $z_1,z_3,z_2,v$
+of $L_1$ identifies the circle with $S_1$. In particular it induces an
+injection on fundamental groups. Write $p:C\to F$ for the double
+covering given by reducing indices modulo two on both vertices and edges.
+
+For order maps $f:W\to X$ and $g:W\to Z$ form $M(f,g)$ on the disjoint
+union of $X,Z,W$. Keep the given orders and add
+\[
+ x<w \iff x\le f(w),\qquad z<w \iff z\le g(w)
+ \qquad(x\in X,\ z\in Z,\ w\in W).
+\]
+Every chain lies in one of $X\sqcup W$ and $Z\sqcup W$. The two
+subcomplexes retract onto the two targets by sending $w$ to $f(w)$
+or $g(w)$, respectively. These are decreasing order maps and hence
+give homotopy retractions fixing the targets. The intersection is the
+order complex of $W$. Thus this union has the homotopy type of the
+double mapping cylinder of the two realised maps. Indeed the retraction
+homotopies give maps from the two ordinary mapping cylinders, agreeing
+on the middle copy of $|W|$. Each map is a homotopy equivalence and
+the gluing is along subcomplexes. In particular, aspherical terms and
+injections on fundamental groups give an aspherical union by the tree
+argument above. We use $|X\times Z|=|X|\times |Z|$ via the usual
+triangulation of products of simplices by chains in a grid.
+
+Take the sixteen-element face order of the Klein bottle used for $D$
+before wedging on the extra circle. Projection to the first circle
+modulo the half-turn has a section $s$ at the fixed vertex $a_0$ of the
+reflection. Form $U_1=|M(s,i)|$ on $16+161+4=181$ vertices.
+The section splits the projection on fundamental groups. In the
+abelianisation $\Z\oplus\Z/2$ of the Klein bottle group its class
+generates a free direct summand. Thus $U_1$ is aspherical and
+Mayer--Vietoris leaves just $\Z/2$ in degree one in reduced homology.
+
+For torsion one degree higher form
+\[
+ Q=M(\mathrm{id}_C\times i,p\times\mathrm{id}_F),\qquad
+ U_2=|M(t,i)|,\qquad t(a)=(a,a_0)\in F\times F\subseteq Q.
+\]
+The second order has $8\cdot161+16+32+161+4=1501$ elements.
+In $Q$ the two maps out of $C\times F$ induce injections on
+fundamental groups. Projection to $F$ by the first coordinate on the
+torus and by $p$ on the first coordinate elsewhere splits $t$.
+Thus both gluings give aspherical complexes.
+
+On first homology the two columns for $Q$ are $(1,-2,0)$ and
+$(0,0,-1)$ in the bases of $C\times H$ and $F\times F$. The cokernel
+is infinite cyclic on the horizontal torus class. In degree two the
+map sends $1$ to $-2$ in the torus summand. Its cokernel gives
+$H_2(|Q|;\Z)=\Z/2$. Injectivity gives vanishing in degrees at least three. The final
+attachment kills precisely the horizontal generator, leaving
+$\widetilde H_2(U_2;\Z)=\Z/2$ as the only nonzero reduced group.
+
+Both fundamental groups contain Higman's group and are torsion-free
+by compact asphericity. Take the four bases
+\[
+ U_1,\quad U_2,\quad U_1\times\Sigma\mathbb{RP}^2,\quad
+ U_1\times\mathbb{CP}^2.
+\]
+The last two cease to be aspherical since their simply connected
+second factors are noncontractible retracts. The first three bases
+are rationally acyclic. On the last, rational cohomology is generated
+by the degree-two class of the plane, so every self-map has Lefschetz
+number $1+d+d^2>0$ for its multiplier $d$ on that class.
+Take the prism over each base, either alone or with one oscillating
+cylinder attached at a vertex. The same cohomology calculations apply
+to both choices and give the fixed-point property. The bare prism has
+finitely many orbits by the product action. Interior and boundary points
+over an open top cell have different local homology. The attachment
+has a unique cut point and infinitely many orbits as in
+\Cref{sec:acyclic-products}.
+
+\section{Aspherical complexes with the homology of spheres}
+
+Let $\tau$ be the half-turn of $F$ interchanging the two vertices and
+the two edges. The order defining
+\[
+ B_2=|M(i,i\circ\tau)|
+\]
+has $161+161+4=326$ elements. As before the injections on fundamental
+groups give asphericity. The two halves are acyclic and the intersection
+is a circle. Mayer--Vietoris gives the integral homology of $S^2$.
+Interchanging the two copies of $H$ and applying $\tau$ in the middle
+defines an order involution moving every element.
+
+For a three-dimensional homology class first adjoin $F$ to $H\times H$
+by the comparisons
+\[
+ (x,y)<u \iff x\le i(u)\ \text{and}\ y\le i(\tau u)\qquad(u\in F).
+\]
+Call the resulting order $Z$. Sending each $u$ to the pair on the right
+retracts $Z$ onto $H\times H$. Thus $|Z|$ is acyclic and aspherical,
+and projection to the first factor shows that $F$ still injects on
+fundamental groups. Now set
+\[
+ B_3=|(F\times Z)\cup(Z\times F)|\subseteq |Z\times Z|.
+\]
+The order has $8(161^2+4)-16=207384$ elements. Both rectangles
+are upper sets, so every chain lies in one of them. Their intersection
+is a torus and its fundamental group injects into both rectangle
+groups. This proves asphericity. The two projections of the torus give
+an isomorphism from its first homology to the sum of the first homology
+groups of the rectangles, up to a sign. Each rectangle has the homology
+of a circle. Thus the torus fundamental class gives the only nonzero
+reduced homology group of $B_3$, an infinite cyclic group in degree three.
+
+On $Z$ interchange the two factors of $H\times H$ and apply $\tau$
+on $F$. Acting in both coordinates of $B_3$ moves every vertex
+because at least one coordinate is in $F$. For both $B_2$ and $B_3$
+the involution on the realisation is free. The support of a fixed point
+would be a nonempty invariant chain, and an order automorphism of a
+finite chain fixes all its elements.
+
+For $d=2,3$ take $Y=B_d$ or $B_d\times U_2$. In the tables the latter product
+is labelled $B_d\times D$, with $D=U_2$. The extra factor introduces
+integral torsion, preserves the Euler characteristic and leaves first
+homology zero. Both choices are aspherical and have nontrivial perfect
+fundamental group, since simple connectivity would imply contractibility.
+Extend the free involution over $U_2$ by the identity.
+
+In $Y\times[0,1]$ use the following four choices. Take the prism alone,
+attach an arc at $(x,0)$, attach one oscillating cylinder at a vertex,
+or attach two at $(x,0)$ and $(y,1)$, where $x,y$ are vertices exchanged
+by the free involution. The involution and reflection of the interval
+act freely on the prism and extend to the paired attachment. In the
+single attachments every homeomorphism fixes the attaching point by
+the cut point arguments of \Cref{sec:acyclic-products}. All four
+retract onto $Y$, so none has the fixed-point property. Exactly the
+two choices without cylinders have finitely many orbits. These four
+choices for each of the four bases give sixteen distinct profiles.
+
+\section{A bundle over the real projective plane}
+
+Write $R=\mathbb{RP}^2$. The quotient
+\[
+ B=(S^2\times R\times R)/\bigl((x,a,b)\sim(-x,b,a)\bigr)
+\]
+is a connected closed six-manifold. Projection to $[x]$ has fibre
+$R\times R$, with a local lift of $[x]$ ordering the two factors.
+Give each projective plane its usual three cells. Lift each base
+characteristic map to a closed hemisphere and take its product with
+the two fibre characteristic maps, followed by the quotient. This
+gives $27$ cells. Over an open base cell the lift picks a unique
+representative. On the boundary at least one dimension drops, and a
+change of lift preserves the sum of the two fibre dimensions.
+Compactness and Hausdorffness give the weak topology.
+
+The simply connected covering space $(S^2)^3$ has two independent
+sign changes in the last two coordinates and the symmetry
+$(x,y,z)\mapsto(-x,z,y)$. These generate a group of order eight acting
+transitively on each fibre. It is dihedral, since the last symmetry
+interchanges the two sign changes by conjugation. Its image under the
+permutation of the last two coordinates detects an element of order two
+in first homology.
+
+By the rational K\"unneth formula, a section $x\mapsto(x,a,a)$ of the
+first projection induces a homology isomorphism onto the double cover
+$S^2\times R\times R$. Its composite with the covering map factors
+through $R$. Hence the covering map kills all positive rational homology.
+Composing with transfer gives twice the identity downstairs, so $B$
+is rationally acyclic.
+
+Take $B$ alone and its products with $S^2,S^3,\mathbb{CP}^2$.
+All four are homogeneous by connectedness and Euclidean charts, and
+all have the same fundamental group. Their Euler characteristics
+are $1,2,0,3$ respectively. The sphere products have a fixed-point-free
+homeomorphism by the antipodal map. The other two have the fixed-point
+property by rational acyclicity and the projective plane calculation,
+respectively.

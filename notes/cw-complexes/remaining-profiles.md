@@ -11,17 +11,16 @@ witnesses or exclusions to that count.
 Which assignments in the monograph's index of unresolved profiles occur
 on compact connected CW-complexes? The index specifies the problem for
 each assignment, including the negatives. In version 0.8.0 the bounds
-are 243 and 443. All eight candidates of dimension at most one and all
+are 271 and 443. All eight candidates of dimension at most one and all
 twelve acyclic candidates occur. The following disjoint parts of the
 remaining problem are counted at the first applicable line.
 
 | Condition | Count |
 | --- | ---: |
 | Homogeneous, Euler characteristic zero, every homeomorphism has a fixed point | 46 |
-| Other homogeneous complexes | 80 |
-| Aspherical | 32 |
+| Other homogeneous complexes | 76 |
+| Aspherical | 12 |
 | Fixed-point property and Euler characteristic zero | 30 |
-| Other complexes with the fixed-point property | 4 |
 | Remaining complexes | 8 |
 
 The last eight are H-spaces with torsion in integral homology. Their
@@ -31,28 +30,22 @@ and the homeomorphism fixed-point property. These counts measure what
 is missing from this study. They make no assertion about which cases
 are open in the literature.
 
-### A construction to investigate
+### What the attachments settle
 
-The finite-space work on attaching a Klein bottle suggests a route to
-the four cases in the penultimate line. Glue the boundary of a Möbius
-band to the [generator circle](../../content/spaces/higman-four-block-complex/abelian-fundamental-group.md)
-$S_0$ in the four-block complex.
-The two maps on fundamental groups are injective, one by the Higman
-presentation and one by multiplication by two. Thus the union is
-aspherical with torsion-free fundamental group. Mayer–Vietoris gives
-first homology cyclic of order two and zero higher homology.
+The [torsion prisms](../../content/families/torsion-prisms/index.md)
+use a section of a Klein bottle in place of the proposed boundary of
+a Möbius band. Killing its class leaves torsion in first homology.
+A degree-two torus map and a second attachment place the torsion in
+degree two instead. The two bases and two products give eight examples
+with the fixed-point property. The
+[perfect prisms](../../content/families/perfect-prisms/index.md) give
+sixteen more aspherical examples, all failing that property.
+All twelve remaining nonhomogeneous aspherical candidates require the
+fixed-point property and fail rational acyclicity. None can have a
+circle retract. In particular, positive first Betti number is impossible.
 
-Taking the product with the suspension of the real projective plane
-preserves rational acyclicity and introduces higher homotopy. Taking
-the product instead with the complex projective plane gives rational
-cohomology ring $\mathbb Q[x]/(x^3)$ with $|x|=2$. Every self-map has
-Lefschetz number $1+d+d^2>0$ where $d$ is its multiplier in degree two.
-Both products are nonhomogeneous, as one sees from the different local
-dimensions in the interiors of the band and of a top simplex in the
-four-block complex. Triangulation gives finitely many homeomorphism
-orbits. Attaching an oscillating cylinder to a prism gives the other
-orbit choice, preserving the Lefschetz calculation. These constructions
-still require checked realisations and proofs of their full profiles.
+The [bundle over the real projective plane](../../content/spaces/dihedral-projective-bundle/index.md)
+and three products account for four more homogeneous cases.
 
 ## A single manifold question
 
