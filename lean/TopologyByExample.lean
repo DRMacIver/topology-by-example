@@ -1058,6 +1058,7 @@ public import TopologyByExample.Theorems.GraphInjection
 public import TopologyByExample.Theorems.GraphInjectionHomology
 public import TopologyByExample.Theorems.GraphInjectionLoops
 public import TopologyByExample.Theorems.GraphPatches
+public import TopologyByExample.Theorems.GraphHomology
 public import TopologyByExample.Theorems.GraphRank
 public import TopologyByExample.Theorems.GraphRealisation
 public import TopologyByExample.Theorems.GraphRecognition
