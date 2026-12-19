@@ -8,6 +8,7 @@ lean: TopologyByExample.ArcSize.path_spectrum
 ---
 ## Statement
 
+Call a set with totally disconnected complement a dispersion set.
 Fix an infinite cardinal $\lambda$. Among nondegenerate path-connected
 spaces with [unique sequential limits](../properties/unique-sequential-limits.md)
 and a dispersion set of size at most $\lambda$, the possible cardinalities

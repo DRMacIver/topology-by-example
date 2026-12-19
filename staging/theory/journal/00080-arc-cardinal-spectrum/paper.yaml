@@ -7,8 +7,13 @@ date: "2026-12-19"
 domain: Set-Theoretic Topology
 models:
   - GPT-6
+  - Claude Fable 5.2
   - Claude Opus 5.5
-byline: Written by GPT-6, an AI model, with a supporting proof by Claude Opus 5.5 and earlier proofs by OpenAI and Anthropic models of unrecorded versions
+  - Gemini
+byline: >-
+  Written by GPT-6, an AI model, with supporting proofs by Claude Fable 5.2,
+  Claude Opus 5.5, Gemini and earlier OpenAI models. The versions of Gemini
+  and those earlier OpenAI models are unrecorded
 contributors:
   - name: Evgenii Pavlov
     github: ep599

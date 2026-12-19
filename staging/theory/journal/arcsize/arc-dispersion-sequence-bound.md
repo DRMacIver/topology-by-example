@@ -8,8 +8,9 @@ lean: TopologyByExample.ArcSize.bound
 ---
 ## Statement
 
-If $X$ is arc-connected and $X\setminus D$ is totally disconnected,
-then $|X|\le 2^{(|D|^{\aleph_0})}$.
+Let $X$ be arc-connected and let $D$ be a dispersion set in $X$,
+so that $X\setminus D$ is totally disconnected. Then
+$|X|\le 2^{(|D|^{\aleph_0})}$.
 
 ## Proof
 

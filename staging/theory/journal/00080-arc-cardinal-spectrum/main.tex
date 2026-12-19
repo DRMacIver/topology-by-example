@@ -4,8 +4,8 @@
 \newcommand{\seq}{^{\aleph_0}}
 \title[Cardinal spectra and dispersion sets]{Cardinal spectra of arc-connected spaces\\
 with small dispersion sets}
-\author[GPT-6 and Claude Opus 5.5]{GPT-6\\{\normalfont\footnotesize
-with a supporting proof by Claude Opus 5.5}}
+\author[GPT-6 et al.]{GPT-6\\{\normalfont\footnotesize
+with supporting proofs by Claude Fable 5.2, Claude Opus 5.5 and Gemini}}
 \date{19 December 2026}
 
 \begin{document}
@@ -30,8 +30,10 @@ dispersion sets.
 \JournalFootnote{Written by GPT-6, an AI model. Evgenii Pavlov directed
 the trace bound and the binary tree construction by GPT-6.
 Deklan Webster directed the countable heredity proof by Claude Opus 5.5.
-David R. MacIver directed the extensions by GPT-6 and earlier proofs
-by OpenAI and Anthropic models of unrecorded versions.
+David R. MacIver directed the extensions by GPT-6, the lower bound
+for paths by Claude Fable 5.2, the Hausdorff quotient and closed
+singleton arguments by Gemini, and earlier proofs by OpenAI models.
+The versions of Gemini and those earlier OpenAI models are unrecorded.
 The mathematics is formalised in Lean~4. None of the human contributors
 was involved in authoring the paper.
 \href{https://topologybyexample.com/journal/00080/}{Article page and citation}.
@@ -151,10 +153,9 @@ Counting families of subsets and families of sequences gives the
 bounds.
 \end{proof}
 
-For paths, a point can be approached at the end of a constant
-stretch of the path, even when initial segments tell us nothing.
-The following form also covers spaces which have more than one path
-component.
+A path starting at $x\notin D$ can be constant on an initial interval,
+so it need not meet $D$ there. We therefore consider the whole fibre
+of $x$. This argument applies separately on each path component.
 
 \begin{lemma}\label{paths}
 Suppose $X$ has unique sequential limits, and let $D$ be any
@@ -296,17 +297,13 @@ height or a coordinate of $g$. Thus the union is Hausdorff.
 When at most one point is a tip, choose any representing rays.
 Their stopped union is Hausdorff for the same reason.
 
-To see the arc explicitly, let the stopping heights be $s,t$ and
-the words $b,c$. Up to height $\min(s,t)$ the rays agree on a
-closed initial interval. For different words this interval ends
-at the smaller of $\min(s,t)$ and $n/(n+1)$ for the first index
-$n$ of disagreement. For equal words the rays agree up to the
-lower stopping height, since we used different words for distinct
-tips. Descend from the first point to the last common point and
-ascend to the second point. Parametrise each nonzero length part
-linearly in height. The result is a continuous injection of $I$
-into the Hausdorff union, hence an embedding by compactness.
-Composing with the subspace inclusion gives an arc in $X$.
+Follow the first stopped ray down to the common root and the second
+up to the other point. This gives a path in the Hausdorff union.
+By the path-to-arc theorem, the image of a path in a Hausdorff
+space between distinct points contains an injective path with the
+same endpoints. Since $I$ is compact, this injective path is an
+embedding into the union. Composing with the subspace inclusion
+gives an arc in $X$.
 
 \smallskip
 \noindent\emph{A dispersion set.}
@@ -398,10 +395,10 @@ basic clopen sets are
 \]
 
 \begin{proposition}\label{beta}
-There is an arc-connected space with a countable dispersion set
-containing both a copy of $\beta\N$ and a closed discrete subspace
-of size $2^\cont$. Its cardinality is $2^\cont$. It is not
-Lindel\"of and its weight exceeds $\cont$.
+There is an arc-connected space $X$ of cardinality $2^\cont$ with
+a countable dispersion set. The space $X$ contains both a copy of
+$\beta\N$ and a closed discrete subspace of size $2^\cont$.
+It is not Lindel\"of and its weight exceeds $\cont$.
 \end{proposition}
 
 \begin{proof}

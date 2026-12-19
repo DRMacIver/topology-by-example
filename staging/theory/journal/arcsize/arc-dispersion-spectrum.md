@@ -8,6 +8,7 @@ lean: TopologyByExample.ArcSize.spectrum
 ---
 ## Statement
 
+Call a set with totally disconnected complement a dispersion set.
 Fix an infinite cardinal $\lambda$. The cardinalities of nondegenerate
 [arc-connected](../properties/arc-connected.md) spaces admitting a dispersion
 set of size at most $\lambda$ are precisely

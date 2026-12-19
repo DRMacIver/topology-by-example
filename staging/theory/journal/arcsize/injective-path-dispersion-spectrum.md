@@ -8,9 +8,10 @@ lean: TopologyByExample.ArcSize.Tips.spectrum
 ---
 ## Statement
 
-Nondegenerate $T_1$ spaces with
+Among nondegenerate $T_1$ spaces with
 [injective paths between distinct points](../properties/injectively-path-connected.md)
-and a countable dispersion set have precisely the cardinalities
+and a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+the possible cardinalities are precisely
 $\kappa\ge\mathfrak c$.
 
 ## Proof

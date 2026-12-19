@@ -8,8 +8,9 @@ lean: TopologyByExample.ArcSize.injective
 ---
 ## Statement
 
-Let $D$ have totally disconnected complement in an
-[arc-connected](../properties/arc-connected.md) space $X$.
+Let $D$ be a dispersion set in an
+[arc-connected](../properties/arc-connected.md) space $X$, meaning
+that $X\setminus D$ is totally disconnected.
 Two different points of $X$ have different families of sequences
 in $D$ converging to them.
 

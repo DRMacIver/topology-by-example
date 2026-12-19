@@ -9,9 +9,10 @@ lean: TopologyByExample.ArcSize.binary
 ## Statement
 
 There exists an arc-connected space of cardinality $2^{\mathfrak c}$
-with a countable dispersion set, a copy of $\beta\mathbb N$, and a
-closed discrete subset of size $2^{\mathfrak c}$. It is not Lindelöf
-and its weight exceeds $\mathfrak c$.
+with a [countable dispersion set](../properties/has-countable-dispersion-set.md).
+The space contains a copy of $\beta\mathbb N$ and a closed discrete
+subset of size $2^{\mathfrak c}$. It is not Lindelöf and its
+weight exceeds $\mathfrak c$.
 
 ## Proof
 
@@ -50,8 +51,9 @@ closed subspace would be Lindelöf and its singleton cover has no
 countable subcover. Its points require distinct members of any base
 isolating them in the subspace.
 
-Fixing the second factor gives a copy of $K$. Embed
-$\beta\mathbb N$ into $K$ by assigning to an ultrafilter the function
-with value one at $w$ exactly when the set coded by $w$ belongs to
-the ultrafilter. The coordinate tests recover precisely the usual
+Fixing the second factor gives a copy of $K$. In the
+[ultrafilter model of $\beta\mathbb N$](../spaces/stone-cech-naturals/index.md),
+assign to an ultrafilter the function in $K$ with value one at $w$
+exactly when the set $\{n:w_n=1\}$ coded by $w$ belongs to the
+ultrafilter. The coordinate tests recover precisely the usual
 clopen base on ultrafilters and separate distinct ultrafilters. $\blacksquare$

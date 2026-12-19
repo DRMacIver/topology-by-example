@@ -9,8 +9,9 @@ lean: TopologyByExample.ArcConnectedSpace.exists_with_closed_discrete
 ## Statement
 
 If $\mathfrak c\le\kappa\le 2^{\mathfrak c}$, there is an
-arc-connected space of size $\kappa$ with a countable dispersion
-set and a closed discrete subspace of size $\kappa$.
+arc-connected space of size $\kappa$ with a
+[countable dispersion set](../properties/has-countable-dispersion-set.md)
+and a closed discrete subspace of size $\kappa$.
 
 ## Proof
 

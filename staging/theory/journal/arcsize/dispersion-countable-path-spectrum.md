@@ -9,7 +9,8 @@ lean: TopologyByExample.ArcSize.countable_path_spectrum
 ## Statement
 
 Among nondegenerate path-connected spaces with unique sequential limits
-and a countable dispersion set the only possible cardinality is
+and a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+the only possible cardinality is
 $\mathfrak c$, and this cardinality occurs.
 
 ## Proof

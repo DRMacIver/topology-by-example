@@ -49,11 +49,12 @@ The argument scales. Allow a dispersion set of size at most an infinite cardinal
 $\lambda$. The largest arc-connected example then has
 $2^{(\lambda^{\aleph_0})}$ points, while the largest path-connected
 example with unique sequential limits has $\lambda^{\aleph_0}$.
-To get an intermediate size $\kappa$ above the continuum, choose
-$\kappa$ tips and repeatedly add arcs between all pairs of points
-so far. After countably many stages every pair has been joined.
-The size stays $\kappa$, and the chosen tips form a closed discrete
-set in the examples built for this purpose.
+In each construction a closed discrete set of tips has the maximum
+size. To get an intermediate size $\kappa$ above the continuum, choose
+$\kappa$ tips from that set and repeatedly add arcs between all pairs
+of points so far. After countably many stages every pair has been
+joined. The size stays $\kappa$, and the chosen tips remain closed
+and discrete.
 
 At the other extreme, replace arcs by injective paths and drop uniqueness
 of limits. Keep the open interval and supply as many possible endpoints

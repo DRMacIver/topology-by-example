@@ -11,7 +11,7 @@ lean: TopologyByExample.ArcSize.exists_hausdorff
 Let $\lambda$ be infinite and $\mathfrak c\le\kappa\le\lambda^{\aleph_0}$.
 There is a Hausdorff arc-connected space of size $\kappa$ with a closed
 discrete subset of size $\kappa$ and a dispersion set of size at most
-$\lambda$.
+$\lambda$. A dispersion set is a set with totally disconnected complement.
 
 ## Proof
 

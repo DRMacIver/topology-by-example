@@ -8,6 +8,7 @@ lean: TopologyByExample.ArcSize.hausdorff_spectrum
 ---
 ## Statement
 
+Call a set with totally disconnected complement a dispersion set.
 Let $\lambda$ be infinite. The cardinalities of nondegenerate Hausdorff
 arc-connected spaces admitting a dispersion set of size at most $\lambda$
 are exactly the cardinals from $\mathfrak c$ to $\lambda^{\aleph_0}$ inclusive.

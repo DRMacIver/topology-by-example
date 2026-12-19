@@ -14,7 +14,7 @@ totally disconnected. Then
 $$
 x\longmapsto\{U\cap D: U\text{ is open in }X,\ x\in U\}
 $$
-is injective. In particular $|X|\le 2^{2^{|D|}}$.
+is injective.
 
 ## Proof
 
@@ -25,4 +25,6 @@ coincide, an open neighbourhood $W$ of $x$ satisfies
 $W\cap D=V\cap D$. Then $p^{-1}(U\cap W)$ is a neighbourhood of
 zero missing $p^{-1}(D)$. A nondegenerate initial subinterval
 would have connected image in the complement of $D$, a contradiction.
-Count families of subsets of $D$ to obtain the bound. $\blacksquare$
+
+As a consequence $|X|\le 2^{2^{|D|}}$, since the map takes its
+values in the power set of the power set of $D$. $\blacksquare$
