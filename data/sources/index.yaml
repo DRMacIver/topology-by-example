@@ -1338,6 +1338,16 @@
   publisher: Topology and its Applications 35, 137–152
   url: https://doi.org/10.1016/0166-8641(90)90099-N
 
+- id: van-mill-2008-rigid-open
+  kind: reference
+  authors: [Jan van Mill]
+  title: A countable dense homogeneous space with a dense rigid open subspace
+  year: 2008
+  journal: Fundamenta Mathematicae
+  volume: 201
+  pages: 91–98
+  doi: 10.4064/fm201-1-3
+  url: https://doi.org/10.4064/fm201-1-3
 - id: van-mill-2013-n-homogeneity
   kind: reference
   authors: [Jan van Mill]

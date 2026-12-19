@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1345
+resolution: literature_resolution
+side: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.FitzpatrickZhou.not_open_connected_homogeneous"
+points: 60
+notes: >-
+  Jan van Mill, A countable dense homogeneous space with a dense rigid open
+  subspace, Fundamenta Mathematicae 201 (2008), Theorem 4.1, p. 96,
+  doi 10.4064/fm201-1-3. The proof here uses traces of complementary pieces
+  to obtain rigidity in a dense connected open subspace.
+  The open subspace is nontrivial and rigid, hence nonhomogeneous.
