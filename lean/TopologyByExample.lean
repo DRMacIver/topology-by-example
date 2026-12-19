@@ -3163,6 +3163,7 @@ public import TopologyByExample.Theorems.UnknotSegments
 public import TopologyByExample.Theorems.UnknotSquare
 public import TopologyByExample.Theorems.UnknotTraces
 public import TopologyByExample.Theorems.UnknotVanMill
+public import TopologyByExample.Theorems.UpperOrdinalPower
 public import TopologyByExample.Theorems.UpperProjection
 public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WeakBases
