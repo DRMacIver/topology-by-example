@@ -985,7 +985,12 @@ and 40 in **99,600**. The full ZFC count falls from
 Run the following with a census and property list from the same
 revision. The default search uses the support and size limits above.
 Use `--min-support` and `--max-seed` to change them. Repeat `--score`
-to rank several proposals. A tilde negates a property.
+to rank several proposals. A tilde negates a property. Rank first by
+the number of maximum cubes cut and break ties by the mean fraction
+excluded on those cubes. The output retains the sum of those fractions
+as `score` and reports how many cubes have a contradictory fixed
+background. A zero-hit rule has no mean loss. Only pursue a separate
+search target if it cuts at least one current unretired maximum cube.
 
 ```sh
 uv run python notes/cube-shattering/itemsets.py work/maxima.jsonl > work/families.jsonl
@@ -1934,6 +1939,17 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alep
 The default prints one maximum cube for the current checkout. Add
 `--save-maxima work/maxima.jsonl` with a fresh file name to record every
 current maximum, one JSON object per line. Unlisted properties are false.
+Use `--current-census` to count the maximum cubes and the distinct
+assignments in their union without replaying a batch. This also works with
+`--retirements`. An assignment shared with a retired cube still counts
+if an unretired maximum contains it.
+
+In a batch replay, `--census` reports both how many assignments in the
+old union satisfy the new clauses and the size of the new union of
+maxima. If the dimension stays the same, only intact old maxima
+contribute to the latter count. If it falls, the search enumerates
+the new maxima afresh. Some can lie outside the old union.
+
 `--batch` takes a list of implication IDs to remove and restore. The
 Scott and orbits comparison uses the 19,876-clause theory and a baseline
 with fingerprint

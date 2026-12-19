@@ -37,6 +37,7 @@ public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.ConsolidatedPart13
 public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
@@ -479,6 +480,7 @@ public import TopologyByExample.Spaces.CocountableRealCone
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CodedOmegaOneDeleted
 public import TopologyByExample.Spaces.CofinalFlips
+public import TopologyByExample.Spaces.CofiniteBaire
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
@@ -653,6 +655,13 @@ public import TopologyByExample.Spaces.ErdosSplit
 public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExceptionWedge
+public import TopologyByExample.Spaces.FaceDisc
+public import TopologyByExample.Spaces.FaceDiscCochains
+public import TopologyByExample.Spaces.FaceDiscFixed
+public import TopologyByExample.Spaces.FaceDiscLoops
+public import TopologyByExample.Spaces.FaceDiscLoopsTree
+public import TopologyByExample.Spaces.FaceDiscPaths
+public import TopologyByExample.Spaces.FaceDiscTrace
 public import TopologyByExample.Spaces.FanBridgeTreeLabels
 public import TopologyByExample.Spaces.FanCantorDeletion
 public import TopologyByExample.Spaces.FanCover
@@ -692,6 +701,7 @@ public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
+public import TopologyByExample.Spaces.FixedPointLoops
 public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
@@ -829,6 +839,7 @@ public import TopologyByExample.Spaces.KnasterRudinBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.LabelledOmegaOne
+public import TopologyByExample.Spaces.LadderFan
 public import TopologyByExample.Spaces.LambdaProfile
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LargeRigidTree
@@ -932,6 +943,11 @@ public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection
 public import TopologyByExample.Theorems.FreeLindelofWords
+public import TopologyByExample.Theorems.FreeBounded
+public import TopologyByExample.Theorems.FreeBoundedCategory
+public import TopologyByExample.Theorems.FreeBoundedCriteria
+public import TopologyByExample.Theorems.FreeBoundedLength
+public import TopologyByExample.Theorems.FreeCountability
 public import TopologyByExample.Theorems.CpExtraCompression
 public import TopologyByExample.Theorems.CpExtraCube
 public import TopologyByExample.Theorems.CpExtraDensity
@@ -2106,6 +2122,7 @@ public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
 public import TopologyByExample.Theorems.PolishSpacesPlaneValues
 public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
+public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
@@ -2118,6 +2135,7 @@ public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactCozeroComponents
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.PseudonormalLimitPoints
+public import TopologyByExample.Theorems.QuietLadders
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
@@ -2544,6 +2562,17 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
 public import TopologyByExample.Theorems.OmegaLindelofPowers
+public import TopologyByExample.Theorems.OmegaSelectionPowers
+public import TopologyByExample.Theorems.FreeSelectionWords
+public import TopologyByExample.Theorems.FreeSelectionReflection
+public import TopologyByExample.Theorems.FreeSelection
+public import TopologyByExample.Theorems.CpFan
+public import TopologyByExample.Theorems.CpFanAlpha
+public import TopologyByExample.Theorems.CpFanCompact
+public import TopologyByExample.Theorems.CpFanIndexed
+public import TopologyByExample.Theorems.CpFanOperators
+public import TopologyByExample.Theorems.CpFanSelection
+public import TopologyByExample.Theorems.FreeCpSelection
 public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenColouringFibres
@@ -2936,6 +2965,7 @@ public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.SmallSetTopology
+public import TopologyByExample.Theorems.SmallWeightPseudo
 public import TopologyByExample.Theorems.SolenoidProducts
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
 public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
@@ -3185,6 +3215,7 @@ public import TopologyByExample.Theorems.UnknotSegments
 public import TopologyByExample.Theorems.UnknotSquare
 public import TopologyByExample.Theorems.UnknotTraces
 public import TopologyByExample.Theorems.UnknotVanMill
+public import TopologyByExample.Theorems.UpperOrdinalPower
 public import TopologyByExample.Theorems.UpperProjection
 public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WeakBases
