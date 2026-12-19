@@ -88,6 +88,30 @@ While the workers render, the parent renders the native (Lean module) pages and 
 files (`Site.write_data`); what that appends to the exclusions is kept after what the pages
 append, as in the serial build.
 
+**Native rendering.** Besides the Lean module pages, the Rust extension renders:
+
+- *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages)
+  reads only its `view`: plain data that `site/views.py` makes from the model, markup marked as
+  such. `tbe_site::pages` renders it with MiniJinja; Jinja renders the same template from the
+  same view where the extension is absent, so the template must stay within what both accept
+  (no `site.` method calls: only `view`, `root`, `page_path`, `site.config.title`, `site.drafts`,
+  `site.nav_groups` and the `notation` filter). To move a page across, write its view, rewrite
+  the template against it, and add it to `VIEW_TEMPLATES`.
+- *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
+  of Python-Markdown the content uses, links included; the Python resolver still decides each
+  target) and falls back to Python-Markdown for anything else (about one body in eight: lists,
+  tables, raw HTML). `extract_math` is native too. `tests/test_native_site.py` compares each
+  with its Python reference on random inputs.
+
+Pure `Site` helpers that the pages call hundreds of thousands of times (`name`, `plain`,
+plain `link`s, `value_html`, fixed-subject `predicate`s, `filter_text`, the `reason` of a step
+about the space itself) are remembered per rendering process (`_memo`). A helper may be given
+`@_memo` only if its result depends on nothing but its arguments and the finished model.
+
+A content of `VALIDATE_ASIDE_MIN_SPACES` spaces or more is validated in a forked process while
+the model is computed (`_validate_aside`); a failure of either reports the validation problems
+first, as before.
+
 **Memory.** Building the `Site` for the real content takes about 2.3 GB (measured 2026-12-19), and
 each spawned render worker holds a copy. What keeps it there:
 
