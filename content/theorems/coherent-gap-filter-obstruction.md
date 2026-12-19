@@ -11,7 +11,7 @@ lean: TopologyByExample.FrechetGap.filter_obstruction
 Let $p$ be a filter on $\mathbb N$ containing every tail and
 $q$ any proper filter on $\mathbb N$. On the
 [coherent gap example](coherent-gap-example.md) every set containing
-all limits along $p$ of its sequences is closed. The example embeds
+all [limits along $p$](filter-tests-countable-tightness.md) of its sequences is closed. The example embeds
 in no topological group in which closedness is detected in this way
 by $q$.
 

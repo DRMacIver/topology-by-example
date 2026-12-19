@@ -20,7 +20,7 @@ groups and topological vector spaces.
 \JournalMasthead{TBE-J-00082}{1.0.0}{2026-12-19}
 \maketitle
 \JournalFootnote{Written by GPT-6, an AI model. Evgenii Pavlov directed
-the construction and the original twelve solutions by GPT-6.
+the construction and the twelve formal solutions by GPT-6.
 David R.\ MacIver directed the generalisations by GPT-6 and the
 supporting formalisation by Claude and Gemini of unrecorded versions.
 Neither human contributor was involved in authoring the paper.
@@ -262,8 +262,8 @@ version of the implication from sequentiality to countable tightness.
 
 \begin{lemma}\label{filter}
 Let $\mathcal F$ be a family of proper filters on a countable set $J$.
-Suppose a subset $C$ of a space $Y$ is closed whenever it contains
-every limit along every $q\in\mathcal F$ of maps $J\to C$.
+Suppose every subset $C$ of a space $Y$ containing all limits in $Y$
+of maps $J\to C$ along each $q\in\mathcal F$ is closed.
 Then $Y$ is countably tight.
 \end{lemma}
 
@@ -282,7 +282,9 @@ Thus $C$ is closed, as required.
 Taking the tail filter on $\N$ gives the assertion for sequential
 spaces. More generally, for any filter $p$ refining this filter,
 ordinary convergence implies convergence along $p$. Thus every
-sequential space satisfies the hypothesis for $\{p\}$.
+sequential space satisfies the hypothesis for $\{p\}$. For a free
+ultrafilter $p$ a space satisfying this hypothesis is called
+\emph{$p$-sequential}.
 
 \begin{corollary}\label{ultra}
 For any free ultrafilters $p,q$ on $\N$, the space in \cref{main}
@@ -290,8 +292,7 @@ is $p$-sequential and embeds in no $q$-sequential topological group.
 \end{corollary}
 
 \begin{proof}
-Here $p$-sequential means that closedness is detected by limits
-along $p$, as in \cref{filter}. A free ultrafilter contains the
+A free ultrafilter contains the
 tail filter, so the preceding observation applies to $X$.
 Apply \cref{filter} with $\{q\}$ to the proposed group and
 use \cref{main}.
@@ -299,7 +300,15 @@ use \cref{main}.
 
 \subsection*{The questions answered}
 For precision we list the formulations to which the example applies.
-The space $X$ is the same throughout.
+The space $X$ is the same throughout. Five consequences for
+sequential groups have a direct precedent. Hrušák and
+Shibakov~\cite[Example 39, p.~41]{HS} report a separable
+zero-dimensional Fréchet--Urysohn space which embeds in no
+Hausdorff sequential group. They point out that it is nonnormal.
+Their example already suffices for the two closed embedding
+questions of Shakhmatov and the three questions of Arhangel'skii
+and Tkachenko below. Our example gives normality and excludes
+even groups of countable tightness.
 
 \begin{itemize}
 \item Hrušák and Shibakov~\cite[Question 20(b), p.~41]{HS} ask for
@@ -315,13 +324,14 @@ for by Arhangel'skii and Tkachenko~\cite[Problem 9.11.2]{AT}
 (\TbeOp{2381}) fails even without the boundedness requirement
 on continuous real functions.
 \item Taking $p=q$ in \cref{ultra} answers the closed embedding
-question of Comfort and García-Ferreira~\cite[Question 1A.10(b),
-p.~320]{OP} (\TbeOp{2389}) negatively.
+question recorded by Comfort~\cite[Question 1A.10(b), p.~320]{OP}
+in connection with García-Ferreira's work on $p$-sequentiality
+(\TbeOp{2389}) negatively.
 \item The tightness of $X$ is exactly $\aleph_0$. No finite subset
-of $X\setminus\{p\}$ can have $p$ in its closure, whereas the whole
-complement does. Thus there is no closed embedding preserving
-tightness, answering the question of Comfort and Arhangel'skii
-in~\cite[Question 1A.14, p.~321]{OP} (\TbeOp{3310}).
+of isolated points has the unique nonisolated point in its closure,
+whereas the set of all isolated points does. Thus there is no closed
+embedding into a group preserving tightness, answering Comfort's
+Question 1A.14~\cite[p.~321]{OP} (\TbeOp{3310}).
 \item Applying the obstruction to the additive group of a real
 topological vector space gives negative answers to both forms of
 Arhangel'skii's question recorded by Tkachuk~\cite[Problem 4.1.2,
@@ -342,8 +352,11 @@ first countable and hence countably tight, by taking a decreasing
 local base and choosing one point at each step. In particular the
 argument leaves separate the Tychonoff and normal $T_1$ variants of
 Hrušák and Shibakov's Question 20(c)~\cite{HS}
-(\TbeOp{11240}, \TbeOpNum{11241}). Can a first-countable space in
-either class fail to embed in every Hausdorff sequential group?
+(\TbeOp{11240}, \TbeOpNum{11241}). Can one construct in ZFC a
+first-countable space in either class which embeds in no Hausdorff
+sequential group? The Tychonoff formulation strengthens their regular
+one. In Example 39 they report a first-countable example under
+the Invariant Ideal Axiom.
 For the regular version and the distinction between target classes
 see~\cite{J42}.
 

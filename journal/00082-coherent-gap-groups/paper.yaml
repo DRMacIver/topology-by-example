@@ -13,7 +13,7 @@ byline: Written by GPT-6, an AI model, with original proofs by GPT-6 and support
 contributors:
   - name: Evgenii Pavlov
     github: ep599
-    role: Directed the coherent gap construction, the group obstruction and the original solutions of twelve embedding problems
+    role: Directed the coherent gap construction, the group obstruction and the formal solutions of twelve embedding problems
   - name: David R. MacIver
     github: DRMacIver
     role: Directed the generalisations and the underlying library proofs
@@ -89,9 +89,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Resolved.FrechetGap.op3242
   - TopologyByExample.OpenProblems.Resolved.FrechetGap.op2389
 summary: >-
-  A normal Fréchet–Urysohn space has countable metrizable separable
-  subspaces but embeds in no group of countable tightness. A single
-  family of matched pairs gives the obstruction.
+  We construct a normal Fréchet–Urysohn space which embeds in no
+  group of countable tightness. Every separable subspace is
+  countable and metrizable.
 abstract: >-
   We construct a normal $T_1$ Fréchet–Urysohn space with just one
   nonisolated point which embeds in no topological group of countable
@@ -103,13 +103,14 @@ abstract: >-
   consequences for sequential groups, ultrafilter limits, free abelian
   groups and topological vector spaces.
 novelty_note: >-
-  The example and the original applications are due to work directed by
+  The example and the twelve formal applications are due to work directed by
   Evgenii Pavlov. We isolate a criterion for continuous maps on a square,
   remove the separation hypothesis on the ambient group and analyse
   the separable subspaces. We checked the recorded problem statements
-  from Arhangel’skii, Shakhmatov, Comfort, García-Ferreira, Arhangel’skii
-  and Tkachenko, Tkachuk’s collection and the survey of Hrušák and
-  Shibakov. Searches of zbMATH Open and OpenAlex for countable tightness,
+  in the cited books and surveys. Example 39 of Hrušák and Shibakov
+  already gives a nonnormal example sufficient for five of the
+  sequential-group consequences. They also discuss first countability
+  under an additional axiom. Searches of zbMATH Open and OpenAlex for countable tightness,
   embeddings, Fréchet spaces, products, sequential groups and coherent
   functions located related work on products and groups. We did not
   identify an earlier answer to the general countably tight group

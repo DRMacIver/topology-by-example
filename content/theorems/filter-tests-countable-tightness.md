@@ -9,7 +9,7 @@ lean: TopologyByExample.ClosedByFilters.countablyTight
 ## Statement
 
 Let $\mathcal F$ be a family of proper filters on a countable set $J$.
-Suppose every $C\subseteq X$ containing all limits of maps $J\to C$
+Suppose every $C\subseteq X$ containing all limits in $X$ of maps $J\to C$
 along the filters in $\mathcal F$ is closed. Then $X$ has
 [countable tightness](../properties/countable-tightness.md).
 

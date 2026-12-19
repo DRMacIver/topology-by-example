@@ -12,7 +12,8 @@ Let $L_i,R_i\subseteq E$ for $i\in I$ satisfy the
 [three gap conditions](coherent-graph-gap.md), with $i,j$ in place
 of the ordinal indices. Form $X$ from two disjoint copies
 $\{x_d:d\in E\}$ and $\{y_d:d\in E\}$ of the discrete set $E$ and
-one more point $p$. An open neighbourhood of $p$ must, for each
+one more point $p$. All points other than $p$ are isolated.
+An open neighbourhood of $p$ must, for each
 $i$, contain all but finitely many $x_d$ with $d\in R_i$ and
 all but finitely many $y_d$ with $d\in L_i$. These tests suffice
 for openness.

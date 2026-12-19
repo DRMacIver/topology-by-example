@@ -6,6 +6,8 @@ Evgenii Pavlov's construction in #1143 uses two families L and R of subsets of E
 
 More generally let e embed this wedge in a space M. Suppose F from the square of the wedge into a space Z is continuous at (p,p), with value z there. Require continuous operations on M × Z which, given e of one coordinate and the value of F on the matched pair, recover e of the other coordinate. At z let both return the original input. No separation assumption on either M or Z is needed. The gap puts z in the closure of all the matched values. For a fixed d, z misses the closure of the singleton value. Indeed applying the recovery map with first input fixed at e(left d) would otherwise put that point in the closure of e(right d), contrary to the embedding and the T₁ axiom. A countable subset of the values lifts to countably many labels. At the stage covering those labels, in each half one coordinate converges cofinitely to p and the other avoids a neighbourhood of p. Continuity of recovery at (e(p),z) excludes all but finitely many values from a neighbourhood of z. The singleton argument removes the exceptions. Hence Z cannot be countably tight. For the square take F to be the identity, with recovery by projections (only the value at e(p) needs to be fixed for the cofinite argument, and singletons are closed). For groups take F(x,y)=e(x)⁻¹e(y), and recover by multiplication on the right by F or its inverse.
 
+The final recovery theorem weakens this exploratory hypothesis. It uses continuity only at the marked input and imposes the singleton condition separately, so the projection argument applies directly.
+
 A separable subspace has countably many labels, because every isolated point must belong to the dense set. At a stage covering all these labels delete the left Lᵢ and the right Rᵢ. The remaining clopen part of the subspace has cofinite neighbourhoods at p by the two convergence tests. Its complements of finite sets, together with the isolated singletons of the subspace, give a countable base. Regularity and the Urysohn metrization theorem finish.
 
 ## Literature and credit
@@ -41,5 +43,9 @@ All eight library modules and the three solution modules built and passed indivi
 - frechet-no-countably-tight-group
 - filter-tests-countable-tightness
 - coherent-gap-filter-obstruction
+
+## Independent review
+
+Checked the 54 public declarations, the ten companion pages and the two follow-up questions. The independent reader verified Example 39 and Question 20 of Hrušák and Shibakov, and the questions in Comfort's chapter. Example 39 already implies the five sequential-group consequences 3292, 2857, 2381, 2803 and 3242. Its unconditional example is nonnormal. The revised paper describes the overlap, distinguishes the conditional example from the two ZFC questions and credits Comfort's actual formulations without inferring co-proposers from the chapter. Clarified ambient limits and isolated points in the theorem statements.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
