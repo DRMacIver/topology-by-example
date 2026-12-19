@@ -25,6 +25,7 @@ from .. import _query
 from .check import PageScan, _UNESCAPE_ATTR, native_page
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
 from .render import SiteError, lint_tex
+from .views import Pieces
 
 if TYPE_CHECKING:
     from .build import Site
@@ -192,9 +193,12 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
 # ----- pages rendered from views (:mod:`.views`)
 
 #: the templates that read only a view: their pages are rendered natively
-VIEW_TEMPLATES = frozenset({"catalogue_problem.html"})
+VIEW_TEMPLATES = frozenset({"catalogue_problem.html", "theorem.html"})
 #: the key of a one-entry object that stands for markup (``tbe_site::pages::HTML_KEY``)
 _HTML_KEY = "\x01h"
+#: the key of a one-entry object that stands for the strings of the view strings with the given
+#: numbers, joined, as markup (``tbe_site::pages::PIECES_KEY``; ``views.Pieces``)
+_PIECES_KEY = "\x01c"
 
 
 def _jsonable(x: Any) -> Any:
@@ -204,6 +208,8 @@ def _jsonable(x: Any) -> Any:
         return x
     if isinstance(x, Markup):
         return {_HTML_KEY: str(x)}
+    if isinstance(x, Pieces):
+        return {_PIECES_KEY: x.ids}
     if isinstance(x, (str, int)):
         return x
     if isinstance(x, dict):
@@ -222,6 +228,7 @@ def view_renderer(site: Site) -> Any:
     held = site.__dict__.get(key)
     if held is not None and held[0] == os.getpid():
         return held[1]
+    site.__dict__.pop("_view_strings_sent", None)  # (a new renderer has none of the strings)
     src, integrity = site.config.mathjax
     vendored = not _is_url(src)
     head = json.dumps({
@@ -236,18 +243,36 @@ def view_renderer(site: Site) -> Any:
     return renderer
 
 
-def render_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], out: Path, resources: bool,
-                      parallel: bool) -> list[tuple[str, PageScan | None]]:
-    """Render, write (below ``out``) and scan ``pages`` (path, template, the template's
-    arguments: views), whose templates read only their arguments; each page's path and its scan
-    (None where the native scanner leaves the page to ``html.parser``: the check reads it back),
-    in order. ``parallel``: in threads (not in a forked process)."""
+def start_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], out: Path, resources: bool,
+                     parallel: bool) -> Callable[[], list[tuple[str, PageScan | None]]]:
+    """Prepare ``pages`` (path, template, the template's arguments: views), whose templates read
+    only their arguments, for the native renderer. What is returned renders, writes (below
+    ``out``) and scans them, and returns each page's path and its scan (None where the native
+    scanner leaves the page to ``html.parser``: the check reads it back), in order; it may be
+    called on another thread, the batches of a build in the order they were prepared.
+    ``parallel``: in threads (not in a forked process)."""
     if not pages:
-        return []
+        return list
     text = json.dumps([{"path": path, "template": template, "context": _jsonable(context)}
                        for path, template, context in pages], ensure_ascii=False)
     # Python's own classification of the characters beyond ASCII
     chars = {c: c.isalnum() + 2 * c.isalpha() for c in set(text) if c > "\x7f"}
     batch = '{"chars": ' + json.dumps(chars, ensure_ascii=False) + ', "pages": ' + text + "}"
-    written = view_renderer(site).render(batch, out, resources, parallel, SiteError)
-    return [(path, None if scan is None else PageScan.of(native_page(scan))) for path, scan in written]
+    renderer = view_renderer(site)
+    strings = site.view_strings.strings
+    sent = site.__dict__.get("_view_strings_sent", 0)
+    if len(strings) > sent:
+        renderer.add_strings(strings[sent:])
+        site.__dict__["_view_strings_sent"] = len(strings)
+
+    def render() -> list[tuple[str, PageScan | None]]:
+        written = renderer.render(batch, out, resources, parallel, SiteError)
+        return [(path, None if scan is None else PageScan.of(native_page(scan))) for path, scan in written]
+
+    return render
+
+
+def render_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], out: Path, resources: bool,
+                      parallel: bool) -> list[tuple[str, PageScan | None]]:
+    """:func:`start_view_pages`, and the pages rendered."""
+    return start_view_pages(site, pages, out, resources, parallel)()

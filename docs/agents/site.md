@@ -90,13 +90,19 @@ append, as in the serial build.
 
 **Native rendering.** Besides the Lean module pages, the Rust extension renders:
 
-- *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages)
-  reads only its `view`: plain data that `site/views.py` makes from the model, markup marked as
+- *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages
+  and the theorem pages) reads only its `view`: plain data that `site/views.py` makes from the model, markup marked as
   such. `tbe_site::pages` renders it with MiniJinja; Jinja renders the same template from the
   same view where the extension is absent, so the template must stay within what both accept
   (no `site.` method calls: only `view`, `root`, `page_path`, `site.config.title`, `site.drafts`,
   `site.nav_groups` and the `notation` filter). To move a page across, write its view, rewrite
-  the template against it, and add it to `VIEW_TEMPLATES`.
+  the template against it, and add it to `VIEW_TEMPLATES`. A long list of a view, whose items
+  are few strings in many arrangements (the examples and values on a theorem's page), is a
+  `views.Pieces`: numbers of strings of the build's `StringTable` (`site.view_strings`), which
+  the renderer holds a copy of and joins itself, so the list crosses to Rust as numbers. A
+  build in one process makes the views first and hands them over in batches (`VIEW_BATCH`),
+  so that the native renderer works on them while Python renders the other pages; what making
+  a view records in the exclusions is put back where its page stands among the others.
 - *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
   of Python-Markdown the content uses, links included; the Python resolver still decides each
   target), tight bulleted and numbered lists included, and falls back to Python-Markdown for

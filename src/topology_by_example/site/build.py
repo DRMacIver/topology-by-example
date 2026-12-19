@@ -11,6 +11,7 @@ template variable, and (after writing) any internal link or anchor that does not
 from __future__ import annotations
 
 import contextlib
+from concurrent.futures import Future, ThreadPoolExecutor
 import dataclasses
 import functools
 import json
@@ -105,6 +106,9 @@ NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
 #: whether a build in one process hands each page it renders to a thread of the extension that
 #: writes and scans it (``_query.PageSink``) while the next is rendered
 PAGE_SINK = hasattr(_query, "PageSink")
+
+#: how many pages rendered from views a build in one process hands to the native renderer at once
+VIEW_BATCH = 256
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -948,7 +952,8 @@ class Site:
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
-                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos"):
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos",
+                  "_view_strings", "_view_strings_sent"):
             state.pop(k, None)
         return state
 
@@ -6035,6 +6040,9 @@ class Site:
             for rid in table:
                 if kind == "space" and table[rid].family is not None:
                     continue  # a member of a family is a section of the family's page
+                if kind == "theorem":
+                    specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._theorem_args, rid)))
+                    continue
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
         if self.journal_papers:
             specs.append(("journal/index.html", "list_journal.html", dict))
@@ -6081,6 +6089,18 @@ class Site:
             for mod in self.lean_modules:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs
+
+    def _theorem_args(self, rid: str) -> dict[str, Any]:
+        root = "../" * self.page_path("theorem", rid).count("/")
+        return {"view": views.theorem_view(self, rid, root)}
+
+    @property
+    def view_strings(self) -> views.StringTable:
+        """The strings the long lists of this process's views are made of (``views.Pieces``)."""
+        table = self.__dict__.get("_view_strings")
+        if table is None:
+            table = self.__dict__["_view_strings"] = views.StringTable()
+        return table
 
     def _catalogue_problem_args(self, entry: OpenProblemEntry) -> dict[str, Any]:
         root = "../" * entry.page_path.count("/")
@@ -6137,30 +6157,67 @@ class Site:
         # a thread of the extension writes and scans each page while the next is rendered
         sink = _query.PageSink(self._scan_resources) if PAGE_SINK and _check.NATIVE_SCAN else None
         sunk: list[str] = []
+        # the pages rendered from views are rendered by the native renderer, a batch at a time,
+        # on a thread that takes the batches in order
+        views: list[tuple[str, str, dict[str, Any]]] = []
+        batches: list[Future] = []
+        view_thread = ThreadPoolExecutor(1, thread_name_prefix="view-pages")
+
+        def send_views() -> None:
+            if views:
+                with native.HOST_LOCK:
+                    render = native.start_view_pages(self, list(views), self._staging, self._scan_resources, True)
+                views.clear()
+                batches.append(view_thread.submit(render))
+
+        specs = self.python_page_specs()
+        ex = self.exclusions
+        fields = [f.name for f in dataclasses.fields(ex)]
+        recorded: dict[str, dict[str, list]] = {}  # what making a view appended to the exclusions
         try:
-            views: list[tuple[str, str, dict[str, Any]]] = []
-            for path, template, args in self.python_page_specs():
+            for path, _, _ in specs:
+                if path in self.scans:
+                    raise SiteError(f"two pages at {path}")
+                self.scans[path] = None  # type: ignore[assignment]  # filled below
+            # The views first, so that the native renderer has their pages while this thread
+            # renders the others. What a view records in the exclusions is taken out again and
+            # put back where the page stands among the others, as ``parallel.render_pages`` does.
+            for path, template, args in specs:
                 if self.is_view_page(template):
-                    if path in self.scans:
-                        raise SiteError(f"two pages at {path}")
-                    self.scans[path] = None  # type: ignore[assignment]  # filled below
+                    before = [len(getattr(ex, name)) for name in fields]
                     with native.HOST_LOCK:
                         views.append((path, template, args()))
+                    for name, n in zip(fields, before):
+                        current = getattr(ex, name)
+                        if len(current) > n:
+                            recorded.setdefault(path, {})[name] = current[n:]
+                            del current[n:]
+                    if len(views) >= VIEW_BATCH:
+                        send_views()
+            send_views()
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    for name, items in recorded.pop(path, {}).items():
+                        current = getattr(ex, name)
+                        for x in items:
+                            if name != "links" or x not in current:  # (a link is recorded once)
+                                current.append(x)
                 elif sink is None:
                     with native.HOST_LOCK:
-                        self.render(path, template, **args())
+                        self.scans[path] = self.write_page(path, self.render_html(path, template, **args()))
                 else:
                     with native.HOST_LOCK:
-                        if path in self.scans:
-                            raise SiteError(f"two pages at {path}")
-                        self.scans[path] = None  # type: ignore[assignment]  # filled below
                         html = self.render_html(path, template, **args())
                     sink.submit(self._page_file(path), html)
                     sunk.append(path)
-            for (path, _, _), scan in zip(views, self.write_view_pages(views, parallel=True)):
-                self.scans[path] = scan
+            for batch in batches:
+                for path, scan in batch.result():
+                    if scan is None:  # one the native scanner leaves to Python
+                        scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+                    self.scans[path] = scan
         except BaseException:
-            for finish in (finish_native, *([sink.finish] if sink is not None else [])):
+            for finish in (finish_native, *([sink.finish] if sink is not None else []),
+                           lambda: view_thread.shutdown(wait=True, cancel_futures=True)):
                 try:
                     finish()  # (not left writing into a directory that is being removed)
                 except BaseException:
@@ -6173,6 +6230,7 @@ class Site:
                                                  self._scan_resources)
                 else:
                     self.scans[path] = PageScan.of(native_page(scan))
+        view_thread.shutdown()
         finish_native()
 
     def prepare_output(self, scan_resources: bool = False) -> None:

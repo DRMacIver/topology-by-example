@@ -161,6 +161,11 @@ impl PyPageRenderer {
         })
     }
 
+    /// Add to the view strings (`tbe_site::pages::PIECES_KEY`): the next numbers are theirs.
+    fn add_strings(&self, strings: Vec<String>) {
+        self.renderer.add_strings(strings);
+    }
+
     /// Render, write (below `out`) and scan the pages of `batch` (JSON: the pages and the
     /// classification of their characters); returns `(path, scan)` for each, in order.
     /// `site_error` is the build's error class, raised with the native message.

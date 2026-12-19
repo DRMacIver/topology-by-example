@@ -1,56 +1,65 @@
 {% extends "base.html" %}
-{% import "_macros.html" as m with context %}
-{% set t = rec %}
-{% block title %}{{ site.plain("theorem", rid) }}{% endblock %}
+{# Rendered from a view (views.theorem_view): the template calls nothing of the builder. #}
+{% set t = view %}
+{% block title %}{{ t.title_text }}{% endblock %}
 {% block main %}
-{{ m.crumb("theorems/index.html", "Theorems") }}
-<h1>{{ site.name("theorem", rid) }}</h1>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ root }}index.html">Home</a><span class="crumb-sep" aria-hidden="true"> › </span><a href="{{ root }}theorems/index.html">Theorems</a></nav>
 
-{% if t.kind != "general" %}<p class="statement">{{ site.statement_html(t, root) }}</p>{% endif %}
-{% if site.lean_href("theorem", rid, root) %}<p class="see-lean-line">{{ site.see_lean("theorem", rid, root) }}</p>{% endif %}
+<h1>{{ t.name }}</h1>
+
+{% if t.statement is not none %}<p class="statement">{{ t.statement }}</p>{% endif %}
+{% if t.see_lean is not none %}<p class="see-lean-line">{{ t.see_lean }}</p>{% endif %}
 
 <dl class="facts">
-  {% if t.status != "lean" %}<div><dt>Status</dt><dd>{{ site.draft_html(t.status) }}</dd></div>{% endif %}
-  <div><dt>Axioms</dt><dd>{% if t.axioms %}assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %} beyond ZFC{% else %}ZFC only{% endif %}</dd></div>
-  {% if t.kind == "transfer" %}<div><dt>Construction</dt><dd>{{ site.link("operator", t.operator, root) }}</dd></div>{% endif %}
-  {% if t.kind == "general" and (t.concerns.get("properties") or t.concerns.get("operators")) %}<div><dt>Concerns</dt><dd>{% for p in t.concerns.get("properties", ()) %}{{ site.link("property", p, root) }}{% if not loop.last or t.concerns.get("operators") %}, {% endif %}{% endfor %}{% for o in t.concerns.get("operators", ()) if site.listed("operator", o) %}{{ site.link("operator", o, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if t.status is not none %}<div><dt>Status</dt><dd>{{ t.status }}</dd></div>{% endif %}
+  <div><dt>Axioms</dt><dd>{% if t.axioms %}assumes {% for a in t.axioms %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %} beyond ZFC{% else %}ZFC only{% endif %}</dd></div>
+  {% if t.construction is not none %}<div><dt>Construction</dt><dd>{{ t.construction }}</dd></div>{% endif %}
+  {% if t.concerns is not none %}<div><dt>Concerns</dt><dd>{{ t.concerns }}</dd></div>{% endif %}
 </dl>
 
 <div class="prose">
-{{ site.body(t.body, t.path, root) }}
+{{ t.body }}
 </div>
 
-{% if t.kind == "characterisation" %}{% set cons = site.characterisation_consequences(rid, root) %}{% if cons %}
+{% if t.consequences is not none %}
 <section aria-labelledby="consequences-h">
   <h2 id="consequences-h">Consequences</h2>
-  {{ cons }}
-</section>
-{% endif %}{% endif %}
-
-{% set uses = site.theorem_uses(rid) %}
-{% set cited = site.citations("theorem", rid, skip=uses.derived_hrefs) %}
-{% if uses.impossible or uses.derived or uses.witnessed or cited %}
-<section aria-labelledby="uses-h">
-  <h2 id="uses-h">Where it is used</h2>
-  {% for sid, xs in uses.impossible %}
-  <h3>Combinations it rules out</h3>
-  <p>In {{ site.link("slice", sid, root) }}, no space is:</p>
-  <ul>{% for x in xs %}<li>{% if x.entry.axioms %}{{ site.combination_phrase(x.literals, initial=false) }}, assuming {% for a in x.entry.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{% else %}<a href="{{ root }}{{ site.href('slice', sid, 'x-' ~ sid ~ '-' ~ x.key) }}">{{ site.combination_phrase(x.literals, initial=false) }}</a>{% endif %}{% if x.theorems|length > 1 %} (together with {% for u in x.theorems if u != rid %}{{ site.theorem_ref(u, root, lean=false) }}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}. That rules out {{ 2 ** (site.studies[sid].n - x.literals|length) }} of the {{ site.studies[sid].total }} combinations of its properties.</li>{% endfor %}</ul>
-  {% endfor %}
-  {% for sid, os in uses.witnessed %}
-  <h3>Examples it describes</h3>
-  <p>Used to work out the properties of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
-  <details class="uses-list"><summary>The {{ os|length }} example{{ "s" if os|length != 1 }}</summary>
-  <ul>{{ site.witnessed_items_html(sid, os, root) }}</ul>
-  </details>
-  {% endfor %}
-  {% if uses.derived %}
-  <h3>Properties of spaces it gives</h3>
-  <ul>
-{{ site.derived_uses_html(uses.derived, root) }}  </ul>
-  {% endif %}
-  {{ m.citations(cited) }}
+  {{ t.consequences }}
 </section>
 {% endif %}
-{{ m.references(t) }}
+
+{% if t.impossible or t.derived is not none or t.witnessed or t.cited %}
+<section aria-labelledby="uses-h">
+  <h2 id="uses-h">Where it is used</h2>
+  {% for u in t.impossible %}
+  <h3>Combinations it rules out</h3>
+  <p>In {{ u.slice }}, no space is:</p>
+  <ul>{% for x in u.entries %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% endfor %}
+  {% for u in t.witnessed %}
+  <h3>Examples it describes</h3>
+  <p>Used to work out the properties of the example for {{ u.count }} of the combinations that occur in {{ u.slice }}:</p>
+  <details class="uses-list"><summary>The {{ u.count }} example{% if u.count != 1 %}s{% endif %}</summary>
+  <ul>{{ u.examples }}</ul>
+  </details>
+  {% endfor %}
+  {% if t.derived is not none %}
+  <h3>Properties of spaces it gives</h3>
+  <ul>
+{{ t.derived }}  </ul>
+  {% endif %}
+  {{ "" }}{% for g in t.cited %}
+<h3>{{ g.heading }}</h3>
+<ul class="citations">{% for x in g.places %}<li><a href="{{ root }}{{ x.href }}">{{ x.label }}</a></li>{% endfor %}</ul>
+{% endfor %}
+
+</section>
+{% endif %}
+{% if t.references %}
+<section class="references" aria-labelledby="refs-h">
+  <h2 id="refs-h">References</h2>
+  <ul class="refs">{% for r in t.references %}<li>{{ r }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
 {% endblock %}

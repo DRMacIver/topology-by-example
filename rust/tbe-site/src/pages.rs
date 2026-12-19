@@ -22,6 +22,9 @@ use crate::{Host, RenderError};
 
 /// The key of a one-entry object that stands for markup (a `Markup` of the builder).
 pub const HTML_KEY: &str = "\u{1}h";
+/// The key of a one-entry object that stands for markup made of the view strings with the
+/// given numbers (`Renderer::add_strings`), joined: the long lists of a page.
+pub const PIECES_KEY: &str = "\u{1}c";
 
 #[derive(Deserialize)]
 pub struct MathJaxData {
@@ -56,8 +59,8 @@ pub struct Batch {
     pub pages: Vec<Page>,
 }
 
-/// A JSON value as a template value.
-pub fn value(v: &serde_json::Value) -> Value {
+/// A JSON value as a template value; `strings` are the view strings.
+pub fn value(v: &serde_json::Value, strings: &[String]) -> Value {
     use serde_json::Value as J;
     match v {
         J::Null => Value::from(()),
@@ -67,14 +70,23 @@ pub fn value(v: &serde_json::Value) -> Value {
             None => Value::from(n.as_f64().unwrap_or(f64::NAN)),
         },
         J::String(s) => Value::from(s.as_str()),
-        J::Array(xs) => Value::from(xs.iter().map(value).collect::<Vec<_>>()),
+        J::Array(xs) => Value::from(xs.iter().map(|x| value(x, strings)).collect::<Vec<_>>()),
         J::Object(m) => {
             if m.len() == 1 {
                 if let Some(J::String(h)) = m.get(HTML_KEY) {
                     return Value::from_safe_string(h.clone());
                 }
+                if let Some(J::Array(ids)) = m.get(PIECES_KEY) {
+                    // (a number that is not a string's gives nothing: the builder made them)
+                    let pieces = || ids.iter().filter_map(|i| strings.get(i.as_u64()? as usize));
+                    let mut html = String::with_capacity(pieces().map(|s| s.len()).sum());
+                    pieces().for_each(|s| html.push_str(s));
+                    return Value::from_safe_string(html);
+                }
             }
-            Value::from(m.iter().map(|(k, x)| (k.clone(), value(x))).collect::<BTreeMap<String, Value>>())
+            Value::from(
+                m.iter().map(|(k, x)| (k.clone(), value(x, strings))).collect::<BTreeMap<String, Value>>(),
+            )
         }
     }
 }
@@ -83,6 +95,8 @@ struct Shared {
     tables: Tables,
     lint: TexLint,
     host: Arc<dyn Host>,
+    /// the view strings (`PIECES_KEY`)
+    strings: std::sync::RwLock<Vec<String>>,
     /// the first failure of a filter (the template engine sees only that one failed)
     failure: Mutex<Option<RenderError>>,
 }
@@ -101,6 +115,7 @@ impl Renderer {
             tables: head.notation,
             lint: TexLint::default(),
             host,
+            strings: Default::default(),
             failure: Mutex::new(None),
         });
         let mut env = crate::engine::environment(templates.to_path_buf());
@@ -124,14 +139,16 @@ impl Renderer {
                 vendored: head.mathjax.vendored,
                 sri: head.mathjax.sri,
             },
-            site: value(&head.site),
+            site: value(&head.site, &[]),
         }
     }
 
     fn page(&self, page: &Page, out: &Path, resources: bool) -> Result<Written, RenderError> {
         let root = "../".repeat(page.path.matches('/').count());
+        let strings = self.shared.strings.read().unwrap();
         let mut ctx: BTreeMap<String, Value> =
-            page.context.iter().map(|(k, v)| (k.clone(), value(v))).collect();
+            page.context.iter().map(|(k, v)| (k.clone(), value(v, &strings))).collect();
+        drop(strings);
         ctx.insert("site".into(), self.site.clone());
         ctx.insert("root".into(), Value::from(root.as_str()));
         ctx.insert("page_path".into(), Value::from(page.path.as_str()));
@@ -146,6 +163,11 @@ impl Renderer {
         })?;
         let html = self.mathjax.apply(&html, &root, false)?;
         write_and_scan(out, &page.path, &html, resources, &*self.shared.host)
+    }
+
+    /// Add to the view strings: the next numbers are theirs.
+    pub fn add_strings(&self, strings: Vec<String>) {
+        self.shared.strings.write().unwrap().extend(strings);
     }
 
     /// Render, write (below `out`) and scan every page of `batch`, in order; in threads if
