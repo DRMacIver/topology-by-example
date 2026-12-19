@@ -473,6 +473,7 @@ public import TopologyByExample.Spaces.CoSober.Basic
 public import TopologyByExample.Spaces.CoSober.VanDouwen
 public import TopologyByExample.Spaces.CoarseBetaSpace
 public import TopologyByExample.Spaces.CocountableAttachment
+public import TopologyByExample.Spaces.CocountableAxis
 public import TopologyByExample.Spaces.CocountableBouquet
 public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CocountableFibreProperties
