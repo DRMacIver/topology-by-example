@@ -1,0 +1,252 @@
+// Exact counter for the finite-sum experiment in README.md. C++20.
+// A term (requires, supplies) means a seed can be used when all its
+// requirements are selected. It then supplies the indicated coordinates.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cstdint>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+
+using Count = std::uint64_t;
+constexpr int width = 256;
+
+struct Set {
+    std::array<Count, width / 64> words{};
+
+    bool operator==(const Set&) const = default;
+    bool operator<(const Set& other) const {
+        // A strict subset must precede its superset.
+        return words < other.words;
+    }
+    bool empty() const { return *this == Set{}; }
+    void add(int i) { words[i / 64] |= Count{1} << (i % 64); }
+    bool has(int i) const { return (words[i / 64] >> (i % 64)) & 1; }
+    int size() const {
+        int n = 0;
+        for (auto w : words) n += std::popcount(w);
+        return n;
+    }
+    template<class F> void each(F visit) const {
+        for (int i = 0; i < width / 64; ++i) {
+            for (auto w = words[i]; w; w &= w - 1)
+                visit(i * 64 + std::countr_zero(w));
+        }
+    }
+    Set operator|(const Set& other) const {
+        Set result;
+        for (int i = 0; i < width / 64; ++i) result.words[i] = words[i] | other.words[i];
+        return result;
+    }
+    Set operator&(const Set& other) const {
+        Set result;
+        for (int i = 0; i < width / 64; ++i) result.words[i] = words[i] & other.words[i];
+        return result;
+    }
+    Set operator-(const Set& other) const {
+        Set result;
+        for (int i = 0; i < width / 64; ++i) result.words[i] = words[i] & ~other.words[i];
+        return result;
+    }
+};
+
+struct Term {
+    Set requires_bits, supplies;
+    bool operator==(const Term&) const = default;
+};
+
+using Terms = std::vector<Term>;
+struct State {
+    Set needed;
+    Terms terms;
+    bool operator==(const State&) const = default;
+};
+
+struct Hash {
+    std::size_t operator()(const State& state) const {
+        Count h = 0;
+        for (auto w : state.needed.words) h = h * 37 + w;
+        for (auto& t : state.terms) {
+            for (auto w : t.requires_bits.words) h = h * 97 + w;
+            for (auto w : t.supplies.words) h = h * 97 + w;
+        }
+        return h ^ (h >> 17) ^ (h >> 35);
+    }
+};
+
+Count times(Count a, Count b, int spare) {
+    if (a == 0 || b == 0) return 0;
+    if (spare >= 64 || a > (std::numeric_limits<Count>::max() >> spare) / b)
+        throw std::overflow_error("count too large");
+    return (a * b) << spare;
+}
+
+void simplify(Terms& terms) {
+    std::sort(terms.begin(), terms.end(), [](const Term& a, const Term& b) {
+        return a.requires_bits < b.requires_bits;
+    });
+    std::size_t k = 0;
+    for (auto& t : terms) {
+        if (k && terms[k - 1].requires_bits == t.requires_bits)
+            terms[k - 1].supplies = terms[k - 1].supplies | t.supplies;
+        else
+            terms[k++] = t;
+    }
+    terms.resize(k);
+    // A cheaper term covers these bits whenever a more expensive one does.
+    // Skip quadratic pruning on large subproblems.
+    if (k >= 180) return;
+    k = 0;
+    for (auto& t : terms) {
+        for (std::size_t i = 0; i < k; ++i)
+            if ((terms[i].requires_bits - t.requires_bits).empty())
+                t.supplies = t.supplies - terms[i].supplies;
+        if (!t.supplies.empty()) terms[k++] = t;
+    }
+    terms.resize(k);
+}
+
+int pivot(const Terms& terms, Set free) {
+    std::array<int, width> score{};
+    for (auto& t : terms) {
+        int weight = std::max(1, 100 / (t.requires_bits.size() + 1));
+        t.requires_bits.each([&](int i) { score[i] += weight; });
+        t.supplies.each([&](int i) { score[i] += weight / 4; });
+    }
+    int best = -1;
+    free.each([&](int i) {
+        if (best < 0 || score[i] > score[best]) best = i;
+    });
+    if (best < 0) throw std::logic_error("no branch left");
+    return best;
+}
+
+struct Counter {
+    std::unordered_map<State, Count, Hash> cache;
+    std::size_t storage = 0;
+
+    // A needed bit outside free is already selected and still needs a supplier.
+    // A needed bit in free only needs a supplier if it is selected later.
+    Count count(Terms terms, Set needed, Set free, Set forbidden = {}) {
+        int spare = 0;
+        while (true) {
+            Set satisfied, available, occurs;
+            std::size_t k = 0;
+            for (auto t : terms) {
+                if (!(t.requires_bits & forbidden).empty()) continue;
+                t.requires_bits = t.requires_bits & free;
+                t.supplies = t.supplies & needed;
+                if (t.supplies.empty()) continue;
+                if (t.requires_bits.empty()) {
+                    satisfied = satisfied | t.supplies;
+                    continue;
+                }
+                // A term whose sole remaining requirement is i supplies i
+                // whenever it is needed, so that obligation is automatic.
+                if (t.requires_bits.size() == 1)
+                    satisfied = satisfied | (t.requires_bits & t.supplies);
+                terms[k++] = t;
+                available = available | t.supplies;
+                occurs = occurs | t.requires_bits;
+            }
+            terms.resize(k);
+            needed = needed - satisfied;
+            forbidden = needed - available;
+            if (!(forbidden - free).empty()) return 0;
+            Set unused = free - (occurs | needed);
+            spare += unused.size();
+            free = free - (forbidden | unused);
+            needed = needed - forbidden;
+            if (forbidden.empty() && satisfied.empty()) break;
+        }
+        if (terms.empty()) return times(1, 1, spare);
+        simplify(terms);
+
+        // Multiply disjoint components of the incidence graph.
+        Set group = terms.front().requires_bits | terms.front().supplies;
+        Set previous;
+        do {
+            previous = group;
+            for (auto& t : terms) {
+                Set all = t.requires_bits | t.supplies;
+                if (!(group & all).empty()) group = group | all;
+            }
+        } while (group != previous);
+        if (!(needed - group).empty()) {
+            Terms left, right;
+            for (auto& t : terms)
+                ((t.supplies & group).empty() ? right : left).push_back(t);
+            Count a = count(std::move(left), needed & group, free & group);
+            Count b = count(std::move(right), needed - group, free - group);
+            return times(a, b, spare);
+        }
+
+        // Every possible supplier of a selected bit requires these bits.
+        Set forced;
+        (needed - free).each([&](int i) {
+            Set common = free;
+            for (auto& t : terms)
+                if (t.supplies.has(i)) common = common & t.requires_bits;
+            forced = forced | common;
+        });
+        if (!forced.empty())
+            return times(count(std::move(terms), needed, free - forced), 1, spare);
+
+        // After pruning, the remaining free set is determined by the terms.
+        Set occurs;
+        for (auto& t : terms) occurs = occurs | t.requires_bits;
+        spare += (free - occurs).size();
+        free = occurs;
+        State key{needed, std::move(terms)};
+        if (auto it = cache.find(key); it != cache.end()) return times(it->second, 1, spare);
+        Set bit;
+        bit.add(pivot(key.terms, free));
+        Count a = count(key.terms, needed - bit, free - bit, bit);
+        Count b = count(key.terms, needed, free - bit);
+        if (a + b < a) throw std::overflow_error("count too large");
+        if (storage >= 13000000) {
+            cache.clear();
+            storage = 0;
+        }
+        if (key.terms.size() > 2) {
+            storage += key.terms.size() + 2;
+            cache.emplace(std::move(key), a + b);
+        }
+        return times(a + b, 1, spare);
+    }
+};
+
+// Read one or more matrices. The last column is a required marker if flagged.
+int main() {
+    int n, m, marker;
+    while (std::cin >> n >> m >> marker) {
+        if (n < 1 || n > width || m < 0 || (marker != 0 && marker != 1))
+            throw std::invalid_argument("bad dimensions");
+        Set all, free;
+        for (int i = 0; i < n; ++i) {
+            all.add(i);
+            if (i < n - marker) free.add(i);
+        }
+        Terms terms;
+        bool omit_empty = !marker;
+        for (int k = 0; k < m; ++k) {
+            std::string s;
+            if (!(std::cin >> s) || int(s.size()) != n || s.find_first_not_of("01?") != s.npos)
+                throw std::invalid_argument("bad seed");
+            Term t;
+            for (int i = 0; i < n; ++i) {
+                if (s[i] != '0') t.requires_bits.add(i);
+                if (s[i] == '1') t.supplies.add(i);
+            }
+            if (t.requires_bits.empty()) omit_empty = false;
+            terms.push_back(t);
+        }
+        Count result = Counter{}.count(std::move(terms), all, free);
+        std::cout << result - omit_empty << std::endl;
+    }
+}

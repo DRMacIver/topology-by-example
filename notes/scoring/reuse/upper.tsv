@@ -1,0 +1,55 @@
+source	clause (disjunction)	additional ZFC exclusions	additional conditional exclusions
+TopologyByExample.OpenProblems.Solutions.CdhSeparation.metrizable_of_secondCountable_cdh	~second-countable ~countable-dense-homogeneous metrizable	4552754197824	0
+TBE-OP-9049	~admits-topological-group-structure ~contractible locally-path-connected	6571619980	1971280856
+TBE-OP-10839	~corson-compact ~locally-connected locally-path-connected	914387032	321219008
+TBE-OP-9922	~linearly-orderable ~separable has-countable-dispersion-set	950060	0
+TBE-OP-11083	~extremally-disconnected ~sequentially-compact countable-chain-condition	1175021641732688	510868838833440
+TBE-OP-8313	~pseudocompact ~submetrizable cardinality-at-most-2-to-c	68465029253344	34617465316032
+TopologyByExample.weightAtMostContinuum_of_sigmaCompactSpace_of_perfectlyNormalSpace	~perfectly-normal ~sigma-compact weight-at-most-c	449318393776	0
+TopologyByExample.DispersionSetWellFiltered.wellFilteredSpace	~unique-sequential-limits ~has-countable-dispersion-set well-filtered	1203109830394816	200445698910094
+TopologyByExample.LocallyArcConnectedSpace.of_kcSpace	~kc-space ~locally-injectively-path-connected locally-arc-connected	29038082743936628	8732377570928400
+kolmogorov-quotient/12	aspherical ~countable ~gdelta-space	1411187186848	1411187186848
+kolmogorov-quotient/21	~anticompact aspherical ~open-orbits	70154965882944	20498954340624
+kolmogorov-quotient/9	~collectionwise-normal countably-compact ~locally-relatively-compact ~pseudocompact	614866255527792	298179046786420
+TBE-OP-6987	~countably-compact ~perfectly-normal countable-chain-condition	55298326272	11988332160
+TBE-OP-7580	~corson-compact ~homogeneous first-countable	272607072	136303936
+TBE-OP-8967	~admits-topological-group-structure ~contains-beta-nat ~extremally-disconnected	4301531	3985823
+TBE-OP-9184	~biconnected ~limit-point-compact countably-paracompact	2094783704474	823631030678
+TBE-OP-9480	~locally-relatively-compact ~sigma-locally-finite-base countably-paracompact	18190213444048	6138030419884
+TBE-OP-9547	~alexandrov ~fixed-point-property baire	1949402822	578311278
+TBE-OP-9687	~extremally-disconnected ~sequential locally-connected	1731737378948528	421102854066750
+TBE-OP-9786	~cardinality-c ~linearly-orderable weight-at-most-c	63622786	0
+TBE-OP-9897	~admits-topological-group-structure ~linearly-orderable hereditarily-paracompact	9108	2906
+TBE-OP-10314	~cw-complex ~has-countable-dispersion-set frechet-urysohn	391936	61440
+TBE-OP-10444	~linearly-orderable ~perfectly-normal metacompact	18207688	4952460
+TBE-OP-10550	~anticompact ~locally-relatively-compact hereditarily-paracompact	68363592	26977888
+TBE-OP-10755	~fully-t4 has-nontrivial-convergent-sequence well-filtered	22529701834656	11239928066684
+TBE-OP-11071	~anticompact ~locally-relatively-compact sigma-locally-finite-base	32629728	11953782
+TopologyByExample.OpenProblems.Solutions.AgyProfilesBetaSeqCompact.not_containsBetaNat_of_kcSpace_seqCompactSpace	~kc-space ~sequentially-compact ~contains-beta-nat	9884378643204	9884378643204
+TopologyByExample.OpenProblems.Solutions.AgyProfilesBetaSeqCompact.not_containsBetaNat_of_r1Space_seqCompactSpace	~r1 ~sequentially-compact ~contains-beta-nat	12821613475536	12821613475536
+TopologyByExample.FiniteT0.fixedPointProperty_of_rationallyAcyclicSpace	~finite ~t0 ~rationally-acyclic fixed-point-property	800	800
+TopologyByExample.FiniteT0.contractibleSpace_of_admitsHSpaceStructure	~finite ~t0 ~connected ~h-space contractible	1096	1096
+TopologyByExample.FinitePoset.discreteTopology_of_not_homeomorphismFixedPointProperty	~finite ~t0 ~completely-normal ~semiregular ~abelian-homeomorphism-group homeomorphism-fixed-point-property discrete	2	2
+CH/0/5	~weight-at-most-c ~p-space ~cardinality-aleph-one cardinality-less-than-c well-based	2054402739540714	0
+CH/5/5	~lindelof ~extremally-disconnected ~cardinality-at-most-2-to-c ~cardinality-aleph-one cardinality-less-than-c countable-chain-condition	4779621072685976	0
+CH/8/5	~weight-at-most-c ~hereditarily-lindelof ~cardinality-aleph-one ~biconnected cardinality-less-than-c has-countable-dispersion-set	3308441990220	0
+CH/11/5	~t2 ~locally-compact ~countable-chain-condition ~completely-normal ~cardinality-aleph-one cardinality-less-than-c countable-tightness	33003954018	0
+one-point-compactification/0	~almost-discrete ~cech-complete ~compact-open-basis frechet-urysohn	1272	0
+one-point-compactification/1	~abelian-homeomorphism-group ~cardinality-aleph-one cardinality-c ~cech-complete ~compact-open-basis	39302928	0
+one-point-compactification/2	~2-markov-menger ~cech-complete ~compact-open-basis countable-pi-character ~frechet-urysohn	1009008	286200
+one-point-compactification/3	~2-markov-menger ~abelian-homeomorphism-group ~admits-topological-group-structure ~baire below-measurable contains-beta-nat	937912	209632
+one-point-compactification/4	~2-markov-menger ~cech-complete ~core-compact countable-pi-character ~embeds-in-w-group	5866164144	2536351600
+one-point-compactification/5	~2-markov-menger abelian-homeomorphism-group admits-topological-group-structure ~bihomogeneous ~cardinality-at-most-c cardinality-c ~cech-complete	96320	0
+kolmogorov-quotient/6	2-markov-menger ~acyclic ~countable-dimensional ~countable-homeomorphism-group ~countably-compact ~extremally-disconnected ~pseudonormal	22024707260	8875599420
+kolmogorov-quotient/7	~admits-topological-group-structure ~anticompact torsion-free-fundamental-group	996733728	441223664
+kolmogorov-quotient/8	abelian-fundamental-group ~euler-characteristic-zero ~extremally-disconnected ~r1	556343380665320	179187876977064
+kolmogorov-quotient/10	~connected countably-compact ~has-countable-dispersion-set ~limit-point-compact ~locally-relatively-compact ~normal	9028121469824	4088253188544
+kolmogorov-quotient/11	~acyclic ~basically-disconnected ~closed-discrete-continuum ~countable-homeomorphism-group ~locally-relatively-compact ~pseudonormal	8063721438304	4261043391856
+kolmogorov-quotient/13	~collectionwise-normal countable-tightness ~gdelta-space ~pseudoradial	14035716932136	5404243756224
+kolmogorov-quotient/15	~admits-topological-group-structure alexandrov ~k2-space ~p-space	326480	108564
+kolmogorov-quotient/16	~bihomogeneous ~collectionwise-normal ~countable-k-network k2-space ~pseudoradial	1662691680	623501928
+kolmogorov-quotient/17	2-markov-menger ~acyclic ~anticompact ~gdelta-space	334017157896	80051003912
+kolmogorov-quotient/18	~completely-normal countable-tightness ~gdelta-space ~k2-space	15096973958952	5360423028768
+kolmogorov-quotient/19	~collectionwise-normal ~gdelta-space ~k2-space sequential	9529158793416	3367947219132
+kolmogorov-quotient/20	aspherical ~coherent ~has-countable-dispersion-set ~locally-pseudometrizable	5760594830720	1197119905696
+kolmogorov-quotient/22	alpha-1 ~basically-disconnected ~completely-regular ~countable-chain-condition ~pseudoradial	4367049040	1207958110
