@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11273
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.cylinderHeights
+points: 10
+notes: >-
+  The lower-ray strip with retained cylinders is core-compact and k-Menger.
+  The whole-cylinder compact sets obstruct every Markov strategy.
