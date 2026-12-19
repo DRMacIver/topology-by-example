@@ -171,6 +171,36 @@ KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
 #: "monograph", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
 OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 
+#: the table of the listed content that holds each kind of record
+_RECORD_TABLES = {"property": "properties", "space": "spaces", "theorem": "theorems", "operator": "operators",
+                  "axiom": "axioms", "slice": "slices", "problem": "open_problems", "family": "families"}
+
+
+def _memo(method):
+    """Remember a :class:`Site` method's results by its arguments, for one that depends on nothing
+    but them and the finished model (the pages ask the same names, links and phrases hundreds of
+    thousands of times). An error is raised again by each call; unhashable arguments are not
+    remembered. Each rendering process has its own memory (it is not pickled)."""
+    name = method.__name__
+
+    @functools.wraps(method)
+    def remembered(self, *args, **kwargs):
+        key = (args, tuple(kwargs.items())) if kwargs else args
+        try:
+            cache = self.__dict__["_memos"][name]
+        except KeyError:
+            cache = self.__dict__.setdefault("_memos", {}).setdefault(name, {})
+        try:
+            return cache[key]
+        except KeyError:
+            out = cache[key] = method(self, *args, **kwargs)
+            return out
+        except TypeError:  # an unhashable argument
+            return method(self, *args, **kwargs)
+
+    return remembered
+
+
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
@@ -786,13 +816,17 @@ class Site:
         self.env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
         self.env.filters["notation_text"] = notation_text
 
+    @property
+    def _reasons(self) -> dict:
+        return self.__dict__.setdefault("_memos", {}).setdefault("reason", {})
+
     def __getstate__(self) -> dict:
         """For a page-rendering worker started without ``fork``: everything but the renderer and the
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
-                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer"):
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos"):
             state.pop(k, None)
         return state
 
@@ -1744,12 +1778,10 @@ class Site:
         return f"{d}/{rid}.html"
 
     def record(self, kind: str, rid: str):
-        table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
-                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                 "problem": self.c.open_problems, "family": self.c.families}[kind]
-        if rid not in table:
+        rec = getattr(self.c, _RECORD_TABLES[kind]).get(rid)
+        if rec is None:
             raise SiteError(f"reference to unknown {kind} {rid!r}")
-        return table[rid]
+        return rec
 
     def href(self, kind: str, rid: str, fragment: str | None = None) -> str:
         rec = self.record(kind, rid)
@@ -2021,6 +2053,7 @@ class Site:
 
     # ----- names and links (used by templates)
 
+    @_memo
     def name(self, kind: str, rid: str) -> Markup:
         if kind == "slice" and rid in self.monograph_by_slice:
             return Markup(escape(self.monograph_by_slice[rid].short_title))
@@ -2031,6 +2064,7 @@ class Site:
         """A result's short title (it has no page of its own: it is a section of its space's page)."""
         return self.renderer.inline(r.name, f"result {r.key}")
 
+    @_memo
     def plain(self, kind: str, rid: str) -> str:
         """A name as plain text, for places that cannot hold markup (the ``<title>`` element,
         ``title=`` attributes): its TeX rendered as Unicode text ($G_\\delta$ as "Gδ")."""
@@ -2039,8 +2073,14 @@ class Site:
         return plain_text(self.record(kind, rid).name, f"{kind} {rid}")
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
+        if fragment is None and text is None:
+            return self._plain_link(kind, rid, root)
         label = self.name(kind, rid) if text is None else text
         return Markup(f'<a href="{escape(root + self.href(kind, rid, fragment))}">{escape(label)}</a>')
+
+    @_memo
+    def _plain_link(self, kind: str, rid: str, root: str) -> Markup:
+        return Markup(f'<a href="{escape(root + self.href(kind, rid))}">{escape(self.name(kind, rid))}</a>')
 
     def study_link_lower(self, sid: str, root: str, fragment: str | None = None) -> Markup:
         """A link to a study named inside a sentence, after "the study of": its name with a
@@ -2273,6 +2313,23 @@ class Site:
         d = cell.derivation
         if d is None or d.asserted or cell.value == "independent":
             return None
+        # A step all about the space itself, by a theorem whose side conditions are the space's,
+        # reads the same for every space ("because it is separable"): by its theorem and premises.
+        key = None
+        if all(s == cell.space for s, _, _ in d.premises):
+            t = self.full.theorems[d.theorem]
+            if t.kind != "transfer" and all(role in (None, "result") for role, _ in t.conditions):
+                key = (d.theorem, tuple((q, v) for _, q, v in d.premises))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+        out = self._reason(cell)
+        if key is not None:
+            self._reasons[key] = out
+        return out
+
+    def _reason(self, cell: Cell) -> Markup:
+        d = cell.derivation
         groups = self._step_groups(cell)
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
@@ -2648,6 +2705,7 @@ class Site:
         return Markup('<span class="nv nv-{}"><span class="nv-mark" aria-hidden="true">{}</span> {}</span>').format(
             state, mark, text or label)
 
+    @_memo
     def value_html(self, value: str, compact: bool = False) -> Markup:
         glyph = {"true": "✓", "false": "✗", "independent": "⊥", "unknown": "?"}[value]
         word = GRID_WORD[value]
@@ -2982,6 +3040,17 @@ class Site:
 
     def predicate(self, pid: str, value: bool, subject: Any = None, root: str | None = None,
                   initial: bool = False, form: str = "singular") -> Markup:
+        # the few fixed subjects ("it", "this space", none) are asked for again and again
+        if subject is None or (type(subject) is str and len(subject) < 16):
+            return self._predicate_fixed(pid, value, subject, root, initial, form)
+        return self._predicate(pid, value, subject, root, initial, form)
+
+    @_memo
+    def _predicate_fixed(self, pid, value, subject, root, initial, form) -> Markup:
+        return self._predicate(pid, value, subject, root, initial, form)
+
+    def _predicate(self, pid: str, value: bool, subject: Any, root: str | None, initial: bool,
+                   form: str) -> Markup:
         """A property as a predicate of a space, from its recorded forms: "is (not) compact",
         "satisfies (does not satisfy) the countable chain condition". With ``subject``, the clause
         starts with it; without one, the predicate stands alone, as the adjective where there is
@@ -4222,6 +4291,7 @@ class Site:
         i = order.index(sid)
         return (order[i - 1] if i > 0 else None, order[i + 1] if i + 1 < len(order) else None)
 
+    @_memo
     def filter_text(self, kind: str, rid: str) -> str:
         """What a listing's filter box matches an item against: its name and aliases, as text."""
         rec = self.record(kind, rid)
