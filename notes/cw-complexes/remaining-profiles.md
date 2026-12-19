@@ -6,6 +6,54 @@ are homotopy invariants. The other seven start with the fixed-point
 property. The arguments below are research notes. They supply no extra
 witnesses or exclusions to that count.
 
+## The remaining classification problem
+
+Which assignments in the monograph's index of unresolved profiles occur
+on compact connected CW-complexes? The index specifies the problem for
+each assignment, including the negatives. In version 0.8.0 the bounds
+are 243 and 443. All eight candidates of dimension at most one and all
+twelve acyclic candidates occur. The following disjoint parts of the
+remaining problem are counted at the first applicable line.
+
+| Condition | Count |
+| --- | ---: |
+| Homogeneous, Euler characteristic zero, every homeomorphism has a fixed point | 46 |
+| Other homogeneous complexes | 80 |
+| Aspherical | 32 |
+| Fixed-point property and Euler characteristic zero | 30 |
+| Other complexes with the fixed-point property | 4 |
+| Remaining complexes | 8 |
+
+The last eight are H-spaces with torsion in integral homology. Their
+fundamental groups are either trivial or infinite torsion-free abelian.
+In each case there are four choices for finiteness of the orbit set
+and the homeomorphism fixed-point property. These counts measure what
+is missing from this study. They make no assertion about which cases
+are open in the literature.
+
+### A construction to investigate
+
+The finite-space work on attaching a Klein bottle suggests a route to
+the four cases in the penultimate line. Glue the boundary of a Möbius
+band to the [generator circle](../../content/spaces/higman-four-block-complex/abelian-fundamental-group.md)
+$S_0$ in the four-block complex.
+The two maps on fundamental groups are injective, one by the Higman
+presentation and one by multiplication by two. Thus the union is
+aspherical with torsion-free fundamental group. Mayer–Vietoris gives
+first homology cyclic of order two and zero higher homology.
+
+Taking the product with the suspension of the real projective plane
+preserves rational acyclicity and introduces higher homotopy. Taking
+the product instead with the complex projective plane gives rational
+cohomology ring $\mathbb Q[x]/(x^3)$ with $|x|=2$. Every self-map has
+Lefschetz number $1+d+d^2>0$ where $d$ is its multiplier in degree two.
+Both products are nonhomogeneous, as one sees from the different local
+dimensions in the interiors of the band and of a top simplex in the
+four-block complex. Triangulation gives finitely many homeomorphism
+orbits. Attaching an oscillating cylinder to a prism gives the other
+orbit choice, preserving the Lefschetz calculation. These constructions
+still require checked realisations and proofs of their full profiles.
+
 ## A single manifold question
 
 [Can a nontrivial compact connected homogeneous aspherical CW-complex be
