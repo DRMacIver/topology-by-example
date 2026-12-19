@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5793
+resolution: equivalent
+equivalent_to: TBE-OP-1777
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CdhProblemEquivalences.op5793_iff_op1777"
+points: 60
+notes: >-
+  On a metric continuum separability is automatic. Supported homeomorphisms give
+  the same local homogeneity condition whether formulated using neighbourhoods
+  or a basis. A singleton satisfies the conclusion.
