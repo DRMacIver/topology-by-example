@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.SorgenfreyCone.not_secondCountableTopology
+lean: TopologyByExample.LiphamCone.SorgenfreyCone.not_secondCountableTopology
 ---
 ## Proof
 

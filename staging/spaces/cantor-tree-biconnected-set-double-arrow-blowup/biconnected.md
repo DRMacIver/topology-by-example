@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubleArrowPlanar.biconnectedSpace
+lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.biconnectedSpace
 ---
 ## Proof
 

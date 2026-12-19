@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CantorCubePlanar.hasCountableDispersionSet
+lean: TopologyByExample.LiphamGlued.CantorCubePlanar.hasCountableDispersionSet
 ---
 ## Proof
 

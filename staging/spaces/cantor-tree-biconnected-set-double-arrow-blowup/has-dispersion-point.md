@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.DoubleArrowPlanar.not_hasDispersionPoint
+lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.not_hasDispersionPoint
 ---
 ## Proof
 

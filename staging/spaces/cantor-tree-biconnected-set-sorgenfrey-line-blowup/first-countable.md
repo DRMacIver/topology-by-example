@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SorgenfreyPlanar.firstCountableTopology
+lean: TopologyByExample.LiphamGlued.SorgenfreyPlanar.firstCountableTopology
 ---
 ## Proof
 

@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.CantorCubePlanar.not_hasDispersionPoint
+lean: TopologyByExample.LiphamGlued.CantorCubePlanar.not_hasDispersionPoint
 ---
 ## Proof
 

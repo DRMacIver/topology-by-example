@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.SorgenfreyCone.not_hasDispersionPoint
+lean: TopologyByExample.LiphamCone.SorgenfreyCone.not_hasDispersionPoint
 ---
 ## Proof
 

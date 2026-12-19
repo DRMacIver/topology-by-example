@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CantorCubePlanar.paracompactSpace
+lean: TopologyByExample.LiphamGlued.CantorCubePlanar.paracompactSpace
 ---
 ## Proof
 

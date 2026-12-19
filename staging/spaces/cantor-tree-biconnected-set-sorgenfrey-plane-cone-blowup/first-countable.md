@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SorgenfreyPlaneCone.firstCountableTopology
+lean: TopologyByExample.LiphamCone.SorgenfreyPlaneCone.firstCountableTopology
 ---
 ## Proof
 

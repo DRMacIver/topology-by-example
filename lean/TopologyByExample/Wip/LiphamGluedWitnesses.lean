@@ -26,8 +26,18 @@ Hausdorff once `D` has two points, it is not locally connected when `X ∖ {p}` 
 nonempty open sets, and first countability and Lindelöfness are inherited from `X` and `D`
 jointly.
 
-Over the planar Cantor tree set this gives the separable, non-Hausdorff Lipham space
-`GluedSorgenfrey` (the fibre is the Sorgenfrey line), with row `000001100010?100000`.
+Over a metric base, the glued blow-up is paracompact exactly when `D` is compact
+(`LiphamGlued.Glued.paracompactSpace`, `LiphamGlued.Glued.not_paracompactSpace`).
+
+## Main results
+
+Over the planar Cantor tree set this gives three separable, non-Hausdorff Lipham spaces:
+* `LiphamGlued.SorgenfreyPlanar` (fibre the Sorgenfrey line), row `000001100010?100000`;
+* `LiphamGlued.DoubleArrowPlanar` (fibre the double arrow), row `000001100011?100000`;
+* `LiphamGlued.CantorCubePlanar` (fibre the Cantor cube `2 ^ ω₁`), row `000000100011?100000`.
+
+`LiphamGlued.sorgenfreyLine_nontrivial` is the one global `Nontrivial ℝₗ` instance used by the
+Lipham files.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -38,6 +48,8 @@ Deklan Webster.
 open Set Topology TopologicalSpace Filter
 
 namespace TopologyByExample
+
+namespace LiphamGlued
 
 /-- The space `X` with the point `p` replaced by a copy of the space `D`. -/
 def Glued (X : Type*) (p : X) (D : Type*) : Type _ := MultipliedPoint X p D
@@ -575,12 +587,13 @@ section Witnesses
 
 open MetricZFC LiphamDoubled SorgenfreyLine
 
+/-- The Sorgenfrey line is nontrivial. -/
+instance sorgenfreyLine_nontrivial : Nontrivial ℝₗ := toReal.injective.nontrivial
+
 /-- The planar Lipham space with the point `planarPoint` blown up into a Sorgenfrey line. -/
 abbrev SorgenfreyPlanar := Glued Planar planarPoint ℝₗ
 
 namespace SorgenfreyPlanar
-
-instance : Nontrivial ℝₗ := toReal.injective.nontrivial
 
 theorem nontrivial : Nontrivial SorgenfreyPlanar := Glued.nontrivial
 
@@ -804,5 +817,7 @@ theorem not_countableDenseHomogeneousSpace : ¬CountableDenseHomogeneousSpace Ca
 end CantorCubePlanar
 
 end Witnesses
+
+end LiphamGlued
 
 end TopologyByExample

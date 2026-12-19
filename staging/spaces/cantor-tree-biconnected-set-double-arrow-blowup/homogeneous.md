@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.DoubleArrowPlanar.not_homogeneousSpace
+lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.not_homogeneousSpace
 ---
 ## Proof
 

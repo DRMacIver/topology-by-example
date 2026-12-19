@@ -4,11 +4,11 @@ construction: base
 conditions:
   - condition: nonempty
     status: lean
-    lean: TopologyByExample.DoubleArrowPlanar.nontrivial
-    lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.DoubleArrowPlanar.nontrivial"
-  - {condition: nontrivial, status: lean, lean: TopologyByExample.DoubleArrowPlanar.nontrivial}
+    lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.nontrivial
+    lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.LiphamGlued.DoubleArrowPlanar.nontrivial"
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.nontrivial}
 lean:
-  type: TopologyByExample.DoubleArrowPlanar
+  type: TopologyByExample.LiphamGlued.DoubleArrowPlanar
   module: TopologyByExample.Wip.LiphamGluedWitnesses
 forms:
   subject: "the cantor tree biconnected set double arrow blowup"

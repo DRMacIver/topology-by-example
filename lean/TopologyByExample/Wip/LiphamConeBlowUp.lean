@@ -31,6 +31,20 @@ oscillating curve is reused from that file.
 * `ConeBlowUp.not_hasDispersionPoint`: if `M` is infinite and `M ∖ {p, q}` is preconnected for
   every `q`, the blow-up has no dispersion point.
 * Transfer of `T₀` through complete normality from `D`, and their reflection back to `D`.
+* `ConeBlowUp.perfectlyNormalSpace`, `ConeBlowUp.firstCountableTopology`,
+  `ConeBlowUp.separableSpace`, `ConeBlowUp.lindelofSpace`, `ConeBlowUp.metrizableSpace`,
+  `ConeBlowUp.baireSpace`: perfect normality, first countability and metrizability from `D`;
+  separability from `M`; Lindelöfness from both; the Baire property over a completely metrizable
+  `M`. The `_of_not` lemmas reflect the failure of perfect normality, (complete) metrizability,
+  first and second countability, Lindelöfness and paracompactness from `D`, and
+  `not_separableSpace_of_not_base`, `not_lindelofSpace_of_not_base` those of separability and
+  Lindelöfness from `M`.
+* `ConeBlowUp.not_sigmaCompactSpace`, `ConeBlowUp.not_compactSpace`,
+  `ConeBlowUp.not_locallyConnectedSpace`: over a nondegenerate biconnected base.
+* `ConeBlowUp.not_homogeneousSpace`, `ConeBlowUp.not_countableDenseHomogeneousSpace`,
+  `ConeBlowUp.not_homogeneousSpace_of_isCompletelyMetrizableSpace`: if some point of `D` has no
+  metrizable (completely metrizable, over a completely metrizable `M`) open neighbourhood, the
+  blow-up is not homogeneous, and not countable dense homogeneous over a separable `M`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.

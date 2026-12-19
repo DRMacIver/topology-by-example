@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubleArrowPlanar.hasCountableDispersionSet
+lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.hasCountableDispersionSet
 ---
 ## Proof
 

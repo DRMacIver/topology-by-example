@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CantorCubePlanar.lindelofSpace
+lean: TopologyByExample.LiphamGlued.CantorCubePlanar.lindelofSpace
 ---
 ## Proof
 

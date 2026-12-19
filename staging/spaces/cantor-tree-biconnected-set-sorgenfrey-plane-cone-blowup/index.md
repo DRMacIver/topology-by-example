@@ -4,11 +4,11 @@ construction: base
 conditions:
   - condition: nonempty
     status: lean
-    lean: TopologyByExample.SorgenfreyPlaneCone.nontrivial
-    lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.SorgenfreyPlaneCone.nontrivial"
-  - {condition: nontrivial, status: lean, lean: TopologyByExample.SorgenfreyPlaneCone.nontrivial}
+    lean: TopologyByExample.LiphamCone.SorgenfreyPlaneCone.nontrivial
+    lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.LiphamCone.SorgenfreyPlaneCone.nontrivial"
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.LiphamCone.SorgenfreyPlaneCone.nontrivial}
 lean:
-  type: TopologyByExample.SorgenfreyPlaneCone
+  type: TopologyByExample.LiphamCone.SorgenfreyPlaneCone
   module: TopologyByExample.Wip.LiphamConeWitnesses
 forms:
   subject: "the cantor tree biconnected set sorgenfrey plane cone blowup"

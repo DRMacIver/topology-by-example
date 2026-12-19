@@ -134,7 +134,9 @@ theorem point_notMem : point ∉ core := by
 theorem not_isOpen_singleton : ¬IsOpen ({point} : Set Base) :=
   not_isOpen_singleton_of_preconnectedSpace _
 
-instance point_neBot : (𝓝[≠] point).NeBot := neBot_of_not_isOpen not_isOpen_singleton
+theorem point_neBot : (𝓝[≠] point).NeBot := neBot_of_not_isOpen not_isOpen_singleton
+
+attribute [local instance] point_neBot
 
 /-- A continuous surjection reflects σ-compactness failures. -/
 theorem not_sigmaCompactSpace_of_surjective {Z : Type*} [TopologicalSpace Z] {f : Z → Base}

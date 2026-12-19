@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.SorgenfreyPlanar.not_hasDispersionPoint
+lean: TopologyByExample.LiphamGlued.SorgenfreyPlanar.not_hasDispersionPoint
 ---
 ## Proof
 

@@ -11,9 +11,9 @@ public import TopologyByExample.Wip.LiphamSeparationWitnesses
 # Port bouquets of the uniform metric bridge tree over normal fibres
 
 The port bouquet of copies of the uniform metric bridge tree over a normal fibre `B` is normal,
-and it is perfectly normal or paracompact exactly as `B` is (the fibre embeds as a closed
-subspace). Over `ω₁` and over Bing's example H this gives two more Lipham spaces, both meagre in
-themselves, without a countable dispersion set and not first countable.
+and it is perfectly normal exactly as `B` is; it is not paracompact when `B` is not (the fibre
+embeds as a closed subspace). Over `ω₁` and over Bing's example H this gives two more Lipham
+spaces, both meagre in themselves, without a countable dispersion set and not first countable.
 
 ## Main declarations
 

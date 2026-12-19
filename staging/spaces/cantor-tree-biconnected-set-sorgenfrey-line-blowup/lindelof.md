@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SorgenfreyPlanar.lindelofSpace
+lean: TopologyByExample.LiphamGlued.SorgenfreyPlanar.lindelofSpace
 ---
 ## Proof
 

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubleArrowPlanar.lindelofSpace
+lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.lindelofSpace
 ---
 ## Proof
 

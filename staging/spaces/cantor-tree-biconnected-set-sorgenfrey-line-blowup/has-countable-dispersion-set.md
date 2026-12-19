@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SorgenfreyPlanar.hasCountableDispersionSet
+lean: TopologyByExample.LiphamGlued.SorgenfreyPlanar.hasCountableDispersionSet
 ---
 ## Proof
 

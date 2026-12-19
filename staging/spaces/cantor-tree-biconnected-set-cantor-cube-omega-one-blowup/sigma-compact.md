@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.CantorCubePlanar.not_sigmaCompactSpace
+lean: TopologyByExample.LiphamGlued.CantorCubePlanar.not_sigmaCompactSpace
 ---
 ## Proof
 

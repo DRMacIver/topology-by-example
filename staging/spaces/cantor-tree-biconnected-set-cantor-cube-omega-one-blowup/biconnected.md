@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CantorCubePlanar.biconnectedSpace
+lean: TopologyByExample.LiphamGlued.CantorCubePlanar.biconnectedSpace
 ---
 ## Proof
 

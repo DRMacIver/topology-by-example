@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubleArrowPlanar.firstCountableTopology
+lean: TopologyByExample.LiphamGlued.DoubleArrowPlanar.firstCountableTopology
 ---
 ## Proof
 

@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.TinyBundle043
-public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Spaces.NaturalsContinuumPower
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -34,8 +34,8 @@ set, because the planar space is widely connected.
   fibre the rationals, row `1111110010011100001`.
 * `LiphamCone.not_isCountablyGenerated_nhds_pi`: an uncountable power of `ℕ` is first countable at
   no point.
-* `LiphamCone.NatPowerCone`: the blow-up of the planar space with fibre `ℕ ^ 𝔠`, realised as
-  `(ℕ → Bool) → ℕ`, row `111000100000?100000`.
+* `LiphamCone.NatPowerCone`: the blow-up of the planar space with fibre `ℕ ^ 𝔠`, the library's
+  `NaturalsContinuumPower`, row `111000100000?100000`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -87,14 +87,6 @@ attribute [local instance] planar_infinite
 
 /-! ### Fibres -/
 
-theorem sorgenfreyLine_regularSpace : RegularSpace ℝₗ := inferInstance
-
-theorem sorgenfreyLine_perfectlyNormalSpace : PerfectlyNormalSpace ℝₗ :=
-  perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
-
-theorem sorgenfreyLine_not_metrizableSpace : ¬MetrizableSpace ℝₗ := fun _ ↦
-  SorgenfreyLine.not_secondCountableTopology inferInstance
-
 /-- No open neighbourhood of a point of the Sorgenfrey plane is metrizable: its horizontal slice
 would be a metrizable open neighbourhood in the Sorgenfrey line. -/
 theorem sorgenfreyPlane_not_metrizableSpace_of_mem {b : ℝₗ × ℝₗ} {V : Set (ℝₗ × ℝₗ)}
@@ -109,14 +101,11 @@ theorem sorgenfreyPlane_not_metrizableSpace_of_mem {b : ℝₗ × ℝₗ} {V : S
       ((isEmbedding_prodMkLeft b.2).comp IsEmbedding.subtypeVal)
   exact hφ.metrizableSpace
 
-theorem sorgenfreyPlane_not_lindelofSpace : ¬LindelofSpace (ℝₗ × ℝₗ) := fun _ ↦
-  SorgenfreyLine.not_normalSpace_prod inferInstance
-
 theorem sorgenfreyPlane_not_paracompactSpace : ¬ParacompactSpace (ℝₗ × ℝₗ) := fun _ ↦
   SorgenfreyLine.not_normalSpace_prod inferInstance
 
 theorem sorgenfreyPlane_not_secondCountableTopology : ¬SecondCountableTopology (ℝₗ × ℝₗ) :=
-  fun _ ↦ sorgenfreyPlane_not_lindelofSpace inferInstance
+  fun _ ↦ SorgenfreyLine.not_lindelofSpace_prod inferInstance
 
 /-! ### The complete metric amalgam with the rationals as fibre -/
 
@@ -136,8 +125,10 @@ theorem amalgam_infinite : Infinite MetricZFC.Amalgam := by
 
 attribute [local instance] amalgam_infinite
 
-instance amalgam_nhdsNE_neBot : (𝓝[≠] (amalgamPoint : MetricZFC.Amalgam)).NeBot :=
+theorem amalgam_nhdsNE_neBot : (𝓝[≠] (amalgamPoint : MetricZFC.Amalgam)).NeBot :=
   neBot_of_not_isOpen (not_isOpen_singleton_of_preconnectedSpace _)
+
+attribute [local instance] amalgam_nhdsNE_neBot
 
 /-- No open set of the rationals containing a given point is completely metrizable. -/
 theorem rat_not_isCompletelyMetrizableSpace_of_isOpen {V : Set ℚ} (hV : IsOpen V) {q : ℚ}
@@ -240,12 +231,10 @@ end AmalgamRatCone
 
 /-! ### An uncountable power of the naturals as fibre -/
 
-theorem not_countable_nat_bool : ¬Countable (ℕ → Bool) := fun h ↦ by
-  classical
-  obtain ⟨f, hf⟩ := h.exists_injective_nat
-  refine Function.cantor_injective (fun s : Set ℕ ↦ f fun n ↦ decide (n ∈ s)) fun s t hst ↦ ?_
-  ext n
-  simpa using congrFun (hf hst) n
+theorem unitInterval_not_countable : ¬Countable unitInterval := fun _ ↦ by
+  have hle := Cardinal.mk_le_aleph0 (α := unitInterval)
+  rw [Cardinal.mk_unitInterval] at hle
+  exact not_le_of_gt Cardinal.aleph0_lt_continuum hle
 
 /-- An uncountable power of `ℕ` is first countable at no point: countably many basic cylinders
 restrict only countably many coordinates. -/
@@ -280,15 +269,10 @@ theorem natPower_not_metrizableSpace_of_mem {ι : Type*} (hι : ¬Countable ι) 
   rw [← hV.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hx⟩]
   infer_instance
 
-theorem natPower_not_firstCountableTopology {ι : Type*} (hι : ¬Countable ι) :
-    ¬FirstCountableTopology (ι → ℕ) := fun _ ↦
-  not_isCountablyGenerated_nhds_pi hι (fun _ ↦ 0) inferInstance
-
-instance natPower_separableSpace : SeparableSpace ((ℕ → Bool) → ℕ) :=
-  OpenProblems.Solutions.CompactAbelian.separableSpace_pi_of_injective id Function.injective_id
+attribute [local instance] NaturalsContinuumPower.separableSpace
 
 /-- The cone blow-up of the planar Lipham space at `planarPoint` with fibre `ℕ ^ 𝔠`. -/
-abbrev NatPowerCone := ConeBlowUp Planar planarPoint ((ℕ → Bool) → ℕ)
+abbrev NatPowerCone := ConeBlowUp Planar planarPoint NaturalsContinuumPower
 
 namespace NatPowerCone
 
@@ -310,14 +294,13 @@ theorem regularSpace : RegularSpace NatPowerCone := inferInstance
 theorem completelyRegularSpace : CompletelyRegularSpace NatPowerCone := inferInstance
 
 theorem not_normalSpace : ¬NormalSpace NatPowerCone :=
-  ConeBlowUp.not_normalSpace_of_not (StoneProduct.not_normalSpace not_countable_nat_bool)
+  ConeBlowUp.not_normalSpace_of_not NaturalsContinuumPower.not_normalSpace
 
 theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace NatPowerCone := fun _ ↦
   not_normalSpace inferInstance
 
 theorem not_firstCountableTopology : ¬FirstCountableTopology NatPowerCone :=
-  ConeBlowUp.not_firstCountableTopology_of_not
-    (natPower_not_firstCountableTopology not_countable_nat_bool)
+  ConeBlowUp.not_firstCountableTopology_of_not NaturalsContinuumPower.not_firstCountableTopology
 
 theorem separableSpace : SeparableSpace NatPowerCone := ConeBlowUp.separableSpace
 
@@ -351,19 +334,13 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace NatPowerCone :=
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace NatPowerCone :=
   ConeBlowUp.not_homogeneousSpace (d := fun _ ↦ 0) fun _ hV h0 ↦
-    natPower_not_metrizableSpace_of_mem not_countable_nat_bool hV h0
+    natPower_not_metrizableSpace_of_mem unitInterval_not_countable hV h0
 
 theorem not_countableDenseHomogeneousSpace : ¬CountableDenseHomogeneousSpace NatPowerCone :=
   ConeBlowUp.not_countableDenseHomogeneousSpace (d := fun _ ↦ 0) fun _ hV h0 ↦
-    natPower_not_metrizableSpace_of_mem not_countable_nat_bool hV h0
+    natPower_not_metrizableSpace_of_mem unitInterval_not_countable hV h0
 
 end NatPowerCone
-
-end LiphamCone
-
-open LiphamCone MetricZFC LiphamDoubled SorgenfreyLine
-
-attribute [local instance] planar_infinite
 
 /-! ### The Sorgenfrey line as fibre -/
 
@@ -372,10 +349,6 @@ line. -/
 abbrev SorgenfreyCone := ConeBlowUp Planar planarPoint ℝₗ
 
 namespace SorgenfreyCone
-
-attribute [local instance] sorgenfreyLine_perfectlyNormalSpace
-
-instance : Nontrivial ℝₗ := toReal.injective.nontrivial
 
 theorem nontrivial : Nontrivial SorgenfreyCone := inferInstance
 
@@ -407,7 +380,7 @@ theorem not_secondCountableTopology : ¬SecondCountableTopology SorgenfreyCone :
   ConeBlowUp.not_secondCountableTopology_of_not SorgenfreyLine.not_secondCountableTopology
 
 theorem not_metrizableSpace : ¬MetrizableSpace SorgenfreyCone :=
-  ConeBlowUp.not_metrizableSpace_of_not sorgenfreyLine_not_metrizableSpace
+  ConeBlowUp.not_metrizableSpace_of_not SorgenfreyLine.not_metrizableSpace
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace SorgenfreyCone :=
   fun _ ↦ not_metrizableSpace inferInstance
@@ -449,8 +422,6 @@ abbrev SorgenfreyPlaneCone := ConeBlowUp Planar planarPoint (ℝₗ × ℝₗ)
 
 namespace SorgenfreyPlaneCone
 
-instance : Nontrivial ℝₗ := toReal.injective.nontrivial
-
 theorem nontrivial : Nontrivial SorgenfreyPlaneCone := inferInstance
 
 theorem t1Space : T1Space SorgenfreyPlaneCone := inferInstance
@@ -489,7 +460,7 @@ theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace Sorgenfr
   fun _ ↦ not_metrizableSpace inferInstance
 
 theorem not_lindelofSpace : ¬LindelofSpace SorgenfreyPlaneCone :=
-  ConeBlowUp.not_lindelofSpace_of_not sorgenfreyPlane_not_lindelofSpace
+  ConeBlowUp.not_lindelofSpace_of_not SorgenfreyLine.not_lindelofSpace_prod
 
 theorem not_paracompactSpace : ¬ParacompactSpace SorgenfreyPlaneCone :=
   ConeBlowUp.not_paracompactSpace_of_not sorgenfreyPlane_not_paracompactSpace
@@ -517,5 +488,7 @@ theorem not_countableDenseHomogeneousSpace :
     sorgenfreyPlane_not_metrizableSpace_of_mem hV h0
 
 end SorgenfreyPlaneCone
+
+end LiphamCone
 
 end TopologyByExample

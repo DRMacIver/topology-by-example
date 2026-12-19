@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SorgenfreyPlaneCone.biconnectedSpace
+lean: TopologyByExample.LiphamCone.SorgenfreyPlaneCone.biconnectedSpace
 ---
 ## Proof
 

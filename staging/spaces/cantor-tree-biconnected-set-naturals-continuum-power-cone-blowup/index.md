@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set baire power continuum cone blowup"
+name: "Cantor tree biconnected set naturals continuum power cone blowup"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamCone.NatPowerCone
   module: TopologyByExample.Wip.LiphamConeWitnesses
 forms:
-  subject: "the cantor tree biconnected set baire power continuum cone blowup"
+  subject: "the cantor tree biconnected set naturals continuum power cone blowup"
 ---
 ## Definition
 

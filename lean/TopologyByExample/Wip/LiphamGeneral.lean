@@ -30,8 +30,6 @@ collects small general facts used to settle property values of such spaces.
   dispersion set.
 * `TopologyByExample.not_locallyConnectedSpace_of_t2Space_of_biconnectedSpace`: a nondegenerate
   Hausdorff biconnected space is not locally connected.
-* `TopologyByExample.not_separable_countableDenseHomogeneous`: nonseparable spaces
-  are countable dense homogeneous, vacuously.
 * `TopologyByExample.not_countableDenseHomogeneousSpace_of_not_homogeneousSpace`: a preconnected
   second-countable countable dense homogeneous space is homogeneous.
 

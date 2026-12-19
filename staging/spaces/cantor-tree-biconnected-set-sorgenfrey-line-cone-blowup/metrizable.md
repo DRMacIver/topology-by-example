@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.SorgenfreyCone.not_metrizableSpace
+lean: TopologyByExample.LiphamCone.SorgenfreyCone.not_metrizableSpace
 ---
 ## Proof
 
