@@ -1527,6 +1527,31 @@ effective bits**. All 67,860 maximum cubes remain intact.
   set is closed. This yields two sequentiality criteria and a
   countable tightness criterion.
 
+## Light factorisation with a countable dispersion set
+
+The [five implications](light-factorisation.txt) came from a census
+combining the 309-property theory at `f18054784` with the additions
+through `5e987e1a7`, `810bd18b1` and `73b8e9be9`. The combined theory
+has 312 properties. The [saved cube](cube-2c7aefea2.json) is named after
+the first nine digits of its theory digest. The base alone has 148,800
+dimension-42 cubes, none of which are cut.
+
+In the combined census, the five implications affect the same 25,920
+of 179,800 dimension-41 cubes. Each affected cube loses $61/256$ of
+its assignments and has largest surviving faces of dimension 40. None
+has a contradictory fixed background. Of 11,886,437,955,796,992
+assignments in the original union, 11,408,955,704,082,432 survive.
+The 153,880 intact cubes cover 10,634,025,492,283,392 assignments.
+
+The key observation is that in a hereditarily paracompact space any
+[set of pairwise inseparable points](../../content/theorems/pairwise-contact-hereditarily-paracompact.md)
+is Noetherian. With a countable dispersion set this forces such sets
+to be countable. For $T_1$ targets this controls the limits of continua
+in fibres, so maps from compact Hausdorff spaces admit a
+[light factorisation](../../content/theorems/hereditarily-paracompact-light-factorisation.md).
+Its middle space has [dimension at most one](../../content/theorems/light-map-countable-dispersion-dimension.md),
+giving restrictions on homotopy groups and homology.
+
 ## Lindelöf cardinal constraints
 
 From `74ec23044`, [three implications](lindelof-cardinal-constraints.txt)
@@ -1900,6 +1925,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/base
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-point-bumps.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/light-factorisation.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/network-and-fan-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
