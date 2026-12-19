@@ -2,6 +2,12 @@
 
 Review of `158809e22964f3fd288ebb8fbafc7fb8edbe453d` on 19 December 2026.
 
+See the [implementation and validation](implementation.md) for the follow-up
+on updated inputs. The measurements below record the original experiment.
+For a historical replay use revision `8abcd5674`, where the counter was
+`notes/scoring/reuse/count.cpp`. Its production version is now
+[`finite_sums.cpp`](../../../src/topology_by_example/finite_sums.cpp).
+
 **Start by feeding partial rows and study constructions to the lower-bound counter.**
 I get a lower bound of
 **12,206,543,234** distinguishable profiles on the 305 properties. This is 7.96 times the
