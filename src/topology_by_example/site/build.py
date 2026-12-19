@@ -1909,6 +1909,67 @@ class Site:
             return Markup("")
         return Markup(' <span class="witness-only">(shown for this example only)</span>')
 
+    def row_table_rows(self, sid: str) -> Markup:
+        """The rows of the table of a space's properties (``_space_body.html``): each property
+        (linked to its proof on the page), its value, and how it is known, as the ``how`` macro
+        puts it. Made here, not in the template, for a page has a row for every property."""
+        prefix = f"m-{sid}-p-" if self.is_member(sid) else "p-"
+        cells, name, value_html, how_text = self.cell, self.name, self.value_html, self.how_text
+        out = []
+        for p in self.property_order:
+            cell = cells[(sid, p)]
+            at = escape(prefix + p)
+            how = how_text(cell, True)
+            if cell.derivation is None and cell.value != "independent" and not cell.explained:
+                known = how
+            else:
+                known = f'<a href="#{at}">{how}</a>'
+                if not cell.explained:
+                    known += str(self.draft_html(cell.status))
+            out.append(f'      <tr><th scope="row"><a href="#{at}">{name("property", p)}</a></th>\n'
+                       f'      <td>{value_html(cell.value)}</td>\n'
+                       f'      <td>{known}\n{self.witness_only_html(cell)}</td></tr>\n')
+        return Markup("".join(out))
+
+    def cell_section_open(self, sid: str, cell: Cell, root: str, h: str) -> Markup:
+        """The start of a value's section among a space's proofs (``_space_body.html``): its
+        heading (element ``h``), inside the summary of a disclosure for a known value."""
+        at = escape(self.anchor(sid, "p-" + cell.property))
+        known = cell.value != "unknown"
+        return Markup(
+            f'  <section class="cell-detail" id="{at}" aria-labelledby="{at}-h">\n'
+            + ('<details class="derivation"><summary>' if known else "")
+            + f'    <{h} id="{at}-h">{self.link("property", cell.property, root)}: {self.value_html(cell.value)} '
+              f'{self.draft_html(cell.status)}{self.witness_only_html(cell)}</{h}>\n'
+            + ("</summary>" if known else ""))
+
+    def derived_step_html(self, sid: str, cell: Cell, root: str) -> Markup:
+        """The last step of a derived value on its space's page: the theorem, the side conditions
+        it needs and its premises, each with how it is known."""
+        d = cell.derivation
+        t = self.c.theorems[d.theorem]
+        out = [f'      <p class="how">Follows from the theorem “{self.link("theorem", t.id, root)}”'
+               f'{self.draft_html(t.status)}, applied to:</p>\n      <ul class="premises">\n']
+        for subj, cid in self.step_conditions(cell):
+            who = "this space" if subj == sid else self.arg_subject_link(subj, root)
+            how = ("proved directly" if self.condition_recorded(subj, cid)
+                   else "proved for the family" if self.condition_from_family(subj, cid) else "by its construction")
+            out.append(f'        <li>{self.condition_html(subj, cid, who)} '
+                       f'{self.draft_html(self.condition_status(subj, cid))} <span class="muted">({how})</span></li>\n')
+        for subj, q, val in dict.fromkeys(d.premises):
+            pc = self.cell[(subj, q)]
+            if subj == sid:
+                literal = (f'<a href="#{escape(self.anchor(sid, "p-" + q))}">'
+                           f'{self.predicate(q, val, subject="this space")}</a>')
+            else:
+                literal = (f'{self.arg_subject_link(subj, root)} '
+                           f'<a href="{escape(root + self.href("space", subj, "p-" + q))}">'
+                           f'{self.predicate(q, val, subject="")}</a>')
+            out.append(f'        <li>{literal} {self.draft_html(pc.status)} '
+                       f'<span class="muted">({self.how_text(pc)})</span></li>\n')
+        out.append("      </ul>\n")
+        return Markup("".join(out))
+
     def witness_only_count(self, sid: str) -> int:
         return sum(1 for p in self.property_order if self.cell[(sid, p)].witness_only)
 

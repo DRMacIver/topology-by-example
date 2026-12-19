@@ -15,12 +15,7 @@
     <caption id="{{ A('row-cap') }}" class="sr-only">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
     <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
-    {% for p in site.property_order %}{% set cell = site.cell[(rid, p)] %}
-      <tr><th scope="row"><a href="#{{ A('p-' ~ p) }}">{{ site.name("property", p) }}</a></th>
-      <td>{{ site.value_html(cell.value) }}</td>
-      <td>{{ m.how(cell, true) }}{{ site.witness_only_html(cell) }}</td></tr>
-    {% endfor %}
-    </tbody>
+{{ site.row_table_rows(rid) }}    </tbody>
   </table>
   </div>
 </section>
@@ -88,11 +83,7 @@
 <section aria-labelledby="{{ A('details-h') }}">
   <{{ h2 }} id="{{ A('details-h') }}">Proofs</{{ h2 }}>
   {% for cell in site.cells_for_space(rid) + site.shown_facts[rid] %}{% set p = cell.property %}{% set v = sp.values.get(p) %}{% set d = cell.derivation %}
-  <section class="cell-detail" id="{{ A('p-' ~ p) }}" aria-labelledby="{{ A('p-' ~ p) }}-h">
-    {% if cell.value != "unknown" %}<details class="derivation"><summary>{% endif %}
-    <{{ h3 }} id="{{ A('p-' ~ p) }}-h">{{ site.link("property", p, root) }}: {{ site.value_html(cell.value) }} {{ site.draft_html(cell.status) }}{{ site.witness_only_html(cell) }}</{{ h3 }}>
-    {% if cell.value != "unknown" %}</summary>{% endif %}
-    {% if cell.value == "independent" and v %}
+{{ site.cell_section_open(rid, cell, root, h3) }}{% if cell.value == "independent" and v %}
       <p class="how">Independent of ZFC. Its value in each case:</p>
       <ul class="cases">{% for cs in v.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ loop.index %}<li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("case", case_id, root) %} {{ site.see_lean("case", case_id, root) }}{% endif %}</li>{% endfor %}</ul>
     {% elif cell.cases %}
@@ -108,17 +99,7 @@
     {% elif d.asserted %}
       <p class="how">{{ site.how_word(cell) }} for this space.{% if site.lean_href("value", rid ~ "/" ~ p, root) %} {{ site.see_lean("value", rid ~ "/" ~ p, root) }}{% endif %}</p>
     {% else %}
-      {% set t = site.c.theorems[d.theorem] %}
-      <p class="how">Follows from the theorem “{{ site.link("theorem", t.id, root) }}”{{ site.draft_html(t.status) }}, applied to:</p>
-      <ul class="premises">
-      {% for subj, cid in site.step_conditions(cell) %}
-        <li>{{ site.condition_html(subj, cid, "this space" if subj == rid else site.arg_subject_link(subj, root)) }} {{ site.draft_html(site.condition_status(subj, cid)) }} <span class="muted">({% if site.condition_recorded(subj, cid) %}proved directly{% elif site.condition_from_family(subj, cid) %}proved for the family{% else %}by its construction{% endif %})</span></li>
-      {% endfor %}
-      {% for subj, q, val in d.premises|unique %}{% set pc = site.cell[(subj, q)] %}
-        <li>{% if subj == rid %}<a href="#{{ A('p-' ~ q) }}">{{ site.predicate(q, val, subject="this space") }}</a>{% else %}{{ site.arg_subject_link(subj, root) }} <a href="{{ root }}{{ site.href('space', subj, 'p-' ~ q) }}">{{ site.predicate(q, val, subject="") }}</a>{% endif %} {{ site.draft_html(pc.status) }} <span class="muted">({{ site.how_text(pc) }})</span></li>
-      {% endfor %}
-      </ul>
-    {% endif %}
+{{ site.derived_step_html(rid, cell, root) }}{% endif %}
     {% if v %}
       <div class="prose">{{ site.body(v.body, v.path, root, shift=shift) }}</div>
       {{ m.proof_references(v) }}
