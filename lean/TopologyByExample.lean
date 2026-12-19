@@ -809,6 +809,7 @@ public import TopologyByExample.Spaces.KnasterRudinBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.LabelledOmegaOne
+public import TopologyByExample.Spaces.LadderFan
 public import TopologyByExample.Spaces.LambdaProfile
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LargeRigidTree
@@ -2030,6 +2031,7 @@ public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactCozeroComponents
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.PseudonormalLimitPoints
+public import TopologyByExample.Theorems.QuietLadders
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
