@@ -354,6 +354,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
@@ -915,6 +916,10 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.LocalWeight
+public import TopologyByExample.Theorems.FilteredOrbits
+public import TopologyByExample.Theorems.NetworkCoherence
+public import TopologyByExample.Theorems.PPointStars
 public import TopologyByExample.Theorems.NormalCovers
 public import TopologyByExample.Theorems.LocalGDelta
 public import TopologyByExample.Theorems.CoherentKThree
