@@ -965,6 +965,8 @@ public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
 public import TopologyByExample.Theorems.HomogeneousLine
 public import TopologyByExample.Theorems.HomogeneousOrder
+public import TopologyByExample.Theorems.NetworkGDelta
+public import TopologyByExample.Theorems.CountableCozero
 public import TopologyByExample.Theorems.LocalWeight
 public import TopologyByExample.Theorems.FilteredOrbits
 public import TopologyByExample.Theorems.NetworkCoherence
