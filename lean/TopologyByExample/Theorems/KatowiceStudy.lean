@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.KatowiceStudyLocal
+public import TopologyByExample.Theorems.KatowiceStudyLocal
 
 /-!
 # Which local homeomorphisms exist between discrete remainders?

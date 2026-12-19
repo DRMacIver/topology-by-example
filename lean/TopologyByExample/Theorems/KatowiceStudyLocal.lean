@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.KatowiceStudyClopens
-public import TopologyByExample.Wip.KatowiceStudyMinimum
+public import TopologyByExample.Theorems.KatowiceStudyClopens
+public import TopologyByExample.Theorems.KatowiceStudyMinimum
 public import Mathlib.Topology.IsLocalHomeomorph
 
 /-!

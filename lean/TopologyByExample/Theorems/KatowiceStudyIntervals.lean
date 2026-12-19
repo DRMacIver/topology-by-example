@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.KatowiceStudyClopens
+public import TopologyByExample.Theorems.KatowiceStudyClopens
 
 /-!
 # Cardinalities of representatives modulo finite sets

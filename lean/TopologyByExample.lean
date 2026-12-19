@@ -1427,6 +1427,11 @@ public import TopologyByExample.Theorems.HSpaceEulerCharacteristic
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
+public import TopologyByExample.Theorems.KatowiceStudy
+public import TopologyByExample.Theorems.KatowiceStudyClopens
+public import TopologyByExample.Theorems.KatowiceStudyIntervals
+public import TopologyByExample.Theorems.KatowiceStudyLocal
+public import TopologyByExample.Theorems.KatowiceStudyMinimum
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.LocalPiBases
 public import TopologyByExample.Theorems.MarkedSingularChains

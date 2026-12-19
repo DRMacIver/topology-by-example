@@ -27,7 +27,7 @@ priority claims.
 | 18 | Homogeneous spaces with a cut point | [88, ordered pairs and analytic tests for the line](88-cut-point.md) |
 | 19 | Sequential Boolean function spaces | [89, clopen diagonals, developable targets and the sharp exponent](89-boolean.md) |
 | 20 | Joins of Fréchet group topologies | Give the sequence-group reduction from a bad square |
-| 21 | Katowice | Attribute the original proof and explain the cardinal reduction |
+| 21 | Katowice | [91, Katowice and the images of local homeomorphisms](91-katowice.md) |
 | 22 | Glasner | Trace the imported argument, its attribution and the link to Journal 66 |
 | 23 | Toronto spaces | Separate the countable classification and the non-T₁ theorem |
 | 24 | Marked singular chains | Include #1184 and #1194 and the finite group obstruction from #1210, merged in 69794353d |
