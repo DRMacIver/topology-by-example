@@ -1,0 +1,12 @@
+---
+name: 'Sum of the gap grid and the sum of the sum with two slots of each type and the large rigid dyadic continuum'
+aliases: []
+construction:
+  operator: sum
+  args: [gap-grid, rigid-slots-two-each-plus-e]
+forms:
+  subject: 'the sum of the gap grid and the sum of the sum with two slots of each type and the large rigid dyadic continuum'
+---
+## Definition
+
+The disjoint sum of [the gap grid](../gap-grid/index.md) and [the sum of the sum with two slots of each type and the large rigid dyadic continuum](../rigid-slots-two-each-plus-e/index.md).

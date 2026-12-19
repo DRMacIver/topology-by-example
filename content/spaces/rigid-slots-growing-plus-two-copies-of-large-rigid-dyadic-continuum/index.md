@@ -1,0 +1,12 @@
+---
+name: 'Sum of the sum with $n+2$ slots of the $n$-th type and two copies of the large rigid dyadic continuum'
+aliases: []
+construction:
+  operator: sum
+  args: [rigid-slots-growing, two-copies-of-large-rigid-dyadic-continuum]
+forms:
+  subject: 'the sum of the sum with $n+2$ slots of the $n$-th type and two copies of the large rigid dyadic continuum'
+---
+## Definition
+
+The disjoint sum of [the sum with $n+2$ slots of the $n$-th type](../rigid-slots-growing/index.md) and [two copies of the large rigid dyadic continuum](../two-copies-of-large-rigid-dyadic-continuum/index.md).
