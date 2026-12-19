@@ -174,6 +174,16 @@ still works. This construction preserves
 [countable dispersion](../theorems/frame-attachment-dispersion.md)
 and always admits a [fixed-point-free self-map](../theorems/frame-attachment-fixed-points.md).
 
+For the [pruned frame attachment](../operators/pruned-frame-attachment.md),
+first delete a countable dense set of infinite branches from the model
+tree. Then choose distinct surviving noncut points as roots and attach
+copies of the pruned tree.
+It is [nowhere locally compact](../theorems/pruned-frame-attachment-topology.md),
+and [puncture counts](../theorems/pruned-frame-attachment-rigidity.md)
+still distinguish the marks. The dimension argument uses the
+[bound for arbitrary subspaces](../theorems/dispersion-sigma-compact-subspace-dimension.md)
+of a $\sigma$-compact metric space with countable dispersion.
+
 A nonempty homogeneous locally connected Polish space with countable
 dispersion [admits a compatible group structure](../theorems/homogeneous-polish-dispersion-admits-group.md).
 If it has no isolated points, it has [local real coordinates](../theorems/homogeneous-dispersion-one-manifold.md).

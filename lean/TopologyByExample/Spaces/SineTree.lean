@@ -83,6 +83,15 @@ abbrev Frame := ArclessFrame.Space p q
 local instance : Nontrivial Frame := ArclessFrame.nontrivial ne
 local instance : PolishSpace Frame := ArclessFrame.polishSpace p q
 
+/-- Each frame is Polish. -/
+theorem frame_polish : PolishSpace Frame := inferInstance
+
+/-- Each frame is compact. -/
+theorem frame_compact : CompactSpace Frame := inferInstance
+
+/-- Each frame is connected. -/
+theorem frame_connected : ConnectedSpace Frame := inferInstance
+
 /-- Mark the frame away from one vertex. -/
 def marking : Marking Frame :=
   let o := ArclessFrame.vertex p q 0

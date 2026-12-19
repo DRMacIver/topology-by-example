@@ -33,7 +33,6 @@ open RigidPseudoArcTree.Schedule in
 def pseudoArcModel : AttachmentModel where
   carrier := Space
   polish := polish
-  compact := compact
   nontrivial := nontrivial
   connected := { toPreconnectedSpace := connected, toNonempty := nontrivial.to_nonempty }
   tpd := totallyPathDisconnected
@@ -43,6 +42,8 @@ def pseudoArcModel : AttachmentModel where
   roots := exists_roots.choose
   inj := exists_roots.choose_spec.1
   puncture := exists_roots.choose_spec.2
+
+instance : CompactSpace pseudoArcModel.carrier := RigidPseudoArcTree.Schedule.compact
 
 /-- Attach a rigid tree of pseudo-arcs at each term of a repeated dense sequence. -/
 abbrev ArclessAttachmentOp (X : Type u) [TopologicalSpace X] : Type u :=
