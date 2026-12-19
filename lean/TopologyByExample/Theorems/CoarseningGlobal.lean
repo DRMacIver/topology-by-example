@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CoarseningSingular
+public import TopologyByExample.Theorems.CoarseningSingular
 import Mathlib.Topology.Compactness.Lindelof
 
 /-!

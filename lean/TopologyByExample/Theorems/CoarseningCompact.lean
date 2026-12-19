@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CoarseningGlobal
+public import TopologyByExample.Theorems.CoarseningGlobal
 public import TopologyByExample.Theorems.CompactTests
 public import Mathlib.Topology.Compactness.CountablyCompact
 

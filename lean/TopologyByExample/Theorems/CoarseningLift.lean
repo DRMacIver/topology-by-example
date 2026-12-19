@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CoarseningCompact
+public import TopologyByExample.Theorems.CoarseningCompact
 
 /-!
 # Compact sets and maps from compactly generated domains under coarsening

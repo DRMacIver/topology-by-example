@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CoarseningGlobal
+public import TopologyByExample.Theorems.CoarseningGlobal
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.PolishSpacesExamples
 

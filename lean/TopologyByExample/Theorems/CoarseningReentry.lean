@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CoarseningCompact
+public import TopologyByExample.Theorems.CoarseningCompact
 public import Mathlib.Topology.MetricSpace.ProperSpace.Real
 public import TopologyByExample.Theorems.SparseTwin008
 import Mathlib.Topology.Baire.LocallyCompactRegular

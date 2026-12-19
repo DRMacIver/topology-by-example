@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CoarseningSequences
+public import TopologyByExample.Theorems.CoarseningSequences
 
 /-!
 # Singular simplices and homotopy groups from convergent sequences
