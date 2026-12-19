@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Algebra.Field.ZMod
-public import TopologyByExample.Theorems.Consolidated.TbeOp0473
+public import TopologyByExample.Theorems.FrechetJoinRows
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress2
@@ -118,70 +118,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0473
 open Set Topology MooreLSpace TbeOp0326
 
 open Filter
-
-variable {d : Ω → ℕ} {c : Ω → Ω → Color}
-
-private theorem countable_weights (hc : CountableColumns c) (δ : Ω) :
-    (range (fun β ↦ fun α : Iio δ ↦ weight c α β)).Countable := by
-  refine (((OmegaOne.countable_Iio δ).image (fun β ↦ fun α : Iio δ ↦ weight c α β)).union
-    ((hc δ).image (fun u (α : Iio δ) ↦ (u α).val))).mono ?_
-  rintro _ ⟨β, rfl⟩
-  rcases lt_or_ge β δ with hb | hb
-  · exact Or.inl ⟨β, hb, rfl⟩
-  refine Or.inr ⟨_, ⟨β, rfl⟩, ?_⟩
-  exact funext fun α ↦ (ite_eq_left (α.property.trans_le hb)).symm
-
-/-- Every countable set admits a countable relative neighborhood basis, even when
-the point is outside the set. -/
-theorem countable_neighborhoods (d : Ω → ℕ) (hc : CountableColumns c) :
-    letI := (kernelBasis d c).topology
-    ∀ x : Rows, ∀ C : Set Rows, C.Countable → (𝓝[C] x).IsCountablyGenerated := by
-  let := (kernelBasis d c).topology
-  intro x C hC
-  let A : Set Ω := ⋃ y ∈ C, ((y - x).support : Set Ω)
-  have hA : A.Countable := hC.biUnion fun y _ ↦ (y - x).support.finite_toSet.countable
-  obtain ⟨γ, hγ⟩ := OmegaOne.bddAbove_of_countable hA
-  obtain ⟨δ, hδ⟩ := exists_gt γ
-  let col := fun β ↦ fun α : Iio δ ↦ weight c α β
-  classical
-  let : Countable (range col) := (countable_weights hc δ).to_subtype
-  let q : Ω → range col := fun β ↦ ⟨_, mem_range_self (f := col) β⟩
-  let r : range col → Ω := fun u ↦ u.property.choose
-  have hr (β : Ω) : col (r (q β)) = col β := (q β).property.choose_spec
-  let V : ℕ × Finset (range col) → Set Rows := fun p ↦
-    ((fun z ↦ x + z) '' (rowKernel d c p.1 (p.2.image r) : Set Rows)) ∩ C
-  have basis : (𝓝[C] x).HasBasis (fun _ ↦ True) V := by
-    refine (((kernelBasis d c).nhds_hasBasis x).inf_principal C).to_hasBasis ?_ ?_
-    · rintro _ ⟨n, F, rfl⟩
-      refine ⟨(n, F.image q), trivial, ?_⟩
-      rintro _ ⟨⟨z, hz, rfl⟩, hy⟩
-      refine ⟨⟨z, ⟨hz.1, ?_⟩, rfl⟩, hy⟩
-      intro β hβ α
-      by_cases hα : α ∈ z.support
-      · have ha : α < δ := by
-          apply lt_of_le_of_lt _ hδ
-          apply hγ
-          exact mem_biUnion hy (by simpa only [add_sub_cancel_left, Finset.mem_coe] using hα)
-        have e : weight c α (r (q β)) = weight c α β := congrFun (hr β) ⟨α, ha⟩
-        rw [← e]
-        exact hz.2 _ (Finset.mem_image_of_mem r (Finset.mem_image_of_mem q hβ)) α
-      rw [Finsupp.notMem_support_iff.mp hα, map_zero]
-    · exact fun p _ ↦ ⟨_, ⟨p.1, p.2.image r, rfl⟩, Subset.rfl⟩
-  exact basis.isCountablyGenerated
-
-/-- Countable tightness suffices here because every countable witness has countably
-generated trace of the neighborhood filter. -/
-theorem frechet_kernel (hp : RowConstant d c) (hc : CountableColumns c) :
-    @FrechetUrysohnSpace Rows (kernelBasis d c).topology := by
-  let := (kernelBasis d c).topology
-  refine ⟨fun A x hx ↦ ?_⟩
-  obtain ⟨C, hC, hcnt, hcl⟩ := (countablyTight_kernel hp).out A x hx
-  have := countable_neighborhoods d hc x C hcnt
-  have := mem_closure_iff_nhdsWithin_neBot.mp hcl
-  obtain ⟨u, hu⟩ := exists_seq_tendsto (𝓝[C] x)
-  obtain ⟨N, hN⟩ := tendsto_atTop'.mp hu C self_mem_nhdsWithin
-  exact ⟨fun n ↦ u (n + N), fun n ↦ hC (hN _ (Nat.le_add_left N n)),
-    (hu.mono_right nhdsWithin_le_nhds).comp (tendsto_add_atTop_nat N)⟩
 
 /-- A decreasing countable basis permits the tails of countably many sequences to
 be interleaved into a single convergent sequence. -/

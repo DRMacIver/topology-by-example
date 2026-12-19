@@ -1163,6 +1163,8 @@ public import TopologyByExample.Theorems.CpTargetProducts
 public import TopologyByExample.Theorems.CpSequentialPowers
 public import TopologyByExample.Theorems.FrechetGroupProduct
 public import TopologyByExample.Theorems.FrechetJoin
+public import TopologyByExample.Theorems.FrechetJoinRows
+public import TopologyByExample.Theorems.JoinTightness
 public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
 public import TopologyByExample.Theorems.HomogeneousLine
