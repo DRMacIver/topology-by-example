@@ -1137,6 +1137,7 @@ public import TopologyByExample.Theorems.NetworkExtent
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
 public import TopologyByExample.Theorems.CofiniteContractible
+public import TopologyByExample.Theorems.CofiniteRowCovers
 public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.DispersionMinimal
