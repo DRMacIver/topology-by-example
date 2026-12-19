@@ -752,6 +752,194 @@
     {
       "pattern": "0111100001110000001",
       "recipe": "sphere-cross-three-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100001000000000",
+      "recipe": "higman-cross-suspended-projective-plane-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000100001100000000",
+      "recipe": "higman-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000100001010000000",
+      "recipe": "higman-cross-suspended-projective-plane-cross-three-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000100001110000000",
+      "recipe": "higman-cross-three-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000100001000000010",
+      "recipe": "higman-cross-suspended-projective-plane-cross-sphere-prism"
+    },
+    {
+      "pattern": "0000100001100000010",
+      "recipe": "higman-cross-sphere-prism"
+    },
+    {
+      "pattern": "0000100001010000010",
+      "recipe": "higman-cross-suspended-projective-plane-cross-three-sphere-prism"
+    },
+    {
+      "pattern": "0000100001110000010",
+      "recipe": "higman-cross-three-sphere-prism"
+    },
+    {
+      "pattern": "0000100001000000001",
+      "recipe": "higman-cross-suspended-projective-plane-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100001100000001",
+      "recipe": "higman-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100001010000001",
+      "recipe": "higman-cross-suspended-projective-plane-cross-three-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100001110000001",
+      "recipe": "higman-cross-three-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0001000010001000001",
+      "recipe": "icosahedral-complex-cross-real-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100001001000001",
+      "recipe": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0001000011001000001",
+      "recipe": "icosahedral-complex-cross-suspended-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100011001000001",
+      "recipe": "higman-cross-suspended-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100001101000001",
+      "recipe": "higman-cross-complex-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0000000001000000011",
+      "recipe": "icosahedral-complex-wedge-cross-suspended-projective-plane-cross-sphere-stick"
+    },
+    {
+      "pattern": "0000100001000000011",
+      "recipe": "higman-cross-suspended-projective-plane-cross-sphere-stick"
+    },
+    {
+      "pattern": "0000100001100000011",
+      "recipe": "higman-cross-sphere-stick"
+    },
+    {
+      "pattern": "0000000001010000011",
+      "recipe": "icosahedral-complex-wedge-cross-suspended-projective-plane-cross-three-sphere-stick"
+    },
+    {
+      "pattern": "0000100001010000011",
+      "recipe": "higman-cross-suspended-projective-plane-cross-three-sphere-stick"
+    },
+    {
+      "pattern": "0000000000110000011",
+      "recipe": "icosahedral-complex-cross-circle-stick"
+    },
+    {
+      "pattern": "0000100001110000011",
+      "recipe": "higman-cross-three-sphere-stick"
+    },
+    {
+      "pattern": "0000000000001000011",
+      "recipe": "icosahedral-complex-wedge-cross-real-projective-plane-cross-complex-projective-plane-stick"
+    },
+    {
+      "pattern": "0001000010001000011",
+      "recipe": "icosahedral-complex-cross-real-projective-plane-prism"
+    },
+    {
+      "pattern": "0000000001001000011",
+      "recipe": "icosahedral-complex-wedge-cross-suspended-projective-plane-cross-complex-projective-plane-stick"
+    },
+    {
+      "pattern": "0000100001001000011",
+      "recipe": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-stick"
+    },
+    {
+      "pattern": "0001000011001000011",
+      "recipe": "icosahedral-complex-cross-suspended-projective-plane-prism"
+    },
+    {
+      "pattern": "0000100011001000011",
+      "recipe": "higman-cross-suspended-projective-plane-prism"
+    },
+    {
+      "pattern": "0000100001101000011",
+      "recipe": "higman-cross-complex-projective-plane-stick"
+    },
+    {
+      "pattern": "0010000000000000000",
+      "recipe": "mixed-abelian-order-complex-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0010100000000000000",
+      "recipe": "circle-wedge-sphere-cross-suspended-projective-plane-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000000000100000000",
+      "recipe": "circle-wedge-sphere-wedge-icosahedral-complex-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0010100000100000000",
+      "recipe": "circle-wedge-sphere-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0010000000000000010",
+      "recipe": "mixed-abelian-order-complex-cross-sphere-prism"
+    },
+    {
+      "pattern": "0010100000000000010",
+      "recipe": "circle-wedge-sphere-cross-suspended-projective-plane-cross-sphere-prism"
+    },
+    {
+      "pattern": "0000000000100000010",
+      "recipe": "circle-wedge-sphere-wedge-icosahedral-complex-cross-sphere-prism"
+    },
+    {
+      "pattern": "0010100000100000010",
+      "recipe": "circle-wedge-sphere-cross-sphere-prism"
+    },
+    {
+      "pattern": "0010000000000000001",
+      "recipe": "mixed-abelian-order-complex-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0010100000000000001",
+      "recipe": "circle-wedge-sphere-cross-suspended-projective-plane-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0000000000100000001",
+      "recipe": "circle-wedge-sphere-wedge-icosahedral-complex-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0010100000100000001",
+      "recipe": "circle-wedge-sphere-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0010000000000000011",
+      "recipe": "mixed-abelian-order-complex-cross-sphere-stick"
+    },
+    {
+      "pattern": "0010100000000000011",
+      "recipe": "circle-wedge-sphere-cross-suspended-projective-plane-cross-sphere-stick"
+    },
+    {
+      "pattern": "0000000000100000011",
+      "recipe": "circle-wedge-sphere-wedge-icosahedral-complex-cross-sphere-stick"
+    },
+    {
+      "pattern": "0010100000100000011",
+      "recipe": "circle-wedge-sphere-cross-sphere-stick"
     }
   ]
 }

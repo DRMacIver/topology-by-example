@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11344
+resolution: proved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CofiniteDescendingCirclesSolution.op11344
+points: 0
+points_waived: true
+notes: >-
+  Adding cofinite fibres to the descending circles gives a T1 space.
+  Lifting homotopies gives LC and therefore LC¹, while projecting paths
+  rules out a simply connected open basis and hence a contractible one.

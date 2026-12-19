@@ -1,5 +1,5 @@
 ---
-name: Punctured rigid attachments of spaces without cut points are rigid
+name: Punctured rigid attachments are rigid
 kind: transfer
 operator: punctured-rigid-attachment
 clauses:
@@ -7,7 +7,6 @@ clauses:
   - arg1.subsingleton
   - ~arg1.metrizable
   - ~arg1.separable
-  - arg1.has-cut-point
   - result.rigid
 status: lean
 lean: TopologyByExample.PuncturedRigidAttachmentOp.rigid_transfer
@@ -15,7 +14,7 @@ lean: TopologyByExample.PuncturedRigidAttachmentOp.rigid_transfer
 
 ## Statement
 
-Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal N(K)$ be its [punctured rigid attachment](../operators/punctured-rigid-attachment.md). If $K$ has no [cut point](../properties/has-cut-point.md), then $\mathcal N(K)$ is [rigid](../properties/rigid.md).
+Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal N(K)$ be its [punctured rigid attachment](../operators/punctured-rigid-attachment.md). Then $\mathcal N(K)$ is [rigid](../properties/rigid.md).
 
 ## Proof
 
@@ -30,9 +29,12 @@ paths towards the edges at $b$, or towards $K \times \{0\}$, used to connect the
 pass through no tip. So $\mathcal N(K) \setminus \{b\}$ has exactly $k + 3$
 components.
 
-For every other point $x$ of $\mathcal N(K)$ the same description shows that
-$\mathcal N(K) \setminus \{x\}$ has at most two components; here the absence of
-cut points in $K$ covers the points of $K \times \{0\}$. Hence a self-homeomorphism of
-$\mathcal N(K)$ fixes every point $b$ as above, since $k$ determines $b$. These
-points are dense in $\mathcal N(K)$, so the homeomorphism is the identity.
-$\blacksquare$
+Outside the base, deleting any point other than these branch points leaves
+at most two components. Indeed, the paths towards the base and along the
+remaining parts of an edge still avoid the deleted tips. Thus a
+self-homeomorphism $g$ fixes each branch point whose image lies outside the
+base, since $k$ determines that point uniquely among points off the base.
+
+The branch points are dense. The complement of the base is therefore open
+and dense, as is its preimage under $g$. The branch points in this preimage
+are dense in $\mathcal N(K)$, so $g$ is the identity. $\blacksquare$

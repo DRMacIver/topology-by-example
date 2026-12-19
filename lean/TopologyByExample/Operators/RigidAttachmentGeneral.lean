@@ -26,6 +26,7 @@ This file proves the properties that hold for a general base:
   (path-)preconnected base gives a (path-)preconnected attachment space;
 * a locally compact or σ-compact Hausdorff base gives a locally compact or σ-compact
   attachment space;
+* the fixed-point property passes to the attachment space even for noncompact bases;
 * every subtree is a compact connected nontrivial rigid space embedded in the attachment space,
   so the attachment space is never totally path disconnected, totally disconnected, totally
   separated, zero-dimensional, scattered, discrete, punctiform, biconnected or embeddable in the
@@ -34,6 +35,8 @@ This file proves the properties that hold for a general base:
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The fixed-point argument for general bases was written by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -294,6 +297,77 @@ theorem petal_eq_image (n : ℕ) :
     have := (RigidSubtree.stemRatio_pos_iff n z).2 hz
     rw [RigidSubtree.stemRatio, div_pos_iff_of_pos_right (edgeLen_pos (stemEdge n))] at this
     exact this
+
+/-- Retract onto one subtree by sending everything outside it to the root. -/
+def fiberRetract (n : ℕ) (x : RigidAttachment K d) : RigidSubtree n :=
+  open Classical in
+  if hx : x ∈ petal n then ⟨x.val.2, (mem_fiber_of_pos hx).2⟩ else RigidSubtree.root n
+
+omit [TopologicalSpace K] in
+theorem fiberRetract_fiberIncl (n : ℕ) (z : RigidSubtree n) :
+    fiberRetract n (fiberIncl (d := d) n z) = z := by
+  by_cases hz : z = RigidSubtree.root n
+  · subst z
+    unfold fiberRetract
+    split <;> rfl
+  · have hm : fiberIncl (d := d) n z ∈ petal n := by
+      rw [petal_eq_image]
+      exact mem_image_of_mem _ hz
+    rw [fiberRetract, dite_eq_left hm]
+    rfl
+
+theorem continuous_fiberRetract [T2Space K] (n : ℕ) :
+    Continuous (fiberRetract (d := d) n) := by
+  let A := range (fiberIncl (d := d) n)
+  let B := (petal (d := d) n)ᶜ
+  have hAB : A ∪ B = univ := by
+    apply eq_univ_of_forall
+    intro x
+    by_cases hx : x ∈ petal n
+    · rw [petal_eq_image] at hx
+      exact Or.inl (image_subset_range _ _ hx)
+    · exact Or.inr hx
+  have hi : IsInducing (fun z : RigidSubtree n ↦ z.val) := ⟨rfl⟩
+  rw [hi.continuous_iff, ← continuousOn_univ, ← hAB]
+  refine ContinuousOn.union_of_isClosed ?_ ?_
+    (isCompact_range (continuous_fiberIncl n)).isClosed (isOpen_petal n).isClosed_compl
+  · apply (continuous_snd.comp continuous_subtypeVal).continuousOn.congr
+    rintro _ ⟨z, rfl⟩
+    rw [comp_apply, fiberRetract_fiberIncl]
+    rfl
+  · apply (continuous_const (y := (0 : ℕ → I))).continuousOn.congr
+    intro x hx
+    rw [comp_apply, fiberRetract, dite_eq_right hx]
+    rfl
+
+/-- A fixed point after projection to the base either works already or selects a subtree.
+In the latter case the induced map of that subtree moves the root, so its fixed point is a
+fixed point of the original map. -/
+theorem fixedPointProperty_of_base [T2Space K] [FixedPointProperty K] :
+    FixedPointProperty (RigidAttachment K d) := by
+  refine ⟨fun f hf ↦ ?_⟩
+  obtain ⟨k, hk⟩ := FixedPointProperty.out (fun k ↦ (f (baseIncl k)).val.1)
+    (baseRetract.continuous.comp (hf.comp continuous_baseIncl))
+  rcases (f (baseIncl k)).property with h | ⟨n, h, hz⟩
+  · exact ⟨baseIncl k, Subtype.ext (Prod.ext hk h)⟩
+  have hkn : k = d n := hk.symm.trans h
+  subst k
+  let : FixedPointProperty (RigidSubtree n) := fixedPointProperty_subtree n
+  obtain ⟨z, he⟩ := FixedPointProperty.out (fun z ↦ fiberRetract n (f (fiberIncl n z)))
+    ((continuous_fiberRetract n).comp (hf.comp (continuous_fiberIncl n)))
+  refine ⟨fiberIncl n z, ?_⟩
+  by_cases hm : f (fiberIncl n z) ∈ petal n
+  · rw [fiberRetract, dite_eq_left hm] at he
+    exact Subtype.ext (Prod.ext (mem_fiber_of_pos hm).1 (congrArg Subtype.val he))
+  · have hr : RigidSubtree.root n = z := by
+      rwa [fiberRetract, dite_eq_right hm] at he
+    subst z
+    let w : RigidSubtree n := ⟨(f (baseIncl (d n))).val.2, hz⟩
+    have hw : f (baseIncl (d n)) = fiberIncl n w := Subtype.ext (Prod.ext h rfl)
+    change fiberRetract n (f (baseIncl (d n))) = RigidSubtree.root n at he
+    rw [hw, fiberRetract_fiberIncl] at he
+    rw [he] at hw
+    exact hw
 
 theorem isPreconnected_petal (n : ℕ) : IsPreconnected (petal (d := d) n) := by
   rw [petal_eq_image]

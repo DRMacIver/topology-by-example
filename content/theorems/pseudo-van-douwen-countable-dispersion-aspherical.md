@@ -1,0 +1,22 @@
+---
+name: Asphericity for pseudonormal D-spaces with a countable dispersion set
+kind: implication
+hypotheses: [van-douwen-d-space, pseudonormal, has-countable-dispersion-set]
+conclusion: aspherical
+status: lean
+lean: TopologyByExample.CompactCurveTests.PseudoDispersion.aspherical_dSpace
+---
+## Statement
+
+Let $X$ be a [D-space](../properties/van-douwen-d-space.md) in the sense of van Douwen.
+Suppose $X$ is [pseudonormal](../properties/pseudonormal.md)
+and admits a [countable dispersion set](../properties/has-countable-dispersion-set.md).
+Then $X$ is [aspherical](../properties/aspherical.md).
+
+## Proof
+
+Fix $x$ and put $F=\overline{\{x\}}$. Assign the whole space to
+each point of $F$ and the complement of $F$ to every other point.
+To cover $x$, a closed discrete kernel must meet $F$. Every point of
+that kernel is closed in $X$, so $x$ has a closed specialisation.
+Apply the [compact support criterion for asphericity](compact-curves-aspherical.md). $\blacksquare$

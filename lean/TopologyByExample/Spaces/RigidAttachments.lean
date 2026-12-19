@@ -25,8 +25,8 @@ covering-dimension bound for the bucket-handle continuum:
   disjoint sets of edge coordinates tending to infinity, the attachment space is closed in
   `K × (ℕ → unitInterval)`, inherits Polishness, compactness, contractibility, local connectedness,
   the fixed-point property (for compact metrizable FPP bases), and finite covering dimension (for
-  compact finite-dimensional bases), and is rigid whenever `K` is connected with connected
-  point-complements and `d` is injective with dense range.
+  compact finite-dimensional bases), and is rigid whenever `K` is preconnected and `d` has
+  dense range.
 * `TopologyByExample.RigidSquare`: `RigidAttachment (unitInterval × unitInterval) squareDenseSeq`
   — a compact, contractible, locally connected, fixed-point-property, rigid, finite-dimensional
   (`dim ≥ 2`), countable-dimensional, weakly infinite-dimensional Polish space.
@@ -46,6 +46,8 @@ covering-dimension bound for the bucket-handle continuum:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The extension to bases with cut points was written by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -1270,7 +1272,7 @@ private theorem fixedPointProperty_of_retract {X Y : Type*} [TopologicalSpace X]
 
 /-- Each zero-shifted rigid dendrite subtree `{z : ℕ → I // IsSubtreePoint n z}` has the
 fixed-point property (as a continuous retract of `RigidDendrite`). -/
-private theorem fixedPointProperty_subtree (n : ℕ) :
+theorem fixedPointProperty_subtree (n : ℕ) :
     FixedPointProperty {z : ℕ → I // IsSubtreePoint n z} := by
   classical
   have _ : FixedPointProperty RigidDendrite := RigidDendrite.fixedPointProperty
@@ -1978,6 +1980,15 @@ theorem branchParent_ne_zero_of_isTreeBranch {n k : ℕ} (hk : IsTreeBranch n k)
   rw [IsTreeBranch, h0, ancestors, dite_eq_left rfl, Finset.mem_singleton] at hk
   exact stemEdge_ne_zero n hk
 
+omit [TopologicalSpace K] in
+theorem treeBranchPt_snd_ne_zero {n k : ℕ} (hk : IsTreeBranch n k) :
+    (treeBranchPt d n k hk).val.2 ≠ 0 := by
+  intro h
+  have he := congrArg (fun z : ℕ → I ↦ (z (branchParent k) : ℝ)) h
+  simp only [treeBranchPt, subEdgePt_self n _ (branchParent_ne_zero_of_isTreeBranch hk),
+    Pi.zero_apply, Icc.coe_zero] at he
+  exact (branchAttach_pos k).ne' he
+
 /-- The upper open half-space `{x | c < x.2 e}` in `RigidAttachment K d` is preconnected for
 `0 ≤ c < edgeLen e` and `stemEdge n ∈ ancestors e`. -/
 private theorem isPreconnected_upper_attach {n e : ℕ} (hanc : stemEdge n ∈ ancestors e)
@@ -2403,16 +2414,11 @@ private theorem nonTreeBranchPt_complement_inf [PreconnectedSpace K]
         have := le_of_mem_ancestors h2
         omega
 
-/-- Every non-branch point of `RigidAttachment K d` has a complement covered by at most `2`
-preconnected sets (assuming `K` is connected with connected point-complements and `d` is
-injective). -/
-theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
-    (hKpunct : ∀ k : K, IsPreconnected ({k}ᶜ : Set K)) (hd_inj : Injective d)
-    {y : RigidAttachment K d}
+/-- Away from the base, deleting a non-branch point leaves at most two connected pieces. -/
+theorem nonTreeBranchPt_complement_le_two_off_base [PreconnectedSpace K]
+    {y : RigidAttachment K d} (hy0 : y.val.2 ≠ 0)
     (hy : ∀ (n k : ℕ) (hk : IsTreeBranch n k), y ≠ treeBranchPt d n k hk) :
     ∃ V : Fin 2 → Set (RigidAttachment K d), (∀ j, IsPreconnected (V j)) ∧ (⋃ j, V j) = {y}ᶜ := by
-  by_cases hy0 : y.val.2 = 0
-  · exact nonTreeBranchPt_complement_base hKpunct hd_inj hy0
   · obtain ⟨n, hy1, hysub⟩ := y.property.resolve_left hy0
     have hdy := isSubtreePoint_isDendritePoint_unshift hysub
     by_cases hbdd : ∃ e : ℕ, 0 < (y.val.2 e : ℝ) ∧ ∀ e' : ℕ, 0 < (y.val.2 e' : ℝ) → e' ≤ e
@@ -2595,6 +2601,16 @@ theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
         · exact hconn
         · exact isPreconnected_empty,
         by ext x; simp [Fin.exists_fin_two]⟩
+
+/-- If the base has no cut points and the roots are distinct, the same bound holds everywhere. -/
+theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
+    (hKpunct : ∀ k : K, IsPreconnected ({k}ᶜ : Set K)) (hd_inj : Injective d)
+    {y : RigidAttachment K d}
+    (hy : ∀ (n k : ℕ) (hk : IsTreeBranch n k), y ≠ treeBranchPt d n k hk) :
+    ∃ V : Fin 2 → Set (RigidAttachment K d), (∀ j, IsPreconnected (V j)) ∧ (⋃ j, V j) = {y}ᶜ := by
+  by_cases hy0 : y.val.2 = 0
+  · exact nonTreeBranchPt_complement_base hKpunct hd_inj hy0
+  · exact nonTreeBranchPt_complement_le_two_off_base hy0 hy
 
 /-- The set of all subtree branch points `treeBranchPt d n k hk` is dense in `RigidAttachment K d`
 whenever `range d` is dense in `K`. -/
@@ -2798,15 +2814,14 @@ theorem dense_treeBranchPts (hd_dense : Dense (range d)) :
             (branchAttach_pos k_br).le (branchAttach_lt k_br).le m : ℝ) < ε
           rw [subEdgePt_of_notMem _ _ _ _ _ hnot]; exact hεpos
 
-/-- **General Rigidity Theorem**: `RigidAttachment K d` is rigid whenever `K` is connected
-Hausdorff with connected point-complements and `d : ℕ → K` is injective with dense range. -/
-theorem rigidSpace [T2Space K] [PreconnectedSpace K]
-    (hKpunct : ∀ k : K, IsPreconnected ({k}ᶜ : Set K))
-    (hd_inj : Injective d) (hd_dense : Dense (range d)) :
+/-- Branch points whose images lie off the base are determined by the number of components
+of their complements. These points are dense even if the base has cut points of every order. -/
+theorem rigidSpace_of_dense [T2Space K] [PreconnectedSpace K] (hd_dense : Dense (range d)) :
     RigidSpace (RigidAttachment K d) := by
   refine ⟨fun h ↦ ?_⟩
   have hfix : ∀ (n k : ℕ) (hk : IsTreeBranch n k),
-      h (treeBranchPt d n k hk) = treeBranchPt d n k hk := fun n k hk ↦ by
+      (h (treeBranchPt d n k hk)).val.2 ≠ 0 →
+      h (treeBranchPt d n k hk) = treeBranchPt d n k hk := fun n k hk hoff ↦ by
     obtain ⟨Uk, hUko, hUkne, hUkdisj, hUkconn, hUkcov⟩ :=
       treeBranchPt_complement_partition (d := d) hk
     let U' : Fin (k + 3) → Set ({h (treeBranchPt d n k hk)}ᶜ : Set (RigidAttachment K d)) :=
@@ -2837,7 +2852,7 @@ theorem rigidSpace [T2Space K] [PreconnectedSpace K]
         h (treeBranchPt d n k hk) = treeBranchPt d n' k' hk' := by
       by_contra hnot
       push Not at hnot
-      obtain ⟨V, hVconn, hVcov⟩ := nonTreeBranchPt_complement_le_two hKpunct hd_inj hnot
+      obtain ⟨V, hVconn, hVcov⟩ := nonTreeBranchPt_complement_le_two_off_base hoff hnot
       let V' : Fin 2 → Set ({h (treeBranchPt d n k hk)}ᶜ : Set (RigidAttachment K d)) :=
         fun j ↦ Subtype.val ⁻¹' V j
       have hV'c : ∀ j, IsPreconnected (V' j) := fun j ↦ by
@@ -2922,8 +2937,24 @@ theorem rigidSpace [T2Space K] [PreconnectedSpace K]
     exact hEq
   apply Homeomorph.ext
   intro x
-  exact congrFun (Continuous.ext_on (dense_treeBranchPts hd_dense) h.continuous continuous_id
-    (fun _ ⟨n, k, hk, heq⟩ ↦ heq ▸ hfix n k hk)) x
+  let O := {x : RigidAttachment K d | x.val.2 ≠ 0}
+  have ho : IsOpen O :=
+    (isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const).isOpen_compl
+  have hb := dense_treeBranchPts hd_dense
+  have hd : Dense O := hb.mono (by
+    rintro _ ⟨n, k, hk, rfl⟩
+    exact treeBranchPt_snd_ne_zero hk)
+  have hgood := hb.inter_of_isOpen_right (hd.preimage h.isOpenMap) (ho.preimage h.continuous)
+  refine congrFun (Continuous.ext_on hgood h.continuous continuous_id ?_) x
+  rintro _ ⟨⟨n, k, hk, rfl⟩, hoff⟩
+  exact hfix n k hk hoff
+
+/-- Rigidity for dense injective sequences in bases with connected point complements. -/
+theorem rigidSpace [T2Space K] [PreconnectedSpace K]
+    (_hKpunct : ∀ k : K, IsPreconnected ({k}ᶜ : Set K))
+    (_hd_inj : Injective d) (hd_dense : Dense (range d)) :
+    RigidSpace (RigidAttachment K d) :=
+  rigidSpace_of_dense hd_dense
 
 /-! ### Shared negative-property transfers for `RigidAttachment K d` -/
 

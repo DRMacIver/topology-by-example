@@ -27,6 +27,8 @@ separable, and whose conclusion allows `K` to be a subsingleton.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The strengthened transfer results were written by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -231,12 +233,11 @@ theorem contractible_transfer :
     · have := (hP fun Y _ ↦ ContractibleSpace Y).1 hR
       exact Or.inr (RigidAttachment.contractibleSpace_of_attachment (d := d))
 
-/-- The fixed-point property passes from the rigid attachment to `K`, and from a compact `K`
-to its rigid attachment. -/
+/-- The fixed-point property passes in both directions between the attachment and its base. -/
 theorem fixedPointProperty_transfer :
     (PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
       FixedPointProperty (RigidAttachmentOp K) → Subsingleton K ∨ FixedPointProperty K) ∧
-    (PreconnectedSpace K → MetrizableSpace K → SeparableSpace K → CompactSpace K →
+    (PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
       FixedPointProperty K → Subsingleton K ∨ FixedPointProperty (RigidAttachmentOp K)) := by
   constructor
   · intro _ _ _ hR
@@ -244,10 +245,11 @@ theorem fixedPointProperty_transfer :
     · exact Or.inl hK
     · have := (hP fun Y _ ↦ FixedPointProperty Y).1 hR
       exact Or.inr (RigidAttachment.fixedPointProperty_of_attachment (d := d))
-  · intro _ _ _ _ _
+  · intro _ _ _ _
     rcases setting_cases (K := K) with hK | ⟨d, -, -, hP⟩
     · exact Or.inl hK
-    · exact Or.inr ((hP fun Y _ ↦ FixedPointProperty Y).2 RigidAttachment.fixedPointProperty)
+    · exact Or.inr ((hP fun Y _ ↦ FixedPointProperty Y).2
+        RigidAttachment.fixedPointProperty_of_base)
 
 /-- The rigid attachment is not totally path disconnected. -/
 theorem totallyPathDisconnected_transfer :
@@ -372,93 +374,78 @@ theorem embeddableInRealLine_transfer :
   · exact (RigidAttachment.not_embeddableInRealLine_attachment (d := d)
       ((hP fun Y _ ↦ EmbeddableInRealLine Y).1 hR)).elim
 
-/-- The rigid attachment of a space without cut points is rigid. -/
+/-- The rigid attachment is rigid. -/
 theorem rigid_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
-      Subsingleton K ∨ HasCutPoint K ∨ RigidSpace (RigidAttachmentOp K) := by
+      Subsingleton K ∨ RigidSpace (RigidAttachmentOp K) := by
   intro _ _ _
-  by_cases hcut : HasCutPoint K
-  · exact Or.inr (Or.inl hcut)
-  rcases setting_cases (K := K) with hK | ⟨d, hinj, hdense, hP⟩
+  rcases setting_cases (K := K) with hK | ⟨d, -, hdense, hP⟩
   · exact Or.inl hK
-  · refine Or.inr (Or.inr ((hP fun Y _ ↦ RigidSpace Y).2 ?_))
-    refine RigidAttachment.rigidSpace (fun k ↦ ?_) hinj hdense
-    by_contra hk
-    exact hcut ⟨⟨k, hk⟩⟩
+  · exact Or.inr ((hP fun Y _ ↦ RigidSpace Y).2 (RigidAttachment.rigidSpace_of_dense hdense))
 
-/-- The operator's space over a nontrivial preconnected separable metrizable base without a cut
-point is rigid, given that it agrees with `RigidAttachment K d` for a dense injective `d`. -/
+/-- Transfer rigidity of the operator back to the chosen attachment. -/
 theorem rigidSpace_of_setting [PreconnectedSpace K] [MetrizableSpace K] [SeparableSpace K]
-    (hK : ¬Subsingleton K) (hcut : ¬HasCutPoint K) {d : ℕ → K}
+    (hK : ¬Subsingleton K) {d : ℕ → K}
     (hP : ∀ P : ∀ (Y : Type u), [TopologicalSpace Y] → Prop,
       P (RigidAttachmentOp K) ↔ P (RigidAttachment K d)) :
     RigidSpace (RigidAttachment K d) := by
-  rcases rigid_transfer (K := K) inferInstance inferInstance inferInstance with h | h | h
+  rcases rigid_transfer (K := K) inferInstance inferInstance inferInstance with h | h
   · exact (hK h).elim
-  · exact (hcut h).elim
   · exact (hP fun Y _ ↦ RigidSpace Y).1 h
 
-/-- The rigid attachment of a space without cut points is not homogeneous. -/
+/-- The rigid attachment is not homogeneous. -/
 theorem homogeneous_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
-      HomogeneousSpace (RigidAttachmentOp K) → Subsingleton K ∨ HasCutPoint K := by
+      HomogeneousSpace (RigidAttachmentOp K) → Subsingleton K := by
   intro _ _ _ hR
   by_cases hK : Subsingleton K
-  · exact Or.inl hK
-  by_cases hcut : HasCutPoint K
-  · exact Or.inr hcut
+  · exact hK
   rcases setting_cases (K := K) with hK' | ⟨d, -, -, hP⟩
   · exact (hK hK').elim
-  · have := rigidSpace_of_setting hK hcut hP
+  · have := rigidSpace_of_setting hK hP
     exact (RigidAttachment.not_homogeneousSpace (d := d)
       ((hP fun Y _ ↦ HomogeneousSpace Y).1 hR)).elim
 
-/-- The rigid attachment of a space without cut points is not bihomogeneous. -/
+/-- The rigid attachment is not bihomogeneous. -/
 theorem bihomogeneous_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
-      BihomogeneousSpace (RigidAttachmentOp K) → Subsingleton K ∨ HasCutPoint K := by
+      BihomogeneousSpace (RigidAttachmentOp K) → Subsingleton K := by
   intro _ _ _ hR
   by_cases hK : Subsingleton K
-  · exact Or.inl hK
-  by_cases hcut : HasCutPoint K
-  · exact Or.inr hcut
+  · exact hK
   rcases setting_cases (K := K) with hK' | ⟨d, -, -, hP⟩
   · exact (hK hK').elim
-  · have := rigidSpace_of_setting hK hcut hP
+  · have := rigidSpace_of_setting hK hP
     exact (RigidAttachment.not_bihomogeneousSpace (d := d)
       ((hP fun Y _ ↦ BihomogeneousSpace Y).1 hR)).elim
 
-/-- The rigid attachment of a space without cut points is not countable dense homogeneous. -/
+/-- The rigid attachment is not countable dense homogeneous. -/
 theorem countableDenseHomogeneous_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
       CountableDenseHomogeneousSpace (RigidAttachmentOp K) →
-        Subsingleton K ∨ HasCutPoint K := by
+        Subsingleton K := by
   intro _ _ _ hR
   have := secondCountableTopology_of_metrizable (X := K)
   by_cases hK : Subsingleton K
-  · exact Or.inl hK
-  by_cases hcut : HasCutPoint K
-  · exact Or.inr hcut
+  · exact hK
   rcases setting_cases (K := K) with hK' | ⟨d, -, -, hP⟩
   · exact (hK hK').elim
-  · have := rigidSpace_of_setting hK hcut hP
+  · have := rigidSpace_of_setting hK hP
     exact (RigidAttachment.not_countableDenseHomogeneousSpace (d := d)
       ((hP fun Y _ ↦ CountableDenseHomogeneousSpace Y).1 hR)).elim
 
-/-- The rigid attachment of a space without cut points admits no topological group
+/-- The rigid attachment admits no topological group
 structure. -/
 theorem admitsTopologicalGroupStructure_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
       AdmitsTopologicalGroupStructure (RigidAttachmentOp K) →
-        Subsingleton K ∨ HasCutPoint K := by
+        Subsingleton K := by
   intro _ _ _ hR
   by_cases hK : Subsingleton K
-  · exact Or.inl hK
-  by_cases hcut : HasCutPoint K
-  · exact Or.inr hcut
+  · exact hK
   rcases setting_cases (K := K) with hK' | ⟨d, -, -, hP⟩
   · exact (hK hK').elim
-  · have := rigidSpace_of_setting hK hcut hP
+  · have := rigidSpace_of_setting hK hP
     exact (RigidAttachment.not_admitsTopologicalGroupStructure (d := d)
       ((hP fun Y _ ↦ AdmitsTopologicalGroupStructure Y).1 hR)).elim
 
