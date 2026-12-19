@@ -307,6 +307,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::plain_tex_tables, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::check_links, m)?)?;
     m.add_class::<kernels::PyLeanHighlighter>()?;
+    m.add_class::<kernels::PyNotation>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::markdown, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::markdown_links, m)?)?;

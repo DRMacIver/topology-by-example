@@ -10,5 +10,6 @@ pub mod leanscan;
 pub mod md;
 pub mod propagate;
 pub mod readertext;
+pub mod notation;
 pub mod texlint;
 pub mod theory;

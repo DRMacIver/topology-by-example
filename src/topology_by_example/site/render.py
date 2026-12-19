@@ -645,10 +645,30 @@ def _notation(s: str, html: bool) -> str:
     return "".join(out)
 
 
+class _NotationClasses(dict):
+    """For ``str.translate``: each character to one whose code says what the native renderer needs
+    to know of it (bit 0: ``isalnum``; bit 2: ``isspace``), so that it need not know Unicode."""
+
+    def __missing__(self, code: int) -> int:
+        ch = chr(code)
+        cls = self[code] = 64 + ch.isalnum() + 4 * ch.isspace()
+        return cls
+
+
+_NOTATION_CLASSES = _NotationClasses()
+_NATIVE_NOTATION = _query.Notation(_NOTATION_WORDS) if hasattr(_query, "Notation") else None
+
+
+def _notation_html(text: str) -> str:
+    if _NATIVE_NOTATION is None:
+        return _notation(text, html=True)
+    return _NATIVE_NOTATION.html(text, text.translate(_NOTATION_CLASSES))
+
+
 def notation_html(text: str, where: str = "text") -> Markup:
     """HTML for a catalogue string (see above); ``$...$`` spans are typeset by MathJax."""
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
-    html = _notation(stripped, html=True)
+    html = _notation_html(stripped)
     return Markup(restore_math(html, spans, where) if spans else html)
 
 

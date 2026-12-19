@@ -681,3 +681,28 @@ pub fn plain_tex_tables() -> (Vec<&'static str>, Vec<&'static str>, Vec<&'static
         String::from_utf8_lossy(SCRIPT_MARKS).into_owned(),
     )
 }
+
+/// `tbe_kernels::notation::Notation`: the catalogue's informal notation as HTML.
+#[pyclass(name = "Notation", module = "topology_by_example._query", frozen)]
+pub struct PyNotation {
+    inner: tbe_kernels::notation::Notation,
+}
+
+#[pymethods]
+impl PyNotation {
+    #[new]
+    fn new(words: std::collections::HashMap<String, String>) -> Self {
+        PyNotation { inner: tbe_kernels::notation::Notation::new(words) }
+    }
+
+    /// The HTML of `text`; `classes` has, for each character, a character whose code has bit 0
+    /// set for `str.isalnum` and bit 2 for `str.isspace`.
+    fn html(&self, text: &str, classes: &str) -> PyResult<String> {
+        let s: Vec<char> = text.chars().collect();
+        let c: Vec<u8> = classes.bytes().collect();
+        if s.len() != c.len() {
+            return Err(pyo3::exceptions::PyValueError::new_err("one class for each character"));
+        }
+        Ok(self.inner.html(&s, &c))
+    }
+}
