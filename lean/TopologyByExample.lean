@@ -39,6 +39,7 @@ public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
+public import TopologyByExample.Cardinals.FiniteProfileCopies
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.ForcingBaseTwin006
@@ -200,6 +201,8 @@ public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofinitePointHomeoTransfers
+public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.ColimitPower
@@ -211,6 +214,9 @@ public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.CoverRefinementRetracts
 public import TopologyByExample.Operators.DecoratedSuspension
+public import TopologyByExample.Operators.DecoratedSuspensionCDH
+public import TopologyByExample.Operators.DiscreteProductTransfers
+public import TopologyByExample.Operators.DiscreteProductTransfers.Records
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
@@ -634,6 +640,7 @@ public import TopologyByExample.Spaces.FranklinTrianglesLocal
 public import TopologyByExample.Spaces.FranklinTrianglesMap
 public import TopologyByExample.Spaces.FranklinTrianglesSize
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.FreeUltrafilterTopologyHomeomorphisms
 public import TopologyByExample.Spaces.FuzzyFranklin
 public import TopologyByExample.Spaces.FuzzySlalom
 public import TopologyByExample.Spaces.FuzzyTower
@@ -866,6 +873,16 @@ public import TopologyByExample.Theorems.CWSphereGadgets
 public import TopologyByExample.Theorems.HSpaceTransfer
 public import TopologyByExample.Theorems.OrderRealizationCW
 public import TopologyByExample.Theorems.OrderRealizationOrbits
+public import TopologyByExample.Spaces.RigidContinuumCube.Connected
+public import TopologyByExample.Spaces.RigidCubeQuotient.Nonempty
+public import TopologyByExample.Spaces.RigidSlots
+public import TopologyByExample.Spaces.RigidSlots.Compact
+public import TopologyByExample.Spaces.RigidSlots.Family
+public import TopologyByExample.Theorems.CofiniteTopologyHomeomorphisms
+public import TopologyByExample.Theorems.HomeomorphismGroupNonHausdorff
+public import TopologyByExample.Theorems.HomeomorphismGroupSums
+public import TopologyByExample.Theorems.HomeomorphismGroupSums.Records
+public import TopologyByExample.Theorems.InfinitePermutation
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1712,6 +1729,7 @@ public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PolishBaseEmbedding
+public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection

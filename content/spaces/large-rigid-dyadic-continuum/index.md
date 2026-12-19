@@ -2,6 +2,8 @@
 name: Large rigid dyadic continuum
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: TopologyByExample.RigidCubeQuotient.Continuum.nonempty}
 lean:
   type: TopologyByExample.RigidCubeQuotient.Continuum
   module: TopologyByExample.Spaces.RigidCubeQuotient.Properties
