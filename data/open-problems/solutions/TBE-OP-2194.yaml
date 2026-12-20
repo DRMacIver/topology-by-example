@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2194
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.AbsoluteConstantCharacter.op2194"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH the absolute of Cantor space is a separable extremally disconnected compactum without isolated points. Its weight is at most ℵ₁, and countable character at any point would give a nontrivial convergent sequence. Thus every point has character ℵ₁. The opposite consistency direction remains open.

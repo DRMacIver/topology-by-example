@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4219
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.WeakCClosedFamilies.allBounds"
+points: 60
+notes: >-
+  The catalogue definition of essential closed systems permits a sequence with
+  one disjoint closed pair and all later families empty. The required expansions
+  then give a clopen separator. Apply the finite-bound implication separately at
+  every bound of at least two. This settles the formal statement. The argument
+  leaves versions requiring every family to be nonempty unanswered.

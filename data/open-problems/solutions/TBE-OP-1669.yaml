@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1669
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RegularPlankDind.proved"
+points: 60
+notes: >-
+  A regular plank has one closed edge consisting of uncountably many discrete
+  points and the other consisting of countably many real lines. Every open
+  neighbourhood of the first edge accumulates on a whole line, so large inductive
+  dimension exceeds one. Disjoint open refinements on each line can leave only
+  countably many endpoints. All isolated points can be covered in the same step,
+  leaving a remainder of disjoint refinement dimension zero. This verifies 1669
+  with n = 1 and also gives a regular witness to the conclusion of 2532.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11329
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.OrdinalTailNetwork.op11329"
+points: 10
+notes: >-
+  On the product of the naturals and the countable ordinals require each nonempty open to contain a final rectangle. Every nonempty open is dense. Countable sets are closed discrete, so compact sets are finite and no countable set is dense. The singleton families by level give a sigma-locally finite k-network.

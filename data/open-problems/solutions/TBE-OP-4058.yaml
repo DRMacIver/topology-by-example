@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4058
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSetCodesMA.op4058"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 30
+notes: >-
+  Countable spread and Gδ points bound the space by the continuum. Every compact subset is first countable with countable spread and therefore perfectly normal and separable under MA(ℵ₁). Its countable dense subset determines it by closure. Consistency of a counterexample remains open.

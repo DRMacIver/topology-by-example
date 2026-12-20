@@ -62,6 +62,20 @@ infinite order and a nontrivial stabiliser occurs in 170 profiles.
 Connectedness forces transitivity. A regular action of a Boolean group
 ensures periodicity but cannot have a nontrivial stabiliser.
 
+## Refinement after TBE-OP-11560
+
+The countable branching tree answers TBE-OP-11560 positively. Its existence
+statement does not specify the homeomorphism fixed-point property. Of the
+seven remaining profiles extending its four requirements, four require a
+fixed-point-free homeomorphism and three require every homeomorphism to
+have a fixed point.
+
+The two further questions split these profiles by that property. Deleting
+the fixed-point requirement in either case leaves exactly TBE-OP-11560.
+For the other deletions the existing complete examples suffice. The list
+now has 59 numbered questions and 14 unnumbered refinements covering the
+same 882 profiles.
+
 ## What was tried
 
 We tested the recorded constructions and their partial property lists,
@@ -144,3 +158,4 @@ The SHA-256 digests are
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
+The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.

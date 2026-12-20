@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4595
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.WeakDimensionNullarySystem.interval"
+points: 20
+notes: >-
+  The interval has binary weak rank at most one. One closed pair admits disjoint
+  open expansions covering all but finitely many points, which a second pair
+  can then cover. In the catalogue's variable-arity rank, the two endpoints
+  together with the empty system indexed by Fin 0 form an essential family
+  of size two. This resolves the formal question, leaving the comparison
+  with zero-arity systems excluded unanswered.

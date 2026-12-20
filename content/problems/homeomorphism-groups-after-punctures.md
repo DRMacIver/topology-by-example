@@ -4,7 +4,7 @@ origin: here
 status: open
 literature_search: 'We checked the known examples and the catalogue of homeomorphism groups, without a systematic search of the literature.'
 studies: [homeomorphism-groups]
-properties: [t0, finite-homeomorphism-group, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, admits-topological-group-structure, t2, compact, connected]
+properties: [t0, finite-homeomorphism-group, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, admits-topological-group-structure, t1, t2, compact, connected]
 combinations:
   - [~finite-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, strongly-locally-homogeneous]
   - [~countable-homeomorphism-group, ~torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous]
@@ -18,6 +18,8 @@ combinations:
   - [torsion-homeomorphism-group, homogeneous, ~strongly-2-homogeneous, strongly-locally-homogeneous]
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure]
+  - [compact-open-homeo-group, ~homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~countable-dense-homogeneous, ~t1]
+  - [compact-open-homeo-group, homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~countable-dense-homogeneous, ~t1]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -73,3 +75,15 @@ and countable dense homogeneity?
 
 Can a Hausdorff strongly $2$-homogeneous space have a countably infinite
 homeomorphism group?
+
+### Local motions and fixed points
+
+Suppose that $X$ is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
+fails [$T_1$](../properties/t1.md) and fails
+[countable dense homogeneity](../properties/countable-dense-homogeneous.md).
+Assume also that its homeomorphism group is a
+[topological group in the compact-open topology](../properties/compact-open-homeo-group.md).
+
+Can such a space admit a fixed-point-free homeomorphism? Can such a space
+instead have the [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md),
+so that every homeomorphism fixes at least one point?

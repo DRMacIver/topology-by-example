@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11126
+resolution: consistent
+side: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedCountableLspace.op11126
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: Under CH split each row of the matrix for TBE-OP-2585 into two rows differing
+  at one private coordinate. Each sequence can converge only by being eventually constant.
+  The union is hereditarily Lindelöf, hence perfectly normal by regularity. Every
+  open set separates only countably many of the pairs, ruling out a coarser metrizable
+  topology. Consistency of nonexistence remains open.

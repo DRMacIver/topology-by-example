@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3397
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CellularCoarseCH.not_op3397"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH the indiscrete cellular finitary class is nonempty by the matching construction for TBE-OP-1684. Every such structure has uncountable weight by diagonal selection. Thus its minimum weight cannot be below the continuum. This is the opposite consistency side. Whether strict inequality is consistent, as asked by the source, remains open.
