@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0543
+resolution: literature_resolution
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KatetovBound.disproved
+points: 180
+notes: >-
+  The Katětov extension of the discrete naturals is Urysohn, H-closed
+  and of countable pseudocharacter, with cardinality 2^𝔠. For any open
+  cover, the clopen hulls of its principal traces cover the compact
+  ultrafilter space. A finite subcover covers all principal points in the
+  original extension. See A. Bella and J. R. Porter, Local cardinal
+  functions of H-closed spaces, Comment. Math. Univ. Carolin. 37 (1996),
+  p. 371, https://dml.cz/dmlcz/118837. This counterexample was pointed
+  out for the catalogue statement in issue #46.

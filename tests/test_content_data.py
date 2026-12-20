@@ -128,6 +128,28 @@ def test_differences_pinned(content, refs, cells):
     assert problems == [], "\n".join(problems)
 
 
+def test_pointwise_functions_on_named_domains(content):
+    """Exercise the operator rules and the named examples independently."""
+    from topology_by_example.content import evaluate
+
+    def cp(domain):
+        return ("pointwise-function-space", (domain, "real-line"))
+
+    for domain, expected in [
+        ("rationals", {"metrizable": True, "second-category": False}),
+        ("sorgenfrey-line", {"separable": True, "countable-tightness": False}),
+        ("unit-interval", {"countable-network": True, "countable-tightness": True, "sequential": False}),
+        ("omega-one", {"countable-tightness": False}),
+        ("omega-one-plus-one", {"frechet-urysohn": True, "first-countable": False}),
+        ("cp-omega-one-plus-one", {"countable-tightness": False}),
+    ]:
+        for expression in (cp(domain), "cp-" + domain):
+            row = evaluate(content, expression)
+            assert not row.contradictions
+            assert expected.items() <= row.values.items(), expression
+    assert evaluate(content, cp(cp("unit-interval"))).get("countable-network") is True
+
+
 def test_catalogue_has_no_generated_modules():
     root = LEAN_DIR / "TopologyByExample"
     for path in (root / "Generated", root / "OpenProblems/Solutions/LinkCheck"):

@@ -86,12 +86,15 @@ If $X$ is disconnected, choose a nontrivial clopen set $U$ and points $x \in U$,
 For any distinct $a, b \in X$, $\mathrm{2Hom}$ sends $(x, y) \mapsto (a, b)$, producing a clopen
 set separating $a$ from $b$. The same argument applied to path components proves~(2): if there is
 a pair of distinct points joined by a path and another pair not joined by a path, no
-autohomeomorphism can send one pair to the other. For~(3), if $X$ is $\mathrm{SLH}$ and contains
-a nontrivial path, moving endpoints inside small $\mathrm{SLH}$ neighbourhoods shows that every
-path component is open, hence clopen, so connectivity forces path connectedness.
+autohomeomorphism can send one pair to the other. For~(3), take distinct endpoints $x,y$
+of a path. Choose an $\mathrm{SLH}$ neighbourhood of $x$ missing $y$, using $\Tone$.
+Each point in it is joined to $y$ by the image of the path under a homeomorphism
+fixing $y$. Thus the path component of $x$ contains a neighbourhood of $x$.
+By Ford's theorem, homogeneity transports such a neighbourhood to every point.
+All path components are therefore open, hence clopen, and connectedness gives the result.
 \end{proof}
 
-Part~(3) of \Cref{thm:twohom-path} immediately explains why the dyadic solenoid---which is a
+Parts~(2) and~(3) of \Cref{thm:twohom-path} immediately explain why the dyadic solenoid---which is a
 compact connected metrizable topological group with dense proper arc components---fails both
 $\mathrm{2Hom}$ and $\mathrm{SLH}$.
 
@@ -313,3 +316,15 @@ remaining properties to the two trivial profiles ($\emptyset$ and $\{*\}$):
     $\Tzero$ space the specialisation order has minimal elements, which are closed singletons;
     homogeneity makes every singleton closed, hence $\Tone$, hence discrete).
 \end{itemize}
+
+\section{Ordered pairs in connected compact CDH spaces}
+
+Every compact connected metrizable CDH space is strongly
+$2$-homogeneous. For a space with at least two points, compactness
+and metrizability give separability, so connectedness and CDH give
+homogeneity. Some point fails to cut the space by compactness, hence
+no point cuts it. After moving the first point, the stabiliser of
+its image is transitive on the connected complement by the
+finite-stabiliser argument \cite[Corollary~3.3]{van-mill-2013-n-homogeneity}.
+This gives the required motion of the second point. When there are
+fewer than two points there are no ordered pairs to move.

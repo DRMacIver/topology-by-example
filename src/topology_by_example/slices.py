@@ -127,11 +127,7 @@ def parse_row(s: Slice, text: str) -> int:
     return sum(1 << i for i, p in enumerate(s.properties) if seen[p])
 
 
-def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
-    """Unconditional implications all of whose properties are in the slice (ZFC ones, or the
-    others). Theorems with side conditions are not clauses about every space, so they are never
-    part of a slice's basis."""
-    props = set(s.properties)
+def _implications_on(c: Content, props: set[str], zfc: bool) -> list[Theorem]:
     out = []
     # (asked several times for each study, of thousands of theorems: the properties of an
     # implication are those of its hypotheses and its conclusion, read here without a set of them)
@@ -141,6 +137,13 @@ def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
         if (t.conclusion is None or t.conclusion[0] in props) and all(p in props for p, _ in t.hypotheses):
             out.append(t)
     return out
+
+
+def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
+    """Unconditional implications all of whose properties are in the slice (ZFC ones, or the
+    others). Theorems with side conditions are not clauses about every space, so they are never
+    part of a slice's basis."""
+    return _implications_on(c, set(s.properties), zfc)
 
 
 def violates(t: Theorem | StudyClause, s: Slice, row: int) -> bool:
@@ -218,8 +221,19 @@ def slice_chains(c: Content, s: Slice) -> list[StudyClause]:
 def study_clauses(c: Content, s: Slice, zfc: bool = True) -> list[StudyClause]:
     """The slice's basis, in :func:`decide`'s priority order (fewest literals, then key): its
     single implications (:func:`slice_theorems`) and its chains, ZFC ones or (``zfc=False``) those
-    needing axioms. For a slice without chains these are exactly its implications."""
-    out = [_clause_of(c, (t.id,), t.forbidden()) for t in slice_theorems(c, s, zfc)]
+    needing axioms. Sparse studies also specialise conditional implications to
+    their ambient hypotheses. The ZFC projection already includes those hypotheses."""
+    ambient = set(s.ambient) if s.sparse is not None and not zfc else set()
+    out = []
+    for t in _implications_on(c, set(s.properties) | ambient, zfc):
+        literals = t.forbidden()
+        if ambient:
+            # All ambient properties hold. A forbidden assignment requiring
+            # one of them to fail can never occur in this study.
+            if any(p in ambient and not v for p, v in literals):
+                continue
+            literals = frozenset((p, v) for p, v in literals if p not in ambient)
+        out.append(_clause_of(c, (t.id,), literals))
     out += [x for x in slice_chains(c, s) if x.zfc == zfc]
     return sorted(out, key=lambda x: (len(x.literals), x.id))
 
@@ -269,7 +283,12 @@ class Refuted:
 class SolutionExpression:
     """A space obtained existentially, without choosing a canonical carrier."""
     study: str
-    problem_id: str
+    recipe: str
+
+    @property
+    def problem_id(self):
+        from .catalogue_recipes import solution_id
+        return solution_id(self.recipe)
 
 
 @dataclass(frozen=True)
@@ -517,6 +536,11 @@ def _rows_over(c: Content, s: Slice, spaces: Iterable[str], axioms: Iterable[str
     out = {}
     for b in spaces:
         r = space_row(c, b, axioms)
+        # Ambient properties are outside the bit string. A matching string
+        # alone cannot witness a question about spaces in the ambient class.
+        if any(r.get(p) is not True for p in s.ambient):
+            out[b] = None
+            continue
         vals = [r.get(p) for p in s.properties]
         out[b] = None if any(v is None for v in vals) else sum(1 << i for i, v in enumerate(vals) if v)
     return out
@@ -605,7 +629,7 @@ def pretty(e: Expr | SolutionExpression) -> str:
     """A sum of spaces as ``a + b + c``, a product as ``a × b × c``; anything else as
     :func:`expr_str`."""
     if isinstance(e, SolutionExpression):
-        return f"the witness for {e.problem_id}"
+        return f"the witness for {e.problem_id}" if e.problem_id else e.recipe
     if isinstance(e, tuple) and e[0] in PRETTY_INFIX and all(isinstance(a, str) or a[0] == e[0] for a in e[1]):
         return PRETTY_INFIX[e[0]].join(pretty(a) for a in e[1])
     return expr_str(e)
@@ -620,8 +644,11 @@ def result_json(r: Result) -> dict:
             out["theorems"] = list(r.theorems)
         return out
     if isinstance(r, Witness):
-        expression = ({"solution": r.expression.problem_id} if isinstance(r.expression, SolutionExpression)
-                      else expr_json(r.expression))
+        if isinstance(r.expression, SolutionExpression):
+            expression = ({"solution": r.expression.problem_id} if r.expression.problem_id
+                          else {"recipe": r.expression.recipe})
+        else:
+            expression = expr_json(r.expression)
         return {"kind": r.kind, "expression": expression, "text": pretty(r.expression),
                 "requires": list(r.requires)}
     if isinstance(r, Independent):

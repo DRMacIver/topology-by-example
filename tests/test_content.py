@@ -1609,7 +1609,13 @@ def test_native_digest_text_is_the_references(toy, monkeypatch):
     assert native(deep) is None
     # the digest of a content either way
     digest = sparse_studies.input_digest(toy)
-    assert digest == hashlib.sha256(reference({k: getattr(toy, k) for k in sparse_studies._DIGESTED})).hexdigest()
+    from topology_by_example.profile_clauses import checked_clauses
+    from topology_by_example.reuse_evidence import named_facts
+
+    numbers = {p: i for i, p in enumerate(sorted(toy.properties), 1)}
+    extra = {"profile_clauses": list(checked_clauses(toy, numbers)), "named_evidence": list(named_facts(toy))}
+    assert digest == hashlib.sha256(
+        reference({**{k: getattr(toy, k) for k in sparse_studies._DIGESTED}, **extra})).hexdigest()
     monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
     assert sparse_studies.input_digest(toy) == digest
     toy.property_order.append(1.5)  # a value the kernel declines
@@ -1813,7 +1819,10 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
     expressions = []
     for s in real_content.slices.values():
         if s.sparse is not None and s.sparse.manifest is not None:
-            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_id(w["recipe"])]
+            from topology_by_example.catalogue_recipes import solution_ids
+
+            # (a recipe that names a solution is evaluated on a content with its carrier)
+            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_ids(w["recipe"])]
             expressions += [(parse_expr(r), ()) for r in recipes[::40]]
             expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
     assert len(expressions) > 100

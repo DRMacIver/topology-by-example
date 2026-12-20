@@ -917,6 +917,19 @@ impl CardinalGraph {
                 }
             }
 
+            // A strict upper bound by the first uncountable cardinal gives
+            // the countable bound used by the weight and density bridges.
+            let one = self.intern(CardKey::Const("aleph1".to_string()));
+            let zero = self.intern(CardKey::Const("aleph0".to_string()));
+            for x in self.before[one].clone() {
+                if self.is_lt(x, one) && !self.is_le(x, zero) {
+                    changed |= self.add_edge(x, zero, false, CardReason::Arithmetic {
+                        desc: format!("{} < ℵ₁ implies {} ≤ ℵ₀", self.display_node(x), self.display_node(x)),
+                        lean: "Cardinal.lt_aleph_one_iff".to_string(),
+                    })?;
+                }
+            }
+
             // Successor law: if x < y then x⁺ ≤ y (for fixed successors)
             let succs = [
                 ("aleph0", "aleph1"),

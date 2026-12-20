@@ -27,7 +27,7 @@ open TopologicalSpace Function
 namespace TopologyByExample
 
 /-- A left inverse on spaces induces one on fundamental groups. -/
-private theorem fundamental_leftInverse {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+theorem fundamental_leftInverse {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (i : C(X, Y)) (r : C(Y, X)) (hri : LeftInverse r i) (x : X) :
     LeftInverse (FundamentalGroup.mapOfEq r (hri x))
       (FundamentalGroup.mapOfEq i (rfl : i x = i x)) := by

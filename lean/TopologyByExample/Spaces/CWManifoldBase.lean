@@ -2603,7 +2603,7 @@ def rp2InterHomotopyEquivCircle :
 
 /-- Under the homotopy equivalences `rp2OpenU ∩ rp2OpenV ≃ₕ Circle` and `rp2OpenV ≃ₕ Circle`, the
 inclusion `rp2OpenU ∩ rp2OpenV ↪ rp2OpenV` equals the squaring map `circleSq`. -/
-private lemma rp2_incl_comp_eq_circleSq :
+lemma rp2_incl_comp_eq_circleSq :
     (rp2OpenVToCircle.comp (mvInclUVToV rp2OpenU rp2OpenV)).comp circleToRP2Inter = circleSq := by
   apply ContinuousMap.ext
   intro z

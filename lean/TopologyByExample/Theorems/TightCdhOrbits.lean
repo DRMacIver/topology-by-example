@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SeparableCdhOrbits
 
 /-!
 # Homeomorphism orbits from countable tightness
@@ -16,8 +17,13 @@ In a separable space of countable tightness every dense set contains a countable
 dense subset. In a countable dense homogeneous space this prevents the complement
 of an orbit from being dense.
 
+The tightness hypothesis is not needed: `openOrbits` is the special case of
+`SeparableCdhOrbits.openOrbits`, which proves it for every separable countable dense homogeneous
+space.
+
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
-of Evgenii Pavlov.
+of Evgenii Pavlov. The derivation of `openOrbits` from `SeparableCdhOrbits.openOrbits` was
+written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of Deklan Webster.
 -/
 
 public section
@@ -71,9 +77,12 @@ theorem of_dense_subsets [CountableDenseHomogeneousSpace X]
   rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
   exact ⟨k.trans f, rfl⟩
 
-/-- Separable countable dense homogeneous spaces of countable tightness have open orbits. -/
+/-- Separable countable dense homogeneous spaces of countable tightness have open orbits. This is
+a special case of `SeparableCdhOrbits.openOrbits`, which needs no tightness; the tightness argument
+is kept so that the statement matches its theorem record. -/
+@[nolint unusedArguments]
 theorem openOrbits [SeparableSpace X] [CountableDenseHomogeneousSpace X]
     [CountablyTightSpace X] : OpenOrbitsSpace X :=
-  of_dense_subsets fun _ hd ↦ thin hd
+  SeparableCdhOrbits.openOrbits
 
 end TopologyByExample.TightCdhOrbits

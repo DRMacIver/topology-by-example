@@ -477,11 +477,11 @@ impl DpllEnv {
             if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
                 continue;
             }
-            let clause: Vec<Lit> = cimp
-                .clause
-                .iter()
-                .map(|&(off, pos)| Lit::from_signed(sat_base + off, pos))
-                .collect();
+            // add_guarded_clause appends a selector to every implication.
+            let mut clause = Vec::with_capacity(cimp.clause.len() + 1);
+            clause.extend(cimp.clause.iter().map(|&(off, pos)| {
+                Lit::from_signed(sat_base + off, pos)
+            }));
             self.add_labelled(
                 clause,
                 ClauseLabel::Implication {

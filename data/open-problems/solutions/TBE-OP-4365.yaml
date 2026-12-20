@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4365
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op4365_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model the Pytkeev hypothesis gives the γ property of the
+  domain. Its δ property supplies the required refinement for every open
+  ω-cover.

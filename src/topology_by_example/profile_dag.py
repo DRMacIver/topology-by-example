@@ -41,7 +41,7 @@ from __future__ import annotations
 import math
 import time
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Iterable, Mapping, Sequence
 
 from itertools import combinations
@@ -53,8 +53,6 @@ from .content import (
     Theorem,
     consistency_covered,
     induced_clauses,
-    space_requirements,
-    space_row,
 )
 from .modelcount import count_models as _fallback_count_models
 
@@ -283,44 +281,25 @@ class TheoryCNF:
                                     excluded.add(bits)
                 return len(rows) - len(excluded), "exact-enum"
 
-        # Compute pure-polarity auxiliary literals in base_clauses: if an auxiliary
-        # variable v not in proj_set never appears as +v (resp. -v) in remaining
-        # base_clauses, setting v=False (resp. v=True) satisfies every clause
-        # containing -v (resp. +v) without ever falsifying base_clauses.
-        rem_base = list(base_clauses)
-        pure_sat_lits: set[int] = set()
-        while True:
-            pos_seen: set[int] = set()
-            neg_seen: set[int] = set()
-            for cl in rem_base:
-                for l in cl:
-                    av = abs(l)
-                    if av not in proj_set:
-                        if l > 0:
-                            pos_seen.add(av)
-                        else:
-                            neg_seen.add(av)
-            new_sat: set[int] = set()
-            for v in range(1, self.nvars + 1):
-                if v in proj_set or v in pure_sat_lits or -v in pure_sat_lits:
-                    continue
-                if v not in pos_seen:
-                    new_sat.add(-v)
-                elif v not in neg_seen:
-                    new_sat.add(v)
-            if not new_sat:
-                break
-            pure_sat_lits |= new_sat
-            rem_base = [cl for cl in rem_base if not any(l in pure_sat_lits for l in cl)]
+        # A pure auxiliary can be set to satisfy all its occurrences. Recompute
+        # purity in each context, including that context's clauses from the
+        # first round. A new guard may prevent an earlier pure assignment
+        # and thereby invalidate every later step that depended on it.
+        def pure_auxiliaries(context: Sequence[Clause]) -> set[int]:
+            remaining = [*base_clauses, *context]
+            pure = set()
+            while True:
+                literals = {v for cl in remaining for v in cl}
+                found = {v for v in literals if abs(v) not in proj_set and -v not in literals}
+                if not found:
+                    return pure
+                pure.update(found)
+                remaining = [cl for cl in remaining if found.isdisjoint(cl)]
 
-        # Clause-level split: clauses fully inside proj_set need no auxiliary copy;
-        # clauses satisfied by a pure auxiliary literal whose negation does not
-        # appear in the same context are always satisfiable and can be dropped.
         shared_cond: list[Clause] = []
         aux_ctxs: list[list[Clause]] = []
         for c_list in active_ctxs:
-            ctx_lits = {lit for cl in c_list for lit in cl}
-            ctx_safe_pure = {lit for lit in pure_sat_lits if -lit not in ctx_lits}
+            ctx_safe_pure = pure_auxiliaries(c_list)
             cur_aux: list[Clause] = []
             for cl in c_list:
                 if all(abs(lit) in proj_set for lit in cl):
@@ -399,7 +378,8 @@ class TheoryCNF:
         return profiles, truncated
 
 
-def extract_theory_cnf(c: Content, *, include_induced: bool = True) -> TheoryCNF:
+def extract_theory_cnf(c: Content, *, include_induced: bool = True,
+                       include_reuse: bool = True) -> TheoryCNF:
     """Build :class:`TheoryCNF` from all Lean-verified implications in ``c``."""
     all_props = tuple(sorted(c.properties.keys()))
     var = {p: i + 1 for i, p in enumerate(all_props)}
@@ -453,12 +433,25 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True) -> TheoryCNF
         else:
             zfc_set.add(cl)
 
-    return TheoryCNF(
+    theory = TheoryCNF(
         all_props=all_props,
         var=var,
         zfc_clauses=tuple(sorted(zfc_set)),
         conditional_clauses={ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())},
     )
+    if not include_reuse:
+        return theory
+    from .content import CONTENT_DIR
+    from .profile_clauses import by_cases, checked_clauses, operator_exclusions
+
+    if c.root.resolve() != CONTENT_DIR.resolve():
+        return theory
+    # These consequences need only the original theory. Establish operator
+    # impossibility without assuming any of the proposed clauses themselves.
+    extra = set(checked_clauses(c, var))
+    extra.update(by_cases(c, theory, "ch"))
+    extra.update(operator_exclusions(c, theory))
+    return replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
 
 
 def decode_profile(bits: ProfileBits, props: Sequence[str]) -> dict[str, bool]:
@@ -515,7 +508,7 @@ class CompiledOperator:
 class OperatorEngine:
     """Evaluates Lean-verified unary operators and binary sections via SAT propagation."""
 
-    def __init__(self, content: Content, theory: TheoryCNF):
+    def __init__(self, content: Content, theory: TheoryCNF, *, only: set[str] | None = None):
         self.content = content
         self.theory = theory
         self.operators: dict[str, CompiledOperator] = {}
@@ -528,7 +521,7 @@ class OperatorEngine:
         #: the solvers of :func:`verify_symbolic_reduction` and their clauses, by its canonical
         #: operator, ambient and properties (the solvers themselves under ``"solvers"``)
         self._reduction_solvers: dict[tuple, dict[str, Any]] = {}
-        self._compile_all()
+        self._compile_all(only)
 
     def close(self) -> None:
         for s in self._solvers.values():
@@ -546,7 +539,7 @@ class OperatorEngine:
     def __exit__(self, *_exc) -> None:
         self.close()
 
-    def _compile_all(self) -> None:
+    def _compile_all(self, only: set[str] | None) -> None:
         by_op: dict[str, list[Theorem]] = defaultdict(list)
         for t in self.content.theorems.values():
             if t.kind == "transfer" and t.status == "lean" and not t.axioms and t.operator:
@@ -569,6 +562,8 @@ class OperatorEngine:
             return held
 
         for op_id, op in sorted(self.content.operators.items()):
+            if only is not None and op_id not in only:
+                continue
             theorems = by_op.get(op_id, [])
             if not theorems:
                 continue
@@ -1848,237 +1843,25 @@ def exact_sum_semilattice_count(
     *,
     zfc_only: bool = True,
     extra_keep_sets: Iterable[Iterable[str]] = (),
+    trial_rules: Iterable[tuple[str, str]] = (),
 ) -> tuple[int, dict[str, Any]]:
-    """Count exact distinct rows generated by finite disjoint unions (``sum``) via projected ``#SAT``.
+    """Count certified sum outputs, including incomplete and constructed inputs.
 
-    For every property ``p`` in ``target_props`` that is SAT-verified from Lean
-    ``sum`` transfer theorems to satisfy ``p(A ⊕ B) ↔ p(A) ∧ p(B)`` or
-    ``p(A ⊕ B) ↔ p(A) ∨ p(B)`` on nonempty spaces (and verifying that ``sum``
-    preserves nonemptiness), every nonempty subset ``I`` of complete nonempty
-    seed spaces generates a valid Lean-verified finite disjoint union
-    ``Z_I`` (taking ``X ⊕ X`` when ``|I| = 1``). Projected ``#SAT`` counts the
-    exact number of distinct output profiles on those ``AND``/``OR`` properties
-    with no enumeration cap.
-
-    Which properties to keep (dropping the rest admits seeds with missing values)
-    is chosen greedily, and a greedy choice can get worse as values or transfer
-    theorems are added. Pass the ``best_keep`` of an earlier run as
-    ``extra_keep_sets``: for a fixed set of columns the count only grows as values
-    are recorded, so the result is then never below that earlier count on the
-    same or more data, and a column that is new since that run starts dropped.
+    The fixed projection from the review competes with the previous winning
+    projections. Conditional rows may only be combined under a common guard,
+    which is not part of SpaceRowCache. The trial rules option is reserved
+    for hypothetical estimates in bounds_gain, never for snapshots.
     """
-    if "sum" not in engine.operators or "empty-space-property" not in engine.theory.var:
-        return 0, {}
-    op = engine.operators["sum"]
-    th = engine.theory
-    solver = engine._solver("sum")
-    emp_var = th.var["empty-space-property"]
-    base_assumps = [
-        op.lit_for("arg1", emp_var, False),
-        op.lit_for("arg2", emp_var, False),
-    ]
-    # Verify sum of nonempty spaces is always nonempty (required for induction on |I| >= 2)
-    if solver.solve(assumptions=base_assumps + [op.var_for("result", emp_var)]):
-        return 0, {}
+    from .finite_sums import count_projections
+    from .profile_seeds import compound_rows
+    from itertools import chain
 
-    ao_props: list[str] = []
-    ao_rules: list[str] = []
-    for p in target_props:
-        if p not in th.var:
-            continue
-        v = th.var[p]
-        a1 = op.var_for("arg1", v)
-        a2 = op.var_for("arg2", v)
-        r = op.var_for("result", v)
-        if (
-            not solver.solve(assumptions=base_assumps + [r])
-            or not solver.solve(assumptions=base_assumps + [-r])
-        ):
-            continue
-        if (
-            not solver.solve(assumptions=base_assumps + [a1, a2, -r])
-            and not solver.solve(assumptions=base_assumps + [-a1, r])
-            and not solver.solve(assumptions=base_assumps + [-a2, r])
-        ):
-            ao_props.append(p)
-            ao_rules.append("AND")
-        elif (
-            not solver.solve(assumptions=base_assumps + [-a1, -a2, r])
-            and not solver.solve(assumptions=base_assumps + [a1, -r])
-            and not solver.solve(assumptions=base_assumps + [a2, -r])
-        ):
-            ao_props.append(p)
-            ao_rules.append("OR")
-
-    if not ao_props:
-        return 0, {}
-
-    zfc_nonempty = [
-        vals
-        for _sid, is_zfc, vals in space_rows
-        if (not zfc_only or is_zfc) and vals.get("empty-space-property") is False
-    ]
-    if not zfc_nonempty:
-        return 0, {"ao_props": len(ao_props), "uniq_seeds": 0}
-
-    # Build candidate property subsets via greedy bottleneck-drop: starting from
-    # all AND/OR sum-determined properties, iteratively drop the single property
-    # that unlocks the most complete seed spaces, evaluating at checkpoints
-    # (0, 1, 2, 4, 8, 12 drops). Taking the max across subsets is 100% sound
-    # (distinct profiles on any subset S <= target_props extend to distinct
-    # profiles on target_props) and prevents sparse new transfer theorems from
-    # ever dipping the lower bound.
-    rule_of = dict(zip(ao_props, ao_rules))
-    n_ao = len(ao_props)
-    miss_masks: list[int] = []
-    for vals in zfc_nonempty:
-        m_mask = 0
-        for i, p in enumerate(ao_props):
-            if p not in vals:
-                m_mask |= 1 << i
-        miss_masks.append(m_mask)
-
-    cur_mask = (1 << n_ao) - 1
-    cand_masks: list[int] = [cur_mask]
-    for step in range(1, min(13, n_ao)):
-        best_bit = -1
-        best_ok = -1
-        for i in range(n_ao):
-            if not ((cur_mask >> i) & 1):
-                continue
-            nm = cur_mask & ~(1 << i)
-            c_ok = sum(1 for mm in miss_masks if (mm & nm) == 0)
-            if c_ok > best_ok:
-                best_ok = c_ok
-                best_bit = i
-        if best_bit < 0:
-            break
-        cur_mask &= ~(1 << best_bit)
-        if step in (1, 2, 4, 8, 12):
-            cand_masks.append(cur_mask)
-    idx_of_ao = {p: i for i, p in enumerate(ao_props)}
-    for keep in extra_keep_sets:
-        m = 0
-        for p in keep:
-            if p in idx_of_ao:
-                m |= 1 << idx_of_ao[p]
-        if m and m not in cand_masks:
-            cand_masks.append(m)
-
-    best_cnt = 0
-    best_info: dict[str, Any] = {"ao_props": n_ao, "uniq_seeds": 0, "sum_semilattice": 0, "best_keep": []}
-    seen_reduced_instances: set[tuple[int, tuple[int, ...]]] = set()
-    for mask in cand_masks:
-        sub = [ao_props[i] for i in range(n_ao) if (mask >> i) & 1]
-        if not sub:
-            continue
-        is_or = [rule_of[p] == "OR" for p in sub]
-        raw_masks: set[int] = set()
-        for vals, mm in zip(zfc_nonempty, miss_masks):
-            if (mm & mask) == 0:
-                # Normalize every coordinate to AND by flipping OR coordinates.
-                b = 0
-                for j, p in enumerate(sub):
-                    v = bool(vals[p])
-                    if not is_or[j]:
-                        if v:
-                            b |= 1 << j
-                    else:
-                        if not v:
-                            b |= 1 << j
-                raw_masks.add(b)
-        if not raw_masks:
-            continue
-
-        # 1. Exact column pruning: drop constant columns and duplicate columns
-        #    (two coordinates with the exact same zero-set across all seeds
-        #    are identically equal on every nonempty meet).
-        seeds_sorted = sorted(raw_masks)
-        m_raw = len(seeds_sorted)
-        k_raw = len(sub)
-        seen_zero_sigs: set[int] = set()
-        kept_cols: list[int] = []
-        full_seed_mask = (1 << m_raw) - 1
-        for j in range(k_raw):
-            z_sig = 0
-            for idx, sm in enumerate(seeds_sorted):
-                if not ((sm >> j) & 1):
-                    z_sig |= 1 << idx
-            if z_sig == 0 or z_sig == full_seed_mask:
-                continue
-            if z_sig not in seen_zero_sigs:
-                seen_zero_sigs.add(z_sig)
-                kept_cols.append(j)
-
-        if not kept_cols:
-            if best_cnt < 1:
-                best_cnt = 1
-                best_info = {"ao_props": k_raw, "uniq_seeds": m_raw, "sum_semilattice": 1,
-                             "best_keep": [ao_props[i] for i in range(n_ao) if (mask >> i) & 1]}
-            continue
-
-        # Re-encode seeds onto kept_cols (unique bitmasks)
-        k = len(kept_cols)
-        proj_masks_set: set[int] = set()
-        for sm in seeds_sorted:
-            nb = 0
-            for nj, oj in enumerate(kept_cols):
-                if (sm >> oj) & 1:
-                    nb |= 1 << nj
-            proj_masks_set.add(nb)
-
-        # 2. Exact meet-irreducible pruning: drop any seed x that equals the
-        #    nonempty bitwise AND of strictly larger seeds {t in S : t > x}.
-        #    By induction on decreasing popcount, the remaining meet-irreducible
-        #    generators produce the exact same nonempty meet-semilattice.
-        all_ones = (1 << k) - 1
-        by_pop_desc = sorted(proj_masks_set, key=lambda x: (-x.bit_count(), x))
-        irreducible: list[int] = []
-        for x in by_pop_desc:
-            acc = all_ones
-            found_sup = False
-            for t in irreducible:
-                if (t & x) == x:
-                    acc &= t
-                    found_sup = True
-                    if acc == x:
-                        break
-            if not (found_sup and acc == x):
-                irreducible.append(x)
-
-        irreducible.sort()
-        m = len(irreducible)
-        inst_key = (k, tuple(irreducible))
-        if inst_key in seen_reduced_instances:
-            continue
-        seen_reduced_instances.add(inst_key)
-
-        clauses: list[Clause] = [tuple(k + 1 + i for i in range(m))]
-        for j in range(k):
-            yv = j + 1
-            zeros = [k + 1 + i for i in range(m) if not ((irreducible[i] >> j) & 1)]
-            if not zeros:
-                clauses.append((yv,))
-            else:
-                for sv in zeros:
-                    clauses.append((-yv, -sv))
-                clauses.append(tuple(zeros + [yv]))
-
-        cnt, _backend = exact_model_count(
-            k + m, clauses, sampling_set=list(range(1, k + 1))
-        )
-        if int(cnt) > best_cnt:
-            best_cnt = int(cnt)
-            best_info = {
-                "ao_props": k_raw,
-                "uniq_seeds": m_raw,
-                "irreducible_seeds": m,
-                "active_cols": k,
-                "sum_semilattice": best_cnt,
-                "best_keep": [ao_props[i] for i in range(n_ao) if (mask >> i) & 1],
-            }
-
-    return best_cnt, best_info
+    if not zfc_only and any(not zfc for _, zfc, _ in space_rows):
+        raise ValueError("conditional sums require a common certified assumption")
+    rows = chain((v for _, zfc, v in space_rows if zfc),
+                 (v for _, v in compound_rows(engine.content)))
+    return count_projections(engine, target_props, rows,
+                             extra_keep_sets=extra_keep_sets, trial_rules=trial_rules)
 
 
 @dataclass(frozen=True)
@@ -2638,12 +2421,9 @@ SpaceRowCache = list[tuple[str, bool, dict[str, bool]]]
 
 def precompute_space_rows(c: Content) -> SpaceRowCache:
     """Compute ``(space_id, is_zfc, values_dict)`` once for every space in ``c``."""
-    out: SpaceRowCache = []
-    for sid in sorted(c.spaces):
-        is_zfc = not space_requirements(c, sid)
-        row = space_row(c, sid)
-        out.append((sid, is_zfc, dict(row.values)))
-    return out
+    from .profile_seeds import named_rows
+
+    return list(named_rows(c))
 
 
 def _collect_named_space_rows(
@@ -2789,24 +2569,31 @@ def _collect_study_witness_bits(
     c: Content,
     target_props: Sequence[str],
     ambient: Sequence[str],
-) -> set[ProfileBits]:
-    """Pull verified ZFC witnesses from any matching sparse/dense study in ``c``."""
-    t_tuple = tuple(target_props)
-    amb_set = set(ambient)
-    out: set[ProfileBits] = set()
+) -> tuple[set[ProfileBits], set[ProfileBits]]:
+    """Return independently replayed unconditional and guarded witness sets."""
+    from . import compact_profiles
+    from .content import CONTENT_DIR
+    from .sparse_studies import (
+        check_witness, conditional_witnesses, load_witnesses_config, solution_catalogue, word,
+    )
+
+    unconditional, conditional = set(), set()
     for sl in c.slices.values():
-        if tuple(sl.properties) != t_tuple or set(sl.ambient) != amb_set:
+        if tuple(sl.properties) != tuple(target_props) or set(sl.ambient) != set(ambient):
             continue
-        if sl.sparse and sl.sparse.manifest:
-            for w in sl.sparse.manifest.get("witnesses", ()):
-                pat = w.get("pattern")
-                if pat and len(pat) == len(t_tuple):
-                    bits = 0
-                    for i, ch in enumerate(pat):
-                        if ch == "1":
-                            bits |= 1 << i
-                    out.add(bits)
-    return out
+        if not sl.sparse:
+            continue
+        config = sl.sparse.manifest or load_witnesses_config(sl.sparse.path, sl.properties)
+        catalogue = solution_catalogue(c, config["witnesses"])
+        for witness in config["witnesses"]:
+            check_witness(c, sl, witness, catalogue=catalogue)
+            unconditional.add(word(witness["pattern"]))
+        if (sl.id == compact_profiles.STUDY and sl.sparse.manifest
+                and c.root.resolve() == CONTENT_DIR.resolve()):
+            unconditional.update(compact_profiles.construction_words(
+                sl.sparse.candidates, set(sl.sparse.witnesses)))
+        conditional.update(conditional_witnesses(c, sl))
+    return unconditional, conditional - unconditional
 
 
 def build_profile_dag(
@@ -2864,7 +2651,9 @@ def build_profile_dag(
                 elif any(family_witness(family, request, g) is not None for g in guards):
                     conditional_rows.add(row)
         if include_study_witnesses:
-            for sb in _collect_study_witness_bits(c, t_props, amb):
+            selected, guarded = _collect_study_witness_bits(c, t_props, amb)
+            conditional_rows.update(guarded)
+            for sb in selected:
                 seed_map.setdefault(sb, "<study-witness>")
 
         witnessed_zfc = _close_witnesses_on_slice(
@@ -3045,7 +2834,8 @@ def analyze_obstructions(
     n = len(props)
     if witnessed_rows is None and c is not None:
         zfc_named, _, _ = _collect_named_space_rows(c, props, report.ambient)
-        w_set = set(zfc_named.keys()) | _collect_study_witness_bits(c, props, report.ambient)
+        selected, _ = _collect_study_witness_bits(c, props, report.ambient)
+        w_set = set(zfc_named) | selected
         wit_list = list(w_set)
     else:
         wit_list = list(witnessed_rows or ())
@@ -3271,6 +3061,7 @@ def assess_global_bounds(
     run_symbolic_reductions: bool = True,
     run_unary_and_sum_closure: bool = False,
     run_profile_families: bool = False,
+    count_strata: bool = True,
     closure_cap: int = 500_000,
 ) -> GlobalBoundsReport:
     """Compute exact global #SAT bounds, symbolic SCC reductions, strata, and witness lower bounds."""
@@ -3289,7 +3080,7 @@ def assess_global_bounds(
         ("t2", ("t2",)),
     ]
     strata_zfc: dict[str, int] = {}
-    if all(p in th.var for p in ("t0", "t1", "t2")):
+    if count_strata and all(p in th.var for p in ("t0", "t1", "t2")):
         for sname, amb in strata_defs:
             cnt, _ = th.count_zfc(proj, ambient=amb)
             strata_zfc[sname] = cnt

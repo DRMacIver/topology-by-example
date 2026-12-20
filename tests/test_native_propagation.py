@@ -348,8 +348,11 @@ def test_real_content_lazy_rows_agree(monkeypatch):
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
         for s in c.slices.values():
             if s.sparse is not None:
+                from topology_by_example.catalogue_recipes import solution_ids
+
+                # (a recipe that names a solution is evaluated on a content with its carrier)
                 recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
-                           if "(" in w["recipe"] and not w["recipe"].startswith("solution(")]
+                           if "(" in w["recipe"] and not solution_ids(w["recipe"])]
                 rows += [evaluate(c, parse_expr(r)) for r in recipes[::25]]
         return rows
 

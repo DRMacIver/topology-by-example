@@ -1,0 +1,9 @@
+isolated-cozero-tight-basically-disconnected
+isolated-cozero-ccc-basically-disconnected
+isolated-cozero-path-basically-disconnected
+periodic-homeomorphisms-compact-open-basis
+pseudocompact-submetacompact-weakly-lindelof
+hereditarily-lindelof-k2-countable-dimensional-sequential
+hereditarily-lindelof-k2-well-filtered-td-sequential
+spread-k2-countable-dimensional-tight
+spread-k2-well-filtered-td-tight

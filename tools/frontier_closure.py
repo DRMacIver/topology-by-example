@@ -28,6 +28,7 @@ from collections import Counter
 from collections.abc import Collection
 from datetime import date
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -46,7 +47,7 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from topology_by_example.construct import Refutations
-from topology_by_example.content import Content, load_content, space_requirements, space_row
+from topology_by_example.content import Content, established_conditions, load_content, space_requirements, space_row
 from topology_by_example.content_lean import _expr, _lit, needed_hand_written_modules
 from topology_by_example.expand_open_problems import (
     DEFAULT_CATALOGUE_PATH,
@@ -178,8 +179,8 @@ def export_closure_data(content: Content, out_dir: Path, *,
     props = list(content.properties)
     conds = sorted(content.conditions)
     n_props = len(props)
-    if len(conds) > 2:
-        raise ValueError(f"Expected at most 2 conditions for 2-bit mask, got {conds}")
+    if len(conds) > 4:
+        raise ValueError(f"Expected at most 4 conditions for 4-bit mask, got {conds}")
     w, _nw_lits, nw, _lit_last_mask, _last_mask = state_layout(n_props)
     cond_idx = {cid: i for i, cid in enumerate(conds)}
 
@@ -199,7 +200,8 @@ def export_closure_data(content: Content, out_dir: Path, *,
         return m
 
     base_nodes = cl0.nodes
-    n_cond_masks = 1 << len(conds)
+    # Keep the four-slot layout of archives written with up to two conditions.
+    n_cond_masks = 1 << max(2, len(conds))
     programs = []
     op_meta = []
     max_lw = 0
@@ -209,29 +211,25 @@ def export_closure_data(content: Content, out_dir: Path, *,
         if rules is None:
             continue
         prog_ids = []
-        if o.arity == 1:
-            for m0 in range(4):
-                cs0 = mask_to_fset(m0 & (n_cond_masks - 1))
-                res_c = frozenset(cid for cid, r in rules if r == "always" or cid in cs0)
-                prog = ev._program(o.id, (res_c, cs0))
+        # Input conditions affect the result mask or enable transfer clauses.
+        # Reuse the program for all other differences between input masks.
+        masks = [mask_to_fset(m) for m in range(n_cond_masks)]
+        needed = {cid for thm in content.transfers(o.id, ()) for _, cid in thm.conditions}
+        seen = {}
+        for args in itertools.product(masks, repeat=o.arity):
+            result = frozenset(
+                cid for cid, rule in rules
+                if rule == "always" or (
+                    all(cid in cs for cs in args) if rule == "all" else any(cid in cs for cs in args)
+                )
+            )
+            key = (result, *(cs & needed for cs in args))
+            if key not in seen:
+                prog = ev._program(o.id, key)
                 assert prog is not None
-                prog_ids.append(len(programs))
-                programs.append((o.id, 1, fset_to_mask(res_c), prog))
-        else:
-            for m0 in range(4):
-                cs0 = mask_to_fset(m0 & (n_cond_masks - 1))
-                for m1 in range(4):
-                    cs1 = mask_to_fset(m1 & (n_cond_masks - 1))
-                    res_c = frozenset(
-                        cid for cid, r in rules
-                        if r == "always" or (
-                            (cid in cs0 and cid in cs1) if r == "all" else (cid in cs0 or cid in cs1)
-                        )
-                    )
-                    prog = ev._program(o.id, (res_c, cs0, cs1))
-                    assert prog is not None
-                    prog_ids.append(len(programs))
-                    programs.append((o.id, 2, fset_to_mask(res_c), prog))
+                seen[key] = len(programs)
+                programs.append((o.id, o.arity, fset_to_mask(result), prog))
+            prog_ids.append(seen[key])
         op_meta.append({"id": o.id, "arity": o.arity, "prog_ids": prog_ids})
 
     bin_path = out_dir / "closure_data.bin"
@@ -242,8 +240,8 @@ def export_closure_data(content: Content, out_dir: Path, *,
             state, cs = ev._input(n)
             f.write((state & state_mask).to_bytes(8 * nw, "little") + struct.pack("<I", fset_to_mask(cs)))
         for om in op_meta:
-            pids = om["prog_ids"] + [0] * (16 - len(om["prog_ids"]))
-            f.write(struct.pack("<I16I", om["arity"], *pids))
+            pids = om["prog_ids"] + [0] * (n_cond_masks ** 2 - len(om["prog_ids"]))
+            f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
         for _op_id, arity, res_cm, prog in programs:
             (
                 unit_closed, unit_sat, unit_wake,
@@ -270,11 +268,16 @@ def export_closure_data(content: Content, out_dir: Path, *,
             f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in wake_closure]))
             f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
 
+    # Test each condition mask that occurs, including rare side conditions
+    # whose carriers need not occur among the first few named spaces.
+    sample_indices = {}
+    for i, node in enumerate(base_nodes):
+        sample_indices.setdefault(ev._input(node)[1], i)
     samples = []
     for op_i, om in enumerate(op_meta):
         op_id = om["id"]
         if om["arity"] == 1:
-            for a_i in range(min(5, len(base_nodes))):
+            for a_i in sorted(set(range(min(5, len(base_nodes)))) | set(sample_indices.values())):
                 res = ev.apply(op_id, (base_nodes[a_i],))
                 if res is not None:
                     state = res & ((1 << w) - 1)
@@ -283,9 +286,9 @@ def export_closure_data(content: Content, out_dir: Path, *,
                 else:
                     samples.append({"op": op_i, "args": [a_i], "none": True})
         else:
-            lim = min(3, len(base_nodes))
-            for a_i in range(lim):
-                for b_i in range(lim):
+            indices = sorted(set(range(min(3, len(base_nodes)))) | set(sample_indices.values()))
+            for a_i in indices:
+                for b_i in indices:
                     res = ev.apply(op_id, (base_nodes[a_i], base_nodes[b_i]))
                     if res is not None:
                         state = res & ((1 << w) - 1)
@@ -447,7 +450,7 @@ def run_closure(work_dir: Path, threads: int = 12, content: Content | None = Non
         off += rec_sz
         ws = list(vals[:nw])
         cm = vals[nw]
-        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & 3) << 60)
+        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & 15) << 60)
         d0_buf.extend(struct.pack(f"<{nw}Q", *ws))
     (work_dir / "d0_states.bin").write_bytes(d0_buf)
 
@@ -793,7 +796,8 @@ def run_cluster(
                 if pid in prop_idx and row.derivations[pid].status == "lean":
                     i = prop_idx[pid]
                     bits |= 1 << (2 * i if val else 2 * i + 1)
-            cm = 3 if sid not in ("empty-space", "one-point-space") else (1 if sid == "one-point-space" else 0)
+            conditions = established_conditions(content, sid)
+            cm = sum(1 << i for i, cid in enumerate(meta["conds"]) if conditions.get(cid) == "lean")
             ws = int_to_u64s(bits, nw)
             ws[nw - 1] = (ws[nw - 1] & last_mask) | (cm << 60)
             buf.extend(struct.pack(f"<{nw}Q", *ws))

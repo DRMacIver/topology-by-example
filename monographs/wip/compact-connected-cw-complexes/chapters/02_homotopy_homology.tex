@@ -67,8 +67,8 @@ relative to $\{e\}$ to $\mathrm{id}_X$.
 
 Every nonempty topological group is an H-space with strict unit laws, and every compact contractible
 CW-complex admits an H-space structure via the homotopy extension property for a $0$-cell
-(\Cref{chap:exclusions}). By the Eckmann--Hilton argument \cite{eckmann-hilton-1962}, every H-space
-has an abelian fundamental group; hence non-abelian fundamental groups such as $F_2 = \pi_1(S^1 \vee
+(\Cref{chap:exclusions}). By the Eckmann--Hilton argument \cite{eckmann-hilton-1962}, the fundamental group at the unit of an H-space is abelian.
+Path connectedness transports this conclusion to every basepoint. Thus non-abelian groups such as $F_2 = \pi_1(S^1 \vee
 S^1)$ immediately obstruct H-space structures. Among spheres, $S^1$ and $S^3$ are compact Lie
 groups (hence H-spaces), whereas Adams's Hopf-invariant-one theorem shows that only $S^0, S^1, S^3,
 S^7$ admit H-space structures \cite{adams-1960}.
@@ -96,8 +96,9 @@ A topological space $X$ is:
 
 Every contractible space is acyclic, and every acyclic space is rationally acyclic, has trivial
 first homology, and has torsion-free homology. Conversely, a rationally acyclic space with
-torsion-free homology must be acyclic because $\Q$ is a flat $\Z$-module, so tensoring a
-torsion-free abelian group with $\Q$ is injective. The real projective plane $\R P^2$ separates
+torsion-free homology must be acyclic because the kernel of
+$A\to A\otimes_{\Z}\Q$ is the torsion subgroup of $A$, and flatness of $\Q$ identifies
+rational homology with the rationalisation of integral homology. The real projective plane $\R P^2$ separates
 rational acyclicity from integral acyclicity: $H_0(\R P^2; \Z) \cong \Z$, $H_1(\R P^2; \Z) \cong
 \Z/2\Z$, and $H_n(\R P^2; \Z) = 0$ for $n \ge 2$, so its positive-degree rational homology vanishes
 despite the $2$-torsion in $H_1$.
@@ -126,7 +127,7 @@ map $f : X \to X$ admits a point $x \in X$ with $f(x) = x$.
 
 On compact connected CW-complexes, $\mathrm{FPP}$ holds for the one-point space, for every finite
 tree (including $[0, 1]$), for the closed unit square $[0, 1]^2$ by Brouwer's fixed-point theorem,
-and for $\R P^2$. By contrast, it fails for every non-contractible finite connected graph (which
+and for $\R P^2$. By contrast, it fails for every nonempty non-contractible finite connected graph (which
 retracts onto $S^1$), for every non-subsingleton topological group ($S^1, T^2, S^3, \R P^3,
 S^1 \times S^3, S^1 \times \R P^3$), for $S^2$ (via the antipodal map), and for any space
 retracting onto one of them (such as the closed annulus $S^1 \times [0, 1]$ and the stick spaces

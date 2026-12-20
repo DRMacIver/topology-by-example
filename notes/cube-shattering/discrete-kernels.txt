@@ -1,0 +1,9 @@
+submetacompact-t0-weakly-locally-compact-d-space
+submetacompact-t0-core-compact-d-space
+meta-lindelof-t0-weakly-locally-compact-d-space
+meta-lindelof-t0-core-compact-d-space
+meta-lindelof-fixed-weakly-locally-compact-d-space
+meta-lindelof-fixed-core-compact-d-space
+meta-lindelof-orbits-weakly-locally-compact-d-space
+meta-lindelof-orbits-core-compact-d-space
+meta-lindelof-t0-locally-relatively-compact-d-space

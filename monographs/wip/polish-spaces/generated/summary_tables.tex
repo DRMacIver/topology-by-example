@@ -7,57 +7,57 @@
 \toprule
 Category & Profiles & Share of candidates \\
 \midrule
-Candidate cover (after $\ZFC$ exclusion theorems) & 2,573 & 100.0\% \\
-Realised in $\ZFC$ (verified in Lean~4) & 262 & 10.18\% \\
-Remaining unresolved candidates & 2,311 & 89.82\% \\
+Candidate cover (after $\ZFC$ exclusion theorems) & 2,349 & 100.0\% \\
+Realised in $\ZFC$ (verified by replay) & 1,122 & 47.77\% \\
+Remaining unresolved candidates & 1,227 & 52.23\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Per-property distribution across the 2,573 candidates and 262 verified $\ZFC$ witnesses.}
+\caption{Per-property distribution across the 2,349 candidates and 1,122 verified $\ZFC$ witnesses.}
 \label{tab:polish-property-coverage}
 \scriptsize
 \begin{tabular}{@{}l c r r r r@{}}
 \toprule
 Property & Sym. & Cand.\ T & Cand.\ F & $\ZFC$ T & $\ZFC$ F \\
 \midrule
-Connected & $\mathrm{C}$ & 1,598 & 975 & 47 & 215 \\
-Path connected & $\mathrm{PC}$ & 914 & 1,659 & 34 & 228 \\
-Locally connected & $\mathrm{LC}$ & 726 & 1,847 & 80 & 182 \\
-Biconnected & $\mathrm{BiC}$ & 92 & 2,481 & 6 & 256 \\
-Has a dispersion point & $\mathrm{Disp}$ & 21 & 2,552 & 5 & 257 \\
-Totally path disconnected & $\mathrm{TPD}$ & 924 & 1,649 & 75 & 187 \\
-Totally disconnected & $\mathrm{TD}$ & 150 & 2,423 & 25 & 237 \\
-Totally separated & $\mathrm{TS}$ & 80 & 2,493 & 25 & 237 \\
-Zero-dimensional & $\mathrm{ZD}$ & 20 & 2,553 & 20 & 242 \\
-Scattered & $\mathrm{Sc}$ & 7 & 2,566 & 7 & 255 \\
-Discrete & $\mathrm{Disc}$ & 4 & 2,569 & 4 & 258 \\
+Connected & $\mathrm{C}$ & 1,443 & 906 & 604 & 518 \\
+Path connected & $\mathrm{PC}$ & 803 & 1,546 & 357 & 765 \\
+Locally connected & $\mathrm{LC}$ & 630 & 1,719 & 306 & 816 \\
+Biconnected & $\mathrm{BiC}$ & 82 & 2,267 & 10 & 1112 \\
+Has a dispersion point & $\mathrm{Disp}$ & 21 & 2,328 & 9 & 1113 \\
+Totally path disconnected & $\mathrm{TPD}$ & 834 & 1,515 & 309 & 813 \\
+Totally disconnected & $\mathrm{TD}$ & 120 & 2,229 & 51 & 1071 \\
+Totally separated & $\mathrm{TS}$ & 80 & 2,269 & 31 & 1091 \\
+Zero-dimensional & $\mathrm{ZD}$ & 20 & 2,329 & 20 & 1102 \\
+Scattered & $\mathrm{Sc}$ & 7 & 2,342 & 7 & 1115 \\
+Discrete & $\mathrm{Disc}$ & 4 & 2,345 & 4 & 1118 \\
 \midrule
-Punctiform & $\mathrm{Pct}$ & 520 & 2,053 & 45 & 217 \\
-Has a countable dispersion set & $\mathrm{CDS}$ & 859 & 1,714 & 125 & 137 \\
-Contractible & $\mathrm{Ctr}$ & 459 & 2,114 & 21 & 241 \\
-Fixed-point property & $\mathrm{FPP}$ & 694 & 1,879 & 18 & 244 \\
+Punctiform & $\mathrm{Pct}$ & 450 & 1,899 & 103 & 1019 \\
+Has a countable dispersion set & $\mathrm{CDS}$ & 770 & 1,579 & 345 & 777 \\
+Contractible & $\mathrm{Ctr}$ & 380 & 1,969 & 165 & 957 \\
+Fixed-point property & $\mathrm{FPP}$ & 647 & 1,702 & 227 & 895 \\
 \midrule
-Compact & $\mathrm{Cmp}$ & 469 & 2,104 & 70 & 192 \\
-Locally compact & $\mathrm{LCmp}$ & 907 & 1,666 & 133 & 129 \\
-$\sigma$-compact & $\sigma\mathrm{C}$ & 1,126 & 1,447 & 171 & 91 \\
-Nowhere locally compact & $\mathrm{NLC}$ & 952 & 1,621 & 19 & 243 \\
-Has an isolated point & $\mathrm{Iso}$ & 295 & 2,278 & 110 & 152 \\
+Compact & $\mathrm{Cmp}$ & 430 & 1,919 & 214 & 908 \\
+Locally compact & $\mathrm{LCmp}$ & 829 & 1,520 & 414 & 708 \\
+$\sigma$-compact & $\sigma\mathrm{C}$ & 1,044 & 1,305 & 605 & 517 \\
+Nowhere locally compact & $\mathrm{NLC}$ & 840 & 1,509 & 219 & 903 \\
+Has an isolated point & $\mathrm{Iso}$ & 290 & 2,059 & 218 & 904 \\
 \midrule
-Homogeneous & $\mathrm{Hom}$ & 938 & 1,635 & 28 & 234 \\
-Bihomogeneous & $\mathrm{BiH}$ & 618 & 1,955 & 28 & 234 \\
-Countable dense homogeneous & $\mathrm{CDH}$ & 423 & 2,150 & 60 & 202 \\
-Admits a topological group structure & $\mathrm{Grp}$ & 249 & 2,324 & 24 & 238 \\
-Rigid & $\mathrm{Rig}$ & 714 & 1,859 & 12 & 250 \\
+Homogeneous & $\mathrm{Hom}$ & 777 & 1,572 & 68 & 1054 \\
+Bihomogeneous & $\mathrm{BiH}$ & 524 & 1,825 & 68 & 1054 \\
+Countable dense homogeneous & $\mathrm{CDH}$ & 317 & 2,032 & 78 & 1044 \\
+Admits a topological group structure & $\mathrm{Grp}$ & 162 & 2,187 & 38 & 1084 \\
+Rigid & $\mathrm{Rig}$ & 690 & 1,659 & 460 & 662 \\
 \midrule
-Linearly orderable & $\mathrm{LO}$ & 41 & 2,532 & 41 & 221 \\
-Embeddable in the real line & $\hookrightarrow\mathbb{R}$ & 52 & 2,521 & 52 & 210 \\
-Dimension at most one & $\dim{\le}1$ & 605 & 1,968 & 120 & 142 \\
-Finite-dimensional & $\mathrm{FD}$ & 1,097 & 1,476 & 164 & 98 \\
-Countable-dimensional & $\mathrm{CD}$ & 1,589 & 984 & 189 & 73 \\
-Weakly infinite-dimensional & $\mathrm{WID}$ & 2,081 & 492 & 193 & 69 \\
+Linearly orderable & $\mathrm{LO}$ & 41 & 2,308 & 41 & 1081 \\
+Embeddable in the real line & $\hookrightarrow\mathbb{R}$ & 52 & 2,297 & 52 & 1070 \\
+Dimension at most one & $\dim{\le}1$ & 561 & 1,788 & 359 & 763 \\
+Finite-dimensional & $\mathrm{FD}$ & 1,016 & 1,333 & 586 & 536 \\
+Countable-dimensional & $\mathrm{CD}$ & 1,455 & 894 & 762 & 360 \\
+Weakly infinite-dimensional & $\mathrm{WID}$ & 1,894 & 455 & 888 & 234 \\
 \bottomrule
 \end{tabular}
 \end{table}

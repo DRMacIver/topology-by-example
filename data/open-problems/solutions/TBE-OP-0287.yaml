@@ -1,0 +1,29 @@
+problem_id: TBE-OP-0287
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.GammaPair.not_productive_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 90
+    notes: >-
+      Under CH use the pair adapted from Miller, Tsaban and Zdomskyy, Theorems 3.2
+      and 4.2. Both factors are Hurewicz and Rothberger, and their product fails
+      even the Menger property.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.op0287_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 90
+    notes: >-
+      In the Laver model both factors are countable by the Rothberger property.
+      The product is then Hurewicz and Rothberger.

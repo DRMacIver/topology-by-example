@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0439
+resolution: proved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedMad.nonmetrizable_example
+points: 180
+notes: >-
+  A compact Hausdorff example in ZFC has uncountably many isolated points, so it
+  cannot be metrizable. Compactify an almost disjoint family on the discrete reals
+  chosen so that every uncountable matching off the diagonal meets a rectangle of two
+  distinct members infinitely often. Continuity at the corresponding pair of limits
+  forces the exceptional values of each function on the deleted square into countably
+  many rows and columns on the isolated points. Density then gives countable range on
+  the whole deleted square. See V. V. Tkachuk, Cₚ-theory in 2022, Questions and
+  Answers in General Topology 41 (2023), p. 120, Problem 75.

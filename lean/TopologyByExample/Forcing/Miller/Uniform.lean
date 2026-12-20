@@ -1,0 +1,97 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Iteration.CountableSupport
+
+/-!
+# Uniform definability of forcing for first-order formulas
+
+The atomic relations are already uniformly definable with the
+carrier and ordering as variables. The same holds for compound weak
+forcing. In particular, the predicate describing an iterand can use a
+single first-order formula evaluated over each preceding forcing.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing
+
+open TransitiveModel
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M]
+
+/-- Weak forcing with the carrier and order regarded as set parameters.
+On an actual forcing poset and internal arguments this agrees with `Forces`. -/
+def UniformForces (M : Set ZFSet.{u}) (P le : ZFSet.{u}) :
+    ZFFormula → ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
+  | .mem i j, p, ρ => UniformForcesMem M P le p (ρ i) (ρ j)
+  | .eq i j, p, ρ => UniformForcesEq M P le p (ρ i) (ρ j)
+  | .not φ, p, ρ => p ∈ P ∧ ∀ q ∈ P, ZFSet.pair q p ∈ le → ¬ UniformForces M P le φ q ρ
+  | .and φ ψ, p, ρ => UniformForces M P le φ p ρ ∧ UniformForces M P le ψ p ρ
+  | .ex φ, p, ρ => p ∈ P ∧ ∀ q ∈ P, ZFSet.pair q p ∈ le →
+      ∃ r ∈ P, ZFSet.pair r q ∈ le ∧ ∃ τ ∈ M, IsName P τ ∧ UniformForces M P le φ r (envCons τ ρ)
+
+theorem uniformForces_iff_forces (P : ForcingPoset M) (φ : ZFFormula)
+    {p : ZFSet.{u}} (hp : p ∈ M) {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :
+    UniformForces M P.P P.le φ p ρ ↔ Forces P φ p ρ := by
+  induction φ generalizing p ρ with
+  | mem i j => exact uniformForcesMem_iff_forcesMem P hp (hρ i) (hρ j)
+  | eq i j => exact uniformForcesEq_iff_forcesEq P hp (hρ i) (hρ j)
+  | and φ ψ hφ hψ => exact and_congr (hφ hp hρ) (hψ hp hρ)
+  | not φ ih =>
+    exact and_congr_right fun _ ↦ forall_congr' fun q ↦ imp_congr_right fun hq ↦
+      imp_congr_right fun _ ↦ not_congr (ih (trans P.P_mem hq) hρ)
+  | ex φ ih =>
+    refine and_congr_right fun _ ↦ forall_congr' fun q ↦ imp_congr_right fun _ ↦
+      imp_congr_right fun _ ↦ exists_congr fun r ↦ and_congr_right fun hr ↦
+      and_congr_right fun _ ↦ exists_congr fun τ ↦ and_congr_right fun hτ ↦
+      and_congr_right fun _ ↦ ih (trans P.P_mem hr) ?_
+    rintro (_ | i)
+    · exact hτ
+    · exact hρ i
+
+/-- Definability of being a name when the poset is also a variable. -/
+theorem DefinablePred.isName (P τ : ℕ) : DefinablePred M (fun ρ ↦ IsName (ρ P) (ρ τ)) := by
+  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ (τ + 1) ∈ ρ 0 ∧ IsNameSet (ρ (P + 1)) (ρ 0)) := by
+    exact (PureDelta0.mem (τ + 1) 0).and (PureDelta0.ball 0 (PureDelta0.ball 0
+      (PureDelta0.bex 2 (PureDelta0.bex (P + 4) (PureDelta0.isPair 1 0 2)))))
+  exact (DefinablePred.ex h.toDefinablePred).of_iff fun ρ hρ ↦
+    ⟨fun ⟨_, _, hx, hs⟩ ↦ hs.isName hx, IsName.exists_nameSet_mem (hρ P) (hρ τ)⟩
+
+/-- Definability of forcing with a variable poset, condition and environment. -/
+theorem DefinablePred.uniformForces (φ : ZFFormula) (P le p : ℕ) (σ : ℕ → ℕ) :
+    DefinablePred M (fun ρ ↦ UniformForces M (ρ P) (ρ le) φ (ρ p) (ρ ∘ σ)) := by
+  induction φ generalizing P le p σ with
+  | mem i j =>
+    exact definable5_uniformForcesMem.reindex
+      (fun | 0 => P | 1 => le | 2 => p | 3 => σ i | _ => σ j)
+  | eq i j =>
+    exact definable5_uniformForcesEq.reindex
+      (fun | 0 => P | 1 => le | 2 => p | 3 => σ i | _ => σ j)
+  | and φ ψ hφ hψ => exact (hφ P le p σ).and (hψ P le p σ)
+  | not φ ih =>
+    exact (mem nonempty p P).and (ball trans P
+      ((PureDelta0.pair_mem 0 (p + 1) (le + 1)).toDefinablePred.imp
+        (ih (P + 1) (le + 1) 0 (fun i ↦ σ i + 1)).not))
+  | ex φ ih =>
+    have h : DefinablePred M (fun ρ ↦ UniformForces M (ρ (P + 3)) (ρ (le + 3)) φ (ρ 1)
+        (envCons (ρ 0) (fun i ↦ ρ (σ i + 3)))) := by
+      refine (ih (P + 3) (le + 3) 1 (fun | 0 => 0 | i + 1 => σ i + 3)).of_iff fun ρ _ ↦ ?_
+      apply Iff.of_eq
+      apply congrArg
+      funext i
+      cases i <;> rfl
+    exact (mem nonempty p P).and (ball trans P
+      ((PureDelta0.pair_mem 0 (p + 1) (le + 1)).toDefinablePred.imp
+        (bex trans (P + 1) ((PureDelta0.pair_mem 0 1 (le + 2)).toDefinablePred.and
+          (ex ((isName (P + 3) 0).and h))))))
+
+end TopologyByExample.Forcing

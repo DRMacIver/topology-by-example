@@ -3015,6 +3015,12 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "wedge"): "always",
     (NONEMPTY, "indiscrete-tail-blowup"): "always",
     (NONEMPTY, "indiscrete-loop-blowup"): "always",
+    (NONEMPTY, "cofinite-point"): "always",
+    (NONEMPTY, "double-cofinite-point"): "always",
+    (NONEMPTY, "asymmetric-suspension"): "always",
+    (NONEMPTY, "s3-decorated-suspension"): "always",
+    (NONEMPTY, "two-pole-extension"): "always",
+    (NONEMPTY, "closed-extension"): "always",
 }
 
 #: The suffix :func:`evaluate` gives a repeated argument of a node (``x#2``).

@@ -1,0 +1,8 @@
+core-compact-semiregular-ccc-small-weight
+countably-compact-pseudoradial-sequentially-compact
+k1-core-compact-k-games-compact-neighbourhoods
+k1-sigma-relative-k-games-sigma-compact
+k1-markov-k-menger-k-rothberger-hemicompact
+pseudoradial-core-compact-k-games-compact-neighbourhoods
+pseudoradial-sigma-relative-k-games-sigma-compact
+pseudoradial-markov-k-menger-k-rothberger-hemicompact

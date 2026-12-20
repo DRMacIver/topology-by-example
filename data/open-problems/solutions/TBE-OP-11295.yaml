@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11295
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.rankedDispersionBound"
+points: 0
+points_waived: true
+notes: >-
+  A hereditarily Lindelöf space with a countable dispersion set has cardinality
+  at most the continuum. Cantor's theorem makes this strictly smaller than
+  the cardinality required at rank 165.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2162
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op2162_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model every Rothberger subspace of the real line is countable,
+  so TWO wins by ω. Thus ω₁ does not belong to the spectrum in this model.

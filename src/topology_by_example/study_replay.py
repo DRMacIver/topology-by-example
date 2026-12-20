@@ -12,6 +12,7 @@ from .sparse_studies import (
     conditional_witnesses,
     enumerate_candidates,
     load_witnesses_config,
+    solution_catalogue,
     word,
 )
 
@@ -44,10 +45,11 @@ def replay(content, study, *, theory=None):
         )
     )
     rows = set()
+    catalogue = solution_catalogue(content, config["witnesses"])
     with no_collection():
         for witness in config["witnesses"]:
             try:
-                check_witness(content, study, witness)
+                check_witness(content, study, witness, catalogue=catalogue)
             except (ValueError, KeyError) as exc:
                 raise ValueError(f"{study.id}/{witness['recipe']}: {exc}") from exc
             rows.add(word(witness["pattern"]))

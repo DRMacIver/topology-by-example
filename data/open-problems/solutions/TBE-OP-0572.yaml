@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0572
+resolution: disproved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Miller.disproved
+points: 180
+notes: >-
+  For each finite height, tests on the leaves of labelled trees modulo
+  meagre errors generate all sets with the Baire property in finitely
+  many steps. Taking sections shows that detecting the root colour
+  requires unboundedly many steps as the height grows. In the ordinal
+  sum each set has at most one nontrivial slice, so each individual set
+  has finite rank. The global family is closed under finite unions and
+  intersections as in A. W. Miller, Descriptive Set Theory and Forcing,
+  Question 4.4 (Question 4.3 in arXiv:math/9401202). The section
+  argument uses the library's Kuratowski–Ulam lemma in OcaTrivial.

@@ -862,6 +862,34 @@ mod tests {
     }
 
     #[test]
+    fn test_candidate_search_stops_on_falsified_implication() {
+        let engine = QueryEngine::from_kb(sample_kb());
+        let env = env::DpllEnv::new(&engine.index, Default::default());
+        let candidates = |input| {
+            let query = engine.parse(input).unwrap();
+            let ast::Formula::Quant { var, body, .. } = query.formula else {
+                panic!("expected an existential query");
+            };
+            search::generate_space_candidates(
+                &env,
+                &var,
+                &body.to_nnf(),
+                &["z".to_string()],
+                &[],
+                &engine.index,
+                SearchBudget::default(),
+                search::Deadline::from_ms(0),
+                None,
+            )
+            .unwrap()
+        };
+        // A bound variable normally gets tried even without a named match.
+        // Here the three distinct literals already falsify compact ∧ T₂ → normal.
+        assert!(!candidates("exists(x, compact(x) & t2(x))").is_empty());
+        assert!(candidates("exists(x, compact(x) & t2(x) & ~normal(x))").is_empty());
+    }
+
+    #[test]
     fn test_universal_theorem_yes() {
         let engine = QueryEngine::from_kb(sample_kb());
         let res = engine

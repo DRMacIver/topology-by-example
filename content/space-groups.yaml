@@ -14,6 +14,10 @@
   name: Euclidean spaces and manifolds
   spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus, punctured-tori,
            real-projective-plane]
+- id: attached-rays-and-products
+  name: Rays of complexes and their products
+  spaces: [attached-rays, icosahedral-ray-cross-three-sphere, icosahedral-ray-cross-circle,
+           moore-ray-cross-three-sphere, mixed-complex-ray-cross-three-sphere]
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, punctured-real-power, antipodal-sequences, hilbert-cube, rationals-power, baire-space,
@@ -40,7 +44,10 @@
            right-order-topologies, right-order-integers, closed-ray-topologies, right-order-reals-times-discrete-reals,
            upper-set-supercontinuum-ordinal, lower-set-supercontinuum-ordinal,
            nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line,
-           countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, cp-omega-one-plus-one, lex-finitely-supported-integer-functions]
+           countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, lex-finitely-supported-integer-functions]
+- id: pointwise-function-spaces
+  name: Pointwise function spaces
+  spaces: [cp-rationals, cp-unit-interval, cp-sorgenfrey-line, cp-omega-one, cp-omega-one-plus-one, cp-cp-omega-one-plus-one]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
@@ -161,9 +168,9 @@
            cofinite-with-discrete-tail]
 - id: polish-and-rigid
   name: Polish, infinite-dimensional, and rigid spaces
-  spaces: [pol-compactum, rsw-space, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
+  spaces: [pol-compactum, rsw-space, van-mill-remainder, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
-           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-bouquet-plane, rigid-rationals, rigid-fan-earring-extension,
+           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-square-bouquet, two-rigid-square-bouquets, three-rigid-square-bouquets, rigid-bouquet-plane, rigid-rationals, rigid-fan-earring-extension,
            weighted-integer-group, van-mill-boolean-group, punctured-van-mill-group,
            large-rigid-dyadic-continuum, punctured-large-rigid-dyadic-continuum, nonseparable-rigid-cw-complex-component, nonseparable-rigid-cw-complex, punctured-rigid-square-sum, rigid-rational-sequence-space]
 - id: scattered-and-dowker
@@ -269,7 +276,7 @@
            reverse-nat-extension-cantor, reverse-nat-extension-omega-one]
 - id: rigid-trees
   name: Rigid trees and rigid tree layers
-  spaces: [rigid-cardinal-tree, rigid-cardinal-tree-dense-point-extension, dense-open-rigid-cardinal-tree, rigid-ordered-tree, rigid-tree-layer, rigid-tree-layer-with-apex, open-extension-rigid-tree-layer, closed-extension-rigid-tree-layer, refined-rigid-tree, rigid-tree-naturals-continuum-power, rigid-tree-stone-cech-naturals, large-rigid-tree-continuum, large-rigid-tree-2-to-c, large-rigid-tree-2-to-2-to-c]
+  spaces: [rigid-cardinal-tree, rigid-cardinal-tree-dense-point-extension, dense-open-rigid-cardinal-tree, rigid-ordered-tree, rigid-tree-layer, rigid-tree-layer-with-apex, open-extension-rigid-tree-layer, closed-extension-rigid-tree-layer, refined-rigid-tree, refined-tree-apex, rigid-tree-naturals-continuum-power, rigid-tree-stone-cech-naturals, large-rigid-tree-continuum, large-rigid-tree-2-to-c, large-rigid-tree-2-to-2-to-c]
 - id: list-spaces-and-wedges
   name: Countable list spaces and their wedges
   spaces: [list-dispersion-space, list-wedge-deleted-plank-bouquet, list-wedge-large-discrete-bouquet, list-wedge-solomon-bouquet, list-wedge-stone-cech-bouquet]

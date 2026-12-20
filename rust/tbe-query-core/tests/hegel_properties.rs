@@ -662,3 +662,57 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
         }
     }
 }
+
+#[test]
+fn compactness_refutation_imports_the_instance_module() {
+    let query = "exists(x, compact(x) & ~locally-relatively-compact(x))";
+    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::No { proof, .. } = result else {
+        panic!("Expected a refutation of {query}");
+    };
+    assert!(proof.lean.contains("import TopologyByExample.Theorems.CompactnessVariants"));
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
+fn cardinal_witness_uses_guarded_pseudocharacter_bound() {
+    let query = "exists(x, (weight(x) <= aleph_1 -> (density(x) < c & ~paracompact(x))))";
+    let budget = SearchBudget {
+        max_construction_depth: 1,
+        max_construction_nodes: 32,
+        max_candidates_per_var: 24,
+        max_prover_nodes: 250,
+        timeout_ms: 5000,
+        ..Default::default()
+    };
+    let result = load_engine().run(query, budget, false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("Expected a witness for {query}");
+    };
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
+fn disconnected_witness_with_paths_compiles() {
+    let query = "exists(x, ~connected(x) & ~totally-path-disconnected(x))";
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let result = load_engine().run(query, budget, false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("Expected a witness for {query}");
+    };
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
+fn strict_weight_bound_and_empty_source_compile() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let universal = "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) < aleph_1) -> embeds(y, x)))";
+    let result = engine.run(universal, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::Yes { .. }), "{result:?}");
+    verify_result_lean(&result, universal);
+    let surjection = "forall(x, forall(y, (~totally-disconnected(x) | (surjects(y, x) | ~discrete(x)))))";
+    let result = engine.run(surjection, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
+    verify_result_lean(&result, surjection);
+}

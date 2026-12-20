@@ -22,6 +22,47 @@ recipe give each explicit assumption with `--assume`. The command writes
 literals. It fails on contradictory premises or an unsupported conclusion.
 The result is an external deduction. It does not introduce a Lean theorem.
 
+## Recheck the frontier after adding a theorem
+
+Run `uv run tools/forcing_discovery.py frontier-crossjoin --leads-only`.
+Add `--format json` to get the signed requirements, the theorem dependencies
+returned by SAT, the hypotheses and their forcing models, and the sides
+already recorded. Without `--leads-only` the report includes parsed questions
+with no match.
+
+The search reads the original declarations in the frontier modules and
+the supplemental mined profiles. For an existence question it tests the
+whole conjunction against named spaces and the implication clauses. For a
+universal implication it does the same with the premises and negated
+conclusion, so a witness is a counterexample. For a question about one
+named space it checks that space's unconditional profile. Unsupported
+expressions are skipped as a whole. The conditional search tests the
+assumptions of individual implication theorems and suppresses a direction
+already awarded. It does not enumerate all joint axiom choices or all
+possible constructed spaces.
+
+To include unnamed spaces, supply one or more construction expressions.
+For example, to repeat the function space and free group search, run the
+following once the corresponding operators are in the library.
+
+```sh
+uv run tools/forcing_discovery.py frontier-crossjoin --leads-only --format json \
+  --construct 'pointwise-function-space(X, real-line)' \
+  --construct 'pointwise-function-space(X, finite-discrete)' \
+  --construct 'free-topological-group(X)' \
+  --construct 'free-abelian-topological-group(X)'
+```
+
+Each occurrence of `X` in one expression stands for the same unconditional
+named space. For example, `product(X, X)` tests squares. The command validates
+operators, arities and fixed arguments. It uses only unconditional Lean-backed
+properties of each construction. Matching recipes appear in `zfc_witnesses`.
+The named-space and conditional searches still run as usual.
+
+These are leads. Read the original Lean statement and verify the proof and
+any required forcing declaration before recording a result. An unsatisfiable
+core may use several lemmas and side conditions.
+
 ## Investigating a gap
 
 `problem_implications.py` searches for inclusion of hypotheses, projections

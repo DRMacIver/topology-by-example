@@ -2,108 +2,304 @@
   "format": "topology-by-example.sparse-witnesses.v1",
   "witnesses": [
     {
-      "pattern": "0000001000100101000",
-      "recipe": "ultrafilter-doubled-rationals"
+      "recipe": "ultrafilter-doubled-rationals",
+      "pattern": "0000001000100101000"
     },
     {
-      "pattern": "0000001000110101000",
-      "recipe": "ultrafilter-cantor-chain"
+      "recipe": "ultrafilter-cantor-chain",
+      "pattern": "0000001000110101000"
     },
     {
-      "pattern": "0000001000110111000",
-      "recipe": "compact-ultrafilter-doubled-cantor"
+      "recipe": "compact-ultrafilter-doubled-cantor",
+      "pattern": "0000001000110111000"
     },
     {
-      "pattern": "0000001000000100100",
-      "recipe": "ultrafilter-rudin-dowker"
+      "recipe": "ultrafilter-rudin-dowker",
+      "pattern": "0000001000000100100"
     },
     {
-      "pattern": "0000001000100100100",
-      "recipe": "ultrafilter-baire-extension"
+      "recipe": "ultrafilter-baire-extension",
+      "pattern": "0000001000100100100"
     },
     {
-      "pattern": "0000001000100101100",
-      "recipe": "ultrafilter-half-compact-extension"
+      "recipe": "ultrafilter-half-compact-extension",
+      "pattern": "0000001000100101100"
     },
     {
-      "pattern": "0000001000110111100",
-      "recipe": "compact-ultrafilter-topology"
+      "recipe": "compact-ultrafilter-topology",
+      "pattern": "0000001000110111100"
     },
     {
-      "pattern": "0000001000100101110",
-      "recipe": "free-ultrafilter-topology"
+      "recipe": "free-ultrafilter-topology",
+      "pattern": "0000001000100101110"
     },
     {
-      "pattern": "0000000000000000001",
-      "recipe": "uniform-ultrafilter-doubled-cantor"
+      "recipe": "uniform-fan-attachment",
+      "pattern": "0000000000000000001"
     },
     {
-      "pattern": "1111000000010000001",
-      "recipe": "fan-test-bouquet(sum(single-ultrafilter, alexandroff-duplicate-cantor))"
+      "recipe": "fan-test-bouquet(sum(single-ultrafilter, alexandroff-duplicate-cantor))",
+      "pattern": "1111000000010000001"
     },
     {
-      "pattern": "1111100000010000001",
-      "recipe": "fan-test-bouquet(single-ultrafilter)"
+      "recipe": "fan-test-bouquet(single-ultrafilter)",
+      "pattern": "1111100000010000001"
     },
     {
-      "pattern": "0000000000000100001",
-      "recipe": "ultrafilter-doubled-rudin-rationals"
+      "recipe": "ultrafilter-doubled-rudin-rationals",
+      "pattern": "0000000000000100001"
     },
     {
-      "pattern": "1000000000000100001",
-      "recipe": "ultrafilter-corkscrew-tree-non-urysohn"
+      "recipe": "ultrafilter-corkscrew-tree-non-urysohn",
+      "pattern": "1000000000000100001"
     },
     {
-      "pattern": "1100000000000100001",
-      "recipe": "bridge-tree-corkscrew"
+      "recipe": "bridge-tree-corkscrew",
+      "pattern": "1100000000000100001"
     },
     {
-      "pattern": "1110000000000100001",
-      "recipe": "bridge-tree-deleted-plank"
+      "recipe": "bridge-tree-deleted-plank",
+      "pattern": "1110000000000100001"
     },
     {
-      "pattern": "1111000000000100001",
-      "recipe": "bridge-tree-ordinal"
+      "recipe": "bridge-tree-ordinal",
+      "pattern": "1111000000000100001"
     },
     {
-      "pattern": "1111100000000100001",
-      "recipe": "bridge-tree-bing-h"
+      "recipe": "bridge-tree-bing-h",
+      "pattern": "1111100000000100001"
     },
     {
-      "pattern": "0000000000010100001",
-      "recipe": "doubled-bridge-point"
+      "recipe": "doubled-bridge-point",
+      "pattern": "0000000000010100001"
     },
     {
-      "pattern": "1111000000010100001",
-      "recipe": "bridge-tree-plank"
+      "recipe": "bridge-tree-plank",
+      "pattern": "1111000000010100001"
     },
     {
-      "pattern": "1111100000010100001",
-      "recipe": "bridge-tree-point"
+      "recipe": "bridge-tree-point",
+      "pattern": "1111100000010100001"
     },
     {
-      "pattern": "0000000000000000101",
-      "recipe": "non-homogeneous-uniform-ultrafilter-omega1"
+      "recipe": "non-homogeneous-uniform-ultrafilter-omega1",
+      "pattern": "0000000000000000101"
     },
     {
-      "pattern": "0000000000100000101",
-      "recipe": "lindelof-uniform-ultrafilter-omega1"
+      "recipe": "lindelof-uniform-ultrafilter-omega1",
+      "pattern": "0000000000100000101"
     },
     {
-      "pattern": "0000000000100001101",
-      "recipe": "sigma-compact-uniform-ultrafilter-omega1"
+      "recipe": "sigma-compact-uniform-ultrafilter-omega1",
+      "pattern": "0000000000100001101"
     },
     {
-      "pattern": "0000000000110011101",
-      "recipe": "compact-uniform-ultrafilter-omega1"
+      "recipe": "compact-uniform-ultrafilter-omega1",
+      "pattern": "0000000000110011101"
     },
     {
-      "pattern": "0000000000000000111",
-      "recipe": "uniform-ultrafilter-omega1"
+      "recipe": "uniform-ultrafilter-omega1",
+      "pattern": "0000000000000000111"
     },
     {
-      "pattern": "0000001000000100111",
-      "recipe": "ultrafilter-discrete-extension"
+      "recipe": "ultrafilter-discrete-extension",
+      "pattern": "0000001000000100111"
+    },
+    {
+      "recipe": "doubled-amalgam-port-bouquet-omega-one",
+      "pattern": "0000000000001100001"
+    },
+    {
+      "recipe": "doubled-uniform-bridge-tree",
+      "pattern": "0000000000010000001"
+    },
+    {
+      "recipe": "doubled-amalgam-port-bouquet-discrete-naturals",
+      "pattern": "0000000000011100001"
+    },
+    {
+      "recipe": "multiplied-thin-bridge-product-sigma-reals",
+      "pattern": "0000000000100100001"
+    },
+    {
+      "recipe": "doubled-thin-bridge-product-sigma-reals",
+      "pattern": "0000000000110100001"
+    },
+    {
+      "recipe": "idempotent-ultrafilter-integer-copies",
+      "pattern": "0000001000000100110"
+    },
+    {
+      "recipe": "multiplied-uniform-metric-bridge-tree",
+      "pattern": "0000010000000000001"
+    },
+    {
+      "recipe": "multiplied-countable-metric-bridge-tree",
+      "pattern": "0000010000000100001"
+    },
+    {
+      "recipe": "multiplied-cantor-tree-metric-amalgam",
+      "pattern": "0000010000001100001"
+    },
+    {
+      "recipe": "doubled-uniform-metric-bridge-tree",
+      "pattern": "0000010000010000001"
+    },
+    {
+      "recipe": "doubled-countable-metric-bridge-tree",
+      "pattern": "0000010000010100001"
+    },
+    {
+      "recipe": "doubled-cantor-tree-metric-amalgam",
+      "pattern": "0000010000011100001"
+    },
+    {
+      "recipe": "uniform-metric-bridge-port-bouquet-arens-square",
+      "pattern": "1000000000000000001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-arens-square",
+      "pattern": "1000000000001100001"
+    },
+    {
+      "recipe": "thin-bridge-product-sigma-reals-sequential-refinement",
+      "pattern": "1000000000100100001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet-arens-square",
+      "pattern": "1000010000000000001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet-arens-square",
+      "pattern": "1000010000000100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet-arens-square",
+      "pattern": "1000010000001100001"
+    },
+    {
+      "recipe": "uniform-metric-bridge-port-bouquet-tychonoff-corkscrew",
+      "pattern": "1100000000000000001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-tychonoff-corkscrew",
+      "pattern": "1100000000001100001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet-deleted-rational-bernstein-niemytzki-corkscrew",
+      "pattern": "1100010000000000001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet-deleted-rational-bernstein-niemytzki-corkscrew",
+      "pattern": "1100010000000100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet-deleted-rational-bernstein-niemytzki-corkscrew",
+      "pattern": "1100010000001100001"
+    },
+    {
+      "recipe": "uniform-metric-bridge-port-bouquet-deleted-tychonoff-plank",
+      "pattern": "1110000000000000001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-deleted-tychonoff-plank",
+      "pattern": "1110000000001100001"
+    },
+    {
+      "recipe": "uniform-metric-bridge-port-bouquet-omega-one",
+      "pattern": "1111000000000000001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-omega-one",
+      "pattern": "1111000000001100001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-omega-one-plus-one",
+      "pattern": "1111000000011100001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet-michael-line",
+      "pattern": "1111010000010000001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet-michael-line",
+      "pattern": "1111010000010100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet-michael-line",
+      "pattern": "1111010000011100001"
+    },
+    {
+      "recipe": "uniform-metric-bridge-port-bouquet-bing-example-h",
+      "pattern": "1111100000000000001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-bing-example-h",
+      "pattern": "1111100000001100001"
+    },
+    {
+      "recipe": "amalgam-port-bouquet-discrete-naturals",
+      "pattern": "1111100000011100001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet-sorgenfrey-line",
+      "pattern": "1111110000010000001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet-sorgenfrey-line",
+      "pattern": "1111110000010100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet-sorgenfrey-line",
+      "pattern": "1111110000011100001"
+    },
+    {
+      "recipe": "cantor-tree-metric-amalgam-rationals-cone-blowup",
+      "pattern": "1111110010011100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet(sorgenfrey-plane)",
+      "pattern": "1110010000001100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet(sum(omega-one, sorgenfrey-line))",
+      "pattern": "1111010000001100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet(sum(pol-space, sorgenfrey-line))",
+      "pattern": "1111110000001100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(sorgenfrey-plane)",
+      "pattern": "1110010000000100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(sum(omega-one, sorgenfrey-line))",
+      "pattern": "1111010000000100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(sum(pol-space, sorgenfrey-line))",
+      "pattern": "1111110000000100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(discrete-supercontinuum)",
+      "pattern": "1111110010010100001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(sorgenfrey-plane)",
+      "pattern": "1110010000000000001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(sum(omega-one, sorgenfrey-line))",
+      "pattern": "1111010000000000001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(sum(pol-space, sorgenfrey-line))",
+      "pattern": "1111110000000000001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(discrete-supercontinuum)",
+      "pattern": "1111110010010000001"
     }
   ]
 }

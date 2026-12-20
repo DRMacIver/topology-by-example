@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0124
+resolution: equivalent
+equivalent_to: TBE-OP-0098
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FleissnerReflection.op0124_iff_op0098
+points: 180
+notes: >-
+  For a closed discrete D, first countability and separation of countable
+  subsets give each point of D a neighbourhood whose closure misses the
+  other points of D. Isolating all points outside D yields a regular
+  first-countable refinement. A small closed discrete set there can be
+  separated by treating its points in D first and reserving singletons
+  for its isolated points. Disjoint open neighbourhoods of D in the
+  refinement contain original open neighbourhoods. This proves the
+  equivalence with Hausdorff reflection and leaves TBE-OP-0098 open.

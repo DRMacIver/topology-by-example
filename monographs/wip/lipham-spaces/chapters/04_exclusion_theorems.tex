@@ -5,7 +5,7 @@
 
 Under the ambient Lipham-space hypothesis ($|X| > 1 \land T_1 \land \mathrm{Bic} \land \neg\mathrm{Disp}$),
 the Lean~4 implication library reduces the $524{,}288$ Boolean assignments to \LipCandCount\
-candidates through four main mechanisms:
+candidates. The following implications account for some of the exclusions.
 \begin{enumerate}
   \item \emph{Separation and metrizability chains:}
     $\mathrm{CM} \Rightarrow \mathrm{Met} \Rightarrow T_6 \Rightarrow T_4 \Rightarrow T_{3\frac{1}{2}} \Rightarrow T_3 \Rightarrow T_2$,
@@ -18,13 +18,17 @@ candidates through four main mechanisms:
     $\mathrm{CM} \land \mathrm{Sep} \Rightarrow \mathrm{CDS}$ (formalising Lipham's countable
     dispersion set observation for Polish biconnected spaces).
   \item \emph{Baire and symmetry interactions:}
-    $\mathrm{CM} \Rightarrow \mathrm{Baire}$ and $\mathrm{CDH} \Rightarrow \mathrm{Hom}$.
+    $\mathrm{CM} \Rightarrow \mathrm{Baire}$. A separable CDH Lipham space
+    is homogeneous by connectedness. It has no cut point, since a cut
+    point of a biconnected space is a dispersion point. The stabiliser
+    of a point has open orbits on the connected complement, hence acts
+    transitively there. This gives strong $2$-homogeneity. Separability
+    matters here, since the CDH condition holds vacuously in its absence.
   \item \emph{Locally connected hyperconnectedness obstructions (ZFC):}
     Every locally connected Lipham space is hyperconnected (every two nonempty open sets meet).
     Via Hewitt's dispersion-character resolvability theorem and the general ZFC theorem that
-    every separable hyperconnected $\mathrm{CDH}$ space is homogeneous, this yields eight ZFC
-    obstructions collapsing the locally connected sector from $228$ to $24$ candidates
-    ($1{,}075 \to 871$ overall):
+    every separable hyperconnected $\mathrm{CDH}$ space is homogeneous, one obtains the following
+    restrictions on locally connected spaces.
     $\mathrm{LC} \Rightarrow \neg 1\mathrm{C}$,
     $\mathrm{Sep} \land \mathrm{LC} \Rightarrow \mathrm{CDS}$,
     $\mathrm{LC} \land \mathrm{CDS} \Rightarrow \mathrm{Sep}$ (hence $\mathrm{Sep} \Leftrightarrow \mathrm{CDS}$
@@ -41,3 +45,36 @@ Tables~\ref{tab:lip-sep-strata} and \ref{tab:lip-met-strata} partition the \LipC
 candidates along the separation ladder and the metrizability/completeness hierarchy.
 
 \input{generated/bucket_tables}
+
+\section{Countable dispersion under the continuum hypothesis}
+
+Assume $\mathsf{CH}$. A second-countable Lipham space has a countable
+dispersion set. So does a perfectly normal Lindel\"of Lipham space that
+is either separable or first countable. In the latter cases perfect
+normality gives hereditary Lindel\"ofness, and the weight is at most
+$\mathfrak c$.
+
+There is also an argument using symmetry. Suppose a separable homogeneous
+Lindel\"of Lipham space has no countable dispersion set. After deleting
+any countable set $D$, a nondegenerate connected set still meets any
+prescribed nonempty open set $U$. Indeed countably many inverse images
+of $U$ by homeomorphisms cover the space. Delete the corresponding
+inverse images of $D$ and carry a surviving nondegenerate connected
+set back by a suitable homeomorphism.
+
+Every nonempty open set is therefore uncountable. The boundary of
+each regular closed set with nonempty interior and exterior is also
+uncountable. Otherwise deleting this boundary would give disjoint
+nondegenerate connected sets on opposite sides. There are at most
+$\mathfrak c$ such boundaries, since a regular closed set is determined
+by the trace of its interior on a fixed countable dense set $Q$.
+
+By $\mathsf{CH}$ we may choose $\omega_1$ pairwise disjoint sets outside
+$Q$, each meeting every such boundary. Enumerate pairs of indices and
+boundaries in at most $\omega_1$ steps, choosing a fresh point each
+time. Adjoin $Q$ to each set. The resulting interiors are disjoint, so
+by separability one of these enlarged sets has empty interior. It and
+its complement are dense and meet every such boundary. Each is connected,
+since open sets separating a dense set must be disjoint, and the boundary
+of the closure of either would miss that dense set. This contradicts
+biconnectedness.

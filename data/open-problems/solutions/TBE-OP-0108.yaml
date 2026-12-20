@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0108
+resolution: literature_resolution
+side: consistent
+date: '2026-12-19'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HusekSequences.juhasz
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The CH case, following I. Juhász and Z. Szentmiklóssy, Convergent free
+  sequences in compact spaces, Proc. Amer. Math. Soc. 116 (1992), 1153–1160,
+  Theorem 1.2, https://doi.org/10.1090/S0002-9939-1992-1137223-8.
+  A separable closed subspace with a non-Gδ point gives a convergent
+  ω₁-sequence directly under CH. Otherwise, in the absence of a Gδ point
+  of the whole space, construct a free sequence. Šapirovskiĭ's theorem
+  gives countable π-character somewhere in the common tail intersection.
+  Countable samples from the tails yield the convergent sequence.
+  This proves only the positive consistency direction.

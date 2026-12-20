@@ -650,13 +650,13 @@ private theorem punctured_prod [PathConnectedSpace X] [PathConnectedSpace Y]
     IsPreconnected ({z}ᶜ : Set (X × Y)) :=
   prod_compl_singleton_isPreconnected z.1 z.2
 
-private theorem circle_noFpp : ¬FixedPointProperty Circle := by
+theorem circle_noFpp : ¬FixedPointProperty Circle := by
   intro h
   obtain ⟨a, ha⟩ := exists_ne (1 : Circle)
   obtain ⟨x, hx⟩ := h.out (fun x ↦ a * x) (continuous_const.mul continuous_id)
   exact ha (mul_right_cancel (hx.trans (one_mul x).symm))
 
-private theorem circle_hSpace : AdmitsHSpaceStructure Circle := by
+theorem circle_hSpace : AdmitsHSpaceStructure Circle := by
   have := topologicalGroup_admitsTopologicalGroupStructure Circle
   exact admitsTopologicalGroupStructure_admitsHSpaceStructure
 

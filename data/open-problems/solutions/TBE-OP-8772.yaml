@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8772
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.DispersionFrontierBounds.op8772"
+points: 10
+notes: >-
+  In a totally disconnected space the empty set is a dispersion set.
+  The continuum bound for hereditarily Lindelöf spaces with a countable
+  dispersion set contradicts the proposed cardinality.

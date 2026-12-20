@@ -1023,9 +1023,10 @@ class Site:
         all_digest = all_laws = None  # input_digest(self.all) and its laws, for every sparse study
         for sid, s in sorted(full.slices.items()):
             sparse_refutations = None
+            solutions = None
             if s.sparse is not None:
                 from ..sparse_studies import (check_sparse, conditional_refutations, input_digest,
-                                              laws_of, proof_problems, sparse_status)
+                                              laws_of, proof_problems, solution_catalogue, sparse_status)
                 if self._validated:
                     # (validate_content makes this check of each sparse study of the content)
                     bad = []
@@ -1039,6 +1040,7 @@ class Site:
                     bad = proof_problems(self.all, s, self.lean_dir, all_digest, all_laws)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
+                solutions = solution_catalogue(self.pub, s.sparse.witnesses.values())
                 report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
                 if s.lean is None and not s.sparse.manifest.get("external_sat"):
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
@@ -1051,7 +1053,7 @@ class Site:
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
             bits = self._impossible_bits(s, imp)
-            views = [self._row_view(s, r, res, imp, bits) for r, res in report.results.items()]
+            views = [self._row_view(s, r, res, imp, bits, solutions=solutions) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
             self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
@@ -1978,11 +1980,12 @@ class Site:
         return bits
 
     def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None,
-                  bits: list[tuple[int, int]] | None = None) -> RowView:
+                  bits: list[tuple[int, int]] | None = None, *, solutions=None) -> RowView:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
-        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res)
+        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res,
+                           checked_study=s if solutions is not None else None, catalogue=solutions)
         entry = None
         if imp is not None:
             if bits is not None:
@@ -3131,8 +3134,12 @@ class Site:
         by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
         constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
         if isinstance(e, SolutionExpression):
-            entry = self.catalogue.by_id.get(e.problem_id) if self.catalogue else None
-            label = Markup("the witness for {}").format(e.problem_id)
+            from ..content import parse_expr
+            e = parse_expr(e.recipe)
+        if isinstance(e, tuple) and e[0] == "solution":
+            pid = e[1][0].upper()
+            entry = self.catalogue.by_id.get(pid) if self.catalogue else None
+            label = Markup("the witness for {}").format(pid)
             return Markup('<a href="{}">{}</a>').format(root + entry.page_path, label) if entry else label
         if isinstance(e, str):
             label = self.arg_name(e) if arg else None
@@ -6181,6 +6188,23 @@ class Site:
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
 
+    def sparse_proofs(self, sid: str, rv: RowView, root: str) -> Markup:
+        """Link matching signed catalogue proofs, including independently derivable facts."""
+        from ..reuse_evidence import named_support
+
+        links = [self.see_lean("slice-witness", f"{sid}/{rv.row}", root, "Proof")]
+        if isinstance(rv.expression, str) and self.catalogue:
+            study = self.full.slices[sid]
+            signs = dict(zip(study.properties, rv.values, strict=True))
+            signs.update(dict.fromkeys(study.ambient, True))
+            for key, prop, truth in named_support(self.pub, rv.expression, set(signs)):
+                if signs[prop] != truth:
+                    continue
+                entry = self.catalogue.by_id[key]
+                links.append(Markup('<a href="{}">{} ({})</a>').format(
+                    root + entry.page_path, self.name("property", prop), key))
+        return Markup(" · ").join(link for link in links if link)
+
     def sparse_decision(self, sid: str, rv: RowView, root: str) -> dict:
         """A checked candidate outcome; unmatched candidates are not literature claims. (One
         dictionary for a combination, shared by the page's lists and its decide control: not to
@@ -6197,7 +6221,7 @@ class Site:
         kind = "unresolved" if isinstance(res, Unresolved) else rv.kind
         if isinstance(res, Witness):
             text = Markup("Occurs: for example {}.").format(self.expr_html(res.expression, root))
-            text += Markup(' ') + self.see_lean('slice-witness', f'{sid}/{rv.row}', root, 'Proof')
+            text += Markup(' ') + self.sparse_proofs(sid, rv, root)
         elif isinstance(res, Independent):
             cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
             text = Markup("Independent of ZFC. ") + Markup(' ').join(

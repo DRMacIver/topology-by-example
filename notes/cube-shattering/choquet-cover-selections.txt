@@ -1,0 +1,10 @@
+choquet-menger-paracompact-compact-region
+choquet-menger-paracompact-open-orbits
+choquet-menger-collectionwise-d-compact-region
+choquet-menger-collectionwise-d-open-orbits
+semi-hausdorff-strategic-rothberger-isolated-point
+semiregular-strategic-rothberger-compact-neighbourhood
+choquet-rothberger-semi-hausdorff-isolated-point
+choquet-rothberger-semiregular-compact-neighbourhood
+choquet-rothberger-semi-hausdorff-ccc-pi-weight
+choquet-rothberger-semiregular-r0-ccc-pi-weight

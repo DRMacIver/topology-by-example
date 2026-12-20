@@ -14,7 +14,7 @@ from .expand_open_problems import (
 from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
-                         if module.endswith("Profiles")) + ("Curated100Frontier",)
+                         if module.endswith("Profiles")) + ("Curated100Frontier", "RankedTriple")
 CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
 EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
 
@@ -233,8 +233,8 @@ def existence_profile(content: Content, problem_id: str) -> list[Literal]:
     return _solution(content, problem_id)[0]
 
 
-def can_reconstruct(content, problem_id, wanted):
-    seed = existence_profile(content, problem_id)
+def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
+    seed, _ = _solution(content, problem_id, catalogue)
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
 
 

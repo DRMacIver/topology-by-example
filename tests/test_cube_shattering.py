@@ -13,6 +13,29 @@ spec = spec_from_file_location(
 search = module_from_spec(spec)
 spec.loader.exec_module(search)
 
+itemsets_spec = spec_from_file_location("cube_itemsets", Path(search.__file__).with_name("itemsets.py"))
+itemsets = module_from_spec(itemsets_spec)
+itemsets_spec.loader.exec_module(itemsets)
+
+
+def test_rule_ranking_prefers_breadth_then_loss(tmp_path):
+    path = tmp_path / "cubes.jsonl"
+    path.write_text(
+        '{"true":["b","d","e"],"free":["a","c"]}\n'
+        '{"true":["e"],"free":["a","c"]}\n'
+        '{"true":[],"free":["b","d"]}\n',
+        encoding="utf-8",
+    )
+    census = itemsets.Census.read(path, list("abcde"))
+    ranked = census.rank(["b => ~e", "a => ~c", "a => a", "e => ~a"])
+    assert [(r["rule"], r["cubes_cut"], r["mean_loss"]) for r in ranked] == [
+        ("e => ~a", 2, "1/2"),
+        ("a => ~c", 2, "1/4"),
+        ("b => ~e", 1, "1"),
+        ("a => a", 0, None),
+    ]
+    assert [r["fixed_contradictions"] for r in ranked] == [0, 0, 1, 0]
+
 
 def test_full_projection_does_not_give_a_strong_cube():
     # Either bit can vary if the other follows it, but neither can vary alone.
@@ -27,6 +50,46 @@ def test_exclusion_can_kill_the_fixed_assignment():
     assert search.union_counts(3, list(map(search.pack, cubes)), [(-1,)]) == (6, 2)
     assert search.surviving_dimension(3, {1}, [(-1,)]) is None
     assert search.surviving_dimension(3, {2}, [(-1,)]) == 1
+
+
+def test_retiring_a_cube_leaves_overlapping_cubes_eligible():
+    # a ∨ (b ∧ ¬c) has one 2-cube and one maximal 1-cube.
+    base = [(1, 2), (1, -3)]
+    assert list(search.maxima(3, base)) == [{1}]
+    assert list(search.maxima(3, base, retired=[{1}])) == [{2, -3}]
+    assert list(search.maxima(3, base, retired=[{1}, {2, -3}])) == []
+    assert list(search.maxima(3, [], retired=[set()])) == []
+    assert list(search.maxima(3, base)) == [{1}]
+
+
+def test_retirement_requires_evidence_and_an_intact_cube():
+    names = ["a", "b", "c", "d"]
+    record = search.sample_record(names, {1, -2})
+    assert search.retirement(record, names, [(1,)]) is None
+    samples = record["samples"]
+    assert len(samples) == 4
+    assert {tuple(sample["true"]) for sample in samples} == {(), ("c",), ("d",), ("c", "d")}
+    record["status"] = "provisional"
+    for sample in samples:
+        sample.update(outcome="realised", evidence="construction")
+    assert search.retirement(record, names, [(1,)]) == {1, -2}
+    with pytest.raises(ValueError, match="falsified"):
+        search.retirement(record, names, [(3,)])
+    with pytest.raises(ValueError, match="partition"):
+        search.retirement(record, names + ["e"], [])
+    with pytest.raises(ValueError, match="distinct"):
+        search.retirement(dict(record, samples=samples[:-1] + [samples[0]]), names, [])
+    with pytest.raises(ValueError, match="Too few"):
+        search.retirement(dict(record, samples=samples[:-1]), names, [])
+    samples[0]["outcome"] = "unresolved"
+    with pytest.raises(ValueError, match="witness"):
+        search.retirement(record, names, [])
+    record["status"] = "certified"
+    with pytest.raises(ValueError, match="construction"):
+        search.retirement(record, names, [])
+    record["evidence"] = "uniform construction"
+    assert search.retirement(record, names, []) == {1, -2}
+    assert len(search.sample_record(names, set())["samples"]) == 5
 
 
 def test_union_of_overlapping_cubes_with_gaps_and_repeated_terms():
@@ -66,6 +129,12 @@ def test_census_and_replay_against_all_completions():
             assert set(map(frozenset, found)) == set(expected)
             if not found:
                 continue
+
+            retired = expected[::2]
+            remaining = [f for f in valid if not any(r <= f for r in retired)]
+            next_size = min(map(len, remaining), default=None)
+            unretired = list(search.maxima(n, base, retired=retired))
+            assert set(map(frozenset, unretired)) == {f for f in remaining if len(f) == next_size}
 
             # Blocking a projected pattern has to distinguish fixed false from free.
             projected = list(search.maxima(n, base, [1]))

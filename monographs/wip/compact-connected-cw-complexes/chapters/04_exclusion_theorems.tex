@@ -4,7 +4,7 @@
 For compact connected CW-complexes ($\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$), the
 verified implications between the nineteen properties rule out \CwExcludedCount{} of the
 $524{,}288$ Boolean assignments and leave \CwCandCount\ combinations. This chapter groups the
-exclusion theorems into four families; the complete indexed inventory of direct implications appears in
+exclusion theorems into five families. The indexed inventory of direct implications appears in
 \Cref{app:theorems}.
 
 \section{Homotopy, H-Spaces, and Fundamental-Group Collapses}
@@ -62,8 +62,9 @@ For every topological space $X$:
 \end{enumerate}
 \end{theorem}
 
-Clause~(2) holds because $\Q$ is a flat $\Z$-module, so $A \to A \otimes_{\Z} \Q$ is injective for
-every torsion-free abelian group $A$. Clause~(3) follows because a rationally acyclic space has
+For clause~(2), flatness gives $H_n(X;\Q)\cong H_n(X;\Z)\otimes_{\Z}\Q$.
+The kernel of $A\to A\otimes_{\Z}\Q$ consists of the elements killed by some nonzero
+integer, so vanishing after rationalisation forces a torsion-free group to vanish. Clause~(3) follows because a rationally acyclic space has
 $\dim_{\Q} H_0(X; \Q) = 1$ and $\dim_{\Q} H_n(X; \Q) = 0$ for all $n \ge 1$, giving $\chi(X) = 1
 \ne 0$.
 
@@ -90,8 +91,10 @@ For every compact connected $1$-dimensional CW-complex $X$:
     $\dim \le 1 \land H_1{=}0 \Rightarrow \mathrm{Ctr}$ (equivalently $r = 0$, since any bouquet
     with $r \ge 1$ retracts onto $S^1$ and has $H_1 \ne 0$).
   \item \textbf{Euler characteristic zero:} $\dim \le 1 \land \chi{=}0 \Rightarrow \mathrm{Ab}\pi_1$
-    and $\dim \le 1 \land \chi{=}0 \Rightarrow \neg(\pi_1{=}0)$ (since $\chi(\bigvee_{k=1}^r S^1)
-    = 1 - r = 0$ forces $r = 1$, i.e.\ $X \simeq S^1$ with $\pi_1 \cong \Z$).
+    and $\dim \le 1 \land \chi{=}0 \Rightarrow \neg(\pi_1{=}0)$. For nonempty $X$, $\chi(\bigvee_{k=1}^r S^1)
+    = 1 - r = 0$ forces $r = 1$, i.e.\ $X \simeq S^1$ with $\pi_1 \cong \Z$. For $X=\emptyset$,
+    $\chi=0$ and the assertion about all based fundamental groups holds vacuously.
+    Simple connectedness requires a point.
 \end{enumerate}
 \end{theorem}
 
@@ -139,3 +142,48 @@ For every compact connected CW-complex $X$:
 
 The subsingleton case is thus completely classified: exactly two combinations of properties are
 compatible with $|X| \le 1$, and both are realised (by $\emptyset$ and $*$).
+
+\section{Homogeneous complexes and fundamental classes}
+
+A nonempty compact homogeneous CW-complex is a closed manifold.
+Indeed it has finitely many cells. A cell of largest dimension $d$ is
+open, since the other closed cells cover its complement. Translating
+this one cell by homeomorphisms gives Euclidean charts of dimension
+$d$ at every point.
+
+Suppose now that the complex is connected and has at least two points.
+Then $d>0$, and its top homology with coefficients in $\mathbb F_2$
+is nonzero. If $H_1(X;\mathbb Z)=0$, the same nonvanishing holds
+over every field. In dimension one this follows from the circle
+classification. Here is the local argument for $d\ge 2$, related to
+the fundamental class theorem \cite[Theorem~3.26]{hatcher-algebraic-topology}.
+
+Assume that $H_d(X;F)=0$ for a field $F$. For a compact set $A$ put
+\[
+  K(A)=\ker\bigl(H_{d-1}(X\setminus A;F)\to H_{d-1}(X;F)\bigr).
+\]
+Mayer--Vietoris identifies $K(A)$ with the homology in degree $d-1$
+of the complement of $A$ in any chart containing it and homeomorphic
+to all of $\mathbb R^d$.
+For a closed ball in the chart this is a line, and restriction to
+each of its points is an isomorphism by radial deformation. For an
+arbitrary compact set in the chart the restrictions to its points
+jointly detect classes. Indeed cover the set by finitely many closed
+balls centred on it that miss the support of a representing cycle.
+Mayer--Vietoris for complements of finite unions of convex sets gives
+detection on these balls, and their centres suffice.
+
+Over $\mathbb F_2$ each point has a unique nonzero class. In general
+the nonzero classes form a covering whose sheets over small open balls
+come from classes on the corresponding closed balls. Its monodromy
+takes values in $F^\times$ and thus factors through $H_1(X;\mathbb Z)$.
+When this group vanishes a section exists. In either case choose a
+finite cover by closed balls supporting the chosen classes. The classes
+agree on overlaps by pointwise detection. Mayer--Vietoris for the open
+complements glues them to a class in $K(X)$ nonzero at every point,
+contradicting $K(X)=0$.
+
+Consequently the complex cannot be integrally acyclic, since integral
+vanishing in degrees $d$ and $d-1$ for $d\ge 2$ would imply vanishing
+modulo two in degree $d$. Rational acyclicity forces nonzero first
+integral homology, as illustrated by the real projective plane.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11303
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SingleFan.triple190
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 5
+notes: >-
+  Under diamond the coloured ladder fan with single selections is
+  k-Rothberger and σ-relatively compact. Every compact set has
+  countable trace on the isolated part.

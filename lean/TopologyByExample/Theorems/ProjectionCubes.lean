@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.ProjectionAssembly
 public import TopologyByExample.Theorems.ProjectionGenerators
 import all TopologyByExample.Theorems.ProjectionComb
-import TopologyByExample.Theorems.Consolidated.Sweep30Part05
+public import TopologyByExample.Theorems.Consolidated.Sweep30Part05
 import TopologyByExample.Theorems.LeafBundle003
 import TopologyByExample.Theorems.PathToArc
 import TopologyByExample.Theorems.PolishSpacesOperators
@@ -33,7 +33,9 @@ namespace TopologyByExample.IndependentProjection
 
 open CWComplexes CWManifolds PolishSpaces OpenProblems.Solutions.Sweep30F2Witnesses
 
-private theorem cubes_contractible : ContractibleSpace BouquetOfCubes := by
+/-- The shrinking bouquet of cubes is contractible: scaling by `t ∈ [0, 1]` contracts it to the
+origin. -/
+theorem cubes_contractible : ContractibleSpace BouquetOfCubes := by
   apply (contractible_iff_id_nullhomotopic _).mpr
   refine ⟨BouquetOfCubes.origin, ContinuousMap.Homotopic.symm ⟨{
     toFun := fun p ↦ BouquetOfCubes.scalePt p.1 p.2

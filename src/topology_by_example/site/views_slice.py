@@ -43,7 +43,7 @@ def occurrence(site: Site, sid: str, o: Any, root: str, sparse: bool, conditiona
         out.append(f' {_h(site.mark_html("expected"))}{_h(site.awaiting_html(o.awaiting))}')
     out.append(f'</p>\n  <p class="combo-values">{_h(site.values_html(sid, rv.values))}</p>\n')
     if sparse and witness:
-        out.append(f'    <p>{_h(site.see_lean("slice-witness", f"{sid}/{rv.row}", root, "Proof"))}</p>\n')
+        out.append(f'    <p>{_h(site.sparse_proofs(sid, rv, root))}</p>\n')
         for cd in conditionals.get(rv.row, ()):
             if cd.witness_kind == "witness":
                 out.append(f"      <p>{_h(site.conditional_html(cd, root))}</p>\n")
