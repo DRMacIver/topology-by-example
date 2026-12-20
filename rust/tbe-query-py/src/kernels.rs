@@ -1513,9 +1513,59 @@ fn parsed_module_to_py(
 #[pyclass(name = "LeanLibrary")]
 pub struct PyLeanLibrary {
     pub modules: std::sync::Arc<Vec<tbe_kernels::leanparse::ParsedModule>>,
+    /// `decl_name -> (mod_idx, item_idx)` in module order (first-wins, matching `setdefault`).
+    decl_index: rustc_hash::FxHashMap<String, (usize, usize)>,
+    /// `(subject_kind, subject_key, mod_idx, anchor)` for content-check modules.
+    check_anchors: Vec<(String, String, usize, String)>,
 }
 
-fn parsed_module_ref_to_py(
+fn parsed_decl_to_py(
+    py: Python<'_>,
+    d: &tbe_kernels::leanparse::ParsedDecl,
+    release: bool,
+    empty_opens: &Bound<'_, PyTuple>,
+) -> PyResult<Py<PyAny>> {
+    use pyo3::types::PyString;
+
+    let kind = PyString::intern(py, &d.kind);
+    let ns = PyString::intern(py, &d.namespace);
+    let opens_t = if d.opens.is_empty() {
+        empty_opens.clone()
+    } else {
+        PyTuple::new(py, &d.opens)?
+    };
+    let is_def = matches!(d.kind.as_str(), "def" | "abbrev" | "opaque");
+    let proof_obj: Py<PyAny> = if release && !is_def {
+        // Boolean marker: True -> RELEASED, False -> None (avoids allocating
+        // ~190k Python strings that Site immediately releases).
+        d.proof.is_some().into_pyobject(py)?.to_owned().into_any().unbind()
+    } else {
+        d.proof.as_deref().into_pyobject(py)?.into_any().unbind()
+    };
+    let subject_obj: Py<PyAny> = match &d.subject {
+        Some((a, b)) => (a.as_str(), b.as_str()).into_pyobject(py)?.into_any().unbind(),
+        None => py.None(),
+    };
+    Ok((
+        2u8,
+        kind,
+        d.name.as_deref(),
+        d.anchor.as_str(),
+        d.line,
+        ns,
+        opens_t,
+        d.doc.as_deref(),
+        d.statement.as_str(),
+        proof_obj,
+        d.label.as_deref(),
+        subject_obj,
+    )
+        .into_pyobject(py)?
+        .into_any()
+        .unbind())
+}
+
+fn parsed_items_to_py(
     py: Python<'_>,
     m: &tbe_kernels::leanparse::ParsedModule,
     release_nondef_proofs: bool,
@@ -1546,56 +1596,116 @@ fn parsed_module_ref_to_py(
                 items.append((1u8, text.as_str(), *line, ns, opens_t))?;
             }
             ParsedItem::Decl(d) => {
-                let kind = PyString::intern(py, &d.kind);
-                let ns = PyString::intern(py, &d.namespace);
-                let opens_t = if d.opens.is_empty() {
-                    empty_opens.clone()
-                } else {
-                    PyTuple::new(py, &d.opens)?
-                };
-                let is_def = matches!(d.kind.as_str(), "def" | "abbrev" | "opaque");
-                let proof_obj: Py<PyAny> = if release && !is_def {
-                    // Boolean marker: True -> RELEASED, False -> None (avoids allocating
-                    // ~190k Python strings that Site immediately releases).
-                    d.proof.is_some().into_pyobject(py)?.to_owned().into_any().unbind()
-                } else {
-                    d.proof.as_deref().into_pyobject(py)?.into_any().unbind()
-                };
-                let subject_obj: Py<PyAny> = match &d.subject {
-                    Some((a, b)) => (a.as_str(), b.as_str()).into_pyobject(py)?.into_any().unbind(),
-                    None => py.None(),
-                };
-                items.append((
-                    2u8,
-                    kind,
-                    d.name.as_deref(),
-                    d.anchor.as_str(),
-                    d.line,
-                    ns,
-                    opens_t,
-                    d.doc.as_deref(),
-                    d.statement.as_str(),
-                    proof_obj,
-                    d.label.as_deref(),
-                    subject_obj,
-                ))?;
+                items.append(parsed_decl_to_py(py, d, release, &empty_opens)?)?;
             }
         }
     }
-    let out = (
-        m.name.as_str(),
-        m.path.as_str(),
-        &m.imports,
-        items,
-        m.role,
-        m.certificate_mode,
-        &m.endpoints,
-        m.source_sha256.as_str(),
-    );
-    Ok(out.into_pyobject(py)?.into_any().unbind())
+    Ok(items.into_any().unbind())
 }
 
-/// Read, SHA-256 hash, and parse Lean modules in parallel, returning `(LeanLibrary, raw_modules)`.
+#[pymethods]
+impl PyLeanLibrary {
+    fn module_items(
+        &self,
+        py: Python<'_>,
+        mod_idx: usize,
+        release_nondef_proofs: bool,
+    ) -> PyResult<Py<PyAny>> {
+        let m = self
+            .modules
+            .get(mod_idx)
+            .ok_or_else(|| PyValueError::new_err("module index out of range"))?;
+        parsed_items_to_py(py, m, release_nondef_proofs)
+    }
+
+    fn decl_at(
+        &self,
+        py: Python<'_>,
+        mod_idx: usize,
+        item_idx: usize,
+        release_nondef_proofs: bool,
+    ) -> PyResult<Py<PyAny>> {
+        let m = self
+            .modules
+            .get(mod_idx)
+            .ok_or_else(|| PyValueError::new_err("module index out of range"))?;
+        let item = m
+            .items
+            .get(item_idx)
+            .ok_or_else(|| PyValueError::new_err("item index out of range"))?;
+        match item {
+            tbe_kernels::leanparse::ParsedItem::Decl(d) => {
+                let empty_opens = PyTuple::empty(py);
+                let release = release_nondef_proofs && !m.certificate_mode;
+                parsed_decl_to_py(py, d, release, &empty_opens)
+            }
+            _ => Err(PyValueError::new_err("item is not a declaration")),
+        }
+    }
+
+    fn contains_decl(&self, name: &str) -> bool {
+        self.decl_index.contains_key(name)
+    }
+
+    fn lookup_decl(&self, name: &str) -> Option<(usize, usize)> {
+        self.decl_index.get(name).copied()
+    }
+
+    fn lookup_anchor(&self, name: &str) -> Option<(usize, &str)> {
+        let &(mod_idx, item_idx) = self.decl_index.get(name)?;
+        if let tbe_kernels::leanparse::ParsedItem::Decl(d) = &self.modules[mod_idx].items[item_idx] {
+            Some((mod_idx, d.anchor.as_str()))
+        } else {
+            None
+        }
+    }
+
+    fn decl_count(&self) -> usize {
+        self.decl_index.len()
+    }
+
+    fn decl_names(&self) -> Vec<&str> {
+        self.decl_index.keys().map(String::as_str).collect()
+    }
+
+    fn check_anchors(&self) -> Vec<(&str, &str, usize, &str)> {
+        self.check_anchors
+            .iter()
+            .map(|(a, b, idx, anc)| (a.as_str(), b.as_str(), *idx, anc.as_str()))
+            .collect()
+    }
+
+    fn decl_hrefs<'py>(
+        &self,
+        py: Python<'py>,
+        pages: Vec<String>,
+    ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        use pyo3::types::{PyDict, PyString};
+        let out = PyDict::new(py);
+        let mut buf = String::with_capacity(128);
+        for (name, &(mod_idx, item_idx)) in &self.decl_index {
+            let page = pages
+                .get(mod_idx)
+                .ok_or_else(|| PyValueError::new_err("pages length mismatch"))?;
+            if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                &self.modules[mod_idx].items[item_idx]
+            {
+                buf.clear();
+                buf.push_str(page);
+                buf.push('#');
+                let frag = tbe_kernels::leanhl::fragment(&d.anchor);
+                buf.push_str(&frag);
+                out.set_item(name.as_str(), PyString::new(py, &buf))?;
+            }
+        }
+        Ok(out)
+    }
+}
+
+/// Read, SHA-256 hash, and parse Lean modules in parallel, returning `(LeanLibrary, module_metas)`.
+///
+/// Each metadata tuple is `(name, path, imports, role, certificate_mode, endpoints, source_sha256, first_doc)`.
+/// Individual module `items` and `decls` are materialized lazily via `LeanLibrary`.
 #[pyfunction]
 #[pyo3(signature = (jobs, release_nondef_proofs=false))]
 pub fn parse_lean_library(
@@ -1603,6 +1713,7 @@ pub fn parse_lean_library(
     jobs: Vec<(String, String, String, Option<Vec<String>>)>,
     release_nondef_proofs: bool,
 ) -> PyResult<(Py<PyLeanLibrary>, Vec<Py<PyAny>>)> {
+    let _ = release_nondef_proofs;
     let rust_jobs: Vec<tbe_kernels::leanparse::FileJob> = jobs
         .into_iter()
         .map(|(file_path, name, repo_rel, endpoints)| tbe_kernels::leanparse::FileJob {
@@ -1612,15 +1723,63 @@ pub fn parse_lean_library(
             endpoints,
         })
         .collect();
-    let parsed = py
-        .detach(|| tbe_kernels::leanparse::parse_files_parallel(&rust_jobs))
+    let (arc, decl_index, check_anchors) = py
+        .detach(|| -> Result<_, String> {
+            let parsed = tbe_kernels::leanparse::parse_files_parallel(&rust_jobs)?;
+            let mut decl_index: rustc_hash::FxHashMap<String, (usize, usize)> =
+                rustc_hash::FxHashMap::default();
+            decl_index.reserve(parsed.len() * 24);
+            let mut check_anchors: Vec<(String, String, usize, String)> = Vec::new();
+            for (mod_idx, m) in parsed.iter().enumerate() {
+                let is_cc = m.name == "TopologyByExample.Generated.ContentCheck"
+                    || m.name.starts_with("TopologyByExample.Generated.ContentCheck.");
+                for (item_idx, it) in m.items.iter().enumerate() {
+                    if let tbe_kernels::leanparse::ParsedItem::Decl(d) = it {
+                        if let Some(ref dname) = d.name {
+                            decl_index.entry(dname.clone()).or_insert((mod_idx, item_idx));
+                        }
+                        if is_cc {
+                            if let Some((ref skind, ref skey)) = d.subject {
+                                check_anchors.push((
+                                    skind.clone(),
+                                    skey.clone(),
+                                    mod_idx,
+                                    d.anchor.clone(),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+            Ok((std::sync::Arc::new(parsed), decl_index, check_anchors))
+        })
         .map_err(PyValueError::new_err)?;
-    let arc = std::sync::Arc::new(parsed);
     let mut out = Vec::with_capacity(arc.len());
     for m in arc.iter() {
-        out.push(parsed_module_ref_to_py(py, m, release_nondef_proofs)?);
+        let first_doc: Option<&str> = m.items.iter().find_map(|it| match it {
+            tbe_kernels::leanparse::ParsedItem::Doc { text, .. } => Some(text.as_str()),
+            _ => None,
+        });
+        let meta = (
+            m.name.as_str(),
+            m.path.as_str(),
+            &m.imports,
+            m.role,
+            m.certificate_mode,
+            &m.endpoints,
+            m.source_sha256.as_str(),
+            first_doc,
+        );
+        out.push(meta.into_pyobject(py)?.into_any().unbind());
     }
-    let lib = Py::new(py, PyLeanLibrary { modules: arc })?;
+    let lib = Py::new(
+        py,
+        PyLeanLibrary {
+            modules: arc,
+            decl_index,
+            check_anchors,
+        },
+    )?;
     Ok((lib, out))
 }
 

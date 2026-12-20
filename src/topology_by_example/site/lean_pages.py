@@ -202,9 +202,15 @@ class Module:
         few proofs, keep theirs."""
         if self.source_file is None or self.certificate_mode or self.proofs_released:
             return
-        for d in self.decls:
-            if d.proof is not None and d.kind not in DEFINITION_KINDS:
-                d.proof = RELEASED
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            lib, idx, _ = d["_lazy"]
+            d["_lazy"] = (lib, idx, True)
+            self.proofs_released = True
+            return
+        for decl in self.decls:
+            if decl.proof is not None and decl.kind not in DEFINITION_KINDS:
+                decl.proof = RELEASED
         self.proofs_released = True
 
     @contextlib.contextmanager
@@ -227,9 +233,23 @@ class Module:
             for d, _ in released:
                 d.proof = RELEASED
 
+    def __getattr__(self, attr: str):
+        if attr == "items":
+            lazy = self.__dict__.pop("_lazy", None)
+            if lazy is not None:
+                lib, idx, released = lazy
+                items = _items_from_native(lib.module_items(idx, released), released)
+                self.__dict__["items"] = items
+                return items
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {attr!r}")
+
     def __getstate__(self) -> dict:
+        if "_lazy" in self.__dict__ and "items" not in self.__dict__:
+            _ = self.items
         state = self.__dict__.copy()
         state.pop("_native_lib", None)
+        state.pop("_lazy", None)
+        state.pop("_first_doc", None)
         state.pop("_decls_cache", None)
         return state
 
@@ -264,6 +284,14 @@ class Module:
 
     @property
     def title(self) -> str:
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            doc = d.get("_first_doc")
+            if doc is not None:
+                m = re.match(r"\s*#\s+(.+)", doc)
+                if m:
+                    return m.group(1).strip()
+            return self.name
         for i in self.items:
             if i.kind == "doc":
                 m = re.match(r"\s*#\s+(.+)", i.text)
@@ -275,6 +303,14 @@ class Module:
     @property
     def summary(self) -> str | None:
         """The first paragraph of the module docstring after its title."""
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            doc = d.get("_first_doc")
+            if doc is None:
+                return None
+            text = re.sub(r"^\s*#\s+.+\n", "", doc, count=1).strip()
+            para = text.split("\n\n", 1)[0].strip()
+            return para if para and not para.startswith("#") else None
         for i in self.items:
             if i.kind == "doc":
                 text = re.sub(r"^\s*#\s+.+\n", "", i.text, count=1).strip()
@@ -700,6 +736,31 @@ def _parse_large_certificate(text: str, name: str, path: str, endpoint_names: fr
                   text.encode("utf-8"))
 
 
+def _decl_from_native(entry: tuple, released: bool) -> Decl:
+    proof = entry[9]
+    if released and type(proof) is bool:
+        proof = RELEASED if proof else None
+    return Decl(
+        entry[1], entry[2], entry[3], entry[4], entry[5], entry[6],
+        entry[7], entry[8], proof, entry[10], entry[11],
+    )
+
+
+def _items_from_native(raw_items: list, released: bool) -> list[Item]:
+    items: list[Item] = []
+    append = items.append
+    for entry in raw_items:
+        tag = entry[0]
+        if tag == 0:
+            append(Item("doc", entry[1], line=entry[2]))
+        elif tag == 1:
+            append(Item("context", entry[1], line=entry[2], namespace=entry[3], opens=entry[4]))
+        else:
+            d = _decl_from_native(entry, released)
+            append(Item("decl", decl=d, line=entry[4], namespace=entry[5], opens=entry[6]))
+    return items
+
+
 def _module_from_native(
     raw: tuple,
     raw_source: bytes | None = None,
@@ -709,28 +770,30 @@ def _module_from_native(
     native_lib: tuple | None = None,
 ) -> Module:
     name, path, imports, raw_items, role, cert_mode, endpoints, sha = raw
-    items: list[Item] = []
-    append = items.append
     released = release_nondef_proofs and not cert_mode
-    for entry in raw_items:
-        tag = entry[0]
-        if tag == 0:
-            append(Item("doc", entry[1], line=entry[2]))
-        elif tag == 1:
-            append(Item("context", entry[1], line=entry[2], namespace=entry[3], opens=entry[4]))
-        else:
-            proof = entry[9]
-            if released and type(proof) is bool:
-                proof = RELEASED if proof else None
-            d = Decl(
-                entry[1], entry[2], entry[3], entry[4], entry[5], entry[6],
-                entry[7], entry[8], proof, entry[10], entry[11],
-            )
-            append(Item("decl", decl=d, line=entry[4], namespace=entry[5], opens=entry[6]))
+    items = _items_from_native(raw_items, released)
     m = Module(name, path, imports, items, role, cert_mode, frozenset(endpoints), raw_source, source_file, sha or None,
                proofs_released=released)
     if native_lib is not None:
         m.__dict__["_native_lib"] = native_lib
+    return m
+
+
+def _module_from_native_lazy(
+    meta: tuple,
+    source_file: Path,
+    *,
+    release_nondef_proofs: bool,
+    native_lib: tuple,
+) -> Module:
+    name, path, imports, role, cert_mode, endpoints, sha, first_doc = meta
+    released = release_nondef_proofs and not cert_mode
+    m = Module(name, path, imports, [], role, cert_mode, frozenset(endpoints), None, source_file, sha or None,
+               proofs_released=released)
+    del m.__dict__["items"]
+    m.__dict__["_native_lib"] = native_lib
+    m.__dict__["_lazy"] = (native_lib[0], native_lib[1], released)
+    m.__dict__["_first_doc"] = first_doc
     return m
 
 
@@ -1104,6 +1167,9 @@ def load_library(lean_dir: Path, repo_root: Path, *,
             found.add(rel)
         jobs.append((path, name, repo_rel, certificates[rel] if registered else None))
     if NATIVE_LEAN_PARSE and _native_parse_lean_files is not None:
+        # Sort by module name before parsing so LeanLibrary's module indices match the
+        # sorted output order and first-wins declaration indexing matches `setdefault`.
+        jobs.sort(key=lambda j: j[1])
         native_jobs = [
             (
                 str(path),
@@ -1124,10 +1190,10 @@ def load_library(lean_dir: Path, repo_root: Path, *,
             do_release = release_nondef_proofs and not any(
                 name.startswith(COMPACT_PREFIX) for _, name, _, _ in jobs
             )
-            lib, parsed = _native_parse_lean_library(native_jobs, do_release)
+            lib, metas = _native_parse_lean_library(native_jobs, do_release)
             out = [
-                _module_from_native(raw, None, job[0], release_nondef_proofs=do_release, native_lib=(lib, idx))
-                for idx, (raw, job) in enumerate(zip(parsed, jobs))
+                _module_from_native_lazy(meta, job[0], release_nondef_proofs=do_release, native_lib=(lib, idx))
+                for idx, (meta, job) in enumerate(zip(metas, jobs))
             ]
         else:
             parsed = _native_parse_lean_files(native_jobs)

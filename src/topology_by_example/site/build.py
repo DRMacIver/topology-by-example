@@ -100,7 +100,7 @@ from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
 from . import native, views
-from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS
+from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, _decl_from_native
 from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
@@ -108,6 +108,85 @@ from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_s
 from .render import (EXCLUDED, Renderer, SiteError, accept_formulas, math_html, notation_html, notation_text,
                      plain_text, valid_formulas)
 from ..yaml_load import safe_load_yaml
+
+class _LazyDeclMap(collections.abc.Mapping):
+    """Mapping from full Lean declaration name to ``(Module, Decl)`` backed by ``_query.LeanLibrary``.
+
+    Avoids materializing ~200,000 Python ``Decl`` objects during site builds: containment and
+    ``(page, anchor)`` lookups stay in Rust, and individual ``Decl`` instances are constructed
+    and cached only when requested.
+    """
+
+    __slots__ = ("_lib", "_modules", "_released", "_cache")
+
+    def __init__(self, lib, modules: list[Module], *, release_nondef_proofs: bool) -> None:
+        self._lib = lib
+        self._modules = modules
+        self._released = release_nondef_proofs
+        self._cache: dict[str, tuple[Module, Decl]] = {}
+
+    def __contains__(self, key: object) -> bool:
+        if not isinstance(key, str):
+            return False
+        return key in self._cache or self._lib.contains_decl(key)
+
+    def __getitem__(self, key: str) -> tuple[Module, Decl]:
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        loc = self._lib.lookup_decl(key)
+        if loc is None:
+            raise KeyError(key)
+        mod_idx, item_idx = loc
+        mod = self._modules[mod_idx]
+        released = self._released and not mod.certificate_mode
+        raw = self._lib.decl_at(mod_idx, item_idx, released)
+        res = (mod, _decl_from_native(raw, released))
+        self._cache[key] = res
+        return res
+
+    def get(self, key: str, default=None):
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        loc = self._lib.lookup_decl(key)
+        if loc is None:
+            return default
+        mod_idx, item_idx = loc
+        mod = self._modules[mod_idx]
+        released = self._released and not mod.certificate_mode
+        raw = self._lib.decl_at(mod_idx, item_idx, released)
+        res = (mod, _decl_from_native(raw, released))
+        self._cache[key] = res
+        return res
+
+    def lookup_page_anchor(self, key: str) -> tuple[str, str] | None:
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit[0].page, hit[1].anchor
+        loc = self._lib.lookup_anchor(key)
+        if loc is None:
+            return None
+        mod_idx, anchor = loc
+        return self._modules[mod_idx].page, anchor
+
+    def decl_hrefs(self) -> dict[str, str]:
+        return self._lib.decl_hrefs([m.page for m in self._modules])
+
+    def __len__(self) -> int:
+        return self._lib.decl_count()
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._lib.decl_names())
+
+    def __reduce__(self):
+        out: dict[str, tuple[Module, Decl]] = {}
+        for m in self._modules:
+            for d in m.decls:
+                if d.name:
+                    out.setdefault(d.name, (m, d))
+        return (dict, (out,))
+
 
 #: Highlight Lean code with the Rust port of :func:`.lean_pages.highlight`'s fast path (the Python
 #: one is kept as its reference: ``tests/test_native_site.py`` compares the two).
@@ -954,8 +1033,15 @@ class Site:
             self.answer_paths = {}
             self.answer_proofs = {}
             if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
+                from ..problem_links import MODULE as _LINKS_MODULE
                 names = {p.id: p.lean_name for p in self.catalogue.problems}
-                report = read_links(names, (d for _, d in self.lean_decl.values()))
+                link_decls = (
+                    d
+                    for m in self.lean_modules
+                    if m.name == _LINKS_MODULE or m.name.startswith(_LINKS_MODULE + ".")
+                    for d in m.decls
+                )
+                report = read_links(names, link_decls)
                 records = {p.id: p.solution.resolution for p in self.catalogue.problems
                            if p.solution is not None}
                 self.answer_proofs = link_proofs(report)
@@ -3520,7 +3606,7 @@ class Site:
     def _load_lean(self) -> None:
         """Parse the Lean library (if this build presents one) and index its declarations."""
         self.lean_modules: list[Module] = []
-        self.lean_decl: dict[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
+        self.lean_decl: collections.abc.Mapping[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
         self.lean_module: dict[str, Module] = {}
         self.terms = {}
         self.check_anchor: dict[tuple[str, str], tuple[str, str]] = {}  # content subject -> (page, anchor)
@@ -3534,12 +3620,23 @@ class Site:
         self.lean_modules = load_library(
             self.lean_dir, self.repo_root, parse_cache=parse_cache, release_nondef_proofs=NATIVE_LEAN_PAGES
         )
+        if self.lean_modules and "_native_lib" in self.lean_modules[0].__dict__:
+            lib = self.lean_modules[0].__dict__["_native_lib"][0]
+            if all(m.__dict__.get("_native_lib") == (lib, i) for i, m in enumerate(self.lean_modules)):
+                for m in self.lean_modules:
+                    self.lean_module[m.name] = m
+                self.lean_decl = _LazyDeclMap(lib, self.lean_modules, release_nondef_proofs=NATIVE_LEAN_PAGES)
+                for skind, skey, mod_idx, anchor in lib.check_anchors():
+                    self.check_anchor[(skind, skey)] = (self.lean_modules[mod_idx].page, anchor)
+                return
+        lean_decl: dict[str, tuple[Module, Decl]] = {}
+        self.lean_decl = lean_decl
         for m in self.lean_modules:
             self.lean_module[m.name] = m
             is_cc = is_content_check_module(m.name)
             for d in m.decls:
                 if d.name:
-                    self.lean_decl.setdefault(d.name, (m, d))
+                    lean_decl.setdefault(d.name, (m, d))
                 if is_cc and d.subject is not None:
                     self.check_anchor[d.subject] = (m.page, d.anchor)
 
@@ -3600,9 +3697,14 @@ class Site:
         """Prefer the defining declaration, then the exact expression in the record."""
         if self.lean_dir is None:
             return None
-        if name and name != "instance" and name in self.lean_decl:
-            m, d = self.lean_decl[name]
-            return m.page, d.anchor
+        if name and name != "instance":
+            if isinstance(self.lean_decl, _LazyDeclMap):
+                hit = self.lean_decl.lookup_page_anchor(name)
+                if hit is not None:
+                    return hit
+            elif name in self.lean_decl:
+                m, d = self.lean_decl[name]
+                return m.page, d.anchor
         if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
         if subject is not None and subject in self.check_anchor:
@@ -3613,10 +3715,16 @@ class Site:
 
     def _index_terms(self):
         """Display original terms that do not have a local declaration page."""
+        lazy = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         def add(kind, key, term):
             if not term or (kind, key) in self.check_anchor:
                 return
-            if term in self.lean_decl:
+            if lazy is not None:
+                hit = lazy.lookup_page_anchor(term)
+                if hit is not None:
+                    self.check_anchor[kind, key] = hit
+                    return
+            elif term in self.lean_decl:
                 module, decl = self.lean_decl[term]
                 self.check_anchor[kind, key] = module.page, decl.anchor
                 return
@@ -3916,23 +4024,26 @@ class Site:
         once: the native highlighter and the native renderer of the Lean pages each copy it)."""
         held = self.__dict__.get("_lean_decl_hrefs")
         if held is None:
-            pages: dict[int, str] = {}
-            native_fn = getattr(_query, "lean_decl_hrefs", None)
-            if native_fn is not None:
-                items = []
-                for name, (m, d) in self.lean_decl.items():
-                    page = pages.get(id(m))
-                    if page is None:
-                        page = pages[id(m)] = m.page + "#"
-                    items.append((name, page, d.anchor))
-                held = native_fn(items)
+            if isinstance(self.lean_decl, _LazyDeclMap):
+                held = self.lean_decl.decl_hrefs()
             else:
-                held = {}
-                for name, (m, d) in self.lean_decl.items():
-                    page = pages.get(id(m))
-                    if page is None:
-                        page = pages[id(m)] = m.page + "#"
-                    held[name] = page + fragment(d.anchor)
+                pages: dict[int, str] = {}
+                native_fn = getattr(_query, "lean_decl_hrefs", None)
+                if native_fn is not None:
+                    items = []
+                    for name, (m, d) in self.lean_decl.items():
+                        page = pages.get(id(m))
+                        if page is None:
+                            page = pages[id(m)] = m.page + "#"
+                        items.append((name, page, d.anchor))
+                    held = native_fn(items)
+                else:
+                    held = {}
+                    for name, (m, d) in self.lean_decl.items():
+                        page = pages.get(id(m))
+                        if page is None:
+                            page = pages[id(m)] = m.page + "#"
+                        held[name] = page + fragment(d.anchor)
             self.__dict__["_lean_decl_hrefs"] = held
         return held
 

@@ -26,6 +26,16 @@ fn as_str(v: &Value) -> &str {
     v.as_str().unwrap_or("")
 }
 
+fn is_clean_attr(s: &str) -> bool {
+    !s.bytes()
+        .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'))
+}
+
+fn is_clean_plain_html(s: &str) -> bool {
+    !s.bytes()
+        .any(|b| matches!(b, b'<' | b'&' | b'{' | b'%' | b'\r'))
+}
+
 fn write_escaped(out: &mut String, s: &str) {
     if needs_escape(s) {
         escape_into(out, s);
@@ -300,11 +310,38 @@ pub fn render_theorem(
     let mut regions = Vec::new();
     let title_text = get(view, "title_text");
 
-    out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
+    let crumb_start = out.len();
+    out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\">");
+    let a1 = (out.len() - crumb_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
-    out.push_str("index.html\">Home</a><span class=\"crumb-sep\" aria-hidden=\"true\"> › </span><a href=\"");
+    out.push_str("index.html\">Home</a><span class=\"crumb-sep\" aria-hidden=\"true\"> › </span>");
+    let a2 = (out.len() - crumb_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
-    out.push_str("theorems/index.html\">Theorems</a></nav>\n\n<h1>");
+    out.push_str("theorems/index.html\">Theorems</a></nav>");
+    if is_clean_attr(root) {
+        let mut h1 = String::with_capacity(root.len() + 10);
+        h1.push_str(root);
+        h1.push_str("index.html");
+        let mut h2 = String::with_capacity(root.len() + 19);
+        h2.push_str(root);
+        h2.push_str("theorems/index.html");
+        regions.push(Region {
+            start: crumb_start,
+            end: out.len(),
+            links: vec![(h1, a1), (h2, a2)],
+            ids: Vec::new(),
+            landmarks: vec![(
+                "nav".to_string(),
+                None,
+                Some("Breadcrumb".to_string()),
+                Some("crumbs".to_string()),
+            )],
+            whole: true,
+        });
+    }
+    out.push_str("\n\n<h1>");
     write_val(&mut out, &mut regions, &get(view, "name"))?;
     out.push_str("</h1>\n\n");
 
@@ -546,9 +583,14 @@ pub fn render_catalogue_problem(
     let mut domain_label_html = String::new();
     write_notation(&mut domain_label_html, domain_label, tables, lint, host, cache)?;
 
-    out.push_str("<nav class=\"crumb\" aria-label=\"Breadcrumb\">\n  <a href=\"");
+    let crumb_start = out.len();
+    out.push_str("<nav class=\"crumb\" aria-label=\"Breadcrumb\">\n  ");
+    let c_a1 = (out.len() - crumb_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
-    out.push_str("problems/index.html\">Open problems</a>\n  <span aria-hidden=\"true\"> / </span>\n  <a href=\"");
+    out.push_str("problems/index.html\">Open problems</a>\n  <span aria-hidden=\"true\"> / </span>\n  ");
+    let c_a2 = (out.len() - crumb_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
     out.push_str("problems/domain/");
     write_escaped(&mut out, domain);
@@ -556,7 +598,32 @@ pub fn render_catalogue_problem(
     out.push_str(&domain_label_html);
     out.push_str("</a>\n  <span aria-hidden=\"true\"> / </span>\n  <span>");
     write_escaped(&mut out, id);
-    out.push_str("</span>\n</nav>\n\n<header class=\"op-problem-header\">\n  <div class=\"op-badges\">\n    <span class=\"op-pill op-pill-id\">");
+    out.push_str("</span>\n</nav>");
+    let root_clean = is_clean_attr(root);
+    if root_clean && is_clean_attr(domain) && is_clean_attr(id) && is_clean_plain_html(&domain_label_html) {
+        let mut h1 = String::with_capacity(root.len() + 19);
+        h1.push_str(root);
+        h1.push_str("problems/index.html");
+        let mut h2 = String::with_capacity(root.len() + 21 + domain.len());
+        h2.push_str(root);
+        h2.push_str("problems/domain/");
+        h2.push_str(domain);
+        h2.push_str(".html");
+        regions.push(Region {
+            start: crumb_start,
+            end: out.len(),
+            links: vec![(h1, c_a1), (h2, c_a2)],
+            ids: Vec::new(),
+            landmarks: vec![(
+                "nav".to_string(),
+                None,
+                Some("Breadcrumb".to_string()),
+                Some("crumb".to_string()),
+            )],
+            whole: true,
+        });
+    }
+    out.push_str("\n\n<header class=\"op-problem-header\">\n  <div class=\"op-badges\">\n    <span class=\"op-pill op-pill-id\">");
     write_escaped(&mut out, id);
     out.push_str("</span>\n    <span class=\"op-pill op-pill-status op-status-");
     write_escaped(&mut out, as_str(&get(p, "status")));
@@ -1027,7 +1094,11 @@ pub fn render_catalogue_problem(
         landmarks: Vec::new(),
         whole: false,
     });
-    out.push_str("</code></pre>\n  </details>\n</section>\n\n<section class=\"op-section op-work-box\" aria-labelledby=\"work-h\">\n  <h2 id=\"work-h\">");
+    out.push_str("</code></pre>\n  </details>\n</section>\n\n");
+    let wb_start = out.len();
+    out.push_str("<section class=\"op-section op-work-box\" aria-labelledby=\"work-h\">\n  ");
+    let wb_h2 = (out.len() - wb_start) as u32;
+    out.push_str("<h2 id=\"work-h\">");
     out.push_str(if !is_solved {
         "Run an agent or claim credit"
     } else {
@@ -1035,48 +1106,120 @@ pub fn render_catalogue_problem(
     });
     out.push_str("</h2>\n  <p>Hand this problem directly to an autonomous coding agent from a local checkout:</p>\n  <pre class=\"op-pre\"><code>uv run tools/pick_problem.py --id ");
     write_escaped(&mut out, id);
-    out.push_str(" --format prompt</code></pre>\n  <div class=\"op-actions\">\n    <button type=\"button\" class=\"op-btn op-btn-primary js-only op-copy-prompt\" data-target=\"op-prompt-text\">Copy agent prompt</button>\n    <a class=\"op-btn\" href=\"");
+    out.push_str(" --format prompt</code></pre>\n  <div class=\"op-actions\">\n    <button type=\"button\" class=\"op-btn op-btn-primary js-only op-copy-prompt\" data-target=\"op-prompt-text\">Copy agent prompt</button>\n    ");
+    let wb_a1 = (out.len() - wb_start) as u32;
+    out.push_str("<a class=\"op-btn\" href=\"");
     out.push_str(root);
-    out.push_str("problems/faq.html\">Agent FAQ</a>\n    <a class=\"op-btn\" href=\"");
+    out.push_str("problems/faq.html\">Agent FAQ</a>\n    ");
+    let wb_a2 = (out.len() - wb_start) as u32;
+    out.push_str("<a class=\"op-btn\" href=\"");
     out.push_str(root);
-    out.push_str("problems/leaderboard.html\">Leaderboard &amp; claiming credit</a>\n  </div>\n  <details class=\"op-prompt-details\">\n    <summary>View full agent prompt</summary>\n    <pre class=\"op-pre\" id=\"op-prompt-text\"><code>");
+    out.push_str("problems/leaderboard.html\">Leaderboard &amp; claiming credit</a>\n  </div>\n  <details class=\"op-prompt-details\">\n    <summary>View full agent prompt</summary>\n    ");
+    let wb_pre = (out.len() - wb_start) as u32;
+    out.push_str("<pre class=\"op-pre\" id=\"op-prompt-text\"><code>");
     let prompt_start = out.len();
     write_escaped(&mut out, as_str(&get(p, "prompt")));
-    if out.len() > prompt_start {
+    let prompt_end = out.len();
+    out.push_str("</code></pre>\n  </details>\n</section>");
+    if root_clean && is_clean_attr(id) {
+        let mut h1 = String::with_capacity(root.len() + 17);
+        h1.push_str(root);
+        h1.push_str("problems/faq.html");
+        let mut h2 = String::with_capacity(root.len() + 25);
+        h2.push_str(root);
+        h2.push_str("problems/leaderboard.html");
+        regions.push(Region {
+            start: wb_start,
+            end: out.len(),
+            links: vec![(h1, wb_a1), (h2, wb_a2)],
+            ids: vec![
+                ("work-h".to_string(), wb_h2),
+                ("op-prompt-text".to_string(), wb_pre),
+            ],
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    } else if prompt_end > prompt_start {
         regions.push(Region {
             start: prompt_start,
-            end: out.len(),
+            end: prompt_end,
             links: Vec::new(),
             ids: Vec::new(),
             landmarks: Vec::new(),
             whole: false,
         });
     }
-    out.push_str("</code></pre>\n  </details>\n</section>\n\n<nav class=\"op-pager-nav\" aria-label=\"Adjacent catalogue problems\">\n  <div>");
+    out.push_str("\n\n");
+    let pager_start = out.len();
+    let mut pager_links: Vec<(String, u32)> = Vec::with_capacity(2);
+    let mut pager_clean = root_clean;
+    out.push_str("<nav class=\"op-pager-nav\" aria-label=\"Adjacent catalogue problems\">\n  <div>");
     let prev_e = get(p, "prev");
     if prev_e.is_true() {
+        let pp_v = get(&prev_e, "page_path");
+        let pp = as_str(&pp_v);
+        let pid_v = get(&prev_e, "id");
+        let pid = as_str(&pid_v);
+        let a_off = (out.len() - pager_start) as u32;
         out.push_str("<a href=\"");
         out.push_str(root);
-        write_escaped(&mut out, as_str(&get(&prev_e, "page_path")));
+        write_escaped(&mut out, pp);
         out.push_str("\">← ");
-        write_escaped(&mut out, as_str(&get(&prev_e, "id")));
+        write_escaped(&mut out, pid);
         out.push_str(": ");
+        let t_start = out.len();
         write_notation(&mut out, as_str(&get(&prev_e, "title")), tables, lint, host, cache)?;
+        pager_clean &= is_clean_attr(pp) && is_clean_attr(pid) && is_clean_plain_html(&out[t_start..]);
+        if pager_clean {
+            let mut h = String::with_capacity(root.len() + pp.len());
+            h.push_str(root);
+            h.push_str(pp);
+            pager_links.push((h, a_off));
+        }
         out.push_str("</a>");
     }
     out.push_str("</div>\n  <div>");
     let next_e = get(p, "next");
     if next_e.is_true() {
+        let np_v = get(&next_e, "page_path");
+        let np = as_str(&np_v);
+        let nid_v = get(&next_e, "id");
+        let nid = as_str(&nid_v);
+        let a_off = (out.len() - pager_start) as u32;
         out.push_str("<a href=\"");
         out.push_str(root);
-        write_escaped(&mut out, as_str(&get(&next_e, "page_path")));
+        write_escaped(&mut out, np);
         out.push_str("\">");
-        write_escaped(&mut out, as_str(&get(&next_e, "id")));
+        write_escaped(&mut out, nid);
         out.push_str(": ");
+        let t_start = out.len();
         write_notation(&mut out, as_str(&get(&next_e, "title")), tables, lint, host, cache)?;
+        pager_clean &= is_clean_attr(np) && is_clean_attr(nid) && is_clean_plain_html(&out[t_start..]);
+        if pager_clean {
+            let mut h = String::with_capacity(root.len() + np.len());
+            h.push_str(root);
+            h.push_str(np);
+            pager_links.push((h, a_off));
+        }
         out.push_str(" →</a>");
     }
-    out.push_str("</div>\n</nav>\n");
+    out.push_str("</div>\n</nav>");
+    if pager_clean {
+        regions.push(Region {
+            start: pager_start,
+            end: out.len(),
+            links: pager_links,
+            ids: Vec::new(),
+            landmarks: vec![(
+                "nav".to_string(),
+                None,
+                Some("Adjacent catalogue problems".to_string()),
+                Some("op-pager-nav".to_string()),
+            )],
+            whole: true,
+        });
+    }
+    out.push('\n');
 
     write_base_footer(&mut out, &mut regions, root);
     Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
