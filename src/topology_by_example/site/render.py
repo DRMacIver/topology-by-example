@@ -439,15 +439,29 @@ class Renderer:
         target is asked again by each body, which records it; any other resolves the same for
         every body of the directory."""
         base = self._base(source_file, where)
+        cur_where = self.__dict__.get("_cur_where")
+        if cur_where is None:
+            cur_where = self.__dict__["_cur_where"] = [where]
+        else:
+            cur_where[0] = where
+        links_cache = self.__dict__.setdefault("_links_tuples", {})
+        cached = links_cache.get((base, root))
+        if cached is not None:
+            return cached
         known = self.__dict__.setdefault("_link_starts", {}).setdefault((base, root), {})
         # ... and those resolved for any body on pages at this depth, by the content file they
         # lead to (its path below the content root): the native conversion works out where a
         # link of another directory leads and finds it here
         pages = self.__dict__.setdefault("_page_starts", {}).setdefault(root, {})
         targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
-        resolve = self._resolver(source_file, root, where)
+        content_root = str(self.content_root)
+        inside = self.__dict__.get("_inside")
+        if inside is None:
+            inside = self.__dict__["_inside"] = content_root.rstrip("/") + "/"
+        base_str = str(base)
 
         def start(href: str) -> str | None:
+            resolve = self._resolver(source_file, root, cur_where[0])
             target = resolve(href)
             if target is EXCLUDED:
                 return None
@@ -460,10 +474,9 @@ class Renderer:
                         pages[hit[1]] = out
             return out
 
-        inside = self.__dict__.get("_inside")
-        if inside is None:
-            inside = self.__dict__["_inside"] = str(self.content_root).rstrip("/") + "/"
-        return known, start, str(base), inside, pages
+        tup = (known, start, base_str, inside, pages)
+        links_cache[(base, root)] = tup
+        return tup
 
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
         base = self._base(source_file, where)

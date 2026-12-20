@@ -402,6 +402,12 @@ fn push_link(
     }
 }
 
+enum RunResult {
+    Done,
+    Fallback,
+    RetryPygments,
+}
+
 impl Highlighter {
     pub fn new(
         word_kws: Vec<String>,
@@ -681,15 +687,25 @@ impl Highlighter {
     }
 
     /// Is a name segment no identifier, and begins with a keyword (`_FAST_KW_PREFIX_RE`)? Then
-    /// Pygments would read the keyword.
+    /// Pygments would read the keyword unless the next character is `\w` (so `\b` does not match).
+    /// Returns `0` if not keyword-prefixed, `1` if Pygments matches the whole segment as a plain
+    /// Name (so Python falls back to Pygments), `2` if must fall back.
     #[inline]
-    fn kw_prefixed(&self, seg: &str, info: &impl CharInfo) -> bool {
+    fn kw_prefix_kind(&self, seg: &str, info: &impl CharInfo) -> u8 {
         let end = seg
             .bytes()
             .position(|b| !(b.is_ascii_alphabetic() || b == b'_'))
             .unwrap_or(seg.len());
         // (a segment of letters and `_` alone is an identifier)
-        end > 0 && end < seg.len() && self.is_kw(&seg[..end]) && !Self::is_identifier(seg, info)
+        if !(end > 0 && end < seg.len() && self.is_kw(&seg[..end]) && !Self::is_identifier(seg, info)) {
+            return 0;
+        }
+        // If the char right after the keyword is a Python `\w` char (e.g. `forall₂_congr`) and
+        // the rest has no `'` / `!` / `?`, Pygments matches the whole segment as one Name token.
+        if self.word_at(seg, end, info).0 && !seg[end..].contains(['\'', '!', '?']) {
+            return 1;
+        }
+        2
     }
 
     /// `lean_pages.highlight`'s fast path; `None` where Python falls back to Pygments.
@@ -761,8 +777,24 @@ impl Highlighter {
         mut links: Option<&mut Links>,
     ) -> bool {
         let start = out.len();
-        let done = self.run(out, session, code, root, namespace, opens, self_href, info, &mut links);
-        if done.is_none() {
+        let links_start = links.as_ref().map(|l| l.at.len()).unwrap_or(0);
+        let links_plain = links.as_ref().map(|l| l.plain).unwrap_or(true);
+        let done = match self.run(out, session, code, root, namespace, opens, self_href, info, &mut links, false) {
+            RunResult::Done => true,
+            RunResult::Fallback => false,
+            RunResult::RetryPygments => {
+                out.truncate(start);
+                if let Some(l) = links.as_mut() {
+                    l.at.truncate(links_start);
+                    l.plain = links_plain;
+                }
+                matches!(
+                    self.run(out, session, code, root, namespace, opens, self_href, info, &mut links, true),
+                    RunResult::Done
+                )
+            }
+        };
+        if !done {
             out.truncate(start);
             return false;
         }
@@ -783,19 +815,21 @@ impl Highlighter {
         self_href: Option<&str>,
         info: &impl CharInfo,
         links: &mut Option<&mut Links>,
-    ) -> Option<()> {
+        force_pygments: bool,
+    ) -> RunResult {
         let block = out.len();
         if self.needs_fallback(code, info) {
-            return None;
+            return RunResult::Fallback;
         }
         // Block comments, strings and attributes send Python to Pygments, whose lexer this
         // follows for them (below); it also strips a block's leading newlines and a byte order
         // mark, which the fast path does not.
-        let pygments = memchr::memchr(b'"', code.as_bytes()).is_some()
+        let pygments = force_pygments
+            || memchr::memchr(b'"', code.as_bytes()).is_some()
             || memchr::memmem::find(code.as_bytes(), b"@[").is_some()
             || memchr::memmem::find(code.as_bytes(), b"/-").is_some();
         if pygments && code.starts_with(['\n', '\r', '\u{feff}']) {
-            return None;
+            return RunResult::Fallback;
         }
         // inside `@[ ... ]`, where Pygments reads the declaration keywords as names
         let mut attribute = false;
@@ -832,7 +866,7 @@ impl Highlighter {
                     let mut depth = 1;
                     while depth > 0 {
                         if k >= rb.len() {
-                            return None; // never closed: Pygments' added newline is inside it
+                            return RunResult::Fallback; // never closed: Pygments' added newline is inside it
                         }
                         if rb[k] != b'/' && rb[k] != b'-' {
                             let end = memchr::memchr2(b'/', b'-', &rb[k..]).map_or(rb.len(), |e| k + e);
@@ -865,7 +899,7 @@ impl Highlighter {
                     let mut k = 1;
                     loop {
                         if k >= rb.len() {
-                            return None; // never closed
+                            return RunResult::Fallback; // never closed
                         }
                         match rb[k] {
                             b'"' => {
@@ -878,7 +912,7 @@ impl Highlighter {
                                     piece(out, &rest[k..k + 2]);
                                     k += 2;
                                 } else {
-                                    return None; // an escape Pygments marks as an error
+                                    return RunResult::Fallback; // an escape Pygments marks as an error
                                 }
                             }
                             _ => {
@@ -893,7 +927,7 @@ impl Highlighter {
                 }
                 if x == b'@' && rest.starts_with("@[") {
                     if attribute {
-                        return None;
+                        return RunResult::Fallback;
                     }
                     attribute = true;
                     out.push_str("<span class=\"lk\">@[</span>");
@@ -933,7 +967,7 @@ impl Highlighter {
                             || (start > 0 && self.word_before(code, start, info))
                             || (j < n && self.word_at(code, j, info).0)
                         {
-                            return None;
+                            return RunResult::Fallback;
                         }
                     }
                     if kw == 1 {
@@ -946,20 +980,116 @@ impl Highlighter {
                         out.push_str(v);
                         continue;
                     }
-                    if self.kw_prefixed(v, info) {
-                        return None;
+                    match self.kw_prefix_kind(v, info) {
+                        0 => {}
+                        1 => {
+                            if !pygments {
+                                return RunResult::RetryPygments;
+                            }
+                        }
+                        _ => {
+                            // Common Lean tactic/keyword with trailing `!` (e.g. `using!`):
+                            // Pygments lexes the keyword then `!` as operator.
+                            if !attribute && v.ends_with('!') && v.len() > 1 {
+                                let kw_part = &v[..v.len() - 1];
+                                let k = self.kw(kw_part);
+                                if k == 1 && !(pygments && start > 0 && self.word_before(code, start, info)) {
+                                    if !pygments {
+                                        return RunResult::RetryPygments;
+                                    }
+                                    out.push_str("<span class=\"lk\">");
+                                    out.push_str(kw_part);
+                                    out.push_str("</span><span class=\"lo\">!</span>");
+                                    continue;
+                                }
+                            }
+                            return RunResult::Fallback;
+                        }
                     }
                     let href = session.href(self, v);
                     push_link(out, href, self_href, v, links, block);
                     continue;
                 }
+                // Check if any segment in the dotted name is a keyword or kw_prefixed.
+                let mut cut_at: Option<usize> = None;
+                let mut need_pygments = false;
                 let mut from = 0;
                 for &end in dots.iter().chain(std::iter::once(&v.len())) {
                     let seg = &v[from..end];
-                    if self.is_kw(seg) || self.kw_prefixed(seg, info) {
-                        return None;
+                    if self.is_kw(seg) {
+                        if attribute {
+                            return RunResult::Fallback;
+                        }
+                        cut_at = Some(from);
+                        need_pygments = true;
+                        break;
+                    }
+                    match self.kw_prefix_kind(seg, info) {
+                        0 => {}
+                        1 => need_pygments = true,
+                        _ => return RunResult::Fallback,
                     }
                     from = end + 1;
+                }
+                if need_pygments && !pygments {
+                    return RunResult::RetryPygments;
+                }
+                if let Some(seg_start) = cut_at {
+                    if seg_start == 0 {
+                        // First segment is a keyword followed by `.`: emit just the keyword,
+                        // leaving `.` and the rest for the next loop iteration.
+                        let end0 = dots[0];
+                        let seg0 = &v[..end0];
+                        let k = self.kw(seg0);
+                        if pygments && start > 0 && self.word_before(code, start, info) {
+                            return RunResult::Fallback;
+                        }
+                        if k == 1 {
+                            out.push_str("<span class=\"lk\">");
+                            out.push_str(seg0);
+                            out.push_str("</span>");
+                        } else {
+                            out.push_str(seg0);
+                        }
+                        i = start + end0;
+                        continue;
+                    }
+                    // Truncate dotted name before `.keyword` (leave `.keyword...` for next iteration).
+                    let dot_pos = seg_start - 1;
+                    i = start + dot_pos;
+                    let prefix_v = &v[..dot_pos];
+                    dots.retain(|&d| d < dot_pos);
+                    if dots.is_empty() {
+                        let href = session.href(self, prefix_v);
+                        push_link(out, href, self_href, prefix_v, links, block);
+                        continue;
+                    }
+                    let mut head_len = prefix_v.len();
+                    let mut k = session.dots.len() + 1;
+                    let mut found = false;
+                    while k >= 1 {
+                        head_len = if k > session.dots.len() {
+                            prefix_v.len()
+                        } else {
+                            session.dots[k - 1]
+                        };
+                        if session.href(self, &prefix_v[..head_len]).is_some() {
+                            found = true;
+                            break;
+                        }
+                        k -= 1;
+                    }
+                    match found.then(|| session.href(self, &prefix_v[..head_len])).flatten() {
+                        Some(h) if Some(&*h.raw) != self_href => {
+                            note(links, h, out, block);
+                            out.push_str(&h.open);
+                            push_name(out, &prefix_v[..head_len]);
+                            out.push_str("</a>");
+                            push_name(out, &prefix_v[head_len..]);
+                        }
+                        _ => push_name(out, prefix_v),
+                    }
+                    continue;
                 }
                 // the longest head of the name that resolves
                 let mut head_len = v.len();
@@ -991,7 +1121,7 @@ impl Highlighter {
                 i += 1;
                 continue;
             }
-            if x >= 0x80 && self.simple_other.contains(&c) {
+            if x >= 0x80 && (self.simple_other.contains(&c) || matches!(c, '«' | '»')) {
                 out.push_str("<span class=\"lo\">");
                 escape_into(out, &code[i..i + clen]);
                 out.push_str("</span>");
@@ -1050,7 +1180,7 @@ impl Highlighter {
                 }
                 let number = &code[i..j];
                 if pygments && !number.is_ascii() && number.contains(['e', 'E']) {
-                    return None; // Pygments takes only ASCII digits in an exponent
+                    return RunResult::Fallback; // Pygments takes only ASCII digits in an exponent
                 }
                 out.push_str("<span class=\"ln\">");
                 out.push_str(number);
@@ -1108,7 +1238,7 @@ impl Highlighter {
             }
             i += clen;
         }
-        Some(())
+        RunResult::Done
     }
 }
 
@@ -1197,13 +1327,19 @@ mod tests {
             let (root, ns, opens) = &scopes[(round / 7) % scopes.len()];
             let own = (next(4) == 0).then_some("#Foo.bar");
             let want = old.highlight(&code, root, ns, opens, own, &chars);
-            assert_eq!(new.highlight(&code, root, ns, opens, own, &chars), want, "{code:?}");
+            let got = new.highlight(&code, root, ns, opens, own, &chars);
+            if want.is_some() {
+                assert_eq!(got, want, "{code:?}");
+            }
             match new.highlight_links(String::new(), &mut session, &code, root, ns, opens, own, &chars) {
                 Err(left) => {
                     assert!(want.is_none() && left.is_empty(), "{code:?}");
                 }
                 Ok((html, links)) => {
-                    assert_eq!(Some(&html), want.as_ref(), "{code:?}");
+                    assert_eq!(Some(&html), got.as_ref(), "{code:?}");
+                    if want.is_some() {
+                        assert_eq!(Some(&html), want.as_ref(), "{code:?}");
+                    }
                     answered += 1;
                     let at: Vec<usize> = html.match_indices("<a href=\"").map(|(i, _)| i).collect();
                     assert_eq!(links.at.iter().map(|(_, i)| *i as usize).collect::<Vec<_>>(), at, "{code:?}");
