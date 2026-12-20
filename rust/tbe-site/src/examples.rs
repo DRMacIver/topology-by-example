@@ -22,7 +22,15 @@ pub struct Study {
 }
 
 /// The items supplied for a study's examples on pages at one depth, by example.
-type Items = Vec<Option<Box<str>>>;
+type Items = Vec<Option<Item>>;
+
+/// An item, with the links a scan of it finds where it may be passed over by the scan of a page
+/// it is printed in (`htmlscan::vouch`).
+#[derive(Clone)]
+struct Item {
+    html: Box<str>,
+    links: Option<Box<[(Box<str>, u32)]>>,
+}
 
 pub struct Table {
     pub studies: Vec<Study>,
@@ -86,7 +94,9 @@ impl Table {
             .entry((study, root))
             .or_insert_with(|| vec![None; self.studies[study as usize].len]);
         for (k, item) in items {
-            held[k as usize] = Some(item.into());
+            let links = tbe_kernels::htmlscan::vouch(&item)
+                .map(|links| links.into_iter().map(|(href, at)| (href.into(), at)).collect());
+            held[k as usize] = Some(Item { html: item.into(), links });
         }
     }
 
@@ -99,11 +109,53 @@ impl Table {
         }
         let items = supplied.get(&(study, root)).ok_or(std::fmt::Error)?;
         for &k in examples {
-            f.write_str(items[k as usize].as_deref().ok_or(std::fmt::Error)?)?;
+            f.write_str(&items[k as usize].as_ref().ok_or(std::fmt::Error)?.html)?;
+        }
+        Ok(())
+    }
+
+    /// [`Table::write`] in `out` (which is empty), noting in `runs` each stretch of it made of
+    /// items whose scan may be spared: where it begins and ends, and the links of its items
+    /// (each with the offset of its line in the stretch).
+    pub fn write_noting(
+        &self,
+        study: u32,
+        root: u8,
+        list: &List,
+        out: &mut String,
+        runs: &mut Vec<Run>,
+    ) -> std::fmt::Result {
+        let supplied = self.supplied.read().unwrap();
+        let examples = self.examples(study, list);
+        if examples.is_empty() {
+            return Ok(());
+        }
+        let items = supplied.get(&(study, root)).ok_or(std::fmt::Error)?;
+        let mut open = false;
+        for &k in examples {
+            let item = items[k as usize].as_ref().ok_or(std::fmt::Error)?;
+            let at = out.len();
+            out.push_str(&item.html);
+            match &item.links {
+                Some(found) => {
+                    if !open {
+                        runs.push((at, at, Vec::new()));
+                    }
+                    let run = runs.last_mut().unwrap();
+                    let within = (at - run.0) as u32;
+                    run.2.extend(found.iter().map(|(href, offset)| (String::from(&**href), within + offset)));
+                    run.1 = out.len();
+                    open = true;
+                }
+                None => open = false,
+            }
         }
         Ok(())
     }
 }
+
+/// A stretch of a list: its start, its end, and its links.
+pub type Run = (usize, usize, Vec<(String, u32)>);
 
 /// The markup of a list of examples, for the template that prints it. True where it has an item.
 pub struct Markup {

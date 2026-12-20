@@ -33,10 +33,7 @@ pub fn extract_math(text: &str, place: &str) -> Result<(String, Spans), RenderEr
     let mut at_line_start = true;
     while i < n {
         // (text that is neither a backtick, a dollar sign nor a backslash is copied as it is)
-        let run = b[i..]
-            .iter()
-            .position(|c| matches!(c, b'`' | b'$' | b'\\'))
-            .unwrap_or(n - i);
+        let run = memchr::memchr3(b'`', b'$', b'\\', &b[i..]).unwrap_or(n - i);
         if run > 0 {
             out.push_str(&text[i..i + run]);
             i += run;
@@ -162,7 +159,7 @@ pub fn restore_math(
     lint: &TexLint,
     host: &dyn Host,
 ) -> Result<String, RenderError> {
-    if spans.is_empty() && !html.contains("@@TBXMATH") {
+    if spans.is_empty() && memchr::memmem::find(html.as_bytes(), b"@@TBXMATH").is_none() {
         return Ok(html.to_string());
     }
     restore_math_with(html, spans, place, &mut |latex| lint.check(latex, place, host))
@@ -193,7 +190,8 @@ pub fn restore_math_with(
     // a display formula alone in a paragraph: `<p>\s*(@@TBXMATH\d+@@)\s*</p>` -> the token
     let mut s = String::with_capacity(html.len());
     let mut i = 0;
-    while let Some(k) = html[i..].find("<p>") {
+    let paragraph = memchr::memmem::Finder::new("<p>");
+    while let Some(k) = paragraph.find(&html.as_bytes()[i..]) {
         let at = i + k;
         let inner = &html[at + 3..];
         let lead = inner.len() - inner.trim_start_matches(py_space).len();
@@ -215,7 +213,8 @@ pub fn restore_math_with(
     // every token -> its formula
     let mut out = String::with_capacity(s.len() + 64);
     let mut i = 0;
-    while let Some(k) = s[i..].find("@@TBXMATH") {
+    let token = memchr::memmem::Finder::new("@@TBXMATH");
+    while let Some(k) = token.find(&s.as_bytes()[i..]) {
         let at = i + k;
         out.push_str(&s[i..at]);
         match token_at(&s[at..]) {

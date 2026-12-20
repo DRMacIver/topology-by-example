@@ -421,6 +421,10 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
     study_fixtures.conditional_study(conditional)
     contents = (("fixture", fixture), ("big", big), ("conditional", conditional))
     live = set()
+    # (each native page is also scanned twice, from what its renderer noted as it wrote it, the
+    # links of highlighted code and of lists of examples, and whole: the build fails where the
+    # two scans differ)
+    monkeypatch.setattr(native, "CHECK_SCANS", True)
     for name, content in contents:
         res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
         site = res.site

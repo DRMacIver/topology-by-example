@@ -599,6 +599,7 @@ dependencies = [
 name = "tbe-site"
 version = "0.1.0"
 dependencies = [
+ "memchr",
  "minijinja",
  "minijinja-contrib",
  "rayon",

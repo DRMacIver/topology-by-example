@@ -15,7 +15,7 @@ use minijinja::{Error, ErrorKind};
 use rayon::prelude::*;
 use serde::Deserialize;
 
-use crate::engine::{write_and_scan, MathJax, Written};
+use crate::engine::{write_and_scan_with, MathJax, Written};
 use crate::mathtext::TexLint;
 use crate::notation::{notation_html, Tables};
 use crate::{Host, RenderError};
@@ -240,7 +240,7 @@ impl Renderer {
         }
     }
 
-    fn page(&self, page: &Page, out: &Path, resources: bool) -> Result<Written, RenderError> {
+    fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
         let root = "../".repeat(page.path.matches('/').count());
         let mut ctx = page.context.clone();
         ctx.insert("site".into(), self.site.clone());
@@ -250,13 +250,17 @@ impl Renderer {
             .env
             .get_template(&page.template)
             .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
-        let html = tmpl.render(Value::from(ctx)).map_err(|e| {
+        let rendered = crate::engine::render_page(&tmpl, Value::from(ctx));
+        let (html, mut regions) = rendered.map_err(|e| {
             self.shared.failure.lock().unwrap().take().unwrap_or_else(|| {
                 RenderError::Site(format!("{}: template {}: {e:#}", page.path, page.template))
             })
         })?;
-        let html = self.mathjax.apply(&html, &root, false)?;
-        write_and_scan(out, &page.path, &html, resources, &*self.shared.host)
+        let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
+        let written =
+            write_and_scan_with(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
+        crate::engine::recycle(html);
+        written
     }
 
     /// The view strings, for the [`Pieces`] of this renderer's pages.
@@ -275,13 +279,15 @@ impl Renderer {
     }
 
     /// Render, write (below `out`) and scan every page of `batch`, in order; in threads if
-    /// `parallel` (not in a forked process, whose thread pool did not survive the fork).
+    /// `parallel` (not in a forked process, whose thread pool did not survive the fork). With
+    /// `check`, as for the Lean module pages (`lean::render`).
     pub fn render(
         &self,
         batch: Batch,
         out: &Path,
         resources: bool,
         parallel: bool,
+        check: bool,
     ) -> Result<Vec<Written>, RenderError> {
         self.shared.tables.chars.write().unwrap().extend(batch.chars);
         if parallel {
@@ -297,9 +303,9 @@ impl Renderer {
                     .build()
                     .expect("the threads that render the view pages")
             });
-            pool.install(|| batch.pages.par_iter().map(|page| self.page(page, out, resources)).collect())
+            pool.install(|| batch.pages.par_iter().map(|page| self.page(page, out, resources, check)).collect())
         } else {
-            batch.pages.iter().map(|page| self.page(page, out, resources)).collect()
+            batch.pages.iter().map(|page| self.page(page, out, resources, check)).collect()
         }
     }
 }

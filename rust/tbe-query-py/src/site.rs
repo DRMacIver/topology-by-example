@@ -175,7 +175,10 @@ impl PyLeanPages {
 
     /// Render, write and scan every Lean module page; returns `(path, scan)` for each, in the
     /// order of the modules. `site_error` is the build's error class, raised with the native
-    /// message.
+    /// message. With `check_scan`, each page is scanned twice, from what the renderer noted of
+    /// its code as it wrote it and whole, and it is an error for the two scans to differ.
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false))]
+    #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
         py: Python<'_>,
@@ -184,6 +187,7 @@ impl PyLeanPages {
         resources: bool,
         host: Py<PyAny>,
         site_error: Bound<'_, PyAny>,
+        check_scan: bool,
     ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
@@ -199,7 +203,7 @@ impl PyLeanPages {
         });
         let h: Arc<dyn Host> = host.clone();
         let result =
-            py.detach(|| tbe_site::lean::render(site, &templates, &out, resources, chars, h));
+            py.detach(|| tbe_site::lean::render(site, &templates, &out, resources, chars, h, check_scan));
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
@@ -414,7 +418,9 @@ impl PyPageRenderer {
 
     /// Render, write (below `out`) and scan the pages of `batch` (`prepare`); returns
     /// `(path, scan)` for each, in order. `site_error` is the build's error class, raised with
-    /// the native message.
+    /// the native message. `check_scan`: as for the Lean module pages.
+    #[pyo3(signature = (batch, out, resources, parallel, site_error, check_scan=false))]
+    #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
         py: Python<'_>,
@@ -423,12 +429,13 @@ impl PyPageRenderer {
         resources: bool,
         parallel: bool,
         site_error: Bound<'_, PyAny>,
+        check_scan: bool,
     ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let renderer = &self.renderer;
         let batch = batch.batch.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the batch was rendered already")
         })?;
-        let result = py.detach(|| renderer.render(batch, &out, resources, parallel));
+        let result = py.detach(|| renderer.render(batch, &out, resources, parallel, check_scan));
         if let Some(e) = self.host.error.lock().unwrap().take() {
             return Err(e);
         }

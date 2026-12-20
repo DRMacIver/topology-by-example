@@ -244,7 +244,10 @@ append, as in the serial build.
 - *Lean code.* `tbe_kernels::leanhl` highlights a code block as `lean_pages.highlight` does:
   its fast path byte for byte, and Pygments' lexer for block comments, docstrings, strings and
   simple attributes. It hands back to Python only what it does not model (a construct never
-  closed, a keyword Pygments would read as a name).
+  closed, a keyword Pygments would read as a name). It reads bytes, with one table for ASCII,
+  and a thread keeps the identifiers it resolved at the last scope (`leanhl::Session`: the
+  blocks of a module share a root, a namespace and its opens); the character-at-a-time form it
+  replaced is the test's reference (`leanhl_ref`, compiled for `cargo test` only).
 - *Catalogue notation.* `render.notation_html` renders with `_query.Notation`
   (`tbe_kernels::notation`); Python gives it the class of each character (`str.isalnum`,
   `str.isspace`), so the two cannot differ on Unicode. The plain-text form (`notation_text`,
@@ -338,6 +341,22 @@ compare each with its reference on random inputs. The scanner counts lines only 
 or a link needs one, skips text nothing reads, and reads the token spans of highlighted Lean
 (`<span class="lk">…</span>`) on a fast path: 6.6 s → 3.2 s of scanning over the real site.
 
+*What the native renderer wrote is not parsed back where it noted what a scan would find.* A
+page is rendered into a buffer of its thread (`engine::render_page`), and two kinds of value
+note, as they are printed straight into it, a stretch the scan may pass over
+(`htmlscan::Region`, `scan_with`): a block of highlighted Lean (`engine::Code`: the highlighter
+records each link as it writes it, and inside `<pre>`/`<code>` a scan finds nothing else), and
+the items of a list of examples (`examples::Table`: each item is scanned once, alone, when the
+builder supplies it, and `htmlscan::vouch` answers for those that are balanced markup with
+links only and no `{`, `%` or character reference that could begin a template expression; the
+others are read as before). The scanner takes a stretch only where reading it could not differ
+(inside code for the first; for the second, between tags with no expression half open, and
+never with `scan_resources`), so the scan is the scan of the whole page: `native.CHECK_SCANS`
+(`TBX_SITE_CHECK_SCANS=1`) makes every native page be scanned both ways and fails the build
+where they differ (`tests/test_native_site.py` builds its fixtures so; the real site passes).
+MathJax's head is inserted in place, moving the stretches with it. Lean module pages
+12.3 → about 8.4 s CPU (highlighting 5.3 → about 1.9 s), view pages' rendering 8.4 → 7.6 s.
+
 **The model's CPU time** (measured 2026-12-20, real content, `time.process_time` of the parent
 plus `RUSAGE_CHILDREN`; the machine was shared, so read them to half a second): a build in one
 process, validation and model, 12.7 s (15.3 s before the changes of that day); a build with
@@ -372,7 +391,7 @@ each spawned render worker holds a copy. What keeps it there:
   axioms, the side conditions and the subject change is a short list of the conditional clauses
   that apply (`_query.Present`); see "Rust kernels" in `docs/agents/tools.md`. The reference
   implementation's entries of `Content._combine_cache` differ in a few clauses only, so they
-  share their clauses through `Content._combine_pool`.
+  share their clauses through the reference clause sets.
 - *Lean sources are read again, not held.* A module read from a file keeps its path and SHA-256,
   not its bytes; the download of a certificate module is copied from the file, which must still
   have that digest (`Module.raw_bytes`). After the site is computed each ordinary module releases

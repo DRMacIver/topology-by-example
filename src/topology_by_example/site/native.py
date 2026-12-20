@@ -44,6 +44,11 @@ if TYPE_CHECKING:
 TEMPLATES = Path(__file__).parent / "templates"
 #: the root of the site, in fragments Python renders for the native renderer
 ROOT_SENTINEL = "\x01"
+#: Whether the pages the native renderer writes are scanned twice: from what it noted as it
+#: wrote them (the links of a block of highlighted Lean, and of the items of a list of examples,
+#: which the scan then does not read: what a build does), and whole; it is an error for the two
+#: scans of a page to differ (``tests/test_native_site.py``).
+CHECK_SCANS = bool(os.environ.get("TBX_SITE_CHECK_SCANS"))
 
 
 def _text(x: Any) -> dict[str, str]:
@@ -170,7 +175,7 @@ def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dic
 
     def run() -> None:
         try:
-            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError)
+            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS)
         except BaseException as e:  # raised again by ``finish``, in the thread that waits
             result["error"] = e
 
@@ -278,7 +283,7 @@ def start_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], o
     batch = renderer.prepare(pages)
 
     def render() -> list[tuple[str, PageScan | None]]:
-        written = renderer.render(batch, out, resources, parallel, SiteError)
+        written = renderer.render(batch, out, resources, parallel, SiteError, CHECK_SCANS)
         return [(path, None if scan is None else PageScan.of(native_page(scan))) for path, scan in written]
 
     return render

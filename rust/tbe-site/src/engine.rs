@@ -8,6 +8,8 @@ use std::path::{Path, PathBuf};
 use minijinja::value::{Value, ValueKind};
 use minijinja::{Environment, Error, ErrorKind, UndefinedBehavior};
 
+use tbe_kernels::htmlscan::Region;
+
 use crate::{Host, RenderError};
 
 /// markupsafe's escaping (`&<>"'`).
@@ -45,18 +47,210 @@ pub fn environment(dir: PathBuf) -> Environment<'static> {
         }
     });
     env.set_formatter(|out, _state, value| {
-        let mut s = String::new();
-        format_value(&mut s, value)?;
-        out.write_str(&s)
-            .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+        // what is printed as it stands is written as it stands
+        let plain = if value.is_safe() {
+            value.as_str()
+        } else if let Some(code) = value.downcast_object_ref::<Code>() {
+            return code.print(out);
+        } else if value.kind() == ValueKind::String {
+            value.as_str().filter(|s| !needs_escape(s))
+        } else {
+            None
+        };
+        if let Some(text) = plain {
+            return out
+                .write_str(text)
+                .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"));
+        }
+        // (made in the text the thread's last such value was made in)
+        thread_local! {
+            static SCRATCH: std::cell::Cell<String> = const { std::cell::Cell::new(String::new()) };
+        }
+        let mut s = SCRATCH.take();
+        s.clear();
+        let done = if let Some(markup) = value.downcast_object_ref::<crate::examples::Markup>() {
+            // a list of examples, written here: where it goes straight into a page, with what
+            // the scan of each item found when it was supplied (see `Code::print`)
+            let mut runs = Vec::new();
+            let before = PAGE.with_borrow(|p| p.on.then_some(p.buf.len()));
+            markup
+                .table
+                .write_noting(markup.study, markup.root, &markup.list, &mut s, &mut runs)
+                .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+                .and_then(|()| {
+                    out.write_str(&s)
+                        .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))?;
+                    if let Some(before) = before {
+                        PAGE.with_borrow_mut(|p| {
+                            if p.buf.len() == before + s.len() {
+                                p.regions.extend(runs.into_iter().map(|(start, end, links)| Region {
+                                    start: before + start,
+                                    end: before + end,
+                                    links,
+                                    whole: true,
+                                }));
+                            }
+                        });
+                    }
+                    Ok(())
+                })
+        } else {
+            format_value(&mut s, value).and_then(|()| {
+                out.write_str(&s)
+                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+            })
+        };
+        if s.capacity() <= KEEP_BUFFER {
+            SCRATCH.set(s);
+        }
+        done
     });
     env
+}
+
+/// Highlighted code, printed as it is (markup that is not copied to become a value), with the
+/// links the highlighter noted as it wrote them: where the code is printed straight into a
+/// page ([`render_page`]), the page's scan need not read it ([`htmlscan::Region`]).
+#[derive(Debug)]
+pub struct Code {
+    html: String,
+    /// (taken by the first printing into a page)
+    links: std::sync::Mutex<Option<Vec<(String, u32)>>>,
+}
+
+thread_local! {
+    /// The text of code that was printed and dropped, for the thread's next.
+    static SPARE: std::cell::Cell<String> = const { std::cell::Cell::new(String::new()) };
+}
+
+impl Drop for Code {
+    fn drop(&mut self) {
+        let mut html = std::mem::take(&mut self.html);
+        if html.capacity() <= KEEP_BUFFER {
+            html.clear();
+            // (the larger of the two is kept)
+            let _ = SPARE.try_with(|spare| {
+                let held = spare.take();
+                spare.set(if held.capacity() > html.capacity() { held } else { html });
+            });
+        }
+    }
+}
+
+impl Code {
+    /// `links`: `None` for code that a scan must read.
+    pub fn new(html: String, links: Option<Vec<(String, u32)>>) -> Self {
+        Code { html, links: std::sync::Mutex::new(links) }
+    }
+
+    /// An empty text to write code in (that of code this thread has done with, if any).
+    pub fn buffer() -> String {
+        SPARE.take()
+    }
+
+    fn print(&self, out: &mut minijinja::Output<'_>) -> Result<(), Error> {
+        let before = PAGE.with_borrow(|p| p.on.then_some(p.buf.len()));
+        out.write_str(&self.html)
+            .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))?;
+        let Some(before) = before else { return Ok(()) };
+        PAGE.with_borrow_mut(|p| {
+            // (only where the page itself was written to, not something that keeps the
+            // output for another use: then the page is that much longer, and ends with the code)
+            if !self.html.is_empty() && p.buf.len() == before + self.html.len() {
+                if let Some(links) = self.links.lock().unwrap().take() {
+                    p.regions.push(Region { start: before, end: p.buf.len(), links, whole: false });
+                }
+            }
+        });
+        Ok(())
+    }
+}
+
+impl minijinja::value::Object for Code {
+    fn render(self: &std::sync::Arc<Self>, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.html)
+    }
+}
+
+/// The page a thread is rendering: what the template has written of it, and the stretches of
+/// it that are highlighted code printed there.
+#[derive(Default)]
+struct PageSink {
+    on: bool,
+    buf: Vec<u8>,
+    regions: Vec<Region>,
+}
+
+thread_local! {
+    static PAGE: std::cell::RefCell<PageSink> = Default::default();
+}
+
+struct PageWriter;
+
+impl std::io::Write for PageWriter {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        PAGE.with_borrow_mut(|p| p.buf.extend_from_slice(bytes));
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// A page's buffer is kept for the thread's next page unless it is larger than this.
+const KEEP_BUFFER: usize = 64 << 20;
+
+/// Render a page of `template`: its text, and the stretches of it that a scan need not read.
+pub fn render_page(
+    template: &minijinja::Template<'_, '_>,
+    ctx: Value,
+) -> Result<(String, Vec<Region>), Error> {
+    if PAGE.with_borrow(|p| p.on) {
+        // (a page within a page, which nothing renders: without the thread's buffer)
+        return template.render(ctx).map(|html| (html, Vec::new()));
+    }
+    PAGE.with_borrow_mut(|p| {
+        p.on = true;
+        p.buf.clear();
+        p.regions.clear();
+    });
+    let result = template.render_captured_to(ctx, PageWriter).map(drop);
+    let (buf, regions) = PAGE.with_borrow_mut(|p| {
+        p.on = false;
+        (std::mem::take(&mut p.buf), std::mem::take(&mut p.regions))
+    });
+    result?;
+    // SAFETY: the buffer is the concatenation of what the template engine wrote, each piece
+    // the bytes of a whole `&str` or of a character (`fmt::Write` through `io::Write::write_all`).
+    Ok((unsafe { String::from_utf8_unchecked(buf) }, regions))
+}
+
+/// Give a page's text back when it is done with, for the thread's next page to be written in.
+pub fn recycle(html: String) {
+    if html.capacity() <= KEEP_BUFFER {
+        PAGE.with_borrow_mut(|p| {
+            if !p.on && p.buf.capacity() < html.capacity() {
+                p.buf = html.into_bytes();
+                p.buf.clear();
+            }
+        });
+    }
+}
+
+/// Whether markupsafe's escaping changes `s`.
+fn needs_escape(s: &str) -> bool {
+    s.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\''))
 }
 
 /// What Jinja (with markupsafe) prints for a value.
 pub fn format_value(out: &mut String, value: &Value) -> Result<(), Error> {
     if value.is_safe() {
         out.push_str(value.as_str().unwrap_or_default());
+        return Ok(());
+    }
+    if let Some(code) = value.downcast_object_ref::<Code>() {
+        out.push_str(&code.html);
         return Ok(());
     }
     match value.kind() {
@@ -126,7 +320,7 @@ pub struct MathJax {
 fn has_math(html: &str) -> bool {
     // (`"math` is rare where `class=` is not: a page of code has one for every token)
     let b = html.as_bytes();
-    html.match_indices("\"math").any(|(k, _)| {
+    memchr::memmem::find_iter(b, "\"math").any(|k| {
         matches!(b.get(k + 5), Some(b' ' | b'\\' | b'"'))
             && (b[..k].ends_with(b"class=") || b[..k].ends_with(b"class=\\"))
     })
@@ -134,8 +328,20 @@ fn has_math(html: &str) -> bool {
 
 impl MathJax {
     /// `Site._mathjax(html, root)`.
-    pub fn apply(&self, html: &str, root: &str, force: bool) -> Result<String, RenderError> {
-        let has = force || has_math(html);
+    pub fn apply(&self, html: String, root: &str, force: bool) -> Result<String, RenderError> {
+        self.apply_to(html, root, force, &mut [])
+    }
+
+    /// [`MathJax::apply`] to a page with `regions` (none of which holds a marker), which are
+    /// moved with the text.
+    pub fn apply_to(
+        &self,
+        mut html: String,
+        root: &str,
+        force: bool,
+        regions: &mut [Region],
+    ) -> Result<String, RenderError> {
+        let has = force || has_math(&html);
         let (head, note) = if has {
             let src = if self.vendored {
                 format!("{root}{}", self.src)
@@ -160,7 +366,7 @@ impl MathJax {
         const HEAD: &str = "<!--MATHJAX-->";
         const NOTE: &str = "<!--MATHJAX-NOSCRIPT-->";
         let (mut heads, mut notes) = ((0, 0), (0, 0));
-        for (k, _) in html.match_indices("<!--MATHJAX-") {
+        for k in memchr::memmem::find_iter(html.as_bytes(), "<!--MATHJAX-") {
             let rest = &html[k..];
             if rest.starts_with(HEAD) {
                 heads = (heads.0 + 1, k);
@@ -175,17 +381,21 @@ impl MathJax {
                 )));
             }
         }
+        // in place, the later marker first (so the earlier one stays where it was found)
         let mut parts = [(heads.1, HEAD.len(), head), (notes.1, NOTE.len(), note)];
-        parts.sort_by_key(|p| p.0);
-        let mut out = String::with_capacity(html.len() + parts[0].2.len() + parts[1].2.len());
-        let mut at = 0;
+        parts.sort_by_key(|p| std::cmp::Reverse(p.0));
         for (k, len, text) in &parts {
-            out.push_str(&html[at..*k]);
-            out.push_str(text);
-            at = k + len;
+            html.replace_range(*k..*k + *len, text);
+            for r in regions.iter_mut().filter(|r| r.start >= *k) {
+                // (a stretch that held the marker is no longer one)
+                if r.start < *k + *len {
+                    (r.start, r.end) = (0, 0);
+                } else {
+                    r.start = r.start - *len + text.len();
+                    r.end = r.end - *len + text.len();
+                }
+            }
         }
-        out.push_str(&html[at..]);
-        let html = out;
         Ok(html)
     }
 }
@@ -197,13 +407,17 @@ pub struct Written {
     pub scan: Option<tbe_kernels::htmlscan::Scan>,
 }
 
-/// Write a page below `out` and scan it as `check.scan_text` does.
-pub fn write_and_scan(
+/// Write a page below `out` and scan it as `check.scan_text` does. The page's renderer vouches
+/// for `regions` ([`render_page`]), which the scan does not read; with `check`, the page is also scanned whole, and it is an error for
+/// the two scans to differ.
+pub fn write_and_scan_with(
     out: &Path,
     path: &str,
     html: &str,
     resources: bool,
     host: &dyn Host,
+    regions: &mut [Region],
+    check: bool,
 ) -> Result<Written, RenderError> {
     let p = out.join(path);
     if let Some(dir) = p.parent() {
@@ -212,8 +426,10 @@ pub fn write_and_scan(
     }
     std::fs::write(&p, html).map_err(|e| RenderError::Site(format!("{}: {e}", p.display())))?;
     let normalised;
-    let text = if html.contains('\r') {
+    let mut regions = regions;
+    let text = if memchr::memchr(b'\r', html.as_bytes()).is_some() {
         normalised = html.replace("\r\n", "\n").replace('\r', "\n");
+        regions = &mut []; // (which were of the page as written)
         normalised.as_str()
     } else {
         html
@@ -231,9 +447,19 @@ pub fn write_and_scan(
             },
         }
     };
-    let scan = tbe_kernels::htmlscan::scan(text, resources, |s| un(s, false), |s| un(s, true));
+    let whole = if check && !regions.is_empty() {
+        Some(tbe_kernels::htmlscan::scan(text, resources, |s| un(s, false), |s| un(s, true)))
+    } else {
+        None
+    };
+    let scan = tbe_kernels::htmlscan::scan_with(text, resources, |s| un(s, false), |s| un(s, true), regions);
     if let Some(e) = err.into_inner() {
         return Err(RenderError::Host(e));
+    }
+    if whole.is_some_and(|whole| whole != scan) {
+        return Err(RenderError::Site(format!(
+            "{path}: the scan made of what the renderer noted differs from the scan of the page"
+        )));
     }
     Ok(Written {
         path: path.to_string(),

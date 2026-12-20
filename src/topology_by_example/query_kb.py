@@ -288,7 +288,10 @@ def _catalogue_meta(catalogue_path: Path) -> dict[str, dict[str, Any]]:
         return known[1]
     meta_by_id: dict[str, dict[str, Any]] = {}
     try:
-        cat = json.loads(catalogue_path.read_text(encoding="utf-8"))
+        # (the parse the site's own catalogue was built from, where this process made it)
+        from .open_problems import read_catalogue_json
+
+        cat = read_catalogue_json(catalogue_path)
         for item in cat.get("problems", ()):
             meta_by_id[item["id"]] = item
     except Exception:

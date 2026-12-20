@@ -9,6 +9,8 @@ pub mod fingerprint;
 pub mod frontmatter;
 pub mod htmlscan;
 pub mod leanhl;
+#[cfg(test)]
+mod leanhl_ref;
 pub mod leanscan;
 pub mod md;
 pub mod propagate;
