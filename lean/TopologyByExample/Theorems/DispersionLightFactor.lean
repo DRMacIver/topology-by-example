@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.MonotoneLight
 import TopologyByExample.Theorems.NoetherianDispersion
 import TopologyByExample.Theorems.ForcingBaseTwin092
@@ -14,12 +15,13 @@ import Mathlib.Topology.Sets.VietorisTopology
 import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
-# Light factorization over hereditarily paracompact spaces
+# Light factorization under a countability condition
 
 In a hereditarily paracompact space, a subset whose points cannot be
 separated by disjoint open sets is Noetherian. With a countable dispersion
-set, each such subset is countable. For T₁ targets, Sierpiński's theorem
-then controls the images of limits of connected subsets of fibres.
+set, each such subset is countable. In a locally Hausdorff space each
+compact such subset is finite. For T₁ targets, Sierpiński's theorem then
+controls the images of limits of connected subsets of fibres.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -33,7 +35,44 @@ namespace TopologyByExample.MonotoneLight
 
 universe u v
 
-variable {X : Type v} [TopologicalSpace X] [HereditarilyParacompactSpace X]
+variable {X : Type v} [TopologicalSpace X]
+
+/-- Compact sets whose points cannot be separated by disjoint ambient opens
+are countable. -/
+def CountableContacts (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ B : Set X, IsCompact B →
+    (∀ U V : Set X, IsOpen U → IsOpen V → (B ∩ U).Nonempty → (B ∩ V).Nonempty →
+      (U ∩ V).Nonempty) → B.Countable
+
+/-- Each Hausdorff chart contains at most one point of the compact set. -/
+theorem contacts_of_locallyHausdorff [LocallyHausdorffSpace X] : CountableContacts X := by
+  classical
+  intro B hb he
+  choose U hu ht using LocallyHausdorffSpace.out (X := X)
+  let V (x : X) := interior (U x)
+  have hv (x : X) : x ∈ V x := mem_interior_iff_mem_nhds.mpr (hu x)
+  obtain ⟨s, hs⟩ := hb.elim_finite_subcover V (fun _ ↦ isOpen_interior)
+    (fun x _ ↦ mem_iUnion.mpr ⟨x, hv x⟩)
+  have hf (x : X) : (B ∩ V x).Subsingleton := by
+    have : T2Space (V x) :=
+      (IsEmbedding.inclusion (interior_subset : V x ⊆ U x)).t2Space
+    intro a ha b hb
+    by_contra hab
+    let a' : V x := ⟨a, ha.2⟩
+    let b' : V x := ⟨b, hb.2⟩
+    have hne : a' ≠ b' := fun e ↦ hab (congrArg Subtype.val e)
+    obtain ⟨P, Q, hp, hq, ha', hb', hd⟩ := t2_separation hne
+    have ho : IsOpen (V x) := isOpen_interior
+    obtain ⟨z, hz, hz'⟩ := he _ _ (ho.isOpenMap_subtypeVal P hp)
+      (ho.isOpenMap_subtypeVal Q hq) ⟨a, ha.1, a', ha', rfl⟩ ⟨b, hb.1, b', hb', rfl⟩
+    exact disjoint_left.mp (disjoint_image_of_injective Subtype.val_injective hd) hz hz'
+  refine (s.finite_toSet.biUnion (fun i _ ↦ (hf i).finite)).countable.mono fun x hx ↦ ?_
+  obtain ⟨i, hi, hi'⟩ := mem_iUnion₂.mp (hs hx)
+  exact mem_iUnion₂.mpr ⟨i, hi, hx, hi'⟩
+
+section HereditarilyParacompact
+
+variable [HereditarilyParacompactSpace X]
 
 /-- A subset of a hereditarily paracompact space in which no pair can be separated
 by disjoint open sets of the ambient space is Noetherian. -/
@@ -95,6 +134,13 @@ theorem countable_of_contact {B : Set X}
     ⟨Subtype.val ⁻¹' D, hd.preimage Subtype.val_injective, hs⟩
   exact countable_coe_iff.mp HasCountableDispersionSet.countable_of_noetherianSpace
 
+/-- Under hereditary paracompactness and countable dispersion even the unrestricted
+sets of pairwise nonseparable points are countable. -/
+theorem contacts_of_dispersion : CountableContacts X :=
+  fun _ _ h ↦ countable_of_contact h
+
+end HereditarilyParacompact
+
 variable {A : Type u} [TopologicalSpace A] [CompactSpace A] [T2Space A]
 
 private theorem preconnected_limit {D : Set (Compacts A)}
@@ -125,9 +171,11 @@ private theorem preconnected_limit {D : Set (Compacts A)}
   obtain ⟨z, -, hzw, hzz⟩ := hd H hH W Z hw hz hcov hmH hnH
   exact disjoint_left.mp hwz hzw hzz
 
+section T1
+
 variable [T1Space X]
 
-private theorem closed_pieces (f : C(A, X)) :
+private theorem closed_pieces (h : CountableContacts X) (f : C(A, X)) :
     IsClosed {H : Compacts A | IsPreconnected (H : Set A) ∧
       (f '' (H : Set A)).Subsingleton} := by
   refine isClosed_of_closure_subset fun K hk ↦ ?_
@@ -135,7 +183,7 @@ private theorem closed_pieces (f : C(A, X)) :
     (f '' (H : Set A)).Subsingleton}) (fun _ h ↦ h.1) hk
   refine ⟨hc, ?_⟩
   have hct : (f '' (K : Set A)).Countable := by
-    refine countable_of_contact fun U V ho hp hu hv ↦ ?_
+    refine h _ (K.isCompact.image f.continuous) fun U V ho hp hu hv ↦ ?_
     obtain ⟨_, ⟨x, hx, rfl⟩, hfx⟩ := hu
     obtain ⟨_, ⟨y, hy, rfl⟩, hfy⟩ := hv
     obtain ⟨H, ⟨⟨a, ha, ha'⟩, ⟨b, hb, hb'⟩⟩, -, hH⟩ := mem_closure_iff.mp hk _
@@ -157,12 +205,12 @@ private theorem closed_pieces (f : C(A, X)) :
   exact congrArg Subtype.val (h (x := ⟨f x, mem_image_of_mem f hx⟩)
     (y := ⟨f y, mem_image_of_mem f hy⟩) ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩)
 
-private theorem component_closed (f : C(A, X)) :
+private theorem component_closed (h : CountableContacts X) (f : C(A, X)) :
     IsClosed {z : A × A | z.2 ∈ connectedComponentIn (f ⁻¹' {f z.1}) z.1} := by
   let T : Set ((A × A) × Compacts A) := {w |
     (IsPreconnected (w.2 : Set A) ∧ (f '' (w.2 : Set A)).Subsingleton) ∧
     w.1.1 ∈ w.2 ∧ w.1.2 ∈ w.2}
-  have ht : IsClosed T := ((closed_pieces f).preimage continuous_snd).inter
+  have ht : IsClosed T := ((closed_pieces h f).preimage continuous_snd).inter
     ((Compacts.isClosed_setOfPred_mem.preimage (continuous_fst.fst.prodMk continuous_snd)).inter
       (Compacts.isClosed_setOfPred_mem.preimage (continuous_fst.snd.prodMk continuous_snd)))
   convert isClosedMap_fst_of_compactSpace T ht using 1
@@ -209,10 +257,9 @@ private theorem quotient_t2 {Y : Type*} [TopologicalSpace Y] {p : A → Y}
   have hq := hprod.isClosedMap.isQuotientMap hprod.continuous (hp.surjective.prodMap hp.surjective)
   exact t2_iff_isClosed_diagonal.mpr (hq.isClosed_preimage.mp hs)
 
-/-- A map from a compact Hausdorff space into a hereditarily paracompact T₁ space
-with a countable dispersion set factors through a compact Hausdorff space by
-a surjection with connected fibres followed by a map with totally disconnected fibres. -/
-theorem factorization_of_dispersion (f : C(A, X)) :
+/-- In a T₁ space with countable contact sets, maps from compact Hausdorff spaces
+have a monotone–light factorisation through compact Hausdorff spaces. -/
+theorem factorization_of_contacts (h : CountableContacts X) (f : C(A, X)) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : CompactSpace Y) (_ : T2Space Y)
       (p : C(A, Y)) (q : C(Y, X)), Surjective p ∧ HasConnectedFibers p ∧
       (∀ x, IsTotallyDisconnected (q ⁻¹' {x})) ∧ q.comp p = f := by
@@ -244,7 +291,7 @@ theorem factorization_of_dispersion (f : C(A, X)) :
     exact isPreconnected_connectedComponentIn
   have : T2Space Y := by
     apply quotient_t2 hp
-    convert component_closed f using 1
+    convert component_closed h f using 1
     ext z
     exact eq_comm.trans (Set.ext_iff.mp (hfib z.1) z.2)
   have : CompactSpace Y := hp.surjective.compactSpace p.continuous
@@ -258,5 +305,26 @@ theorem factorization_of_dispersion (f : C(A, X)) :
     (show q (p _) = x from hS ha).trans (show q (p a) = x from hS hy).symm
   have hb : b ∈ c a := hpre.subset_connectedComponentIn hy hsub hz
   exact (show p b = p a from (hfib a).ge hb).symm
+
+end T1
+
+/-- A map from a compact Hausdorff space into a hereditarily paracompact T₁ space
+with a countable dispersion set factors through a compact Hausdorff space by
+a surjection with connected fibres followed by a map with totally disconnected fibres. -/
+theorem factorization_of_dispersion [HereditarilyParacompactSpace X]
+    [HasCountableDispersionSet X] [T1Space X] (f : C(A, X)) :
+    ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : CompactSpace Y) (_ : T2Space Y)
+      (p : C(A, Y)) (q : C(Y, X)), Surjective p ∧ HasConnectedFibers p ∧
+      (∀ x, IsTotallyDisconnected (q ⁻¹' {x})) ∧ q.comp p = f :=
+  factorization_of_contacts contacts_of_dispersion f
+
+/-- Local Hausdorffness suffices for monotone–light factorisation through a
+compact Hausdorff space. -/
+theorem factorization_of_locallyHausdorff [LocallyHausdorffSpace X] (f : C(A, X)) :
+    ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : CompactSpace Y) (_ : T2Space Y)
+      (p : C(A, Y)) (q : C(Y, X)), Surjective p ∧ HasConnectedFibers p ∧
+      (∀ x, IsTotallyDisconnected (q ⁻¹' {x})) ∧ q.comp p = f := by
+  have := LocallyHausdorffSpace.t1 (X := X)
+  exact factorization_of_contacts contacts_of_locallyHausdorff f
 
 end TopologyByExample.MonotoneLight

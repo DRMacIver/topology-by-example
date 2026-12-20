@@ -1552,6 +1552,12 @@ pub fn find_op_argument_candidates(
         if !sp.requires.iter().all(|r| axioms.contains(r)) || sp.lean_type.is_none() {
             continue;
         }
+        // The axiom overlay only adds facts. A known contradiction with a
+        // requirement on the argument itself cannot be repaired by the overlay.
+        // Keep spaces with unknown signs, which an active implication may settle.
+        if !bits_compatible(&kb.space_pos_bits[si], &kb.space_neg_bits[si], var_req_pos, var_req_neg) {
+            continue;
+        }
         let (ap, an, ac) = space_bits_under_axioms(kb, si, axioms);
         if !bits_entail(&ap, &an, var_req_pos, var_req_neg) {
             continue;

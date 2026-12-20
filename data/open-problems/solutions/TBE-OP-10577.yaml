@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10577
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.isolatedDuplicates
+points: 10
+notes: >-
+  Countably many isolated duplicates over each point of the Hofmann–Lawson
+  space give a semiregular core-compact space failing weak local compactness.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11326
+resolution: disproved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.noRothbergerPaths
+points: 10
+notes: >-
+  The ω-Rothberger property implies Rothberger selection. In a locally
+  Hausdorff space this forces every path to be constant.

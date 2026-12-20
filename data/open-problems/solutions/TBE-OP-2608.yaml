@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2608
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.not_gamma_additive"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH construct two sets of integer sequences with full sumset, each
+  admitting single selections for countable Borel ω-covers. Both admit finite
+  selection from open γ-covers to ω-covers, but coordinate bounds obstruct it
+  on their union. Embed the example in the reals.
