@@ -454,6 +454,17 @@ pub fn reader_page_findings(
         .map_err(PyValueError::new_err)
 }
 
+/// Read files in parallel and return `(index, missing_terms)` for any file that does not
+/// directly contain all of its required substrings as raw UTF-8 bytes.
+#[pyfunction]
+pub fn check_pages_contain_terms(
+    py: Python<'_>,
+    items: Vec<(String, Vec<String>)>,
+) -> PyResult<Vec<(usize, Vec<String>)>> {
+    py.detach(|| tbe_kernels::readertext::check_pages_contain_terms(&items))
+        .map_err(PyValueError::new_err)
+}
+
 /// What a path names on disk: a directory, anything else, or nothing.
 #[derive(Clone, Copy, PartialEq)]
 enum Kind {

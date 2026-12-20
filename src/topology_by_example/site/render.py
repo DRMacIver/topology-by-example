@@ -315,13 +315,28 @@ def tex_to_text(latex: str, where: str = "math") -> str:
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
 
+_PLAIN_EMPH_RE = re.compile(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)")
+_PLAIN_SPACE_RE = re.compile(r"[ \t]+")
+
+
 def plain_text(text: str, where: str = "text") -> str:
     """A one-line string with inline TeX (a record's name) as plain text: each ``$…$`` span by
     :func:`tex_to_text`, the rest as written (Markdown emphasis markers dropped)."""
+    if "$" not in text and "*" not in text and "_" not in text:
+        if "\t" not in text and "  " not in text:
+            return text.strip()
+        return _PLAIN_SPACE_RE.sub(" ", text).strip()
     stripped, spans = extract_math(text, where)
-    stripped = re.sub(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)", r"\1", stripped)
-    out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
-    return re.sub(r"[ \t]+", " ", out).strip()
+    if "*" in stripped or "_" in stripped:
+        stripped = _PLAIN_EMPH_RE.sub(r"\1", stripped)
+    out = (
+        _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
+        if spans
+        else stripped
+    )
+    if "\t" not in out and "  " not in out:
+        return out.strip()
+    return _PLAIN_SPACE_RE.sub(" ", out).strip()
 
 
 _ABSOLUTE_URL = re.compile(r"^[a-z][a-z0-9+.-]*:")

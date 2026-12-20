@@ -367,6 +367,10 @@ class _CandidateEvaluator:
         self._implications_own = all(role in (None, "result") for t in self.implications
                                      for role, _ in t.conditions)
         self._implication_conds = frozenset(cid for t in self.implications for _, cid in t.conditions)
+        self._uncond_implications = [t for t in self.implications if not t.conditions]
+        self._cond_implications = [t for t in self.implications if t.conditions]
+        self._uncond_imp_bits: Any = _MISSING
+        self._uncond_imp_prefix: Any = _MISSING
         self._transfers_cache: dict[str, tuple[Theorem, ...]] = {}
         self._op_needed_conds: dict[str, frozenset[str]] = {}
         self._compiled_core: dict[tuple, tuple | None] = {}
@@ -457,7 +461,7 @@ class _CandidateEvaluator:
         # conditions are too) they are the same for every operator and arguments' conditions.
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
-            clauses = self._implication_bits[own] = self._clause_bits(self.implications, conditions, roles)
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
         more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
         if more is None:
             self.programs[key] = None
@@ -467,49 +471,80 @@ class _CandidateEvaluator:
         self._compiled_core[core_key] = prog
         return prog
 
+    def _imp_clause_bits(self, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
+        """Bitsets for ``self.implications``, computing unconditional implications once."""
+        if self._uncond_imp_bits is _MISSING:
+            self._uncond_imp_bits = self._clause_bits(self._uncond_implications, conditions, roles)
+        base = self._uncond_imp_bits
+        if base is None:
+            return None
+        if not self._cond_implications:
+            return base
+        extra = self._clause_bits(self._cond_implications, conditions, roles)
+        if extra is None:
+            return None
+        return base + extra if extra else base
+
     def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
         """The clauses of ``theorems`` that apply under ``conditions``, as bitsets of literals;
         None where the ordinary evaluator is needed."""
         clauses = []
+        prop_idx = self.bits.prop
+        width = self.width
+        min_status = self.min_status
         for t in theorems:
-            applicable = all(role in roles and cid in conditions[roles[role]]
-                             for role, cid in t.conditions)
-            source = ([tuple((None, p, v) for p, v in t.implication_clause())]
-                      if t.kind == "implication" else t.clauses)
-            for clause in source:
-                if (t.kind == "implication" or t.clause_conditions(clause)) and not applicable:
+            applicable = (not t.conditions) or all(
+                role in roles and cid in conditions[roles[role]]
+                for role, cid in t.conditions
+            )
+            if t.kind == "implication":
+                if not applicable:
                     continue
-                if not _good(t.status, self.min_status):
+                if not _good(t.status, min_status):
                     return None
-                if any(role not in roles or p not in self.bits.prop for role, p, _ in clause):
+                bits = 0
+                for p, v in t.implication_clause():
+                    idx = prop_idx.get(p)
+                    if idx is None:
+                        return None
+                    bit = 1 << (2 * idx + (not v))
+                    if bits & bit:
+                        return None
+                    bits |= bit
+                clauses.append(bits)
+                continue
+            for clause in t.clauses:
+                if t.clause_conditions(clause) and not applicable:
+                    continue
+                if not _good(t.status, min_status):
                     return None
-                indices = [roles[role] * self.width + 2 * self.bits.prop[p] + (not v)
-                           for role, p, v in clause]
-                if len(set(indices)) != len(indices):
-                    # The reference evaluator counts repeated unknown literals separately.
-                    return None
-                clauses.append(sum(1 << i for i in indices))
+                bits = 0
+                for role, p, v in clause:
+                    r_idx = roles.get(role)
+                    p_idx = prop_idx.get(p)
+                    if r_idx is None or p_idx is None:
+                        return None
+                    bit = 1 << (r_idx * width + 2 * p_idx + (not v))
+                    if bits & bit:
+                        return None
+                    bits |= bit
+                clauses.append(bits)
         return clauses
 
-    def _implication_prefix(self, own: Any, clauses: list[int]) -> tuple | None:
-        """The part of a program that comes from the implications' clauses alone, which every
-        program with the same ``own`` conditions shares: the unit literals, the binary clauses'
-        adjacency, the distinct long clauses in order, and the long clauses each literal occurs in
-        (the last three sparse, by literal). None where a clause is empty."""
-        hit = self._implication_prefixes.get(own, _MISSING)
-        if hit is not _MISSING:
-            return hit
-        unit_known = 0
-        unit_lits: list[int] = []
-        bin_edges: list[tuple[int, int]] = []
-        bin_adj: dict[int, int] = {}
-        long_clauses: dict[int, int] = {}  # clause -> its index, in order of first occurrence
-        long_starts: list[int] = [0]
-        long_lits: list[int] = []
-        prefix: tuple | None = None
+    @staticmethod
+    def _extend_prefix(
+        clauses: list[int],
+        unit_known: int,
+        bin_adj: dict[int, int],
+        long_clauses: dict[int, int],
+        unit_lits: list[int],
+        bin_edges: list[tuple[int, int]],
+        long_starts: list[int],
+        long_lits: list[int],
+    ) -> tuple | None:
         for clause in clauses:
             if not clause:
-                break
+                return None
             rem = clause & (clause - 1)
             if not rem:
                 unit_known |= clause
@@ -529,8 +564,44 @@ class _CandidateEvaluator:
                     long_lits.append(bit.bit_length() - 1)
                     todo ^= bit
                 long_starts.append(len(long_lits))
-        else:
-            prefix = (unit_known, bin_adj, long_clauses, unit_lits, bin_edges, long_starts, long_lits)
+        return (unit_known, bin_adj, long_clauses, unit_lits, bin_edges, long_starts, long_lits)
+
+    def _implication_prefix(self, own: Any, clauses: list[int]) -> tuple | None:
+        """The part of a program that comes from the implications' clauses alone, which every
+        program with the same ``own`` conditions shares: the unit literals, the binary clauses'
+        adjacency, the distinct long clauses in order, and the long clauses each literal occurs in
+        (the last three sparse, by literal). None where a clause is empty."""
+        hit = self._implication_prefixes.get(own, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        base_bits = self._uncond_imp_bits
+        if base_bits is not _MISSING and base_bits is not None and clauses is base_bits:
+            if self._uncond_imp_prefix is _MISSING:
+                self._uncond_imp_prefix = self._extend_prefix(
+                    base_bits, 0, {}, {}, [], [], [0], []
+                )
+            self._implication_prefixes[own] = self._uncond_imp_prefix
+            return self._uncond_imp_prefix
+        if base_bits is not _MISSING and base_bits is not None and len(clauses) >= len(base_bits):
+            if self._uncond_imp_prefix is _MISSING:
+                self._uncond_imp_prefix = self._extend_prefix(
+                    base_bits, 0, {}, {}, [], [], [0], []
+                )
+            bp = self._uncond_imp_prefix
+            if bp is None:
+                self._implication_prefixes[own] = None
+                return None
+            extra = clauses[len(base_bits):]
+            if not extra:
+                self._implication_prefixes[own] = bp
+                return bp
+            prefix = self._extend_prefix(
+                extra, bp[0], dict(bp[1]), dict(bp[2]),
+                list(bp[3]), list(bp[4]), list(bp[5]), list(bp[6]),
+            )
+            self._implication_prefixes[own] = prefix
+            return prefix
+        prefix = self._extend_prefix(clauses, 0, {}, {}, [], [], [0], [])
         self._implication_prefixes[own] = prefix
         return prefix
 
@@ -551,7 +622,7 @@ class _CandidateEvaluator:
         own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
-            clauses = self._implication_bits[own] = self._clause_bits(self.implications, conditions, roles)
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
         more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
         if more is None:
             self.program_raws[key] = None

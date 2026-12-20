@@ -885,6 +885,32 @@ pub fn references_of_files(
     Ok(out)
 }
 
+/// Read files in parallel and return `(index, missing_terms)` for any file that does not
+/// directly contain all of its required substrings as raw UTF-8 bytes.
+pub fn check_pages_contain_terms(
+    items: &[(String, Vec<String>)],
+) -> Result<Vec<(usize, Vec<String>)>, String> {
+    let per_item: Vec<Option<Vec<String>>> = crate::par::try_map_indexed(
+        items,
+        0,
+        32,
+        |(path, terms)| -> Result<Option<Vec<String>>, String> {
+        let raw = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+        let mut missing = Vec::new();
+        for term in terms {
+            if memchr::memmem::find(&raw, term.as_bytes()).is_none() {
+                missing.push(term.clone());
+            }
+        }
+        Ok(if missing.is_empty() { None } else { Some(missing) })
+    })?;
+    Ok(per_item
+        .into_iter()
+        .enumerate()
+        .filter_map(|(i, m)| m.map(|miss| (i, miss)))
+        .collect())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

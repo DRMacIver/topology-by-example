@@ -6491,21 +6491,38 @@ class Site:
 
     def values_html(self, sid: str, values: list[bool]) -> Markup:
         """A full combination as two short lists: the properties it has and those it lacks."""
+        phrases_cache = self.__dict__.get("_value_phrases_fast")
+        if phrases_cache is None:
+            phrases_cache = self.__dict__["_value_phrases_fast"] = {}
+        phrases = phrases_cache.get(sid)
+        if phrases is None:
+            phrases = phrases_cache[sid] = tuple(self._value_phrases(sid))
         has: list[str] = []
         lacks: list[str] = []
-        for x, v in zip(self._value_phrases(sid), values):
+        h_add, l_add = has.append, lacks.append
+        for x, v in zip(phrases, values):
             if v == True:  # noqa: E712 (as the two lists were chosen)
-                has.append(x)
+                h_add(x)
             elif v == False:  # noqa: E712
-                lacks.append(x)
-        parts = []
+                l_add(x)
+        if has and lacks:
+            return Markup(
+                '<span class="has"><span class="sign" aria-hidden="true">✓</span>'
+                f'<span class="sr-only">Has: </span>{", ".join(has)}</span> '
+                '<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
+                f'<span class="sr-only">Lacks: </span>{", ".join(lacks)}</span>'
+            )
         if has:
-            parts.append('<span class="has"><span class="sign" aria-hidden="true">✓</span>'
-                         f'<span class="sr-only">Has: </span>{", ".join(has)}</span>')
+            return Markup(
+                '<span class="has"><span class="sign" aria-hidden="true">✓</span>'
+                f'<span class="sr-only">Has: </span>{", ".join(has)}</span>'
+            )
         if lacks:
-            parts.append('<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
-                         f'<span class="sr-only">Lacks: </span>{", ".join(lacks)}</span>')
-        return Markup(" ".join(parts))
+            return Markup(
+                '<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
+                f'<span class="sr-only">Lacks: </span>{", ".join(lacks)}</span>'
+            )
+        return Markup("")
 
     @_memo
     def _value_phrases(self, sid: str) -> list[str]:
@@ -6674,20 +6691,36 @@ class Site:
 
     def sparse_proofs(self, sid: str, rv: RowView, root: str) -> Markup:
         """Link matching signed catalogue proofs, including independently derivable facts."""
+        held = self._memo_table("sparse_proofs")
+        ckey = (sid, rv.row, root)
+        hit = held.get(ckey)
+        if hit is not None:
+            return hit
         from ..reuse_evidence import named_support
 
         links = [self.see_lean("slice-witness", f"{sid}/{rv.row}", root, "Proof")]
         if isinstance(rv.expression, str) and self.catalogue:
             study = self.full.slices[sid]
-            signs = dict(zip(study.properties, rv.values, strict=True))
-            signs.update(dict.fromkeys(study.ambient, True))
-            for key, prop, truth in named_support(self.pub, rv.expression, set(signs)):
-                if signs[prop] != truth:
-                    continue
-                entry = self.catalogue.by_id[key]
-                links.append(Markup('<a href="{}">{} ({})</a>').format(
-                    root + entry.page_path, self.name("property", prop), key))
-        return Markup(" · ").join(link for link in links if link)
+            prop_sets = self._memo_table("sparse_prop_sets")
+            prop_set = prop_sets.get(sid)
+            if prop_set is None:
+                prop_set = prop_sets[sid] = set(study.properties) | set(study.ambient)
+            sup_cache = self._memo_table("sparse_named_support")
+            sup_key = (sid, rv.expression)
+            sup = sup_cache.get(sup_key)
+            if sup is None:
+                sup = sup_cache[sup_key] = named_support(self.pub, rv.expression, prop_set)
+            if sup:
+                signs = dict(zip(study.properties, rv.values, strict=True))
+                signs.update(dict.fromkeys(study.ambient, True))
+                by_id = self.catalogue.by_id
+                for key, prop, truth in sup:
+                    if signs[prop] != truth:
+                        continue
+                    entry = by_id[key]
+                    links.append(Markup(f'<a href="{escape(root + entry.page_path)}">{self.name("property", prop)} ({escape(key)})</a>'))
+        out = held[ckey] = Markup(" · ").join(link for link in links if link)
+        return out
 
     def sparse_decision(self, sid: str, rv: RowView, root: str) -> dict:
         """A checked candidate outcome; unmatched candidates are not literature claims. (One
@@ -6704,34 +6737,34 @@ class Site:
         res = self._results[sid][int(rv.row[::-1], 2)]
         kind = "unresolved" if isinstance(res, Unresolved) else rv.kind
         if isinstance(res, Witness):
-            text = Markup("Occurs: for example {}.").format(self.expr_html(res.expression, root))
-            text += Markup(' ') + self.sparse_proofs(sid, rv, root)
+            text = f"Occurs: for example {self.expr_html(res.expression, root)}. {self.sparse_proofs(sid, rv, root)}"
         elif isinstance(res, Independent):
             cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
-            text = Markup("Independent of ZFC. ") + Markup(' ').join(
-                self.conditional_html(cd, root) for cd in cds
+            text = "Independent of ZFC. " + " ".join(
+                str(self.conditional_html(cd, root)) for cd in cds
                 if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted')
         elif isinstance(res, Open):
-            text = Markup("Open: whether this combination occurs is {}.").format(self.link("problem", res.problem, root))
+            text = f"Open: whether this combination occurs is {self.link('problem', res.problem, root)}."
         else:
-            text = Markup("Unresolved: no example or refutation is recorded here. Its status in the literature has not been established.")
+            text = "Unresolved: no example or refutation is recorded here. Its status in the literature has not been established."
         if rv.kind == "expected":
-            text = self.mark_html("expected") + self.awaiting_html(rv.awaiting)
+            text = f"{self.mark_html('expected')}{self.awaiting_html(rv.awaiting)}"
         elif isinstance(res, (Open, Unresolved)):
             cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
-            verified = [cd for cd in cds if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted']
-            if verified:
-                kind = ('conditional' if any(cd.witness_kind == 'witness' for cd in verified)
-                        else 'conditional-refuted')
-                text = Markup(' ').join(self.conditional_html(cd, root) for cd in verified)
-                text += Markup(' Existence in ZFC is not established here.' if kind == 'conditional'
-                               else ' Its status in ZFC is not established here.')
-                if isinstance(res, Open):
-                    text += Markup(' See {}.').format(self.link('problem', res.problem, root))
-            else:
-                for cd in cds:
-                    text += Markup(' ') + self.conditional_html(cd, root)
-        return {"kind": kind, "direction": rv.direction, "html": str(text)}
+            if cds:
+                verified = [cd for cd in cds if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted']
+                if verified:
+                    kind = ('conditional' if any(cd.witness_kind == 'witness' for cd in verified)
+                            else 'conditional-refuted')
+                    text = " ".join(str(self.conditional_html(cd, root)) for cd in verified)
+                    text += (' Existence in ZFC is not established here.' if kind == 'conditional'
+                             else ' Its status in ZFC is not established here.')
+                    if isinstance(res, Open):
+                        text += f" See {self.link('problem', res.problem, root)}."
+                else:
+                    for cd in cds:
+                        text += f" {self.conditional_html(cd, root)}"
+        return {"kind": kind, "direction": rv.direction, "html": text}
 
     def sparse_decide_model(self, sid: str, root: str) -> dict:
         s = self.full.slices[sid]

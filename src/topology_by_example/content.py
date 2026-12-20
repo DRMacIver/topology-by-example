@@ -6266,6 +6266,7 @@ def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
     prefetch_space_rows(c, sids_list)
     known = c.spaces
     rows_cache = c._rows
+    case_cache = c.__dict__.get("_derived_case_cache")
     ac = _axiom_cache(c)
     targets_by_ax: dict[str, list[str]] = {}
     for sid in sids_list:
@@ -6274,6 +6275,10 @@ def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
         row = rows_cache.get((sid, (), True))
         if row is None:
             row = space_row(c, sid)
+        if case_cache is not None:
+            cached = case_cache.get((sid, None))
+            if cached is not None and cached[0] is row:
+                continue
         viable_aids = _case_axioms(c, sid, row, ac)[1]
         for aid in viable_aids:
             literals = (aid, '~' + aid)

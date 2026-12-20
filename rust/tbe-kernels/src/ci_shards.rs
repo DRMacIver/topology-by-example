@@ -395,28 +395,38 @@ impl ShardGraph {
         Ok((tot, mcp, wall))
     }
 
-    fn closure_missing(
+    fn closure_missing_with(
         &self,
         seeds: &[u32],
         in_rem: &[bool],
         in_worker: &[bool],
+        visited_gen: &mut [u32],
+        gen_id: &mut u32,
+        stack: &mut Vec<u32>,
     ) -> Vec<u32> {
-        let mut visited = vec![false; self.n];
-        let mut stack: Vec<u32> = Vec::new();
+        *gen_id = gen_id.wrapping_add(1);
+        if *gen_id == 0 {
+            visited_gen.fill(0);
+            *gen_id = 1;
+        }
+        let g = *gen_id;
+        stack.clear();
         for &s in seeds {
-            if in_rem[s as usize] && !visited[s as usize] {
-                visited[s as usize] = true;
+            let su = s as usize;
+            // `in_worker` is downward-closed in `in_rem`: if `s` is already in `in_worker`,
+            // every ancestor of `s` in `in_rem` is already in `in_worker` too.
+            if in_rem[su] && !in_worker[su] && visited_gen[su] != g {
+                visited_gen[su] = g;
                 stack.push(s);
             }
         }
         let mut missing = Vec::new();
         while let Some(u) = stack.pop() {
-            if !in_worker[u as usize] {
-                missing.push(u);
-            }
+            missing.push(u);
             for &v in &self.deps[u as usize] {
-                if in_rem[v as usize] && !visited[v as usize] {
-                    visited[v as usize] = true;
+                let vu = v as usize;
+                if in_rem[vu] && !in_worker[vu] && visited_gen[vu] != g {
+                    visited_gen[vu] = g;
                     stack.push(v);
                 }
             }
@@ -433,6 +443,35 @@ impl ShardGraph {
         budget: f64,
         max_dup: f64,
         topo_rank_in: Option<&[u32]>,
+    ) -> Result<(Vec<Vec<u32>>, Vec<u32>), String> {
+        let mut sim_scratch = SimScratch::new(self.n);
+        let mut visited_gen = vec![0u32; self.n];
+        let mut gen_id = 0u32;
+        self.pack_wave_cp_first_with(
+            rem_mask,
+            done_mask,
+            speeds,
+            budget,
+            max_dup,
+            topo_rank_in,
+            &mut sim_scratch,
+            &mut visited_gen,
+            &mut gen_id,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn pack_wave_cp_first_with(
+        &self,
+        rem_mask: &[bool],
+        done_mask: &[bool],
+        speeds: &[f64],
+        budget: f64,
+        max_dup: f64,
+        topo_rank_in: Option<&[u32]>,
+        sim_scratch: &mut SimScratch,
+        visited_gen: &mut [u32],
+        gen_id: &mut u32,
     ) -> Result<(Vec<Vec<u32>>, Vec<u32>), String> {
         let owned_rank;
         let topo_rank = match topo_rank_in {
@@ -482,8 +521,9 @@ impl ShardGraph {
 
         let mut cand_workers: Vec<usize> = Vec::with_capacity(k);
         let mut req_owners: Vec<usize> = Vec::new();
-        let mut sim_scratch = SimScratch::new(self.n);
         let mut sim_nodes: Vec<u32> = Vec::new();
+        let mut dfs_stack: Vec<u32> = Vec::new();
+        let mut dup_costs: Vec<f64> = Vec::new();
 
         while let Some(PackItem(_, _, u)) = pq.pop() {
             let uu = u as usize;
@@ -510,16 +550,38 @@ impl ShardGraph {
                 });
                 let mut best_cand: Option<((OrdF64, OrdF64, usize), usize, Vec<u32>)> = None;
                 for &i in &req_owners {
-                    let missing = self.closure_missing(&unbuilt[uu], rem_mask, &wnodes_mask[i]);
+                    let missing = self.closure_missing_with(
+                        &unbuilt[uu],
+                        rem_mask,
+                        &wnodes_mask[i],
+                        visited_gen,
+                        gen_id,
+                        &mut dfs_stack,
+                    );
                     if missing.iter().any(|&x| owner[x as usize] < 0) {
                         continue;
                     }
-                    let dup_costs: Vec<f64> = missing.iter().map(|&x| self.cpu[x as usize]).collect();
+                    dup_costs.clear();
+                    let mut dup_heavy = 0.0f64;
+                    for &x in &missing {
+                        let c = self.cpu[x as usize];
+                        dup_costs.push(c);
+                        if c >= 25.0 {
+                            dup_heavy += c;
+                        }
+                    }
                     let dup_cost = fsum(&dup_costs);
                     if dup_cost > max_dup {
                         continue;
                     }
-                    if ((wcpu[i] + dup_cost + self.cpu[uu]) / EFF_CORES_PER_RUNNER) * speeds[i] > budget {
+                    let tot_cpu = wcpu[i] + dup_cost + self.cpu[uu];
+                    if (tot_cpu / EFF_CORES_PER_RUNNER) * speeds[i] > budget {
+                        continue;
+                    }
+                    // Exact lower bound: sim_4cpu returns wall >= eff_wall.
+                    let u_heavy = if self.cpu[uu] >= 25.0 { self.cpu[uu] } else { 0.0 };
+                    let eff_lb = (tot_cpu + 0.18 * (wheavy[i] + dup_heavy + u_heavy)) / EFF_CORES_PER_RUNNER;
+                    if eff_lb * speeds[i] > budget + 1e-6 {
                         continue;
                     }
                     sim_nodes.clear();
@@ -528,7 +590,7 @@ impl ShardGraph {
                     if !wnodes_mask[i][uu] {
                         sim_nodes.push(u);
                     }
-                    let (_, _, est_w_raw) = self.sim_4cpu_with(&mut sim_scratch, &sim_nodes, Some(topo_rank))?;
+                    let (_, _, est_w_raw) = self.sim_4cpu_with(sim_scratch, &sim_nodes, Some(topo_rank))?;
                     let est_w = est_w_raw * speeds[i];
                     if est_w <= budget {
                         let sc = (OrdF64(dup_cost * speeds[i]), OrdF64(est_w), i);
@@ -611,7 +673,7 @@ impl ShardGraph {
                                 if !wnodes_mask[i][uu] {
                                     sim_nodes.push(u);
                                 }
-                                let (_, _, sim_w) = self.sim_4cpu_with(&mut sim_scratch, &sim_nodes, Some(topo_rank))?;
+                                let (_, _, sim_w) = self.sim_4cpu_with(sim_scratch, &sim_nodes, Some(topo_rank))?;
                                 if sim_w * speeds[i] > budget {
                                     continue;
                                 }
@@ -757,6 +819,7 @@ impl ShardGraph {
             });
         }
 
+        let topo_rank0 = self.topo_rank(&rem0_mask)?;
         let eval_budget = |budget: f64| -> Result<Option<(f64, PlanResult)>, String> {
             let (md1, md) = (24.0f64, 36.0f64);
             let mut rem_mask = rem0_mask.clone();
@@ -769,6 +832,8 @@ impl ShardGraph {
             let mut t_start = elapsed_before_start;
             let mut extra_merge: Vec<u32> = Vec::new();
             let mut sim_scratch = SimScratch::new(self.n);
+            let mut visited_gen = vec![0u32; self.n];
+            let mut gen_id = 0u32;
 
             for wi in start_wave..max_waves {
                 if rem_count == 0 {
@@ -814,18 +879,21 @@ impl ShardGraph {
                     }
                 }
 
-                let (wn, wd) = self.pack_wave_cp_first(
+                let (wn, wd) = self.pack_wave_cp_first_with(
                     &rem_mask,
                     &done_mask,
                     &cur_speeds,
                     budget,
                     if wi == 1 { md1 } else { md },
-                    None,
+                    Some(&topo_rank0),
+                    &mut sim_scratch,
+                    &mut visited_gen,
+                    &mut gen_id,
                 )?;
                 let mut w_wall = 0.0f64;
                 for i in 0..cur_workers.len() {
                     if !wn[i].is_empty() {
-                        let (_, _, sw) = self.sim_4cpu_with(&mut sim_scratch, &wn[i], None)?;
+                        let (_, _, sw) = self.sim_4cpu_with(&mut sim_scratch, &wn[i], Some(&topo_rank0))?;
                         let wall = cur_speeds[i] * sw;
                         if wall > w_wall {
                             w_wall = wall;
@@ -898,12 +966,25 @@ impl ShardGraph {
         let mut rem_count = rem0.len();
         let mut done_mask = done0_mask;
         let mut waves_out = Vec::new();
+        let mut sim_scratch = SimScratch::new(self.n);
+        let mut visited_gen = vec![0u32; self.n];
+        let mut gen_id = 0u32;
         for wi in start_wave..max_waves {
             if rem_count == 0 {
                 break;
             }
             let b = if wi == max_waves - 1 { 1e9 } else { fallback_budget };
-            let (wn, wd) = self.pack_wave_cp_first(&rem_mask, &done_mask, speeds, b, 80.0, None)?;
+            let (wn, wd) = self.pack_wave_cp_first_with(
+                &rem_mask,
+                &done_mask,
+                speeds,
+                b,
+                80.0,
+                Some(&topo_rank0),
+                &mut sim_scratch,
+                &mut visited_gen,
+                &mut gen_id,
+            )?;
             for &u in &wd {
                 done_mask[u as usize] = true;
                 if rem_mask[u as usize] {

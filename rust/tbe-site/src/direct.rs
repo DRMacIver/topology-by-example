@@ -896,9 +896,26 @@ pub fn render_catalogue_problem(
     }
     out.push('\n');
 
-    out.push_str("<section class=\"op-section\" aria-labelledby=\"statement-h\">\n  <h2 id=\"statement-h\">Mathematical statement</h2>\n  <p class=\"op-statement-prose\">");
+    out.push_str("<section class=\"op-section\" aria-labelledby=\"statement-h\">\n  ");
+    let stmt_start = out.len();
+    out.push_str("<h2 id=\"statement-h\">Mathematical statement</h2>\n  <p class=\"op-statement-prose\">");
     write_notation(&mut out, as_str(&get(p, "statement_prose")), tables, lint, host, cache)?;
-    out.push_str("</p>\n");
+    out.push_str("</p>");
+    let stmt_end = out.len();
+    if !out[stmt_start..stmt_end]
+        .bytes()
+        .any(|b| matches!(b, b'{' | b'%' | b'\r'))
+    {
+        regions.push(Region {
+            start: stmt_start,
+            end: stmt_end,
+            links: Vec::new(),
+            ids: vec![("statement-h".to_string(), 0)],
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    }
+    out.push('\n');
     let mq_val = get(p, "model_question");
     let mq = as_str(&mq_val);
     if mq == "consistent_not" {
@@ -1079,7 +1096,9 @@ pub fn render_catalogue_problem(
             whole: true,
         });
     }
-    out.push_str("\n\n<section class=\"op-section\" aria-labelledby=\"lean-h\">\n  <h2 id=\"lean-h\">Lean 4 statement to prove</h2>\n  <p class=\"op-lean-meta\">\n    Declaration: <code>");
+    out.push_str("\n\n<section class=\"op-section\" aria-labelledby=\"lean-h\">\n  ");
+    let lean_hdr_start = out.len();
+    out.push_str("<h2 id=\"lean-h\">Lean 4 statement to prove</h2>\n  <p class=\"op-lean-meta\">\n    Declaration: <code>");
     let lean_name_val = get(p, "lean_name");
     let lean_name = as_str(&lean_name_val);
     write_escaped(&mut out, lean_name);
@@ -1089,12 +1108,38 @@ pub fn render_catalogue_problem(
     let _ = format_value(&mut out, &get(p, "lean_line"));
     out.push_str(")\n");
     let lean_href = get(p, "lean_href");
+    let mut lean_hdr_links = Vec::new();
+    let mut lean_hdr_clean = true;
     if lean_href.is_true() {
-        out.push_str("· <a href=\"");
-        write_escaped(&mut out, as_str(&lean_href));
+        let lh = as_str(&lean_href);
+        out.push_str("· ");
+        let a_off = (out.len() - lean_hdr_start) as u32;
+        out.push_str("<a href=\"");
+        write_escaped(&mut out, lh);
         out.push_str("\">See full module in Lean</a>");
+        if is_clean_attr(lh) {
+            lean_hdr_links.push((lh.to_string(), a_off));
+        } else {
+            lean_hdr_clean = false;
+        }
     }
-    out.push_str("  </p>\n  <pre class=\"lean-code\"><code>");
+    out.push_str("  </p>");
+    let lean_hdr_end = out.len();
+    if lean_hdr_clean
+        && !out[lean_hdr_start..lean_hdr_end]
+            .bytes()
+            .any(|b| matches!(b, b'{' | b'%' | b'\r'))
+    {
+        regions.push(Region {
+            start: lean_hdr_start,
+            end: lean_hdr_end,
+            links: lean_hdr_links,
+            ids: vec![("lean-h".to_string(), 0)],
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    }
+    out.push_str("\n  <pre class=\"lean-code\"><code>");
     let lean_html_val = get(p, "lean_html");
     if let (Some(lc), Some((hl, chars))) = (
         lean_html_val.downcast_object_ref::<crate::pages::LeanCode>(),

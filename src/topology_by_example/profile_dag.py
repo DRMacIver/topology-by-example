@@ -1411,16 +1411,24 @@ def _unary_transfer_clauses(
     op_id: str,
     arg_offset: int,
     res_offset: int,
+    *,
+    own_only: bool = False,
 ) -> list[Clause]:
-    """Extract only the transfer clauses of unary ``op_id`` mapped to ``(arg_offset, res_offset)``."""
+    """Extract the clauses of unary ``op_id`` mapped to ``(arg_offset, res_offset)``.
+
+    When ``own_only`` is true, only the operator's non-theory transfer clauses
+    (``op.own_clauses``) are shifted — skipping the two full ZFC theory copies
+    that callers already include once in their shared solver base.
+    """
     op = engine.operators[op_id]
     if op.arity != 1:
         raise ValueError(f"Expected unary operator, got {op_id} (arity={op.arity})")
+    src = op.own_clauses if own_only else op.clauses
     n = op.n_props
     if res_offset - arg_offset == n:  # the same shift of the argument and of the result
-        return list(op.clauses) if arg_offset == 0 else _shift_clauses_cached(engine, op.clauses, arg_offset)
+        return list(src) if arg_offset == 0 else _shift_clauses_cached(engine, src, arg_offset)
     out: list[Clause] = []
-    for cl in op.clauses:
+    for cl in src:
         out.append(tuple([
             (arg_offset + l if l > 0 else -(arg_offset - l))
             if -n <= l <= n
@@ -1461,24 +1469,52 @@ def verify_symbolic_reduction(
     # clauses are held once, the clauses peculiar to an inverse operator carry the negation of
     # a selector variable of that operator, and each call assumes its own operator's selector
     # (and the negations of the others, so that their clauses are satisfied at once).
+    #
+    # Variable layout (k = len(target_props)):
+    #   1..6n          : 6 copies of the theory (X1, Q1, Y1, X2, Q2, Y2)
+    #   6n+1, 6n+2     : tie_q, tie_f (6-copy agreement selectors)
+    #   6n+3           : any_rt  (s3 gate: ⋁ d_rt[i], where d_rt[i] -> (vx_i != vy_i))
+    #   6n+4           : any_inv (s6 gate: ⋁ d_inv[i], where d_inv[i] -> (y1_i != y2_i))
+    #   6n+5           : any_fwd (s6 gate: ⋁ d_fwd[i], where d_fwd[i] -> (q1_i != q2_i))
+    #   6n+6 .. +3k-1  : d_rt[0..k-1], d_inv[0..k-1], d_fwd[0..k-1]
+    #   6n+6+3k ..     : per-inverse-operator selectors
+    # One-directional indicators `d -> (a != b)` (only the 2 clauses `(-a, -b, -d)` and `(a, b, -d)`)
+    # let us assume `-d` for already-found mismatches without constraining `a == b`!
+    k = len(target_props)
+    tie_q, tie_f = 6 * n + 1, 6 * n + 2
+    any_rt, any_inv, any_fwd = 6 * n + 3, 6 * n + 4, 6 * n + 5
+    d_rt_base = 6 * n + 6
+    d_inv_base = d_rt_base + k
+    d_fwd_base = d_inv_base + k
+    sel_base = d_fwd_base + k
+
     key = (canonical_op, tuple(ambient), tuple(target_props))
     state = engine._reduction_solvers.get(key)
     if state is None:
-        # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n)
-        # (each operator's clauses hold the theory of its argument and of its result, so the
-        # copies of the theory about X and about Q come more than once: kept once)
-        common = list(dict.fromkeys([
-            *th.zfc_clauses, *amb_units,
-            *_unary_transfer_clauses(engine, canonical_op, 0, n),
+        # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n).
+        # The three shifted copies of `th.zfc_clauses` use pairwise-disjoint variable blocks,
+        # and `canonical_op.own_clauses` contains only clauses not already in copies 0/1.
+        canon_own = _unary_transfer_clauses(engine, canonical_op, 0, n, own_only=True)
+        zfc_01 = engine._theory_copies.get(1)
+        if zfc_01 is None:
+            zfc_01 = [*th.zfc_clauses, *_shift_clauses_cached(engine, th.zfc_clauses, n)]
+        common: list[Clause] = [
+            *zfc_01,
             *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
-        ]))
+            *amb_units,
+            *canon_own,
+        ]
+        t_vars = tuple(th.var[p] for p in target_props)
         state = engine._reduction_solvers[key] = {
-            "common": common, "common_set": frozenset(common), "selectors": {}, "extra": {}, "solvers": {},
+            "common": common,
+            "t_vars": t_vars,
+            "selectors": {},
+            "extra": {},
+            "solvers": {},
         }
     solvers: dict[str, Solver] = state["solvers"]
     selectors: dict[str, int] = state["selectors"]
-    # the selector variables of the two ways of tying the copies of a 6-copy solver together
-    tie_q, tie_f = 6 * n + 1, 6 * n + 2
+    t_vars: tuple[int, ...] = state["t_vars"]
 
     def guarded(op: str, doubled: bool) -> list[Clause]:
         """The clauses of the inverse operator ``op`` that the common part does not hold,
@@ -1491,12 +1527,12 @@ def verify_symbolic_reduction(
         return out
 
     if inverse_op not in selectors:
-        common_set = state["common_set"]
-        state["extra"][inverse_op] = [
-            cl for cl in dict.fromkeys(_unary_transfer_clauses(engine, inverse_op, n, 2 * n))
-            if cl not in common_set
-        ]
-        selectors[inverse_op] = 6 * n + 3 + len(selectors)
+        # `common` already holds all ZFC clauses on copies 1 (n) and 2 (2n), so only
+        # `inverse_op.own_clauses` shifted to (n, 2n) are new.
+        state["extra"][inverse_op] = _unary_transfer_clauses(
+            engine, inverse_op, n, 2 * n, own_only=True
+        )
+        selectors[inverse_op] = sel_base + len(selectors)
         for name, held in solvers.items():
             held.append_formula(guarded(inverse_op, name == "s6"))
     select = [selectors[inverse_op], *(-v for op, v in selectors.items() if op != inverse_op)]
@@ -1508,13 +1544,39 @@ def verify_symbolic_reduction(
         s = solvers.get(name)
         if s is None:
             clauses: list[Clause] = list(state["common"])
-            if name == "s6":
+            if name == "s3":
+                if k:
+                    disj = [-any_rt]
+                    for i, vx in enumerate(t_vars):
+                        vy = vx + 2 * n
+                        d = d_rt_base + i
+                        clauses.append((-vx, -vy, -d))
+                        clauses.append((vx, vy, -d))
+                        disj.append(d)
+                    clauses.append(tuple(disj))
+            else:
                 clauses.extend(_shift_clauses_cached(engine, state["common"], 3 * n))
                 for tie, tied in ((tie_q, n), (tie_f, 0)):
-                    for p in target_props:
-                        a, b = th.var[p] + tied, th.var[p] + tied + 3 * n
+                    for v in t_vars:
+                        a, b = v + tied, v + tied + 3 * n
                         clauses.append((-a, b, -tie))
                         clauses.append((-b, a, -tie))
+                if k:
+                    disj_inv = [-any_inv]
+                    disj_fwd = [-any_fwd]
+                    for i, v in enumerate(t_vars):
+                        y1, y2 = v + 2 * n, v + 5 * n
+                        di = d_inv_base + i
+                        clauses.append((-y1, -y2, -di))
+                        clauses.append((y1, y2, -di))
+                        disj_inv.append(di)
+                        q1, q2 = v + n, v + 4 * n
+                        df = d_fwd_base + i
+                        clauses.append((-q1, -q2, -df))
+                        clauses.append((q1, q2, -df))
+                        disj_fwd.append(df)
+                    clauses.append(tuple(disj_inv))
+                    clauses.append(tuple(disj_fwd))
             for op in selectors:
                 clauses.extend(guarded(op, name == "s6"))
             s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
@@ -1526,46 +1588,52 @@ def verify_symbolic_reduction(
     s3 = solver("s3")
     # Must be non-vacuously satisfiable (otherwise guard is empty, still trivially sound but useless)
     # Check 1a: guard(X) implies ¬canonical_lit(X)
-    if s3.solve(assumptions=[*guard_3, canon_l]):
+    if s3.solve(assumptions=[*guard_3, -any_rt, canon_l]):
         return False, ["<guard_overlaps_canonical>"], False
     # Check 1b: guard(X) implies canonical_lit(Q)
     q_canon_l = (abs(canon_l) + n) * (1 if canon_l > 0 else -1)
-    if s3.solve(assumptions=[*guard_3, -q_canon_l]):
+    if s3.solve(assumptions=[*guard_3, -any_rt, -q_canon_l]):
         return False, ["<canonical_op_misses_canonical_lit>"], False
     # Check 1c: ambient(Y) must also hold on Y = G(Q)
     for (al,) in amb_units:
         y_al = (abs(al) + 2 * n) * (1 if al > 0 else -1)
-        if s3.solve(assumptions=[*guard_3, -y_al]):
+        if s3.solve(assumptions=[*guard_3, -any_rt, -y_al]):
             return False, ["<ambient_not_preserved>"], False
 
-    # Check 2: exact round-trip identity on ALL target_props
-    mismatches: list[str] = []
-    for p in target_props:
-        vx = th.var[p]
-        vy = vx + 2 * n
-        if s3.solve(assumptions=[*guard_3, vx, -vy]) or s3.solve(assumptions=[*guard_3, -vx, vy]):
-            mismatches.append(p)
-    if mismatches:
-        return False, mismatches, False
+    # Check 2: exact round-trip identity on ALL target_props.
+    # Harvest all mismatching target_props from each SAT model while disabling their
+    # one-directional indicator `-d_rt[i]` (which leaves `vx_i, vy_i` unconstrained).
+    if k:
+        found_idx: set[int] = set()
+        assumps_rt = [*guard_3, any_rt]
+        while s3.solve(assumptions=assumps_rt):
+            model = s3.get_model()
+            assert model is not None
+            added = False
+            for i, vx in enumerate(t_vars):
+                if i not in found_idx and (model[vx - 1] > 0) != (model[vx + 2 * n - 1] > 0):
+                    found_idx.add(i)
+                    assumps_rt.append(-(d_rt_base + i))
+                    added = True
+            if not added:
+                break
+        if found_idx:
+            return False, [target_props[i] for i in sorted(found_idx)], False
 
     # Check 3: inverse-determinism on target_props over Q = F(X)
     # Two copies (X1, Q1, Y1) at offsets (0, n, 2n) and (X2, Q2, Y2) at offsets (3n, 4n, 5n)
     # constrained so Q1 and Q2 agree on all target_props -> Y1 and Y2 must agree on all target_props!
     s6 = solver("s6")
-    for p in target_props:
-        y1 = th.var[p] + 2 * n
-        y2 = th.var[p] + 5 * n
-        if s6.solve(assumptions=[*guard_6q, y1, -y2]) or s6.solve(assumptions=[*guard_6q, -y1, y2]):
-            return False, [f"<inv_nondet:{p}>"], False
+    if k and s6.solve(assumptions=[*guard_6q, any_inv, -any_fwd]):
+        model = s6.get_model()
+        assert model is not None
+        for i, v in enumerate(t_vars):
+            if (model[v + 2 * n - 1] > 0) != (model[v + 5 * n - 1] > 0):
+                return False, [f"<inv_nondet:{target_props[i]}>"], False
+        return False, [f"<inv_nondet:{target_props[0]}>"], False
 
     # Optional bonus check: is forward map F also deterministic on target_props (literal 1-to-1 SCC)?
-    det_fwd = True
-    for p in target_props:
-        q1 = th.var[p] + n
-        q2 = th.var[p] + 4 * n
-        if s6.solve(assumptions=[*guard_6f, q1, -q2]) or s6.solve(assumptions=[*guard_6f, -q1, q2]):
-            det_fwd = False
-            break
+    det_fwd = not (k and s6.solve(assumptions=[*guard_6f, -any_inv, any_fwd]))
 
     return True, [], det_fwd
 

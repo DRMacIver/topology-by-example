@@ -848,14 +848,30 @@ def test_front_page_and_navigation(built, content):
 def test_lean_pages_link_to_original_terms(built):
     site = built.site
     assert not any(m.name.startswith("TopologyByExample.Generated.") for m in site.lean_modules)
+    out_str = str(built.out)
+    check_items: list[tuple[str, list[str]]] = []
+    pages: list[str] = []
     for page, terms in site.terms.items():
         ids = site.scans[page].ids
         assert all(anchor in ids for anchor in terms)
-        raw = (built.out / page).read_text(encoding="utf-8")
-        missing = [term for _, term in terms.values() if term not in raw and html_lib.escape(term) not in raw]
-        if missing:
-            unescaped = html_lib.unescape(raw)
-            assert all(term in unescaped for term in missing)
+        pages.append(page)
+        check_items.append((f"{out_str}/{page}", [term for _, term in terms.values()]))
+    native_check = getattr(_query, "check_pages_contain_terms", None)
+    if native_check is not None:
+        misses = native_check(check_items)
+        for idx, missing in misses:
+            raw = (built.out / pages[idx]).read_text(encoding="utf-8")
+            still = [term for term in missing if html_lib.escape(term) not in raw]
+            if still:
+                unescaped = html_lib.unescape(raw)
+                assert all(term in unescaped for term in still)
+    else:
+        for page, (_, term_list) in zip(pages, check_items):
+            raw = (built.out / page).read_text(encoding="utf-8")
+            missing = [term for term in term_list if term not in raw and html_lib.escape(term) not in raw]
+            if missing:
+                unescaped = html_lib.unescape(raw)
+                assert all(term in unescaped for term in missing)
 
 
 @pytest.mark.integration
