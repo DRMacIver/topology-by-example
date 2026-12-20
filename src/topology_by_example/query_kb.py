@@ -261,10 +261,14 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
     known = _READ.get("solutions")
     if known is not None and known[0] == signature:
         return known[1]
-    from .open_problems import solution_closes
+    from .open_problems import load_solutions, solution_closes
 
     resolved: set[str] = set()
     directory = str(sol_dir)
+    if len(files) >= 50:
+        first = files[0]
+        if solution_closes(directory, first[0], first[1], first[2]) is None:
+            load_solutions(sol_dir)
     for name, mtime_ns, size in files:
         stem = name[:-len(".yaml")]
         # (what the catalogue's loader read of the file, if it read it as it is now)
@@ -1856,6 +1860,21 @@ def compile_kb(
         except ImportError:
             pass
 
+    from .content import STATUS_RANK, prefetch_space_rows
+
+    # Prefetch all ZFC space rows in parallel Rust threads before iterating.
+    zfc_sids = [
+        sid for sid, sp in content.spaces.items()
+        if (not lean_only or sp.lean) and not space_requirements(content, sid)
+    ]
+    prefetch_space_rows(content, zfc_sids)
+    allowed_mask = 0
+    for st in allowed_statuses:
+        r = STATUS_RANK.get(st, -1)
+        if r >= 0:
+            allowed_mask |= 1 << r
+    table_prop_maps: dict[int, list[int | None]] = {}
+
     spaces = []
     for sid, sp in content.spaces.items():
         if lean_only and not sp.lean:
@@ -1873,7 +1892,25 @@ def compile_kb(
         sp_lean_text_parts = [sp.lean.get("type", "") if sp.lean else ""]
 
         if row is not None:
-            if row_props is not None:
+            native = None if kb_reference() else row.__dict__.get("_native")
+            if native is not None and hasattr(native[1], "kb_derived_props") and "derivations" not in row.__dict__:
+                given, result, tbl_prop_index, table = native
+                for pid, deriv in given.items():
+                    if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
+                        pi = prop_index.get(pid)
+                        if pi is not None:
+                            (pos_props if deriv.value else neg_props).append(pi)
+                tid = id(table)
+                pmap = table_prop_maps.get(tid)
+                if pmap is None:
+                    pmap = [None] * len(tbl_prop_index)
+                    for pid, idx in tbl_prop_index.items():
+                        pmap[idx] = prop_index.get(pid)
+                    table_prop_maps[tid] = pmap
+                dpos, dneg = result.kb_derived_props(pmap, allowed_mask)
+                pos_props.extend(dpos)
+                neg_props.extend(dneg)
+            elif row_props is not None:
                 pos_props, neg_props = row_props(row.derivations, prop_index, allowed_statuses)
             else:
                 for pid, deriv in row.derivations.items():

@@ -344,11 +344,34 @@ impl UnitPropagator {
             let mark = self.trail.len();
             if self.assume(shared) {
                 let kept = self.trail.len();
-                for (slot, assumptions) in out.iter_mut().zip(each) {
-                    if self.assume(assumptions) {
-                        *slot = self.read_edge(mark, offset, ambient, targets);
+                let nthreads = if each.len() >= 128 {
+                    crate::par::thread_count(each.len(), 0, 64)
+                } else {
+                    1
+                };
+                if nthreads <= 1 {
+                    for (slot, assumptions) in out.iter_mut().zip(each) {
+                        if self.assume(assumptions) {
+                            *slot = self.read_edge(mark, offset, ambient, targets);
+                        }
+                        self.undo_to(kept);
                     }
-                    self.undo_to(kept);
+                } else {
+                    let base = &*self;
+                    let chunk_size = each.len().div_ceil(nthreads);
+                    std::thread::scope(|scope| {
+                        for (out_chunk, in_chunk) in out.chunks_mut(chunk_size).zip(each.chunks(chunk_size)) {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                for (slot, assumptions) in out_chunk.iter_mut().zip(in_chunk) {
+                                    if local.assume(assumptions) {
+                                        *slot = local.read_edge(mark, offset, ambient, targets);
+                                    }
+                                    local.undo_to(kept);
+                                }
+                            });
+                        }
+                    });
                 }
             }
         }

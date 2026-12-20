@@ -182,6 +182,8 @@ impl<'a> Parser<'a> {
                 }
             } else if matches!(value, "|" | "|-" | ">" | ">-") {
                 self.block_scalar(indent, value)?
+            } else if value.starts_with('\'') && inline(value).is_err() {
+                self.multiline_single_quoted(indent, value)?
             } else {
                 let v = inline(value)?;
                 self.no_continuation(indent)?;
@@ -285,6 +287,74 @@ impl<'a> Parser<'a> {
         }
         self.i = j;
         Ok(Node::Str(out))
+    }
+
+    /// A single-quoted scalar that spans multiple lines (`'foo\n  bar'`), with YAML 1.1 folding:
+    /// `''` unescapes to `'`, trailing spaces before a line break and leading indentation on the
+    /// next line are stripped, a single line break becomes `' '`, and `k >= 2` line breaks become
+    /// `k - 1` newlines. Every continuation line must be indented more than `indent`.
+    fn multiline_single_quoted(&mut self, indent: usize, first: &str) -> R<Node> {
+        // Parse the unclosed portion on the opening line (starts with `'`).
+        let mut out = String::new();
+        let parse_segment = |seg: &str, out: &mut String| -> R<bool> {
+            let b = seg.as_bytes();
+            let mut k = 0;
+            while k < b.len() {
+                if b[k] == b'\'' {
+                    if b.get(k + 1) == Some(&b'\'') {
+                        out.push('\'');
+                        k += 2;
+                    } else if k + 1 == b.len() {
+                        return Ok(true);
+                    } else {
+                        return no("text after single-quoted scalar");
+                    }
+                } else {
+                    let s = k;
+                    while k < b.len() && b[k] != b'\'' {
+                        k += 1;
+                    }
+                    out.push_str(&seg[s..k]);
+                }
+            }
+            Ok(false)
+        };
+        if parse_segment(&first[1..], &mut out)? {
+            // Closed on the first line — shouldn't happen since `inline` already tried.
+            return no("single-line single-quoted");
+        }
+        // Strip trailing spaces from the opening line before the fold break.
+        let trimmed_len = out.trim_end_matches(' ').len();
+        out.truncate(trimmed_len);
+        let mut blank = 0usize;
+        while self.i < self.lines.len() {
+            let (line_indent, line_text) = (self.lines[self.i].indent, self.lines[self.i].text);
+            if line_text.is_empty() {
+                blank += 1;
+                self.i += 1;
+                continue;
+            }
+            if line_indent <= indent {
+                return no("unclosed single-quoted scalar");
+            }
+            if blank == 0 {
+                out.push(' ');
+            } else {
+                for _ in 0..blank {
+                    out.push('\n');
+                }
+            }
+            blank = 0;
+            self.i += 1;
+            let closed = parse_segment(line_text, &mut out)?;
+            if closed {
+                self.no_continuation(indent)?;
+                return Ok(Node::Str(out));
+            }
+            let trimmed_len = out.trim_end_matches(' ').len();
+            out.truncate(trimmed_len);
+        }
+        no("unclosed single-quoted scalar")
     }
 }
 
@@ -618,6 +688,13 @@ mod tests {
         assert_eq!(
             parse("a: >-\n  foo\n    bar\n\n  baz\n").unwrap(),
             Node::Map(vec![(s("a"), s("foo\n  bar\n\nbaz"))])
+        );
+        assert_eq!(
+            parse("notes: 'hello ''world''\n  second line\n\n  third'\nb: 1\n").unwrap(),
+            Node::Map(vec![
+                (s("notes"), s("hello 'world' second line\nthird")),
+                (s("b"), Node::Int(1)),
+            ])
         );
     }
 

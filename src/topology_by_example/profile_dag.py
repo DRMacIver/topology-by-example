@@ -534,6 +534,9 @@ class CompiledOperator:
         return v if value else -v
 
 
+_THEORY_COPIES_CACHE: dict[tuple[int, int, int], tuple[tuple[Clause, ...], frozenset[Clause], list[Clause]]] = {}
+
+
 class OperatorEngine:
     """Evaluates Lean-verified unary operators and binary sections via SAT propagation."""
 
@@ -582,12 +585,22 @@ class OperatorEngine:
         def theory_at(arity: int) -> tuple[frozenset[Clause], list[Clause]]:
             held = theory_copies.get(arity)
             if held is None:
-                copies = {
-                    tuple((l + offset if l > 0 else l - offset) for l in cl)
-                    for offset in ((0, n, 2 * n) if arity == 2 else (0, n))
-                    for cl in self.theory.zfc_clauses
-                }
-                held = theory_copies[arity] = (frozenset(copies), sorted(copies))
+                zfc = self.theory.zfc_clauses
+                ckey = (id(zfc), n, arity)
+                cached = _THEORY_COPIES_CACHE.get(ckey)
+                if cached is not None and cached[0] is zfc:
+                    held = theory_copies[arity] = (cached[1], cached[2])
+                else:
+                    copies = {
+                        tuple((l + offset if l > 0 else l - offset) for l in cl)
+                        for offset in ((0, n, 2 * n) if arity == 2 else (0, n))
+                        for cl in zfc
+                    }
+                    fset, s_list = frozenset(copies), sorted(copies)
+                    if len(_THEORY_COPIES_CACHE) > 8:
+                        _THEORY_COPIES_CACHE.clear()
+                    _THEORY_COPIES_CACHE[ckey] = (zfc, fset, s_list)
+                    held = theory_copies[arity] = (fset, s_list)
             return held
 
         for op_id, op in sorted(self.content.operators.items()):
@@ -2478,8 +2491,10 @@ SpaceRowCache = list[tuple[str, bool, dict[str, bool]]]
 
 def precompute_space_rows(c: Content) -> SpaceRowCache:
     """Compute ``(space_id, is_zfc, values_dict)`` once for every space in ``c``."""
+    from .content import prefetch_space_rows
     from .profile_seeds import named_rows
 
+    prefetch_space_rows(c, c.spaces)
     return list(named_rows(c))
 
 

@@ -3802,20 +3802,39 @@ def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[st
     those of a characterisation that lists the space itself; ``induced=False`` gives the row from
     the content's own implications and transfer theorems only, from which the induced clauses are
     computed (so there is no circularity)."""
-    axioms = tuple(sorted(axiom_closure(c, (*axioms, *space_requirements(c, sid)))))
     cache = c._rows
-    key = (sid, axioms, induced)
-    if key in cache:
-        return cache[key]
+    sp = c.spaces.get(sid)
+    if not axioms and sp is not None and not sp.requires and not sp.args:
+        key = (sid, (), induced)
+        row = cache.get(key)
+        if row is not None:
+            return row
+        axioms_t: tuple[str, ...] = ()
+    else:
+        raw_reqs = space_requirements(c, sid)
+        if not axioms and not raw_reqs:
+            axioms_t = ()
+        else:
+            raw_tuple = tuple(axioms) if not raw_reqs else (*axioms, *raw_reqs)
+            acache = _axiom_cache(c)
+            ctbl = acache["closure_of"]
+            cached_t = ctbl.get(raw_tuple)
+            if cached_t is None:
+                cached_t = ctbl[raw_tuple] = tuple(sorted(axiom_closure(c, raw_tuple)))
+            axioms_t = cached_t
+        key = (sid, axioms_t, induced)
+        row = cache.get(key)
+        if row is not None:
+            return row
     if sid in _stack:
         raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
-    if any("~" + a in axioms for a in axioms if not a.startswith("~")):
+    if any("~" + a in axioms_t for a in axioms_t if not a.startswith("~")):
         row = Row(sid, contradictions=["construction requirements contradict the supplied axioms"])
         cache[key] = row
         return row
     sp = c.spaces[sid]
-    args = [space_row(c, a, axioms, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
-    row = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, induced)
+    args = [space_row(c, a, axioms_t, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
+    row = _combine(sid, _asserted_facts(sp, axioms_t, c), args, sp.operator, c, axioms_t, induced)
     cache[key] = row
     return row
 
@@ -5094,11 +5113,12 @@ def _axiom_cache(c: Content) -> dict:
     cache = c.__dict__.get("_axiom_cache")
     if cache is not None:
         # (asked hundreds of thousands of times in a build. The key holds the records themselves:
-        # lists compare by identity first, and a record replaced by an equal one changes nothing)
+        # compare by identity first before falling back to equality)
         n_theorems, n_axioms, token, axioms, consistency = cache["key"]
         if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and token is row_tok
-                and len(consistency) == len(c.consistency) and consistency == c.consistency
-                and axioms == list(c.axioms.values())):
+                and len(consistency) == len(c.consistency)
+                and (all(a is b for a, b in zip(consistency, c.consistency)) or consistency == c.consistency)
+                and (all(a is b for a, b in zip(axioms, c.axioms.values())) or axioms == list(c.axioms.values()))):
             return cache
     key = (len(c.theorems), len(c.axioms), row_tok, list(c.axioms.values()), list(c.consistency))
     impl = [t.axiom_implication for t in c.theorems.values()
@@ -5110,6 +5130,7 @@ def _axiom_cache(c: Content) -> dict:
         "key": key,
         "impl": impl,
         "consequences": {},
+        "closure_of": {},
         "consistent_reaches": None,
         "consistency_results": {},
         "thm_axiom_sets": thm_axiom_sets,

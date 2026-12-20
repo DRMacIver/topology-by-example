@@ -1036,6 +1036,61 @@ impl<'a> ProverState<'a> {
                         .clone();
                     self.prove_signed_atom(&cached_env, atom, positive)
                 }
+                Atom::CardCmp { left, right, .. } => {
+                    let mut single_space: Option<&SpaceExpr> = None;
+                    let mut only_one = true;
+                    fn visit_card<'a>(
+                        e: &'a CardExpr,
+                        slot: &mut Option<&'a SpaceExpr>,
+                        ok: &mut bool,
+                    ) {
+                        match e {
+                            CardExpr::Func { space, .. } => {
+                                if let Some(prev) = *slot {
+                                    if *prev != **space {
+                                        *ok = false;
+                                    }
+                                } else {
+                                    *slot = Some(space);
+                                }
+                            }
+                            CardExpr::Pow { base, exp } => {
+                                visit_card(base, slot, ok);
+                                visit_card(exp, slot, ok);
+                            }
+                            CardExpr::Mul { left, right }
+                            | CardExpr::Max { left, right }
+                            | CardExpr::Min { left, right } => {
+                                visit_card(left, slot, ok);
+                                visit_card(right, slot, ok);
+                            }
+                            CardExpr::Succ { inner } => {
+                                visit_card(inner, slot, ok);
+                            }
+                            CardExpr::Const { .. } | CardExpr::Var { .. } | CardExpr::Nat { .. } => {}
+                        }
+                    }
+                    visit_card(left, &mut single_space, &mut only_one);
+                    visit_card(right, &mut single_space, &mut only_one);
+                    if only_one {
+                        if let Some(space) = single_space {
+                            let cached_env = self
+                                .space_env_cache
+                                .entry(space.clone())
+                                .or_insert_with(|| {
+                                    let mut e = env.clone();
+                                    e.intern_space(space, self.kb);
+                                    e
+                                })
+                                .clone();
+                            self.prove_signed_atom(&cached_env, atom, positive)
+                        } else {
+                            self.prove_signed_atom(env, atom, positive)
+                        }
+                    } else {
+                        self.prove_signed_atom(env, atom, positive)
+                    }
+                }
                 _ => self.prove_signed_atom(env, atom, positive),
             };
             self.atom_cache.insert(key, res.clone());

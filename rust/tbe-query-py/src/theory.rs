@@ -857,6 +857,26 @@ impl PyRowResult {
         Ok(dict)
     }
 
+    /// Return `(pos_props, neg_props)` for derived facts whose status rank is in `allowed_mask`
+    /// (bit `rank`), mapped through `prop_map[table_prop_idx] -> Option<kb_prop_idx>`, preserving
+    /// exact `derived` insertion order without materializing Python `Derivation` objects.
+    fn kb_derived_props(&self, prop_map: Vec<Option<usize>>, allowed_mask: u8) -> (Vec<usize>, Vec<usize>) {
+        let mut pos = Vec::new();
+        let mut neg = Vec::new();
+        for &(prop, value, status, _) in &self.derived {
+            if status >= 0 && (allowed_mask & (1u8 << (status as u8))) != 0 {
+                if let Some(Some(pi)) = prop_map.get(prop as usize) {
+                    if value {
+                        pos.push(*pi);
+                    } else {
+                        neg.push(*pi);
+                    }
+                }
+            }
+        }
+        (pos, neg)
+    }
+
     /// Add the derived values to the dict ``into`` by property id, in order, each a derivation
     /// (as `Grounding.row` does: see there for ``make``, ``statuses`` and ``fields``).
     #[pyo3(signature = (into, make, statuses, fields=None))]

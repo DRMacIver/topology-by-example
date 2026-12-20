@@ -1650,8 +1650,9 @@ def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
     native = compile_kb_json(subset, lean_only=False, use_cache=False)
     with monkeypatch.context() as m:
         m.setenv("TBX_KB_REFERENCE", "1")
-        for module, name in ((content_lean, "_DECL_INDEX_CACHE"), (content_lean, "_DECL_SIGS_CACHE"),
-                             (query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
+        # LeanIndex parity is checked directly in test_lean_index_kernel; keep its index cache
+        # here so this test verifies kb_row_props, json_dumps, and _catalogue_shapes cleanly.
+        for module, name in ((query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
             m.setattr(module, name, {})
         reference = compile_kb_json(subset, lean_only=False, use_cache=False)
     assert native.encode("utf-8") == reference.encode("utf-8")
