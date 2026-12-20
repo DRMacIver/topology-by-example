@@ -312,6 +312,7 @@ manifests and their release files passed validation. The ten papers run to
 30,314 pages. The browser rendered all 167 mathematical expressions in the
 ten web essays and found the release links and all internal destinations.
 The PDFs in the preview matched the release files byte for byte.
+After the release commit, the immutability check passed against `0f569288f`.
 
 The Rust checks passed all 69 tests. The 26 query engine tests ran
 separately. Of 2,415 other Python tests, one initially found a literal
@@ -322,4 +323,3 @@ inputs. The optional sampler skipped by the standard installation passed
 all 17 tests separately with `pycmsgen` 6.1.1.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
-
