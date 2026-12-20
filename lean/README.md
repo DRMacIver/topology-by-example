@@ -1009,6 +1009,8 @@ and have a non-Menger square.
     topologies. `HalfDisc.lean`: the half-disc topology. `RadialPlane.lean`: the radial plane.
   - `RadialLayers.lean` embeds a zero-dimensional space in a countable-dimensional pseudoradial
     extension and applies the construction to the Stone–Čech compactification of the naturals.
+    `OrdinalLayers.lean` uses ordinal intervals in the layers to obtain compact generation too.
+    `UpperChain/OrdinalLayers.lean` removes isolated points by placing a Scott chain above them.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,
