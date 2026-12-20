@@ -3342,11 +3342,11 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
             fact_status.append(rank(d.status, -1))
         if s == "_r":
             derivations[p] = d
-    derived, violations = grounding.row([subj_of[r] for r in roles], fact_roles, fact_props, fact_vals,
-                                        fact_status, Derivation, STATUSES, _DERIVATION_FIELDS,
-                                        arg_rows, prop_index if arg_rows else None,
-                                        STATUS_RANK if arg_rows else None, present)
-    derivations.update(derived)
+    # (the derived values are added to the row's derivations, after its facts)
+    violations = grounding.row([subj_of[r] for r in roles], fact_roles, fact_props, fact_vals,
+                               fact_status, derivations, Derivation, STATUSES, _DERIVATION_FIELDS,
+                               arg_rows, prop_index if arg_rows else None,
+                               STATUS_RANK if arg_rows else None, present)
     problems: list[str] = []
     for tid, lits in violations:
         msg = f"{tid} is violated by " + ", ".join(f"{a}:{literal_str((b, not w))}" for a, b, w in lits)

@@ -181,14 +181,18 @@ impl PyTheoryTable {
             .inner
             .present(&grounding.inner, &PresentRequest { axioms: &axioms, established: &established, base: base.as_deref() })
             .map_err(|e| PyKeyError::new_err(format!("theorem {} has a status outside content.STATUSES", e.0)))?;
-        Ok(PyPresent { clauses, grounding: grounding.id })
+        let present = grounding.inner.clause_set.present(&clauses);
+        Ok(PyPresent { n: clauses.len(), present, grounding: grounding.id })
     }
 }
 
 /// The conditional clauses that apply to one subject (`TheoryTable.present`).
 #[pyclass(name = "Present", module = "topology_by_example._query", frozen)]
 pub struct PyPresent {
-    clauses: Vec<(u32, i8)>,
+    /// how many conditional clauses apply
+    n: usize,
+    /// the grounding's clauses with those: what a propagation starts from
+    present: tbe_kernels::propagate::Present,
     /// the grounding whose clauses these are
     grounding: u64,
 }
@@ -196,7 +200,7 @@ pub struct PyPresent {
 #[pymethods]
 impl PyPresent {
     fn __len__(&self) -> usize {
-        self.clauses.len()
+        self.n
     }
 }
 
@@ -229,15 +233,16 @@ impl PyGrounding {
     }
 
     /// Derive the row of the result from facts given as parallel lists (role, property, value,
-    /// status rank); ``subjects`` names each role's subject. Returns ``(derived, violations)``:
-    /// the result's derived values as ``(property, derivation)`` in the order unit propagation
-    /// assigns them, each derivation ``make(value, statuses[rank], theorem, premises)``, and the
+    /// status rank); ``subjects`` names each role's subject. The result's derived values are
+    /// added to the dict ``into`` by property id, in the order unit propagation assigns them,
+    /// each a derivation ``make(value, statuses[rank], theorem, premises)``. Returns the
     /// violated clauses as ``(theorem, literals)`` in the order found.
     ///
     /// With ``fields`` (the names of all the fields of the class ``make``, those four first, and
     /// the values of the others), each derivation is made without calling ``make``: a new
     /// instance with its fields set, which is what its constructor does, several times faster
-    /// (a row has hundreds of derivations, and a build derives thousands of rows).
+    /// (a row has hundreds of derivations, and a build derives thousands of rows). Where the
+    /// class keeps its fields in slots, they are written and read in place.
     ///
     /// ``arg_rows`` gives further facts as whole rows: ``(role, derivations)`` with the
     /// derivations by property id, read with ``prop_index`` (property id to index) and
@@ -246,7 +251,7 @@ impl PyGrounding {
     ///
     /// ``present`` (``TheoryTable.present`` of this grounding) says which conditional clauses
     /// are there; without it, none is.
-    #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, make, statuses, fields=None,
+    #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, into, make, statuses, fields=None,
                         arg_rows=None, prop_index=None, status_rank=None, present=None))]
     #[allow(clippy::too_many_arguments)]
     fn row<'py>(
@@ -257,6 +262,7 @@ impl PyGrounding {
         fact_props: Vec<u32>,
         fact_vals: Vec<bool>,
         fact_status: Vec<i8>,
+        into: Bound<'py, PyDict>,
         make: Bound<'py, PyAny>,
         statuses: Vec<Bound<'py, PyAny>>,
         fields: Option<(Vec<Bound<'py, PyString>>, Vec<Bound<'py, PyAny>>)>,
@@ -264,14 +270,14 @@ impl PyGrounding {
         prop_index: Option<Bound<'py, PyDict>>,
         status_rank: Option<Bound<'py, PyDict>>,
         present: Option<PyRef<'py, PyPresent>>,
-    ) -> PyResult<(Vec<(Py<PyString>, Bound<'py, PyAny>)>, Vec<Violation>)> {
+    ) -> PyResult<Vec<Violation>> {
         let g = &self.inner;
-        let present: &[(u32, i8)] = match &present {
+        let present = match &present {
             Some(p) if p.grounding != self.id => {
                 return Err(PyValueError::new_err("present is not of this grounding"));
             }
-            Some(p) => &p.clauses,
-            None => &[],
+            Some(p) => Some(&p.present),
+            None => None,
         };
         let blank = match &fields {
             Some((names, rest)) if names.len() == 4 + rest.len() => {
@@ -280,6 +286,7 @@ impl PyGrounding {
             Some(_) => return Err(PyValueError::new_err("fields: four names and one for each other value")),
             None => None,
         };
+        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
         if subjects.len() != self.n_roles {
             return Err(PyValueError::new_err("one subject is needed per role"));
         }
@@ -322,11 +329,20 @@ impl PyGrounding {
                         continue;
                     }
                     seen[k as usize] = true;
-                    let rank: i8 = match status_rank.get_item(d.getattr(status_name)?)? {
-                        Some(r) => r.extract()?,
-                        None => -1,
+                    // (the value and the status of a derivation of the class, read in place:
+                    // nearly always `True` or `False`, and one of `statuses` itself)
+                    let (value, status) = match slots.as_ref().and_then(|s| s.read(&d)) {
+                        Some(x) => x,
+                        None => (d.getattr(value_name)?, d.getattr(status_name)?),
                     };
-                    facts.push((k, d.getattr(value_name)?.is_truthy()?, rank));
+                    let rank = match statuses.iter().position(|s| s.is(&status)) {
+                        Some(r) => r as i8,
+                        None => match status_rank.get_item(status)? {
+                            Some(r) => r.extract()?,
+                            None => -1,
+                        },
+                    };
+                    facts.push((k, value.is_truthy()?, rank));
                 }
             }
         }
@@ -334,23 +350,35 @@ impl PyGrounding {
         let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
         let role_rank = Theory::rank(&names);
         let res = py
-            .detach(|| g.clause_set.propagate_with(&facts, &role_rank, present))
+            .detach(|| match present {
+                Some(present) => g.clause_set.propagate_present(&facts, &role_rank, present),
+                None => g.clause_set.propagate(&facts, &role_rank),
+            })
             .map_err(|_| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
-        let mut derived = Vec::new();
+        // a premise (subject, property, value) is made once for the row, however many
+        // derivations have it
+        let mut literals: Vec<Option<Bound<'py, PyTuple>>> = vec![None; 2 * self.n_roles * g.n_props];
         for &(k, value, status, j) in &res.derived {
             let (role, prop) = g.keys[k as usize];
             if role != 0 {
                 continue;
             }
             let clause = &g.clauses[j as usize];
-            let premises: Vec<_> = clause
-                .lits
-                .iter()
-                .filter(|&&(a, b, w)| a != 0 || b != prop || w != value)
-                .map(|&(a, b, w)| {
-                    (subjects[a as usize].clone(), self.names.props[b as usize].bind(py).clone(), !w)
-                })
-                .collect();
+            let mut premises = Vec::with_capacity(clause.lits.len());
+            for &(a, b, w) in &clause.lits {
+                if a == 0 && b == prop && w == value {
+                    continue;
+                }
+                let at = 2 * (a as usize * g.n_props + b as usize) + w as usize;
+                let literal = match &literals[at] {
+                    Some(t) => t.clone(),
+                    None => {
+                        let t = (&subjects[a as usize], self.names.props[b as usize].bind(py), !w).into_pyobject(py)?;
+                        literals[at].insert(t).clone()
+                    }
+                };
+                premises.push(literal);
+            }
             let premises = PyTuple::new(py, premises)?;
             let status = statuses
                 .get(status as usize)
@@ -358,23 +386,30 @@ impl PyGrounding {
             let tid = self.names.tids[clause.tid as usize].bind(py);
             let d = match (&blank, &fields) {
                 (Some(new), Some((names, rest))) => {
-                    let d = new.call1((&make,))?;
                     let value = pyo3::types::PyBool::new(py, value);
                     let first: [&Bound<'py, PyAny>; 4] = [value.as_any(), status, tid.as_any(), premises.as_any()];
-                    for (name, x) in names.iter().zip(first.into_iter().chain(rest.iter())) {
-                        // object.__setattr__: the class may refuse assignment (a frozen dataclass)
-                        let ok = unsafe {
-                            pyo3::ffi::PyObject_GenericSetAttr(d.as_ptr(), name.as_ptr(), x.as_ptr())
-                        };
-                        if ok != 0 {
-                            return Err(PyErr::fetch(py));
+                    let values = first.into_iter().chain(rest.iter());
+                    match &slots {
+                        Some(slots) => slots.make(py, values)?,
+                        None => {
+                            let d = new.call1((&make,))?;
+                            for (name, x) in names.iter().zip(values) {
+                                // object.__setattr__: the class may refuse assignment (a frozen
+                                // dataclass)
+                                let ok = unsafe {
+                                    pyo3::ffi::PyObject_GenericSetAttr(d.as_ptr(), name.as_ptr(), x.as_ptr())
+                                };
+                                if ok != 0 {
+                                    return Err(PyErr::fetch(py));
+                                }
+                            }
+                            d
                         }
                     }
-                    d
                 }
                 _ => make.call1((value, status, tid, premises))?,
             };
-            derived.push((self.names.props[prop as usize].clone_ref(py), d));
+            into.set_item(self.names.props[prop as usize].bind(py), d)?;
         }
         let violations = res
             .violations
@@ -393,6 +428,106 @@ impl PyGrounding {
                 )
             })
             .collect();
-        Ok((derived, violations))
+        Ok(violations)
+    }
+}
+
+/// Where a class keeps the fields of its instances, when it keeps them in slots and makes an
+/// instance as `object` does: a new instance is then allocated and its fields written in place,
+/// which is what `object.__new__` and `object.__setattr__` for each field come to.
+struct Slots {
+    class: *mut pyo3::ffi::PyTypeObject,
+    /// per field, in the order given: the offset of its slot in an instance
+    offsets: Vec<isize>,
+}
+
+impl Slots {
+    /// The slots of the fields `names` of `class`, if every one is a slot holding an object, of
+    /// this class itself, and the class does not make its instances in a way of its own.
+    fn of(class: &Bound<'_, PyAny>, names: &[Bound<'_, PyString>]) -> Option<Self> {
+        use pyo3::ffi;
+        let class = class.cast::<pyo3::types::PyType>().ok()?;
+        let tp = class.as_type_ptr();
+        // SAFETY: `tp` is a live type object, and so is `object`; reading their fields needs
+        // the GIL, which a `Bound` shows is held.
+        let plain = unsafe {
+            (*tp).tp_new.map(|f| f as usize) == (*(&raw mut ffi::PyBaseObject_Type)).tp_new.map(|f| f as usize)
+                && (*tp).tp_alloc.is_some()
+                && (*tp).tp_itemsize == 0
+                && ffi::PyType_HasFeature(tp, ffi::Py_TPFLAGS_IS_ABSTRACT) == 0
+        };
+        if !plain {
+            return None;
+        }
+        let mut offsets = Vec::with_capacity(names.len());
+        for name in names {
+            let member = class.getattr(name).ok()?;
+            // SAFETY: an object whose type is `member_descriptor` is a `PyMemberDescrObject`,
+            // whose `d_member` points to the member's definition, alive as long as the class.
+            let offset = unsafe {
+                if ffi::Py_TYPE(member.as_ptr()) != &raw mut ffi::PyMemberDescr_Type {
+                    return None;
+                }
+                let member = member.as_ptr() as *mut ffi::PyMemberDescrObject;
+                let def = (*member).d_member;
+                if (*member).d_common.d_type != tp || (*def).type_code != ffi::Py_T_OBJECT_EX {
+                    return None;
+                }
+                (*def).offset
+            };
+            if offset < std::mem::size_of::<ffi::PyObject>() as isize
+                || offset as usize + std::mem::size_of::<*mut ffi::PyObject>() > unsafe { (*tp).tp_basicsize } as usize
+            {
+                return None;
+            }
+            offsets.push(offset);
+        }
+        Some(Self { class: tp, offsets })
+    }
+
+    /// A new instance with its fields set to `values`, one per field.
+    fn make<'a, 'py: 'a>(
+        &self,
+        py: Python<'py>,
+        values: impl Iterator<Item = &'a Bound<'py, PyAny>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        use pyo3::ffi;
+        // SAFETY: the class allocates instances with `tp_alloc` (checked in `of`), which
+        // returns one with every slot null; each slot is at its offset within the instance
+        // and takes an owned reference.
+        unsafe {
+            let d = (*self.class).tp_alloc.unwrap()(self.class, 0);
+            if d.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let d = Bound::from_owned_ptr(py, d);
+            let mut n = 0;
+            for (&offset, x) in self.offsets.iter().zip(values) {
+                let slot = (d.as_ptr() as *mut u8).offset(offset) as *mut *mut ffi::PyObject;
+                debug_assert!((*slot).is_null());
+                *slot = x.clone().into_ptr();
+                n += 1;
+            }
+            debug_assert_eq!(n, self.offsets.len());
+            Ok(d)
+        }
+    }
+
+    /// The first two fields of `d` (the value and the status of a derivation), if it is an
+    /// instance of the class itself and has both.
+    fn read<'py>(&self, d: &Bound<'py, PyAny>) -> Option<(Bound<'py, PyAny>, Bound<'py, PyAny>)> {
+        use pyo3::ffi;
+        // SAFETY: an instance of the class itself has the class's slots at their offsets, each
+        // null or a reference the instance owns.
+        unsafe {
+            if ffi::Py_TYPE(d.as_ptr()) != self.class {
+                return None;
+            }
+            let slot = |i: usize| {
+                let x = *((d.as_ptr() as *mut u8).offset(self.offsets[i]) as *mut *mut ffi::PyObject);
+                Bound::from_borrowed_ptr_or_opt(d.py(), x)
+            };
+            Some((slot(0)?, slot(1)?))
+        }
     }
 }

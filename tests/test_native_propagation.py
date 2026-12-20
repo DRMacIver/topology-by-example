@@ -118,6 +118,16 @@ def _random_case(rng: random.Random):
         if rng.random() < 0.2:
             # the same clause again, perhaps with another status: only the clause order breaks the tie
             clauses.append((clauses[-1][0], rng.choice(statuses), lits))
+        if rng.random() < 0.15:
+            # a run of clauses with the same hypotheses and one conclusion each, as a
+            # characterisation induces (the kernel keeps such a run as one block)
+            shared = tuple((rng.choice(roles), rng.choice(props), rng.random() < 0.5)
+                           for _ in range(rng.choice([1, 2, 2, 3])))
+            tid = rng.choice(tids)
+            for _ in range(rng.randint(2, 7)):
+                last = (rng.choice(roles), rng.choice(props), rng.random() < 0.5)
+                clauses.append((tid if rng.random() < 0.8 else rng.choice(tids), rng.choice(statuses),
+                                shared + (last,)))
     facts = {}
     for _ in range(rng.randint(0, 5)):
         k = (rng.choice(roles), rng.choice(props))

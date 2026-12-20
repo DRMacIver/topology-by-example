@@ -43,6 +43,21 @@ MAX_DEFAULT_JOBS = 12
 PARALLEL_MIN_PAGES = 200
 
 
+def die_with_parent() -> None:
+    """Have the kernel kill this process when its parent dies (Linux; elsewhere nothing).
+
+    A build's child that outlives a killed parent keeps the parent's pipes open, so whatever
+    waits for the parent (a test runner, say) would wait for ever.
+    """
+    try:
+        import ctypes
+        import signal
+
+        ctypes.CDLL(None, use_errno=True).prctl(1, int(signal.SIGKILL))  # PR_SET_PDEATHSIG
+    except (OSError, AttributeError):
+        pass
+
+
 def default_jobs() -> int:
     """The number of processes a build uses unless told: ``$TBX_SITE_JOBS`` if set, else the CPUs
     this process may use, at most :data:`MAX_DEFAULT_JOBS`."""
@@ -110,6 +125,7 @@ _WORKER: dict[str, Any] = {}
 
 
 def _init_worker(site: Site | bytes) -> None:
+    die_with_parent()
     if isinstance(site, bytes):
         # millions of new objects, none garbage: collecting while they are made only costs time
         gc.disable()

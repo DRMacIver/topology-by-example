@@ -6707,6 +6707,9 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     if pid == 0:
         code = 1
         try:
+            from .parallel import die_with_parent
+
+            die_with_parent()
             os.close(r)
             try:
                 out: tuple = (True, task())
