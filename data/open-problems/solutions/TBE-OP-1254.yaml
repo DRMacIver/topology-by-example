@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1254
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KatetovSquareAndQSets.op1254"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  In Model 7a every subset of the real Q-set of size ℵ₁ is relatively Gδ. This proves the conclusion independently of the Moore space. A model with the Moore space and no uncountable real Q-set remains open.

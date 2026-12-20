@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0578
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KatetovSquareAndQSets.op0578"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 90
+notes: >-
+  A countable nondiscrete subspace in the second factor forces perfect normality by the countably tight form of Katětov’s obstruction. Under MA(ℵ₁) perfect normality then gives separability. Consistency of a nonseparable counterexample remains open.
