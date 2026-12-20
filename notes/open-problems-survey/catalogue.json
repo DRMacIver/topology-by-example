@@ -84074,8 +84074,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 8 (Mayer, Complex Dynamics and Continuum Theory), Problem 22 conjecture, pp. 151–152",
-      "axioms_or_forcing_note": "ZFC open problem in pure continuum theory motivated by topological models of exponential Julia sets.",
-      "status_notes": "Open in ZFC. The statement is vacuously true (reported in issue #46): a decomposition of Lelek's fan pairing the points of two disjoint countable dense sets of endpoints is never continuous in the sense of an open quotient map, since the saturation of a small open neighbourhood of a_n would meet a small neighbourhood of b_n in a nonempty countable open set. The statement keeps the term continuous decomposition, which is the strict sense of the term; Mayer's wording has not been checked here. The version with upper semicontinuous decompositions is the follow-up TBE-OP-11264.",
+      "axioms_or_forcing_note": "In ZFC, the Baire category theorem precludes the required open quotient map.",
+      "status_notes": "As observed in issue #46, the statement is vacuously true. A decomposition of the Lelek fan pairing the points of two disjoint countable dense sets of endpoints cannot have an open quotient map. The saturation of a small open neighbourhood of one point in a pair would meet a disjoint open neighbourhood of the other in a nonempty countable open set. Mayer’s wording has not been checked here. The version with upper semicontinuous decompositions is TBE-OP-11264.",
       "rank": 2889,
       "id": "TBE-OP-2889"
     },
