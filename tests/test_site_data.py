@@ -364,19 +364,28 @@ def _check_browser_decisions(site):
     """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
     answer on every dense combination and sparse candidate, plus complement probes, in the
     built site; the embedded answers agree with the checked results."""
+    models = {}
+    rows_arg = {}
+    study_meta = {}
     for sid in site.studies:
         s = site.full.slices[sid]
         lookup = site.decide_model(sid, "", "lookup")
+        models[sid] = site.decide_model(sid, "", "computed")
         if s.sparse is not None:
-            # Every explicit candidate plus three complement probes. Reuse the
-            # site's checked result table instead of rehashing 25 MB of source
-            # and revalidating the complete manifest for each query.
             candidates = s.sparse.candidates
             outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
                        if r not in candidates][:3]
             codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
             assert len(codes) == len(candidates) + len(outside) and outside
-            got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
+            rows_arg[sid] = codes
+            study_meta[sid] = (s, lookup, candidates, outside, codes)
+        else:
+            study_meta[sid] = (s, lookup, None, None, None)
+
+    all_got = decide_in_node(models, rows=rows_arg or None)
+    for sid, (s, lookup, candidates, outside, codes) in study_meta.items():
+        got = all_got[sid]
+        if s.sparse is not None:
             assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
             assert len(lookup['answers']) == len(candidates) and lookup['mode'] == 'sparse'
             for r, outcome in site._results[sid].items():
@@ -392,7 +401,6 @@ def _check_browser_decisions(site):
                 assert got[code]['kind'] == expected, (sid, code)
             assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
             continue
-        got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
         assert got == lookup["answers"], sid
         for r in range(2 ** len(s.properties)):
             res, d = decide(site.full, s, r), lookup["answers"][row_str(r, len(s.properties))]
@@ -575,6 +583,7 @@ def test_references_sections_match_record_references(built, content):
     records = []
     jobs = []
     family_spaces = []
+    out_str = str(built.out)
     for rec in iter_records(content):
         kind = type(rec).__name__
         if kind in ("Value", "SpaceResult", "FamilyValue", "FamilyResult"):
@@ -584,14 +593,14 @@ def test_references_sections_match_record_references(built, content):
             if rec.family is not None:
                 family_spaces.append(rec)
                 continue
-            path = str(built.out / "spaces" / f"{rec.id}.html")
+            path = f"{out_str}/spaces/{rec.id}.html"
             openings = [f'<section class="cell-detail" id="p-{pid}"' for pid in rec.values]
             openings += [f'<section class="result-detail" id="r-{rid}"' for rid in rec.results]
         elif kind == "Slice":
-            path = str(built.out / built.site.page_path("slice", rec.id))
+            path = f"{out_str}/{built.site.page_path('slice', rec.id)}"
             openings = []
         else:
-            path = str(built.out / kinds[kind] / f"{rec.id}.html")
+            path = f"{out_str}/{kinds[kind]}/{rec.id}.html"
             openings = []
         records.append((rec, kind))
         jobs.append((path, openings))
@@ -703,12 +712,13 @@ def test_no_lean_identifiers_on_reader_pages(built, content):
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names.
     # Anything starting with "TopologyByExample." is already flagged by the namespace rule.
     names = {n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))}
+    out_str = str(built.out)
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
                      or _is_open_problems_desk_page(Path(rel)))]
     # the Rust kernel reads the pages in parallel: the visible text of each one's main content
     # (as _reader_text), its words among the names, and the library's namespaces
-    found = _query.reader_page_findings([str(built.out / rel) for rel in pages], sorted(names))
+    found = _query.reader_page_findings([f"{out_str}/{rel}" for rel in pages], sorted(names))
     for rel, hit in zip(pages, found):
         assert hit is not None, rel
         code, rule, words = hit
@@ -838,8 +848,13 @@ def test_lean_pages_link_to_original_terms(built):
     site = built.site
     assert not any(m.name.startswith("TopologyByExample.Generated.") for m in site.lean_modules)
     for page, terms in site.terms.items():
-        html = html_lib.unescape((built.out / page).read_text())
-        assert all(term in html and anchor in site.scans[page].ids for anchor, (_, term) in terms.items())
+        ids = site.scans[page].ids
+        assert all(anchor in ids for anchor in terms)
+        raw = (built.out / page).read_text(encoding="utf-8")
+        missing = [term for _, term in terms.values() if term not in raw and html_lib.escape(term) not in raw]
+        if missing:
+            unescaped = html_lib.unescape(raw)
+            assert all(term in unescaped for term in missing)
 
 
 @pytest.mark.integration

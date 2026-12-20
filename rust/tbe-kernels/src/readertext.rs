@@ -6,7 +6,7 @@ use rustc_hash::FxHashSet;
 const MAIN: &str = "<main id=\"main\" tabindex=\"-1\">";
 
 /// What a page shows that a reader-facing page should not.
-#[derive(Debug, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Findings {
     /// a `<code>` element after the start of the main content
     pub code: bool,
@@ -35,17 +35,9 @@ fn entity(s: &str) -> Option<(char, usize)> {
     Some((char::from_u32(code)?, 2 + end + 1))
 }
 
-/// The visible text of the page's main content, without its scripts and its References
-/// sections: tags become spaces and character references their characters. None for a page
-/// without the main element. Single-pass SIMD scan with zero intermediate full-HTML copies.
-pub fn reader_text(html: &str) -> Option<String> {
-    let main_pos = memchr::memmem::find(html.as_bytes(), MAIN.as_bytes())?;
-    let after = &html[main_pos + MAIN.len()..];
-    let main = match memchr::memmem::find(after.as_bytes(), b"</main>") {
-        Some(end) => &after[..end],
-        None => after,
-    };
-    let mut out = String::with_capacity(main.len() / 2);
+fn reader_text_into(main: &str, out: &mut String) {
+    out.clear();
+    out.reserve(main.len() / 2);
     let mut rest = main;
     while let Some(i) = memchr::memchr2(b'<', b'&', rest.as_bytes()) {
         out.push_str(&rest[..i]);
@@ -93,6 +85,20 @@ pub fn reader_text(html: &str) -> Option<String> {
         }
     }
     out.push_str(rest);
+}
+
+/// The visible text of the page's main content, without its scripts and its References
+/// sections: tags become spaces and character references their characters. None for a page
+/// without the main element. Single-pass SIMD scan with zero intermediate full-HTML copies.
+pub fn reader_text(html: &str) -> Option<String> {
+    let main_pos = memchr::memmem::find(html.as_bytes(), MAIN.as_bytes())?;
+    let after = &html[main_pos + MAIN.len()..];
+    let main = match memchr::memmem::find(after.as_bytes(), b"</main>") {
+        Some(end) => &after[..end],
+        None => after,
+    };
+    let mut out = String::new();
+    reader_text_into(main, &mut out);
     Some(out)
 }
 
@@ -150,37 +156,93 @@ fn has_ident_trigger(w: &str) -> bool {
 
 #[inline]
 fn is_ascii_word_byte(b: u8) -> bool {
-    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'\'')
+    const TABLE: [bool; 128] = {
+        let mut t = [false; 128];
+        let mut i = 0;
+        while i < 128 {
+            let b = i as u8;
+            t[i] = b.is_ascii_alphanumeric() || b == b'_' || b == b'.' || b == b'\'';
+            i += 1;
+        }
+        t
+    };
+    b < 128 && TABLE[b as usize]
 }
 
-fn findings_with_flag(html: &str, names: &FxHashSet<String>, all_triggered: bool) -> Option<Findings> {
+fn findings_with_buf(
+    html: &str,
+    names: &FxHashSet<String>,
+    all_triggered: bool,
+    all_ascii_names: bool,
+    min_len: usize,
+    text: &mut String,
+) -> Option<Findings> {
     let main_pos = memchr::memmem::find(html.as_bytes(), MAIN.as_bytes())?;
     let after = &html[main_pos + MAIN.len()..];
-    let text = reader_text(html)?;
+    let main = match memchr::memmem::find(after.as_bytes(), b"</main>") {
+        Some(end) => &after[..end],
+        None => after,
+    };
+    reader_text_into(main, text);
     let mut found: Vec<String> = Vec::new();
     let tb = text.as_bytes();
-    if text.is_ascii() {
-        let mut i = 0;
-        while i < tb.len() {
-            while i < tb.len() && !is_ascii_word_byte(tb[i]) {
-                i += 1;
-            }
-            let start = i;
-            while i < tb.len() && is_ascii_word_byte(tb[i]) {
-                i += 1;
-            }
-            if i > start {
-                let w = text[start..i].trim_matches('.');
-                if !w.is_empty() && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
-                    found.push(w.to_string());
+    if !names.is_empty() {
+        if all_ascii_names {
+            // Fast byte-level scan: since every target name is pure ASCII, any word containing
+            // a non-ASCII byte (b >= 0x80) can still split words accurately if we check whether
+            // a non-ASCII char is a word_char, and skip the whole word if it contains non-ASCII.
+            let len = tb.len();
+            let mut i = 0;
+            while i < len {
+                // Skip non-word bytes
+                while i < len {
+                    let b = tb[i];
+                    if b < 128 {
+                        if is_ascii_word_byte(b) {
+                            break;
+                        }
+                        i += 1;
+                    } else {
+                        let c = text[i..].chars().next().unwrap();
+                        if word_char(c) {
+                            break;
+                        }
+                        i += c.len_utf8();
+                    }
+                }
+                let start = i;
+                let mut has_non_ascii = false;
+                while i < len {
+                    let b = tb[i];
+                    if b < 128 {
+                        if !is_ascii_word_byte(b) {
+                            break;
+                        }
+                        i += 1;
+                    } else {
+                        let c = text[i..].chars().next().unwrap();
+                        if !word_char(c) {
+                            break;
+                        }
+                        has_non_ascii = true;
+                        i += c.len_utf8();
+                    }
+                }
+                if !has_non_ascii && i - start >= min_len {
+                    let w = text[start..i].trim_matches('.');
+                    if w.len() >= min_len && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
+                        found.push(w.to_string());
+                    }
                 }
             }
-        }
-    } else {
-        for raw in text.split(|c| !word_char(c)) {
-            let w = raw.trim_matches('.');
-            if !w.is_empty() && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
-                found.push(w.to_string());
+        } else {
+            for raw in text.split(|c| !word_char(c)) {
+                if raw.len() >= min_len {
+                    let w = raw.trim_matches('.');
+                    if w.len() >= min_len && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
+                        found.push(w.to_string());
+                    }
+                }
             }
         }
     }
@@ -188,7 +250,7 @@ fn findings_with_flag(html: &str, names: &FxHashSet<String>, all_triggered: bool
     found.dedup();
     Some(Findings {
         code: memchr::memmem::find(after.as_bytes(), b"<code>").is_some(),
-        rule: rule(&text),
+        rule: rule(text),
         names: found,
     })
 }
@@ -196,16 +258,77 @@ fn findings_with_flag(html: &str, names: &FxHashSet<String>, all_triggered: bool
 /// What the page shows of Lean: None for a page without the main element.
 pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
-    findings_with_flag(html, names, all_triggered)
+    let all_ascii_names = names.iter().all(|n| n.is_ascii());
+    let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
+    let mut buf = String::new();
+    findings_with_buf(html, names, all_triggered, all_ascii_names, min_len, &mut buf)
 }
 
-/// [`findings`] of each file, read in parallel (fork-safe scoped threads); an error names the file that cannot be read.
+/// [`findings`] of each file, read in parallel (fork-safe scoped threads with dynamic
+/// work-stealing so large space pages balance evenly with small theorem pages).
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
-    crate::par::try_map_indexed(paths, 0, 16, |p| {
-        let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
-        Ok(findings_with_flag(&html, names, all_triggered))
-    })
+    let all_ascii_names = names.iter().all(|n| n.is_ascii());
+    let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
+    let nthreads = crate::par::thread_count(paths.len(), 0, 16);
+    if nthreads <= 1 {
+        let mut buf = String::new();
+        let mut html_buf = Vec::new();
+        let mut out = Vec::with_capacity(paths.len());
+        for p in paths {
+            html_buf.clear();
+            let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+            std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
+            let html = std::str::from_utf8(&html_buf).map_err(|e| format!("{p}: {e}"))?;
+            out.push(findings_with_buf(html, names, all_triggered, all_ascii_names, min_len, &mut buf));
+        }
+        return Ok(out);
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let batch = 32usize;
+    let per_thread: Vec<Result<Vec<(usize, Option<Findings>)>, String>> = std::thread::scope(|scope| {
+        let next_ref = &next;
+        let handles: Vec<_> = (0..nthreads)
+            .map(|_| {
+                scope.spawn(move || {
+                    let mut buf = String::new();
+                    let mut html_buf = Vec::new();
+                    let mut local = Vec::with_capacity(paths.len() / nthreads + batch);
+                    loop {
+                        let start = next_ref.fetch_add(batch, std::sync::atomic::Ordering::Relaxed);
+                        if start >= paths.len() {
+                            break;
+                        }
+                        let end = (start + batch).min(paths.len());
+                        for (idx, p) in paths[start..end].iter().enumerate() {
+                            html_buf.clear();
+                            let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+                            std::io::Read::read_to_end(&mut f, &mut html_buf)
+                                .map_err(|e| format!("{p}: {e}"))?;
+                            let html = std::str::from_utf8(&html_buf)
+                                .map_err(|e| format!("{p}: {e}"))?;
+                            local.push((
+                                start + idx,
+                                findings_with_buf(html, names, all_triggered, all_ascii_names, min_len, &mut buf),
+                            ));
+                        }
+                    }
+                    Ok(local)
+                })
+            })
+            .collect();
+        handles
+            .into_iter()
+            .map(|h| h.join().expect("readertext worker panicked"))
+            .collect()
+    });
+    let mut out: Vec<Option<Findings>> = vec![None; paths.len()];
+    for part in per_thread {
+        for (idx, val) in part? {
+            out[idx] = val;
+        }
+    }
+    Ok(out)
 }
 
 /// Extract `href="#p-([a-z0-9-]+)"` entries from the first `<ul class="facts-list">...</ul>`.
@@ -295,15 +418,66 @@ fn references_inspect_with_open(
 
     let counts = if check_sections.is_empty() {
         Vec::new()
-    } else {
+    } else if check_sections.len() >= 4 {
+        // Single-pass index of all `<section class="cell-detail" id="..."` and
+        // `<section class="result-detail" id="..."` sections in `html`, avoiding O(|sections| * |html|).
+        let mut by_opening: rustc_hash::FxHashMap<&str, usize> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(check_sections.len(), Default::default());
+        let hb = html.as_bytes();
+        let sec_finder = memchr::memmem::Finder::new(b"<section class=\"");
+        let end_finder = memchr::memmem::Finder::new(b"</section>");
+        let proof_finder = memchr::memmem::Finder::new(b"<div class=\"proof-refs\">");
+        let mut pos = 0usize;
+        while let Some(rel) = sec_finder.find(&hb[pos..]) {
+            let start = pos + rel;
+            let after_cls = &hb[start + 16..];
+            let matched_prefix = if after_cls.starts_with(b"cell-detail\" id=\"") {
+                Some(16 + 17)
+            } else if after_cls.starts_with(b"result-detail\" id=\"") {
+                Some(16 + 19)
+            } else {
+                None
+            };
+            if let Some(id_off) = matched_prefix {
+                let id_start = start + id_off;
+                if let Some(q_rel) = memchr::memchr(b'"', &hb[id_start..]) {
+                    let opening_end = id_start + q_rel + 1;
+                    let opening = &html[start..opening_end];
+                    if let Some(end_rel) = end_finder.find(&hb[opening_end..]) {
+                        let sec_end = opening_end + end_rel + 10;
+                        let count = proof_finder.find_iter(&hb[start..sec_end]).count();
+                        by_opening.entry(opening).or_insert(count);
+                        pos = sec_end;
+                        continue;
+                    }
+                }
+            }
+            pos = start + 16;
+        }
         check_sections
             .iter()
             .map(|opening| {
-                let start = html.find(opening.as_str())?;
-                let after = &html[start + opening.len()..];
-                let end = after.find("</section>")?;
-                let sec = &html[start..start + opening.len() + end + "</section>".len()];
-                Some(sec.matches("<div class=\"proof-refs\">").count())
+                if let Some(&c) = by_opening.get(opening.as_str()) {
+                    Some(c)
+                } else {
+                    let start = memchr::memmem::find(hb, opening.as_bytes())?;
+                    let after = &hb[start + opening.len()..];
+                    let end = end_finder.find(after)?;
+                    Some(proof_finder.find_iter(&hb[start..start + opening.len() + end + 10]).count())
+                }
+            })
+            .collect()
+    } else {
+        let hb = html.as_bytes();
+        let end_finder = memchr::memmem::Finder::new(b"</section>");
+        let proof_finder = memchr::memmem::Finder::new(b"<div class=\"proof-refs\">");
+        check_sections
+            .iter()
+            .map(|opening| {
+                let start = memchr::memmem::find(hb, opening.as_bytes())?;
+                let after = &hb[start + opening.len()..];
+                let end = end_finder.find(after)?;
+                Some(proof_finder.find_iter(&hb[start..start + opening.len() + end + 10]).count())
             })
             .collect()
     };
@@ -321,25 +495,47 @@ pub fn references_inspect(
     )
 }
 
-/// Extract a family member's section `<section class="member" id="m-{sid}"...` from a family page.
-fn member_section<'a>(html: &'a str, sid: &str) -> Option<&'a str> {
-    let marker = format!("<section class=\"member\" id=\"m-{sid}\"");
-    let start = html.find(&marker)?;
-    let rest = &html[start + 1..];
-    let mut end = html.len();
-    for pat in [
-        "<section class=\"member\"",
-        "<section class=\"references\" aria-labelledby=\"refs-h\">",
-        "</main>",
-    ] {
-        if let Some(rel) = rest.find(pat) {
-            let pos = start + 1 + rel;
-            if pos < end {
-                end = pos;
-            }
+/// Index all `<section class="member" id="m-{sid}"...` sections in a family HTML page in a single pass.
+fn index_member_sections<'a>(html: &'a str) -> rustc_hash::FxHashMap<&'a str, &'a str> {
+    let hb = html.as_bytes();
+    let finder = memchr::memmem::Finder::new(b"<section class=\"member\" id=\"m-");
+    let mut starts: Vec<(&'a str, usize)> = Vec::new();
+    let mut pos = 0usize;
+    while let Some(rel) = finder.find(&hb[pos..]) {
+        let start = pos + rel;
+        let id_start = start + 30; // len of `<section class="member" id="m-`
+        if let Some(q) = memchr::memchr(b'"', &hb[id_start..]) {
+            let sid = &html[id_start..id_start + q];
+            starts.push((sid, start));
+            pos = id_start + q + 1;
+        } else {
+            pos = id_start;
         }
     }
-    Some(&html[start..end])
+    let tail_end = {
+        let mut e = html.len();
+        if let Some(last_start) = starts.last().map(|&(_, s)| s) {
+            let rest = &hb[last_start + 1..];
+            for pat in [
+                b"<section class=\"references\" aria-labelledby=\"refs-h\">".as_slice(),
+                b"</main>".as_slice(),
+            ] {
+                if let Some(rel) = memchr::memmem::find(rest, pat) {
+                    let p = last_start + 1 + rel;
+                    if p < e {
+                        e = p;
+                    }
+                }
+            }
+        }
+        e
+    };
+    let mut map = rustc_hash::FxHashMap::with_capacity_and_hasher(starts.len(), Default::default());
+    for (i, &(sid, start)) in starts.iter().enumerate() {
+        let end = if i + 1 < starts.len() { starts[i + 1].1 } else { tail_end };
+        map.entry(sid).or_insert(&html[start..end]);
+    }
+    map
 }
 
 /// Extract `href="#m-{sid}-p-([a-z0-9-]+)"` entries from a family member section's facts-list.
@@ -369,11 +565,14 @@ fn facts_listed_with_prefix(html: &str, href_prefix: &str) -> Vec<String> {
 pub fn family_facts_listed_of_files(
     jobs: &[(String, Vec<String>)],
 ) -> Result<Vec<Vec<Vec<String>>>, String> {
-    crate::par::try_map_indexed(jobs, 0, 4, |(path, sids)| {
+    crate::par::try_map_indexed(jobs, 0, 1, |(path, sids)| {
         let html = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+        let sections = index_member_sections(&html);
         let mut out = Vec::with_capacity(sids.len());
         for sid in sids {
-            let sec = member_section(&html, sid)
+            let sec = sections
+                .get(sid.as_str())
+                .copied()
                 .ok_or_else(|| format!("{path}: missing member section m-{sid}"))?;
             let href = format!("href=\"#m-{sid}-p-");
             out.push(facts_listed_with_prefix(sec, &href));
@@ -387,11 +586,14 @@ pub fn family_facts_listed_of_files(
 pub fn family_references_of_files(
     jobs: &[(String, Vec<(String, Vec<String>)>)],
 ) -> Result<Vec<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>>, String> {
-    crate::par::try_map_indexed(jobs, 0, 4, |(path, members)| {
+    crate::par::try_map_indexed(jobs, 0, 1, |(path, members)| {
         let html = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+        let sections = index_member_sections(&html);
         let mut out = Vec::with_capacity(members.len());
         for (sid, openings) in members {
-            let sec = member_section(&html, sid)
+            let sec = sections
+                .get(sid.as_str())
+                .copied()
                 .ok_or_else(|| format!("{path}: missing member section m-{sid}"))?;
             let refs_open = format!("<section class=\"references\" aria-labelledby=\"m-{sid}-refs-h\">");
             out.push(references_inspect_with_open(sec, &refs_open, openings));
@@ -400,14 +602,65 @@ pub fn family_references_of_files(
     })
 }
 
-/// Parallel [`references_inspect`] over `(path, section_openings)` pairs.
+/// Parallel [`references_inspect`] over `(path, section_openings)` pairs with work-stealing.
 pub fn references_of_files(
     jobs: &[(String, Vec<String>)],
 ) -> Result<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>, String> {
-    crate::par::try_map_indexed(jobs, 0, 16, |(p, openings)| {
-        let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
-        Ok(references_inspect(&html, openings))
-    })
+    let nthreads = crate::par::thread_count(jobs.len(), 0, 16);
+    if nthreads <= 1 {
+        let mut html_buf = Vec::new();
+        let mut out = Vec::with_capacity(jobs.len());
+        for (p, openings) in jobs {
+            html_buf.clear();
+            let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+            std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
+            let html = std::str::from_utf8(&html_buf).map_err(|e| format!("{p}: {e}"))?;
+            out.push(references_inspect(html, openings));
+        }
+        return Ok(out);
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let batch = 32usize;
+    let per_thread: Vec<Result<Vec<(usize, (Option<Vec<String>>, Vec<Option<usize>>))>, String>> =
+        std::thread::scope(|scope| {
+            let next_ref = &next;
+            let handles: Vec<_> = (0..nthreads)
+                .map(|_| {
+                    scope.spawn(move || {
+                        let mut html_buf = Vec::new();
+                        let mut local = Vec::with_capacity(jobs.len() / nthreads + batch);
+                        loop {
+                            let start = next_ref.fetch_add(batch, std::sync::atomic::Ordering::Relaxed);
+                            if start >= jobs.len() {
+                                break;
+                            }
+                            let end = (start + batch).min(jobs.len());
+                            for (idx, (p, openings)) in jobs[start..end].iter().enumerate() {
+                                html_buf.clear();
+                                let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+                                std::io::Read::read_to_end(&mut f, &mut html_buf)
+                                    .map_err(|e| format!("{p}: {e}"))?;
+                                let html = std::str::from_utf8(&html_buf)
+                                    .map_err(|e| format!("{p}: {e}"))?;
+                                local.push((start + idx, references_inspect(html, openings)));
+                            }
+                        }
+                        Ok(local)
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| h.join().expect("references_of_files worker panicked"))
+                .collect()
+        });
+    let mut out: Vec<(Option<Vec<String>>, Vec<Option<usize>>)> = vec![(None, Vec::new()); jobs.len()];
+    for part in per_thread {
+        for (idx, val) in part? {
+            out[idx] = val;
+        }
+    }
+    Ok(out)
 }
 
 #[cfg(test)]

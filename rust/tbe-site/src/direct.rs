@@ -857,7 +857,7 @@ pub fn render_catalogue_problem(
     write_escaped(&mut out, lean_name);
     out.push_str(" := by\n  sorry");
     if mq_val.is_true() {
-        out.push_str("\n\n-- Or answer the question with a model: for a hypothesis `H`\n-- with a consistency certificate (ConsistentWithZFC H or the like),\ntheorem ");
+        out.push_str("\n-- Or answer the question with a model: for a hypothesis `H`\n-- with a consistency certificate (ConsistentWithZFC H or the like),\ntheorem ");
         write_escaped(&mut out, short_name);
         out.push_str("_model :\n    H → ");
         if mq == "consistent_not" {
