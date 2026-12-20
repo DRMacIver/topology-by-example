@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3716
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PearlTukeyDiagonal.proved
+points: 60
+notes: >-
+  As suggested by the issue 46 disposition, no Tukey map exists from the pointwise order
+  to ω × ω₂. Among functions whose image starts with n the values at n are bounded,
+  since any countable sequence of second coordinates is bounded in ω₂. The diagonal
+  function contradicts those bounds. This settles the catalogue implication vacuously.
+  It does not address other orders on Baire space or Pearl's bounded-set wording.
