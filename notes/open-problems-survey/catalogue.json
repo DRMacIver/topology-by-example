@@ -26533,7 +26533,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 13 (Marciszewski), Problem 2.18(a), p. 351",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Pelant proved preservation of complete metrizability under l-equivalence (linear homeomorphisms of C_p), while u-equivalence remains open. Formalization corrected on 2026-12-11 (issue #46). The codomain of the uniform equivalence or map is assumed metrizable.",
+      "status_notes": "Under the metrizability hypothesis on Y this is equivalent to TBE-OP-0650. For metrizable spaces Čech completeness agrees with complete metrizability, and one can apply the implication to the inverse uniform equivalence. Open in ZFC; Pelant proved preservation of complete metrizability under l-equivalence (linear homeomorphisms of C_p), while u-equivalence remains open. Formalization corrected on 2026-12-11 (issue #46). The codomain of the uniform equivalence or map is assumed metrizable.",
       "rank": 834,
       "id": "TBE-OP-0834"
     },
@@ -42294,7 +42294,7 @@
       ],
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 11, Related Result 92, p. 310",
-      "axioms_or_forcing_note": "Every strongly MAD family generates a Ramsey coideal; the converse is open in ZFC.",
+      "axioms_or_forcing_note": "A split MAD family refutes the equivalence for the positive pseudointersection condition in ZFC.",
       "status_notes": "The decreasing-sequence condition here asks for a positive pseudointersection. It holds for every almost disjoint family. Splitting a MAD family gives a ZFC counterexample to the proposed equivalence, strengthening the conditional argument reported in issue #46. This settles the displayed formulation. The precise question in Related Result 92 has not been verified.",
       "rank": 1397,
       "id": "TBE-OP-1397"
@@ -63201,14 +63201,14 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/BetaNatAndUltrafilters.lean",
       "lean_line": 406,
       "wave": "Core",
-      "title": "Finite-partition equivalence versus Rudin-Keisler equivalence in ZFC",
+      "title": "Can two free ultrafilters satisfy the one-way finite-partition condition of Hart and van Mill without being Rudin–Keisler equivalent?",
       "domain": "beta-nat-ultrafilters",
       "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "importance_score": 82,
       "tier": "B",
-      "statement_prose": "Is the finite-partition equivalence relation === on N* strictly coarser than Rudin-Keisler equivalence =_RK in ZFC?",
+      "statement_prose": "Do there exist free ultrafilters p and q on ℕ which are not Rudin–Keisler equivalent and partitions (Aₙ) and (Bₙ) of ℕ into finite sets such that for every P ∈ p some Q ∈ q satisfies |P ∩ Aₙ| = |Q ∩ Bₙ| for every n?",
       "standing_assumptions": [
         "ZFC; N* = beta N \\ N."
       ],
@@ -63217,8 +63217,8 @@
       ],
       "source_id": "hart-van-mill-2025",
       "locator": "Section 2, Problem 10, p. 4",
-      "axioms_or_forcing_note": "Arises from autohomeomorphism invariants of N*; clearly p =_RK q implies p === q, and the converse is open in ZFC.",
-      "status_notes": "Hart–van Mill Problem 10 (2025). Issue #46 reports that the Lean statement follows the printed, one-directional definition of ≡, and gives a ZFC argument (through Katětov's lemma; not Lean-checked and not checked here) that ≡ then differs from ≡_RK, which would answer the printed question positively. The source has not been checked here and the intended relation (perhaps the symmetrised one) is unknown, so the statement is kept and no follow-up is added.",
+      "axioms_or_forcing_note": "A Fubini sum gives a ZFC example for the one-way condition.",
+      "status_notes": "In Question 10 on p. 4 of Hart and van Mill, the displayed matching condition quantifies over members of the first ultrafilter only, as observed in issue #46. For this condition the answer is yes. Take a Fubini sum on ℕ × ℕ and compare it with the row ultrafilter on row zero, counting points in successive square shells. A projection of the sum can be chosen outside the Rudin–Keisler images of the row ultrafilter. The argument leaves symmetry and any proposed two-way version aside.",
       "rank": 2143,
       "id": "TBE-OP-2143"
     },
@@ -93532,7 +93532,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.4.3 (Hausdorff target), Sec. 3.4, p. 173",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC. Formalisation defect reported in issue #46, noted 2026-12-09: narrowness of paratopological groups is reported to be two-sided in the literature, while the Lean uses left translates only; the book's own definition was not checked; not yet corrected, and not independently verified here. Formalization corrected on 2026-12-11 (issue #46). The book’s convention for ω-narrowness of paratopological groups uses both left and right translates. Issue #46 later confirmed from the printed book that ω-narrowness of semitopological groups is two-sided (p. 117), as the corrected statement has it (book not re-read here).",
+      "status_notes": "This is equivalent to TBE-OP-2779. Semiregularizing the Hausdorff target gives a regular T₁ paratopological group while preserving second countability and continuity of the isomorphism. Both questions use the two-sided convention for ω-narrowness following the correction of 2026-12-11 and the report in issue #46 on p. 117 of the book.",
       "rank": 3229,
       "id": "TBE-OP-3229"
     },
@@ -104677,7 +104677,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 19, p. 632",
       "axioms_or_forcing_note": "ZFC (known for Smirnov compacta S_alpha at fixed points of Luxemburg's bounding function phi).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "This formulation is equivalent to TBE-OP-2090. Passing between a subspace and its image in an ambient space identifies their frontiers at each step of the induction. Open in ZFC as of 2026.",
       "rank": 3629,
       "id": "TBE-OP-3629"
     },
@@ -106236,7 +106236,7 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 106, p. 66",
-      "axioms_or_forcing_note": "Holds under diamond (Ostaszewski 1976) and from a Souslin line (Rudin 1972); a yes under CH would construct an Ostaszewski space from CH (Nyikos Problem 4). Open.",
+      "axioms_or_forcing_note": "The stated conditions admit a ZFC example without CH.",
       "status_notes": "The printed conditions allow SMALL to be empty. Taking LARGE to consist of all countably infinite subsets then works in ZFC, as observed in issue #46. TBE-OP-11265 asks for a nonempty SMALL family.",
       "rank": 3685,
       "id": "TBE-OP-3685"
@@ -126054,7 +126054,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.21 (Lindelof), p. 455",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Issue #46 reports that the statement is false as stated, by the one-point compactification of an uncountable discrete space or by [0, omega_1], which would suggest a missing hypothesis; neither the argument nor the book's wording has been checked here.",
+      "status_notes": "The ordinal interval [0, ω₁] gives the counterexample suggested in issue #46. Every continuous binary function on this interval is determined by its initial value and finitely many jumps. Requiring each centre’s jumps to persist yields a point-finite refinement on every subspace of the function space. The initial segment indicators obstruct Lindelöfness. Whether the book imposes an additional hypothesis has not been checked.",
       "rank": 4389,
       "id": "TBE-OP-4395"
     },
