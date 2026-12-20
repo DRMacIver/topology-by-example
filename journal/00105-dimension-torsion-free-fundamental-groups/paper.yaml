@@ -136,10 +136,10 @@ lean_declarations:
   - TopologyByExample.LiftedGroups.torsionFree_fundamental
   - TopologyByExample.LiftedGroups.trivial
 summary: >-
-  Establishes torsion-freeness of fundamental groups in finite covering
-  dimension without Hausdorffness or local path connectedness via periodic
-  singular-chain comparisons, refined path components, adherence cores,
-  double shrinkings of order two, and partial lifts into free groups.
+  Gives sufficient conditions for torsion-free fundamental groups in
+  finite covering dimension without assuming Hausdorffness or local path
+  connectedness. In dimension at most one, local control of parallel paths
+  suffices for $R_0$ spaces.
 abstract: >-
   We develop elementary topological and chain-level obstructions to torsion in
   fundamental groups of finite-dimensional spaces without assuming Hausdorffness

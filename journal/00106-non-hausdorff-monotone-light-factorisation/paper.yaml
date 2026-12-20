@@ -64,7 +64,7 @@ lean_declarations:
   - TopologyByExample.HasCountableDispersionSet.countable_of_noetherianSpace
   - TopologyByExample.LocallyHausdorffSpace.t1
   - TopologyByExample.OrbitIntersections.dimension
-  - TopologyByExample.IsPreconnected.subsingleton_setOf_inter_nonempty
+  - IsPreconnected.subsingleton_setOf_inter_nonempty
   - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_punctiform_zeroDimensional
   - TopologyByExample.CurveRank.fg_homology_of_higher
   - TopologyByExample.LocalHomotopy.separationEquiv
@@ -72,13 +72,11 @@ lean_declarations:
   - TopologyByExample.KolmogorovQuotient.finiteDimensional_iff
   - TopologyByExample.KolmogorovQuotient.hasCountableDispersionSet_of
 summary: >-
-  Extends the Eilenberg–Whyburn monotone–light factorisation theorem to
-  non-Hausdorff $T_1$ targets via contact subspaces, Vietoris hyperspaces, and
-  Sierpiński's continuum theorem; establishes covering dimension at most one for
-  $\sigma$-compact regular $T_1$ domains of light maps into $T_1$ spaces with
-  countable dispersion sets, deducing asphericity and one-dimensional integral
-  homology; and proves a continuum cardinality bound for hereditarily Lindelöf
-  spaces with countable dispersion sets without separation axioms.
+  Proves monotone–light factorisation for continuous maps from compact
+  Hausdorff spaces to $T_1$ spaces with countable compact contacts. When
+  the target also has a countable dispersion set, it is aspherical and has
+  torsion-free fundamental groups. Every hereditarily Lindelöf space with a
+  countable dispersion set has cardinality at most the continuum.
 abstract: >-
   We establish a monotone–light factorisation theorem for continuous maps
   from compact Hausdorff spaces into non-Hausdorff $T_1$ spaces. Call a

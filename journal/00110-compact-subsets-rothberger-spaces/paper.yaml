@@ -47,13 +47,11 @@ lean_declarations:
   - TopologyByExample.CollectionwiseHausdorffSpace.ClosureCriteria.dSpace
   - TopologyByExample.CoverGames.strategic_one_of_small_cwh
 summary: >-
-  Proves without Hausdorff or regularity assumptions that compact and
-  finitely-covered subsets of Rothberger spaces with $G_\delta$ points are
-  countable, shows that any compact subset failing ambient Rothberger selections
-  has cardinality at least $\mathfrak{c}$, derives consequences for paths,
-  tightness, $\sigma$-compact and $k$-Rothberger spaces, compact-tuple
-  $\omega$-selections, and upgrades strategic Menger to strategic Rothberger
-  below $\mathfrak{c}$.
+  Proves that compact subsets of Rothberger spaces with $G_\delta$ points
+  are countable and that a compact subset failing ambient Rothberger
+  selections has cardinality at least $\mathfrak{c}$. Below that cardinality,
+  strategic Menger implies strategic Rothberger for countably paracompact
+  spaces and for collectionwise Hausdorff $D$-spaces.
 abstract: >-
   We study the interplay between compact subsets, cardinality thresholds, and
   covering selection principles in arbitrary topological spaces without

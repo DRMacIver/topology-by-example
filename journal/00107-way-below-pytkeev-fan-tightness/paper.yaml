@@ -53,11 +53,10 @@ lean_declarations:
   - TopologyByExample.pytkeevSpace_of_pseudoradial
   - TopologyByExample.FanTightness.strong_of_pseudoradial
 summary: >-
-  Extends Šapirovskiĭ's local $\pi$-base theorem, Malykhin and Tironi's
-  Pytkeev theorem, and countable strong fan tightness beyond compact Hausdorff
-  spaces to core-compact, compactly generated ($k_2$), compactly coherent KC
-  ($k_1$ KC), and pseudoradial spaces using way-below closed-tail induction,
-  almost-disjoint index coding, and independent-family sequence splitting.
+  Proves that every core-compact space of countable tightness has countable
+  strong fan tightness. Semiregularity also gives countable $\pi$-character,
+  and $T_1$ gives the Pytkeev property. Further results treat compactly
+  generated, compactly coherent KC and pseudoradial spaces.
 abstract: >-
   Classical theorems of Šapirovskiĭ (1975), Malykhin and Tironi (2000), and
   Arhangel'skiĭ and Bella (1996) show that countable tightness forces strong
