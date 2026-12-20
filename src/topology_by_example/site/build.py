@@ -1031,12 +1031,14 @@ class Site:
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
         all_digest = all_laws = None  # input_digest(self.all) and its laws, for every sparse study
+        pub_recon_cat = full_recon_cat = None
         target_ids = sorted(full.slices) if slice_ids is None else slice_ids
         for sid in target_ids:
             s = full.slices[sid]
             sparse_refutations = None
             solutions = None
             if s.sparse is not None:
+                from ..reconstruction import catalogue_rows
                 from ..sparse_studies import (check_sparse, conditional_refutations, input_digest,
                                               laws_of, proof_problems, solution_catalogue, sparse_status)
                 if self._validated:
@@ -1052,13 +1054,21 @@ class Site:
                     bad = proof_problems(self.all, s, self.lean_dir, all_digest, all_laws)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
-                solutions = solution_catalogue(self.pub, s.sparse.witnesses.values())
+                if pub_recon_cat is None:
+                    pub_recon_cat = catalogue_rows(self.pub)
+                solutions = solution_catalogue(self.pub, s.sparse.witnesses.values(), base_catalogue=pub_recon_cat)
+                if self.pub is full:
+                    full_solutions = solutions
+                else:
+                    if full_recon_cat is None:
+                        full_recon_cat = catalogue_rows(full)
+                    full_solutions = solution_catalogue(full, s.sparse.witnesses.values(), base_catalogue=full_recon_cat)
                 report = check_sparse(
                     full,
                     s,
                     lean_dir=self.lean_dir,
                     prechecked_problems=bad,
-                    catalogue=solutions if self.pub is full else None,
+                    catalogue=full_solutions,
                 )
                 if s.lean is None and not s.sparse.manifest.get("external_sat"):
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))

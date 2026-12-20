@@ -30,14 +30,14 @@ class _SolutionBatch:
     carriers: Any
 
 
-def solution_catalogue(content, witnesses):
+def solution_catalogue(content, witnesses, *, base_catalogue=None):
     """Read the statement and award files once per batch, never across checks."""
     from .reconstruction import catalogue_rows
 
     recipes = [w["recipe"] for w in witnesses if solution_ids(w["recipe"])]
     if not recipes:
         return None
-    catalogue = catalogue_rows(content)
+    catalogue = catalogue_rows(content) if base_catalogue is None else base_catalogue
     ids = {pid for r in recipes if not solution_id(r) for pid in solution_ids(r)}
     return _SolutionBatch(catalogue, with_carriers(content, catalogue, ids) if ids else None)
 

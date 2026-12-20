@@ -127,14 +127,16 @@ SUBSET = [
     ("a: 'b\n  c'\nd: 'hello ''world''\n  second\n\n  third'\n", "multiline single-quoted scalars"),
     ("a: b\n  c\nd: first\n  second\n\n  third\n", "multiline plain scalars"),
     ("a: -1\nb: +7\nc: 0\nd: No\ne: nulls\nf: 2-manifold\ng: http://x/y\n1: one\ntrue: yes\n", "plain scalars"),
+    ("# header\na: 1.5\nb: 5977008163217153974820971479040\nid: 2026-11-29-bf209a8\nzb: 47.0176.01\nmr: 0478168\nc: \"b\n  c\"\nd: \"x\\\n  \\ y\"\n",
+     "comments, floats, big ints, multiline double-quoted scalars"),
     ("- a\n- b: c\n- \"d\"\n- [e]\n", "a sequence as the document"),
     ("\n\n", "blank lines only"),
 ]
 #: documents the parser must leave to PyYAML (each has something outside the subset)
 NOT_SUBSET = [
-    "a: 1.5", "a: 1e3", "a: 0x10", "a: 010", "a: 1_000", "a: 2001-01-01", "a: 1:30", "a: .inf", "<<: b", "a: =",
-    "a: b # c", "# c\na: b", "a: &x b", "a: *x", "a: !!str b", "a:\tb", "a: [b,\n  c]", "a b: c",
-    "a: |+\n  x", "a: |2\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]", "a: b \nc: d", "a: \"b\n  c\"",
+    "a: 1.0e+3", "a: 0x10", "a: 010", "a: 1_000", "a: 2001-01-01", "a: 1:30", "a: .inf", "<<: b", "a: =",
+    "a: b # c", "a: &x b", "a: *x", "a: !!str b", "a:\tb", "a: [b,\n  c]", "a b: c",
+    "a: |+\n  x", "a: |2\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]", "a: b \nc: d",
     "---\na: b", "a: b\n...", "a: |\n\n  x", "a: \x85", "? a\n: b", "a: {b}", "a: [b, ]",
     "a: - b", "\"a\": b", "a:b",
 ]

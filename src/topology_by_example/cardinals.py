@@ -1235,6 +1235,13 @@ def finite_profiles(c) -> dict[str, FiniteProfile]:
     if not isinstance(records, list):
         raise ValueError(f"{path}: expected a list")
     direct = read_computations(c)
+    from .content import prefetch_space_rows
+    sids_to_prefetch = [
+        row[0] for row in records
+        if isinstance(row, list) and len(row) == 7 and isinstance(row[0], str) and row[0] in c.spaces
+    ]
+    if sids_to_prefetch:
+        prefetch_space_rows(c, sids_to_prefetch)
     out = {}
     for row in records:
         if (not isinstance(row, list) or len(row) != 7 or not isinstance(row[0], str)

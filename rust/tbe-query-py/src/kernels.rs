@@ -802,28 +802,57 @@ impl PySink {
     }
 }
 
-fn yaml_node<'py>(py: Python<'py>, node: &tbe_kernels::yamlsubset::Node) -> PyResult<Bound<'py, PyAny>> {
+fn yaml_node_interned<'py>(
+    py: Python<'py>,
+    node: &tbe_kernels::yamlsubset::Node,
+    keys: &mut rustc_hash::FxHashMap<String, Py<pyo3::types::PyString>>,
+    is_key: bool,
+) -> PyResult<Bound<'py, PyAny>> {
     use tbe_kernels::yamlsubset::Node;
     Ok(match node {
         Node::Null => py.None().into_bound(py),
         Node::Bool(b) => pyo3::types::PyBool::new(py, *b).to_owned().into_any(),
         Node::Int(n) => n.into_pyobject(py)?.into_any(),
-        Node::Str(s) => pyo3::types::PyString::new(py, s).into_any(),
-        Node::Seq(items) => {
-            let list = pyo3::types::PyList::empty(py);
-            for item in items {
-                list.append(yaml_node(py, item)?)?;
+        Node::BigInt(s) => {
+            let int_ty = py.get_type::<pyo3::types::PyInt>();
+            int_ty.call1((s.as_str(),))?
+        }
+        Node::Float(f) => f.into_pyobject(py)?.into_any(),
+        Node::Str(s) => {
+            if is_key && s.len() <= 48 {
+                if let Some(cached) = keys.get(s.as_str()) {
+                    return Ok(cached.bind(py).clone().into_any());
+                }
+                let ps = pyo3::types::PyString::intern(py, s);
+                keys.insert(s.clone(), ps.clone().unbind());
+                ps.into_any()
+            } else {
+                pyo3::types::PyString::new(py, s).into_any()
             }
-            list.into_any()
+        }
+        Node::Seq(items) => {
+            let mut vals = Vec::with_capacity(items.len());
+            for item in items {
+                vals.push(yaml_node_interned(py, item, keys, false)?);
+            }
+            pyo3::types::PyList::new(py, vals)?.into_any()
         }
         Node::Map(entries) => {
             let dict = pyo3::types::PyDict::new(py);
             for (k, v) in entries {
-                dict.set_item(yaml_node(py, k)?, yaml_node(py, v)?)?;
+                dict.set_item(
+                    yaml_node_interned(py, k, keys, true)?,
+                    yaml_node_interned(py, v, keys, false)?,
+                )?;
             }
             dict.into_any()
         }
     })
+}
+
+fn yaml_node<'py>(py: Python<'py>, node: &tbe_kernels::yamlsubset::Node) -> PyResult<Bound<'py, PyAny>> {
+    let mut keys = rustc_hash::FxHashMap::default();
+    yaml_node_interned(py, node, &mut keys, false)
 }
 
 /// The value of a YAML document written in the plain subset `tbe_kernels::yamlsubset` reads
@@ -844,8 +873,9 @@ pub fn yaml_subset<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyAn
 pub fn front_matter_tree<'py>(py: Python<'py>, root: &str) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     let files = py.detach(|| tbe_kernels::frontmatter::read_tree(root));
     let out = pyo3::types::PyDict::new(py);
+    let mut keys = rustc_hash::FxHashMap::default();
     for (path, node, body) in &files {
-        out.set_item(path, (yaml_node(py, node)?, body))?;
+        out.set_item(path, (yaml_node_interned(py, node, &mut keys, false)?, body))?;
     }
     Ok(out)
 }
@@ -1574,10 +1604,11 @@ pub fn read_yaml_dir<'py>(
         .detach(|| tbe_kernels::yamlsubset::read_yaml_dir(&dir_path, &known_map))
         .map_err(PyValueError::new_err)?;
     let mut out = Vec::with_capacity(entries.len());
+    let mut keys = rustc_hash::FxHashMap::default();
     for e in entries {
         let hash_py = PyBytes::new(py, &e.hash);
         let obj: Py<PyAny> = match &e.node {
-            Some(n) => yaml_node(py, n)?.unbind(),
+            Some(n) => yaml_node_interned(py, n, &mut keys, false)?.unbind(),
             None => py.None(),
         };
         let tup = (

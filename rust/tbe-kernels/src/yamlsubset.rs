@@ -25,6 +25,8 @@ pub enum Node {
     Null,
     Bool(bool),
     Int(i64),
+    BigInt(String),
+    Float(f64),
     Str(String),
     Seq(Vec<Node>),
     /// The entries in order, as written (the caller decides what a repeated key means: in a
@@ -83,7 +85,7 @@ pub fn parse(text: &str) -> R<Node> {
         rest = next;
     }
     let mut p = Parser { lines, i: 0 };
-    p.skip_blank();
+    p.skip_blank_and_comments();
     if p.i == p.lines.len() {
         return Ok(Node::Null);
     }
@@ -91,7 +93,7 @@ pub fn parse(text: &str) -> R<Node> {
         return no("indented document");
     }
     let node = p.block(0)?;
-    p.skip_blank();
+    p.skip_blank_and_comments();
     if p.i != p.lines.len() {
         return no("text after the document");
     }
@@ -121,25 +123,27 @@ fn key_of(s: &str) -> Option<usize> {
 }
 
 impl<'a> Parser<'a> {
-    fn skip_blank(&mut self) {
-        while self.i < self.lines.len() && self.lines[self.i].text.is_empty() {
+    fn skip_blank_and_comments(&mut self) {
+        while self.i < self.lines.len()
+            && (self.lines[self.i].text.is_empty() || self.lines[self.i].text.starts_with('#'))
+        {
             self.i += 1;
         }
     }
 
-    /// Whether a non-blank line more indented than `indent` follows immediately.
+    /// Whether a non-blank, non-comment line more indented than `indent` follows immediately.
     fn has_continuation(&self, indent: usize) -> bool {
         let mut j = self.i;
         while j < self.lines.len() && self.lines[j].text.is_empty() {
             j += 1;
         }
-        j < self.lines.len() && self.lines[j].indent > indent
+        j < self.lines.len() && !self.lines[j].text.starts_with('#') && self.lines[j].indent > indent
     }
 
     /// After a value that ends its line: nothing more indented than the collection may follow
-    /// (it would continue the scalar, or be an error).
+    /// (it would continue the scalar, or be an error). Full-line comments may sit at any column.
     fn no_continuation(&mut self, indent: usize) -> R<()> {
-        self.skip_blank();
+        self.skip_blank_and_comments();
         if self.i < self.lines.len() && self.lines[self.i].indent > indent {
             return no("continuation line");
         }
@@ -159,7 +163,7 @@ impl<'a> Parser<'a> {
     fn map(&mut self, indent: usize) -> R<Node> {
         let mut entries: Vec<(Node, Node)> = Vec::new();
         loop {
-            self.skip_blank();
+            self.skip_blank_and_comments();
             if self.i == self.lines.len() || self.lines[self.i].indent < indent {
                 break;
             }
@@ -167,20 +171,14 @@ impl<'a> Parser<'a> {
             if line_indent > indent {
                 return no("unexpected indentation");
             }
-            if t.starts_with('#') {
-                return no("comment");
-            }
             let Some(n) = key_of(t) else { return no("not a plain key") };
             let key = plain(&t[..n], false)?;
             let value = t[n + 1..].trim_start_matches(' ');
             self.i += 1;
             let value = if value.is_empty() {
-                self.skip_blank();
+                self.skip_blank_and_comments();
                 match self.lines.get(self.i) {
                     Some(l) if l.indent > indent => {
-                        if l.text.starts_with('#') {
-                            return no("comment");
-                        }
                         let at = l.indent;
                         self.block(at)?
                     }
@@ -193,6 +191,8 @@ impl<'a> Parser<'a> {
                 self.block_scalar(indent, value)?
             } else if value.starts_with('\'') && inline(value).is_err() {
                 self.multiline_single_quoted(indent, value)?
+            } else if value.starts_with('"') && inline(value).is_err() {
+                self.multiline_double_quoted(indent, value)?
             } else if !matches!(value.as_bytes()[0], b'"' | b'\'' | b'[' | b'{')
                 && self.has_continuation(indent)
             {
@@ -210,7 +210,7 @@ impl<'a> Parser<'a> {
     fn seq(&mut self, indent: usize) -> R<Node> {
         let mut items = Vec::new();
         loop {
-            self.skip_blank();
+            self.skip_blank_and_comments();
             if self.i == self.lines.len() || self.lines[self.i].indent < indent {
                 break;
             }
@@ -368,6 +368,129 @@ impl<'a> Parser<'a> {
             out.truncate(trimmed_len);
         }
         no("unclosed single-quoted scalar")
+    }
+
+    /// A double-quoted scalar spanning multiple lines (such as `yaml.safe_dump` output with
+    /// `\` line-continuation escapes and standard YAML 1.1 folding).
+    fn multiline_double_quoted(&mut self, indent: usize, first: &str) -> R<Node> {
+        enum SegEnd {
+            Closed,
+            EscapedBreak,
+            FoldBreak,
+        }
+        fn parse_dq_segment(seg: &str, out: &mut String) -> R<SegEnd> {
+            let mut chars = seg.char_indices();
+            // Track the index of the last non-space output byte from unescaped characters
+            // vs escaped characters: trailing unescaped spaces before a fold break are stripped,
+            // while escaped spaces (`\ `) or spaces before `\` are preserved.
+            let mut trim_floor = out.len();
+            while let Some((i, c)) = chars.next() {
+                match c {
+                    '"' => {
+                        if i + 1 == seg.len() {
+                            return Ok(SegEnd::Closed);
+                        }
+                        return no("text after double-quoted scalar");
+                    }
+                    '\\' => match chars.next() {
+                        None => return Ok(SegEnd::EscapedBreak),
+                        Some((_, '\\')) => {
+                            out.push('\\');
+                            trim_floor = out.len();
+                        }
+                        Some((_, '"')) => {
+                            out.push('"');
+                            trim_floor = out.len();
+                        }
+                        Some((_, '/')) => {
+                            out.push('/');
+                            trim_floor = out.len();
+                        }
+                        Some((_, 'n')) => {
+                            out.push('\n');
+                            trim_floor = out.len();
+                        }
+                        Some((_, 'r')) => {
+                            out.push('\r');
+                            trim_floor = out.len();
+                        }
+                        Some((_, 't')) => {
+                            out.push('\t');
+                            trim_floor = out.len();
+                        }
+                        Some((_, ' ')) => {
+                            out.push(' ');
+                            trim_floor = out.len();
+                        }
+                        Some((_, 'u')) => {
+                            let mut code: u32 = 0;
+                            for _ in 0..4 {
+                                let Some((_, h)) = chars.next() else { return no("escape") };
+                                let Some(d) = h.to_digit(16) else { return no("escape") };
+                                code = (code << 4) | d;
+                            }
+                            let Some(ch) = char::from_u32(code) else { return no("escape") };
+                            out.push(ch);
+                            trim_floor = out.len();
+                        }
+                        _ => return no("escape"),
+                    },
+                    _ => {
+                        out.push(c);
+                        if c != ' ' {
+                            trim_floor = out.len();
+                        }
+                    }
+                }
+            }
+            // Fold break: strip trailing unescaped spaces (above trim_floor).
+            while out.len() > trim_floor && out.ends_with(' ') {
+                out.pop();
+            }
+            Ok(SegEnd::FoldBreak)
+        }
+
+        let mut out = String::new();
+        let mut prev_escaped = match parse_dq_segment(&first[1..], &mut out)? {
+            SegEnd::Closed => return no("single-line double-quoted"),
+            SegEnd::EscapedBreak => true,
+            SegEnd::FoldBreak => false,
+        };
+        let mut blank = 0usize;
+        while self.i < self.lines.len() {
+            let (line_indent, line_text) = (self.lines[self.i].indent, self.lines[self.i].text);
+            if line_text.is_empty() {
+                if prev_escaped {
+                    return no("blank line after escaped newline");
+                }
+                blank += 1;
+                self.i += 1;
+                continue;
+            }
+            if line_indent <= indent {
+                return no("unclosed double-quoted scalar");
+            }
+            if !prev_escaped {
+                if blank == 0 {
+                    out.push(' ');
+                } else {
+                    for _ in 0..blank {
+                        out.push('\n');
+                    }
+                }
+            }
+            blank = 0;
+            self.i += 1;
+            match parse_dq_segment(line_text, &mut out)? {
+                SegEnd::Closed => {
+                    self.no_continuation(indent)?;
+                    return Ok(Node::Str(out));
+                }
+                SegEnd::EscapedBreak => prev_escaped = true,
+                SegEnd::FoldBreak => prev_escaped = false,
+            }
+        }
+        no("unclosed double-quoted scalar")
     }
 
     /// A plain scalar that spans multiple lines (`key: foo\n  bar`), with YAML 1.1 folding:
@@ -597,16 +720,124 @@ fn plain(s: &str, flow: bool) -> R<Node> {
     if matches!(first, b'0'..=b'9' | b'+' | b'-' | b'.') {
         let digits = s.strip_prefix(['+', '-']).unwrap_or(s);
         let d = digits.as_bytes();
-        if !d.is_empty() && d.len() <= 18 && d.iter().all(u8::is_ascii_digit) && (d[0] != b'0' || d.len() == 1) {
-            let n: i64 = digits.parse().map_err(|_| Declined("integer"))?;
-            return Ok(Node::Int(if first == b'-' { -n } else { n }));
+        if !d.is_empty() && d.iter().all(u8::is_ascii_digit) && (d[0] != b'0' || d.len() == 1) {
+            if d.len() <= 18 {
+                let n: i64 = digits.parse().map_err(|_| Declined("integer"))?;
+                return Ok(Node::Int(if first == b'-' { -n } else { n }));
+            }
+            // Arbitrary-precision decimal integer (canonical Python int(s)).
+            return Ok(Node::BigInt(if first == b'+' {
+                digits.to_string()
+            } else {
+                s.to_string()
+            }));
         }
-        // a float, a timestamp and the other forms of integer use these characters only
-        if s.chars().all(|c| c.is_ascii_digit() || "_+-.:eExXobabcdefABCDEFinfINFaNTtZ ".contains(c)) {
+        // Unambiguous plain decimal float: optional sign, (0 | [1-9][0-9]*), '.', [0-9]+
+        if let Some(dot) = digits.find('.') {
+            let int_part = &digits[..dot];
+            let frac_part = &digits[dot + 1..];
+            if !int_part.is_empty()
+                && !frac_part.is_empty()
+                && int_part.bytes().all(|b| b.is_ascii_digit())
+                && frac_part.bytes().all(|b| b.is_ascii_digit())
+                && (int_part.len() == 1 || int_part.as_bytes()[0] != b'0')
+            {
+                if let Ok(f) = s.parse::<f64>() {
+                    if f.is_finite() {
+                        return Ok(Node::Float(f));
+                    }
+                }
+            }
+        }
+        // Only decline strings that could match a YAML 1.1 int, float, or timestamp in PyYAML.
+        // Plain strings like ISBNs (`0-486-68735-X`) or git short hashes (`0a1b2c3d`) are
+        // safe strings unless they match one of PyYAML's non-string prefixes/shapes.
+        if could_be_yaml11_special(s) {
             return no("number");
         }
     }
     Ok(Node::Str(s.to_string()))
+}
+
+/// Conservative check for whether a plain scalar starting with `[0-9+-.]` could resolve to
+/// anything other than `str` in PyYAML's YAML 1.1 resolver (octal/hex/binary/sexagesimal int,
+/// underscored/exponent/inf/nan float, or ISO timestamp).
+fn could_be_yaml11_special(s: &str) -> bool {
+    let b = s.as_bytes();
+    // Timestamp: YYYY-M[M]-D[D] followed by end or [Tt ] (so `2026-11-29-bf209a8` is a plain str).
+    if b.len() >= 8
+        && b[0].is_ascii_digit()
+        && b[1].is_ascii_digit()
+        && b[2].is_ascii_digit()
+        && b[3].is_ascii_digit()
+        && b[4] == b'-'
+    {
+        let mut p = 5;
+        let m0 = p;
+        while p < b.len() && b[p].is_ascii_digit() {
+            p += 1;
+        }
+        if (1..=2).contains(&(p - m0)) && b.get(p) == Some(&b'-') {
+            p += 1;
+            let d0 = p;
+            while p < b.len() && b[p].is_ascii_digit() {
+                p += 1;
+            }
+            if (1..=2).contains(&(p - d0))
+                && (p == b.len()
+                    || (matches!(b[p], b'T' | b't' | b' ')
+                        && b[p..].iter().all(|c| {
+                            c.is_ascii_digit()
+                                || matches!(c, b'T' | b't' | b'Z' | b'z' | b':' | b'.' | b'+' | b'-' | b' ')
+                        })))
+            {
+                return true;
+            }
+        }
+    }
+    let digits = s.strip_prefix(['+', '-']).unwrap_or(s);
+    let d = digits.as_bytes();
+    if d.is_empty() {
+        return false;
+    }
+    // .inf / .nan / .5
+    if d[0] == b'.' {
+        return true;
+    }
+    if !d[0].is_ascii_digit() {
+        return false;
+    }
+    // 0x... / 0b... / 0o... (PyYAML 1.1 hex/binary; 0o is not PyYAML 1.1 int, decline conservatively)
+    if d[0] == b'0' && d.len() >= 2 {
+        if matches!(d[1], b'x' | b'X' | b'b' | b'B' | b'o' | b'O') {
+            return true;
+        }
+        // Octal int: 0[0-7_]+ (e.g. `010`, whereas `0478168` contains '8' so PyYAML treats it as str)
+        if d[1..].iter().all(|&c| matches!(c, b'0'..=b'7' | b'_')) {
+            return true;
+        }
+    }
+    // Float / underscored int / sexagesimal: every char is in [0-9_.:eE+-]
+    if d.iter().all(|c| c.is_ascii_digit() || matches!(c, b'_' | b'.' | b':' | b'e' | b'E' | b'+' | b'-')) {
+        // An ISBN-like `0-486-68735` has '-' not preceded by e/E.
+        for (idx, &ch) in d.iter().enumerate() {
+            if (ch == b'-' || ch == b'+') && (idx == 0 || !matches!(d[idx - 1], b'e' | b'E')) {
+                return false;
+            }
+        }
+        // Multi-dot version/zbmath numbers like `47.0176.01` are never YAML 1.1 floats.
+        let dots = d.iter().filter(|&&c| c == b'.').count();
+        if dots >= 2 {
+            return false;
+        }
+        // PyYAML 1.1 scientific notation floats require BOTH `.` and `[eE][+-]`,
+        // so bare `623e86531` (git short hash) or `1e3` is always a plain str.
+        if dots == 0 && !d.iter().any(|&c| matches!(c, b':' | b'_')) {
+            return false;
+        }
+        return true;
+    }
+    false
 }
 
 /// Entry produced by [`read_yaml_dir`].
@@ -735,10 +966,21 @@ mod tests {
 
     #[test]
     fn declines_what_it_does_not_know() {
-        for text in ["a: 1.5", "a: b # c", "# c\na: b", "a: &x b", "a:\tb", "a: 2001-01-01", "a: [b,\n  c]",
-                     "a: 0x10", "a b: c", "a: |+\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]"] {
+        for text in ["a: 1.0e+5", "a: .inf", "a: b # c", "a: &x b", "a:\tb", "a: 2001-01-01", "a: [b,\n  c]",
+                     "a: 0x10", "a: 010", "a b: c", "a: |+\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]"] {
             assert!(parse(text).is_err(), "{text}");
         }
+    }
+
+    #[test]
+    fn comments_floats_bigints_and_multiline_double_quoted() {
+        let doc = "# header\na: 1.5\n# mid\nb: 5977008163217153974820971479040\nisbn: 0-486-68735-X\n\
+                   desc: \"hello \\\n  \\ world\\nnext\"\n";
+        let Node::Map(m) = parse(doc).unwrap() else { panic!() };
+        assert_eq!(m[0], (s("a"), Node::Float(1.5)));
+        assert_eq!(m[1], (s("b"), Node::BigInt("5977008163217153974820971479040".to_string())));
+        assert_eq!(m[2], (s("isbn"), s("0-486-68735-X")));
+        assert_eq!(m[3], (s("desc"), s("hello  world\nnext")));
     }
 
     #[test]

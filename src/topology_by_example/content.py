@@ -5114,15 +5114,13 @@ def _axiom_cache(c: Content) -> dict:
     row_tok = next(iter(rows.values()), None) if rows else None
     cache = c.__dict__.get("_axiom_cache")
     if cache is not None:
-        # (asked hundreds of thousands of times in a build. The key holds the records themselves:
-        # compare by identity first before falling back to equality)
-        n_theorems, n_axioms, token, axioms, consistency = cache["key"]
+        # (asked hundreds of thousands of times in a build. CPython's dict/list equality checks
+        # element identity first in C with zero allocations.)
+        n_theorems, n_axioms, token, axioms_snap, consistency_snap = cache["key"]
         if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and token is row_tok
-                and len(consistency) == len(c.consistency)
-                and (all(a is b for a, b in zip(consistency, c.consistency)) or consistency == c.consistency)
-                and (all(a is b for a, b in zip(axioms, c.axioms.values())) or axioms == list(c.axioms.values()))):
+                and consistency_snap == c.consistency and axioms_snap == c.axioms):
             return cache
-    key = (len(c.theorems), len(c.axioms), row_tok, list(c.axioms.values()), list(c.consistency))
+    key = (len(c.theorems), len(c.axioms), row_tok, dict(c.axioms), list(c.consistency))
     impl = [t.axiom_implication for t in c.theorems.values()
             if t.kind == "general" and t.axiom_implication is not None and t.status == "lean"]
     thm_axiom_sets = [frozenset(t.axioms) for t in c.theorems.values()
