@@ -12,6 +12,7 @@ pub mod kbindex;
 pub mod leanhl;
 #[cfg(test)]
 mod leanhl_ref;
+pub mod leanparse;
 pub mod leanscan;
 pub mod md;
 pub mod mdlinks;

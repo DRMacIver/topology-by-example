@@ -56,6 +56,15 @@ from markupsafe import Markup, escape as escape_markup
 from pygments.lexers import get_lexer_by_name
 from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
 
+try:
+    from .._query import parse_lean_files as _native_parse_lean_files
+    from .._query import parse_lean_module as _native_parse_lean_module
+except ImportError:
+    _native_parse_lean_files = None
+    _native_parse_lean_module = None
+
+NATIVE_LEAN_PARSE = _native_parse_lean_files is not None
+
 LIBRARY = "TopologyByExample"
 CONTENT_CHECK = f"{LIBRARY}.Generated.ContentCheck"
 
@@ -691,6 +700,26 @@ def _parse_large_certificate(text: str, name: str, path: str, endpoint_names: fr
                   text.encode("utf-8"))
 
 
+def _module_from_native(raw: tuple, raw_source: bytes | None = None, source_file: Path | None = None) -> Module:
+    name, path, imports, raw_items, role, cert_mode, endpoints, sha = raw
+    items: list[Item] = []
+    append = items.append
+    for entry in raw_items:
+        tag = entry[0]
+        if tag == 0:
+            append(Item("doc", entry[1], line=entry[2]))
+        elif tag == 1:
+            append(Item("context", entry[1], line=entry[2], namespace=entry[3], opens=entry[4]))
+        else:
+            d = Decl(
+                entry[1], entry[2], entry[3], entry[4], entry[5], entry[6],
+                entry[7], entry[8], entry[9], entry[10], entry[11],
+            )
+            append(Item("decl", decl=d, line=entry[4], namespace=entry[5], opens=entry[6]))
+    m = Module(name, path, imports, items, role, cert_mode, frozenset(endpoints), raw_source, source_file, sha or None)
+    return m
+
+
 def parse_module(text: str, name: str, path: str, *,
                  certificate_endpoints: Collection[str] | None = None) -> Module:
     """Parse a module, optionally retaining only explicit certificate endpoints.
@@ -706,6 +735,16 @@ def parse_module(text: str, name: str, path: str, *,
     endpoint_names = frozenset(certificate_endpoints or ())
     if any(not isinstance(endpoint, str) or not endpoint for endpoint in endpoint_names):
         raise ValueError("certificate endpoint names must be nonempty strings")
+    if NATIVE_LEAN_PARSE and _native_parse_lean_module is not None:
+        raw = _native_parse_lean_module(
+            text, name, path, list(endpoint_names) if certificate_mode else None
+        )
+        return _module_from_native(raw, text.encode("utf-8") if certificate_mode else None)
+    return _parse_module_python(text, name, path, certificate_mode=certificate_mode, endpoint_names=endpoint_names)
+
+
+def _parse_module_python(text: str, name: str, path: str, *,
+                         certificate_mode: bool, endpoint_names: frozenset[str]) -> Module:
     if certificate_mode and len(text) >= _FAST_CERT_THRESHOLD:
         fast = _parse_large_certificate(text, name, path, endpoint_names)
         if fast is not None:
@@ -1035,7 +1074,26 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if registered:
             found.add(rel)
         jobs.append((path, name, repo_rel, certificates[rel] if registered else None))
-    if not isinstance(parse_cache, Path):
+    if NATIVE_LEAN_PARSE and _native_parse_lean_files is not None:
+        native_jobs = [
+            (
+                str(path),
+                name,
+                repo_rel,
+                None if endpoints is None else list(endpoints),
+            )
+            for path, name, repo_rel, endpoints in jobs
+        ]
+        # Validate endpoints match parse_module's rules before calling Rust.
+        for _, _, _, endpoints in jobs:
+            if endpoints is not None:
+                if isinstance(endpoints, (str, bytes)):
+                    raise ValueError("certificate endpoints must be a collection of declaration names")
+                if any(not isinstance(ep, str) or not ep for ep in endpoints):
+                    raise ValueError("certificate endpoint names must be nonempty strings")
+        parsed = _native_parse_lean_files(native_jobs)
+        out = [_module_from_native(raw, None, job[0]) for raw, job in zip(parsed, jobs)]
+    elif not isinstance(parse_cache, Path):
         out = [_load_module(job) for job in jobs]
     else:
         out = _load_modules_cached(jobs, parse_cache)

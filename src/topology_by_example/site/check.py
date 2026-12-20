@@ -390,22 +390,34 @@ def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False)
     out = out.resolve()
     # by strings: ``pathlib`` takes seconds over the pages of the real site
     root = str(out)
-    names = sorted((os.path.join(d, f) for d, _, files in os.walk(root) for f in files if f.endswith(".html")),
-                   key=lambda name: name.split(os.sep))  # the order of the paths
+    html_names: list[str] = []
+    css_names: list[str] = []
+    for d, _, files in os.walk(root):
+        for f in files:
+            if f.endswith(".html"):
+                html_names.append(os.path.join(d, f))
+            elif resources and f.endswith(".css"):
+                css_names.append(os.path.join(d, f))
+    html_names.sort(key=lambda name: name.split(os.sep))  # the order of the paths
+    prefix_len = len(root) + 1
     parsed = []
-    for name in names:
-        scan = scans.get(name[len(root) + 1:].replace(os.sep, "/"))
+    for name in html_names:
+        rel_key = name[prefix_len:] if os.sep == "/" else name[prefix_len:].replace(os.sep, "/")
+        scan = scans.get(rel_key)
         p = Path(name)
-        parsed.append((p, scan if scan is not None else scan_page(p, resources)))
+        parsed.append((p, name, scan if scan is not None else scan_page(p, resources)))
     # (the output is resolved and the walk follows no link: only a linked file is elsewhere)
-    pages = {(p.resolve() if os.path.islink(p) else p): page for p, page in parsed}
+    pages = {(p.resolve() if os.path.islink(name) else p): page for p, name, page in parsed}
     problems = _check_site(out, pages)
     if not resources:
         return CheckResult(problems, None, len(pages))
     found: list[str] = []
-    for path, page in parsed:
-        found += _resource_problems(out, path, page)
-    return CheckResult(problems, found + _css_problems(out), len(pages))
+    res_cache: dict[tuple[str, str], bool] = {}
+    for path, name, page in parsed:
+        if page.found or page.local:
+            found += _resource_problems(out, path, page, _cache=res_cache, _dir=os.path.dirname(name), _rel=name[prefix_len:])
+    css_names.sort(key=lambda name: name.split(os.sep))
+    return CheckResult(problems, found + _css_problems_paths(out, css_names), len(pages))
 
 
 def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
@@ -598,13 +610,39 @@ def external_resources(out: Path) -> list[str]:
     return problems + _css_problems(out)
 
 
-def _resource_problems(out: Path, path: Path, p: _Resources | PageScan) -> list[str]:
-    rel = path.relative_to(out)
+def _resource_problems(out: Path, path: Path, p: _Resources | PageScan, *,
+                       _cache: dict[tuple[str, str], bool] | None = None,
+                       _dir: str | None = None, _rel: str | None = None) -> list[str]:
+    rel = _rel if _rel is not None else path.relative_to(out)
     problems = [f"{rel}:{line}: external {what}" for line, what in p.found]
+    if not p.local:
+        return problems
+    here = _dir if _dir is not None else str(path.parent)
     for u in p.local:
-        target = (path.parent / unquote(urlsplit(u).path)).resolve()
-        if not target.is_file():
+        if _cache is not None:
+            key = (here, u)
+            ok = _cache.get(key)
+            if ok is None:
+                target = os.path.realpath(os.path.join(here, unquote(urlsplit(u).path)))
+                ok = _cache[key] = os.path.isfile(target)
+        else:
+            target = (path.parent / unquote(urlsplit(u).path)).resolve()
+            ok = target.is_file()
+        if not ok:
             problems.append(f"{rel}: missing resource {u!r}")
+    return problems
+
+
+def _css_problems_paths(out: Path, css_names: list[str]) -> list[str]:
+    problems = []
+    prefix_len = len(str(out)) + 1
+    for name in css_names:
+        with open(name, encoding="utf-8") as f:
+            text = f.read()
+        for m in _CSS_URL.finditer(text):
+            u = m.group(1) or m.group(2)
+            if _is_external(u):
+                problems.append(f"{name[prefix_len:]}: external url {u!r}")
     return problems
 
 

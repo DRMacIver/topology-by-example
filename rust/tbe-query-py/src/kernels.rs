@@ -1242,3 +1242,106 @@ pub fn count_models(
         .map_err(PyValueError::new_err)?;
     Ok((biguint_to_py(py, &n)?, st.nodes, st.cache_hits, st.sat_calls))
 }
+
+fn parsed_module_to_py(
+    py: Python<'_>,
+    m: tbe_kernels::leanparse::ParsedModule,
+) -> PyResult<Py<PyAny>> {
+    use pyo3::types::PyList;
+    use tbe_kernels::leanparse::ParsedItem;
+
+    let items = PyList::empty(py);
+    for it in m.items {
+        match it {
+            ParsedItem::Doc { text, line } => {
+                items.append((0u8, text, line))?;
+            }
+            ParsedItem::Context {
+                text,
+                line,
+                namespace,
+                opens,
+            } => {
+                let opens_t = PyTuple::new(py, &opens)?;
+                items.append((1u8, text, line, namespace, opens_t))?;
+            }
+            ParsedItem::Decl(d) => {
+                let opens_t = PyTuple::new(py, &d.opens)?;
+                items.append((
+                    2u8,
+                    d.kind,
+                    d.name,
+                    d.anchor,
+                    d.line,
+                    d.namespace,
+                    opens_t,
+                    d.doc,
+                    d.statement,
+                    d.proof,
+                    d.label,
+                    d.subject,
+                ))?;
+            }
+        }
+    }
+    let out = (
+        m.name,
+        m.path,
+        m.imports,
+        items,
+        m.role,
+        m.certificate_mode,
+        m.endpoints,
+        m.source_sha256,
+    );
+    Ok(out.into_pyobject(py)?.into_any().unbind())
+}
+
+/// Parse a single Lean module string (`lean_pages.parse_module`).
+#[pyfunction]
+#[pyo3(signature = (text, name, path, endpoints=None))]
+pub fn parse_lean_module(
+    py: Python<'_>,
+    text: &str,
+    name: &str,
+    path: &str,
+    endpoints: Option<Vec<String>>,
+) -> PyResult<Py<PyAny>> {
+    let parsed = py
+        .detach(|| {
+            tbe_kernels::leanparse::parse_module(
+                text,
+                name,
+                path,
+                endpoints.as_deref(),
+                String::new(),
+            )
+        })
+        .map_err(PyValueError::new_err)?;
+    parsed_module_to_py(py, parsed)
+}
+
+/// Read, SHA-256 hash, and parse Lean modules in parallel via rayon (`lean_pages.load_library`).
+#[pyfunction]
+pub fn parse_lean_files(
+    py: Python<'_>,
+    jobs: Vec<(String, String, String, Option<Vec<String>>)>,
+) -> PyResult<Vec<Py<PyAny>>> {
+    let rust_jobs: Vec<tbe_kernels::leanparse::FileJob> = jobs
+        .into_iter()
+        .map(|(file_path, name, repo_rel, endpoints)| tbe_kernels::leanparse::FileJob {
+            file_path,
+            name,
+            repo_rel,
+            endpoints,
+        })
+        .collect();
+    let parsed = py
+        .detach(|| tbe_kernels::leanparse::parse_files_parallel(&rust_jobs))
+        .map_err(PyValueError::new_err)?;
+    let mut out = Vec::with_capacity(parsed.len());
+    for m in parsed {
+        out.push(parsed_module_to_py(py, m)?);
+    }
+    Ok(out)
+}

@@ -3,10 +3,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 
 from . import REPO_ROOT
+try:
+    from ._query import UnitPropagator as _NATIVE_UNIT_PROP
+    from ._query import stat_fingerprint as _NATIVE_STAT_FP
+except ImportError:
+    _NATIVE_UNIT_PROP = None
+    _NATIVE_STAT_FP = None
 from .content import Content, Literal
 from .expand_open_problems import (
     MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
@@ -208,12 +215,39 @@ def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByE
     return rows, cells, skipped
 
 
+_CATALOGUE_TARGETS_CACHE: dict[tuple, tuple] = {}
+
+
 def catalogue_targets(content):
+    roots = [
+        str(DEFAULT_CATALOGUE_PATH),
+        str(DEFAULT_SOLUTIONS_PATH),
+        str(REPO_ROOT / "lean/TopologyByExample/OpenProblems/FrontierMined"),
+        *(str(REPO_ROOT / "lean/TopologyByExample/OpenProblems" / f"{name}.lean") for name in MINED_SUPPLEMENTS),
+    ]
+    fp = None
+    if _NATIVE_STAT_FP is not None:
+        try:
+            fp = _NATIVE_STAT_FP("recon-cat", [r for r in roots if os.path.exists(r)])
+        except OSError:
+            fp = None
+    key = (
+        fp,
+        tuple(sorted((pid, prop.lean) for pid, prop in content.properties.items() if prop.lean)),
+        tuple(sorted((sid, repr(sp.lean)) for sid, sp in content.spaces.items() if sp.lean)),
+    ) if fp is not None else None
+    if key is not None and key in _CATALOGUE_TARGETS_CACHE:
+        return _CATALOGUE_TARGETS_CACHE[key]
     problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
     rows, cells, skipped = generated_targets(content, problems)
     # Half awards (one direction consistent) leave a problem open.
     records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}
-    return rows, cells, records, skipped
+    res = (rows, cells, records, skipped)
+    if key is not None:
+        if len(_CATALOGUE_TARGETS_CACHE) >= 8:
+            _CATALOGUE_TARGETS_CACHE.clear()
+        _CATALOGUE_TARGETS_CACHE[key] = res
+    return res
 
 
 def catalogue_rows(content):
@@ -233,8 +267,68 @@ def existence_profile(content: Content, problem_id: str) -> list[Literal]:
     return _solution(content, problem_id)[0]
 
 
+def _canonical_unit_propagator(content):
+    """Cached native UnitPropagator + variable map for canonical_rules(content)."""
+    if _NATIVE_UNIT_PROP is None:
+        return None
+    cached = content.__dict__.get("_recon_unit_prop")
+    if cached is not None and cached[0] is content.theorems and cached[1] == len(content.theorems):
+        return cached[2]
+    var: dict[str, int] = {}
+    clauses: list[list[int]] = []
+    has_unit = False
+    for r in canonical_rules(content):
+        forb = r.forbidden
+        if len(forb) <= 1:
+            has_unit = True
+        cl = []
+        for p, sign in forb:
+            v = var.get(p)
+            if v is None:
+                v = len(var) + 1
+                var[p] = v
+            # forbidden literal (p, sign) means clause contains opposite(p, sign)
+            cl.append(-v if sign else v)
+        clauses.append(cl)
+    if has_unit:
+        # Rare edge case with root units: fall back to exact Python propagate.
+        entry = None
+    else:
+        entry = (_NATIVE_UNIT_PROP(clauses), var)
+    content.__dict__["_recon_unit_prop"] = (content.theorems, len(content.theorems), entry)
+    return entry
+
+
 def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
     seed, _ = _solution(content, problem_id, catalogue)
+    fast = _canonical_unit_propagator(content)
+    if fast is not None:
+        prop, var = fast
+        seed_set = set(seed)
+        if any((p, not s) in seed_set for p, s in seed_set):
+            raise ValueError('Contradictory seed')
+        assumptions = []
+        untracked = set()
+        for p, s in seed_set:
+            v = var.get(p)
+            if v is not None:
+                assumptions.append(v if s else -v)
+            else:
+                untracked.add((p, s))
+        ok, derived = prop.propagate(assumptions)
+        if not ok:
+            # Raise exact UnitConflict via reference propagate.
+            return set(wanted) <= propagate(canonical_rules(content), seed).keys()
+        derived_set = set(derived)
+        for p, s in wanted:
+            v = var.get(p)
+            if v is None:
+                if (p, s) not in untracked:
+                    return False
+            else:
+                if (v if s else -v) not in derived_set:
+                    return False
+        return True
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
 
 

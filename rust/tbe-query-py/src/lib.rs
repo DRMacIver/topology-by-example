@@ -341,6 +341,8 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_lean_module, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_lean_files, m)?)?;
     m.add_class::<kbdata::PyLeanIndex>()?;
     m.add_function(wrap_pyfunction!(kbdata::grid_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;
