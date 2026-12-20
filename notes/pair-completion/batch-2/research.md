@@ -91,6 +91,30 @@ Under the Miller principles both
 and [$k$-Rothberger](../../../content/theorems/miller-k-rothberger-implies-omega-choose-groupable.md)
 imply groupable $\omega$-subcovers.
 
+## Where the answer depends on the hypothesis
+
+Across all 97,032 directions, 89,558 have ZFC counterexamples and
+7,124 are ZFC implications. The [remaining 350](conditional-and-open.csv)
+include 341 with opposing answers. The table groups those 341 by
+one sufficient hypothesis on each side.
+
+| Directions | Implication holds under | Counterexample under |
+| ---: | --- | --- |
+| 301 | No measurable cardinal | A measurable cardinal exists |
+| 32 | CH | Failure of CH |
+| 2 | Failure of CH | CH |
+| 2 | GCH | $\mathfrak c < \aleph_\omega \le 2^{\mathfrak c}$ |
+| 2 | [Miller principles](../../../content/axioms/miller-principles.md) | CH |
+| 1 | $2^{\aleph_1}=\mathfrak c$ | CH |
+| 1 | CH | [Some $\kappa<\mathfrak c$ has $2^\kappa>\mathfrak c$](../../../data/open-problems/solutions/TBE-OP-10898.yaml) |
+
+In the first row the conclusion is cardinality below every measurable
+cardinal in 289 cases, realcompactness in six, hereditary realcompactness
+in five and countable dimensionality in one. Each of these 301
+implications is equivalent to the nonexistence of a measurable cardinal.
+This gives no proof of the relative consistency of a measurable cardinal
+from consistency of ZFC.
+
 ## Questions still requiring a proof or model
 
 The [research log](attempts.md) records more than half an hour of work
@@ -117,6 +141,36 @@ The [countable reduction](../../../content/theorems/alpha-countable-frechet-test
 allows the $\alpha$ questions to be tested on countable Hausdorff
 Fréchet–Urysohn spaces. The further [Toronto](toronto.md) and
 [manifold](manifolds.md) arguments are informal.
+
+## Verification
+
+The second run of `topology_by_example.pair_coverage` reproduced
+all three CSV tables byte for byte. In the output `all.csv`, keep
+rows with two properties and unequal truth values. Read the property
+marked 1 as the premise and the property marked 0 as the conclusion.
+The [calculation](../README.md#evidence-and-limitations) combines
+checked facts about individual spaces and rules for deducing their
+consequences. The search for examples is bounded.
+
+The source checkpoint is `3f5504160`, based on `0f569288f`. The Lean
+tree is `68f00f011755`, the content tree `9a386af1827e`, the data tree
+`7e2c30ab76e3` and the problem catalogue blob `f86045852da7`.
+The build passed with warnings treated as errors, as did environment
+lint for the library, problem statements, study certificates and
+442 solution modules. The catalogue checker accepted 38,603 claims
+and matched 5,824 decisions in six studies. The award checker accepted
+7,418 awards. The rank export matched and the checks on scoring,
+award preservation and journal releases passed.
+
+The final Python run included the optional sampler. All 26 query
+tests and 1,021 other tests passed, with 1,407 earlier passes reused
+for unchanged inputs. These checks cover the content, study replay,
+monograph tables and both the strict and draft site builds.
+
+All 72 Rust tests passed, including the standalone proofs exported
+for the separation implications. Naming the relevant instances
+changed three references in the generated theorem appendix of Volume 1.
+The regenerated volume passed its PDF build and version check.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
