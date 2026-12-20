@@ -1771,6 +1771,8 @@ public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins
 public import TopologyByExample.Spaces.OscillatingSupports
 public import TopologyByExample.Spaces.OscillatoryGraph
+public import TopologyByExample.Spaces.PairAlphaGapExample
+public import TopologyByExample.Spaces.PairAlphaGapFilter
 public import TopologyByExample.Spaces.PairAlphaSlice
 public import TopologyByExample.Spaces.PairAlphaTree
 public import TopologyByExample.Spaces.PairProximalTree

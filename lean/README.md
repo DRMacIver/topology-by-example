@@ -3098,3 +3098,8 @@ finite selection result in ZFC.
 `Spaces/RigidSixPointOrder` computes the Euler characteristic of a
 rigid six-point space by counting the vertices and edges of its
 order complex.
+
+`Spaces/PairAlphaGapFilter` puts the countable-deletion topology
+on filter members. It gives an anticompact ω-Rothberger space
+without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
+gives an anticompact ω-Menger example in ZFC.
