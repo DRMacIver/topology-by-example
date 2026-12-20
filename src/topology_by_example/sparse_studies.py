@@ -482,12 +482,61 @@ def check_projection(content, properties, ambient, patterns, laws):
         exact.add(study)
 
 
-def _check_projection(content, properties, ambient, patterns, laws):
-    from pysat.solvers import Solver
+_LAWS_PROJECTORS: dict[tuple, Any] = {}
 
+
+def _laws_projector(laws, min_nvars: int):
+    if _NATIVE_PROJECTOR is None:
+        return None
+    key = (laws, min_nvars)
+    cached = _LAWS_PROJECTORS.get(key)
+    if cached is not None:
+        return cached
+    clauses = []
+    nvars = min_nvars
+    for _, (premises, result) in laws:
+        cl = [-v for v in premises] + ([result] if result else [])
+        for lit in cl:
+            av = abs(lit)
+            if av > nvars:
+                nvars = av
+        clauses.append(cl)
+    try:
+        proj = _NATIVE_PROJECTOR(nvars, clauses)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if len(_LAWS_PROJECTORS) >= 8:
+        del _LAWS_PROJECTORS[next(iter(_LAWS_PROJECTORS))]
+    _LAWS_PROJECTORS[key] = proj
+    return proj
+
+
+def _check_projection(content, properties, ambient, patterns, laws):
     # Theory allocates every property in this order before any side conditions.
     variables = {pid: i for i, pid in enumerate(content.properties, 1)}
     columns = [variables[p] for p in properties]
+    amb_vars = [variables[p] for p in ambient]
+    proj = _laws_projector(laws, len(variables))
+    if proj is not None:
+        try:
+            found = proj.project(columns, amb_vars, len(patterns) + 1, _PROJECTION_BUDGET)
+        except (TypeError, ValueError, OverflowError):
+            found = None
+        if isinstance(found, list):
+            found_set = set(found)
+            seen = set()
+            for bits in patterns:
+                if bits in seen or bits not in found_set:
+                    raise ValueError(f"invalid or repeated SAT projection: {bits}")
+                seen.add(bits)
+            if len(seen) < len(found_set):
+                for bits in found:
+                    if bits not in seen:
+                        raise ValueError(f"missing SAT projection: {bits}")
+            return
+
+    from pysat.solvers import Solver
+
     with Solver(name="g4") as solver:
         for _, (premises, result) in laws:
             solver.add_clause([-v for v in premises] + ([result] if result else []))
@@ -643,7 +692,7 @@ def check_witness(c, s, witness, checked=None, *, catalogue=None):
 
 
 def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
-                  conditional=None, refutations=None):
+                  conditional=None, refutations=None, problem_masks=None):
     from .slices import Refuted, Witness, Independent, Open, Unresolved, row_problems
     if not 0 <= row < (1 << len(s.properties)):
         raise ValueError("row is outside the study's Boolean cube")
@@ -672,6 +721,11 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
         t = refutations[0]  # conditional_refutations retains the study-clause priority order
         if consistency_covered(c, t.axioms):
             return Independent(conditional[0], t)
+    if problem_masks is not None:
+        for pid, mask, want in problem_masks:
+            if (row & mask) == want:
+                return Open(pid)
+        return Unresolved("candidate has no recorded unconditional witness or researched question")
     questions = row_problems(c, s, row)
     return Open(questions[0][0]) if questions else Unresolved("candidate has no recorded unconditional witness or researched question")
 
@@ -702,10 +756,17 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
         problems.append(f"conditional sparse witness: {exc}")
         conditional = {}
     refutations = conditional_refutations(c, s)
+    from .slices import Open, _open_problems, slice_problems
+    idx = {p: i for i, p in enumerate(s.properties)}
+    problem_masks = [
+        (pid, sum(1 << idx[p] for p, _ in cl), sum(1 << idx[p] for p, v in cl if v))
+        for pid, cl in slice_problems(c, s)
+    ]
     for row, pattern in candidates.items():
         try:
             result = decide_sparse(c, s, row, checked=True, candidates=candidates, witnesses=witnesses,
-                                   conditional=conditional, refutations=refutations)
+                                   conditional=conditional, refutations=refutations,
+                                   problem_masks=problem_masks)
         except (ValueError, KeyError) as exc:
             problems.append(f"{pattern}: {exc}")
             continue
@@ -714,7 +775,6 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
             problems.append(f"{pattern}: {result.reason}")
         if isinstance(result, Refuted):
             problems.append(f"{pattern}: candidate is unexpectedly refuted")
-    from .slices import Open, _open_problems
     problems += _open_problems(c, s, rep, {r for r, x in rep.results.items() if isinstance(x, Open)})
     # SAT excludes the complement symbolically. Only the
     # sparse candidates are stored. Derived counts must include its complement.

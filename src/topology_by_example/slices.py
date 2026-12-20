@@ -839,8 +839,10 @@ def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> 
     out = []
     for pid, cl in slice_problems(c, s):
         lits = ", ".join(literal_str(x) for x in cl)
+        mask = sum(1 << idx[p] for p, _ in cl)
+        want = sum(1 << idx[p] for p, v in cl if v)
         rows = [r for r in (rep.results if s.sparse is not None else range(1 << n))
-                if all(bool(r >> idx[p] & 1) == v for p, v in cl)]
+                if (r & mask) == want]
         settled = [r for r in rows if isinstance(rep.results[r], (Witness, Independent))]
         for r in settled:
             out.append(f"{row_str(r, n)}: {rep.results[r].kind}, but it has the combination {lits} that the open "

@@ -4297,6 +4297,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     problems = list(c.problems)
     problems += space_group_problems(c)
     problems += highlight_problems(c)
+    if len(c.spaces) >= 32:
+        prefetch_space_rows(c, c.spaces)
     if (c.root / "cardinals.yaml").exists():
         from .cardinals import INPUTS, premises, profile, read_computations
 
@@ -5306,7 +5308,7 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     cached with the ordinary row's identity so clearing the row cache also invalidates them.
     """
     row = space_row(c, sid)
-    if pid in row.derivations or pid in c.spaces[sid].values:
+    if row.known(pid) is not None or pid in c.spaces[sid].values:
         return ()
     if NATIVE_GRID:
         return _space_cases(c, sid, row).get(pid, ())
@@ -5534,13 +5536,115 @@ def _undetermined(c: Content, sid: str) -> tuple[Row, list[str]]:
     return row, [pid for pid in c.properties if pid not in row.derivations and pid not in values]
 
 
+def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
+    """Derive in parallel (via Rust threads) the non-skipped axiom-branch rows that
+    :func:`_space_cases` / :func:`derived_case_table` / :func:`grid` will ask for."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS):
+        return
+    sids_list = list(sids)
+    if len(sids_list) < 16:
+        return
+    prefetch_space_rows(c, sids_list)
+    rows = c._rows
+    known = c.spaces
+    # Collect needed (sid, axiom_lit) pairs and group by space construction depth so
+    # operator arguments are always derived before their parent spaces.
+    targets_by_ax: dict[str, list[str]] = {}
+    for sid in sids_list:
+        if sid not in known:
+            continue
+        row = space_row(c, sid)
+        viable_aids = _case_axioms(c, sid, row)[1]
+        for aid in viable_aids:
+            literals = (aid, '~' + aid)
+            if any(_branch_adds_nothing(c, sid, a) for a in literals):
+                continue
+            for a in literals:
+                targets_by_ax.setdefault(a, []).append(sid)
+    if not targets_by_ax:
+        return
+    threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    # Build depth map once over all spaces reachable from any target.
+    depth: dict[str, int] = {}
+    for sids_for_ax in targets_by_ax.values():
+        for start in sids_for_ax:
+            if start in depth or start not in known:
+                continue
+            stack = [(start, iter(known[start].args))]
+            depth[start] = -1
+            while stack:
+                sid, args = stack[-1]
+                for a in args:
+                    if a in known and a not in depth:
+                        depth[a] = -1
+                        stack.append((a, iter(known[a].args)))
+                        break
+                else:
+                    stack.pop()
+                    below = [depth[a] for a in known[sid].args if a in known]
+                    depth[sid] = -2 if any(d < 0 for d in below) else 1 + max(below, default=-1)
+    max_depth = max((d for d in depth.values() if d >= 0), default=-1)
+    if max_depth < 0:
+        return
+    # Expand each (ax, sid) with its argument ancestors so every dependency is included.
+    ax_closures: dict[str, tuple[str, ...]] = {}
+    level_tasks: list[list[tuple[str, tuple[str, ...]]]] = [[] for _ in range(max_depth + 1)]
+    seen_tasks: set[tuple[str, tuple[str, ...]]] = set()
+    for a, sids_for_ax in targets_by_ax.items():
+        base_ax = ax_closures.get(a)
+        if base_ax is None:
+            base_ax = ax_closures[a] = tuple(sorted(axiom_closure(c, (a,))))
+        if any("~" + x in base_ax for x in base_ax if not x.startswith("~")):
+            continue
+        stack = list(sids_for_ax)
+        while stack:
+            sid = stack.pop()
+            if sid not in known or depth.get(sid, -1) < 0:
+                continue
+            req = space_requirements(c, sid)
+            axioms = base_ax if not req else tuple(sorted(axiom_closure(c, (*req, a))))
+            if (sid, axioms) in seen_tasks or (sid, axioms, True) in rows:
+                continue
+            if req and any("~" + x in axioms for x in axioms if not x.startswith("~")):
+                continue
+            seen_tasks.add((sid, axioms))
+            level_tasks[depth[sid]].append((sid, axioms))
+            for arg in known[sid].args:
+                if arg in known:
+                    stack.append(arg)
+    for tasks in level_tasks:
+        if not tasks:
+            continue
+        jobs = []
+        for sid, axioms in tasks:
+            key = (sid, axioms, True)
+            if key in rows:
+                continue
+            try:
+                sp = known[sid]
+                args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
+                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+            except Exception:  # noqa: BLE001
+                continue
+            if type(out) is tuple:
+                jobs.append((key, out))
+            else:
+                rows[key] = out
+        if jobs:
+            for (key, _), row in zip(jobs, _derive_deferred([job for _, job in jobs], threads)):
+                if row is not None:
+                    rows[key] = row
+
+
 @_without_collection
 def derived_case_table(c: Content, sids: Iterable[str]) -> dict[tuple[str, str], tuple[DerivedCase, ...]]:
     """:func:`derived_cases` of every property of these spaces without a value, where there are
     any: what :func:`adopt_derived_cases` takes, so that the rows under each axiom (most of the
     work of :func:`grid` and :func:`all_facts`) can be derived in other processes."""
+    sids_list = list(sids)
+    prefetch_case_branches(c, sids_list)
     out = {}
-    for sid in sids:
+    for sid in sids_list:
         if NATIVE_GRID:
             for pid, cases in _space_cases(c, sid, space_row(c, sid)).items():
                 out[sid, pid] = cases
@@ -5651,8 +5755,9 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     deductions: dict = {}
     cells = []
     main_properties = c.main_properties
-    listed = c.spaces.items() if spaces is None else [(sid, c.spaces[sid]) for sid in spaces]
+    listed = list(c.spaces.items()) if spaces is None else [(sid, c.spaces[sid]) for sid in spaces]
     if NATIVE_GRID:
+        prefetch_case_branches(c, [sid for sid, _ in listed])
         pids, properties = list(main_properties), list(main_properties.values())
         book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
         for sid, sp in listed:

@@ -85,6 +85,17 @@ def with_carriers(content, catalogue, problem_ids):
     # Use only the condition implications checked by the original-claim verifier.
     # Evaluate before adding the conditions so the argument cannot be circular.
     initial = replace(content, spaces={**content.spaces, **spaces})
+    # Theorems, properties, operators, conditions, axioms, and characterisation spaces are
+    # identical, so reusing the already-built theory table and existing space rows avoids
+    # rebuilding all ~10k theorems per carrier batch while keeping `content` itself untouched.
+    if content._induced is not None:
+        initial._induced = content._induced
+    if content._combine_cache:
+        initial._combine_cache.update(content._combine_cache)
+        if "groundings" in content._combine_cache:
+            initial._combine_cache["groundings"] = dict(content._combine_cache["groundings"])
+    if content._rows:
+        initial._rows.update(content._rows)
     for key, space in spaces.items():
         row = evaluate(initial, key)
         if row.contradictions:
@@ -95,4 +106,13 @@ def with_carriers(content, catalogue, problem_ids):
                 for p, v in rule.implied_by
             ):
                 space.conditions[cid] = SpaceCondition(cid, "lean")
-    return replace(content, spaces={**content.spaces, **spaces})
+    out = replace(content, spaces={**content.spaces, **spaces})
+    if initial._induced is not None:
+        out._induced = initial._induced
+    if initial._combine_cache:
+        out._combine_cache.update(initial._combine_cache)
+        if "groundings" in initial._combine_cache:
+            out._combine_cache["groundings"] = dict(initial._combine_cache["groundings"])
+    if content._rows:
+        out._rows.update(content._rows)
+    return out
