@@ -178,7 +178,10 @@ first earns 1 point and the second earns 2, preserving the total of 3.
 3. At each boundary run the exact counter on that cumulative tree with the
    same scoring properties and preceding published history. For example,
    after PR 12 use the following command. Keep these measurements off the
-   published timeline. The final measurement comes from the published head.
+   published timeline. If the batch admits a property, the tool reads
+   `before_admission` at every affected checkpoint so all contributions
+   are compared on the base's scoring set. The final measurement comes
+   from the published head.
 
    ```sh
    uv run --locked --no-dev --python 3.13 --with pyganak python tools/scoring.py snapshot \
