@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2102
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FailureOfContinuumPremises.maximalClass
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH falsifies the first premise 𝔠 = ℵ₂, so the implication holds. The opposite
+  direction requires continuum ℵ₂ and the constant sequence realization together with
+  failure of the maximality conclusion.
