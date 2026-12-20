@@ -37546,7 +37546,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G31 & H40, pp. 33 & 37",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G31 & H40, pp. 33 & 37; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18 review): the statement follows the printed wording, which has no connectedness hypothesis, and as printed it is false: two disjoint circles form a compact metric, homogeneous, LC^∞ space that is not 2-homogeneous, since no homeomorphism carries two points of one circle to points of different circles (not formalised here). Garity's work concerns continua; the formulation for continua is the follow-up TBE-OP-11262.",
+      "status_notes": "The two disjoint circles from issue #46 form a homogeneous compact metric space of covering dimension at most one. Interval charts give local n-connectivity for every n. The two components prevent 2-homogeneity. TBE-OP-11262 asks about the connected case.",
       "rank": 1229,
       "id": "TBE-OP-1229"
     },
@@ -62570,7 +62570,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 70, p. 58",
       "axioms_or_forcing_note": "Steprans and Watson conjectured yes; open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under CH the real line and a punctured line are both ℵ₁-dense, so the ambient equivalence premise fails. A countermodel must satisfy the real-line principle and refute the higher-dimensional principle for some n ≥ 2.",
       "rank": 2120,
       "id": "TBE-OP-2120"
     },
@@ -97942,7 +97942,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), §5, p. 119",
       "axioms_or_forcing_note": "Every countable-width LCS space has cardinality at most 2^{ℵ_0}, so height < (2^{ℵ_0})^+; when 2^{ℵ_0} is arbitrarily large, it is unknown whether any cardinal bound independent of c restricts the height.",
-      "status_notes": "Open; already unresolved at height ω_3. Formalisation defect reported in issue #46, confirmed here and not yet corrected: as stated (for every ordinal α, a countable-width space of height greater than α) the Lean statement is false in ZFC, since the countably many isolated points are dense, so such a space has weight and cardinality at most 𝔠 and height below 𝔠⁺. Restricting to heights below 𝔠⁺ does not give the intended question either, because under CH every height below ω₂ is attained (Juhász–Weiss), so that version is consistent for a trivial reason. The height-ω₃ case is TBE-OP-0092; the intended formulation of the source's question has not been identified, as the source was not consulted.",
+      "status_notes": "As noted in issue #46, the unbounded formulation is false. A regular scattered space with countably many isolated points cannot have a nonempty derivative at the initial ordinal of 𝔠⁺. This does not settle the height-ω₃ case in TBE-OP-0092. The intended source formulation has not been identified.",
       "rank": 3387,
       "id": "TBE-OP-3387"
     },
@@ -119178,7 +119178,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.21 (hereditarily Lindelof), p. 455",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Issue #46 reports that the statement is false as stated, by the one-point compactification of an uncountable discrete space or by [0, omega_1], which would suggest a missing hypothesis; neither the argument nor the book's wording has been checked here.",
+      "status_notes": "The one-point compactification proposed in issue #46 gives a counterexample. Continuous binary functions differ from their value at infinity on a finite set. Their space is hereditarily metacompact and contains an uncountable discrete subspace. The source wording has not been independently checked.",
       "rank": 4145,
       "id": "TBE-OP-4151"
     },
@@ -122101,7 +122101,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 73, p. 61",
       "axioms_or_forcing_note": "Both hold under MA + not-CH for kappa < c (Steprans-Watson 1987); direct implication is open in ZFC.",
-      "status_notes": "Open in ZFC. Page number corrected 2026-12-18 from p. 59 to p. 61 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Under CH the whole space and the punctured space refute the premise at the only eligible cardinal. A countermodel requires the ambient equivalence property together with failure of its indexed version. Page number corrected 2026-12-18 from p. 59 to p. 61 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 4249,
       "id": "TBE-OP-4255"
     },
@@ -123547,7 +123547,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H39 & R11, pp. 37 & 53",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H39 & R11, pp. 37 & 53; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18 review): the statement follows the printed wording, which has no connectedness hypothesis, and as printed it is true with n = 0: two disjoint circles form a compact metric, homogeneous, 1-dimensional, locally connected space that is not 2-homogeneous (not formalised here). Garity's work concerns continua; the formulation for continua is the follow-up TBE-OP-11269.",
+      "status_notes": "The two disjoint circles from issue #46 form a homogeneous compact metric space of covering dimension at most one. Interval charts give local n-connectivity for every n. The two components prevent 2-homogeneity. TBE-OP-11269 asks about the connected case.",
       "rank": 4301,
       "id": "TBE-OP-4307"
     },
