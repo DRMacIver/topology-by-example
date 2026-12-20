@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0987
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderClopenAvoidance.incomparable
+points: 30
+notes: Under GCH the family of all tests indexed by the given ultrafilters and functions has size at
+  most ℵ₁. For each test one can shrink a nonempty open set to avoid both a map fibre and a singleton.
+  Decreasing clopens meet all tests. Consistency of failure remains open.
+side: consistent
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
