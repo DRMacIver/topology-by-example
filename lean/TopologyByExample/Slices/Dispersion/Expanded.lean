@@ -101,7 +101,9 @@ theorem signs_injective : Function.Injective signs := by
     ⟨⟨_, _, _, _, _, _⟩, ⟨⟨_, _, _, _, _⟩, ⟨⟨_, _, _, _⟩, _⟩⟩ |
       ⟨⟨_, _, _, _, _, _⟩, _⟩ | ⟨⟨_, _, _, _, _, _⟩, _⟩⟩ e <;> cases e <;> rfl
 
+/-- Enumerate admissible sextuples at this subparacompactness sign. -/
 local instance (c : Bool) : Fintype (Choices c) := by unfold Choices permits; infer_instance
+/-- Enumerate the disjoint construction indices. -/
 local instance : Fintype Index :=
   inferInstanceAs (Fintype (Common × (Wide ⊕ Choices true ⊕ Choices false)))
 
@@ -115,19 +117,23 @@ theorem card : Fintype.card Index = 34688 := by
 
 private theorem count {ι : Type} [Fintype ι] {n : ℕ} (hc : Fintype.card ι = n)
     (f : ι → Signs) (hi : Function.Injective f) (hf : ∀ i, accepts (f i)) :
-    ∃ S : Finset Signs, S.card = n ∧
-      ∀ r ∈ S, ∃ (X : Type) (_ : TopologicalSpace X), r.Matches X := by
+    ∃ S : Finset Signs, S.card = n ∧ ∀ r ∈ S, accepts r := by
   let e : ι ↪ Signs := ⟨f, hi⟩
   refine ⟨Finset.univ.map e, by rw [Finset.card_map, Finset.card_univ, hc], ?_⟩
   intro r hr
   obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hr
-  exact realize_of_accepts (hf i)
+  exact hf i
+
+/-- Obtain a finite set of accepted assignments with the stated size. -/
+theorem chosen : ∃ S : Finset Signs, S.card = 34688 ∧ ∀ r ∈ S, accepts r :=
+  count card signs signs_injective accepts_signs
 
 /-- The lower bound counts distinct complete assignments. -/
 theorem coverage :
     ∃ S : Finset Signs, S.card = 34688 ∧
-      ∀ r ∈ S, ∃ (X : Type) (_ : TopologicalSpace X), r.Matches X :=
-  count card signs signs_injective accepts_signs
+      ∀ r ∈ S, ∃ (X : Type) (_ : TopologicalSpace X), r.Matches X := by
+  obtain ⟨S, hS, h⟩ := chosen
+  exact ⟨S, hS, fun r hr ↦ realize_of_accepts (h r hr)⟩
 
 /-- Bound in the common slice notation. -/
 theorem slice_card :

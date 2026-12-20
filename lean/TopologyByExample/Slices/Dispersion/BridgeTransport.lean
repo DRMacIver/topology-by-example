@@ -35,6 +35,7 @@ variable {X G : Type} [TopologicalSpace X] [Group G] {U : Bool → Set X}
 structure PathLabel (U : Bool → Set X) (G : Type) [Group G] where
   chart : ∀ i, IsOpen (U i)
   cover : (⋃ i, U i) = univ
+  /-- The group element assigned to a path. -/
   val : ∀ {x y : X}, Path x y → G
   unit : ∀ x : X, val (Path.refl x) = 1
   hom : ∀ {x y : X} {p q : Path x y}, p.Homotopic q → val p = val q
