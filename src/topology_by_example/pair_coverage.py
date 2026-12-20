@@ -233,6 +233,22 @@ def _signed_solutions(entries, *directories):
     return {k: declarations[key][0] for k, key in old.items() if len(declarations[key]) == 1}
 
 
+def _separable_dowker(entries):
+    """The literature question 67 predates the structured row questions.
+
+    Its IsDowkerSpace uses normality and T₁, so expose precisely those two
+    hypotheses and failure of countable paracompactness. The canonical rules
+    supply T₂ and the project's DowkerSpace predicate.
+    """
+    key = 'TBE-OP-0067'
+    entry = entries.get(key)
+    if (entry and entry.lean_name == 'TopologyByExample.OpenProblems.SetTheoreticFlagship.SeparableDowkerSpaceZfc'
+            and any(a.side == 'proved' and a.lean_declaration == 'TopologyByExample.SeparableDowker.proved'
+                    for a in entry.awards)):
+        return {key: {('normal', True), ('t1', True), ('countably-paracompact', False), ('separable', True)}}
+    return {}
+
+
 def catalogue_evidence(content, variables, profiles, rules):
     """Separate existence statements and models, merging only facts on the same named space."""
     import json
@@ -243,6 +259,7 @@ def catalogue_evidence(content, variables, profiles, rules):
 
     rows, cells, _ = generated_targets(content, json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems'])
     entries = load_open_problems_catalogue().by_id
+    profiles.update(_separable_dowker(entries))
     root = REPO_ROOT / 'lean/TopologyByExample/OpenProblems'
     legacy = _signed_solutions({k: entries[k] for k in rows.keys() | cells.keys()},
                                root / 'Solutions', root / 'Resolved')

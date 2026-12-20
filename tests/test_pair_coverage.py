@@ -10,7 +10,7 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
-    Answer, Theory, _consistency, _extra_facts, _measurable_examples, _signed_solutions, assignments, canonical_rules,
+    Answer, Theory, _consistency, _extra_facts, _measurable_examples, _separable_dowker, _signed_solutions, assignments, canonical_rules,
     constructions, link_open_questions, record, write_csv,
 )
 
@@ -173,6 +173,21 @@ def test_one_sided_result_requires_exact_evidence():
     r.axioms = ()
     with pytest.raises(ValueError, match='signed conclusion'):
         list(_extra_facts(space))
+
+
+def test_separable_dowker_needs_the_unconditional_solution():
+    key = 'TBE-OP-0067'
+    proof = SimpleNamespace(side='proved', lean_declaration='TopologyByExample.SeparableDowker.proved')
+    entry = SimpleNamespace(lean_name='TopologyByExample.OpenProblems.SetTheoreticFlagship.SeparableDowkerSpaceZfc',
+                            awards=[proof])
+    assert _separable_dowker({key: entry}) == {
+        key: {('normal', True), ('t1', True), ('countably-paracompact', False), ('separable', True)}}
+    proof.side = 'consistent'
+    assert not _separable_dowker({key: entry})
+    proof.side = 'proved'
+    proof.lean_declaration = 'DifferentTheorem'
+    assert not _separable_dowker({key: entry})
+    assert not _separable_dowker({})
 
 
 def test_measurable_examples_require_the_verified_declaration():
