@@ -1,0 +1,560 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pat}{\operatorname{pat}}
+\newcommand{\stage}{\operatorname{stage}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\Bit}{\mathrm{Bit}}
+
+\title[Way-Below Chains, Pytkeev Spaces, and Strong Fan Tightness]{Way-Below Chains, Local $\pi$-Bases, the Pytkeev Property, and Strong Fan Tightness}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and GPT-6.3 Astra}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+Classical theorems of \v{S}apirovski\u{\i} (1975), Malykhin and Tironi (2000), and Arhangel'ski\u{\i} and Bella (1996) show that countable tightness forces strong local convergence and selection properties---countable $\pi$-character, the Pytkeev property, and countable fan tightness---in compact Hausdorff or countably compact regular spaces. We develop a unified non-Hausdorff framework replacing compactness and regularity by decreasing way-below chains $V_{m+1} \ll V_m$ and local compact testing, obtaining sharp extensions across core-compact, compactly generated ($k_2$), compactly coherent KC ($k_1$ KC), and pseudoradial spaces. First, an $\omega_1$ closed-tail obstruction built along a way-below chain yields two parallel theorems: every semiregular core-compact space of countable tightness has countable $\pi$-character (more generally, any way-below chain of somewhere-dense sets below a set $O$ in a semiregular countably tight space forces some point of $O$ to have a countable local $\pi$-base), and every $T_1$ space of countable tightness that is core-compact, $k_1$ KC, or $k_2$ has the Pytkeev property. For $k_2$-spaces of countable tightness, a direct $\omega_1$ cut argument inside a compact Hausdorff test space eliminates the $T_1$ hypothesis entirely for closure points lying outside all singleton closures. Second, every core-compact space of countable tightness has countable strong fan tightness without any separation axiom, proved via almost-disjoint coding of initial segments of countable selections. Third, we establish three mechanisms for thinning countable fan tightness to countable strong fan tightness without separation axioms: via Pytkeev families (covering all Pytkeev spaces and all $k_2$-spaces), via an independent-family sequence-splitting theorem for continuous images of compact spaces (covering every space satisfying local compact testing, including all $k_1$ KC and $k_2$ spaces), and via subsequential limits in pseudoradial spaces (where countable tightness together with $T_1$ also implies the Pytkeev property).
+\end{abstract}
+\JournalMasthead{TBE-J-00107}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6 and GPT-6.3 Astra, directed by David R.\ MacIver and Deklan Webster. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00107/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In compact Hausdorff topology, countable tightness exerts remarkably strong local control over open neighbourhoods, closures, and countable selections. Three classical results anchor this phenomenon. First, \v{S}apirovski\u{\i}~\cite{Sapirovskii1975,Sapirovskii1980} (see also Juh\'asz~\cite{Juhasz1980}) proved that $\pi\chi(X) \le t(X)$ for every compact Hausdorff space $X$; in particular, every compact Hausdorff space of countable tightness has countable $\pi$-character. Second, building on E.~G.\ Pytkeev's work on sequential spaces~\cite{Pytkeev1983}, Malykhin and Tironi~\cite{MalykhinTironi2000} introduced the class of Pytkeev spaces and proved that every compact Hausdorff space of countable tightness has the Pytkeev property. Third, Arhangel'ski\u{\i}~\cite{Arhangelskii1986} introduced countable fan tightness and Sakai~\cite{Sakai1988} introduced its singleton-selection strengthening, countable strong fan tightness; Arhangel'ski\u{\i} and Bella~\cite{ArhangelskiiBella1996} proved that countable tightness implies countable fan tightness in every countably compact regular space.
+
+The proofs of these classical theorems rely substantially on compact neighbourhoods and on Hausdorff or regular separation. In non-Hausdorff topology and domain theory, however, local compactness is naturally weakened to \emph{core-compactness}, introduced in the spectral theory of continuous lattices by Hofmann and Lawson~\cite{HofmannLawson1978}: a space $X$ is core-compact if every open neighbourhood $U$ of a point $x$ contains an open neighbourhood $V \ni x$ that is \emph{way below} $U$ ($V \ll U$), meaning that every open cover of $U$ admits a finite subcover of $V$. Core-compactness strictly generalizes local compactness even among coherent $T_1$ spaces: there exist coherent core-compact $T_1$ spaces in which no point admits a compact neighbourhood~\cite{TBE-J-00101} (resolving the frontier charted in~\cite{TBE-J-00068}). Likewise, compactly generated ($k_2$), compactly coherent ($k_1$), and pseudoradial spaces~\cite{Herrlich1967} frequently lack Hausdorffness or even the $T_1$ axiom.
+
+The purpose of this paper is to show that all three classical pillars extend far into the non-Hausdorff setting, with remarkably weak separation hypotheses, through a unified collection of combinatorial and transfinite-induction methods. Our main results organize into three parts:
+
+\begin{itemize}
+  \item \textbf{Way-below closed-tail obstruction, local $\pi$-bases, and the Pytkeev property (\cref{sec:pibase,sec:pytkeev}).} In any countably tight space, a decreasing way-below chain $V_{m+1} \ll V_m$ ($m \in \N$) cannot admit an $\omega_1$-indexed sequence of finite open covers of $V_0$ whose finite cross-selections always miss points of each $V_m$ (\cref{lem:closed-tail}). Combining this obstruction with regular open refinements shows that in a semiregular countably tight space, any way-below chain of somewhere-dense sets below $O$ yields a point of $O$ with a countable local $\pi$-base (\cref{thm:way-below-pibase}), whence every semiregular core-compact space of countable tightness has countable $\pi$-character (\cref{thm:core-pibase}), with no separation axiom. Applying the same obstruction to infinite traces of a countable set yields a way-below criterion for the Pytkeev property (\cref{thm:way-below-pytkeev}), implying that every $T_1$ space of countable tightness that is core-compact, $k_1$ KC, or $k_2$ is Pytkeev (\cref{thm:pytkeev-cases}). For $k_2$-spaces of countable tightness, a direct $\omega_1$ cut argument inside a compact Hausdorff test space removes the $T_1$ hypothesis altogether for closure points outside all singleton closures (\cref{thm:k2-probe}).
+
+  \item \textbf{Strong fan tightness in core-compact spaces (\cref{sec:core-fan}).} Adapting the diagonal lemma of Arhangel'ski\u{\i} and Bella~\cite[Lemma~1]{ArhangelskiiBella1996} via way-below cluster points immediately yields countable fan tightness in every core-compact space of countable tightness (\cref{prop:core-fan}). Combining way-below cluster points with an almost-disjoint coding of finite initial segments of countable selections and a priority amalgamation lemma strengthens this to \emph{countable strong fan tightness} in every core-compact space of countable tightness, with no separation axiom (\cref{thm:core-strong-fan}).
+
+  \item \textbf{Thinning finite selections to singletons (\cref{sec:thinning}).} We establish three separation-free mechanisms upgrading countable fan tightness to countable strong fan tightness. First, \emph{Pytkeev thinning} applies whenever closure points outside singleton closures admit countable Pytkeev families, covering all Pytkeev spaces and all $k_2$-spaces (\cref{thm:thin-pytkeev,cor:k2-strong-probe}). Second, using a Fichtenholz--Kantorovich--Hausdorff independent family of size $\cont$ on $\N$~\cite{FichtenholzKantorovich1934,Hausdorff1936}, we prove that any continuous map $f : K \to X$ from a compact space $K$ to a countably tight space $X$ splits every sequence $(u_n)$ in $K$ into pairwise disjoint index sets $S_i \subseteq \N$ with a common limit $f(z) \in \cl{(f \circ u)(S_i)}$ (\cref{lem:compact-split}); coupling this with ultrafilter separation yields countable strong fan tightness under local compact testing, covering both $k_1$ KC and $k_2$ spaces uniformly (\cref{thm:local-test-strong}). Third, in any pseudoradial space every open neighbourhood of a cluster point of a sequence contains a subsequential limit (\cref{lem:pseudo-subseq}), which yields both the Pytkeev property in every $T_1$ pseudoradial space of countable tightness (\cref{thm:subseq-pytkeev}) and countable strong fan tightness from countable fan tightness in arbitrary pseudoradial spaces (\cref{thm:pseudo-strong}).
+\end{itemize}
+
+All proofs are presented in full within $\ZFC$, and no separation axioms are assumed unless stated explicitly.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $X$ denotes a topological space with no standing separation axioms, $\N = \{0, 1, 2, \dots\}$ denotes the set of natural numbers, and $\omega_1$ denotes the first uncountable ordinal. Compactness is always understood in the open-cover sense (without assuming Hausdorffness).
+
+\begin{definition}\label{def:way-below}
+For arbitrary subsets $V, U \subseteq X$, we say that $V$ is \emph{way below} $U$, written $V \ll U$, if $V \subseteq U$ and every family $\mathcal{W}$ of open subsets of $X$ satisfying $U \subseteq \bigcup \mathcal{W}$ admits a finite subfamily $\mathcal{F} \subseteq \mathcal{W}$ such that $V \subseteq \bigcup \mathcal{F}$. A topological space $X$ is \emph{core-compact} if for every open set $U \subseteq X$ and every $x \in U$, there exists an open set $V \subseteq X$ with $x \in V$ and $V \ll U$.
+\end{definition}
+
+Observe that if $L \subseteq X$ is compact and $L \subseteq B \subseteq X$, then $L \ll B$; in particular $L \ll L$. Thus every locally compact space (in which every open neighbourhood of $x$ contains a compact neighbourhood of $x$) is core-compact, whereas the converse fails in general~\cite{HofmannLawson1978,TBE-J-00068,TBE-J-00101}.
+
+\begin{definition}\label{def:properties}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $X$ is \emph{semiregular} if the regular open sets (open sets $U$ satisfying $U = \Int(\cl{U})$) form a basis for the topology of $X$.
+  \item $X$ has \emph{countable tightness} if for every $A \subseteq X$ and every $x \in \cl{A}$, there exists a countable subset $C \subseteq A$ such that $x \in \cl{C}$.
+  \item A family $\mathcal{B}$ of nonempty open subsets of $X$ is a \emph{local $\pi$-base} at $x \in X$ if every open neighbourhood of $x$ contains some $B \in \mathcal{B}$. The space $X$ has \emph{countable $\pi$-character} if every point of $X$ admits a countable local $\pi$-base.
+  \item $X$ has the \emph{Pytkeev property} (or is a \emph{Pytkeev space}) if for every $A \subseteq X$ and every $x \in \cl{A} \setminus A$, there exists a sequence $(B_n)_{n \in \N}$ of infinite subsets of $A$ such that every open neighbourhood of $x$ contains $B_n$ for some $n \in \N$.
+  \item $X$ has \emph{countable fan tightness} if for every $x \in X$ and every sequence $(A_n)_{n \in \N}$ of subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$, there exist finite subsets $B_n \subseteq A_n$ ($n \in \N$) such that $x \in \cl{\bigcup_{n \in \N} B_n}$.
+  \item $X$ has \emph{countable strong fan tightness} if for every $x \in X$ and every sequence $(A_n)_{n \in \N}$ of subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$, there exist points $b_n \in A_n$ ($n \in \N$) such that $x \in \cl{\{b_n : n \in \N\}}$.
+  \item $X$ is a \emph{KC space}~\cite{Wilansky1967} if every compact subset of $X$ is closed. Since singletons are compact, every KC space is $T_1$.
+  \item $X$ is a \emph{$k_1$-space} (or \emph{compactly coherent}) if a subset $A \subseteq X$ is closed whenever $A \cap K$ is closed in $K$ for every compact subspace $K \subseteq X$.
+  \item $X$ is a \emph{$k_2$-space} (or \emph{compactly generated}) if a subset $A \subseteq X$ is closed whenever $f^{-1}(A)$ is closed in $K$ for every compact Hausdorff space $K$ and every continuous map $f : K \to X$.
+  \item A subset $A \subseteq X$ is \emph{radially closed} if whenever $S \subseteq A$ is a nonempty well-ordered subset converging to $x \in X$ (meaning that every open neighbourhood of $x$ contains a tail $\{s \in S : s \ge s_0\}$ for some $s_0 \in S$), we have $x \in A$. The space $X$ is \emph{pseudoradial}~\cite{Herrlich1967} if every radially closed subset of $X$ is closed.
+\end{enumerate}
+\end{definition}
+
+Clearly countable strong fan tightness implies countable fan tightness (taking $B_n = \{b_n\}$), and countable fan tightness implies countable tightness (applying countable fan tightness to the constant sequence $A_n = A$ produces a countable set $\bigcup_{n \in \N} B_n \subseteq A$ with $x$ in its closure). Also recall that in any topological space, $x \in \cl{\{y\}}$ holds if and only if every open set containing $x$ also contains $y$ (the specialization preorder).
+
+Recall that a point $x \in X$ is a \emph{cluster point} of a sequence $(s_n)_{n \in \N}$ in $X$ if every open neighbourhood of $x$ contains $s_n$ for infinitely many $n \in \N$ (equivalently, for arbitrarily large $n \in \N$). We record two elementary tools used throughout the paper.
+
+\begin{lemma}[Way-below cluster points]\label{lem:way-below-cluster}
+Let $V, U \subseteq X$ satisfy $V \ll U$, and let $(s_n)_{n \in \N}$ be a sequence in $X$ such that $s_n \in V$ for all sufficiently large $n \in \N$. Then $(s_n)_{n \in \N}$ has a cluster point in $U$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that no point of $U$ is a cluster point of $(s_n)_{n \in \N}$. Then every $x \in U$ has an open neighbourhood $W_x$ containing $s_n$ for only finitely many $n$. Let $\mathcal{W}$ be the family of all open sets $W \subseteq X$ such that $s_n \notin W$ for all sufficiently large $n$. Then $U \subseteq \bigcup \mathcal{W}$. Since $V \ll U$, there is a finite subfamily $\mathcal{F} \subseteq \mathcal{W}$ with $V \subseteq \bigcup \mathcal{F}$. Because $\mathcal{F}$ is finite, there exists $N \in \N$ such that $s_n \in V$ and $s_n \notin W$ for every $W \in \mathcal{F}$ whenever $n \ge N$, contradicting $V \subseteq \bigcup \mathcal{F}$.
+\end{proof}
+
+To handle $k_2$-spaces and $k_1$ KC spaces uniformly in \cref{sec:pytkeev,sec:thinning}, we isolate a local closedness test on open sets. Say that a space $X$ has \emph{local compact testing} if for every open set $U \subseteq X$ and every subset $A \subseteq X$, whenever every compact subset $L \subseteq U$ admits a closed set $C \subseteq X$ satisfying $L \cap A = L \cap C$, the set $(X \setminus U) \cup A$ is closed in $X$.
+
+\begin{proposition}[Local compact testing]\label{prop:local-test}
+Every $k_2$-space and every $k_1$ KC space has local compact testing.
+\end{proposition}
+
+\begin{proof}
+Let $U \subseteq X$ be open and $A \subseteq X$ satisfy the hypothesis: for every compact $L \subseteq U$, there exists a closed $C \subseteq X$ with $L \cap A = L \cap C$.
+
+Suppose first that $X$ is a $k_2$-space. Let $K$ be a compact Hausdorff space and $f : K \to X$ a continuous map; we show that $f^{-1}((X \setminus U) \cup A)$ is closed in $K$. Let $t \in \cl{f^{-1}((X \setminus U) \cup A)}$. If $f(t) \notin U$, then $t \in f^{-1}(X \setminus U)$ and we are done. Assume therefore that $f(t) \in U$. Since $f^{-1}(U)$ is an open neighbourhood of $t$ in the compact Hausdorff (hence regular) space $K$, there exists a closed neighbourhood $L_0 \subseteq K$ of $t$ with $L_0 \subseteq f^{-1}(U)$. Then $L_0$ is compact, so $L = f(L_0)$ is a compact subset of $U$. Choose a closed set $C \subseteq X$ with $L \cap A = L \cap C$. Because $L_0$ is a neighbourhood of $t$ and $t \in \cl{f^{-1}((X \setminus U) \cup A)}$, we have $t \in \cl{f^{-1}((X \setminus U) \cup A) \cap L_0}$. For every $z \in f^{-1}((X \setminus U) \cup A) \cap L_0$, we have $f(z) \in L \subseteq U$ and hence $f(z) \in L \cap A = L \cap C \subseteq C$, so $z \in f^{-1}(C)$. Since $f^{-1}(C)$ is closed in $K$, it follows that $t \in f^{-1}(C)$, whence $f(t) \in L \cap C = L \cap A \subseteq A$, and thus $t \in f^{-1}((X \setminus U) \cup A)$.
+
+Suppose next that $X$ is a $k_1$ KC space. Let $K \subseteq X$ be compact; it suffices to prove that $K \cap ((X \setminus U) \cup A)$ is closed in $K$. Because $X$ is KC, it is enough to show that $E = K \cap ((X \setminus U) \cup A)$ is compact (as a compact set is closed in $X$ and hence in $K$). Let $\{V_i : i \in I\}$ be a cover of $E$ by open subsets of $X$. Since $K \setminus U = K \cap (X \setminus U)$ is a closed subset of the compact set $K$, it is compact, so there is a finite $F \subseteq I$ with $K \setminus U \subseteq \bigcup_{i \in F} V_i$. Set
+\[
+  L \;=\; K \setminus \bigcup_{i \in F} V_i.
+\]
+Then $L$ is a closed subset of $K$, hence compact, and $L \subseteq U$. By hypothesis there is a closed set $C \subseteq X$ with $L \cap A = L \cap C$. Therefore $L \cap A$ is compact and contained in $E$, so a finite $G \subseteq I$ satisfies $L \cap A \subseteq \bigcup_{i \in G} V_i$. For any $x \in E$, either $x \in \bigcup_{i \in F} V_i$ or $x \in L \subseteq U$; in the latter case $x \in L \cap A \subseteq \bigcup_{i \in G} V_i$. Thus $\{V_i : i \in F \cup G\}$ is a finite subcover of $E$.
+\end{proof}
+
+\section{The Way-Below Closed-Tail Obstruction and Local \texorpdfstring{$\pi$}{pi}-Bases}\label{sec:pibase}
+
+We now prove the central transfinite-induction engine shared by both our local $\pi$-base theorems and our way-below Pytkeev theorems.
+
+\begin{lemma}[Way-below closed-tail obstruction]\label{lem:closed-tail}
+Let $X$ be a topological space of countable tightness, and let $(V_m)_{m \in \N}$ be a sequence of subsets of $X$ such that $V_{m+1} \ll V_m$ for all $m \in \N$. Suppose $(A_{\alpha, i})_{\alpha < \omega_1,\, i \in \N}$ is a family of open subsets of $X$ such that for each $\alpha < \omega_1$, there exists $n_\alpha \in \N$ with $V_0 \subseteq \bigcup_{i < n_\alpha} A_{\alpha, i}$. Then there exist $m \in \N$, a finite subset $F \subseteq \omega_1$, and a function $f : \omega_1 \to \N$ such that
+\[
+  V_m \;\subseteq\; \bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Call a subset $Z \subseteq X$ \emph{avoiding} if for every $m \in \N$, every finite $F \subseteq \omega_1$, and every $f : \omega_1 \to \N$, there exists $x \in Z \cap V_m$ such that $x \notin A_{\alpha, f(\alpha)}$ for all $\alpha \in F$. Assume towards a contradiction that the lemma fails; equivalently, $X$ is avoiding.
+
+We first establish two claims.
+
+\medskip
+\noindent\emph{Claim~1.} If $Z \subseteq X$ is closed and avoiding, then for every $m \in \N$ and every $f : \omega_1 \to \N$, there exists $x \in Z \cap V_m$ such that $x \notin A_{\alpha, f(\alpha)}$ for \emph{all} $\alpha < \omega_1$.
+
+\smallskip
+\noindent\emph{Proof of Claim~1.} Suppose no such $x$ exists for some $m \in \N$ and $f : \omega_1 \to \N$. Then
+\[
+  \mathcal{W} \;=\; \{X \setminus Z\} \cup \{A_{\alpha, f(\alpha)} : \alpha < \omega_1\}
+\]
+is a family of open sets covering $V_m$. Since $V_{m+1} \ll V_m$, a finite subfamily of $\mathcal{W}$ covers $V_{m+1}$. Extracting the indices of the members of the form $A_{\alpha, f(\alpha)}$ in this finite subcover gives a finite $F \subseteq \omega_1$ such that every $x \in Z \cap V_{m+1}$ lies in $\bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}$, contradicting that $Z$ is avoiding.
+
+\medskip
+\noindent\emph{Claim~2.} For every family $(U_\alpha)_{\alpha < \omega_1}$ of open subsets of $X$, the set
+\[
+  E \;=\; \{x \in X : \exists \beta < \omega_1,\ \forall \alpha > \beta,\ x \notin U_\alpha\}
+\]
+is closed in $X$.
+
+\smallskip
+\noindent\emph{Proof of Claim~2.} Let $x \in \cl{E}$. By countable tightness, choose a countable subset $C \subseteq E$ with $x \in \cl{C}$. For each $y \in C$, pick $\beta_y < \omega_1$ such that $y \notin U_\alpha$ for all $\alpha > \beta_y$. Because $C$ is countable, there exists $\gamma < \omega_1$ with $\beta_y \le \gamma$ for all $y \in C$. For any $\alpha > \gamma$, if we had $x \in U_\alpha$, then openness of $U_\alpha$ and $x \in \cl{C}$ would yield $y \in C \cap U_\alpha$, contradicting $\alpha > \gamma \ge \beta_y$. Hence $x \in E$, showing that $E$ is closed.
+
+\medskip
+We now construct by induction on $j \in \N$ a sequence $(Z_j)_{j \in \N}$ of closed avoiding subsets of $X$ such that for every $x \in Z_j$, there exists $\beta < \omega_1$ satisfying $x \notin A_{\alpha, i}$ for all $\alpha > \beta$ and all $i < j$.
+
+For $j = 0$, set $Z_0 = X$; this is closed and avoiding, and the avoidance condition for $i < 0$ holds vacuously (with $\beta = 0$).
+
+Given $Z_j$ with the required properties, set
+\[
+  Z_{j+1} \;=\; Z_j \cap \{x \in X : \exists \beta < \omega_1,\ \forall \alpha > \beta,\ x \notin A_{\alpha, j}\}
+          \;=\; \bigcup_{\beta < \omega_1} \Bigl(Z_j \setminus \bigcup_{\alpha > \beta} A_{\alpha, j}\Bigr).
+\]
+By Claim~2, $Z_{j+1}$ is the intersection of two closed sets and is therefore closed. For any $x \in Z_{j+1}$, choosing $\beta_1 < \omega_1$ from $x \in Z_j$ (for $i < j$) and $\beta_2 < \omega_1$ from the second factor (for $i = j$), the bound $\beta = \max\{\beta_1, \beta_2\} < \omega_1$ witnesses $x \notin A_{\alpha, i}$ for all $\alpha > \beta$ and all $i < j + 1$. To verify that $Z_{j+1}$ is avoiding, let $m \in \N$, let $F \subseteq \omega_1$ be finite, and let $f : \omega_1 \to \N$. Define $g : \omega_1 \to \N$ by
+\[
+  g(\alpha) \;=\;
+  \begin{cases}
+    f(\alpha) & \text{if } \alpha \in F, \\
+    j & \text{if } \alpha \notin F.
+  \end{cases}
+\]
+By Claim~1 applied to $Z_j$, there exists $x \in Z_j \cap V_m$ with $x \notin A_{\alpha, g(\alpha)}$ for all $\alpha < \omega_1$. Choose $\beta < \omega_1$ with $\gamma \le \beta$ for every $\gamma \in F$. Then every $\alpha > \beta$ satisfies $\alpha \notin F$, hence $g(\alpha) = j$ and $x \notin A_{\alpha, j}$; thus $x \in Z_{j+1} \cap V_m$, while for every $\alpha \in F$ we have $x \notin A_{\alpha, f(\alpha)}$. This completes the induction.
+
+Finally, for each $j \in \N$, applying the avoiding property of $Z_j$ with $m = 0$ and $F = \varnothing$ produces $x_j \in Z_j \cap V_0$, together with an ordinal $\beta_j < \omega_1$ such that $x_j \notin A_{\alpha, i}$ for all $\alpha > \beta_j$ and all $i < j$. Since $\omega_1$ is regular and uncountable, there exists $\alpha < \omega_1$ with $\alpha > \beta_j$ for every $j \in \N$. Setting $j = n_\alpha$, we obtain $x_{n_\alpha} \in V_0$ while $x_{n_\alpha} \notin A_{\alpha, i}$ for every $i < n_\alpha$, contradicting $V_0 \subseteq \bigcup_{i < n_\alpha} A_{\alpha, i}$.
+\end{proof}
+
+We now apply \cref{lem:closed-tail} to local $\pi$-bases in semiregular spaces. Recall that a subset $V \subseteq X$ is \emph{somewhere dense} if $\Int(\cl{V}) \neq \varnothing$.
+
+\begin{theorem}[Way-below criterion for local $\pi$-bases]\label{thm:way-below-pibase}
+Let $X$ be a semiregular space of countable tightness. Suppose $O \subseteq X$ and $(V_m)_{m \in \N}$ are subsets of $X$ such that $V_0 \ll O$, $V_{m+1} \ll V_m$, and $\Int(\cl{V_m}) \neq \varnothing$ for every $m \in \N$. Then there exists a point $x \in O$ admitting a countable local $\pi$-base.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that no point of $O$ admits a countable local $\pi$-base. Set $W_m = \Int(\cl{V_m})$ for each $m \in \N$; each $W_m$ is a nonempty open set, and in particular $\cl{V_0} \supseteq W_0 \neq \varnothing$, so $V_0 \neq \varnothing$.
+
+We claim that for any countable family $\mathcal{P}$ of subsets of $X$, there exists a sequence $(A_i)_{i \in \N}$ of open subsets of $X$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $V_0 \subseteq \bigcup_{i < n} A_i$ for some $n \in \N$; and
+  \item for every $m \in \N$, every finite subfamily $\mathcal{D} \subseteq \mathcal{P}$, and every $i \in \N$, if $W_m \not\subseteq \cl{\bigcup \mathcal{D}}$ then $W_m \not\subseteq \cl{A_i \cup \bigcup \mathcal{D}}$.
+\end{enumerate}
+To prove this claim, let $\mathcal{T}$ be the collection of all finite subfamilies of $\mathcal{P}$; since $\mathcal{P}$ is countable, $\mathcal{T}$ is countable. For each $m \in \N$ and $\mathcal{D} \in \mathcal{T}$, define the open set $R(m, \mathcal{D}) = W_m \setminus \cl{\bigcup \mathcal{D}}$, and let
+\[
+  \mathcal{B} \;=\; \{R(m, \mathcal{D}) : m \in \N,\ \mathcal{D} \in \mathcal{T}\} \setminus \{\varnothing\}.
+\]
+Then $\mathcal{B}$ is a countable family of nonempty open subsets of $X$. For each $x \in O$, since $\mathcal{B}$ cannot be a local $\pi$-base at $x$, there is an open neighbourhood $U_x$ of $x$ containing no member of $\mathcal{B}$. By semiregularity, choose a regular open set $G_x = \Int(\cl{G_x})$ with $x \in G_x \subseteq U_x$. No $B \in \mathcal{B}$ satisfies $B \subseteq \cl{G_x}$: indeed, since $B$ is open, $B \subseteq \cl{G_x}$ would force $B \subseteq \Int(\cl{G_x}) = G_x \subseteq U_x$, a contradiction.
+
+Because $\{G_x : x \in O\}$ is an open cover of $O$ and $V_0 \ll O$, a finite subfamily $\mathcal{C} \subseteq \{G_x : x \in O\}$ covers $V_0$. Since $V_0 \neq \varnothing$, $\mathcal{C}$ is nonempty and finite, so we can enumerate its elements as a sequence $(A_i)_{i \in \N}$ (repeating elements if necessary) such that every member of $\mathcal{C}$ appears among $A_0, \dots, A_{n-1}$ for some $n \in \N$. Then~(i) holds. For~(ii), fix $m \in \N$, $\mathcal{D} \in \mathcal{T}$, and $i \in \N$, write $A_i = G_y$ ($y \in O$), and suppose $W_m \not\subseteq \cl{\bigcup \mathcal{D}}$. Then $R(m, \mathcal{D}) \in \mathcal{B}$, so $R(m, \mathcal{D}) \not\subseteq \cl{G_y}$. If we had $W_m \subseteq \cl{G_y \cup \bigcup \mathcal{D}} = \cl{G_y} \cup \cl{\bigcup \mathcal{D}}$, then $R(m, \mathcal{D}) = W_m \setminus \cl{\bigcup \mathcal{D}}$ would be contained in $\cl{G_y}$, contradiction. This establishes the claim.
+
+By transfinite recursion on $\alpha < \omega_1$, apply the claim at stage $\alpha$ to the countable family $\mathcal{P}_\alpha = \bigcup_{\beta < \alpha} \{A_{\beta, i} : i \in \N\}$ to obtain a sequence $(A_{\alpha, i})_{i \in \N}$ of open sets and $n_\alpha \in \N$ with $V_0 \subseteq \bigcup_{i < n_\alpha} A_{\alpha, i}$. Fix any $m \in \N$, any finite $F \subseteq \omega_1$, and any $f : \omega_1 \to \N$. We prove by induction on $\card{F}$ (peeling off the maximum element of $F$) that
+\[
+  W_m \;\not\subseteq\; \cl{\bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}}.
+\]
+For $F = \varnothing$ this is simply $W_m \neq \varnothing$. If $F = \{\alpha\} \cup F'$ with $\beta < \alpha$ for all $\beta \in F'$, then $\mathcal{D} = \{A_{\beta, f(\beta)} : \beta \in F'\}$ is a finite subfamily of $\mathcal{P}_\alpha$; by the inductive hypothesis $W_m \not\subseteq \cl{\bigcup \mathcal{D}}$, so property~(ii) at stage $\alpha$ gives $W_m \not\subseteq \cl{A_{\alpha, f(\alpha)} \cup \bigcup \mathcal{D}}$.
+
+Consequently, $V_m \not\subseteq \cl{\bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}}$: otherwise $\cl{V_m} \subseteq \cl{\bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}}$ and hence $W_m = \Int(\cl{V_m}) \subseteq \cl{V_m} \subseteq \cl{\bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}}$. Therefore $V_m \not\subseteq \bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}$ for every $m \in \N$, every finite $F \subseteq \omega_1$, and every $f : \omega_1 \to \N$, contradicting \cref{lem:closed-tail}.
+\end{proof}
+
+\begin{remark}\label{rem:compact-pibase}
+In particular, since every compact subset $K \subseteq O$ satisfies $K \ll O$ and $K \ll K$, setting $V_m = K$ for all $m \in \N$ in \cref{thm:way-below-pibase} shows that if $K$ is a somewhere-dense compact subset of a semiregular countably tight space $X$, then every superset $O \supseteq K$ (in particular $K$ itself) contains a point admitting a countable local $\pi$-base in $X$.
+\end{remark}
+
+\begin{proposition}[Pooling dense local $\pi$-bases]\label{prop:dense-pibase}
+Let $X$ be a space of countable tightness. If the set of points admitting a countable local $\pi$-base is dense in $X$, then $X$ has countable $\pi$-character.
+\end{proposition}
+
+\begin{proof}
+Let $D = \{y \in X : y \text{ admits a countable local } \pi\text{-base}\}$, and fix $x \in X$. Since $x \in \cl{D}$, countable tightness provides a countable subset $C \subseteq D$ with $x \in \cl{C}$. For each $y \in C$, choose a countable local $\pi$-base $\mathcal{B}_y$ at $y$, and put $\mathcal{B} = \bigcup_{y \in C} \mathcal{B}_y$. Then $\mathcal{B}$ is a countable family of nonempty open sets. For every open neighbourhood $U$ of $x$, there exists $y \in C \cap U$, and hence some $B \in \mathcal{B}_y \subseteq \mathcal{B}$ with $B \subseteq U$. Thus $\mathcal{B}$ is a countable local $\pi$-base at $x$.
+\end{proof}
+
+\begin{theorem}[Countable $\pi$-character in semiregular core-compact spaces]\label{thm:core-pibase}
+Every semiregular core-compact space of countable tightness has countable $\pi$-character.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:dense-pibase}, it suffices to show that every nonempty open set $O \subseteq X$ contains a point with a countable local $\pi$-base. Pick $x \in O$. By core-compactness, define inductively a sequence $(V_m)_{m \in \N}$ of open neighbourhoods of $x$ such that $V_0 \ll O$ and $V_{m+1} \ll V_m$ for every $m \in \N$. Because each $V_m$ is open and contains $x$, we have $x \in V_m \subseteq \Int(\cl{V_m})$, so $\Int(\cl{V_m}) \neq \varnothing$ for all $m \in \N$. \Cref{thm:way-below-pibase} therefore yields a point $y \in O$ with a countable local $\pi$-base.
+\end{proof}
+
+Since every compact Hausdorff space is regular (hence semiregular) and locally compact (hence core-compact), \cref{thm:core-pibase} generalizes \v{S}apirovski\u{\i}'s theorem~\cite{Sapirovskii1975} for countable tightness while dropping both compactness and every separation axiom beyond semiregularity.
+
+\section{The Pytkeev Property via Way-Below Chains and Compact Probes}\label{sec:pytkeev}
+
+Adapting the cover construction of \cref{thm:way-below-pibase} so that every finite selection preserves an infinite trace of a countable set yields our second main application of \cref{lem:closed-tail}.
+
+\begin{theorem}[Way-below criterion for the Pytkeev property]\label{thm:way-below-pytkeev}
+Let $X$ be a topological space of countable tightness. Suppose that for every countable subset $S \subseteq X$, every $x \in \cl{S} \setminus S$, and every open neighbourhood $U$ of $x$, there exists a sequence $(V_m)_{m \in \N}$ of subsets of $X$ such that $V_0 \ll U$, $V_{m+1} \ll V_m$, and $S \cap V_m$ is infinite for every $m \in \N$. Then $X$ has the Pytkeev property.
+\end{theorem}
+
+\begin{proof}
+For a subset $S \subseteq X$ and a point $y \in X$, call a countable family $\mathcal{B}$ of infinite subsets of $S$ a \emph{Pytkeev witness for $S$ at $y$} if every open neighbourhood of $y$ contains some member of $\mathcal{B}$. Let $Y_S$ denote the set of all $y \in X$ admitting a Pytkeev witness for $S$ at $y$.
+
+We first prove that for any countable $S \subseteq X$, any subset $O \subseteq X$, and any sequence $(V_m)_{m \in \N}$ satisfying $V_0 \ll O$, $V_{m+1} \ll V_m$, and $S \cap V_m$ infinite for all $m \in \N$, we have $O \cap Y_S \neq \varnothing$.
+
+Assume towards a contradiction that $O \cap Y_S = \varnothing$. Note that $V_0 \neq \varnothing$ since $S \cap V_0$ is infinite. We claim that for any countable family $\mathcal{P}$ of subsets of $X$, there exists a sequence $(A_i)_{i \in \N}$ of open subsets of $X$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $V_0 \subseteq \bigcup_{i < n} A_i$ for some $n \in \N$; and
+  \item for every $m \in \N$, every finite subfamily $\mathcal{D} \subseteq \mathcal{P}$, and every $i \in \N$, if $(S \cap V_m) \setminus \bigcup \mathcal{D}$ is infinite, then $(S \cap V_m) \setminus (A_i \cup \bigcup \mathcal{D})$ is infinite.
+\end{enumerate}
+To verify this claim, let $\mathcal{T}$ be the countable collection of all finite subfamilies of $\mathcal{P}$, and let $\mathcal{H}$ be the countable collection of all finite subsets of $S$. For $m \in \N$, $\mathcal{D} \in \mathcal{T}$, and $F \in \mathcal{H}$, set $R(m, \mathcal{D}, F) = ((S \cap V_m) \setminus \bigcup \mathcal{D}) \setminus F$, and let
+\[
+  \mathcal{B} \;=\; \{R(m, \mathcal{D}, F) : m \in \N,\ \mathcal{D} \in \mathcal{T},\ F \in \mathcal{H},\ R(m, \mathcal{D}, F) \text{ is infinite}\}.
+\]
+Then $\mathcal{B}$ is a countable family of infinite subsets of $S$. For each $y \in O$, since $y \notin Y_S$, $\mathcal{B}$ is not a Pytkeev witness for $S$ at $y$, so there is an open neighbourhood $U_y$ of $y$ containing no member of $\mathcal{B}$. Since $\{U_y : y \in O\}$ is an open cover of $O$ and $V_0 \ll O$, a finite nonempty subfamily covers $V_0$; enumerate it as $(A_i)_{i \in \N}$ so that the first $n$ terms cover $V_0$. For~(ii), fix $m \in \N$, $\mathcal{D} \in \mathcal{T}$, and $i \in \N$, write $A_i = U_y$ ($y \in O$), and suppose $(S \cap V_m) \setminus \bigcup \mathcal{D}$ is infinite while $F = (S \cap V_m) \setminus (U_y \cup \bigcup \mathcal{D})$ is finite. Then $F \in \mathcal{H}$, so $R(m, \mathcal{D}, F) = ((S \cap V_m) \setminus \bigcup \mathcal{D}) \setminus F$ is infinite and hence belongs to $\mathcal{B}$. Yet every $z \in R(m, \mathcal{D}, F)$ lies in $(S \cap V_m) \setminus \bigcup \mathcal{D}$ and not in $F$, so $z \in U_y$; thus $R(m, \mathcal{D}, F) \subseteq U_y$, contradicting the choice of $U_y$.
+
+By transfinite recursion on $\alpha < \omega_1$, apply the claim to $\mathcal{P}_\alpha = \bigcup_{\beta < \alpha} \{A_{\beta, i} : i \in \N\}$ to construct open sets $(A_{\alpha, i})_{i \in \N}$ and $n_\alpha \in \N$ with $V_0 \subseteq \bigcup_{i < n_\alpha} A_{\alpha, i}$. For every $m \in \N$, every finite $F \subseteq \omega_1$, and every $f : \omega_1 \to \N$, induction on $\card{F}$ (peeling off the maximum element of $F$, using $S \cap V_m$ infinite for the empty base case and~(ii) for the step) shows that $(S \cap V_m) \setminus \bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}$ is infinite, hence nonempty. In particular $V_m \not\subseteq \bigcup_{\alpha \in F} A_{\alpha, f(\alpha)}$, contradicting \cref{lem:closed-tail}. Therefore $O \cap Y_S \neq \varnothing$.
+
+Now let $A \subseteq X$ and $x \in \cl{A} \setminus A$. By countable tightness, choose a countable subset $S \subseteq A$ with $x \in \cl{S}$ (necessarily $x \notin S$). For every open neighbourhood $U$ of $x$, the hypothesis gives $(V_m)_{m \in \N}$ with $V_0 \ll U$, $V_{m+1} \ll V_m$, and $S \cap V_m$ infinite for all $m$, so $U \cap Y_S \neq \varnothing$. Hence $x \in \cl{Y_S}$. Applying countable tightness again yields a countable subset $C \subseteq Y_S$ with $x \in \cl{C}$. Choose a countable Pytkeev witness $\mathcal{B}_y$ for $S$ at each $y \in C$, and set $\mathcal{D} = \bigcup_{y \in C} \mathcal{B}_y$. Then $\mathcal{D}$ is a countable family of infinite subsets of $S \subseteq A$. Every open neighbourhood $U$ of $x$ meets $C$ at some $y$, and therefore contains some $B \in \mathcal{B}_y \subseteq \mathcal{D}$. Testing $U = X$ shows that $\mathcal{D}$ is nonempty, so enumerating $\mathcal{D}$ as a sequence $(B_n)_{n \in \N}$ verifies the Pytkeev property at $x$.
+\end{proof}
+
+\begin{theorem}[Pytkeev property in core-compact, $k_1$ KC, and $k_2$ spaces]\label{thm:pytkeev-cases}
+Let $X$ be a $T_1$ space of countable tightness. Then $X$ has the Pytkeev property in each of the following three cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is core-compact;
+  \item $X$ is a $k_1$ KC space (where the $T_1$ hypothesis is automatic from KC);
+  \item $X$ is a $k_2$-space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a countable subset $S \subseteq X$, a point $x \in \cl{S} \setminus S$, and an open neighbourhood $U$ of $x$. By \cref{thm:way-below-pytkeev}, it suffices in each case to construct $(V_m)_{m \in \N}$ with $V_0 \ll U$, $V_{m+1} \ll V_m$, and $S \cap V_m$ infinite for every $m \in \N$.
+
+\emph{Case~\textup{(i)}.} By core-compactness, choose inductively open neighbourhoods $V_m$ of $x$ such that $V_0 \ll U$ and $V_{m+1} \ll V_m$ for all $m \in \N$. Since $V_m$ is an open neighbourhood of $x$ and $x \in \cl{S}$, we have $x \in \cl{S \cap V_m}$. Because $X$ is $T_1$, every finite subset of $X$ is closed; since $x \notin S$, $S \cap V_m$ must be infinite for every $m \in \N$.
+
+\emph{Cases~\textup{(ii)} and~\textup{(iii)}.} By \cref{prop:local-test}, in both cases $X$ has local compact testing (and every KC space is $T_1$). We claim that there exists a compact subset $L \subseteq U$ such that $S \cap L$ is infinite. Otherwise, for every compact $L \subseteq U$, the intersection $L \cap S$ is finite, hence closed in $X$ (as $X$ is $T_1$), so $C = L \cap S$ is a closed subset of $X$ satisfying $L \cap S = L \cap C$. Local compact testing then implies that $(X \setminus U) \cup S$ is closed in $X$. Since $S \subseteq (X \setminus U) \cup S$ and $x \in \cl{S}$, we obtain $x \in (X \setminus U) \cup S$, contradicting $x \in U$ and $x \notin S$.
+
+Thus there exists a compact $L \subseteq U$ with $S \cap L$ infinite. Taking $V_m = L$ for every $m \in \N$ satisfies $V_0 \ll U$ and $V_{m+1} \ll V_m$ (since $L$ is compact and $L \subseteq U$), completing the proof.
+\end{proof}
+
+Notice that the proof of \cref{thm:pytkeev-cases}(iii) used the $T_1$ hypothesis solely to deduce that finite subsets of $S$ are closed. For $k_2$-spaces of countable tightness, a direct $\omega_1$ cut construction inside a compact Hausdorff test space eliminates the $T_1$ assumption completely whenever $x$ lies outside all singleton closures of points of $A$. This stronger statement will also serve as a key ingredient for thinning fan tightness in \cref{sec:thinning}.
+
+\begin{theorem}[Pytkeev families in $k_2$-spaces without separation axioms]\label{thm:k2-probe}
+Let $X$ be a $k_2$-space of countable tightness. Suppose $A \subseteq X$ and $x \in \cl{A}$ satisfy $x \notin \cl{\{a\}}$ for every $a \in A$. Then there exists a sequence $(B_n)_{n \in \N}$ of infinite subsets of $A$ such that every open neighbourhood of $x$ contains $B_n$ for some $n \in \N$. In particular, every $T_1$ $k_2$-space of countable tightness has the Pytkeev property.
+\end{theorem}
+
+\begin{proof}
+For $S \subseteq X$ and $y \in X$, say that $y$ has a \emph{Pytkeev family in $S$} if there exists a sequence $(B_n)_{n \in \N}$ of infinite subsets of $S$ such that every open neighbourhood of $y$ contains some $B_n$ (equivalently, there exists a countable family of infinite subsets of $S$ refining the open neighbourhoods of $y$, since testing $U = X$ guarantees nonemptiness).
+
+By countable tightness, choose a countable subset $S \subseteq A$ with $x \in \cl{S}$; note that $x \notin \cl{\{a\}}$ for all $a \in S$. Define $D = \bigcup_{a \in S} \cl{\{a\}}$.
+
+\medskip
+\noindent\emph{Step~1 (Compact Hausdorff probe).} Let $K$ be a compact Hausdorff space, $f : K \to X$ a continuous map, and $p \in \cl{f^{-1}(D)}$ a point such that $f(p) \notin D$. We prove that $f(p)$ has a Pytkeev family in $S$.
+
+For any $E \subseteq K$, define the trace
+\[
+  \tr_f(S, E) \;=\; \{a \in S : f(E) \cap \cl{\{a\}} \neq \varnothing\}.
+\]
+Observe first that $\tr_f(S, E)$ is infinite for every neighbourhood $E$ of $p$ in $K$. Indeed, if $\tr_f(S, E)$ were finite, then $M = \bigcup_{a \in \tr_f(S, E)} \cl{\{a\}}$ would be a finite union of closed sets, hence closed in $X$. Because $p \in \cl{f^{-1}(D)}$ and $E$ is a neighbourhood of $p$, we have $p \in \cl{f^{-1}(D) \cap E}$. Yet for every $z \in f^{-1}(D) \cap E$, there exists $a \in S$ with $f(z) \in \cl{\{a\}}$, so $a \in \tr_f(S, E)$ and $z \in f^{-1}(M)$. Since $f^{-1}(M)$ is closed in $K$, it follows that $p \in f^{-1}(M)$, i.e., $f(p) \in M \subseteq D$, contradicting $f(p) \notin D$.
+
+Assume towards a contradiction that $f(p)$ has no Pytkeev family in $S$. We claim that for any countable family $\mathcal{Q}$ of subsets of $K$, there exist an open neighbourhood $U$ of $f(p)$ in $X$ and a closed neighbourhood $C$ of $p$ in $K$ with $C \subseteq f^{-1}(U)$ such that for every finite subfamily $\mathcal{D} \subseteq \mathcal{Q}$,
+\begin{equation}\label{eq:probe-escape}
+  \tr_f\Bigl(S, \bigcap \mathcal{D}\Bigr) \text{ infinite}
+  \;\implies\;
+  \tr_f\Bigl(S, (K \setminus f^{-1}(U)) \cap \bigcap \mathcal{D}\Bigr) \text{ infinite},
+\end{equation}
+where $\bigcap \varnothing = K$. Indeed, let $\mathcal{T}$ be the countable collection of all finite subfamilies $\mathcal{D} \subseteq \mathcal{Q}$ for which $\tr_f(S, \bigcap \mathcal{D})$ is infinite, and let $\mathcal{H}$ be the countable collection of all finite subsets of $S$. Then
+\[
+  \mathcal{B} \;=\; \Bigl\{\tr_f\Bigl(S, \bigcap \mathcal{D}\Bigr) \setminus F : \mathcal{D} \in \mathcal{T},\ F \in \mathcal{H}\Bigr\}
+\]
+is a countable family of infinite subsets of $S$. Since $f(p)$ has no Pytkeev family in $S$, there is an open neighbourhood $U$ of $f(p)$ in $X$ containing no member of $\mathcal{B}$. To check~\eqref{eq:probe-escape}, suppose $\mathcal{D} \in \mathcal{T}$ while $F = \tr_f(S, (K \setminus f^{-1}(U)) \cap \bigcap \mathcal{D})$ is finite. Then $F \in \mathcal{H}$, so $\tr_f(S, \bigcap \mathcal{D}) \setminus F \in \mathcal{B}$. For every $a \in \tr_f(S, \bigcap \mathcal{D}) \setminus F$, pick $z \in \bigcap \mathcal{D}$ with $f(z) \in \cl{\{a\}}$. Since $a \notin F$, we must have $z \in f^{-1}(U)$, i.e., $f(z) \in U$; because $U$ is open and $f(z) \in \cl{\{a\}}$, this forces $a \in U$. Hence $\tr_f(S, \bigcap \mathcal{D}) \setminus F \subseteq U$, contradicting the choice of $U$. Finally, because $K$ is compact Hausdorff (hence regular) and $f^{-1}(U)$ is an open neighbourhood of $p$, there exists a closed neighbourhood $C$ of $p$ in $K$ with $C \subseteq f^{-1}(U)$.
+
+By transfinite recursion on $\alpha < \omega_1$, apply this claim to the countable family $\mathcal{Q}_\alpha = \{C_\beta, B_\beta : \beta < \alpha\}$ (where $B_\beta = K \setminus f^{-1}(U_\beta)$ is closed in $K$) to obtain pairs $(U_\alpha, C_\alpha)$ and closed sets $B_\alpha = K \setminus f^{-1}(U_\alpha)$ for all $\alpha < \omega_1$.
+
+Fix $\delta < \omega_1$, and for each $\alpha < \omega_1$ define the closed subset $R_\alpha \subseteq K$ by $R_\alpha = C_\alpha$ if $\alpha < \delta$ and $R_\alpha = B_\alpha$ if $\alpha \ge \delta$. We show by induction on $\card{s}$ (peeling off the maximum element of $s$) that for every finite $s \subseteq \omega_1$, the set $\tr_f(S, \bigcap_{\alpha \in s} R_\alpha)$ is infinite. For $s = \varnothing$, $\bigcap \varnothing = K$ is a neighbourhood of $p$, so $\tr_f(S, K)$ is infinite. Let $s = \{\alpha\} \cup t$ with $\beta < \alpha$ for all $\beta \in t$. If $\alpha < \delta$, then every $\gamma \in s$ satisfies $\gamma < \delta$, so $\bigcap_{\gamma \in s} R_\gamma = \bigcap_{\gamma \in s} C_\gamma$ is a finite intersection of neighbourhoods of $p$, hence a neighbourhood of $p$, and therefore has infinite trace. If $\alpha \ge \delta$, then $R_\alpha = B_\alpha$ while $\{R_\beta : \beta \in t\} \subseteq \mathcal{Q}_\alpha$; by the inductive hypothesis $\tr_f(S, \bigcap_{\beta \in t} R_\beta)$ is infinite, so~\eqref{eq:probe-escape} at stage $\alpha$ implies that $\tr_f(S, B_\alpha \cap \bigcap_{\beta \in t} R_\beta)$ is infinite.
+
+In particular, every finite intersection $\bigcap_{\alpha \in s} R_\alpha$ is nonempty. By compactness of $K$, there exists a point $q_\delta \in \bigcap_{\alpha < \omega_1} R_\alpha$, so
+\[
+  q_\delta \in C_\alpha \quad (\alpha < \delta)
+  \qquad\text{and}\qquad
+  f(q_\delta) \notin U_\alpha \quad (\alpha \ge \delta).
+\]
+Again by compactness of $K$, the transfinite sequence $(q_\delta)_{\delta < \omega_1}$ admits a cluster point $r \in K$ along the tail filter of $\omega_1$ (meaning every neighbourhood of $r$ contains $q_\delta$ for arbitrarily large $\delta < \omega_1$). By continuity of $f$, $f(r) \in \cl{\{f(q_\delta) : \delta < \omega_1\}}$. By countable tightness of $X$, there exists a countable subset $E \subseteq \{f(q_\delta) : \delta < \omega_1\}$ with $f(r) \in \cl{E}$. For each $y \in E$, choose $\delta_y < \omega_1$ with $f(q_{\delta_y}) = y$. Since $E$ is countable, there exists $\alpha < \omega_1$ with $\delta_y \le \alpha$ for all $y \in E$. Because $C_\alpha$ is closed in $K$ and $q_\delta \in C_\alpha$ for every $\delta > \alpha$, the cluster point $r$ must lie in $C_\alpha$ (otherwise $K \setminus C_\alpha$ would be an open neighbourhood of $r$ missing all $q_\delta$ with $\delta > \alpha$). Since $C_\alpha \subseteq f^{-1}(U_\alpha)$, we have $f(r) \in U_\alpha$. As $f(r) \in \cl{E}$, there exists $y \in E \cap U_\alpha$; then $f(q_{\delta_y}) = y \in U_\alpha$ with $\delta_y \le \alpha$, contradicting $f(q_{\delta_y}) \notin U_\alpha$. This completes Step~1.
+
+\medskip
+\noindent\emph{Step~2 (Accumulation and pooling).} Let $Y$ be the set of points $y \in X$ admitting a Pytkeev family in $S$. We claim that $x \in \cl{Y}$. Let $U$ be any open neighbourhood of $x$. The set $D \cup (X \setminus U)$ contains $S$ and misses $x$ (since $x \in U$ and $x \notin D$), so because $x \in \cl{S}$ it is not closed. As $X$ is a $k_2$-space, there exist a compact Hausdorff space $K$ and a continuous map $f : K \to X$ such that $f^{-1}(D \cup (X \setminus U))$ is not closed in $K$. Pick $p \in \cl{f^{-1}(D \cup (X \setminus U))} \setminus f^{-1}(D \cup (X \setminus U))$. Then $f(p) \in U \setminus D$. Since $f^{-1}(X \setminus U)$ is closed in $K$ and $p \notin f^{-1}(X \setminus U)$, the identity
+\[
+  \cl{f^{-1}(D \cup (X \setminus U))} \;=\; \cl{f^{-1}(D)} \cup f^{-1}(X \setminus U)
+\]
+gives $p \in \cl{f^{-1}(D)}$. Step~1 therefore yields $f(p) \in U \cap Y$. Thus $x \in \cl{Y}$.
+
+Finally, by countable tightness, choose a countable subset $C \subseteq Y$ with $x \in \cl{C}$. For each $y \in C$, fix a Pytkeev family $(B_{y, i})_{i \in \N}$ in $S$ at $y$. The union $\{B_{y, i} : y \in C,\ i \in \N\}$ is a countable family of infinite subsets of $S \subseteq A$ refining every open neighbourhood of $x$; testing $U = X$ shows it is nonempty, so enumerating it as $(B_n)_{n \in \N}$ proves the main claim. When $X$ is $T_1$ and $x \in \cl{A} \setminus A$, we have $\cl{\{a\}} = \{a\}$ for all $a \in A$, so $x \notin \cl{\{a\}}$ holds automatically and $X$ is a Pytkeev space.
+\end{proof}
+
+\section{Countable Strong Fan Tightness in Core-Compact Spaces}\label{sec:core-fan}
+
+We now turn to fan tightness in core-compact spaces. A direct adaptation of the diagonal lemma of Arhangel'ski\u{\i} and Bella~\cite[Lemma~1]{ArhangelskiiBella1996}---replacing regularity and countable compactness by way-below cluster points (\cref{lem:way-below-cluster})---already gives countable fan tightness with no separation axioms at all.
+
+\begin{proposition}[Countable fan tightness in core-compact spaces]\label{prop:core-fan}
+Every core-compact space of countable tightness has countable fan tightness.
+\end{proposition}
+
+\begin{proof}
+Let $x \in X$ and let $(A_n)_{n \in \N}$ be subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$. Define
+\[
+  S \;=\; \{y \in X : \exists f : \N \to X,\ (\forall n \in \N,\ f(n) \in A_n) \text{ and } y \text{ is a cluster point of } (f(n))_{n \in \N}\}.
+\]
+We claim that $x \in \cl{S}$. Given an open neighbourhood $U$ of $x$, core-compactness supplies an open neighbourhood $V$ of $x$ with $V \ll U$. Since $x \in \cl{A_n}$, pick $f(n) \in A_n \cap V$ for each $n \in \N$. By \cref{lem:way-below-cluster}, $(f(n))_{n \in \N}$ has a cluster point $y \in U$, so $y \in U \cap S$.
+
+By countable tightness, choose a countable subset $C \subseteq S$ with $x \in \cl{C}$, fix an injection $e : C \hookrightarrow \N$, and for each $y \in C$ choose a witnessing sequence $f_y : \N \to X$ with $f_y(n) \in A_n$ clustering at $y$. Set
+\[
+  B_n \;=\; \{f_y(n) : y \in C,\ e(y) \le n\} \qquad (n \in \N).
+\]
+Each $B_n$ is a finite subset of $A_n$. For any $y \in C$ and any open neighbourhood $U$ of $y$, because $y$ is a cluster point of $(f_y(n))_{n \in \N}$, there exists $n \ge e(y)$ with $f_y(n) \in U$; then $f_y(n) \in B_n \subseteq \bigcup_{k \in \N} B_k$. Hence $C \subseteq \cl{\bigcup_{k \in \N} B_k}$, and therefore $x \in \cl{C} \subseteq \cl{\bigcup_{k \in \N} B_k}$.
+\end{proof}
+
+Remarkably, by encoding finite initial segments of selections into almost-disjoint index sets and amalgamating countably many selections by priority, the very same core-compactness mechanism yields \emph{countable strong fan tightness} directly, still without any separation axiom.
+
+\begin{lemma}[Almost-disjoint index supports]\label{lem:ad-supports}
+Let $(B_n)_{n \in \N}$ be a sequence of countable sets. There exists a map $I : \bigl(\prod_{n \in \N} B_n\bigr) \times \N \to \N$ such that for any two distinct $f, g \in \prod_{n \in \N} B_n$, there exists $K \in \N$ with $I(f, k) \notin \{I(g, \ell) : \ell \in \N\}$ for all $k \ge K$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$, fix an injection $q_n : B_n \hookrightarrow \N$. Since the set $\bigsqcup_{k \in \N} \N^k$ of all finite sequences of natural numbers is countable, fix an injection $\enc : \bigsqcup_{k \in \N} \N^k \hookrightarrow \N$. For $f \in \prod_{n \in \N} B_n$ and $k \in \N$, set
+\[
+  I(f, k) \;=\; \enc\bigl(k,\, (q_0(f(0)),\, q_1(f(1)),\, \dots,\, q_{k-1}(f(k-1)))\bigr).
+\]
+If $f \neq g$, pick $n_0 \in \N$ with $f(n_0) \neq g(n_0)$. For any $k > n_0$ and any $\ell \in \N$, equality $I(f, k) = I(g, \ell)$ would force $k = \ell$ and $q_{n_0}(f(n_0)) = q_{n_0}(g(n_0))$ by injectivity of $\enc$, whence $f(n_0) = g(n_0)$ by injectivity of $q_{n_0}$, contradiction. Thus $K = n_0 + 1$ works.
+\end{proof}
+
+\begin{lemma}[Priority amalgamation]\label{lem:priority-combine}
+Let $(B_n)_{n \in \N}$ be a sequence of nonempty sets, let $I : \bigl(\prod_{n \in \N} B_n\bigr) \times \N \to \N$ satisfy the conclusion of \cref{lem:ad-supports}, and let $(f_y)_{y \in C}$ be a countable family of elements of $\prod_{n \in \N} B_n$. Then there exists $g \in \prod_{n \in \N} B_n$ such that for every $y \in C$,
+\[
+  g(I(f_y, k)) \;=\; f_y(I(f_y, k)) \qquad \text{for all sufficiently large } k \in \N.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a default choice $d \in \prod_{n \in \N} B_n$ and an injection $e : C \hookrightarrow \N$. For each $n \in \N$, let
+\[
+  D_n \;=\; \{y \in C : \exists k \in \N,\ I(f_y, k) = n\}.
+\]
+If $D_n \neq \varnothing$, let $z_n \in D_n$ be the unique element minimizing $e(z)$ over $z \in D_n$, and set $g(n) = f_{z_n}(n)$; if $D_n = \varnothing$, set $g(n) = d(n)$. Clearly $g \in \prod_{n \in \N} B_n$.
+
+Fix $y \in C$. Because $e$ is injective, the set $E_y = \{z \in C : e(z) \le e(y)\}$ is finite. For each $z \in E_y$ with $f_z \neq f_y$, the property of $I$ provides $K_z \in \N$ such that $I(f_y, k) \notin \{I(f_z, \ell) : \ell \in \N\}$ (i.e., $z \notin D_{I(f_y, k)}$) for all $k \ge K_z$. Let $K = \max(\{0\} \cup \{K_z : z \in E_y,\ f_z \neq f_y\})$. For any $k \ge K$, let $n = I(f_y, k)$. Then $y \in D_n$, so $z_n \in D_n$ satisfies $e(z_n) \le e(y)$, meaning $z_n \in E_y$. By the choice of $K$, $z_n \in D_n$ forces $f_{z_n} = f_y$, and therefore $g(n) = f_{z_n}(n) = f_y(n)$.
+\end{proof}
+
+\begin{theorem}[Countable strong fan tightness in core-compact spaces]\label{thm:core-strong-fan}
+Every core-compact space of countable tightness has countable strong fan tightness.
+\end{theorem}
+
+\begin{proof}
+Let $x \in X$ and let $(A_n)_{n \in \N}$ be subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$. By countable tightness, for each $n \in \N$ choose a countable subset $B_n \subseteq A_n$ such that $x \in \cl{B_n}$ (in particular, each $B_n$ is nonempty). Let $I : \bigl(\prod_{n \in \N} B_n\bigr) \times \N \to \N$ be given by \cref{lem:ad-supports}, and for each $f \in \prod_{n \in \N} B_n$ consider the sequence $F_f(k) = f(I(f, k))$ ($k \in \N$). Define
+\[
+  S \;=\; \Bigl\{y \in X : \exists f \in \prod_{n \in \N} B_n,\ y \text{ is a cluster point of } (F_f(k))_{k \in \N}\Bigr\}.
+\]
+We claim that $x \in \cl{S}$. For any open neighbourhood $U$ of $x$, core-compactness gives an open neighbourhood $V$ of $x$ with $V \ll U$. Since $x \in \cl{B_n}$, choose $f(n) \in B_n \cap V$ for every $n \in \N$. Then $F_f(k) = f(I(f, k)) \in V$ for all $k \in \N$, so by \cref{lem:way-below-cluster} the sequence $(F_f(k))_{k \in \N}$ has a cluster point $y \in U$, giving $y \in U \cap S$.
+
+By countable tightness, choose a countable subset $C \subseteq S$ with $x \in \cl{C}$, and for each $y \in C$ fix a witness $f_y \in \prod_{n \in \N} B_n$ whose sequence $(F_{f_y}(k))_{k \in \N}$ clusters at $y$. Applying \cref{lem:priority-combine} yields $g \in \prod_{n \in \N} B_n$ such that for every $y \in C$, $g(I(f_y, k)) = F_{f_y}(k)$ for all sufficiently large $k \in \N$.
+
+Fix $y \in C$ and an open neighbourhood $U$ of $y$. Because $y$ is a cluster point of $(F_{f_y}(k))_{k \in \N}$ and $g(I(f_y, k)) = F_{f_y}(k)$ eventually, there exists $k \in \N$ with $g(I(f_y, k)) = F_{f_y}(k) \in U$. Thus $y \in \cl{\{g(n) : n \in \N\}}$. Since $y \in C$ was arbitrary, $C \subseteq \cl{\{g(n) : n \in \N\}}$, and hence $x \in \cl{C} \subseteq \cl{\{g(n) : n \in \N\}}$, with $g(n) \in B_n \subseteq A_n$ for every $n \in \N$.
+\end{proof}
+
+\section{Thinning Finite Selections to Singletons}\label{sec:thinning}
+
+In spaces that are not core-compact, countable tightness alone need not imply countable fan tightness, yet when countable fan tightness holds one can still ask whether finite selections can always be thinned to singletons. We establish three general thinning theorems---for Pytkeev spaces (and $k_2$-spaces), for spaces with local compact testing (covering both $k_1$ KC and $k_2$ spaces), and for pseudoradial spaces---all without separation axioms.
+
+\subsection{Pytkeev families and \texorpdfstring{$k_2$}{k2}-spaces}
+
+\begin{theorem}[Thinning via Pytkeev families]\label{thm:thin-pytkeev}
+Let $X$ be a space with countable fan tightness. Suppose that whenever $S \subseteq X$ and $x \in \cl{S}$ satisfy $x \notin \cl{\{y\}}$ for every $y \in S$, there exists a sequence $(C_m)_{m \in \N}$ of infinite subsets of $S$ such that every open neighbourhood of $x$ contains $C_m$ for some $m \in \N$. Then $X$ has countable strong fan tightness. In particular, every Pytkeev space with countable fan tightness has countable strong fan tightness.
+\end{theorem}
+
+\begin{proof}
+Let $x \in X$ and let $(A_n)_{n \in \N}$ be subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$. Choose default elements $d_n \in A_n$ (each $A_n$ is nonempty since $x \in \cl{A_n}$). By countable fan tightness, choose finite subsets $B_n \subseteq A_n$ such that $x \in \cl{B}$, where $B = \bigcup_{n \in \N} B_n$.
+
+If there exist $i \in \N$ and $y \in B_i$ such that $x \in \cl{\{y\}}$, define $t_i = y \in A_i$ and $t_n = d_n \in A_n$ for $n \neq i$; then $x \in \cl{\{y\}} \subseteq \cl{\{t_n : n \in \N\}}$, and we are done.
+
+Assume otherwise that $x \notin \cl{\{y\}}$ for all $y \in B$. By hypothesis, there exists a sequence $(C_m)_{m \in \N}$ of infinite subsets of $B$ such that every open neighbourhood of $x$ contains some $C_m$. For any $m, k \in \N$, the set $\bigcup_{i \le k} B_i$ is finite whereas $C_m$ is infinite, so $C_m \setminus \bigcup_{i \le k} B_i$ is nonempty; choosing an element of this difference gives an index $j > k$ and a point $y \in B_j \cap C_m$.
+
+Define inductively $b_0 = 0$ and, given $b_m$, choose $b_{m+1} > b_m$ and $y_m \in B_{b_{m+1}} \cap C_m$. Setting $g(m) = b_{m+1}$ yields a strictly increasing function $g : \N \to \N$ with $y_m \in B_{g(m)} \cap C_m$ for every $m \in \N$. Define $t : \N \to X$ by setting $t_{g(m)} = y_m$ for each $m \in \N$ and $t_n = d_n$ for $n \notin \{g(m) : m \in \N\}$. Since $g$ is injective, $t$ is well-defined and $t_n \in A_n$ for all $n \in \N$. Given any open neighbourhood $U$ of $x$, choose $m \in \N$ with $C_m \subseteq U$; then $t_{g(m)} = y_m \in C_m \subseteq U$. Thus $x \in \cl{\{t_n : n \in \N\}}$.
+
+For the final assertion, if $X$ is a Pytkeev space and $x \in \cl{S}$ satisfies $x \notin \cl{\{y\}}$ for all $y \in S$, then in particular $x \notin S$ (since $x \in \cl{\{x\}}$), so the Pytkeev property directly supplies the required sequence $(C_m)_{m \in \N}$.
+\end{proof}
+
+\begin{corollary}[Strong fan tightness in $k_2$-spaces]\label{cor:k2-strong-probe}
+Every $k_2$-space with countable fan tightness has countable strong fan tightness.
+\end{corollary}
+
+\begin{proof}
+Countable fan tightness implies countable tightness, so \cref{thm:k2-probe} verifies the hypothesis of \cref{thm:thin-pytkeev}.
+\end{proof}
+
+\subsection{Independent-family sequence splitting and local compact testing}
+
+To cover $k_1$ KC spaces (and arbitrary spaces with local compact testing, without requiring the Pytkeev property or $T_1$), we develop an independent mechanism based on splitting sequences in compact spaces into pairwise disjoint index sets with a common image limit.
+
+Call a point $y \in X$ \emph{rich} for a sequence $(A_n)_{n \in \N}$ of subsets of $X$ if there exist pairwise disjoint subsets $(S_i)_{i \in \N}$ of $\N$ and a selection $(a_n)_{n \in \N}$ with $a_n \in A_n$ for all $n \in \N$ such that $y \in \cl{\{a_n : n \in S_i\}}$ for every $i \in \N$.
+
+\begin{lemma}[Simultaneous retention of finitely many rich limits]\label{lem:retain-rich}
+Let $(A_n)_{n \in \N}$ be a sequence of nonempty subsets of $X$, and let $F \subseteq X$ be a finite set of points that are rich for $(A_n)_{n \in \N}$. Then there exists a selection $(b_n)_{n \in \N}$ with $b_n \in A_n$ for all $n \in \N$ such that $F \subseteq \cl{\{b_n : n \in \N\}}$.
+\end{lemma}
+
+\begin{proof}
+Fix a default selection $d_n \in A_n$. For each $y \in F$, richness gives a selection $a^y : \N \to X$ with $a^y(n) \in A_n$ and pairwise disjoint sets $(S^y_i)_{i \in \N}$ in $\N$ such that $y \in \cl{a^y(S^y_i)}$ for every $i \in \N$. For each $i \in \N$, the family $\{S^y_i \cap (a^y)^{-1}(U) : U \text{ open neighbourhood of } y\}$ has the finite intersection property, so it extends to an ultrafilter $\mathcal{U}^y_i$ on $\N$ containing $S^y_i$ along which $a^y$ converges to $y$ (i.e., $(a^y)^{-1}(U) \in \mathcal{U}^y_i$ for every open neighbourhood $U$ of $y$). Because the sets $S^y_i$ ($i \in \N$) are pairwise disjoint, the ultrafilters $(\mathcal{U}^y_i)_{i \in \N}$ are pairwise distinct for each fixed $y \in F$.
+
+Since $F$ is finite and each $y \in F$ has infinitely many distinct ultrafilters $\mathcal{U}^y_i$, we may choose indices $k_y \in \N$ recursively over $y \in F$ so that the ultrafilters $\{\mathcal{U}^y_{k_y} : y \in F\}$ are pairwise distinct. For any two distinct ultrafilters $\mathcal{U}, \mathcal{V}$ on $\N$, there exists $E \in \mathcal{U}$ with $\N \setminus E \in \mathcal{V}$; taking finite intersections over all pairs in $F$ yields pairwise disjoint sets $T_y \in \mathcal{U}^y_{k_y}$ ($y \in F$). Define $b_n = a^y(n)$ if $n \in T_y$ (unique by disjointness), and $b_n = d_n$ if $n \notin \bigcup_{y \in F} T_y$. Clearly $b_n \in A_n$ for all $n \in \N$. For any $y \in F$ and any open neighbourhood $U$ of $y$, we have $T_y \cap (a^y)^{-1}(U) \in \mathcal{U}^y_{k_y}$, so there exists $n \in T_y$ with $b_n = a^y(n) \in U$. Thus $F \subseteq \cl{\{b_n : n \in \N\}}$.
+\end{proof}
+
+\begin{lemma}[Splitting sequences in compact spaces]\label{lem:compact-split}
+Let $K$ be a compact space (with no separation axiom), let $X$ be a space of countable tightness, let $f : K \to X$ be continuous, and let $u : \N \to K$ be a sequence. Then there exist $z \in K$ and pairwise disjoint subsets $(S_i)_{i \in \N}$ of $\N$ such that $f(z) \in \cl{(f \circ u)(S_i)}$ for every $i \in \N$.
+\end{lemma}
+
+\begin{proof}
+We first recall the Fichtenholz--Kantorovich--Hausdorff construction~\cite{FichtenholzKantorovich1934,Hausdorff1936} of an independent family of size $\cont$ on $\N$. Let $\Bit = \N \times \pow{\N}$, and inject $\Bit$ into $\pow{\N \sqcup \N}$ by mapping $(k, t) \in \Bit$ to $\{k_L\} \cup \{m_R : m \in t\}$, where $k_L$ and $m_R$ denote elements of the left and right copies of $\N$ in $\N \sqcup \N$. Let $Q$ be the countable set of all pairs $(G, \mathcal{G})$ where $G$ is a finite subset of $\N \sqcup \N$ and $\mathcal{G}$ is a finite family of subsets of $G$. For each $E \subseteq \N \sqcup \N$, put $I_E = \{(G, \mathcal{G}) \in Q : G \cap E \in \mathcal{G}\}$. Given any disjoint finite collections $\mathcal{P}, \mathcal{N} \subseteq \pow{\N \sqcup \N}$, for each $E \in \mathcal{P}$ and $E' \in \mathcal{N}$ pick $c_{E, E'} \in E \mathbin{\triangle} E'$, let $G = \{c_{E, E'} : E \in \mathcal{P},\ E' \in \mathcal{N}\}$, and let $\mathcal{G} = \{G \cap E : E \in \mathcal{P}\}$; then $(G, \mathcal{G}) \in I_E$ for every $E \in \mathcal{P}$ and $(G, \mathcal{G}) \notin I_{E'}$ for every $E' \in \mathcal{N}$. Pulling back along a surjection $\N \twoheadrightarrow Q$ and composing with the injection $\Bit \hookrightarrow \pow{\N \sqcup \N}$ produces a family $(b_p)_{p \in \Bit}$ of subsets of $\N$ such that for every $A \subseteq \Bit$ and every finite $F \subseteq \Bit$, the set
+\[
+  \pat(A, F) \;=\; \{n \in \N : \forall p \in F,\ n \in b_p \iff p \in A\}
+\]
+is nonempty.
+
+Say that $z \in K$ \emph{realizes} $A \subseteq \Bit$ if $z \in \cl{u(\pat(A, F))}$ for every finite $F \subseteq \Bit$. Note that for any closed $C \subseteq K$ and $A \subseteq \Bit$, if $C \cap \cl{u(\pat(A, F))} \neq \varnothing$ for every finite $F \subseteq \Bit$, then some $z \in C$ realizes $A$: indeed, for any finitely many finite sets $F_1, \dots, F_r \subseteq \Bit$, setting $F = F_1 \cup \dots \cup F_r$ gives $\pat(A, F) \subseteq \bigcap_{j=1}^r \pat(A, F_j)$, so the closed subsets $\{C \cap \cl{u(\pat(A, F))} : F \subseteq \Bit \text{ finite}\}$ have the finite intersection property in the compact space $K$ and hence have nonempty intersection.
+
+For $i \in \N$, call $A \subseteq \Bit$ \emph{$i$-filled} if $(j, t) \in A$ for all $j < i$ and all $t \subseteq \N$. For any subset $C \subseteq K$, define
+\begin{align*}
+  \stage_i(C) \;=\; \bigl\{z \in C : \exists A \subseteq \Bit,\ &A \text{ is } i\text{-filled},\ \{t \subseteq \N : (i, t) \in A\} \text{ is countable}, \\
+  &\text{and } z \text{ realizes } A\bigr\}.
+\end{align*}
+Define inductively a decreasing sequence of closed subsets $C_i \subseteq K$ by setting $C_0 = K$ and $C_{i+1} = \cl{\stage_i(C_i)}$. We prove by induction on $i \in \N$ that every $i$-filled $A \subseteq \Bit$ is realized by some $z \in C_i$.
+
+For $i = 0$, every finite $F \subseteq \Bit$ has $\pat(A, F) \neq \varnothing$, so $K \cap \cl{u(\pat(A, F))} \neq \varnothing$; by the compactness observation above, some $z \in K = C_0$ realizes $A$.
+
+For the inductive step from $i$ to $i + 1$, let $A \subseteq \Bit$ be $(i + 1)$-filled. Fix any finite $F \subseteq \Bit$, and set
+\[
+  B \;=\; \{p = (j, t) \in A : j \neq i \text{ or } p \in F\}.
+\]
+Then $B$ is $i$-filled (since $j < i$ implies $j \neq i$ and $(j, t) \in A$), the set $\{t \subseteq \N : (i, t) \in B\}$ is finite (being contained in $\{t : (i, t) \in F\}$) and hence countable, and $B \cap F = A \cap F$, so $\pat(B, F) = \pat(A, F)$. By the inductive hypothesis, some $z \in C_i$ realizes $B$. Then $z \in \stage_i(C_i) \subseteq C_{i+1}$ and $z \in \cl{u(\pat(B, F))} = \cl{u(\pat(A, F))}$. Since $F$ was arbitrary, compactness yields a point in $C_{i+1}$ realizing $A$.
+
+Applying this with $A = \Bit$ (which is $i$-filled for all $i$) shows that every $C_i$ is nonempty. Since $C_0 \supseteq C_1 \supseteq \cdots$ is a decreasing sequence of nonempty closed subsets of the compact space $K$, there exists $z \in \bigcap_{i \in \N} C_i$. For every $i \in \N$, we have $z \in C_{i+1} = \cl{\stage_i(C_i)} \subseteq \cl{\stage_i(K)}$.
+
+Now fix $i \in \N$. By continuity of $f$, $f(z) \in \cl{f(\stage_i(K))}$. By countable tightness of $X$, choose a countable subset $E_i \subseteq f(\stage_i(K))$ with $f(z) \in \cl{E_i}$. For each $y \in E_i$, choose $v_y \in \stage_i(K)$ with $f(v_y) = y$ and a witnessing $i$-filled set $A_y \subseteq \Bit$ realized by $v_y$ such that $T_y = \{t \subseteq \N : (i, t) \in A_y\}$ is countable. Because $E_i$ is countable, $\bigcup_{y \in E_i} T_y$ is countable, whereas $\pow{\N}$ is uncountable; pick $t_i \in \pow{\N} \setminus \bigcup_{y \in E_i} T_y$.
+
+Having chosen $t_i \subseteq \N$ for every $i \in \N$, define
+\[
+  S_i \;=\; \{n \in \N : n \notin b_{(i, t_i)} \text{ and } \forall j < i,\ n \in b_{(j, t_j)}\} \qquad (i \in \N).
+\]
+If $i < k$, then every $n \in S_i$ satisfies $n \notin b_{(i, t_i)}$ whereas every $n \in S_k$ satisfies $n \in b_{(i, t_i)}$, so the sets $(S_i)_{i \in \N}$ are pairwise disjoint. Finally, fix $i \in \N$ and put $F_i = \{(i, t_i)\} \cup \{(j, t_j) : j < i\}$. For every $y \in E_i$, we have $(i, t_i) \notin A_y$ (by the choice of $t_i$) and $(j, t_j) \in A_y$ for all $j < i$ (since $A_y$ is $i$-filled), so $\pat(A_y, F_i) \subseteq S_i$. Because $v_y$ realizes $A_y$, it follows that $v_y \in \cl{u(\pat(A_y, F_i))} \subseteq \cl{u(S_i)}$, and hence by continuity of $f$ we have $y = f(v_y) \in \cl{(f \circ u)(S_i)}$. As this holds for all $y \in E_i$ and $f(z) \in \cl{E_i}$, we conclude that $f(z) \in \cl{(f \circ u)(S_i)}$ for every $i \in \N$.
+\end{proof}
+
+\begin{theorem}[Strong fan tightness from local compact testing]\label{thm:local-test-strong}
+Let $X$ be a space with countable fan tightness that satisfies local compact testing. Then $X$ has countable strong fan tightness. In particular, countable fan tightness implies countable strong fan tightness in every $k_1$ KC space and in every $k_2$-space.
+\end{theorem}
+
+\begin{proof}
+Note first that countable fan tightness implies countable tightness.
+
+\medskip
+\noindent\emph{Step~1 (Density of rich points).} Let $x \in X$ and let $(A_n)_{n \in \N}$ be subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$, and suppose $x \notin \cl{\{a\}}$ for every $n \in \N$ and every $a \in A_n$. We prove that $x$ lies in the closure of the set $R(A)$ of all points that are rich for $(A_n)_{n \in \N}$.
+
+Let $U$ be any open neighbourhood of $x$. By countable fan tightness, choose finite subsets $B_n \subseteq A_n$ such that $x \in \cl{\bigcup_{n \in \N} B_n}$. For each $n \in \N$, set $D_n = \bigcup_{a \in B_n} \cl{\{a\}}$; each $D_n$ is closed, being a finite union of closed sets. Put $D = \bigcup_{n \in \N} D_n$. Since $x \in U$ and $x \notin D$ (as $x \notin \cl{\{a\}}$ for all $a \in A_n$), yet $x \in \cl{\bigcup_{n \in \N} B_n} \subseteq \cl{D}$, the set $(X \setminus U) \cup D$ is not closed in $X$.
+
+By local compact testing, there exists a compact subset $L \subseteq U$ such that $L \cap D$ is not of the form $L \cap C$ for any closed set $C \subseteq X$. Consider $J = \{n \in \N : L \cap D_n \neq \varnothing\}$. If $J$ were finite, then $C = \bigcup_{n \in J} D_n$ would be closed in $X$ and satisfy $L \cap D = L \cap C$, contradiction. Hence $J$ is infinite, so there exists an injection $r : \N \hookrightarrow J$. For each $k \in \N$, pick $u_k \in L \cap D_{r(k)}$ and $a_k \in B_{r(k)} \subseteq A_{r(k)}$ such that $u_k \in \cl{\{a_k\}}$.
+
+Applying \cref{lem:compact-split} to the compact subspace $L$, the continuous inclusion $L \hookrightarrow X$, and the sequence $(u_k)_{k \in \N}$ yields $z \in L \subseteq U$ and pairwise disjoint sets $(S_i)_{i \in \N}$ in $\N$ such that $z \in \cl{\{u_k : k \in S_i\}}$ for every $i \in \N$. Pick default elements $d_n \in A_n$, and define $g : \N \to X$ by $g(r(k)) = a_k$ for $k \in \N$ and $g(n) = d_n$ for $n \notin \operatorname{ran}(r)$. Then $g(n) \in A_n$ for all $n \in \N$, the sets $r(S_i)$ ($i \in \N$) are pairwise disjoint by injectivity of $r$, and for every $i \in \N$ and every $k \in S_i$ we have $u_k \in \cl{\{a_k\}} = \cl{\{g(r(k))\}} \subseteq \cl{g(r(S_i))}$, whence $z \in \cl{\{u_k : k \in S_i\}} \subseteq \cl{g(r(S_i))}$. Thus $z \in U \cap R(A)$, proving $x \in \cl{R(A)}$.
+
+\medskip
+\noindent\emph{Step~2 (Amalgamating rich points across a partition of $\N$).} Now let $x \in X$ and let $(A_n)_{n \in \N}$ satisfy $x \in \cl{A_n}$ for all $n \in \N$. If $x \in \cl{\{b\}}$ for some $n \in \N$ and $b \in A_n$, selecting $b$ at coordinate $n$ and arbitrary points of $A_k$ for $k \neq n$ yields a singleton selection with $x$ in its closure.
+
+Assume otherwise that $x \notin \cl{\{b\}}$ for all $n \in \N$ and $b \in A_n$. Fix a bijection $\langle \cdot, \cdot \rangle : \N \times \N \xrightarrow{\sim} \N$. For each $i \in \N$, consider the sequence $A^{(i)}_j = A_{\langle i, j \rangle}$ ($j \in \N$) and let $C_i = R(A^{(i)})$. By Step~1, $x \in \cl{C_i}$ for every $i \in \N$. Countable fan tightness applied to $(C_i)_{i \in \N}$ gives finite subsets $F_i \subseteq C_i$ ($i \in \N$) with $x \in \cl{\bigcup_{i \in \N} F_i}$. By \cref{lem:retain-rich}, for each $i \in \N$ there exists a selection $(b_{i, j})_{j \in \N}$ with $b_{i, j} \in A_{\langle i, j \rangle}$ such that $F_i \subseteq \cl{\{b_{i, j} : j \in \N\}}$. Defining $t_{\langle i, j \rangle} = b_{i, j} \in A_{\langle i, j \rangle}$ gives $F_i \subseteq \cl{\{t_n : n \in \N\}}$ for every $i \in \N$, and hence $x \in \cl{\bigcup_{i \in \N} F_i} \subseteq \cl{\{t_n : n \in \N\}}$.
+
+The final assertion follows directly from \cref{prop:local-test}.
+\end{proof}
+
+\subsection{Pseudoradial spaces: subsequences, Pytkeev, and strong fan tightness}
+
+We conclude with pseudoradial spaces, where a single subsequence-extraction lemma near cluster points simultaneously drives both the Pytkeev property (under $T_1$ and countable tightness) and strong fan tightness (from countable fan tightness alone, with no separation axiom).
+
+\begin{lemma}[Subsequential limits near cluster points in pseudoradial spaces]\label{lem:pseudo-subseq}
+Let $X$ be a pseudoradial space, $U \subseteq X$ an open set, and $(u_n)_{n \in \N}$ a sequence in $X$ admitting a cluster point $p \in U$. Then there exist $y \in U$ and a strictly increasing function $\varphi : \N \to \N$ such that $u_{\varphi(k)} \to y$ as $k \to \infty$. In particular, if $V \ll U$ and $u_n \in V$ for all sufficiently large $n \in \N$, then $(u_n)_{n \in \N}$ has a subsequence converging to a point of $U$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $p \in \cl{\{u_n\}}$ for infinitely many $n \in \N$. Choose a strictly increasing $\varphi : \N \to \N$ with $p \in \cl{\{u_{\varphi(k)}\}}$ for every $k \in \N$. Then every open neighbourhood of $p$ contains $u_{\varphi(k)}$ for all $k \in \N$, so $u_{\varphi(k)} \to p \in U$.
+
+Otherwise, there exists $m \in \N$ such that $p \notin \cl{\{u_n\}}$ for all $n \ge m$. Define
+\[
+  D \;=\; \Bigl(\bigcup_{n \ge m} \cl{\{u_n\}}\Bigr) \cup (X \setminus U).
+\]
+Then $p \notin D$. Yet every open neighbourhood $W$ of $p$ contains $u_n$ for some $n \ge m$ (as $p$ is a cluster point of $(u_n)_{n \in \N}$), so $p \in \cl{D}$ and $D$ is not closed in $X$. Because $X$ is pseudoradial, $D$ is not radially closed: there exist a nonempty well-ordered subset $S \subseteq D$ and a point $y \notin D$ such that $S$ converges to $y$. Since $y \notin D$, we have $y \in U$ and $y \notin \cl{\{u_n\}}$ for all $n \ge m$.
+
+For each $s \in S$, define $f(s) \ge m$ as follows: if $s \in U$, then $s \in \bigcup_{n \ge m} \cl{\{u_n\}}$, so choose $f(s) \ge m$ with $s \in \cl{\{u_{f(s)}\}}$; if $s \notin U$, set $f(s) = m$. We claim that the net $(u_{f(s)})_{s \in S}$ converges to $y$ and that $f(s) \to \infty$ along $S$.
+\begin{itemize}
+  \item For any open neighbourhood $W$ of $y$, since $S$ converges to $y \in U \cap W$, there exists $s_0 \in S$ such that $s \in U \cap W$ for all $s \ge s_0$ in $S$. For every $s \ge s_0$, we have $s \in \cl{\{u_{f(s)}\}}$ and $s \in W$, so openness of $W$ gives $u_{f(s)} \in W$. Thus $u_{f(s)} \to y$.
+  \item For any $k \in \N$, the set $F_k = \bigcup_{m \le n < k} \cl{\{u_n\}}$ is a finite union of closed sets, hence closed, and $y \notin F_k$. Since $u_{f(s)} \to y$, there exists $s_1 \in S$ such that $u_{f(s)} \notin F_k$ for all $s \ge s_1$, which forces $f(s) \ge k$ for all $s \ge s_1$.
+\end{itemize}
+Now for each $n \in \N$, choose $s_n \in S$ such that $f(s) \ge n$ for all $s \ge s_n$ in $S$. We claim that $(s_n)_{n \in \N}$ eventually exceeds every element of $S$: given any $s \in S$, for every $n > f(s)$ we cannot have $s \ge s_n$ (as that would give $f(s) \ge n$), so $s_n > s$ since $S$ is linearly ordered. Consequently, $u_{f(s_n)} \to y$ and $f(s_n) \to \infty$ as $n \to \infty$. Passing to a strictly increasing subsequence $(n_k)_{k \in \N}$ along which $\varphi(k) = f(s_{n_k})$ is strictly increasing yields $u_{\varphi(k)} \to y \in U$. The final assertion follows immediately from \cref{lem:way-below-cluster}.
+\end{proof}
+
+\begin{theorem}[Pytkeev property from subsequential limits and in pseudoradial spaces]\label{thm:subseq-pytkeev}
+Let $X$ be a $T_1$ space of countable tightness. Suppose that for every injective sequence $(u_n)_{n \in \N}$ in $X$, every cluster point $x$ of $(u_n)_{n \in \N}$, and every open neighbourhood $U$ of $x$, there exists a subsequence of $(u_n)_{n \in \N}$ converging to some point of $U$. Then $X$ has the Pytkeev property. In particular, every $T_1$ pseudoradial space of countable tightness has the Pytkeev property.
+\end{theorem}
+
+\begin{proof}
+Let $A \subseteq X$ and $x \in \cl{A} \setminus A$. By countable tightness, choose a countable subset $B \subseteq A$ with $x \in \cl{B}$; then $x \notin B$. For any subset $T \subseteq B$ with $x \in \cl{T}$, $T$ must be infinite because $X$ is $T_1$ (every finite subset of $B$ is closed and misses $x$). In particular $B$ is countably infinite, so fix a bijection $u : \N \xrightarrow{\sim} B$.
+
+We verify that $x$ is a cluster point of $(u_n)_{n \in \N}$. For any open neighbourhood $U$ of $x$, we have $x \in \cl{B \cap U}$, so $B \cap U$ is infinite; since $u$ is a bijection onto $B$, $u_n \in U$ for infinitely many $n \in \N$.
+
+Let $S$ be the set of all points $y \in X$ for which there exists a strictly increasing $\varphi : \N \to \N$ with $u_{\varphi(k)} \to y$. By hypothesis, every open neighbourhood of $x$ meets $S$, so $x \in \cl{S}$. Countable tightness yields a countable (necessarily nonempty) subset $C \subseteq S$ with $x \in \cl{C}$. Fix a surjection $d : \N \twoheadrightarrow C$, and for each $i \in \N$ choose a strictly increasing $\varphi_i : \N \to \N$ such that $u_{\varphi_i(k)} \to d(i)$. For $i, k \in \N$, define the tail
+\[
+  T_{i, k} \;=\; \{u_{\varphi_i(k + j)} : j \in \N\}.
+\]
+Each $T_{i, k}$ is a subset of $B \subseteq A$, and is infinite because $u$ and $\varphi_i$ are injective. Enumerating the countable family $\{T_{i, k} : i, k \in \N\}$ via a pairing bijection $\N \xrightarrow{\sim} \N \times \N$ produces a sequence of infinite subsets of $A$. Given any open neighbourhood $U$ of $x$, since $x \in \cl{C}$ there exists $i \in \N$ with $d(i) \in U$; since $u_{\varphi_i(m)} \to d(i)$, there exists $k \in \N$ with $T_{i, k} \subseteq U$. Thus $X$ has the Pytkeev property. The final assertion follows directly from \cref{lem:pseudo-subseq}.
+\end{proof}
+
+\begin{theorem}[Strong fan tightness in pseudoradial spaces]\label{thm:pseudo-strong}
+Every pseudoradial space with countable fan tightness has countable strong fan tightness.
+\end{theorem}
+
+\begin{proof}
+Since countable fan tightness implies countable tightness, $X$ has countable tightness. Let $x \in X$ and let $(A_n)_{n \in \N}$ be subsets of $X$ with $x \in \cl{A_n}$ for all $n \in \N$. Pick default points $d_n \in A_n$, and by countable fan tightness choose finite subsets $B_n \subseteq A_n$ with $x \in \cl{B}$, where $B = \bigcup_{n \in \N} B_n$.
+
+If $x \in \cl{\{y\}}$ for some $i \in \N$ and $y \in B_i$, setting $t_i = y$ and $t_n = d_n$ for $n \neq i$ gives $x \in \cl{\{t_n : n \in \N\}}$. Assume therefore that $x \notin \cl{\{y\}}$ for every $y \in B$. Then no finite subset $T \subseteq B$ can have $x \in \cl{T}$ (since $\cl{T} = \bigcup_{y \in T} \cl{\{y\}}$). In particular, $B$ is countably infinite; fix a bijection $u : \N \xrightarrow{\sim} B$, and for each $n \in \N$ pick a label $r(n) \in \N$ with $u_n \in B_{r(n)}$.
+
+Observe that $r(n) \to \infty$ as $n \to \infty$: for each $m \in \N$, the set $\bigcup_{j < m} B_j$ is finite, so by injectivity of $u$ only finitely many $n \in \N$ satisfy $r(n) < m$. Moreover, $x$ is a cluster point of $(u_n)_{n \in \N}$: for every open neighbourhood $U$ of $x$, $x \in \cl{B \cap U}$ forces $B \cap U$ to be infinite, so $u_n \in U$ for infinitely many $n$.
+
+Define
+\[
+  S \;=\; \{y \in X : \exists \varphi : \N \to \N,\ r \circ \varphi \text{ is strictly increasing and } u \circ \varphi \to y\}.
+\]
+We claim that $x \in \cl{S}$. For any open neighbourhood $U$ of $x$, \cref{lem:pseudo-subseq} gives $y \in U$ and a strictly increasing $\varphi : \N \to \N$ with $u \circ \varphi \to y$. Because $r(\varphi(k)) \to \infty$ as $k \to \infty$, passing to a further strictly increasing subsequence $\psi : \N \to \N$ makes $r \circ \varphi \circ \psi$ strictly increasing while keeping $u \circ \varphi \circ \psi \to y$, so $y \in U \cap S$.
+
+By countable tightness, choose a countable (necessarily nonempty) subset $C \subseteq S$ with $x \in \cl{C}$. Fix a surjection $e : \N \twoheadrightarrow C$, a pairing bijection $\langle \cdot, \cdot \rangle : \N \times \N \xrightarrow{\sim} \N$ satisfying $N \le \langle i, N \rangle$ for all $i, N \in \N$ (for instance, the Cantor pairing $\langle i, N \rangle = \frac{1}{2}(i + N)(i + N + 1) + N$), and for each $y \in C$ a witness $\varphi_y : \N \to \N$ with $r \circ \varphi_y$ strictly increasing and $u \circ \varphi_y \to y$. Write $z_k = e(i)$ whenever $k = \langle i, N \rangle$.
+
+Define inductively a sequence $(b_k)_{k \in \N}$ in $\N$ by $b_0 = 0$ and
+\[
+  b_{k+1} \;=\; r(\varphi_{z_k}(b_k)) + 1 \qquad (k \in \N),
+\]
+and set $g(k) = r(\varphi_{z_k}(b_k))$. Because each $r \circ \varphi_y : \N \to \N$ is strictly increasing, we have $r(\varphi_y(m)) \ge m$ for all $m \in \N$. Therefore $b_{k+1} = g(k) + 1 \ge b_k + 1 > b_k$, so $(b_k)_{k \in \N}$ is strictly increasing (in particular $b_k \ge k$ for all $k$), and $g(k + 1) = r(\varphi_{z_{k+1}}(b_{k+1})) \ge b_{k+1} = g(k) + 1 > g(k)$, so $g : \N \to \N$ is strictly increasing and hence injective.
+
+Define $t : \N \to X$ by setting $t_{g(k)} = u_{\varphi_{z_k}(b_k)}$ for each $k \in \N$ and $t_n = d_n$ for $n \notin \operatorname{ran}(g)$. For every $k \in \N$, we have $u_{\varphi_{z_k}(b_k)} \in B_{r(\varphi_{z_k}(b_k))} = B_{g(k)} \subseteq A_{g(k)}$, so $t_n \in A_n$ for all $n \in \N$. Finally, fix $y \in C$ and an open neighbourhood $U$ of $y$. Choose $i \in \N$ with $e(i) = y$, and choose $N \in \N$ such that $u_{\varphi_y(m)} \in U$ for all $m \ge N$. Setting $k = \langle i, N \rangle$, we have $z_k = y$ and $b_k \ge k \ge N$, so $t_{g(k)} = u_{\varphi_y(b_k)} \in U$. Thus $C \subseteq \cl{\{t_n : n \in \N\}}$, and consequently $x \in \cl{C} \subseteq \cl{\{t_n : n \in \N\}}$.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

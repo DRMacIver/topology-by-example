@@ -1,0 +1,196 @@
+id: TBE-J-00105
+slug: dimension-torsion-free-fundamental-groups
+title: "Covering Dimension, Double Shrinkings, and Torsion-Free Fundamental Groups"
+short_title: "Covering dimension and torsion-free fundamental groups"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and GPT-6.3 Astra"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the periodic chain comparison, refined path components, double shrinkings, adherence-core, and partial-lift proofs"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the order-two refinement and torsion-freeness proof for symmetric spaces of dimension at most one"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.CWComplexes.CyclicChains.alt
+  - TopologyByExample.CWComplexes.CyclicChains.alt_alt
+  - TopologyByExample.CWComplexes.CyclicChains.alt_translate
+  - TopologyByExample.CWComplexes.CyclicChains.Normalized
+  - TopologyByExample.CWComplexes.CyclicChains.normalized_kernel
+  - TopologyByExample.CWComplexes.CyclicChains.exists_normalized
+  - TopologyByExample.CWComplexes.CyclicChains.fill
+  - TopologyByExample.CWComplexes.CyclicChains.fill_normalized
+  - TopologyByExample.CWComplexes.CyclicChains.alt_fill
+  - TopologyByExample.CWComplexes.CyclicChains.fill_zero
+  - TopologyByExample.CWComplexes.CyclicChains.translate_fill
+  - TopologyByExample.CWComplexes.CyclicChains.alt_exact
+  - TopologyByExample.CWComplexes.CyclicChains.not_single_diff_norm
+  - TopologyByExample.CWComplexes.CyclicChains.no_termination
+  - TopologyByExample.CoverSheetColour.LocalLabels
+  - TopologyByExample.CoverSheetColour.LocalLabels.of_cover
+  - TopologyByExample.CoverSheetColour.BoundedRefinements
+  - TopologyByExample.CoverSheetColour.boundedRefinements_of_closed
+  - TopologyByExample.CoverSheetColour.sheets_of_refinements
+  - TopologyByExample.CoverSheetColour.sheets
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.indices
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.Small
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.colour
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.rank_le
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.indices_mono
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.colour_eq
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.indices_smul
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.colour_smul
+  - TopologyByExample.CWComplexes.CyclicChains.compact_simplex_closure
+  - TopologyByExample.CWComplexes.CyclicChains.support_cover
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.comparison
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.comparison_vertex
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.comparison_alt
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.comparison_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.SheetCover.comparison_zero
+  - TopologyByExample.CWComplexes.CyclicChains.periodic_witness
+  - TopologyByExample.CWComplexes.CyclicChains.small_witness
+  - TopologyByExample.CWComplexes.CyclicChains.no_finite_action_of_supports
+  - TopologyByExample.CWComplexes.CyclicChains.no_finite_action
+  - TopologyByExample.CWComplexes.CyclicChains.no_finite_deck
+  - TopologyByExample.CWComplexes.CyclicChains.CompactSimplexClosures
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_of_acyclic_cover
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_of_paths
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree
+  - TopologyByExample.CWComplexes.CyclicChains.CompactSimplexClosures.r1
+  - TopologyByExample.CWComplexes.CyclicChains.CompactSimplexClosures.weakHausdorff
+  - TopologyByExample.CWComplexes.CyclicChains.CompactSimplexClosures.localCompact
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_r1
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_weakHausdorff
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_local
+  - TopologyByExample.LocalOrderCover.Layer
+  - TopologyByExample.LocalOrderCover.down
+  - TopologyByExample.LocalOrderCover.continuous_iff
+  - TopologyByExample.LocalOrderCover.fundamental
+  - TopologyByExample.LocalOrderCover.layer_homotopic
+  - TopologyByExample.LocalOrderCover.torsionFree_of_layers
+  - TopologyByExample.CWComplexes.SemilocallySimple.of_semiContractible
+  - TopologyByExample.CWComplexes.SemilocallySimple.of_weak
+  - TopologyByExample.CWComplexes.PathCover.labels
+  - TopologyByExample.OrbitIntervals.SeparatesClosedPoints
+  - TopologyByExample.OrbitIntervals.separates_of_pseudonormal
+  - TopologyByExample.OrbitIntervals.separates_of_collectionwiseHausdorff
+  - TopologyByExample.OrbitIntervals.continuous_closed_specializations
+  - TopologyByExample.OrbitIntervals.compact_closure_of_sequential
+  - TopologyByExample.CWComplexes.CyclicChains.support_cover_exceptions
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_of_exceptions
+  - TopologyByExample.LocalOrderCover.boundedRefinements
+  - TopologyByExample.CWComplexes.CyclicChains.support_cover_layer
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_of_closed_specialisations
+  - TopologyByExample.CWComplexes.CyclicChains.no_finite_action_dimOne
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_dimOne_of_refinements
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_dimOne_of_paths
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_dimOne
+  - TopologyByExample.CWComplexes.CyclicChains.torsionFree_dimOne_of_closed_specialisations
+  - TopologyByExample.TailDimension.Core
+  - TopologyByExample.TailDimension.isClosed_core
+  - TopologyByExample.TailDimension.boundedRefinements
+  - TopologyByExample.TailDimension.countablyCompact_closure_of_subset_core
+  - TopologyByExample.TailDimension.bounded_core_of_compact_points
+  - TopologyByExample.TailDimension.compact_singleton_of_closed_specializations
+  - TopologyByExample.TailDimension.compact_singleton_of_dSpace
+  - TopologyByExample.TailDimension.refine_compact
+  - TopologyByExample.TailDimension.torsionFree
+  - TopologyByExample.TailDimension.meta_path
+  - TopologyByExample.TailDimension.meta_weak
+  - TopologyByExample.TailDimension.meta_contract
+  - TopologyByExample.TailDimension.submeta_path
+  - TopologyByExample.TailDimension.submeta_weak
+  - TopologyByExample.TailDimension.submeta_contract
+  - TopologyByExample.TailDimension.kernel_path
+  - TopologyByExample.TailDimension.kernel_weak
+  - TopologyByExample.TailDimension.kernel_contract
+  - TopologyByExample.TailDimension.r0_torsionFree
+  - TopologyByExample.TailDimension.r0_path
+  - TopologyByExample.TailDimension.r0_weak
+  - TopologyByExample.TailDimension.r0_contract
+  - TopologyByExample.TailDimension.refine_of_r0
+  - TopologyByExample.FreeCharts.routes
+  - TopologyByExample.FreeCharts.liftCharts
+  - TopologyByExample.FreeCharts.exists_development
+  - TopologyByExample.FreeCharts.endpoint
+  - TopologyByExample.FreeCharts.square
+  - TopologyByExample.FreeCharts.partial_lifts
+  - TopologyByExample.PartialLifts
+  - TopologyByExample.PartialLifts.abelianization
+  - TopologyByExample.subsingleton_of_perfect_partial_lifts
+  - TopologyByExample.LiftedGroups
+  - TopologyByExample.LiftedGroups.of_r0
+  - TopologyByExample.LiftedGroups.of_compact_points
+  - TopologyByExample.LiftedGroups.of_meta
+  - TopologyByExample.LiftedGroups.of_submeta
+  - TopologyByExample.LiftedGroups.of_kernel
+  - TopologyByExample.LiftedGroups.torsionFree_fundamental
+  - TopologyByExample.LiftedGroups.trivial
+summary: >-
+  Establishes torsion-freeness of fundamental groups in finite covering
+  dimension without Hausdorffness or local path connectedness via periodic
+  singular-chain comparisons, refined path components, adherence cores,
+  double shrinkings of order two, and partial lifts into free groups.
+abstract: >-
+  We develop elementary topological and chain-level obstructions to torsion in
+  fundamental groups of finite-dimensional spaces without assuming Hausdorffness
+  or local path connectedness. First, using normalised fillings in the periodic
+  resolution of a finite cyclic group, we show that a group acting continuously
+  on an integrally acyclic space $E$ is torsion-free whenever the supports of
+  singular chains through degree $n+1$ admit a finite equivariantly labelled
+  open cover of order at most $n+1$. Refining each path component of a space
+  $X$ by the path components of open sets eliminates local path connectedness
+  while preserving fundamental groups, asphericity, and locally constant
+  equivariant labels on the universal path cover. Consequently, any
+  finite-dimensional aspherical space with local control of parallel paths has
+  torsion-free fundamental group whenever every singular simplex has image with
+  compact closure, or whenever closed points separate from closed discrete sets
+  and every point specialises either to a closed point or to a point of a
+  finite exceptional set.
+  Second, in covering dimension at most one, the periodic comparison terminates
+  already in degree two and requires only vanishing first homology on the path
+  cover, removing asphericity altogether. To eliminate compact-closure
+  hypotheses as well, we introduce the adherence core of a downward directed
+  family of closed sets and prove a double-shrinking theorem: if the closure of
+  the compact part of every such core misses some member of the family, then
+  every open neighbourhood assignment admits a finite open refinement covering
+  a given compact set with multiplicity at most two throughout $X$. Using a
+  triple-intersection expansion lemma, we establish this core bound both for
+  all $R_0$ spaces of dimension at most one and for all spaces of dimension at
+  most one with compact point closures in which closed countably compact sets
+  are compact (including submetacompact spaces, countably metacompact
+  meta-Lindelöf spaces, and $D$-spaces). In both regimes, local control of
+  parallel paths yields not only torsion-free fundamental groups, but also
+  finite partial lifts of every fundamental group into a free group, implying
+  torsion-free abelianisation and triviality of finitely generated perfect
+  fundamental groups.
+novelty_note: >-
+  Classical obstructions to torsion in fundamental groups include Smith theory
+  for free periodic actions on finite-dimensional acyclic spaces (Smith 1941;
+  Bredon 1972; Brown 1982) and the theorems of Curtis and Fort (1957, 1959) and
+  Eda and Kawamura (1998, 2000) for one-dimensional metric and normal Hausdorff
+  spaces, complemented by compact-domain factorisation tests in TBE-J-00076 and
+  marked singular resolutions in TBE-J-00094. The present paper works directly
+  with finite-cover shrinking dimension and singular chains without Hausdorff,
+  paracompactness, or local path connectedness assumptions, introducing an
+  adherence-core double-shrinking method in dimension at most one that supplies
+  order-two open refinements over non-closed compact supports in $R_0$ spaces
+  and in spaces whose closed countably compact subsets are compact, together
+  with finite partial lifts into free groups. No prior published statement of
+  the double-shrinking core criterion or the resulting non-Hausdorff
+  dimension-one torsion-freeness theorems was located; no priority claim is
+  made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00105-v1.0.0.pdf"

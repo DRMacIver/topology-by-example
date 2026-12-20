@@ -1,0 +1,126 @@
+id: TBE-J-00108
+slug: separation-free-homeomorphism-rigidity
+title: "Separation-Free Rigidity of Homeomorphism Groups via Clopen Sets, Point Stabilizers, and Cut Points"
+short_title: "Separation-free homeomorphism rigidity"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and GPT-6.3 Astra"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the proofs on abelian clopen orbits, point stabilizers, and cut-point obstructions"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the stabilizer-crossing order bound and fixed-point-free corollaries"
+spaces:
+  - finite-discrete
+  - indiscrete-pair
+  - real-line
+lean_declarations:
+  - TopologyByExample.AbelianClopens.quasi
+  - TopologyByExample.AbelianClopens.orbit_subset_union
+  - TopologyByExample.AbelianClopens.openComponents_of_openOrbits
+  - TopologyByExample.AbelianClopens.finite_cover
+  - TopologyByExample.AbelianClopens.openComponents
+  - TopologyByExample.AbelianClopens.pseudocompact
+  - TopologyByExample.PointStabilizers.clopen_injOn
+  - TopologyByExample.PointStabilizers.of_finitelyManyOrbits
+  - TopologyByExample.PointStabilizers.of_openOrbits
+  - TopologyByExample.PointStabilizers.two_of_crossing
+  - TopologyByExample.PointStabilizers.atMostTwo_of_not_hfpp
+  - TopologyByExample.PointStabilizers.of_not_hfpp
+  - TopologyByExample.PointStabilizers.of_totallySeparated
+  - TopologyByExample.PointStabilizers.of_nonabelian
+  - TopologyByExample.PointStabilizers.of_isolated
+  - TopologyByExample.PointStabilizers.abelian_of_not_hfpp
+  - TopologyByExample.PointStabilizers.unique_of_homogeneous
+  - TopologyByExample.PointStabilizers.not_of_unique
+  - TopologyByExample.PointStabilizers.not_of_rigid
+  - TopologyByExample.PointStabilizers.of_isEmpty
+  - TopologyByExample.PointStabilizers.three_of_nontrivial
+  - TopologyByExample.PointStabilizers.two_of_not_t0
+  - TopologyByExample.PointStabilizers.of_not_t0
+  - TopologyByExample.PointStabilizers.abelian_of_not_t0
+  - TopologyByExample.PointStabilizers.hfpp_of_not_t0
+  - TopologyByExample.PointStabilizers.of_cdh
+  - TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
+  - TopologyByExample.isPreconnected_insert_of_separatedPair
+  - TopologyByExample.CutPointSpace.not_separated_in_orbit
+  - TopologyByExample.CutPointSpace.exists_monochromatic_cut
+  - TopologyByExample.CutPointSpace.not_finitelyManyOrbits_of_torsion
+  - TopologyByExample.OrbitCutPoint.exists_open_injOn_orbits
+  - TopologyByExample.OrbitCutPoint.hasIsolatedPoint_of_moved
+  - TopologyByExample.OrbitCutPoint.fixed
+  - TopologyByExample.OrbitCutPoint.finite_cutPoints
+  - TopologyByExample.OrbitCutPoint.hfpp
+  - TopologyByExample.CutStabilizers.of_fixed
+  - TopologyByExample.CutStabilizers.of_torsion
+  - TopologyByExample.OrbitIntervals.exists_interval
+  - TopologyByExample.OrbitIntervals.fixes_cut_of_semiregular
+  - TopologyByExample.OrbitIntervals.fixedPoint_of_semiregular
+  - TopologyByExample.OrbitIntervals.stabilizers_of_semiregular
+  - TopologyByExample.HomeoGroups.bool_abelian
+  - TopologyByExample.ForbiddenTriples.indiscrete_pair_uniquelyHomogeneous
+  - TopologyByExample.real_cutPointSpace
+summary: >-
+  Establishes separation-free rigidity theorems for homeomorphism groups of
+  arbitrary topological spaces, governing abelian orbit bounds across
+  quasicomponents, trivial point stabilizers in disconnected and non-T0 spaces,
+  and orbit and stabilizer obstructions in spaces with cut points.
+abstract: >-
+  Without imposing separation axioms, elementary topological decompositions
+  strongly constrain the self-homeomorphism group $\mathrm{H}(X)$ of a space
+  $X$. First, if $\mathrm{H}(X)$ is abelian, then every $\mathrm{H}(X)$-orbit
+  meets at most two quasicomponents (a bound sharp at $2$); consequently,
+  whenever $\mathrm{H}(X)$ is abelian and either all orbits are open or there
+  are only finitely many orbits, every connected component of $X$ is open, and
+  in the strongly zero-dimensional finite-orbit case $X$ is pseudocompact.
+  Second, if some point $x \in X$ has trivial stabilizer, then every clopen
+  subset missing $x$ meets each $\mathrm{H}(X)$-orbit in at most one point, and
+  if any homeomorphism $g$ carries $x$ across a clopen partition, then
+  $\mathrm{H}(X) = \{\mathrm{id}, g\}$ has order $2$. In particular, a
+  disconnected space admitting both a fixed-point-free homeomorphism and a
+  trivial point stabilizer has $|\mathrm{H}(X)| = 2$. Consequently, every point
+  stabilizer is nontrivial in any disconnected space without isolated points
+  that has open orbits or finitely many orbits; in any disconnected space
+  admitting a fixed-point-free homeomorphism whose group $\mathrm{H}(X)$ is
+  infinite or nonabelian; in any totally separated space with infinite
+  $\mathrm{H}(X)$; and in any $R_0$ space of cardinality at least $3$ with an
+  isolated point and a fixed-point-free homeomorphism. Likewise, if $X$ is not
+  $T_0$ and some point $x$ has trivial stabilizer, then there exists a distinct
+  point $y$ topologically indistinguishable from $x$ such that
+  $\mathrm{H}(X) = \{\mathrm{id}, \tau_{x,y}\}$ has order $2$. Third, in any
+  connected space with a torsion homeomorphism group, no cut point can separate
+  two points of its own orbit; combined with a finite-colouring theorem for
+  rooted cut-point spaces, this forces every cut-point space with torsion
+  homeomorphism group to have infinitely many orbits. Finally, patching
+  homeomorphisms across a cut point yields stabilizer and fixed-point
+  obstructions under torsion, abelian, and semiregular locally path connected
+  hypotheses.
+novelty_note: >-
+  This paper gathers and proves separation-free rigidity theorems for
+  homeomorphism groups of arbitrary spaces using clopen transpositions,
+  indistinguishable-pair transpositions, and cut-point patching. Related
+  literature includes de Groot (*Math. Ann.* 138, 1959) on realizing groups as
+  homeomorphism groups, Barit and Renaud (*Proc. Amer. Math. Soc.* 68, 1978),
+  van Mill (*Trans. Amer. Math. Soc.* 280, 1983), and Arhangel'skii and van
+  Mill (*J. Math. Soc. Japan* 64, 2012) on uniquely homogeneous spaces and
+  trivial stabilizers, Matui (*Adv. Math.* 303, 2016) on clopen transpositions
+  in topological full groups, Whyburn (*Proc. Natl. Acad. Sci. U.S.A.* 61,
+  1968), Khalimsky, Kopperman, and Meyer (*Topology Appl.* 36, 1990), and
+  Honari and Bahrampour (*Proc. Amer. Math. Soc.* 127, 1999) on cut-point
+  spaces without Hausdorff separation, and TBE-J-00104 on homeomorphism groups
+  of disjoint topological sums. No prior published statements of these general
+  separation-free orbit, stabilizer, and cut-point obstructions were located in
+  this unified generality; no priority claim is made beyond the cited
+  literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00108-v1.0.0.pdf"

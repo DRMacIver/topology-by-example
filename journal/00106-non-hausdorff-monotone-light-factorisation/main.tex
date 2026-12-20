@@ -1,0 +1,535 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\dimc}{\dim}
+\newcommand{\ab}{\mathrm{ab}}
+
+\title[Non-Hausdorff monotone--light factorisation]{Non-Hausdorff Monotone--Light Factorisation, Contact Subspaces, and Countable Dispersion Sets}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, GPT-6.3 Astra, and Gemini}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We establish a monotone--light factorisation theorem for continuous maps from compact Hausdorff spaces into non-Hausdorff $T_1$ spaces. Call a subset $B$ of a topological space $X$ a \emph{finite-contact set} if every nonempty finite family of open sets of $X$ meeting $B$ has nonempty common intersection, and say that $X$ has \emph{countable compact contacts} if every compact finite-contact subset of $X$ is countable. Using compactness of the Vietoris hyperspace together with Sierpi\'nski's continuum theorem, we prove that whenever $X$ is $T_1$ with countable compact contacts, every continuous map $f : A \to X$ from a compact Hausdorff space factors as $f = q \circ p$ through a compact Hausdorff space $Y$, with $p : A \to Y$ a monotone surjection and $q : Y \to X$ a light map. We verify countable compact contacts for three broad classes of spaces: locally Hausdorff spaces, finite-dimensional $T_1$ spaces, and hereditarily paracompact spaces with a countable dispersion set---where, without any separation axiom, every subset whose points admit no disjoint ambient open neighbourhoods is Noetherian and hence countable. Next, we prove that any $\sigma$-compact regular $T_1$ space admitting a light map into a $T_1$ space with a countable dispersion set has covering dimension at most one. Combining this dimension bound with our factorisation theorem and the one-dimensional compact-test criterion of~\cite{TBE-J-00076} yields asphericity, torsion-free fundamental groups, vanishing higher integral singular homology, and torsion-free integral homology for all $T_1$ spaces with countable compact contacts and a countable dispersion set---and, via the Kolmogorov quotient, for all finite-dimensional $R_0$ spaces with a countable dispersion set. Finally, as a companion result requiring no separation axiom, we prove that every point of a hereditarily Lindel\"of space belongs to a connected closed $G_\delta$ set, whence every hereditarily Lindel\"of totally disconnected space has $G_\delta$ points and every hereditarily Lindel\"of space with a countable dispersion set has cardinality at most $\cont$.
+\end{abstract}
+\JournalMasthead{TBE-J-00106}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6, GPT-6.3 Astra, and Gemini, directed by David R.\ MacIver and Evgenii Pavlov. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00106/}. CC BY 4.0.}
+
+\section{Introduction}
+
+The classical monotone--light factorisation theorem, proved independently by Eilenberg~\cite{Eilenberg1934} and Whyburn~\cite{Whyburn1934}, states that every continuous map $f : A \to X$ from a compact Hausdorff space into a Hausdorff space decomposes as $f = q \circ p$ through a compact Hausdorff space $Y$, where $p : A \to Y$ is a continuous surjection with connected fibres (a \emph{monotone} map) and $q : Y \to X$ is continuous with totally disconnected fibres (a \emph{light} map). The standard construction identifies two points of $A$ when they lie in the same connected component of a fibre of $f$. To show that the resulting quotient $Y$ is Hausdorff, one uses the Hausdorffness of $X$ twice: first to ensure that fibres of $f$ are closed, and second to ensure that $f$ is a closed map, so that disjoint open neighbourhoods separating two components of a fibre also cover all nearby fibres.
+
+When $X$ is merely $T_1$ and not Hausdorff, the second step breaks down completely: $f$ need not be closed, and a net of connected subsets of fibres of $f$ can converge in the Vietoris hyperspace of compact subsets of $A$ to a continuum $K \subseteq A$ on which $f$ is no longer constant. Even so, the image $f(K)$ is severely constrained by the topology of $X$. Whenever finitely many open subsets $U_1, \dots, U_k \subseteq X$ all meet $f(K)$, the condition that a compact set meets each preimage $f^{-1}(U_i)$ defines a Vietoris neighbourhood of $K$, which therefore contains a continuum $H$ on which $f$ takes a single value $z \in X$; this point $z$ must lie in $\bigcap_{i=1}^k U_i$. If this finite-intersection contact property forces $f(K)$ to be countable, then the closed fibres $f^{-1}(y)$ ($y \in f(K)$) form a countable closed partition of the compact connected Hausdorff space $K$, and Sierpi\'nski's 1918 continuum theorem~\cite{Sierpinski1918} forces $f(K)$ to be a singleton after all.
+
+To capture this mechanism cleanly, we introduce the following terminology.
+
+\begin{definition}\label{def:contacts}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item A subset $B \subseteq X$ is a \emph{pairwise contact set} if whenever $U, V \subseteq X$ are open and both $B \cap U$ and $B \cap V$ are nonempty, we have $U \cap V \neq \varnothing$.
+  \item A subset $B \subseteq X$ is a \emph{finite-contact set} if for every integer $k \ge 1$ and all open sets $U_1, \dots, U_k \subseteq X$ such that $B \cap U_i \neq \varnothing$ for every $i$, the common intersection $\bigcap_{i=1}^k U_i$ is nonempty.
+  \item The space $X$ has \emph{countable compact contacts} if every compact finite-contact subset $B \subseteq X$ is countable.
+\end{enumerate}
+\end{definition}
+
+Clearly every finite-contact set is a pairwise contact set, and in a Hausdorff space every pairwise contact set has at most one point. We adopt open-cover definitions throughout with no hidden separation axioms: a space is \emph{compact} if every open cover has a finite subcover, \emph{Lindel\"of} if every open cover has a countable subcover, \emph{paracompact} if every open cover admits a locally finite open refinement, \emph{Noetherian} if every subset (equivalently, every open subset) is compact, and \emph{hereditarily} paracompact (or Lindel\"of) if every subspace has the property. A subset $D \subseteq X$ is a \emph{dispersion set} if $X \setminus D$ is \emph{totally disconnected}, meaning that every connected subset of $X \setminus D$ contains at most one point (neither connectedness of $X$ nor closedness or nonemptiness of $D$ is required). A space $X$ has covering dimension $\dimc X \le n$ if every finite open cover $(U_i)_{i=1}^m$ of $X$ admits an open cover $(V_i)_{i=1}^m$ with $V_i \subseteq U_i$ for each $i$ such that every point of $X$ lies in at most $n + 1$ of the sets $V_i$ (which agrees with the standard Lebesgue covering dimension on normal spaces); $X$ is \emph{finite-dimensional} if $\dimc X \le n$ for some $n \in \N$. A space is \emph{locally Hausdorff} if every point has a Hausdorff neighbourhood.
+
+Our first main theorem shows that countable compact contacts suffices for monotone--light factorisation into any $T_1$ space, and identifies three broad classes of spaces enjoying this property.
+
+\begin{theorem}\label{thm:intro-factor}
+Let $X$ be a $T_1$ space with countable compact contacts, and let $A$ be a compact Hausdorff space. Then every continuous map $f : A \to X$ factors as
+\[
+  A \xrightarrow{\;p\;} Y \xrightarrow{\;q\;} X, \qquad q \circ p = f,
+\]
+through a compact Hausdorff space $Y$, where $p$ is a continuous surjection with connected fibres and $q$ is continuous with totally disconnected fibres. Moreover, each of the following conditions implies that $X$ has countable compact contacts:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is hereditarily paracompact and has a countable dispersion set (requiring no separation axiom: in fact every pairwise contact subset of $X$ is Noetherian and countable);
+  \item $X$ is locally Hausdorff (in which case $X$ is automatically $T_1$ and every compact pairwise contact subset is finite);
+  \item $X$ is finite-dimensional and $T_1$ (in which case every finite-contact subset is finite).
+\end{enumerate}
+\end{theorem}
+
+To pass from non-Hausdorff factorisation to algebraic topology, we need a dimension bound on the intermediate compact Hausdorff space $Y$ whenever $X$ has a countable dispersion set. This follows from a general theorem on light maps.
+
+\begin{theorem}\label{thm:intro-dim}
+Let $Y$ be a $\sigma$-compact regular $T_1$ space, let $X$ be a $T_1$ space with a countable dispersion set, and let $q : Y \to X$ be a continuous map with totally disconnected fibres. Then $\dimc Y \le 1$.
+\end{theorem}
+
+In~\cite{TBE-J-00076}, a compact-test criterion was established: whenever every continuous map into a space $X$ from a compact metrizable locally connected space factors (even up to free homotopy) through some Hausdorff space of covering dimension at most $1$, all higher homotopy groups and higher integral singular homology groups of $X$ vanish and all fundamental and integral homology groups of $X$ are torsion-free. Combining \cref{thm:intro-factor,thm:intro-dim} with~\cite[Theorem~1.2]{TBE-J-00076}---and passing to the Kolmogorov quotient in the finite-dimensional $R_0$ case---yields the following algebraic-topology consequences. Recall that a space $X$ is \emph{$R_0$} if $x \in \cl{\{y\}}$ implies $y \in \cl{\{x\}}$ for all $x, y \in X$, and \emph{path preconnected} if any two points of $X$ can be joined by a continuous path (allowing $X = \varnothing$). We write $H_j(X)$ for the $j$th singular homology group of $X$ with integer coefficients $\Z$.
+
+\begin{theorem}\label{thm:intro-algtop}
+Suppose $X$ is a topological space with a countable dispersion set satisfying at least one of the following hypotheses:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is $T_1$ and has countable compact contacts (in particular, $X$ is hereditarily paracompact and $T_1$, or locally Hausdorff);
+  \item $X$ is finite-dimensional and $R_0$.
+\end{enumerate}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\pi_n(X, x) = 0$ for all $n \ge 2$ and every basepoint $x \in X$ ($X$ is aspherical);
+  \item $\pi_1(X, x)$ is torsion-free for every basepoint $x \in X$;
+  \item $H_n(X) = 0$ for all $n \ge 2$, and $H_j(X)$ is torsion-free for all $j \ge 0$;
+  \item if $X$ is path preconnected and $\pi_1(X, x)$ is finitely generated for every $x \in X$, then $H_j(X)$ is finitely generated for every $j \ge 0$ (and vanishes for $j \ge 2$);
+  \item if $X$ is nonempty, path-connected, and $H_1(X) = 0$, then $X$ is integrally acyclic ($H_0(X) \cong \Z$ and $H_n(X) = 0$ for all $n \ge 1$).
+\end{enumerate}
+\end{theorem}
+
+Finally, replacing hereditary paracompactness by the hereditary Lindel\"of property yields a companion cardinality theorem that likewise requires no separation axiom on $X$.
+
+\begin{theorem}\label{thm:intro-card}
+Let $X$ be a hereditarily Lindel\"of space (with no separation axiom assumed). Then every point of $X$ belongs to a connected closed $G_\delta$ subset of $X$. In particular:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item if $X$ is totally disconnected, then every singleton in $X$ is a $G_\delta$ set;
+  \item if $X$ has a countable dispersion set, then $\card{X} \le \cont$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Related work}
+
+The classical monotone--light factorisation for compact Hausdorff spaces goes back to Eilenberg~\cite{Eilenberg1934} and Whyburn~\cite{Whyburn1934}, while the hyperspace topology used here was systematically developed by Michael~\cite{Michael1951}; see also Engelking~\cite{Engelking1989}. Sierpi\'nski's theorem on countable closed partitions of continua appeared in~\cite{Sierpinski1918}. Dispersion points were introduced by Knaster and Kuratowski~\cite{KK1921} in their study of connected and biconnected sets. Dimension bounds for light mappings trace back to Hurewicz~\cite{Hurewicz1927} and the countable sum theory presented in Engelking~\cite{Engelking1995}; \cref{thm:intro-dim} extends the one-dimensionality of $\sigma$-compact regular $T_1$ spaces with countable dispersion sets to domains of light maps into arbitrary $T_1$ spaces with countable dispersion sets. The algebraic-topology transfer from compact one-dimensional factorisations uses~\cite{TBE-J-00076}, which builds on work of Curtis--Fort and Eda--Kawamura. In \cref{sec:lindelof}, the passage from $G_\delta$ points and countable spread to $\card{X} \le \cont$ is an elementary, self-contained form of the classical Hajnal--Juh\'asz cardinal inequality~\cite{HJ1967,Hodel1984}.
+
+\subsection*{Organisation}
+
+In \cref{sec:contacts} we prove the Noetherian contact theorem for hereditarily paracompact spaces and verify countable compact contacts for all three classes in \cref{thm:intro-factor}. \Cref{sec:factor} reviews the Vietoris hyperspace, gives a self-contained proof of Sierpi\'nski's theorem, and proves the non-Hausdorff monotone--light factorisation theorem. \Cref{sec:dim} establishes the dimension bound for spaces decomposed into countably many compact totally disconnected pieces and deduces \cref{thm:intro-dim}. \Cref{sec:algtop} derives \cref{thm:intro-algtop}, including the Kolmogorov quotient reduction for finite-dimensional $R_0$ spaces. \Cref{sec:lindelof} proves \cref{thm:intro-card} together with the countable-spread cardinality bound.
+
+\section{Contact subspaces and countable compact contacts}\label{sec:contacts}
+
+We begin by showing that in a hereditarily paracompact space, pairwise contact sets are automatically Noetherian. The argument uses only open-cover paracompactness of a single subspace, with no separation axiom on the ambient space.
+
+\begin{theorem}\label{thm:noetherian-contact}
+Let $X$ be a hereditarily paracompact space, and let $B \subseteq X$ be a pairwise contact set. Then $B$ is Noetherian in the subspace topology.
+\end{theorem}
+
+\begin{proof}
+We show that every subset $A \subseteq B$ is compact. If $A = \varnothing$ there is nothing to prove, so assume $A$ is nonempty and fix a point $a \in A$. Consider the subspace
+\[
+  T \;=\; A \cup (X \setminus \cl{A}) \;\subseteq\; X,
+\]
+which is paracompact by hereditary paracompactness of $X$. Since $\cl{A} \cap T = A$, the set $A$ is closed in $T$.
+
+We first verify that $A$ remains a pairwise contact set inside $T$: if $U, V \subseteq T$ are open in $T$ and both $A \cap U$ and $A \cap V$ are nonempty, then $U \cap V \neq \varnothing$. Indeed, write $U = u \cap T$ and $V = v \cap T$ with $u, v \subseteq X$ open in $X$. Both $B \cap u \supseteq A \cap U$ and $B \cap v \supseteq A \cap V$ are nonempty, so because $B$ is a pairwise contact set in $X$, there exists $z \in u \cap v$. If $z \in \cl{A}$, then the open neighbourhood $u \cap v$ of $z$ meets $A$ at some point $b \in A \cap u \cap v \subseteq U \cap V$. If $z \notin \cl{A}$, then $z \in X \setminus \cl{A} \subseteq T$, so $z \in (u \cap T) \cap (v \cap T) = U \cap V$. In either case $U \cap V \neq \varnothing$.
+
+Now let $\{O_i : i \in I\}$ be any family of open subsets of $X$ covering $A$. Then $\{O_i \cap T : i \in I\} \cup \{T \setminus A\}$ is an open cover of the paracompact space $T$. Choose a locally finite open refinement $\mathcal{R}$ of this cover in $T$. Discarding every member of $\mathcal{R}$ that misses $A$, each remaining member $R \in \mathcal{R}$ cannot lie inside $T \setminus A$ and hence lies inside $O_{i(R)} \cap T$ for some $i(R) \in I$. Merging all remaining members assigned to the same index $i \in I$ into
+\[
+  V_i \;=\; \bigcup \{\,R \in \mathcal{R} : R \cap A \neq \varnothing \text{ and } i(R) = i\,\}
+\]
+produces a locally finite family $(V_i)_{i \in I}$ of open subsets of $T$ covering $A$ with $V_i \subseteq O_i \cap T$ for every $i \in I$.
+
+By local finiteness of $(V_i)_{i \in I}$ at $a \in A \subseteq T$, there exists an open neighbourhood $W \subseteq T$ of $a$ such that the set
+\[
+  F \;=\; \{i \in I : V_i \cap W \neq \varnothing\}
+\]
+is finite. For every $x \in A$, choose $i \in I$ with $x \in V_i$. Then $A \cap V_i$ contains $x$ and $A \cap W$ contains $a$, so by the contact property in $T$ we have $V_i \cap W \neq \varnothing$, hence $i \in F$ and $x \in V_i \subseteq O_i$. Therefore $\{O_i : i \in F\}$ is a finite subcover of $A$. Since $A \subseteq B$ was arbitrary, $B$ is Noetherian.
+\end{proof}
+
+To bound the cardinality of a Noetherian space with a countable dispersion set, we recall a short, self-contained fact about Noetherian spaces. Call a nonempty closed subset $F$ of a space $Z$ \emph{irreducible} if $F$ cannot be written as the union of two proper closed subsets of $F$.
+
+\begin{lemma}\label{lem:noetherian-td-finite}
+Every totally disconnected Noetherian space $Z$ is finite. Consequently, every Noetherian space with a countable dispersion set is countable.
+\end{lemma}
+
+\begin{proof}
+We first claim that every closed subset $F$ of a Noetherian space $Z$ is a finite union of irreducible closed subsets. Otherwise, because the closed subsets of a Noetherian space satisfy the descending chain condition (every strictly decreasing chain of closed sets would give a strictly increasing chain of open sets whose union is not compact), the collection of closed subsets of $Z$ that are not finite unions of irreducible closed subsets has a minimal element $F_0$. Clearly $F_0 \neq \varnothing$ (the empty set is the empty union) and $F_0$ cannot be irreducible, so $F_0 = F_1 \cup F_2$ for proper closed subsets $F_1, F_2 \subsetneq F_0$. By minimality, both $F_1$ and $F_2$ are finite unions of irreducible closed subsets, contradicting the choice of $F_0$.
+
+Applying this to $F = Z$, write $Z = F_1 \cup \dots \cup F_m$ with each $F_j$ closed and irreducible. Every irreducible subset is connected (if $F_j$ were covered by two disjoint nonempty relatively closed subsets, both would be proper closed subsets of $F_j$). Since $Z$ is totally disconnected, each $F_j$ contains at most one point, so $\card{Z} \le m$ is finite.
+
+For the second assertion, if $B$ is a Noetherian space and $D \subseteq B$ is a countable dispersion set, then $B \setminus D$ is a totally disconnected subspace of a Noetherian space, hence is itself Noetherian and therefore finite. Thus $B = D \cup (B \setminus D)$ is countable.
+\end{proof}
+
+\begin{corollary}\label{cor:contacts-dispersion}
+Let $X$ be a hereditarily paracompact space with a countable dispersion set. Then every pairwise contact subset $B \subseteq X$ is countable. In particular, $X$ has countable compact contacts.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:noetherian-contact}, the subspace $B$ is Noetherian. If $D \subseteq X$ is a countable dispersion set of $X$, then $B \cap D$ is countable and $B \setminus (B \cap D) = B \cap (X \setminus D)$ is totally disconnected, so $B \cap D$ is a countable dispersion set of $B$. By \cref{lem:noetherian-td-finite}, $B$ is countable. Since every finite-contact subset is a pairwise contact subset, $X$ has countable compact contacts.
+\end{proof}
+
+Notice that neither \cref{thm:noetherian-contact} nor \cref{cor:contacts-dispersion} requires any separation axiom on $X$. We now establish countable compact contacts for locally Hausdorff spaces and finite-dimensional $T_1$ spaces.
+
+\begin{proposition}\label{prop:contacts-lochaus}
+Every locally Hausdorff space $X$ is $T_1$, and every compact pairwise contact subset of $X$ is finite. In particular, every locally Hausdorff space has countable compact contacts.
+\end{proposition}
+
+\begin{proof}
+For each $x \in X$, choose a neighbourhood $U_x$ of $x$ that is Hausdorff in the subspace topology, and set $V_x = \Int(U_x)$; then $V_x$ is an open Hausdorff neighbourhood of $x$. To see that $X$ is $T_1$, take distinct points $x, y \in X$. If $y \notin V_x$, then $V_x$ is an open neighbourhood of $x$ missing $y$; if $y \in V_x$, Hausdorffness of $V_x$ yields an open subset of $V_x$ (hence open in $X$) containing $x$ and missing $y$. Thus $\{y\}$ is closed for every $y \in X$.
+
+Now let $B \subseteq X$ be a compact pairwise contact subset. The open sets $\{V_x : x \in B\}$ cover $B$, so compactness yields a finite set $S \subseteq B$ with $B \subseteq \bigcup_{x \in S} V_x$. For each $x \in S$, the intersection $B \cap V_x$ contains at most one point: if $a, b \in B \cap V_x$ were distinct, Hausdorffness of $V_x$ would provide disjoint open subsets $P, Q$ of $V_x$ (hence open in $X$) with $a \in P$ and $b \in Q$, contradicting the pairwise contact property of $B$. Therefore $B = \bigcup_{x \in S} (B \cap V_x)$ is finite, and in particular countable.
+\end{proof}
+
+\begin{proposition}\label{prop:contacts-dim}
+Let $X$ be a $T_1$ space with $\dimc X \le n$. Then every tuple of $n + 2$ distinct points $x_1, \dots, x_{n+2} \in X$ admits open neighbourhoods $V_1, \dots, V_{n+2} \subseteq X$ with $\bigcap_{i=1}^{n+2} V_i = \varnothing$. Consequently, no finite-contact subset of $X$ contains $n + 2$ distinct points (in particular, every finite-contact subset is finite), and every finite-dimensional $T_1$ space has countable compact contacts.
+\end{proposition}
+
+\begin{proof}
+Given distinct points $x_1, \dots, x_{n+2} \in X$, define for each $i \in \{1, \dots, n+2\}$ the set
+\[
+  U_i \;=\; X \setminus \{x_j : j \neq i\}.
+\]
+Because $X$ is $T_1$, each finite set $\{x_j : j \neq i\}$ is closed, so $U_i$ is open. Moreover, $x_i \in U_j$ if and only if $j = i$, and every point $z \in X$ belongs to at least one $U_i$ (if $z = x_i$ then $z \in U_i$, and if $z \notin \{x_1, \dots, x_{n+2}\}$ then $z \in U_1$). Thus $(U_i)_{i=1}^{n+2}$ is a finite open cover of $X$.
+
+Since $\dimc X \le n$, there exists an open cover $(V_i)_{i=1}^{n+2}$ of $X$ with $V_i \subseteq U_i$ for each $i$ such that every point of $X$ lies in at most $n + 1$ of the sets $V_i$. For each $i$, the point $x_i$ belongs to some $V_j \subseteq U_j$, which forces $j = i$ and hence $x_i \in V_i$. On the other hand, no point $z \in X$ can lie in all $n + 2$ sets $V_1, \dots, V_{n+2}$, so $\bigcap_{i=1}^{n+2} V_i = \varnothing$.
+
+If $B \subseteq X$ is a finite-contact set and contained $n + 2$ distinct points $x_1, \dots, x_{n+2}$, the resulting open neighbourhoods $V_1, \dots, V_{n+2}$ would all meet $B$ yet have empty common intersection, a contradiction. Hence $B$ cannot contain $n + 2$ distinct points, so $B$ is finite and in particular countable.
+\end{proof}
+
+\section{Non-Hausdorff monotone--light factorisation}\label{sec:factor}
+
+Throughout this section, let $A$ be a compact Hausdorff space, and let $\KK(A)$ denote the set of all compact (equivalently, closed) subsets of $A$, including the empty set. Equip $\KK(A)$ with the \emph{Vietoris topology}~\cite{Michael1951}, generated by the subbasic open sets
+\[
+  \langle U \rangle^+ \;=\; \{H \in \KK(A) : H \subseteq U\}
+  \qquad\text{and}\qquad
+  \langle U \rangle^- \;=\; \{H \in \KK(A) : H \cap U \neq \varnothing\}
+\]
+as $U$ ranges over the open subsets of $A$.
+
+We record two standard properties of $\KK(A)$ with short self-contained proofs.
+
+\begin{lemma}\label{lem:vietoris}
+Let $A$ be a compact Hausdorff space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The Vietoris hyperspace $\KK(A)$ is compact.
+  \item The membership relation $\{(a, H) \in A \times \KK(A) : a \in H\}$ is closed in $A \times \KK(A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), by Alexander's subbase theorem it suffices to show that any cover of $\KK(A)$ by subbasic open sets
+\[
+  \KK(A) \;=\; \bigcup_{i \in I} \langle U_i \rangle^+ \;\cup\; \bigcup_{j \in J} \langle V_j \rangle^-
+\]
+admits a finite subcover, where each $U_i$ and $V_j$ is open in $A$. Let $K = A \setminus \bigcup_{j \in J} V_j$. Then $K$ is closed in $A$, hence $K \in \KK(A)$, and $K$ misses every $V_j$, so $K \notin \langle V_j \rangle^-$ for all $j \in J$. Consequently $K \in \langle U_{i_0} \rangle^+$ for some $i_0 \in I$, meaning $K \subseteq U_{i_0}$. Thus the compact set $A \setminus U_{i_0}$ is covered by $\{V_j : j \in J\}$, so there is a finite subset $J_0 \subseteq J$ with $A \setminus U_{i_0} \subseteq \bigcup_{j \in J_0} V_j$. Now every $H \in \KK(A)$ either satisfies $H \subseteq U_{i_0}$ (so $H \in \langle U_{i_0} \rangle^+$) or meets $A \setminus U_{i_0}$ and hence meets $V_j$ for some $j \in J_0$ (so $H \in \langle V_j \rangle^-$). This gives a finite subcover.
+
+For~(ii), suppose $(a, H) \in A \times \KK(A)$ satisfies $a \notin H$. Because $A$ is compact Hausdorff, there exist disjoint open sets $U, V \subseteq A$ with $a \in U$ and $H \subseteq V$. Then $U \times \langle V \rangle^+$ is an open neighbourhood of $(a, H)$ in $A \times \KK(A)$ containing no pair $(b, K)$ with $b \in K$.
+\end{proof}
+
+We next recall the boundary-bumping lemma and Sierpi\'nski's theorem~\cite{Sierpinski1918} in the exact form needed below. Recall that a subset $S$ of a topological space is \emph{preconnected} if whenever $S \subseteq U \cup V$ with $U, V$ open and $S \cap U \cap V = \varnothing$, either $S \subseteq U$ or $S \subseteq V$ (i.e., $S$ is empty or connected).
+
+\begin{lemma}[Boundary bumping]\label{lem:bumping}
+Let $A$ be a Hausdorff space, let $D \subseteq A$ be compact and preconnected, and let $U \subseteq A$ be an open set with $D \cap U \neq \varnothing$. Then for every $x \in D \setminus U$, the connected component of $x$ in $D \setminus U$ meets $\cl{U}$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the connected component of $x$ in the compact Hausdorff subspace $D \setminus U$, and suppose towards a contradiction that $C \cap \cl{U} = \varnothing$. In any compact Hausdorff space, the connected component of a point equals its quasicomponent (the intersection of all clopen sets containing it; see~\cite[Theorem~6.1.23]{Engelking1989}). Write $T = (D \setminus U) \cap \cl{U}$, which is closed and hence compact in $D \setminus U$. Since $T$ is disjoint from the intersection of all clopen neighbourhoods of $x$ in $D \setminus U$, compactness of $T$ yields a finite intersection $W$ of such clopen sets that is clopen in $D \setminus U$, contains $x$, and satisfies $W \cap \cl{U} = \varnothing$.
+
+Because $W$ is open in $D \setminus U$, pick an open set $O \subseteq A$ with $W = O \cap (D \setminus U)$. Because $W$ is closed in the compact set $D \setminus U$, $W$ is compact and hence closed in the Hausdorff space $A$. Now the two open sets $O \setminus \cl{U}$ and $A \setminus W$ cover $D$: any $z \in D \cap W$ lies in $O$ and outside $\cl{U}$, while any $z \in D \setminus W$ lies in $A \setminus W$. Moreover, their intersection misses $D$, since any $z \in D \cap (O \setminus \cl{U})$ belongs to $O \cap (D \setminus U) = W$. Since $D$ is preconnected, either $D \subseteq O \setminus \cl{U}$ (contradicting $D \cap U \neq \varnothing$) or $D \subseteq A \setminus W$ (contradicting $x \in D \cap W$).
+\end{proof}
+
+\begin{lemma}[Sierpi\'nski's theorem~\cite{Sierpinski1918}]\label{lem:sierpinski}
+Let $A$ be a Hausdorff space, let $K \subseteq A$ be compact and preconnected, and let $(F_i)_{i \in I}$ be a countable family of pairwise disjoint closed subsets of $A$ with $K \subseteq \bigcup_{i \in I} F_i$. Then $K$ meets at most one set $F_i$.
+\end{lemma}
+
+\begin{proof}
+We first establish the inductive step: if $D \subseteq K$ is compact and preconnected and meets at least two distinct sets $F_i, F_j$ ($i \neq j$), then for any given $k \in I$ there exists a compact preconnected set $E \subseteq D$ disjoint from $F_k$ that still meets at least two distinct sets in the family. If $D \cap F_k = \varnothing$, take $E = D$. Otherwise choose $m \in \{i, j\} \setminus \{k\}$, so both $D \cap F_k$ and $D \cap F_m$ are nonempty disjoint compact sets in the Hausdorff space $A$. Choose disjoint open sets $U, V \subseteq A$ with $D \cap F_k \subseteq U$ and $D \cap F_m \subseteq V$. Pick $x \in D \cap F_m$; then $x \in D \setminus U$, while $D \cap U \supseteq D \cap F_k \neq \varnothing$. Let $E$ be the connected component of $x$ in $D \setminus U$. Since connected components are closed in their ambient space, $E$ is closed in the compact set $D \setminus U$ and hence compact, preconnected, and disjoint from $U \supseteq D \cap F_k$ (so $E \cap F_k = \varnothing$). By \cref{lem:bumping}, there exists $y \in E \cap \cl{U}$. Since $U \cap V = \varnothing$ and $V$ is open, $\cl{U} \cap V = \varnothing$, so $y \notin D \cap F_m$. Choosing $l \in I$ with $y \in F_l$ gives $l \neq m$, and $E$ meets both $F_l$ (at $y$) and $F_m$ (at $x$).
+
+Suppose now towards a contradiction that $K$ meets two distinct pieces $F_i, F_j$. Since $I$ is countable and nonempty, choose a surjection $n \mapsto k_n$ from $\N$ onto $I$. Starting from $E_0 = K$, apply the inductive step repeatedly to construct a decreasing sequence $E_0 \supseteq E_1 \supseteq E_2 \supseteq \cdots$ of nonempty compact preconnected subsets of $K$ such that $E_{n+1} \cap F_{k_n} = \varnothing$ for every $n \ge 0$. By compactness of $K$, the nested intersection $\bigcap_{n=0}^\infty E_n$ contains some point $p \in K$. Since $K \subseteq \bigcup_{n=0}^\infty F_{k_n}$, we have $p \in F_{k_n}$ for some $n$, contradicting $p \in E_{n+1} \subseteq A \setminus F_{k_n}$.
+\end{proof}
+
+We now verify that preconnectedness is closed in the Vietoris hyperspace $\KK(A)$, and then combine Vietoris limits with \cref{lem:sierpinski} to show that the connected constant pieces of a map into a $T_1$ space with countable compact contacts form a closed subset of $\KK(A)$.
+
+\begin{lemma}\label{lem:preconnected-limit}
+Let $A$ be a compact Hausdorff space, and let $\mathcal{F} \subseteq \KK(A)$ consist of preconnected sets. Then every $K \in \cl{\mathcal{F}}$ is preconnected.
+\end{lemma}
+
+\begin{proof}
+Suppose $K \subseteq U \cup V$ with $U, V \subseteq A$ open, $K \cap U \neq \varnothing$, and $K \cap V \neq \varnothing$, and suppose towards a contradiction that $K \cap U \cap V = \varnothing$. Then $K \setminus V$ and $K \setminus U$ are disjoint closed subsets of the normal space $A$, so there exist disjoint open sets $W, Z \subseteq A$ with $K \setminus V \subseteq W$ and $K \setminus U \subseteq Z$. Every point of $K$ lies either in $K \setminus V \subseteq W$ or in $K \setminus U \subseteq Z$, so $K \subseteq W \cup Z$; moreover $K \cap U \subseteq K \setminus V \subseteq W$ and $K \cap V \subseteq K \setminus U \subseteq Z$, so $K \cap W \neq \varnothing$ and $K \cap Z \neq \varnothing$.
+
+Therefore
+\[
+  \mathcal{N} \;=\; \langle W \cup Z \rangle^+ \;\cap\; \langle W \rangle^- \;\cap\; \langle Z \rangle^-
+\]
+is an open neighbourhood of $K$ in $\KK(A)$. Since $K \in \cl{\mathcal{F}}$, there exists $H \in \mathcal{F} \cap \mathcal{N}$. Then $H \subseteq W \cup Z$ with $H \cap W \neq \varnothing$ and $H \cap Z \neq \varnothing$, so preconnectedness of $H$ forces $H \cap W \cap Z \neq \varnothing$, contradicting $W \cap Z = \varnothing$.
+\end{proof}
+
+\begin{lemma}\label{lem:closed-pieces}
+Let $A$ be a compact Hausdorff space, let $X$ be a $T_1$ space with countable compact contacts, and let $f : A \to X$ be continuous. Then the family
+\[
+  \DD \;=\; \bigl\{\,H \in \KK(A) : H \text{ is preconnected and } \card{f(H)} \le 1\,\bigr\}
+\]
+is closed in $\KK(A)$.
+\end{lemma}
+
+\begin{proof}
+Let $K \in \cl{\DD}$. By \cref{lem:preconnected-limit}, $K$ is preconnected. We claim that $B = f(K)$ is a compact finite-contact subset of $X$. Compactness of $B$ follows from continuity of $f$ and compactness of $K$. Let $U_1, \dots, U_k \subseteq X$ ($k \ge 1$) be open sets such that $B \cap U_i \neq \varnothing$ for every $i \in \{1, \dots, k\}$. Then $K \cap f^{-1}(U_i) \neq \varnothing$ for each $i$, so
+\[
+  \mathcal{V} \;=\; \bigcap_{i=1}^k \bigl\langle f^{-1}(U_i) \bigr\rangle^-
+\]
+is an open neighbourhood of $K$ in $\KK(A)$. Because $K \in \cl{\DD}$, there exists $H \in \DD \cap \mathcal{V}$. Pick $a_i \in H \cap f^{-1}(U_i)$ for each $i \in \{1, \dots, k\}$. Since $\card{f(H)} \le 1$, all values $f(a_i)$ coincide with the single point $z = f(a_1)$, which therefore belongs to $\bigcap_{i=1}^k U_i$.
+
+Thus $B = f(K)$ is a compact finite-contact set. Since $X$ has countable compact contacts, $B$ is countable. Because $X$ is $T_1$, the fibres $F_y = f^{-1}(\{y\})$ ($y \in B$) form a countable family of pairwise disjoint closed subsets of $A$ covering $K$. By Sierpi\'nski's theorem (\cref{lem:sierpinski}), $K$ meets at most one fibre $F_y$, which means $\card{f(K)} \le 1$. Hence $K \in \DD$, showing that $\DD$ is closed.
+\end{proof}
+
+Next we translate closedness of $\DD$ into closedness of the equivalence relation identifying points in the same connected component of a fibre of $f$.
+
+\begin{lemma}\label{lem:closed-equiv}
+Let $A$ be a compact Hausdorff space, let $X$ be a $T_1$ space with countable compact contacts, and let $f : A \to X$ be continuous. Write $C_f(a)$ for the connected component of $a$ in the fibre $f^{-1}(\{f(a)\})$. Then the equivalence relation
+\[
+  R \;=\; \bigl\{(a, b) \in A \times A : b \in C_f(a)\bigr\}
+\]
+is closed in $A \times A$.
+\end{lemma}
+
+\begin{proof}
+Define
+\[
+  T \;=\; \bigl\{((a, b), H) \in (A \times A) \times \KK(A) : H \in \DD,\; a \in H,\; b \in H\bigr\}.
+\]
+By \cref{lem:vietoris}(ii) and \cref{lem:closed-pieces}, $T$ is an intersection of three closed subsets of $(A \times A) \times \KK(A)$ and is therefore closed. Because $\KK(A)$ is compact (\cref{lem:vietoris}(i)), the first projection $\pi_1 : (A \times A) \times \KK(A) \to A \times A$ is a closed map (by the tube lemma), so $\pi_1(T)$ is closed in $A \times A$.
+
+We verify that $\pi_1(T) = R$. If $(a, b) \in R$, then because $X$ is $T_1$, the fibre $f^{-1}(\{f(a)\})$ is closed in $A$, so its connected component $H = C_f(a)$ is closed in $A$, hence compact, preconnected, satisfies $f(H) = \{f(a)\}$ (so $H \in \DD$), and contains both $a$ and $b$; thus $((a, b), H) \in T$ and $(a, b) \in \pi_1(T)$. Conversely, if $((a, b), H) \in T$, then $H$ is a preconnected set containing $a$ and $b$ on which $f$ is constant, so $H \subseteq f^{-1}(\{f(a)\})$ and therefore $b \in H \subseteq C_f(a)$, giving $(a, b) \in R$.
+\end{proof}
+
+We now assemble the non-Hausdorff monotone--light factorisation theorem.
+
+\begin{theorem}\label{thm:factorization}
+Let $A$ be a compact Hausdorff space, let $X$ be a $T_1$ space with countable compact contacts, and let $f : A \to X$ be continuous. Then there exist a compact Hausdorff space $Y$ and continuous maps $p : A \to Y$ and $q : Y \to X$ such that $q \circ p = f$, $p$ is surjective with connected fibres, and $q$ has totally disconnected fibres.
+\end{theorem}
+
+\begin{proof}
+Define an equivalence relation on $A$ by setting $a \sim b$ if and only if $C_f(a) = C_f(b)$, where $C_f(a)$ is the connected component of $a$ in $f^{-1}(\{f(a)\})$. Notice that $a \sim b$ is equivalent to $b \in C_f(a)$: indeed, $b \in C_f(a)$ implies $f(b) = f(a)$, whence $C_f(b) = C_f(a)$ since two components of the same set containing a common point coincide; conversely, $C_f(a) = C_f(b)$ implies $b \in C_f(b) = C_f(a)$. Let $Y = A / {\sim}$ carry the quotient topology, with quotient projection $p : A \to Y$. Because $a \sim b$ implies $f(a) = f(b)$, the map $f$ descends to a unique continuous map $q : Y \to X$ satisfying $q \circ p = f$.
+
+For every $a \in A$, we have $p^{-1}(\{p(a)\}) = C_f(a)$, which is connected; since $p$ is surjective, $p$ has connected fibres and $Y$ is compact as a continuous image of $A$. By \cref{lem:closed-equiv}, the graph $R = \{(a, b) \in A \times A : p(a) = p(b)\}$ is closed in $A \times A$. We verify that $p$ is a closed map and $Y$ is Hausdorff. For any closed set $C \subseteq A$,
+\[
+  p^{-1}(p(C)) \;=\; \pi_2\bigl(R \cap (C \times A)\bigr),
+\]
+where $\pi_2 : A \times A \to A$ is the second projection. Since $A$ is compact, $\pi_2$ is a closed map, so $p^{-1}(p(C))$ is closed in $A$, and hence $p(C)$ is closed in the quotient topology on $Y$. Thus $p$ is closed. In particular, every fibre $p^{-1}(\{y\})$ ($y \in Y$) is closed in $A$ (since $p^{-1}(\{p(a)\}) = C_f(a)$ is closed, or because $p(\{a\}) = \{p(a)\}$ is closed in $Y$). Given distinct points $y_1, y_2 \in Y$, their fibres $F_1 = p^{-1}(\{y_1\})$ and $F_2 = p^{-1}(\{y_2\})$ are disjoint closed sets in the compact Hausdorff (hence normal) space $A$. Pick disjoint open sets $U_1, U_2 \subseteq A$ with $F_1 \subseteq U_1$ and $F_2 \subseteq U_2$. Because $p$ is closed, the sets $W_1 = Y \setminus p(A \setminus U_1)$ and $W_2 = Y \setminus p(A \setminus U_2)$ are open neighbourhoods of $y_1$ and $y_2$ in $Y$, and they are disjoint since $p^{-1}(W_1 \cap W_2) \subseteq U_1 \cap U_2 = \varnothing$ and $p$ is surjective. Therefore $Y$ is compact Hausdorff.
+
+Finally, we check that $q$ has totally disconnected fibres. First, because $p : A \to Y$ is a closed surjection with connected fibres, $p^{-1}(S)$ is preconnected whenever $S \subseteq Y$ is preconnected. Indeed, if $p^{-1}(S) \subseteq U \cup V$ with $U, V \subseteq A$ open and $p^{-1}(S) \cap U \cap V = \varnothing$, then each connected fibre $p^{-1}(\{y\})$ ($y \in S$) lies entirely in $U$ or entirely in $V$. Setting $U' = Y \setminus p(A \setminus U)$ and $V' = Y \setminus p(A \setminus V)$ yields open sets in $Y$ with $S \subseteq U' \cup V'$ and $S \cap U' \cap V' = \varnothing$; preconnectedness of $S$ gives $S \subseteq U'$ or $S \subseteq V'$, whence $p^{-1}(S) \subseteq U$ or $p^{-1}(S) \subseteq V$.
+
+Now fix $x \in X$ and let $S \subseteq q^{-1}(\{x\})$ be a preconnected subset. Given any two points $y, z \in S$, write $y = p(a)$ and $z = p(b)$ with $a, b \in A$. Then $p^{-1}(S)$ is a preconnected subset of $A$ containing $a$ and $b$ and contained in $p^{-1}(q^{-1}(\{x\})) = f^{-1}(\{x\}) = f^{-1}(\{f(a)\})$. Hence $b \in C_f(a)$, so $z = p(b) = p(a) = y$. Thus $q^{-1}(\{x\})$ is totally disconnected.
+\end{proof}
+
+Combining \cref{thm:factorization} with \cref{cor:contacts-dispersion,prop:contacts-lochaus,prop:contacts-dim} yields our three concrete factorisation corollaries, completing the proof of \cref{thm:intro-factor}.
+
+\begin{corollary}\label{cor:factor-three}
+Let $A$ be a compact Hausdorff space, and suppose that $X$ satisfies at least one of the following hypotheses:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is hereditarily paracompact, $T_1$, and has a countable dispersion set;
+  \item $X$ is locally Hausdorff;
+  \item $X$ is finite-dimensional and $T_1$.
+\end{enumerate}
+Then every continuous map $f : A \to X$ factors as $f = q \circ p$ through a compact Hausdorff space $Y$, where $p : A \to Y$ is a continuous surjection with connected fibres and $q : Y \to X$ is continuous with totally disconnected fibres.
+\end{corollary}
+
+\section{Covering dimension of domains of light maps}\label{sec:dim}
+
+In this section we prove \cref{thm:intro-dim} by first establishing a general dimension bound for $\sigma$-compact regular $T_1$ spaces decomposed into countably many compact totally disconnected pieces plus a totally disconnected remainder. Recall that every $\sigma$-compact space is Lindel\"of, and every regular Lindel\"of space is normal (and Hausdorff if $T_1$); see~\cite[Theorem~3.8.2]{Engelking1989}.
+
+We begin with three elementary lemmas on zero-dimensionality and disjoint thickenings in normal spaces, included in full so that the proof of \cref{thm:compact-pieces-dim} is completely self-contained. A space is \emph{zero-dimensional} if it has a base of clopen sets.
+
+\begin{lemma}\label{lem:sigma-zd}
+Every $\sigma$-compact regular $T_1$ totally disconnected space $Z$ is zero-dimensional. Moreover, every finite open cover $(U_i)_{i=1}^m$ of a zero-dimensional Lindel\"of space $L$ admits a pairwise disjoint clopen refinement $(C_i)_{i=1}^m$ covering $L$ with $C_i \subseteq U_i$ for each $i$.
+\end{lemma}
+
+\begin{proof}
+Since $Z$ is $\sigma$-compact, regular, and $T_1$, it is Lindel\"of, normal, and Hausdorff; write $Z = \bigcup_{n=0}^\infty D_n$ with each $D_n$ compact. We show that any two disjoint closed sets $A, B \subseteq Z$ are separated by a clopen set $W \subseteq Z$ ($A \subseteq W$ and $W \cap B = \varnothing$). Applying this to $A = \{x\}$ and $B = Z \setminus U$ for any open neighbourhood $U$ of $x \in Z$ yields a clopen base, proving zero-dimensionality.
+
+Consider the single-step extension: given disjoint closed sets $L, R \subseteq Z$ and a compact subset $D \subseteq Z$, we construct disjoint closed sets $L', R' \subseteq Z$ such that $L \subseteq \Int(L')$, $R \subseteq \Int(R')$, and $D \subseteq \Int(L') \cup \Int(R')$. Indeed, $D$ is a compact Hausdorff totally disconnected space, so components and quasicomponents coincide in $D$; hence every point of $D \cap L$ has a relatively clopen neighbourhood in $D$ missing $D \cap R$, and compactness of $D \cap L$ gives a relatively clopen set $C \subseteq D$ with $D \cap L \subseteq C$ and $C \cap R = \varnothing$. Because $C$ and $D \setminus C$ are closed in the compact set $D$, they are closed in $Z$, so $L_1 = L \cup C$ and $R_1 = R \cup (D \setminus C)$ are disjoint closed sets in $Z$. By normality of $Z$, choose disjoint open sets $U, V \subseteq Z$ with $L_1 \subseteq U$ and $R_1 \subseteq V$, and then open sets $U', V' \subseteq Z$ with $L_1 \subseteq U' \subseteq \cl{U'} \subseteq U$ and $R_1 \subseteq V' \subseteq \cl{V'} \subseteq V$. Setting $L' = \cl{U'}$ and $R' = \cl{V'}$ gives disjoint closed sets whose interiors contain $U'$ and $V'$, hence contain $L$, $R$, and $C \cup (D \setminus C) = D$.
+
+Starting from $(L_0, R_0) = (A, B)$, apply this step inductively along $(D_n)_{n=0}^\infty$ to obtain disjoint closed pairs $(L_n, R_n)$ with $L_n \subseteq \Int(L_{n+1})$, $R_n \subseteq \Int(R_{n+1})$, and $D_n \subseteq \Int(L_{n+1}) \cup \Int(R_{n+1})$. Set $W = \bigcup_{n=0}^\infty \Int(L_n)$ and $W' = \bigcup_{n=0}^\infty \Int(R_n)$. Both $W$ and $W'$ are open; they are disjoint because $L_n$ and $R_n$ increase with $n$ and are disjoint at every stage $\max(n, k)$; and $W \cup W' \supseteq \bigcup_{n=0}^\infty D_n = Z$, so $W' = Z \setminus W$ and $W$ is clopen with $A \subseteq W$ and $W \cap B = \varnothing$.
+
+For the second statement, let $(U_i)_{i=1}^m$ be a finite open cover of a zero-dimensional Lindel\"of space $L$. If $L = \varnothing$, take $C_i = \varnothing$ for each $i$. Otherwise, each point of $L$ lies in a clopen set contained in some $U_i$, and Lindel\"ofness extracts a countable clopen cover $(B_k)_{k=0}^\infty$ of $L$ (allowing repetitions if the subcover is finite) such that each $B_k$ lies in some $U_{i(k)}$. Define $E_k = B_k \setminus \bigcup_{j < k} B_j$; then $(E_k)_{k=0}^\infty$ is a pairwise disjoint clopen partition of $L$ with $E_k \subseteq U_{i(k)}$. Setting $C_i = \bigcup \{E_k : i(k) = i\}$ gives pairwise disjoint open sets covering $L$ with $C_i \subseteq U_i$; since each $C_i$ is the complement of $\bigcup_{j \neq i} C_j$, each $C_i$ is also closed.
+\end{proof}
+
+\begin{lemma}\label{lem:normal-thickening}
+Let $Y$ be a normal space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Given finitely many pairwise disjoint closed sets $C_1, \dots, C_m \subseteq Y$ and open sets $U_1, \dots, U_m \subseteq Y$ with $C_i \subseteq U_i$ for each $i$, there exist pairwise disjoint open sets $G_1, \dots, G_m \subseteq Y$ such that $C_i \subseteq G_i \subseteq U_i$ for each $i$.
+  \item Given a closed zero-dimensional Lindel\"of subset $L \subseteq Y$ and open sets $U_1, \dots, U_m \subseteq Y$ with $L \subseteq \bigcup_{i=1}^m U_i$, there exist pairwise disjoint open sets $G_1, \dots, G_m \subseteq Y$ such that $G_i \subseteq U_i$ for each $i$ and $L \subseteq \bigcup_{i=1}^m G_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove~(i) by induction on $m$. The case $m = 0$ is vacuous. For $m \ge 1$, the set $F = \bigcup_{j=2}^m C_j$ is closed and disjoint from $C_1$, so normality gives disjoint open sets $W_1, H \subseteq Y$ with $C_1 \subseteq W_1$ and $F \subseteq H$. Applying the inductive hypothesis to the $(m - 1)$ pairwise disjoint closed sets $C_2, \dots, C_m$ inside the open sets $U_2 \cap H, \dots, U_m \cap H$ yields pairwise disjoint open sets $G_2, \dots, G_m$ with $C_j \subseteq G_j \subseteq U_j \cap H$. Setting $G_1 = W_1 \cap U_1$ completes the induction, since $G_1 \subseteq W_1$ is disjoint from $H \supseteq G_j$ for every $j \ge 2$.
+
+For~(ii), by \cref{lem:sigma-zd} applied to the open cover $(U_i \cap L)_{i=1}^m$ of $L$, there exist pairwise disjoint relatively clopen subsets $C_1, \dots, C_m$ of $L$ covering $L$ with $C_i \subseteq U_i$. Because $L$ is closed in $Y$, each $C_i$ is closed in $Y$. Applying~(i) to $C_1, \dots, C_m$ and $U_1, \dots, U_m$ produces the desired pairwise disjoint open sets $G_1, \dots, G_m$.
+\end{proof}
+
+We can now prove the compact-pieces dimension theorem.
+
+\begin{theorem}\label{thm:compact-pieces-dim}
+Let $Y$ be a $\sigma$-compact regular $T_1$ space, and let $(K_n)_{n \in \N}$ be a countable family of compact totally disconnected subsets of $Y$ such that $Y \setminus \bigcup_{n \in \N} K_n$ is totally disconnected. Then $\dimc Y \le 1$.
+\end{theorem}
+
+\begin{proof}
+As noted above, $Y$ is Lindel\"of, normal, and Hausdorff. Fix any finite open cover $(U_1, \dots, U_m)$ of $Y$. We first construct pairwise disjoint open sets $H_1, \dots, H_m \subseteq Y$ with $H_i \subseteq U_i$ for each $i$ such that $\bigcup_{n \in \N} K_n \subseteq \bigcup_{i=1}^m H_i$.
+
+To do this, consider the single extension step: given pairwise disjoint closed sets $P_1, \dots, P_m \subseteq Y$ with $P_i \subseteq U_i$ and a compact totally disconnected subset $K \subseteq Y$, we construct pairwise disjoint closed sets $Q_1, \dots, Q_m \subseteq Y$ with $Q_i \subseteq U_i$, $P_i \subseteq \Int(Q_i)$ for each $i$, and $K \subseteq \bigcup_{i=1}^m \Int(Q_i)$. Define open sets
+\[
+  W_i \;=\; U_i \setminus \bigcup_{j \neq i} P_j \qquad (i = 1, \dots, m).
+\]
+Then $P_i \subseteq W_i$ for each $i$, and $K \subseteq \bigcup_{i=1}^m W_i$ (every point $x \in K$ either belongs to some $P_j \subseteq W_j$, or lies outside $\bigcup_j P_j$ and belongs to some $U_i$, hence to $W_i$). Because $K$ is compact Hausdorff (hence closed, Lindel\"of, regular, and $T_1$) and totally disconnected, $K$ is zero-dimensional by \cref{lem:sigma-zd}. Applying \cref{lem:normal-thickening}(ii) to $K$ and $(W_i)_{i=1}^m$ produces pairwise disjoint open sets $G_1, \dots, G_m \subseteq Y$ with $G_i \subseteq W_i$ and $K \subseteq \bigcup_{i=1}^m G_i$.
+
+Now define closed sets
+\[
+  C_i \;=\; P_i \;\cup\; \Bigl(K \setminus \bigcup_{j \neq i} G_j\Bigr) \qquad (i = 1, \dots, m).
+\]
+Because $K \subseteq \bigcup_{r=1}^m G_r$, every point of $K \setminus \bigcup_{j \neq i} G_j$ lies in $G_i$, so $C_i \subseteq P_i \cup G_i \subseteq U_i$. Moreover, the sets $C_1, \dots, C_m$ are pairwise disjoint: for $i \neq j$, we have $P_i \cap P_j = \varnothing$, $G_i \cap G_j = \varnothing$, and $P_i \cap G_j \subseteq P_i \cap W_j = \varnothing$ (and symmetrically $G_i \cap P_j = \varnothing$). By \cref{lem:normal-thickening}(i), choose pairwise disjoint open sets $O_1, \dots, O_m \subseteq Y$ with $C_i \subseteq O_i \subseteq U_i$. By normality of $Y$, for each $i$ pick an open set $A_i$ with $C_i \subseteq A_i \subseteq \cl{A_i} \subseteq O_i$, and put $Q_i = \cl{A_i}$. Then $Q_1, \dots, Q_m$ are pairwise disjoint closed sets with $Q_i \subseteq O_i \subseteq U_i$ and $C_i \subseteq A_i \subseteq \Int(Q_i)$. Thus $P_i \subseteq C_i \subseteq \Int(Q_i)$ for each $i$; and for any $x \in K$, picking $i$ with $x \in G_i$ gives $x \notin G_j$ for all $j \neq i$ (by disjointness of the $G_j$), whence $x \in C_i \subseteq \Int(Q_i)$. This completes the extension step.
+
+Starting from $P_i^{(0)} = \varnothing$ ($1 \le i \le m$), iterate the extension step inductively over $K_0, K_1, \dots$ to obtain for each $n \ge 0$ pairwise disjoint closed sets $P_1^{(n)}, \dots, P_m^{(n)} \subseteq Y$ with $P_i^{(n)} \subseteq U_i$, $P_i^{(n)} \subseteq \Int(P_i^{(n+1)})$, and $K_n \subseteq \bigcup_{i=1}^m \Int(P_i^{(n+1)})$. Set
+\[
+  H_i \;=\; \bigcup_{n=0}^\infty \Int\bigl(P_i^{(n)}\bigr) \qquad (i = 1, \dots, m).
+\]
+Each $H_i$ is open and contained in $U_i$, and $\bigcup_{n=0}^\infty K_n \subseteq \bigcup_{i=1}^m H_i$. Furthermore, $H_1, \dots, H_m$ are pairwise disjoint: if $x \in H_i \cap H_j$ with $i \neq j$, then $x \in P_i^{(a)} \cap P_j^{(b)}$ for some $a, b$, so monotonicity of $n \mapsto P_r^{(n)}$ gives $x \in P_i^{(\max(a,b))} \cap P_j^{(\max(a,b))}$, a contradiction.
+
+Finally, consider the closed remainder
+\[
+  L \;=\; Y \setminus \bigcup_{i=1}^m H_i.
+\]
+Since $L$ is a closed subset of the $\sigma$-compact regular $T_1$ space $Y$, it is itself $\sigma$-compact, regular, $T_1$, and Lindel\"of. Because $L \subseteq Y \setminus \bigcup_{n=0}^\infty K_n$, the subspace $L$ is totally disconnected and hence zero-dimensional by \cref{lem:sigma-zd}. Applying \cref{lem:normal-thickening}(ii) to $L$ and $(U_i)_{i=1}^m$ produces pairwise disjoint open sets $G_1, \dots, G_m \subseteq Y$ with $G_i \subseteq U_i$ and $L \subseteq \bigcup_{i=1}^m G_i$.
+
+Define $V_i = G_i \cup H_i$ for $i = 1, \dots, m$. Each $V_i$ is open and contained in $U_i$, and $\bigcup_{i=1}^m V_i = Y$ because every point of $Y$ lies either in $\bigcup_i H_i$ or in $L \subseteq \bigcup_i G_i$. Moreover, every point $y \in Y$ belongs to at most one $G_i$ and at most one $H_i$, hence to at most $2$ of the sets $V_1, \dots, V_m$. Therefore $\dimc Y \le 1$.
+\end{proof}
+
+\Cref{thm:intro-dim} now follows directly by pulling back the countable dispersion set along the light map.
+
+\begin{proof}[Proof of \cref{thm:intro-dim}]
+Let $D \subseteq X$ be a countable dispersion set of $X$, and write $Y = \bigcup_{n=0}^\infty C_n$ with each $C_n \subseteq Y$ compact. Because $X$ is $T_1$, every fibre $q^{-1}(\{d\})$ ($d \in D$) is closed in $Y$, so the countable family of intersections
+\[
+  K_{d, n} \;=\; C_n \cap q^{-1}(\{d\}) \qquad (d \in D,\; n \in \N)
+\]
+consists of compact subsets of $Y$ (when $D = \varnothing$, we set $K_n = \varnothing$ for all $n \in \N$, and otherwise we enumerate the nonempty countable family $\{K_{d, n} : d \in D,\, n \in \N\}$ as a sequence $(K_n)_{n \in \N}$). Since each $K_{d, n}$ lies inside a single fibre $q^{-1}(\{d\})$ and $q$ has totally disconnected fibres, every $K_{d, n}$ is totally disconnected.
+
+Let $S \subseteq Y \setminus \bigcup_{d \in D,\, n \in \N} K_{d, n}$ be any connected subset. Because $\bigcup_{n \in \N} C_n = Y$, we have $q(S) \subseteq X \setminus D$. By continuity of $q$, the image $q(S)$ is a connected subset of the totally disconnected set $X \setminus D$, so $\card{q(S)} \le 1$. Thus $S$ lies in a single fibre of $q$; because $q$ has totally disconnected fibres, $\card{S} \le 1$. Therefore $Y \setminus \bigcup_{d, n} K_{d, n}$ is totally disconnected, and \cref{thm:compact-pieces-dim} gives $\dimc Y \le 1$.
+\end{proof}
+
+\section{Homotopy and singular homology consequences}\label{sec:algtop}
+
+We now connect \cref{thm:factorization,thm:intro-dim} to the one-dimensional compact-test framework of~\cite{TBE-J-00076}. Recall from~\cite[Definition~1.1]{TBE-J-00076} that a space $X$ belongs to $\TT(\CC_1)$ if every continuous map $f : A \to X$ from a compact metrizable locally connected space $A$ factors, up to free homotopy, through some Hausdorff space $Y$ with $\dimc Y \le 1$. By~\cite[Theorem~1.2]{TBE-J-00076}, every space $X \in \TT(\CC_1)$ is aspherical ($\pi_n(X, x) = 0$ for all $n \ge 2$ and $x \in X$), has torsion-free fundamental groups $\pi_1(X, x)$, has $H_n(X) = 0$ for all $n \ge 2$, and has torsion-free integral singular homology $H_j(X)$ for all $j \ge 0$.
+
+\begin{theorem}\label{thm:contacts-algtop}
+Let $X$ be a $T_1$ space with countable compact contacts and a countable dispersion set. Then every continuous map $f : A \to X$ from a compact Hausdorff space $A$ factors strictly as $f = q \circ p$ through a compact Hausdorff space $Y$ with $\dimc Y \le 1$. In particular, $X \in \TT(\CC_1)$, and therefore:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\pi_n(X, x) = 0$ for all $n \ge 2$ and every $x \in X$;
+  \item $\pi_1(X, x)$ is torsion-free for every $x \in X$;
+  \item $H_n(X) = 0$ for all $n \ge 2$, and $H_j(X)$ is torsion-free for all $j \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Given any compact Hausdorff space $A$ and any continuous map $f : A \to X$, \cref{thm:factorization} yields a compact Hausdorff space $Y$ and continuous maps $p : A \to Y$, $q : Y \to X$ with $q \circ p = f$ and $q$ light. Every compact Hausdorff space is $\sigma$-compact, regular, and $T_1$, so \cref{thm:intro-dim} gives $\dimc Y \le 1$. In particular, every continuous map from a compact metrizable locally connected space into $X$ factors strictly through a Hausdorff space of covering dimension at most $1$, so $X \in \TT(\CC_1)$. Conclusions (a)--(c) now follow immediately from~\cite[Theorem~1.2]{TBE-J-00076}.
+\end{proof}
+
+\begin{remark}
+Because the factorisation $f = q \circ p$ in \cref{thm:contacts-algtop} is strict with $q$ light, one can also deduce (a) and (b) directly from the compact Hausdorff case of~\cite[Theorem~1.2]{TBE-J-00076} without even invoking free homotopy: for $n \ge 2$ and a map $f : \I^n \to X$ sending $\bd \I^n$ to $x$, the connected boundary $\bd \I^n$ maps under $p$ into the totally disconnected fibre $q^{-1}(\{x\})$ and hence to a single point $y_0 \in Y$, so a based contraction of $p$ in $Y$ composes with $q$ to give a based contraction of $f$; similarly, factoring the filling map on the mapping cone $M_m$ of $z \mapsto z^m$ on $S^1$ directly lifts any relation $a^m = 1$ in $\pi_1(X, x)$ into the one-dimensional compact Hausdorff space $Y$.
+\end{remark}
+
+We next note two immediate homological corollaries of vanishing higher integral homology.
+
+\begin{lemma}\label{lem:fg-acyclic}
+Let $X$ be a topological space such that $H_n(X) = 0$ for all $n \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is path preconnected and $\pi_1(X, x)$ is finitely generated for every $x \in X$, then $H_j(X)$ is finitely generated as a $\Z$-module for every $j \ge 0$.
+  \item If $X$ is nonempty, path-connected, and $H_1(X) = 0$, then $X$ is integrally acyclic ($H_0(X) \cong \Z$ and $H_n(X) = 0$ for all $n \ge 1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), if $X = \varnothing$ then $H_j(X) = 0$ for all $j \ge 0$. Otherwise $X$ is nonempty and path-connected, so $H_0(X) \cong \Z$ is cyclic; fixing any $x \in X$, Hurewicz's theorem gives $H_1(X) \cong \pi_1(X, x)^{\ab}$ (the abelianisation of $\pi_1(X, x)$), which is a quotient of the finitely generated group $\pi_1(X, x)$ and hence finitely generated; and $H_j(X) = 0$ for all $j \ge 2$. Assertion~(ii) is immediate from $H_0(X) \cong \Z$, $H_1(X) = 0$, and $H_n(X) = 0$ for $n \ge 2$.
+\end{proof}
+
+To extend \cref{thm:contacts-algtop} from finite-dimensional $T_1$ spaces to finite-dimensional $R_0$ spaces, we pass to the Kolmogorov quotient. Recall that two points $x, y$ of a topological space $X$ are \emph{topologically indistinguishable} (written $x \approx y$) if they belong to the exact same open subsets of $X$. The \emph{Kolmogorov quotient} $X_0 = X / {\approx}$ carries the quotient topology under the canonical projection $\pi : X \to X_0$.
+
+\begin{lemma}\label{lem:kolmogorov}
+Let $X$ be any topological space with Kolmogorov quotient $\pi : X \to X_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item There exists a continuous section $s : X_0 \to X$ of $\pi$ (satisfying $\pi \circ s = \mathrm{id}_{X_0}$), yielding a homotopy equivalence between $X$ and $X_0$.
+  \item For every $n \in \N$, $\dimc X_0 \le n$ if and only if $\dimc X \le n$.
+  \item If $X$ has a countable dispersion set, then so does $X_0$.
+  \item If $X$ is $R_0$, then $X_0$ is $T_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because every open set of $X$ is saturated under $\approx$, the open subsets of $X$ are precisely the preimages $\pi^{-1}(W)$ of open sets $W \subseteq X_0$; equivalently, $\pi$ is initial. Choose a set-theoretic section $s : X_0 \to X$ of $\pi$; then $\pi \circ s = \mathrm{id}_{X_0}$ is continuous, so $s$ is continuous. Define $H : \I \times X \to X$ by $H(0, x) = s(\pi(x))$ and $H(t, x) = x$ for $t > 0$. Because $\pi(s(\pi(x))) = \pi(x)$, the point $H(t, x)$ is topologically indistinguishable from $x$ for every $(t, x) \in \I \times X$. Thus for every open set $U \subseteq X$, we have $H^{-1}(U) = \I \times U$, which is open in $\I \times X$. Hence $H$ is a continuous homotopy from $s \circ \pi$ to $\mathrm{id}_X$, while $\pi \circ s = \mathrm{id}_{X_0}$, proving~(i).
+
+For~(ii), let $f : Z \to W$ and $g : W \to Z$ be continuous maps such that $g(f(z)) \approx z$ for all $z \in Z$, and suppose $\dimc W \le n$. Given any finite open cover $(U_i)_{i=1}^m$ of $Z$, its preimage $(g^{-1}(U_i))_{i=1}^m$ is a finite open cover of $W$, so it admits an open cover $(V_i)_{i=1}^m$ of $W$ with $V_i \subseteq g^{-1}(U_i)$ such that every point of $W$ lies in at most $n + 1$ of the sets $V_i$. Then $(f^{-1}(V_i))_{i=1}^m$ is an open cover of $Z$ of multiplicity at most $n + 1$; and whenever $z \in f^{-1}(V_i)$, we have $g(f(z)) \in U_i$, whence $z \in U_i$ because $g(f(z)) \approx z$ and $U_i$ is open. Applying this once to $(\pi, s)$ and once to $(s, \pi)$ proves~(ii).
+
+For~(iii), let $D \subseteq X$ be a countable dispersion set. Then $\pi(D)$ is a countable subset of $X_0$. Choose a section $s : X_0 \to X$ of $\pi$. If $S \subseteq X_0 \setminus \pi(D)$ is connected, then $s(S)$ is connected and disjoint from $D$ (if $s(z) \in D$ for some $z \in S$, then $z = \pi(s(z)) \in \pi(D)$, a contradiction). Since $X \setminus D$ is totally disconnected, $\card{s(S)} \le 1$, and injectivity of $s$ yields $\card{S} \le 1$. Thus $\pi(D)$ is a countable dispersion set of $X_0$.
+
+For~(iv), let $x, y \in X$ satisfy $\pi(x) \neq \pi(y)$, so $x \not\approx y$. Thus there is an open set $U \subseteq X$ containing one of $x, y$ and missing the other. We produce an open set $W \subseteq X$ with $x \in W$ and $y \notin W$: if $x \in U$ and $y \notin U$, simply take $W = U$; if instead $y \in U$ and $x \notin U$, then $y \notin \cl{\{x\}}$, so by the contrapositive of the $R_0$ axiom we have $x \notin \cl{\{y\}}$, yielding an open neighbourhood $W$ of $x$ missing $y$. Since $W$ is saturated under $\approx$, its image $\pi(W)$ is an open neighbourhood of $\pi(x)$ in $X_0$ missing $\pi(y)$. Hence singletons in $X_0$ are closed, so $X_0$ is $T_1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:intro-algtop}]
+In case~(i), conclusions (a)--(c) follow directly from \cref{thm:contacts-algtop} (with the hereditarily paracompact and locally Hausdorff cases supplied by \cref{cor:contacts-dispersion,prop:contacts-lochaus}), and (d)--(e) follow from \cref{lem:fg-acyclic}.
+
+In case~(ii), let $X_0$ be the Kolmogorov quotient of $X$. By \cref{lem:kolmogorov}, $X_0$ is a finite-dimensional $T_1$ space with a countable dispersion set and is homotopy equivalent to $X$. By \cref{prop:contacts-dim}, $X_0$ has countable compact contacts, so \cref{thm:contacts-algtop} gives conclusions (a)--(c) for $X_0$. Because homotopy equivalences preserve asphericity, torsion-freeness of fundamental groups, and all integral singular homology groups up to isomorphism, conclusions (a)--(c) transfer to $X$, and \cref{lem:fg-acyclic} again yields (d)--(e).
+\end{proof}
+
+\section{Hereditarily Lindel\"of spaces with countable dispersion sets}\label{sec:lindelof}
+
+When hereditary paracompactness is replaced by the hereditary Lindel\"of property, a completely different mechanism controls spaces with a countable dispersion set: minimal closed $G_\delta$ sets are automatically connected, forcing points of totally disconnected subspaces to be $G_\delta$ sets and bounding the cardinality of the entire space by the continuum $\cont$, again with no separation axiom assumed.
+
+\begin{proposition}\label{prop:connected-gdelta}
+Let $X$ be a hereditarily Lindel\"of space. Then every point $x \in X$ belongs to a connected closed $G_\delta$ subset of $X$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{F} = \{S \subseteq X : x \in S,\; S \text{ is closed and } G_\delta\}$, which is nonempty since $X \in \mathcal{F}$, and set
+\[
+  F \;=\; \bigcap_{S \in \mathcal{F}} S.
+\]
+Clearly $x \in F$ and $F$ is closed as an intersection of closed sets. The open complements $\{X \setminus S : S \in \mathcal{F}\}$ cover the subspace $X \setminus F$. Because $X$ is hereditarily Lindel\"of, $X \setminus F$ is Lindel\"of, so there exists a countable subfamily $\{S_n : n \in \N\} \subseteq \mathcal{F}$ with $X \setminus F \subseteq \bigcup_{n \in \N} (X \setminus S_n)$. Hence $F = \bigcap_{n \in \N} S_n$ is a countable intersection of $G_\delta$ sets and is therefore a $G_\delta$ set.
+
+We show that $F$ is connected. Suppose $F \subseteq U \cup V$ with $U, V \subseteq X$ open, $F \cap U \cap V = \varnothing$, and both $F \cap U$ and $F \cap V$ nonempty. Interchanging $U$ and $V$ if necessary, assume $x \in U$. Since $F \subseteq U \cup V$ and $F \cap U \cap V = \varnothing$, we have $F \cap U = F \setminus V$, which is closed in $X$. Because $F$ is a $G_\delta$ set and $U$ is open, $F \cap U$ is also a $G_\delta$ set containing $x$, so $F \cap U \in \mathcal{F}$. By definition of $F$, this gives $F \subseteq F \cap U \subseteq U$. Picking any $y \in F \cap V$ then places $y \in F \cap U \cap V$, a contradiction. Thus $F$ is connected.
+\end{proof}
+
+\begin{corollary}\label{cor:hl-td-gdelta}
+Every hereditarily Lindel\"of totally disconnected space has $G_\delta$ points.
+\end{corollary}
+
+\begin{proof}
+For any $x \in X$, \cref{prop:connected-gdelta} provides a connected closed $G_\delta$ set $F \subseteq X$ with $x \in F$. Total disconnectedness forces $F = \{x\}$, so $\{x\}$ is a $G_\delta$ set.
+\end{proof}
+
+Recall that a space $Y$ has \emph{countable spread} if every discrete subspace of $Y$ is countable. We next give a self-contained proof of the continuum cardinality bound for spaces with countable spread and $G_\delta$ points (the countable case of the Hajnal--Juh\'asz inequality~\cite{HJ1967,Hodel1984}), using a transfinite closure of length $\omega_1$ in place of partition relations.
+
+\begin{proposition}\label{prop:spread-gdelta}
+Let $Y$ be a topological space with countable spread in which every singleton is a $G_\delta$ set. Then $\card{Y} \le \cont$.
+\end{proposition}
+
+\begin{proof}
+If $Y = \varnothing$ the bound is trivial, so fix a point $z_0 \in Y$ and suppose towards a contradiction that $\card{Y} > \cont$. For each $x \in Y$, write $\{x\} = \bigcap_{n \in \N} U(x, n)$ with every $U(x, n) \subseteq Y$ open. Whenever $x, y \in Y$ are distinct, there exists an integer $k(x, y) \in \N$ such that $y \notin U(x, k(x, y))$. Define a colouring $c : Y \times Y \to \N \times \N$ by
+\[
+  c(x, y) \;=\; \bigl(k(x, y),\, k(y, x)\bigr) \qquad (x \neq y),
+\]
+and set $c(x, x) = (0, 0)$.
+
+For every pair of sequences $u \in Y^\N$ and $\kappa \in (\N \times \N)^\N$, define an element $f(u, \kappa) \in Y$ as follows: if there exists $w \in Y$ satisfying $u_n \neq w$ and $c(u_n, w) = \kappa_n$ for all $n \in \N$, choose one such $w$ as $f(u, \kappa)$; otherwise set $f(u, \kappa) = z_0$. Construct an increasing transfinite sequence $(D_\alpha)_{\alpha < \omega_1}$ of subsets of $Y$ by setting $D_0 = \{z_0\}$ and, for $0 < \alpha < \omega_1$,
+\[
+  D_\alpha \;=\; B_\alpha \;\cup\; \bigl\{\,f(u, \kappa) : u \in B_\alpha^\N,\; \kappa \in (\N \times \N)^\N\,\bigr\},
+  \qquad\text{where } B_\alpha = \bigcup_{\beta < \alpha} D_\beta.
+\]
+By transfinite induction, $\card{D_\alpha} \le \cont$ for every $\alpha < \omega_1$: indeed, $\card{B_\alpha} \le \aleph_0 \cdot \cont = \cont$, so $\card{B_\alpha^\N} \le \cont^{\aleph_0} = \cont$ and $\card{(\N \times \N)^\N} = \cont$, whence $\card{D_\alpha} \le \cont + \cont \cdot \cont = \cont$. Setting $D = \bigcup_{\alpha < \omega_1} D_\alpha$, we obtain $\card{D} \le \aleph_1 \cdot \cont = \cont$. Moreover, $D$ is closed under $f$: given any $u \in D^\N$ and $\kappa \in (\N \times \N)^\N$, regularity of $\omega_1$ gives an ordinal $\alpha < \omega_1$ with $u_n \in B_\alpha$ for all $n \in \N$, so $f(u, \kappa) \in D_\alpha \subseteq D$.
+
+Because $\card{Y} > \cont \ge \card{D}$, we may pick a point $y \in Y \setminus D$. Now construct a transfinite sequence $(x_\alpha)_{\alpha < \omega_1}$ of points in $D$ by recursion on $\alpha < \omega_1$. Put $x_0 = z_0 \in D$. For $0 < \alpha < \omega_1$, the set $\{x_\beta : \beta < \alpha\} \subseteq D$ is nonempty and countable, so choose a surjection $n \mapsto \beta_n$ from $\N$ onto $\{\beta : \beta < \alpha\}$ and define $u_n = x_{\beta_n}$ and $\kappa_n = c(u_n, y)$. Since $y \notin D$ while every $u_n \in D$, we have $u_n \neq y$ and $c(u_n, y) = \kappa_n$ for all $n \in \N$; thus $y$ witnesses the existence condition in the definition of $f(u, \kappa)$. Setting $x_\alpha = f(u, \kappa) \in D$ therefore guarantees
+\[
+  x_\beta \neq x_\alpha
+  \qquad\text{and}\qquad
+  c(x_\beta, x_\alpha) \;=\; c(x_\beta, y)
+  \qquad\text{for all } \beta < \alpha < \omega_1.
+\]
+
+Finally, partition $\omega_1$ into the countably many sets
+\[
+  A_p \;=\; \{\alpha < \omega_1 : c(x_\alpha, y) = p\} \qquad (p \in \N \times \N).
+\]
+Fix $p = (p_1, p_2) \in \N \times \N$. For each $\alpha \in A_p$, define the open neighbourhood $W_\alpha = U(x_\alpha, p_1) \cap U(x_\alpha, p_2)$ of $x_\alpha$. For any two distinct ordinals $\alpha, \gamma \in A_p$:
+\begin{itemize}
+  \item if $\alpha < \gamma$, then $c(x_\alpha, x_\gamma) = c(x_\alpha, y) = (p_1, p_2)$, so $k(x_\alpha, x_\gamma) = p_1$ and therefore $x_\gamma \notin U(x_\alpha, p_1) \supseteq W_\alpha$;
+  \item if $\gamma < \alpha$, then $c(x_\gamma, x_\alpha) = c(x_\gamma, y) = (p_1, p_2)$, so $k(x_\alpha, x_\gamma) = p_2$ and therefore $x_\gamma \notin U(x_\alpha, p_2) \supseteq W_\alpha$.
+\end{itemize}
+Hence $W_\alpha \cap \{x_\gamma : \gamma \in A_p\} = \{x_\alpha\}$ for every $\alpha \in A_p$, and the map $\alpha \mapsto x_\alpha$ is injective on $A_p$ (as $x_\beta \neq x_\alpha$ whenever $\beta < \alpha$). Thus $\{x_\alpha : \alpha \in A_p\}$ is a discrete subspace of $Y$ of cardinality $\card{A_p}$. Because $Y$ has countable spread, every $A_p$ is countable, so $\omega_1 = \bigcup_{p \in \N \times \N} A_p$ is countable, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:intro-card}]
+The existence of a connected closed $G_\delta$ set containing each point and assertion~(i) are \cref{prop:connected-gdelta,cor:hl-td-gdelta}. For~(ii), let $D \subseteq X$ be a countable dispersion set of $X$, and put $Y = X \setminus D$. Since $X$ is hereditarily Lindel\"of, $Y$ is hereditarily Lindel\"of and totally disconnected, so every singleton in $Y$ is a $G_\delta$ set by \cref{cor:hl-td-gdelta}. Moreover, $Y$ has countable spread: if $S \subseteq Y$ is discrete, choosing for each $s \in S$ an open set $O_s \subseteq Y$ with $O_s \cap S = \{s\}$ gives an open cover $\{O_s : s \in S\}$ of the Lindel\"of subspace $S$ with no proper subcover, so $S$ is countable. \Cref{prop:spread-gdelta} therefore yields $\card{Y} \le \cont$, and hence $\card{X} = \card{D \cup Y} \le \aleph_0 + \cont = \cont$.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\Ocov}{\mathcal{O}}
+\newcommand{\pair}[2]{\langle #1, #2 \rangle}
+
+\title[Compact Subsets and Selections in Rothberger Spaces]{Compact Subsets, Cardinality Thresholds, and Tuple Selections in Rothberger Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We study the interaction between compact subsets, cardinality thresholds, and covering selection principles in topological spaces without Hausdorff or regularity assumptions. First, if $X$ is a Rothberger space in which every singleton is a $G_\delta$ set and $K \subseteq X$ is covered by finitely many members of every countable open cover of $X$ (in particular, if $K$ is compact), then $K$ is countable. The proof uses a two-stage combinatorial separation argument: after closing an assumed uncountable set under remainders of countable open covers, a first Rothberger selection produces an infinite-multiplicity open cover sequence $(U_n)_{n \in \N}$ with a growth bound $F$ forbidding pairwise $F$-separated finite subcovers of $K$, while a second Rothberger selection on $(m+1)$-fold intersections of $F^2$-separated sets yields such a forbidden finite subcover via a greedy choice. As consequences, every Rothberger space with $G_\delta$ points is totally path disconnected, is countable whenever it is $\sigma$-relatively compact, and has countable tightness whenever it is a $k_1$-space. Second, with no separation axiom at all, any compact subset $K \subseteq X$ on which single selections from sequences of ambient open covers fail contains a binary splitting tree of closed subsets and hence satisfies $\card{K} \ge \cont$. Consequently, every $\sigma$-compact space and every $k$-Rothberger space of cardinality strictly below $\cont$ is Rothberger. Third, we prove via compact-tuple selections that every space that is both Rothberger and $k$-Rothberger is $\omega$-Rothberger. Finally, combining compact single selections with a Telg\'arsky-style tree of Menger response closures and the strategy-reduction theorem of~\cite{TBE-J-00072}, we show that a strategically Menger space is strategically Rothberger whenever closed sets satisfying a dense-finite covering condition are compact and every compact set admits ambient single selections; in particular, below cardinality $\cont$, every strategically Menger space that is either countably paracompact or a collectionwise Hausdorff $D$-space is strategically Rothberger.
+\end{abstract}
+\JournalMasthead{TBE-J-00110}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6 and Claude; directed by David R.\ MacIver and Evgenii Pavlov, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00110/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Covering selection principles originated with Rothberger's~\cite{Rothberger1938} strengthening of Borel's strong measure zero property and were unified into a systematic combinatorial and game-theoretic framework by Fremlin and Miller~\cite{FremlinMiller1988}, Pawlikowski~\cite{Pawlikowski1994}, and Scheepers~\cite{Scheepers1996}. In the classical Hausdorff and Tychonoff setting, the behaviour of compact subsets inside Rothberger spaces is tightly controlled by separation axioms: a compact Hausdorff space is Rothberger if and only if it is scattered (connecting with the function-space characterizations of Gerlits and Nagy~\cite{GerlitsNagy1982} and the selection analyses of Daniels~\cite{Daniels1988} and Scheepers~\cite{Scheepers1996}), every compact Hausdorff space with $G_\delta$ points is first countable and, if it is also scattered, is countable, and every compact Hausdorff space of cardinality strictly less than the continuum $\cont = 2^{\aleph_0}$ is scattered and therefore Rothberger. Cardinality constraints on spaces with $G_\delta$ points satisfying selection principles or covering games have also been investigated extensively by Scheepers and Tall~\cite{ScheepersTall2010} and Aurichi and Bella~\cite{AurichiBella2015}.
+
+Without Hausdorffness or regularity, all of those classical tools break down. Compact subspaces need not be closed, points need not admit closed neighbourhood bases, compact spaces with $G_\delta$ points need not be first countable, and compact Rothberger spaces need not be scattered. In recent work, Caruvana, Clontz, and Holshouser~\cite{CaruvanaClontzHolshouser2024} systematically studied Menger and Rothberger variations for ordinary, $\omega$-, and $k$-covers without unnecessary separation hypotheses. The present article pursues the same separation-free programme for the interaction between compact subsets, cardinality thresholds, tuple selections, and winning covering strategies.
+
+Our main results fall into four interconnected parts:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Countability of compact and finitely-covered subsets under $G_\delta$ points} (\cref{sec:gdelta}). Let $X$ be a Rothberger space in which every singleton is a $G_\delta$ set (no Hausdorff or regularity assumption is made). If $K \subseteq X$ is covered by finitely many members of every countable open cover of $X$---in particular, if $K$ is compact---then $K$ is countable (\cref{thm:small-countable,cor:compact-countable}). From this we deduce that every Rothberger space with $G_\delta$ points is totally path disconnected (\cref{cor:pathless}), is countable whenever it is $\sigma$-relatively compact (\cref{cor:sigma-rel-countable}), and has countable tightness whenever it is a $k_1$-space (\cref{prop:compact-tight,cor:tight}).
+  \item \emph{Binary splitting and the continuum threshold} (\cref{sec:continuum}). With no separation axiom whatsoever, if $K \subseteq X$ is a compact subset on which single selections from sequences of ambient open covers fail, then closed bad subsets of $K$ split into disjoint pairs, yielding a binary tree of nested closed subsets and hence $\card{K} \ge \cont$ (\cref{lem:splitting,thm:select-small-compact}). Consequently, every $\sigma$-compact space of cardinality strictly below $\cont$ is Rothberger (\cref{cor:small-sigma-compact}), and every $k$-Rothberger space of cardinality strictly below $\cont$ is Rothberger (\cref{prop:k-to-rothberger,cor:small-k-rothberger}).
+  \item \emph{Compact-tuple selections and $\omega$-Rothberger spaces} (\cref{sec:tuples}). In any Rothberger space, for every compact subset $K$, finite set $E$, and integer $r \ge 0$, single selections at finitely many indices of a sequence of $\omega$-covers suffice to contain $E$ and cover every $r$-tuple in $K^r$ (\cref{prop:compact-tuples}). Combining this with the $k$-Rothberger property yields that every space that is both Rothberger and $k$-Rothberger is $\omega$-Rothberger (\cref{thm:omega-rothberger}). This result also appears in~\cite{TBE-J-00072}; we include its complete proof here because together with \cref{cor:small-k-rothberger} it shows that every $k$-Rothberger space of cardinality strictly below $\cont$ is automatically both Rothberger and $\omega$-Rothberger.
+  \item \emph{Upgrading strategic Menger to strategic Rothberger} (\cref{sec:strategies}). Following Telg\'arsky's~\cite{Telgarsky1984} analysis of Menger response closures, we show that a strategically Menger space is strategically Rothberger whenever closed sets satisfying a dense-finite covering condition are compact and every compact subset admits single selections from ambient open covers (\cref{thm:strategic-upgrade}), invoking the strategy-reduction theorem of~\cite{TBE-J-00072}. Proving the dense-finite compactness criterion without separation axioms in paracompact spaces (\cref{lem:paracompact-compact}) and in collectionwise Hausdorff $D$-spaces (\cref{lem:cwh-d-compact}, in the sense of van Douwen and Pfeffer~\cite{vanDouwenPfeffer1979}; compare Aurichi~\cite{Aurichi2010}), we deduce that below cardinality $\cont$, every strategically Menger space that is either countably paracompact or a collectionwise Hausdorff $D$-space is strategically Rothberger (\cref{cor:small-cp-strategic,cor:small-cwh-strategic}).
+\end{enumerate}
+
+All proofs are completely self-contained, modulo the strategy-reduction theorem cited from~\cite{TBE-J-00072} in \cref{sec:strategies}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this paper, topological spaces carry no separation axioms unless stated explicitly. We write $\N = \{0, 1, 2, \dots\}$ and $\cont = 2^{\aleph_0}$ for the cardinality of the continuum. A subset $K$ of a topological space $X$ is \emph{compact} if every open cover of $K$ in $X$ has a finite subcover, and $X$ is \emph{countably compact} if every countable open cover of $X$ has a finite subcover (equivalently, every decreasing sequence of nonempty closed subsets of $X$ has nonempty intersection). A space $X$ is \emph{Lindel\"of} if every open cover of $X$ has a countable subcover, and \emph{$\sigma$-compact} if $X$ is a countable union of compact subsets.
+
+\subsection*{Covering classes, selection principles, and games}
+
+Let $X$ be a topological space.
+\begin{itemize}
+  \item An \emph{open cover} of $X$ is a nonempty family $\U$ of open subsets of $X$ with $\bigcup \U = X$ (where $X$ itself is permitted as a member; if $X = \emptyset$, then $\{\emptyset\}$ is an open cover). We write $\Ocov$ for the class of all open covers of $X$.
+  \item An \emph{$\omega$-cover} of $X$ is a nonempty family $\U$ of open subsets of $X$ such that $X \notin \U$ and every finite subset $F \subseteq X$ is contained in some $U \in \U$.
+  \item A \emph{$k$-cover} of $X$ is a nonempty family $\U$ of open subsets of $X$ such that $X \notin \U$ and every compact subset $K \subseteq X$ is contained in some $U \in \U$.
+\end{itemize}
+
+A space $X$ is:
+\begin{itemize}
+  \item \emph{Rothberger} if for every sequence $(\U_n)_{n \in \N}$ of open covers of $X$, there exist $U_n \in \U_n$ ($n \in \N$) such that $\bigcup_{n \in \N} U_n = X$;
+  \item \emph{Menger} if for every sequence $(\U_n)_{n \in \N}$ of open covers of $X$, there exist finite subfamilies $\mathcal{F}_n \subseteq \U_n$ ($n \in \N$) such that $\bigcup_{n \in \N} \bigcup \mathcal{F}_n = X$;
+  \item \emph{$\omega$-Rothberger} if for every sequence $(\U_n)_{n \in \N}$ of $\omega$-covers of $X$, there exist $U_n \in \U_n$ ($n \in \N$) such that every finite subset of $X$ is contained in some $U_n$;
+  \item \emph{$k$-Rothberger} if for every sequence $(\U_n)_{n \in \N}$ of $k$-covers of $X$, there exist $U_n \in \U_n$ ($n \in \N$) such that every compact subset of $X$ is contained in some $U_n$.
+\end{itemize}
+
+In the two-player \emph{Menger game} $\Gfin(\Ocov, \Ocov)$ on $X$, at each inning $n \in \N$, Player~I presents an open cover $\U_n \in \Ocov$ and Player~II selects a finite subfamily $\mathcal{F}_n \subseteq \U_n$; Player~II wins if $\bigcup_{n \in \N} \bigcup \mathcal{F}_n = X$. The \emph{Rothberger game} $G_1(\Ocov, \Ocov)$ is defined identically except that Player~II selects a single open set $U_n \in \U_n$ at each inning $n$, winning if $\bigcup_{n \in \N} U_n = X$. A \emph{winning strategy} for Player~II is a rule choosing Player~II's move at inning $n$ as a function of the finite history $(\U_0, \dots, \U_n)$ that wins against every legal sequence of moves by Player~I. We say that $X$ is \emph{strategically Menger} (respectively, \emph{strategically Rothberger}) if Player~II has a winning strategy in $\Gfin(\Ocov, \Ocov)$ (respectively, $G_1(\Ocov, \Ocov)$).
+
+Clearly every strategically Menger space is Menger, and every Menger space is Lindel\"of (applying the Menger property to the constant sequence $(\U, \U, \dots)$ extracts a countable subcover from any open cover $\U$). Moreover, we will rely in \cref{sec:strategies} on the following strategy-reduction theorem proved in~\cite[Theorem~1.1]{TBE-J-00072}:
+\begin{equation}\label{eq:strategy-reduction}
+  X \text{ is strategically Rothberger}
+  \iff
+  X \text{ is Rothberger and strategically Menger.}
+\end{equation}
+
+\subsection*{Point, path, tightness, and covering properties}
+
+We record the remaining topological definitions used in the paper:
+\begin{itemize}
+  \item A space $X$ has \emph{$G_\delta$ points} (or \emph{countable pseudocharacter}) if for every $x \in X$ there is a sequence $(U_n)_{n \in \N}$ of open subsets of $X$ with $\{x\} = \bigcap_{n \in \N} U_n$. Any space with $G_\delta$ points is automatically $T_1$: if $x \neq y$ and $\{x\} = \bigcap_{n \in \N} U_n$ with each $U_n$ open, then some $U_n$ contains $x$ and misses $y$.
+  \item A subset $K \subseteq X$ is \emph{finitely covered by countable open covers of $X$} if for every sequence $(V_n)_{n \in \N}$ of open subsets of $X$ with $\bigcup_{n \in \N} V_n = X$, there exists a finite set $F \subseteq \N$ with $K \subseteq \bigcup_{n \in F} V_n$. Every compact subset of $X$ has this property.
+  \item A space $X$ is \emph{$\sigma$-relatively compact} if $X = \bigcup_{n \in \N} S_n$ where each $S_n$ is covered by finitely many members of every open cover of $X$.
+  \item A space $X$ is \emph{totally path disconnected} if every continuous map $\gamma : \I \to X$ is constant (equivalently, $\gamma(0) = \gamma(1)$ whenever $\gamma : \I \to X$ is continuous).
+  \item A space $X$ is a \emph{$k_1$-space} (or \emph{compactly coherent}) if a subset $A \subseteq X$ is closed in $X$ whenever $A \cap K$ is closed in $K$ (with the subspace topology) for every compact subset $K \subseteq X$.
+  \item A space $X$ has \emph{countable tightness} if for every subset $A \subseteq X$ and every $x \in \cl{A}$, there exists a countable subset $C \subseteq A$ with $x \in \cl{C}$.
+  \item A space $X$ is \emph{paracompact} (respectively, \emph{countably paracompact}) if every open cover (respectively, every countable open cover) of $X$ admits a locally finite open refinement covering $X$. Here a family $\V$ of subsets of $X$ is \emph{locally finite} if every point of $X$ has an open neighbourhood meeting only finitely many members of $\V$. Note that no Hausdorff assumption is built into paracompactness or countable paracompactness; in particular, every Lindel\"of countably paracompact space is paracompact (pass to a countable subcover and then take a locally finite open refinement).
+  \item A space $X$ is \emph{collectionwise Hausdorff} if for every closed discrete subset $D \subseteq X$ (meaning $D$ is closed in $X$ and the subspace topology on $D$ is discrete), there exists a family $(U_d)_{d \in D}$ of pairwise disjoint open subsets of $X$ with $d \in U_d$ for every $d \in D$.
+  \item Following van Douwen and Pfeffer~\cite{vanDouwenPfeffer1979}, a space $X$ is a \emph{$D$-space} if for every open neighbourhood assignment $x \mapsto N(x)$ (with $N(x)$ open in $X$ and $x \in N(x)$ for all $x \in X$), there exists a closed discrete subset $D \subseteq X$ such that $\bigcup_{d \in D} N(d) = X$.
+\end{itemize}
+
+Finally, we fix once and for all a bijection $\pair{\cdot}{\cdot} : \N \times \N \to \N$ satisfying $\pair{m}{n} \ge m$ for all $m, n \in \N$ (for instance, the Cantor pairing function $\pair{m}{n} = \frac{1}{2}(m+n)(m+n+1) + m$).
+
+\section{Countability of Compact Subsets Under \texorpdfstring{$G_\delta$}{G-delta} Points}\label{sec:gdelta}
+
+Our first main theorem shows that in a Rothberger space with $G_\delta$ points, compactness---and indeed the weaker property of being finitely covered by countable open covers of the ambient space---forces countability, without any Hausdorff or regularity assumption.
+
+\begin{theorem}\label{thm:small-countable}
+Let $X$ be a Rothberger space with $G_\delta$ points. If a subset $K \subseteq X$ is finitely covered by every countable open cover of $X$, then $K$ is countable.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that $K$ is uncountable. In particular $K$ is nonempty, so $X$ is nonempty. We derive a contradiction in four steps.
+
+\emph{Step 1: Uncountable remainders.} We claim that for every uncountable subset $A \subseteq X$, there exists a countable open cover $(W_n)_{n \in \N}$ of $X$ such that $A \setminus W_n$ is uncountable for every $n \in \N$.
+
+Fix $x \in X$ and write $\{x\} = \bigcap_{k \in \N} G_{x, k}$ with each $G_{x, k}$ open in $X$. If $A \setminus G_{x, k}$ were countable for every $k \in \N$, then
+\[
+  A \;\subseteq\; \{x\} \cup \bigcup_{k \in \N} (A \setminus G_{x, k})
+\]
+would be countable, contrary to hypothesis. Hence for each $x \in X$ we may choose an open neighbourhood $V_x$ of $x$ such that $A \setminus V_x$ is uncountable. Applying the Rothberger property of $X$ to the constant sequence of open covers $\U_n = \{V_x : x \in X\}$ ($n \in \N$) yields a sequence $(x_n)_{n \in \N}$ in $X$ such that the open sets $W_n = V_{x_n}$ cover $X$ and leave each $A \setminus W_n$ uncountable.
+
+\emph{Step 2: Tree of remainders and an infinite-multiplicity cover sequence.} Recursively assign to every finite sequence $\sigma \in \N^{<\omega}$ an uncountable subset $B_\sigma \subseteq X$ together with a countable open cover $(C_{\sigma, k})_{k \in \N}$ of $X$ provided by Step~1 so that $B_\emptyset = K$ and $B_{\sigma \frown k} = B_\sigma \setminus C_{\sigma, k}$ is uncountable for every $k \in \N$ (where $\sigma \frown k$ denotes appending $k$ to $\sigma$). Since $\N^{<\omega}$ is countable, choose a surjection $e : \N \to \N^{<\omega}$ and fix an index $a \in \N$ with $e(a) = \emptyset$. Set $A_i = B_{e(i)}$ for each $i \in \N$. Then $A_a = K$ and every $A_i$ is uncountable (hence nonempty). For each $i \in \N$ and $x \in X$, pick $k(i, x) \in \N$ with $x \in C_{e(i), k(i, x)}$, set $V_{i, x} = C_{e(i), k(i, x)}$, and choose $g(i, x) \in \N$ with $e(g(i, x)) = e(i) \frown k(i, x)$. Then each $V_{i, x}$ is an open neighbourhood of $x$ and
+\[
+  A_{g(i, x)} \;=\; A_i \setminus V_{i, x}.
+\]
+
+For each $n \in \N$ and $x \in X$, define the open neighbourhood
+\[
+  H_{n, x} \;=\; \bigcap_{j=0}^{n} V_{j, x}
+\]
+of $x$. For each fixed $m \in \N$, apply the Rothberger property of $X$ to the sequence of open covers $\bigl(\{H_{\pair{m}{r}, x} : x \in X\}\bigr)_{r \in \N}$ to obtain points $u_{\pair{m}{r}} \in X$ ($r \in \N$) such that $\bigcup_{r \in \N} H_{\pair{m}{r}, u_{\pair{m}{r}}} = X$. Because $\pair{\cdot}{\cdot}$ is a bijection onto $\N$, this defines a sequence $(u_n)_{n \in \N}$ in $X$. Put $U_n = H_{n, u_n}$ for all $n \in \N$. Then each $U_n$ is open in $X$, and for every $x \in X$ and $m \in \N$, there exists $i \ge m$ with $x \in U_i$ (namely $i = \pair{m}{r} \ge m$ for an index $r$ with $x \in H_{\pair{m}{r}, u_{\pair{m}{r}}}$).
+
+Next define $b, F : \N \to \N$ by
+\[
+  b(n) \;=\; \max\bigl(\{n\} \cup \{g(j, u_n) : 0 \le j \le n\}\bigr),
+  \qquad
+  F(n) \;=\; \max_{0 \le t \le n} b(t).
+\]
+Then $F$ is nondecreasing, $F(n) \ge b(n) \ge n$ for every $n \in \N$, and for all $j \le i$ the index $k = g(j, u_i)$ satisfies $k \le b(i) \le F(i)$ and
+\begin{equation}\label{eq:step-down}
+  A_k \;=\; A_j \setminus V_{j, u_i} \;\subseteq\; A_j \setminus U_i,
+\end{equation}
+because $U_i = \bigcap_{r=0}^{i} V_{r, u_i} \subseteq V_{j, u_i}$.
+
+\emph{Step 3: Avoiding pairwise $F$-separated finite covers.} Call two indices $i, j \in \N$ \emph{$F$-separated} if $F(i) < j$ or $F(j) < i$. Note that if $i < j$ are $F$-separated, then $i < j \le F(j)$ rules out $F(j) < i$, so necessarily $F(i) < j$.
+
+We prove by induction on $\card{S}$ that for every $c \in \N$ and every finite set $S \subseteq \N$ such that $c \le i$ for all $i \in S$ and every pair $i < j$ in $S$ is $F$-separated, there exists $x \in A_c \setminus \bigcup_{i \in S} U_i$. For $S = \emptyset$, pick any $x \in A_c$. If $S \neq \emptyset$, let $i = \min S$ and $S' = S \setminus \{i\}$. Since $c \le i$, \eqref{eq:step-down} supplies an index $k \le F(i)$ with $A_k \subseteq A_c \setminus U_i$. For every $j \in S'$, we have $i < j$ and hence $k \le F(i) < j$. By the inductive hypothesis applied to $k$ and $S'$, there exists $x \in A_k \setminus \bigcup_{j \in S'} U_j$. Since $A_k \subseteq A_c \setminus U_i$, this point satisfies $x \in A_c \setminus \bigcup_{j \in S} U_j$.
+
+Taking $c = a$ (where $A_a = K$), we conclude that no finite set $S \subseteq \{i \in \N : i \ge a\}$ whose distinct elements are pairwise $F$-separated can satisfy $K \subseteq \bigcup_{i \in S} U_i$.
+
+\emph{Step 4: Producing a pairwise $F$-separated finite cover of $K$.} We first prove by induction on $m \in \N$ that for every $x \in X$ and every $d \in \N$, there exists an open neighbourhood $O$ of $x$ such that for every finite set $S \subseteq \N$ with $\card{S} \le m$, there is an index $i \ge d$ with $O \subseteq U_i$ and $i$ $F$-separated from every $j \in S$.
+
+For $m = 0$, choose $i \ge d$ with $x \in U_i$ and set $O = U_i$; the condition on $S = \emptyset$ holds vacuously. For the inductive step from $m$ to $m + 1$, pick $i \ge d$ with $x \in U_i$, and apply the inductive hypothesis for $m$ with threshold $d' = \max(d, F(F(i)) + 1)$ to obtain an open neighbourhood $O'$ of $x$. Set $O = U_i \cap O'$. Given any finite $S \subseteq \N$ with $\card{S} \le m + 1$, if $i$ is $F$-separated from every $j \in S$, then $i$ itself works since $O \subseteq U_i$ and $i \ge d$. Otherwise, some $j \in S$ fails to be $F$-separated from $i$, which implies $j \le F(i)$. Since $\card{S \setminus \{j\}} \le m$, the inductive hypothesis for $O'$ yields $k \ge d'$ with $O' \subseteq U_k$ (hence $O \subseteq U_k$) and $k$ $F$-separated from every $t \in S \setminus \{j\}$. Moreover, monotonicity of $F$ gives
+\[
+  F(j) \;\le\; F(F(i)) \;<\; d' \;\le\; k,
+\]
+so $k$ is also $F$-separated from $j$, and $k \ge d' \ge d$. This completes the induction.
+
+For each $m \in \N$ and $x \in X$, fix an open neighbourhood $O_{m, x}$ of $x$ given by this claim with threshold $d = a$. Applying the Rothberger property of $X$ to the sequence of open covers $\bigl(\{O_{m, x} : x \in X\}\bigr)_{m \in \N}$ yields a sequence $(x_m)_{m \in \N}$ in $X$ with $\bigcup_{m \in \N} O_{m, x_m} = X$. Since $K$ is finitely covered by every countable open cover of $X$, there exists a finite set $T \subseteq \N$ with $K \subseteq \bigcup_{m \in T} O_{m, x_m}$.
+
+We prove by induction on $\card{T'}$ that for every finite $T' \subseteq \N$, there exists a finite set $S \subseteq \N$ with $\card{S} \le \card{T'}$, $i \ge a$ for all $i \in S$, every pair $i < j$ in $S$ $F$-separated, and $\bigcup_{r \in T'} O_{r, x_r} \subseteq \bigcup_{i \in S} U_i$. For $T' = \emptyset$, take $S = \emptyset$. For nonempty $T'$, let $m = \max T'$ and $T'' = T' \setminus \{m\}$. By the inductive hypothesis, choose a valid finite set $S''$ for $T''$ with $\card{S''} \le \card{T''}$. Since $T'' \subseteq \{0, 1, \dots, m - 1\}$, we have $\card{S''} \le \card{T''} \le m$. By the defining property of $O_{m, x_m}$, there exists $k \ge a$ with $O_{m, x_m} \subseteq U_k$ and $k$ $F$-separated from every $j \in S''$. Putting $S = S'' \cup \{k\}$ satisfies $\card{S} \le \card{S''} + 1 \le \card{T''} + 1 = \card{T'}$ and preserves all required conditions.
+
+Applying this to $T' = T$ yields a finite set $S \subseteq \{i \in \N : i \ge a\}$ of pairwise $F$-separated indices with $K \subseteq \bigcup_{i \in S} U_i$, contradicting Step~3. Therefore $K$ is countable.
+\end{proof}
+
+We now record four direct consequences of \cref{thm:small-countable}.
+
+\begin{corollary}\label{cor:compact-countable}
+Every compact subset of a Rothberger space with $G_\delta$ points is countable.
+\end{corollary}
+
+\begin{proof}
+Every compact subset of $X$ is finitely covered by every open cover of $X$, hence by every countable open cover of $X$. Apply \cref{thm:small-countable}.
+\end{proof}
+
+\begin{corollary}\label{cor:sigma-rel-countable}
+Every $\sigma$-relatively compact Rothberger space with $G_\delta$ points is countable.
+\end{corollary}
+
+\begin{proof}
+Write $X = \bigcup_{n \in \N} S_n$, where each $S_n$ is covered by finitely many members of every open cover of $X$. In particular, each $S_n$ is finitely covered by every countable open cover of $X$, hence is countable by \cref{thm:small-countable}. Therefore $X$ is a countable union of countable sets.
+\end{proof}
+
+\begin{corollary}\label{cor:pathless}
+Every Rothberger space with $G_\delta$ points is totally path disconnected.
+\end{corollary}
+
+\begin{proof}
+Let $\gamma : \I \to X$ be a continuous path. Its image $K = \gamma(\I)$ is compact in $X$, hence countable by \cref{cor:compact-countable}. Because $X$ has $G_\delta$ points, $X$ is $T_1$, so every singleton $\{y\}$ ($y \in K$) is closed in $X$. Consequently, the fibres $F_y = \gamma^{-1}(\{y\})$ ($y \in K$) form a countable partition of $\I$ into pairwise disjoint closed subsets.
+
+By Sierpi\'nski's theorem~\cite{Sierpinski1918}, at most one $F_y$ is nonempty, so $\gamma$ is constant. For completeness, we include the elementary proof on $\I$: enumerate the nonempty fibres as $(E_n)_{n \in \N}$, setting $E_n = \emptyset$ for $n \ge \card{K}$ if $K$ is finite, and suppose towards a contradiction that at least two pieces are nonempty. We construct nested closed intervals $I_0 \supseteq I_1 \supseteq \cdots$ in $\I$ such that each $I_n$ meets at least two pieces and $I_{n+1} \cap E_n = \emptyset$. Start with $I_0 = \I$. Given $I_n$ meeting at least two pieces, if $I_n \cap E_n = \emptyset$, set $I_{n+1} = I_n$. Otherwise, choose $s \in I_n \cap E_n$ and $t \in I_n \setminus E_n$, and let $E_m$ ($m \neq n$) be the piece containing $t$. If $s < t$, put $c = \sup(E_n \cap [s, t])$; because $E_n$ is closed and $t \notin E_n$, we have $c \in E_n$ and $c < t$, with $(c, t] \cap E_n = \emptyset$. The open interval $(c, t)$ cannot lie entirely inside $E_m$, since otherwise $c \in \cl{(c, t)} \subseteq \cl{E_m} = E_m$, contradicting $E_n \cap E_m = \emptyset$. Choosing $u \in (c, t) \setminus E_m$ and setting $I_{n+1} = [u, t]$ gives $I_{n+1} \subseteq I_n$, $I_{n+1} \cap E_n = \emptyset$, and $I_{n+1}$ meeting both $E_m$ (at $t$) and another piece (at $u$). The case $t < s$ is symmetric, taking $c = \inf(E_n \cap [t, s])$ and $I_{n+1} = [t, u]$ for some $u \in (t, c) \setminus E_m$. By compactness of $\I$, there exists $p \in \bigcap_{n \in \N} I_n$, contradicting $\bigcup_{n \in \N} E_n = \I$. Thus $\gamma(0) = \gamma(1)$.
+\end{proof}
+
+\begin{proposition}\label{prop:compact-tight}
+Let $X$ be a $k_1$-space in which every compact subspace has countable tightness. Then $X$ has countable tightness.
+\end{proposition}
+
+\begin{proof}
+Let $A \subseteq X$ be arbitrary and define
+\[
+  B \;=\; \bigl\{y \in X : \text{there exists a countable } C \subseteq A \text{ with } y \in \cl{C}\bigr\}.
+\]
+Since $A \subseteq B$, to show $\cl{A} \subseteq B$ it suffices to prove that $B$ is closed in $X$. Because $X$ is a $k_1$-space, it is enough to verify that $B \cap K$ is closed in $K$ for every compact subset $K \subseteq X$.
+
+Fix a compact subset $K \subseteq X$ and let $y \in K$ lie in the closure of $B \cap K$ in $K$. By countable tightness of the subspace $K$, there exists a countable subset $D \subseteq B \cap K$ such that $y$ lies in the closure of $D$ in $K$ (and hence $y \in \cl{D}$ in $X$). For each $d \in D$, choose a countable subset $C_d \subseteq A$ with $d \in \cl{C_d}$. Then $C = \bigcup_{d \in D} C_d$ is a countable subset of $A$, and $D \subseteq \bigcup_{d \in D} \cl{C_d} \subseteq \cl{C}$. Taking closures gives $y \in \cl{D} \subseteq \cl{C}$, so $y \in B \cap K$. Thus $B \cap K$ is closed in $K$, whence $B$ is closed in $X$ and $\cl{A} \subseteq B$.
+\end{proof}
+
+\begin{corollary}\label{cor:tight}
+Every Rothberger $k_1$-space with $G_\delta$ points has countable tightness.
+\end{corollary}
+
+\begin{proof}
+By \cref{cor:compact-countable}, every compact subspace $K \subseteq X$ is countable and therefore trivially has countable tightness (every subset of $K$ is countable). Apply \cref{prop:compact-tight}.
+\end{proof}
+
+\section{Binary Splitting and the Continuum Threshold}\label{sec:continuum}
+
+We now drop all separation axioms, including $G_\delta$ points and $T_1$, and prove that a compact subset can obstruct ambient Rothberger selections only if it has cardinality at least the continuum $\cont$. We begin with a general binary-splitting principle for countably compact spaces.
+
+\begin{lemma}\label{lem:splitting}
+Let $Y$ be a countably compact topological space, and let $P$ be a property of subsets of $Y$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item every subset $F \subseteq Y$ satisfying $P(F)$ is nonempty;
+  \item there exists a closed set $F_0 \subseteq Y$ satisfying $P(F_0)$;
+  \item for every closed set $F \subseteq Y$ satisfying $P(F)$, there exist disjoint closed subsets $G, H \subseteq F$ satisfying $P(G)$ and $P(H)$.
+\end{enumerate}
+Then $\card{Y} \ge \cont$.
+\end{lemma}
+
+\begin{proof}
+Using~(iii), assign to every closed set $F \subseteq Y$ with $P(F)$ two disjoint closed subsets $L(F), R(F) \subseteq F$ satisfying $P(L(F))$ and $P(R(F))$. For every infinite binary sequence $u \in \{0, 1\}^\N$, define a sequence of closed sets $(F_n(u))_{n \in \N}$ recursively by $F_0(u) = F_0$ and
+\[
+  F_{n+1}(u) \;=\;
+  \begin{cases}
+    L(F_n(u)) & \text{if } u(n) = 0, \\
+    R(F_n(u)) & \text{if } u(n) = 1.
+  \end{cases}
+\]
+For each $u \in \{0, 1\}^\N$, the sequence $(F_n(u))_{n \in \N}$ is decreasing and consists of nonempty closed subsets of $Y$ by~(i). Therefore the complements $(Y \setminus F_n(u))_{n \in \N}$ form an increasing sequence of proper open subsets of $Y$. By countable compactness of $Y$, their union cannot equal $Y$, so $\bigcap_{n \in \N} F_n(u)$ is nonempty. Choose a point $\varphi(u) \in \bigcap_{n \in \N} F_n(u)$.
+
+We verify that $\varphi : \{0, 1\}^\N \to Y$ is injective. If $u, v \in \{0, 1\}^\N$ are distinct, let $n \in \N$ be the least index with $u(n) \neq v(n)$. Then $F_n(u) = F_n(v)$, so $F_{n+1}(u)$ and $F_{n+1}(v)$ are the disjoint sets $L(F_n(u))$ and $R(F_n(u))$ in some order. Since $\varphi(u) \in F_{n+1}(u)$ and $\varphi(v) \in F_{n+1}(v)$, we have $\varphi(u) \neq \varphi(v)$. Hence $\card{Y} \ge \card{\{0, 1\}^\N} = \cont$.
+\end{proof}
+
+\begin{theorem}\label{thm:select-small-compact}
+Let $X$ be a topological space and let $K \subseteq X$ be a compact subset with $\card{K} < \cont$. Then for every sequence $(\U_n)_{n \in \N}$ of open covers of $X$, there exist $U_n \in \U_n$ ($n \in \N$) such that $K \subseteq \bigcup_{n \in \N} U_n$.
+\end{theorem}
+
+\begin{proof}
+Equip $K$ with the subspace topology, making $K$ a compact (hence countably compact) space with continuous inclusion $e : K \hookrightarrow X$. For a subset $F \subseteq K$ and a sequence $\U = (\U_n)_{n \in \N}$ of open covers of $X$, say that $\U$ \emph{defeats} $F$ if there is no choice of $U_n \in \U_n$ ($n \in \N$) satisfying $F \subseteq \bigcup_{n \in \N} e^{-1}(U_n)$. Call $F \subseteq K$ \emph{bad} if some sequence of open covers of $X$ defeats $F$.
+
+Observe two elementary properties:
+\begin{itemize}
+  \item Every bad subset $F \subseteq K$ is nonempty: if $F = \emptyset$, any arbitrary choice $U_n \in \U_n$ (possible since each $\U_n$ is nonempty) covers $F$.
+  \item \emph{Tail removal:} If $\U = (\U_n)_{n \in \N}$ defeats $F \subseteq K$ and $U_0 \in \U_0, \dots, U_{m-1} \in \U_{m-1}$ are chosen for some $m \in \N$, then the shifted sequence $(\U_{m+n})_{n \in \N}$ defeats $F \setminus \bigcup_{n < m} e^{-1}(U_n)$, so $F \setminus \bigcup_{n < m} e^{-1}(U_n)$ is bad. Indeed, if choices $W_n \in \U_{m+n}$ covered $F \setminus \bigcup_{n < m} e^{-1}(U_n)$, then setting $U_{m+n} = W_n$ would give $F \subseteq \bigcup_{n \in \N} e^{-1}(U_n)$, contradicting that $\U$ defeats $F$.
+\end{itemize}
+
+We claim that every closed bad subset $F \subseteq K$ contains two disjoint closed bad subsets $G, H \subseteq F$. Suppose towards a contradiction that $F \subseteq K$ is closed and bad, yet contains no pair of disjoint closed bad subsets, and fix a sequence $\U = (\U_n)_{n \in \N}$ of open covers of $X$ defeating $F$.
+
+First, we claim that every closed bad subset $G \subseteq F$ is defeated by this \emph{same} sequence $\U$. Otherwise, there exist $U_n \in \U_n$ ($n \in \N$) with $G \subseteq \bigcup_{n \in \N} e^{-1}(U_n)$. Since $G$ is closed in the compact space $K$, $G$ is compact, so there exists $m \in \N$ such that $G \subseteq \bigcup_{n < m} e^{-1}(U_n)$. Set $H = F \setminus \bigcup_{n < m} e^{-1}(U_n)$. Then $H$ is a closed subset of $F$ (being the difference of a closed set and an open set in $K$), $H$ is disjoint from $G$, and $H$ is bad by tail removal---contradicting our assumption on $F$.
+
+Next, for each $y \in K$ choose $V_y \in \U_0$ with $e(y) \in V_y$. Because $F$ is closed in $K$, $F$ is compact, so there exists a finite subset $S \subseteq K$ with $F \subseteq \bigcup_{y \in S} e^{-1}(V_y)$. We prove by induction on $\card{S'}$ that for every finite subset $S' \subseteq K$, the sequence $\U$ defeats $F \setminus \bigcup_{y \in S'} e^{-1}(V_y)$. For $S' = \emptyset$ this holds by choice of $\U$. For the inductive step, assume $\U$ defeats $F' = F \setminus \bigcup_{z \in S'} e^{-1}(V_z)$ and let $y \in K$. Applying tail removal with $m = 1$ and $U_0 = V_y \in \U_0$ shows that $F' \setminus e^{-1}(V_y)$ is bad. Since $F' \setminus e^{-1}(V_y)$ is a closed subset of $F$, the promotion claim proved in the preceding paragraph shows that $\U$ defeats $F' \setminus e^{-1}(V_y) = F \setminus \bigcup_{z \in S' \cup \{y\}} e^{-1}(V_z)$.
+
+Taking $S' = S$ yields that $\U$ defeats $F \setminus \bigcup_{y \in S} e^{-1}(V_y) = \emptyset$, contradicting that every bad set is nonempty. This proves that every closed bad subset of $K$ splits into two disjoint closed bad subsets.
+
+Finally, if the theorem failed for $K$, then $K$ itself would be closed and bad in $K$, and \cref{lem:splitting} applied to $Y = K$ and the property of being bad would give $\card{K} \ge \cont$, contradicting $\card{K} < \cont$.
+\end{proof}
+
+\begin{corollary}\label{cor:small-sigma-compact}
+Every $\sigma$-compact space of cardinality strictly less than $\cont$ is Rothberger.
+\end{corollary}
+
+\begin{proof}
+Write $X = \bigcup_{n \in \N} K_n$ with each $K_n$ compact; then $\card{K_n} \le \card{X} < \cont$. Given a sequence $(\U_i)_{i \in \N}$ of open covers of $X$, apply \cref{thm:select-small-compact} for each $n \in \N$ to $K_n$ and the subsequence $(\U_{\pair{n}{j}})_{j \in \N}$ to obtain $U_{\pair{n}{j}} \in \U_{\pair{n}{j}}$ with $K_n \subseteq \bigcup_{j \in \N} U_{\pair{n}{j}}$. Because $\pair{\cdot}{\cdot}$ is a bijection onto $\N$, the combined choices $U_i \in \U_i$ ($i \in \N$) cover $\bigcup_{n \in \N} K_n = X$.
+\end{proof}
+
+We also obtain a general reduction from the $k$-Rothberger property to the Rothberger property whenever compact subsets admit ambient single selections.
+
+\begin{proposition}\label{prop:k-to-rothberger}
+Let $X$ be a $k$-Rothberger space such that for every compact subset $K \subseteq X$ and every sequence $(\U_n)_{n \in \N}$ of open covers of $X$, there exist $U_n \in \U_n$ ($n \in \N$) with $K \subseteq \bigcup_{n \in \N} U_n$. Then $X$ is Rothberger.
+\end{proposition}
+
+\begin{proof}
+Let $(\U_i)_{i \in \N}$ be a sequence of open covers of $X$. For each $n \in \N$, define
+\[
+  \V_n \;=\; \Bigl\{\bigcup_{j \in \N} f(j) : f(j) \in \U_{\pair{n}{j}} \text{ for all } j \in \N\Bigr\}.
+\]
+Every member of $\V_n$ is open in $X$, and by hypothesis every compact subset $K \subseteq X$ is contained in some member of $\V_n$ (in particular $\V_n$ is nonempty because $\emptyset$ is compact).
+
+If $X \in \V_m$ for some $m \in \N$, choose a sequence $(f_m(j))_{j \in \N}$ witnessing $X = \bigcup_{j \in \N} f_m(j)$ with $f_m(j) \in \U_{\pair{m}{j}}$, and pick arbitrary members of $\U_{\pair{n}{j}}$ for $n \neq m$; the resulting selection covers $X$. Otherwise, $X \notin \V_n$ for every $n \in \N$, so each $\V_n$ is a $k$-cover of $X$. Since $X$ is $k$-Rothberger, there exist $V_n \in \V_n$ ($n \in \N$) such that every compact subset of $X$ is contained in some $V_n$. Choose witnesses $f_n(j) \in \U_{\pair{n}{j}}$ with $V_n = \bigcup_{j \in \N} f_n(j)$, and set $U_{\pair{n}{j}} = f_n(j)$. For every $x \in X$, the singleton $\{x\}$ is compact, so $x \in V_n$ for some $n$, hence $x \in U_{\pair{n}{j}}$ for some $j$. Thus $\bigcup_{i \in \N} U_i = X$.
+\end{proof}
+
+\begin{corollary}\label{cor:small-k-rothberger}
+Every $k$-Rothberger space of cardinality strictly less than $\cont$ is Rothberger.
+\end{corollary}
+
+\begin{proof}
+Combine \cref{thm:select-small-compact} and \cref{prop:k-to-rothberger}.
+\end{proof}
+
+\section{Compact-Tuple Selections and \texorpdfstring{$\omega$-Rothberger}{omega-Rothberger} Spaces}\label{sec:tuples}
+
+We next present the compact-tuple selection lemma and its consequence linking the Rothberger, $k$-Rothberger, and $\omega$-Rothberger properties. As noted in the introduction, \cref{prop:compact-tuples,thm:omega-rothberger} also appear in~\cite{TBE-J-00072}; we include full proofs here to make their interaction with \cref{cor:small-k-rothberger} self-contained.
+
+\begin{proposition}\label{prop:compact-tuples}
+Let $X$ be a Rothberger space, $K \subseteq X$ a compact subset, $E \subseteq X$ a finite subset, and $r \in \N$. For every sequence $(\U_j)_{j \in \N}$ of $\omega$-covers of $X$, there exist choices $U_j \in \U_j$ ($j \in \N$) and a finite set $I \subseteq \N$ such that $E \subseteq U_j$ for every $j \in I$ and, for every $r$-tuple $(y_1, \dots, y_r) \in K^r$, there exists $j \in I$ with $\{y_1, \dots, y_r\} \subseteq U_j$.
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $r \in \N$, quantifying over all finite $E \subseteq X$ and all sequences $(\U_j)_{j \in \N}$ of $\omega$-covers of $X$. Note that it suffices to specify $U_j \in \U_j$ for $j \in I$, choosing $U_j \in \U_j$ arbitrarily for $j \notin I$.
+
+For $r = 0$, take $I = \{0\}$ and choose $U_0 \in \U_0$ containing the finite set $E$; the unique $0$-tuple in $K^0$ has empty coordinate set $\emptyset \subseteq U_0$, witnessed by $j = 0 \in I$.
+
+For the inductive step from $r$ to $r + 1$, observe first that $X$ is nonempty: if $X = \emptyset$, then $\U_0$ would be a nonempty family of subsets of $\emptyset$ excluding $\emptyset$, which is impossible. For each $n \in \N$ and $x \in X$, apply the inductive hypothesis to the subsequence $(\U_{\pair{n}{j}})_{j \in \N}$ and the finite set $E \cup \{x\}$. This yields choices $U_{n, x, j} \in \U_{\pair{n}{j}}$ ($j \in \N$) and a finite set $I(n, x) \subseteq \N$ such that $E \cup \{x\} \subseteq U_{n, x, j}$ for every $j \in I(n, x)$, and every $r$-tuple in $K^r$ lies in some $U_{n, x, j}$ with $j \in I(n, x)$. Define
+\[
+  V(n, x) \;=\; \bigcap_{j \in I(n, x)} U_{n, x, j}
+\]
+(interpreted as $X$ if $I(n, x) = \emptyset$). Each $V(n, x)$ is an open neighbourhood of $x$, so $\{V(n, x) : x \in X\}$ is an open cover of the nonempty space $X$ for every $n \in \N$.
+
+By the Rothberger property of $X$, there exists a sequence $(a_n)_{n \in \N}$ in $X$ with $\bigcup_{n \in \N} V(n, a_n) = X$. Since $K$ is compact, there is a finite set $F \subseteq \N$ with $K \subseteq \bigcup_{n \in F} V(n, a_n)$. Set
+\[
+  I \;=\; \bigcup_{n \in F} \{\pair{n}{j} : j \in I(n, a_n)\},
+  \qquad
+  U_{\pair{n}{j}} \;=\; U_{n, a_n, j} \quad (n, j \in \N).
+\]
+Then $I$ is finite, $U_i \in \U_i$ for every $i \in \N$, and every $U_i$ with $i \in I$ contains $E$. Given any $(r + 1)$-tuple $(y_0, y_1, \dots, y_r) \in K^{r+1}$, choose $n \in F$ with $y_0 \in V(n, a_n)$. By the inductive hypothesis for $(n, a_n)$, there is $j \in I(n, a_n)$ such that $\{y_1, \dots, y_r\} \subseteq U_{n, a_n, j} = U_{\pair{n}{j}}$. Because $y_0 \in V(n, a_n) \subseteq U_{\pair{n}{j}}$ and $\pair{n}{j} \in I$, we have $\{y_0, y_1, \dots, y_r\} \subseteq U_{\pair{n}{j}}$, completing the induction.
+\end{proof}
+
+\begin{theorem}\label{thm:omega-rothberger}
+Every space that is both Rothberger and $k$-Rothberger is $\omega$-Rothberger.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be Rothberger and $k$-Rothberger. For $r \in \N$ and a sequence $\U = (\U_j)_{j \in \N}$ of $\omega$-covers of $X$, call a subset $V \subseteq X$ \emph{$r$-suitable} for $\U$ if there exist $U_j \in \U_j$ ($j \in \N$) such that every $r$-tuple in $V^r$ has all of its coordinates in a single $U_j$.
+
+We first show that every compact subset $K \subseteq X$ is contained in an $r$-suitable open set $V$. Apply \cref{prop:compact-tuples} with $E = \emptyset$ to obtain choices $U_j \in \U_j$ ($j \in \N$) and a finite set $I \subseteq \N$ such that every $r$-tuple in $K^r$ lies in some $U_j$ ($j \in I$). For each $x \in K$, set
+\[
+  W_x \;=\; \bigcap \{U_j : j \in I \text{ and } x \in U_j\}
+\]
+(interpreted as $X$ if no $U_j$ with $j \in I$ contains $x$), and put $V = \bigcup_{x \in K} W_x$. Since $I$ is finite, each $W_x$ is an open neighbourhood of $x$, so $V$ is open and $K \subseteq V$. Given any $r$-tuple $(z_1, \dots, z_r) \in V^r$, pick $x_1, \dots, x_r \in K$ with $z_t \in W_{x_t}$ for $1 \le t \le r$. By the property of $I$, there is $j \in I$ with $\{x_1, \dots, x_r\} \subseteq U_j$. Then $W_{x_t} \subseteq U_j$ for each $t$, so $\{z_1, \dots, z_r\} \subseteq U_j$. Thus $V$ is $r$-suitable for $\U$.
+
+Next, for fixed $r \in \N$ and any sequence $(\U_i)_{i \in \N}$ of $\omega$-covers of $X$, let $\V_n$ ($n \in \N$) be the family of all open subsets of $X$ that are $r$-suitable for the subsequence $(\U_{\pair{n}{j}})_{j \in \N}$. By the preceding paragraph, every compact subset of $X$ is contained in some member of $\V_n$ (so $\V_n$ is nonempty). We claim that there exist $V_n \in \V_n$ ($n \in \N$) such that every compact subset of $X$ is contained in some $V_n$: if $X \in \V_m$ for some $m$, take $V_m = X$ and pick arbitrary $V_n \in \V_n$ for $n \neq m$; otherwise every $\V_n$ is a $k$-cover of $X$, and the $k$-Rothberger property produces $(V_n)_{n \in \N}$. For each $n$, choose $(f_n(j))_{j \in \N}$ with $f_n(j) \in \U_{\pair{n}{j}}$ witnessing that $V_n$ is $r$-suitable for $(\U_{\pair{n}{j}})_{j \in \N}$, and put $U_{\pair{n}{j}} = f_n(j)$. Given any $r$-tuple $(z_1, \dots, z_r) \in X^r$, the finite set $\{z_1, \dots, z_r\}$ is compact, hence contained in some $V_n$, so $\{z_1, \dots, z_r\} \subseteq U_{\pair{n}{j}}$ for some $j \in \N$. Thus $X$ itself is $r$-suitable for $(\U_i)_{i \in \N}$.
+
+Finally, given an arbitrary sequence $(\U_i)_{i \in \N}$ of $\omega$-covers of $X$, apply the preceding step for each $r \in \N$ to the subsequence $(\U_{\pair{r}{j}})_{j \in \N}$ to obtain $U_{\pair{r}{j}} \in \U_{\pair{r}{j}}$ such that every $r$-tuple in $X^r$ lies in some $U_{\pair{r}{j}}$. Because every finite subset of $X$ of cardinality $r$ is the set of coordinates of an $r$-tuple in $X^r$, the family $\{U_i : i \in \N\}$ covers every finite subset of $X$.
+\end{proof}
+
+\begin{remark}
+Combining \cref{cor:small-k-rothberger} and \cref{thm:omega-rothberger} shows immediately that every $k$-Rothberger space of cardinality strictly less than $\cont$ is both Rothberger and $\omega$-Rothberger.
+\end{remark}
+
+\section{Upgrading Strategic Menger to Strategic Rothberger}\label{sec:strategies}
+
+We now turn from selection principles to winning strategies in the Menger and Rothberger games. Telg\'arsky~\cite{Telgarsky1984} analyzed winning strategies for Player~II in $\Gfin(\Ocov, \Ocov)$ by forming, at each finite history $h$, the intersection $K_h$ of the closures of the strategy's responses to all possible next covers. In regular spaces, $K_h$ is automatically compact. Without regularity, compactness of $K_h$ is captured directly by a dense-finite covering condition on closed sets.
+
+\begin{theorem}\label{thm:strategic-upgrade}
+Let $X$ be a strategically Menger space satisfying both of the following conditions:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item every closed subset $S \subseteq X$ such that every open cover $\V$ of $X$ has a finite subfamily $\mathcal{D} \subseteq \V$ with $S \subseteq \cl{\bigcup \mathcal{D}}$ is compact;
+  \item for every compact subset $K \subseteq X$ and every sequence $(\U_n)_{n \in \N}$ of open covers of $X$, there exist $U_n \in \U_n$ ($n \in \N$) with $K \subseteq \bigcup_{n \in \N} U_n$.
+\end{enumerate}
+Then $X$ is strategically Rothberger.
+\end{theorem}
+
+\begin{proof}
+By the strategy-reduction equivalence~\eqref{eq:strategy-reduction} from~\cite{TBE-J-00072}, because $X$ is already strategically Menger, it suffices to prove that $X$ is Rothberger. Note also that $X$ is Menger and therefore Lindel\"of.
+
+Fix a winning strategy $\sigma$ for Player~II in $\Gfin(\Ocov, \Ocov)$, and let $(\U_i)_{i \in \N}$ be any sequence of open covers of $X$. For any finite sequence $h = (\W_0, \dots, \W_{n-1})$ of open covers of $X$ and any next open cover $\V \in \Ocov$, write $R(h, \V) = \bigcup \sigma(\W_0, \dots, \W_{n-1}, \V)$ for the union of the finitely many sets selected by $\sigma$ at turn $n$, and define
+\[
+  K_h \;=\; \bigcap_{\V \in \Ocov} \cl{R(h, \V)}.
+\]
+Then $K_h$ is closed in $X$, and for every $\V \in \Ocov$ the finite subfamily $\mathcal{D} = \sigma(\W_0, \dots, \W_{n-1}, \V) \subseteq \V$ satisfies $K_h \subseteq \cl{\bigcup \mathcal{D}}$. By~(i), $K_h$ is compact.
+
+Fix a bijection $\Phi : \N^{<\omega} \times \N \to \N$, partitioning $\N$ into pairwise disjoint infinite blocks $B_s = \{\Phi(s, j) : j \in \N\}$ indexed by finite sequences $s \in \N^{<\omega}$. We define by recursion on the length $\card{s}$ of $s \in \N^{<\omega}$:
+\begin{itemize}
+  \item a finite legal history $h(s) \in \Ocov^{\card{s}}$ (starting with the empty history $h(\emptyset) = ()$),
+  \item choices $U_{\Phi(s, j)} \in \U_{\Phi(s, j)}$ ($j \in \N$) whose open union $G_s = \bigcup_{j \in \N} U_{\Phi(s, j)}$ contains $K_{h(s)}$, and
+  \item a sequence $(\V_{s, k})_{k \in \N}$ of open covers of $X$ such that
+  \begin{equation}\label{eq:node-children}
+    X \setminus G_s \;\subseteq\; \bigcup_{k \in \N} \bigl(X \setminus \cl{R(h(s), \V_{s, k})}\bigr),
+  \end{equation}
+\end{itemize}
+setting $h(s \frown k) = h(s) \frown \V_{s, k}$ for every $k \in \N$. To carry out the step at node $s$ once $h(s)$ is defined, apply~(ii) to the compact set $K_{h(s)}$ and the sequence $(\U_{\Phi(s, j)})_{j \in \N}$ to obtain choices $U_{\Phi(s, j)} \in \U_{\Phi(s, j)}$ whose open union $G_s$ contains $K_{h(s)}$. The complement $X \setminus G_s$ is closed in the Lindel\"of space $X$, hence is Lindel\"of, and satisfies
+\[
+  X \setminus G_s \;\subseteq\; X \setminus K_{h(s)} \;=\; \bigcup_{\V \in \Ocov} \bigl(X \setminus \cl{R(h(s), \V)}\bigr).
+\]
+Because $\Ocov$ is nonempty (as $\U_0 \in \Ocov$), Lindel\"ofness of $X \setminus G_s$ supplies a countable sequence $(\V_{s, k})_{k \in \N}$ in $\Ocov$ satisfying~\eqref{eq:node-children}.
+
+Since $\Phi$ is a bijection, this defines a choice $U_i \in \U_i$ for every $i \in \N$. We claim that $\bigcup_{i \in \N} U_i = X$. Suppose towards a contradiction that some $x \in X$ lies outside $\bigcup_{i \in \N} U_i$. Then $x \in X \setminus G_s$ for every $s \in \N^{<\omega}$. Using~\eqref{eq:node-children}, construct an infinite sequence $(k_n)_{n \in \N}$ in $\N$ recursively by setting $s_0 = \emptyset$, choosing $k_n \in \N$ so that
+\[
+  x \;\notin\; \cl{R(h(s_n), \V_{s_n, k_n})},
+\]
+and putting $s_{n+1} = s_n \frown k_n$. Let $\W_n = \V_{s_n, k_n} \in \Ocov$ for each $n \in \N$. By induction on $n$, we have $h(s_n) = (\W_0, \dots, \W_{n-1})$, so at inning $n$ of the play $(\W_0, \W_1, \dots)$ against $\sigma$, the union of Player~II's chosen sets is precisely $R(h(s_n), \W_n) \subseteq \cl{R(h(s_n), \W_n)}$, which omits $x$. Hence $x \notin \bigcup_{n \in \N} \bigcup \sigma(\W_0, \dots, \W_n)$, contradicting that $\sigma$ wins $\Gfin(\Ocov, \Ocov)$. Thus $X$ is Rothberger, and therefore strategically Rothberger.
+\end{proof}
+
+We now establish hypothesis~(i) of \cref{thm:strategic-upgrade} in two separation-free settings: paracompact spaces and collectionwise Hausdorff $D$-spaces.
+
+\begin{lemma}\label{lem:paracompact-compact}
+Let $X$ be a paracompact space. If $S \subseteq X$ is closed and every open cover $\V$ of $X$ has a finite subfamily $\mathcal{D} \subseteq \V$ with $S \subseteq \cl{\bigcup \mathcal{D}}$, then $S$ is compact.
+\end{lemma}
+
+\begin{proof}
+Let $(U_i)_{i \in I}$ be a family of open subsets of $X$ covering $S$. Then $\{U_i : i \in I\} \cup \{X \setminus S\}$ is an open cover of $X$. By paracompactness, choose a locally finite open refinement $\mathcal{R}$ covering $X$, and let
+\[
+  \mathcal{R}_S \;=\; \{R \in \mathcal{R} : R \subseteq U_i \text{ for some } i \in I\}.
+\]
+Because no point of $S$ belongs to $X \setminus S$, every $x \in S$ lies in some $R \in \mathcal{R}_S$; fix for each $R \in \mathcal{R}_S$ an index $i(R) \in I$ with $R \subseteq U_{i(R)}$.
+
+Let $\W$ be the family of all open subsets $W \subseteq X$ such that $\{R \in \mathcal{R}_S : R \cap W \neq \emptyset\}$ is finite. Since $\mathcal{R}$ is locally finite in $X$, $\W$ is an open cover of $X$. By hypothesis, there exists a finite subfamily $\mathcal{D} \subseteq \W$ with $S \subseteq \cl{\bigcup \mathcal{D}}$. The set
+\[
+  \mathcal{F} \;=\; \bigl\{R \in \mathcal{R}_S : R \cap \textstyle\bigcup \mathcal{D} \neq \emptyset\bigr\}
+\]
+is finite, being a finite union of finite sets. For any $x \in S$, choose $R \in \mathcal{R}_S$ with $x \in R$. Since $R$ is an open neighbourhood of $x \in \cl{\bigcup \mathcal{D}}$, we have $R \cap \bigcup \mathcal{D} \neq \emptyset$, so $R \in \mathcal{F}$ and $x \in U_{i(R)}$. Thus $\{U_{i(R)} : R \in \mathcal{F}\}$ is a finite subcover of $S$.
+\end{proof}
+
+\begin{corollary}\label{cor:small-cp-strategic}
+Every countably paracompact, strategically Menger space of cardinality strictly less than $\cont$ is strategically Rothberger.
+\end{corollary}
+
+\begin{proof}
+Because $X$ is strategically Menger, it is Menger and hence Lindel\"of; being both Lindel\"of and countably paracompact, $X$ is paracompact. Therefore \cref{lem:paracompact-compact} supplies hypothesis~(i) of \cref{thm:strategic-upgrade}, while \cref{thm:select-small-compact} supplies hypothesis~(ii).
+\end{proof}
+
+Our second criterion operates in collectionwise Hausdorff $D$-spaces without assuming $T_1$; remarkably, the $D$-space property itself guarantees that every point specializes to a closed point.
+
+\begin{lemma}\label{lem:cwh-d-compact}
+Let $X$ be a collectionwise Hausdorff $D$-space. If $S \subseteq X$ is closed and every open cover $\V$ of $X$ has a finite subfamily $\mathcal{D} \subseteq \V$ with $S \subseteq \cl{\bigcup \mathcal{D}}$, then $S$ is compact.
+\end{lemma}
+
+\begin{proof}
+We establish the conclusion in four short steps.
+
+\emph{Step 1: Closed specializations.} For every $x \in X$, there exists $p \in \cl{\{x\}}$ such that $\{p\}$ is closed in $X$. Indeed, put $C = \cl{\{x\}}$ and define an open neighbourhood assignment $N$ on $X$ by $N(y) = X$ if $y \in C$ and $N(y) = X \setminus C$ if $y \notin C$. Because $X$ is a $D$-space, there is a closed discrete subset $D \subseteq X$ with $\bigcup_{d \in D} N(d) = X$. Pick $p \in D$ with $x \in N(p)$. Since $x \in C$, we cannot have $N(p) = X \setminus C$, so $p \in C = \cl{\{x\}}$. Moreover, $\{p\}$ is closed in $X$: any $z \in \cl{\{p\}}$ belongs to the closed set $D$ and therefore has an open neighbourhood $O$ with $O \cap D = \{z\}$; since $z \in \cl{\{p\}}$, we have $p \in O \cap D = \{z\}$, so $z = p$.
+
+\emph{Step 2: Local finiteness of closures against closed discrete sets.} For every closed discrete subset $D \subseteq X$ and every $x \in X$, there exists an open neighbourhood $W$ of $x$ such that $D \cap \cl{W}$ is finite. By Step~1, pick $p \in \cl{\{x\}}$ with $\{p\}$ closed in $X$. Then $E = D \cup \{p\}$ is closed and discrete in $X$: if $p \in D$, then $E = D$ is already closed and discrete; otherwise, every $y \in D$ has an open neighbourhood $O$ with $O \cap D = \{y\}$, whence $O \setminus \{p\}$ is open (as $\{p\}$ is closed) and satisfies $(O \setminus \{p\}) \cap E = \{y\}$, while $X \setminus D$ is open and satisfies $(X \setminus D) \cap E = \{p\}$. By collectionwise Hausdorffness, choose pairwise disjoint open sets $(U_e)_{e \in E}$ with $e \in U_e$ for every $e \in E$. Because $p \in \cl{\{x\}}$ and $U_p$ is an open neighbourhood of $p$, we have $x \in U_p$. On the other hand, for every $y \in D \setminus \{p\}$, $U_y$ is an open neighbourhood of $y$ disjoint from $U_p$, so $y \notin \cl{U_p}$. Thus $D \cap \cl{U_p} \subseteq \{p\}$ is finite, and $W = U_p$ works.
+
+\emph{Step 3: Finiteness of closed discrete subsets of $S$.} Let $D \subseteq S$ be closed and discrete in $X$. By Step~2, the family
+\[
+  \U \;=\; \{W \subseteq X : W \text{ is open and } D \cap \cl{W} \text{ is finite}\}
+\]
+is an open cover of $X$. By hypothesis, there exists a finite subfamily $\mathcal{D} \subseteq \U$ with $S \subseteq \cl{\bigcup \mathcal{D}} = \bigcup_{W \in \mathcal{D}} \cl{W}$. Hence
+\[
+  D \;=\; D \cap S \;\subseteq\; \bigcup_{W \in \mathcal{D}} (D \cap \cl{W}),
+\]
+which is a finite union of finite sets; thus $D$ is finite.
+
+\emph{Step 4: Compactness of $S$.} Let $(U_i)_{i \in I}$ be a family of open subsets of $X$ covering $S$. If $S = \emptyset$ then the empty subcover works; otherwise, for each $y \in S$ choose $j(y) \in I$ with $y \in U_{j(y)}$. Define an open neighbourhood assignment $N$ on $X$ by $N(y) = U_{j(y)}$ for $y \in S$ and $N(y) = X \setminus S$ for $y \notin S$. Since $X$ is a $D$-space, there exists a closed discrete subset $D \subseteq X$ with $\bigcup_{d \in D} N(d) = X$. Then $D \cap S$ is a closed discrete subset of $X$ contained in $S$, hence finite by Step~3. For every $y \in S$, choose $d \in D$ with $y \in N(d)$; we must have $d \in S$ (otherwise $N(d) = X \setminus S$ omits $y$), so $d \in D \cap S$ and $y \in U_{j(d)}$. Therefore $\{U_{j(d)} : d \in D \cap S\}$ is a finite subcover of $S$.
+\end{proof}
+
+\begin{corollary}\label{cor:small-cwh-strategic}
+Every collectionwise Hausdorff $D$-space of cardinality strictly less than $\cont$ that is strategically Menger is strategically Rothberger.
+\end{corollary}
+
+\begin{proof}
+Combine \cref{lem:cwh-d-compact}, \cref{thm:select-small-compact}, and \cref{thm:strategic-upgrade}.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

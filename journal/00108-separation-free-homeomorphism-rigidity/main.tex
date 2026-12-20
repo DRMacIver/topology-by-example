@@ -1,0 +1,570 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\HH}{\mathrm{H}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\qc}{\operatorname{qc}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\one}{\mathrm{id}}
+\newcommand{\gap}{\operatorname{gap}}
+
+\title[Separation-free homeomorphism rigidity]{Separation-Free Rigidity of Homeomorphism Groups via Clopen Sets, Point Stabilizers, and Cut Points}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and GPT-6.3 Astra}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+Without imposing separation axioms, elementary topological decompositions strongly constrain the self-homeomorphism group $\HH(X)$ of a space $X$. First, if $\HH(X)$ is abelian, then every $\HH(X)$-orbit meets at most two quasicomponents (a bound sharp at $2$); consequently, whenever $\HH(X)$ is abelian and either all orbits are open or there are only finitely many orbits, every connected component of $X$ is open, and in the strongly zero-dimensional finite-orbit case $X$ is pseudocompact. Second, if some point $x \in X$ has trivial stabilizer, then every clopen subset missing $x$ meets each $\HH(X)$-orbit in at most one point, and if any homeomorphism $g$ carries $x$ across a clopen partition, then $\HH(X) = \{\one, g\}$ has order $2$. In particular, a disconnected space admitting both a fixed-point-free homeomorphism and a trivial point stabilizer has $\card{\HH(X)} = 2$. Consequently, every point stabilizer is nontrivial in any disconnected space without isolated points that has open orbits or finitely many orbits; in any disconnected space admitting a fixed-point-free homeomorphism whose group $\HH(X)$ is infinite or nonabelian; in any totally separated space with infinite $\HH(X)$; and in any $R_0$ space of cardinality at least $3$ with an isolated point and a fixed-point-free homeomorphism. Likewise, if $X$ is not $T_0$ and some point $x$ has trivial stabilizer, then there exists a distinct point $y$ topologically indistinguishable from $x$ such that $\HH(X) = \{\one, \tau_{x,y}\}$ has order $2$. Third, in any connected space with a torsion homeomorphism group, no cut point can separate two points of its own orbit; combined with a finite-colouring theorem for rooted cut-point spaces, this forces every cut-point space with torsion homeomorphism group to have infinitely many orbits. Finally, patching homeomorphisms across a cut point yields stabilizer and fixed-point obstructions under torsion, abelian, and semiregular locally path connected hypotheses.
+\end{abstract}
+\JournalMasthead{TBE-J-00108}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6 and GPT-6.3 Astra, directed by David R.\ MacIver and Deklan Webster. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00108/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Classical investigations of homeomorphism groups---including de~Groot's realization of abstract groups as homeomorphism groups~\cite{deGroot}, Barit and Renaud's nonexistence theorem for locally compact uniquely homogeneous spaces~\cite{BaritRenaud}, van~Mill's connected abelian uniquely homogeneous group~\cite{Mill}, Arhangel'skii and van~Mill's study of uniquely homogeneous spaces~\cite{ArhangelskiiMill}, and Whyburn's analysis of cut points~\cite{Whyburn}---typically assume metric, compact Hausdorff, or at least $T_1$ topologies. Yet a wide range of rigidity phenomena for the self-homeomorphism group $\HH(X)$ persist in completely arbitrary topological spaces, with no separation axioms whatever.
+
+The common mechanism behind the results of this paper is the interaction between global algebraic or dynamical constraints on $\HH(X)$ (commutativity, trivial point stabilizers, torsion, or orbit finiteness) and localized homeomorphisms produced by three elementary topological features: clopen sets, pairs of topologically indistinguishable points, and cut points. In the companion study~\cite{TBE104}, clopen exchanges were used to characterize the homeomorphism group of an explicit topological sum $X \sqcup Y$ in terms of its summands. Here we analyze intrinsic obstructions inside a single arbitrary space $X$, without decomposing $X$ as a sum of prescribed pieces, and extend the localized pasting technique from clopen partitions to non-$T_0$ transpositions and cut-point separations.
+
+Our results fall into three main themes:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Abelian groups and quasicomponents} (\cref{sec:abelian}). Whenever $\HH(X)$ is abelian, every $\HH(X)$-orbit meets at most two quasicomponents (\cref{thm:two-quasi}), a bound sharp at $2$. It follows that if $\HH(X)$ is abelian and either every orbit is open or there are only finitely many orbits, then every connected component of $X$ is open (\cref{thm:open-comp}); if in addition $X$ is strongly zero-dimensional with finitely many orbits, then $X$ is pseudocompact (\cref{cor:pseudocompact}).
+  \item \emph{Trivial point stabilizers in disconnected and non-$T_0$ spaces} (\cref{sec:stabilizers}). If some point $x \in X$ has trivial stabilizer in $\HH(X)$, then every clopen subset missing $x$ meets each $\HH(X)$-orbit in at most one point (\cref{thm:clopen-inj}), and if any homeomorphism $g$ moves $x$ into a clopen set missing $x$, then $\HH(X) = \{\one, g\}$ has order $2$ (\cref{thm:crossing-two}). Consequently, any disconnected space admitting both a fixed-point-free homeomorphism and a trivial point stabilizer has $\card{\HH(X)} = 2$ (\cref{cor:atmost-two}); together, these yield six sufficient conditions for every point stabilizer to be nontrivial (\cref{cor:disconnected-stab}). A parallel collapse occurs below $T_0$: if $X$ fails $T_0$ and some point $x$ has trivial stabilizer, then there exists a distinct point $y$ topologically indistinguishable from $x$ such that $\HH(X) = \{\one, \tau_{x,y}\}$ has order $2$ (\cref{thm:non-t0}). We also record elementary stabilizer bounds for homogeneous, rigid, and countable dense homogeneous spaces (\cref{prop:stab-basic}).
+  \item \emph{Cut points, torsion groups, and stabilizer obstructions} (\cref{sec:cut-torsion,sec:cut-stab}). Following Whyburn~\cite{Whyburn} and Honari and Bahrampour~\cite{HonariBahrampour}, we work with cut points without separation axioms. In any connected space with a torsion homeomorphism group, no cut point can separate two points of its own orbit (\cref{thm:no-self-cut}). On the other hand, in any cut-point space, every finite colouring admits a cut point separating two points of its own colour (\cref{thm:mono-cut}). Combining these shows that every cut-point space with a torsion homeomorphism group has infinitely many orbits (\cref{cor:cut-point-torsion}). Under abelian torsion actions on a connected space with finitely many orbits and no isolated points, patching across a cut point forces every cut point to be globally fixed (\cref{thm:abelian-torsion-cut}). Without commutativity, in a connected space with finitely many orbits and no isolated points, either a globally fixed cut point or the existence of a cut point under a torsion group forces every point stabilizer to be nontrivial (\cref{thm:cut-stab}). Finally, dropping torsion for arbitrary abelian groups on connected, locally connected, nowhere locally compact spaces with finitely many orbits, a moving cut point generates an open interval densely crossed by its translates (\cref{thm:orbit-interval}), which under local path connectedness and semiregularity yields a contradiction and again forces every cut point to be globally fixed (and, when $X$ has a cut point, every point stabilizer to be nontrivial; \cref{thm:semiregular-cut}).
+\end{enumerate}
+
+\section{Preliminaries and localized pasting lemmas}\label{sec:prelim}
+
+Throughout the paper, $X$ denotes an arbitrary topological space with no separation axioms assumed unless stated explicitly. Let $\HH(X)$ be the group of all self-homeomorphisms of $X$ under composition, written $fg = f \circ g$ (so the right factor acts first), with identity element $\one$. For $x \in X$, the \emph{orbit} of $x$ is $\HH(X)x = \{g(x) : g \in \HH(X)\}$, and the \emph{point stabilizer} of $x$ is
+\[
+  \Stab(x) \;=\; \{e \in \HH(X) : e(x) = x\}.
+\]
+We say that $x$ has \emph{trivial stabilizer} if $\Stab(x) = \{\one\}$, and \emph{nontrivial stabilizer} otherwise. Notice that $\Stab(x) = \{\one\}$ if and only if the evaluation map $\HH(X) \to X$, $e \mapsto e(x)$, is injective: indeed, $e(x) = g(x)$ implies $g^{-1}e \in \Stab(x)$. Moreover, for any $g \in \HH(X)$ we have $\Stab(g(x)) = g\Stab(x)g^{-1}$, so triviality of stabilizers is constant along orbits.
+
+We say that $X$ has \emph{open orbits} if every orbit $\HH(X)x$ is open in $X$, and has \emph{finitely many orbits} if the quotient set $X / \HH(X)$ of orbits is finite. A space $X$ is \emph{homogeneous} if $\HH(X)$ acts transitively on $X$, \emph{uniquely homogeneous} if for all $x, y \in X$ there is a unique $h \in \HH(X)$ with $h(x) = y$, and \emph{rigid} if $\HH(X) = \{\one\}$. It has the \emph{homeomorphism fixed-point property} if every $h \in \HH(X)$ has at least one fixed point; failing this property means $X$ admits a fixed-point-free homeomorphism. A group $G$ is \emph{torsion} if every $g \in G$ has finite positive order ($g^n = \one$ for some integer $n \ge 1$).
+
+A subset $U \subseteq X$ is \emph{clopen} if it is both closed and open. A space $X$ is \emph{connected} if it admits no partition into two nonempty disjoint open sets (equivalently, no nonempty proper clopen subset; note that the empty space is vacuously connected under this convention, and a space is \emph{disconnected} precisely when it possesses a nonempty proper clopen subset). A subset $S \subseteq X$ is \emph{connected} if it is connected in the subspace topology. The \emph{connected component} of $x \in X$ is the largest connected subset containing $x$, and the \emph{quasicomponent} of $x$ is the intersection of all clopen subsets containing $x$:
+\[
+  \qc(x) \;=\; \bigcap \{\,U \subseteq X : U \text{ is clopen and } x \in U\,\}.
+\]
+A space $X$ is \emph{totally separated} if any two distinct points are separated by a clopen set (equivalently, $\qc(x) = \{x\}$ for all $x \in X$). Two points $x, y \in X$ are \emph{topologically indistinguishable} (written $x \equiv y$) if every open set contains either both $x$ and $y$ or neither (equivalently, $\cl{\{x\}} = \cl{\{y\}}$). A space $X$ is \emph{$T_0$} if $x \equiv y$ implies $x = y$, and \emph{$R_0$} if $x \in \cl{\{y\}}$ implies $y \in \cl{\{x\}}$ for all $x, y \in X$ (equivalently, every open set containing $x$ contains $\cl{\{x\}}$). A point $x \in X$ is \emph{isolated} if $\{x\}$ is open in $X$.
+
+A \emph{separated pair} in $X$ consists of subsets $A, B \subseteq X$ such that $A \cap \cl{B} = \varnothing$ and $\cl{A} \cap B = \varnothing$. A subset $S \subseteq X$ is disconnected if and only if $S = A \cup B$ for nonempty subsets $A, B$ forming a separated pair: if closed sets $F_1, F_2$ cover $S$ with $S \cap F_1 \cap F_2 = \varnothing$ and neither containing $S$, then $A = S \cap F_1$ and $B = S \cap F_2$ are nonempty separated sets with $A \cup B = S$; conversely, if $S = A \cup B$ with $(A, B)$ separated and nonempty, then $S \subseteq \cl{A} \cup \cl{B}$ with $S \cap \cl{A} \cap \cl{B} = \varnothing$ witnesses that $S$ is disconnected. In particular, any connected subset $C \subseteq A \cup B$ satisfies $C \subseteq A$ or $C \subseteq B$. A point $p$ of a connected space $X$ is a \emph{cut point} if $X \setminus \{p\}$ is disconnected. A \emph{cut-point space} is a nonempty connected space in which every point is a cut point~\cite{HonariBahrampour}.
+
+We collect four elementary localized pasting and finiteness lemmas that are used repeatedly throughout the paper. The first is the clopen-transposition construction (cf.~\cite[proof of Theorem~3.6]{Matui} and~\cite[proof of Lemma~2.1]{TBE104}).
+
+\begin{lemma}[Clopen transposition]\label{lem:clopen-swap}
+Let $A \subseteq X$ be clopen and let $g \in \HH(X)$ satisfy $A \cap g(A) = \varnothing$. Then the map $k : X \to X$ defined by
+\[
+  k(z) \;=\;
+  \begin{cases}
+    g(z) & \text{if } z \in A, \\
+    g^{-1}(z) & \text{if } z \in g(A), \\
+    z & \text{if } z \notin A \cup g(A)
+  \end{cases}
+\]
+belongs to $\HH(X)$ and satisfies $k^2 = \one$.
+\end{lemma}
+
+\begin{proof}
+Since $g$ is a homeomorphism, $g(A) = (g^{-1})^{-1}(A)$ is clopen in $X$. Thus $A$, $g(A)$, and $X \setminus (A \cup g(A))$ form a partition of $X$ into pairwise disjoint clopen sets. Because $k$ agrees with a continuous map on each piece of an open cover, $k$ is continuous. Direct inspection on the three pieces shows $k(k(z)) = z$ for all $z \in X$, so $k \in \HH(X)$ with $k^{-1} = k$.
+\end{proof}
+
+\begin{lemma}[Indistinguishable transposition]\label{lem:indist-swap}
+If $x, y \in X$ are topologically indistinguishable, then the transposition $\tau_{x,y} : X \to X$ swapping $x$ and $y$ and fixing every $z \notin \{x, y\}$ belongs to $\HH(X)$.
+\end{lemma}
+
+\begin{proof}
+Clearly $\tau_{x,y}$ is an involution. For any open set $U \subseteq X$, because $x \in U \iff y \in U$, we have $\tau_{x,y}^{-1}(U) = U$, which is open. Hence $\tau_{x,y} \in \HH(X)$.
+\end{proof}
+
+\begin{lemma}[Boundary-agreement pasting]\label{lem:piecewise}
+Let $D \subseteq X$ be arbitrary and let $f, g : X \to X$ be continuous maps such that $f(z) = g(z)$ for every $z \in \bd D = \cl{D} \setminus \Int(D)$. Then the piecewise map $k : X \to X$ given by $k(z) = f(z)$ for $z \in D$ and $k(z) = g(z)$ for $z \notin D$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Let $U \subseteq X$ be open and let $z \in k^{-1}(U)$. If $z \in \Int(D)$, then $\Int(D) \cap f^{-1}(U)$ is an open neighbourhood of $z$ contained in $k^{-1}(U)$. If $z \in X \setminus \cl{D}$, then $(X \setminus \cl{D}) \cap g^{-1}(U)$ is an open neighbourhood of $z$ contained in $k^{-1}(U)$. Finally, if $z \in \bd D$, then $f(z) = g(z) = k(z) \in U$, so $f^{-1}(U) \cap g^{-1}(U)$ is an open neighbourhood of $z$ contained in $k^{-1}(U)$. Hence $k^{-1}(U)$ is open.
+\end{proof}
+
+\begin{lemma}[Isolated point from orbit-injective open set]\label{lem:isolated-open}
+Suppose $X$ has finitely many $\HH(X)$-orbits and admits a nonempty open set $U \subseteq X$ meeting each $\HH(X)$-orbit in at most one point. Then $X$ has an isolated point (lying in $U$).
+\end{lemma}
+
+\begin{proof}
+Because $U$ injects into the finite quotient $X / \HH(X)$, the set $U$ is finite. Consequently the family $\mathcal{V} = \{W \subseteq U : W \text{ is open and nonempty}\}$ is finite and nonempty (as $U \in \mathcal{V}$), so it contains a minimal element $W$ with respect to inclusion. Pick $x \in W$. For every open set $O \subseteq X$ meeting $W$, the intersection $W \cap O$ belongs to $\mathcal{V}$ and is contained in $W$, so minimality forces $W \subseteq O$. Thus every $y \in W$ belongs to the exact same open sets as $x$, i.e., $y \equiv x$. By \cref{lem:indist-swap}, the transposition $\tau_{y,x}$ belongs to $\HH(X)$, so $y$ and $x$ lie in the same orbit. Since $x, y \in W \subseteq U$ and $U$ meets each orbit at most once, $y = x$. Therefore $W = \{x\}$ is open, so $x$ is an isolated point of $X$.
+\end{proof}
+
+\section{Abelian homeomorphism groups and quasicomponents}\label{sec:abelian}
+
+We first show that commutativity of $\HH(X)$ imposes a universal bound of $2$ on the number of quasicomponents met by any single orbit, without any separation or finiteness assumption on $X$.
+
+\begin{theorem}\label{thm:two-quasi}
+Let $X$ be a topological space with $\HH(X)$ abelian. Then for every $x \in X$ there exists $y \in X$ such that
+\[
+  \HH(X)x \;\subseteq\; \qc(x) \cup \qc(y).
+\]
+In other words, every $\HH(X)$-orbit meets at most two quasicomponents of $X$.
+\end{theorem}
+
+\begin{proof}
+Fix $x \in X$. If $g(x) \in \qc(x)$ for every $g \in \HH(X)$, we may take $y = x$. Otherwise choose $g \in \HH(X)$ with $g(x) \notin \qc(x)$, so there is a clopen set $U \subseteq X$ such that $x \in U$ and $g(x) \notin U$. Set $y = g(x)$. We claim that $f(x) \in \qc(x) \cup \qc(y)$ for every $f \in \HH(X)$.
+
+Suppose towards a contradiction that $f(x) \notin \qc(x)$ and $f(x) \notin \qc(y)$ for some $f \in \HH(X)$. Then there exist clopen sets $S, T \subseteq X$ such that $x \in S$, $f(x) \notin S$, $g(x) \in T$, and $f(x) \notin T$. Define
+\[
+  A \;=\; (U \cap S) \cap g^{-1}\bigl((X \setminus U) \cap T\bigr).
+\]
+Because $U, S, X \setminus U, T$ are clopen and $g$ is a homeomorphism, $A$ is clopen in $X$. Moreover $A \cap g(A) = \varnothing$: for any $z \in A$, we have $g(z) \in X \setminus U$, whereas every point of $A$ lies in $U$. Let $k \in \HH(X)$ be the clopen transposition of \cref{lem:clopen-swap} exchanging $A$ and $g(A)$ via $g$ and $g^{-1}$.
+
+By construction, $x \in U \cap S$ and $g(x) \in (X \setminus U) \cap T$, so $x \in A$ and hence $k(x) = g(x)$. On the other hand, $f(x) \notin S$ implies $f(x) \notin A$, and $f(x) \notin T$ implies $g^{-1}(f(x)) \notin A$ (since $g(A) \subseteq T$); thus $k(f(x)) = f(x)$. Because $\HH(X)$ is abelian,
+\[
+  f(g(x)) \;=\; f(k(x)) \;=\; k(f(x)) \;=\; f(x).
+\]
+By injectivity of $f$, we obtain $g(x) = x \in U$, contradicting $g(x) \notin U$.
+\end{proof}
+
+\begin{remark}[Sharpness and comparison]\label{rem:two-quasi}
+The bound of $2$ in \cref{thm:two-quasi} is sharp: on the two-point discrete space $\{0, 1\}$, the group $\HH(\{0, 1\}) \cong \Z / 2\Z$ is abelian and its unique orbit meets both singletons (the two quasicomponents). More generally, for any two rigid spaces $X$ and $Y$, the sum $X \sqcup Y$ has abelian homeomorphism group, and every orbit meeting both summands has size $2$ (meeting two distinct quasicomponents)~\cite{TBE104}. At the opposite extreme, the bound restricts only the number of \emph{quasicomponents} met by an orbit, not the orbit's cardinality: van~Mill's connected abelian topological group~\cite{Mill} has abelian homeomorphism group (consisting solely of translations) with a single infinite orbit lying inside a single quasicomponent.
+\end{remark}
+
+We next recall the standard relationship between quasicomponents and connected components when quasicomponents are locally finite.
+
+\begin{lemma}\label{lem:quasi-open-conn}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every quasicomponent $\qc(x)$ is closed, and $y \in \qc(x)$ implies $\qc(y) = \qc(x)$.
+  \item If every $z \in X$ has a neighbourhood covered by finitely many quasicomponents, then every quasicomponent $\qc(x)$ is open.
+  \item Whenever $\qc(x)$ is open, it is connected and coincides with the connected component of $x$; in particular, the connected component of $x$ is open.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), if $y \notin \qc(x)$, then there is a clopen set $U$ with $x \in U$ and $y \notin U$; its open complement $X \setminus U$ is a neighbourhood of $y$ disjoint from $\qc(x)$, so $\qc(x)$ is closed. If $y \in \qc(x)$ and $U$ is any clopen set containing $y$, then $x \in U$ (otherwise $X \setminus U$ would be clopen, containing $x$ and missing $y$). Hence $y \in \qc(x) \implies x \in \qc(y)$, and transitivity of membership in clopen sets gives $\qc(y) = \qc(x)$.
+
+For~(ii), let $z \in \qc(x)$. By hypothesis there is a finite set $F \subseteq X$ such that $N = \bigcup_{y \in F} \qc(y)$ is a neighbourhood of $z$. Put $F' = \{y \in F : z \notin \qc(y)\}$. The finite union $C = \bigcup_{y \in F'} \qc(y)$ is closed by~(i) and does not contain $z$, so $N \setminus C$ is a neighbourhood of $z$. For every $w \in N \setminus C$, there is $y \in F \setminus F'$ with $w \in \qc(y)$; since $z \in \qc(y)$, part~(i) gives $\qc(y) = \qc(z) = \qc(x)$, so $w \in \qc(x)$. Thus $N \setminus C \subseteq \qc(x)$, showing that $\qc(x)$ is open.
+
+For~(iii), suppose $\qc(x)$ is open, hence clopen by~(i). If $\qc(x)$ were disconnected, it would split into two nonempty disjoint subsets $A, B$ that are open (and hence clopen) in $\qc(x)$. Since $\qc(x)$ is clopen in $X$, both $A$ and $B$ are clopen in $X$. One of them, say $A$, contains $x$; then $\qc(x) \subseteq A$, contradicting $B \neq \varnothing$ and $A \cap B = \varnothing$. Thus $\qc(x)$ is connected and contains $x$, so it lies inside the connected component of $x$. Conversely, every connected subset containing $x$ lies inside every clopen subset containing $x$, hence inside $\qc(x)$. Therefore $\qc(x)$ equals the connected component of $x$ and is open.
+\end{proof}
+
+\begin{theorem}\label{thm:open-comp}
+Let $X$ be a topological space with $\HH(X)$ abelian.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If every $\HH(X)$-orbit is open, then every connected component of $X$ is open.
+  \item If $\HH(X)$ has finitely many orbits, then $X$ is covered by finitely many quasicomponents, and every connected component of $X$ is open (and coincides with its quasicomponent).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(i), for any $x \in X$, \cref{thm:two-quasi} provides $y \in X$ such that $\HH(X)x \subseteq \qc(x) \cup \qc(y)$. Since $\HH(X)x$ is an open neighbourhood of $x$, the hypothesis of \cref{lem:quasi-open-conn}(ii) holds at every point $x$, so every connected component is open by \cref{lem:quasi-open-conn}(iii).
+
+In~(ii), let $p_1, \dots, p_m \in X$ be representatives of the finitely many $\HH(X)$-orbits. Applying \cref{thm:two-quasi} to each $p_i$ yields $q_i \in X$ with $\HH(X)p_i \subseteq \qc(p_i) \cup \qc(q_i)$. Hence the finite set $F = \{p_1, \dots, p_m, q_1, \dots, q_m\}$ satisfies $X = \bigcup_{y \in F} \qc(y)$. In particular, $X$ itself is a neighbourhood of every point covered by finitely many quasicomponents, so \cref{lem:quasi-open-conn}(ii)--(iii) show that every connected component of $X$ is open and coincides with its quasicomponent.
+\end{proof}
+
+Recall that a \emph{zero set} of $X$ is a set of the form $f^{-1}(0)$ for a continuous function $f : X \to \R$; a space $X$ is \emph{strongly zero-dimensional} if any two disjoint zero sets of $X$ are separated by a clopen set (with no separation axiom required); and $X$ is \emph{pseudocompact} if every continuous function $f : X \to \R$ is bounded (above and below).
+
+\begin{corollary}\label{cor:pseudocompact}
+Let $X$ be a strongly zero-dimensional space whose homeomorphism group $\HH(X)$ is abelian with finitely many orbits. Then every continuous function $f : X \to \R$ has finite image; in particular, $X$ is pseudocompact.
+\end{corollary}
+
+\begin{proof}
+Let $f : X \to \R$ be continuous. We first note that $f$ is constant on every connected subset $S \subseteq X$: if $x, y \in S$ had $f(x) \neq f(y)$, then the disjoint zero sets $f^{-1}(f(x))$ and $f^{-1}(f(y))$ would be separated by a clopen set $U \subseteq X$, and $\{U, X \setminus U\}$ would disconnect $S$. By \cref{thm:open-comp}(ii), $X$ is covered by finitely many open (hence connected) quasicomponents $\qc(y_1), \dots, \qc(y_n)$. Since $f$ is constant on each $\qc(y_j)$, we have $f(X) \subseteq \{f(y_1), \dots, f(y_n)\}$, which is finite and therefore bounded.
+\end{proof}
+
+\section{Trivial point stabilizers in disconnected and non-\texorpdfstring{$T_0$}{T0} spaces}\label{sec:stabilizers}
+
+We now turn from commutativity to the presence of a single point with trivial stabilizer. In a disconnected space, clopen transpositions again produce an unexpectedly sharp collapse.
+
+\begin{theorem}\label{thm:clopen-inj}
+Let $X$ be a topological space, let $x \in X$ have trivial stabilizer $\Stab(x) = \{\one\}$, and let $U \subseteq X$ be a clopen subset with $x \notin U$. Then $U$ meets each $\HH(X)$-orbit in at most one point.
+\end{theorem}
+
+\begin{proof}
+First we establish a dichotomy for any $e \in \HH(X)$: either
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $e(U) \subseteq U$, or
+  \item $e^{-1}(x) \in U$ and $e(y) = y$ for every $y \in U$ with $e(y) \in U$.
+\end{enumerate}
+To prove this, set $A = U \setminus e^{-1}(U) = U \cap e^{-1}(X \setminus U)$. Then $A$ is clopen, and $A \cap e(A) = \varnothing$ because $A \subseteq U$ whereas $e(A) \subseteq X \setminus U$. Let $k \in \HH(X)$ be the clopen transposition of \cref{lem:clopen-swap} exchanging $A$ and $e(A)$ via $e$ and $e^{-1}$.
+
+Suppose first that $e^{-1}(x) \in U$. Since $x \notin U$, we have $e^{-1}(x) \in A$, whence $k(e^{-1}(x)) = e(e^{-1}(x)) = x$, so $k^{-1}(x) = e^{-1}(x)$. Because evaluation at $x$ is injective, $k^{-1} = e^{-1}$ and therefore $k = e$. Now let $y \in U$ satisfy $e(y) \in U$. Then $y \notin A$ (as $e(y) \in U$) and $y \notin e(A)$ (as $e(A) \subseteq X \setminus U$), so $e(y) = k(y) = y$, establishing~(b).
+
+Suppose instead that $e^{-1}(x) \notin U$. Then $x \notin A$ (as $x \notin U$) and $e^{-1}(x) \notin A$ (as $A \subseteq U$), so $k(x) = x$. Since $\Stab(x) = \{\one\}$, we get $k = \one$. If any $y \in U$ had $e(y) \notin U$, then $y \in A$ would give $e(y) = k(y) = y \in U$, a contradiction. Thus $e(U) \subseteq U$, establishing~(a).
+
+Next we show that if $e \in \HH(X)$ satisfies $e(U) = U$, then $e(y) = y$ for every $y \in U$. Define $k : X \to X$ to agree with $e$ on $U$ and with $\one$ on $X \setminus U$. Because $U$ and $X \setminus U$ are clopen and $e(U) = U$, both $k$ and its inverse (equal to $e^{-1}$ on $U$ and $\one$ on $X \setminus U$) are continuous, so $k \in \HH(X)$. Since $x \notin U$, we have $k(x) = x$, forcing $k = \one$ and hence $e(y) = y$ for all $y \in U$.
+
+Finally, let $y, z \in U$ lie in the same orbit, say $z = e(y)$ with $e \in \HH(X)$. Applying the dichotomy to $e$, if~(b) holds then $z = e(y) = y$. Otherwise $e(U) \subseteq U$; applying the dichotomy to $e^{-1}$ and the point $z \in U$ (with $e^{-1}(z) = y \in U$), if~(b) holds for $e^{-1}$ then $y = e^{-1}(z) = z$, whereas if~(a) holds for $e^{-1}$ then $e^{-1}(U) \subseteq U$, so $e(U) = U$ and the preceding paragraph gives $z = e(y) = y$.
+\end{proof}
+
+\begin{theorem}\label{thm:crossing-two}
+Let $X$ be a topological space, let $x \in X$ have trivial stabilizer $\Stab(x) = \{\one\}$, let $U \subseteq X$ be a clopen subset with $x \notin U$, and suppose $g \in \HH(X)$ satisfies $g(x) \in U$. Then
+\[
+  \HH(X) \;=\; \{\one, g\}.
+\]
+In particular, $\card{\HH(X)} = 2$ and $g^2 = \one$.
+\end{theorem}
+
+\begin{proof}
+Because $g(x)$ lies in the orbit of $x$, its stabilizer $\Stab(g(x)) = g\Stab(x)g^{-1} = \{\one\}$ is also trivial. Let $e \in \HH(X)$.
+\begin{itemize}
+  \item If $e(x) \in U$, then $e(x)$ and $g(x)$ are two points of $U$ in the same orbit. Since $x \notin U$ and $\Stab(x) = \{\one\}$, \cref{thm:clopen-inj} forces $e(x) = g(x)$, whence $e = g$ by injectivity of evaluation at $x$.
+  \item If $e(x) \notin U$, then $e(x)$ and $x$ are two points of the clopen set $X \setminus U$ in the same orbit. Since $g(x) \notin X \setminus U$ and $\Stab(g(x)) = \{\one\}$, \cref{thm:clopen-inj} applied to $g(x)$ and $X \setminus U$ forces $e(x) = x$, whence $e = \one$.
+\end{itemize}
+Thus $\HH(X) = \{\one, g\}$. Since $x \notin U$ and $g(x) \in U$, we have $g \neq \one$, so $\card{\HH(X)} = 2$ and hence $g^2 = \one$.
+\end{proof}
+
+\begin{corollary}\label{cor:atmost-two}
+Suppose $X$ is disconnected, fails the homeomorphism fixed-point property, and has a point $x \in X$ with trivial stabilizer. Then there exists $g \in \HH(X)$ such that $\HH(X) = \{\one, g\}$. In particular, $\HH(X)$ is abelian of order $2$.
+\end{corollary}
+
+\begin{proof}
+Since $X$ is disconnected, choose a nonempty proper clopen subset $V \subseteq X$. Replacing $V$ by $X \setminus V$ if $x \in V$, we obtain a nonempty clopen subset $U \subseteq X$ with $x \notin U$. If there exists $g \in \HH(X)$ with $g(x) \in U$, then \cref{thm:crossing-two} yields $\HH(X) = \{\one, g\}$, which is abelian of order $2$.
+
+Otherwise $f(x) \notin U$ for every $f \in \HH(X)$. In the dichotomy from the proof of \cref{thm:clopen-inj}, option~(b) cannot occur for any $f \in \HH(X)$ (since $f^{-1}(x) \notin U$), so $f(U) \subseteq U$ for all $f \in \HH(X)$. Applying this to both $e$ and $e^{-1}$ shows $e(U) = U$ for every $e \in \HH(X)$. As proved in \cref{thm:clopen-inj}, this forces every $e \in \HH(X)$ to fix $U$ pointwise. Picking any $y \in U$ shows that $y$ is fixed by every homeomorphism, contradicting the failure of the homeomorphism fixed-point property.
+\end{proof}
+
+\begin{corollary}\label{cor:disconnected-stab}
+Every point stabilizer $\Stab(x)$ ($x \in X$) is nontrivial whenever $X$ satisfies any of the following conditions:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is disconnected, has no isolated points, and has finitely many orbits;
+  \item $X$ is disconnected, has no isolated points, and has open orbits;
+  \item $X$ is disconnected, fails the homeomorphism fixed-point property, and $\HH(X)$ is infinite;
+  \item $X$ is disconnected, fails the homeomorphism fixed-point property, and $\HH(X)$ is nonabelian;
+  \item $X$ is totally separated and $\HH(X)$ is infinite;
+  \item $X$ is $R_0$, $\card{X} \ge 3$, $X$ has an isolated point, and $X$ fails the homeomorphism fixed-point property.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose towards a contradiction that some $x \in X$ has trivial stabilizer $\Stab(x) = \{\one\}$.
+
+In~(i) and~(ii), since $X$ is disconnected, choose a nonempty clopen set $U \subseteq X$ with $x \notin U$. By \cref{thm:clopen-inj}, $U$ meets each orbit in at most one point. Under~(i), \cref{lem:isolated-open} produces an isolated point, a contradiction. Under~(ii), pick $y \in U$; then $U \cap \HH(X)y = \{y\}$ is a nonempty intersection of two open sets, so $y$ is an isolated point, again a contradiction.
+
+Parts~(iii) and~(iv) follow immediately from \cref{cor:atmost-two}, which forces $\HH(X)$ to be finite (of order $2$) and abelian.
+
+For~(v), assume $X$ is totally separated. If there exists $g \in \HH(X)$ with $g(x) \neq x$, total separation gives a clopen set $U$ with $g(x) \in U$ and $x \notin U$, so \cref{thm:crossing-two} yields $\card{\HH(X)} = 2$, contradicting infinitude of $\HH(X)$. Otherwise $e(x) = x$ for every $e \in \HH(X)$, so $\Stab(x) = \{\one\}$ forces $\HH(X) = \{\one\}$, again finite.
+
+For~(vi), let $p \in X$ be an isolated point, so $\{p\}$ is open. Because $X$ is $R_0$, every $y \in \cl{\{p\}}$ satisfies $p \in \cl{\{y\}}$ and hence $y \in \{p\}$ (as $\{p\}$ is open); thus $\{p\}$ is clopen. Since $\card{X} \ge 3$, $\{p\}$ is a nonempty proper clopen subset, so $X$ is disconnected. By \cref{cor:atmost-two}, there exists $g \in \HH(X)$ with $\HH(X) = \{\one, g\}$. We derive a contradiction by showing that every $f \in \HH(X)$ has a fixed point. If $f(p) = p$ we are done. If $f(p) \neq p$, then $\{p\}$ and $f(\{p\}) = \{f(p)\}$ are disjoint clopen sets, so \cref{lem:clopen-swap} produces a clopen transposition $s \in \HH(X)$ satisfying $s(p) = f(p)$ and fixing every $z \notin \{p, f(p)\}$. Because $s(p) = f(p) \neq p$, both $s$ and $f$ differ from $\one$, forcing $f = g = s$. Since $\card{X} \ge 3$, there exists $z \in X \setminus \{p, f(p)\}$, and then $f(z) = s(z) = z$. Thus $X$ has the homeomorphism fixed-point property, a contradiction.
+\end{proof}
+
+\begin{remark}
+The cardinality hypothesis $\card{X} \ge 3$ in \cref{cor:disconnected-stab}(vi) is sharp: the two-point discrete space $\{0, 1\}$ is $R_0$, has isolated points, admits a fixed-point-free homeomorphism, and has trivial point stabilizers.
+\end{remark}
+
+Below $T_0$, indistinguishable transpositions force an analogous order-$2$ collapse.
+
+\begin{theorem}\label{thm:non-t0}
+Suppose $X$ is not $T_0$ and some point $x \in X$ has trivial stabilizer $\Stab(x) = \{\one\}$. Then there exists a point $y \neq x$ topologically indistinguishable from $x$ such that
+\[
+  \HH(X) \;=\; \{\one, \tau_{x,y}\},
+\]
+where $\tau_{x,y}$ is the transposition exchanging $x$ and $y$ and fixing every $z \notin \{x, y\}$. In particular, if $X$ is not $T_0$, then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item if $\HH(X)$ is infinite, every point stabilizer of $X$ is nontrivial;
+  \item if some point has trivial stabilizer, then $\HH(X)$ is abelian;
+  \item if some point has trivial stabilizer and $\card{X} \ge 3$, then $X$ has the homeomorphism fixed-point property.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first observe that every pair of distinct indistinguishable points $a \equiv b$ ($a \neq b$) must contain $x$: indeed, if $x \notin \{a, b\}$, then the indistinguishable transposition $\tau_{a,b} \in \HH(X)$ of \cref{lem:indist-swap} fixes $x$ and hence equals $\one$, contradicting $a \neq b$.
+
+Because $X$ is not $T_0$, there exist distinct indistinguishable points $a \equiv b$. By the preceding observation, one of $a, b$ equals $x$, giving a point $y \neq x$ with $x \equiv y$. Let $g = \tau_{x,y} \in \HH(X)$, so $g(x) = y$, $g(y) = x$, and $g(z) = z$ for all $z \notin \{x, y\}$.
+
+Now let $e \in \HH(X)$. Since $e$ is a homeomorphism and $x \equiv y$ with $x \neq y$, we have $e(x) \equiv e(y)$ and $e(x) \neq e(y)$. Thus $x \in \{e(x), e(y)\}$. If $e(x) = x$, then $e = \one$ because $\Stab(x) = \{\one\}$. Otherwise $e(y) = x$, so $e(x) \equiv e(y) = x \equiv y$. We must have $e(x) = y$: otherwise $\{e(x), y\}$ would be a pair of distinct indistinguishable points, forcing $x \in \{e(x), y\}$, which is impossible since $x \neq y$ and $e(x) \neq e(y) = x$. Hence $e(x) = y = g(x)$, so injectivity of evaluation at $x$ yields $e = g$. Therefore $\HH(X) = \{\one, g\}$.
+
+Parts~(i) and~(ii) follow immediately because $\{\one, g\}$ is finite and abelian. For~(iii), if $\card{X} \ge 3$, pick any $z \in X \setminus \{x, y\}$; then both $\one$ and $g = \tau_{x,y}$ fix $z$, so $X$ has the homeomorphism fixed-point property.
+\end{proof}
+
+\begin{remark}
+Again $\card{X} \ge 3$ in \cref{thm:non-t0}(iii) is sharp: the two-point indiscrete space $\{0, 1\}$ is not $T_0$, is uniquely homogeneous (hence has trivial point stabilizers), and admits the fixed-point-free swap.
+\end{remark}
+
+We close this section by recording several basic structural properties of trivial and nontrivial stabilizers, including a separation-free bound for countable dense homogeneous spaces. Recall that a space $X$ is \emph{countable dense homogeneous} if for any two countable dense subsets $D_1, D_2 \subseteq X$ there exists $h \in \HH(X)$ with $h(D_1) = D_2$.
+
+\begin{proposition}\label{prop:stab-basic}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is homogeneous and some point has trivial stabilizer, then $X$ is uniquely homogeneous.
+  \item If $X$ is nonempty and either uniquely homogeneous or rigid, then not every point stabilizer is nontrivial; on the empty space, every point vacuously has nontrivial stabilizer.
+  \item If $X$ is nonempty and every point has nontrivial stabilizer, then $\card{X} \ge 3$.
+  \item If $X$ is separable and countable dense homogeneous and some point $x \in X$ has countable stabilizer $\Stab(x)$, then $X$ is countable. In particular, in any uncountable separable countable dense homogeneous space, every point stabilizer is uncountable and hence nontrivial.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), let $\Stab(x) = \{\one\}$. Given $y, z \in X$, homogeneity supplies $g, f \in \HH(X)$ with $g(x) = y$ and $f(y) = z$. For any $e \in \HH(X)$ with $e(y) = z$, we have $(eg)(x) = z = (fg)(x)$, so injectivity of evaluation at $x$ gives $eg = fg$ and hence $e = f$.
+
+Part~(ii) is immediate from the definitions: in a nonempty uniquely homogeneous or rigid space, picking any $x \in X$ gives $\Stab(x) = \{\one\}$.
+
+For~(iii), pick $x \in X$ and choose $e \in \Stab(x)$ with $e \neq \one$. Then $e(y) \neq y$ for some $y \in X$. Since $e(x) = x$, we have $y \neq x$, and injectivity of $e$ gives $e(y) \neq e(x) = x$. Thus $x, y, e(y)$ are three pairwise distinct points of $X$, giving $\card{X} \ge 3$.
+
+For~(iv), let $D \subseteq X$ be a countable dense set and suppose $\Stab(x)$ is countable. For each $d \in D$, the fibre $F_d = \{h \in \HH(X) : h(x) = d\}$ is either empty or a coset $g \Stab(x)$ (for any chosen $g \in F_d$), hence countable. Therefore the union
+\[
+  E \;=\; \bigcup_{d \in D} \bigcup_{h \in F_d} h^{-1}(D)
+\]
+is countable. We claim $E = X$. Let $y \in X$ be arbitrary. Then $D \cup \{x, y\}$ is countable and dense, so by countable dense homogeneity there exists $h \in \HH(X)$ with $h(D \cup \{x, y\}) = D$. In particular $d = h(x) \in D$, so $h \in F_d$, and $h(y) \in D$, so $y = h^{-1}(h(y)) \in h^{-1}(D) \subseteq E$. Hence $X = E$ is countable.
+\end{proof}
+
+\section{Cut-point orbits under torsion homeomorphism groups}\label{sec:cut-torsion}
+
+We now turn to connected spaces with cut points. Without separation axioms, the two sides of a separation $X \setminus \{p\} = A \cup B$ need not be open in $X$ (because $\{p\}$ need not be closed). Nevertheless, adjoining $p$ to either side always restores connectedness.
+
+\begin{lemma}\label{lem:side-conn}
+Let $X$ be a connected space, let $p \in X$, and let $(A, B)$ be a separated pair with $A \cup B = X \setminus \{p\}$. Then $B \cup \{p\}$ (and symmetrically $A \cup \{p\}$) is connected.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $B \cup \{p\} = C \cup D$ for nonempty separated subsets $C, D \subseteq X$. Interchanging $C$ and $D$ if necessary, we may assume $p \in C$. Since $C \cap \cl{D} = \varnothing$ and $p \in C$, we have $p \notin D$ and hence $D \subseteq B$. Because $(A, B)$ and $(C, D)$ are separated pairs and $D \subseteq B$, we have
+\[
+  (A \cup C) \cap \cl{D} \;=\; (A \cap \cl{D}) \cup (C \cap \cl{D}) \;\subseteq\; (A \cap \cl{B}) \cup (C \cap \cl{D}) \;=\; \varnothing
+\]
+and
+\[
+  \cl{A \cup C} \cap D \;=\; (\cl{A} \cap D) \cup (\cl{C} \cap D) \;\subseteq\; (\cl{A} \cap B) \cup (\cl{C} \cap D) \;=\; \varnothing.
+\]
+Thus $(A \cup C, D)$ is a separated pair of nonempty sets whose union is $A \cup C \cup D = A \cup B \cup \{p\} = X$, contradicting connectedness of $X$.
+\end{proof}
+
+In a connected space with a torsion homeomorphism group, periodic iterates forbid a cut point from separating two points of its own orbit.
+
+\begin{theorem}\label{thm:no-self-cut}
+Let $X$ be a connected space with $\HH(X)$ torsion, let $p \in X$, and let $(A, B)$ be a separated pair with $A \cup B = X \setminus \{p\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $e \in \HH(X)$ with $e(p) \in A$, we have $e^{-1}(B \cup \{p\}) \subseteq A$.
+  \item There do not exist $g, h \in \HH(X)$ with $g(p) \in A$ and $h(p) \in B$. In other words, no cut point separates two points of its own $\HH(X)$-orbit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), note first that $p \notin A$ and $A \cap B = \varnothing$. By \cref{lem:side-conn}, the set $S = e^{-1}(B \cup \{p\})$ is connected. Moreover $p \notin S$: if $p = e^{-1}(z)$ with $z \in B \cup \{p\}$, then $z = e(p) \in A$, impossible since $A \cap (B \cup \{p\}) = \varnothing$. Thus $S \subseteq X \setminus \{p\} = A \cup B$, so connectedness of $S$ forces either $S \subseteq A$ or $S \subseteq B$.
+
+Suppose towards a contradiction that $S \subseteq B$, i.e., $e^{-1}(B \cup \{p\}) \subseteq B$. Then for every $x \in A$, we must have $e(x) \in A$: otherwise $e(x) \in B \cup \{p\}$, whence $x = e^{-1}(e(x)) \in S \subseteq B$, contradicting $A \cap B = \varnothing$. Thus $e(A) \subseteq A$. Since $e(p) \in A$, induction gives $e^m(p) \in A$ for every integer $m \ge 1$. Because $\HH(X)$ is torsion, there exists $n \ge 1$ with $e^n = \one$, yielding $p = e^n(p) \in A$, a contradiction. Hence $S \subseteq A$.
+
+For~(ii), suppose $g(p) \in A$ and $h(p) \in B$ for some $g, h \in \HH(X)$. Applying~(i) to $g$ gives $g^{-1}(h(p)) \in g^{-1}(B \cup \{p\}) \subseteq A$. Applying~(i) with $A$ and $B$ swapped to $h$ gives $h^{-1}(g(p)) \in h^{-1}(A \cup \{p\}) \subseteq B$. Now set $k = g^{-1} h \in \HH(X)$. Then $k(p) = g^{-1}(h(p)) \in A$, so~(i) applied to $k$ gives $k^{-1}(p) \in k^{-1}(B \cup \{p\}) \subseteq A$. Yet $k^{-1}(p) = h^{-1}(g(p)) \in B$, contradicting $A \cap B = \varnothing$.
+\end{proof}
+
+On the purely combinatorial side, every cut-point space carries a rooted nested family of sides that produces a monochromatic cut for every finite colouring.
+
+\begin{theorem}\label{thm:mono-cut}
+Let $X$ be a cut-point space, and let $q : X \to I$ be any map into a finite set $I$. Then there exist a point $p \in X$ and a separated pair $(A, B)$ with $A \cup B = X \setminus \{p\}$ such that both $A$ and $B$ contain points $x \in A$ and $y \in B$ with $q(x) = q(p) = q(y)$.
+\end{theorem}
+
+\begin{proof}
+Since $X$ is nonempty, fix a root $b \in X$. For each $p \in X$, because $X \setminus \{p\}$ is disconnected, choose a separation $X \setminus \{p\} = F(p) \cup N(p)$ into nonempty separated subsets $F(p)$ and $N(p)$ such that $b \notin F(p)$ (if $b$ lies in one side, let $N(p)$ be that side and $F(p)$ the other; if $b = p$, either choice works). Note that $p \notin F(p)$, $F(p) \cap N(p) = \varnothing$, and $b \in N(p) \cup \{p\}$.
+
+We claim that whenever $q_0 \in F(p)$, we have
+\begin{equation}\label{eq:nesting}
+  F(q_0) \cup \{q_0\} \;\subseteq\; F(p).
+\end{equation}
+Indeed, by \cref{lem:side-conn}, the set $N(p) \cup \{p\}$ is connected; it misses $q_0$ (as $q_0 \in F(p)$ is disjoint from $N(p) \cup \{p\}$), so $N(p) \cup \{p\} \subseteq X \setminus \{q_0\} = F(q_0) \cup N(q_0)$. Connectedness forces $N(p) \cup \{p\}$ into one of $F(q_0)$ or $N(q_0)$. Since $b \in N(p) \cup \{p\}$ and $b \notin F(q_0)$, we must have $N(p) \cup \{p\} \subseteq N(q_0)$. Taking complements gives $F(q_0) \subseteq X \setminus N(q_0) \subseteq X \setminus (N(p) \cup \{p\}) = F(p)$, proving \eqref{eq:nesting}.
+
+Now consider the finite family of colour sets $\{q(F(z)) : z \in X\} \subseteq \pow{I}$, and pick $a \in X$ minimizing $q(F(a))$ under inclusion. By \eqref{eq:nesting}, for every $z \in F(a)$ we have $F(z) \subseteq F(a)$ and hence $q(F(z)) \subseteq q(F(a))$; minimality of $q(F(a))$ then gives $q(F(z)) = q(F(a))$.
+
+Since $F(a)$ is nonempty, pick $y \in F(a)$. Then $q(y) \in q(F(a)) = q(F(y))$, so there exists $p \in F(y)$ with $q(p) = q(y)$. By \eqref{eq:nesting} applied to $y \in F(a)$, we also have $p \in F(y) \subseteq F(a)$, so $q(F(p)) = q(F(a)) \ni q(y)$; choose $x \in F(p)$ with $q(x) = q(y) = q(p)$. Finally, we claim that $y \in N(p)$. Since $p \in F(y)$, \eqref{eq:nesting} gives $F(p) \cup \{p\} \subseteq F(y)$; because $y \notin F(y)$, we have $y \notin F(p) \cup \{p\}$, and therefore $y \in N(p)$. Thus $(A, B) = (F(p), N(p))$ is a separation of $X \setminus \{p\}$ with $x \in A$, $y \in B$, and $q(x) = q(p) = q(y)$.
+\end{proof}
+
+\begin{corollary}\label{cor:cut-point-torsion}
+Every cut-point space with a torsion homeomorphism group has infinitely many $\HH(X)$-orbits.
+\end{corollary}
+
+\begin{proof}
+Suppose towards a contradiction that $X / \HH(X)$ is finite. Applying \cref{thm:mono-cut} to the orbit projection $q : X \to X / \HH(X)$ yields a cut point $p \in X$ and a separated pair $(A, B)$ with $A \cup B = X \setminus \{p\}$ such that both $A$ and $B$ contain points in the $\HH(X)$-orbit of $p$, contradicting \cref{thm:no-self-cut}(ii).
+\end{proof}
+
+\begin{remark}
+The torsion hypothesis in \cref{cor:cut-point-torsion} is essential: the real line $\R$ is a homogeneous cut-point space (having a single $\HH(\R)$-orbit), whose homeomorphism group contains translations of infinite order. On the other hand, the Khalimsky line~\cite{KhalimskyKoppermanMeyer} is a countable non-$T_1$ cut-point space with two orbits and non-torsion homeomorphism group generated by shifts and reflections.
+\end{remark}
+
+When $\HH(X)$ is both abelian and torsion, patching across a cut point works even without assuming $\{p\}$ is closed, constraining individual cut points in any connected space.
+
+\begin{theorem}\label{thm:abelian-torsion-cut}
+Let $X$ be a connected space whose homeomorphism group $\HH(X)$ is abelian and torsion.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $p \in X$ is a cut point and $g \in \HH(X)$ satisfies $g(p) \neq p$, then there exists a nonempty open subset $U \subseteq X$ meeting each $\HH(X)$-orbit in at most one point.
+  \item If in addition $X$ has finitely many orbits and some homeomorphism moves a cut point, then $X$ has an isolated point.
+  \item If in addition $X$ has finitely many orbits and no isolated points, then every cut point of $X$ is fixed by all of $\HH(X)$, and the set of cut points of $X$ is finite. In particular, if $X$ has a cut point, then $X$ has the homeomorphism fixed-point property.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $X \setminus \{p\} = A \cup B$ be a separation into nonempty separated sets. Since $g(p) \neq p$, interchanging $A$ and $B$ if necessary we may assume $g(p) \in B$. By \cref{thm:no-self-cut}(ii), we have $e(p) \notin A$ for every $e \in \HH(X)$. Consequently, for every $e \in \HH(X)$ with $e(p) \neq p$ we have $e(p) \in B$, and \cref{thm:no-self-cut}(i) (with $A, B$ swapped) gives $e^{-1}(A \cup \{p\}) \subseteq B$; hence
+\begin{equation}\label{eq:disj-move}
+  e(p) \neq p \quad\Longrightarrow\quad e(A) \cap A = \varnothing.
+\end{equation}
+
+We claim that $A \cup \{p\}$ meets each $\HH(X)$-orbit in at most one point. Let $x, y \in A \cup \{p\}$ satisfy $y = h(x)$ for some $h \in \HH(X)$. If $x = p$, then $y = h(p) \notin A$, so $y = p = x$. If $y = p$, then $h^{-1}(p) = x \notin A$, so $x = p = y$. Assume therefore that $x, y \in A$. By \eqref{eq:disj-move}, since $x \in A$ and $h(x) = y \in A$, we must have $h(p) = p$.
+
+Since $\HH(X)$ is torsion, choose an integer $n \ge 1$ with $h^n = \one$, and form the $h$-invariant set
+\[
+  E \;=\; \bigcup_{i=0}^{n-1} h^{-i}(A).
+\]
+Then $A \subseteq E$, $h(E) = E$, and $p \notin E$ (because $h^i(p) = p \notin A$). We verify that the piecewise bijection $k : X \to X$ defined by $k(z) = h(z)$ for $z \in E$ and $k(z) = z$ for $z \notin E$ is a homeomorphism. First, for every $z \in E$, pick $0 \le i < n$ with $h^i(z) \in A$. Since $A \cap \cl{B} = \varnothing$, the open set $V_z = h^{-i}(X \setminus \cl{B})$ contains $z$. For any $w \in V_z \setminus \{p\}$, we have $h^i(w) \neq p$ (as $h^i(p) = p$) and $h^i(w) \notin B$, so $h^i(w) \in A$ and hence $w \in E$. Thus $V_z \subseteq E \cup \{p\}$, showing that $E \cup \{p\}$ is a neighbourhood of every $z \in E$. Second, for every $z \notin E \cup \{p\}$, each $h^i(z)$ ($0 \le i < n$) differs from $p$ and lies outside $A$, hence lies in $B \subseteq X \setminus \cl{A}$; thus the finite intersection $W_z = \bigcap_{i=0}^{n-1} h^{-i}(X \setminus \cl{A})$ is an open neighbourhood of $z$ disjoint from $E$.
+
+Now let $O \subseteq X$ be open and let $z \in k^{-1}(O)$:
+\begin{itemize}
+  \item If $z \in E$, then $h(z) \in O$, and $V_z \cap h^{-1}(O)$ is an open neighbourhood of $z$. For every $w \in V_z \cap h^{-1}(O)$, either $w \in E$ (so $k(w) = h(w) \in O$) or $w = p$ (so $k(p) = p = h(p) \in O$).
+  \item If $z = p$, then $p = h(p) \in O$, and $O \cap h^{-1}(O)$ is an open neighbourhood of $p$ mapped into $O$ by $k$.
+  \item If $z \notin E \cup \{p\}$, then $z \in O$, and $W_z \cap O$ is an open neighbourhood of $z$ on which $k$ is the identity, hence mapped into $O$.
+\end{itemize}
+Thus $k$ is continuous. Replacing $h$ by $h^{-1}$ shows that $k^{-1}$ (which equals $h^{-1}$ on $E$ and $\one$ outside $E$) is also continuous, so $k \in \HH(X)$.
+
+Next we observe that $g(x) \notin E$: for every $i \ge 0$, the element $h^i g \in \HH(X)$ moves $p$ (since $h^i(g(p)) = p$ would give $g(p) = h^{-i}(p) = p$), so \eqref{eq:disj-move} yields $h^i(g(x)) \notin A$. Therefore $k(g(x)) = g(x)$, while $k(x) = h(x)$ since $x \in A \subseteq E$. By commutativity of $\HH(X)$,
+\[
+  g(h(x)) \;=\; g(k(x)) \;=\; k(g(x)) \;=\; g(x),
+\]
+whence $y = h(x) = x$ by injectivity of $g$. Thus $A \cup \{p\}$ meets each orbit at most once.
+
+Finally, put $U = X \setminus \cl{B}$. Then $U$ is open, nonempty (since $\varnothing \neq A \subseteq X \setminus \cl{B}$), and contained in $A \cup \{p\}$ (since $B \subseteq \cl{B}$), so $U$ meets each orbit in at most one point. This proves~(i).
+
+Part~(ii) follows immediately from~(i) and \cref{lem:isolated-open}. For~(iii), if $X$ has finitely many orbits and no isolated points, then~(ii) forces $g(p) = p$ for every cut point $p$ and every $g \in \HH(X)$. Hence distinct cut points lie in distinct singleton orbits, so the set of cut points injects into the finite set $X / \HH(X)$ and is finite. If $X$ has a cut point $p$, then $p$ is fixed by every $g \in \HH(X)$, giving the homeomorphism fixed-point property.
+\end{proof}
+
+\section{Cut-point stabilizers and dense orbit intervals}\label{sec:cut-stab}
+
+In the absence of isolated points, the two sides of a cut point are open in $X$ itself, enabling direct boundary-agreement pasting (\cref{lem:piecewise}) without requiring commutativity or even torsion.
+
+\begin{lemma}\label{lem:open-sides}
+Let $X$ be a connected space with no isolated points, and let $p \in X$ be a cut point. Then there exist nonempty disjoint open subsets $L, R \subseteq X$ such that $L \cup R = X \setminus \{p\}$.
+\end{lemma}
+
+\begin{proof}
+Since $X \setminus \{p\}$ is disconnected, there exist open sets $L, R \subseteq X$ covering $X \setminus \{p\}$ that each meet $X \setminus \{p\}$ and satisfy $(X \setminus \{p\}) \cap L \cap R = \varnothing$. Then $L \cap R \subseteq \{p\}$. If $L \cap R$ were nonempty, it would equal the open singleton $\{p\}$, contradicting the absence of isolated points; thus $L \cap R = \varnothing$. If $p \in L \cup R$, then $L \cup R = X$ would partition $X$ into nonempty disjoint open sets, contradicting connectedness of $X$. Hence $L \cup R = X \setminus \{p\}$, and both $L$ and $R$ are nonempty.
+\end{proof}
+
+\begin{theorem}\label{thm:cut-stab}
+Let $X$ be a connected space with no isolated points and finitely many $\HH(X)$-orbits.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $p \in X$ is a cut point fixed by every $h \in \HH(X)$, then every point stabilizer of $X$ is nontrivial.
+  \item If $X$ has a cut point and $\HH(X)$ is torsion, then every point stabilizer of $X$ is nontrivial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first establish a general orbit-injectivity principle. Let $p \in X$, let $A \subseteq X$ be an open set with $\bd A \subseteq \{p\}$, let $x \notin A$ have trivial stabilizer $\Stab(x) = \{\one\}$, and assume that every $h \in \HH(X)$ satisfying $y \in A$ and $h(y) \in A$ for some $y \in X$ must satisfy $h(p) = p$. We claim that $A$ meets each $\HH(X)$-orbit in at most one point.
+
+Observe first that for any subsets $S, T \subseteq X$ with $\bd S \subseteq \{p\}$ and $\bd T \subseteq \{p\}$, we have $\bd(S \cap T) \subseteq \bd S \cup \bd T \subseteq \{p\}$ and $\bd(X \setminus S) = \bd S \subseteq \{p\}$; moreover, if $h \in \HH(X)$ fixes $p$, then $\bd(h^{-1}(S)) = h^{-1}(\bd S) \subseteq \{p\}$. Next, suppose $E \subseteq X$ has $\bd E \subseteq \{p\}$, $h \in \HH(X)$ fixes $p$, $E \cap h(E) = \varnothing$, $x \notin E$, and $h^{-1}(x) \notin E$. Then $E$ must be empty: indeed, setting $E' = h(E)$ gives $\bd E' \subseteq \{p\}$ and $E \cap E' = \varnothing$, so the involution $k : X \to X$ acting as $h$ on $E$, as $h^{-1}$ on $E'$, and as $\one$ outside $E \cup E'$ is continuous by two applications of \cref{lem:piecewise} (since $h(p) = h^{-1}(p) = p$). Thus $k \in \HH(X)$ and $k(x) = x$, forcing $k = \one$; any $z \in E$ would then satisfy $h(z) = k(z) = z \in E$, contradicting $E \cap h(E) = \varnothing$.
+
+Now let $y, z \in A$ satisfy $z = h(y)$ for some $h \in \HH(X)$. By hypothesis, $h(p) = p$. Set $D = A \cap h^{-1}(A)$, so $\bd D \subseteq \{p\}$. We claim that $h(D) = D$. For any $u \in D$, we have $u \in A$ and $h(u) \in A$; if $h(h(u)) \notin A$, then $u$ belongs to $E = D \cap h^{-1}(X \setminus D)$. Note that $\bd E \subseteq \{p\}$, $E \cap h(E) = \varnothing$ (since $E \subseteq D$ while $h(E) \subseteq X \setminus D$), $x \notin E$ (as $E \subseteq A$ and $x \notin A$), and $h^{-1}(x) \notin E$ (since $w \in E \implies h(w) \in A$, whereas $h(h^{-1}(x)) = x \notin A$). By the preceding paragraph $E = \varnothing$, a contradiction. Thus $h(D) \subseteq D$. Applying the identical argument to $h^{-1}$ with $D' = A \cap h(A) = h(D)$ gives $h^{-1}(D') \subseteq D'$, that is, $D = h^{-1}(h(D)) \subseteq h(D)$, and hence $h(D) = D$. By \cref{lem:piecewise} (since $h(p) = p$ and $\bd D \subseteq \{p\}$), the bijection $k \in \HH(X)$ equal to $h$ on $D$ and $\one$ outside $D$ is a homeomorphism. Because $x \notin A \supseteq D$, we have $k(x) = x$, so $k = \one$. Since $y \in D$, this gives $z = h(y) = k(y) = y$, proving the claim.
+
+Observe that if $A, B \subseteq X$ are nonempty disjoint open sets with $A \cup B = X \setminus \{p\}$, then $A$ is open and $\cl{A} \cap B = \varnothing$, so $\bd A = \cl{A} \setminus A \subseteq \{p\}$. In particular, if $x \notin A$ had trivial stabilizer and the fixing condition held for $A$, then $A$ would be a nonempty open set meeting each orbit at most once, and \cref{lem:isolated-open} would produce an isolated point, contradicting our hypothesis.
+
+For~(i), let $x \in X$ and choose nonempty disjoint open sets $L, R$ with $L \cup R = X \setminus \{p\}$ by \cref{lem:open-sides}. Since $L \cap R = \varnothing$, at least one of $L$ and $R$ misses $x$; calling that side $A$, the fixing condition holds trivially because every $h \in \HH(X)$ fixes $p$. Hence $\Stab(x)$ is nontrivial.
+
+For~(ii), let $p \in X$ be a cut point. If every homeomorphism fixes $p$, then~(i) applies. Otherwise choose $g \in \HH(X)$ with $g(p) \neq p$, and choose nonempty disjoint open sets $L, R$ with $L \cup R = X \setminus \{p\}$ by \cref{lem:open-sides}. Interchanging $L$ and $R$ if necessary, assume $g(p) \in R$, and put $A = L$, $B = R$. Since $A$ and $B$ are disjoint open sets, $(A, B)$ is a separated pair. By \cref{thm:no-self-cut}(ii), the orbit of $p$ misses $A$; hence as in \eqref{eq:disj-move}, every $e \in \HH(X)$ with $e(p) \neq p$ satisfies $e(A) \cap A = \varnothing$. Equivalently, whenever $y \in A$ and $e(y) \in A$, we must have $e(p) = p$. Now let $x \in X$. If $x \notin A$, the principle above immediately forces $\Stab(x)$ to be nontrivial. If $x \in A$, then $g(x) \notin A$ (since $g(A) \cap A = \varnothing$), so $\Stab(g(x))$ is nontrivial, and hence $\Stab(x) = g^{-1}\Stab(g(x))g$ is nontrivial as well.
+\end{proof}
+
+Finally, we drop the torsion assumption and study moving cut points under abelian homeomorphism groups. Recall that $X$ is \emph{locally connected} if every open neighbourhood of a point contains a connected open neighbourhood (equivalently, connected components of open sets are open); \emph{locally path connected} if every open neighbourhood of a point contains a path-connected open neighbourhood (equivalently, path components of open sets are open, which in particular implies local connectedness); \emph{nowhere locally compact} if every compact subset of $X$ has empty interior (in particular, no nonempty finite set is open, so $X$ has no isolated points); and \emph{semiregular} if the regular open sets (open sets $T$ satisfying $\Int(\cl{T}) = T$) form a base for the topology, with no separation axiom assumed.
+
+\begin{theorem}\label{thm:orbit-interval}
+Let $X$ be a connected, locally connected, nowhere locally compact space whose homeomorphism group $\HH(X)$ is abelian with finitely many orbits. Suppose $p \in X$ is a cut point and some $g \in \HH(X)$ satisfies $g(p) \neq p$. Then there exist a point $b \in X$ and a nonempty open set $D \subseteq X$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item for every $x \in \cl{D}$, the point closure $\cl{\{x\}}$ is finite; and
+  \item the set of translates $h(p) \in D$ ($h \in \HH(X)$) that belong to every connected subset of $X$ containing both $p$ and $b$ is dense in $D$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $X$ is nowhere locally compact, no nonempty finite set is open (every finite set is compact); in particular $X$ has no isolated points. Thus \cref{lem:open-sides} yields a separation $X \setminus \{p\} = L \cup R$ into nonempty disjoint open sets. Throughout the proof, we call any pair $(A, B)$ of disjoint open sets with $A \cup B = X \setminus \{p\}$ a \emph{cut at $p$}; then $(A, B)$ is a separated pair, $\cl{A} \subseteq A \cup \{p\}$, $\bd A \subseteq \{p\}$, $A \cup \{p\}$ is connected by \cref{lem:side-conn}, and any connected set $S \subseteq X \setminus \{p\}$ meeting $A$ lies entirely in $A$. Note also that if $(A, B)$ and $(A', B')$ are cuts at $p$ and $h \in \HH(X)$ satisfies $h^{-1}(p) \in B$ and $h(p) \in A'$, then $h(A \cup \{p\})$ is connected, misses $p$, and contains $h(p) \in A'$, whence
+\begin{equation}\label{eq:cut-move}
+  h(A \cup \{p\}) \;\subseteq\; A'.
+\end{equation}
+
+We also record a localization fact for abelian $\HH(X)$: if $E \subseteq X$ is preserved by $h \in \HH(X)$ ($h(E) = E$), if $h$ fixes $\bd E$ pointwise, and if some $f \in \HH(X)$ satisfies $f(E) \cap E = \varnothing$, then $h$ fixes $E$ pointwise. Indeed, by \cref{lem:piecewise} the map $k \in \HH(X)$ equal to $h$ on $E$ and $\one$ outside $E$ is a homeomorphism; for every $x \in E$, commutativity with $f$ gives $f(h(x)) = f(k(x)) = k(f(x)) = f(x)$, whence $h(x) = x$.
+
+\emph{Step 1: Both sides of any cut at $p$ meet the orbit of $p$, and $\Stab(p)$ preserves both sides.}
+Let $(A, B)$ be any cut at $p$ with $A \neq \varnothing$, and suppose towards a contradiction that $k(p) \notin A$ for every $k \in \HH(X)$. Define
+\[
+  E \;=\; \{\,x \in X : \exists h \in \Stab(p),\; h(x) \in A\,\},
+  \qquad
+  F \;=\; X \setminus (E \cup \{p\}).
+\]
+Then $A \subseteq E$, $E = \bigcup_{h \in \Stab(p)} h^{-1}(A)$ is open, and $k(p) \notin E$ for every $k \in \HH(X)$ (since $h(k(p)) \in A$ would contradict the assumption for $hk$). Moreover $F$ is open: for any $x \in F$, we have $x \in A \cup B$, and by local connectedness the connected component $C$ of $x$ in the open set $A \cup B$ is open in $X$. If some $y \in C$ belonged to $E$, witnessed by $h \in \Stab(p)$ with $h(y) \in A$, then $h(C)$ would be a connected subset of $X \setminus \{p\}$ meeting $A$ and hence contained in $A$, giving $h(x) \in A$ and $x \in E$, a contradiction; thus $C \subseteq F$. Therefore $(E, F)$ is a cut at $p$, and $E$ is $\Stab(p)$-invariant with $\bd E \subseteq \{p\}$.
+
+For any $k \in \HH(X)$ with $k(p) \neq p$, both $k(p)$ and $k^{-1}(p)$ lie in $F$ (since the orbit of $p$ misses $E$), so \eqref{eq:cut-move} gives $k(E \cup \{p\}) \subseteq F$, hence $k(E) \cap E = \varnothing$. Applying the localization fact with $f = g$ (which moves $p$) shows that every $h \in \Stab(p)$ fixes $E$ pointwise. Consequently, if $x, y \in E$ satisfy $y = k(x)$ for some $k \in \HH(X)$, then $k(p) = p$ (otherwise $k(E) \cap E = \varnothing$), so $y = k(x) = x$. Thus $E$ meets each orbit in at most one point; with finitely many orbits, $E$ is a finite (hence compact) nonempty open set, contradicting nowhere local compactness. Therefore every nonempty side of every cut at $p$ meets the orbit of $p$.
+
+Next, let $h \in \Stab(p)$; we show $h(L) = L$. It suffices to check $h(L) \subseteq L$ (applying the same to $h^{-1}$). If some $y \in L$ satisfied $h(y) \notin L$, then $h(y) \in R$, and $(L \cap h^{-1}(R),\, R \cup h^{-1}(L))$ would be a cut at $p$ whose first side contains $y$ and is therefore nonempty. By the previous paragraph, there would exist $f \in \HH(X)$ with $f(p) \in L \cap h^{-1}(R)$, so $f(p) \in L$ and $h(f(p)) \in R$; yet commutativity gives $h(f(p)) = f(h(p)) = f(p) \in L$, contradicting $L \cap R = \varnothing$. Thus $h(L) = L$ and $h(R) = R$ for all $h \in \Stab(p)$.
+
+\emph{Step 2: Positive translates and minimal gaps.}
+Call $t \in \HH(X)$ \emph{positive} if $t(p) \in R$ and $t^{-1}(p) \in L$, and define its open \emph{gap}
+\[
+  \gap(t) \;=\; R \cap t(L).
+\]
+Observe that $\cl{\gap(t)} \subseteq \gap(t) \cup \{p, t(p)\}$: any $x \in \cl{\gap(t)}$ lies in $\cl{R} \subseteq R \cup \{p\}$ and in $t(\cl{L}) \subseteq t(L) \cup \{t(p)\}$. Whenever $t$ is positive, \eqref{eq:cut-move} gives $t(R \cup \{p\}) \subseteq R$ and $t^{-1}(L \cup \{p\}) \subseteq L$, so $L \cup \{p\} \subseteq t(L)$; thus $R \cup t(L) = X$ is a cover of the connected space $X$ by two nonempty open sets (since $t(p) \in R$ and $p \in t(L)$), forcing $\gap(t) = R \cap t(L)$ to be nonempty.
+
+We show that positive elements exist. By Step~1, pick $g_0, h_0 \in \HH(X)$ with $g_0(p) \in L$ and $h_0(p) \in R$. If $g_0^{-1}(p) \in R$, then $g_0^{-1}$ is positive; if $h_0^{-1}(p) \in L$, then $h_0$ is positive. Otherwise $g_0^{-1}(p) \in L$ and $h_0^{-1}(p) \in R$. Then \eqref{eq:cut-move} applied to $h_0^{-1}$ gives $h_0^{-1}(L \cup \{p\}) \subseteq R$, so $h_0^{-1}(g_0(p)) \in R$; symmetrically $g_0^{-1}(R \cup \{p\}) \subseteq L$, so $g_0^{-1}(h_0(p)) \in L$. Thus $h_0^{-1} g_0$ is positive.
+
+We record four properties of gaps under abelian $\HH(X)$:
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+  \item \emph{Positivity criterion:} If $t, h \in \HH(X)$ and $x \in X$ satisfy $x \in t(L)$, $h(p) \in R$, and $h(x) \in t(L)$, then $h$ is positive. Indeed, if instead $h^{-1}(p) \in R$, then \eqref{eq:cut-move} gives $h(L \cup \{p\}) \subseteq R$; applying this to $t^{-1}(x) \in L$ yields $t^{-1}(h(x)) = h(t^{-1}(x)) \in R$, contradicting $h(x) \in t(L)$.
+  \item \emph{Inner translates:} If $t$ is positive and $h(p) \in \gap(t)$, then $h$ is positive, $h^{-1}(t(p)) \in R$, and $\gap(h) \subseteq \gap(t)$. Indeed, (G1) with $x = p$ makes $h$ positive (as $p \in t(L)$ and $h(p) \in R \cap t(L)$). Consider the connected set $S = h^{-1}(t(R \cup \{p\}))$. It misses $p$ (if $p = h^{-1}(t(z))$ with $z \in R \cup \{p\}$, then $z = t^{-1}(h(p)) \in L$, impossible) and contains $h^{-1}(t(h(p))) = t(p) \in R$ (since $h(p) \in R$ and $\HH(X)$ is abelian). Hence $S \subseteq R$. In particular $h^{-1}(t(p)) \in R$, and for any $x \in \gap(h) = R \cap h(L)$ we cannot have $t^{-1}(x) \in R \cup \{p\}$ (else $h^{-1}(x) \in S \subseteq R$, contradicting $x \in h(L)$), so $x \in t(L)$ and hence $x \in \gap(t)$.
+  \item \emph{Stabilizer triviality on gaps:} If $t$ is positive and $h \in \Stab(p)$, then $h$ fixes $\gap(t)$ pointwise. Indeed, by Step~1 and commutativity, $h$ preserves both $R$ and $t(L)$, hence preserves $\gap(t)$, and fixes $\bd \gap(t) \subseteq \{p, t(p)\}$ pointwise. Moreover $t(\gap(t)) \cap \gap(t) = \varnothing$ (if $y \in \gap(t)$ and $t(y) \in \gap(t)$, then $y = t^{-1}(t(y)) \in L$, contradicting $y \in R$). The localization fact with $f = t$ forces $h$ to fix $\gap(t)$ pointwise.
+  \item \emph{Shrinking gaps:} If $t$ and $h$ are positive and some $x \in \gap(t)$ satisfies $h(x) \in \gap(t)$, then $\gap(h) \subseteq \gap(t)$. First, $h(p) \neq t(p)$: otherwise $t^{-1}h \in \Stab(p)$ would preserve $R$ by Step~1, giving $t^{-1}(h(x)) \in R$, contrary to $h(x) \in t(L)$. By~(G2), it suffices to show $h(p) \in t(L)$. Suppose instead $t^{-1}(h(p)) \in R$. Then the connected set $S' = h^{-1}(t(L \cup \{p\}))$ misses $p$ (since $z \in L \cup \{p\}$ cannot equal $t^{-1}(h(p)) \in R$) and contains $h^{-1}(t(t^{-1}(p))) = h^{-1}(p) \in L$, so $S' \subseteq L$. Since $h(x) \in t(L) \subseteq t(L \cup \{p\})$, this forces $x = h^{-1}(h(x)) \in S' \subseteq L$, contradicting $x \in R$.
+\end{enumerate}
+
+\emph{Step 3: Separating points in a minimal gap.}
+Since $X / \HH(X)$ is finite and positive elements exist, choose a positive $t \in \HH(X)$ minimizing the finite set of $\HH(X)$-orbits met by $D = \gap(t)$, and set $b = t(p)$. We show that for any two distinct points $x, y \in D$ in the same orbit, there exists $f \in \HH(X)$ separating them across $p$ (meaning either $f(x) \in L$ and $f(y) \in R$, or $f(y) \in L$ and $f(x) \in R$).
+
+Write $y = a(x)$ with $a \in \HH(X)$. By~(G3), $a(p) \neq p$. Notice first that whenever $c \in \HH(X)$ is positive and $z, c(z) \in D$, (G4) gives $\gap(c) \subseteq D$; by minimality of $D$, the orbit of $z$ must meet $\gap(c)$, so there exists $k \in \HH(X)$ with $k(z) \in \gap(c) = R \cap c(L)$. Setting $f = c^{-1} k$ then yields $f(z) = c^{-1}(k(z)) \in L$ and $f(c(z)) = c^{-1}(k(c(z))) = k(z) \in R$. Now:
+\begin{itemize}
+  \item If $a(p) \in R$, then~(G1) makes $a$ positive (as $x, a(x) \in t(L)$), and the observation with $(c, z) = (a, x)$ gives $f(x) \in L$ and $f(y) \in R$.
+  \item If $a(p) \in L$, then $a^{-1}(p) \in R$ (for if $a^{-1}(p) \in L$, then \eqref{eq:cut-move} gives $a(R \cup \{p\}) \subseteq L$, whence $y = a(x) \in L$, contradicting $y \in R$). Thus $a^{-1}$ is positive with $y, a^{-1}(y) \in D$, and the observation with $(c, z) = (a^{-1}, y)$ gives $f(y) \in L$ and $f(x) \in R$.
+\end{itemize}
+
+\emph{Step 4: Proof of~(i) and~(ii).}
+For~(i), let $x \in \cl{D}$ and set $A_x = \cl{\{x\}} \cap D$. If $y, z \in A_x$ were distinct points in the same orbit, Step~3 would give $f \in \HH(X)$ with (say) $f(y) \in L$ and $f(z) \in R$. Since $y \in \cl{\{x\}}$ and $L$ is an open neighbourhood of $f(y) \in \cl{\{f(x)\}}$, we must have $f(x) \in L$; symmetrically $f(z) \in R$ implies $f(x) \in R$, contradicting $L \cap R = \varnothing$. Thus $A_x$ meets each orbit at most once and is therefore finite. Since $\cl{\{x\}} \subseteq \cl{D} \subseteq D \cup \{p, b\}$, we obtain $\cl{\{x\}} \subseteq A_x \cup \{p, b\}$, which is finite.
+
+For~(ii), let $x \in D$ and let $U$ be any open neighbourhood of $x$. By local connectedness, choose a connected open neighbourhood $V$ of $x$ with $V \subseteq U \cap D$. Because $X$ is nowhere locally compact, $V$ cannot be finite; with finitely many orbits, $V$ must contain two distinct points $y, z$ in the same orbit. Choose $f \in \HH(X)$ separating $y$ and $z$ into $L$ and $R$ by Step~3. Since $f(V)$ is connected and meets both $L$ and $R$, we must have $p \in f(V)$, i.e., $f^{-1}(p) \in V \subseteq U \cap D$. Applying~(G2) to $h = f^{-1}$ (since $f^{-1}(p) \in D = \gap(t)$) shows that $f^{-1}$ is positive (hence $f(p) \in L$) and $f(b) = f(t(p)) \in R$. Therefore, for any connected set $S \subseteq X$ containing both $p$ and $b$, the connected set $f(S)$ meets $L$ at $f(p)$ and $R$ at $f(b)$, forcing $p \in f(S)$ and hence $f^{-1}(p) \in S$. Thus $f^{-1}(p)$ lies in $U \cap D$ and has the required crossing property.
+\end{proof}
+
+Upgrading local connectedness to local path connectedness and adding semiregularity converts the dense orbit interval of \cref{thm:orbit-interval} into a compact set with nonempty interior via open-set saturation. Recall that for any subset $K \subseteq X$, its \emph{saturation} is the intersection of all open supersets of $K$:
+\[
+  \sat(K) \;=\; \bigcap \{\,U \subseteq X : U \text{ is open and } K \subseteq U\,\}.
+\]
+Whenever $K$ is compact, $\sat(K)$ is also compact: any open cover $\mathcal{U}$ of $\sat(K)$ covers $K$ and hence admits a finite subfamily $\mathcal{F} \subseteq \mathcal{U}$ covering $K$, whose union $\bigcup \mathcal{F}$ is an open superset of $K$ and therefore contains $\sat(K)$.
+
+\begin{theorem}\label{thm:semiregular-cut}
+Let $X$ be a connected, locally path connected, semiregular, nowhere locally compact space whose homeomorphism group $\HH(X)$ is abelian with finitely many orbits. Then every homeomorphism of $X$ fixes every cut point of $X$. In particular, if $X$ has a cut point, then $X$ has the homeomorphism fixed-point property and every point stabilizer of $X$ is nontrivial.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that $p \in X$ is a cut point and $g \in \HH(X)$ satisfies $g(p) \neq p$. Because $X$ is locally path connected, it is locally connected. Let $(L, R)$ be a cut at $p$ into nonempty disjoint open sets (\cref{lem:open-sides}). Note first that every open neighbourhood $V$ of $p$ meets $R$: otherwise $V \cup L$ and $R$ would partition the connected space $X$ into nonempty disjoint open sets. Symmetrically, every open neighbourhood of $p$ meets $L$.
+
+By \cref{thm:orbit-interval}, there is a nonempty open set $D \subseteq X$ in which the orbit $\HH(X)p$ is dense. Pick $f \in \HH(X)$ with $f(p) \in D$, so $p \in f^{-1}(D)$. As in Step~2 of the proof of \cref{thm:orbit-interval}, choose a positive $t \in \HH(X)$ (so $t(p) \in R$ and $p \in t(L)$). Since $f^{-1}(D) \cap t(L)$ is an open neighbourhood of $p$, it meets $R$, making the open set
+\[
+  B \;=\; f^{-1}(D) \cap \gap(t) \;=\; f^{-1}(D) \cap R \cap t(L)
+\]
+nonempty. Pick $z \in B$ and let $E$ be the path component of $z$ in $B$. By local path connectedness, $E$ is open, nonempty, path connected, and satisfies $E \subseteq B \subseteq \gap(t)$. Moreover, the orbit $\HH(X)p$ is dense in $E$: for any nonempty open $V \subseteq E$, the open set $f(V) \subseteq D$ contains some $q(p)$ ($q \in \HH(X)$), giving $(f^{-1} q)(p) \in V$.
+
+We claim that for any $a, b \in \HH(X)$ with $a(p), b(p) \in \gap(t)$,
+\begin{equation}\label{eq:reverse}
+  b(p) \in a(R) \;\Longleftrightarrow\; a(p) \in b(L).
+\end{equation}
+Indeed, if $b(p) \in a(R)$, then $a^{-1} b(p) \in R$; applying~(G1) from the proof of \cref{thm:orbit-interval} with $h = a^{-1} b$ and $x = a(p)$ (noting $a(p) \in t(L)$ and $h(a(p)) = b(p) \in t(L)$ by commutativity) shows that $h$ is positive, so $b^{-1} a(p) = h^{-1}(p) \in L$, i.e., $a(p) \in b(L)$. Conversely, if $a(p) \in b(L)$, then $b^{-1} a(p) \in L$; applying~(G1) with $(L, R)$ swapped, $t$ replaced by $\one$, $h = b^{-1} a$, and $x = b(p)$ (noting $b(p) \in R$ and $h(b(p)) = a(p) \in R$) gives $h^{-1}(p) = a^{-1} b(p) \in R$, i.e., $b(p) \in a(R)$.
+
+Next we show that whenever $V \subseteq X$ is connected and $a, b \in \HH(X)$ satisfy $a(p), b(p) \in E \cap V$, we have
+\begin{equation}\label{eq:crosses}
+  E \cap a(R) \cap b(L) \;\subseteq\; \Int(\cl{V}).
+\end{equation}
+Since $W_0 = E \cap a(R) \cap b(L)$ is open, it suffices to show $W_0 \subseteq \cl{V}$. Let $x \in W_0$ and let $U$ be any open neighbourhood of $x$. Because $U \cap W_0$ is a nonempty open subset of $E$, density of the orbit in $E$ gives $q \in \HH(X)$ with $q(p) \in U \cap W_0$. Then $q(p) \in E \subseteq \gap(t)$, $q(p) \in a(R)$, and $q(p) \in b(L)$. By \eqref{eq:reverse}, we have $a(p) \in q(L)$ and $b(p) \in q(R)$. Since $q^{-1}(V)$ is connected and meets both $L$ (at $q^{-1}(a(p))$) and $R$ (at $q^{-1}(b(p))$), it must contain $p$, so $q(p) \in U \cap V$. Thus $x \in \cl{V}$, proving \eqref{eq:crosses}.
+
+We now upgrade \eqref{eq:crosses} to saturation: for any connected subset $K \subseteq E$ containing $a(p)$ and $b(p)$, we claim that
+\begin{equation}\label{eq:cross-sat}
+  E \cap a(R) \cap b(L) \;\subseteq\; \sat(K).
+\end{equation}
+Fix $x \in E \cap a(R) \cap b(L)$ and let $U \subseteq X$ be any open set with $K \subseteq U$; we must prove $x \in U$. Suppose towards a contradiction that $x \notin U$. Call a subset $V \subseteq X$ \emph{good} if $V$ is open, connected, $V \subseteq E$, and $\Int(\cl{V}) \subseteq U$. Every $y \in K$ lies in a good set: since $y \in E \cap U$, semiregularity provides a regular open set $T$ ($\Int(\cl{T}) = T$) with $y \in T \subseteq E \cap U$, and by local connectedness the connected component $V$ of $y$ in $T$ is open, connected, contained in $T \subseteq E$, and satisfies $\Int(\cl{V}) \subseteq \Int(\cl{T}) = T \subseteq U$.
+
+Note that for any good set $V$ and any $d \in \HH(X)$ with $d(p) \in V$, we have $x \neq d(p)$ (otherwise $x \in V \subseteq \Int(\cl{V}) \subseteq U$), so either $x \in d(R)$ or $x \in d(L)$. Moreover, no good set $V$ can contain both $d(p)$ with $x \in d(R)$ and $f_0(p)$ with $x \in f_0(L)$, since \eqref{eq:crosses} would then give $x \in E \cap d(R) \cap f_0(L) \subseteq \Int(\cl{V}) \subseteq U$. Define
+\begin{align*}
+  S_R &\;=\; \{\,y \in X : \exists V \text{ good with } y \in V \text{ and } \exists d \in \HH(X) \text{ with } d(p) \in V,\; x \in d(R)\,\}, \\
+  S_L &\;=\; \{\,y \in X : \exists V \text{ good with } y \in V \text{ and } \exists d \in \HH(X) \text{ with } d(p) \in V,\; x \in d(L)\,\}.
+\end{align*}
+Both $S_R$ and $S_L$ are unions of good (hence open) sets, so both are open. Every $y \in K$ belongs to a good set $V$, which by density contains some $d(p)$ (with $x \in d(R)$ or $x \in d(L)$), so $K \subseteq S_R \cup S_L$. Moreover $a(p) \in K \cap S_R$ and $b(p) \in K \cap S_L$. Because $K$ is connected, $S_R \cap S_L$ is nonempty: choose $y \in S_R \cap S_L$, witnessed by good sets $V, W$ and $d, f_0 \in \HH(X)$ with $d(p) \in V$, $x \in d(R)$, $f_0(p) \in W$, and $x \in f_0(L)$. Because $V \cap W$ is a nonempty open subset of $E$, density yields $q \in \HH(X)$ with $q(p) \in V \cap W$. Whether $x \in q(L)$ (contradicting $d(p), q(p) \in V$) or $x \in q(R)$ (contradicting $q(p), f_0(p) \in W$), we obtain a contradiction. This establishes \eqref{eq:cross-sat}.
+
+Finally, choose $a(p) \in E$ by density. Since $a^{-1}(E)$ is an open neighbourhood of $p$, it meets $R$, so $E \cap a(R)$ is a nonempty open subset of $E$. By density, pick $b(p) \in E \cap a(R)$. Since $b^{-1}(E \cap a(R))$ is an open neighbourhood of $p$, it meets $L$, so the open set $W = E \cap a(R) \cap b(L)$ is nonempty. Because $E$ is path connected, there is a continuous path $\gamma : \I \to E$ with $\gamma(0) = a(p)$ and $\gamma(1) = b(p)$. Its image $K = \gamma(\I) \subseteq E$ is compact and connected, so $\sat(K)$ is compact; yet by \eqref{eq:cross-sat}, $\sat(K)$ contains the nonempty open set $W$, contradicting nowhere local compactness.
+
+Therefore every homeomorphism of $X$ fixes every cut point of $X$. If $X$ has a cut point $p$, then $p$ is a common fixed point of $\HH(X)$, giving the homeomorphism fixed-point property; since $X$ is nowhere locally compact it has no isolated points, so \cref{thm:cut-stab}(i) forces every point stabilizer of $X$ to be nontrivial.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

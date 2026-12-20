@@ -1,0 +1,424 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\HH}{\mathrm{H}}
+\newcommand{\indist}{\equiv}
+
+\title[Sobriety from Topological Games and Order Rigidity]{Sobriety from Topological Games and Order Rigidity in Non-Hausdorff Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We establish a suite of sobriety, separation, and order-rigidity theorems for non-Hausdorff spaces driven by topological games, open-cover refinements, and homeomorphism orbits. First, in any irreducible subset $F$ of a Gruenhage $W$-space, playing winning neighbourhood strategies simultaneously at two points $a, b \in F$ and at all previously chosen terms produces a single sequence in $F$ converging to $a$, to $b$, and to every one of its own terms. Every tail of this sequence is therefore compact, so well-filteredness produces a common upper bound for $a$ and $b$ in $F$ without assuming coherence; a second application of well-filteredness to principal upper sets then proves that every well-filtered $W$-space is quasi-sober (and sober when $T_0$). Using the $W$-game on the square, we also show that every $W$-space with unique sequential limits is Hausdorff and that every coherent, well-filtered $R_0$ $W$-space is $R_1$. Second, in any strongly Choquet space, every countable closed cover traps a nonempty relatively open part of any nonempty subset inside one cover member; consequently, every strongly Choquet space in which all point closures are $G_\delta$ (in particular, every strongly Choquet $G_\delta$-space) is quasi-sober, and every strongly Choquet space with $G_\delta$ points is $T_1$ and sober. Third, we study order-invariance rigidity in Scott spaces and Ern\'e's $C$-spaces: every subset invariant under specialization comparability is clopen, immediately forcing every $R_0$ Scott space or $C$-space to have a partition topology. Under order-one subparacompactness, every point closure has a least element and every pair below a common point has a common lower bound; the principal upper sets of minimal elements therefore form a compact clopen partition refining every open cover, proving that every subparacompact Scott space or $C$-space is ultraparacompact and locally relatively compact, and is ultraconnected whenever it is connected. Finally, Zorn's lemma applied to principal upper sets shows that every point of a well-filtered space lies below a maximal element in the specialization preorder, forcing every well-filtered space with open homeomorphism orbits to be $R_0$.
+\end{abstract}
+\JournalMasthead{TBE-J-00109}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6, directed by David R.\ MacIver. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00109/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In non-Hausdorff topology and domain theory, many global topological properties reduce to the interaction between open sets, compact saturated sets, and the specialization preorder $x \le y$ defined by $x \in \cl{\{y\}}$~\cite{GoubaultLarrecq2013}. Two central completeness notions are \emph{well-filteredness}---which requires open supersets to reflect filtered intersections of compact saturated sets---and \emph{sobriety}, which requires every irreducible closed set to be the closure of a unique generic point. Every sober space is well-filtered, whereas the converse fails in general~\cite{GoubaultLarrecq2013,XiLawson2017}. Identifying natural topological conditions under which well-filteredness, coherence, or completeness games imply quasi-sobriety, sobriety, or stronger separation has therefore been an active line of investigation~\cite{JiaJungLi2016,XuShenXiZhao2020,ShenXiXuZhao2020,deBrecht2013,deBrechtGoubaultLarrecqJiaLyu2019}. Alongside this, order-determined topologies such as Scott spaces and Ern\'e's $C$-spaces~\cite{Erne1991,Erne2009} exhibit striking structural rigidity when combined with classical covering or symmetry axioms.
+
+This paper brings together four direct, self-contained mechanisms governing sobriety, separation, and order rigidity without assuming Hausdorffness or second countability:
+\begin{itemize}
+  \item \emph{Simultaneous Gruenhage $W$-games and well-filteredness (\cref{sec:wspaces}).} Gruenhage's $W$-spaces~\cite{Gruenhage1976} generalize first-countable spaces through a point-neighbourhood convergence game. Xu, Shen, Xi, and Zhao~\cite{XuShenXiZhao2020} proved that every first-countable well-filtered $T_0$ space is sober. We extend this phenomenon to all $W$-spaces without assuming coherence or $T_0$: in any irreducible subset $F$ of a $W$-space, interleaving winning strategies at $a, b \in F$ and at every previously chosen sequence term yields a single sequence in $F$ converging to $a$, to $b$, and to every one of its own terms (\cref{thm:simultaneous}). Because every tail contains its own limit and is therefore compact, two applications of well-filteredness prove that every well-filtered $W$-space is quasi-sober, and sober when $T_0$ (\cref{thm:w-quasisober}). Passing to the square $X \times X$, we also show that every $W$-space with unique sequential limits is Hausdorff (\cref{prop:w-hausdorff}) and that every coherent, well-filtered $R_0$ $W$-space is $R_1$ (\cref{thm:w-preregular}), complementing the coherent core-compact local-compactness theorems of~\cite{TBE-J-00068}, the coherent Fr\'echet--Urysohn cube separation and local-compactness theorems of~\cite{TBE-J-00095}, and the first-countable coherent Scott sobriety theorem of~\cite{TBE-J-00102}.
+  \item \emph{Sobriety from the strong Choquet game (\cref{sec:choquet}).} The strong Choquet game~\cite{Choquet1969,DoraisMummert2010} plays a central role in non-Hausdorff completeness and quasi-Polish theory~\cite{deBrecht2013,deBrechtGoubaultLarrecqJiaLyu2019} as well as in covering games~\cite{TBE-J-00073}. We prove a trapping lemma showing that in any strongly Choquet space, every countable closed cover places a nonempty relatively open part of any nonempty subset inside one cover member (\cref{lem:choquet-trap}). When every point closure $\cl{\{x\}}$ is a $G_\delta$ set---in particular, in every strongly Choquet $G_\delta$-space---this forces every irreducible closed set to have a generic point, making the space quasi-sober (\cref{thm:choquet-quasisober,cor:choquet-gdelta}); when every singleton is $G_\delta$, the space is $T_1$ and sober (\cref{cor:choquet-gdelta}).
+  \item \emph{Order rigidity of Scott spaces and $C$-spaces (\cref{sec:scott}).} In any Scott space or $C$-space, every subset whose membership is invariant under specialization comparability is clopen (\cref{lem:invariant-clopen}). Under $R_0$, every open set has this invariance, forcing a partition topology (\cref{prop:r0-partition}). Under subparacompactness in the order-one open-refinement sense (equivalent to Burke's $\sigma$-discrete closed-refinement definition on regular spaces~\cite{Burke1969,Burke1984}), every open cover has a single member containing any given point closure $\dn x$, which yields both common lower bounds for pairs below $x$ and a least element $m \in \dn x$ (\cref{lem:subpara-order}). The principal upper sets $\up m$ of minimal elements then partition $X$ into compact clopen sets refining every open cover, proving that every subparacompact Scott space or $C$-space is ultraparacompact and locally relatively compact (\cref{thm:scott-ultra}), and ultraconnected whenever it is connected (\cref{thm:scott-ultraconn}).
+  \item \emph{Maximal elements and open homeomorphism orbits (\cref{sec:orbits}).} Applying Zorn's lemma to principal upper sets shows that every point of a well-filtered space lies below a maximal element in the specialization preorder (\cref{thm:wf-maximal}). When every orbit of the homeomorphism group is open, maximality is transported back along the orbit, forcing every well-filtered space with open homeomorphism orbits to be $R_0$ (\cref{thm:open-orbits-r0}).
+\end{itemize}
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this paper, topological spaces carry no implicit separation axioms unless stated explicitly. We write $\N = \{0, 1, 2, \dots\}$ for the natural numbers.
+
+\subsection*{Specialization, saturation, and separation}
+Let $X$ be a topological space. The \emph{specialization preorder} $\le$ on $X$ is defined by
+\[
+  x \le y \quad\Longleftrightarrow\quad x \in \cl{\{y\}},
+\]
+equivalently, every open set containing $x$ also contains $y$. Clearly $\le$ is reflexive and transitive, and every continuous map $f : X \to Y$ is monotone with respect to $\le$ (if $x \le y$, then $f(x) \le f(y)$). For $x \in X$, we write
+\[
+  \dn x \;=\; \{y \in X : y \le x\} \;=\; \cl{\{x\}},
+  \qquad
+  \up x \;=\; \{y \in X : x \le y\}.
+\]
+Two points $x, y \in X$ are \emph{topologically indistinguishable}, written $x \indist y$, if $x \le y$ and $y \le x$ (equivalently, $\cl{\{x\}} = \cl{\{y\}}$, or $x$ and $y$ belong to the same open sets). Recall the separation axioms used below:
+\begin{itemize}
+  \item $X$ is \emph{$T_0$} if $x \indist y$ implies $x = y$ (so $\le$ is a partial order);
+  \item $X$ is \emph{$T_1$} if every singleton is closed (equivalently, $x \le y$ implies $x = y$);
+  \item $X$ is \emph{$R_0$} (symmetric) if $x \le y$ implies $y \le x$ (equivalently, $x \le y \iff x \indist y$);
+  \item $X$ is \emph{$R_1$} (preregular) if whenever $x \not\indist y$, there exist disjoint open neighbourhoods of $x$ and $y$;
+  \item $X$ is \emph{regular} if every point has a neighbourhood base of closed sets (with no $T_1$ assumption);
+  \item $X$ is \emph{Hausdorff} ($T_2$) if distinct points have disjoint open neighbourhoods;
+  \item $X$ has \emph{unique sequential limits} if every sequence in $X$ converges to at most one point.
+\end{itemize}
+
+For any subset $S \subseteq X$, its \emph{saturation} is the intersection of all open sets containing $S$:
+\[
+  \sat(S) \;=\; \bigcap \{\, U \subseteq X : U \text{ is open and } S \subseteq U \,\}.
+\]
+One checks directly that $y \in \sat(S)$ if and only if there exists $x \in S$ with $x \le y$ (if no $x \in S$ satisfies $x \le y$, then $X \setminus \cl{\{y\}}$ is an open superset of $S$ omitting $y$). In particular, $\sat(\{y\}) = \up y$ for every $y \in X$, and a subset $S$ is \emph{saturated} (meaning $\sat(S) = S$) if and only if it is upward-closed under $\le$. Every open set is saturated, and arbitrary intersections and unions of saturated sets are saturated.
+
+Compactness is understood in the open-cover sense, without assuming Hausdorffness. Every open cover of a set $K \subseteq X$ has a finite subcover covering $K$ if and only if it has a finite subcover covering $\sat(K)$ (since finite unions of open sets are open and hence saturated); thus $\sat(K)$ is compact whenever $K$ is compact. In particular, every principal upper set $\up y = \sat(\{y\})$ is compact and saturated.
+
+\subsection*{Well-filteredness, coherence, and sobriety}
+A family $\mathcal{K}$ of subsets of $X$ is \emph{filtered} if for all $K_1, K_2 \in \mathcal{K}$ there exists $K_3 \in \mathcal{K}$ with $K_3 \subseteq K_1 \cap K_2$. A space $X$ is \emph{well-filtered} if whenever $\mathcal{K}$ is a nonempty filtered family of compact saturated subsets of $X$ and $U \subseteq X$ is open with $\bigcap \mathcal{K} \subseteq U$, there exists $K \in \mathcal{K}$ with $K \subseteq U$. Taking complements gives the equivalent closed-set formulation: for every closed set $F \subseteq X$ and every nonempty filtered family $\mathcal{K}$ of compact saturated sets such that $K \cap F \neq \varnothing$ for all $K \in \mathcal{K}$, we have $F \cap \bigcap \mathcal{K} \neq \varnothing$. A space $X$ is \emph{coherent} if the intersection of any two compact saturated subsets of $X$ is compact.
+
+A subset $F \subseteq X$ is \emph{irreducible} if $F \neq \varnothing$ and whenever $U, V \subseteq X$ are open sets with $F \cap U \neq \varnothing$ and $F \cap V \neq \varnothing$, we have $F \cap U \cap V \neq \varnothing$. By induction, if $F$ is irreducible and $U_1, \dots, U_k$ are finitely many open sets each meeting $F$, then $F \cap \bigcap_{i=1}^k U_i \neq \varnothing$. A point $z \in F$ is a \emph{generic point} of a closed set $F$ if $F = \cl{\{z\}}$. A space $X$ is \emph{quasi-sober} if every irreducible closed subset of $X$ has a generic point, and \emph{sober} if it is $T_0$ and quasi-sober (so generic points are unique).
+
+A subset of $X$ is \emph{$G_\delta$} if it is a countable intersection of open subsets of $X$. A space $X$ is a \emph{$G_\delta$-space} if every closed subset of $X$ is $G_\delta$, and has \emph{$G_\delta$ points} if every singleton $\{x\}$ is $G_\delta$.
+
+\subsection*{Topological games}
+Let $X$ be a topological space.
+\begin{itemize}
+  \item \emph{Gruenhage's $W$-game and $W$-spaces~\cite{Gruenhage1976}.} Fix $x \in X$. In round $n \in \N$, Player~I chooses a neighbourhood $U_n$ of $x$, and Player~II replies with a point $s_n \in U_n$. Player~I wins if the resulting sequence $(s_n)_{n \in \N}$ converges to $x$. Formally, a \emph{winning strategy} for Player~I at $x$ is a family of maps $U_x(n, \cdot)$ assigning to each $n \in \N$ and each finite history $t = (t_0, \dots, t_{n-1}) \in X^n$ a neighbourhood $U_x(n, t)$ of $x$ such that every sequence $(s_n)_{n \in \N}$ satisfying $s_n \in U_x(n, (s_0, \dots, s_{n-1}))$ for all $n \in \N$ converges to $x$. The space $X$ is a \emph{$W$-space} if Player~I has a winning strategy at every point $x \in X$. Every first-countable space is a $W$-space (choose a decreasing countable local base independently of the history). Recall also that $X$ is \emph{Fr\'echet--Urysohn} if for every $D \subseteq X$ and $x \in \cl{D}$, there exists a sequence in $D$ converging to $x$.
+  \item \emph{The strong Choquet game and strongly Choquet spaces~\cite{Choquet1969}.} In round $n \in \N$, Player~I chooses a marked neighbourhood $(x_n, U_n)$ with $U_n$ a neighbourhood of $x_n$ (subject to $U_n \subseteq V_{n-1}$ when $n \ge 1$), and Player~II replies with a neighbourhood $V_n$ of $x_n$ contained in $U_n$. Player~II wins if $\bigcap_{n \in \N} U_n \neq \varnothing$. Formally, a \emph{winning strategy} for Player~II assigns to each $n \in \N$, each history $t \in (X \times \pow{X})^n$, and each move $p = (x, U)$ with $U$ a neighbourhood of $x$ a neighbourhood $V(n, t, p)$ of $x$ contained in $U$, such that whenever a sequence $(x_n, U_n)_{n \in \N}$ satisfies that each $U_n$ is a neighbourhood of $x_n$ and $U_{n+1} \subseteq V(n, ((x_0, U_0), \dots, (x_{n-1}, U_{n-1})), (x_n, U_n))$ for all $n \in \N$, we have $\bigcap_{n \in \N} U_n \neq \varnothing$. The space $X$ is \emph{strongly Choquet} if Player~II has a winning strategy. (Passing to interiors shows that this is equivalent to restricting both players to open neighbourhoods.)
+\end{itemize}
+
+\subsection*{Scott spaces, \texorpdfstring{$C$}{C}-spaces, covering properties, and orbits}
+A subset $U \subseteq X$ is \emph{Scott-open} (with respect to the specialization preorder $\le$) if $U$ is saturated and, for every nonempty subset $D \subseteq X$ that is \emph{directed} under $\le$ (every two elements of $D$ have a common upper bound in $D$) and every least upper bound $s$ of $D$ under $\le$ (meaning $d \le s$ for all $d \in D$, and $s \le u$ whenever $d \le u$ for all $d \in D$), $s \in U$ implies $D \cap U \neq \varnothing$. A space $X$ is a \emph{Scott space} if its open sets are precisely the Scott-open sets of its own specialization preorder. A space $X$ is a \emph{$C$-space} (or \emph{locally supercompact}~\cite{Erne1991,Erne2009}) if for every open set $U \subseteq X$ and every $x \in U$, there exists $y \in U$ such that $x \in \Int(\up y)$.
+
+An \emph{open refinement} of an open cover $\mathcal{U}$ of $X$ is an open cover $\mathcal{V}$ of $X$ such that every $V \in \mathcal{V}$ is contained in some $U \in \mathcal{U}$. We use the following covering, connectedness, and symmetry notions:
+\begin{itemize}
+  \item $X$ is \emph{subparacompact} (in the order-one open-refinement sense) if every open cover $\mathcal{U}$ of $X$ admits a sequence $(\mathcal{V}_n)_{n \in \N}$ of open refinements such that for each $x \in X$ there exists $n \in \N$ for which $x$ belongs to a unique member of $\mathcal{V}_n$. On regular spaces, this is equivalent to Burke's definition via $\sigma$-discrete closed refinements~\cite{Burke1969,Burke1984}.
+  \item $X$ is \emph{ultraparacompact} if every open cover of $X$ has a pairwise disjoint open refinement.
+  \item $X$ is \emph{locally relatively compact} if every point has an open neighbourhood with compact closure (equivalently, every point has a closed compact neighbourhood).
+  \item $X$ has a \emph{partition topology} if every open subset of $X$ is closed.
+  \item $X$ is \emph{connected} (in the preconnected sense, allowing $X = \varnothing$) if $X$ has no nonempty proper clopen subset.
+  \item $X$ is \emph{ultraconnected} if $\cl{\{x\}} \cap \cl{\{y\}} \neq \varnothing$ for all $x, y \in X$.
+  \item Writing $\HH(X)$ for the group of all self-homeomorphisms of $X$, the \emph{orbit} of $x \in X$ is $\HH(X) \cdot x = \{h(x) : h \in \HH(X)\}$, and $X$ has \emph{open homeomorphism orbits} if $\HH(X) \cdot x$ is open in $X$ for every $x \in X$.
+\end{itemize}
+
+\section{Simultaneous Gruenhage \texorpdfstring{$W$}{W}-games, well-filteredness, and separation}\label{sec:wspaces}
+
+We begin by recording two elementary properties of $W$-spaces from~\cite{Gruenhage1976} that will be used in our separation theorems.
+
+\begin{lemma}\label{lem:w-basic}
+Let $X$ and $Y$ be topological spaces.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ and $Y$ are $W$-spaces, then $X \times Y$ is a $W$-space.
+  \item Every $W$-space is Fr\'echet--Urysohn.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), given $(x, y) \in X \times Y$, let $U_x$ and $V_y$ be winning strategies for Player~I at $x$ in $X$ and at $y$ in $Y$, respectively. Define a strategy $W_{(x,y)}$ on $X \times Y$ by
+\[
+  W_{(x,y)}\bigl(n, ((a_0, b_0), \dots, (a_{n-1}, b_{n-1}))\bigr)
+  \;=\; U_x\bigl(n, (a_0, \dots, a_{n-1})\bigr) \times V_y\bigl(n, (b_0, \dots, b_{n-1})\bigr).
+\]
+Each $W_{(x,y)}(n, t)$ is a neighbourhood of $(x, y)$ in $X \times Y$. If a sequence $((a_n, b_n))_{n \in \N}$ obeys $W_{(x,y)}$, then $(a_n)$ obeys $U_x$ and $(b_n)$ obeys $V_y$, so $a_n \to x$ and $b_n \to y$, hence $(a_n, b_n) \to (x, y)$.
+
+For~(ii), let $D \subseteq X$ and $x \in \cl{D}$, and fix a winning strategy $U_x$ for Player~I at $x$. Construct a sequence $(s_n)_{n \in \N}$ in $D$ recursively: given $(s_0, \dots, s_{n-1}) \in D^n$, the set $U_x(n, (s_0, \dots, s_{n-1}))$ is a neighbourhood of $x \in \cl{D}$ and therefore meets $D$; pick $s_n \in U_x(n, (s_0, \dots, s_{n-1})) \cap D$. Then $(s_n)$ obeys $U_x$ and hence converges to $x$.
+\end{proof}
+
+We now prove the central game-theoretic lemma of this section: inside an irreducible subset of a $W$-space, Player~I's winning strategies can be played simultaneously at two prescribed points and at all previously constructed terms of the sequence.
+
+\begin{theorem}\label{thm:simultaneous}
+Let $X$ be a $W$-space, let $F \subseteq X$ be irreducible, and let $a, b \in F$. Then there exists a sequence $(s_n)_{n \in \N}$ in $F$ such that $s_n \to a$, $s_n \to b$, and $s_n \to s_j$ for every $j \in \N$.
+\end{theorem}
+
+\begin{proof}
+For every $x \in X$, choose a winning strategy $U_x$ for Player~I in the $W$-game at $x$, and set $V_x(n, t) = \Int(U_x(n, t))$ for $n \in \N$ and $t \in X^n$. Then $V_x(n, t)$ is an open neighbourhood of $x$, so whenever $x \in F$ we have $x \in F \cap V_x(n, t) \neq \varnothing$.
+
+Given $n \in \N$ and a finite tuple $t = (t_0, \dots, t_{n-1}) \in X^n$, define for each $j < n$ the padded $n$-tuple $t^{(j)} \in X^n$ by
+\[
+  t^{(j)}_i \;=\;
+  \begin{cases}
+    t_j & \text{if } i \le j, \\
+    t_i & \text{if } i > j
+  \end{cases}
+  \qquad (0 \le i < n),
+\]
+and consider the finite collection of at most $n + 2$ open sets
+\[
+  \mathcal{L}(n, t) \;=\; \bigl\{\, V_a(n, t),\; V_b(n, t) \,\bigr\} \cup \bigl\{\, V_{t_j}\bigl(n, t^{(j)}\bigr) : 0 \le j < n \,\bigr\}.
+\]
+Whenever $t \in F^n$, every member of $\mathcal{L}(n, t)$ is an open set meeting $F$ (at $a$, $b$, or $t_j$, respectively). Because $F$ is irreducible, the finite intersection $\bigcap \mathcal{L}(n, t)$ meets $F$. By dependent choice (recursion on $n \in \N$), there exists a sequence $(s_n)_{n \in \N}$ in $F$ such that for every $n \in \N$, writing $t = (s_0, \dots, s_{n-1})$,
+\[
+  s_n \;\in\; F \cap \bigcap \mathcal{L}(n, t).
+\]
+
+By construction, for every $n \in \N$ we have
+\[
+  s_n \;\in\; V_a(n, (s_0, \dots, s_{n-1})) \;\subseteq\; U_a(n, (s_0, \dots, s_{n-1})),
+\]
+and likewise $s_n \in U_b(n, (s_0, \dots, s_{n-1}))$. Since $U_a$ and $U_b$ are winning strategies, it follows immediately that $s_n \to a$ and $s_n \to b$.
+
+Now fix $j \in \N$, and define the modified sequence $(g_i)_{i \in \N}$ by
+\[
+  g_i \;=\;
+  \begin{cases}
+    s_j & \text{if } i \le j, \\
+    s_i & \text{if } i > j.
+  \end{cases}
+\]
+We claim that $(g_i)_{i \in \N}$ is a legal play against $U_{s_j}$. Indeed, for any $n \le j$, we have $g_n = s_j \in U_{s_j}(n, (g_0, \dots, g_{n-1}))$ because $U_{s_j}(n, (g_0, \dots, g_{n-1}))$ is a neighbourhood of $s_j$. For any $n > j$, setting $t = (s_0, \dots, s_{n-1})$, the prefix $(g_0, \dots, g_{n-1})$ coincides precisely with the padded tuple $t^{(j)}$, so
+\[
+  g_n \;=\; s_n \;\in\; V_{s_j}\bigl(n, t^{(j)}\bigr) \;\subseteq\; U_{s_j}\bigl(n, (g_0, \dots, g_{n-1})\bigr).
+\]
+Because $U_{s_j}$ is a winning strategy, $g_i \to s_j$ as $i \to \infty$. Since $g_i = s_i$ for all $i > j$, we conclude that $s_i \to s_j$.
+\end{proof}
+
+Because the sequence in \cref{thm:simultaneous} converges to every one of its own terms, every tail is compact on its own without intersecting two compact saturated sets, so coherence is never needed to apply well-filteredness. This extends the first-countable well-filtered sobriety theorem of Xu, Shen, Xi, and Zhao~\cite{XuShenXiZhao2020} to arbitrary $W$-spaces.
+
+\begin{theorem}\label{thm:w-quasisober}
+Every well-filtered $W$-space is quasi-sober. In particular, every well-filtered $T_0$ $W$-space is sober.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a well-filtered $W$-space, and let $F \subseteq X$ be an irreducible closed subset. We first show that $F$ is directed under the specialization preorder $\le$. Given $a, b \in F$, let $(s_n)_{n \in \N}$ be a sequence in $F$ supplied by \cref{thm:simultaneous}, converging to $a$, to $b$, and to $s_j$ for every $j \in \N$. For each $n \in \N$, define the tail $T_n = \{s_i : i \ge n\}$ and its saturation $K_n = \sat(T_n)$.
+
+Each $T_n$ is compact: given any open cover $\mathcal{U}$ of $T_n$, pick $U \in \mathcal{U}$ containing $s_n \in T_n$. Because the shifted sequence $(s_{n+i})_{i \in \N}$ converges to $s_n$, there exists $N \in \N$ such that $s_{n+i} \in U$ for all $i \ge N$, leaving at most the finitely many points $s_n, s_{n+1}, \dots, s_{n+N-1}$ to be covered by finitely many additional members of $\mathcal{U}$. Consequently, each $K_n = \sat(T_n)$ is compact and saturated. Moreover, $T_{n+1} \subseteq T_n$ implies $K_{n+1} \subseteq K_n$, so $(K_n)_{n \in \N}$ is a decreasing (hence filtered) family of compact saturated sets, and $s_n \in K_n \cap F \neq \varnothing$ for every $n \in \N$.
+
+By the closed-set form of well-filteredness applied to $F$, there exists $p \in F \cap \bigcap_{n \in \N} K_n$. We verify that $a \le p$ and $b \le p$. Let $U \subseteq X$ be any open neighbourhood of $a$. Since $s_n \to a$, there exists $n \in \N$ such that $T_n \subseteq U$; since $U$ is open, $K_n = \sat(T_n) \subseteq U$, whence $p \in K_n \subseteq U$. Thus $a \le p$. The identical argument using $s_n \to b$ gives $b \le p$.
+
+Now consider the family $\mathcal{K} = \{\up x : x \in F\}$. Because $F$ is nonempty and directed under $\le$, $\mathcal{K}$ is nonempty and filtered: given $a, b \in F$, choosing $p \in F$ with $a \le p$ and $b \le p$ gives $\up p \subseteq \up a \cap \up b$. Every $\up x = \sat(\{x\})$ is compact and saturated, and $x \in \up x \cap F \neq \varnothing$. Applying well-filteredness a second time to $F$ yields a point
+\[
+  z \;\in\; F \cap \bigcap_{x \in F} \up x.
+\]
+For every $x \in F$ we have $z \in \up x$, i.e., $x \le z$, which means $x \in \cl{\{z\}}$; thus $F \subseteq \cl{\{z\}}$. On the other hand, $z \in F$ and closedness of $F$ give $\cl{\{z\}} \subseteq F$. Hence $F = \cl{\{z\}}$, proving that $X$ is quasi-sober. If in addition $X$ is $T_0$, then $X$ is sober.
+\end{proof}
+
+Passing to the square $X \times X$ via \cref{lem:w-basic} yields two further separation consequences for $W$-spaces.
+
+\begin{proposition}\label{prop:w-hausdorff}
+Every $W$-space with unique sequential limits is Hausdorff.
+\end{proposition}
+
+\begin{proof}
+Let $X$ be a $W$-space with unique sequential limits. By \cref{lem:w-basic}, $X \times X$ is a $W$-space and hence Fr\'echet--Urysohn. Let $\Delta_X = \{(x, x) : x \in X\} \subseteq X \times X$ be the diagonal, and let $(a, b) \in \cl{\Delta_X}$. By the Fr\'echet--Urysohn property, there exists a sequence $((x_n, x_n))_{n \in \N}$ in $\Delta_X$ converging to $(a, b)$ in $X \times X$. Projecting to the two coordinates gives $x_n \to a$ and $x_n \to b$ in $X$. By unique sequential limits, $a = b$, so $(a, b) \in \Delta_X$. Thus $\Delta_X$ is closed in $X \times X$, which is equivalent to $X$ being Hausdorff.
+\end{proof}
+
+To establish the $R_1$ separation theorem for coherent well-filtered $R_0$ $W$-spaces, we first record a general compact-regular test for coincidences and indistinguishability in coherent well-filtered spaces (closely related to the locally compact pullback test of~\cite{TBE-J-00095}).
+
+\begin{lemma}\label{lem:coincidence}
+Let $X$ be a coherent well-filtered space, let $K$ be a compact regular space, and let $f, g : K \to X$ be continuous maps.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $t \in \cl{\{s \in K : f(s) = g(s)\}}$, there exists $z \in X$ such that $f(t) \le z$ and $g(t) \le z$.
+  \item If $X$ is also $R_0$, then the set $\{s \in K : f(s) \indist g(s)\}$ is closed in $K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), let $t \in \cl{\{s \in K : f(s) = g(s)\}}$. For each closed neighbourhood $N$ of $t$ in $K$, set
+\[
+  A(N) \;=\; \sat(f(N)) \cap \sat(g(N)).
+\]
+Since $K$ is compact and $N$ is closed, $N$ is compact, so $f(N)$ and $g(N)$ are compact in $X$; hence $\sat(f(N))$ and $\sat(g(N))$ are compact and saturated. By coherence of $X$, $A(N)$ is compact and saturated. Let $\mathcal{C} = \{A(N) : N \text{ is a closed neighbourhood of } t \text{ in } K\}$. Then $\mathcal{C}$ is nonempty (taking $N = K$) and filtered (since $A(N \cap M) \subseteq A(N) \cap A(M)$ for closed neighbourhoods $N, M$ of $t$). Moreover, each $A(N)$ is nonempty: since $t \in \cl{\{s \in K : f(s) = g(s)\}}$, there exists $s \in N$ with $f(s) = g(s)$, and then $f(s) = g(s) \in f(N) \cap g(N) \subseteq A(N)$.
+
+Applying well-filteredness to $\mathcal{C}$ and the empty open set $\varnothing$ shows that $\bigcap \mathcal{C} \neq \varnothing$ (otherwise some $A(N) \subseteq \varnothing$, a contradiction). Pick $z \in \bigcap \mathcal{C}$. To verify that $f(t) \le z$, let $U \subseteq X$ be any open neighbourhood of $f(t)$. By continuity of $f$, $f^{-1}(U)$ is an open neighbourhood of $t$ in $K$; by regularity of $K$, there exists a closed neighbourhood $N$ of $t$ with $N \subseteq f^{-1}(U)$, so $f(N) \subseteq U$. Since $U$ is open, $z \in A(N) \subseteq \sat(f(N)) \subseteq U$. Hence $f(t) \le z$, and symmetrically $g(t) \le z$.
+
+For~(ii), assume that $X$ is $R_0$. Define $u : K \to X$ by setting $u(s) = f(s)$ if $f(s) \indist g(s)$ and $u(s) = g(s)$ otherwise. Then $u(s) \indist g(s)$ for every $s \in K$. Because topologically indistinguishable points belong to the exact same open sets, we have $u^{-1}(U) = g^{-1}(U)$ for every open set $U \subseteq X$, so $u$ is continuous. Furthermore,
+\[
+  E \;=\; \{s \in K : f(s) \indist g(s)\} \;\subseteq\; \{s \in K : f(s) = u(s)\}.
+\]
+Let $t \in \cl{E}$. Then $t \in \cl{\{s \in K : f(s) = u(s)\}}$, so part~(i) applied to $f$ and $u$ yields $z \in X$ with $f(t) \le z$ and $u(t) \le z$. Since $X$ is $R_0$, we obtain $f(t) \indist z$ and $u(t) \indist z$, whence $f(t) \indist u(t) \indist g(t)$ and therefore $t \in E$. Thus $E$ is closed in $K$.
+\end{proof}
+
+\begin{theorem}\label{thm:w-preregular}
+Every coherent, well-filtered $R_0$ $W$-space is $R_1$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a coherent, well-filtered $R_0$ $W$-space, and set
+\[
+  E \;=\; \{(a, b) \in X \times X : a \indist b\}.
+\]
+By \cref{lem:w-basic}, $X \times X$ is Fr\'echet--Urysohn. We show that $E$ is closed in $X \times X$. Let $(a, b) \in \cl{E}$, and pick a sequence $((a_n, b_n))_{n \in \N}$ in $E$ converging to $(a, b)$ in $X \times X$. Let $K = \N \cup \{\infty\}$ be the one-point compactification of the discrete space $\N$ (so $K$ is compact Hausdorff, hence compact regular, and $\infty \in \cl{\N}$). Define $f, g : K \to X$ by $f(n) = a_n$, $f(\infty) = a$, $g(n) = b_n$, and $g(\infty) = b$. Since $a_n \to a$ and $b_n \to b$, both $f$ and $g$ are continuous. Because $f(n) = a_n \indist b_n = g(n)$ for every $n \in \N$, \cref{lem:coincidence}(ii) shows that $\{s \in K : f(s) \indist g(s)\}$ is closed in $K$ and therefore contains $\infty$; thus $a = f(\infty) \indist g(\infty) = b$, so $(a, b) \in E$.
+
+Now let $x, y \in X$ be topologically distinguishable ($x \not\indist y$). Then $(x, y)$ lies in the open set $(X \times X) \setminus E$, so there exist open neighbourhoods $U$ of $x$ and $V$ of $y$ in $X$ with $U \times V \subseteq (X \times X) \setminus E$. Because $(z, z) \in E$ for every $z \in X$, the open sets $U$ and $V$ must be disjoint. Hence $X$ is $R_1$.
+\end{proof}
+
+\section{Sobriety from the strong Choquet game}\label{sec:choquet}
+
+We now turn to the strong Choquet game. Its utility in non-Hausdorff sobriety rests on a Baire-type trapping principle that applies to every nonempty subset $A \subseteq X$, without requiring $A$ to be closed or to have nonempty interior.
+
+\begin{lemma}\label{lem:choquet-trap}
+Let $X$ be a strongly Choquet space, let $(F_n)_{n \in \N}$ be a sequence of closed subsets of $X$ with $\bigcup_{n \in \N} F_n = X$, and let $A \subseteq X$ be nonempty. Then there exist an open set $U \subseteq X$ and $n \in \N$ such that $U \cap A \neq \varnothing$ and $U \cap A \subseteq F_n$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that for every open set $U \subseteq X$ with $U \cap A \neq \varnothing$ and every $n \in \N$, we have $U \cap A \not\subseteq F_n$. Fix a winning strategy $V$ for Player~II in the strong Choquet game on $X$.
+
+We construct recursively a sequence of moves $p_n = (x_n, U_n)$ for Player~I together with auxiliary sets $B_n \subseteq X$ satisfying, for every $n \in \N$,
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $x_n \in A$, $U_n$ is an open neighbourhood of $x_n$, $U_n \subseteq B_n$, and $U_n \cap F_n = \varnothing$;
+  \item $B_0 = X$ and $B_{n+1} = V(n, (p_0, \dots, p_{n-1}), p_n)$.
+\end{enumerate}
+Assuming $p_0, \dots, p_{n-1}$ have been chosen with $B_n$ defined as in~(b), we check that $\Int(B_n) \cap A \neq \varnothing$: for $n = 0$ this is $A \neq \varnothing$, while for $n \ge 1$ the strategy condition guarantees that $B_n = V(n-1, (p_0, \dots, p_{n-2}), p_{n-1})$ is a neighbourhood of $x_{n-1} \in A$, so $x_{n-1} \in \Int(B_n) \cap A$. Applying our contradiction hypothesis to the open set $\Int(B_n)$ and index $n$, there exists a point $x_n \in \Int(B_n) \cap A$ with $x_n \notin F_n$. Define
+\[
+  U_n \;=\; \Int(B_n) \setminus F_n.
+\]
+Because $F_n$ is closed, $U_n$ is an open neighbourhood of $x_n$ satisfying $U_n \subseteq B_n$ and $U_n \cap F_n = \varnothing$, completing the recursive step.
+
+By construction, $(p_n)_{n \in \N}$ is a legal play against the winning strategy $V$, so there exists a point $y \in \bigcap_{n \in \N} U_n$. Since $\bigcup_{n \in \N} F_n = X$, there exists $m \in \N$ with $y \in F_m$, contradicting $y \in U_m$ and $U_m \cap F_m = \varnothing$.
+\end{proof}
+
+\begin{theorem}\label{thm:choquet-quasisober}
+Let $X$ be a strongly Choquet space in which the closure $\cl{\{x\}}$ of every point $x \in X$ is a $G_\delta$ set. Then $X$ is quasi-sober.
+\end{theorem}
+
+\begin{proof}
+Let $D \subseteq X$ be an irreducible closed subset. Because $D$ is nonempty, pick a point $x \in D$. Since $D$ is closed, $\cl{\{x\}} \subseteq D$; we will show that $D \subseteq \cl{\{x\}}$, so that $x$ is a generic point of $D$.
+
+By hypothesis, write $\cl{\{x\}} = \bigcap_{n \in \N} U_n$, where each $U_n \subseteq X$ is open. For each $n \in \N$, define
+\[
+  F_n \;=\; \cl{\{x\}} \cup (X \setminus U_n).
+\]
+Each $F_n$ is closed in $X$, and $\bigcup_{n \in \N} F_n = X$: any point $z \in X \setminus \cl{\{x\}}$ fails to belong to $\bigcap_{n \in \N} U_n$, hence lies in $X \setminus U_n \subseteq F_n$ for some $n \in \N$.
+
+Applying \cref{lem:choquet-trap} to $(F_n)_{n \in \N}$ and $A = D$, we obtain an open set $V \subseteq X$ and an index $n \in \N$ such that $V \cap D \neq \varnothing$ and $V \cap D \subseteq F_n$. Since $x \in \cl{\{x\}} \subseteq U_n$, we also have $x \in U_n \cap D \neq \varnothing$. By irreducibility of $D$, the open set $W = V \cap U_n$ meets $D$.
+
+For every $z \in D \cap W$, we have $z \in V \cap D \subseteq F_n = \cl{\{x\}} \cup (X \setminus U_n)$ together with $z \in U_n$, which forces $z \in \cl{\{x\}}$. Thus $D \cap W \subseteq \cl{\{x\}}$. Finally, every nonempty relatively open subset of an irreducible set is dense in it: for any $y \in D$ and any open neighbourhood $O$ of $y$, irreducibility of $D$ gives $O \cap (D \cap W) = D \cap (O \cap W) \neq \varnothing$, so $y \in \cl{D \cap W}$. Therefore
+\[
+  D \;\subseteq\; \cl{D \cap W} \;\subseteq\; \cl{\{x\}},
+\]
+giving $D = \cl{\{x\}}$. Thus $X$ is quasi-sober.
+\end{proof}
+
+Notice that the proof of \cref{thm:choquet-quasisober} shows that \emph{any} point $x \in D$ is already a generic point of $D$, so every irreducible closed subset of $X$ is a single indistinguishability class. Two immediate corollaries isolate the most natural hypotheses ensuring that point closures are $G_\delta$.
+
+\begin{corollary}\label{cor:choquet-gdelta}
+Let $X$ be a strongly Choquet space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is a $G_\delta$-space, then $X$ is quasi-sober.
+  \item If $X$ has $G_\delta$ points, then $X$ is $T_1$ and sober.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(i) is immediate from \cref{thm:choquet-quasisober}, since every point closure $\cl{\{x\}}$ is closed and hence $G_\delta$.
+
+For~(ii), assume every singleton in $X$ is $G_\delta$. We first observe that $X$ is $T_1$: given distinct points $x \neq y$, write $\{y\} = \bigcap_{n \in \N} U_n$ with each $U_n$ open. Since $x \notin \{y\}$, there exists $n \in \N$ with $y \in U_n$ and $x \notin U_n$. Thus every point $y \neq x$ has an open neighbourhood missing $x$, showing that every singleton is closed. Consequently $\cl{\{x\}} = \{x\}$ is $G_\delta$ for every $x \in X$, so $X$ is quasi-sober by \cref{thm:choquet-quasisober}. Since $T_1$ implies $T_0$, $X$ is sober.
+\end{proof}
+
+\section{Order rigidity of Scott spaces and \texorpdfstring{$C$}{C}-spaces}\label{sec:scott}
+
+We now turn to order-determined topologies---specifically, Scott spaces and Ern\'e's $C$-spaces---and their interaction with symmetry ($R_0$) and subparacompactness. Both classes share a single key openness principle for sets invariant under specialization comparability.
+
+\begin{lemma}\label{lem:subpara-order}
+Let $X$ be a subparacompact space. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Whenever $a, b \in \dn x$, there exists $z \in X$ such that $z \le a$ and $z \le b$.
+  \item For every $x \in X$, there exists $m \in \dn x$ such that $m \le y$ for every $y \in \dn x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first establish a general covering property of point closures in any subparacompact space: for every open cover $\mathcal{U}$ of $X$ and every $x \in X$, there exists $U \in \mathcal{U}$ such that $\dn x \subseteq U$. Indeed, let $(\mathcal{V}_n)_{n \in \N}$ be a sequence of open refinements of $\mathcal{U}$ such that every point of $X$ belongs to a unique member of $\mathcal{V}_n$ for some $n \in \N$. Choose $n \in \N$ so that $x$ belongs to a unique member $V \in \mathcal{V}_n$, and pick $U \in \mathcal{U}$ with $V \subseteq U$. Given any $y \in \dn x$, choose $W \in \mathcal{V}_n$ with $y \in W$. Since $W$ is open and $y \le x$, we have $x \in W$. Uniqueness of the member of $\mathcal{V}_n$ containing $x$ forces $W = V$, whence $y \in V \subseteq U$. Thus $\dn x \subseteq U$.
+
+For~(i), suppose towards a contradiction that $a, b \in \dn x$ have no common lower bound in $(X, \le)$, meaning $\cl{\{a\}} \cap \cl{\{b\}} = \varnothing$. Then
+\[
+  \mathcal{U} \;=\; \bigl\{\, X \setminus \cl{\{a\}},\; X \setminus \cl{\{b\}} \,\bigr\}
+\]
+is an open cover of $X$. By the covering property just proved, one of the two members of $\mathcal{U}$ contains $\dn x$, and hence contains both $a$ and $b$. This contradicts $a \in \cl{\{a\}}$ and $b \in \cl{\{b\}}$.
+
+For~(ii), fix $x \in X$, and suppose towards a contradiction that $\dn x$ has no least element: for every $p \in \dn x$, there exists $y_p \in \dn x$ with $p \not\le y_p$, i.e., $p \notin \cl{\{y_p\}}$. Consider the family of open sets
+\[
+  \mathcal{U} \;=\; \{\, U \subseteq X : U \text{ is open and } \dn x \not\subseteq U \,\}.
+\]
+We claim that $\mathcal{U}$ covers $X$. Let $p \in X$. If $p \notin \dn x = \cl{\{x\}}$, then $X \setminus \cl{\{x\}}$ is an open neighbourhood of $p$ missing $x \in \dn x$, so $X \setminus \cl{\{x\}} \in \mathcal{U}$. If $p \in \dn x$, then $X \setminus \cl{\{y_p\}}$ is an open neighbourhood of $p$ missing $y_p \in \dn x$, so $X \setminus \cl{\{y_p\}} \in \mathcal{U}$. Thus $\mathcal{U}$ is an open cover of $X$. By the covering property above, there exists $U \in \mathcal{U}$ with $\dn x \subseteq U$, contradicting the definition of $\mathcal{U}$.
+\end{proof}
+
+Next we isolate the comparability-invariance principle shared by Scott spaces and $C$-spaces. Say that a subset $S \subseteq X$ is \emph{comparability-invariant} if whenever $x, y \in X$ satisfy $x \le y$, we have $x \in S \iff y \in S$.
+
+\begin{lemma}\label{lem:invariant-clopen}
+Let $X$ be either a Scott space or a $C$-space. Every comparability-invariant subset $S \subseteq X$ is clopen in $X$.
+\end{lemma}
+
+\begin{proof}
+Because $X \setminus S$ is comparability-invariant whenever $S$ is, it suffices to prove that every comparability-invariant subset $S \subseteq X$ is open.
+
+\emph{Case 1: $X$ is a Scott space.} If $a \in S$ and $a \le b$, then comparability invariance gives $b \in S$; thus $S$ is saturated. Now let $D \subseteq X$ be nonempty and directed under $\le$, and let $s \in S$ be a least upper bound of $D$ under $\le$. Choose any $d \in D$. Then $d \le s$, so comparability invariance and $s \in S$ yield $d \in S$, whence $D \cap S \neq \varnothing$. Therefore $S$ is Scott-open, hence open in $X$.
+
+\emph{Case 2: $X$ is a $C$-space.} Let $x \in S$. Applying the $C$-space condition to the open neighbourhood $X$ of $x$, choose $y \in X$ such that $x \in \Int(\up y)$. In particular, $x \in \up y$, so $y \le x$; comparability invariance and $x \in S$ give $y \in S$. For every $z \in \Int(\up y)$, we have $y \le z$, so comparability invariance yields $z \in S$. Thus $\Int(\up y)$ is an open neighbourhood of $x$ contained in $S$. Since $x \in S$ was arbitrary, $S$ is open in $X$.
+\end{proof}
+
+\begin{proposition}\label{prop:r0-partition}
+Every $R_0$ Scott space and every $R_0$ $C$-space has a partition topology.
+\end{proposition}
+
+\begin{proof}
+Let $X$ be an $R_0$ space that is either a Scott space or a $C$-space, and let $U \subseteq X$ be open. Whenever $x \le y$, the $R_0$ axiom gives $y \le x$ as well, so $x \indist y$ and therefore $x \in U \iff y \in U$. Thus $U$ is comparability-invariant, hence clopen (in particular closed) by \cref{lem:invariant-clopen}.
+\end{proof}
+
+Combining \cref{lem:subpara-order} with \cref{lem:invariant-clopen} yields a complete structural decomposition of subparacompact Scott spaces and $C$-spaces. Call a point $m \in X$ \emph{minimal} in $(X, \le)$ if $y \le m$ implies $m \le y$ for every $y \in X$.
+
+\begin{theorem}\label{thm:scott-ultra}
+Let $X$ be a subparacompact space that is either a Scott space or a $C$-space. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The family $\mathcal{M} = \{\up m : m \in X \text{ is minimal in } (X, \le)\}$ is a partition of $X$ into compact clopen subsets that simultaneously refines every open cover of $X$.
+  \item In particular, $X$ is both ultraparacompact and locally relatively compact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First let $m \in X$ be minimal in $(X, \le)$. We show that $\up m$ is comparability-invariant. Suppose $x \le y$. If $x \in \up m$, then $m \le x \le y$, so $y \in \up m$. Conversely, if $y \in \up m$, then $m \le y$ and $x \le y$, so $m, x \in \dn y$. By \cref{lem:subpara-order}(i), there exists $z \in X$ with $z \le m$ and $z \le x$. Minimality of $m$ gives $m \le z$, whence $m \le x$ and thus $x \in \up m$. By \cref{lem:invariant-clopen}, $\up m$ is clopen in $X$; moreover, $\up m = \sat(\{m\})$ is compact.
+
+We now verify the remaining properties of $\mathcal{M}$ (noting that every $\up m \in \mathcal{M}$ is nonempty since $m \in \up m$):
+\begin{itemize}
+  \item \emph{Covering:} Let $x \in X$. By \cref{lem:subpara-order}(ii), there exists $m \in \dn x$ such that $m \le y$ for every $y \in \dn x$. In particular $x \in \up m$, and if $y \le m$, then $y \le m \le x$ gives $y \in \dn x$ and hence $m \le y$. Thus $m$ is minimal and $x \in \up m \in \mathcal{M}$.
+  \item \emph{Pairwise disjointness:} Suppose $x \in \up m \cap \up n$ for minimal points $m, n \in X$. Since $m \le x$ and $x \in \up n$, comparability invariance of $\up n$ gives $m \in \up n$, i.e., $n \le m$. Minimality of $m$ then gives $m \le n$. By transitivity, $y \in \up m \iff y \in \up n$ for every $y \in X$, so $\up m = \up n$.
+  \item \emph{Simultaneous refinement:} Let $\mathcal{U}$ be any open cover of $X$, and let $\up m \in \mathcal{M}$. Choose $U \in \mathcal{U}$ with $m \in U$. Since $U$ is open (hence saturated), $\up m \subseteq U$.
+\end{itemize}
+This proves~(i). Part~(ii) follows immediately: for every open cover $\mathcal{U}$, $\mathcal{M}$ is a pairwise disjoint open refinement, so $X$ is ultraparacompact; and for every $x \in X$, choosing minimal $m \le x$ exhibits $\up m$ as a compact clopen (hence closed compact) neighbourhood of $x$, so $X$ is locally relatively compact.
+\end{proof}
+
+\begin{theorem}\label{thm:scott-ultraconn}
+Every connected subparacompact Scott space and every connected subparacompact $C$-space is ultraconnected.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a connected subparacompact space that is either a Scott space or a $C$-space. If $X = \varnothing$, the ultraconnectedness condition holds vacuously. Otherwise fix $a \in X$ and set
+\[
+  S \;=\; \{\, x \in X : \cl{\{a\}} \cap \cl{\{x\}} \neq \varnothing \,\}
+    \;=\; \{\, x \in X : \exists\, p \in X,\; p \le a \text{ and } p \le x \,\}.
+\]
+We claim that $S$ is comparability-invariant. Let $x \le y$. If $x \in S$, choose $p \in X$ with $p \le a$ and $p \le x$; then $p \le x \le y$, so $y \in S$. Conversely, if $y \in S$, choose $p \in X$ with $p \le a$ and $p \le y$. Since $p, x \in \dn y$, \cref{lem:subpara-order}(i) yields $z \in X$ with $z \le p$ and $z \le x$; then $z \le p \le a$ and $z \le x$, so $x \in S$.
+
+By \cref{lem:invariant-clopen}, $S$ is clopen in $X$. Since $a \in S$ (witnessed by $p = a$) and $X$ is connected, we must have $S = X$. Hence $\cl{\{a\}} \cap \cl{\{b\}} \neq \varnothing$ for every $b \in X$. As $a \in X$ was arbitrary, $X$ is ultraconnected.
+\end{proof}
+
+\section{Maximal elements and open homeomorphism orbits in well-filtered spaces}\label{sec:orbits}
+
+Our final pair of results examines how well-filteredness interacts with the action of the homeomorphism group $\HH(X)$. Just as subparacompactness forces minimal elements below every point, well-filteredness forces maximal elements above every point.
+
+\begin{theorem}\label{thm:wf-maximal}
+Let $X$ be a well-filtered space. Then for every $x \in X$, there exists a maximal element $m \in X$ above $x$ in the specialization preorder: that is, $x \le m$ and for every $z \in X$, $m \le z$ implies $z \le m$.
+\end{theorem}
+
+\begin{proof}
+Fix $x \in X$ and let $Y = \up x = \{y \in X : x \le y\}$, equipped with the restriction of the specialization preorder $\le$. We first show that every chain $D \subseteq Y$ (meaning that any two elements of $D$ are comparable under $\le$) has an upper bound in $Y$.
+
+If $D = \varnothing$, then $x \in Y$ is vacuously an upper bound for $D$. Suppose now that $D \neq \varnothing$, and pick $d_0 \in D$. For each $a \in D$, the principal upper set $K_a = \up a = \sat(\{a\})$ is compact and saturated in $X$, and $a \le b$ implies $K_b \subseteq K_a$. Since $D$ is a chain, the family $\mathcal{K} = \{K_a : a \in D\}$ is nonempty and filtered. We claim that $\bigcap \mathcal{K} \neq \varnothing$: otherwise $\bigcap \mathcal{K} \subseteq \varnothing$, and applying well-filteredness to the empty open set $\varnothing$ would give some $a \in D$ with $K_a \subseteq \varnothing$, contradicting $a \in K_a$. Choose $z \in \bigcap \mathcal{K}$. Then $a \le z$ for every $a \in D$. In particular, $x \le d_0 \le z$, so $z \in Y$ is an upper bound for $D$ in $Y$.
+
+Pass to the partially ordered quotient $(Y / {\indist}, \le)$ obtained by identifying topologically indistinguishable points of $Y$. Every chain $\mathcal{C}$ in $Y / {\indist}$ lifts (by choosing one representative per equivalence class) to a chain $D \subseteq Y$, whose upper bound $z \in Y$ projects to an upper bound $[z]$ for $\mathcal{C}$ in $Y / {\indist}$. By Zorn's lemma, $Y / {\indist}$ has a maximal element $[m]$ with $m \in Y$. Then $x \le m$, and for any $z \in X$ with $m \le z$ we have $x \le m \le z$, hence $z \in Y$ and $[m] \le [z]$; maximality of $[m]$ yields $[m] = [z]$, i.e., $z \le m$.
+\end{proof}
+
+\begin{theorem}\label{thm:open-orbits-r0}
+Every well-filtered space with open homeomorphism orbits is $R_0$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a well-filtered space with open homeomorphism orbits, and let $x, y \in X$ satisfy $x \le y$; we must show $y \le x$. By \cref{thm:wf-maximal}, choose $m \in X$ such that $x \le m$ and $m \le z \implies z \le m$ for all $z \in X$.
+
+Because the orbit $O = \HH(X) \cdot x$ is open in $X$ and contains $x$ (via the identity homeomorphism), the relation $x \le m$ forces $m \in O$. Choose a homeomorphism $e \in \HH(X)$ such that $e(x) = m$. By continuity of $e$, the relation $x \le y$ yields
+\[
+  m \;=\; e(x) \;\le\; e(y).
+\]
+By maximality of $m$, it follows that $e(y) \le m = e(x)$. Applying the continuous inverse $e^{-1}$ gives
+\[
+  y \;=\; e^{-1}(e(y)) \;\le\; e^{-1}(e(x)) \;=\; x,
+\]
+completing the proof that $X$ is $R_0$.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
