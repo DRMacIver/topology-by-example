@@ -57,6 +57,10 @@ private theorem realised {K : Set b.Strip} (hk : IsCompact K)
     (fun q ↦ b.closed_proj (b.upper_compact hk q)) hu s
   have hf : IsClosed {p : b.Strip | b.proj p = i} := by
     have ho : Continuous (fun p : b.Strip ↦ p.val.1) := continuous_fst.comp continuous_subtypeVal
+    have he : {p : b.Strip | b.proj p = i} = (fun p : b.Strip ↦ p.val.1) ⁻¹' {b.encode i} := by
+      ext p
+      exact b.encode.symm_apply_eq
+    rw [he]
     exact (isClosed_singleton (x := b.encode i)).preimage ho
   obtain ⟨x, hx, hi⟩ := (hm 0).mpr hu
   obtain ⟨p, hp, hmax⟩ := b.maximum (hk.inter_right hf) ⟨x, hx.1, hi⟩

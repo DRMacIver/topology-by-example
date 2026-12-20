@@ -25,14 +25,16 @@ open Set Filter Topology TopologicalSpace
 namespace TopologyByExample.Escaping
 
 /-- A copy of a Hausdorff space with the cocompact topology. -/
-def Dual (X : Type) [TopologicalSpace X] [T2Space X] : Type := X
+structure Dual (X : Type) [TopologicalSpace X] [T2Space X] where
+  /-- The corresponding point in the original space. -/
+  val : X
 
 namespace Dual
 
 variable {X : Type} [TopologicalSpace X] [T2Space X]
 
 /-- Change from the original to the cocompact topology. -/
-def wrap : X ≃ Dual X := Equiv.refl _
+def wrap : X ≃ Dual X := ⟨Dual.mk, Dual.val, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
 private theorem old_open {U : Set (Dual X)} (h : U = ∅ ∨ IsCompact (wrap ⁻¹' Uᶜ)) :
     IsOpen (wrap ⁻¹' U) := by
@@ -72,7 +74,12 @@ theorem closed {A : Set X} (h : IsCompact A) : IsClosed (wrap.symm ⁻¹' A) :=
 
 /-- Singletons are compact in the original topology. -/
 instance : T1Space (Dual X) where
-  t1 x := closed (X := X) (isCompact_singleton (x := wrap.symm x))
+  t1 x := by
+    have he : wrap.symm ⁻¹' ({wrap.symm x} : Set X) = {x} := by
+      ext y
+      exact wrap.symm.injective.eq_iff
+    rw [← he]
+    exact closed (isCompact_singleton (x := wrap.symm x))
 
 /-- Every original closed set is compact for the cocompact topology. -/
 theorem compact {A : Set X} (h : IsClosed A) : IsCompact (wrap.symm ⁻¹' A) := by
