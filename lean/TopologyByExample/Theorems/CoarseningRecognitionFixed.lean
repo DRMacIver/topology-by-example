@@ -77,6 +77,7 @@ theorem fixedPoint_of_isolated (h : ∀ x : X, IsOpen ({x} : Set X) → x = p a)
   · exact ⟨_, he⟩
   · exact ⟨f (mk (p a)), constant_of_moves h ⟨f, hf⟩ he _⟩
 
+omit [CompactSpace X] in
 /-- Any isolated point distinct from the chosen point disconnects the coarsening. -/
 theorem isolated_of_connected (h : PreconnectedSpace (CocountableAt X p)) :
     ∀ x : X, IsOpen ({x} : Set X) → x = p a := by
