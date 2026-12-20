@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5498
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ConnectedAndConeWitnesses.irrationalPlane"
+notes: >-
+  The plane off the rational grid is bihomogeneous by TBE-OP-5637. A compatible group would
+  make its fundamental group abelian, forcing this one-dimensional space without cut points to
+  be a circle. It is noncompact.
+points: 20

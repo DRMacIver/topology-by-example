@@ -75,6 +75,15 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
+  prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
+  `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
+  of spaces with few homeomorphism orbits.
+  `Theorems/PseudoradialSequences` proves the Pytkeev property using subsequences.
+  `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
+  `Theorems/AlphaSelection` treats products, open extensions and two examples.
+  `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
+  finite-sum count.
   For the homeomorphism group study, see the independent modules
   `Theorems/ClopenCompression` (compact-open inversion),
   `Theorems/CountableActions`, `Theorems/LocalActions` and `Theorems/LocalActionsSwaps`

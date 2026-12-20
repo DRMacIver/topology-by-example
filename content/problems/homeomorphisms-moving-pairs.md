@@ -11,7 +11,6 @@ combinations:
   - [strongly-2-homogeneous, ~homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, connected]
   - [homogeneous, ~bihomogeneous, t2, compact]
   - [compact-open-homeo-group, ~strongly-2-homogeneous, ~uniquely-homogeneous, open-orbits, ~compact, connected, metrizable]
-  - [strongly-2-homogeneous, ~countable-dense-homogeneous, ~admits-topological-group-structure, ~connected]
   - [~torsion-homeomorphism-group, compact-open-homeo-group, strongly-2-homogeneous, ~t2, ~compact]
   - [countable-homeomorphism-group, ~torsion-homeomorphism-group, strongly-2-homogeneous, ~compact]
   - [strongly-2-homogeneous, ~admits-topological-group-structure, ~connected, metrizable]
@@ -77,15 +76,6 @@ homeomorphism orbits open, is noncompact, is connected, and is metrizable?
 An incidence structure preserved by every homeomorphism could distinguish pairs. Taking
 lines as closed sets in an affine plane usually gives a non-Hausdorff topology. Supported
 motions would give double transitivity if every puncture were connected.
-
-### Double transitivity without dense set matching or a group law in a disconnected space
-
-Is there a $T_0$ space that is strongly $2$-homogeneous, is not countable dense homogeneous,
-admits no compatible topological group structure, and is disconnected?
-
-The rationals admit a group law. The long rational ray avoids a compatible group law but
-lacks a countable dense subset. One must distinguish two countable dense sets while
-retaining enough symmetry to carry any ordered pair of distinct points to any other.
 
 ### Infinite order and a topological homeomorphism group in a noncompact doubly transitive space
 

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0519
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactHereditaryCardinals.op0519
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Diamond gives a compact Suslin interval that is hereditarily Lindelöf
+  but nonseparable. It also implies CH, giving a hereditarily separable
+  compact Hausdorff space that fails hereditary Lindelöfness. In each
+  example the smaller hereditary invariant is countable and the larger
+  one uncountable. The two countable upper bounds use Evgenii Pavlov's
+  lemmas in DiamondCompanions.

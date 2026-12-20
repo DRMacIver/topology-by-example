@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11369
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.RationalFan.rationalFan_11369"
+points: 10
+notes: >-
+  Use isolated reals and a maximal almost disjoint family of sequences tending to rational
+  limits. Adjoin their tips and a further point with neighbourhoods missing finitely many
+  tips per rational. Compact sets have nowhere dense real trace. Disjoint neighbourhoods of
+  the countably many tips missed by a cover member at the extra point give dimension at
+  most one.

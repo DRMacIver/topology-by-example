@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11456
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactStarMenger.compactStarMenger"
+points: 10
+notes: >-
+  Use the compact star with continuum many arms. An embedded circle would lie in a single
+  arm, since removing the hub leaves a connected image of the punctured circle. The local
+  absence of circles yields local simple connectivity.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11236
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DiscreteEdge.op11236"
+points: 10
+notes: >-
+  Refine the unit square to make every subset of its bottom edge closed. Neighbourhoods
+  still contain small path-connected pieces with at most one bottom point. Their closures
+  contain ordinary neighbourhoods, giving both the fixed-point argument and the obstruction
+  to countable paracompactness.

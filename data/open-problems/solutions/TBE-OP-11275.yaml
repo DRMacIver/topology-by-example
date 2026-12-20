@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11275
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.op11275"
+points: 10
+notes: >-
+  Restrict the Sierpiński circle to the inverse image of a countable dense set containing
+  the doubled value. The specialization pair prevents complete regularity. Compact sets
+  project to closed countable subsets of the circle with empty interior.

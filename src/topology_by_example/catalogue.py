@@ -137,6 +137,17 @@ def finite_sum_claims(c):
     for name in ("finiteClopens_of_preconnected", "finiteClopens_of_finite", "finiteClopens_sum",
                  "finitelyManyOrbits_sum_iff", "compactOpenHomeoGroup_sum_iff"):
         yield declaration(projection + name)
+    hfpp = "TopologyByExample.HomeomorphismFixedPointProperty"
+    for side, factor in (("left", "X"), ("right", "Y")):
+        name = projection + "MarkerAvoids.prod_" + side
+        binders = spaces(2, level="Type") + [
+            ["hyp", "M", "Type"],
+            ["inst", "tm", ["topology", "M"]],
+            ["inst", "hm", f"{hfpp} M"],
+            ["inst", "hc", f"ConnectedSpace {factor}"],
+            ["hyp", "h", ["not", f"{hfpp} {factor}"]],
+        ]
+        yield claim(name, binders, projection + "MarkerAvoids M (X × Y)", name, ["h"])
     namespace = projection + "SumCoordinates."
     for name in ("realise_without_hfpp", "realise_with_hfpp"):
         yield declaration(namespace + name)
@@ -154,6 +165,8 @@ def finite_sum_claims(c):
                     ["iff", c.properties[pid].lean, meaning], "Iff.rfl")
     if c.operators["sum"].lean != "{arg1} ⊕ {arg2}":
         raise ValueError("finite sums require the topological disjoint sum")
+    if c.operators["product"].lean != "{arg1} × {arg2}":
+        raise ValueError("product suppliers require the topological product")
 
 
 def profile_families(c):

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11337
+resolution: consistent
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.CountableSupports.op11337"
+side: consistent
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 5
+notes: >-
+  Under CH adjoin all countably supported points to a copy of βℕ in the continuum power of
+  the Sierpiński space. Countable restrictions approximate every point along a chain. At
+  points of uncountable support, convergent sequences are eventually constant.

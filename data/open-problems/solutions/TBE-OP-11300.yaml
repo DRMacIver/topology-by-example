@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11300
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.UltrafilterCircle.op11300"
+points: 10
+notes: >-
+  Extend the circle by a countable ultrafilter tail. The circle remains a path component
+  with infinite fundamental group. The multiplication gives precedence to tail inputs. A
+  finite colouring separating points from their images rules out a fixed-point-free map.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11315
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.op11315"
+points: 10
+notes: >-
+  Principal upper sets give a countable weak base on Jia’s well-filtered dcpo. At a column
+  top use the upper sets of successive finite elements in the column.

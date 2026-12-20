@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11422
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.TelophaseQuestions.op11422"
+points: 10
+notes: >-
+  Take the uniform cone on the modified telophase space. A retraction moving a limit point
+  of its image between the two spines over infinity would send a connected neighbourhood of
+  both points into one spine, precluding accumulation at the moved point. The embedded base
+  obstructs coherence and uniqueness of sequential limits.

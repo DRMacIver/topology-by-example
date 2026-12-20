@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7918
+resolution: equivalent
+equivalent_to: TBE-OP-4886
+negated: true
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RealcompactProfileEquivalences.metacompactOrder_iff"
+notes: >-
+  A metacompact linearly ordered space is normal Hausdorff and submetacompact. Thus
+  realcompactness follows below every measurable cardinal. Conversely a non-realcompact
+  discrete space witnesses the assertion.
+points: 10

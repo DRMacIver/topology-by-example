@@ -1,62 +1,78 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.RadialMore
-import Mathlib.Tactic.TypeStar
+public import TopologyByExample.Theorems.DeltaPytkeev
+public import TopologyByExample.Theorems.PseudoRelative
+import Mathlib.Basic.Denumerable
 
 /-!
-# Pseudoradial spaces without injective convergent sequences
+# The Pytkeev property in countably tight pseudoradial spaces
 
-A well-ordered subset converging outside a countable union of closed sets
-that contains it has a strictly increasing cofinal sequence. Thus failure
-of the P-space property in a pseudoradial space gives an injective convergent
-sequence without any separation assumption.
+Use countable tightness first on the original set, then on the set of subsequential
+limits of its countable subset. Tails of the chosen subsequences witness the
+Pytkeev property.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+Deklan Webster.
 -/
 
 public section
 
 open Set Filter Topology
 
-namespace TopologyByExample.SequenceLimits
+namespace TopologyByExample
 
-/-- The starting indices of tails in the successive neighbourhoods are cofinal.
-Choose each term strictly above the previous one and at least as large as the
-next prescribed index. -/
-private theorem strictCofinal {I : Type*} [LinearOrder I] {b : ℕ → I}
-    (h : ∀ i, ∃ n, i < b n) : ∃ s : ℕ → I, StrictMono s ∧ Tendsto s atTop atTop := by
-  choose j hj using h
-  let s : ℕ → I := Nat.rec (b 0) fun n i ↦ max (b n) (b (j i))
-  have hm : StrictMono s := strictMono_nat_of_lt_succ fun n ↦
-    (hj (s n)).trans_le (le_max_right (b n) _)
-  refine ⟨s, hm, tendsto_atTop.mpr fun i ↦ ?_⟩
-  have hle : b (j i) ≤ s (j i + 1) := le_max_left _ _
-  exact (eventually_ge_atTop (j i + 1)).mono fun _ hk ↦
-    (hj i).le.trans (hle.trans (hm.monotone hk))
+variable {X : Type*} [TopologicalSpace X] [T1Space X]
 
-/-- A pseudoradial space without an injective convergent sequence is a P-space. -/
-theorem pspace_of_no_sequence {X : Type*} [TopologicalSpace X] [RadialMore.Pseudo X]
-    (h : ¬ HasNontrivialConvergentSequence X) : PSpace X := by
+private theorem cluster_of_enumeration {B : Set X} {x : X} (hx : x ∈ closure B)
+    (hn : x ∉ B) (e : ℕ ≃ B) : MapClusterPt x atTop (fun n ↦ (e n).val) := by
+  let u (n : ℕ) := (e n).val
+  refine mapClusterPt_iff_frequently.mpr fun U hU ↦ frequently_atTop.mpr fun m ↦ ?_
+  have hF : x ∉ u '' Iio m := by
+    rintro ⟨n, _, rfl⟩
+    exact hn (e n).property
+  have hV := inter_mem hU (((finite_Iio m).image u).isClosed.isOpen_compl.mem_nhds hF)
+  obtain ⟨y, ⟨hy, hy'⟩, hyB⟩ := mem_closure_iff_nhds.mp hx _ hV
+  obtain ⟨n, he⟩ := e.surjective ⟨y, hyB⟩
+  have hu : u n = y := congrArg Subtype.val he
+  exact ⟨n, le_of_not_gt fun h ↦ hy' ⟨n, h, hu⟩, show u n ∈ U from hu.symm ▸ hy⟩
+
+/-- A countably tight pseudoradial T₁ space has the Pytkeev property. -/
+theorem pytkeevSpace_of_pseudoradial [RadialMore.Pseudo X] [CountablyTightSpace X] :
+    PytkeevSpace X := by
   constructor
-  intro A ha
-  obtain ⟨U, hu, rfl⟩ := ha.eq_iInter_nat
-  apply isClosed_compl_iff.mp
-  apply RadialMore.Pseudo.out
-  intro S hne ord hw hs x ht hx
-  choose b hb using fun n ↦ eventually_atTop.mp
-    (ht ((hu n).mem_nhds (mem_iInter.mp hx n)))
-  have hc (i : S) : ∃ n, i < b n := by
-    by_contra! hn
-    exact hs i.property (mem_iInter.mpr fun n ↦ hb n i (hn n))
-  obtain ⟨s, hm, htop⟩ := strictCofinal hc
-  exact h ⟨Subtype.val ∘ s, x, Subtype.val_injective.comp hm.injective, ht.comp htop⟩
+  intro A x hx hn
+  obtain ⟨B, hBA, hc, hxB⟩ := CountablyTightSpace.out A x hx
+  have hnb : x ∉ B := fun h ↦ hn (hBA h)
+  have : Countable B := hc
+  have : Infinite B := infinite_coe_iff.mpr fun hf ↦ hnb (hf.isClosed.closure_subset hxB)
+  obtain ⟨e⟩ : Nonempty (ℕ ≃ B) := nonempty_equiv_of_countable
+  let u (n : ℕ) := (e n).val
+  have hu : Function.Injective u := Subtype.val_injective.comp e.injective
+  let S := {y : X | ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (𝓝 y)}
+  have hxS : x ∈ closure S := by
+    refine mem_closure_iff.mpr fun U ho hxu ↦ ?_
+    exact RadialMore.Pseudo.subsequence_in_open ho hxu (cluster_of_enumeration hxB hnb e)
+  obtain ⟨C, hCS, hcC, hxC⟩ := CountablyTightSpace.out S x hxS
+  have : Countable C := hcC
+  obtain ⟨z, -, hz⟩ := mem_closure_iff.mp hxC univ isOpen_univ (mem_univ x)
+  have : Nonempty C := ⟨⟨z, hz⟩⟩
+  choose φ hφ ht using fun y : C ↦ hCS y.property
+  obtain ⟨d, hd⟩ := exists_surjective_nat (C × ℕ)
+  let tail (p : C × ℕ) (n : ℕ) := u (φ p.1 (p.2 + n))
+  refine ⟨fun n ↦ range (tail (d n)), fun n ↦ ⟨range_subset_iff.mpr fun _ ↦
+    hBA (e _).property, infinite_range_of_injective ?_⟩, fun U ho hxu ↦ ?_⟩
+  · exact fun _ _ h ↦ Nat.add_left_cancel ((hφ _).injective (hu h))
+  obtain ⟨y, hy, hyC⟩ := mem_closure_iff.mp hxC U ho hxu
+  obtain ⟨m, hm⟩ := eventually_atTop.mp (ht ⟨y, hyC⟩ (ho.mem_nhds hy))
+  obtain ⟨n, hn⟩ := hd (⟨y, hyC⟩, m)
+  refine ⟨n, ?_⟩
+  change range (tail (d n)) ⊆ U
+  rw [hn]
+  exact range_subset_iff.mpr fun k ↦ hm (m + k) (Nat.le_add_right _ _)
 
-end TopologyByExample.SequenceLimits
+end TopologyByExample

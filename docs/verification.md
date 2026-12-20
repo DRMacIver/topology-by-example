@@ -87,6 +87,22 @@ accelerator when `g++` is available. Small cases and the portable fallback
 use a CNF with uniquely determined auxiliary variables. Tests compare both
 against exhaustive selection of summands.
 
+The summands also include products of unconditional nonempty inputs with a
+fixed list of nonempty partners. This step runs once, without feeding products
+back as factors. Unit propagation on the reduced ZFC clauses can leave bits
+unknown. Changing the clause presentation can therefore change the witnessed
+count even when the theory is logically equivalent.
+
+If a connected factor admits a fixed-point-free homeomorphism, it acts on
+every clopen subset of the product without fixed points. The catalogue checks
+both orientations of this argument. It rules out a clopen copy of a marker
+with the homeomorphism fixed-point property. It gives no bound on the number
+of clopen sets, so the two group coordinates still require separate evidence.
+Within each count, summands with equal supports can be taken together. When
+a smaller support already supplies a bit, dropping that supply from a larger
+one preserves the requirement that the bit be present. The all-zero summand
+is retained so that the empty set of changes still has a witness.
+
 For Compact Hausdorff spaces the catalogue checks the order of all 28 predicates
 and four construction theorems under `StudyInputs`. The study counter verifies
 that every candidate extends to the auxiliary flags in `Compatible` and that

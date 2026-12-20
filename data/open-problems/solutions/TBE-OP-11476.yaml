@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11476
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TaggedLevels.op11476"
+points: 10
+notes: >-
+  Take four tags at each real height over the finite sign sphere. Deleting the rational
+  levels leaves a totally disconnected space. Distinct tags keep the interiors of two
+  lifted paths disjoint. The zero section is a retract.

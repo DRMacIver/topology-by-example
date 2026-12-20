@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0949
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactBoundingMA.op0949
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Under MA(ℵ₁) every perfectly normal compact Hausdorff space is hereditarily
+  separable and hence separable. The same axiom gives ℵ₁ < 𝔭 ≤ 𝔟. Thus both
+  the premise and conclusion hold, leaving the ZFC implication open here.

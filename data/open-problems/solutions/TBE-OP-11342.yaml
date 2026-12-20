@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11342
+resolution: consistent
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.tsabanCone"
+side: consistent
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 5
+notes: >-
+  Under CH take the uniform cone over Tsaban’s hereditarily Lindelöf non-D-space. The cone
+  is regular and Lindelöf, hence paracompact. Total disconnectedness of the base gives the
+  fixed-point property, and the closed base obstructs the D-space property.

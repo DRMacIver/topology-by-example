@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0601
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactNoCountableCharacter.not_op0601
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under diamond the partial stalk duplicate of the Fedorchuk kernel is a
+  nonempty compact hereditarily normal Hausdorff space of countable tightness
+  without Gδ points. A countable local base of open sets would intersect in
+  a singleton, since the complement of any other point is a neighbourhood.
