@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3736
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadTraceColors.noSeparators
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the required family has size continuum. Separating all its subfamilies would inject its
+  power set into the power set of the integers, contrary to Cantor’s theorem. Consistent existence
+  of the family remains open.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0982
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadTraceColors.refinement
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH gives almost disjoint refinements for every maximal almost disjoint family by the theorem for
+  TBE-OP-0191. The open side requires a completely separable MAD family together with a failure of
+  the refinement property.
