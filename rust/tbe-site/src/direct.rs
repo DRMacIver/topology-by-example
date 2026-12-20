@@ -669,10 +669,12 @@ pub fn render_catalogue_problem(
         }
         out.push_str("  </ul>\n");
         if is_half_solved {
-            out.push_str("<p>The problem stays open. A proof that the other direction is consistent, or a proof or refutation in ZFC, completes it and earns the remaining <strong>");
+            out.push_str("<p>The problem stays open. To earn the remaining <strong>");
             let rem = get(p, "remaining_points");
             let _ = format_value(&mut out, &rem);
-            out.push_str("</strong> points.</p>");
+            out.push_str("</strong> points, certify ");
+            write_escaped(&mut out, as_str(&get(p, "remaining_consistency_target")));
+            out.push_str(" or prove or refute the statement in ZFC.</p>");
         }
         out.push_str("</section>\n");
     }
@@ -729,11 +731,10 @@ pub fn render_catalogue_problem(
         let fus: Vec<Value> = follow_ups.try_iter().map(|i| i.collect()).unwrap_or_default();
         out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"followup-h\">\n  <h2 id=\"followup-h\">");
         if fus.len() == 1 {
-            out.push_str("Follow-up problem</h2>\n  <p>A strengthened follow-up formulation adding an intended hypothesis is tracked separately while preserving full credit for resolutions of the original statement:");
+            out.push_str("Follow-up problem</h2>\n  <p>We track revised formulations separately. Awards for the original statement stand.</p>\n  <ul>\n");
         } else {
-            out.push_str("Follow-up problems</h2>\n  <p>Strengthened follow-up formulations adding intended hypotheses are tracked separately while preserving full credit for resolutions of the original statement:");
+            out.push_str("Follow-up problems</h2>\n  <p>We track revised formulations separately. Awards for the original statement stand.</p>\n  <ul>\n");
         }
-        out.push_str("</p>\n  <ul>\n");
         for fu in &fus {
             out.push_str("    <li><a href=\"");
             out.push_str(root);
