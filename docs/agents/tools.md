@@ -357,6 +357,15 @@ a module flag, and is what the tests compare the kernel with:
   (picklable) is the same kernel over clauses numbered by the caller. `tests/test_native_propagation.py`
   compares kernel and reference on random clause sets made to tie often, on the toy content and
   (integration) on every row of the real content.
+  A row's derivations are made when first read (flag `content.LAZY_ROWS`; `Grounding.row_result`
+  returns a `_query.RowResult` holding the row in Rust, and `Row.derivations` fills it into the
+  270 or so `Derivation`s on first use, which most of the 7,000 expression rows of a build never
+  need). Ask a row for a value with `Row.known`, `Row.known_each` or `Row.get`, and for the
+  theorems it used with `Row.theorems` or `Row.derived_theorems`: none of them makes the
+  derivations. A lazy row given as the argument of another is read in Rust. A row pickles and
+  copies as its derivations. The closure of a set of axioms and the established conditions of a
+  subject are remembered with the rows (`content._row_memo`, cleared with the `RowCache`). The
+  same tests compare lazy and eager rows on the toy and (integration) the real content.
 - **π-Base's deductions** (`PiBase.deduce`, `PiBase.refute`, flag `pibase.NATIVE_PROVER`;
   reference `pibase.Prover`). `_query.PiProver` (`tbe_kernels::piprover`) holds the theorems of a
   snapshot with their formulas numbered (`pibase._NativeProver`, made again when the snapshot's
@@ -427,6 +436,28 @@ a module flag, and is what the tests compare the kernel with:
   value outside the plain kinds (a float, a set, a key that is not a string, a subclass, ...),
   for which the reference runs. Compared in `tests/test_content.py` (random values and
   records) and `tests/test_content_data.py` (the content).
+- **Operator edges by unit propagation** (`profile_dag.OperatorEngine.evaluate_edge_literals` and
+  `evaluate_edge_literals_each`; reference `_edge_literals_reference`, PySAT's
+  `Solver.propagate`). `_query.UnitPropagator` (`tbe_kernels::unitprop`) propagates assumptions
+  over a clause set as a solver does that was only given the clauses (the literals the clauses
+  give on their own are left out of the answer). One propagator serves every operator of an
+  arity: the theory about the arguments and the result once, and each operator's own transfer
+  clauses with a selecting literal that is *given*. An operator that already has a solver (the
+  exact backbone and `compile_bitwise_sum` solve with it, and a solver also propagates what it
+  learnt) is still answered by that solver. Compared in `tests/test_profile_dag.py` (random
+  clause sets against Glucose; operators and rows of the content against fresh solvers).
+- **Knuth–Bendix normal forms and coset enumeration of the finite T₀ tools**
+  (`tools/finite_t0_group_certificates.py`: `KnuthBendix.normal_form`, reference
+  `normal_form_reference`; `tools/finite_t0_reduce.py`: `todd_coxeter`, reference
+  `todd_coxeter_reference`; `tools/finite_t0_rules_groups.py`: `coset_enumerate`, reference
+  `coset_enumerate_reference`). `_query.RewriteTrie` (`tbe_kernels::rewrite`) mirrors the rules
+  of a system (the class tells it of each rule added, removed or rewritten) and computes normal
+  forms; `_query.todd_coxeter` (`tbe_kernels::cosets`) is the HLT enumeration step for step, so
+  it returns the same table. The tools import the kernels if the package's extension is
+  importable and run the references otherwise (as standalone scripts do). A `time_limit` does
+  not interrupt a kernel call; it ends right after it. Compared in
+  `tests/test_finite_t0_group_certificates.py`, `tests/test_finite_t0_reduce.py` and
+  `tests/test_finite_t0_rules_groups.py` on random presentations.
 
 The site's other native parts (Markdown, Lean highlighting, the catalogue's notation, the TeX
 lint's acceptor, the page renderers) are described under "Native rendering" in

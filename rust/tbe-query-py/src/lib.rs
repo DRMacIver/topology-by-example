@@ -304,6 +304,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;
     m.add_class::<theory::PyPresent>()?;
+    m.add_class::<theory::PyRowResult>()?;
     m.add_class::<cardinals::PyCardinalCalculus>()?;
     m.add_class::<cardinals::PyCardinalClosure>()?;
     m.add_class::<piprover::PyPiProver>()?;
@@ -319,6 +320,9 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;
     m.add_class::<kernels::PyProjector>()?;
+    m.add_class::<kernels::PyUnitPropagator>()?;
+    m.add_class::<kernels::PyRewriteTrie>()?;
+    m.add_function(wrap_pyfunction!(kernels::todd_coxeter, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;
     m.add_class::<kernels::PySink>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
@@ -332,7 +336,10 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<site::PyPageRenderer>()?;
     m.add_class::<site_cells::PyCellTable>()?;
     m.add_class::<site_cells::PyCellMarkup>()?;
+    m.add_class::<site_cells::PyExampleTable>()?;
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
+    m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
+    m.add_class::<site::PyNotationText>()?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

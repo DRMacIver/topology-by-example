@@ -555,14 +555,14 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     row = evaluate(c, expression, tuple(axioms))
     if row.contradictions:
         raise ValueError("contradictory sparse witness recipe")
-    for ap in ambient:
-        ad = row.derivations.get(ap)
-        if ad is None or ad.status != "lean" or not ad.value:
+    # (each a value with its status: the row's derivations are not made for this)
+    for ap, known in zip(ambient, row.known_each(ambient)):
+        if known is None or known[1] != "lean" or not known[0]:
             raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
-    values = [row.derivations.get(p) for p in properties]
-    if any(d is None or d.status != "lean" for d in values):
+    values = row.known_each(properties)
+    if any(known is None or known[1] != "lean" for known in values):
         raise ValueError("sparse witness recipe has an unverified or unknown property")
-    return sum(bool(d.value) << i for i, d in enumerate(values)), expression
+    return sum(bool(known[0]) << i for i, known in enumerate(values)), expression
 
 
 def conditional_witnesses(c, s) -> dict[int, list]:

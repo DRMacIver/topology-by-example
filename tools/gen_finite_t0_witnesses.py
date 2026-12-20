@@ -585,9 +585,10 @@ def euler(downs: Order) -> int:
     total = 0
     counts = [1] * n
     sign = 1
+    below = [bits(downs[x] & ~(1 << x)) for x in range(n)]
     while any(counts):
         total += sign * sum(counts)
-        counts = [sum(counts[y] for y in bits(downs[x] & ~(1 << x))) for x in range(n)]
+        counts = [sum(counts[y] for y in ys) for ys in below]
         sign = -sign
     return total
 

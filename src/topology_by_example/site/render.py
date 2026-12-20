@@ -41,6 +41,10 @@ from .. import _query
 NATIVE_MARKDOWN = True
 #: the Rust port of :func:`extract_math`, when the extension has it
 _NATIVE_EXTRACT = getattr(_query, "extract_math", None)
+#: the whole of :meth:`Renderer.body` for a text of that subset (``_query.body_html``: the
+#: mathematics cut out, the conversion, the links by what :meth:`Renderer._links` gives, the
+#: mathematics put back), when the extension has it
+_NATIVE_BODY = getattr(_query, "body_html", None)
 
 #: Returned by a link resolver for a target this build does not list: the link becomes plain text.
 EXCLUDED = object()
@@ -405,11 +409,38 @@ class Renderer:
         self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
         self._md_inline = markdown.Markdown()
 
-    def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
+    def _base(self, source_file: Path, where: str) -> Path:
+        """The directory the links of a body of ``source_file`` (``where``, as text) start from."""
         bases = self.__dict__.setdefault("_bases", {})
-        base = bases.get(source_file)
+        base = bases.get(where)
         if base is None:
-            base = bases[source_file] = source_file.resolve().parent
+            base = bases[where] = _resolved_parent(source_file)
+        return base
+
+    def _links(self, source_file: Path, root: str, where: str) -> tuple[dict[str, str], Callable[[str], str | None]]:
+        """For the native conversion of a body (``_query.body_html``): the links already resolved
+        for bodies of this file's directory on pages at depth ``root``, each target as written to
+        the start of its ``<a>`` tag, and a function that resolves another as :meth:`_resolver`
+        does (and adds it to them), giving None for a target this build does not list. Such a
+        target is asked again by each body, which records it; any other resolves the same for
+        every body of the directory."""
+        base = self._base(source_file, where)
+        known = self.__dict__.setdefault("_link_starts", {}).setdefault((base, root), {})
+        resolve = self._resolver(source_file, root, where)
+
+        def start(href: str) -> str | None:
+            target = resolve(href)
+            if target is EXCLUDED:
+                return None
+            out = f'<a href="{_escape_attr(target)}">'
+            if "@@TBXMATH" not in href:  # (a formula's token means another formula in another body)
+                known[href] = out
+            return out
+
+        return known, start
+
+    def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
+        base = self._base(source_file, where)
         # where a link's path leads from this directory (the file and, if it is content, its
         # path relative to the content root): the same for every body of the directory
         targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
@@ -458,8 +489,13 @@ class Renderer:
     def body(self, text: str, source_file: Path, root: str, shift: int = 0) -> Markup:
         """Render a Markdown body from ``source_file`` for a page at depth ``root`` ("" or "../")."""
         where = str(source_file)
+        if NATIVE_MARKDOWN and _NATIVE_BODY is not None:
+            done = _NATIVE_BODY(text, where, shift, _VALID_TEX, self._links, source_file, root, SiteError)
+            if done is not None:
+                html, spans = done
+                return Markup(html if spans is None else restore_math(html, spans, where))
         stripped, spans = extract_math(text, where)
-        html = _query.markdown_links(stripped, shift) if NATIVE_MARKDOWN else None
+        html = _query.markdown_links(stripped, shift) if NATIVE_MARKDOWN and _NATIVE_BODY is None else None
         if html is None:
             self._link_proc.resolve = self._resolver(source_file, root, where)
             self._link_proc.shift = shift
@@ -721,6 +757,17 @@ def notation_text(text: str, where: str = "text") -> str:
     hit = _NOTATION_TEXTS.get(text)
     if hit is not None:
         return hit
+    if _NATIVE_NOTATION_TEXT is not None and "$" not in text:
+        out = _NATIVE_NOTATION_TEXT.text(text)
+        if out is not None:  # (None: one the reference raises for)
+            _NOTATION_TEXTS[text] = out
+            return out
+    return _notation_text(text, where)
+
+
+def _notation_text(text: str, where: str = "text") -> str:
+    """:func:`notation_text` in Python (the reference for the native port, and what renders a
+    text with mathematics)."""
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
     out = _notation(stripped, html=False)
     if spans:
@@ -728,6 +775,11 @@ def notation_text(text: str, where: str = "text") -> str:
     out = _NOTATION_TEXTS[text] = re.sub(r"[ \t]+", " ", out).strip()
     return out
 
+
+#: the native form of :func:`notation_text` (``tbe_site::notation::notation_text``), when the
+#: extension has it; ``tests/test_native_site.py`` compares it with :func:`_notation_text`
+_NATIVE_NOTATION_TEXT = (_query.NotationText(_NOTATION_WORDS, list(_NOTATION_OPS), "".join(sorted(_NOTATION_SINGLE)),
+                                             _SUB, _SUP) if hasattr(_query, "NotationText") else None)
 
 #: :func:`notation_text` of each string asked for (``where`` only names the string in an error,
 #: which the first rendering raises): a problem's title is asked for on several pages

@@ -360,6 +360,12 @@ def reidemeister_schreier_h1(gens: int, rels: Sequence[Word], table: list[list[i
 
 # ---------------------------------------------------------------- coset enumeration (R12)
 
+try:  # the Rust kernel of `coset_enumerate` (the script also runs without the package)
+    from topology_by_example._query import todd_coxeter as _NATIVE_COSETS
+except ImportError:
+    _NATIVE_COSETS = None
+
+
 def coset_enumerate(gens: int, rels: Sequence[Word], subgens: Sequence[Word],
                     limit: int = 50000) -> list[list[int]] | None:
     """Coset table of H = ⟨subgens⟩ in ⟨gens | rels⟩ by HLT with coincidences (as
@@ -369,7 +375,18 @@ def coset_enumerate(gens: int, rels: Sequence[Word], subgens: Sequence[Word],
     enumeration is the action on the cosets of H itself, so [G : H] = len(table) (soundness of
     coset enumeration: every coincidence is a consequence of the relators and the subgroup
     generators; Todd–Coxeter 1936, Holt–Eick–O'Brien, Handbook of Computational Group Theory,
-    ch. 5; not checked against the source)."""
+    ch. 5; not checked against the source).
+
+    Computed by the Rust kernel (``_query.todd_coxeter``) where the extension is there: the
+    procedure of :func:`coset_enumerate_reference` step for step, so the same table."""
+    if _NATIVE_COSETS is not None:
+        return _NATIVE_COSETS(gens, [list(w) for w in rels], limit, [list(w) for w in subgens])
+    return coset_enumerate_reference(gens, rels, subgens, limit)
+
+
+def coset_enumerate_reference(gens: int, rels: Sequence[Word], subgens: Sequence[Word],
+                              limit: int = 50000) -> list[list[int]] | None:
+    """:func:`coset_enumerate` in Python: the reference for the kernel."""
     L = 2 * gens
     table: list[list[int]] = [[-1] * L]
     parent = [0]

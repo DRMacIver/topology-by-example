@@ -189,7 +189,10 @@ def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, a
         return False
     axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(pub, x)} | set(axioms))
     ev = evaluate(pub, e, axioms)
-    return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
+    if ev.contradictions:
+        return False
+    # (each a value with its status, None for a property the row does not decide)
+    return all(known is not None and known[0] == (ch == "1") for known, ch in zip(ev.known_each(props), row))
 
 
 def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> list[tuple[str, str]]:

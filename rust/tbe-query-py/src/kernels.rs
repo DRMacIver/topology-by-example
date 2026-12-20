@@ -884,6 +884,159 @@ impl PyProjector {
     }
 }
 
+/// A clause set prepared for `tbe_kernels::unitprop`: unit propagation of assumptions, as
+/// PySAT's ``Solver.propagate`` does it on a solver that was only given the clauses
+/// (`profile_dag.OperatorEngine`).
+#[pyclass(name = "UnitPropagator", module = "topology_by_example._query")]
+pub struct PyUnitPropagator {
+    inner: tbe_kernels::unitprop::UnitPropagator,
+}
+
+#[pymethods]
+impl PyUnitPropagator {
+    /// ``clauses``: sequences of literals ``±v`` for variables ``v ≥ 1``.
+    #[new]
+    fn new(py: Python<'_>, clauses: Vec<Vec<i32>>) -> PyResult<Self> {
+        py.detach(|| tbe_kernels::unitprop::UnitPropagator::new(&clauses))
+            .map(|inner| PyUnitPropagator { inner })
+            .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
+    }
+
+    /// ``(True, literals)`` with the literals the assumptions set and propagate, in the order
+    /// set, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
+    /// their own, and those that ``given`` sets and propagates (the propagation is that of the
+    /// clauses with the literals of ``given`` as further unit clauses).
+    #[pyo3(signature = (assumptions, given=Vec::new()))]
+    fn propagate(&mut self, assumptions: Vec<i32>, given: Vec<i32>) -> PyResult<(bool, Vec<i32>)> {
+        match self.inner.propagate(&given, &assumptions) {
+            Ok(Some(lits)) => Ok((true, lits)),
+            Ok(None) => Ok((false, Vec::new())),
+            Err(()) => Err(PyValueError::new_err("an assumption is zero or of a variable out of range")),
+        }
+    }
+
+    /// What ``OperatorEngine.evaluate_edge_literals`` reads off a propagation of
+    /// ``assumptions`` with ``given`` (as in ``propagate``): ``None`` on a conflict, or if a
+    /// literal of ``ambient`` shifted by ``offset`` is not propagated, or a variable of
+    /// ``targets`` shifted by ``offset`` is propagated with neither sign; otherwise the integer
+    /// with bit ``i`` set where ``targets[i]`` is propagated true.
+    fn edge_bits<'py>(
+        &mut self,
+        py: Python<'py>,
+        given: Vec<i32>,
+        assumptions: Vec<i32>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Option<Bound<'py, PyAny>>> {
+        match self.inner.edge_bits(&given, &assumptions, offset, &ambient, &targets) {
+            Ok(Some(bytes)) => {
+                let int = py.get_type::<pyo3::types::PyInt>();
+                let raw = pyo3::types::PyBytes::new(py, &bytes);
+                Ok(Some(int.call_method1("from_bytes", (raw, "little"))?))
+            }
+            Ok(None) => Ok(None),
+            Err(()) => Err(PyValueError::new_err("an assumption is zero or of a variable out of range")),
+        }
+    }
+
+    /// ``[edge_bits(given, shared + assumptions, offset, ambient, targets) for assumptions in
+    /// each]``, with the propagation of ``shared`` done once.
+    fn edge_bits_each<'py>(
+        &mut self,
+        py: Python<'py>,
+        given: Vec<i32>,
+        shared: Vec<i32>,
+        each: Vec<Vec<i32>>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Vec<Option<Bound<'py, PyAny>>>> {
+        let answers = self
+            .inner
+            .edge_bits_each(&given, &shared, &each, offset, &ambient, &targets)
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        let int = py.get_type::<pyo3::types::PyInt>();
+        answers
+            .into_iter()
+            .map(|answer| match answer {
+                Some(bytes) => {
+                    let raw = pyo3::types::PyBytes::new(py, &bytes);
+                    Ok(Some(int.call_method1("from_bytes", (raw, "little"))?))
+                }
+                None => Ok(None),
+            })
+            .collect()
+    }
+}
+
+/// The rules of a string rewriting system, for normal forms (`tbe_kernels::rewrite`; the
+/// Python reference is ``KnuthBendix.normal_form_reference`` in
+/// ``tools/finite_t0_group_certificates.py``). Letters are ``0..alphabet``.
+#[pyclass(name = "RewriteTrie", module = "topology_by_example._query")]
+pub struct PyRewriteTrie {
+    inner: tbe_kernels::rewrite::RewriteTrie,
+}
+
+fn rewrite_refused(why: tbe_kernels::rewrite::Refused) -> PyErr {
+    use tbe_kernels::rewrite::Refused;
+    match why {
+        Refused::Letter => pyo3::exceptions::PyIndexError::new_err("a letter outside the alphabet"),
+        Refused::Overlap => PyValueError::new_err("a left-hand side inside another"),
+        Refused::Missing => pyo3::exceptions::PyKeyError::new_err("no rule with that left-hand side"),
+    }
+}
+
+#[pymethods]
+impl PyRewriteTrie {
+    #[new]
+    fn new(alphabet: usize) -> Self {
+        PyRewriteTrie { inner: tbe_kernels::rewrite::RewriteTrie::new(alphabet) }
+    }
+
+    /// Add the rule ``lhs -> rhs``, or give the rule ``lhs`` the right-hand side ``rhs``.
+    fn set(&mut self, lhs: Vec<u32>, rhs: Vec<u32>) -> PyResult<()> {
+        self.inner.set(&lhs, &rhs).map_err(rewrite_refused)
+    }
+
+    fn remove(&mut self, lhs: Vec<u32>) -> PyResult<()> {
+        self.inner.remove(&lhs).map_err(rewrite_refused)
+    }
+
+    fn __len__(&self) -> usize {
+        self.inner.len()
+    }
+
+    /// The normal form of ``after + word`` as a tuple, for ``after`` with no left-hand side in it.
+    #[pyo3(signature = (word, after=Vec::new()))]
+    fn normal_form<'py>(
+        &self,
+        py: Python<'py>,
+        word: Vec<u32>,
+        after: Vec<u32>,
+    ) -> PyResult<Bound<'py, pyo3::types::PyTuple>> {
+        let out = self.inner.normal_form(&word, &after).map_err(rewrite_refused)?;
+        pyo3::types::PyTuple::new(py, out)
+    }
+}
+
+/// Todd–Coxeter enumeration of the cosets of the subgroup generated by the words ``subgens``
+/// (`tbe_kernels::cosets`; the Python references are ``todd_coxeter_reference`` in
+/// ``tools/finite_t0_reduce.py`` and ``coset_enumerate_reference`` in
+/// ``tools/finite_t0_rules_groups.py``): the table, or ``None`` past ``limit`` cosets.
+#[pyfunction]
+#[pyo3(signature = (gens, rels, limit, subgens=Vec::new()))]
+pub fn todd_coxeter(
+    py: Python<'_>,
+    gens: usize,
+    rels: Vec<Vec<u32>>,
+    limit: usize,
+    subgens: Vec<Vec<u32>>,
+) -> PyResult<Option<Vec<Vec<u32>>>> {
+    py.detach(|| tbe_kernels::cosets::coset_table(gens, &rels, &subgens, limit))
+        .map_err(|()| pyo3::exceptions::PyIndexError::new_err("a letter of a word outside the generators"))
+}
+
 /// What `mathematical_json` knows of a class of records: its fields in the order of their
 /// names, each with the name as a JSON string.
 type RecordFields = Option<std::rc::Rc<Vec<(Vec<u8>, Py<pyo3::types::PyString>)>>>;

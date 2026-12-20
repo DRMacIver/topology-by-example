@@ -132,8 +132,15 @@ def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
     others). Theorems with side conditions are not clauses about every space, so they are never
     part of a slice's basis."""
     props = set(s.properties)
-    return [t for t in c.theorems.values()
-            if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
+    out = []
+    # (asked several times for each study, of thousands of theorems: the properties of an
+    # implication are those of its hypotheses and its conclusion, read here without a set of them)
+    for t in c.theorems.values():
+        if t.kind != "implication" or t.conditions or (not t.axioms) != zfc:
+            continue
+        if (t.conclusion is None or t.conclusion[0] in props) and all(p in props for p, _ in t.hypotheses):
+            out.append(t)
+    return out
 
 
 def violates(t: Theorem | StudyClause, s: Slice, row: int) -> bool:

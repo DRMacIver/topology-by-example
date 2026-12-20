@@ -65,6 +65,7 @@ from .open_problems import (
     TYPE_SLUGS,
     is_frontier_module,
     load_open_problems_catalogue,
+    read_catalogue_json,
     validate_difficulty,
 )
 from .sharpness import _load_pibase_space_rows, analyze_sharpness
@@ -549,7 +550,7 @@ class ExistingOpenProblemsIndex:
         }
 
         if catalogue_path.is_file():
-            raw = json.loads(catalogue_path.read_text(encoding="utf-8"))
+            raw = read_catalogue_json(catalogue_path)  # (shared: only read here)
             for p in raw.get("problems", ()):
                 ln = str(p.get("lean_name") or "")
                 if ln:

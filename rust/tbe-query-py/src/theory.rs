@@ -246,8 +246,10 @@ impl PyGrounding {
     ///
     /// ``arg_rows`` gives further facts as whole rows: ``(role, derivations)`` with the
     /// derivations by property id, read with ``prop_index`` (property id to index) and
-    /// ``status_rank`` (status to rank; a status it lacks has rank -1). A fact about a role and
-    /// property that an earlier fact is about is ignored, as ``dict.setdefault`` would.
+    /// ``status_rank`` (status to rank; a status it lacks has rank -1), or ``(role, result)``
+    /// with the :class:`RowResult` of a row of the same table, which stands for the row's
+    /// derivations. A fact about a role and property that an earlier fact is about is ignored,
+    /// as ``dict.setdefault`` would.
     ///
     /// ``present`` (``TheoryTable.present`` of this grounding) says which conditional clauses
     /// are there; without it, none is.
@@ -255,7 +257,7 @@ impl PyGrounding {
                         arg_rows=None, prop_index=None, status_rank=None, present=None))]
     #[allow(clippy::too_many_arguments)]
     fn row<'py>(
-        &self,
+        slf: &Bound<'py, Self>,
         py: Python<'py>,
         subjects: Vec<Bound<'py, PyAny>>,
         fact_roles: Vec<u32>,
@@ -265,59 +267,166 @@ impl PyGrounding {
         into: Bound<'py, PyDict>,
         make: Bound<'py, PyAny>,
         statuses: Vec<Bound<'py, PyAny>>,
-        fields: Option<(Vec<Bound<'py, PyString>>, Vec<Bound<'py, PyAny>>)>,
-        arg_rows: Option<Vec<(usize, Bound<'py, PyDict>)>>,
+        fields: Option<DerivationFields<'py>>,
+        arg_rows: Option<Vec<(usize, Bound<'py, PyAny>)>>,
         prop_index: Option<Bound<'py, PyDict>>,
         status_rank: Option<Bound<'py, PyDict>>,
         present: Option<PyRef<'py, PyPresent>>,
     ) -> PyResult<Vec<Violation>> {
+        let this = slf.get();
+        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
+        let facts = Facts { roles: fact_roles, props: fact_props, vals: fact_vals, status: fact_status };
+        let rows = ArgRows { rows: arg_rows, prop_index, status_rank, statuses: &statuses, slots: slots.as_ref() };
+        let (res, _) = this.derive(py, &subjects, &facts, &rows, present.as_deref())?;
+        let derived = this.of_result(&res, statuses.len())?;
+        this.fill(py, &subjects, &derived, &into, &make, &statuses, fields.as_ref(), slots.as_ref())?;
+        Ok(this.violations(py, &subjects, &res.violations))
+    }
+
+    /// As :meth:`row`, but the derived values are kept in the :class:`RowResult` returned with
+    /// the violations rather than made into derivations: ``RowResult.fill`` adds them to a
+    /// dict when they are wanted. ``derivation`` is the class of the derivations of
+    /// ``arg_rows`` given as dicts and ``fields`` the names of its fields, for reading them in
+    /// place.
+    #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, statuses, derivation=None,
+                        fields=None, arg_rows=None, prop_index=None, status_rank=None, present=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn row_result<'py>(
+        slf: &Bound<'py, Self>,
+        py: Python<'py>,
+        subjects: Vec<Bound<'py, PyAny>>,
+        fact_roles: Vec<u32>,
+        fact_props: Vec<u32>,
+        fact_vals: Vec<bool>,
+        fact_status: Vec<i8>,
+        statuses: Vec<Bound<'py, PyAny>>,
+        derivation: Option<Bound<'py, PyAny>>,
+        fields: Option<DerivationFields<'py>>,
+        arg_rows: Option<Vec<(usize, Bound<'py, PyAny>)>>,
+        prop_index: Option<Bound<'py, PyDict>>,
+        status_rank: Option<Bound<'py, PyDict>>,
+        present: Option<PyRef<'py, PyPresent>>,
+    ) -> PyResult<(Vec<Violation>, PyRowResult)> {
+        let this = slf.get();
+        let slots = match (&derivation, &fields) {
+            (Some(class), Some((names, _))) => Slots::of(class, names),
+            _ => None,
+        };
+        let facts = Facts { roles: fact_roles, props: fact_props, vals: fact_vals, status: fact_status };
+        let rows = ArgRows { rows: arg_rows, prop_index, status_rank, statuses: &statuses, slots: slots.as_ref() };
+        let (res, given) = this.derive(py, &subjects, &facts, &rows, present.as_deref())?;
+        let derived = this.of_result(&res, statuses.len())?;
+        let mut at = vec![NO_VALUE; this.inner.n_props];
+        for &(prop, value, status, _) in &derived {
+            at[prop as usize] = (status << 1) | value as i8;
+        }
+        let violations = this.violations(py, &subjects, &res.violations);
+        let result = PyRowResult {
+            grounding: slf.clone().unbind(),
+            subjects: subjects.into_iter().map(Bound::unbind).collect(),
+            given,
+            derived,
+            at,
+        };
+        Ok((violations, result))
+    }
+}
+
+/// The names of the fields of the class of the derivations, and the values of those after the
+/// first four (`Grounding.row`).
+type DerivationFields<'py> = (Vec<Bound<'py, PyString>>, Vec<Bound<'py, PyAny>>);
+
+/// The facts of a row, as parallel lists.
+struct Facts {
+    roles: Vec<u32>,
+    props: Vec<u32>,
+    vals: Vec<bool>,
+    status: Vec<i8>,
+}
+
+/// The rows of the arguments, where they are given whole, with what reads them.
+struct ArgRows<'a, 'py> {
+    rows: Option<Vec<(usize, Bound<'py, PyAny>)>>,
+    prop_index: Option<Bound<'py, PyDict>>,
+    status_rank: Option<Bound<'py, PyDict>>,
+    statuses: &'a [Bound<'py, PyAny>],
+    slots: Option<&'a Slots>,
+}
+
+/// In `PyRowResult::at`: the property has no derived value.
+const NO_VALUE: i8 = -1;
+
+impl PyGrounding {
+    /// The propagation of a row from its facts, with the facts about the result that name a
+    /// property of the table, as (property, value, status rank), in the order given.
+    fn derive<'py>(
+        &self,
+        py: Python<'py>,
+        subjects: &[Bound<'py, PyAny>],
+        given: &Facts,
+        rows: &ArgRows<'_, 'py>,
+        present: Option<&PyPresent>,
+    ) -> PyResult<(tbe_kernels::propagate::Propagation, Vec<(u32, bool, i8)>)> {
         let g = &self.inner;
-        let present = match &present {
+        let present = match present {
             Some(p) if p.grounding != self.id => {
                 return Err(PyValueError::new_err("present is not of this grounding"));
             }
             Some(p) => Some(&p.present),
             None => None,
         };
-        let blank = match &fields {
-            Some((names, rest)) if names.len() == 4 + rest.len() => {
-                Some(make.getattr(pyo3::intern!(py, "__new__"))?)
-            }
-            Some(_) => return Err(PyValueError::new_err("fields: four names and one for each other value")),
-            None => None,
-        };
-        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
         if subjects.len() != self.n_roles {
             return Err(PyValueError::new_err("one subject is needed per role"));
         }
-        let n = fact_roles.len();
-        if fact_props.len() != n || fact_vals.len() != n || fact_status.len() != n {
+        let n = given.roles.len();
+        if given.props.len() != n || given.vals.len() != n || given.status.len() != n {
             return Err(PyValueError::new_err("fact lists have different lengths"));
         }
         let mut facts = Vec::with_capacity(n);
+        let mut own = Vec::new();
         for i in 0..n {
-            let (role, prop) = (fact_roles[i] as usize, fact_props[i] as usize);
+            let (role, prop) = (given.roles[i] as usize, given.props[i] as usize);
             if role >= self.n_roles || prop >= g.n_props {
                 return Err(PyValueError::new_err("a fact names a role or property out of range"));
             }
+            if role == 0 {
+                own.push((prop as u32, given.vals[i], given.status[i]));
+            }
             let k = g.key_of[role * g.n_props + prop];
             if k != u32::MAX {
-                facts.push((k, fact_vals[i], fact_status[i]));
+                facts.push((k, given.vals[i], given.status[i]));
             }
         }
-        if let Some(rows) = &arg_rows {
-            let (Some(prop_index), Some(status_rank)) = (&prop_index, &status_rank) else {
-                return Err(PyValueError::new_err("arg_rows needs prop_index and status_rank"));
-            };
+        if let Some(arg_rows) = &rows.rows {
             let mut seen = vec![false; g.keys.len()];
             for &(k, _, _) in &facts {
                 seen[k as usize] = true;
             }
             let (value_name, status_name) = (pyo3::intern!(py, "value"), pyo3::intern!(py, "status"));
-            for (role, derivations) in rows {
+            for (role, derivations) in arg_rows {
                 if *role >= self.n_roles {
                     return Err(PyValueError::new_err("a row names a role out of range"));
                 }
+                if let Ok(result) = derivations.cast::<PyRowResult>() {
+                    let result = result.get();
+                    if !Arc::ptr_eq(&result.grounding.get().names, &self.names) {
+                        return Err(PyValueError::new_err("a row is of another table"));
+                    }
+                    let derived = result.derived.iter().map(|&(prop, value, status, _)| (prop, value, status));
+                    for (prop, value, rank) in result.given.iter().copied().chain(derived) {
+                        let k = g.key_of[role * g.n_props + prop as usize];
+                        if k == u32::MAX || seen[k as usize] {
+                            continue;
+                        }
+                        seen[k as usize] = true;
+                        facts.push((k, value, rank));
+                    }
+                    continue;
+                }
+                let (Some(prop_index), Some(status_rank)) = (&rows.prop_index, &rows.status_rank) else {
+                    return Err(PyValueError::new_err("arg_rows needs prop_index and status_rank"));
+                };
+                let derivations = derivations.cast::<PyDict>()?;
                 for (p, d) in derivations.iter() {
                     let Some(prop) = prop_index.get_item(&p)? else { continue };
                     let prop: usize = prop.extract()?;
@@ -331,11 +440,11 @@ impl PyGrounding {
                     seen[k as usize] = true;
                     // (the value and the status of a derivation of the class, read in place:
                     // nearly always `True` or `False`, and one of `statuses` itself)
-                    let (value, status) = match slots.as_ref().and_then(|s| s.read(&d)) {
+                    let (value, status) = match rows.slots.and_then(|s| s.read(&d)) {
                         Some(x) => x,
                         None => (d.getattr(value_name)?, d.getattr(status_name)?),
                     };
-                    let rank = match statuses.iter().position(|s| s.is(&status)) {
+                    let rank = match rows.statuses.iter().position(|s| s.is(&status)) {
                         Some(r) => r as i8,
                         None => match status_rank.get_item(status)? {
                             Some(r) => r.extract()?,
@@ -355,14 +464,52 @@ impl PyGrounding {
                 None => g.clause_set.propagate(&facts, &role_rank),
             })
             .map_err(|_| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
-        // a premise (subject, property, value) is made once for the row, however many
-        // derivations have it
-        let mut literals: Vec<Option<Bound<'py, PyTuple>>> = vec![None; 2 * self.n_roles * g.n_props];
+        Ok((res, own))
+    }
+
+    /// The derived values of the result, in order: (property, value, status rank, clause).
+    fn of_result(
+        &self,
+        res: &tbe_kernels::propagate::Propagation,
+        n_statuses: usize,
+    ) -> PyResult<Vec<(u32, bool, i8, u32)>> {
+        let mut out = Vec::with_capacity(res.derived.len());
         for &(k, value, status, j) in &res.derived {
-            let (role, prop) = g.keys[k as usize];
+            let (role, prop) = self.inner.keys[k as usize];
             if role != 0 {
                 continue;
             }
+            if status < 0 || status as usize >= n_statuses || status > i8::MAX >> 1 {
+                return Err(PyKeyError::new_err("a derivation uses a status outside content.STATUSES"));
+            }
+            out.push((prop, value, status, j));
+        }
+        Ok(out)
+    }
+
+    /// Add the derived values to the dict ``into`` by property id, in order, each a derivation.
+    #[allow(clippy::too_many_arguments)]
+    fn fill<'py>(
+        &self,
+        py: Python<'py>,
+        subjects: &[Bound<'py, PyAny>],
+        derived: &[(u32, bool, i8, u32)],
+        into: &Bound<'py, PyDict>,
+        make: &Bound<'py, PyAny>,
+        statuses: &[Bound<'py, PyAny>],
+        fields: Option<&DerivationFields<'py>>,
+        slots: Option<&Slots>,
+    ) -> PyResult<()> {
+        let g = &self.inner;
+        let blank = match fields {
+            Some((names, rest)) if names.len() == 4 + rest.len() => Some(make.getattr(pyo3::intern!(py, "__new__"))?),
+            Some(_) => return Err(PyValueError::new_err("fields: four names and one for each other value")),
+            None => None,
+        };
+        // a premise (subject, property, value) is made once for the row, however many
+        // derivations have it
+        let mut literals: Vec<Option<Bound<'py, PyTuple>>> = vec![None; 2 * self.n_roles * g.n_props];
+        for &(prop, value, status, j) in derived {
             let clause = &g.clauses[j as usize];
             let mut premises = Vec::with_capacity(clause.lits.len());
             for &(a, b, w) in &clause.lits {
@@ -384,15 +531,15 @@ impl PyGrounding {
                 .get(status as usize)
                 .ok_or_else(|| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
             let tid = self.names.tids[clause.tid as usize].bind(py);
-            let d = match (&blank, &fields) {
+            let d = match (&blank, fields) {
                 (Some(new), Some((names, rest))) => {
                     let value = pyo3::types::PyBool::new(py, value);
                     let first: [&Bound<'py, PyAny>; 4] = [value.as_any(), status, tid.as_any(), premises.as_any()];
                     let values = first.into_iter().chain(rest.iter());
-                    match &slots {
+                    match slots {
                         Some(slots) => slots.make(py, values)?,
                         None => {
-                            let d = new.call1((&make,))?;
+                            let d = new.call1((make,))?;
                             for (name, x) in names.iter().zip(values) {
                                 // object.__setattr__: the class may refuse assignment (a frozen
                                 // dataclass)
@@ -411,11 +558,14 @@ impl PyGrounding {
             };
             into.set_item(self.names.props[prop as usize].bind(py), d)?;
         }
-        let violations = res
-            .violations
+        Ok(())
+    }
+
+    fn violations(&self, py: Python<'_>, subjects: &[Bound<'_, PyAny>], violated: &[u32]) -> Vec<Violation> {
+        violated
             .iter()
             .map(|&j| {
-                let clause = &g.clauses[j as usize];
+                let clause = &self.inner.clauses[j as usize];
                 (
                     self.names.tids[clause.tid as usize].clone_ref(py),
                     clause
@@ -427,8 +577,85 @@ impl PyGrounding {
                         .collect(),
                 )
             })
-            .collect();
-        Ok(violations)
+            .collect()
+    }
+}
+
+/// The derived values of a row (`Grounding.row_result`), from which its derivations are made
+/// when they are wanted: most rows are asked a few values, or are premises of another row.
+#[pyclass(name = "RowResult", module = "topology_by_example._query", frozen)]
+pub struct PyRowResult {
+    grounding: Py<PyGrounding>,
+    subjects: Vec<Py<PyAny>>,
+    /// the facts about the result the row was given, in order: (property, value, status rank)
+    given: Vec<(u32, bool, i8)>,
+    /// the derived values of the result, in order: (property, value, status rank, clause)
+    derived: Vec<(u32, bool, i8, u32)>,
+    /// per property: `NO_VALUE`, or twice the status rank of its derived value plus the value
+    at: Vec<i8>,
+}
+
+#[pymethods]
+impl PyRowResult {
+    /// How many derived values the row has.
+    fn __len__(&self) -> usize {
+        self.derived.len()
+    }
+
+    /// The derived value of the property numbered ``prop``: None, or twice its status rank
+    /// plus the value.
+    fn at(&self, prop: usize) -> Option<i8> {
+        self.at.get(prop).copied().filter(|&x| x != NO_VALUE)
+    }
+
+    /// :meth:`at` of each of ``props`` (None for a property that is None).
+    fn at_each(&self, props: Vec<Option<usize>>) -> Vec<Option<i8>> {
+        props.into_iter().map(|p| p.and_then(|p| self.at(p))).collect()
+    }
+
+    /// The ids of the properties with a derived value, in order.
+    fn properties<'py>(&self, py: Python<'py>) -> Vec<Bound<'py, PyString>> {
+        let names = &self.grounding.get().names;
+        self.derived.iter().map(|&(prop, ..)| names.props[prop as usize].bind(py).clone()).collect()
+    }
+
+    /// The ids of the theorems of the derived values, each once, in order of first use.
+    fn theorems<'py>(&self, py: Python<'py>) -> Vec<Bound<'py, PyString>> {
+        let grounding = self.grounding.get();
+        let mut seen = vec![false; grounding.names.tids.len()];
+        let mut out = Vec::new();
+        for &(.., j) in &self.derived {
+            let tid = grounding.inner.clauses[j as usize].tid as usize;
+            if !std::mem::replace(&mut seen[tid], true) {
+                out.push(grounding.names.tids[tid].bind(py).clone());
+            }
+        }
+        out
+    }
+
+    /// Add the derived values to the dict ``into`` by property id, in order, each a derivation
+    /// (as `Grounding.row` does: see there for ``make``, ``statuses`` and ``fields``).
+    #[pyo3(signature = (into, make, statuses, fields=None))]
+    fn fill<'py>(
+        &self,
+        py: Python<'py>,
+        into: Bound<'py, PyDict>,
+        make: Bound<'py, PyAny>,
+        statuses: Vec<Bound<'py, PyAny>>,
+        fields: Option<DerivationFields<'py>>,
+    ) -> PyResult<()> {
+        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
+        let subjects: Vec<Bound<'py, PyAny>> = self.subjects.iter().map(|s| s.bind(py).clone()).collect();
+        self.grounding.get().fill(
+            py,
+            &subjects,
+            &self.derived,
+            &into,
+            &make,
+            &statuses,
+            fields.as_ref(),
+            slots.as_ref(),
+        )
     }
 }
 

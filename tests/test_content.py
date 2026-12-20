@@ -1614,3 +1614,62 @@ def test_native_digest_text_is_the_references(toy, monkeypatch):
     declined = sparse_studies.input_digest(toy)
     monkeypatch.undo()
     assert sparse_studies.input_digest(toy) == declined != digest
+
+
+def test_parse_expr_errors_and_nesting():
+    assert parse_expr("a") == "a"
+    assert parse_expr("f(a)") == ("f", ("a",))
+    assert parse_expr("f(g(a, b), h(c), d)") == ("f", (("g", ("a", "b")), ("h", ("c",)), "d"))
+    for bad in ("", "f(a", "f(a,", "f(a b)", "f(a))", "a b", "f()"):
+        with pytest.raises((ValueError, IndexError)):
+            parse_expr(bad)
+
+
+def test_space_requirements_follow_arguments_once(toy):
+    from topology_by_example.content import space_requirements
+
+    def reference(sid):
+        seen, out = set(), set()
+
+        def visit(name):
+            if name in seen or name not in toy.spaces:
+                return
+            seen.add(name)
+            out.update(toy.spaces[name].requires)
+            for arg in toy.spaces[name].args:
+                visit(arg)
+
+        visit(sid)
+        return tuple(sorted(out))
+
+    toy.spaces["s110"].requires = ("b", "a")
+    toy.spaces["s001"].requires = ("c", "a")
+    toy.spaces["top"].requires = ("d",)
+    toy.spaces["pair"].args = ("s110", "s001", "s110", "pair", "missing")  # repeated, cyclic, unknown
+    for sid in [*toy.spaces, "missing"]:
+        assert space_requirements(toy, sid) == reference(sid), sid
+    assert space_requirements(toy, "pair") == ("a", "b", "c")
+    assert space_requirements(toy, "s110") == ("a", "b")
+
+
+def test_row_memo_goes_with_the_rows(toy):
+    from topology_by_example.content import _row_memo
+
+    row = evaluate(toy, parse_expr("sum(s011, s110)"))
+    memo = _row_memo(toy)
+    assert "sum(s011, s110)" in memo and _row_memo(toy) is memo
+    toy._rows.clear()
+    assert _row_memo(toy) == {} and _row_memo(toy) is not memo
+    again = evaluate(toy, parse_expr("sum(s011, s110)"))
+    assert again is not row and again == row
+
+
+def test_slice_theorems_are_the_implications_over_the_slice(toy):
+    from topology_by_example.slices import slice_theorems
+
+    for s in toy.slices.values():
+        props = set(s.properties)
+        for zfc in (True, False):
+            assert slice_theorems(toy, s, zfc) == [
+                t for t in toy.theorems.values()
+                if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]

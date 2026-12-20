@@ -250,6 +250,121 @@ fn notation_into(t: &Tables, s: &[char], out: &mut String) {
     }
 }
 
+/// The tables of the plain-text form (`render._SUB`, `_SUP`): the characters that have a
+/// subscript or a superscript form.
+#[derive(Default)]
+pub struct Scripts {
+    pub sub: FxHashMap<char, char>,
+    pub sup: FxHashMap<char, char>,
+}
+
+/// `_notation(s, html=False)`, added to `out`; `None` where Python raises (an empty
+/// superscript). `t.chars` must hold Python's answer for every character outside ASCII of `s`
+/// and of the tables.
+fn text_into(t: &Tables, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option<()> {
+    let n = s.len();
+    let mut i = 0;
+    while i < n {
+        let ch = s[i];
+        let prev = if i > 0 { s[i - 1] } else { ' ' };
+        if ch == '`' {
+            if let Some(j) = find(s, '`', i + 1) {
+                if j > i + 1 {
+                    text_into(t, x, &s[i + 1..j], out)?;
+                    i = j + 1;
+                    continue;
+                }
+            }
+        }
+        if (ch == '_' || ch == '^') && !py_space(prev) {
+            if let Some(((a, b), next)) = arg(t, s, i + 1) {
+                let mut inner = Vec::with_capacity(b - a);
+                text_into(t, x, &s[a..b], &mut inner)?;
+                let table = if ch == '_' { &x.sub } else { &x.sup };
+                if !inner.is_empty() && inner.iter().all(|c| table.contains_key(c)) {
+                    out.extend(inner.iter().map(|c| table[c]));
+                } else if ch == '_' {
+                    if inner.len() == 1 || (!inner.is_empty() && inner.iter().all(|&c| t.alnum(c))) {
+                        out.extend(inner);
+                    } else {
+                        out.extend(['_', '(']);
+                        out.extend(inner);
+                        out.push(')');
+                    }
+                } else {
+                    let (first, last) = (*inner.first()?, *inner.last()?);
+                    out.push('^');
+                    if inner.len() == 1 || (first == '(' && last == ')') || (first == '|' && last == '|') {
+                        out.extend(inner);
+                    } else {
+                        out.push('(');
+                        out.extend(inner);
+                        out.push(')');
+                    }
+                }
+                i = next;
+                continue;
+            }
+        }
+        if !(t.alnum(prev) || prev == '_' || prev == '.') {
+            if let Some(end) = protect(t, s, i) {
+                if protected(t, &s[i..end]) {
+                    out.extend_from_slice(&s[i..end]);
+                    i = end;
+                    continue;
+                }
+            }
+        }
+        if let Some((op, sym)) = t.ops.iter().find(|(op, _)| starts_with(s, i, op)) {
+            out.extend(sym.chars());
+            i += op.chars().count();
+            continue;
+        }
+        if t.alpha(ch) && !t.alnum(prev) && ch.is_ascii_alphabetic() {
+            let mut end = i;
+            while end < n && s[end].is_ascii_alphabetic() {
+                end += 1;
+            }
+            let word: String = s[i..end].iter().collect();
+            let next = if end < n { s[end] } else { ' ' };
+            match t.words.get(&word) {
+                Some(sym) if !t.alnum(next) => out.extend(sym.chars()),
+                _ => out.extend_from_slice(&s[i..end]),
+            }
+            i = end;
+            continue;
+        }
+        out.push(ch);
+        i += 1;
+    }
+    Some(())
+}
+
+/// `notation_text(text)` for a text without mathematics (no `$`): the notation as plain text,
+/// runs of spaces and tabs as one space, stripped. `None` where Python raises.
+pub fn notation_text(t: &Tables, x: &Scripts, text: &str) -> Option<String> {
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = Vec::with_capacity(chars.len());
+    text_into(t, x, &chars, &mut out)?;
+    let mut s = String::with_capacity(text.len());
+    let mut blank = false;
+    for c in out {
+        if c == ' ' || c == '\t' {
+            blank = true;
+            continue;
+        }
+        if blank {
+            s.push(' ');
+            blank = false;
+        }
+        s.push(c);
+    }
+    if blank {
+        s.push(' ');
+    }
+    Some(crate::mathtext::py_strip(&s).to_string())
+}
+
 /// `notation_html(text, where)`.
 pub fn notation_html(
     t: &Tables,
@@ -301,5 +416,16 @@ mod tests {
         assert_eq!(n("see foo_bar and Foo.bar.baz_q"), "see foo_bar and Foo.bar.baz_q");
         assert_eq!(n("omega_x1 omegas"), "ω<sub>x1</sub> omegas");
         assert_eq!(n("https://a.b/c_d x"), "https://a.b/c_d x");
+    }
+
+    #[test]
+    fn text() {
+        let mut x = Scripts::default();
+        x.sub.extend([('0', '₀'), ('1', '₁')]);
+        x.sup.extend([('2', '²')]);
+        let t = |s: &str| notation_text(&tables(), &x, s);
+        assert_eq!(t(" 2^{aleph_0}  <= omega_1\t").unwrap(), "2^(ℵ₀) ≤ ω₁");
+        assert_eq!(t("X^2 C_p(X) x_{a b} `y^*` z^(k)").unwrap(), "X² Cp(X) x_(a b) y^* z^(k)");
+        assert!(t("x^{}").is_none());
     }
 }

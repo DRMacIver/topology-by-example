@@ -27,6 +27,11 @@ from collections import OrderedDict, defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
+try:  # the Rust kernel of `KnuthBendix.normal_form` (the script also runs without the package)
+    from topology_by_example._query import RewriteTrie as _NATIVE_TRIE
+except ImportError:
+    _NATIVE_TRIE = None
+
 CHUNK = 16
 
 Word = tuple[int, ...]
@@ -225,6 +230,12 @@ class KnuthBendix:
         #: for each left-hand side: its text, its proper nonempty prefixes and its proper nonempty
         #: suffixes (kept by add_rule and remove_rule; they find the overlaps of two rules)
         self._affixes: dict[Word, tuple[object, frozenset[Word], frozenset[Word]]] = {}
+        #: the rules once more, in the Rust kernel that computes `normal_form` (None without it:
+        #: `normal_form_reference` then does); kept by add_rule, remove_rule and `complete`'s
+        #: interreduction, each right after the change to `rules`. (A time limit that interrupts
+        #: `complete` between the two leaves the kernel one change behind: its rules are still
+        #: consequences of the relators, so its normal forms are still words equal in the group.)
+        self._native = _NATIVE_TRIE(2 * pres.gens) if _NATIVE_TRIE is not None else None
 
     # rewriting ---------------------------------------------------------------
     def rule_factor(self, lhs: Word, conj: Word) -> list[Factor]:
@@ -274,7 +285,16 @@ class KnuthBendix:
         With ``after``, a normal form of this system, the normal form of ``after + w``: what the
         rewriting has once it has read a word with normal form ``after`` is ``after`` itself (the
         word it keeps has no left-hand side in it), so the normal form of a power wⁿ is
-        ``normal_form(w, after)`` with ``after`` that of wⁿ⁻¹, without rewriting it again."""
+        ``normal_form(w, after)`` with ``after`` that of wⁿ⁻¹, without rewriting it again.
+
+        Computed by the Rust kernel (``_query.RewriteTrie``) where the extension is there, and by
+        :meth:`normal_form_reference`, the same loop in Python, where it is not."""
+        if self._native is not None:
+            return self._native.normal_form(w, after)
+        return self.normal_form_reference(w, after)
+
+    def normal_form_reference(self, w, after: Word = ()) -> Word:
+        """:meth:`normal_form` in Python: the reference for the kernel."""
         out: list[int] = list(after)
         todo = list(reversed(w))
         suffixes, rules = self.suffixes, self.rules
@@ -325,6 +345,8 @@ class KnuthBendix:
             assert node.__class__ is list, "a left-hand side inside another"
         assert node[lhs[0]].__class__ is not list, "a left-hand side inside another"
         node[lhs[0]] = lhs
+        if self._native is not None:
+            self._native.set(lhs, rhs)
 
     def remove_rule(self, lhs: Word) -> None:
         # (the trie first: whatever interrupts this, a left-hand side in the trie is a rule)
@@ -338,6 +360,8 @@ class KnuthBendix:
         del self.rules[lhs]
         del self._affixes[lhs]
         self.lengths = {len(k) for k in self.rules}
+        if self._native is not None:
+            self._native.remove(lhs)
 
     def complete(self, *, until: tuple[Word, ...] = ()) -> None:
         """Optionally stop once the requested words have proofs, even for infinite groups."""
@@ -384,6 +408,8 @@ class KnuthBendix:
                     nf, f = self.reduce(orhs)
                     newp = self.materialize(other, nf, oproof + f)
                     self.rules[other] = (nf, newp)
+                    if self._native is not None:
+                        self._native.set(other, nf)
             # critical pairs with every rule (both orders), the shortest overlap first: an overlap
             # of l1 then l2 is a proper suffix of l1 that is a proper prefix of l2
             _, lhs_prefixes, lhs_suffixes = affixes[lhs]

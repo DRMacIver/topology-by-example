@@ -58,6 +58,11 @@ from .content import (
 )
 from .modelcount import count_models as _fallback_count_models
 
+try:  # the Rust unit propagation of ``OperatorEngine.evaluate_edge_literals``
+    from ._query import UnitPropagator as _NATIVE_UNIT
+except ImportError:  # no extension, or one built before the kernel
+    _NATIVE_UNIT = None
+
 try:
     import pyganak as _pyganak
 except ImportError:  # pragma: no cover - optional fast #SAT backend
@@ -488,6 +493,9 @@ class CompiledOperator:
     arg2_offset: int | None = None
     result_offset: int = 0
     theorem_count: int = 0
+    #: the clauses among them that the theory about the arguments and the result does not hold
+    #: (the transfer clauses), in order
+    own_clauses: tuple[Clause, ...] = ()
 
     def var_for(self, target: str, prop_var: int) -> int:
         if target == "arg1":
@@ -512,6 +520,11 @@ class OperatorEngine:
         self.theory = theory
         self.operators: dict[str, CompiledOperator] = {}
         self._solvers: dict[str, Solver] = {}
+        #: the unit propagator of :meth:`evaluate_edge_literals` for the operators of an arity,
+        #: with the variable that selects each operator's clauses (:meth:`_propagator`)
+        self._propagators: dict[int, tuple[Any, dict[str, int]]] = {}
+        #: the theory about the arguments and the result, in order, by arity
+        self._theory_copies: dict[int, list[Clause]] = {}
         #: the solvers of :func:`verify_symbolic_reduction` and their clauses, by its canonical
         #: operator, ambient and properties (the solvers themselves under ``"solvers"``)
         self._reduction_solvers: dict[tuple, dict[str, Any]] = {}
@@ -521,6 +534,7 @@ class OperatorEngine:
         for s in self._solvers.values():
             s.delete()
         self._solvers.clear()
+        self._propagators.clear()
         for held in self._reduction_solvers.values():
             for s in held["solvers"].values():
                 s.delete()
@@ -574,6 +588,7 @@ class OperatorEngine:
 
             # Theory on arg1, arg2 (if binary), and result
             theory_set, theory_sorted = theory_at(arity)
+            self._theory_copies[arity] = theory_sorted
             clauses: set[Clause] = set()  # the transfer clauses that the theory does not hold
 
             used = 0
@@ -649,6 +664,7 @@ class OperatorEngine:
                     n_props=n,
                     # (two sorted runs: the sort merges them)
                     clauses=tuple(sorted(theory_sorted + sorted(clauses))),
+                    own_clauses=tuple(sorted(clauses)),
                     arg1_offset=arg1_off,
                     arg2_offset=arg2_off,
                     result_offset=res_off,
@@ -701,6 +717,70 @@ class OperatorEngine:
         :meth:`arg_literals` and a slice given as its :meth:`slice_plan`."""
         if plan is None:
             return None
+        if _NATIVE_UNIT is not None and op_id not in self._solvers:
+            op = self.operators[op_id]
+            propagator, selector = self._propagator(op.arity)
+            return propagator.edge_bits((selector[op_id],), assumps, op.result_offset, *plan)
+        return self._edge_literals_reference(op_id, assumps, plan)
+
+    def evaluate_edge_literals_each(
+        self,
+        op_id: str,
+        shared: list[int],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[ProfileBits | None]:
+        """``[evaluate_edge_literals(op_id, shared + lits, plan) for lits in each]``. (Unit
+        propagation does not depend on the order of the assumptions, so the kernel propagates
+        ``shared`` once and each of the others on top of it.)"""
+        if plan is None:
+            return [None] * len(each)
+        if _NATIVE_UNIT is not None and op_id not in self._solvers:
+            op = self.operators[op_id]
+            propagator, selector = self._propagator(op.arity)
+            return propagator.edge_bits_each(
+                (selector[op_id],), shared, each, op.result_offset, *plan
+            )
+        return [self._edge_literals_reference(op_id, shared + lits, plan) for lits in each]
+
+    def _propagator(self, arity: int) -> tuple[Any, dict[str, int]]:
+        """The Rust unit propagator (``_query.UnitPropagator``) for the operators of ``arity``,
+        and the variable selecting each of them.
+
+        The clauses of an operator are the theory about its arguments and its result, the same
+        forty thousand or so for every operator of an arity, and a few hundred transfer clauses
+        of its own. One clause set holds the theory once and every operator's own clauses, each
+        with one more literal: the negation of a variable of its operator, beyond the variables
+        of the properties. With that variable *given*, the propagation is that of the operator's
+        clauses alone (the other operators' own clauses can only set their variables false), and
+        the propagator leaves out what it gives, as a solver leaves out what its clauses give on
+        their own. So the memory read is the same from one operator to the next, where a solver
+        for each made every propagation start cold."""
+        held = self._propagators.get(arity)
+        if held is None:
+            top = (3 if arity == 2 else 2) * self.theory.nvars
+            selector: dict[str, int] = {}
+            clauses: list[Clause] = list(self._theory_copies[arity])
+            for op_id, op in self.operators.items():
+                if op.arity == arity:
+                    top += 1
+                    selector[op_id] = top
+                    clauses.extend((*cl, -top) for cl in op.own_clauses)
+            held = self._propagators[arity] = (_NATIVE_UNIT(clauses), selector)
+        return held
+
+    def _edge_literals_reference(
+        self,
+        op_id: str,
+        assumps: list[int],
+        plan: tuple[tuple[int, ...], tuple[int, ...]],
+    ) -> ProfileBits | None:
+        """The reference implementation of :meth:`evaluate_edge_literals`, with the SAT solver's
+        propagation. The Rust kernel (``_query.UnitPropagator``) propagates the operator's
+        clauses alone, as a solver does that has not yet been asked to solve anything. A solver
+        that has (``compile_bitwise_sum`` and the exact backbone use the same one) also
+        propagates what it learnt, so once an operator has a solver it is asked, as before the
+        kernel: the answers stay those of the solver in every order of use."""
         ok, prop_lits = self._solver(op_id).propagate(assumptions=assumps)
         if not ok:
             return None
@@ -2665,10 +2745,11 @@ def _close_witnesses_on_slice(
         for _sid, r2 in dedup_full[: max(10, max_binary_seeds // 2)]:
             bin_rows.append(r2)
         bin_lits = [engine.arg_literals(r2, n) for r2 in bin_rows]
-        for l1 in frontier_lits:
-            for op_id in binary_ops:
-                for l2 in bin_lits:
-                    img = engine.evaluate_edge_literals(op_id, l1 + l2, plan)
+        # (each second argument with every frontier row: its propagation, often of a full
+        # row, is then done once for them all)
+        for op_id in binary_ops:
+            for l2 in bin_lits:
+                for img in engine.evaluate_edge_literals_each(op_id, l2, frontier_lits, plan):
                     if img is not None and img not in witnessed:
                         new_found.add(img)
         if not new_found:

@@ -457,7 +457,7 @@ impl PyPageRenderer {
     #[pyo3(signature = (template, root, name, args, site_error, kwargs=None))]
     fn call_macro(
         &self,
-        py: Python<'_>,
+        _py: Python<'_>,
         template: &str,
         root: &str,
         name: &str,
@@ -489,8 +489,7 @@ impl PyPageRenderer {
         if let Some(e) = failed {
             return Err(e);
         }
-        let _ = py;
-        result.map_err(|e| {
+            result.map_err(|e| {
             PyErr::from_value(
                 site_error
                     .call1((format!("template {template}: macro {name}: {e:#}"),))
@@ -547,5 +546,179 @@ pub fn extract_math(
     match tbe_site::mathtext::extract_math(text, place) {
         Ok(r) => Ok(r),
         Err(e) => Err(PyErr::from_value(site_error.call1((e.to_string(),))?)),
+    }
+}
+
+/// `Renderer.body` for a text in the subset of `tbe_kernels::md`: the mathematics cut out, the
+/// Markdown converted, each link resolved and the mathematics put back. `None` for a text outside
+/// the subset (the caller converts it with Python-Markdown); else the HTML and `None`, or, where a
+/// formula is neither among `valid` (those linted already) nor of the small grammar that needs
+/// no parser, or a token is not plainly one, the HTML before the mathematics is put back and the
+/// formulas, for the caller to lint and restore.
+///
+/// A link is resolved only by the caller: `links(source, root, place)`, asked once for a body
+/// that has a link, gives a dictionary of the targets already resolved for bodies of that
+/// directory at that depth (target as written to the start of its `<a>` tag) and a function
+/// that resolves any other, in the order of the text (it gives the start of the tag, or `None`
+/// for a link to what the build does not list, and raises for one that leads nowhere).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub fn body_html<'py>(
+    text: &str,
+    place: &str,
+    shift: usize,
+    valid: &Bound<'py, pyo3::types::PySet>,
+    links: &Bound<'py, PyAny>,
+    source: &Bound<'py, PyAny>,
+    root: &Bound<'py, PyAny>,
+    site_error: &Bound<'py, PyAny>,
+) -> PyResult<Option<(String, Option<Vec<(String, bool)>>)>> {
+    use tbe_kernels::md::{LINK_OPEN, LINK_SEP};
+    let (stripped, spans) = if text.contains('$') {
+        match tbe_site::mathtext::extract_math(text, place) {
+            Ok(r) => r,
+            Err(e) => return Err(PyErr::from_value(site_error.call1((e.to_string(),))?)),
+        }
+    } else {
+        (text.to_string(), Vec::new())
+    };
+    let Some(mut html) = tbe_kernels::md::convert_links(&stripped, shift) else {
+        return Ok(None);
+    };
+    if html.contains(LINK_OPEN) {
+        // LINK_OPEN target LINK_SEP text LINK_OPEN LINK_SEP, one after another
+        let mut out = String::with_capacity(html.len() + 64);
+        let mut held: Option<(Bound<'py, PyDict>, Bound<'py, PyAny>)> = None;
+        let mut rest = html.as_str();
+        while let Some(at) = rest.find(LINK_OPEN) {
+            out.push_str(&rest[..at]);
+            let link = &rest[at + 1..];
+            let (Some(sep), Some(end)) = (link.find(LINK_SEP), link.find(LINK_OPEN)) else {
+                return Ok(None);
+            };
+            if sep == 0 || end < sep || !link[end + 1..].starts_with(LINK_SEP) {
+                return Ok(None);
+            }
+            let (target, inner) = (&link[..sep], &link[sep + 1..end]);
+            if held.is_none() {
+                let pair = links.call1((source, root, place))?;
+                held = Some((pair.get_item(0)?.cast_into()?, pair.get_item(1)?));
+            }
+            let (known, resolve) = held.as_ref().expect("asked above");
+            let start = match known.get_item(target)? {
+                Some(start) => start,
+                None => resolve.call1((target,))?,
+            };
+            if start.is_none() {
+                out.push_str("<span class=\"excluded-ref\">");
+                out.push_str(inner);
+                out.push_str("</span>");
+            } else {
+                out.push_str(start.cast::<PyString>()?.to_str()?);
+                out.push_str(inner);
+                out.push_str("</a>");
+            }
+            rest = &link[end + 2..];
+        }
+        out.push_str(rest);
+        html = out;
+    }
+    if spans.is_empty() && !html.contains("@@TBXMATH") {
+        return Ok(Some((html, None)));
+    }
+    if !tbe_site::mathtext::plain_tokens(&html, spans.len()) {
+        return Ok(Some((html, Some(spans))));
+    }
+    // (a formula not linted yet is the caller's, with its error; the formulas of a text are in
+    // the page in the order they were cut out, and all are asked here whether shown or not)
+    // (one of the small grammar is linted here, as `render.lint_tex` lints it)
+    for (latex, _) in &spans {
+        if !valid.contains(latex.as_str())? {
+            if !tbe_kernels::texlint::plain_tex(latex) {
+                return Ok(Some((html, Some(spans))));
+            }
+            valid.add(latex.as_str())?;
+        }
+    }
+    match tbe_site::mathtext::restore_math_with(&html, &spans, place, &mut |_| Ok(())) {
+        Ok(out) => Ok(Some((out, None))),
+        Err(_) => Ok(Some((html, Some(spans)))),
+    }
+}
+
+/// `render.notation_text` for a text without mathematics: the catalogue's informal notation as
+/// plain text (`tbe_site::notation::notation_text`). Python's `render._notation` is the
+/// reference; what a character outside ASCII is (`str.isalnum`, `str.isalpha`) is asked of
+/// Python the first time the character is met.
+#[pyclass(name = "NotationText", module = "topology_by_example._query", frozen)]
+pub struct PyNotationText {
+    tables: tbe_site::notation::Tables,
+    scripts: tbe_site::notation::Scripts,
+}
+
+impl PyNotationText {
+    fn learn<'a>(&self, py: Python<'_>, texts: impl IntoIterator<Item = &'a str>) -> PyResult<()> {
+        let mut missing: Vec<char> = Vec::new();
+        {
+            let known = self.tables.chars.read().unwrap();
+            for s in texts {
+                if s.is_ascii() {
+                    continue;
+                }
+                for c in s.chars() {
+                    if !c.is_ascii() && !known.contains_key(&c) && !missing.contains(&c) {
+                        missing.push(c);
+                    }
+                }
+            }
+        }
+        if missing.is_empty() {
+            return Ok(());
+        }
+        let mut known = self.tables.chars.write().unwrap();
+        for c in missing {
+            let s = PyString::new(py, &c.to_string());
+            let alnum: bool = s.call_method0("isalnum")?.extract()?;
+            let alpha: bool = s.call_method0("isalpha")?.extract()?;
+            known.insert(c, alnum as u8 + 2 * alpha as u8);
+        }
+        Ok(())
+    }
+}
+
+#[pymethods]
+impl PyNotationText {
+    /// The builder's tables: `_NOTATION_WORDS`, `_NOTATION_OPS`, `_NOTATION_SINGLE`, `_SUB`, `_SUP`.
+    #[new]
+    fn new(
+        py: Python<'_>,
+        words: std::collections::HashMap<String, String>,
+        ops: Vec<(String, String)>,
+        single: String,
+        sub: std::collections::HashMap<char, char>,
+        sup: std::collections::HashMap<char, char>,
+    ) -> PyResult<Self> {
+        let mut tables = tbe_site::notation::Tables::default();
+        tables.words.extend(words);
+        tables.ops = ops;
+        tables.single = single;
+        let mut scripts = tbe_site::notation::Scripts::default();
+        scripts.sub.extend(sub);
+        scripts.sup.extend(sup);
+        let out = PyNotationText { tables, scripts };
+        // (what the notation writes is read again, as the argument of a script)
+        let mut written = String::new();
+        written.extend(out.tables.words.values().flat_map(|v| v.chars()));
+        written.extend(out.tables.ops.iter().flat_map(|(_, v)| v.chars()));
+        written.extend(out.scripts.sub.values());
+        written.extend(out.scripts.sup.values());
+        out.learn(py, [written.as_str()])?;
+        Ok(out)
+    }
+
+    /// The plain text of `text` (which has no `$`), or `None` where Python's function raises.
+    fn text(&self, py: Python<'_>, text: &str) -> PyResult<Option<String>> {
+        self.learn(py, [text])?;
+        Ok(tbe_site::notation::notation_text(&self.tables, &self.scripts, text))
     }
 }

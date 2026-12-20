@@ -157,9 +157,18 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         parts += [f'{link("operator", o, root)}{", " if i < len(listed) - 1 else ""}' for i, o in enumerate(listed)]
         concerns = Markup("".join(parts))
 
-    uses = site.theorem_uses(rid)
+    cells = cell_table(site)
+    if cells is None:
+        uses = site.theorem_uses(rid)
+        derived_cells, derived_hrefs = uses["derived"], uses["derived_hrefs"]
+    else:
+        # (the cell table has the values the theorem gives; where they are is for the places
+        # that cite the theorem to leave out)
+        derived_cells = ()
+        derived_hrefs = ([href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
+                         if site.theorem_cited(rid) else [])
     impossible = []
-    for sid, xs in uses["impossible"]:
+    for sid, xs in site.theorem_impossible(rid):
         study = site.studies[sid]
         entries = []
         for x in xs:
@@ -177,16 +186,21 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
                                   f"{study.total} combinations of its properties."))
         impossible.append({"slice": link("slice", sid, root), "entries": entries})
 
-    witnessed = [{"slice": link("slice", sid, root), "count": len(occurring),
-                  "examples": _example_pieces(site, sid, root, occurring)} for sid, occurring in uses["witnessed"]]
+    examples = example_table(site)
+    if examples is None:
+        witnessed = [{"slice": link("slice", sid, root), "count": len(occurring),
+                      "examples": _example_pieces(site, sid, root, occurring)}
+                     for sid, occurring in site.theorem_witnessed(rid)]
+    else:
+        witnessed = [{"slice": link("slice", sid, root), "count": count, "examples": items}
+                     for sid, count, items in examples.witnessed(rid, root)]
 
     derived = None
-    cells = cell_table(site)
     if cells is not None:
         derived = cells.derived(rid, root)
-    elif uses["derived"]:
+    elif derived_cells:
         ids = []
-        for cell in uses["derived"]:
+        for cell in derived_cells:
             s, p, value = cell.space, cell.property, cell.value == "true"
             ids += (
                 number(("derived-space", s, root), lambda: (
@@ -199,7 +213,7 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         derived = Pieces(table, ids)
 
     cited = [{"heading": _CITED_HEADINGS[g], "places": [{"href": x.href, "label": x.label} for x in xs]}
-             for g, xs in site.citations("theorem", rid, skip=uses["derived_hrefs"])]
+             for g, xs in site.citations("theorem", rid, skip=derived_hrefs)]
     return {
         "title_text": site.plain("theorem", rid),
         "name": site.name("theorem", rid),
@@ -236,6 +250,71 @@ def macros(site: Site, template: str, root: str) -> Any:
             module = site.env.get_template(template).make_module({"site": site, "root": root})
         held[template, root] = module
     return module
+
+
+#: Whether the lists of a study's examples that a theorem or a space is used in are made by the
+#: native table of them (``tbe_site::examples``), where the pages are rendered natively.
+#: :func:`_example_pieces`, over ``Site.theorem_witnessed``, is its reference.
+NATIVE_EXAMPLES = hasattr(_query, "ExampleTable")
+
+
+class _ExampleHost:
+    """What the native table of the studies' examples asks of the builder: the items of a list,
+    each the first time a page at that depth needs it."""
+
+    def __init__(self, site: Site) -> None:
+        self.site = site
+        #: for each study, the place of each of its examples (by the example's identity)
+        self.places: dict[str, dict[int, int]] = {}
+        #: for each study, the example that stands for each row (the first with it)
+        self.first: dict[str, dict[Any, Any]] = {}
+
+    def example_items(self, sid: str, root: str, examples: list[int]) -> list[str]:
+        site = self.site
+        occurring = site.studies[sid].occurring
+        first = self.first.get(sid)
+        if first is None:
+            first = self.first[sid] = {}
+            for o in occurring:
+                first.setdefault(o.rv.row, o)
+        base = f"{escape(root + site.href('slice', sid))}#c-{escape(sid)}-"
+        expr_text = site.expr_text
+        out = []
+        for k in examples:
+            row = occurring[k].rv.row
+            out.append(f'<li><a href="{base}{row}">{expr_text(first[row].expression)}</a></li>')
+        return out
+
+    def place(self, sid: str) -> dict[int, int]:
+        places = self.places.get(sid)
+        if places is None:
+            places = self.places[sid] = {id(o): k for k, o in enumerate(self.site.studies[sid].occurring)}
+        return places
+
+
+def example_table(site: Site) -> Any:
+    """The native table of the studies' examples of this process's build
+    (``_query.ExampleTable``): which theorems each example uses, read once, of which it makes
+    the lists a theorem's page and a space's page show. None where the pages are not rendered
+    natively (:func:`_example_pieces` makes the lists then)."""
+    if not (NATIVE_EXAMPLES and site.is_view_page("theorem.html")):
+        return None
+    table = site.__dict__.get("_example_table")
+    if table is None:
+        host = _ExampleHost(site)
+        table = site.__dict__["_example_table"] = (_query.ExampleTable(
+            [(sid, [o.used_theorems for o in st.occurring]) for sid, st in site.studies.items()], host), host)
+    return table[0]
+
+
+def _examples(site: Site, sid: str, root: str, occurring: Any) -> Any:
+    """The items of a list of examples of the study ``sid`` (the builder's own choice of them):
+    the native table's markup, or :func:`_example_pieces`."""
+    table = example_table(site)
+    if table is None:
+        return _example_pieces(site, sid, root, occurring)
+    place = site.__dict__["_example_table"][1].place(sid)
+    return table.items(sid, root, [place[id(o)] for o in occurring])
 
 
 def _example_pieces(site: Site, sid: str, root: str, occurring: Any) -> Pieces:
@@ -705,7 +784,7 @@ def space_view(site: Site, sid: str, root: str) -> dict[str, Any]:
             "slices": [link("slice", s, root) for s in uses["slices"]],
             "built": [link("space", b, root) for b in uses["built"]],
             "examples": [{"part": site.combine_words(x)["part"], "count": len(os), "slice": link("slice", x, root),
-                          "examples": _example_pieces(site, x, root, os)} for x, os in uses["examples"]],
+                          "examples": _examples(site, x, root, os)} for x, os in uses["examples"]],
         }
     view["similar"] = [Markup(f'{link("space", o, root)}: {site.difference_html(diff, root)}')
                        for o, diff in site.similar_spaces(sid)]

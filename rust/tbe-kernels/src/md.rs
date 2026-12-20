@@ -1,11 +1,12 @@
 //! A subset of Python-Markdown (3.11), byte for byte: `markdown.Markdown(...).convert(text)` for
-//! documents made of paragraphs and ATX headings whose inline content is text and code spans.
+//! documents made of paragraphs, ATX headings and tight bulleted or numbered lists whose inline
+//! content is text, code spans, emphasis that does not nest and (for [`convert_links`]) links.
 //!
-//! Anything outside that subset (lists, emphasis, links, raw HTML, entities, backslash escapes,
-//! tables, fenced or indented code, block quotes, rules, setext headings, line breaks, unusual
-//! white space) makes [`convert`] return `None`, and the caller runs Python-Markdown itself. The
-//! subset is checked conservatively: a document is refused whenever one of those constructs could
-//! be present, never only when it certainly is.
+//! Anything outside that subset (loose or nested lists, nested emphasis, raw HTML, entities,
+//! backslash escapes, tables, fenced or indented code, block quotes, rules, setext headings, line
+//! breaks, unusual white space) makes [`convert`] return `None`, and the caller runs
+//! Python-Markdown itself. The subset is checked conservatively: a document is refused whenever
+//! one of those constructs could be present, never only when it certainly is.
 
 /// Python's `str.isspace` for a character outside ASCII (a fixed list in every Python 3 since
 /// Unicode 6.3).
@@ -20,16 +21,35 @@ fn non_ascii_space(c: char) -> bool {
 /// Python-Markdown's `NormalizeWhitespace` (with the trailing blank lines it adds), or `None` for
 /// text with white space this module does not handle.
 fn normalise(src: &str) -> Option<String> {
-    if src.chars().any(|c| {
-        non_ascii_space(c)
-            || matches!(
-                c,
-                '\u{0}' | '\u{2}' | '\u{3}' | '\u{b}' | '\u{c}' | '\u{1c}'..='\u{1f}' | '\t'
-            )
-    }) {
-        return None;
+    let b = src.as_bytes();
+    let mut returns = false;
+    for (i, &c) in b.iter().enumerate() {
+        if c >= 0x80 {
+            // (the white space outside ASCII starts with one of these bytes in UTF-8)
+            if matches!(c, 0xc2 | 0xe1 | 0xe2 | 0xe3) && src[i..].chars().next().is_some_and(non_ascii_space) {
+                return None;
+            }
+        } else if c < 0x20 && c != b'\n' {
+            if c != b'\r' {
+                if matches!(c, 0 | 2 | 3 | 0xb | 0xc | 0x1c..=0x1f | b'\t') {
+                    return None;
+                }
+            } else {
+                returns = true;
+            }
+        }
     }
-    let s = src.replace("\r\n", "\n").replace('\r', "\n") + "\n\n";
+    let mut s = if returns {
+        src.replace("\r\n", "\n").replace('\r', "\n")
+    } else {
+        let mut s = String::with_capacity(src.len() + 2);
+        s.push_str(src);
+        s
+    };
+    s.push_str("\n\n");
+    if !s.contains(" \n") {
+        return Some(s); // no line of spaces
+    }
     // `re.sub(r'(?<=\n) +\n', '\n', source)`: a line of spaces after the first becomes empty
     let mut out = String::with_capacity(s.len());
     let mut first = true;
@@ -206,6 +226,14 @@ fn find_links(text: &str) -> Option<Vec<(usize, usize, usize)>> {
 /// Splits inline text into text and code spans (and links, with `links`), or `None` if the text
 /// outside code spans holds anything but plain text.
 fn inlines(text: &str, links: bool) -> Option<Vec<Inline<'_>>> {
+    // most paragraphs are plain text: nothing to split, to pair or to refuse
+    if !text
+        .bytes()
+        .any(|c| matches!(c, b'`' | b'*' | b'_' | b'\\' | b'&' | b'<' | b']'))
+        && !text.contains("  \n")
+    {
+        return Some(vec![Inline::Text(text)]);
+    }
     let out = if links && text.contains("](") {
         // Code spans are found first, in the whole text; a link's brackets lie outside them, so
         // the pieces between and inside the links split into the same spans on their own.
@@ -249,6 +277,8 @@ enum Run {
     Inert,
     Start,
     End,
+    /// a run of `*` that could open or close (`*word*,`: text on both sides)
+    Ambiguous,
 }
 
 fn classify(token: u8, prev: Option<u8>, next: Option<u8>, at_end: bool) -> Option<Run> {
@@ -258,7 +288,7 @@ fn classify(token: u8, prev: Option<u8>, next: Option<u8>, at_end: bool) -> Opti
     if token == b'*' {
         // dumb: `ambiguous`, then `end`, then `start`
         if prev_nonspace && next_ok {
-            return None; // ambiguous: left to Python
+            return Some(Run::Ambiguous);
         }
         if prev_nonspace {
             return Some(Run::End);
@@ -336,16 +366,18 @@ fn emphasis(segs: Vec<Inline<'_>>) -> Option<Vec<Inline<'_>>> {
     // its own length (1 or 2)
     let mut pairs: Vec<((usize, usize, usize), (usize, usize, usize))> = Vec::new();
     let mut open: Option<(usize, usize, usize)> = None;
+    // (a run that could do either closes what is open, if of its length, and else opens: the
+    // rule of three does not apply between runs of one length)
     for (k, s, e, run) in events {
         match (run, open) {
             (Run::End, None) => {}
-            (Run::Start, None) => {
+            (Run::Start | Run::Ambiguous, None) => {
                 if e - s > 2 {
                     return None;
                 }
                 open = Some((k, s, e));
             }
-            (Run::End, Some(o)) if e - s == o.2 - o.1 => {
+            (Run::End | Run::Ambiguous, Some(o)) if e - s == o.2 - o.1 => {
                 pairs.push((o, (k, s, e)));
                 open = None;
             }
@@ -434,14 +466,19 @@ fn py_strip(s: &str) -> &str {
 }
 
 fn escape_text(out: &mut String, s: &str) {
-    for c in s.chars() {
-        match c {
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '&' => out.push_str("&amp;"),
-            _ => out.push(c),
-        }
+    let mut from = 0;
+    for (i, c) in s.bytes().enumerate() {
+        let to = match c {
+            b'<' => "&lt;",
+            b'>' => "&gt;",
+            b'&' => "&amp;",
+            _ => continue,
+        };
+        out.push_str(&s[from..i]);
+        out.push_str(to);
+        from = i + 1;
     }
+    out.push_str(&s[from..]);
 }
 
 fn render_inlines(out: &mut String, xs: &[Inline<'_>]) {
@@ -470,8 +507,8 @@ fn render_inlines(out: &mut String, xs: &[Inline<'_>]) {
 enum Block<'a> {
     Para(&'a str),
     Heading(usize, &'a str),
-    /// a tight bulleted list: the text of each item
-    List(Vec<String>),
+    /// a tight bulleted list (or, with the flag, numbered list): the text of each item
+    List(Vec<String>, bool),
 }
 
 /// A bulleted item's line: the text after `[ ]{0,3}[*+-][ ]+`.
@@ -488,11 +525,41 @@ fn bullet(line: &str) -> Option<&str> {
     }
 }
 
-/// A numbered item's start: digits, a full stop, a space.
+/// A numbered item's start: digits, a full stop, a space. (Python's `\d` takes the digits of
+/// every script; only ASCII ones are modelled, so the others count here and are refused.)
 fn numbered(t: &str) -> bool {
+    let digits: usize = t
+        .chars()
+        .take_while(|c| c.is_ascii_digit() || (!c.is_ascii() && c.is_numeric()))
+        .map(char::len_utf8)
+        .sum();
+    let b = t.as_bytes();
+    digits > 0 && b.get(digits) == Some(&b'.') && b.get(digits + 1) == Some(&b' ')
+}
+
+/// A numbered item's line: its number and the text after `[ ]{0,3}\d+\.[ ]+`, for ASCII digits.
+fn number(line: &str) -> Option<(&str, &str)> {
+    let t = line.trim_start_matches(' ');
+    if line.len() - t.len() > 3 {
+        return None;
+    }
     let b = t.as_bytes();
     let digits = b.iter().take_while(|c| c.is_ascii_digit()).count();
-    digits > 0 && b.get(digits) == Some(&b'.') && b.get(digits + 1) == Some(&b' ')
+    if digits > 0 && b.get(digits) == Some(&b'.') && b.get(digits + 1) == Some(&b' ') {
+        Some((&t[..digits], t[digits + 1..].trim_start_matches(' ')))
+    } else {
+        None
+    }
+}
+
+/// An item's text that the subset leaves out: empty, or starting a block of its own.
+fn item_outside(text: &str) -> bool {
+    text.is_empty()
+        || bullet(text).is_some()
+        || numbered(text)
+        || text.starts_with(['#', '>', '<'])
+        // a rule, as an item's whole text
+        || text.bytes().all(|b| matches!(b, b'|' | b':' | b'-' | b' ' | b'=' | b'*' | b'_'))
 }
 
 /// The items of a block that starts a bulleted list (`UListProcessor`): `None` if it does not
@@ -503,13 +570,7 @@ fn bullets(block: &str) -> Option<Option<Vec<String>>> {
     let mut items: Vec<String> = Vec::new();
     for line in block.split('\n') {
         if let Some(text) = bullet(line) {
-            if text.is_empty()
-                || bullet(text).is_some()
-                || numbered(text)
-                || text.starts_with(['#', '>', '<'])
-                // a rule, as an item's whole text
-                || text.bytes().all(|b| matches!(b, b'|' | b':' | b'-' | b' ' | b'=' | b'*' | b'_'))
-            {
+            if item_outside(text) {
                 return Some(None);
             }
             items.push(text.to_string());
@@ -526,10 +587,56 @@ fn bullets(block: &str) -> Option<Option<Vec<String>>> {
     Some(Some(items))
 }
 
+/// The items of a block that starts a numbered list (`OListProcessor`, as `sane_lists` and the
+/// plain converter both read it): as [`bullets`], and outside the subset too if it does not start
+/// at `1.` (the one gives the list a `start`, the other does not) or has a bulleted line (an
+/// item of the list for the one, not for the other).
+fn numbers(block: &str) -> Option<Option<Vec<String>>> {
+    let first = block.split('\n').next().unwrap_or("");
+    let Some((start, _)) = number(first) else {
+        // (a number in another script's digits starts a list this port does not model)
+        let t = first.trim_start_matches(' ');
+        return if first.len() - t.len() <= 3 && numbered(t) { Some(None) } else { None };
+    };
+    if start != "1" {
+        return Some(None);
+    }
+    let mut items: Vec<String> = Vec::new();
+    for line in block.split('\n') {
+        if let Some((_, text)) = number(line) {
+            if item_outside(text) {
+                return Some(None);
+            }
+            items.push(text.to_string());
+            continue;
+        }
+        let t = line.trim_start_matches(' ');
+        if line.len() - t.len() > 3
+            || t.is_empty()
+            || numbered(t)
+            || bullet(t).is_some()
+            || t.starts_with(['#', '>', '<'])
+        {
+            return Some(None);
+        }
+        let last = items.last_mut()?;
+        last.push('\n');
+        last.push_str(line);
+    }
+    Some(Some(items))
+}
+
 /// Does any line of the document hold a block construct outside the subset?
 fn block_constructs(doc: &str) -> bool {
+    if doc.contains('|') {
+        return true; // a table row (tables extension)
+    }
     for line in doc.split('\n') {
         let t = line.trim_start_matches(' ');
+        // (each of them starts with one of these characters, after spaces)
+        if !matches!(t.as_bytes().first(), Some(b'>' | b'`' | b'~' | b':' | b'-' | b'=' | b'*' | b'_')) {
+            continue;
+        }
         let indent = line.len() - t.len();
         if indent <= 3 && t.starts_with('>') {
             return true; // a block quote (found anywhere in a block)
@@ -548,9 +655,6 @@ fn block_constructs(doc: &str) -> bool {
                 .all(|b| matches!(b, b'|' | b':' | b'-' | b' ' | b'=' | b'*' | b'_'))
         {
             return true; // a rule, a setext underline or a table's divider
-        }
-        if line.contains('|') {
-            return true; // a table row (tables extension)
         }
     }
     false
@@ -586,15 +690,19 @@ fn blocks(doc: &str) -> Option<Vec<Block<'_>>> {
         if block.is_empty() {
             continue;
         }
-        if let Some(items) = bullets(block) {
+        let list = match bullets(block) {
+            Some(items) => Some((items, false)),
+            None => numbers(block).map(|items| (items, true)),
+        };
+        if let Some((items, ordered)) = list {
             // a list after a list is one loose list, which the subset leaves out
-            if block.contains("\n#") || matches!(out.last(), Some(Block::List(_))) {
+            if block.contains("\n#") || matches!(out.last(), Some(Block::List(..))) {
                 return None;
             }
-            out.push(Block::List(items?));
+            out.push(Block::List(items?, ordered));
             continue;
         }
-        if special_block_start(block) || matches!(out.last(), Some(Block::List(_))) && block.starts_with(' ') {
+        if special_block_start(block) || matches!(out.last(), Some(Block::List(..))) && block.starts_with(' ') {
             return None;
         }
         // `HashHeaderProcessor`: the first line starting with '#'
@@ -704,15 +812,15 @@ fn convert_with(src: &str, shift: usize, links: bool) -> Option<String> {
                 render_inlines(&mut out, &xs);
                 out.push_str("</p>");
             }
-            Block::List(items) => {
-                out.push_str("<ul>");
+            Block::List(items, ordered) => {
+                out.push_str(if *ordered { "<ol>" } else { "<ul>" });
                 for item in items {
                     let xs = inlines(item, links)?;
                     out.push_str("\n<li>");
                     render_inlines(&mut out, &xs);
                     out.push_str("</li>");
                 }
-                out.push_str("\n</ul>");
+                out.push_str(if *ordered { "\n</ol>" } else { "\n</ul>" });
             }
             Block::Heading(level, text) => {
                 let xs = inlines(text, links)?;
@@ -754,7 +862,11 @@ mod tests {
         assert_eq!(convert("- a\n- b `c`", 0).unwrap(), "<ul>\n<li>a</li>\n<li>b <code>c</code></li>\n</ul>");
         assert!(convert("- a\n\n- b", 0).is_none());
         assert!(convert("- a\n    - b", 0).is_none());
-        assert!(convert("1. a", 0).is_none());
+        assert_eq!(convert("1. a\n2. *b*,\nc", 0).unwrap(), "<ol>\n<li>a</li>\n<li><em>b</em>,\nc</li>\n</ol>");
+        assert!(convert("2. a", 0).is_none());
+        assert!(convert("1. a\n- b", 0).is_none());
+        assert_eq!(convert("*a*, b*c*d", 0).unwrap(), "<p><em>a</em>, b<em>c</em>d</p>");
+        assert!(convert("a*b", 0).is_none());
         assert_eq!(
             super::convert_links("see [the `x` line](../a/b.md), *ok* [0,1]", 0).unwrap(),
             "<p>see \u{2}../a/b.md\u{3}the <code>x</code> line\u{2}\u{3}, <em>ok</em> [0,1]</p>"

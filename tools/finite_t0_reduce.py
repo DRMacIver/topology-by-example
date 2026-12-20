@@ -896,11 +896,29 @@ class CosetLimit(Exception):
     pass
 
 
+try:  # the Rust kernel of `todd_coxeter` (the script also runs without the package)
+    from topology_by_example._query import todd_coxeter as _NATIVE_TODD_COXETER
+except ImportError:
+    _NATIVE_TODD_COXETER = None
+
+
 def todd_coxeter(gens: int, rels: Sequence[Word], limit: int = 3000) -> list[list[int]] | None:
     """Coset table of the trivial subgroup (HLT with coincidences), or None past `limit` cosets.
 
     Rows are the live cosets renumbered 0..N−1; entry [c][x] is the coset c·x for letter x.
-    """
+
+    Computed by the Rust kernel (``_query.todd_coxeter``) where the extension is there: the
+    procedure of :func:`todd_coxeter_reference` step for step, so the same table. (The kernel is
+    not interrupted by a `time_limit`, which then ends right after it: it runs to `limit`, some
+    milliseconds for a few hundred thousand cosets.)"""
+    if _NATIVE_TODD_COXETER is not None:
+        return _NATIVE_TODD_COXETER(gens, [list(w) for w in rels], limit)
+    return todd_coxeter_reference(gens, rels, limit)
+
+
+def todd_coxeter_reference(gens: int, rels: Sequence[Word],
+                           limit: int = 3000) -> list[list[int]] | None:
+    """:func:`todd_coxeter` in Python: the reference for the kernel."""
     L = 2 * gens
     table: list[list[int]] = [[-1] * L]
     parent = [0]

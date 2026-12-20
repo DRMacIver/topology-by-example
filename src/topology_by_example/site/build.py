@@ -19,7 +19,6 @@ import itertools
 import json
 import math
 import os
-from operator import attrgetter as _attrgetter
 import re
 import select
 import shutil
@@ -723,9 +722,6 @@ class _Calls(Context):
 _MethodType = type(_COMPILED.load_bytecode)
 
 
-_derivation_theorem = _attrgetter("theorem")
-
-
 class Site:
     """The site model. ``full`` is the whole content; ``c`` is what the site lists: in a
     publishing build, the Lean-verified part (:func:`.publish.lean_only`, restricted to listed
@@ -977,11 +973,12 @@ class Site:
         """For a page-rendering worker started without ``fork``: everything but the renderer and the
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
-        for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
+        for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
+                  "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
-                  "_proofs_aside", "_conditional_proofs"):
+                  "_proofs_aside", "_conditional_proofs", "_links_aside"):
             state.pop(k, None)
         return state
 
@@ -1136,11 +1133,14 @@ class Site:
             from .cardinals import CardinalTables
             return CardinalTables(self.all, c) if (c.root / "cardinals.yaml").exists() else None
 
+        # (in this process even where others work: handing the tables over, tens of megabytes,
+        # takes as long as making them)
+        cardinals_done = cardinal_tables
         if self._aside:
-            wait = _aside(cardinal_tables)
-            cardinals_done = lambda: cardinal_tables() if (done := wait()) is None else done[0]  # noqa: E731
-        else:
-            cardinals_done = cardinal_tables
+            # the links of every body, which the citations are made from when the rest of the
+            # model is there (most of their time, and none of it needs the model)
+            self._links_aside = _aside(lambda: [self.renderer.content_links(text, path)
+                                                for text, path in self._bodies(c)])
         if self._aside:
             # the rows under each axiom, which decide the values that are independent, are most
             # of the work of the grid and the facts: other processes derive them, this one the
@@ -1615,16 +1615,20 @@ class Site:
                 if key not in shown and not self.c.properties[key[1]].main:
                     shown.add(key)
                     todo.append(self.cell[key])
+        cell = self.cell
+        secondary = {pid for pid, p in self.c.properties.items() if not p.main}
         while todo:
             x = todo.pop()
             d = x.derivation
-            if d is None or d.asserted:
+            if d is None or d.theorem is None:  # (no derivation, or asserted)
                 continue
-            for subj, q, _ in d.premises:
-                key = (subj, q)
-                if key not in shown and key in self.cell and not self.c.properties[q].main:
-                    shown.add(key)
-                    todo.append(self.cell[key])
+            for premise in d.premises:
+                # (most premises are main properties, which are not facts)
+                if premise[1] in secondary:
+                    key = premise[:2]
+                    if key not in shown and key in cell:
+                        shown.add(key)
+                        todo.append(cell[key])
         self.shown_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
         by_space: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
         for x in self.fact_cells:
@@ -1716,6 +1720,36 @@ class Site:
                         "other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid)))),
                    rec.body, rec.path, (kind, rid))
 
+    @staticmethod
+    def _bodies(c: Content) -> Iterator[tuple[str, Path]]:
+        """Every body :meth:`_citing_places` may show, with its file."""
+        for holders in (c.spaces, c.families):
+            for holder in holders.values():
+                yield holder.body, holder.path
+                for r in holder.results.values():
+                    yield r.body, r.path
+                for v in holder.values.values():
+                    yield v.body, v.path
+        for records in (c.theorems, c.slices, c.open_problems, c.operators, c.axioms, c.properties):
+            for rec in records.values():
+                yield rec.body, rec.path
+
+    def _body_links(self) -> Callable[[str, Path], list[str]]:
+        """``renderer.content_links``, which takes of each body what another process found
+        (``_links_aside``, of :meth:`_compute`), if one did."""
+        links = self.renderer.content_links
+        wait = self.__dict__.pop("_links_aside", None)
+        done = wait() if wait is not None else None
+        if done is None:
+            return links
+        held = dict(zip(self._bodies(self.c), done[0]))
+
+        def body_links(text: str, path: Path) -> list[str]:
+            found = held.get((text, path))
+            return links(text, path) if found is None else found
+
+        return body_links
+
     def _compute_citations(self) -> None:
         """For each record a body links to (``(kind, id)``; a result about a space is ``("result",
         "<space>/<id>")``), the places this build shows whose prose links to it, in page order. Only
@@ -1723,9 +1757,10 @@ class Site:
         dirs = {v: k for k, v in KIND_DIRS.items()}
         self._citations: dict[tuple[str, str], list[Citation]] = {}
         listed: dict[tuple[str, str], set[Citation]] = {}  # the same places, to find one in
+        content_links = self._body_links()
         for make, text, path, own in self._citing_places():
             place = None
-            for rel in self.renderer.content_links(text, path):
+            for rel in content_links(text, path):
                 parts = rel.removesuffix(".md").split("/")
                 if len(parts) == 2 and parts[0] in dirs and parts[0] != "spaces":
                     key = (dirs[parts[0]], parts[1])
@@ -2001,19 +2036,25 @@ class Site:
         """The open problems that ask whether a combination of the study occurs, as (key, problem
         id, the problem's combination in study order) for each of a problem's combinations that
         is over the study's properties and contained in ``row``."""
-        idx = {p: i for i, p in enumerate(s.properties)}
-        out = []
-        for pid in sorted(self.c.open_problems):
-            pr = self.c.open_problems[pid]
-            if pr.status != "open":
-                continue
-            for k, cl in enumerate(pr.combinations):
-                if not all(p in idx for p, _ in cl):
+        # (asked for every open combination of a study: the problems' combinations over the
+        # study's properties are found once, each with the characters it needs of a row)
+        table = self._memo_table("problem_combinations")
+        prepared = table.get(s.id)
+        if prepared is None:
+            idx = {p: i for i, p in enumerate(s.properties)}
+            prepared = table[s.id] = []
+            for pid in sorted(self.c.open_problems):
+                pr = self.c.open_problems[pid]
+                if pr.status != "open":
                     continue
-                if all((row[idx[p]] == "1") == v for p, v in cl):
+                for k, cl in enumerate(pr.combinations):
+                    if not all(p in idx for p, _ in cl):
+                        continue
                     key = pid if len(pr.combinations) == 1 else f"{pid}-{k + 1}"
-                    out.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]]))))
-        return out
+                    prepared.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]])),
+                                     [(idx[p], v) for p, v in cl]))
+        return [(key, pid, lits) for key, pid, lits, wanted in prepared
+                if all((row[i] == "1") == v for i, v in wanted)]
 
     def _used_theorems(self, e: Expr) -> tuple[str, ...]:
         """The theorems used at a witness's operator nodes, sorted."""
@@ -2022,20 +2063,25 @@ class Site:
         c = self.c
         axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
         used: set[str] = set()
-
-        def walk(node: Expr) -> None:
+        todo = [e]
+        while todo:
+            node = todo.pop()
             if isinstance(node, str):
-                return
-            # (every derivation of the row, hundreds for each of thousands of examples)
-            used.update(map(_derivation_theorem, evaluate(c, node, axioms).derivations.values()))
-            for a in node[1]:
-                walk(a)
-
-        walk(e)
+                continue
+            # (of every derivation of the row, hundreds for each of thousands of examples: the
+            # row says which, without making them)
+            used.update(evaluate(c, node, axioms).derived_theorems())
+            todo.extend(node[1])
         used.discard(None)  # (an asserted value has no theorem)
         used.discard("")
-        ids = tuple(sorted(used))
-        return self._theorem_sets.setdefault(ids, ids)
+        # (many examples use the same theorems: each set is sorted once)
+        sets = self._memo_table("used_theorems")
+        key = frozenset(used)
+        ids = sets.get(key)
+        if ids is None:
+            ids = tuple(sorted(used))
+            ids = sets[key] = self._theorem_sets.setdefault(ids, ids)
+        return ids
 
     def listed(self, kind: str, rid: str) -> bool:
         try:
@@ -2508,7 +2554,17 @@ class Site:
         separable", "is Lindelöf and metrizable", "is separable but not second countable", "is
         separable but does not have countable extent", "is nonempty and not compact" (a side condition
         joins with "and"). Copular forms ("is <adjective>") share the verb; the others are given in full. ``items`` are (forms, value, kind, id) (:meth:`_item`);
-        with ``root``, each property links to its page."""
+        with ``root``, each property links to its page. Remembered by the literals (the forms are
+        those of the property or side condition named): the reasons of thirty thousand values are
+        a few thousand predicates of different subjects."""
+        memo = self._memo_table("predicates")
+        key = (tuple([(x[2], x[3], x[1]) for x in items]), plural, root)
+        out = memo.get(key)
+        if out is None:
+            out = memo[key] = self._predicates(items, plural, root)
+        return out
+
+    def _predicates(self, items, plural: bool, root: str | None) -> Markup:
         cop = "are" if plural else "is"
         pos = [x for x in items if x[1]]
         neg = [x for x in items if not x[1]]
@@ -4390,9 +4446,28 @@ class Site:
     # ----- uses
 
     @functools.cached_property
-    def _theorem_uses_index(self) -> tuple[dict[str, list], dict[str, list], dict[str, list]]:
-        imp_by_tid: dict[str, list[tuple[str, list[ImpossibleView]]]] = {}
+    def _theorem_witnessed_index(self) -> dict[str, list[tuple[str, list[OccurringView]]]]:
+        """For each theorem, the examples of each study whose properties it works out. (The
+        native table of the examples, ``views.example_table``, makes this index of its own for
+        the pages it lists them on: this one is its reference.)"""
         wit_by_tid: dict[str, list[tuple[str, list[OccurringView]]]] = {}
+        for sid, st in self.studies.items():
+            # (a few thousand examples, each using a few hundred theorems: millions of pairs)
+            study_wit: dict[str, list[OccurringView]] = collections.defaultdict(list)
+            for o in st.occurring:
+                for tid in o.used_theorems:
+                    study_wit[tid].append(o)
+            for tid, used in study_wit.items():
+                wit_by_tid.setdefault(tid, []).append((sid, used))
+        return wit_by_tid
+
+    def theorem_witnessed(self, tid: str) -> list[tuple[str, list[OccurringView]]]:
+        """The examples of combinations that occur whose properties a theorem works out, by study."""
+        return self._theorem_witnessed_index.get(tid, [])
+
+    @functools.cached_property
+    def _theorem_impossible_index(self) -> dict[str, list[tuple[str, list[ImpossibleView]]]]:
+        imp_by_tid: dict[str, list[tuple[str, list[ImpossibleView]]]] = {}
         for sid, st in self.studies.items():
             study_imp: dict[str, list[ImpossibleView]] = {}
             for x in st.impossible + st.conditional:
@@ -4401,13 +4476,17 @@ class Site:
                         study_imp.setdefault(tid, []).append(x)
             for tid, hits in study_imp.items():
                 imp_by_tid.setdefault(tid, []).append((sid, hits))
-            # (a few thousand examples, each using a few hundred theorems: millions of pairs)
-            study_wit: dict[str, list[OccurringView]] = collections.defaultdict(list)
-            for o in st.occurring:
-                for tid in o.used_theorems:
-                    study_wit[tid].append(o)
-            for tid, used in study_wit.items():
-                wit_by_tid.setdefault(tid, []).append((sid, used))
+        return imp_by_tid
+
+    def theorem_impossible(self, tid: str) -> list[tuple[str, list[ImpossibleView]]]:
+        """The minimal impossible combinations a theorem rules out (alone or as a step of a
+        chain), by study."""
+        return self._theorem_impossible_index.get(tid, [])
+
+    @functools.cached_property
+    def _theorem_uses_index(self) -> dict[str, list[Cell]]:
+        """For each theorem, the values of spaces it gives. (The native cell table,
+        ``views.cell_table``, has this index of its own: this one is its reference.)"""
         der_by_tid: dict[str, list[Cell]] = {}
         for x in self.cells:
             if x.derivation is not None and x.derivation.theorem is not None:
@@ -4426,21 +4505,22 @@ class Site:
                 ranks = [space_rank[x.space] + prop_rank[x.property] for x in xs]
                 if sorted(ranks) != ranks:
                     xs[:] = [xs[i] for i in sorted(range(len(xs)), key=ranks.__getitem__)]
-        return imp_by_tid, wit_by_tid, der_by_tid
+        return der_by_tid
+
+    def theorem_cited(self, tid: str) -> bool:
+        """Whether the prose of the shown pages cites the theorem."""
+        return bool(self._citations.get(("theorem", tid)))
 
     def theorem_uses(self, tid: str) -> dict:
-        """Where a theorem is used: the minimal impossible combinations it rules out (alone or as a
-        step of a chain), the examples of combinations that occur whose properties it works out,
-        and the values of spaces it gives."""
-        imp_by_tid, wit_by_tid, der_by_tid = self._theorem_uses_index
-        impossible = imp_by_tid.get(tid, [])
-        witnessed = wit_by_tid.get(tid, [])
-        derived = der_by_tid.get(tid, [])
+        """Where a theorem is used: the minimal impossible combinations it rules out
+        (:meth:`theorem_impossible`) and the values of spaces it gives. (The examples of
+        combinations that occur whose properties it works out are :meth:`theorem_witnessed`.)"""
+        derived = self._theorem_uses_index.get(tid, [])
         # (where the values it gives are, for the places that cite it to leave out: asked of a
         # theorem that is cited only)
         derived_hrefs = ([self.href("space", x.space, f"p-{x.property}") for x in derived]
-                         if self._citations.get(("theorem", tid)) else [])
-        return {"impossible": impossible, "witnessed": witnessed, "derived": derived, "derived_hrefs": derived_hrefs}
+                         if self.theorem_cited(tid) else [])
+        return {"impossible": self.theorem_impossible(tid), "derived": derived, "derived_hrefs": derived_hrefs}
 
     @property
     def grid_totals(self) -> dict:
@@ -6046,11 +6126,21 @@ class Site:
 
     def body(self, text: str, path: Path, root: str, shift: int = 0) -> Markup:
         # (the name of a file is asked for with each of its bodies, at every depth)
+        # (by its text: most bodies are files of their own, and a path is slow to hash and to
+        # compare by its parts)
         names = self._memo_table("body_names")
-        name = names.get(path)
+        where = str(path)
+        name = names.get(where)
         if name is None:
-            base = self.full.root
-            name = names[path] = str(path.relative_to(base)) if path.is_relative_to(base) else str(path)
+            inside = self.__dict__.get("_body_root")
+            if inside is None:
+                inside = self.__dict__["_body_root"] = str(self.full.root) + os.sep
+            if where.startswith(inside) and len(inside) > 2:
+                name = where[len(inside):]
+            else:
+                base = self.full.root
+                name = str(path.relative_to(base)) if path.is_relative_to(base) else where
+            names[where] = name
         self._current_body = name
         return self.renderer.body(text, path, root, shift)
 
@@ -6751,6 +6841,42 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     return finish
 
 
+def _data_aside(site: Site) -> Callable[..., None]:
+    """Start :meth:`Site.write_data` in a forked process; the function returned waits for it
+    (and that is all it does, called with False: for a build that has failed). What it appended
+    to the exclusions is appended then, after what was recorded meanwhile, as if it had run then
+    (so :func:`.parallel.render_pages` does with its ``meanwhile``)."""
+    ex = site.exclusions
+    names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
+
+    def task() -> dict[str, list]:
+        before = {name: len(getattr(ex, name)) for name in names}
+        site.write_data()
+        return {name: getattr(ex, name)[n:] for name, n in before.items() if len(getattr(ex, name)) > n}
+
+    wait = _aside(task)
+
+    def finish(adopt: bool = True) -> None:
+        if not adopt:
+            try:
+                wait()
+            except SiteError:
+                pass
+            return
+        done = wait()
+        if done is None:  # the process failed: here it fails with its error
+            if site._staging is not None:
+                shutil.rmtree(site._staging / "static", ignore_errors=True)
+            site.write_data()
+            return
+        site._data_written = True
+        for name, items in done[0].items():
+            current = getattr(ex, name)
+            current.extend(x for x in items if name != "links" or x not in current)
+
+    return finish
+
+
 def _prose(c: Content) -> Iterator[str]:
     """The bodies of the content's records, of their results and of their values."""
     for records in (c.spaces, c.theorems, c.properties, c.families, c.operators, c.axioms, c.slices):
@@ -6862,23 +6988,33 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             if problems:  # the model of an invalid content may well fail: say what is invalid
                 raise invalid(problems) from None
             raise
+        # The content and the model are read from here on, never freed: they are set aside (as
+        # for rendering, below) while the collector is still off, whose first collection would
+        # otherwise walk all of them (seconds, with millions of objects made since the last).
+        import gc
+
+        gc.freeze()
     lap("model")
-    if validated is not None:
-        problems = validated()
-        if problems:
-            raise invalid(problems)
-        linted = formulas()
-        if linted is not None:
-            accept_formulas(linted[0])
-    if config.strict and site.exclusions.unverified:
-        raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
-                        + "\n  ".join(site.exclusions.lines()))
-    if jobs is None:
-        jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
+    try:
+        if validated is not None:
+            problems = validated()
+            if problems:
+                raise invalid(problems)
+            linted = formulas()
+            if linted is not None:
+                accept_formulas(linted[0])
+        if config.strict and site.exclusions.unverified:
+            raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
+                            + "\n  ".join(site.exclusions.lines()))
+        if jobs is None:
+            jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
+    except BaseException:
+        gc.unfreeze()
+        raise
     import contextlib
-    import gc
 
     with contextlib.ExitStack() as frozen:
+        frozen.callback(gc.unfreeze)
         site.prepare_output(scan_resources)
         try:
             # the model is read, never freed: the collector need not walk it for every page, nor
@@ -6896,7 +7032,17 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             sys.setswitchinterval(RENDER_SWITCH_INTERVAL)
             # (in the parent of rendering processes too: it renders the native pages meanwhile)
             if jobs == 1:
-                site.build_pages()
+                # the data files need none of the pages: where the parts of the model had
+                # processes of their own, another writes them while this one renders
+                data_done = _data_aside(site) if validated is not None and parallel.start_method() == "fork" else None
+                try:
+                    site.build_pages()
+                except BaseException:
+                    if data_done is not None:
+                        data_done(False)  # (not left writing into a directory that is being removed)
+                    raise
+                if data_done is not None:
+                    data_done()
             else:
                 # the workers render while this process renders the native pages and writes the data
                 parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))

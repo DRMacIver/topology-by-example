@@ -95,6 +95,10 @@ _SOLO = {
 #: whole suite, 2026-12-20: they are left to the scheduler.)
 _WITH = {
     "test_sparse_study_data.py": "test_content_data.py",
+    # (these two and the monograph generator each ask for ``gen_finite_t0_compact.plan()``,
+    # which a process computes once: about 1.5 s each otherwise)
+    "test_gen_finite_t0_compact.py": "test_monograph_data.py",
+    "test_gen_finite_t0_catalogue.py": "test_monograph_data.py",
 }
 #: groups started first, longest first, so that they do not end up queued behind short ones
 _HEAVY = (

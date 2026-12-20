@@ -185,7 +185,7 @@ def test_markdown_random(seed):
 
 
 _MD_EMPHASIS = ["a", "b c", " ", " ", "*", "*", "**", "***", "_", "__", "a_b", "[", "]", "[x]", "`x`", "\n", "\n\n",
-                ".", ",", "(", ")", ":", "!", "é", "@@TBXMATH0@@", "# "]
+                ".", ",", "(", ")", ":", "!", "é", "@@TBXMATH0@@", "# ", "*a*", "**a**", "*a*,"]
 
 
 @pytest.mark.parametrize("seed", range(20))
@@ -200,12 +200,13 @@ def test_markdown_random_emphasis(seed):
 
 
 _MD_LISTS = ["- ", "- ", "* ", "+ ", "-", "a", "b c", "`x`", "*e*", "\n", "\n", "\n\n", "  ", "    ", " ", "1. ", "# ", "> ",
-             "@@TBXMATH0@@", "é", "- - ", "---", "[x]", ".", ":"]
+             "@@TBXMATH0@@", "é", "- - ", "---", "[x]", ".", ":", "1. ", "2. ", "10. ", "1.", "٣. ", "*e*."]
 
 
 @pytest.mark.parametrize("seed", range(20))
 def test_markdown_random_lists(seed):
-    """Bulleted lists, densely: tight lists are in the native subset, the rest must be refused."""
+    """Bulleted and numbered lists, densely: tight lists are in the native subset (a numbered one
+    that starts at 1), the rest must be refused."""
     rnd = random.Random(seed)
     handled = 0
     for _ in range(500):
@@ -241,7 +242,9 @@ def _link_renderer():
 
 
 def _linked(text: str, native: bool, shift: int):
-    """The body renderer's HTML for ``text`` and the links it resolved, in order."""
+    """The body renderer's HTML for ``text`` and the links it found that the build does not list,
+    in order (those a build records for each body; the native conversion asks the resolver about
+    any other target once for all the bodies of a directory)."""
     from pathlib import Path
     from topology_by_example.site import render
 
@@ -250,22 +253,52 @@ def _linked(text: str, native: bool, shift: int):
     old = render.NATIVE_MARKDOWN
     render.NATIVE_MARKDOWN = native
     try:
-        return str(renderer.body(text, Path("/c/spaces/s.md"), "../", shift)), list(_SEEN)
+        return str(renderer.body(text, Path("/c/spaces/s.md"), "../", shift)), [x for x in _SEEN if "z" in x]
     except render.SiteError as e:
-        return f"error: {e}", list(_SEEN)
+        return f"error: {e}", [x for x in _SEEN if "z" in x]
     finally:
         render.NATIVE_MARKDOWN = old
 
 
 @pytest.mark.parametrize("seed", range(10))
 def test_markdown_links_random(seed):
-    """Bodies with links: the native conversion with the Python resolver gives Python-Markdown's
-    page, resolving the same links in the same order."""
+    """Bodies with links and mathematics: the native conversion with the Python resolver gives
+    Python-Markdown's page (or its error), finding the same unlisted links in the same order."""
     rnd = random.Random(seed)
     for _ in range(300):
         text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
         shift = rnd.choice([0, 1])
         assert _linked(text, True, shift) == _linked(text, False, shift), text
+
+
+def test_body_native_matches_python_parts():
+    """The native body (``_query.body_html``) against the conversion in parts (the native
+    Markdown with Python's links and mathematics), on formulas linted and not, display formulas
+    alone in a paragraph, tokens written out and links to what is not listed."""
+    from topology_by_example.site import render
+
+    def parts(text, shift):
+        old = render._NATIVE_BODY
+        render._NATIVE_BODY = None
+        try:
+            return _linked(text, True, shift)
+        finally:
+            render._NATIVE_BODY = old
+
+    pieces = ["a ", "$x$", "$y<z$", "$$\\frac{1}{2}$$", "\n\n", "$$w$$", "[x](y.md)", "[`c` $x$](z.md)", "@@TBXMATH0@@",
+              "@@TBXMATH٣@@", "@@TBXMATH9@@", "*e*,", "- ", "1. ", "# ", "[t](q/$x$.md)", "[x](../../outside.md)", "$\\badcommand{$",
+              "[x](#frag)", "\u00a0", " "]
+    rnd = random.Random(7)
+    for _ in range(4000):
+        text = "".join(rnd.choice(pieces) for _ in range(rnd.randint(0, 9)))
+        shift = rnd.choice([0, 2])
+        try:
+            want = parts(text, shift)
+        except IndexError:  # a token written out, with no formula of its number
+            with pytest.raises(IndexError):
+                _linked(text, True, shift)
+            continue
+        assert _linked(text, True, shift) == want, text
 
 
 _MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`", "``", "```", "\n", "\n\n",
@@ -288,6 +321,61 @@ def test_extract_math_random(seed):
         want = run(lambda t: render._extract_math(t, "here"), text)
         got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
         assert got == want, text
+
+
+_NOTATION_PIECES = ["http://", "https://", "omega", "aleph_0", "a_b", "foo.bar", "x_{", "^(", "|->", "<=", "snake_case",
+                    "Pi", "_", "^", "`", ".", " ", "^{}", "_{}", "x^{a b}", "x_{a b}", "^|A|", "_-1", "^*", "  ", "\t",
+                    *"_^`{}()|.-+−*'<=>!&\"abxAB01 \t\nαω₀é²Ⅷ\u00a0"]
+
+
+def test_notation_text_matches_python():
+    """The native plain-text form of the catalogue's notation (``_query.NotationText``) against
+    ``render._notation_text``, on the catalogue's strings, mutations of them and random pieces;
+    where the reference raises (an empty superscript), the native form hands the text back."""
+    import json
+    from pathlib import Path
+    from topology_by_example.site import render
+
+    native = render._NATIVE_NOTATION_TEXT
+    assert native is not None
+
+    def same(text: str) -> None:
+        if "$" in text:
+            return  # (mathematics is the reference's)
+        try:
+            want = render._notation_text(text)
+        except IndexError:
+            want = None
+        assert native.text(text) == want, text
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            for value in node.values():
+                yield from strings(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from strings(value)
+
+    root = Path(__file__).resolve().parents[1]
+    catalogue = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
+    real = sorted(set(strings(catalogue)))
+    rng = random.Random(0)
+    for text in ["", " ", "2^{aleph_0} <= omega_1", "x^{}", "x_{}", "`C_p(X)` & x_(a)", "a_b_cD", "x^|A| y_-1 z^*"]:
+        same(text)
+    for text in rng.sample(real, min(len(real), 4000)):
+        same(text)
+        start = rng.randrange(len(text) + 1)
+        chars = list(text[start:start + rng.randrange(5, 60)])
+        for _ in range(rng.randrange(1, 6)):
+            at = rng.randrange(len(chars) + 1)
+            if rng.random() < 0.7:
+                chars[at:at] = rng.choice(_NOTATION_PIECES)
+            elif chars:
+                del chars[min(at, len(chars) - 1)]
+        same("".join(chars))
+        same("".join(rng.choice(_NOTATION_PIECES) for _ in range(rng.randrange(1, 14))))
 
 
 # ----- pages rendered from views
@@ -392,6 +480,33 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         assert (got is None) == (not cells), tid
         assert got is None or got.__html__() == str(reference(cells, root)), tid
         compared += got is not None
+    return compared + _assert_examples_match(site, theorems, root)
+
+
+def _assert_examples_match(site, theorems, root):
+    """The lists of the studies' examples the native table makes (a theorem's, and a list of the
+    builder's own choosing) are what ``views._example_pieces`` joins; returns how many."""
+    from topology_by_example.site import views
+
+    table = views.example_table(site)
+    if table is None:
+        return 0
+    compared = 0
+    for tid in theorems:
+        want = [(sid, len(occurring), views._example_pieces(site, sid, root, occurring).__html__())
+                for sid, occurring in site.theorem_witnessed(tid)]
+        got = [(sid, count, items.__html__()) for sid, count, items in table.witnessed(tid, root)]
+        assert got == want, tid
+        assert all(bool(items) for _, _, items in table.witnessed(tid, root)), tid
+        compared += len(got)
+    for sid, study in site.studies.items():
+        # a list of the builder's own: every other example, last first, one of them twice
+        own = list(study.occurring)[::-2]
+        own += own[:1]
+        got = views._examples(site, sid, root, own)
+        assert bool(got) == bool(own), sid
+        assert got.__html__() == views._example_pieces(site, sid, root, own).__html__(), sid
+        compared += 1
     return compared
 
 

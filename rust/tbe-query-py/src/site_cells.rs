@@ -12,6 +12,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyString, PyTuple};
 use rustc_hash::FxHashMap;
 use tbe_site::cells::{self, Cell, Missing, Premise, Spec, Table};
+use tbe_site::examples;
 use tbe_site::minijinja::Value;
 
 /// `CellTable(spaces, properties, main, space_order, cells, listed, shown, theorems, values,
@@ -38,7 +39,8 @@ pub struct PyCellTable {
     roots: Mutex<Vec<String>>,
 }
 
-/// Markup of a part of a page, made of the cell table where it is printed.
+/// Markup of a part of a page, made of the cell table (or of the table of the studies' examples)
+/// where it is printed.
 #[pyclass(name = "CellMarkup")]
 pub struct PyCellMarkup {
     pub value: Value,
@@ -47,6 +49,14 @@ pub struct PyCellMarkup {
 #[pymethods]
 impl PyCellMarkup {
     fn __html__(&self) -> PyResult<String> {
+        if let Some(markup) = self.value.downcast_object_ref::<examples::Markup>() {
+            let mut out = String::new();
+            markup
+                .table
+                .write(markup.study, markup.root, &markup.list, &mut out)
+                .map_err(|_| PyValueError::new_err("the markup of examples could not be written"))?;
+            return Ok(out);
+        }
         let markup = self.value.downcast_object_ref::<cells::Markup>().expect("markup of cells");
         let mut out = String::new();
         markup
@@ -61,7 +71,7 @@ impl PyCellMarkup {
     }
 
     fn __bool__(&self) -> bool {
-        true
+        self.value.is_true()
     }
 }
 
@@ -418,9 +428,142 @@ impl PyCellTable {
         }
     }
 
+    /// The values a theorem gives, as `(space, property)`, in the order of the list of them.
+    fn derived_places(&self, theorem: &str) -> Vec<(&str, &str)> {
+        let Some(&t) = self.theorem_index.get(theorem) else {
+            return Vec::new();
+        };
+        self.table.derived[t as usize]
+            .iter()
+            .map(|&cell| {
+                let (s, p) = self.table.cell_of(cell);
+                (self.spaces[s as usize].as_str(), self.properties[p as usize].as_str())
+            })
+            .collect()
+    }
+
     /// How many reasons the builder has been asked for, and how many slots (for measuring).
     fn asked(&self) -> (usize, usize) {
         let supplied = self.table.supplied.read().unwrap();
         supplied.counts()
+    }
+}
+
+/// `ExampleTable(studies, host)`: the lists of the studies' examples that a theorem or a space is
+/// used in (`tbe_site::examples`). `studies` are `(id, the theorems each example uses)`, in the
+/// order the pages list the studies and each study its examples. `host` answers
+/// `example_items(study, root, examples)`: the items of those examples (by their places in the
+/// study) on a page at depth `root`.
+#[pyclass(name = "ExampleTable")]
+pub struct PyExampleTable {
+    table: Arc<examples::Table>,
+    host: Py<PyAny>,
+    studies: Vec<String>,
+    study_index: FxHashMap<String, u32>,
+    theorem_index: FxHashMap<String, u32>,
+    roots: Mutex<Vec<String>>,
+}
+
+impl PyExampleTable {
+    fn root(&self, root: &str) -> PyResult<u8> {
+        let mut roots = self.roots.lock().unwrap();
+        if let Some(k) = roots.iter().position(|r| r == root) {
+            return Ok(k as u8);
+        }
+        if roots.len() == 255 {
+            return Err(PyValueError::new_err("too many depths of pages"));
+        }
+        roots.push(root.to_owned());
+        Ok(roots.len() as u8 - 1)
+    }
+
+    /// Ask the builder for the items the list needs and has not supplied, and give its markup.
+    fn markup(&self, py: Python<'_>, study: u32, root: &str, list: examples::List) -> PyResult<PyCellMarkup> {
+        let root_number = self.root(root)?;
+        let missing = self.table.missing(study, root_number, &list);
+        if !missing.is_empty() {
+            let items: Vec<String> = self
+                .host
+                .bind(py)
+                .call_method1(intern!(py, "example_items"), (&self.studies[study as usize], root, missing.clone()))?
+                .extract()?;
+            if items.len() != missing.len() {
+                return Err(PyValueError::new_err("one item for each example"));
+            }
+            self.table.supply(study, root_number, missing.into_iter().zip(items));
+        }
+        Ok(PyCellMarkup {
+            value: Value::from_object(examples::Markup { table: self.table.clone(), study, root: root_number, list }),
+        })
+    }
+}
+
+#[pymethods]
+impl PyExampleTable {
+    #[new]
+    fn new(studies: Vec<(String, Bound<'_, PyAny>)>, host: Py<PyAny>) -> PyResult<Self> {
+        let mut theorem_index: FxHashMap<String, u32> = FxHashMap::default();
+        // (the ids are the model's own strings, the same object wherever a theorem is used)
+        let mut by_object: FxHashMap<usize, u32> = FxHashMap::default();
+        let mut uses = Vec::with_capacity(studies.len());
+        for (_, examples) in &studies {
+            let mut study = Vec::new();
+            for used in examples.try_iter()? {
+                let used = used?;
+                let used = used.cast::<PyTuple>()?;
+                let mut numbers = Vec::with_capacity(used.len());
+                for t in used.iter() {
+                    let at = t.as_ptr() as usize;
+                    let n = match by_object.get(&at) {
+                        Some(&n) => n,
+                        None => {
+                            let id = text(&t)?;
+                            let next = theorem_index.len() as u32;
+                            let n = *theorem_index.entry(id.to_owned()).or_insert(next);
+                            by_object.insert(at, n);
+                            n
+                        }
+                    };
+                    numbers.push(n);
+                }
+                study.push(numbers);
+            }
+            uses.push(study);
+        }
+        // (`by_object` is dropped here: an address means its string only while the lists live)
+        let ids: Vec<String> = studies.into_iter().map(|(id, _)| id).collect();
+        Ok(PyExampleTable {
+            table: Arc::new(examples::Table::new(uses)),
+            host,
+            study_index: ids.iter().enumerate().map(|(k, id)| (id.clone(), k as u32)).collect(),
+            studies: ids,
+            theorem_index,
+            roots: Mutex::new(Vec::new()),
+        })
+    }
+
+    /// The studies with examples a theorem is used in, in order: `(study, how many, the list)`.
+    fn witnessed(&self, py: Python<'_>, theorem: &str, root: &str) -> PyResult<Vec<(String, usize, PyCellMarkup)>> {
+        let Some(&t) = self.theorem_index.get(theorem) else {
+            return Ok(Vec::new());
+        };
+        let mut out = Vec::new();
+        for (k, study) in self.table.studies.iter().enumerate() {
+            if let Some(examples) = study.by_theorem.get(&t) {
+                let markup = self.markup(py, k as u32, root, examples::List::Theorem(t))?;
+                out.push((self.studies[k].clone(), examples.len(), markup));
+            }
+        }
+        Ok(out)
+    }
+
+    /// The list of the given examples of a study (by their places in it).
+    fn items(&self, py: Python<'_>, study: &str, root: &str, examples: Vec<u32>) -> PyResult<PyCellMarkup> {
+        let &k = self.study_index.get(study).ok_or_else(|| PyKeyError::new_err(format!("study {study}")))?;
+        let len = self.table.studies[k as usize].len;
+        if examples.iter().any(|&x| x as usize >= len) {
+            return Err(PyKeyError::new_err(format!("an example of study {study}")));
+        }
+        self.markup(py, k, root, examples::List::Own(examples))
     }
 }

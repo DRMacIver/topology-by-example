@@ -219,3 +219,106 @@ def test_real_content_rows_agree(shadow):
         if i % 5 == 0:
             space_row(c, sid, ("ch",))
     assert len(shadow) > 100
+
+
+# --- rows that make their derivations when they are read (``content.Row``, ``_query.RowResult``)
+
+
+def _rows_both_ways(monkeypatch, root, ask):
+    """``ask(content)`` (a list of rows) with rows that keep the kernel's result, and with rows
+    whose derivations are made at once."""
+    out = []
+    for lazy in (True, False):
+        monkeypatch.setattr(content_mod, "LAZY_ROWS", lazy)
+        out.append(ask(load_content(root)))
+    return out
+
+
+def _same_rows(lazy_rows, eager_rows, properties):
+    assert len(lazy_rows) == len(eager_rows)
+    for lazy, eager in zip(lazy_rows, eager_rows, strict=True):
+        assert "derivations" in eager.__dict__
+        # what a row answers without making its derivations ...
+        if "derivations" not in lazy.__dict__:
+            assert lazy.known_each(properties) == eager.known_each(properties), lazy.subject
+            assert [lazy.known(p) for p in properties] == eager.known_each(properties), lazy.subject
+            assert [lazy.get(p) for p in properties] == [eager.get(p) for p in properties], lazy.subject
+            assert lazy.theorems() == eager.theorems(), lazy.subject
+            assert lazy.derived_theorems() == eager.derived_theorems(), lazy.subject
+            assert "derivations" not in lazy.__dict__
+        # ... and the derivations themselves, in the same order
+        assert list(lazy.derivations.items()) == list(eager.derivations.items()), lazy.subject
+        assert lazy.contradictions == eager.contradictions and lazy == eager
+        assert lazy.known_each(properties) == eager.known_each(properties)
+        assert [d and (d.value, d.status) for d in map(eager.derivations.get, properties)] \
+            == eager.known_each(properties)
+
+
+def _toy_rows(c):
+    from topology_by_example.content import evaluate, parse_expr
+
+    rows = []
+    for sid in c.spaces:
+        rows.append(space_row(c, sid))
+        for axiom in c.axioms:
+            rows += [space_row(c, sid, (axiom,)), space_row(c, sid, ("~" + axiom,))]
+    spaces = list(c.spaces)
+    for op in c.operators:
+        for a in spaces:
+            for b in spaces:
+                try:
+                    rows.append(evaluate(c, parse_expr(f"{op}({a}, {b})")))
+                    rows.append(evaluate(c, parse_expr(f"{op}({op}({a}, {a}), {b})")))
+                except ValueError:
+                    pass
+    return rows
+
+
+@pytest.mark.skipif(not content_mod.LAZY_ROWS, reason="the extension has no RowResult")
+def test_toy_lazy_rows_agree(monkeypatch):
+    lazy, eager = _rows_both_ways(monkeypatch, FIXTURE, _toy_rows)
+    assert any("derivations" not in row.__dict__ for row in lazy)
+    assert any("(" in row.subject for row in lazy)
+    _same_rows(lazy, eager, [*load_content(FIXTURE).properties, "no-such-property"])
+
+
+@pytest.mark.skipif(not content_mod.LAZY_ROWS, reason="the extension has no RowResult")
+def test_lazy_row_pickles_and_copies():
+    import copy
+    import pickle
+
+    c = load_content(FIXTURE)
+    row = space_row(c, next(iter(c.spaces)))
+    assert "derivations" not in row.__dict__
+    again = pickle.loads(pickle.dumps(row))
+    assert again == row and list(again.derivations.items()) == list(row.derivations.items())
+    assert "_native" not in again.__dict__ and copy.copy(row) == row
+    renamed = row._renamed(row.subject + "#2")
+    assert renamed.subject.endswith("#2") and renamed.derivations == row.derivations
+    with pytest.raises(AttributeError):
+        row.no_such_attribute
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not content_mod.LAZY_ROWS, reason="the extension has no RowResult")
+def test_real_content_lazy_rows_agree(monkeypatch):
+    from topology_by_example.content import evaluate, parse_expr
+
+    def ask(c):
+        rows = []
+        for i, sid in enumerate(c.spaces):
+            if i % 7 == 0:
+                rows.append(space_row(c, sid))
+            if i % 40 == 0:
+                rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
+        for s in c.slices.values():
+            if s.sparse is not None:
+                recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
+                           if "(" in w["recipe"] and not w["recipe"].startswith("solution(")]
+                rows += [evaluate(c, parse_expr(r)) for r in recipes[::25]]
+        return rows
+
+    lazy, eager = _rows_both_ways(monkeypatch, CONTENT_DIR, ask)
+    assert sum("(" in row.subject for row in lazy) > 50
+    properties = list(dict.fromkeys(p for row in eager[:20] for p in row.derivations))
+    _same_rows(lazy, eager, [*properties, "no-such-property"])

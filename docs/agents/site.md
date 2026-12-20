@@ -188,14 +188,16 @@ append, as in the serial build.
   content, one thread, `time.process_time` of `args()` by template, to a fifth either way on a
   shared machine: 8.1 s, of which the pages of the spaces 2.4 s, the theorems 1.9 s, the
   properties 1.0 s, the catalogue's problems 1.0 s, the families 0.7 s; before the cell table
-  10.5 s, with 3.8, 2.3 and 1.4 s for the first three). What is left is not a function of the
-  cells: the Markdown bodies and the resolution of their links (`Site.body`: 2.6 s, of which
-  the recorded proofs on the pages of the spaces 0.9 s), the wording of the reasons
-  (`Site._reason`, 30,000 distinct ones, 0.6 s: the grammar of `clauses_html` over the recorded
-  forms), a theorem's statement (0.3 s), the lists of a study's examples a theorem or a space is
-  used in with their index (`_example_pieces`, `_theorem_uses_index`: 0.8 s; the next candidate
-  for a table of its own, keyed by study and row), the rows of the cardinal functions (0.3 s),
-  the catalogue's Lean statements, prompts and citations (0.8 s), and reading the cells into
+  10.5 s, with 3.8, 2.3 and 1.4 s for the first three; after the bodies, the lists of examples
+  and the catalogue's titles moved, below, 6.9 s: spaces 2.0 s, properties 1.15 s, theorems
+  1.1 s, the catalogue's problems 0.9 s, families 0.75 s). What is left is not a function of the
+  cells: the Markdown bodies (`Site.body`: 1.2 s, of which 0.3 s is `latex2mathml` linting the
+  1,900 formulas outside `plain_tex`'s grammar, which a build with an aside process does there
+  instead), the wording of the reasons (`Site._reason`, 0.5 s: 27,000 distinct groups of
+  clauses among 33,000 reasons, so no table shortens it; `Site.predicates`, 3,200 distinct
+  among 36,000 calls, is memoised), a theorem's statement (0.2 s), the rows of the cardinal
+  functions (0.3 s, already one string per distinct row: the cost is the keys), the
+  catalogue's Lean statements, prompts and citations (0.6 s), and reading the cells into
   the table (0.25 s). The derivations of the
   conditional values on the pages of the spaces need rows under axioms that only the processes
   that found the cases derived: with `aside`, `Site._conditional_proofs_aside` makes them in
@@ -205,21 +207,39 @@ append, as in the serial build.
   `PageRenderer.prepare` of those that are, in one thread: a profile of
   `Site.build_pages` itself counts the waits for the interpreter lock that the native
   renderer's questions take.
-- *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
-  of Python-Markdown the content uses, links included; the Python resolver still decides each
-  target), tight bulleted and numbered lists included, and falls back to Python-Markdown for
-  anything else (about one body in seventy: nested or loose lists, tables, raw HTML).
-  `extract_math` is native too. `tests/test_native_site.py` compares each with its Python
-  reference on random inputs.
-
+- *Markdown bodies.* `Renderer.body` is one native call, `_query.body_html`
+  (`rust/tbe-query-py/src/site.rs`): it takes the formulas out (`mathtext::extract_math`),
+  converts with `tbe_kernels::md` (a port of the subset of Python-Markdown the content uses:
+  paragraphs, headings, tight bulleted and numbered lists, emphasis including runs that could
+  open or close, links), resolves the links and puts the formulas back. Python still decides
+  each link: `Renderer._links` gives, for a source directory and a depth, the targets already
+  resolved and the resolver for a new one (an excluded target and one with a formula in it are
+  asked every time, since a build records each use of the first). A formula is put back
+  natively when it is in the set already linted (`_VALID_TEX`) or `plain_tex` accepts it;
+  otherwise the call returns the formulas and Python restores and lints as before. The
+  converter returns nothing outside its subset (about one body in a thousand: backslash
+  escapes, tables, nested or loose lists, raw HTML) and the body goes the old way, through
+  Python-Markdown, which stays the reference: `tests/test_native_site.py` compares the
+  converter, the links, the formulas and the whole body with it on random inputs.
+- *Lists of a study's examples.* `_query.ExampleTable` (`tbe_site::examples`,
+  `views.example_table`) reads once which theorems each example of each study uses, and makes
+  the lists a theorem's page shows (`witnessed`) and those of a space's page (`items`, the
+  builder's own choice of examples) as markup the renderer writes; the builder supplies an
+  item's text the first time a page at that depth needs it (`_ExampleHost.example_items`).
+  With it `Site.theorem_uses` is asked only for what the cell table does not hold
+  (`theorem_impossible`, `theorem_cited`), and the index of examples by theorem
+  (`Site.theorem_witnessed`) is made only for the reference, `views._example_pieces`, with
+  which `tests/test_native_site.py` compares the lists. A new kind of markup needs a line in
+  `engine::format_value` and in `PyCellMarkup.__html__`.
 - *Lean code.* `tbe_kernels::leanhl` highlights a code block as `lean_pages.highlight` does:
   its fast path byte for byte, and Pygments' lexer for block comments, docstrings, strings and
   simple attributes. It hands back to Python only what it does not model (a construct never
   closed, a keyword Pygments would read as a name).
 - *Catalogue notation.* `render.notation_html` renders with `_query.Notation`
   (`tbe_kernels::notation`); Python gives it the class of each character (`str.isalnum`,
-  `str.isspace`), so the two cannot differ on Unicode. `render._notation` is the reference and
-  still makes the plain-text form; `tests/test_notation_native.py` compares them on the
+  `str.isspace`), so the two cannot differ on Unicode. The plain-text form (`notation_text`,
+  the catalogue's titles) is `_query.NotationText` unless the text has a `$`. `render._notation`
+  is the reference of both; `tests/test_notation_native.py` compares them on the
   catalogue's strings and on mutations of them.
 - *The TeX lint's common case.* `_query.plain_tex` (`tbe_kernels::texlint`) accepts a formula
   in a small grammar that `latex2mathml` is known to parse (letters, digits, the listed symbol
@@ -257,10 +277,12 @@ the candidates), which was otherwise run twice. A `Site` made without it checks 
 **Forked parts of the model.** In the same builds (`Site(..., aside=True)`) the model computes its
 independent parts in forked processes (`_aside`: fork, pickle the result back; a part whose
 process fails is computed in the parent, which then fails with its error): every study's
-combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets), the cardinal tables,
-and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
-with `adopt_derived_cases`), while the parent loads the Lean library (the `meanwhile` of
-`_compute`: work the other processes do not read). The rows in ZFC of every space are derived
+combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets), the links of the
+content's bodies (`_links_aside`), and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
+with `adopt_derived_cases`), while the parent loads the Lean library and computes the cardinal
+tables, whose pickle cost more to move than they cost to compute (the `meanwhile` of
+`_compute`: work the other processes do not read). A `jobs == 1` build writes its data files
+in a fork during rendering (`_data_aside`). The rows in ZFC of every space are derived
 before any of these processes starts (`build_site`, before it forks the validation; `_compute`
 for a `Site` made otherwise): validation, the studies, the cardinal tables and the cases all read
 them, and each process derived them again when the parent derived them meanwhile (four copies of

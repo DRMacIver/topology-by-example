@@ -156,3 +156,54 @@ def test_normal_form_is_reduce_without_the_proof_and_continues():
             for k in range(2, 8):
                 power = kb.normal_form(w, power)
                 assert power == kb.reduce(w * k)[0], (rels, w, k)
+
+
+def test_native_normal_form_is_the_reference(monkeypatch):
+    """The Rust kernel of ``normal_form`` (``_query.RewriteTrie``) against the Python loop
+    (``normal_form_reference``): the same words on the same systems while they are completed
+    (rules added, removed and given new right-hand sides) and after, and a completion that
+    rewrites with the kernel ends with the rules of one that rewrites in Python."""
+    import random
+
+    if gc._NATIVE_TRIE is None:
+        pytest.skip("the extension lacks the rewriting kernel")
+    rng = random.Random(2)
+    compared = 0
+    for _ in range(40):
+        gens = rng.randint(1, 3)
+        rels = [tuple(rng.randrange(2 * gens) for _ in range(rng.randint(1, 7))) for _ in range(rng.randint(1, 3))]
+        kb = gc.KnuthBendix(gc.Pres(gens, rels), max_rules=80, proofs=False)
+        assert kb._native is not None
+        words = [tuple(rng.randrange(2 * gens) for _ in range(rng.randint(0, 12))) for _ in range(12)]
+
+        def both(w, after=(), kb=kb):
+            nonlocal compared
+            got = kb._native.normal_form(w, after)
+            assert got == kb.normal_form_reference(w, after) and type(got) is tuple
+            compared += 1
+            return got
+
+        # (every rewriting of the completion is compared as it happens)
+        monkeypatch.setattr(kb, "normal_form", both)
+        try:
+            kb.complete()
+        except RuntimeError:
+            pass
+        assert len(kb._native) == len(kb.rules)
+        for w in words:
+            power = both(w)
+            for _ in range(3):
+                power = both(list(w), power)
+        with monkeypatch.context() as m:
+            m.setattr(gc, "_NATIVE_TRIE", None)
+            plain = gc.KnuthBendix(gc.Pres(gens, rels), max_rules=80, proofs=False)
+            assert plain._native is None
+            try:
+                plain.complete()
+            except RuntimeError:
+                pass
+        assert list(plain.rules.items()) == list(kb.rules.items())
+        assert [plain.normal_form(w) for w in words] == [kb._native.normal_form(w) for w in words]
+    assert compared > 5000
+    with pytest.raises(IndexError):
+        kb._native.normal_form((2 * gens,))
