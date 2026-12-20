@@ -19,8 +19,8 @@ wedges, and the independent algebraic choices closed most of the gap.
 The [ordered spokes](../../content/theorems/ordered-spokes-shift.md) did
 invalidate an argument used in 7,168 cases. All of them have checked
 witnesses using [the finite-support cube with a vertex](../../content/theorems/finite-support-vertex-fixed-point.md).
-The other 24,416 assignments missing from that partial formalisation
-which never used the erroneous argument now have witnesses too.
+Of the 31,383 assignments missing from that partial formalisation, 6,967
+used the faulty argument and 24,416 did not. All now have witnesses.
 
 We compare assignments. The spaces used in the proofs can differ from the
 original recipes. In particular the constructions give unconditional witnesses
@@ -29,15 +29,20 @@ independence is made for any of the remaining 30,577 assignments.
 
 ## Reproduce the comparison
 
-Run these commands from the repository root. The first three need only
+Run these commands from the repository root. The first four need only
 Python 3.10 or later. Keep assertions enabled.
 
 ~~~sh
 python3 notes/dispersion-pilot/pilot.py --row 57151
 python3 notes/dispersion-pilot/pilot.py --seed 1359
 python3 notes/dispersion-pilot/pilot.py --check
+python3 notes/dispersion-pilot/lean/checked_rows.py > /tmp/dispersion-verified.csv
 uv run python notes/dispersion-pilot/verify.py --catalogue
 ~~~
+
+Use `--row` or `--seed` for both the original suggestion and the checked
+alternative. The `--check` totals describe the original experiment.
+The CSV contains every checked row with its Lean theorem and recipe.
 
 The sampler draws uniformly from the 65,536 assignments of the
 [sixteen properties](lean/properties.json), in the order fixed at

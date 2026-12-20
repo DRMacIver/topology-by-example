@@ -23,7 +23,8 @@ def entry(signs, theorem, recipe):
     n = sum(1 << i for i, yes in enumerate(signs) if yes)
     pos = "".join(k for k, yes in zip(KEYS, signs) if yes)
     neg = "".join(k for k in KEYS if k not in pos)
-    return n, pos, neg, theorem, recipe
+    namespace = "PilotPriorDirect" if theorem.endswith(("_row", "_rows")) else "Pilot"
+    return n, pos, neg, f"TopologyByExample.{namespace}.{theorem}", recipe
 
 
 def undispersed():
@@ -195,11 +196,24 @@ def rows():
     return sorted([*bridge_rows(), *undispersed(), *arc_rows(), *direct_rows()])
 
 
+def lookup(number):
+    """Return the qualified Lean declaration and construction for one row."""
+    if not accepts(number):
+        return None
+    # Skip the largest family when looking up a positive dispersion row.
+    groups = (bridge_rows, arc_rows, direct_rows) if number & (1 << KEYS.index("D")) else (undispersed,)
+    for group in groups:
+        for i, _, _, theorem, recipe in group():
+            if i == number:
+                return theorem, recipe
+    raise AssertionError(f"Missing construction for accepted row {number}")
+
+
 def main():
     result = rows()
     assert len(result) == len({r[0] for r in result}) == sum(map(len, PATTERNS.values())) == 34959
     assert [r[0] for r in result] == [n for n in range(1 << len(KEYS)) if accepts(n)]
-    assert Counter(r[3] for r in result) == {
+    assert Counter(r[3].split(".")[-1] for r in result) == {
         "withoutDispersion": 30720, "withDispersion": 3968, "arcRows": 124, "sumRows": 108,
         "open_rows": 32, "closed_rows": 2, "countable_rows": 2, "tiny_rows": 2, "circle_row": 1,
     }

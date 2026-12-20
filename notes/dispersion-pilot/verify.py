@@ -5,7 +5,7 @@ Written by Codex (OpenAI's AI model) working under the direction of David R. Mac
 """
 import argparse
 from collections import Counter
-from lean.checked_rows import PATTERNS, accepts, rows
+from lean.checked_rows import PATTERNS, accepts, lookup, rows
 from pilot import ALL, PRIOR, PROPS, bits, construct, compact
 
 # Starting with an all-positive profile, each choice removes the listed signs.
@@ -97,7 +97,14 @@ def readback(ctx, how, recipe):
 def check():
     # Calculate both family sizes independently from their defining sign patterns.
     counts = Counter()
-    checked = {i for i, *_ in rows()}
+    checked = set()
+    examples = {}
+    for i, pos, neg, theorem, recipe in rows():
+        assert i not in checked and set(pos) == bits(i) and set(neg) == ALL - bits(i)
+        checked.add(i)
+        examples.setdefault(theorem, (i, recipe))
+    for theorem, (i, recipe) in examples.items():
+        assert lookup(i) == (theorem, recipe)
     assert len(checked) == 34959
     added = Counter()
     prior = Counter()
@@ -149,7 +156,10 @@ def catalogue(checked):
     for i in range(65536):
         row = bits(i)
         request = {pid: k in row for k, pid in PROPS.items()}
-        assert sum(family_witness(f, request) is not None for f in families) == int(i in checked), i
+        found = [name for name, f in zip(PATTERNS, families) if family_witness(f, request) is not None]
+        assert len(found) == int(i in checked), i
+        if found:
+            assert ALL - row in PATTERNS[found[0]], (i, found)
     print('The nine catalogue families match the checked index on all 65,536 assignments.')
 
 

@@ -188,7 +188,7 @@ if __name__ == '__main__':
             if not 0 <= number < 65536:
                 parser.error('row out of range')
             row = bits(number)
-        from lean.checked_rows import bridge_rows, extra_rows
+        from lean.checked_rows import lookup
 
         number = sum(1 << KEYS.index(k) for k in row)
         print('Row', number)
@@ -203,10 +203,10 @@ if __name__ == '__main__':
         else:
             print('Unresolved by this search.')
 
-        for i, _, _, theorem, recipe in (*bridge_rows(), *extra_rows()):
-            if i == number:
-                print('Checked witness', 'TopologyByExample.Pilot.' + theorem)
-                print(recipe)
-                break
+        checked = lookup(number)
+        if checked:
+            theorem, recipe = checked
+            print('Checked witness', theorem)
+            print(recipe)
         else:
             print('No witness in the checked dispersion families.')
