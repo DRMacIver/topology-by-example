@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1665
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterContinuumSides.no_dichotomy
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH contradicts the first conjunct, which requires the continuum to be at least aleph three. This leaves open the positive consistency direction combining that size requirement with the filter dichotomy.
