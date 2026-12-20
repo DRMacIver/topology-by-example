@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1853
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.WFReflectionProducts.proved"
+points: 60
+notes: >-
+  Adapt Lucas Wiman's TBE-OP-2270 argument for the d-reflection to the well-filtered
+  T₀ reflection. The domain theory product theorem supplies well-filteredness.
+  The generic points of images of products of inverse images of singleton closures
+  define the unique continuous extension.

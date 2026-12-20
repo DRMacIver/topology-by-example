@@ -8,7 +8,6 @@ properties: [t0, compact-open-homeo-group, homogeneous, strongly-2-homogeneous, 
 combinations:
   - [~compact-open-homeo-group, strongly-locally-homogeneous, compact]
   - [~compact-open-homeo-group, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
-  - [compact-open-homeo-group, strongly-locally-homogeneous, ~countable-dense-homogeneous, ~t1]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, ~t1]
   - [homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~compact, connected, metrizable]
   - [~strongly-2-homogeneous, ~homeomorphism-fixed-point-property, strongly-locally-homogeneous, t1, connected]
@@ -37,17 +36,6 @@ homogeneous, is countable dense homogeneous, is $T_1$, and is connected?
 The long line has local motions, fixed points and no countable dense subset. Local
 compactness and local connectedness give continuity of the group operations. A modification
 which loses local compactness must still allow motions in arbitrarily small neighbourhoods.
-
-### Local motions on a nonseparated space with continuous group operations but no dense set matching
-
-Is there a $T_0$ space that has a homeomorphism group that is topological in the
-compact-open topology, is strongly locally homogeneous, is not countable dense homogeneous,
-and fails $T_1$?
-
-The branching rational ray with real choices has continuous operations because tests on two
-branches can force a point to stay fixed. The real choices prevent a countable dense subset.
-Restricting the choices and the histories to a countable family suggests a way to retain
-branching while making dense set matching fail.
 
 ### A homogeneous space failing the first separation axiom with fixed points and continuous operations but no local motions
 

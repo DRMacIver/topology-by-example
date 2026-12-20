@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2585
+resolution: consistent
+side: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedCountableLspace.op2585
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: Under CH, choose Boolean rows by Baire category so every sequence of disjoint
+  finite patterns is met by every sufficiently late row. A delta-system argument rules
+  out uncountable right-separated sequences. Prescribed entries on the other coordinates
+  separate points from countable subsets. The ZFC existence question remains open.

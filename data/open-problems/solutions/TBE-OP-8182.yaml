@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8182
+resolution: consistent
+side: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FedorchukPointSplit.op8182
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 5
+notes: Under diamond split one nonisolated point of Fedorchuk’s compactum using the
+  gluing lemmas of SequentialPushout. The two compact sheets meet in a noncompact
+  subspace. Hereditary separability and sequential discreteness persist, excluding
+  injective convergent sequences. The earlier positive half for TBE-OP-8208 used Ivanov’s
+  square, and that problem was then merged by equivalence into TBE-OP-8182. This gives
+  a distinct witness for the survivor. The negative consistency direction remains
+  open.

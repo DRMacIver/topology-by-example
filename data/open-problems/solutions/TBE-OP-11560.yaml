@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11560
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FiniteHistoryRay.proved"
+points: 10
+notes: >-
+  Follow the catalogue suggestion by taking rational heights and finitely supported
+  rational histories. The strict upper cone topology supports the same local motions
+  and compact-open tests as the original branching ray. Deleting one node leaves a
+  proper dense subset, whereas the whole space is countable.

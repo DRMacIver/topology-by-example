@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3401
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CellularCoarseCH.op3401"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH the cellular structure for TBE-OP-1684 is indiscrete and has weight at most the continuum. A diagonal selection in every countable family of locally finite entourages gives an infinite discrete subset, so the minimum is aleph one, which equals the bounding number under CH. Consistency of inequality remains open.
