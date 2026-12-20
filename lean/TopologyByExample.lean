@@ -505,6 +505,7 @@ public import TopologyByExample.Forcing.TreeIteration.ScheduleFusion
 public import TopologyByExample.Forcing.TreeIteration.ScheduleHistory
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ClosedExtensionK
+public import TopologyByExample.Operators.ClosedExtensionLimits
 public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
