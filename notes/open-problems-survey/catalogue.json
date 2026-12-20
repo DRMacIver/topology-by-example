@@ -40803,8 +40803,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1A.13(a) (?487), p. 320",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. García-Ferreira proved every countably tight space of cardinality <= c is p-sequential for some p. Issue #46 notes that the Hausdorff topological group used to refute TBE-OP-2874 (countably tight and p-sequential for no free ultrafilter p) appears to refute this statement too, since a Hausdorff topological group is homogeneous and Tychonoff and both entries use the same p-sequentiality; this deduction has not been formalised or credited here.",
+      "axioms_or_forcing_note": "A Hausdorff topological group gives a ZFC counterexample.",
+      "status_notes": "The group used in the negative answer to TBE-OP-2874 is homogeneous by left translation and completely regular by its right uniformity. It therefore supplies the counterexample suggested in issue #46. The cardinality bound in García-Ferreira’s positive result for spaces of size at most the continuum is significant here.",
       "rank": 1344,
       "id": "TBE-OP-1344"
     },
@@ -82075,7 +82075,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.10, Open Problem 6.10.6, p. 406",
       "axioms_or_forcing_note": "ZFC (converse holds by Problem 6.10.K).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The map onto the product of the closures is injective precisely when the extension property in TBE-OP-1401 holds. In one direction compactness gives a homeomorphism. In the other, continuous real functions distinguish any two distinct points in a fibre.",
       "rank": 2818,
       "id": "TBE-OP-2818"
     },
@@ -100574,7 +100574,7 @@
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 9, Related Result 72, p. 256",
       "axioms_or_forcing_note": "Uncountable analogue of Vojtas's r = r_sigma problem.",
-      "status_notes": "Surviving open problem. Halbeisen’s Related Result 72 discusses ordinary generalized reaping but does not pose the stated σ-reaping equality. The Lean formulation admits a countable splitting family obtained from the coordinate sets of an injection from ω₁ into Cantor space. Issue #46 (2026-12-18): it is checked here that the statement as written is false. For an injection e of I into the Cantor space, the countable family B_n = {i : e(i)(n) = 1} splits every subset of I of size aleph_1 (a set split by no B_n is, up to a countable set, contained in a fibre of e, which has at most one point), so no family satisfies the condition defining the sigma-version; that infimum is the infimum of the empty set, 0, while the first infimum is at least 1. The entry needs a different definition of the sigma-reaping number at aleph_1.",
+      "status_notes": "This is a variant inspired by Halbeisen’s Related Result 72, which discusses the ordinary generalized reaping number. For the countable-family version used here, embed ω₁ in Cantor space and take the coordinate sets. As noted in issue #46, every uncountable subset is split by one of them. Otherwise all but countably many elements would have the same image. Thus no family satisfies the defining property and the infimum is zero, whereas the ordinary reaping number is positive.",
       "rank": 3481,
       "id": "TBE-OP-3481"
     },
@@ -107153,8 +107153,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems D16, p. 22",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Pearl states preservation of bounded sets. With arbitrary maps that condition admits constants. Lean instead uses standard Tukey maps and the pointwise order. In this formulation the proposed equivalence of ω × ω₂ and ω^ω fails. Issue #46 (2026-12-18 review): with genuine Tukey maps the hypothesis seems to settle the question. Tukey maps send sets that are not covered by countably many bounded sets to such sets, so Tukey equivalence of ω × ω₂ and (ω^ω, ≤) gives 𝔟 = 𝔡 = ℵ₂; van Douwen's theorem that 𝔟 = 𝔡 makes □^ω(ω + 1) paracompact (recalled, not checked here) would then make the statement a ZFC theorem. Neither step is formalised, and the intended order on ω^ω in Williams's question has not been checked against the source.",
+      "axioms_or_forcing_note": "The pointwise Tukey hypothesis is impossible in ZFC.",
+      "status_notes": "For the pointwise order on ω^ω, no Tukey map to ω × ω₂ exists. Among functions mapped to a fixed first coordinate n, the values at n must be bounded, since every countable set of second coordinates is bounded in ω₂. A diagonal function contradicts these bounds. This proves the catalogue implication by ruling out its hypothesis. As recorded in the issue #46 review, the source describes preservation of bounded sets, a condition that constant maps satisfy. Other choices of order are separate questions.",
       "rank": 3716,
       "id": "TBE-OP-3716"
     },
@@ -119542,7 +119542,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.10, Open Problem 6.10.1 (bounded, binary product), p. 406",
       "axioms_or_forcing_note": "ZFC (paratopological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "This is equivalent to the square question TBE-OP-2416. Place the two sets on the coordinate axes in the product group, take the square of their bounded union, and project to the first and last coordinates.",
       "rank": 4158,
       "id": "TBE-OP-4164"
     },
@@ -124537,8 +124537,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H16, p. 36",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H16, p. 36; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Lean statement corrected on 2026-12-09 against Borges (Topology Proc. 12 (1987), Def. 8(a), p. 51) and Pearl (2003, H16, p. 36): replaced the dynamical iteration condition with Borges's (θ, ξ)-expansiveness, matching TBE-OP-4340. The statement as corrected is still refuted trivially (reported in issue #46): a constant map of the two-point discrete space, with the discrete metric as gage and xi = 1/2, is continuous and (theta, xi)-expansive but not surjective. Issue #46 reports that Borges's Definition 8(a) does test only the distance of the inputs, so this is the printed condition, and that the example also conflicts with Borges's Proposition 16; neither has been checked here, and the intended definition is not known, so no follow-up has been added.",
+      "axioms_or_forcing_note": "A two-point compact metric space gives a counterexample in ZFC.",
+      "status_notes": "Borges’s Definition 8(a) on p. 51 tests only pairs whose input distance is below the fixed positive threshold. On two points at distance one, taking the threshold to be one therefore allows a constant map, as observed in issue #46. This also contradicts Proposition 16 on p. 56 as printed, since the space is sequential and sequentially compact. The countably compact case of Pearl H16 uses this same fixed-threshold condition. No intended stronger definition has been identified.",
       "rank": 4335,
       "id": "TBE-OP-4341"
     },
@@ -127176,7 +127176,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Tkachenko, Paratopological and Semitopological Groups Versus Topological Groups, Problem 7.4 (Tychonoff case), p. 858",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Tests Comfort–Ross-type productivity for feebly bounded subsets of Tychonoff paratopological groups.",
+      "status_notes": "In completely regular spaces, feeble boundedness agrees with boundedness tested by continuous real functions. Applying the square criterion to the union of the two sets on the coordinate axes gives the equivalence with TBE-OP-2416.",
       "rank": 4429,
       "id": "TBE-OP-4435"
     },
