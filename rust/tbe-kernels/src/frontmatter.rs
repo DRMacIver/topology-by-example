@@ -68,14 +68,17 @@ fn collect(dir: &Path, prefix: &str, out: &mut Vec<String>) {
     }
 }
 
-fn read(path: String) -> Option<(String, Node, String)> {
-    let text = String::from_utf8(fs::read(&path).ok()?).ok()?;
-    let (node, body) = split(&text)?;
+fn read_with_buf(path: String, buf: &mut Vec<u8>) -> Option<(String, Node, String)> {
+    buf.clear();
+    let mut f = fs::File::open(&path).ok()?;
+    std::io::Read::read_to_end(&mut f, buf).ok()?;
+    let text = std::str::from_utf8(buf).ok()?;
+    let (node, body) = split(text)?;
     Some((path, node, body))
 }
 
 /// The most threads `read_tree` reads with, and the fewest files it starts them for.
-const THREADS: usize = 4;
+const THREADS: usize = 8;
 const FILES_FOR_THREADS: usize = 512;
 /// How many files a thread takes at a time.
 const BLOCK: usize = 64;
@@ -92,11 +95,81 @@ pub fn read_tree(root: &str) -> Vec<(String, Node, String)> {
         r if r.ends_with('/') => r.to_string(),
         r => format!("{r}/"),
     };
-    let mut paths = Vec::new();
-    collect(Path::new(if root.is_empty() { "." } else { root }), &prefix, &mut paths);
+    let root_path = Path::new(if root.is_empty() { "." } else { root });
     let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(THREADS);
+    let mut top_dirs: Vec<(std::path::PathBuf, String)> = Vec::new();
+    let mut paths = Vec::new();
+    if let Ok(entries) = fs::read_dir(root_path) {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else { continue };
+            let Ok(ty) = entry.file_type() else { continue };
+            let path = format!("{prefix}{name}");
+            if ty.is_dir() {
+                top_dirs.push((entry.path(), format!("{path}/")));
+            } else if name.ends_with(".md") {
+                paths.push(path);
+            }
+        }
+    }
+    // Expand second-level directories (e.g. spaces/<2500 dirs>) into a parallel work queue when
+    // walking a large tree with multiple threads.
+    if threads >= 2 && !top_dirs.is_empty() {
+        let mut sub_dirs: Vec<(std::path::PathBuf, String)> = Vec::new();
+        for (d, pfx) in top_dirs {
+            if let Ok(entries) = fs::read_dir(&d) {
+                for entry in entries.flatten() {
+                    let name = entry.file_name();
+                    let Some(name) = name.to_str() else { continue };
+                    let Ok(ty) = entry.file_type() else { continue };
+                    let path = format!("{pfx}{name}");
+                    if ty.is_dir() {
+                        sub_dirs.push((entry.path(), format!("{path}/")));
+                    } else if name.ends_with(".md") {
+                        paths.push(path);
+                    }
+                }
+            }
+        }
+        if sub_dirs.len() >= 64 {
+            let next_d = AtomicUsize::new(0);
+            let sub_ref = &sub_dirs;
+            let extra: Vec<Vec<String>> = std::thread::scope(|scope| {
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        scope.spawn(|| {
+                            let mut local = Vec::new();
+                            loop {
+                                let from = next_d.fetch_add(32, Ordering::Relaxed);
+                                if from >= sub_ref.len() {
+                                    return local;
+                                }
+                                let to = (from + 32).min(sub_ref.len());
+                                for (d, pfx) in &sub_ref[from..to] {
+                                    collect(d, pfx, &mut local);
+                                }
+                            }
+                        })
+                    })
+                    .collect();
+                handles.into_iter().map(|h| h.join().expect("dir walk does not panic")).collect()
+            });
+            for v in extra {
+                paths.extend(v);
+            }
+        } else {
+            for (d, pfx) in &sub_dirs {
+                collect(d, pfx, &mut paths);
+            }
+        }
+    } else {
+        for (d, pfx) in &top_dirs {
+            collect(d, pfx, &mut paths);
+        }
+    }
     if threads < 2 || paths.len() < FILES_FOR_THREADS {
-        return paths.into_iter().filter_map(read).collect();
+        let mut buf = Vec::with_capacity(4096);
+        return paths.into_iter().filter_map(|p| read_with_buf(p, &mut buf)).collect();
     }
     let next = AtomicUsize::new(0);
     let paths = &paths;
@@ -105,13 +178,14 @@ pub fn read_tree(root: &str) -> Vec<(String, Node, String)> {
             .map(|_| {
                 scope.spawn(|| {
                     let mut out = Vec::new();
+                    let mut buf = Vec::with_capacity(4096);
                     loop {
                         let from = next.fetch_add(BLOCK, Ordering::Relaxed);
                         if from >= paths.len() {
                             return out;
                         }
                         let to = (from + BLOCK).min(paths.len());
-                        out.extend(paths[from..to].iter().cloned().filter_map(read));
+                        out.extend(paths[from..to].iter().cloned().filter_map(|p| read_with_buf(p, &mut buf)));
                     }
                 })
             })

@@ -2654,6 +2654,21 @@ class Row:
         known = self.known(prop)
         return None if known is None else known[0]
 
+    def derivation(self, prop: str) -> Derivation | None:
+        """The :class:`Derivation` of ``prop`` in this row, or None, without materializing all
+        other derivations of a lazy native row."""
+        state = self.__dict__
+        derivations = state.get("derivations")
+        if derivations is not None:
+            return derivations.get(prop)
+        given, result, prop_index, _ = state["_native"]
+        i = prop_index.get(prop)
+        if i is not None and result.at(i) is not None:
+            d = result.derivation_at(i, Derivation, STATUSES, _DERIVATION_FIELDS)
+            if d is not None:
+                return d
+        return given.get(prop)
+
     def known(self, prop: str) -> tuple[bool, str] | None:
         """The value of ``prop`` and its status, None if the row gives it none (what its
         derivation says, without making the derivations)."""
@@ -4005,7 +4020,7 @@ def induced_clauses(c: Content) -> list[InducedClause]:
         for pid, p in c.properties.items():
             if pid in hyp or p.lean_invariant is None or p.lean is None:
                 continue
-            ds = [r.derivations.get(pid) for r in rows]
+            ds = [r.derivation(pid) for r in rows]
             if any(d is None for d in ds) or len({d.value for d in ds}) != 1:
                 continue
             value = ds[0].value
@@ -5426,24 +5441,79 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
             return False
     if not all(_branch_adds_nothing(c, a, lit, ac) for a in sp.args):
         return False
-    plain = _COPY_SUFFIX_RE.sub("", sid)
-    base_known = base.known
-    for clause, spaces in implications:
-        if plain not in spaces:
-            open_count = 0
-            sat = False
-            for p, v in clause:
-                k = base_known(p)
-                if k is None:
-                    open_count += 1
-                    if open_count >= 2:
+    plain_cache = ac.setdefault("plain_id", {})
+    plain = plain_cache.get(sid)
+    if plain is None:
+        plain = plain_cache[sid] = _COPY_SUFFIX_RE.sub("", sid)
+    base_native = base.__dict__.get("_native") if "derivations" not in base.__dict__ else None
+    if base_native is not None and implications:
+        _, base_res, prop_index, _ = base_native
+        idx_key = (lit, id(prop_index))
+        compiled = ac.setdefault("branch_compiled", {}).get(idx_key)
+        if compiled is None:
+            all_idx: list[list[tuple[int, bool]]] = []
+            scoped: list[tuple[list[tuple[int, bool]], tuple[str, ...]]] = []
+            ok = True
+            for clause, spaces in implications:
+                cl_idx = []
+                for p, v in clause:
+                    pi = prop_index.get(p)
+                    if pi is None:
+                        ok = False
+                        break
+                    cl_idx.append((pi, v))
+                if not ok:
+                    break
+                if not spaces:
+                    all_idx.append(cl_idx)
+                else:
+                    scoped.append((cl_idx, spaces))
+            compiled = (all_idx, scoped) if ok else False
+            ac["branch_compiled"][idx_key] = compiled
+        if compiled is not False:
+            all_idx, scoped = compiled
+            if all_idx and not base_res.clauses_quiet(all_idx):
+                return False
+            if scoped:
+                active = [cl for cl, spaces in scoped if plain not in spaces]
+                if active and not base_res.clauses_quiet(active):
+                    return False
+        else:
+            base_known = base.known
+            for clause, spaces in implications:
+                if plain not in spaces:
+                    open_count = 0
+                    sat = False
+                    for p, v in clause:
+                        k = base_known(p)
+                        if k is None:
+                            open_count += 1
+                            if open_count >= 2:
+                                sat = True
+                                break
+                        elif k[0] == v:
+                            sat = True
+                            break
+                    if not sat:
+                        return False
+    else:
+        base_known = base.known
+        for clause, spaces in implications:
+            if plain not in spaces:
+                open_count = 0
+                sat = False
+                for p, v in clause:
+                    k = base_known(p)
+                    if k is None:
+                        open_count += 1
+                        if open_count >= 2:
+                            sat = True
+                            break
+                    elif k[0] == v:
                         sat = True
                         break
-                elif k[0] == v:
-                    sat = True
-                    break
-            if not sat:
-                return False
+                if not sat:
+                    return False
     if sp.operator is not None:
         op_transfers = transfers.get(sp.operator)
         if op_transfers:
@@ -5501,7 +5571,7 @@ def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...],
     if key in seen or space not in c.spaces:
         return False
     branch = space_row(c, space, axioms)
-    d = branch.derivations.get(prop)
+    d = branch.derivation(prop)
     if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
         return False
     if d.asserted:
@@ -5510,7 +5580,7 @@ def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...],
     if theorem is None or theorem.kind not in ("implication", "transfer"):
         return False
     return all(_reconstructible(c, subj, p, axioms, minimum, seen | {key})
-               and space_row(c, subj, axioms).derivations[p].value == value
+               and (k := space_row(c, subj, axioms).known(p)) is not None and k[0] == value
                for subj, p, value in d.premises)
 
 
@@ -5623,7 +5693,7 @@ def _space_cases(c: Content, sid: str, row: Row, ac: dict | None = None) -> dict
         for pid in _differing(c, *branches):
             if pid in settled or pid in values or row.known(pid) is not None:
                 continue
-            ds = [branch.derivations[pid] for branch in branches]
+            ds = [branch.derivation(pid) for branch in branches]
             if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status])
                        for a, d in zip(literals, ds)):
                 continue

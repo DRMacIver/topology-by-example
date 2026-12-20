@@ -905,6 +905,66 @@ impl PyRowResult {
         (pos, neg)
     }
 
+    /// Construct the single derived `Derivation` for property number ``prop`` without filling the
+    /// whole row, or None if ``prop`` was not derived in this row.
+    #[pyo3(signature = (prop, make, statuses, fields=None))]
+    fn derivation_at<'py>(
+        &self,
+        py: Python<'py>,
+        prop: usize,
+        make: Bound<'py, PyAny>,
+        statuses: Vec<Bound<'py, PyAny>>,
+        fields: Option<DerivationFields<'py>>,
+    ) -> PyResult<Option<Bound<'py, PyAny>>> {
+        if self.at.get(prop).copied().unwrap_or(NO_VALUE) == NO_VALUE {
+            return Ok(None);
+        }
+        let Some(&entry) = self.derived.iter().rev().find(|&&(p, _, _, _)| p as usize == prop) else {
+            return Ok(None);
+        };
+        let into = PyDict::new(py);
+        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
+        let subjects: Vec<Bound<'py, PyAny>> = self.subjects.iter().map(|s| s.bind(py).clone()).collect();
+        self.grounding.get().fill(
+            py,
+            &subjects,
+            &[entry],
+            &into,
+            &make,
+            &statuses,
+            fields.as_ref(),
+            slots.as_ref(),
+        )?;
+        Ok(into.get_item(self.grounding.get().names.props[prop].bind(py))?)
+    }
+
+    /// Return True if every clause in ``clauses`` (each a list of ``(prop_idx, value)``) is
+    /// satisfied by this row or has at least two undecided literals (used by ``_plain_branch``).
+    fn clauses_quiet(&self, clauses: Vec<Vec<(usize, bool)>>) -> bool {
+        let truth = self.truth();
+        for clause in &clauses {
+            let mut open = 0usize;
+            let mut sat = false;
+            for &(p, v) in clause {
+                let tv = truth.get(p).copied().unwrap_or(-1);
+                if tv < 0 {
+                    open += 1;
+                    if open >= 2 {
+                        sat = true;
+                        break;
+                    }
+                } else if tv == v as i8 {
+                    sat = true;
+                    break;
+                }
+            }
+            if !sat {
+                return false;
+            }
+        }
+        true
+    }
+
     /// Add the derived values to the dict ``into`` by property id, in order, each a derivation
     /// (as `Grounding.row` does: see there for ``make``, ``statuses`` and ``fields``).
     #[pyo3(signature = (into, make, statuses, fields=None))]
