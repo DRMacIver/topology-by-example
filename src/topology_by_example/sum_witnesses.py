@@ -102,7 +102,8 @@ def extension_product_batches(engine, inputs, named):
                "rationals", "unit-interval")
     rows = {sid: row for sid, zfc, row in named if zfc and sid in factors}
     theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
-    unary = (*EXTENSIONS, "finite-support-extension", "two-pole-extension", "uniform-cone")
+    unary = (*EXTENSIONS, "finite-support-extension", "two-pole-extension", "uniform-cone",
+             "cofinite-point", "cofinite-layer")
     with OperatorEngine(engine.content, theory, only={*unary, "product"}) as ops:
         fixed = {}
 
@@ -119,6 +120,12 @@ def extension_product_batches(engine, inputs, named):
             return list(forced_rows(theory, _outputs(ops, op, source, fixed[key], partner)))
 
         opened, closed = EXTENSIONS
+        # The two extensions vary compactness and the Baire property in
+        # the lift-hull family. Their transfers apply to other inputs too.
+        point = close("cofinite-point", inputs)
+        yield point, set()
+        yield close("cofinite-layer", inputs), set()
+        yield close("cofinite-layer", point), set()
         poles = close("two-pole-extension", inputs)
         yield poles, set()
         yield close("two-pole-extension", poles), set()

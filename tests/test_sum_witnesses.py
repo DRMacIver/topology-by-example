@@ -11,6 +11,30 @@ def theory(props, guards=None):
     return TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), guards or {})
 
 
+def test_cofinite_layer_reuses_the_compact_point_extension():
+    th = theory((sums.EMPTY, "compact", "baire"))
+
+    def transfer(op, *clauses):
+        return SimpleNamespace(kind="transfer", operator=op, status="lean", axioms=(),
+                               conditions=(), rule=None, clauses=clauses)
+
+    point, layer = "cofinite-point", "cofinite-layer"
+    nonempty = (("result", sums.EMPTY, False),)
+    content = SimpleNamespace(
+        operators={op: SimpleNamespace(arity=1, lean="formal", stub=False)
+                   for op in (point, layer)},
+        theorems={
+            "point": transfer(point, nonempty, (("result", "compact", True),)),
+            "layer": transfer(layer, nonempty, (("result", "baire", True),),
+                              (("arg1", "compact", False), ("result", "compact", True))),
+        },
+    )
+    with OperatorEngine(content, th) as engine:
+        batches = inputs.extension_product_batches(engine, [{sums.EMPTY: False}], [])
+        signs = {(r.get("compact"), r.get("baire")) for batch, _ in batches for r in batch}
+    assert signs == {(True, None), (None, True), (True, True)}
+
+
 def test_nonempty_prefixes_recover_unconditional_operator_facts():
     first, second = inputs.EXTENSIONS
     th = theory((sums.EMPTY, "a", "b"))

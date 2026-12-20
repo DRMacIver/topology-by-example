@@ -131,7 +131,9 @@ int pivot(const Terms& terms, const Set& free, const Set& needed) {
         // occurs in some requirement, so the denominator is positive.
         // Preserve column order on ties for reproducible counts.
         if constexpr (adaptive) {
-            if (terms.size() >= 24)
+            // Start weighting suppliers while there are still enough
+            // alternatives to distinguish partly known summands.
+            if (terms.size() >= 96)
                 score[i] += supply[i] / 4;
             else if (needed.has(i))
                 score[i] = 1000 * supply[i] * supply[i] / score[i];

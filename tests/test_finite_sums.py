@@ -147,6 +147,52 @@ def test_nested_refinements_preserve_partly_known_orbits(monkeypatch):
                                   trial_rules=[(size, "AND")])[0] == 3
 
 
+@pytest.mark.parametrize("certificate", [
+    {sums.FG: True}, {sums.EULER: True}, {"noetherian": True},
+    {"pseudocompact": True, "open-components": True},
+])
+def test_finite_clopen_eligibility(certificate):
+    assert sums._finite_clopens(certificate)
+    for p in certificate:
+        assert not sums._finite_clopens(certificate | {p: False})
+
+
+def test_euler_correction_refines_only_compatible_unmarked_outputs(monkeypatch):
+    orbit = sums.GROUPS[0]
+    size = sums.GROUP_SIZES[0]
+    props = (sums.FG, "a", orbit, size, sums.HFPP, sums.EULER, sums.EMPTY,
+             "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory)
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: {sums.FG: True, "a": True})
+    point = {sums.FG: True, sums.EMPTY: False, "a": True, orbit: True, size: True,
+             "connected": True, "subsingleton": True, sums.HFPP: True}
+    eight = point | {"a": False, size: False, "subsingleton": False}
+    named = [("figure-eight", True, eight), ("one-point-space", True, point)]
+    # Varying the multiplicities forces a and size false, keeps FG true
+    # and allows either orbit sign. An unknown a is harmless here.
+    partial = {k: v for k, v in (point | {orbit: False}).items() if k != "a"}
+    rows = [point, eight, partial, point | {sums.FG: False}]
+    baseline = sums.count_projections(engine, props, rows)[0]
+    total, info = sums.count_projections(engine, props, rows, named=named)
+    assert info["euler_refinement"] == 2
+    assert total == baseline + 2
+    # Asking about a known law leaves the comparison baseline unchanged.
+    assert sums.count_projections(engine, props, rows, named=named,
+                                  trial_rules=[(sums.FG, "AND")])[0] == total
+    # A hypothetical global Euler law would absorb the distinction.
+    _, trial = sums.count_projections(engine, props, rows, named=named,
+                                      trial_rules=[(sums.EULER, "AND")])
+    assert "euler_refinement" not in trial
+    assert sums.count_projections(engine, props, rows, named=named[:1])[0] == baseline
+    conditional = [named[0], ("one-point-space", False, point)]
+    assert sums.count_projections(engine, props, rows, named=conditional)[0] == baseline
+    # Without the observed Euler sign, correction cannot distinguish any outputs.
+    target = tuple(p for p in props if p != sums.EULER)
+    assert sums.count_projections(engine, target, rows, named=named)[0] == baseline
+
+
 def test_named_constructions_inherit_carriers_transitively():
     from topology_by_example.profile_seeds import formal_carriers
 

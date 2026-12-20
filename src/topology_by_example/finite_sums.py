@@ -25,6 +25,12 @@ Within either class we can refine the projection for spaces with finitely
 many clopens. Each step counts the refined outputs and subtracts their
 immediate projections on the same restricted inputs. See the proofs in
 Theorems/ProjectionGroups.lean and Theorems/ProjectionGroupSizes.lean.
+
+An additional split on the Euler characteristic is available on the
+unmarked side. Positive numbers of figure-eights and isolated points
+give the same disjunctive changes for all multiplicities. They adjust
+Euler characteristic by any integer before doubling the sum. See
+Theorems/EulerCorrection.lean.
 """
 
 from __future__ import annotations
@@ -49,6 +55,8 @@ if TYPE_CHECKING:
 
 HFPP = "homeomorphism-fixed-point-property"
 EMPTY = "empty-space-property"
+EULER = "euler-characteristic-zero"
+FG = "finitely-generated-homology"
 GROUPS = ("finitely-many-orbits", "compact-open-homeo-group")
 GROUP_SIZES = ("finite-homeomorphism-group", "countable-homeomorphism-group",
                "torsion-homeomorphism-group")
@@ -272,17 +280,23 @@ def _group_layers(extras):
             if (layer := tuple(p for p in group if p in extras))]
 
 
+def _finite_clopens(row):
+    """Sufficient conditions from ProjectionGroups and FiniteClopenTests."""
+    return (row.get("connected") or row.get("finite") or row.get(FG) or row.get(EULER)
+            or row.get("noetherian") or (row.get("pseudocompact") and row.get("open-components")))
+
+
 def group_refinement(rows, laws, keep, split, extras):
     """Count successive splits on nested sets of eligible suppliers.
 
-    A connected or finite space has finitely many clopens. This condition is
-    preserved by sums. Require known extra bits on each input, so forgetting
+    Having finitely many clopens is preserved by sums.
+    Require known extra bits on each input, so forgetting
     them maps the refined outputs onto exactly the restricted coarse outputs.
     Each such projection is already counted at the preceding step. A row
     missing a group size can still distinguish two orbit profiles. Dropping
     it at the outset would sacrifice those distinctions.
     """
-    restricted = [r for r in rows if r.get("connected") or r.get("finite")]
+    restricted = [r for r in rows if _finite_clopens(r)]
     for layer in _group_layers(extras):
         required = set(layer)
         restricted = [r for r in restricted if r.keys() >= required]
@@ -292,6 +306,37 @@ def group_refinement(rows, laws, keep, split, extras):
         fine = matrices(restricted, laws, keep, split)
         for branch in range(1 + split):
             yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
+
+
+def _euler_rows(theory, named, laws, extras, rows):
+    """Project the finest unmarked matrix after requiring both correction spaces.
+
+    The fixed columns already supplied by either space can be deleted. All
+    other columns must be certified by the remaining summands. Requiring
+    neutral FG rules out any supplier with unknown or infinite homology.
+    Each resulting projection already occurs in the finest count. It now
+    admits both Euler signs with HFPP false, so contributes one extra.
+    """
+    if not laws.get(FG) or EULER in laws or HFPP in laws:
+        return set()
+    columns = (*laws, *extras)
+    extended = laws | dict.fromkeys(extras, True)
+    corrections = []
+    for name in ("figure-eight", "one-point-space"):
+        row = next((v for sid, zfc, v in named if zfc and sid == name), None)
+        if row is None:
+            return set()
+        values = next(forced_rows(theory, [row]))
+        if not values.get(FG) or values.get(EMPTY) is not False:
+            return set()
+        bits = next(iter(matrices([values], extended, columns, False)[0]))
+        if "?" in bits or bits not in rows:
+            return set()
+        corrections.append(bits)
+    # FG itself remains, so even the constant projection has positive width.
+    keep = [i for i, pair in enumerate(zip(*corrections)) if pair == ("0", "0")]
+    fg = columns.index(FG)
+    return {"".join(row[i] for i in keep) for row in rows if row[fg] == "0"}
 
 
 def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozenset()):
@@ -356,10 +401,20 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
                 for j, (matrix, _) in enumerate(additions, i):
                     cases[j][0].update(matrix)
 
-    sizes = [len(rows) for rows, _ in cases]
-    cases = [(_compact(rows), marker) for rows, marker in cases]
     full = tuple(laws)
     branches = 1 + int(keeps[full][1])
+    # The full projection comes first. Each group layer adds a coarse/fine
+    # pair per branch, starting with the unmarked branch.
+    layers = len(_group_layers(extras))
+    finest = branches + (layers - 1) * 2 * branches + 1 if layers else 0
+    euler_index = None
+    if EULER in target:
+        correction = _euler_rows(engine.theory, named, laws, extras, cases[finest][0])
+        if correction:
+            euler_index = len(cases)
+            cases.append((correction, False))
+    sizes = [len(rows) for rows, _ in cases]
+    cases = [(_compact(rows), marker) for rows, marker in cases]
     # Only the unrestricted branches use adaptive counting. Each fully
     # certified coarse group output has its own leaf. Replace that leaf by
     # all its fine witnesses, which preserve every sign on the path.
@@ -402,15 +457,20 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
                     refinements[branch] += fine - coarse
                     previous[branch] = fine
                     j += 2
-        total = counts[i] + positive + sum(refinements)
+        euler = counts[euler_index] if keep == full and euler_index is not None else 0
+        if euler > counts[finest]:
+            raise ValueError("inconsistent Euler refinement count")
+        total = counts[i] + positive + sum(refinements) + euler
         if keep == full and len(adaptive_counts) > branches:
-            # Each ZFC group refinement remains valid in the first context.
-            conditional_count = sum(adaptive_counts[branches:]) + sum(refinements)
+            # Each ZFC refinement remains valid in the first context.
+            conditional_count = sum(adaptive_counts[branches:]) + sum(refinements) + euler
         if total > best:
             best = total
             info = dict(ao_props=len(keep), uniq_seeds=sizes[i], sum_semilattice=total,
                         best_keep=list(keep), unmarked=counts[i], hfpp=positive,
                         group_refinements=refinements)
+            if euler:
+                info["euler_refinement"] = euler
     if conditional:
         info["conditional_count"] = max(best, conditional_count)
     return best, info
