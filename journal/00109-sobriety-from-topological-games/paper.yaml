@@ -1,0 +1,112 @@
+id: TBE-J-00109
+slug: sobriety-from-topological-games
+title: "Sobriety from Topological Games and Order Rigidity in Non-Hausdorff Spaces"
+short_title: "Sobriety from topological games and order rigidity"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Non-Hausdorff Topology & Domain Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.WSpace.prod
+  - TopologyByExample.WSpace.frechet
+  - TopologyByExample.WSpace.simultaneous_limits
+  - TopologyByExample.WSpace.quasiSober
+  - TopologyByExample.sober_of_quasiSober
+  - TopologyByExample.WSpace.hausdorff
+  - TopologyByExample.exists_specializes_of_mem_closure_coincidences
+  - TopologyByExample.isClosed_inseparable_of_coherent_wellFiltered
+  - TopologyByExample.WSpace.preregular
+  - TopologyByExample.StronglyChoquetSpace.exists_relative_open_of_closed_cover
+  - TopologyByExample.StronglyChoquetSpace.quasiSober_of_point_closures
+  - TopologyByExample.StronglyChoquetSpace.quasiSober_of_gdeltaSpace
+  - TopologyByExample.t1Space_of_gdeltaPoints
+  - TopologyByExample.StronglyChoquetSpace.sober_of_gdeltaPoints
+  - TopologyByExample.SubparacompactSpace.common_specialization
+  - TopologyByExample.SubparacompactSpace.exists_least
+  - TopologyByExample.ScottTopologySpace.partition_of_r0
+  - TopologyByExample.CSpace.partition_of_r0
+  - TopologyByExample.ScottTopologySpace.ultra_of_subpara
+  - TopologyByExample.ScottTopologySpace.local_of_subpara
+  - TopologyByExample.CSpace.ultra_of_subpara
+  - TopologyByExample.CSpace.local_of_subpara
+  - TopologyByExample.ScottTopologySpace.ultraconnected_of_connected_subparacompact
+  - TopologyByExample.CSpace.ultraconnected_of_connected_subparacompact
+  - TopologyByExample.WellFilteredSpace.maximal_above
+  - TopologyByExample.OpenOrbitsSpace.r0_of_wellFiltered
+summary: >-
+  Proves that well-filtered Gruenhage $W$-spaces are quasi-sober (and sober when
+  $T_0$) without coherence, that strongly Choquet spaces with $G_\delta$ point
+  closures are quasi-sober (and sober when points are $G_\delta$), that
+  subparacompact Scott spaces and $C$-spaces decompose into compact clopen
+  principal upper sets of minimal elements, making them ultraparacompact,
+  locally relatively compact, and (when connected) ultraconnected, and that
+  well-filtered spaces with open homeomorphism orbits are $R_0$.
+abstract: >-
+  We establish a unified suite of sobriety, separation, and order-rigidity
+  theorems for non-Hausdorff spaces driven by topological games, open-cover
+  refinements, and symmetries of the specialization preorder. First, in any
+  irreducible subset $F$ of a Gruenhage $W$-space, playing the winning
+  neighbourhood strategies simultaneously at two points $a, b \in F$ and at all
+  previously chosen terms produces a single sequence in $F$ converging to $a$,
+  to $b$, and to every one of its own terms. Every tail of this sequence is
+  compact, so well-filteredness produces a common upper bound for $a$ and $b$
+  in $F$ without assuming coherence; a second application of well-filteredness
+  to principal upper sets then shows that every well-filtered $W$-space is
+  quasi-sober (and sober when $T_0$). Using the $W$-game on the square, we also
+  show that every $W$-space with unique sequential limits is Hausdorff and that
+  every coherent, well-filtered $R_0$ $W$-space is $R_1$. Second, in any
+  strongly Choquet space, every countable closed cover traps a nonempty
+  relatively open part of any nonempty subset inside one cover member;
+  consequently, every strongly Choquet space in which all point closures are
+  $G_\delta$ (in particular, every strongly Choquet $G_\delta$-space) is
+  quasi-sober, and every strongly Choquet space with $G_\delta$ points is $T_1$
+  and sober. Third, we study order-invariance rigidity in Scott spaces and
+  Erné's $C$-spaces: every subset invariant under specialization comparability
+  is clopen, which immediately forces every $R_0$ Scott space or $C$-space to
+  have a partition topology. Under order-one subparacompactness, every point
+  closure has a least element and every pair below a common point has a common
+  lower bound; the principal upper sets of minimal elements therefore form a
+  compact clopen partition refining every open cover, proving that every
+  subparacompact Scott space or $C$-space is ultraparacompact and locally
+  relatively compact, and is ultraconnected whenever it is connected. Finally,
+  Zorn's lemma applied to principal upper sets shows that every point of a
+  well-filtered space lies below a maximal element in the specialization
+  preorder, forcing every well-filtered space with open homeomorphism orbits to
+  be $R_0$.
+novelty_note: >-
+  This paper establishes sobriety, separation, and order-rigidity results in
+  non-Hausdorff topology, building on Gruenhage (1976) for $W$-spaces, Xu,
+  Shen, Xi, and Zhao (2020) for the sobriety of first-countable well-filtered
+  $T_0$ spaces, Xi and Lawson (2017), Shen, Xi, Xu, and Zhao (2020), Jia, Jung,
+  and Li (2016), and Goubault-Larrecq (2013) for well-filtered and coherent
+  spaces, Choquet (1969), Dorais and Mummert (2010), de Brecht (2013), and de
+  Brecht, Goubault-Larrecq, Jia, and Lyu (2019) for the strong Choquet game in
+  non-Hausdorff spaces, Erné (1991, 2009) for $C$-spaces, Burke (1969, 1984)
+  for subparacompactness, and the related frameworks of TBE-J-00068,
+  TBE-J-00073, TBE-J-00095, and TBE-J-00102. It extends the first-countable
+  well-filtered sobriety theorem to arbitrary $W$-spaces via simultaneous
+  neighbourhood games without coherence, establishes direct quasi-sobriety and
+  sobriety criteria for strongly Choquet spaces from $G_\delta$ point closures,
+  proves ultraparacompactness, local relative compactness, partition-topology
+  collapse, and ultraconnectedness for Scott spaces and $C$-spaces via
+  comparability invariance and minimal specialization cones, and derives $R_0$
+  separation for well-filtered spaces with open homeomorphism orbits. No prior
+  published proofs of the simultaneous $W$-game sobriety theorem, the
+  subparacompact Scott and $C$-space minimal-cone decomposition, or the
+  well-filtered open-orbits theorem were located; no priority claim is made
+  beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00109-v1.0.0.pdf"
