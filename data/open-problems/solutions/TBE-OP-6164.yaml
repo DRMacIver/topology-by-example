@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6164
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LiftHulls.op6164
+points: 120
+notes: >-
+  Adjoin a point with cofinite neighbourhoods to the lift space. Every
+  set containing it is compact. Hereditary compactness on old compact
+  subsets ensures coherence. The open embedding preserves the obstruction
+  to local compactness.

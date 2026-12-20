@@ -1199,6 +1199,7 @@ public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LiftHull.Variants
 public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
 public import TopologyByExample.Spaces.LiphamCategoryModels
