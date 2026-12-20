@@ -173,9 +173,26 @@ def canonical_rules(content, assumptions=()):
         return ref.variables, rules
 
 
+def _witness_spaces(content):
+    """A named construction can have a verified carrier through its operands alone."""
+    from functools import cache
+
+    @cache
+    def available(key):
+        space = content.spaces.get(key)
+        if space is None:
+            return False
+        if space.lean:
+            return True
+        op = content.operators.get(space.operator)
+        return bool(op and not op.stub and op.arity == len(space.args) and all(map(available, space.args)))
+
+    return (key for key in content.spaces if available(key))
+
+
 def named_profiles(content):
-    for key, space in content.spaces.items():
-        if not space.lean or space_requirements(content, key):
+    for key in _witness_spaces(content):
+        if space_requirements(content, key):
             continue
         row = space_row(content, key)
         if row.contradictions:
@@ -391,9 +408,8 @@ def _extra_facts(space):
 def conditional_profiles(content):
     from .content import axiom_closure, consistency_covered
     profiles = defaultdict(dict)
-    for key, space in content.spaces.items():
-        if not space.lean:
-            continue
+    for key in _witness_spaces(content):
+        space = content.spaces[key]
         req = set(space_requirements(content, key))
         contexts = {tuple(sorted(req))} if req else set()
         extra = list(_extra_facts(space))

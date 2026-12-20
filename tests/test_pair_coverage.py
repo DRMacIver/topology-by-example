@@ -11,7 +11,7 @@ import pytest
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
     Answer, Theory, _consistency, _extra_facts, _measurable_examples, _separable_dowker, _signed_solutions, assignments, canonical_rules,
-    constructions, link_open_questions, record, write_csv,
+    constructions, link_open_questions, named_profiles, record, write_csv,
 )
 
 VARS = {'a': 1, 'b': 2, 'c': 3}
@@ -95,6 +95,19 @@ def test_legacy_signs_include_consolidated_proofs_and_skip_ambiguity(tmp_path):
     new.mkdir()
     (new / 'Elsewhere.lean').write_text('theorem answer : Claim := by')
     assert _signed_solutions(entries, new, old) == {}
+
+
+def test_named_sum_without_a_carrier_uses_both_operands_and_their_requirements():
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    c.spaces['s110'].lean = {'type': 'First'}
+    assert 'pair' not in dict(named_profiles(c))
+    c.spaces['s001'].lean = {'type': 'Second'}
+    assert 'pair' in dict(named_profiles(c))
+    c.spaces['s001'].requires = ('ch',)
+    assert 'pair' not in dict(named_profiles(c))
+    c.spaces['s001'].requires = ()
+    c.operators['sum'].stub = True
+    assert 'pair' not in dict(named_profiles(c))
 
 
 def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
