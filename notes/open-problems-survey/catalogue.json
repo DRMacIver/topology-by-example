@@ -18729,7 +18729,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, p. 113",
       "axioms_or_forcing_note": "A countable transitive model of ZFC with the stated group is constructed using a countably closed forcing over a model of CH. The question of existence provable in ZFC is separate.",
-      "status_notes": "Consistent for the formulation reported by Hrušák and Moore, Open Problems in Topology II, p. 113. The example here has a countable nondiscrete open subgroup. Martínez-Ranero and Ramos-García, Topology Proceedings 53 (2019), Theorem 1.1, give an example under diamond in which every countable subset is closed discrete.",
+      "status_notes": "An open Boolean subgroup and a discrete factor give the equivalence with TBE-OP-0324. Consistent for the formulation reported by Hrušák and Moore, Open Problems in Topology II, p. 113. The example here has a countable nondiscrete open subgroup. Martínez-Ranero and Ramos-García, Topology Proceedings 53 (2019), Theorem 1.1, give an example under diamond in which every countable subset is closed discrete.",
       "rank": 555,
       "id": "TBE-OP-0555"
     },
@@ -44866,7 +44866,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 2.2.2 (Hausdorff), Sec. 2.2, p. 109",
       "axioms_or_forcing_note": "ZFC (note that ZFC existence of nondiscrete extremally disconnected topological groups is itself open).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Passing to the semiregularization gives the regular case in TBE-OP-1117. Continuity of inversion there gives an open neighbourhood of the identity on which inversion is the identity, and hence continuity in the original topology. The two questions are equivalent.",
       "rank": 1489,
       "id": "TBE-OP-1489"
     },
@@ -54047,7 +54047,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 20 (second part), p. 6",
       "axioms_or_forcing_note": "ZFC problem on ccc linearizations of Aronszajn trees.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 20 (second part), p. 6). Lean statement corrected 2026-12-09 (reported in issue #46): the tree was not required to have countable levels, so an uncountable antichain ordered like a set of reals satisfied the hypotheses and refuted the statement; levels (points with order-isomorphic sets of predecessors) are now countable. Formalization corrected on 2026-12-11 (issue #46). The order on the tree nodes must be an Aronszajn line. Lean statement corrected 2026-12-18 (reported in issue #46): the linear order was constrained only on comparable nodes, so it need not be lexicographic; two incomparable nodes are now ordered as all of their extensions are. The example reported in the issue, a real-embeddable linear extension of a special Aronszajn tree, was already excluded by the requirement that the order be an Aronszajn line.",
+      "status_notes": "Under MA(ℵ₁) countable cellularity forces separability of the ordered space, contradicting the Aronszajn line condition. A countermodel would require such a linearization of a tree without a Souslin subtree. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 20 (second part), p. 6). Lean statement corrected 2026-12-09 (reported in issue #46): the tree was not required to have countable levels, so an uncountable antichain ordered like a set of reals satisfied the hypotheses and refuted the statement; levels (points with order-isomorphic sets of predecessors) are now countable. Formalization corrected on 2026-12-11 (issue #46). The order on the tree nodes must be an Aronszajn line. Lean statement corrected 2026-12-18 (reported in issue #46): the linear order was constrained only on comparable nodes, so it need not be lexicographic; two incomparable nodes are now ordered as all of their extensions are. The example reported in the issue, a real-embeddable linear extension of a special Aronszajn tree, was already excluded by the requirement that the order be an Aronszajn line.",
       "rank": 1817,
       "id": "TBE-OP-1817"
     },
@@ -86627,7 +86627,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 26 (Pearl), Question 11, p. 230",
       "axioms_or_forcing_note": "Conditional on aleph_omega < c (Pavlov constructed an example from MA + aleph_omega < c)",
-      "status_notes": "Open as of 2026. Originally posed conditionally on ℵ_ω < 𝔠; restated 2026-12-14 as the plain statement, for which a proof from ℵ_ω < 𝔠 earns half credit as a consistency result.",
+      "status_notes": "This unconditional existence statement is the negation of TBE-OP-0745. CH rules out such a space. The original question under ℵ_ω < 𝔠 appears separately as TBE-OP-11180.",
       "rank": 2979,
       "id": "TBE-OP-2979"
     },
@@ -87761,7 +87761,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 12, p. 73",
       "axioms_or_forcing_note": "Consistency problem; diamond yields a Souslin line satisfying S_1(D_Omega, D_Omega) (Just).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 12, p. 73).",
+      "status_notes": "MA(ℵ₁) rules out the existence of Souslin lines. The requested model must have at least one Souslin line and none satisfying the selection property. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 12, p. 73).",
       "rank": 3020,
       "id": "TBE-OP-3020"
     },
@@ -109948,7 +109948,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 8 (third part, a), p. 4",
       "axioms_or_forcing_note": "Conditional on the existence of a Souslin line (negation of Souslin's Hypothesis).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, a), p. 4).",
+      "status_notes": "MA(ℵ₁) precludes Souslin lines. A countermodel must have a Souslin line but no compact hereditarily monotonically Lindelöf Souslin line. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, a), p. 4).",
       "rank": 3815,
       "id": "TBE-OP-3821"
     },
@@ -117947,7 +117947,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 8 (third part, b), p. 4",
       "axioms_or_forcing_note": "Conditional on the existence of a Souslin line.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, b), p. 4).",
+      "status_notes": "MA(ℵ₁) precludes Souslin lines. A countermodel must have a Souslin line and make every Souslin line monotonically Lindelöf. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, b), p. 4).",
       "rank": 4101,
       "id": "TBE-OP-4107"
     },
@@ -123839,7 +123839,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 13 (second part), p. 5",
       "axioms_or_forcing_note": "Consistency question in models with Souslin lines.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 13 (second part), p. 5).",
+      "status_notes": "MA(ℵ₁) precludes Souslin lines. The consistency of a Souslin line with hereditarily paracompact off-diagonal remains open. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 13 (second part), p. 5).",
       "rank": 4310,
       "id": "TBE-OP-4316"
     },
