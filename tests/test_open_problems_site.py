@@ -510,12 +510,22 @@ def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch, 
         awards = [replace(awards[0], id="shared", contributor="Shared", model=None, points=1125,
                           delta_bits_mature=0.375, head_snapshot="c", shares=shares)]
     monkeypatch.setattr(scoring, "load_row_awards", lambda path: awards)
+    small = scoring.ScopeBounds(2, 4, 4, 1)
+    snapshot = scoring.BoundsSnapshot(
+        id="new", date="2026-12-18", commit="abc", label="Pending", main=small,
+        all_props=scoring.ScopeBounds(3, 8, 8, 1), pending=("alpha",), scored=small,
+    )
+    monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
     out = tmp_path / "site"
     build_site(out, content_dir, config=SiteConfig(
         lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
         source_base_url="https://example.org/source",
     ), with_sources=False)
     page = (out / "problems" / "leaderboard.html").read_text()
+    bounds = (out / "problems" / "bounds.html").read_text()
+    assert "2 properties counted for awards" in bounds and "3 properties" in bounds
+    assert "properties/alpha.html" in bounds
+    assert "cooldown" not in bounds
     contributors, models = page.split('<h2 id="agents-h">')
     assert "Bounds bits" not in page and "Bounties</th>" not in page and "Bonuses</th>" not in page
     assert contributors.index("Grace Hopper") < contributors.index("Ada Lovelace")
@@ -599,6 +609,7 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert 'id="op-pager"' in prob_idx
     faq = (out_dir / "problems" / "faq.html").read_text()
     assert 'id="ratings"' in faq and "fixed bounty" in faq and "Combinatorial bounds" in faq
+    assert 'id="property-admission"' in faq and "cooldown" not in faq
     assert 'id="op-pager-bottom"' in prob_idx
 
     # Leaderboard renders contributor and agent standings, and links out to the resolved log
