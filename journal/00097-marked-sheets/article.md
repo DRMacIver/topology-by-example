@@ -1,58 +1,20 @@
-Take a connected space in which deleting one point leaves every
-connected subset a singleton or empty. How much freedom could its
-homeomorphisms have? In the examples here, the deleted point is
-fixed by every homeomorphism. Every other point has exactly three
-possible destinations. Yet there are uncountably many ways to move
-the points simultaneously.
+Consider a connected space containing a *dispersion point*—a point whose deletion leaves a totally disconnected space—and suppose moreover that the space is Polish and has the fixed-point property. How rich can its full homeomorphism group be, and how freely can its covering dimension vary? In the family of spaces constructed in this paper, every homeomorphism fixes the dispersion point, every other point moves within an orbit of exact size $n$, and yet for $n \ge 2$ there are uncountably many global homeomorphisms; for $n = 3$, the homeomorphism group is uncountable, nonabelian, locally finite, residually finite, and of exponent $6$, while every continuous self-map that moves the dispersion point is forced to be constant.
 
-The examples are Polish and have the fixed-point property. Even
-a continuous self-map that moves the distinguished point must fix
-some point. In fact such a map is constant.
+The underlying mechanism is a completely general rigidity phenomenon for disjoint sums. Starting from a space $W$ whose only self-homeomorphism is the identity, we determine the exact homeomorphism group of any disjoint union of copies of $W$, show how this symmetry group survives a one-point connectification, and combine the method with marked railway trees to prescribe covering dimension, countable dimension, and strong infinite dimension independently of the group action.
 
-## A test for rigidity
+### Main results
 
-Start with a nonempty space $W$ whose only homeomorphism to itself
-is the identity. Take three disjoint copies. A homeomorphism of their
-union can permute the copies, and it can do so differently over
-different clopen subsets of $W$. Could it also change the point
-of $W$ beneath a copy?
+For an arbitrary topological space $X$ with no separation hypotheses, call $X$ *rigid* if its only self-homeomorphism is the identity. We establish four linked theorems:
 
-Look at the part of the first copy sent to the second. Identifying
-both copies with $W$ gives a homeomorphism between two clopen
-subsets. If some clopen part of the domain lies outside the range,
-we can exchange that part with its image and leave everything else
-fixed. Rigidity rules this out. Reversing the roles proves that the
-domain and range coincide. The map on this common part extends
-by the identity to $W$, so it too is the identity.
+1. **Sheet actions and cancellation.** For any rigid space $X$ and any discrete space $I$ (possibly infinite), every homeomorphism $g$ of $X \times I$ fixes the first coordinate and has the unique form $g(x, i) = (x, \sigma_x(i))$ with $\sigma_x \in \mathrm{Sym}(I)$ and $x \mapsto \sigma_x(i)$ continuous for each $i$. When $I$ is finite, this identifies $\mathrm{Homeo}(X \times I)$ with the Boolean-power group $\mathrm{LC}(X, \mathrm{Sym}(I))$ of locally constant maps into $\mathrm{Sym}(I)$. As a consequence, nonempty finite discrete factors cancel whenever one base is rigid: if $Y \times I \cong X \times I$, then $Y \cong X$.
+2. **One-point connectifications preserving the full group.** For a subset $Y$ of a real normed space, adjoining a point $p$ at infinity via the bounded embedding $y \mapsto ((1 + \|y\|)^{-2}y, (1 + \|y\|)^{-1})$ produces a space $Y^+$ that is Polish whenever $Y$ is separable and $G_\delta$ in a Banach space, and has $p$ as a dispersion point whenever $Y$ is totally disconnected and every nonempty clopen subset of $Y$ is unbounded. If every homeomorphism of $Y^+$ fixes $p$ and every $g \in \mathrm{Homeo}(Y)$ satisfies $\|y\| \le \|g(y)\| + 1$, then restriction to the puncture identifies $\mathrm{Homeo}(Y^+)$ with $\mathrm{Homeo}(Y)$; for finite sheet sums $(W \times I_n)^+$ with bounded sheet heights, the compact-open topology on $\mathrm{Homeo}((W \times I_n)^+)$ is automatically a group topology.
+3. **Biconnected Polish sheet spaces with the fixed-point property.** Applying this framework to the marked railway tree $W(Z)$ built over any infinite totally separated Polish space $Z$ yields, for every $n \ge 1$, a biconnected Polish space $P_n(Z) = (W(Z) \times I_n)^+$ with dispersion point $p$, the fixed-point property, and full homeomorphism group $\mathrm{LC}(W(Z), S_n)$ (acting trivially on $p$ and with $n$-point orbits elsewhere). The group is locally finite, residually finite, has the same exponent as $S_n$, contains $S_n^{\mathbb{N}}$ as a retract, is uncountable for $n \ge 2$, and is nonabelian for $n \ge 3$ (of exponent $6$ when $n = 3$). Moreover, every nonconstant continuous map from $P_n(Z)$ to any $T_1$ space $T$ sends $p$ to any point of $T$ with totally disconnected complement.
+4. **Dimension transfer and realisations.** For every $n \ge 1$ and $d \ge 0$, $\dim P_n(Z) \le d$ holds if and only if $d \ge 1$ and $\dim Z \le d$; likewise, countable dimensionality and weak infinite dimensionality of $P_n(Z)$ are each equivalent to the corresponding property of $Z$. Choosing $Z$ from explicit totally separated Polish root spaces modelled on the constructions of Rubin–Schori–Walsh and Pol produces examples with the above fixed-point and exponent-$6$ group properties in every positive finite dimension $d \ge 1$, in unbounded countable dimension, and outside the class of weakly infinite-dimensional spaces.
 
-All that remains is to choose a permutation of the three labels
-at each point of $W$, locally constantly. A finite list of choices
-partitions $W$ into finitely many classes by their simultaneous
-values. Every homeomorphism generated by the list is constant in
-its choice of permutation on each class. Hence every finitely
-generated subgroup is finite. Every permutation of the three labels
-has trivial sixth power. Swapping two copies gives order two, and
-cycling all three gives order three. The least common period is
-therefore six.
+### How the proof works
 
-## Joining the copies
+The sheet-action theorem rests on a short clopen-exchange lemma: if two continuous self-maps of a rigid space $X$ restrict to inverse homeomorphisms between clopen sets $D$ and $R$, then swapping $D \setminus R$ with its image while fixing the rest yields a self-homeomorphism of $X$, which rigidity forces to be the identity. Thus $D = R$, and extending by the identity outside $D$ shows the restriction itself is the identity. Applied to the clopen trace of sheet $i$ mapped into sheet $j$, this forces every homeomorphism of $X \times I$ to preserve the first coordinate. For finite $I$, the resulting group $\mathrm{LC}(X, G)$ is locally finite because any finite generating set partitions $X$ into finitely many clopen constancy classes, yet it contains $G^{\mathbb{N}}$ as a retract whenever $X$ admits a locally constant retraction onto $\mathbb{N}$.
 
-For $W$ we take a tree in which certain finite sets of points
-cannot be split by clopen sets. These sets mark particular places
-on the tree. Their distinct sizes allow the topology to identify
-each mark. Small marks accumulate densely, forcing every
-homeomorphism of the tree to fix every point.
+To realise this structure inside a connected space with the fixed-point property, we construct the rigid, totally disconnected, separable $G_\delta$ tree $W(Z)$ by inductively attaching pieces based on dyadic complete Erdős space $\mathcal{E}$ to dense sequences of attachment points, starting from a bounded $G_\delta$ copy of $Z$ at the root. Each nonroot piece carries a unique nonsingleton quasi-component (a *marker*) of a distinct finite cardinality $m(\nu) \ge 2$ whose norm shrinks to zero as $m(\nu) \to \infty$. Every homeomorphism must preserve each marker setwise, and because the small markers accumulate densely, every homeomorphism is forced to fix every point of $W(Z)$. Meanwhile, the copies of $\mathcal{E}$ inside $W(Z)$ extend to a dense family of continuous maps $\mathcal{E}^+ \to P_n(Z)$ sending infinity to $p$; because every continuous map from $\mathcal{E}^+$ to a $T_1$ space with a totally disconnected puncture that misses the puncture point is constant, every continuous self-map of $P_n(Z)$ that moves $p$ must be constant, establishing the fixed-point property.
 
-We join the three trees at a point at infinity. A point approaches
-infinity precisely when its norm tends to infinity, independently
-of the copy. Every permitted permutation therefore extends to
-the joined space. The tree has a countably infinite family of
-disjoint clopen sets whose every subunion is clopen. Permuting
-independently on these sets gives the uncountably many choices.
-
-The dimension comes from the space placed at the root. For every
-positive integer $d$ we can arrange covering dimension exactly $d$.
-We can also obtain a countable union of zero-dimensional subspaces
-with no finite dimension bound, or a space that fails even weak
-infinite dimension. Throughout, the orbit sizes and the group
-exponent stay the same.
+Finally, to control dimension, we decompose the part of $W(Z)$ lying over the countable set of root attachment points into two zero-dimensional subspaces according to whether a point passes a node whose subtree weight is rational or irrational. By the countable closed sum theorem, the complement of the root contributes at most dimension $1$, so all higher covering-dimension bounds and infinite-dimensional properties are dictated solely by the closed root copy of $Z$.

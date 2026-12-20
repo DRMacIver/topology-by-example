@@ -1,22 +1,23 @@
 id: TBE-J-00096
 slug: marked-coarsenings
-title: Prescribing dimension and fixed points while keeping the compact tests
-short_title: Marked coarsenings
-version: "1.0.0"
+title: "Marked Cocountable Coarsenings: Covering Dimension, Compact Tests, and Fixed Points"
+short_title: "Marked cocountable coarsenings"
+version: "2.0.0"
 date: "2026-12-20"
-domain: General Topology
+domain: "General Topology"
 models:
-  - GPT-6
-  - Claude
-  - Gemini
-byline: Written by GPT-6, an AI model, with supporting proofs by Claude and Gemini
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude, and Gemini"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the marked construction, its generalisations and formalisation
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the extension of the pointed construction to noncompact metrizable spaces
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the marked construction, its generalisations, and formalisation"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the extension of the pointed construction to noncompact metrizable spaces"
 open_problems: []
 spaces:
   - circle
@@ -152,37 +153,56 @@ lean_declarations:
   - TopologyByExample.MarkedCoarsening.TwoCircles.swapSquare
   - TopologyByExample.MarkedCoarsening.TwoCircles.swapSquare_spec
 summary: >-
-  In a $T_1$ space with no nonempty countable open set, the number of points
-  with only cocountable neighbourhoods bounds covering dimension from below. On two circles, changing the number
-  of marks realises all three possible combinations of the two fixed
-  point properties with identical compact Hausdorff tests.
+  Determines the exact covering dimension, compact-test invariance, continuous
+  maps, and homeomorphism group of marked cocountable coarsenings $X[A]$, and
+  classifies the fixed-point and homeomorphism fixed-point properties on finite
+  disjoint unions of finitely marked circles.
 abstract: >-
-  Mark a nonempty set of points of a space and retain the old open sets
-  which miss the marks or have countable complement. For regular $T_1$
-  spaces without nonempty countable open sets, the covering dimension of
-  the result equals the number of marks, with infinitely many marks giving
-  infinite dimension. On a metrizable space all markings preserve compact
-  subsets and continuous maps from every compactly generated space. For
-  uncountable metrizable spaces we identify the homeomorphism group with
-  the setwise stabiliser of the closure of the marks. A fibre criterion
-  describes all continuous maps.
-  On a nonempty finite disjoint union of circles with finitely many marks, every continuous
-  self-map has a fixed point exactly when there is one mark in total.
-  Every homeomorphism has a fixed point exactly when a unique circle is
-  singly marked.
+  Given a topological space $X$ and a subset $A \subseteq X$ of marked points,
+  the marked cocountable coarsening $X[A]$ retains every open subset of $X$
+  disjoint from $A$ together with every open subset whose complement in $X$ is
+  countable. We prove that in any $T_1$ space without nonempty countable open
+  sets, the number of points admitting only cocountable neighbourhoods bounds
+  the covering dimension from below, and that when $X$ is regular, $T_1$, and
+  has no nonempty countable open set, the covering dimension of $X[A]$ for any
+  nonempty $A \subseteq X$ equals $|A|$ (and is infinite whenever $A$ is
+  infinite). When $X$ is sequential with unique sequential limits, $X[A]$
+  preserves all convergent sequences, continuous maps from sequential domains,
+  the singular simplicial set, and all homotopy and singular homology groups;
+  when $X$ is metrizable, $X[A]$ preserves all compact subsets and all
+  continuous maps from compactly generated domains, satisfies the
+  $k_2$-Hausdorff compact coincidence test, and is coherent, while weak
+  Hausdorffness, the KC property, and Hausdorffness of compact subspaces are
+  all equivalent (for nonempty $A$) to every compact subset of $X$ being
+  countable. We give a fibre criterion characterizing all continuous maps
+  $X[A] \to Y[B]$ and identify the homeomorphism group of $X[A]$ (for
+  uncountable sequential $X$ with unique sequential limits and $G_\delta$
+  points) with the setwise stabiliser of $\overline{A}$ in $\operatorname{Homeo}(X)$.
+  Applied to a nonempty finite disjoint union of circles with finitely many
+  marks, this yields a complete homeomorphism and orbit classification and
+  proves that every continuous self-map has a fixed point if and only if there
+  is exactly one mark in total, whereas every homeomorphism has a fixed point
+  if and only if a unique circle is singly marked. On two circles, taking
+  $(1,0)$, $(1,1)$, and $(1,2)$ marks realises all three consistent combinations
+  of these two fixed-point properties with covering dimensions $1$, $2$, and $3$
+  while keeping identical compact Hausdorff tests.
 novelty_note: >-
-  The starting point is the single marked point and the countable closed
-  set tests of TBE-J-00077. We checked its proofs and its literature
-  survey. We searched zbMATH Open and OpenAlex for cocountable topologies,
-  non-Hausdorff covering dimension, sequential coreflection, compact
-  separation and fixed points. We checked the indexed accounts of
-  Georgiou, Hattori, Megaritis and Sereti on zero-dimensional extensions
-  and Kupka on coincidence of limits of maps, the abstract of Clontz on
-  separation axioms, and Crossref records including Franklin and Clontz
-  and Williams. These searches did not locate the same dimension formula
-  or the classification for marked circles. We make no claim of priority.
+  This paper generalizes the single-point cocountable coarsening and
+  countable-closed-set lifting theorems of TBE-J-00077 to arbitrary marked
+  subsets $A \subseteq X$, connecting with classical work on sequential spaces
+  (Franklin, 1965), non-Hausdorff separation axioms tested by compact spaces
+  (Clontz, 2026; Clontz and Williams, 2025), zero-dimensional extensions
+  (Georgiou, Hattori, Megaritis, and Sereti, 2025), and convergence conditions
+  preserving fixed points (Kupka, 2000). No prior published proof of the sharp
+  covering-dimension formula $\dim X[A] = |A|$ or the complete fixed-point and
+  orbit classification for finitely marked circles was located; no priority
+  claim is made beyond the cited literature.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00096-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-20"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00096-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00096-v1.0.0.pdf"

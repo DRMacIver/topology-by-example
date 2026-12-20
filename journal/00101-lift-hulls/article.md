@@ -1,69 +1,21 @@
-Suppose an open neighborhood $U$ of a point $x$ contains a compact
-neighborhood $K$. If the opens in a family cover $U$, finitely many
-already cover the interior of $K$.
+If an open neighbourhood $U$ of a point $x$ contains a compact neighbourhood $K$ of $x$, then every open cover of $U$ admits a finite subfamily covering the interior of $K$. A topological space is *core-compact* if this finite-subcover relation holds abstractly at every point: for every open set $U$ and every $x \in U$, there is an open neighbourhood $V$ of $x$ such that every open cover of $U$ has a finite subfamily covering $V$. When can one recover an actual compact neighbourhood $K$ from core-compactness alone?
 
-**Can the finite subcover property itself force a compact neighborhood?**
-In a core-compact space every open $U$ containing $x$ has a smaller
-open neighborhood $V$ such that each open cover of $U$ has a finite
-subfamily covering $V$. A possible reason for expecting a positive
-answer is coherence. In a $T_1$ space it means that compact sets are
-closed under binary intersection. For a countable or first-countable
-coherent $T_1$ space, core-compactness does give local compactness.
+In sober spaces, and more generally in well-filtered spaces, core-compactness is equivalent to local compactness. Between general core-compact spaces and well-filtered spaces lies the combination of the $T_1$ axiom (or the $d$-space axiom) with *coherence*—the requirement that the intersection of any two compact saturated sets be compact (in a $T_1$ space, every subset is saturated, so coherence simply says that compact sets are closed under binary intersection). Earlier positive theorems showed that a coherent, core-compact $T_1$ space must be locally compact whenever it is countable or first-countable ([TBE-J-00068](https://topologybyexample.com/journal/00068/)), or whenever its cube is Fréchet–Urysohn ([TBE-J-00095](https://topologybyexample.com/journal/00095/)). This left open whether coherence and core-compactness always force local compactness in $T_1$ spaces—a question raised in *Topology by Example*'s non-Hausdorff domain theory study.
 
-The general answer is **no**. In our example every nonempty open set
-is uncountable. Every compact set is countable, and even its arbitrary
-subsets are compact. Coherence follows immediately.
+### Main results
 
-### Lifting to a higher level
+We resolve this question negatively in $\mathsf{ZFC}$ and settle the entire twelve-profile frontier of coherent, core-compact, non-locally-compact $d$-spaces:
 
-Think of a point as a tree. At its root it has a rational height
-between zero and one. It can be a leaf, or it can have a sequence of
-children with an ultrafilter on the indices. We can put a new root
-above any such sequence of trees. This lets us build points to
-serve as limits of ultrafilters.
+1. **A coherent core-compact $T_1$ space without compact neighbourhoods.** We construct a nonempty core-compact $T_1$ space $X$ of cardinality $2^{\mathfrak{c}}$ in which every nonempty open set (indeed, every nonempty $G_\delta$ set) is uncountable, whereas every compact subset meets each height finitely and is therefore countable. Moreover, every subset of a compact set in $X$ is itself compact. Coherence follows immediately (since the intersection of two compact sets is a subset of each), and no point of $X$ admits a compact neighbourhood.
+2. **Convergence, tightness, and covering properties.** Every sequence in $X$ whose heights converge to $0$ converges to every point of $X$, making $X$ separable, hyperconnected, and non-Baire. At the same time, $X$ fails countable tightness at every point and is neither first-countable nor well-filtered. On the covering side, $X$ admits a countable $\pi$-base and a Markov winning strategy for the second player in the Menger game, yet fails the $k$-Menger property, and closedness in $X$ cannot be tested by intersecting with compact subspaces.
+3. **Prescribing compactness, the Baire property, and separation.** Using a one-point cofinite compactification (which preserves coherence precisely because every compact subset of $X$ is hereditarily compact), a cofinite-layer extension, and topological sums with chains, we construct twelve uncountable, non-first-countable, non-well-filtered, non-Scott, coherent, core-compact, non-locally-compact $d$-spaces realising all combinations of compactness and the Baire property across the separation classes $T_1$, $T_D \setminus T_1$, and $T_0 \setminus T_D$. These settle the *Topology by Example* non-Hausdorff domain theory questions TBE-OP-6106 through TBE-OP-6109 and TBE-OP-6158 through TBE-OP-6165.
 
-To control where a limit can occur, take a countably infinite set
-$A$ of points of height $q$. Start its hull with $A$ itself. Add a tree
-with pairwise distinct children and a free root ultrafilter whenever,
-on a set of indices in that ultrafilter, its children already belong to
-the hull and have heights below a common bound strictly below the root
-height. Continue until the hull is closed under this operation. The points added to $A$ have height strictly
-greater than $q$.
+### How the proof works
 
-We select countably infinite sets called generators and make their
-hulls closed. They include all countably infinite sets of constant
-height. In particular the hull of **each subset** of $A$ is closed.
-Disjoint parts of $A$ have disjoint hulls. If a compact set contains
-$A$, each ultrafilter on $A$ must have a limit there. Distinct
-ultrafilters differ on some partition, so they force distinct limits.
-There must be uncountably many points at higher levels. Applying
-this argument also to sets approaching a supremum of heights rules
-out even one infinite level in a compact set.
+The tension at the heart of the construction is between making limits plentiful enough to witness core-compactness and making closed sets numerous enough to force every compact set to be tiny and hereditarily compact.
 
-### Why maximality matters
-
-The hard part is to make all subsets of a compact set compact.
-Imagine a sequence in a compact set, none of whose terms is a
-cluster point. First pass to a convergent subsequence whose heights
-approach a level strictly from above. Call a generator active when
-this subsequence visits its hull infinitely often. Partitions of the
-generators allow a further subsequence which eventually lies in every
-active hull.
-
-Its range is precisely the kind of set we can add as another
-generator. Choosing a maximal family at the outset shows that the
-range must already belong to the chosen family, which is impossible inside a
-compact set. Thus every sequence in a compact set clusters at one
-of its own terms.
-
-### The compact example
-
-Adjoin a point with cofinite neighborhoods and keep the old space
-open. Every set containing the extra point is compact. The intersection
-of two compact sets either contains that point or lies in an old
-compact set. This is where hereditary compactness pays off.
-
-The article also varies the Baire property independently of
-compactness. It answers the four $T_1$ questions TBE-OP-6162 through
-TBE-OP-6165 from Topology by Example’s study of non-Hausdorff domain
-theory and gives the corresponding examples with weaker separation.
+1. **Well-founded trees, lift hulls, and admissible families.** The points of $X$ are well-founded rooted trees whose roots carry a rational height $q \in \mathbb{Q} \cap (0, 1)$ and a real tag $r \in \mathbb{R}$, and which are either leaves or nodes equipped with a sequence of children $u : \mathbb{N} \to X$ and an ultrafilter $g$ on $\mathbb{N}$. A node is a *valid lift* when $u$ is injective, $g$ is free, and the children's heights are bounded below some $c < q$ on a member of $g$. Closing a subset $S \subseteq X$ recursively under valid lifts whose children lie in the hull on a member of $g$ defines its *lift hull* $H(S) = S \cup D(S)$. We select an inclusion-maximal *admissible* family $\mathcal{A}$ of countably infinite *generators* (sets whose heights converge cofinitely to a level in $[0, 1]$ either from below/at the level or strictly from above), ranked lexicographically by level and direction, requiring thinness between lower- and higher-ranked generators and lower witnesses for descending generators. Basic open sets take the form of a height cut $X_{<a}$ minus finitely many points and finitely many generator hulls $H(A)$.
+2. **Core-compactness via countable support.** For any admissible family $\mathcal{A}$, a free ultrafilter $p$ carried below height $b$ can be tested simultaneously against every hull $H(B)$ ($B \in \mathcal{A}$): using a sequence of active generators cofinal in rank and the thinness axiom, we find a single countable set of points carrying a free ultrafilter $g$ that agrees with $p$ on every hull test. Lifting along $g$ at any rational height $q > b$ (or taking leaves when no generator is active) produces continuum-many distinct limits of $p$ at height $q$, yielding $U(b, F, P) \ll U(a, F, P)$ whenever $b < \min(a, 1)$.
+3. **Small compact sets via $2^{\mathfrak{c}}$ ultrafilters.** Every infinite subset of a generator in $\mathcal{A}$ stays in $\mathcal{A}$, and disjoint subsets of a single generator have disjoint closed hulls. If a compact set $K$ contained a generator $A$, each of the $2^{\mathfrak{c}}$ ultrafilters on $A$ would have a limit in $K$ separated from every other by a partition of $A$, forcing uncountably many points of $K$ strictly above the level of $A$. Applying this to ascending generators built from the supremum of heights where $K$ is infinite proves that $K$ meets every height finitely, so $K$ is countable and contains no generator.
+4. **Maximality forces hereditary compactness.** To show that every subset of a compact set $K$ is compact, assume towards a contradiction that a sequence in $K$ has none of its own terms as a cluster point. Thinning the sequence on the countable set $K$ yields a subsequence converging to a point $z \in K$ with heights strictly decreasing to a limit $t$. An even–odd partition argument shows that late terms lying in an active hull $H(A)$ inherit membership in every subhull $H(B)$ ($B \subseteq A$) containing $z$. Diagonalising along a rank-cofinal sequence of active generators produces a further subsequence whose range $R$ is a descending generator at level $t$ that is eventually contained in every active descendant set and meets every inactive hull finitely. Adjoining $R$ and its infinite subsets preserves admissibility—the crucial check against existing descending generators at level $t$ uses their lower witnesses—contradicting the maximality of $\mathcal{A}$ since $R \subseteq K$ cannot belong to $\mathcal{A}$.
+5. **Compactness, category, and weaker separation.** Adjoining a single point $\infty$ with cofinite neighbourhoods to a $T_1$ space $Y$ yields a compact $T_1$ space $Y^+$ that is coherent if and only if every compact subset of $Y$ is hereditarily compact; applied to $X$, this produces a compact coherent core-compact non-locally-compact $T_1$ space. Adjoining a disjoint cofinite layer $E$ (with $Y$ closed) preserves compactness, coherence, and core-compactness while making the space Baire when $E$ is uncountable. Finally, taking topological sums with the Sierpiński space or with $\mathbb{N} \cup \{\infty\}$ in its tail topology transfers these four combinations to the classes $T_D \setminus T_1$ and $T_0 \setminus T_D$.

@@ -1,21 +1,21 @@
 id: TBE-J-00100
 slug: finite-lower-vietoris
-title: Finite lower Vietoris hyperspaces and a countable obstruction to local compactness
-short_title: Finite lower Vietoris hyperspaces
-version: "1.0.0"
+title: "Finite Lower Vietoris Hyperspaces and a Countable Obstruction to Local Compactness"
+short_title: "Finite lower Vietoris hyperspaces"
+version: "2.0.0"
 date: "2026-12-20"
-domain: Non-Hausdorff Topology & Domain Theory
+domain: "Non-Hausdorff Topology & Domain Theory"
 models:
-  - GPT-6
-  - Gemini 4 Neon
-byline: Written by GPT-6, an AI model, with earlier proofs by Gemini 4 Neon
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
 contributors:
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the earlier finite-set construction and the compactness and Baire reductions
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the finite extension tests, the hyperspace results and their formalisation
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the earlier finite-set construction and the compactness and Baire reductions"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the finite extension tests, the hyperspace results and their formalisation"
 open_problems:
   - TBE-OP-6138
   - TBE-OP-6134
@@ -80,35 +80,55 @@ lean_declarations:
   - TopologyByExample.QueryCylinder.exists_counterexample
   - TopologyByExample.QueryCylinder.exists_variants
 summary: >-
-  A countable second countable coherent core-compact $T_D$ space can have a
-  point with no compact neighbourhood. The construction uses the lower
-  Vietoris topology on finite sets and allows four independent choices.
+  Constructs a countable, second-countable, coherent, core-compact $T_D$ space
+  with a point admitting no compact neighbourhood via the finite lower Vietoris
+  hyperspace, develops the general theory of this hyperspace, and realizes all
+  sixteen combinations of countability, $T_D$, compactness, and the Baire
+  property.
 abstract: >-
-  We construct a countable second countable $T_D$ space in which
-  the intersection of any two compact saturated sets is compact and the lattice of
-  opens is continuous, yet one point has no compact neighbourhood.
-  The space consists of nonempty finite sets with the lower Vietoris topology.
-  We prove that this operation preserves and reflects core-compactness
-  without separation assumptions. Its irreducible closed families are
-  indexed by the nonempty closed sets of the original space, with generic
-  points corresponding to finite generating sets. For the counterexample
-  we encode finite extension tests by binary paths. Negative answers
-  select the words to keep permanently, while persistent positive answers
-  give a directed open cover defeating a proposed compact neighbourhood.
-  In second countable coherent core-compact spaces failing local compactness
-  we can prescribe countability, $T_D$, compactness and the Baire property
-  independently.
+  We construct in $\mathsf{ZFC}$ a countable, second-countable $T_D$ space that
+  is coherent (the intersection of any two compact saturated subsets is compact)
+  and core-compact (its lattice of open sets is continuous), yet contains a
+  point with no compact neighbourhood. The space is realized as the finite lower
+  Vietoris hyperspace $\mathcal{F}_-(X)$ of nonempty finite subsets of a
+  countable, second-countable $T_1$ ground space $X$. We develop the general
+  theory of $\mathcal{F}_-(X)$ without separation assumptions, proving that it
+  is always coherent, preserves and reflects compactness and core-compactness,
+  and has irreducible closed subsets bijectively indexed by the nonempty closed
+  subsets of $X$, with generic points corresponding to finite generating sets.
+  In particular, when $X$ is $T_1$, $\mathcal{F}_-(X)$ is $T_D$, its
+  specialisation order is set inclusion with continuous binary union, and every
+  bounded directed family has a greatest element. For the counterexample, we
+  encode finite extension tests into binary paths: negative answers select a
+  growing family of permanent words avoiding every member of a proposed compact
+  neighbourhood, while persistent positive answers yield a directed open cover
+  with no finite subcover. Combining this construction with disjoint sums and
+  least- and greatest-point adjunctions shows that among second-countable,
+  coherent, core-compact $T_0$ spaces failing local compactness, the $d$-space
+  axiom, and the Scott topology, all sixteen combinations of countability,
+  $T_D$, compactness, and the Baire property occur.
 novelty_note: >-
-  The starting points are the cylinder construction of TBE-J-00068 and
-  the finite-family construction directed by Evgenii Pavlov for TBE-OP-11103.
-  OpenAlex searches on core-compactness, coherence, finite subsets, lower
-  Vietoris topology and Hoare and Smyth powerspaces were supplemented by
-  Crossref records and the arXiv texts of Lyu and Jia, Chen, and Kou, Lyu
-  and Yang. The comparison concerns the use of all finite nonempty subsets
-  and the coding of extension tests. The recent preprints provide context
-  only. The results do not depend on them, and no priority claim is made.
+  This paper settles the countable and second-countable coherent
+  core-compactness questions formulated in TBE-J-00068 (TBE-OP-6138,
+  TBE-OP-6134, and TBE-OP-6088) by combining the coded cylinder framework of
+  TBE-J-00068 with the finite lower Vietoris hyperspace and binary-path coding
+  of finite extension tests. It establishes general preservation and reflection
+  theorems for the finite lower Vietoris hyperspace alongside the
+  counterexample and its sixteen-variant independence corollary. Related
+  literature on core-compactness, coherence, and hyperspaces includes Hofmann
+  and Lawson (*Trans. Amer. Math. Soc.* 246, 1978), Fritz, Perrone, and
+  Rezagholi (*Math. Structures Comput. Sci.* 31, 2021), Lyu and Jia
+  (arXiv:1907.04715), Chen (arXiv:2610.22033), and Kou, Lyu, and Yang
+  (arXiv:2612.09535). No prior published example of a countable,
+  second-countable, coherent, core-compact $T_D$ space failing local
+  compactness was located in our literature checks; as always, no priority
+  claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00100-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-20"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00100-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00100-v1.0.0.pdf"

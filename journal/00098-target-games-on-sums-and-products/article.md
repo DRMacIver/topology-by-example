@@ -1,67 +1,23 @@
-When a player can consult two covers, which two should they be?
-Three games on the same product give different answers. For finite
-and compact targets, which earlier cover the player may consult can
-determine whether a winning strategy exists.
+In topological covering games, the second player selects open sets inning by inning from covers offered by the first player, aiming to cover every target set—a point, a finite set, or a compact set—inside a single selected member. When the second player has limited memory, specified in advance by an *observation rule* $H(n) \subseteq \mathbb{N}$ (with $n \in H(n)$) prescribing which innings' covers may be consulted at turn $n$, moving from a space to a disjoint sum or a product raises delicate structural questions. Splitting turns between two summands can miss targets that straddle both summands, and restricting a bounded-memory strategy to a subsequence of turns can destroy access to the previous cover of that subsequence.
 
-Take the Fortissimo space $L$ on the countable ordinals. The ordinals
-are isolated. The neighbourhoods of the extra point are exactly the
-sets containing it whose complements are countable. Form the cylinder
-$L\times[0,1]$. In each game the first player offers a cover every
-turn. The second player wants the selected sets to cover the same
-targets as the offers.
+This paper develops a general theory of how arbitrary observation rules behave under disjoint sums and Cartesian products across all three target families (points, finite sets, and compact sets) and all three response sizes (single, finite, and countable). It shows that for simultaneous targets—finite or compact sets—disjoint sums and products have the *exact same* winning observation rules, and that adjoining or multiplying by a Markov factor leaves the exact observation rule intact.
 
-* **Points.** Finitely many choices per turn suffice using the two
-  most recent covers. The current cover alone does not suffice. Single
-  choices can fail even with the entire sequence visible.
-* **Finite sets.** Each finite set must lie in a single member of a
-  cover. Finitely many choices still suffice with two covers visible,
-  provided one can specify which earlier cover to consult at each
-  turn. The two most recent covers no longer suffice. Single choices
-  can still fail with the entire sequence visible.
-* **Compact sets.** Now each compact set must lie in one member.
-  The same two prescribed covers suffice even for a single choice.
-  The two most recent covers still fail even for finite choices.
+### Main results
 
-In each case the player also knows the turn number. For finite and
-compact targets the offers must exclude the whole space. The stronger
-requirement on the selected members also restricts the covers the
-first player may offer. For compact targets, for instance, each
-vertical interval $\{x\}\times[0,1]$ must lie in some member of the
-offered cover. That member may depend on $x$.
+Fix a target family $\mathcal{T}(X)$ consisting of singletons (ordinary open covers), finite subsets (proper $\omega$-covers), or compact subsets (proper $k$-covers), a response size $r \in \{1, \mathrm{fin}, \mathrm{ct}\}$, and an arbitrary observation rule $H$ with $n \in H(n)$ for all $n$.
 
-### A reason to remember one earlier turn
+1. **Sum–product equivalence.** For finite or compact targets, any observation rule $H$, and any response size $r \in \{1, \mathrm{fin}, \mathrm{ct}\}$, the second player has a winning rule on $X \sqcup Y$ if and only if she has one on $X \times Y$ whenever $X$ and $Y$ are nonempty; moreover, either win implies wins on both $X$ and $Y$.
+2. **Preservation under a Markov factor.** For finite or compact targets and $r \in \{1, \mathrm{fin}\}$, if the second player has a winning Markov strategy of size $r$ on $Y$ (for instance, if $Y$ is hemicompact in the compact-target game, or $Y = [0,1]$ in the finite-target game), then $X \sqcup Y$ has the exact same winning observation rules of size $r$ as $X$ alone, and every winning rule on $X$ transfers to $X \times Y$. For ordinary open covers (point targets), a Markov Menger factor preserves every finite-choice winning rule whose observation rule is shift-stable, including $2$-Markov Menger strategies; and products of two Markov Menger (or two Markov Rothberger) spaces remain Markov.
+3. **A full-history factor.** Across all three target families, if the second player has a full-history winning strategy of size $r \in \{1, \mathrm{fin}\}$ on $X$ and a winning rule of size $s \in \{r, \mathrm{ct}\}$ on $Y$ using either full history or the whole sequence (selection principle), then she wins on $X \times Y$—and, for finite or compact targets, on $X \sqcup Y$—with the same observation rule and response size as on $Y$.
+4. **Three regimes on the Fortissimo cylinder.** Let $L = \omega_1 \cup \{\infty\}$ be the Fortissimo space of cardinality $\aleph_1$ (all countable ordinals isolated; neighbourhoods of $\infty$ have countable complement), and form the cylinder $L \times [0,1]$. Using the pairing schedule $S(\langle i, j \rangle) = \{i, \langle i, j \rangle\}$ from the [Fortissimo limited-information study](https://topologybyexample.com/journal/00071/), the three target families separate cleanly on a single space:
+   - *Points:* finite choices succeed with a $2$-Markov strategy, Markov finite choices fail, and single choices (Rothberger) fail even with the entire sequence visible.
+   - *Finite sets:* finite choices succeed with the two-cover pairing schedule $S$, single choices fail even with the entire sequence visible, and no schedule that eventually forgets each cover can win even with finite choices.
+   - *Compact sets:* a single choice per turn suffices with the schedule $S$, yet every winning finite-choice schedule must still grant access to some fixed cover infinitely often.
 
-The prescribed pair comes from the
-[Fortissimo games](https://topologybyexample.com/journal/00071/). At turn $n=\langle i,j\rangle$
-the player may read the covers from turns $i$ and $n$. The pairing
-obeys $\langle i,j\rangle\ge i$, and each fixed $i$ can be used again
-infinitely often. This repeated access is necessary for both kinds
-of simultaneous target on the cylinder. Every winning schedule with
-finite replies must make some fixed cover available infinitely often.
+### How the proof works
 
-Why does the interval leave this schedule intact? For compact targets
-there is a direct answer. Keep only choices that swallow a whole
-vertical interval over each point of an open set in $L$. The tube
-lemma gives enough such sets to play on $L$. For finite targets the
-interval is too large to be a target. Instead the player can cover
-all subsets of the interval of size at most $n$ with finite choices
-on turn $n$. It remains to make sure a horizontal target can be hit
-late enough.
+The first step is to translate every target game on $X$ into an ordinary point game on the hyperspace $\mathcal{T}(X)$ endowed with the [upper Vietoris topology](https://topologybyexample.com/journal/00072/), whose basic open sets are $\Box U = \{K \in \mathcal{T}(X) : K \subseteq U\}$ for open $U \subseteq X$. This translation preserves the exact observation rule $H$ and response size $r$. In the upper Vietoris topology, taking traces on the two summands gives a genuine homeomorphism $\mathcal{T}(X \sqcup Y) \cong \mathcal{T}(X) \times \mathcal{T}(Y)$ for finite and compact targets, while the product map $(K, L) \mapsto K \times L$ (continuous by the generalized tube lemma) and the projection map $M \mapsto (\pi_X[M], \pi_Y[M])$ transfer winning point rules back and forth between $\mathcal{T}(X) \times \mathcal{T}(Y)$ and $\mathcal{T}(X \times Y)$ without ever identifying a compact set with its bounding rectangle.
 
-### A target missed by every early choice
+To incorporate a Markov factor $B$ without altering the observation rule $H$ on $A$, we decompose $B$ into a sequence of $r$-regions $(E_n)$ (subsets coverable by an allowed reply to every open cover) so that each point of $B$ lies in all sufficiently late $E_n$. Given a product cover at inning $n$, we project it onto $A$ by taking open sets $U \subseteq A$ whose product $U \times E_n$ can be covered by an allowed reply. This works as soon as the strategy on $A$ is *frequent*—covering every point at arbitrarily late innings. For finite or compact targets, the upper Vietoris space has *common specializations* (taking finite unions of targets): given any target $K$ and any turn $n$, picking one missed point from each open set chosen before turn $n$ and adjoining them to $K$ produces a single target that cannot be covered before turn $n$, forcing $K$ itself to be covered at or after turn $n$. For ordinary point games with finite responses and a shift-stable observation rule, running a fresh shifted copy of the strategy from every starting inning $j$ and taking the finite union of active replies at turn $n$ achieves the same frequent coverage.
 
-Fix a finite target $K$ and a turn $n$. From each open set chosen
-before $n$ pick one point it misses. This is possible because covers
-for finite targets exclude the whole space. Adjoin all these points
-to $K$. A winning play covers the enlarged finite set in one chosen
-member, which has to occur at or after $n$. The same argument works
-with compact targets.
-
-The paper develops this late-coverage argument using the
-[upper Vietoris topology](https://topologybyexample.com/journal/00072/), where a target becomes
-a point. In this topology taking the two traces of a target on a
-disjoint sum gives a pair of targets. Taking products and projections
-then relates those pairs to targets on a product. For nonempty spaces
-the sum and product give exactly the same winning observation rules
-for finite and compact targets, even when the player must take only
-one set each turn.
+Finally, for a full-history factor $X$, a recursive address-tree indexing all finite histories on $X$ runs an independent copy of the $Y$-rule at every node; following the branch of neighbourhoods that cover the second coordinate $y$ traces a genuine play on $X$ whose eventual hit on $x$ covers $(x, y)$ simultaneously.

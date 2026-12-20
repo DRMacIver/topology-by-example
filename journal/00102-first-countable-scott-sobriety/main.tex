@@ -1,469 +1,293 @@
 \documentclass[11pt,reqno]{amsart}
-\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
 \input{preamble.tex}
+
 \newcommand{\up}{\mathord{\uparrow}}
 \newcommand{\dn}{\mathord{\downarrow}}
 \newcommand{\Limset}{\operatorname{Lim}}
-\title[Nested compact sets and Scott sobriety]{Nested compact sets and sobriety\\
-of first-countable Scott spaces}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Claude and earlier OpenAI and Google models}}
+
+\title[Nested Compact Sets and Scott Sobriety]{Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
 \date{20 December 2026}
 
 \begin{document}
 \begin{abstract}
-We prove that a first-countable locally compact Scott space of a directed
-complete partial order is sober if intersections of two compact saturated
-sets are compact. Core-compactness suffices in place of local compactness.
-The main step requires neither local compactness nor core-compactness.
-In any closed subspace, a sequence of nonempty compact sets,
-each contained in the relative interior of its predecessor, has a common
-point. We use the countable ordinals of He and Zhang to select finite
-nondecreasing sequences. Local bases at the selected points let us control the
-limits of each column of the resulting array. Taking greatest limits
-along a single ultrafilter on the rows produces a nondecreasing
-sequence.
+We prove in $\ZFC$ that every first-countable, coherent, locally compact Scott space of a directed complete partial order is sober, where coherence means that the intersection of any two compact saturated sets is compact. The same conclusion holds under core-compactness in place of local compactness. The core intermediate theorem requires neither local compactness nor core-compactness: in any closed subspace $A$ of a first-countable coherent Scott dcpo, every sequence $(K_i)_{i \ge 0}$ of nonempty compact subsets of $A$ satisfying $K_{i+1} \subseteq \Int_A K_i$ for all $i \ge 0$ has nonempty intersection. Adapting the countable-ordinal survival ranks of He and Zhang, we select finite nondecreasing rows of increasing lengths using countable local bases at the chosen entries so that each entry either lies below all later entries in its column or has an open neighbourhood disjoint from them. Applying a single free ultrafilter across all columns produces greatest column limits forming a nondecreasing sequence whose supremum belongs to every $K_i$.
 \end{abstract}
-\JournalMasthead{TBE-J-00102}{1.0.0}{2026-12-20}
+\JournalMasthead{TBE-J-00102}{2.0.0}{2026-12-20}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), with supporting proofs by Claude and by
-OpenAI and Google models of unrecorded versions. David R. MacIver directed the research
-and had no involvement in authoring the paper. All results proved here have
-been verified in Lean~4. \url{https://topologybyexample.com/journal/00102/}.
-CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Claude, under the direction of David R.\ MacIver, who had no involvement in authoring this paper. All results proved here have been verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00102/}. CC BY 4.0.}
 
-\section{Two points of an irreducible closed set}
+\section{Introduction}\label{sec:intro}
 
-When can two points of an irreducible closed set be bounded above by a
-third point of the same set? A common upper bound in the specialization
-order must lie in every open neighborhood of either point. With countable
-local bases this gives a sequence of open sets to meet. Irreducibility
-handles any finite number of them. Our starting point for passing to the
-whole sequence is a compact intersection theorem.
+Given two points $x$ and $y$ of an irreducible closed subset $A$ of a topological space $X$, every open neighbourhood of $x$ meets every open neighbourhood of $y$ inside $A$. When does there exist a single point of $A$ belonging to all of these neighbourhoods simultaneously? In the specialization order, such a point is precisely a common upper bound of $x$ and $y$ in $A$. With countable local bases at $x$ and $y$, the requirement reduces to meeting a countable sequence of open sets inside $A$; irreducibility handles any finite subcollection, and passing from finite intersections to the full countable intersection is controlled by a nested compact intersection theorem.
 
-We write $x\le y$ if $x\in\cl{\{y\}}$, equivalently if every open set
-containing $x$ contains $y$. We use $\up S$ and $\dn S$ for the upward
-and downward closures of a set $S$, omitting braces for singletons.
-A set is \emph{saturated} if it is upward closed. Thus $\up S$ is the
-intersection of the open sets containing $S$, since a point $y$ outside
-$\up S$ is excluded by the open set $X\setminus\dn y$ containing $S$.
-If $S$ is compact, so is $\up S$, as any open cover of $S$ covers
-$\up S$. We call a space \emph{coherent} if the intersection of any two
-compact saturated sets is compact. Compactness means the finite subcover
-property, with no separation assumption.
+We fix our terminology and conventions. In any topological space $X$, the \emph{specialization preorder} is given by $x \le y \iff x \in \cl{\{y\}}$, equivalently by requiring that every open set containing $x$ also contains $y$ (it is a partial order precisely when $X$ is $T_0$). For $S \subseteq X$, write $\up S = \{y \in X : \exists x \in S,\; x \le y\}$ and $\dn S = \{y \in X : \exists x \in S,\; y \le x\}$ for the upward and downward closures of $S$, omitting braces for singletons ($\up x$, $\dn x$). A subset $S \subseteq X$ is \emph{saturated} if it is an intersection of open sets, equivalently if it is upward closed ($\up S = S$): indeed, any point $y \notin \up S$ is excluded by the open set $X \setminus \dn y = X \setminus \cl{\{y\}}$, which contains $S$. Compactness always means the finite subcover property, with no separation axiom assumed. Whenever $S \subseteq X$ is compact, its saturation $\up S$ is also compact, since every open cover of $S$ covers $\up S$. A space $X$ is \emph{coherent} if the intersection of any two compact saturated subsets of $X$ is compact.
 
-A \emph{dcpo} is a partial order in which every directed set has a
-supremum. Directed sets are nonempty and contain upper bounds for each
-pair of their elements. In the Scott topology the open sets are the upper
-sets $U$ such that $\sup E\in U$ implies $E\cap U\ne\varnothing$ for
-each directed set $E$. The specialization order of this topology is the
-given order, since complements of principal lower sets are Scott open.
-We call a dcpo with this topology a \emph{Scott dcpo}.
+A \emph{directed complete partial order} (\emph{dcpo}) is a partially ordered set in which every directed subset has a supremum, where a subset is \emph{directed} if it is nonempty and every pair of its elements has an upper bound in the subset. The \emph{Scott topology} on a dcpo consists of those upper sets $U$ such that whenever $E$ is directed with $\sup E \in U$, we have $E \cap U \ne \varnothing$. Because complements of principal lower sets $\dn y$ are Scott open, the specialization order of the Scott topology coincides with the given order. We call a dcpo equipped with its Scott topology a \emph{Scott dcpo}.
+
+Our first main theorem establishes a countable intersection principle for nested compact sets inside any closed subspace of a first-countable coherent Scott dcpo, requiring neither local compactness nor core-compactness.
 
 \begin{theorem}\label{thm:intersection}
-Let $X$ be a first-countable coherent Scott dcpo and $A$ a closed subset.
-If $K_0,K_1,\ldots$ are nonempty compact subsets of $A$ with
+Let $X$ be a first-countable coherent Scott dcpo and let $A \subseteq X$ be closed. If $(K_i)_{i \ge 0}$ is a sequence of nonempty compact subsets of $A$ such that
 \[
-                 K_{i+1}\subseteq\Int_A K_i\qquad (i\ge 0),
+  K_{i+1} \subseteq \Int_A K_i \qquad (i \ge 0),
 \]
-where the interior is relative to $A$, then $\bigcap_i K_i\ne\varnothing$.
+where $\Int_A K_i$ denotes the interior of $K_i$ relative to $A$, then $\bigcap_{i \ge 0} K_i \ne \varnothing$.
 \end{theorem}
 
-A closed set $A$ is \emph{irreducible} if it is nonempty and any two
-open sets meeting $A$ have intersection meeting $A$. A space is
-\emph{sober} if every such $A$ is the closure of a unique point.
-By local compactness we mean that each point has a basis of compact
-neighborhoods. For sets $V\subseteq U$ we write $V\ll U$ if every open
-cover of $U$ has a finite part covering $V$. A space is \emph{core-compact}
-if whenever $x\in U$ with $U$ open, there is an open $V$ with
-$x\in V\ll U$.
+Recall that a closed subset $A \subseteq X$ is \emph{irreducible} if it is nonempty and any two open sets meeting $A$ have intersection meeting $A$; a space $X$ is \emph{sober} if every irreducible closed subset is the closure of a unique point. By \emph{local compactness} we mean that every point has a basis of compact neighbourhoods. For subsets $V \subseteq U$ of $X$, we write $V \ll U$ if every open cover of $U$ admits a finite subfamily covering $V$, and we call $X$ \emph{core-compact} if for every open $U \subseteq X$ and every $x \in U$, there is an open set $V$ with $x \in V \ll U$. Combining \cref{thm:intersection} with irreducibility yields our sobriety theorem.
 
 \begin{theorem}\label{thm:sober}
-A first-countable coherent Scott dcpo is sober if it is locally compact
-or core-compact.
+Every first-countable, coherent Scott dcpo that is locally compact or core-compact is sober.
 \end{theorem}
 
-Xu and Zhao asked whether local compactness alone suffices for Scott
-sobriety of a dcpo \cite[Question~3.14]{XZ}. He gives a counterexample
-and asks whether adding first countability suffices
-\cite[Theorems~4.3 and~4.4, Proposition~4.5 and Problem~4.6]{He}.
-\Cref{thm:sober} treats the coherent case of this last question.
-Two other positive results are the second-countable case of He and
-Zhang \cite[Theorem~4.13]{HZ} and the meet-continuous case of He
-\cite[Theorem~5.15]{HM}, both assuming local compactness.
-The passage from nested compact sets to countable intersections and
-sobriety also occurs under the latter hypotheses in
-\cite[Proposition~5.12 and Corollary~5.13]{HM}.
-Meet-continuity asks that $x\le\sup E$ for a directed set $E$ imply
-$x\in\cl{\dn x\cap\dn E}$. For core-compactness the distinction is
-important even under second countability. Chen's example
-\cite[Theorem~6.4]{Chen} is a second-countable core-compact
-meet-continuous Scott dcpo which is neither locally compact nor sober.
+\begin{remark}[Literature context]
+Xu and Zhao asked whether every locally compact Scott dcpo is sober~\cite[Question~3.14]{XZ}. He constructed a locally compact non-sober Scott dcpo, showed that it fails first countability, and asked whether adding first countability to local compactness forces sobriety~\cite[Theorems~4.3 and~4.4, Proposition~4.5, and Problem~4.6]{He}. \Cref{thm:sober} resolves the coherent case of He's Problem~4.6. Two earlier positive results under local compactness are the second-countable theorem of He and Zhang~\cite[Theorem~4.13]{HZ} and the meet-continuous theorem of He~\cite[Theorem~5.15]{HM}, where the passage from nested compact sets to countable intersections and sobriety also appears~\cite[Proposition~5.12 and Corollary~5.13]{HM}. Here \emph{meet-continuity} requires that $x \le \sup E$ for a directed set $E$ imply $x \in \cl{\dn x \cap \dn E}$. For core-compactness, the distinction from local compactness matters even under second countability: Chen~\cite[Theorem~6.4]{Chen} constructed a second-countable, core-compact, meet-continuous Scott dcpo that is neither locally compact nor sober.
+\end{remark}
 
-We follow He and Zhang in measuring how far a point can be extended
-upwards by means of countable ordinals. Their argument uses a countable
-base to code an analytic relation whose well-foundedness would bound
-the ranks. Here we choose finite nondecreasing sequences of increasing lengths and use
-only local bases at the points already chosen. Coherence enters when
-passing from these rows to a single nondecreasing sequence. Entries may repeat.
+Our proof follows He and Zhang~\cite{HZ} in measuring how persistently a point can be extended upwards through $(K_i)$ via countable-ordinal survival ranks. Whereas the second-countable proof uses a countable global base to code an analytic relation whose well-foundedness bounds the ranks, here we use only countable local bases at the chosen points to build an array of finite nondecreasing rows (whose entries may repeat) with a sharp columnwise dichotomy (\cref{sec:rows}). Coherence then enters in \cref{sec:limits} when passing from the columns of this array to a single nondecreasing sequence of greatest ultrafilter limits. In \cref{sec:nested} we verify the unbounded-rank hypothesis for nested compact sets in a Scott dcpo and complete the proof of \cref{thm:intersection}, and in \cref{sec:sobriety} we deduce \cref{thm:sober} and discuss the role of coherence and related open questions.
 
-\section{Selecting finite rows}\label{sec:rows}
+\section{Selecting finite nondecreasing rows}\label{sec:rows}
 
-For now take any first-countable space $X$ with its specialization preorder
-and a decreasing sequence $(M_i)_{i\ge 0}$ of subsets. For each countable
-ordinal $\alpha$ define $S_\alpha$ by recursion, putting
+In this section we work in an arbitrary first-countable space $X$ equipped with its specialization preorder, together with a decreasing sequence $(M_i)_{i \ge 0}$ of subsets of $X$. By transfinite recursion on countable ordinals $\alpha < \omega_1$, define subsets $S_\alpha \subseteq X$ by
 \begin{equation}\label{eq:rank}
- x\in S_\alpha
- \quad\Longleftrightarrow\quad
- \forall\beta<\alpha\ \ \forall n\in\N\ \ \exists j\ge n\
- \ \exists y\in M_j\cap S_\beta\quad x\le y .
+  x \in S_\alpha
+  \quad\Longleftrightarrow\quad
+  \forall \beta < \alpha\;\; \forall n \in \N\;\; \exists j \ge n\;\; \exists y \in M_j \cap S_\beta,\quad x \le y.
 \end{equation}
-Thus $S_0=X$, and $S_\alpha\subseteq S_\beta$ for $\beta\le\alpha$.
-Say $x$ survives $\alpha$ if $x\in S_\alpha$. The hypothesis needed for
-the selection is
+Thus $S_0 = X$ vacuously, and $S_\alpha \subseteq S_\beta$ whenever $\beta \le \alpha$. We say that $x$ \emph{survives $\alpha$} if $x \in S_\alpha$. The hypothesis driving the row selection is
 \begin{equation}\label{eq:ranks}
-              M_0\cap S_\alpha\ne\varnothing
-              \qquad\text{for every }\alpha<\omega_1,
+  M_0 \cap S_\alpha \ne \varnothing \qquad\text{for every } \alpha < \omega_1,
 \end{equation}
-where $\omega_1$ is the first uncountable ordinal. It allows different
-points for different ordinals.
+where $\omega_1$ denotes the first uncountable ordinal; note that~\eqref{eq:ranks} allows different witnesses in $M_0$ for different ordinals $\alpha$.
 
 \begin{lemma}\label{lem:rows}
-Under \eqref{eq:ranks} there are rows
+Let $X$ be a first-countable space and let $(M_i)_{i \ge 0}$ be a decreasing sequence of subsets of $X$ satisfying~\eqref{eq:ranks}. Then there exist finite nondecreasing rows
 \[
-             f_{n,0}\le f_{n,1}\le\cdots\le f_{n,n}
-             \quad(n\ge 0),\qquad f_{n,i}\in M_i ,
+  f_{n,0} \le f_{n,1} \le \dots \le f_{n,n} \quad (n \ge 0), \qquad f_{n,i} \in M_i,
 \]
-such that for every $i\le n$, either
-\begin{enumerate}[label=\rm(\alph*)]
-\item $f_{n,i}\le f_{m,i}$ for every $m>n$, or
-\item some open neighborhood of $f_{n,i}$ contains no $f_{m,i}$ with $m>n$.
+such that for every $n \ge 0$ and every $i \le n$, one of the following alternatives holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_{n,i} \le f_{m,i}$ for every $m > n$; or
+  \item there exists an open neighbourhood of $f_{n,i}$ containing no $f_{m,i}$ with $m > n$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-At stage $n$ keep, for each countable $\alpha$, a candidate row
-$(r^\alpha_0,\ldots,r^\alpha_n)$ nondecreasing through $M_0,\ldots,M_n$
-and ending in $S_\alpha$. All candidates must respect the restrictions
-on columns imposed at earlier stages. Initially there are no restrictions,
-and \eqref{eq:ranks} gives the candidates of length one.
+We construct the rows recursively on $n \ge 0$, maintaining at stage $n$:
+\begin{itemize}
+  \item a family of allowed constraint sets imposed on columns $0, \dots, n-1$ by earlier stages (initially no constraints at stage $0$); and
+  \item for each ordinal $\alpha < \omega_1$, a candidate nondecreasing row $(r^\alpha_0, \dots, r^\alpha_n)$ with $r^\alpha_i \in M_i$ for all $i \le n$, satisfying all constraints imposed prior to stage $n$, and ending with $r^\alpha_n \in S_\alpha$.
+\end{itemize}
+At stage $n = 0$, hypothesis~\eqref{eq:ranks} directly provides a candidate $(r^\alpha_0)$ with $r^\alpha_0 \in M_0 \cap S_\alpha$ for every $\alpha < \omega_1$.
 
-Record the candidate indexed by $0$ as row $n$. For each $i\le n$, put
-$x=f_{n,i}$ and take a countable open local base $(B_k)_{k\ge 0}$ at
-$x$. We have the countable cover
+Given the data at stage $n$, record the candidate indexed by $\alpha = 0$ as the $n$-th row:
 \[
-                 X=\up x\ \cup\ \bigcup_{k\ge 0}(X\setminus B_k).
+  (f_{n,0}, \dots, f_{n,n}) = (r^0_0, \dots, r^0_n).
 \]
-Indeed, a point outside $\up x$ misses some neighborhood of $x$.
-For each $\alpha$ choose in each column $i\le n$ a member of that
-column's cover containing $r_i^\alpha$. There are countably many possible
-tuples of choices. One tuple occurs for unboundedly many $\alpha$ in
-$\omega_1$, since a countable family of countable ordinals is bounded
-in $\omega_1$. Require every future row to lie in the chosen members
-in these columns, retaining all previous requirements as well.
-These requirements give (a) or (b) for each entry of row $n$.
+For each column $i \le n$, write $x = f_{n,i}$ and fix a countable open local base $(B_{n,i,k})_{k \ge 0}$ at $x$. We have a countable cover of $X$:
+\[
+  X = \up x \;\cup\; \bigcup_{k \ge 0} (X \setminus B_{n,i,k}),
+\]
+because any point $w \notin \up x$ fails to lie in some open neighbourhood of $x$ and hence misses some $B_{n,i,k}$. For each $\alpha < \omega_1$ and each $i \le n$, pick one piece $C^\alpha_i$ of this countable cover for column $i$ such that $r^\alpha_i \in C^\alpha_i$. There are only countably many possible $(n+1)$-tuples $(C_0, \dots, C_n)$ of choices across columns $0, \dots, n$. Because $\omega_1$ is regular and uncountable (every countable set of countable ordinals is bounded in $\omega_1$), there is a single tuple $(C^*_0, \dots, C^*_n)$ that occurs for unboundedly many $\alpha < \omega_1$.
 
-To produce a candidate for $\beta$ at stage $n+1$, take an occurrence
-of the chosen tuple at an index $\alpha>\beta$. By \eqref{eq:rank},
-$r_n^\alpha$ is below some $y\in M_j\cap S_\beta$ with $j\ge n+1$.
-Append $y$ to this candidate. Since $M_j\subseteq M_{n+1}$, this gives
-all the candidates for the next stage and completes the recursion.
+Impose the new requirement that every candidate row at all stages $m > n$ must satisfy $r_i \in C^*_i$ for each $i \le n$, while retaining all constraints from earlier stages. Because the recorded rows $(f_{m,0}, \dots, f_{m,m})$ ($m > n$) are chosen from later candidates, every $f_{m,i}$ ($m > n$) belongs to $C^*_i$; this yields alternative~\textup{(a)} if $C^*_i = \up f_{n,i}$ and alternative~\textup{(b)} if $C^*_i = X \setminus B_{n,i,k}$ for some $k \ge 0$.
+
+Finally, to build the candidates for stage $n + 1$, fix any $\beta < \omega_1$. Since $(C^*_0, \dots, C^*_n)$ occurs unboundedly often, choose an ordinal $\alpha > \beta$ whose tuple equals $(C^*_0, \dots, C^*_n)$. Since $r^\alpha_n \in S_\alpha$ and $\beta < \alpha$, definition~\eqref{eq:rank} supplies an index $j \ge n + 1$ and a point $y \in M_j \cap S_\beta$ with $r^\alpha_n \le y$. Because $(M_i)$ is decreasing, $y \in M_{n+1}$. Appending $y$ to $(r^\alpha_0, \dots, r^\alpha_n)$ produces a valid candidate row of length $n + 2$ for $\beta$ at stage $n + 1$ obeying all accumulated constraints, completing the recursion.
 \end{proof}
 
-The recorded rows need not extend one another. The point of the selection
-is that whenever an entry is a cluster point of its own column, (b)
-is impossible and the whole remaining column lies above that entry.
+Note that successive rows $(f_{n,0}, \dots, f_{n,n})$ need not extend one another. The force of \cref{lem:rows} lies in its columnwise dichotomy: whenever an entry $f_{n,i}$ is a cluster point of its own column, alternative~\textup{(b)} is ruled out, forcing the entire tail $\{f_{m,i} : m > n\}$ of that column to lie in $\up f_{n,i}$.
 
-\section{Greatest limits in the columns}\label{sec:limits}
+\section{Greatest ultrafilter limits in the columns}\label{sec:limits}
 
-An ultrafilter $q$ on $X$ is a family of sets closed under supersets
-and finite intersections that contains exactly one of each set and its
-complement. Write $D=\Limset q$ for the set of points whose neighborhoods
-all belong to $q$. Equivalently every neighborhood of such a point
-meets every member of $q$, so
+Recall that an \emph{ultrafilter} $q$ on a set $X$ is a nonempty family of nonempty subsets of $X$ closed under supersets and finite intersections that contains either $B$ or $X \setminus B$ for every $B \subseteq X$. Write $\Limset q$ for the set of \emph{limits} of $q$, i.e., points $x \in X$ every open neighbourhood of which belongs to $q$. Equivalently, every neighbourhood of $x$ meets every member of $q$, so
 \[
-                       D=\bigcap_{B\in q}\cl{B}.
+  \Limset q = \bigcap_{B \in q} \cl{B},
 \]
-We use the ultrafilter criterion for compactness. A set $K$ is compact
-precisely when each ultrafilter containing $K$ has a limit in $K$.
-Indeed, if it has none, the opens outside the ultrafilter cover $K$ with
-no finite subcover. Conversely, the complements of any such cover
-together with $K$ extend to an ultrafilter with no limit in $K$.
+which in particular is closed in $X$. A subset $K \subseteq X$ is compact if and only if every ultrafilter $q$ on $X$ with $K \in q$ satisfies $K \cap \Limset q \ne \varnothing$: if $q$ had no limit in $K$, the open sets omitted by $q$ would cover $K$ with no finite subcover, and conversely the complements of finite subfamilies of an open cover of $K$ without finite subcover, together with $K$, extend to an ultrafilter containing $K$ with no limit in $K$.
 
-A $d$-space is a $T_0$ space in which each directed set has a supremum
-in its closure for the specialization order. Every Scott dcpo has this
-property by the open set condition. In a $d$-space, if $D$ is directed,
-it has a greatest element, since $D$ is closed. For background on this
-route to greatest limits see Goubault-Larrecq \cite[\S3]{GL}. We recall
-the following criterion from \cite[\S4]{Core}. A generalization using
-sequences in finite powers appears in \cite[\S4]{Simul}.
+A \emph{$d$-space} is a $T_0$ space in which every directed subset has a supremum in the specialization order belonging to its closure. Every Scott dcpo is a $d$-space, since every Scott open set containing the supremum of a directed set meets that set. In any $d$-space, if $\Limset q$ is directed, then because $\Limset q$ is closed it contains its supremum, which is therefore the greatest element of $\Limset q$ (the \emph{greatest limit} of $q$). For background on greatest ultrafilter limits see Goubault-Larrecq~\cite[\S3]{GL}. We begin by recalling the directedness criterion for external limit sets from~\cite[\S4]{Core} (see also~\cite[\S4]{Simul} for a generalisation via finite powers).
 
 \begin{lemma}\label{lem:outside}
-In a first-countable coherent space, if $\Limset q$ is nonempty and does
-not belong to $q$, then it is directed.
+Let $X$ be a first-countable coherent space and let $q$ be an ultrafilter on $X$. If $\Limset q$ is nonempty and $\Limset q \notin q$, then $\Limset q$ is directed.
 \end{lemma}
 
 \begin{proof}
-Take $a,b\in D=\Limset q$. Suppose that $H=\up a\cap\up b$ misses $D$.
-Both principal upper sets are compact saturated, so $H$ is compact.
-Every point of $H$ has an open neighborhood outside $q$. The complement
-of the union of a finite subcover gives a closed $C\in q$ disjoint
-from $H$.
+Write $D = \Limset q$, and let $a, b \in D$. Suppose towards a contradiction that $H = \up a \cap \up b$ is disjoint from $D$. Both $\up a$ and $\up b$ are compact saturated subsets of $X$, so $H$ is compact by coherence. Since every point of $H$ lies outside $D$, each point of $H$ has an open neighbourhood not belonging to $q$. Covering $H$ by finitely many such open sets and taking the complement of their union produces a closed set $C \in q$ disjoint from $H$.
 
-Take decreasing open local bases $(U_i)$ and $(V_i)$ at $a$ and $b$.
-Inductively choose
+Let $(U_i)_{i \ge 0}$ and $(V_i)_{i \ge 0}$ be decreasing countable open local bases at $a$ and $b$, respectively. Since $D \notin q$, we have $X \setminus D \in q$, and because $a, b \in D$ we have $U_i, V_i \in q$ for all $i$. We construct a sequence $(s_i)_{i \ge 0}$ in $C \setminus D$ and open neighbourhoods $W_i \ni s_i$ with $W_i \notin q$ inductively: at step $i$, the finite intersection
 \[
- s_i\in (C\setminus D)\cap U_i\cap V_i
-                 \cap\bigcap_{j<i}(X\setminus W_j),
+  (C \setminus D) \cap U_i \cap V_i \cap \bigcap_{j < i} (X \setminus W_j)
 \]
-then choose an open neighborhood $W_i$ of $s_i$ outside $q$. Each set
-in the intersection belongs to $q$, and $s_i\notin D$ permits the next
-choice of $W_i$. Thus $(s_i)$ converges to both $a$ and $b$, yet none
-of its terms is a cluster point, since $W_i$ misses every later term.
+belongs to $q$ and is therefore nonempty; pick $s_i$ in this intersection, and since $s_i \notin D$, pick an open neighbourhood $W_i$ of $s_i$ with $W_i \notin q$. Then $(s_i)$ converges to both $a$ and $b$, while for every $i$ the open neighbourhood $W_i$ of $s_i$ contains no $s_m$ with $m > i$, so no term $s_i$ is a cluster point of the sequence $(s_i)$.
 
-Write $R=\{s_i:i\ge 0\}$. Each of $R\cup\{a\}$ and $R\cup\{b\}$ is
-compact, being a convergent sequence with a limit. By coherence and
-closedness of $C$, the set
+Put $R = \{s_i : i \ge 0\}$. Each of $R \cup \{a\}$ and $R \cup \{b\}$ is compact, being the range of a sequence together with one of its limits. Hence their saturations $\up(R \cup \{a\})$ and $\up(R \cup \{b\})$ are compact saturated, so by coherence and closedness of $C$ the intersection
 \[
-                  C\cap\up(R\cup\{a\})\cap\up(R\cup\{b\})
+  L = C \cap \up(R \cup \{a\}) \cap \up(R \cup \{b\})
 \]
-is compact. It contains the sequence, so it contains a cluster point
-$z$ of the sequence. If $s_i\le z$, every open neighborhood of $s_i$
-is one of $z$, making $s_i$ a cluster point too. Hence $z$ dominates
-no term. Membership in the two saturations forces $z\ge a,b$,
-contradicting $C\cap H=\varnothing$.
+is compact. Since $R \subseteq L$, the sequence $(s_i)$ has a cluster point $z \in L$. If $s_i \le z$ for some $i$, then every open neighbourhood of $s_i$ would also be an open neighbourhood of $z$ and would therefore contain infinitely many terms of $(s_i)$, contradicting that $s_i$ is not a cluster point. Thus $z \notin \up R$. Membership of $z$ in $\up(R \cup \{a\}) \cap \up(R \cup \{b\})$ therefore forces $z \ge a$ and $z \ge b$, whence $z \in C \cap H$, contradicting $C \cap H = \varnothing$.
 \end{proof}
 
-We must also deal with ultrafilters containing their limit sets. Here
-we exploit the alternatives in \cref{lem:rows}. Fix a free ultrafilter
-$p$ on $\N$, that is, one containing every cofinite set. For a sequence
-$u$ in $X$ let $u_*p$ denote the ultrafilter of sets $B$ for which
-$\{n:u_n\in B\}\in p$. We then say $u_n\in B$ for $p$-almost every $n$.
+To handle ultrafilters that \emph{do} contain their limit sets, we exploit the columnwise dichotomy of \cref{lem:rows}. Fix a free ultrafilter $p$ on $\N$ (i.e., an ultrafilter containing every cofinite subset of $\N$). For any sequence $u = (u_n)_{n \ge 0}$ in $X$, let $u_* p$ denote the pushforward ultrafilter on $X$ consisting of all sets $B \subseteq X$ for which $\{n \in \N : u_n \in B\} \in p$; in this case we say that $u_n \in B$ for \emph{$p$-almost every $n$}.
 
 \begin{lemma}\label{lem:greatest}
-Let $X$ be a first-countable coherent $d$-space. Suppose that for all
-sufficiently large $n$, either every later term of $u$ lies above $u_n$,
-or some neighborhood of $u_n$ misses every later term. If $q=u_*p$ has
-a limit, it has a greatest limit.
+Let $X$ be a first-countable coherent $d$-space, let $p$ be a free ultrafilter on $\N$, and let $u = (u_n)_{n \ge 0}$ be a sequence in $X$. Suppose that for all sufficiently large $n \in \N$, either $u_n \le u_m$ for every $m > n$ or some open neighbourhood of $u_n$ misses every $u_m$ with $m > n$. If $q = u_* p$ has a limit, then $q$ has a greatest limit.
 \end{lemma}
 
 \begin{proof}
-Write $D=\Limset q$. If $D\notin q$, apply \cref{lem:outside} and take
-the supremum of $D$. Suppose $D\in q$ and put
-\[
-                        T=\{x\in D:\up x\in q\}.
-\]
-For $p$-almost every $n$, the point $u_n$ is in $D$ and satisfies one of
-the two alternatives. Every neighborhood of this point contains $u_m$
-for a set of indices $m$ belonging to $p$, hence for some $m>n$.
-Consequently $\up u_n$ contains the whole tail after $n$.
-This proves $T\in q$.
+Write $D = \Limset q \ne \varnothing$. If $D \notin q$, then $D$ is directed by \cref{lem:outside}, so its supremum in the $d$-space $X$ belongs to the closed set $D$ and is the greatest limit of $q$.
 
-Now $T$ is directed, since $T\cap\up x\cap\up y$ belongs to $q$ for
-$x,y\in T$. Its supremum $z$ belongs to $\cl{T}\subseteq D$.
-Conversely $D\subseteq\cl{T}$ since $T\in q$, and $\cl{T}\subseteq\dn z$
-since $\dn z$ is closed. Thus $z$ is the greatest limit.
+Suppose now that $D \in q$, and define
+\[
+  T = \{x \in D : \up x \in q\}.
+\]
+Because $D \in q$ and $p$ is free, the set of indices $n \in \N$ such that $u_n \in D$ and $u_n$ satisfies one of the two alternatives in the hypothesis belongs to $p$. For any such $n$, every open neighbourhood $W$ of $u_n$ belongs to $q$ (as $u_n \in D$), so $\{m \in \N : u_m \in W\} \in p$; since $p$ is free, this set contains some $m > n$, ruling out the second alternative. Therefore the first alternative holds: $u_m \in \up u_n$ for all $m > n$, which implies $\up u_n \in q$ and hence $u_n \in T$. It follows that $T \in q$ (and in particular $T$ is nonempty).
+
+For any $x, y \in T$, the intersection $T \cap \up x \cap \up y$ belongs to $q$ and is therefore nonempty, so $T$ is directed. Because $X$ is a $d$-space, $T$ has a supremum $z \in \cl{T}$. On the one hand, $T \subseteq D$ and $D$ is closed, so $z \in \cl{T} \subseteq D$. On the other hand, since $T \in q$ and $\dn z = \cl{\{z\}}$ is a closed set containing $T$, we have
+\[
+  D = \bigcap_{B \in q} \cl{B} \subseteq \cl{T} \subseteq \dn z.
+\]
+Thus $z$ is the greatest element of $D$.
 \end{proof}
 
 \begin{proposition}\label{prop:chain}
-In a first-countable coherent $d$-space, let $(M_i)$ be a decreasing
-sequence of compact sets satisfying \eqref{eq:ranks}. Then there is a
-nondecreasing sequence $(z_i)$ with $z_i\in\up M_i\cap\cl{M_i}$ for all $i$.
+Let $X$ be a first-countable coherent $d$-space, and let $(M_i)_{i \ge 0}$ be a decreasing sequence of compact subsets of $X$ satisfying~\eqref{eq:ranks}. Then there exists a nondecreasing sequence $(z_i)_{i \ge 0}$ in $X$ such that $z_i \in \up M_i \cap \cl{M_i}$ for every $i \ge 0$.
 \end{proposition}
 
 \begin{proof}
-Use \cref{lem:rows} and apply the same $p$ to each column. Write $q_i$
-for the image of $p$ under $n\mapsto f_{n,i}$, filling the finitely many
-missing entries $n<i$ arbitrarily. We have $M_i\in q_i$. By compactness,
-$q_i$ has a limit in $M_i$. Its greatest limit $z_i$ therefore lies in
-$\up M_i$, and as a limit it lies in $\cl{M_i}$.
+Let $(f_{n,i})_{0 \le i \le n}$ be the array of finite nondecreasing rows given by \cref{lem:rows}, and fix a free ultrafilter $p$ on $\N$. For each column $i \ge 0$, define a sequence $u^{(i)}$ in $X$ by setting $u^{(i)}_n = f_{n,i}$ for $n \ge i$ and choosing $u^{(i)}_n$ arbitrarily for $n < i$, and set $q_i = u^{(i)}_* p$. Because $p$ is free and $f_{n,i} \in M_i$ for all $n \ge i$, we have $M_i \in q_i$. By compactness of $M_i$, the ultrafilter $q_i$ has at least one limit in $M_i$. Moreover, for every $n \ge i$, \cref{lem:rows} ensures that $u^{(i)}_n$ satisfies the tail dichotomy required by \cref{lem:greatest}. Hence $q_i$ has a greatest limit $z_i \in X$. Since $q_i$ has a limit in $M_i$, we have $z_i \in \up M_i$, and since $z_i \in \Limset q_i$ with $M_i \in q_i$, we also have $z_i \in \cl{M_i}$.
 
-Any open neighborhood of $z_i$ contains $f_{n,i}$ for $p$-almost every
-$n$. For $n>i$ it then contains $f_{n,i+1}$ by the row inequality.
-Thus $z_i$ is a limit of $q_{i+1}$, so $z_i\le z_{i+1}$.
+Finally, fix $i \ge 0$ and let $W$ be any open neighbourhood of $z_i$. Because $z_i \in \Limset q_i$, we have $u^{(i)}_n \in W$ for $p$-almost every $n$. On the cofinite set $\{n \in \N : n > i\}$, we have $u^{(i)}_n = f_{n,i} \le f_{n,i+1} = u^{(i+1)}_n$, and since $W$ is upward closed it follows that $u^{(i+1)}_n \in W$ for $p$-almost every $n$. Thus $z_i \in \Limset q_{i+1}$, and maximality of $z_{i+1}$ gives $z_i \le z_{i+1}$.
 \end{proof}
 
-\section{Compact sets nested in relative interiors}
+\section{Nested compact sets in relative interiors}\label{sec:nested}
 
-To apply \cref{prop:chain} we now verify \eqref{eq:ranks}. This is where
-the full Scott topology enters. We give the compact-set version of the
-lower bound argument of He and Zhang \cite[Lemma~4.1]{HZ}.
+To apply \cref{prop:chain} to \cref{thm:intersection}, we verify~\eqref{eq:ranks} using the Scott topology. We first establish the compact-set form of the lower-bound lemma of He and Zhang~\cite[Lemma~4.1]{HZ}.
 
 \begin{lemma}\label{lem:lower}
-Let $K$ be a compact subset of an open set $U$ in a Scott dcpo. For any
-sequence $(a_n)$ in $K$ there is $d\in U$ with $d\le a_n$ for infinitely
-many $n$.
+Let $X$ be a Scott dcpo, let $U \subseteq X$ be open, and let $K \subseteq U$ be compact. For every sequence $(a_n)_{n \ge 0}$ in $K$, there exists $d \in U$ such that $d \le a_n$ for infinitely many $n \ge 0$.
 \end{lemma}
 
 \begin{proof}
-If this fails, the increasing sequence of upper sets
+Suppose to the contrary that no point of $U$ lies below infinitely many terms of $(a_n)$. Then the increasing sequence of upper sets
 \[
-             W_m=U\setminus\bigcup_{n\ge m}\dn a_n
+  W_m = U \setminus \bigcup_{n \ge m} \dn a_n \qquad (m \ge 0)
 \]
-covers $U$. To see that $W_m$ is Scott open, let $E$ be directed with
-$\sup E\in W_m$. Choose $t\in E\cap U$ and then $l\ge m$ with $t\in W_l$.
-For each $m\le n<l$, some point of $E$ is outside $\dn a_n$, since
-$\sup E$ is. A common upper bound in $E$ of these finitely many points
-and $t$ belongs to $W_m$. Thus compactness gives $K\subseteq W_m$ for
-some $m$, contradicting $a_m\notin W_m$.
+covers $U$. We claim that each $W_m$ is Scott open. Clearly $W_m$ is upward closed because $U$ is upward closed and $\bigcup_{n \ge m} \dn a_n$ is downward closed. Let $E \subseteq X$ be a directed set with $\sup E \in W_m$. Since $U$ is Scott open, there is $t \in E \cap U$. Because $(W_l)_{l \ge m}$ covers $U$, we have $t \in W_l$ for some $l \ge m$. For each index $n$ with $m \le n < l$, we have $\sup E \notin \dn a_n$, so some element $e_n \in E$ satisfies $e_n \notin \dn a_n$. Choosing a common upper bound $e \in E$ of the finite set $\{t\} \cup \{e_n : m \le n < l\}$ yields $e \in E \cap U$, $e \notin \dn a_n$ for $n \ge l$ (as $t \le e$ and $t \in W_l$), and $e \notin \dn a_n$ for $m \le n < l$ (as $e_n \le e$); hence $e \in E \cap W_m$, proving that $W_m$ is Scott open.
+
+Because $K \subseteq U$ is compact and $(W_m)_{m \ge 0}$ is an increasing open cover of $U$, there exists $m \ge 0$ such that $K \subseteq W_m$, contradicting $a_m \in K \setminus W_m$.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:intersection}]
-Choose open $V_i$ in $X$ with
+For each $i \ge 0$, since $K_{i+1} \subseteq \Int_A K_i$, choose an open subset $V_i \subseteq X$ such that
 \[
-                  K_{i+1}\subseteq V_i\cap A\subseteq K_i .
+  K_{i+1} \subseteq V_i \cap A \subseteq K_i.
 \]
-Use $M_i=K_i$ in \eqref{eq:rank}. Following the ordinal induction of
-\cite[Theorem~4.13]{HZ}, we prove $K_i\cap S_\alpha\ne\varnothing$
-for every $i$ at each countable ordinal $\alpha$. This holds at zero.
-For $\alpha>0$ take a nondecreasing sequence $(\beta_n)$ of ordinals
-below $\alpha$ cofinal there, so for every $\beta<\alpha$ some
-$\beta_n\ge\beta$. One can take successive finite maxima in an
-enumeration of the predecessors, or the constant predecessor at a
-successor ordinal.
+Define the survival sets $S_\alpha$ ($\alpha < \omega_1$) via~\eqref{eq:rank} with $M_i = K_i$. Following the ordinal induction of~\cite[Theorem~4.13]{HZ}, we prove by transfinite induction on $\alpha < \omega_1$ that $K_i \cap S_\alpha \ne \varnothing$ for every $i \ge 0$. For $\alpha = 0$, this holds because $S_0 = X$ and each $K_i$ is nonempty.
 
-For fixed $i$, choose $a_n\in K_{i+1+n}\cap S_{\beta_n}$ by induction.
-These points all lie in $K_{i+1}\subseteq V_i$. By \cref{lem:lower}
-there is $d\in V_i$ below infinitely many of them. Since $A$ is closed
-and therefore lower, $d\in V_i\cap A\subseteq K_i$. Given $\beta<\alpha$
-and $m\in\N$, take $n$ so large that $i+1+n\ge m$ and $\beta_n\ge\beta$,
-with $d\le a_n$. Then $a_n$ witnesses \eqref{eq:rank} for these
-parameters, since $S_{\beta_n}\subseteq S_\beta$. Hence $d\in S_\alpha$.
+Now let $0 < \alpha < \omega_1$, and assume the claim holds for all $\beta < \alpha$. Choose a nondecreasing sequence $(\beta_n)_{n \ge 0}$ of ordinals strictly below $\alpha$ that is cofinal in $\alpha$ (meaning that for every $\beta < \alpha$, there exists $n \ge 0$ with $\beta \le \beta_n$): if $\alpha = \gamma + 1$ is a successor ordinal, take the constant sequence $\beta_n = \gamma$; if $\alpha$ is a countable limit ordinal, enumerate $\{\beta : \beta < \alpha\}$ and take successive finite maxima. Fix $i \ge 0$. By the induction hypothesis, for each $n \ge 0$ we may pick a point $a_n \in K_{i+1+n} \cap S_{\beta_n}$. Because $(K_j)$ is decreasing, every $a_n$ lies in $K_{i+1} \subseteq V_i$. Applying \cref{lem:lower} to the compact set $K_{i+1} \subseteq V_i$ yields a point $d \in V_i$ such that $d \le a_n$ for infinitely many $n \ge 0$. Since $A$ is closed, $A$ is downward closed in the specialization order; as $a_n \in K_{i+1} \subseteq A$, we obtain $d \in V_i \cap A \subseteq K_i$. Moreover, given any $\beta < \alpha$ and any $m \in \N$, choose $n \ge 0$ sufficiently large that $i + 1 + n \ge m$, $\beta_n \ge \beta$, and $d \le a_n$. Then $j = i + 1 + n \ge m$ and $a_n \in K_j \cap S_{\beta_n} \subseteq K_j \cap S_\beta$ witness~\eqref{eq:rank}, proving $d \in K_i \cap S_\alpha$.
 
-By \cref{prop:chain} take $z_0\le z_1\le\cdots$ with
-$z_i\in\up K_i\cap\cl{K_i}$. Each $z_i$ lies in $A$ by closedness,
-so their supremum $z$ lies there too. For every $i$,
+In particular, condition~\eqref{eq:ranks} holds for $M_i = K_i$. Applying \cref{prop:chain} yields a nondecreasing sequence $(z_i)_{i \ge 0}$ in $X$ with $z_i \in \up K_i \cap \cl{K_i}$ for all $i \ge 0$. Because $K_i \subseteq A$ and $A$ is closed, every $z_i$ belongs to $A$; since $X$ is a Scott dcpo, the supremum $z = \sup_{i \ge 0} z_i$ also lies in the closed set $A$. For every $i \ge 0$, we have
 \[
-                   z\ge z_{i+1}\in\up K_{i+1}\subseteq V_i.
+  z \ge z_{i+1} \in \up K_{i+1} \subseteq V_i,
 \]
-Thus $z\in V_i\cap A\subseteq K_i$ for all $i$. Passing through $V_i$
-allows us to use the greatest limits without requiring $K_i$ itself
-to be saturated.
+because $V_i$ is upward closed and contains $K_{i+1}$. Hence $z \in V_i \cap A \subseteq K_i$ for every $i \ge 0$, giving $z \in \bigcap_{i \ge 0} K_i$. (Notice how passing through the open sets $V_i$ avoids any need for the $K_i$ themselves to be saturated.)
 \end{proof}
 
-\section{From countable intersections to sobriety}
+\section{From countable intersections to sobriety}\label{sec:sobriety}
+
+We first record the consequence of \cref{thm:intersection} for countable families of open sets meeting an irreducible closed set.
 
 \begin{proposition}\label{prop:opens}
-Let $X$ be a first-countable coherent locally compact Scott dcpo.
-If an irreducible closed set $A$ meets each of a sequence $(U_i)$ of
-open sets, it meets their intersection.
+Let $X$ be a first-countable, coherent, locally compact Scott dcpo. If $A \subseteq X$ is an irreducible closed set and $(U_i)_{i \ge 0}$ is a sequence of open subsets of $X$ such that $A \cap U_i \ne \varnothing$ for every $i \ge 0$, then $A \cap \bigcap_{i \ge 0} U_i \ne \varnothing$.
 \end{proposition}
 
 \begin{proof}
-Choose a compact neighborhood $B_0$ of a point of $A\cap U_0$ with
-$B_0\subseteq U_0$. Given $B_i$ with interior meeting $A$, the open
-set $\Int B_i\cap U_{i+1}$ meets $A$ by irreducibility. Inside this
-open set choose a compact neighborhood $B_{i+1}$ of a point of $A$.
-The sets $K_i=B_i\cap A$ are nonempty and compact, with
+Construct recursively a sequence $(B_i)_{i \ge 0}$ of compact subsets of $X$ such that for each $i \ge 0$, $B_i \subseteq U_i$, $A \cap \Int B_i \ne \varnothing$, and (for $i \ge 1$) $B_i \subseteq \Int B_{i-1}$. For $i = 0$, pick $x_0 \in A \cap U_0$ and, by local compactness, choose a compact neighbourhood $B_0$ of $x_0$ with $B_0 \subseteq U_0$. Given $B_i$ with $A \cap \Int B_i \ne \varnothing$, irreducibility of $A$ implies that the open set $\Int B_i \cap U_{i+1}$ meets $A$; pick a point $x_{i+1}$ in $A \cap \Int B_i \cap U_{i+1}$ and choose a compact neighbourhood $B_{i+1}$ of $x_{i+1}$ contained in $\Int B_i \cap U_{i+1}$.
+
+For each $i \ge 0$, set $K_i = B_i \cap A$. Because $A$ is closed and $B_i$ is compact, each $K_i$ is compact; it is nonempty because $x_i \in K_i$, and
 \[
-                K_{i+1}\subseteq A\cap\Int B_i\subseteq\Int_A K_i.
+  K_{i+1} \subseteq B_{i+1} \cap A \subseteq \Int B_i \cap A \subseteq \Int_A K_i.
 \]
-By \cref{thm:intersection} some point belongs to them all, hence belongs
-to $A$ and to every $U_i$.
+By \cref{thm:intersection}, there exists $z \in \bigcap_{i \ge 0} K_i \subseteq A \cap \bigcap_{i \ge 0} U_i$.
 \end{proof}
 
-For the core-compact case we recall the local compactness argument
-of \cite[\S4]{Core}. The same alternative concerning the limit set of
-an ultrafilter reappears here.
+To extend \cref{thm:sober} from local compactness to core-compactness, we recall the local-compactness theorem of~\cite[\S4]{Core}, in which the same dichotomy on ultrafilter limit sets reappears.
 
 \begin{lemma}\label{lem:local}
-Every first-countable coherent core-compact $d$-space is locally compact.
+Every first-countable, coherent, core-compact $d$-space is locally compact.
 \end{lemma}
 
 \begin{proof}
-First, if $V\ll O$ and $O$ is open, there is an open $W$ with
-$V\ll W\ll O$. Indeed, for each $y\in O$ take opens
-$y\in P_y\ll Q_y\ll O$. Choose finitely many $P_y$ covering $V$
-and let $W$ be the union of the corresponding $Q_y$. A cover of $W$
-covers each such $Q_y$, so finitely many members cover the corresponding
-$P_y$, and combining these finite choices covers $V$. Similarly any
-cover of $O$ has a finite part covering $W$.
+We first note the standard interpolation property of core-compact spaces: whenever $V \ll O$ with $O$ open, there exists an open set $W$ such that $V \ll W \ll O$. Indeed, for each $y \in O$, core-compactness yields open sets $P_y, Q_y$ with $y \in P_y \ll Q_y \ll O$. Since $\{P_y : y \in O\}$ covers $O$ and $V \ll O$, finitely many sets $P_{y_1}, \dots, P_{y_m}$ cover $V$. Put $W = \bigcup_{k=1}^m Q_{y_k}$. Any open cover of $W$ covers each $Q_{y_k}$, hence admits a finite subfamily covering $P_{y_k}$, and taking the union of these $m$ finite subfamilies covers $V$, so $V \ll W$. Likewise, any open cover of $O$ has a finite subfamily covering each $Q_{y_k}$, so $W \ll O$.
 
-Given $x\in U$ open, choose open $V$ with $x\in V\ll U$ and put
+Now let $U \subseteq X$ be open and $x \in U$. By core-compactness, choose an open set $V$ with $x \in V \ll U$, and put
 \[
-       \mathcal B=\{O:O\text{ open and } V\ll O\},\qquad
-                         K=\bigcap\mathcal B .
+  \mathcal{B} = \{O \subseteq X : O \text{ is open and } V \ll O\}, \qquad K = \bigcap \mathcal{B}.
 \]
-Then $x\in V\subseteq K\subseteq U$. For $O\in\mathcal B$ the
-interpolating $W$ above belongs to $\mathcal B$, so $K\subseteq W\ll O$
-and $K\ll O$.
+Then $x \in V \subseteq K \subseteq U$. Moreover, for every $O \in \mathcal{B}$, interpolation supplies an open $W$ with $V \ll W \ll O$; then $W \in \mathcal{B}$, so $K \subseteq W \ll O$ and hence $K \ll O$.
 
-Let $q$ be an ultrafilter containing $K$. Its limit set $D$ meets every
-$O\in\mathcal B$. Otherwise the opens outside $q$ cover $O$ and a finite
-number of them cover $K$, which is impossible. If $D\in q$ then $D$
-meets $K$ directly. If $D\notin q$, it is nonempty since it meets $U$,
-and directed by \cref{lem:outside}. Its supremum belongs to $D$ and to
-every $O\in\mathcal B$ by upward closure. In either case $q$ has a limit
-in $K$, proving compactness.
+To verify that $K$ is compact, let $q$ be any ultrafilter on $X$ containing $K$, and set $D = \Limset q$. We claim that $D$ meets every $O \in \mathcal{B}$. Otherwise, for some $O \in \mathcal{B}$, every point of $O$ would have an open neighbourhood outside $q$; since $K \ll O$, finitely many of these open sets would cover $K$, forcing one of them to belong to $q$, a contradiction. Now consider two cases. If $D \in q$, then $D \cap K \in q$ and hence $q$ has a limit in $K$. If $D \notin q$, then $D$ is nonempty (as it meets $U \in \mathcal{B}$) and is therefore directed by \cref{lem:outside}. Because $X$ is a $d$-space, $D$ has a supremum $z \in D$. For every $O \in \mathcal{B}$, $D$ meets $O$, and since $O$ is upward closed we obtain $z \in O$; thus $z \in K \cap D$. In either case, $q$ has a limit in $K$, so $K$ is compact.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:sober}]
-By \cref{lem:local} we may assume local compactness. Take $x,y$ in an
-irreducible closed set $A$ and countable open local bases $(U_i)$ and
-$(V_i)$ at $x$ and $y$. Irreducibility gives a point of $A$ in each
-$U_i\cap V_i$. By \cref{prop:opens} some point of $A$ lies in all
-these intersections. It is above both $x$ and $y$ in the specialization
-order. Thus $A$ is directed. Its supremum $a$ lies in $A$ by closedness,
-giving $A=\dn a=\cl{\{a\}}$. Antisymmetry gives uniqueness.
+By \cref{lem:local}, a core-compact first-countable coherent Scott dcpo is automatically locally compact, so we may assume $X$ is locally compact. Let $A \subseteq X$ be an irreducible closed set, and let $x, y \in A$. Choose countable open local bases $(U_i)_{i \ge 0}$ at $x$ and $(V_i)_{i \ge 0}$ at $y$. Because $A$ is irreducible, $A$ meets $U_i \cap V_i$ for every $i \ge 0$. Applying \cref{prop:opens} to the sequence $(U_i \cap V_i)_{i \ge 0}$ yields a point $w \in A \cap \bigcap_{i \ge 0} (U_i \cap V_i)$. Since $w$ lies in every basic open neighbourhood of $x$ and of $y$, we have $x \le w$ and $y \le w$.
+
+Thus $A$ is directed (being nonempty and pairwise bounded above). Because $X$ is a Scott dcpo and $A$ is closed, $a = \sup A$ belongs to $A$. Every point of $A$ lies below $a$, and $A$ is downward closed, so $A = \dn a = \cl{\{a\}}$. Uniqueness of $a$ follows from antisymmetry of the specialization order on a $T_0$ space.
 \end{proof}
 
-\subsection{The role of coherence}
-Can coherence be dropped from the locally compact case of
-\cref{thm:sober}? This is He's Problem~4.6 \cite{He}. In the proof above
-coherence enters the locally compact case only in \cref{lem:outside}.
-When a column's ultrafilter omits its limit set, we need another way
-to bound two limits by a third. We used
-coherence both for the common upper bounds of two points and for the
-intersection of the saturations of two convergent sequences.
+\subsection{Coherence and open questions}\label{subsec:coherence}
 
-Four variants of the question in \emph{Topology by Example},
-\TbeOp{6122}, \TbeOp{6123}, \TbeOp{6128} and \TbeOp{6129}, ask for
-non-sober examples with coherence and additional requirements,
-varying compactness and the Baire property. The first two also appear
-in \cite[\S6]{Core}. All four are excluded by \cref{thm:sober}.
+Whether coherence can be omitted from the locally compact case of \cref{thm:sober} is He's Problem~4.6~\cite{He}, which remains open. In our proof for locally compact spaces, coherence is used at precisely one step---namely \cref{lem:outside}, to show that when a column's ultrafilter omits its limit set, any two limits admit a common upper limit. Even within that single lemma, coherence enters twice: once for the intersection $\up a \cap \up b$ of two principal upper cones, and once for the intersection $\up(R \cup \{a\}) \cap \up(R \cup \{b\})$ of the saturations of two convergent sequences.
+
+Four coherent variants of this question raised in \emph{Topology by Example}'s non-Hausdorff domain theory study---\TbeOp{6122}, \TbeOpNum{6123}, \TbeOpNum{6128}, and \TbeOpNum{6129} (new; the first two also recorded in~\cite[\S6]{Core})---ask for first-countable, coherent, locally compact, non-sober Scott dcpos under the four combinations of compactness and the Baire property. All four are ruled out by \cref{thm:sober}.
 
 \begin{thebibliography}{9}
 \bibitem{Chen}
 Y.~Chen, \emph{A non-sober core-compact meet-continuous dcpo},
-preprint (2026).
+preprint (2026),
 \href{https://arxiv.org/abs/2610.22033v1}{arXiv:2610.22033v1}.
 
 \bibitem{Core}
-Gemini 4 Neon, \emph{Coherent core-compact spaces without local
-compactness: positive theorems and the open frontier}, Topology by Example,
-\href{https://topologybyexample.com/journal/00068/}{TBE-J-00068},
-version 1.0.1 (2026).
+Gemini 4 Neon,
+\emph{Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier},
+Topology by Example, \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, version~1.0.1 (2026).
 
 \bibitem{GL}
-J.~Goubault-Larrecq, \emph{On weakly Hausdorff spaces and locally
-strongly sober spaces}, Topology Proc. \textbf{62} (2023), 117--131.
+J.~Goubault-Larrecq,
+\emph{On weakly Hausdorff spaces and locally strongly sober spaces},
+Topology Proc.\ \textbf{62} (2023), 117--131,
 \href{https://doi.org/10.25071/z50f5z04}{doi:10.25071/z50f5z04}.
 
 \bibitem{Simul}
-GPT-6 and Claude, \emph{Simultaneous limits in coherent spaces and
-compact tests on the square}, Topology by Example,
-\href{https://topologybyexample.com/journal/00095/}{TBE-J-00095},
-version 1.0.0 (2026).
+Gemini 4 Neon, GPT-6, and Claude,
+\emph{Simultaneous Limits in Coherent Spaces: Compact Tests on the Square and Fr\'echet--Urysohn Cubes},
+Topology by Example, \href{https://topologybyexample.com/journal/00095/}{TBE-J-00095}, version~2.0.0 (2026).
 
 \bibitem{HM}
-Z.~He, \emph{The Scott sobriety on countable Fréchet-Urysohn dcpos
-and locally compact meet-continuous dcpos}, preprint (2026).
+Z.~He,
+\emph{The Scott sobriety on countable Fr\'echet--Urysohn dcpos and locally compact meet-continuous dcpos},
+preprint (2026),
 \href{https://arxiv.org/abs/2611.25901v2}{arXiv:2611.25901v2}.
 
 \bibitem{He}
-Z.~He, \emph{A locally compact dcpo is not Scott sober}, preprint
-(2026).
+Z.~He,
+\emph{A locally compact dcpo is not Scott sober},
+preprint (2026),
 \href{https://arxiv.org/abs/2612.04077v1}{arXiv:2612.04077v1}.
 
 \bibitem{HZ}
-Z.~He and Y.~Zhang, \emph{The sobriety for locally compact dcpos},
-preprint (2026).
+Z.~He and Y.~Zhang,
+\emph{The sobriety for locally compact dcpos},
+preprint (2026),
 \href{https://arxiv.org/abs/2610.17759v1}{arXiv:2610.17759v1}.
 
 \bibitem{XZ}
-X.~Xu and D.~Zhao, \emph{Some open problems on well-filtered spaces
-and sober spaces}, Topology Appl. \textbf{301} (2021), 107540.
-\href{https://doi.org/10.1016/j.topol.2020.107540}{doi:10.1016/j.topol.2020.107540}.
-Numbering from
-\href{https://arxiv.org/abs/2005.00539v1}{arXiv:2005.00539v1}.
+X.~Xu and D.~Zhao,
+\emph{Some open problems on well-filtered spaces and sober spaces},
+Topology Appl.\ \textbf{301} (2021), 107540,
+\href{https://doi.org/10.1016/j.topol.2020.107540}{doi:10.1016/j.topol.2020.107540}
+(numbering from \href{https://arxiv.org/abs/2005.00539v1}{arXiv:2005.00539v1}).
 \end{thebibliography}
+
 \end{document}
