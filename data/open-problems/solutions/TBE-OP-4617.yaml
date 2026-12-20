@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4617
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TrivialRemainderActions.proper
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+points: 10
+notes: >-
+  Under PFA, consistent relative to a supercompact cardinal, every autohomeomorphism
+  of ℕ* is trivial. Applying this to a map and its inverse gives Rudin–Keisler
+  equivalence at every point. The required exceptional set is empty. The opposite
+  direction still requires a model separating the two classes at some regular κ.

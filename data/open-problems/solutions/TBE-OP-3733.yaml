@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3733
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TrivialRemainderActions.ideal
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  Under PFA, consistent relative to a supercompact cardinal, every autohomeomorphism
+  of ℕ* is trivial. A cofinite set of triviality bounds all subsets modulo finite
+  sets. The opposite side requires all maps somewhere trivial and a failure of the
+  stated P-ideal property.
