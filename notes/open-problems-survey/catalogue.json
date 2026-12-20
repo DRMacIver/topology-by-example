@@ -110726,7 +110726,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 8, p. 16",
       "axioms_or_forcing_note": "ZFC. Positive answer implies Question 7.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "This is equivalent to TBE-OP-3085. Adjoin a net of isolated points at each point of the domain and assign compact convex hulls of finite subsets of its value along the net. The larger domain is collectionwise normal, and a continuous selection restricts to the original domain.",
       "rank": 3843,
       "id": "TBE-OP-3849"
     },
@@ -317884,12 +317884,12 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 5(b), p. 723 (follow-up to TBE-OP-1257 with the printed conclusion)",
       "axioms_or_forcing_note": "Stated as the implication from 2^{aleph_0} < 2^{aleph_1}; a model question, answered by a model of 2^{aleph_0} < 2^{aleph_1} in which the conclusion fails.",
-      "status_notes": "Follow-up to TBE-OP-1257, whose statement asks only that closed discrete subsets be countable; this entry has the printed conclusion, collectionwise normality, and the printed hypothesis. The source records that 2^ℵ₀ < 2^ℵ₁ together with a bound on 2^ℵ₁ below ℵ_ω₁ gives a positive answer (Steprāns and Watson), and that MA + ¬CH gives counterexamples (here the Niemytzki plane over a Q-set of size ℵ₁, which has an uncountable closed discrete set), but MA + ¬CH implies 2^ℵ₀ = 2^ℵ₁; whether 2^ℵ₀ < 2^ℵ₁ alone suffices is the question. Restated 2026-12-14 from the plain conclusion to the question as posed; the waived award for the plain conclusion's negation (Model 7a) was withdrawn, since that model does not satisfy the hypothesis.",
+      "status_notes": "Under CH the strict inequality holds by Cantor’s theorem. The separation quotient of the space used for TBE-OP-0732 is a separable first-countable T₃ space. Countable compactness implies countable paracompactness, while failure of normality rules out collectionwise normality. This refutes the conditional statement even with first countability. The example has no uncountable closed discrete subspace, so it does not refute the weaker conclusion in TBE-OP-1257. The previous award for the unconditional negation was withdrawn when the hypothesis was restored on 2026-12-14.",
       "rank": 11113,
       "id": "TBE-OP-11160",
       "follow_up_to": "TBE-OP-1257",
       "difficulty": "D4",
-      "difficulty_reason": "The Steprāns–Watson argument needs the bound on 2^ℵ₁, and the known counterexamples come from models with 2^ℵ₀ = 2^ℵ₁; no model of 2^ℵ₀ < 2^ℵ₁ with a counterexample is known.",
+      "difficulty_reason": "The earlier counterexample under MA and the failure of CH does not satisfy the strict inequality. The counterexample under CH instead exploits the distinction between normality and countable extent.",
       "model_question": "consistent_not"
     },
     {
