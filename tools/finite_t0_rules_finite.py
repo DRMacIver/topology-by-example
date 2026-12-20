@@ -234,17 +234,29 @@ def transitive_reps(gens: int, rels: Sequence[Word], degrees: Sequence[int] = (2
                     perms += [p, inv[p]]
                 if all(act(perms, w, i) == i for w in rels for i in range(k)) and transitive(perms, k):
                     yield perms
-    rng = rng or random.Random(0)
-    for _ in range(random_tries):
-        k = rng.choice(list(random_degrees))
-        perms = []
-        for _g in range(gens):
-            p = list(range(k))
-            rng.shuffle(p)
-            p = tuple(p)
-            perms += [p, tuple(sorted(range(k), key=lambda i: p[i]))]
-        if all(act(perms, w, i) == i for w in rels for i in range(k)) and transitive(perms, k):
-            yield perms
+    if random_tries > 0:
+        try:
+            from topology_by_example._query import random_transitive_reps as _native_random_reps
+        except ImportError:
+            _native_random_reps = None
+        if _native_random_reps is not None and gens > 0 and all(1 <= k <= 64 for k in random_degrees):
+            seed = (rng.getrandbits(64) if rng is not None else 0x9e3779b97f4a7c15) or 1
+            for raw_perms in _native_random_reps(
+                gens, [list(w) for w in rels], list(random_degrees), random_tries, seed
+            ):
+                yield [tuple(p) for p in raw_perms]
+            return
+        rng = rng or random.Random(0)
+        for _ in range(random_tries):
+            k = rng.choice(list(random_degrees))
+            perms = []
+            for _g in range(gens):
+                p = list(range(k))
+                rng.shuffle(p)
+                p = tuple(p)
+                perms += [p, tuple(sorted(range(k), key=lambda i: p[i]))]
+            if all(act(perms, w, i) == i for w in rels for i in range(k)) and transitive(perms, k):
+                yield perms
 
 
 def transitive(perms: list, k: int) -> bool:

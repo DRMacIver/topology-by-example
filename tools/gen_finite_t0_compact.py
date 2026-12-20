@@ -315,11 +315,23 @@ def _plan() -> Plan:
     # A disconnected seed can serve many targets when paired with a
     # connected one. Prefer many new rows and small certificates.
     options = {}
-    for w in sorted(data.keys() - seeds):
-        gains = {w}
-        for x in primary:
-            gains.update(unions.candidates({w: data[w], x: data[x]}))
-        options[w] = missing & closure(gains)
+    cand_ws = sorted(data.keys() - seeds)
+    try:
+        from topology_by_example._query import unions_pair_gains_closed as _native_pair_gains
+    except ImportError:
+        _native_pair_gains = None
+    if _native_pair_gains is not None and cand_ws:
+        w_items = [(w, data[w][0], data[w][1]) for w in cand_ws]
+        p_items = [(x, data[x][0], data[x][1]) for x in primary]
+        closed_list = _native_pair_gains(w_items, p_items, unions.BOTH, unions.EITHER)
+        for w, closed in zip(cand_ws, closed_list, strict=True):
+            options[w] = missing.intersection(closed)
+    else:
+        for w in cand_ws:
+            gains = {w}
+            for x in primary:
+                gains.update(unions.candidates({w: data[w], x: data[x]}))
+            options[w] = missing & closure(gains)
     while missing and options:
         best = max(options, key=lambda w: (len(options[w] & missing) / data[w][0] ** 0.7, -w))
         if not options[best] & missing:

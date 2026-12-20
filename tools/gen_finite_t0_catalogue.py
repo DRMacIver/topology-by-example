@@ -154,6 +154,8 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             below |= mask & ~(1 << i)
         costs[w] = len(down), len(down) - below.bit_count()
 
+    ds_index = None
+
     def offer(w: int | None, n: int, m: int, edges: dict,
               source: int | tuple[int, int] | compact.doubles.Source) -> None:
         if w is None or w in roots or n > LIMIT or (n, m) >= costs.get(w, (LIMIT + 1, 0)):
@@ -163,6 +165,8 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             group.pop(w, None)
         edges[w] = source
         costs[w] = n, m
+        if ds_index is not None:
+            ds_index.note_cost(w, n, m)
         queue.append(w)
 
     allowed = p.words()
@@ -203,6 +207,11 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
         if _NativeDistinctSumIndex is not None
         else None
     )
+    if ds_index is not None:
+        for w, (cn, cm) in costs.items():
+            ds_index.note_cost(w, cn, cm)
+        for r in roots:
+            ds_index.note_cost(r, 0, 0)
 
     def combine(a: int, b: int) -> None:
         w = distinct_sum(a, b)

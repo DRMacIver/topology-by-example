@@ -158,6 +158,12 @@ def reverse_inclusion(masks: Iterable[int]) -> Order:
 
 
 def is_rigid(order: Order) -> bool:
+    try:
+        from topology_by_example._query import poset_is_rigid as _native_is_rigid
+    except ImportError:
+        _native_is_rigid = None
+    if _native_is_rigid is not None:
+        return bool(_native_is_rigid(len(order), order, upper_sets(order)))
     identity = tuple(range(len(order)))
     return all(g == identity for g in automorphisms(order, upper_sets(order)))
 

@@ -408,6 +408,93 @@ pub fn transitive_reps(
     found
 }
 
+/// Random transitive permutation representations into `S_k` for `k in degrees`
+/// (`tools/finite_t0_rules_finite.py::transitive_reps` random phase).
+pub fn random_transitive_reps(
+    gens: usize,
+    rels: &[Vec<u32>],
+    degrees: &[usize],
+    tries: usize,
+    seed: u64,
+) -> Vec<Vec<Vec<u8>>> {
+    if gens == 0 || degrees.is_empty() || tries == 0 {
+        return Vec::new();
+    }
+    let mut state = if seed == 0 { 0x9e37_79b9_7f4a_7c15u64 } else { seed };
+    let mut next_u64 = || -> u64 {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        state
+    };
+    let mut found = Vec::new();
+    let max_k = degrees.iter().copied().max().unwrap_or(0);
+    let mut perms: Vec<Vec<u8>> = (0..2 * gens).map(|_| vec![0u8; max_k]).collect();
+    for _ in 0..tries {
+        let k = degrees[(next_u64() as usize) % degrees.len()];
+        if k == 0 || k > 64 {
+            continue;
+        }
+        for g in 0..gens {
+            let p = &mut perms[2 * g];
+            for i in 0..k {
+                p[i] = i as u8;
+            }
+            for i in (1..k).rev() {
+                let j = (next_u64() as usize) % (i + 1);
+                p.swap(i, j);
+            }
+            // Compute inverse in perms[2*g + 1]
+            let (lo, hi) = perms.split_at_mut(2 * g + 1);
+            let fwd = &lo[2 * g];
+            let inv = &mut hi[0];
+            for i in 0..k {
+                inv[fwd[i] as usize] = i as u8;
+            }
+        }
+        let mut ok = true;
+        'rel: for w in rels {
+            for start in 0..k {
+                let mut cur = start;
+                for &letter in w {
+                    cur = perms[letter as usize][cur] as usize;
+                }
+                if cur != start {
+                    ok = false;
+                    break 'rel;
+                }
+            }
+        }
+        if !ok {
+            continue;
+        }
+        let full_mask: u64 = if k == 64 { !0u64 } else { (1u64 << k) - 1 };
+        let mut seen = 1u64;
+        let mut frontier = 1u64;
+        while frontier != 0 && seen != full_mask {
+            let mut next = 0u64;
+            let mut f = frontier;
+            while f != 0 {
+                let i = f.trailing_zeros() as usize;
+                f &= f - 1;
+                for p in &perms {
+                    let dst = p[i] as usize;
+                    let bit = 1u64 << dst;
+                    if (seen & bit) == 0 {
+                        seen |= bit;
+                        next |= bit;
+                    }
+                }
+            }
+            frontier = next;
+        }
+        if seen == full_mask {
+            found.push(perms.iter().map(|p| p[..k].to_vec()).collect());
+        }
+    }
+    found
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

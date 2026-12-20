@@ -347,6 +347,12 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::poset_reduced_homology, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::poset_reduced_homology_adj, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::unions_candidates, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::unions_pair_gains_closed, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::lazy_cover_round, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_is_rigid, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_decoration_flags, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::random_transitive_reps, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::simplify_presentation, m)?)?;
     m.add_class::<kernels::PyDistinctSumIndex>()?;
     m.add_function(wrap_pyfunction!(kernels::count_finite_sums, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::lp_feasible, m)?)?;

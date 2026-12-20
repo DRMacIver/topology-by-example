@@ -1052,6 +1052,9 @@ pub struct DistinctSumIndex {
     connected: FxHashMap<u32, (u32, u32, u32)>,
     partners_keys: Vec<u32>,
     partners: FxHashMap<u32, (u32, u32, u32)>,
+    /// Optional best known `(n, m)` cost per target word `w` so dominated offers are filtered
+    /// out before crossing back to Python.
+    best: FxHashMap<u32, (u32, u32)>,
 }
 
 impl DistinctSumIndex {
@@ -1066,6 +1069,17 @@ impl DistinctSumIndex {
             connected: FxHashMap::default(),
             partners_keys: Vec::new(),
             partners: FxHashMap::default(),
+            best: FxHashMap::default(),
+        }
+    }
+
+    pub fn note_cost(&mut self, w: u32, n: u32, m: u32) {
+        match self.best.get_mut(&w) {
+            Some(cur) if (n, m) < *cur => *cur = (n, m),
+            None => {
+                self.best.insert(w, (n, m));
+            }
+            _ => {}
         }
     }
 
@@ -1111,9 +1125,13 @@ impl DistinctSumIndex {
             if improved {
                 for &pk in &self.partners_keys {
                     let &(ny, my, y) = &self.partners[&pk];
-                    if n + ny <= self.limit {
+                    let ns = n + ny;
+                    if ns <= self.limit {
                         if let Some(w) = self.distinct_sum(x, y) {
-                            offers.push((w, n + ny, m + my, x, y));
+                            let ms = m + my;
+                            if self.best.get(&w).is_none_or(|&b| (ns, ms) < b) {
+                                offers.push((w, ns, ms, x, y));
+                            }
                         }
                     }
                 }
@@ -1137,9 +1155,13 @@ impl DistinctSumIndex {
         if improved_p {
             for &ck in &self.connected_keys {
                 let &(ny, my, y) = &self.connected[&ck];
-                if ny + n <= self.limit {
+                let ns = ny + n;
+                if ns <= self.limit {
                     if let Some(w) = self.distinct_sum(y, x) {
-                        offers.push((w, ny + n, my + m, y, x));
+                        let ms = my + m;
+                        if self.best.get(&w).is_none_or(|&b| (ns, ms) < b) {
+                            offers.push((w, ns, ms, y, x));
+                        }
                     }
                 }
             }
@@ -1214,6 +1236,540 @@ pub fn compact_closure(words: &[u32], connected_only: bool, rigidify: bool) -> V
         .collect();
     seen.extend(caps);
     seen.into_iter().collect()
+}
+
+/// For each `(w, nw, ew)` in `w_items`, compute the union of `w` and all words reachable by
+/// pairing `w` with any `(x, nx, ex)` in `primary_items` (exact batch equivalent of calling
+/// `unions.candidates({w: data[w], x: data[x]})` for each `x in primary` in
+/// `tools/gen_finite_t0_compact.py::_plan`), closed under `compact_closure(..., true, true)`.
+pub fn unions_pair_gains_closed(
+    w_items: &[(u32, i32, i32)],
+    primary_items: &[(u32, i32, i32)],
+    both_mask: u32,
+    either_mask: u32,
+) -> Vec<Vec<u32>> {
+    const CONN_BIT: u32 = 1 << 13;
+    const FAIL_EITHER: u32 = 1 << 20;
+    const FAIL_BOTH: u32 = 1 << 7;
+    const EULER_BIT: u32 = 1 << 31;
+
+    w_items
+        .iter()
+        .map(|&(w, nw, ew)| {
+            let mut gains: Vec<u32> = Vec::with_capacity(64);
+            gains.push(w);
+            for &(x, nx, ex) in primary_items {
+                if x == w {
+                    continue;
+                }
+                // Match `sorted({w, x}, key=lambda v: -data[v][0])` (Python sort is stable;
+                // dict insertion order has `w` first, `x` second, so ties keep `(w, x)`).
+                let (a, na, ea, b, nb, eb) = if nw >= nx {
+                    (w, nw, ew, x, nx, ex)
+                } else {
+                    (x, nx, ex, w, nw, ew)
+                };
+                let invariant = (a & CONN_BIT) != 0 && na > nb;
+                if !invariant && (((a | b) & FAIL_EITHER) != 0 || ((a & b) & FAIL_BOTH) != 0) {
+                    continue;
+                }
+                let word = (a & b & both_mask)
+                    | ((a | b) & either_mask)
+                    | if ea + eb == 0 { EULER_BIT } else { 0 };
+                gains.push(word);
+            }
+            compact_closure(&gains, false, true)
+        })
+        .collect()
+}
+
+/// One round of weighted lazy greedy set cover + reverse delete over `rows` (`u32` bit vectors)
+/// and `candidates` (each a slice of `(coord, polarity)` literals), matching
+/// `tools/gen_finite_t0_upper_bound_full.py::lazy_cover`.
+pub fn lazy_cover_round(
+    rows: &[u32],
+    candidates: &[Vec<(u8, bool)>],
+    costs: &[f64],
+    n_coords: usize,
+) -> Result<Vec<usize>, String> {
+    use std::cmp::Ordering;
+    use std::collections::BinaryHeap;
+
+    #[derive(Clone, Copy)]
+    struct Entry {
+        neg_ratio: f64,
+        idx: usize,
+    }
+    impl PartialEq for Entry {
+        fn eq(&self, other: &Self) -> bool {
+            self.neg_ratio.to_bits() == other.neg_ratio.to_bits() && self.idx == other.idx
+        }
+    }
+    impl Eq for Entry {}
+    impl PartialOrd for Entry {
+        fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+            Some(self.cmp(other))
+        }
+    }
+    impl Ord for Entry {
+        fn cmp(&self, other: &Self) -> Ordering {
+            // Min-heap on (neg_ratio, idx): smaller neg_ratio (larger gain/cost) pops first,
+            // ties broken by smaller idx.
+            other
+                .neg_ratio
+                .total_cmp(&self.neg_ratio)
+                .then_with(|| other.idx.cmp(&self.idx))
+        }
+    }
+
+    let nrows = rows.len();
+    let nw = nrows.div_ceil(64);
+    if nrows == 0 {
+        return Ok(Vec::new());
+    }
+    let last_mask = if nrows % 64 == 0 {
+        !0u64
+    } else {
+        (1u64 << (nrows % 64)) - 1
+    };
+
+    // false_of[2*c + 0] = rows where coord c is 0 (falsifies (c, True))
+    // false_of[2*c + 1] = rows where coord c is 1 (falsifies (c, False))
+    let mut false_of = vec![0u64; 2 * n_coords * nw];
+    for (j, &r) in rows.iter().enumerate() {
+        let w = j >> 6;
+        let bit = 1u64 << (j & 63);
+        for c in 0..n_coords {
+            let slot = if ((r >> c) & 1) != 0 { 2 * c + 1 } else { 2 * c };
+            false_of[slot * nw + w] |= bit;
+        }
+    }
+
+    // Build exclusion bitset for each candidate clause.
+    let nc = candidates.len();
+    let mut ex = vec![0u64; nc * nw];
+    let mut heap = BinaryHeap::with_capacity(nc);
+    for (ci, cl) in candidates.iter().enumerate() {
+        let dst = &mut ex[ci * nw..(ci + 1) * nw];
+        for w in 0..nw {
+            dst[w] = if w + 1 == nw { last_mask } else { !0u64 };
+        }
+        for &(coord, pol) in cl {
+            let slot = 2 * (coord as usize) + usize::from(!pol);
+            let src = &false_of[slot * nw..(slot + 1) * nw];
+            for w in 0..nw {
+                dst[w] &= src[w];
+            }
+        }
+        let mut cnt = 0u32;
+        for &v in dst.iter() {
+            cnt += v.count_ones();
+        }
+        if cnt > 0 {
+            let neg_ratio = -(cnt as f64 / costs[ci]);
+            if neg_ratio < 0.0 {
+                heap.push(Entry { neg_ratio, idx: ci });
+            }
+        }
+    }
+
+    let mut rem = vec![!0u64; nw];
+    rem[nw - 1] = last_mask;
+    let mut rem_count = nrows as u32;
+    let mut picked: Vec<usize> = Vec::new();
+
+    while rem_count > 0 {
+        let best = loop {
+            let Some(top) = heap.peek().copied() else {
+                return Err("a sampled row is excluded by no candidate clause; raise --max-length".to_string());
+            };
+            let src = &ex[top.idx * nw..(top.idx + 1) * nw];
+            let mut gain = 0u32;
+            for w in 0..nw {
+                gain += (src[w] & rem[w]).count_ones();
+            }
+            if gain == 0 {
+                heap.pop();
+            } else {
+                let nr = -(gain as f64 / costs[top.idx]);
+                if nr == top.neg_ratio {
+                    heap.pop();
+                    break top.idx;
+                } else {
+                    heap.pop();
+                    heap.push(Entry { neg_ratio: nr, idx: top.idx });
+                }
+            }
+        };
+        picked.push(best);
+        let src = &ex[best * nw..(best + 1) * nw];
+        let mut new_rem = 0u32;
+        for w in 0..nw {
+            rem[w] &= !src[w];
+            new_rem += rem[w].count_ones();
+        }
+        rem_count = new_rem;
+    }
+
+    // Reverse delete (most expensive first, preserving Python's stable sort order on -costs[j]).
+    let mut order = picked.clone();
+    order.sort_by(|&a, &b| (-costs[a]).total_cmp(&(-costs[b])));
+    let mut cov = vec![0u64; nw];
+    for j in order {
+        cov.fill(0);
+        for &k in &picked {
+            if k == j {
+                continue;
+            }
+            let src = &ex[k * nw..(k + 1) * nw];
+            for w in 0..nw {
+                cov[w] |= src[w];
+            }
+        }
+        let full_ok = cov[..nw - 1].iter().all(|&v| v == !0u64) && cov[nw - 1] == last_mask;
+        if full_ok {
+            picked.retain(|&k| k != j);
+        }
+    }
+    Ok(picked)
+}
+
+/// Fast Rust check for whether a finite poset is rigid (has only the identity automorphism).
+pub fn poset_is_rigid(n: usize, downs: &[u64], ups: &[u64]) -> bool {
+    if n <= 1 {
+        return true;
+    }
+    let w = words_for(n);
+    // Color refinement by (|down|, |up|) iterating until stable; if every color is a singleton,
+    // the poset is immediately rigid!
+    let mut colors = vec![0usize; n];
+    let mut sigs: Vec<(usize, Vec<usize>, Vec<usize>, usize)> = Vec::with_capacity(n);
+    loop {
+        sigs.clear();
+        for p in 0..n {
+            let mut dcols = Vec::new();
+            let drow = &downs[p * w..(p + 1) * w];
+            for ww in 0..w {
+                let mut m = drow[ww];
+                while m != 0 {
+                    let b = m.trailing_zeros() as usize;
+                    dcols.push(colors[(ww << 6) + b]);
+                    m &= m - 1;
+                }
+            }
+            dcols.sort_unstable();
+            let mut ucols = Vec::new();
+            let urow = &ups[p * w..(p + 1) * w];
+            for ww in 0..w {
+                let mut m = urow[ww];
+                while m != 0 {
+                    let b = m.trailing_zeros() as usize;
+                    ucols.push(colors[(ww << 6) + b]);
+                    m &= m - 1;
+                }
+            }
+            ucols.sort_unstable();
+            sigs.push((colors[p], dcols, ucols, p));
+        }
+        sigs.sort_unstable();
+        let mut next_colors = vec![0usize; n];
+        let mut c = 0usize;
+        for i in 0..n {
+            if i > 0
+                && (sigs[i].0 != sigs[i - 1].0
+                    || sigs[i].1 != sigs[i - 1].1
+                    || sigs[i].2 != sigs[i - 1].2)
+            {
+                c += 1;
+            }
+            next_colors[sigs[i].3] = c;
+        }
+        let n_classes = c + 1;
+        if n_classes == n {
+            return true;
+        }
+        if next_colors == colors {
+            break;
+        }
+        colors = next_colors;
+    }
+    // Build color-class initial domains and ask `automorphism_group_bounded` (which early-exits
+    // on the first non-identity automorphism if we check `Rigid`!).
+    let mut class_masks: Vec<Vec<u64>> = Vec::new();
+    let max_c = *colors.iter().max().unwrap_or(&0);
+    class_masks.resize(max_c + 1, vec![0u64; w]);
+    for (p, &c) in colors.iter().enumerate() {
+        class_masks[c][p >> 6] |= 1u64 << (p & 63);
+    }
+    let mut init = vec![0u64; n * w];
+    for p in 0..n {
+        init[p * w..(p + 1) * w].copy_from_slice(&class_masks[colors[p]]);
+    }
+    // Check if any point x can map to a distinct y in its color class.
+    for x in 0..n {
+        let cm = &class_masks[colors[x]];
+        for ww in 0..w {
+            let mut m = cm[ww];
+            if ww == (x >> 6) {
+                m &= !(1u64 << (x & 63));
+            }
+            while m != 0 {
+                let y = (ww << 6) + m.trailing_zeros() as usize;
+                m &= m - 1;
+                let mut trial = init.clone();
+                trial[x * w..(x + 1) * w].fill(0);
+                trial[x * w + (y >> 6)] = 1u64 << (y & 63);
+                if find_first_automorphism(n, downs, ups, &trial).is_some() {
+                    return false;
+                }
+            }
+        }
+    }
+    true
+}
+
+/// Compute all non-automorphism boolean decoration flags of a finite T0 poset in Rust
+/// (`tools/finite_poset_search.py::decoration_values`), supporting arbitrary `n`.
+/// Returns `(discrete, indiscrete, empty, size_one, almost_discrete, uniquely_homogeneous,
+/// normal, completely_normal, semiregular, extremally_disconnected, dim_at_most_one,
+/// connected, hereditarily_connected, hyperconnected, ultraconnected, biconnected)`.
+pub fn poset_decoration_flags(
+    n: usize,
+    downs: &[u64],
+    ups: &[u64],
+) -> [bool; 17] {
+    if n == 0 {
+        return [true, true, true, false, false, true, true, true, true, true, true, true, true, true, true, true, false];
+    }
+    let w = words_for(n);
+    let mut full = vec![!0u64; w];
+    let rem = n & 63;
+    if rem != 0 {
+        full[w - 1] = (1u64 << rem) - 1;
+    }
+    let mut adj = vec![0u64; n * w];
+    let mut minima = vec![0u64; w];
+    let mut maxima = vec![0u64; w];
+    let mut n_maxima = 0usize;
+    let mut n_minima = 0usize;
+    let mut hereditarily_connected = true;
+
+    for i in 0..n {
+        let mut d_cnt = 0u32;
+        let mut u_cnt = 0u32;
+        let mut full_adj = true;
+        for k in 0..w {
+            let dk = downs[i * w + k];
+            let uk = ups[i * w + k];
+            d_cnt += dk.count_ones();
+            u_cnt += uk.count_ones();
+            let ak = dk | uk;
+            adj[i * w + k] = ak;
+            if ak != full[k] {
+                full_adj = false;
+            }
+        }
+        if !full_adj {
+            hereditarily_connected = false;
+        }
+        if d_cnt == 1 {
+            minima[i >> 6] |= 1u64 << (i & 63);
+            n_minima += 1;
+        }
+        if u_cnt == 1 {
+            maxima[i >> 6] |= 1u64 << (i & 63);
+            n_maxima += 1;
+        }
+    }
+
+    // BFS connected check from 0
+    let mut seen = vec![0u64; w];
+    seen[0] = 1u64;
+    let mut stack = vec![0usize];
+    let mut seen_cnt = 1usize;
+    while let Some(u) = stack.pop() {
+        for k in 0..w {
+            let mut diff = adj[u * w + k] & !seen[k];
+            if diff != 0 {
+                seen[k] |= diff;
+                while diff != 0 {
+                    let b = diff.trailing_zeros() as usize;
+                    stack.push((k << 6) + b);
+                    seen_cnt += 1;
+                    diff &= diff - 1;
+                }
+            }
+        }
+    }
+    let connected = seen_cnt == n;
+    let discrete = n_minima == n;
+    let indiscrete = n <= 1;
+    let almost_discrete = n - n_maxima == 1;
+    let uniquely_homogeneous = discrete && n <= 2;
+
+    let mut normal = true;
+    let mut dim_at_most_one = true;
+    let mut completely_normal = true;
+    for p in 0..n {
+        let mut lc = 0u32;
+        for k in 0..w {
+            lc += (downs[p * w + k] & minima[k]).count_ones();
+        }
+        if lc > 1 {
+            normal = false;
+        }
+        if lc > 2 {
+            dim_at_most_one = false;
+        }
+        if completely_normal {
+            let prow = &downs[p * w..(p + 1) * w];
+            'cn: for k in 0..w {
+                let mut m = prow[k];
+                while m != 0 {
+                    let i = (k << 6) + m.trailing_zeros() as usize;
+                    m &= m - 1;
+                    let arow = &adj[i * w..(i + 1) * w];
+                    for kk in 0..w {
+                        if (arow[kk] & prow[kk]) != prow[kk] {
+                            completely_normal = false;
+                            break 'cn;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    let mut extremally_disconnected = true;
+    let mut semiregular = true;
+    let mut closure = vec![0u64; w];
+    for p in 0..n {
+        let urow = &ups[p * w..(p + 1) * w];
+        if extremally_disconnected {
+            let mut mc = 0u32;
+            for k in 0..w {
+                mc += (urow[k] & maxima[k]).count_ones();
+            }
+            if mc > 1 {
+                extremally_disconnected = false;
+            }
+        }
+        if semiregular {
+            closure.fill(0);
+            for i in 0..n {
+                let irow = &ups[i * w..(i + 1) * w];
+                let mut meets = false;
+                for k in 0..w {
+                    if (urow[k] & irow[k]) != 0 {
+                        meets = true;
+                        break;
+                    }
+                }
+                if meets {
+                    closure[i >> 6] |= 1u64 << (i & 63);
+                }
+            }
+            // interior == urow?
+            for i in 0..n {
+                let irow = &ups[i * w..(i + 1) * w];
+                let mut inside = true;
+                for k in 0..w {
+                    if (irow[k] & closure[k]) != irow[k] {
+                        inside = false;
+                        break;
+                    }
+                }
+                let in_u = ((urow[i >> 6] >> (i & 63)) & 1) != 0;
+                if inside != in_u {
+                    semiregular = false;
+                    break;
+                }
+            }
+        }
+    }
+
+    let hyperconnected = n_maxima <= 1;
+    let ultraconnected = n_minima <= 1;
+    let biconnected = if !connected {
+        false
+    } else {
+        // Two disjoint edges exist?
+        let mut edges: Vec<(usize, usize)> = Vec::new();
+        for j in 0..n {
+            for k in 0..w {
+                let mut m = downs[j * w + k];
+                if k == (j >> 6) {
+                    m &= !(1u64 << (j & 63));
+                }
+                while m != 0 {
+                    let i = (k << 6) + m.trailing_zeros() as usize;
+                    edges.push((i, j));
+                    m &= m - 1;
+                }
+            }
+        }
+        let mut has_disjoint = false;
+        'bic: for a in 0..edges.len() {
+            let (u1, v1) = edges[a];
+            for &(u2, v2) in &edges[a + 1..] {
+                if u1 != u2 && u1 != v2 && v1 != u2 && v1 != v2 {
+                    has_disjoint = true;
+                    break 'bic;
+                }
+            }
+        }
+        !has_disjoint
+    };
+
+    let has_dispersion_point = if !connected {
+        false
+    } else {
+        let mut found_dp = false;
+        for point in 0..n {
+            let pw = point >> 6;
+            let pmask = !(1u64 << (point & 63));
+            let mut ok = true;
+            for i in 0..n {
+                if i == point {
+                    continue;
+                }
+                let mut cnt = 0u32;
+                for k in 0..w {
+                    let v = adj[i * w + k] & if k == pw { pmask } else { !0u64 };
+                    cnt += v.count_ones();
+                }
+                if cnt != 1 {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                found_dp = true;
+                break;
+            }
+        }
+        found_dp
+    };
+
+    [
+        discrete,
+        indiscrete,
+        false,
+        n == 1,
+        almost_discrete,
+        uniquely_homogeneous,
+        normal,
+        completely_normal,
+        semiregular,
+        extremally_disconnected,
+        dim_at_most_one,
+        connected,
+        hereditarily_connected,
+        hyperconnected,
+        ultraconnected,
+        biconnected,
+        has_dispersion_point,
+    ]
 }
 
 #[cfg(test)]

@@ -1908,6 +1908,111 @@ impl PyDistinctSumIndex {
     fn update(&mut self, x: u32, n: u32, m: u32) -> Vec<(u32, u32, u32, u32, u32)> {
         self.inner.update(x, n, m)
     }
+
+    fn note_cost(&mut self, w: u32, n: u32, m: u32) {
+        self.inner.note_cost(w, n, m);
+    }
+}
+
+/// Batch pair gains + compact closure (`tools/gen_finite_t0_compact.py::_plan`).
+#[pyfunction]
+pub fn unions_pair_gains_closed(
+    py: Python<'_>,
+    w_items: Vec<(u32, i32, i32)>,
+    primary_items: Vec<(u32, i32, i32)>,
+    both_mask: u32,
+    either_mask: u32,
+) -> Vec<Vec<u32>> {
+    py.detach(|| {
+        tbe_kernels::poset::unions_pair_gains_closed(&w_items, &primary_items, both_mask, either_mask)
+    })
+}
+
+/// One round of weighted lazy greedy cover + reverse delete (`tools/gen_finite_t0_upper_bound_full.py::lazy_cover`).
+#[pyfunction]
+pub fn lazy_cover_round(
+    py: Python<'_>,
+    rows: Vec<u32>,
+    candidates: Vec<Vec<(u8, bool)>>,
+    costs: Vec<f64>,
+    n_coords: usize,
+) -> PyResult<Vec<usize>> {
+    py.detach(|| tbe_kernels::poset::lazy_cover_round(&rows, &candidates, &costs, n_coords))
+        .map_err(PyValueError::new_err)
+}
+
+/// Fast Rust rigidity check for a finite poset (`tools/finite_poset_constructions.py::is_rigid`).
+#[pyfunction]
+pub fn poset_is_rigid<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    ups: Bound<'py, PyAny>,
+) -> PyResult<bool> {
+    let w = n.div_ceil(64);
+    let d_flat = py_ints_to_words(py, &downs, w)?;
+    let u_flat = py_ints_to_words(py, &ups, w)?;
+    if d_flat.len() != n * w || u_flat.len() != n * w {
+        return Err(PyValueError::new_err("poset bitset lengths do not match n"));
+    }
+    Ok(py.detach(|| tbe_kernels::poset::poset_is_rigid(n, &d_flat, &u_flat)))
+}
+
+/// Fast Rust non-automorphism decoration flags for a finite poset (`tools/finite_poset_search.py::decoration_values`).
+#[pyfunction]
+pub fn poset_decoration_flags<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    ups: Bound<'py, PyAny>,
+) -> PyResult<Vec<bool>> {
+    let w = n.div_ceil(64);
+    let d_flat = py_ints_to_words(py, &downs, w)?;
+    let u_flat = py_ints_to_words(py, &ups, w)?;
+    if d_flat.len() != n * w || u_flat.len() != n * w {
+        return Err(PyValueError::new_err("poset bitset lengths do not match n"));
+    }
+    let f = py.detach(|| tbe_kernels::poset::poset_decoration_flags(n, &d_flat, &u_flat));
+    Ok(f.to_vec())
+}
+
+/// Random transitive permutation representations (`tools/finite_t0_rules_finite.py::transitive_reps`).
+#[pyfunction]
+pub fn random_transitive_reps(
+    py: Python<'_>,
+    gens: usize,
+    rels: Vec<Vec<u32>>,
+    degrees: Vec<usize>,
+    tries: usize,
+    seed: u64,
+) -> Vec<Vec<Vec<u8>>> {
+    py.detach(|| tbe_kernels::cosets::random_transitive_reps(gens, &rels, &degrees, tries, seed))
+}
+
+/// Tietze elimination with derivation lemmas (`tools/finite_t0_pi1_certificates.py::simplify`).
+#[pyfunction]
+#[allow(clippy::type_complexity)]
+pub fn simplify_presentation(
+    py: Python<'_>,
+    gens: usize,
+    rels: Vec<Vec<u32>>,
+) -> (
+    Vec<Vec<u32>>,
+    Vec<Vec<(Vec<u32>, usize, bool)>>,
+    Vec<usize>,
+    Vec<(usize, Vec<u32>)>,
+    Vec<(usize, usize)>,
+    Vec<Vec<u32>>,
+) {
+    let s = py.detach(|| tbe_kernels::rewrite::simplify_presentation(gens, &rels));
+    (
+        s.lemma_targets,
+        s.lemma_factors,
+        s.kept,
+        s.full,
+        s.full_lemma,
+        s.final_rels,
+    )
 }
 
 /// Certified finite-sum counter (`src/topology_by_example/finite_sums.py::count_matrices`).

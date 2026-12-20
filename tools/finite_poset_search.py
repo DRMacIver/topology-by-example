@@ -921,9 +921,36 @@ def decoration_values(down: Order, up: Order | None = None, *,
     abelian homeomorphism group, homeomorphism fixed-point property) are None.
     """
     n = len(down)
-    whole = (1 << n) - 1
     if up is None:
         up = upper_sets(down)
+    if with_automorphisms:
+        rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
+    else:
+        rigid = abelian_aut = homeo_fixed = None
+    try:
+        from topology_by_example._query import poset_decoration_flags as _native_flags
+    except ImportError:
+        _native_flags = None
+    if _native_flags is not None:
+        (
+            discrete, indiscrete, empty, size_one, almost_discrete, uniquely_homogeneous,
+            normal, completely_normal, semiregular, extremally_disconnected, dim_at_most_one,
+            connected, hereditarily_connected, hyperconnected, ultraconnected, biconnected_v,
+            has_dispersion_point,
+        ) = _native_flags(n, down, up)
+        return {
+            "discrete": discrete, "indiscrete": indiscrete, "empty": empty, "size-one": size_one,
+            "almost-discrete": almost_discrete, "uniquely-homogeneous": uniquely_homogeneous,
+            "rigid": rigid, "abelian-homeomorphism-group": abelian_aut,
+            "normal": normal, "completely-normal": completely_normal,
+            "semiregular": semiregular, "extremally-disconnected": extremally_disconnected,
+            "dim-at-most-one": dim_at_most_one, "connected": connected,
+            "hereditarily-connected": hereditarily_connected, "hyperconnected": hyperconnected,
+            "ultraconnected": ultraconnected, "biconnected": biconnected_v,
+            "has-dispersion-point": has_dispersion_point,
+            "homeomorphism-fixed-point-property": homeo_fixed,
+        }
+    whole = (1 << n) - 1
     adjacency = tuple(lower | upper for lower, upper in zip(down, up, strict=True))
     connected = next(connected_components(adjacency, whole), 0) == whole
     minima = sum(1 << i for i, lower in enumerate(down) if lower.bit_count() == 1)
@@ -948,10 +975,6 @@ def decoration_values(down: Order, up: Order | None = None, *,
         interior = sum(1 << i for i, row in enumerate(up) if row & closure == row)
         return interior == upper
 
-    if with_automorphisms:
-        rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
-    else:
-        rigid = abelian_aut = homeo_fixed = None
     return {
         "discrete": discrete, "indiscrete": n <= 1, "empty": n == 0, "size-one": n == 1,
         "almost-discrete": n - maxima.bit_count() == 1,

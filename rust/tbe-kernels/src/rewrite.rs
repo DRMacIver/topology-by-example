@@ -462,6 +462,358 @@ pub fn kb_complete(
     Ok((out, peak_rules))
 }
 
+/// A conjugation factor `(conjugator_word, table_index, negated)` in a group presentation derivation.
+pub type Factor = (Vec<u32>, usize, bool);
+
+/// Result of Tietze elimination (`tools/finite_t0_pi1_certificates.py::simplify`).
+pub struct SimplifiedPresentation {
+    pub lemma_targets: Vec<Vec<u32>>,
+    pub lemma_factors: Vec<Vec<Factor>>,
+    pub kept: Vec<usize>,
+    pub full: Vec<(usize, Vec<u32>)>,
+    pub full_lemma: Vec<(usize, usize)>,
+    pub final_rels: Vec<Vec<u32>>,
+}
+
+#[inline]
+fn push_free(buf: &mut Vec<u32>, x: u32) {
+    if buf.last().is_some_and(|&last| last == (x ^ 1)) {
+        buf.pop();
+    } else {
+        buf.push(x);
+    }
+}
+
+fn free_reduce(w: &[u32]) -> Vec<u32> {
+    let mut out = Vec::with_capacity(w.len());
+    for &x in w {
+        push_free(&mut out, x);
+    }
+    out
+}
+
+fn inv_word(w: &[u32]) -> Vec<u32> {
+    w.iter().rev().map(|&x| x ^ 1).collect()
+}
+
+fn cyclic_reduce(w: &[u32]) -> (Vec<u32>, Vec<u32>) {
+    let r = free_reduce(w);
+    let n = r.len();
+    let mut k = 0;
+    while 2 * k + 1 < n && r[k] == (r[n - 1 - k] ^ 1) {
+        k += 1;
+    }
+    (r[k..n - k].to_vec(), r[..k].to_vec())
+}
+
+fn conj_factors(c: &[u32], fs: Vec<Factor>) -> Vec<Factor> {
+    fs.into_iter()
+        .map(|(conj, src, neg)| {
+            let mut buf = Vec::with_capacity(c.len() + conj.len());
+            for &x in c {
+                push_free(&mut buf, x);
+            }
+            for &x in &conj {
+                push_free(&mut buf, x);
+            }
+            (buf, src, neg)
+        })
+        .collect()
+}
+
+fn inverse_factors(fs: Vec<Factor>) -> Vec<Factor> {
+    fs.into_iter()
+        .rev()
+        .map(|(c, src, neg)| (c, src, !neg))
+        .collect()
+}
+
+fn subst_single(w: &[u32], s: usize, e: &[u32], e_inv: &[u32]) -> Vec<u32> {
+    let mut out = Vec::with_capacity(w.len());
+    for &l in w {
+        if (l as usize) / 2 == s {
+            let img = if (l & 1) == 0 { e } else { e_inv };
+            for &x in img {
+                push_free(&mut out, x);
+            }
+        } else {
+            push_free(&mut out, l);
+        }
+    }
+    out
+}
+
+fn telescope_single(w: &[u32], s: usize, e: &[u32], e_inv: &[u32], lem: usize) -> Vec<Factor> {
+    let mut fs = Vec::new();
+    let mut prefix = Vec::with_capacity(w.len());
+    for &l in w {
+        if (l as usize) / 2 == s {
+            if (l & 1) == 0 {
+                fs.push((prefix.clone(), lem, false));
+                for &x in e {
+                    push_free(&mut prefix, x);
+                }
+            } else {
+                let mut c = prefix.clone();
+                push_free(&mut c, l);
+                fs.push((c, lem, true));
+                for &x in e_inv {
+                    push_free(&mut prefix, x);
+                }
+            }
+        } else {
+            push_free(&mut prefix, l);
+        }
+    }
+    fs
+}
+
+fn subst_map(w: &[u32], images: &[Option<Vec<u32>>]) -> Vec<u32> {
+    let mut out = Vec::with_capacity(w.len());
+    for &l in w {
+        let g = (l as usize) / 2;
+        if let Some(ref img) = images[g] {
+            if (l & 1) == 0 {
+                for &x in img {
+                    push_free(&mut out, x);
+                }
+            } else {
+                for &x in img.iter().rev() {
+                    push_free(&mut out, x ^ 1);
+                }
+            }
+        } else {
+            push_free(&mut out, l);
+        }
+    }
+    out
+}
+
+fn telescope_map(w: &[u32], images: &[Option<(Vec<u32>, usize)>]) -> Vec<Factor> {
+    let mut fs = Vec::new();
+    let mut prefix = Vec::with_capacity(w.len());
+    for &l in w {
+        let g = (l as usize) / 2;
+        if let Some((ref img, lem)) = images[g] {
+            if (l & 1) == 0 {
+                fs.push((prefix.clone(), lem, false));
+                for &x in img {
+                    push_free(&mut prefix, x);
+                }
+            } else {
+                let mut c = prefix.clone();
+                push_free(&mut c, l);
+                fs.push((c, lem, true));
+                for &x in img.iter().rev() {
+                    push_free(&mut prefix, x ^ 1);
+                }
+            }
+        } else {
+            push_free(&mut prefix, l);
+        }
+    }
+    fs
+}
+
+/// Exact deterministic port of `tools/finite_t0_pi1_certificates.py::simplify`.
+pub fn simplify_presentation(gens: usize, rels: &[Vec<u32>]) -> SimplifiedPresentation {
+    let nrels = rels.len();
+    let mut lemma_targets: Vec<Vec<u32>> = Vec::new();
+    let mut lemma_factors: Vec<Vec<Factor>> = Vec::new();
+
+    let add_lemma = |target: Vec<u32>,
+                     fs: Vec<Factor>,
+                     lt: &mut Vec<Vec<u32>>,
+                     lf: &mut Vec<Vec<Factor>>|
+     -> usize {
+        let idx = nrels + lt.len();
+        lt.push(target);
+        lf.push(fs);
+        idx
+    };
+
+    let mut cur: Vec<Option<(Vec<u32>, usize)>> = vec![None; nrels];
+    let mut max_once: Vec<Option<usize>> = vec![None; nrels];
+    let mut gen_to_keys: Vec<Vec<usize>> = vec![Vec::new(); gens];
+    let mut counts = vec![0u32; gens];
+    let mut touched_gens: Vec<usize> = Vec::new();
+
+    let compute_once = |w: &[u32], counts: &mut [u32], touched: &mut Vec<usize>| -> Option<usize> {
+        touched.clear();
+        for &l in w {
+            let g = (l as usize) / 2;
+            if counts[g] == 0 {
+                touched.push(g);
+            }
+            counts[g] += 1;
+        }
+        let mut best_g: Option<usize> = None;
+        for &g in touched.iter() {
+            if counts[g] == 1 {
+                best_g = Some(match best_g {
+                    Some(prev) => prev.max(g),
+                    None => g,
+                });
+            }
+            counts[g] = 0;
+        }
+        best_g
+    };
+
+    for (i, r) in rels.iter().enumerate() {
+        let w = free_reduce(r);
+        let k = if w != *r {
+            add_lemma(w.clone(), vec![(Vec::new(), i, false)], &mut lemma_targets, &mut lemma_factors)
+        } else {
+            i
+        };
+        if !w.is_empty() {
+            max_once[i] = compute_once(&w, &mut counts, &mut touched_gens);
+            for &g in &touched_gens {
+                gen_to_keys[g].push(i);
+            }
+            cur[i] = Some((w, k));
+        }
+    }
+
+    let mut elim: Vec<Option<(Vec<u32>, usize)>> = vec![None; gens];
+    let mut order: Vec<usize> = Vec::new();
+    let mut seen_key = vec![0u32; nrels];
+    let mut seen_epoch = 0u32;
+
+    loop {
+        let mut best: Option<(usize, usize, usize)> = None;
+        for key in 0..nrels {
+            if let (Some((w, _)), Some(g)) = (&cur[key], max_once[key]) {
+                let len = w.len();
+                if best.is_none_or(|(blen, _, _)| len < blen) {
+                    best = Some((len, key, g));
+                    if len == 1 {
+                        break;
+                    }
+                }
+            }
+        }
+        let Some((_, key, s)) = best else { break };
+        let (w, k) = cur[key].take().unwrap();
+        max_once[key] = None;
+
+        let pos = w.iter().position(|&l| (l as usize) / 2 == s).unwrap();
+        let u = &w[..pos];
+        let v = &w[pos + 1..];
+        let (e, fs) = if (w[pos] & 1) == 0 {
+            let mut e_buf = inv_word(u);
+            for &x in v.iter().rev() {
+                push_free(&mut e_buf, x ^ 1);
+            }
+            (e_buf, vec![(inv_word(u), k, false)])
+        } else {
+            let mut e_buf = free_reduce(v);
+            for &x in u {
+                push_free(&mut e_buf, x);
+            }
+            (e_buf, vec![(v.to_vec(), k, true)])
+        };
+        let e_inv = inv_word(&e);
+        let mut target = Vec::with_capacity(1 + e_inv.len());
+        target.push((2 * s) as u32);
+        target.extend_from_slice(&e_inv);
+        let word_k: &[u32] = if k >= nrels { &lemma_targets[k - nrels] } else { &rels[k] };
+        let lem = if target == word_k {
+            k
+        } else {
+            add_lemma(target, fs, &mut lemma_targets, &mut lemma_factors)
+        };
+        elim[s] = Some((e.clone(), lem));
+        order.push(s);
+
+        seen_epoch += 1;
+        let candidates = std::mem::take(&mut gen_to_keys[s]);
+        let mut sorted_cands: Vec<usize> = Vec::with_capacity(candidates.len());
+        for key2 in candidates {
+            if seen_key[key2] != seen_epoch && cur[key2].is_some() {
+                seen_key[key2] = seen_epoch;
+                sorted_cands.push(key2);
+            }
+        }
+        sorted_cands.sort_unstable();
+
+        for key2 in sorted_cands {
+            let (w2, k2) = match cur[key2].as_ref() {
+                Some(pair) => (pair.0.clone(), pair.1),
+                None => continue,
+            };
+            if !w2.iter().any(|&l| (l as usize) / 2 == s) {
+                continue;
+            }
+            let new_w = subst_single(&w2, s, &e, &e_inv);
+            let mut fs2 = inverse_factors(telescope_single(&w2, s, &e, &e_inv, lem));
+            fs2.push((Vec::new(), k2, false));
+            let (cr, x) = cyclic_reduce(&new_w);
+            if cr.is_empty() {
+                cur[key2] = None;
+                max_once[key2] = None;
+                continue;
+            }
+            let x_inv = inv_word(&x);
+            let fs2 = conj_factors(&x_inv, fs2);
+            let new_k = add_lemma(cr.clone(), fs2, &mut lemma_targets, &mut lemma_factors);
+            max_once[key2] = compute_once(&cr, &mut counts, &mut touched_gens);
+            for &g in &touched_gens {
+                gen_to_keys[g].push(key2);
+            }
+            cur[key2] = Some((cr, new_k));
+        }
+    }
+
+    let kept: Vec<usize> = (0..gens).filter(|&g| elim[g].is_none()).collect();
+    let mut full: Vec<Option<Vec<u32>>> = vec![None; gens];
+    for &g in &kept {
+        full[g] = Some(vec![(2 * g) as u32]);
+    }
+    let mut full_images: Vec<Option<Vec<u32>>> = vec![None; gens];
+    let mut full_tele: Vec<Option<(Vec<u32>, usize)>> = vec![None; gens];
+    let mut full_lemma: Vec<(usize, usize)> = Vec::with_capacity(order.len());
+
+    for &s in order.iter().rev() {
+        let (e, lem) = elim[s].as_ref().unwrap();
+        let lem = *lem;
+        let f = subst_map(e, &full_images);
+        let tele = telescope_map(e, &full_tele);
+        let fl = if tele.is_empty() {
+            lem
+        } else {
+            let mut tgt = Vec::with_capacity(1 + f.len());
+            tgt.push((2 * s) as u32);
+            for &x in f.iter().rev() {
+                tgt.push(x ^ 1);
+            }
+            let mut combined = Vec::with_capacity(1 + tele.len());
+            combined.push((Vec::new(), lem, false));
+            combined.extend(tele);
+            add_lemma(tgt, combined, &mut lemma_targets, &mut lemma_factors)
+        };
+        full[s] = Some(f.clone());
+        full_images[s] = Some(f.clone());
+        full_tele[s] = Some((f, fl));
+        full_lemma.push((s, fl));
+    }
+
+    let final_rels: Vec<Vec<u32>> = rels.iter().map(|r| subst_map(r, &full_images)).collect();
+    let full_out: Vec<(usize, Vec<u32>)> = (0..gens)
+        .filter_map(|g| full[g].clone().map(|w| (g, w)))
+        .collect();
+
+    SimplifiedPresentation {
+        lemma_targets,
+        lemma_factors,
+        kept,
+        full: full_out,
+        full_lemma,
+        final_rels,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
