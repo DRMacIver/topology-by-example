@@ -676,6 +676,7 @@ public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
+public import TopologyByExample.Spaces.FortissimoProduct
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan

@@ -2635,6 +2635,9 @@ Its sets converging to the root are the sets meeting each branch in a finite set
 set is closed and the second player has no winning strategy in the Menger game.
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
 successive oscillation counts to separate Rothberger from ω-Lindelöf.
+`Spaces/FortissimoProduct` gives a winning Rothberger strategy and shows
+that every 2-Markov Menger strategy fails on the product of the fortissimo
+spaces of sizes aleph one and aleph two.
 
 ## Cardinal bounds on spaces
 
