@@ -28,9 +28,11 @@ awards:
     model: "GPT-6.3 Astra"
     lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactProfileStalkDuplicate.op5866_iff_op5865"
     notes: >-
-      Adjoining an isolated point gives the disconnected witness. Conversely, take
-      a nontrivial connected component. It is uncountable since a countable compact
-      space is sequentially compact. Attach a copy of the component at each of its
+      Adjoining an isolated point gives the disconnected witness. In the other direction,
+      the compact Hausdorff witness fails zero-dimensionality, so it has a nontrivial
+      connected component. This component has no nontrivial convergent sequence
+      and is uncountable, since every countable compact space is sequentially
+      compact. Attach a copy of the component at each of its
       points to obtain a connected witness with uncountably many disjoint nonempty
       open sets. The component and isolated point arguments adapt Evgenii Pavlov's
       reductions for compact profiles.

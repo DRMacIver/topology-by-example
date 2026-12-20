@@ -70,13 +70,16 @@ def test_adaptive_counts_between_complete_and_optimal():
         # penultimate bit requires the first, so forget that first bit.
         ({"?010", "0001", "1100"}, 2),
         ({"?010", "000?", "1100"}, 2),
+        # The decision tree can change when more facts become known.
+        ({"0011", "010?", "100?"}, 0),
+        ({"0011", "0101", "100?"}, 0),
         # Overflow triggers the exact fallback for this matrix only.
         ({format(1 << i, "067b") for i in range(67)}, 2),
     ]
     cases = list(small_cases())
     compact = [(sums._compact(rows), mandatory) for rows, mandatory in cases]
     counts = sums.count_matrices(examples + compact, native=True, adaptive=True)
-    assert counts[:len(examples)] == [4, 3, 2, 0, 1 << 65]
+    assert counts[:len(examples)] == [4, 3, 2, 0, 7, 6, 1 << 65]
     for case, count in zip(cases, counts[len(examples):], strict=True):
         exact, optimum = oracle(*case)
         assert exact <= count <= optimum, (case, exact, count, optimum)
