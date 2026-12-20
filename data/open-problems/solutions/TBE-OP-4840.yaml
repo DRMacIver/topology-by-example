@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4840
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.EberleinCompactTriple.not_op4840"
+forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+points: 10
+notes: >-
+  Under diamond for stationary systems, every completely normal Eberlein compactum is hereditarily paracompact by the corresponding result for Corson compacta. Consistency of a counterexample remains open.
