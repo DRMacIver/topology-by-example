@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2879
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ShellRingReduction.no_ring_bound
+points: 60
+notes: >-
+  The field counterexample proved for TBE-OP-0328 by lucaswiman
+  already supplies a ring satisfying all hypotheses. This settles
+  the separate ring variant by forgetting the inverse continuity
+  assumption, as observed in the catalogue notes.
