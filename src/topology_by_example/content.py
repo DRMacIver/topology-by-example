@@ -960,8 +960,6 @@ class Content:
     _induced: list | None = field(default=None, init=False, repr=False, compare=False)
     #: cache of grounded clause graphs & occurrence tables for :func:`_combine`
     _combine_cache: dict = field(default_factory=dict, init=False, repr=False, compare=False)
-    #: the tuples the entries of ``_combine_cache`` share
-    _combine_pool: dict = field(default_factory=dict, init=False, repr=False, compare=False)
     #: cache of characterisation theorem ids grouped by space id
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
     #: while :func:`load_content` runs: the files read ahead (:func:`_front_matter`)
@@ -975,7 +973,6 @@ class Content:
         state = dict(self.__dict__)
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
-        state["_combine_pool"] = {}
         state["_front"] = {}
         return state
 
@@ -1020,7 +1017,7 @@ class Content:
         operators and axioms, and the same recorded values, conditions and arguments for each
         space the two have in common (a view that drops slices, or spaces nothing else is built
         from, qualifies)."""
-        for name in ("_rows", "_combine_cache", "_combine_pool"):
+        for name in ("_rows", "_combine_cache"):
             self.__dict__[name] = getattr(other, name)
 
     def scratch_copy(self) -> Content:
@@ -3348,19 +3345,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
-        theorems = c.implications(axioms)
-        if induced:
-            theorems += induced_implications(c, axioms, subject)
-        clauses = _implication_ground_with_est(theorems, "_r", est_r)
-        if operator is not None:
-            clauses += _transfer_ground_with_est(c.transfers(operator, axioms), "_r", arg_roles, est_by_role)
-        # Entries differ in a few clauses only (those with conditions), so the clauses and their
-        # literals are shared between entries through one pool.
-        intern = c._combine_pool.setdefault
-        clauses = [intern(cl, cl) for cl in clauses]
-        deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
-        entry = (clauses, *_python_clause_set(c, clauses, deferred))
-        c._combine_cache[cache_key] = entry
+        entry = c._combine_cache[cache_key] = _python_clause_set(
+            c, axioms, operator, arg_roles, induced, subject, est_r, est_by_role)
     clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
     known, problems = _unit_propagate(
         facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
@@ -3387,27 +3373,160 @@ NATIVE_PROPAGATION = hasattr(_query, "TheoryTable")
 LAZY_ROWS = hasattr(_query, "RowResult")
 
 
-def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
+def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
     """The structures the reference implementation uses for these clauses."""
-    intern = c._combine_pool.setdefault
-    occurs = {intern(k, k): [intern(at, at) for at in ats] for k, ats in _occurrences(clauses).items()}
+    occurs = _occurrences(clauses)
     clause_lens = [len(cl[2]) for cl in clauses]
-    packed_lits = []
-    for cl in clauses:
-        packed = tuple(((s, p), v) for s, p, v in cl[2])
-        packed_lits.append(intern(packed, packed))
+    packed_lits = [tuple([((s, p), v) for s, p, v in cl[2]]) for cl in clauses]
     secondary = frozenset(c.secondary_properties)
     position = {p: i for i, p in enumerate(c.property_order)}
-    phase_blocked = {}
-    for level in STATUS_RANK:
-        threshold = STATUS_RANK[level]
-        for phase in (0, 1):
-            phase_blocked[(level, phase)] = [
-                not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold
-                     and (phase or cl[0] not in deferred))
-                for cl in clauses
-            ]
+    phase_blocked = {
+        (level, phase): [_phase_blocks(cl, STATUS_RANK[level], phase, deferred) for cl in clauses]
+        for level in STATUS_RANK for phase in (0, 1)
+    }
     return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+
+
+def _phase_blocks(clause: GroundClause, threshold: int, phase: int, deferred: frozenset[str]) -> bool:
+    """Whether :func:`_preferred_derivations` leaves the clause out at a status and phase."""
+    return not (clause[1] in STATUS_RANK and STATUS_RANK[clause[1]] >= threshold
+                and (phase or clause[0] not in deferred))
+
+
+class _AllEstablished(dict):
+    """The side conditions of a subject of which every one is established (Lean-verified)."""
+
+    def get(self, key, default=None):
+        return "lean"
+
+
+#: the length given to a clause that is not there, which no count of its literals reaches
+_NO_CLAUSE = 1 << 60
+
+
+def _python_ground(c: Content, axioms: tuple[str, ...], operator: str | None, arg_roles: Sequence[str],
+                   induced: bool, subject: str, est_r: Mapping[str, str],
+                   est_by_role: Mapping[str, Mapping[str, str]]) -> list[GroundClause]:
+    """The clauses of the reference implementation for a subject, in order."""
+    theorems = c.implications(axioms)
+    if induced:
+        theorems += induced_implications(c, axioms, subject)
+    clauses = _implication_ground_with_est(theorems, "_r", est_r)
+    if operator is not None:
+        clauses += _transfer_ground_with_est(c.transfers(operator, axioms), "_r", arg_roles, est_by_role)
+    return clauses
+
+
+def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, arg_roles: Sequence[str],
+                   induced: bool) -> tuple | None:
+    """What the clause sets of every subject of a kind share (same axioms, operator and roles of
+    the arguments): the clauses there would be if every side condition were established and no
+    characterisation listed the subject, with their structures, and where the clauses are that a
+    subject may lack or have with another status: ``varying`` holds (theorem, whether a transfer,
+    first clause, number of clauses) for the theorems with side conditions, ``of_space`` the
+    clauses induced by the characterisations that list each space. ``None`` where a status has
+    no rank (each clause set is then made on its own).
+
+    The clauses of the implications come first and are the same for every operator, so they and
+    their structures are made once for the axioms, and a kind adds those of its transfers."""
+    cache = c._combine_cache
+    key = (len(c.theorems), len(c.properties), axioms, operator, tuple(arg_roles), induced, "python-shared")
+    if key in cache:
+        return cache[key]
+    everything = _AllEstablished()
+    deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
+    of_all = key[:3] + (None, (), induced, "python-shared")
+    try:
+        if of_all not in cache:
+            clauses: list[GroundClause] = []
+            varying: list[tuple[Theorem, bool, int, int]] = []
+            of_space: dict[str, list[int]] = {}
+            theorems = c.implications(axioms)
+            own = len(theorems)
+            if induced:
+                theorems += induced_implications(c, axioms)
+            for i, t in enumerate(theorems):
+                ground = _implication_ground_with_est((t,), "_r", everything)
+                if t.conditions:
+                    varying.append((t, False, len(clauses), len(ground)))
+                if i >= own:
+                    for sid in t.spaces:
+                        of_space.setdefault(sid, []).extend(range(len(clauses), len(clauses) + len(ground)))
+                clauses += ground
+            cache[of_all] = (clauses, varying, of_space, *_python_structures(c, clauses, deferred))
+        shared = cache[of_all]
+        if operator is not None and shared is not None:
+            clauses, varying, of_space, occurs, clause_lens, packed_lits, phase_blocked, *rest = shared
+            more: list[GroundClause] = []
+            varying = list(varying)
+            all_established = {role: everything for role in ("_r", *arg_roles)}
+            for t in c.transfers(operator, axioms):
+                ground = _transfer_ground_with_est((t,), "_r", arg_roles, all_established)
+                if t.conditions:
+                    varying.append((t, True, len(clauses) + len(more), len(ground)))
+                more += ground
+            occurs_more, lens_more, packed_more, blocked_more, *_ = _python_structures(c, more, deferred)
+            occurs = dict(occurs)
+            n = len(clauses)
+            for k, ats in occurs_more.items():
+                occurs[k] = occurs.get(k, []) + [(n + j, v) for j, v in ats]
+            shared = (clauses + more, varying, of_space, occurs, clause_lens + lens_more,
+                      packed_lits + packed_more,
+                      {at: blocked + blocked_more[at] for at, blocked in phase_blocked.items()}, *rest)
+    except KeyError:
+        shared = None
+    cache[key] = shared
+    return shared
+
+
+def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None, arg_roles: Sequence[str],
+                       induced: bool, subject: str, est_r: Mapping[str, str],
+                       est_by_role: Mapping[str, Mapping[str, str]]) -> tuple:
+    """The clauses of the reference implementation for a subject (:func:`_python_ground`) with
+    their structures. The clause sets of one kind differ in few clauses, so they are those of the
+    kind (:func:`_python_shared`), each clause at its place there, with the status it has for
+    this subject; a clause the subject lacks stays in the list and is never used (its length is
+    ``_NO_CLAUSE`` and every phase leaves it out). What the subject does not change is shared."""
+    shared = _python_shared(c, axioms, operator, arg_roles, induced)
+    if shared is None:
+        clauses = _python_ground(c, axioms, operator, arg_roles, induced, subject, est_r, est_by_role)
+        deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
+        return (clauses, *_python_structures(c, clauses, deferred))
+    clauses, varying, of_space, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = shared
+    absent: list[int] = []
+    restated: dict[int, GroundClause] = {}
+    for t, transfer, start, n in varying:
+        if transfer:
+            ground = _transfer_ground_with_est((t,), "_r", arg_roles, est_by_role)
+        else:
+            ground = _implication_ground_with_est((t,), "_r", est_r)
+        i = 0
+        for j in range(start, start + n):
+            if i < len(ground) and ground[i][2] == clauses[j][2]:
+                if ground[i][1] != clauses[j][1]:
+                    restated[j] = ground[i]
+                i += 1
+            else:
+                absent.append(j)
+        if i != len(ground):
+            raise AssertionError(f"{t.id}: a clause that is not among those of its kind")
+    if induced:
+        for j in of_space.get(_COPY_SUFFIX_RE.sub("", subject), ()):
+            absent.append(j)
+            restated.pop(j, None)
+    if absent or restated:
+        clauses = list(clauses)
+        clause_lens = list(clause_lens)
+        phase_blocked = {at: list(blocked) for at, blocked in phase_blocked.items()}
+        for j, clause in restated.items():
+            clauses[j] = clause
+            for (level, phase), blocked in phase_blocked.items():
+                blocked[j] = _phase_blocks(clause, STATUS_RANK[level], phase, deferred)
+        for j in absent:
+            clause_lens[j] = _NO_CLAUSE
+            for blocked in phase_blocked.values():
+                blocked[j] = True
+    return clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
 
 
 #: how many grounded theories :func:`_combine` keeps (each is a few megabytes, and grounding one

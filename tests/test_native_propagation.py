@@ -204,8 +204,39 @@ def test_toy_rows_agree(shadow):
     assert shadow
 
 
+@pytest.fixture
+def plain_clause_sets(monkeypatch):
+    """Check some of the clause sets of the reference implementation, which are made from what
+    the clause sets of a kind share (``content._python_clause_set``), against the clauses grounded
+    for the subject alone: the same clauses in the same order, the others never used."""
+    original = content_mod._python_clause_set
+    seen = {"sets": 0, "compared": 0, "absent": 0, "restated": 0}
+
+    def checked(c, *args):
+        entry = original(c, *args)
+        seen["sets"] += 1
+        if seen["sets"] % 6 == 1:
+            clauses, _, clause_lens, _, phase_blocked, _, deferred, _ = entry
+            shared = content_mod._python_shared(c, *args[:4])[0]
+            there = [n != content_mod._NO_CLAUSE for n in clause_lens]
+            assert [cl for cl, here in zip(clauses, there) if here] == content_mod._python_ground(c, *args)
+            assert [n for n, here in zip(clause_lens, there) if here] \
+                == [len(cl[2]) for cl, here in zip(clauses, there) if here]
+            for (level, phase), blocked in phase_blocked.items():
+                assert blocked == [
+                    not here or content_mod._phase_blocks(cl, content_mod.STATUS_RANK[level], phase, deferred)
+                    for cl, here in zip(clauses, there)]
+            seen["compared"] += 1
+            seen["absent"] += there.count(False)
+            seen["restated"] += sum(a is not b for a, b in zip(clauses, shared))
+        return entry
+
+    monkeypatch.setattr(content_mod, "_python_clause_set", checked)
+    return seen
+
+
 @pytest.mark.integration
-def test_real_content_rows_agree(shadow):
+def test_real_content_rows_agree(shadow, plain_clause_sets):
     shadow.every = 15  # (before loading, which derives rows too)
     # (a content of its own, not the session's ``real_content``: on that one the rows may have
     # been derived already, and the comparison is made as rows are derived)
@@ -219,6 +250,7 @@ def test_real_content_rows_agree(shadow):
         if i % 5 == 0:
             space_row(c, sid, ("ch",))
     assert len(shadow) > 100
+    assert plain_clause_sets["compared"] > 3 and plain_clause_sets["absent"], plain_clause_sets
 
 
 # --- rows that make their derivations when they are read (``content.Row``, ``_query.RowResult``)
@@ -228,9 +260,12 @@ def _rows_both_ways(monkeypatch, root, ask):
     """``ask(content)`` (a list of rows) with rows that keep the kernel's result, and with rows
     whose derivations are made at once."""
     out = []
+    c = None
     for lazy in (True, False):
         monkeypatch.setattr(content_mod, "LAZY_ROWS", lazy)
-        out.append(ask(load_content(root)))
+        # (the second is a copy of the first as it was recorded, which has no rows yet)
+        c = load_content(root) if c is None else c.scratch_copy()
+        out.append(ask(c))
     return out
 
 

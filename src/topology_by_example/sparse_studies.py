@@ -809,14 +809,18 @@ def source_crosscheck(c, s, refs, *, limit=100000) -> list[dict]:
         coords = [theory.lit(Atom(p, v)) for p, v in literals]
         for v in coords:
             theory.solver.add_clause([v, -v])
+        # (every theorem is used in every model asked for, so each is asserted once, not assumed
+        # again at every call: no core is wanted here)
+        for selector in theory.selectors:
+            theory.solver.add_clause([selector])
         theirs = set()
-        while theory.solver.solve(assumptions=theory.selectors):
-            model = set(theory.solver.get_model())
-            row = sum((v in model) << i for i, v in enumerate(coords))
-            theirs.add(row)
+        while theory.solver.solve():
+            model = theory.solver.get_model()  # (the literal of variable v is at v - 1)
+            holds = [model[abs(v) - 1] == v for v in coords]
+            theirs.add(sum(1 << i for i, h in enumerate(holds) if h))
             if len(theirs) > limit:
                 raise ValueError("sparse pi-Base projection limit exceeded; comparison is incomplete")
-            theory.solver.add_clause([-v if v in model else v for v in coords])
+            theory.solver.add_clause([-v if h else v for v, h in zip(coords, holds)])
         ours = set(s.sparse.candidates)
         if ours == theirs:
             return []

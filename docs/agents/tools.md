@@ -366,7 +366,14 @@ a module flag, and is what the tests compare the kernel with:
   which the rest is making the Python objects. `_query.ClauseSet`
   (picklable) is the same kernel over clauses numbered by the caller. `tests/test_native_propagation.py`
   compares kernel and reference on random clause sets made to tie often, on the toy content and
-  (integration) on every row of the real content.
+  (integration) on one row in fifteen of the real content.
+  The reference keeps one clause set for each kind of subject too (`content._python_shared`: the
+  clauses of the implications and their structures are made once for a set of axioms, a kind
+  adds those of its operator's transfers), and a subject's clause set is that one with the few
+  clauses it lacks never used and the few whose status its side conditions change restated
+  (`content._python_clause_set`): under the profiler, the 34 clause sets of that test took 7.3 s
+  to set up one by one and take 2 s. The test also checks some of them against the clauses grounded for the subject
+  alone (`content._python_ground`).
   A row's derivations are made when first read (flag `content.LAZY_ROWS`; `Grounding.row_result`
   returns a `_query.RowResult` holding the row in Rust, and `Row.derivations` fills it into the
   270 or so `Derivation`s on first use, which most of the 7,000 expression rows of a build never
@@ -540,7 +547,16 @@ session fixture `real_content` (the real content, loaded once per worker process
 second finds on it the rows the first derived. Other files whose tests only read the real
 content use the same fixture and share it when they land in the same worker; a test that
 changes the content or must see its rows derived (`tests/test_native_propagation.py`) loads its
-own.
+own. (Measured 2026-12-20 on 4 cores: the fixture is loaded in three workers, 0.6 to 1.1 s each,
+the fourth holding the site; the four workers finish within 2 s of each other, the site's
+worker running nothing else. One group of every file that reads `real_content` would save two
+loads and make a second chain as long as the site's, so the groups are left as they are.)
+
+`tests/conftest.py` raises the cyclic collector's threshold for the test processes
+(`gc.set_threshold(100_000, 20, 100)`): a worker holds millions of live objects (the real
+content and its rows, the site's model), and with the interpreter's thresholds a fifth of the
+time of the real-content tests went to collections that found nothing (4.7 s of 23 s for four
+such files in one process, 1.5 to 2 s after; the same peak memory).
 
 **Tests that already passed are not run again** (`tests/result_cache.py`, local runs only). Each
 passed test is remembered under a content digest of its inputs, and a later run deselects the
@@ -559,7 +575,11 @@ tests, an edit to one tool reruns the tests that import it.
 
 The real-site tests build into `work/test-site/` with the incremental site cache
 (`tests/conftest.py::real_site_dir`), so the strict build is made again only when a build input
-changed (`TBX_SITE_CACHE=0` builds into a temporary directory from scratch).
+changed (`TBX_SITE_CACHE=0` builds into a temporary directory from scratch; when such a run
+passes, `tests/conftest.py::pytest_sessionfinish` removes the sites from the temporary directory
+in a process it does not wait for. pytest keeps the temporary directories of the last three runs
+and removes the one before them as a run finishes: left there, a real site, 25,000 files and
+2 GB, added about 10 s to the end of the third run after it and held 2 GB of disk until then).
 
 The full suite includes one strict build of the published site (`tests/test_site_data.py`). The
 build checks every page and link (the builder fails on any problem; `BuildResult.checked_pages`

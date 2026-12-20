@@ -1,5 +1,8 @@
+import gc
 import os
 import shutil
+import subprocess
+import sys
 import warnings
 from pathlib import Path
 
@@ -25,6 +28,41 @@ if os.environ.get("PYTEST_XDIST_WORKER"):
         os.environ.setdefault("TBX_SITE_JOBS", "2")
     else:
         os.environ.setdefault("TBX_SITE_JOBS", "1")
+
+
+# The cyclic collector. A process of the suite keeps millions of live objects (the real content
+# and its rows, the site's model), and with the interpreter's thresholds (2000, 10, 10) it
+# collects every 2000 allocations of a container, each time walking part of them: 1700
+# collections and 4.7 s of 23 s for tests/test_content_data.py, test_monograph_data.py,
+# test_content.py and test_expand_open_problems.py in one process, against 30 collections and
+# 1.5 to 2 s with a young generation of 100000 (the same peak memory; measured 2026-12-20).
+# (A build of the site sets its own threshold while it renders and puts this one back.)
+gc.set_threshold(100_000, 20, 100)
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """After a run that passed with ``TBX_SITE_CACHE=0``: remove the real sites it built in its
+    temporary directory, in a process that is not waited for.
+
+    pytest keeps the temporary directories of the last three runs and removes the one before
+    them as a run finishes. A real site is 25000 files and 2 GB, which pytest took 10 s to
+    remove (measured 2026-12-20, against 2.6 s for ``rm -rf``): every such run ended by
+    waiting for the sites of the run three before it. (A run that failed keeps its sites.)"""
+    if hasattr(session.config, "workerinput") or exitstatus != 0 or os.environ.get("TBX_SITE_CACHE", "1") != "0":
+        return
+    base = getattr(getattr(session.config, "_tmp_path_factory", None), "_basetemp", None)
+    if base is None or not Path(base).is_dir():
+        return
+    sites = [str(d) for pattern in ("site-*", "popen-*/site-*") for d in Path(base).glob(pattern) if d.is_dir()]
+    if not sites:
+        return
+    remove = (["rm", "-rf", "--"] if shutil.which("rm")
+              else [sys.executable, "-c", "import shutil, sys\nfor d in sys.argv[1:]: shutil.rmtree(d, True)"])
+    try:
+        subprocess.Popen(remove + sites, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    except OSError:
+        pass  # (pytest removes them with the directory, three runs later)
 
 
 @pytest.fixture(scope="session")

@@ -156,7 +156,7 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
     # ``_projection_laws`` holds the laws of the sparse studies' check with the digest of the
     # content they were made of, so a copy that is then edited makes its own)
     assert {f.name for f in fields if not f.init} == {
-        "_induced", "_combine_cache", "_combine_pool", "_char_by_space", "_front",
+        "_induced", "_combine_cache", "_char_by_space", "_front",
         "_projection_laws"}
     assert scratch._projection_laws is None
     assert toy._front == {} == scratch._front
