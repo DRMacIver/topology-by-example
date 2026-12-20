@@ -329973,7 +329973,7 @@
       "literature_search": "We checked the definition and Problem 4 in Hrušák’s chapter and searched for extensions of nowhere MAD families under RPC(ω). We found no general solution to the infinite-family version in that search."
     },
     {
-      "lean_name": "TopologyByExample.OpenProblems.ExcludedMiddleAdditivity.covMeagre_le_add",
+      "lean_name": "TopologyByExample.OpenProblems.ExcludedMiddleAdditivity.covMeagreLeAdd",
       "lean_module": "TopologyByExample.OpenProblems.ExcludedMiddleAdditivity",
       "lean_file": "lean/TopologyByExample/OpenProblems/ExcludedMiddleAdditivity.lean",
       "lean_line": 27,

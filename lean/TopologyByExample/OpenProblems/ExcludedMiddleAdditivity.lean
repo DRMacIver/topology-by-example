@@ -24,7 +24,7 @@ open Set Cardinal TopologyByExample.CardinalCharacteristics
 
 /-- Must a family of sets with the excluded middle property whose union dominates
 Baire space have at least as many members as the covering number for meagre sets? -/
-@[expose] public def covMeagre_le_add : Prop :=
+@[expose] public def covMeagreLeAdd : Prop :=
   ∀ 𝒴 : Set (Set (ℕ → ℕ)),
     (∀ Y ∈ 𝒴, ∃ g : ℕ → ℕ, (∀ f ∈ Y, ¬ EventuallyLeNat g f) ∧
       ∀ f ∈ Y, ∀ h ∈ Y, {n | f n < g n ∧ g n ≤ h n}.Finite ∨
