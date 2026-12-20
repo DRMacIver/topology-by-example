@@ -5,7 +5,7 @@ The numbers in the first column are proposal numbers. All 24 subjects were eligi
 The journal numbers run from 71 to 94 in the order below. The entries below record research directions, not publication or
 priority claims.
 
-| Proposal | Subject | Work to do |
+| Proposal | Subject | Paper and proof correspondence |
 | --- | --- | --- |
 | 1 | Fortissimo powers | [71, memory schedules](cover-games/71-memory.md) |
 | 2 | Replacing finite responses by single choices | [72, arbitrary targets](cover-games/72-targets.md) |
@@ -25,12 +25,12 @@ priority claims.
 | 16 | Scattered quotients | [86, simultaneous open traces and prescribed quasicomponents](86-scattered.md) |
 | 17 | Paths in perfectly normal continua | [87, sphere fibres and open colouring](87-paths.md) |
 | 18 | Homogeneous spaces with a cut point | [88, ordered pairs and analytic tests for the line](88-cut-point.md) |
-| 19 | Sequential Boolean function spaces | [89, clopen diagonals, developable targets and the sharp exponent](89-boolean.md) |
+| 19 | Sequential Boolean function spaces | [89, clopen diagonals, the sharp exponent and generated subgroups](89-boolean.md) |
 | 20 | Joins of Fréchet group topologies | [90, isomorphic Fréchet topologies, maximal families of joins and square quotients](90-joins.md) |
 | 21 | Katowice | [91, Katowice and the images of local homeomorphisms](91-katowice.md) |
-| 22 | Glasner | Trace the imported argument, its attribution and the link to Journal 66 |
-| 23 | Toronto spaces | Separate the countable classification and the non-T₁ theorem |
-| 24 | Marked singular chains | Include #1184 and #1194 and the finite group obstruction from #1210, merged in 69794353d |
+| 22 | Glasner | [92, simultaneous rotations and free minimal actions](92-glasner.md) |
+| 23 | Toronto spaces | [93, selection and weak quasi-minimality](93-toronto.md) |
+| 24 | Marked singular chains | [94, marked resolutions and torsion from finite quotients](94-marked-chains.md), #1210 merged in 69794353d |
 
 For each subject record the literature search, contributor credits, a
 claim-by-claim correspondence, kernel and catalogue checks, and independent
