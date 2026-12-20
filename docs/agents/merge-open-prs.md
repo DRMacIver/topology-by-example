@@ -102,8 +102,13 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
    git checkout -B <integration-branch> origin/main
    uv run tools/lean_cache.py seed
    ```
-2. Merge each valid PR in `createdAt` order with `--no-ff` so every PR's commit history and authorship are
-   preserved:
+2. Take the earliest opened valid PR whose prerequisites are already present, breaking ties by PR
+   number. For mixed bounds work, save the reviewed PR metadata and run
+   `uv run tools/attribute_bounds.py work/prs.json --plan` before integration. Include dependencies
+   beyond Git ancestry. Keep each marked cumulative revision and run the
+   [intermediate counts](../../data/row-awards/README.md#sharing-one-interval-between-contributors)
+   on it. They can run in parallel while the remaining work proceeds.
+   Use `--no-ff` so every PR's commit history and authorship are preserved.
    ```sh
    git merge --no-ff pr-<N> -m "Merge PR #<N>: <title>"
    ```
@@ -206,6 +211,8 @@ If any local or CI check fails, fix the issue, commit, and push so CI restarts p
    ```
 4. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).
 5. When the bounds snapshot lands, check `uv run tools/scoring.py check` on the updated
-   checkout for unclaimed gains. Review the underlying content changes and record
-   [bounds credit](../../data/row-awards/README.md) where the attribution is clear.
-   Report any unresolved attribution at handoff.
+   checkout for unclaimed gains. Review the actual inputs against the preceding snapshot, including
+   any intervening branch measurements. Record [bounds credit](../../data/row-awards/README.md)
+   for each paying step. For multiple contributors, supply the cumulative counts to
+   `tools/attribute_bounds.py` and check the resulting shared award. If a checkpoint is missing or
+   the base changed, reconstruct the cumulative inputs in the same dependency and opening order.
