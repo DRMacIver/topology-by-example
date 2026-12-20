@@ -83204,7 +83204,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 19 (Tkachenko), Unknown after Conjecture 4.17(b)(ii), p. 533",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; continuum-power companion to the Z^{omega_1} question.",
+      "status_notes": "This is equivalent to TBE-OP-2430. A failure of factorization in a subgroup of a power of the integers reflects to a projection on at most ℵ₁ coordinates. Conversely, the first uncountable power embeds as a subgroup of the continuum power.",
       "rank": 2858,
       "id": "TBE-OP-2858"
     },
@@ -113587,7 +113587,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L23, p. 41",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L23, p. 41; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "This is equivalent to TBE-OP-2430. If a continuous real function on a subgroup of a power of the integers fails to factor, a recursion of length ω₁ preserves witnesses against countable sets of coordinates and retains finite neighbourhood tests for continuity. The resulting obstruction occurs already in the first uncountable power.",
       "rank": 3946,
       "id": "TBE-OP-3952"
     },
@@ -122162,8 +122162,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 97, p. 66",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "The printed statement allows finite underlying sets. A triple of mutually complementary two-block partition topologies on three points is maximal. The neighboring problems concern prescribed cardinalities and T₁-complementarity.",
+      "axioms_or_forcing_note": "Three points suffice in ZFC.",
+      "status_notes": "As suggested in the catalogue, the three partitions of a three-point set into two blocks induce mutually complementary topologies. A fourth common complement would have no distinct comparable points in its specialization preorder and hence would be discrete. The neighbouring questions concern prescribed cardinalities and T₁-complementarity.",
       "rank": 4251,
       "id": "TBE-OP-4257"
     },
