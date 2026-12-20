@@ -56,23 +56,27 @@ def build_all():
         raise ValueError("A conditional exclusion contradicts an unconditional witness")
     frontier = diamond.keys() - split
 
-    def meet(x, y):
-        return format(int(x, 2) & int(y, 2), "015b")
-
     # Each highlighted profile is necessary if the only operation is taking sums.
     pool = recipes.keys() | frontier
-    irreducible = {p for p in frontier if not any(
-        meet(x, y) == p for x in pool - {p} for y in pool - {p})}
+    pool_ints = [int(x, 2) for x in pool]
+    reducible_ints: set[int] = set()
+    for i, x in enumerate(pool_ints):
+        for y in pool_ints[i + 1:]:
+            m = x & y
+            if m != x and m != y:
+                reducible_ints.add(m)
+    irreducible = {p for p in frontier if int(p, 2) not in reducible_ints}
     seeds = ["110000101100011", "110001101000011", "110001101100011", "111001100100011"]
     if irreducible != set(seeds):
         raise ValueError("Revisit the four generating profiles")
-    covered = set(recipes)
+    covered_ints = {int(x, 2) for x in recipes}
     gains = []
     for seed in seeds:
-        previous = len(covered)
-        covered.update({meet(seed, x) for x in covered})
-        gains.append(len(covered) - previous)
-    if covered != pool:
+        s_int = int(seed, 2)
+        previous = len(covered_ints)
+        covered_ints.update([s_int & x for x in covered_ints])
+        gains.append(len(covered_ints) - previous)
+    if covered_ints != set(pool_ints):
         raise ValueError("The four profiles no longer generate the whole frontier")
     candidates = Counter(p[:5] for p in rows)
     realised = Counter(p[:5] for p in recipes)

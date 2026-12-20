@@ -862,6 +862,25 @@ impl PyRowResult {
         out
     }
 
+    /// Return `{prop_id: bool}` for all facts (derived, plus given facts not overridden by
+    /// derived) whose status rank is at least `min_rank`, without constructing Python `Derivation`
+    /// objects.
+    fn min_status_values<'py>(&self, py: Python<'py>, min_rank: i8) -> PyResult<Bound<'py, PyDict>> {
+        let names = &self.grounding.get().names;
+        let dict = PyDict::new(py);
+        for &(prop, value, status, _) in &self.derived {
+            if status >= min_rank {
+                dict.set_item(names.props[prop as usize].bind(py), value)?;
+            }
+        }
+        for &(prop, value, status) in &self.given {
+            if self.at[prop as usize] == NO_VALUE && status >= min_rank {
+                dict.set_item(names.props[prop as usize].bind(py), value)?;
+            }
+        }
+        Ok(dict)
+    }
+
     /// Return `{prop_id: bool}` for all facts (given and derived) whose status rank equals
     /// `exact_rank` (or `>= 0` when `exact_rank < 0`), without constructing Python `Derivation` objects.
     #[pyo3(signature = (exact_rank=-1))]

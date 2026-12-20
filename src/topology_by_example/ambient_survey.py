@@ -166,10 +166,22 @@ def pair_targets(values: Values, open_pairs: Iterable[tuple[Literal, Literal]]) 
 
 def row_values(row, min_status: str = "lean") -> dict[str, bool] | None:
     """A derived row's values of at least ``min_status``; None for a contradictory row."""
+    from .content import STATUS_RANK
     from .frontier import _good
 
     if row.contradictions:
         return None
+    state = row.__dict__
+    if "derivations" not in state and "_native" in state:
+        min_rank = STATUS_RANK.get(min_status)
+        if min_rank is not None:
+            given, result, prop_index, _ = state["_native"]
+            out = result.min_status_values(min_rank)
+            if given:
+                for p, d in given.items():
+                    if p not in prop_index and _good(d.status, min_status):
+                        out[p] = d.value
+            return out
     return {p: d.value for p, d in row.derivations.items() if _good(d.status, min_status)}
 
 
