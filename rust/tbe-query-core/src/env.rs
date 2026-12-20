@@ -164,6 +164,13 @@ pub struct Contradiction {
     pub summary: String,
 }
 
+/// Compact storage for selector labels: avoids ~10k heap `Arc` allocations per interned space.
+#[derive(Debug, Clone)]
+pub enum StoredLabel {
+    Implication { space: usize, imp_idx: usize },
+    Other(std::sync::Arc<ClauseLabel>),
+}
+
 /// Multi-space incremental DPLL(T) environment.
 #[derive(Clone)]
 pub struct DpllEnv {
@@ -172,9 +179,8 @@ pub struct DpllEnv {
     pub num_conds: usize,
     pub sat: SatSolver,
     pub selectors: Vec<Lit>,
-    /// Parallel to `selectors`: compact Vec for O(1) lookup via `sel_var_to_idx` and fast cloning
-    /// (the labels are shared between the copies of an environment).
-    pub selector_labels: Vec<std::sync::Arc<ClauseLabel>>,
+    /// Parallel to `selectors`: compact Vec for O(1) lookup via `sel_var_to_idx` and fast cloning.
+    pub selector_labels: Vec<StoredLabel>,
     sel_var_to_idx: Vec<u32>,
     pub has_query_assumptions: bool,
     pub spaces: Vec<SpaceNode>,
@@ -292,13 +298,19 @@ impl DpllEnv {
     }
 
     #[inline]
-    pub fn label_for(&self, lit: Lit) -> Option<&ClauseLabel> {
+    pub fn label_for(&self, lit: Lit) -> Option<ClauseLabel> {
         let v = lit.var();
         let idx = *self.sel_var_to_idx.get(v)?;
         if idx == u32::MAX {
             None
         } else {
-            self.selector_labels.get(idx as usize).map(|label| &**label)
+            self.selector_labels.get(idx as usize).map(|stored| match stored {
+                StoredLabel::Implication { space, imp_idx } => ClauseLabel::Implication {
+                    space: *space,
+                    imp_idx: *imp_idx,
+                },
+                StoredLabel::Other(arc) => (**arc).clone(),
+            })
         }
     }
 
@@ -313,7 +325,13 @@ impl DpllEnv {
         let sel = self.sat.add_guarded_clause(lits);
         let idx = self.selectors.len() as u32;
         self.selectors.push(sel);
-        self.selector_labels.push(std::sync::Arc::new(label));
+        let stored = match label {
+            ClauseLabel::Implication { space, imp_idx } => {
+                StoredLabel::Implication { space, imp_idx }
+            }
+            other => StoredLabel::Other(std::sync::Arc::new(other)),
+        };
+        self.selector_labels.push(stored);
         let v = sel.var();
         if self.sel_var_to_idx.len() <= v {
             self.sel_var_to_idx.resize(v + 1, u32::MAX);
@@ -472,7 +490,10 @@ impl DpllEnv {
             }
         }
 
-        // 2. Wire all single-space implications valid in `self.axioms` (pre-compiled, zero String clones!).
+        // 2. Wire all single-space implications valid in `self.axioms` (pre-compiled, zero String/Arc clones!).
+        let n_imp = kb.compiled_implications.len();
+        self.selectors.reserve(n_imp);
+        self.selector_labels.reserve(n_imp);
         for cimp in &kb.compiled_implications {
             if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
                 continue;
@@ -1128,7 +1149,7 @@ impl DpllEnv {
                         for sel in min_core {
                             if sel != neg_lit && seen_sel.insert(sel) {
                                 if let Some(lbl) = self.label_for(sel) {
-                                    labels.push(lbl.clone());
+                                    labels.push(lbl);
                                 }
                             }
                         }
@@ -1472,7 +1493,7 @@ impl DpllEnv {
                         let min_core = self.minimize_core_preferring_facts(core);
                         let labels: Vec<ClauseLabel> = min_core
                             .iter()
-                            .filter_map(|l| self.label_for(*l).cloned())
+                            .filter_map(|l| self.label_for(*l))
                             .collect();
                         let summary =
                             format!("propositional/topological contradiction ({} rules)", labels.len());
@@ -1795,7 +1816,7 @@ impl DpllEnv {
                         let min_core = self.minimize_core_preferring_facts(core);
                         let labels: Vec<ClauseLabel> = min_core
                             .iter()
-                            .filter_map(|l| self.label_for(*l).cloned())
+                            .filter_map(|l| self.label_for(*l))
                             .collect();
                         let summary =
                             format!("propositional/topological contradiction ({} rules)", labels.len());
@@ -1830,7 +1851,7 @@ impl DpllEnv {
                 let min_core = self.minimize_core_preferring_facts(core);
                 let labels: Vec<ClauseLabel> = min_core
                     .iter()
-                    .filter_map(|l| self.label_for(*l).cloned())
+                    .filter_map(|l| self.label_for(*l))
                     .collect();
                 let summary =
                     format!("propositional/topological contradiction ({} rules)", labels.len());

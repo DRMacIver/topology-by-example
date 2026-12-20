@@ -190,6 +190,7 @@ def shadow(monkeypatch):
         calls.append(native.subject)
         return native
 
+    monkeypatch.setattr(content_mod, "BATCH_ROWS", False)
     monkeypatch.setattr(content_mod, "_combine", both)
     return calls
 

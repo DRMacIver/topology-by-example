@@ -3315,6 +3315,17 @@ pub fn evaluate_query(
             base_sig.5.clone(),
         ));
 
+        struct SweepJob {
+            extra_lits: Vec<String>,
+            ext_closed: HashSet<String>,
+            large_cardinal: bool,
+            try_pos: bool,
+            try_neg: bool,
+            pos_allowed: Option<HashSet<String>>,
+            neg_allowed: Option<HashSet<String>>,
+        }
+
+        let mut jobs: Vec<SweepJob> = Vec::new();
         for (extra_lits, ext_closed, large_cardinal) in candidate_extensions(
             kb,
             &base_closed,
@@ -3322,9 +3333,6 @@ pub fn evaluate_query(
             &query_axioms,
             include_card_ax,
         ) {
-            if sweep_deadline.is_expired() || (yes_branch.is_some() && no_branch.is_some()) {
-                break;
-            }
             let sig = effective_theory_signature(
                 kb,
                 &ext_closed,
@@ -3376,60 +3384,201 @@ pub fn evaluate_query(
                 .map(|(si, _)| kb.kb.spaces[*si].id.clone())
                 .collect();
 
-            let try_pos =
-                yes_branch.is_none() && (new_pos_th || (pos_has_exists && !unseen_pos_sp.is_empty()));
-            let try_neg =
-                no_branch.is_none() && (new_neg_th || (neg_has_exists && !unseen_neg_sp.is_empty()));
+            let try_pos = new_pos_th || (pos_has_exists && !unseen_pos_sp.is_empty());
+            let try_neg = new_neg_th || (neg_has_exists && !unseen_neg_sp.is_empty());
             if !try_pos && !try_neg {
                 continue;
             }
+            let pos_allowed = if try_pos && !new_pos_th && pos_has_exists {
+                seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
+                Some(unseen_pos_sp)
+            } else {
+                None
+            };
+            let neg_allowed = if try_neg && !new_neg_th && neg_has_exists {
+                seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
+                Some(unseen_neg_sp)
+            } else {
+                None
+            };
+            jobs.push(SweepJob {
+                extra_lits,
+                ext_closed,
+                large_cardinal,
+                try_pos,
+                try_neg,
+                pos_allowed,
+                neg_allowed,
+            });
+        }
 
-            let mut base_env = DpllEnv::new(kb, ext_closed.clone());
+        let eval_job = |job: &SweepJob, need_yes: bool, need_no: bool| -> Option<(bool, ProofNode)> {
+            if sweep_deadline.is_expired() {
+                return None;
+            }
+            let try_pos = need_yes && job.try_pos;
+            let try_neg = need_no && job.try_neg;
+            if !try_pos && !try_neg {
+                return None;
+            }
+            let mut base_env = DpllEnv::new(kb, job.ext_closed.clone());
             if base_env
                 .assert_card_assumptions(&query.card_assumptions, kb)
                 .is_err()
             {
-                continue;
+                return None;
             }
-            let mut found: Option<(bool, ProofNode)> = None;
             if try_neg && !neg_has_exists {
                 let mut p_neg = ProverState::new(kb, sweep_budget, sweep_deadline);
-                match p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
-                    Ok(Some(proof)) => found = Some((false, proof)),
-                    Ok(None) => {}
-                    Err(_) => break,
+                if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
+                    return Some((false, proof));
                 }
             }
-            if found.is_none() && try_pos {
-                let mut p_pos = if !new_pos_th && pos_has_exists {
-                    seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
-                    ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(unseen_pos_sp)
-                } else {
-                    ProverState::new(kb, sweep_budget, sweep_deadline)
+            if try_pos {
+                let mut p_pos = match &job.pos_allowed {
+                    Some(allowed) => {
+                        ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(allowed.clone())
+                    }
+                    None => ProverState::new(kb, sweep_budget, sweep_deadline),
                 };
-                match p_pos.prove(&base_env, &pos_nnf, &[], &[]) {
-                    Ok(Some(proof)) => found = Some((true, proof)),
-                    Ok(None) => {}
-                    Err(_) => break,
+                if let Ok(Some(proof)) = p_pos.prove(&base_env, &pos_nnf, &[], &[]) {
+                    return Some((true, proof));
                 }
             }
-            if found.is_none() && try_neg && neg_has_exists {
-                let mut p_neg = if !new_neg_th {
-                    seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
-                    ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(unseen_neg_sp)
-                } else {
-                    ProverState::new(kb, sweep_budget, sweep_deadline)
+            if try_neg && neg_has_exists {
+                let mut p_neg = match &job.neg_allowed {
+                    Some(allowed) => {
+                        ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(allowed.clone())
+                    }
+                    None => ProverState::new(kb, sweep_budget, sweep_deadline),
                 };
-                match p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
-                    Ok(Some(proof)) => found = Some((false, proof)),
-                    Ok(None) => {}
-                    Err(_) => break,
+                if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
+                    return Some((false, proof));
                 }
             }
+            None
+        };
 
+        #[cfg(not(target_arch = "wasm32"))]
+        let job_results: Vec<Option<(bool, ProofNode)>> = {
+            use std::sync::atomic::{AtomicUsize, Ordering};
+            let n = jobs.len();
+            let threads = if n >= 2 {
+                std::thread::available_parallelism()
+                    .map_or(1, |c| c.get())
+                    .min(n)
+                    .min(8)
+            } else {
+                1
+            };
+            if threads <= 1 {
+                let mut out = Vec::with_capacity(n);
+                let mut has_yes = false;
+                let mut has_no = false;
+                for job in &jobs {
+                    if sweep_deadline.is_expired() || (has_yes && has_no) {
+                        out.push(None);
+                        continue;
+                    }
+                    let res = eval_job(job, !has_yes, !has_no);
+                    if let Some((is_yes, _)) = &res {
+                        if *is_yes {
+                            has_yes = true;
+                        } else {
+                            has_no = true;
+                        }
+                    }
+                    out.push(res);
+                }
+                out
+            } else {
+                let next = AtomicUsize::new(0);
+                // Track earliest job index that already proved yes / no so later jobs skip that side.
+                let best_yes = AtomicUsize::new(usize::MAX);
+                let best_no = AtomicUsize::new(usize::MAX);
+                let parts: Vec<Vec<(usize, Option<(bool, ProofNode)>)>> =
+                    std::thread::scope(|scope| {
+                        let jobs_ref = &jobs;
+                        let eval_ref = &eval_job;
+                        let next_ref = &next;
+                        let by_ref = &best_yes;
+                        let bn_ref = &best_no;
+                        let handles: Vec<_> = (0..threads)
+                            .map(|_| {
+                                scope.spawn(move || {
+                                    let mut local = Vec::new();
+                                    loop {
+                                        let i = next_ref.fetch_add(1, Ordering::Relaxed);
+                                        if i >= n || sweep_deadline.is_expired() {
+                                            break;
+                                        }
+                                        let need_yes = i < by_ref.load(Ordering::Relaxed);
+                                        let need_no = i < bn_ref.load(Ordering::Relaxed);
+                                        if !need_yes && !need_no {
+                                            break;
+                                        }
+                                        let res = eval_ref(&jobs_ref[i], need_yes, need_no);
+                                        if let Some((is_yes, _)) = &res {
+                                            if *is_yes {
+                                                by_ref.fetch_min(i, Ordering::Relaxed);
+                                            } else {
+                                                bn_ref.fetch_min(i, Ordering::Relaxed);
+                                            }
+                                        }
+                                        local.push((i, res));
+                                    }
+                                    local
+                                })
+                            })
+                            .collect();
+                        handles
+                            .into_iter()
+                            .map(|h| h.join().expect("sweep worker panicked"))
+                            .collect()
+                    });
+                let mut slots: Vec<Option<(bool, ProofNode)>> = (0..n).map(|_| None).collect();
+                for part in parts {
+                    for (i, r) in part {
+                        slots[i] = r;
+                    }
+                }
+                slots
+            }
+        };
+
+        #[cfg(target_arch = "wasm32")]
+        let job_results: Vec<Option<(bool, ProofNode)>> = {
+            let mut out = Vec::with_capacity(jobs.len());
+            let mut has_yes = false;
+            let mut has_no = false;
+            for job in &jobs {
+                if sweep_deadline.is_expired() || (has_yes && has_no) {
+                    out.push(None);
+                    continue;
+                }
+                let res = eval_job(job, !has_yes, !has_no);
+                if let Some((is_yes, _)) = &res {
+                    if *is_yes {
+                        has_yes = true;
+                    } else {
+                        has_no = true;
+                    }
+                }
+                out.push(res);
+            }
+            out
+        };
+
+        for (job, found) in jobs.into_iter().zip(job_results.into_iter()) {
+            if yes_branch.is_some() && no_branch.is_some() {
+                break;
+            }
             if let Some((is_yes, proof_node)) = found {
+                if (is_yes && yes_branch.is_some()) || (!is_yes && no_branch.is_some()) {
+                    continue;
+                }
                 let mut full_axioms = base_lits.clone();
-                for l in &extra_lits {
+                for l in &job.extra_lits {
                     if !full_axioms.contains(l) {
                         full_axioms.push(l.clone());
                     }
@@ -3448,7 +3597,7 @@ pub fn evaluate_query(
                 }
                 let ans = ConditionalAnswer {
                     axioms: display_axioms,
-                    large_cardinal,
+                    large_cardinal: job.large_cardinal,
                     answer: if is_yes { "yes".to_string() } else { "no".to_string() },
                     proof,
                 };
