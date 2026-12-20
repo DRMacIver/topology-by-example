@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6594
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op6594
+points: 120
+notes: >-
+  Adjoin one isolated point to a nonseparable Boolean group with periodic
+  homeomorphisms. The sum has no countable dense subset, and the unique
+  isolated point is fixed by all homeomorphisms.
