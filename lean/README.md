@@ -2633,3 +2633,5 @@ generation and compute Euler characteristics without a compactness assumption.
 Its sets converging to the root are the sets meeting each branch in a finite set.
 `Spaces/OrdinalThreshold` gives an ω-Rothberger space in which every countable
 set is closed and the second player has no winning strategy in the Menger game.
+`Spaces/PairedMoore` combines two copies of Moore’s construction with
+successive oscillation counts to separate Rothberger from ω-Lindelöf.

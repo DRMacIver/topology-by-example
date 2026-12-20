@@ -1145,6 +1145,7 @@ public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.PairAlphaTree
+public import TopologyByExample.Spaces.PairedMoore
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ParityGroup
 public import TopologyByExample.Spaces.PathlessChoice
