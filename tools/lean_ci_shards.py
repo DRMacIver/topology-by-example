@@ -36,6 +36,7 @@ import hashlib
 import heapq
 import io
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -313,13 +314,13 @@ def _sim_4cpu(
         return 0.0, 0.0, 0.0
     indeg: dict[str, int] = {}
     children: dict[str, list[str]] = {}
-    tot = 0.0
-    heavy = 0.0
+    tot_vals: list[float] = []
+    heavy_vals: list[float] = []
     for u in nodes:
         cu = cpu[u]
-        tot += cu
+        tot_vals.append(cu)
         if cu >= 25.0:
-            heavy += cu
+            heavy_vals.append(cu)
         d = 0
         for v in deps[u]:
             if v in nodes:
@@ -330,6 +331,8 @@ def _sim_4cpu(
                 else:
                     lst.append(u)
         indeg[u] = d
+    tot = math.fsum(tot_vals)
+    heavy = math.fsum(heavy_vals)
 
     if topo_rank is not None:
         order = sorted(nodes, key=topo_rank.__getitem__)
@@ -756,7 +759,7 @@ def _assign_silo_workers(
     if not non_empty:
         return []
     n_wave = max(1, len(worker_ids) - len(non_empty))
-    avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
+    avg_s = math.fsum(speed_by_w[w] for w in worker_ids) / max(len(worker_ids), 1)
     est_waves = (
         (rem_wave_cpu * 1.16) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s
         + 70.0
@@ -815,7 +818,7 @@ def _pick_silo_worker(
         return min(worker_ids, key=lambda w: (speed_by_w[w], w))
     _, _, silo_1x = _sim_4cpu(silo_rem, deps, cpu)
     n_wave = max(1, len(worker_ids) - 1)
-    avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
+    avg_s = math.fsum(speed_by_w[w] for w in worker_ids) / max(len(worker_ids), 1)
     est_waves = (rem_wave_cpu * 1.18) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s + 55.0
     margin = max(40.0, est_waves * 0.12)
     cap = est_waves - margin
@@ -920,7 +923,7 @@ def _pack_wave_cp_first(
                 missing = _closure(unbuilt[u], deps, rem) - wnodes[i]
                 if any(x not in owner for x in missing):
                     continue
-                dup_cost = sum(cpu[x] for x in missing)
+                dup_cost = math.fsum(cpu[x] for x in missing)
                 if dup_cost > max_dup:
                     continue
                 if ((wcpu[i] + dup_cost + cpu[u]) / eff_cores) * speeds[i] > budget:
@@ -1300,14 +1303,14 @@ def _assemble_plan(
         if w_records and "_nodes" in w_records[0]:
             owned = _assign_disjoint_owners(w_records, owned, cpu)
             w_comp = sum(s["est_cpu_s"] for s in w_records)
-            w_uniq = sum(cpu[m] for s in w_records for m in s["upload_modules"])
+            w_uniq = math.fsum(cpu[m] for s in w_records for m in s["upload_modules"])
         else:
             for s in w_records:
                 s["lint_modules"] = []
                 s["lint_count"] = 0
                 owned.update(s["upload_modules"])
             w_comp = sum(float(s["est_cpu_s"]) for s in w_records)
-            w_uniq = sum(cpu[m] for s in w_records for m in s["upload_modules"])
+            w_uniq = math.fsum(cpu[m] for s in w_records for m in s["upload_modules"])
         w_walls = [float(s["est_wall_s"]) for s in w_records]
         wave_summaries.append({
             "wave": f"w{wi}",
@@ -1337,7 +1340,7 @@ def _assemble_plan(
         owned = _assign_disjoint_owners(w_records, owned, cpu)
         w_walls = [s["est_wall_s"] for s in w_records]
         w_comp = sum(s["est_cpu_s"] for s in w_records)
-        w_uniq = sum(cpu[m] for m in wdone)
+        w_uniq = math.fsum(cpu[m] for m in wdone)
         wave_summaries.append({
             "wave": f"w{wi}",
             "shards": len(w_records),
@@ -1537,7 +1540,7 @@ def compute_plan(
     rem_speeds = list(live_speeds)
     if silo_rems:
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
-        rem_wave_cpu = sum(cpu[m] for m in rem0)
+        rem_wave_cpu = math.fsum(cpu[m] for m in rem0)
         assigned = _assign_silo_workers(
             worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu
         )
@@ -1782,7 +1785,7 @@ def rebalance_plan(
             ]
         else:
             assigned = _assign_silo_workers(
-                worker_ids, speed_by_w, silo_rems, sum(cpu[m] for m in rem), deps, cpu
+                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu
             )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:
@@ -2291,7 +2294,7 @@ def unpack_wave(
 
     found_files: dict[str, Path] = {}
     if archive_dir.is_dir():
-        for p in archive_dir.rglob("*.tar.zst"):
+        for p in sorted(archive_dir.rglob("*.tar.zst")):
             sid = p.name[: -len(".tar.zst")]
             found_files.setdefault(sid, p)
 
