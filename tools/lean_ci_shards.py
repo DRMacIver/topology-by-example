@@ -929,6 +929,20 @@ def _pack_wave_cp_first(
     wfcp: list[dict[str, float]] = [{} for _ in range(k)]
     wmax_cp: list[float] = [0.0] * k
     owner: dict[str, int] = {}
+    # The keys the workers are ordered by for a module with no unbuilt dependency (heavy, and
+    # not), kept per worker and remade when its load changes rather than at every comparison.
+    heavy_key: list[tuple] = []
+    light_key: list[tuple] = []
+
+    def rekey(i: int) -> None:
+        load = round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i])
+        heavy_key[i] = (wmax_cp[i] >= 28.0, speeds[i], load, i)
+        light_key[i] = (load, speeds[i], i)
+
+    for i in range(k):
+        heavy_key.append(())
+        light_key.append(())
+        rekey(i)
 
     unbuilt: dict[str, set[str]] = {u: set(deps[u] - done) for u in rem}
     in_wave_rem: set[str] = set(rem)
@@ -980,30 +994,16 @@ def _pack_wave_cp_first(
                     )
                     wfcp[i][x] = xf
                     wmax_cp[i] = max(wmax_cp[i], xf)
+            rekey(i)
             owner[u] = i
             in_wave_rem.remove(u)
         else:
             if len(req_owners) == 1:
                 cand_workers = [next(iter(req_owners))]
             elif cpu[u] >= 28.0:
-                cand_workers = sorted(
-                    range(k),
-                    key=lambda i: (
-                        wmax_cp[i] >= 28.0,
-                        speeds[i],
-                        round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
-                        i,
-                    ),
-                )
+                cand_workers = sorted(range(k), key=heavy_key.__getitem__)
             else:
-                cand_workers = sorted(
-                    range(k),
-                    key=lambda i: (
-                        round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
-                        speeds[i],
-                        i,
-                    ),
-                )
+                cand_workers = sorted(range(k), key=light_key.__getitem__)
 
             chosen = None
             for i in cand_workers:
@@ -1047,6 +1047,7 @@ def _pack_wave_cp_first(
             wfcp[i][u] = uf
             wmax_cp[i] = ncp
             wcpu[i] = ncpu
+            rekey(i)
             if cpu[u] >= 25.0:
                 wheavy[i] += cpu[u]
             in_wave_rem.remove(u)

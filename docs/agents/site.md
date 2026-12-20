@@ -84,8 +84,9 @@ any other change rebuilds. The parsed Lean modules are kept separately
 (`work/site-cache/lean-parse.pkl`, keyed on each source file's hash), so a rebuild after a content
 edit does not parse the library again.
 
-While the workers render, the parent renders the native (Lean module) pages and writes the data
-files (`Site.write_data`); what that appends to the exclusions is kept after what the pages
+While the workers render, the parent renders the native (Lean module) pages, and the data
+files (`Site.write_data`, 2.5 s of Python) are written by a forked process of their own beside
+them (`_data_aside`, where workers are forked; otherwise by the parent); what that appends to the exclusions is kept after what the pages
 append, as in the serial build.
 
 **Native rendering.** Besides the Lean module pages, the Rust extension renders:
@@ -144,9 +145,18 @@ append, as in the serial build.
   where the view is made, so with the interpreter and in the order of the pages: a property's
   name, link and predicate phrases, a space's name, link and where its proofs are, a theorem's
   step heading, the side conditions of a step, the question an open value is asked in), and so
-  is the reason of each derived value (`Site.reason`), asked once for each step that reads the
+  is the reason of each derived value, once for each step that reads the
   same for every space (`Table::reason_key`: the theorem and premises, as `Site._reason_of`
-  remembers them) and otherwise once for each cell. A section's parts that only Python can
+  remembers them) and otherwise once for each cell. The table words the reasons itself
+  (`tbe_site::reasons`, a port of `Site._reason`, `_step_groups`, `clauses_html`, `predicates`
+  and `_and_list`, whose reference `Site.reason` is; flag `views.NATIVE_REASONS`): Python
+  supplies only the model (`views._reason_model`: each side condition's clause, each theorem's
+  conditions and forward clause by role, each space's operator and arguments) and, the first
+  time each is needed, the forms of a property or condition (`_CellHost.words`), a space as a
+  subject and a theorem's name. A step whose grouping the port does not model
+  (`Model::groups` returns `None`) is asked of `_CellHost.reason` as before; on the real
+  content (2026-12-20) none is: all 388,060 derived cells of the strict site are worded
+  natively and identically, in 0.75 s against Python's 1.8 s for all of them. A section's parts that only Python can
   write stay Python's and travel in the view (`_SpaceCells.own`: the cases of an independent or
   conditional value, the sentence of a value proved directly with its Lean link, a recorded
   proof with its references; about 16,000 of the sections, made in the order of the page since a
@@ -317,8 +327,16 @@ the same unless the change is meant.
 **The check.** Each page is scanned as it is written (`check.scan_text`: the Rust scanner, with
 `html.parser` as the reference and the fallback), and its links are kept packed in one string
 (`check.Links`: the real site has seven million). `check_output` then resolves them in Rust
-(`_query.check_links`; the Python loop of `_check_site` is its reference and still words every
-problem it reports). `tests/test_site_scan.py` compares each with its reference on random inputs.
+(`_query.check_links_threads`, on up to eight scoped threads over chunks of pages, each with
+its own caches; the few links it does not judge itself, those with a scheme, a query, a `%` or
+an absolute path, or to an HTML file that is not a page, are asked of Python afterwards in
+order; the Python loop of `_check_site` is its reference and still words every
+problem it reports; 1.55 s → 0.7 s on the real site). The native renderer hands the ids of a
+page over packed too (`check.Ids`, one string with NULs between; a set to whatever asks), which
+the threads read where they are. `tests/test_site_scan.py` and `tests/test_native_site.py`
+compare each with its reference on random inputs. The scanner counts lines only where a problem
+or a link needs one, skips text nothing reads, and reads the token spans of highlighted Lean
+(`<span class="lk">…</span>`) on a fast path: 6.6 s → 3.2 s of scanning over the real site.
 
 **The model's CPU time** (measured 2026-12-20, real content, `time.process_time` of the parent
 plus `RUSAGE_CHILDREN`; the machine was shared, so read them to half a second): a build in one

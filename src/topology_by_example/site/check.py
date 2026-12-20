@@ -12,7 +12,7 @@ from __future__ import annotations
 import html.parser
 import os
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Set
 from dataclasses import dataclass, field
 from html import unescape
 from html.parser import HTMLParser
@@ -183,13 +183,61 @@ class Links:
         self.packed = packed
 
 
+class Ids(Set):
+    """The ids of a page, packed in one string (separated by NULs) as the native renderer hands
+    them over: the real site has millions, which the link check reads where they are
+    (``_query.check_links_threads``). A set of strings to whatever asks: it is unpacked then."""
+
+    __slots__ = ("packed", "_set")
+
+    def __init__(self, packed: str) -> None:
+        self.packed = packed
+        self._set: frozenset[str] | None = None
+
+    @classmethod
+    def of(cls, ids: Iterable[str]) -> Ids | set[str]:
+        """The ids packed, or as a set if one is empty or has a NUL in it."""
+        ids = set(ids)
+        if any(not i or "\0" in i for i in ids):
+            return ids
+        return cls("\0".join(ids))
+
+    @property
+    def unpacked(self) -> frozenset[str]:
+        s = self._set
+        if s is None:
+            s = self._set = frozenset(self.packed.split("\0")) if self.packed else frozenset()
+        return s
+
+    def __contains__(self, x: object) -> bool:
+        return x in self.unpacked
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.unpacked)
+
+    def __len__(self) -> int:
+        return len(self.unpacked)
+
+    __hash__ = None  # type: ignore[assignment]
+
+    def __repr__(self) -> str:
+        return f"Ids({sorted(self.unpacked)!r})"
+
+    def __getstate__(self) -> str:
+        return self.packed
+
+    def __setstate__(self, packed: str) -> None:
+        self.packed = packed
+        self._set = None
+
+
 @dataclass
 class PageScan:
     """What the site check needs of one page: its ids and links (with lines), its own problems
     (malformed HTML, missing landmarks, unrendered template syntax), and, for the external-resource
     scan, what it loads (``found``: from another host; ``local``: scheme-less)."""
 
-    ids: set[str]
+    ids: set[str] | Ids
     links: Links | list[tuple[str, int]]
     problems: list[str]
     found: list[tuple[int, str]] = field(default_factory=list)
@@ -232,6 +280,11 @@ NATIVE_SCAN = True
 #: Whether the links are resolved by the Rust loop (``_query.check_links``), which finds the same
 #: wrong links as the loop of :func:`_check_site` (``tests/test_site_scan.py`` compares the two).
 NATIVE_CHECK = hasattr(_query, "check_links")
+#: ... in threads, reading the ids where they are packed (``_query.check_links_threads``), if
+#: the extension has it; ``check_links`` is the same loop in one thread
+_CHECK_LINKS = getattr(_query, "check_links_threads", None) or getattr(_query, "check_links", None)
+#: whether that loop takes packed ids
+_PACKED_IDS = hasattr(_query, "check_links_threads")
 
 #: how ``html.parser`` decodes the character references of attribute values (3.14 does not decode
 #: what looks like a named reference without a semicolon followed by ``=`` or a letter)
@@ -259,7 +312,7 @@ def native_page(r: tuple) -> _NativePage:
     """A page from the tuple of the Rust scanner (``_query.scan_html``, or the native renderer)."""
     ids, links, problems, landmarks, unrendered, res = r
     p = _NativePage()
-    p.ids = set(ids)
+    p.ids = Ids(ids) if isinstance(ids, str) else set(ids)
     p.links = Links(links) if isinstance(links, str) else links
     p.landmarks = landmarks
     p.unrendered = unrendered
@@ -421,8 +474,9 @@ def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
         # kinds it does not judge itself); ``verdict`` then says what is wrong with each
         order = list(pages.items())
         wrong: dict[int, list[tuple[int, str]]] = {}
-        for at, line, href in _query.check_links(
-                [(str(path), page.ids, page.links.packed if isinstance(page.links, Links) else page.links)
+        for at, line, href in _CHECK_LINKS(
+                [(str(path), page.ids.packed if _PACKED_IDS and isinstance(page.ids, Ids) else page.ids,
+                  page.links.packed if isinstance(page.links, Links) else page.links)
                  for path, page in order],
                 lambda spath, here, href: verdict(spath, here, href) is not None):
             wrong.setdefault(at, []).append((line, href))

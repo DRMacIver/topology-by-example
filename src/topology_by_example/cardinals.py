@@ -918,6 +918,7 @@ NATIVE_CARDINALS = hasattr(_query, "CardinalCalculus")
 _INDEX = {k: i for i, k in enumerate(SYMBOLS)}
 _NAMES = tuple(SYMBOLS)
 _N = len(_NAMES)
+_PAIRS = tuple((a, b) for a in _NAMES for b in _NAMES)
 _RELATIONS = "?<≤>≥="
 _FUNCTION_KEYS = [_INDEX[k] for k in FUNCTIONS]
 
@@ -952,16 +953,9 @@ class NativeOrder(Order):
         if name not in ("paths", "before", "after"):
             raise AttributeError(name)
         closure = self._closure
-        names = _NAMES
-        trails: dict[int, Trail] = {}
-
-        def trail(t: int) -> Trail:
-            got = trails.get(t)
-            if got is None:
-                got = trails[t] = Trail(*closure.trail(t))
-            return got
-
-        self.paths = {(names[a], names[b]): (strict, trail(t)) for a, b, strict, t in closure.paths()}
+        names, pairs, n = _NAMES, _PAIRS, _N
+        trails = [Trail(*closure.trail(t)) for t in range(closure.n_trails)]
+        self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
         self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
         self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
         return self.__dict__[name]

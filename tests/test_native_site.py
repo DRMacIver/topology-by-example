@@ -161,7 +161,8 @@ def check_markdown(text: str, shift: int = 0) -> bool:
     "a < b > c", "a <= b", "a <\nb", "x  y", "trailing  ", "@@TBXMATH0@@ and @@TBXMATH1@@",
     "*a*", "_a_", "a_b", "[x](y)", "a & b", "&amp;", "a\\b", "<b>x</b>", "`<div>`", "- a\n- b", "1. a",
     "a, b``é`<`````a b`\n\n\n`  \n", "`*a*`\n< `&`\n\n\n# \r\n``é```a b`##", "x <`<`@@TBXMATH0@@ y@z>",
-    "<=` x `@@TBXMATH0@@\nℝ>", "> q", "---", "a\n===", "a | b", "```\ncode\n```", "    indented", "a  \nb", "tab\there", "nbsp\u00a0x",
+    "<=` x `@@TBXMATH0@@\nℝ>", "> q", "---", "a\n===", "a | b", "a | b\n--|--\nc | d", "|a|\n|-|\n|b|", "a | b\nc | d", "x `a | b` y\n\n| z", "a|b\n - | :-: \n",
+    "```\ncode\n```", "    indented", "a  \nb", "tab\there", "nbsp\u00a0x",
 ])
 @pytest.mark.parametrize("shift", [0, 1, 3])
 def test_markdown_snippets(text, shift):
@@ -480,7 +481,28 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         assert (got is None) == (not cells), tid
         assert got is None or got.__html__() == str(reference(cells, root)), tid
         compared += got is not None
-    return compared + _assert_examples_match(site, theorems, root)
+    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
+
+
+def _assert_reasons_match(site, table):
+    """The reason of every derived value, as the native table words it of its own grammar
+    (``tbe_site::reasons``), is what ``Site.reason`` words; returns how many it worded."""
+    from topology_by_example.site import views
+
+    if not views.NATIVE_REASONS or not hasattr(table, "native_reason_of"):
+        return 0
+    host = views._CellHost(site)
+    listed = set(site.property_order) | set(site.c.secondary_properties)
+    worded = 0
+    for (sid, pid), cell in site.cell.items():
+        d = cell.derivation
+        if sid not in site.c.spaces or pid not in listed or d is None or d.asserted or cell.value == "independent":
+            continue
+        got = table.native_reason_of(sid, pid)
+        if got is not None:
+            assert tuple(got) == host.reason(sid, pid), (sid, pid)
+            worded += 1
+    return worded
 
 
 def _assert_examples_match(site, theorems, root):
@@ -537,6 +559,8 @@ def test_cell_markup_matches_python_builders(tmp_path, drafts):
     for name, content in (("fixture", fixture), ("big", big), ("conditional", conditional)):
         site = Site(load_content(content), tmp_path / name, SiteConfig(drafts=drafts), Sources())
         compared += _assert_cell_markup_matches(site, site.c.spaces, site.c.properties, site.c.theorems)
+        if name == "big" and views.NATIVE_REASONS and hasattr(views.cell_table(site), "native_reason_of"):
+            assert _assert_reasons_match(site, views.cell_table(site)) > 50
     assert compared > (60 if drafts else 20)
 
 
@@ -604,3 +628,41 @@ def test_live_values_are_pythons():
         (templates / "u.html").write_text("{{ t.nothing }}", encoding="utf-8")
         with pytest.raises(RuntimeError, match="u.html"):
             renderer.render_live("u.html", "u.html", context, RuntimeError)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_threaded_link_check_reads_packed_ids(seed, tmp_path, monkeypatch):
+    """The link check on threads (``_query.check_links_threads``), given the ids of the pages
+    packed as the native renderer hands them over, reports what the Python loop reports of the
+    same pages with their ids as sets: over more pages than one thread takes at a time."""
+    import pickle
+
+    from topology_by_example.site import check
+
+    if not hasattr(_query, "check_links_threads"):
+        pytest.skip("the extension has no threaded link check")
+    rnd = random.Random(seed)
+    out = tmp_path.resolve()
+    (out / "d").mkdir()
+    (out / "other.html").write_text('<p id="o">o</p>')
+    (out / "data.json").write_text("{}")
+    names = [f"p{k}.html" for k in range(90)] + [f"d/q{k}.html" for k in range(40)]
+    own = {name: {rnd.choice(["a", "b", "é", "x y", "c-1"]) for _ in range(rnd.randint(0, 4))} for name in names}
+    hrefs = ["#a", "#zz", "p1.html", "p1.html#a", "p2.html#%C3%A9", "d/q3.html#b", "../p4.html#c-1", "q5.html#x%20y",
+             "missing.html", "d", "d/", "other.html#o", "other.html#no", "data.json", "https://e.org/", "mailto:x@e.org",
+             "p6.html?x=1#a", "/p7.html", "", "#", "p8.html#", "./p9.html#b", "d/../p3.html#a", "é.html"]
+    packed, plain = {}, {}
+    for name in names:
+        (out / name).write_text("")
+        links = check.Links.of([(rnd.choice(hrefs), rnd.randint(1, 9)) for _ in range(rnd.randint(0, 12))])
+        ids = check.Ids.of(own[name])
+        assert isinstance(ids, check.Ids) and ids == own[name] and pickle.loads(pickle.dumps(ids)) == own[name]
+        packed[out / name] = check.PageScan(ids, links, [])
+        plain[out / name] = check.PageScan(set(own[name]), links, [])
+    assert not isinstance(check.Ids.of(["a", ""]), check.Ids)
+    monkeypatch.setattr(check, "NATIVE_CHECK", False)
+    expected = check._check_site(out, plain)
+    assert expected
+    monkeypatch.setattr(check, "NATIVE_CHECK", True)
+    assert check._check_site(out, packed) == expected
+    assert check._check_site(out, plain) == expected

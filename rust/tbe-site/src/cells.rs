@@ -37,6 +37,9 @@ pub const CASES: u8 = 16;
 pub const DERIVATION: u8 = 32;
 /// Its derivation is an assertion (no theorem).
 pub const ASSERTED: u8 = 64;
+/// A premise of its last step is no cell of the table (no page shows the step): the table holds
+/// none of its premises.
+pub const PARTIAL: u8 = 128;
 
 /// No theorem, no cell.
 pub const NONE: u32 = u32::MAX;
@@ -301,7 +304,7 @@ impl Table {
         (cell / n, cell % n)
     }
 
-    fn premises_of(&self, cell: &Cell) -> &[Premise] {
+    pub fn premises_of(&self, cell: &Cell) -> &[Premise] {
         &self.premises[cell.premises.0 as usize..(cell.premises.0 + cell.premises.1) as usize]
     }
 

@@ -366,6 +366,37 @@ a module flag, and is what the tests compare the kernel with:
   copies as its derivations. The closure of a set of axioms and the established conditions of a
   subject are remembered with the rows (`content._row_memo`, cleared with the `RowCache`). The
   same tests compare lazy and eager rows on the toy and (integration) the real content.
+- **The cells of the grid and the facts** (`content.grid`, `content.facts`, flag
+  `content.NATIVE_GRID`; references: the Python loops of the same functions and
+  `content._row_cases`). `_query.row_cells` makes the `Cell`s of one space from its value files,
+  the derivations of its row and its derived cases (the grid's, one per main property, or the
+  facts', sorted by value); Python adds what the sources say for the spaces a source has.
+  `content._space_cases` finds the derived cases of all the properties of a space at once: for
+  each viable axiom, `RowResult.differs` gives the properties the rows under the axiom and under
+  its negation decide differently (a handful of 300), and only those are looked at; they are
+  kept under `(space, None)` in the content's derived-case cache, which is also what
+  `derived_case_table` and `adopt_derived_cases` exchange. `content.theorem_bits` gives the
+  theorems of several lazy rows as the kernel's set of bits (`RowResult.theorem_bits`,
+  `TheoryTable.theorem_ids`), which is how the site finds the theorems an example uses without
+  making a Python set per row; `_query.fact_closure` is the loop of `Site._compute_facts` over
+  the premises of every cell's derivation. `tests/test_content.py` compares cells, facts and
+  derived cases with the references on the fixture and (integration) on a sample of the real
+  spaces.
+- **Rows derived together** (`content.prefetch_rows`, flag `content.BATCH_ROWS`; reference:
+  `content.evaluate`, one row at a time). The rows of a study's examples do not depend on one
+  another, so `sparse_studies.check_sparse` first checks every recipe
+  (`sparse_studies.prefetch_recipes`) and hands their expressions to `prefetch_rows`, which
+  derives the operator nodes level by level: `_combine(..., defer=True)` returns what a row is
+  derived from instead of deriving it, and `_query.derive_rows` propagates a level's rows on
+  scoped threads (`std::thread::scope`, one per CPU, eight at most; `content.ROW_THREADS`) with
+  the interpreter's lock released. The threads live for the call only, so a later `fork` is
+  safe. The rows are kept in the `RowCache` in the order `evaluate` would keep them, and the
+  check of each recipe then runs unchanged and finds its row; an expression whose row cannot be
+  derived is left to `evaluate`, which raises as before. This shortens a build in one process
+  (the kernel's part of the studies, 1.2 s, runs on all CPUs); it saves no CPU time, and little
+  when the model's other processes already occupy the CPUs. `tests/test_content.py` compares
+  prefetched rows with rows derived alone, on the fixture and (integration) on a sample of the
+  real recipes.
 - **π-Base's deductions** (`PiBase.deduce`, `PiBase.refute`, flag `pibase.NATIVE_PROVER`;
   reference `pibase.Prover`). `_query.PiProver` (`tbe_kernels::piprover`) holds the theorems of a
   snapshot with their formulas numbered (`pibase._NativeProver`, made again when the snapshot's

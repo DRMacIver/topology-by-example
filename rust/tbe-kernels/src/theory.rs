@@ -395,9 +395,26 @@ impl Theory {
     }
 }
 
+/// The properties to which two rows both give a value, and not the same one, in order: each row
+/// has, per property, 1 (true), 0 (false) or a negative number (no value). This is where an
+/// axiom and its negation decide a property differently (`content._row_cases`).
+pub fn differing(a: &[i8], b: &[i8]) -> Vec<u32> {
+    a.iter()
+        .zip(b)
+        .enumerate()
+        .filter(|&(_, (&x, &y))| x >= 0 && y >= 0 && x != y)
+        .map(|(i, _)| i as u32)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn differing_needs_both_values() {
+        assert_eq!(differing(&[1, 0, -1, 1, 0], &[0, 0, 1, -1, 1]), vec![0, 4]);
+    }
 
     fn theory() -> Theory {
         let tids: Vec<String> = ["t-b", "t-a", "x-prod", "char"].iter().map(|s| s.to_string()).collect();

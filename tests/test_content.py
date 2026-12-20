@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 from study_fixtures import forms
 
+from topology_by_example import _query
+from topology_by_example import content as content_mod
 from topology_by_example.content import (
     ConditionalResult,
     Derivation,
@@ -1673,3 +1675,146 @@ def test_slice_theorems_are_the_implications_over_the_slice(toy):
             assert slice_theorems(toy, s, zfc) == [
                 t for t in toy.theorems.values()
                 if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
+
+
+# --- the grid's cells, the derived cases and the rows of examples by the Rust kernel
+# (``content.NATIVE_GRID``, ``content.BATCH_ROWS``): the Python loops are the reference
+
+
+def _cell_tuples(cells):
+    return [dataclasses.astuple(x) for x in cells]
+
+
+def _cells_both_ways(monkeypatch, c, ask):
+    """``ask(c)`` with the kernel's cells and with the reference's (their derived cases are kept
+    apart on the content, so one content serves both)."""
+    out = []
+    for native in (True, False):
+        monkeypatch.setattr(content_mod, "NATIVE_GRID", native)
+        out.append(ask(c))
+    return out
+
+
+@pytest.mark.skipif(not content_mod.NATIVE_GRID, reason="the extension has no row_cells")
+def test_native_cells_agree_on_the_fixture(toy, monkeypatch):
+    def ask(c):
+        return (_cell_tuples(grid(c)), _cell_tuples(all_facts(c)),
+                [_cell_tuples(facts(c, sid, (a,))) for sid in c.spaces for a in c.axioms],
+                list(content_mod.derived_case_table(c, c.spaces).items()),
+                [content_mod.derived_cases(c, sid, pid) for sid in c.spaces for pid in c.properties])
+
+    native, reference = _cells_both_ways(monkeypatch, toy, ask)
+    assert native == reference and len(native[0]) == len(toy.spaces) * len(toy.main_properties)
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not content_mod.NATIVE_GRID, reason="the extension has no row_cells")
+def test_native_cells_agree_on_real_content(real_content, monkeypatch):
+    # (a sample of the spaces, on a content of its own that reads the rows already derived:
+    # what the kernel's cells keep of their derived cases is not what another test left)
+    c = dataclasses.replace(real_content)
+    c.__dict__["_rows"] = real_content._rows
+    sample = list(c.spaces)[::12]
+    secondary = list(c.secondary_properties)
+
+    def ask(c):
+        return (_cell_tuples(grid(c, spaces=sample)),
+                [_cell_tuples(facts(c, sid, _secondary=secondary)) for sid in sample],
+                [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::10]],
+                list(content_mod.derived_case_table(c, sample).items()))
+
+    native, reference = _cells_both_ways(monkeypatch, c, ask)
+    assert native == reference
+    assert native[3] and any(x[2] == "independent" for x in native[0])
+
+
+@pytest.mark.skipif(not hasattr(_query, "fact_closure"), reason="the extension has no fact_closure")
+def test_fact_closure_follows_the_premises(toy):
+    cells = grid(toy) + all_facts(toy)
+    cell = {(x.space, x.property): x for x in cells}
+    secondary = set(toy.secondary_properties)
+    # the reference: Site._compute_facts
+    shown, todo = set(), list(cells)
+    while todo:
+        d = todo.pop().derivation
+        if d is None or d.theorem is None:
+            continue
+        for premise in d.premises:
+            if premise[1] in secondary and premise[:2] not in shown and premise[:2] in cell:
+                shown.add(premise[:2])
+                todo.append(cell[premise[:2]])
+    found: set = set()
+    _query.fact_closure(list(cells), found, cell, secondary)
+    assert found == shown
+
+
+def _prefetched_and_not(monkeypatch, make, expressions):
+    """The rows of the expressions (each with its axioms), derived together and one by one, and
+    the keys of the rows each way kept."""
+    out = []
+    for batch in (True, False):
+        monkeypatch.setattr(content_mod, "BATCH_ROWS", batch)
+        c = make()
+        content_mod.prefetch_rows(c, expressions)
+        kept = sum(content_mod._expression_key(k) for k in c._rows)
+        assert bool(kept) == batch
+        rows = []
+        for e, axioms in expressions:
+            try:
+                rows.append(evaluate(c, e, axioms))
+            except (KeyError, ValueError) as exc:
+                rows.append(repr(exc))
+        out.append((rows, [k for k in c._rows if content_mod._expression_key(k)]))
+    return out
+
+
+def _same_derived_rows(a, b):
+    assert len(a) == len(b)
+    for x, y in zip(a, b):
+        if isinstance(x, str) or isinstance(y, str):
+            assert x == y
+            continue
+        assert (x.subject, x.contradictions) == (y.subject, y.contradictions)
+        assert list(x.derivations.items()) == list(y.derivations.items())
+
+
+@pytest.mark.skipif(not content_mod.BATCH_ROWS, reason="the extension has no derive_rows")
+def test_prefetched_rows_agree_on_the_fixture(monkeypatch):
+    spaces = list(load_content(FIXTURE).spaces)
+    expressions = [(("sum", (a, b)), ()) for a in spaces for b in spaces[:3]]
+    expressions += [(("sum", (a, ("sum", (a, b)))), ()) for a in spaces[:3] for b in spaces[:2]]
+    expressions += [(("sum", (spaces[0], "no-such-space")), ()), (("no-such-operator", (spaces[0],)), ())]
+    (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, lambda: load_content(FIXTURE), expressions)
+    _same_derived_rows(together, alone)
+    assert kept == kept_alone and any(not isinstance(row, str) and row.derivations for row in together)
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not content_mod.BATCH_ROWS, reason="the extension has no derive_rows")
+def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
+    from topology_by_example.sparse_studies import solution_id
+
+    expressions = []
+    for s in real_content.slices.values():
+        if s.sparse is not None and s.sparse.manifest is not None:
+            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_id(w["recipe"])]
+            expressions += [(parse_expr(r), ()) for r in recipes[::40]]
+            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
+    assert len(expressions) > 100
+
+    def make():  # (the records of the session's content, with rows of its own)
+        return dataclasses.replace(real_content)
+
+    monkeypatch.setattr(content_mod, "ROW_THREADS", 2)
+    monkeypatch.setattr(content_mod, "_THREADED_ROWS_MIN", 8)
+    (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, make, expressions)
+    _same_derived_rows(together[::5], alone[::5])
+    assert kept == kept_alone
+    # the theorems of the rows, as the kernel's bits and as the rows say them
+    compared = 0
+    for x, y in zip(together, alone):
+        bits = content_mod.theorem_bits([x])
+        if "(" in x.subject and not x.contradictions:  # (a row the kernel derived, given no fact)
+            assert tuple(bits[1].theorem_ids(bits[0])) == tuple(sorted(y.derived_theorems()))
+            compared += 1
+    assert compared > 100

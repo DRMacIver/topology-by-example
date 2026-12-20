@@ -11,7 +11,8 @@ use pyo3::prelude::*;
 use pyo3::types::{PyBool, PyDict, PyFloat, PyInt, PyList, PyString, PyTuple};
 use tbe_site::{Host, RenderError};
 
-use crate::kernels::{learn_chars, scan_to_py, ScanTuple};
+use crate::kernels::{learn_chars, scan_to_py};
+use crate::site_check::{pack_ids, PackedScan};
 
 #[path = "site_live.rs"]
 mod live;
@@ -183,7 +184,7 @@ impl PyLeanPages {
         resources: bool,
         host: Py<PyAny>,
         site_error: Bound<'_, PyAny>,
-    ) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
+    ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
@@ -205,7 +206,7 @@ impl PyLeanPages {
         match result {
             Ok(written) => written
                 .into_iter()
-                .map(|w| Ok((w.path, w.scan.map(|s| scan_to_py(py, s)).transpose()?)))
+                .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
                 .collect(),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
@@ -422,7 +423,7 @@ impl PyPageRenderer {
         resources: bool,
         parallel: bool,
         site_error: Bound<'_, PyAny>,
-    ) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
+    ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let renderer = &self.renderer;
         let batch = batch.batch.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the batch was rendered already")
@@ -434,7 +435,7 @@ impl PyPageRenderer {
         match result {
             Ok(written) => written
                 .into_iter()
-                .map(|w| Ok((w.path, w.scan.map(|s| scan_to_py(py, s)).transpose()?)))
+                .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
                 .collect(),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),

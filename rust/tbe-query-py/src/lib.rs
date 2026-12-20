@@ -1,10 +1,12 @@
 //! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
 
 mod cardinals;
+mod grid;
 mod kernels;
 mod piprover;
 mod site;
 mod site_cells;
+mod site_check;
 mod theory;
 
 use pyo3::exceptions::{PyTimeoutError, PyValueError};
@@ -305,6 +307,9 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<theory::PyGrounding>()?;
     m.add_class::<theory::PyPresent>()?;
     m.add_class::<theory::PyRowResult>()?;
+    m.add_function(wrap_pyfunction!(grid::row_cells, m)?)?;
+    m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(theory::derive_rows, m)?)?;
     m.add_class::<cardinals::PyCardinalCalculus>()?;
     m.add_class::<cardinals::PyCardinalClosure>()?;
     m.add_class::<piprover::PyPiProver>()?;
@@ -340,6 +345,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
     m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
     m.add_class::<site::PyNotationText>()?;
+    m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

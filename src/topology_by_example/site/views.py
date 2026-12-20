@@ -431,6 +431,56 @@ class _CellHost:
         r = self.site.reason(self.site.cell[(sid, pid)])
         return str(r), str(_cap_html(r))
 
+    # the words the table makes the reasons of itself (``tbe_site::reasons``, whose reference
+    # is ``Site.reason``): the forms of a property or side condition, as ``Site.predicates``
+    # reads them of an item without links; a space as a subject; a theorem's name
+
+    def words(self, condition: bool, rid: str) -> tuple[str, bool, bool, str, str, str, str, bool, bool]:
+        site = self.site
+        item = site._item("condition" if condition else "property", rid, True)
+        forms = item[0]
+        html = lambda text: str(site._form_html(item, text, None))  # noqa: E731
+        return ("" if forms.adjective is None else html(forms.adjective),
+                forms.copular_for(False), forms.copular_for(True),
+                html(forms.verb(False, False)), html(forms.verb(False, True)),
+                html(forms.verb(True, False)), html(forms.verb(True, True)),
+                " not " in f" {forms.verb(False, False)} ", " not " in f" {forms.verb(False, True)} ")
+
+    def subject(self, sid: str) -> str:
+        return str(self.site.arg_subject(sid))
+
+    def theorem_name(self, tid: str) -> str:
+        return str(escape(self.site.full_name("theorem", tid)))
+
+
+#: Whether the native cell table words the reasons of the derived values itself
+#: (``tbe_site::reasons``), of the forms, subjects and theorem names it asks the builder for;
+#: ``Site.reason`` is its reference (``tests/test_native_site.py`` compares them on every cell)
+#: and words the few the table leaves to it.
+NATIVE_REASONS = True
+
+
+def _reason_model(site: Site) -> tuple[list, dict, dict]:
+    """What the reasons read of the model besides the cells (``CellTable.reason_model``): the
+    side conditions with what implies each; each theorem's side conditions by role and, where
+    its forward clause needs none (``Theorem.clause_conditions``), its operator and that clause;
+    each space's operator and arguments."""
+    c, full = site.c, site.full
+
+    def role(r: str | None) -> int:
+        return 0 if r in (None, "result") else int(r[3:])
+
+    conditions = [(cid, list(cond.implied_by)) for cid, cond in full.conditions.items()]
+    theorems = {}
+    for tid, t in full.theorems.items():
+        forward = None
+        if (t.kind == "transfer" and t.forward_lean is not None and t.rule == "iff-all"
+                and t.operator is not None and t.clauses):
+            forward = (t.operator, [(role(r), q, v) for r, q, v in t.clauses[0]])
+        theorems[tid] = ([(role(r), cid) for r, cid in t.conditions], forward)
+    spaces = {sid: (full.spaces[sid].operator, list(full.spaces[sid].args)) for sid in c.spaces if sid in full.spaces}
+    return conditions, theorems, spaces
+
 
 def cell_table(site: Site) -> Any:
     """The native cell table of this process's build (``_query.CellTable``): the cells, read
@@ -460,6 +510,8 @@ def cell_table(site: Site) -> Any:
             str(site.draft_html(None)), str(site.witness_only_html(Stand(witness_only=True))),
             [(str(site.how_text(x)), str(site.how_text(x, True))) for x in fixed], bool(site.drafts),
             _CellHost(site))
+        if NATIVE_REASONS and hasattr(table, "reason_model"):
+            table.reason_model(*_reason_model(site))
     return table
 
 

@@ -2593,6 +2593,25 @@ class Row:
             held = self._theorems = frozenset(t for t in self.theorems() if t)
         return held
 
+def theorem_bits(rows: Sequence[Row]) -> tuple[bytes, Any] | None:
+    """The theorems of the derivations of ``rows`` as ``(bits, table)``, for rows the Rust kernel
+    derived from one table and that were given no fact: the kernel's set of bits
+    (``RowResult.theorem_bits``, the same for the same theorems) and the table, whose
+    ``theorem_ids`` gives their ids, sorted. None for any other rows (see
+    :meth:`Row.derived_theorems`)."""
+    results = []
+    table = None
+    for row in rows:
+        native = row.__dict__.get("_native")
+        if native is None or native[0] or (table is not None and native[3] is not table):
+            return None
+        table = native[3]
+        results.append(native[1])
+    if not results or not NATIVE_GRID:
+        return None
+    return results[0].theorem_bits(results[1:]), table
+
+
 def weakest(statuses: Iterable[str]) -> str:
     return min(statuses, key=STATUS_RANK.__getitem__, default="lean")
 
@@ -3231,7 +3250,10 @@ def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], 
 
 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
-             axioms: Iterable[str], induced: bool = True) -> Row:
+             axioms: Iterable[str], induced: bool = True, defer: bool = False) -> Row:
+    """The row of ``subject`` from its own facts and the rows of its arguments. With ``defer``,
+    where the row is the kernel's to derive from the kernel's rows of its arguments alone, what
+    it is derived from instead (a tuple, for :func:`prefetch_rows`)."""
     memo = _row_memo(c)
     if axioms:
         given = axioms if type(axioms) is tuple else tuple(axioms)
@@ -3319,6 +3341,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                       native[1] if (native := a.__dict__.get("_native")) is not None and native[3] is table
                       else a.derivations)
                 for a, tag in zip(args, arg_roles)}.values())
+            if defer and not facts and LAZY_ROWS and not any(type(x[1]) is dict for x in arg_rows):
+                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, prop_index, table)
         return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
                                arg_rows=arg_rows, table=table)
     cache_key += ("python",)
@@ -3485,13 +3509,18 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
                                    fact_status, derivations, Derivation, STATUSES, _DERIVATION_FIELDS,
                                    arg_rows, prop_index if arg_rows else None,
                                    STATUS_RANK if arg_rows else None, present)
+    row.contradictions = _violation_messages(violations)
+    return row
+
+
+def _violation_messages(violations: Iterable) -> list[str]:
+    """What a row says of the clauses the kernel found violated, each once."""
     problems: list[str] = []
     for tid, lits in violations:
         msg = f"{tid} is violated by " + ", ".join(f"{a}:{literal_str((b, not w))}" for a, b, w in lits)
         if msg not in problems:
             problems.append(msg)
-    row.contradictions = problems
-    return row
+    return problems
 
 
 def space_requirements(c: Content, sid: str) -> tuple[str, ...]:
@@ -3562,6 +3591,13 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
     if sp.family is None:
         return set()
     row = space_row(c, sid, axioms)
+    # (asked of each member for the grid and again for its facts: kept with the row's identity,
+    # as the derived cases are)
+    cache = c.__dict__.setdefault('_derived_case_cache', {})
+    cache_key = ("witness_only", sid, tuple(axioms))
+    hit = cache.get(cache_key)
+    if hit is not None and hit[0] is row:
+        return set(hit[1])
     fam_conds = set(inherited_conditions(c, sid))
     memo: dict[str, bool] = {}
 
@@ -3581,7 +3617,9 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
         memo[p] = ok
         return ok
 
-    return {p for p in row.derivations if not general(p)}
+    only = {p for p in row.derivations if not general(p)}
+    cache[cache_key] = (row, frozenset(only))
+    return only
 
 
 # ---------------------------------------------------------------------------
@@ -3749,6 +3787,96 @@ def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
     row = _combine(subject, {}, renamed, op, c, axioms)
     c._rows[key] = row
     return row
+
+
+#: Whether :func:`prefetch_rows` derives rows together (``_query.derive_rows``); without it, it
+#: does nothing, and :func:`evaluate` derives each row when it is asked.
+BATCH_ROWS = hasattr(_query, "derive_rows")
+
+#: how many threads derive the rows of a batch (None: one per CPU of the process, eight at most)
+ROW_THREADS: int | None = None
+
+#: the fewest rows that are derived on more than one thread
+_THREADED_ROWS_MIN = 64
+
+
+def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]]) -> None:
+    """Derive together the rows :func:`evaluate` would derive for these expressions, each with
+    its axioms, and keep them as it does: :func:`evaluate` then finds them. The rows of the
+    spaces are derived as usual; those of the operator nodes that depend on no other are derived
+    at once by the Rust kernel, on several threads (``_query.derive_rows``). An expression whose
+    row cannot be derived is left alone: :func:`evaluate` says what is wrong with it."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS):
+        return
+    rows = c._rows
+    depth_of: dict[tuple, int] = {}
+    order: list[tuple] = []  # the nodes to derive: (key, expression, axioms, keys of the arguments)
+    levels: list[list[int]] = []  # per depth: the indices of its nodes in ``order``
+
+    def visit(e: Expr, axioms: tuple[str, ...]) -> tuple[int, tuple | None]:
+        if isinstance(e, str):
+            space_row(c, e, axioms)
+            return 0, None
+        axioms = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
+        key = (expr_str(e), axioms, "expression")
+        depth = depth_of.get(key)
+        if depth is None:
+            if key in rows:
+                depth = 0
+            else:
+                below = [visit(a, axioms) for a in e[1]]
+                depth = 1 + max(d for d, _ in below)
+                if depth > len(levels):
+                    levels.append([])
+                levels[depth - 1].append(len(order))
+                order.append((key, e, axioms, [k for _, k in below]))
+            depth_of[key] = depth
+        return depth, key
+
+    for e, axioms in expressions:
+        try:
+            visit(e, tuple(axioms))
+        except Exception:  # noqa: BLE001 (evaluate raises it where it is asked for the row)
+            continue
+    done: dict[tuple, Row] = {}
+    threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    for level in levels:
+        jobs = []
+        for i in level:
+            key, e, axioms, arg_keys = order[i]
+            try:
+                args = []
+                for a, k in zip(e[1], arg_keys):
+                    row = space_row(c, a, axioms) if k is None else (done.get(k) or rows.get(k))
+                    if row is None:
+                        break
+                    args.append(row)
+                else:
+                    # (what evaluate does with the rows of the arguments)
+                    if any(r.contradictions for r in args):
+                        done[key] = Row(key[0], contradictions=[m for r in args for m in r.contradictions])
+                        continue
+                    renamed = [r._renamed(f"{r.subject}#{n}") if any(r.subject == o.subject for o in args[: n - 1])
+                               else r for n, r in enumerate(args, start=1)]
+                    out = _combine(key[0], {}, renamed, e[0], c, axioms, defer=True)
+                    if type(out) is tuple:
+                        jobs.append((key, out))
+                    else:
+                        done[key] = out
+            except Exception:  # noqa: BLE001
+                continue
+        if jobs:
+            results = _query.derive_rows([job[1:5] for _, job in jobs], len(STATUSES),
+                                         threads if len(jobs) >= _THREADED_ROWS_MIN else 1)
+            for (key, job), result in zip(jobs, results):
+                if result is not None:
+                    row = done[key] = Row._of_native(job[0], {}, result[1], job[5], job[6])
+                    row.contradictions = _violation_messages(result[0])
+    # (kept in the order evaluate keeps them: an expression after those it is built from)
+    for key, *_ in order:
+        row = done.get(key)
+        if row is not None and key not in rows:
+            rows[key] = row
 
 
 # ---------------------------------------------------------------------------
@@ -4874,6 +5002,8 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     row = space_row(c, sid)
     if pid in row.derivations or pid in c.spaces[sid].values:
         return ()
+    if NATIVE_GRID:
+        return _space_cases(c, sid, row).get(pid, ())
     return _row_cases(c, sid, pid, row, {})
 
 
@@ -4921,15 +5051,7 @@ def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[D
     answer = ()
     for aid in viable_aids:
         literals = (aid, '~' + aid)
-        branches = branch_rows.get(aid, branch_rows)
-        if branches is branch_rows:  # not asked yet, for any property of the space
-            if any(_branch_adds_nothing(c, sid, a) for a in literals):
-                branches = None  # (a branch that decides nothing new leaves pid undecided)
-            else:
-                branches = [space_row(c, sid, (a,)) for a in literals]
-                if any(branch.contradictions for branch in branches):
-                    branches = None
-            branch_rows[aid] = branches
+        branches = _branches(c, sid, aid, branch_rows)
         if branches is None:
             continue
         # (the values first: most branches agree, and their derivations need not be made)
@@ -4948,6 +5070,85 @@ def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[D
             answer = pair
     cache[key] = (row, answer)
     return answer
+
+
+def _branches(c: Content, sid: str, aid: str, branch_rows: dict) -> list[Row] | None:
+    """The rows of ``sid`` under the axiom ``aid`` and under its negation, or None where the
+    pair decides nothing: kept in ``branch_rows``, the space's (:func:`_case_axioms`)."""
+    branches = branch_rows.get(aid, branch_rows)
+    if branches is branch_rows:  # not asked yet, for any property of the space
+        literals = (aid, '~' + aid)
+        if any(_branch_adds_nothing(c, sid, a) for a in literals):
+            branches = None  # (a branch that decides nothing new leaves every property undecided)
+        else:
+            branches = [space_row(c, sid, (a,)) for a in literals]
+            if any(branch.contradictions for branch in branches):
+                branches = None
+        branch_rows[aid] = branches
+    return branches
+
+
+#: Whether the cells of :func:`grid` and :func:`facts` are made by the Rust kernel
+#: (``_query.row_cells``) from each space's row, and its derived cases found for all its
+#: properties at once (:func:`_space_cases`, with ``RowResult.differs``), rather than property by
+#: property (:func:`_grid_cells`, :func:`_fact_cells`, :func:`_row_cases`: the reference
+#: implementations, which give the same cells: ``tests/test_content.py``).
+NATIVE_GRID = hasattr(_query, "row_cells")
+
+
+def _differing(c: Content, a: Row, b: Row) -> list[str]:
+    """The properties of the content to which the rows ``a`` and ``b`` both give a value, and
+    not the same one, in content order."""
+    x, y = a.__dict__.get("_native"), b.__dict__.get("_native")
+    if (x is not None and y is not None and x[3] is y[3] and "derivations" not in a.__dict__
+            and "derivations" not in b.__dict__ and len(x[0]) == x[1].n_given and len(y[0]) == y[1].n_given):
+        # (every fact the rows were given is about a property of their table: the kernel's
+        # results say all that the rows do)
+        properties = c.properties
+        return [p for p in x[1].differs(y[1]) if p in properties]
+    out = []
+    for p in c.properties:
+        u, v = a.known(p), b.known(p)
+        if u is not None and v is not None and u[0] != v[0]:
+            out.append(p)
+    return out
+
+
+def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase, ...]]:
+    """:func:`_row_cases` of every property that ``row``, the row of ``sid`` in ZFC, gives no
+    value, the space recording none: those that have cases, in content order. Kept with the
+    row's identity (under ``(sid, None)``, with the cases :func:`_row_cases` keeps)."""
+    cache = c.__dict__.setdefault('_derived_case_cache', {})
+    hit = cache.get((sid, None))
+    if hit is not None and hit[0] is row:
+        return hit[1]
+    viable_aids, branch_rows = _case_axioms(c, sid, row)[1:3]
+    table: dict[str, tuple[DerivedCase, ...]] = {}
+    settled: set[str] = set()  # the properties with a pair of cases verified in Lean
+    values = c.spaces[sid].values
+    for aid in viable_aids:
+        branches = _branches(c, sid, aid, branch_rows)
+        if branches is None:
+            continue
+        literals = (aid, '~' + aid)
+        # (the properties the two rows decide differently: few, of hundreds)
+        for pid in _differing(c, *branches):
+            if pid in settled or pid in values or row.known(pid) is not None:
+                continue
+            ds = [branch.derivations[pid] for branch in branches]
+            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status])
+                       for a, d in zip(literals, ds)):
+                continue
+            pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))
+            if all(cs.status == "lean" for cs in pair):
+                table[pid] = pair
+                settled.add(pid)
+            elif pid not in table:
+                table[pid] = pair
+    if len(table) > 1:
+        table = {pid: table[pid] for pid in c.properties if pid in table}
+    cache[sid, None] = (row, table)
+    return table
 
 
 def _case_axioms(c: Content, sid: str, row: Row) -> tuple:
@@ -5034,6 +5235,10 @@ def derived_case_table(c: Content, sids: Iterable[str]) -> dict[tuple[str, str],
     work of :func:`grid` and :func:`all_facts`) can be derived in other processes."""
     out = {}
     for sid in sids:
+        if NATIVE_GRID:
+            for pid, cases in _space_cases(c, sid, space_row(c, sid)).items():
+                out[sid, pid] = cases
+            continue
         row, pids = _undetermined(c, sid)
         state: dict = {}
         for pid in pids:
@@ -5047,6 +5252,13 @@ def adopt_derived_cases(c: Content, sids: Iterable[str],
                         table: Mapping[tuple[str, str], tuple[DerivedCase, ...]]) -> None:
     """Remember :func:`derived_case_table` of these spaces, computed for an equal content."""
     cache = c.__dict__.setdefault('_derived_case_cache', {})
+    if NATIVE_GRID:
+        by_space: dict[str, dict] = {}
+        for (sid, pid), cases in table.items():
+            by_space.setdefault(sid, {})[pid] = cases
+        for sid in sids:
+            cache[sid, None] = (space_row(c, sid), by_space.get(sid, {}))
+        return
     for sid in sids:
         row, pids = _undetermined(c, sid)
         for pid in pids:
@@ -5074,6 +5286,23 @@ class Cell:
     def explained(self) -> bool:
         """An open cell that a recorded open problem asks (publishable as an open question)."""
         return self.value == "unknown" and self.recorded_unknown and self.problem is not None
+
+
+#: for the Rust kernel, which makes cells without calling the constructor (``_query.row_cells``):
+#: the names of the fields, and the values of a cell in the kernel's order
+_CELL_FIELDS = [f.name for f in fields(Cell)]
+assert _CELL_FIELDS == ["space", "property", "value", "status", "derivation", "recorded_unknown", "sources",
+                        "flags", "problem", "witness_only", "cases"]
+_VALUE_NAMES = ("true", "false", "independent", "unknown")
+_NO_CASES: dict = {}
+
+
+def _case_statuses(table: Mapping[str, tuple[DerivedCase, ...]]) -> dict:
+    """The derived cases of a space (:func:`_space_cases`) with the weakest status of each: what
+    a cell with derived cases shows."""
+    if not table:
+        return _NO_CASES
+    return {pid: (cases, min((cs.status for cs in cases), key=STATUS_RANK.get)) for pid, cases in table.items()}
 
 
 def _pibase_value(refs: References, s: str, p: Property, deductions: dict) -> Any:
@@ -5107,14 +5336,49 @@ _BOOK_VALUE = {"has": "true", "lacks": "false"}
 
 
 @_without_collection
-def grid(c: Content, refs: References | None = None, books: Mapping | None = None) -> list[Cell]:
+def grid(c: Content, refs: References | None = None, books: Mapping | None = None,
+         spaces: Iterable[str] | None = None) -> list[Cell]:
     """Every (space, main property) cell, in content order, with what the sources say and flags.
-    Secondary properties are not columns of the grid: see :func:`facts`."""
+    Secondary properties are not columns of the grid: see :func:`facts`. With ``spaces``, the
+    cells of those spaces only, in the order given."""
     refs = refs or References()
     deductions: dict = {}
     cells = []
     main_properties = c.main_properties
-    for sid, sp in c.spaces.items():
+    listed = c.spaces.items() if spaces is None else [(sid, c.spaces[sid]) for sid in spaces]
+    if NATIVE_GRID:
+        pids, properties = list(main_properties), list(main_properties.values())
+        book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
+        for sid, sp in listed:
+            row = space_row(c, sid)
+            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
+                                    _case_statuses(_space_cases(c, sid, row)), witness_only(c, sid),
+                                    sp.family is not None, False, _VALUE_NAMES)
+            # what the sources say, for a space that some source has
+            pibase = sp.pibase_ids if refs.pibase is not None else ()
+            numbers = (sp.cross_ids.get("steen-seebach") or ()) if books is not None else ()
+            if pibase:
+                for cell, p in zip(made, properties):
+                    for s in pibase:
+                        pv = _pibase_value(refs, s, p, deductions)
+                        if pv is not None:
+                            cell.sources[f"pi-base#{s}"] = pv
+                            _flag(f"pi-base#{s}", pv["value"], cell.value, cell.flags)
+            if numbers:
+                for cell, p, book_pid in zip(made, properties, book_pids):
+                    if book_pid is None:
+                        continue
+                    for edition in BOOKS:
+                        for n in numbers:
+                            m = books[edition].get((n, book_pid))
+                            if m is None:
+                                continue
+                            bv = _BOOK_VALUE.get(str(m.status), str(m.status))
+                            cell.sources[f"{edition}#{n}"] = {"value": bv, "marks": dict(m.marks)}
+                            _flag_book(f"{edition}#{n}", bv, book_notion(c, row, p, cell.value), cell.flags)
+            cells += made
+        return cells
+    for sid, sp in listed:
         row = space_row(c, sid)
         only = witness_only(c, sid)
         state: dict = {}  # of _row_cases, for this space
@@ -5167,6 +5431,13 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Itera
     row = space_row(c, sid, axioms)
     only = witness_only(c, sid, axioms)
     member = sp.family is not None
+    if NATIVE_GRID:
+        # (the derived cases are asked of the row in ZFC, which ``row`` is without axioms)
+        cases = _case_statuses(_space_cases(c, sid, row)) if not axioms else _NO_CASES
+        return _query.row_cells(Cell, _CELL_FIELDS, sid,
+                                _secondary if type(_secondary) is list else list(
+                                    c.secondary_properties if _secondary is None else _secondary),
+                                sp.values, row.derivations, cases, only, member, True, _VALUE_NAMES)
     state: dict = {}  # of _row_cases, for this space (row is its row in ZFC where it is asked)
     out = []
     values, derivations = sp.values, row.derivations

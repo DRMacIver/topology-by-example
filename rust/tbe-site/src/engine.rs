@@ -124,19 +124,12 @@ pub struct MathJax {
 
 /// `_HAS_MATH`: `class=\\?"math[ \\"]`.
 fn has_math(html: &str) -> bool {
+    // (`"math` is rare where `class=` is not: a page of code has one for every token)
     let b = html.as_bytes();
-    let mut i = 0;
-    while let Some(k) = html[i..].find("class=") {
-        let mut j = i + k + 6;
-        if b.get(j) == Some(&b'\\') {
-            j += 1;
-        }
-        if html[j..].starts_with("\"math") && matches!(b.get(j + 5), Some(b' ' | b'\\' | b'"')) {
-            return true;
-        }
-        i = i + k + 1;
-    }
-    false
+    html.match_indices("\"math").any(|(k, _)| {
+        matches!(b.get(k + 5), Some(b' ' | b'\\' | b'"'))
+            && (b[..k].ends_with(b"class=") || b[..k].ends_with(b"class=\\"))
+    })
 }
 
 impl MathJax {
@@ -163,15 +156,36 @@ impl MathJax {
         } else {
             (String::new(), String::new())
         };
-        let mut html = html.to_string();
-        for (marker, text) in [("<!--MATHJAX-->", head), ("<!--MATHJAX-NOSCRIPT-->", note)] {
-            if html.matches(marker).count() != 1 {
+        // each marker once: both begin alike, so one search finds them
+        const HEAD: &str = "<!--MATHJAX-->";
+        const NOTE: &str = "<!--MATHJAX-NOSCRIPT-->";
+        let (mut heads, mut notes) = ((0, 0), (0, 0));
+        for (k, _) in html.match_indices("<!--MATHJAX-") {
+            let rest = &html[k..];
+            if rest.starts_with(HEAD) {
+                heads = (heads.0 + 1, k);
+            } else if rest.starts_with(NOTE) {
+                notes = (notes.0 + 1, k);
+            }
+        }
+        for (marker, n) in [(HEAD, heads.0), (NOTE, notes.0)] {
+            if n != 1 {
                 return Err(RenderError::Site(format!(
                     "template marker {marker} must occur exactly once"
                 )));
             }
-            html = html.replacen(marker, &text, 1);
         }
+        let mut parts = [(heads.1, HEAD.len(), head), (notes.1, NOTE.len(), note)];
+        parts.sort_by_key(|p| p.0);
+        let mut out = String::with_capacity(html.len() + parts[0].2.len() + parts[1].2.len());
+        let mut at = 0;
+        for (k, len, text) in &parts {
+            out.push_str(&html[at..*k]);
+            out.push_str(text);
+            at = k + len;
+        }
+        out.push_str(&html[at..]);
+        let html = out;
         Ok(html)
     }
 }

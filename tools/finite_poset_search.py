@@ -766,10 +766,17 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
         if word:
             relators.append(word)
 
+    # (which letter a relator gives depends on the relator alone, so it is found once per
+    # relator, and a substitution rewrites only the relators that have the letter)
+    eliminable: dict[Word, int | None] = {}
     while True:
         for index, word in enumerate(relators):
-            multiplicity = Counter(abs(symbol) for symbol in word)
-            symbol = next((symbol for symbol in word if multiplicity[abs(symbol)] == 1), None)
+            if word in eliminable:
+                symbol = eliminable[word]
+            else:
+                multiplicity = Counter(abs(symbol) for symbol in word)
+                symbol = eliminable[word] = next(
+                    (symbol for symbol in word if multiplicity[abs(symbol)] == 1), None)
             if symbol is not None:
                 break
         else:
@@ -783,7 +790,7 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
         relators.pop(index)
         relators = [
             reduced for word in relators
-            if (reduced := reduce_word(
+            if (reduced := word if symbol not in word and -symbol not in word else reduce_word(
                 replacement for letter in word
                 for replacement in substitutions.get(letter, (letter,))
             ))

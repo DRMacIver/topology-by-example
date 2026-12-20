@@ -370,6 +370,11 @@ pub fn fork_kb_with_hypotheticals(
 /// Event-driven bitset implication propagation on a single space (forward + contrapositive + conditions).
 /// Uses `kb.imp_by_falsified_lit` so only clauses touched by set bits are inspected (~20× faster than full scans).
 /// Returns `false` if a contradiction (`pos & neg != 0`) is derived.
+///
+/// The closure is a function of the knowledge base, the bits and the axioms alone, and the
+/// searches ask for the same closures over and over (about nine calls in ten of a query repeat
+/// an earlier one), so the results are remembered on the index (`KbIndex::closure_memo`),
+/// together with the bits a failed propagation leaves behind.
 pub fn propagate_single_space_bits(
     kb: &KbIndex,
     pos: &mut [u64],
@@ -380,6 +385,28 @@ pub fn propagate_single_space_bits(
     if has_contradiction(pos, neg) {
         return false;
     }
+    let np = pos.len();
+    let mut key: Vec<u64> = Vec::with_capacity(3 + np + neg.len());
+    key.push(kb.closure_memo.axiom_slot(axioms));
+    key.push(np as u64);
+    key.push(*conds);
+    key.extend_from_slice(pos);
+    key.extend_from_slice(neg);
+    if let Some(ok) = kb.closure_memo.get(&key, pos, neg, conds) {
+        return ok;
+    }
+    let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms);
+    kb.closure_memo.insert(key, ok, pos, neg, *conds);
+    ok
+}
+
+fn propagate_single_space_bits_uncached(
+    kb: &KbIndex,
+    pos: &mut [u64],
+    neg: &mut [u64],
+    conds: &mut u64,
+    axioms: &HashSet<String>,
+) -> bool {
     let num_props = kb.kb.properties.len();
     let mut work_lits: Vec<usize> = Vec::with_capacity(64);
     let mut work_conds: Vec<usize> = Vec::new();

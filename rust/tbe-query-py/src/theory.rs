@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use pyo3::exceptions::{PyKeyError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::{PyDict, PyString, PyTuple};
+use pyo3::types::{PyBytes, PyDict, PyString, PyTuple};
 use rustc_hash::FxHashMap;
 use tbe_kernels::theory::{
     GroundRequest, Grounding, Implication, PresentRequest, Theory, Transfer, TransferClause,
@@ -133,6 +133,19 @@ impl PyTheoryTable {
         self.inner.induced = out;
         self.inner.generation += 1;
         Ok(())
+    }
+
+    /// The ids of the theorems of a set of bits (``RowResult.theorem_bits``), sorted; a theorem
+    /// whose id is empty is left out.
+    fn theorem_ids<'py>(&self, py: Python<'py>, bits: &[u8]) -> PyResult<Vec<Bound<'py, PyString>>> {
+        if bits.len() != self.inner.tids.len().div_ceil(8) {
+            return Err(PyValueError::new_err("the bits are not of this table's theorems"));
+        }
+        let mut tids: Vec<usize> = (0..self.inner.tids.len())
+            .filter(|&t| bits[t / 8] >> (t % 8) & 1 != 0 && !self.inner.tids[t].is_empty())
+            .collect();
+        tids.sort_by(|&a, &b| self.inner.tids[a].cmp(&self.inner.tids[b]));
+        Ok(tids.into_iter().map(|t| self.names.tids[t].bind(py).clone()).collect())
     }
 
     /// The clauses there can be for one kind of subject (see
@@ -315,21 +328,120 @@ impl PyGrounding {
         let facts = Facts { roles: fact_roles, props: fact_props, vals: fact_vals, status: fact_status };
         let rows = ArgRows { rows: arg_rows, prop_index, status_rank, statuses: &statuses, slots: slots.as_ref() };
         let (res, given) = this.derive(py, &subjects, &facts, &rows, present.as_deref())?;
-        let derived = this.of_result(&res, statuses.len())?;
-        let mut at = vec![NO_VALUE; this.inner.n_props];
-        for &(prop, value, status, _) in &derived {
-            at[prop as usize] = (status << 1) | value as i8;
-        }
-        let violations = this.violations(py, &subjects, &res.violations);
-        let result = PyRowResult {
-            grounding: slf.clone().unbind(),
-            subjects: subjects.into_iter().map(Bound::unbind).collect(),
-            given,
-            derived,
-            at,
-        };
-        Ok((violations, result))
+        Self::result_of(slf, subjects, &res, given, statuses.len())
     }
+}
+
+/// What a row is propagated from (`PyGrounding::gather`).
+struct Gathered<'a> {
+    /// (key, value, status rank), a key once
+    facts: Vec<(u32, bool, i8)>,
+    /// the facts given about the result that name a property of the table: (property, value,
+    /// status rank), in the order given
+    own: Vec<(u32, bool, i8)>,
+    /// the subjects' ranks, as their names sort
+    role_rank: Vec<u32>,
+    present: Option<&'a tbe_kernels::propagate::Present>,
+}
+
+impl Gathered<'_> {
+    fn propagate(
+        &self,
+        set: &tbe_kernels::propagate::ClauseSet,
+    ) -> Result<tbe_kernels::propagate::Propagation, tbe_kernels::propagate::UnknownStatus> {
+        match self.present {
+            Some(present) => set.propagate_present(&self.facts, &self.role_rank, present),
+            None => set.propagate(&self.facts, &self.role_rank),
+        }
+    }
+}
+
+/// A row to derive (`derive_rows`): its grounding, the subject of each role, the rows of its
+/// arguments as (role, result) and the conditional clauses that apply.
+type RowJob<'py> = (
+    Bound<'py, PyGrounding>,
+    Vec<Bound<'py, PyAny>>,
+    Vec<(usize, Bound<'py, PyAny>)>,
+    Option<Bound<'py, PyPresent>>,
+);
+
+/// Derive many rows at once, each as ``Grounding.row_result`` derives it from the rows of its
+/// arguments alone (``jobs``: ``(grounding, subjects, arg_rows, present)``, the rows results of
+/// rows of the same table): ``(violations, result)`` for each, in order, or None for a row whose
+/// derivation uses a status outside the ``n_statuses`` known ones.
+///
+/// The rows are propagated on ``threads`` threads (at most one per row), which live for the
+/// call only, without the interpreter's lock: a build derives thousands of rows that do not
+/// depend on one another, the examples of a study.
+#[pyfunction]
+pub fn derive_rows<'py>(
+    py: Python<'py>,
+    jobs: Vec<RowJob<'py>>,
+    n_statuses: usize,
+    threads: usize,
+) -> PyResult<Vec<Option<(Vec<Violation>, PyRowResult)>>> {
+    let none = Facts { roles: Vec::new(), props: Vec::new(), vals: Vec::new(), status: Vec::new() };
+    let mut gathered = Vec::with_capacity(jobs.len());
+    let mut subjects = Vec::with_capacity(jobs.len());
+    let mut arg_rows = Vec::with_capacity(jobs.len());
+    for (_, names, rows, _) in &jobs {
+        if rows.iter().any(|(_, row)| !row.is_instance_of::<PyRowResult>()) {
+            return Err(PyValueError::new_err("the rows of the arguments are to be results"));
+        }
+        subjects.push(names.clone());
+        arg_rows.push(ArgRows { rows: Some(rows.clone()), prop_index: None, status_rank: None, statuses: &[], slots: None });
+    }
+    for (i, (grounding, _, _, present)) in jobs.iter().enumerate() {
+        let present = present.as_ref().map(|p| p.get());
+        gathered.push(grounding.get().gather(py, &subjects[i], &none, &arg_rows[i], present)?);
+    }
+    let sets: Vec<&tbe_kernels::propagate::ClauseSet> =
+        jobs.iter().map(|(grounding, ..)| &grounding.get().inner.clause_set).collect();
+    let n = jobs.len();
+    let threads = threads.clamp(1, n.max(1));
+    let work: Vec<(&tbe_kernels::propagate::ClauseSet, &Gathered<'_>)> = sets.iter().copied().zip(&gathered).collect();
+    let propagated: Vec<Option<tbe_kernels::propagate::Propagation>> = py.detach(|| {
+        let run = |i: usize| work[i].1.propagate(work[i].0).ok();
+        if threads == 1 {
+            return (0..n).map(run).collect();
+        }
+        // each thread takes the next row not yet taken
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        let mut parts: Vec<Vec<(usize, Option<tbe_kernels::propagate::Propagation>)>> = std::thread::scope(|scope| {
+            let handles: Vec<_> = (0..threads)
+                .map(|_| {
+                    scope.spawn(|| {
+                        let mut out = Vec::new();
+                        loop {
+                            let i = next.fetch_add(1, Ordering::Relaxed);
+                            if i >= n {
+                                return out;
+                            }
+                            out.push((i, run(i)));
+                        }
+                    })
+                })
+                .collect();
+            handles.into_iter().map(|h| h.join().expect("a row's propagation panicked")).collect()
+        });
+        let mut all: Vec<Option<tbe_kernels::propagate::Propagation>> = (0..n).map(|_| None).collect();
+        for (i, res) in parts.drain(..).flatten() {
+            all[i] = res;
+        }
+        all
+    });
+    let mut out = Vec::with_capacity(n);
+    for ((((grounding, ..), names), res), g) in jobs.iter().zip(subjects).zip(propagated).zip(gathered) {
+        out.push(match res {
+            Some(res) => match PyGrounding::result_of(grounding, names, &res, g.own, n_statuses) {
+                Ok(done) => Some(done),
+                Err(e) if e.is_instance_of::<PyKeyError>(py) => None,
+                Err(e) => return Err(e),
+            },
+            None => None,
+        });
+    }
+    Ok(out)
 }
 
 /// The names of the fields of the class of the derivations, and the values of those after the
@@ -367,6 +479,24 @@ impl PyGrounding {
         rows: &ArgRows<'_, 'py>,
         present: Option<&PyPresent>,
     ) -> PyResult<(tbe_kernels::propagate::Propagation, Vec<(u32, bool, i8)>)> {
+        let gathered = self.gather(py, subjects, given, rows, present)?;
+        let set = &self.inner.clause_set;
+        let res = py
+            .detach(|| gathered.propagate(set))
+            .map_err(|_| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
+        Ok((res, gathered.own))
+    }
+
+    /// What a row is propagated from: the facts given and those of the arguments' rows, checked
+    /// and numbered for the clause set.
+    fn gather<'a, 'py>(
+        &self,
+        py: Python<'py>,
+        subjects: &[Bound<'py, PyAny>],
+        given: &Facts,
+        rows: &ArgRows<'_, 'py>,
+        present: Option<&'a PyPresent>,
+    ) -> PyResult<Gathered<'a>> {
         let g = &self.inner;
         let present = match present {
             Some(p) if p.grounding != self.id => {
@@ -458,13 +588,32 @@ impl PyGrounding {
         // the subjects' ranks, as their names sort
         let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
         let role_rank = Theory::rank(&names);
-        let res = py
-            .detach(|| match present {
-                Some(present) => g.clause_set.propagate_present(&facts, &role_rank, present),
-                None => g.clause_set.propagate(&facts, &role_rank),
-            })
-            .map_err(|_| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
-        Ok((res, own))
+        Ok(Gathered { facts, own, role_rank, present })
+    }
+
+    /// The row's result, from its propagation and the facts it was given about the result.
+    fn result_of<'py>(
+        slf: &Bound<'py, Self>,
+        subjects: Vec<Bound<'py, PyAny>>,
+        res: &tbe_kernels::propagate::Propagation,
+        given: Vec<(u32, bool, i8)>,
+        n_statuses: usize,
+    ) -> PyResult<(Vec<Violation>, PyRowResult)> {
+        let this = slf.get();
+        let derived = this.of_result(res, n_statuses)?;
+        let mut at = vec![NO_VALUE; this.inner.n_props];
+        for &(prop, value, status, _) in &derived {
+            at[prop as usize] = (status << 1) | value as i8;
+        }
+        let violations = this.violations(slf.py(), &subjects, &res.violations);
+        let result = PyRowResult {
+            grounding: slf.clone().unbind(),
+            subjects: subjects.into_iter().map(Bound::unbind).collect(),
+            given,
+            derived,
+            at,
+        };
+        Ok((violations, result))
     }
 
     /// The derived values of the result, in order: (property, value, status rank, clause).
@@ -613,6 +762,47 @@ impl PyRowResult {
         props.into_iter().map(|p| p.and_then(|p| self.at(p))).collect()
     }
 
+    /// How many of the facts the row was given are kept here (those about a property of the
+    /// table).
+    #[getter]
+    fn n_given(&self) -> usize {
+        self.given.len()
+    }
+
+    /// The theorems of the derived values of this row and of ``others``, rows of the same
+    /// table: a set of bits, one per theorem of the table (``TheoryTable.theorem_ids`` names
+    /// them). The same theorems give the same bytes.
+    fn theorem_bits<'py>(&self, py: Python<'py>, others: Vec<PyRef<'py, PyRowResult>>) -> PyResult<Bound<'py, PyBytes>> {
+        let names = &self.grounding.get().names;
+        let mut bits = vec![0u8; names.tids.len().div_ceil(8)];
+        for row in std::iter::once(self).chain(others.iter().map(|r| &**r)) {
+            let grounding = row.grounding.get();
+            if !Arc::ptr_eq(names, &grounding.names) {
+                return Err(PyValueError::new_err("the rows are of different tables"));
+            }
+            for &(.., j) in &row.derived {
+                let tid = grounding.inner.clauses[j as usize].tid as usize;
+                bits[tid / 8] |= 1 << (tid % 8);
+            }
+        }
+        Ok(PyBytes::new(py, &bits))
+    }
+
+    /// The ids of the properties to which this row and ``other``, a row of the same table, both
+    /// give a value (derived, or among the facts they were given), and not the same one: in the
+    /// order of the table's properties.
+    fn differs<'py>(&self, py: Python<'py>, other: PyRef<'py, PyRowResult>) -> PyResult<Vec<Bound<'py, PyString>>> {
+        let names = &self.grounding.get().names;
+        if !Arc::ptr_eq(names, &other.grounding.get().names) {
+            return Err(PyValueError::new_err("the rows are of different tables"));
+        }
+        let (mine, theirs) = (self.truth(), other.truth());
+        Ok(tbe_kernels::theory::differing(&mine, &theirs)
+            .into_iter()
+            .map(|prop| names.props[prop as usize].bind(py).clone())
+            .collect())
+    }
+
     /// The ids of the properties with a derived value, in order.
     fn properties<'py>(&self, py: Python<'py>) -> Vec<Bound<'py, PyString>> {
         let names = &self.grounding.get().names;
@@ -659,10 +849,23 @@ impl PyRowResult {
     }
 }
 
+impl PyRowResult {
+    /// Per property: its value in the row (1 true, 0 false), derived or given, or -1.
+    fn truth(&self) -> Vec<i8> {
+        let mut out: Vec<i8> = self.at.iter().map(|&x| if x == NO_VALUE { -1 } else { x & 1 }).collect();
+        for &(prop, value, _) in &self.given {
+            if out[prop as usize] < 0 {
+                out[prop as usize] = value as i8;
+            }
+        }
+        out
+    }
+}
+
 /// Where a class keeps the fields of its instances, when it keeps them in slots and makes an
 /// instance as `object` does: a new instance is then allocated and its fields written in place,
 /// which is what `object.__new__` and `object.__setattr__` for each field come to.
-struct Slots {
+pub(crate) struct Slots {
     class: *mut pyo3::ffi::PyTypeObject,
     /// per field, in the order given: the offset of its slot in an instance
     offsets: Vec<isize>,
@@ -671,7 +874,7 @@ struct Slots {
 impl Slots {
     /// The slots of the fields `names` of `class`, if every one is a slot holding an object, of
     /// this class itself, and the class does not make its instances in a way of its own.
-    fn of(class: &Bound<'_, PyAny>, names: &[Bound<'_, PyString>]) -> Option<Self> {
+    pub(crate) fn of(class: &Bound<'_, PyAny>, names: &[Bound<'_, PyString>]) -> Option<Self> {
         use pyo3::ffi;
         let class = class.cast::<pyo3::types::PyType>().ok()?;
         let tp = class.as_type_ptr();
@@ -713,7 +916,7 @@ impl Slots {
     }
 
     /// A new instance with its fields set to `values`, one per field.
-    fn make<'a, 'py: 'a>(
+    pub(crate) fn make<'a, 'py: 'a>(
         &self,
         py: Python<'py>,
         values: impl Iterator<Item = &'a Bound<'py, PyAny>>,

@@ -628,13 +628,11 @@ fn numbers(block: &str) -> Option<Option<Vec<String>>> {
 
 /// Does any line of the document hold a block construct outside the subset?
 fn block_constructs(doc: &str) -> bool {
-    if doc.contains('|') {
-        return true; // a table row (tables extension)
-    }
+    // (a table needs its divider row, which the last test below finds; a `|` elsewhere is text)
     for line in doc.split('\n') {
         let t = line.trim_start_matches(' ');
         // (each of them starts with one of these characters, after spaces)
-        if !matches!(t.as_bytes().first(), Some(b'>' | b'`' | b'~' | b':' | b'-' | b'=' | b'*' | b'_')) {
+        if !matches!(t.as_bytes().first(), Some(b'>' | b'`' | b'~' | b':' | b'-' | b'=' | b'*' | b'_' | b'|')) {
             continue;
         }
         let indent = line.len() - t.len();

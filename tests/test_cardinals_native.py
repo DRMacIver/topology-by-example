@@ -93,8 +93,10 @@ def _random_context(rng: random.Random) -> tuple[frozenset[str], tuple]:
 def test_random_contexts_agree(seed):
     rng = random.Random(seed)
     consistent = 0
-    for _ in range(150):
-        consistent += _agree(*_random_context(rng))
+    # (pickling is compared on one context in four, 300 in all, and on every documented one: a
+    # round trip makes the native paths twice more, which costs more than the reference does)
+    for k in range(150):
+        consistent += _agree(*_random_context(rng), pickles=k % 4 == 0)
     assert 10 < consistent < 150
 
 

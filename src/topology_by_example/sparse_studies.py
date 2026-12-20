@@ -541,8 +541,10 @@ def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None
     return problems
 
 
-def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[int, Any]:
-    from .content import parse_expr, evaluate, consistency_covered
+def recipe_expression(c, recipe: str, axioms=()):
+    """The expression of a recipe that may be evaluated under ``axioms``: what
+    :func:`recipe_pattern` checks before it derives the row."""
+    from .content import parse_expr, consistency_covered
     from .recipe_validation import validate_recipe
     expression = parse_expr(recipe)
     for literal in axioms:
@@ -552,6 +554,33 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     validate_recipe(c, expression, axioms)
     if not consistency_covered(c, axioms):
         raise ValueError("recipe axioms have no recorded joint consistency")
+    return expression
+
+
+def prefetch_recipes(c, recipes) -> dict:
+    """Derive together the rows of these recipes, each ``(recipe, axioms)``, that pass
+    :func:`recipe_expression` (``content.prefetch_rows``): :func:`recipe_pattern` then finds
+    them. Returns the expressions of those, by ``(recipe, axioms)``, for its ``checked``."""
+    from .content import prefetch_rows
+    checked = {}
+    for recipe, axioms in recipes:
+        key = (recipe, tuple(axioms))
+        if key not in checked:
+            try:
+                checked[key] = recipe_expression(c, recipe, key[1])
+            except (ValueError, KeyError):
+                pass  # (recipe_pattern says what is wrong with it)
+    prefetch_rows(c, [(expression, key[1]) for key, expression in checked.items()])
+    return checked
+
+
+def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=(), checked=None) -> tuple[int, Any]:
+    """``checked``: what :func:`prefetch_recipes` returned for this content as it is, if the
+    recipe may be among those it checked."""
+    from .content import evaluate
+    expression = None if checked is None else checked.get((recipe, tuple(axioms)))
+    if expression is None:
+        expression = recipe_expression(c, recipe, axioms)
     row = evaluate(c, expression, tuple(axioms))
     if row.contradictions:
         raise ValueError("contradictory sparse witness recipe")
@@ -565,21 +594,21 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     return sum(bool(known[0]) << i for i, known in enumerate(values)), expression
 
 
-def conditional_witnesses(c, s) -> dict[int, list]:
+def conditional_witnesses(c, s, checked=None) -> dict[int, list]:
     from .slices import Witness
     out = {}
     for entry in s.sparse.conditional_recipes:
-        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
+        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient, checked)
         out.setdefault(row, []).append(Witness(expression, entry.axioms))
     return out
 
 
-def check_witness(c, s, witness):
+def check_witness(c, s, witness, checked=None):
     """Revalidate an unconditional manifest witness against its exact signed row."""
     recipe, pattern = witness["recipe"], witness["pattern"]
     if problem_id := solution_id(recipe):
         check_solution(c, problem_id, s.properties, pattern, s.ambient)
-    elif recipe_pattern(c, s.properties, recipe, ambient=s.ambient)[0] != word(pattern):
+    elif recipe_pattern(c, s.properties, recipe, ambient=s.ambient, checked=checked)[0] != word(pattern):
         raise ValueError("sparse witness pattern does not match its recipe")
 
 
@@ -625,13 +654,17 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
                 else proof_problems(c, s, lean_dir, digest))
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
+    # the rows of the examples, thousands that do not depend on one another, are derived
+    # together; each is then checked as it would be alone
+    checked = prefetch_recipes(c, [(w["recipe"], ()) for w in witnesses.values() if not solution_id(w["recipe"])]
+                               + [(entry.recipe, entry.axioms) for entry in s.sparse.conditional_recipes])
     for row, witness in witnesses.items():
         try:
-            check_witness(c, s, witness)
+            check_witness(c, s, witness, checked)
         except (ValueError, KeyError) as exc:
             problems.append(f"{witness['pattern']}: {exc}")
     try:
-        conditional = conditional_witnesses(c, s)
+        conditional = conditional_witnesses(c, s, checked)
         if set(conditional) - set(candidates):
             problems.append("conditional witness lies outside the candidate cover")
     except (ValueError, KeyError) as exc:

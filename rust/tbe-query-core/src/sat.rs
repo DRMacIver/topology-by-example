@@ -58,11 +58,6 @@ enum Val {
     False,
 }
 
-#[derive(Debug, Clone)]
-struct Clause {
-    lits: Vec<Lit>,
-}
-
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SolveResult {
     Sat,
@@ -74,7 +69,10 @@ pub enum SolveResult {
 #[derive(Clone)]
 pub struct SatSolver {
     num_vars: usize,
-    clauses: Vec<Clause>,
+    /// The clauses' literals, one after another (so that copying a solver copies two vectors,
+    /// not one per clause); clause `cid` is `lits[starts[cid]..starts[cid + 1]]`.
+    lits: Vec<Lit>,
+    starts: Vec<u32>,
     watches: Vec<Vec<usize>>, // indexed by Lit.0
     assigns: Vec<Val>,
     level: Vec<usize>,
@@ -86,6 +84,13 @@ pub struct SatSolver {
     var_inc: f64,
     /// Non-selector variables eligible for branching (`pick_branch_lit` skips ~5,000+ selector vars!).
     decision_vars: Vec<usize>,
+    /// Per variable, its place in `decision_vars` (`u32::MAX` for a selector).
+    decision_place: Vec<u32>,
+    /// The decision variables whose activity was ever raised: only these can have a positive
+    /// activity, so `pick_branch_lit` reads them and not every variable.
+    bumped: Vec<usize>,
+    /// Every decision variable before this place in `decision_vars` is assigned.
+    first_free: usize,
     /// Default decision polarity (`false` = `Lit::neg`, `true` = `Lit::pos` for fast `forced_literals`).
     prefer_pos: bool,
     ok: bool,
@@ -98,10 +103,23 @@ impl Default for SatSolver {
 }
 
 impl SatSolver {
+    #[inline]
+    fn clause(&self, cid: usize) -> &[Lit] {
+        &self.lits[self.starts[cid] as usize..self.starts[cid + 1] as usize]
+    }
+
+    /// Store a clause and return its index.
+    fn push_clause(&mut self, lits: &[Lit]) -> usize {
+        self.lits.extend_from_slice(lits);
+        self.starts.push(self.lits.len() as u32);
+        self.starts.len() - 2
+    }
+
     pub fn new() -> Self {
         Self {
             num_vars: 0,
-            clauses: Vec::new(),
+            lits: Vec::new(),
+            starts: vec![0],
             watches: Vec::new(),
             assigns: Vec::new(),
             level: Vec::new(),
@@ -112,6 +130,9 @@ impl SatSolver {
             activity: Vec::new(),
             var_inc: 1.0,
             decision_vars: Vec::new(),
+            decision_place: Vec::new(),
+            bumped: Vec::new(),
+            first_free: 0,
             prefer_pos: false,
             ok: true,
         }
@@ -127,7 +148,10 @@ impl SatSolver {
         self.reason.push(None);
         self.activity.push(0.0);
         if is_decision {
+            self.decision_place.push(self.decision_vars.len() as u32);
             self.decision_vars.push(v);
+        } else {
+            self.decision_place.push(u32::MAX);
         }
         v
     }
@@ -185,6 +209,9 @@ impl SatSolver {
             self.assigns[v] = Val::Unassigned;
             self.reason[v] = None;
         }
+        if lim < self.trail.len() {
+            self.first_free = 0;
+        }
         self.trail.truncate(lim);
         self.trail_lim.truncate(target_level);
         self.qhead = self.trail.len();
@@ -231,10 +258,9 @@ impl SatSolver {
                 true
             }
             _ => {
-                let cid = self.clauses.len();
                 let l0 = filtered[0];
                 let l1 = filtered[1];
-                self.clauses.push(Clause { lits: filtered });
+                let cid = self.push_clause(&filtered);
                 self.watches[l0.not().0 as usize].push(cid);
                 self.watches[l1.not().0 as usize].push(cid);
                 true
@@ -265,10 +291,11 @@ impl SatSolver {
                 let cid = ws[i];
                 i += 1;
                 let false_lit = p.not();
-                if self.clauses[cid].lits[0] == false_lit {
-                    self.clauses[cid].lits.swap(0, 1);
+                let at = self.starts[cid] as usize;
+                if self.lits[at] == false_lit {
+                    self.lits.swap(at, at + 1);
                 }
-                let first = self.clauses[cid].lits[0];
+                let first = self.lits[at];
                 if self.lit_val(first) == Val::True {
                     ws[j] = cid;
                     j += 1;
@@ -276,11 +303,11 @@ impl SatSolver {
                 }
                 // Try to find a replacement watched literal.
                 let mut found = false;
-                let len = self.clauses[cid].lits.len();
+                let len = self.starts[cid + 1] as usize - at;
                 for k in 2..len {
-                    let lk = self.clauses[cid].lits[k];
+                    let lk = self.lits[at + k];
                     if self.lit_val(lk) != Val::False {
-                        self.clauses[cid].lits.swap(1, k);
+                        self.lits.swap(at + 1, at + k);
                         self.watches[lk.not().0 as usize].push(cid);
                         found = true;
                         break;
@@ -316,6 +343,9 @@ impl SatSolver {
     }
 
     fn bump_var(&mut self, v: usize) {
+        if self.activity[v] == 0.0 && self.decision_place[v] != u32::MAX {
+            self.bumped.push(v);
+        }
         self.activity[v] += self.var_inc;
         if self.activity[v] > 1e100 {
             for a in &mut self.activity {
@@ -334,7 +364,7 @@ impl SatSolver {
         let mut p: Option<Lit> = None;
 
         loop {
-            let lits = self.clauses[confl_cid].lits.clone();
+            let lits = self.clause(confl_cid).to_vec();
             let start = if p.is_some() { 1 } else { 0 };
             for &q in &lits[start..] {
                 let v = q.var();
@@ -410,7 +440,7 @@ impl SatSolver {
                     core.push(p);
                 }
                 Some(cid) => {
-                    for &q in &self.clauses[cid].lits[1..] {
+                    for &q in &self.lits[self.starts[cid] as usize + 1..self.starts[cid + 1] as usize] {
                         let qv = q.var();
                         if self.level[qv] > 0 {
                             seen[qv] = true;
@@ -425,14 +455,44 @@ impl SatSolver {
         core
     }
 
-    fn pick_branch_lit(&self) -> Option<Lit> {
+    /// The unassigned decision variable of greatest activity, the first in `decision_vars`
+    /// among equals. An activity is positive only for a variable in `bumped`; where no such
+    /// variable is unassigned, every unassigned one has activity zero and the first is taken.
+    fn pick_branch_lit(&mut self) -> Option<Lit> {
         let mut best_var = None;
-        let mut best_act = -1.0f64;
-        for &v in &self.decision_vars {
-            if self.assigns[v] == Val::Unassigned && self.activity[v] > best_act {
-                best_act = self.activity[v];
+        let mut best_act = 0.0f64;
+        let mut best_place = u32::MAX;
+        for &v in &self.bumped {
+            if self.assigns[v] != Val::Unassigned {
+                continue;
+            }
+            let (act, place) = (self.activity[v], self.decision_place[v]);
+            if act > best_act || (act == best_act && act > 0.0 && place < best_place) {
+                best_act = act;
+                best_place = place;
                 best_var = Some(v);
             }
+        }
+        if best_var.is_none() {
+            while self.first_free < self.decision_vars.len()
+                && self.assigns[self.decision_vars[self.first_free]] != Val::Unassigned
+            {
+                self.first_free += 1;
+            }
+            best_var = self.decision_vars.get(self.first_free).copied();
+        }
+        #[cfg(debug_assertions)]
+        {
+            // The definition: a scan of every decision variable.
+            let mut scanned = None;
+            let mut scanned_act = -1.0f64;
+            for &v in &self.decision_vars {
+                if self.assigns[v] == Val::Unassigned && self.activity[v] > scanned_act {
+                    scanned_act = self.activity[v];
+                    scanned = Some(v);
+                }
+            }
+            debug_assert_eq!(best_var, scanned);
         }
         best_var.map(|v| {
             if self.prefer_pos {
@@ -468,10 +528,9 @@ impl SatSolver {
                 if learnt.len() == 1 {
                     self.enqueue(learnt[0], None);
                 } else {
-                    let cid = self.clauses.len();
                     let l0 = learnt[0];
                     let l1 = learnt[1];
-                    self.clauses.push(Clause { lits: learnt });
+                    let cid = self.push_clause(&learnt);
                     self.watches[l0.not().0 as usize].push(cid);
                     self.watches[l1.not().0 as usize].push(cid);
                     self.enqueue(l0, Some(cid));
@@ -616,10 +675,9 @@ impl SatSolver {
                 if learnt.len() == 1 {
                     self.enqueue(learnt[0], None);
                 } else {
-                    let cid = self.clauses.len();
                     let l0 = learnt[0];
                     let l1 = learnt[1];
-                    self.clauses.push(Clause { lits: learnt });
+                    let cid = self.push_clause(&learnt);
                     self.watches[l0.not().0 as usize].push(cid);
                     self.watches[l1.not().0 as usize].push(cid);
                     self.enqueue(l0, Some(cid));

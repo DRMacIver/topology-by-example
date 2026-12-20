@@ -62,6 +62,7 @@ from ..content import (
     load_content,
     member_order_key,
     space_row,
+    theorem_bits,
     validate_content,
 )
 from ..slices import (ImpossibleCombination, Independent, Open, Refuted, SolutionExpression, Unresolved, Witness, check_slice,
@@ -720,6 +721,11 @@ class _Calls(Context):
 
 
 _MethodType = type(_COMPILED.load_bytecode)
+
+
+#: the Rust kernel's closure of the facts under the premises of derivations
+#: (:meth:`Site._compute_facts`, whose loop is the reference), if the extension has it
+_FACT_CLOSURE = getattr(_query, "fact_closure", None)
 
 
 class Site:
@@ -1617,6 +1623,10 @@ class Site:
                     todo.append(self.cell[key])
         cell = self.cell
         secondary = {pid for pid, p in self.c.properties.items() if not p.main}
+        if _FACT_CLOSURE is not None:
+            # (the loop below, over every cell and the premises of its derivation, in the kernel)
+            _FACT_CLOSURE(todo, shown, cell, secondary)
+            todo = []
         while todo:
             x = todo.pop()
             d = x.derivation
@@ -2062,20 +2072,30 @@ class Site:
             return ()
         c = self.c
         axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
-        used: set[str] = set()
+        rows = []
         todo = [e]
         while todo:
             node = todo.pop()
             if isinstance(node, str):
                 continue
-            # (of every derivation of the row, hundreds for each of thousands of examples: the
-            # row says which, without making them)
-            used.update(evaluate(c, node, axioms).derived_theorems())
+            rows.append(evaluate(c, node, axioms))
             todo.extend(node[1])
-        used.discard(None)  # (an asserted value has no theorem)
-        used.discard("")
         # (many examples use the same theorems: each set is sorted once)
         sets = self._memo_table("used_theorems")
+        # (of every derivation of the rows, hundreds for each of thousands of examples: the
+        # kernel that derived them says which, as a set of bits, without making them)
+        native = theorem_bits(rows)
+        if native is not None:
+            ids = sets.get(native)
+            if ids is None:
+                ids = tuple(native[1].theorem_ids(native[0]))
+                ids = sets[native] = self._theorem_sets.setdefault(ids, ids)
+            return ids
+        used: set[str] = set()
+        for row in rows:
+            used.update(row.derived_theorems())
+        used.discard(None)  # (an asserted value has no theorem)
+        used.discard("")
         key = frozenset(used)
         ids = sets.get(key)
         if ids is None:
@@ -7044,8 +7064,19 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                 if data_done is not None:
                     data_done()
             else:
-                # the workers render while this process renders the native pages and writes the data
-                parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))
+                # the workers render while this process renders the native pages; the data files
+                # are written by a process of their own where one may be forked (as above), and
+                # otherwise by this one after its pages
+                data_done = _data_aside(site) if validated is not None and parallel.start_method() == "fork" else None
+                try:
+                    parallel.render_pages(site, jobs, meanwhile=site.build_native_pages if data_done is not None
+                                          else lambda: (site.build_native_pages(), site.write_data()))
+                except BaseException:
+                    if data_done is not None:
+                        data_done(False)
+                    raise
+                if data_done is not None:
+                    data_done()
             lap("render")
             with _no_collection():  # (the data files and the link check make objects, no garbage)
                 pages = site.write()

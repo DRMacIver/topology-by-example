@@ -17,6 +17,7 @@ pub mod lean;
 pub mod mathtext;
 pub mod notation;
 pub mod pages;
+pub mod reasons;
 
 /// What the native renderer asks of the Python builder. Every call may fail with the Python
 /// error, which stops the build; the binding keeps the error and raises it.
