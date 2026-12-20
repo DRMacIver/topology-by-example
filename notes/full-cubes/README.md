@@ -241,11 +241,11 @@ Indeed finiteness forces countability and the compact-open property,
 and the pair of torsion and finitely many orbits has a signed obstruction
 on this cube too.
 
-The limit of four on uncountable spaces is **sharp**. [group13](group13.json)
-realises these four axes alongside nine of the original coordinates,
-including the cardinal bound. [group14](group14.json) uses a different
-selection of ten coordinates. Neither gives all four axes alongside all
-26 original ones.
+The limit of four on uncountable spaces is **sharp**. [group16](group16.json)
+realises these four axes alongside twelve of the original coordinates,
+including the cardinal bound. [group14](group14.json) illustrates a
+different choice of markers and ten sum coordinates. Neither gives all
+four axes alongside all 26 original ones.
 
 Here we need [a different sum argument](../../lean/TopologyByExample/Theorems/GroupSumCube.lean).
 Choose one of 16 connected markers according to the four group signs.
@@ -255,17 +255,53 @@ distinguishes it from every other component, so the group is a direct
 product. In particular no exchange of isomorphic components can spoil
 commutativity. This argument does not use doubling or provide an HFPP switch.
 
+For example, to get a countable abelian group that is neither torsion nor
+a topological group in the compact-open topology, sum the open extension
+of the [cyclic torsion example](../../content/spaces/t2-cyclic-torsion-non-compact-open-space/index.md)
+with the [weak Cayley network of the integers](../../content/spaces/weak-cayley-integers/index.md).
+Take a closed extension and then an open extension. Both starting spaces
+are [sequential](../../lean/TopologyByExample/Spaces/GroupMarkerSequences.lean),
+which lets us retain compact generation throughout.
+
 ```sh
-uv run python tools/full_cubes.py --group-base notes/full-cubes/group13.json --expanded \
-    --require cardinality-at-most-2-to-c --nodes 500000 --within $(axes notes/full-cubes/cube26.json)
-uv run python tools/full_cubes.py --group-base notes/full-cubes/group13.json --expanded \
-    --require cardinality-at-most-2-to-c --nodes 500000
+uv run python tools/full_cubes.py --group-base notes/full-cubes/group16.json --expanded \
+    --nodes 500000 --within $(axes notes/full-cubes/cube26.json)
+uv run python tools/full_cubes.py --group-base notes/full-cubes/group16.json --expanded \
+    --require cardinality-at-most-2-to-c --nodes 5000000
 ```
 
-Both searches exhausted the indicated pool with these markers and the
-cardinal bound required, in 53 and 196,693 branch nodes respectively.
-Other choices of markers, other suppliers or another construction may
-allow more axes.
+The first search exhausted 546 nodes with these markers, 146 distinct
+input rows and 22 eligible sum properties. The second allowed all sum
+properties and required the cardinal bound. It also reached dimension
+16, exhausting 1,521,724 nodes on 180 rows and 95 eligible properties.
+
+Even **with arbitrary markers**
+we cannot retain more than 12 original sum coordinates with the current
+pool of connected suppliers satisfying all four group properties.
+To check this relaxation on the current catalogue, run the counting
+script below with the following code inside the `with OperatorEngine`
+block in place of the count.
+
+```python
+import json
+from pathlib import Path
+from topology_by_example.cube_recipes import matrix, replay
+from topology_by_example.finite_sums import HFPP
+from topology_by_example.full_cubes import Pool
+
+directory = Path("notes/full-cubes")
+axes = json.loads((directory / "group16.json").read_text())["group_axes"]
+laws = replay(engine, json.loads((directory / "cube26.json").read_text()))
+del laws[HFPP]
+rows, _ = matrix(engine, laws, marked=False, expanded=True, groups=axes)
+cube, nodes, done = Pool(tuple(laws), rows).search(nodes=500000)
+print(len(rows), len(laws), len(cube.properties), nodes, done)
+```
+
+Here the matrix includes a neutral row for free and admits all 25 sum
+coordinates. It has 177 distinct rows. The search exhausts 1,142 nodes
+and returns 12 changes. A larger cube through this route needs other
+suppliers or a way to use summands that need not preserve all four signs.
 
 ## A sharp SAT bound and the next construction problems
 
@@ -300,7 +336,7 @@ with 235 solver calls per context. Deferrals do not enter the bound.
 
 ### Where to look next
 
-* The expanded search through 27 used 9,220 distinct eligible rows on 225
+* The expanded search through 27 used 9,229 distinct eligible rows on 225
   sum coordinates. Of the 199 remaining sum coordinates, 195 have signed
   obstructions. The four survivors lack 20 suppliers for the H-space
   property, 10 for semiregularity and three each for pseudoradiality and

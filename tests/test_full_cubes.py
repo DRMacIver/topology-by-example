@@ -237,12 +237,12 @@ def test_group_markers_cover_every_combination(real_content):
     original = json.loads((directory / "cube26.json").read_text())
     operators = {"sum", "open-extension", "closed-extension"}
     with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
-        for dimension in (13, 14):
+        for dimension in (14, 16):
             proof = json.loads((directory / f"group{dimension}.json").read_text())
             assert len(replay(engine, proof)) == dimension
             assert len(proof["group_axes"]) == 4
             assert "cardinality-at-most-2-to-c" in proof["changes"]
-            if dimension == 13:
+            if dimension == 16:
                 assert proof["changes"].keys() <= original["changes"].keys()
                 assert proof["changes"].keys() <= group_laws(engine, proof, original["changes"]).keys()
         proof["markers"][1] = proof["markers"][0]
