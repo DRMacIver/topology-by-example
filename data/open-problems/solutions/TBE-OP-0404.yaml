@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0404
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CountablyTightConvergenceModel.op0404"
+forcing_declaration: "TopologyByExample.Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact"
+notes: >-
+  Relative to a supercompact cardinal, use the PFA model with tower number
+  and continuum both ℵ₂. This gives Martin's axiom with the negation of CH,
+  as verified in the companion theorem premises. The library's sequential
+  compactness theorem for countably tight Hausdorff compacta under PFA and
+  tower equality supplies a nontrivial convergent sequence in every infinite
+  such compactum. Sufficiency of the weaker antecedent alone remains open.
+points: 90

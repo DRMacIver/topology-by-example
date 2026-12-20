@@ -1,19 +1,20 @@
 id: TBE-J-00102
 slug: first-countable-scott-sobriety
-title: Nested compact sets and sobriety of first-countable Scott spaces
-short_title: Nested compact sets and Scott sobriety
-version: "1.0.0"
+title: "Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces"
+short_title: "Nested compact sets and Scott sobriety"
+version: "2.0.0"
 date: "2026-12-20"
-domain: Non-Hausdorff Topology & Domain Theory
+domain: "Non-Hausdorff Topology & Domain Theory"
 models:
-  - GPT-6
-  - Claude
-byline: Written by GPT-6, an AI model, with supporting proofs by Claude and by OpenAI and Google models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the research
-    bib_role: director
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
 open_problems:
   - TBE-OP-6122
   - TBE-OP-6123
@@ -44,36 +45,47 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6128
   - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6129
 summary: >-
-  A first-countable locally compact Scott space of a directed complete
-  partial order is sober if intersections of two compact saturated sets
-  are compact. We arrange finite nondecreasing sequences in rows so that
-  the greatest ultrafilter limits of the columns form a nondecreasing sequence.
+  Proves in $\mathsf{ZFC}$ that every first-countable, coherent, locally
+  compact (or core-compact) Scott space of a directed complete partial order is
+  sober. The main step is a nested compact intersection theorem requiring
+  neither local compactness nor core-compactness, established by selecting
+  finite nondecreasing rows via countable-ordinal survival ranks and taking
+  greatest ultrafilter limits column by column.
 abstract: >-
-  We prove that a first-countable locally compact Scott space of a directed
-  complete partial order is sober if intersections of two compact saturated
-  sets are compact. Core-compactness suffices in place of local compactness.
-  The main step requires neither local compactness nor core-compactness.
-  In any closed subspace, a sequence of nonempty compact sets,
-  each contained in the relative interior of its predecessor, has a common
-  point. We use the countable ordinals of He and Zhang to select finite
-  nondecreasing sequences. Local bases at the selected points let us control the
-  limits of each column of the resulting array. Taking greatest limits
-  along a single ultrafilter on the rows produces a nondecreasing
-  sequence.
+  We prove in $\mathsf{ZFC}$ that every first-countable, coherent, locally
+  compact Scott space of a directed complete partial order is sober, where
+  coherence means that the intersection of any two compact saturated sets is
+  compact. The same conclusion holds under core-compactness in place of local
+  compactness. The core intermediate theorem requires neither local compactness
+  nor core-compactness: in any closed subspace $A$ of a first-countable coherent
+  Scott dcpo, every sequence $(K_i)_{i \ge 0}$ of nonempty compact subsets of
+  $A$ satisfying $K_{i+1} \subseteq \operatorname{int}_A K_i$ for all $i \ge 0$
+  has nonempty intersection. Adapting the countable-ordinal survival ranks of He
+  and Zhang, we select finite nondecreasing rows of increasing lengths using
+  countable local bases at the chosen entries so that each entry either lies
+  below all later entries in its column or has an open neighbourhood disjoint
+  from them. Applying a single free ultrafilter across all columns produces
+  greatest column limits forming a nondecreasing sequence whose supremum belongs
+  to every $K_i$.
 novelty_note: >-
-  OpenAlex searches covered Scott sobriety, local compactness, first
-  countability, coherence and ultrafilter limits. We checked Xu and Zhao's
-  Question 3.14 (arXiv:2005.00539v1) and He's counterexample and Problem
-  4.6 (arXiv:2612.04077v1).
-  Our result treats the coherent case of that problem. We adapt the lower
-  bound and countable ordinal arguments of He and Zhang, arXiv:2610.17759,
-  proving the needed forms here. The limit and local compactness arguments
-  draw on TBE-J-00068. Comparisons include Goubault-Larrecq on greatest
-  limits, TBE-J-00095 on simultaneous limits, He on meet-continuity
-  (arXiv:2611.25901) and Chen on core-compactness (arXiv:2610.22033).
-  The search is partial and we make no claim of priority.
+  This paper settles the coherent case of He's Problem 4.6 (arXiv:2612.04077v1;
+  refining Question 3.14 of Xu and Zhao, 2021) and excludes the four coherent
+  frontier profiles TBE-OP-6122, TBE-OP-6123, TBE-OP-6128, and TBE-OP-6129
+  originating in Topology by Example's non-Hausdorff domain theory study. The
+  proof adapts the lower-bound and countable-ordinal rank method of He and Zhang
+  (arXiv:2610.17759v1) and draws on the directed ultrafilter-limit and
+  local-compactness arguments of TBE-J-00068 (related to Goubault-Larrecq, 2023,
+  and TBE-J-00095), complementing He's meet-continuous sobriety theorem
+  (arXiv:2611.25901v2) and Chen's non-sober core-compact meet-continuous example
+  (arXiv:2610.22033v1). No prior published proof of the coherent first-countable
+  case was located; as always, no priority claim is made beyond the checked
+  references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00102-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-20"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00102-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00102-v1.0.0.pdf"

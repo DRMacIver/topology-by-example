@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1813
+resolution: equivalent
+equivalent_to: TBE-OP-1812
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MobiProductBounds.hausdorff_iff
+points: 60
+notes: >-
+  The Hausdorff separation requirement is preserved by products and subspaces.
+  A common finite bound allows taking products of the successive maps.
+  Conversely, if the lengths were unbounded, choose a space escaping each
+  successive bound. Any finite chain for their product would restrict to
+  chains of the same length for all its factors.

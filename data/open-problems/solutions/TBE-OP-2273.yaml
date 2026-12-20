@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2273
+resolution: equivalent
+equivalent_to: TBE-OP-11243
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquarePowers.spread
+points: 60
+notes: >-
+  Identify each finite power of Cₚ(X) with the pointwise function
+  space on a finite disjoint sum of copies of X. Its square contains
+  the next power as a retract. Countable spread passes to subspaces,
+  so induction gives all finite powers. The converse takes the square.

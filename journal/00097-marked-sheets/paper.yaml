@@ -1,23 +1,22 @@
 id: TBE-J-00097
 slug: marked-sheets
-title: Finite sums of rigid spaces and the full groups of one-point connectifications
-short_title: Finite sums of rigid spaces
-version: "1.0.0"
+title: "Finite Sums of Rigid Spaces and Homeomorphism Groups of One-Point Connectifications"
+short_title: "Finite sums of rigid spaces and one-point connectifications"
+version: "2.0.0"
 date: "2026-12-20"
 domain: "Continua & Dimension Theory"
 models:
-  - GPT-6
-  - Claude Opus 5.5
-byline: >-
-  Written by GPT-6, an AI model, with earlier proofs by Claude Opus 5.5
-  and Gemini and OpenAI models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Opus 5.5"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude Opus 5.5"
 contributors:
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the marked tree construction, the dense branch criterion and the tree dimension arguments
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the sheet actions, dimension transfer and the earlier fixed-point argument for dyadic Erdős space
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the marked tree construction, the dense-branch criterion, and the tree dimension arguments"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the sheet actions, dimension transfer, and the fixed-point argument for dyadic Erdős space"
 open_problems: []
 spaces:
   - marker-tree-nat-triple
@@ -140,36 +139,60 @@ lean_declarations:
   - TopologyByExample.MarkedSheets.exists_strongly_infinite_dimension
   - TopologyByExample.MarkedSheets.MarkerTripleNat.dimension
 summary: >-
-  Rigidity identifies the orbits of a disjoint sum and allows a finite
-  discrete factor to be cancelled. Three copies of a marked tree joined
-  at infinity give biconnected Polish spaces of every positive finite
-  dimension with the fixed-point property and uncountable nonabelian
-  homeomorphism groups of exponent six.
+  Determines the homeomorphism group of any disjoint sum of copies of a rigid
+  space without separation hypotheses, proves cancellation of nonempty finite
+  discrete factors, gives a criterion for extending the full homeomorphism
+  group across a one-point connectification, and constructs biconnected Polish
+  spaces of every positive finite or infinite dimension class with the
+  fixed-point property and uncountable nonabelian locally finite homeomorphism
+  groups of exponent six.
 abstract: >-
-  A homeomorphism of a disjoint sum of copies of a rigid space
-  preserves the first coordinate. For finitely many copies the full
-  group consists of locally constant permutations of the sheets.
-  A nonempty finite discrete factor can be cancelled when just one
-  base is rigid. We give a criterion ensuring that adjoining a point
-  at infinity preserves this full group. Applied to marked trees, it
-  gives biconnected Polish spaces with the fixed-point property whose
-  homeomorphism groups are uncountable, nonabelian and locally finite,
-  of exponent six. The covering dimension is the larger of one and
-  the dimension of the prescribed root. Countable dimension and weak
-  infinite dimension are each equivalent to the corresponding
-  property of the root.
+  We prove that without any separation hypotheses, every homeomorphism of a
+  disjoint sum $X \times I$ of copies of a rigid topological space $X$
+  (indexed by an arbitrary discrete space $I$) preserves the first coordinate
+  and permutes each fibre $\{x\} \times I$. For finite $I$, this identifies the
+  full homeomorphism group $\mathrm{Homeo}(X \times I)$ with the group
+  $\mathrm{LC}(X, \mathrm{Sym}(I))$ of locally constant maps into the finite
+  symmetric group, and yields cancellation of nonempty finite discrete factors
+  whenever one base is rigid: $Y \times I \cong X \times I$ implies $Y \cong X$.
+  We then establish a norm-growth criterion ensuring that adjoining a point at
+  infinity to a subset of a normed space preserves its entire homeomorphism
+  group and makes the compact-open topology on $\mathrm{Homeo}((W \times I_n)^+)$
+  a group topology. Applying these results to marked railway trees $W(Z)$ over
+  infinite totally separated Polish spaces $Z$, we construct for every $n \ge 1$
+  a biconnected Polish space $P_n(Z)$ with a dispersion point $p$, the
+  fixed-point property, and full homeomorphism group $\mathrm{LC}(W(Z), S_n)$
+  fixing $p$ with $n$-point orbits elsewhere; for $n = 3$, this group is
+  uncountable, nonabelian, locally finite, residually finite, and of exponent
+  six. Moreover, $\dim P_n(Z) \le d$ if and only if $d \ge 1$ and $\dim Z \le d$,
+  and countable dimensionality and weak infinite dimensionality of $P_n(Z)$ are
+  each equivalent to the corresponding property of $Z$. Using explicit
+  totally separated Polish root spaces, we realise every positive finite
+  covering dimension, unbounded countable dimension, and strong infinite
+  dimension with the same fixed-point and homeomorphism-group properties.
 novelty_note: >-
-  We searched OpenAlex, Crossref and zbMATH Open for rigidity,
-  cancellation, Boolean powers and dispersion points. We checked
-  Kannan and Rajagopalan’s extension theorem and the definition in
-  Neumann and Yamamuro. For Abry, Dijkstra and van Mill we used
-  Wilson’s zbMATH review. For the papers by Lawrence, Apps, Rubin,
-  Schori and Walsh, and Pol we checked bibliographic records.
-  We read YCor’s finite-sheet result for rigid Stone spaces and
-  Monk’s Boolean algebra comparison on MathOverflow.
-  The examples use the marked tree construction directed by Deklan
-  Webster. We make no claim of priority.
+  This article characterizes the homeomorphism group of an arbitrary disjoint
+  sum of copies of a rigid topological space without separation axioms, proves
+  cancellation of nonempty finite discrete factors when one base is rigid,
+  gives a criterion for preserving the full homeomorphism group under a
+  one-point connectification, and applies these tools to marked railway trees
+  to build biconnected Polish spaces with the fixed-point property, prescribed
+  covering or infinite dimension, and homeomorphism group
+  $\mathrm{LC}(W(Z), S_n)$. Background on Boolean powers of groups appears in
+  Neumann and Yamamuro (1965), Lawrence (1981), and Apps (1982), with the rigid
+  Stone space case discussed by YCor (2018) and the two-sheet complete Boolean
+  algebra comparison by Monk (2018). Related results on homeomorphism-group
+  realisations appear in Kannan and Rajagopalan (1972), on one-point
+  connectifications of Erdős spaces in Abry, Dijkstra, and van Mill (2007), and
+  on dimension-theoretic codings in Rubin, Schori, and Walsh (1979) and Pol
+  (1981). All proofs here are self-contained; no claim of priority is made
+  beyond the cited literature.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00097-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-20"
-    summary: Initial published release.
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00097-v1.0.0.pdf"

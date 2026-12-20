@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6110
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottLayerProfiles.firstCountable
+points: 120
+notes: >-
+  Start with the coherent Scott space of rooted hereditary families from
+  TBE-OP-6112. A disjoint sum with an uncountable discrete space destroys
+  second countability and preserves first countability, coherence and
+  directed completeness. The original summand still witnesses the failures
+  of well-filteredness and the Baire property.

@@ -1,51 +1,20 @@
-Take two circles and put one mark on each. Interchange the circles,
-matching up the marks. This gives a homeomorphism without a fixed point.
+Start with the disjoint union of two circles, mark one point on the first circle, and place zero, one, or two marks on the second. Coarsen the topology by keeping every open set that avoids all marks, while keeping an open set through a mark only if its complement in the entire union is countable. Remarkably, all three spaces have the exact same compact subsets, the exact same continuous maps from every compact Hausdorff (and every compactly generated) space, and identical singular simplicial sets, homotopy groups, and singular homology.
 
-Add a second mark to the second circle. We can still send each
-circle to the other by a continuous map if the second circle winds twice
-around the first. Place the two marks at opposite points so that both land on the
-single mark. The map still moves every point. Can a homeomorphism do
-the same?
+Yet changing the number of marks from one to two to three alters both the covering dimension and the fixed-point behaviour at every step. With marks $(1, 0)$ on the two circles, the covering dimension is $1$ and every continuous self-map has a fixed point. With $(1, 1)$, the covering dimension rises to $2$ and interchanging the two circles gives a fixed-point-free homeomorphism. With $(1, 2)$, the covering dimension rises to $3$: sending the first circle onto the second by the identity and winding the second twice around the first via $z \mapsto z^2$ (placing the two marks at $1$ and $-1$) yields a fixed-point-free continuous self-map, yet every homeomorphism must preserve the circles and the marks and therefore fix the lone mark on the first circle.
 
-The topology makes the marks visible. Start with the disjoint union
-and keep every open set that misses the marks. An open set through a
-mark survives only if it misses at most countably many points of the
-whole union. A countable intersection of open sets through a mark
-still misses only countably many points. Thus no such intersection
-can single out a mark. Every unmarked point can still be isolated by
-intersecting a decreasing sequence of arcs missing all the marks.
+### Main results
 
-The circles are still visible too. A path in the new topology is a path
-in the old one, so the original circles are precisely the path components.
-Every homeomorphism therefore permutes the circles and the marks. The
-lone mark on the first circle has to stay fixed.
+For any topological space $X$ and subset $A \subseteq X$, let $X[A]$ denote the marked cocountable coarsening whose open sets are the open subsets of $X$ that either miss $A$ or have countable complement in $X$, generalizing the single-point coarsening of [TBE-J-00077](https://topologybyexample.com/journal/00077/).
 
-The role of the path test goes much further. Every continuous map into
-the space from a compact Hausdorff domain remains continuous, and no new
-such maps appear. Even the collection of compact subsets stays the same.
-Moving from one mark to two to three does, however, change the covering
-dimension at each step.
+1. **Exact covering dimension.** In any $T_1$ space without nonempty countable open sets, the number of points admitting only cocountable neighbourhoods bounds the covering dimension from below. Consequently, if $X$ is regular, $T_1$, and has no nonempty countable open set, then for every nonempty $A \subseteq X$ and every integer $n \ge 0$, $\dim X[A] \le n$ if and only if $|A| \le n$. In particular, every finite nonzero number of marks prescribes that exact covering dimension, while infinitely many marks produce infinite covering dimension.
+2. **Invariance under compact and sequential tests.** If $X$ is sequential with unique sequential limits, then $X$ and $X[A]$ share the exact same convergent sequences, continuous maps from sequential domains, singular simplicial sets, homotopy groups, and singular homology groups. If moreover every closed countably compact subset of $X$ is compact (in particular, whenever $X$ is metrizable), then $X$ and $X[A]$ have the exact same compact subsets and continuous maps from every compactly generated space. For metrizable $X$, $X[A]$ is coherent and $k_2$-Hausdorff (passes the compact coincidence test); when $A$ is nonempty, weak Hausdorffness, the KC property, and Hausdorffness of all compact subspaces are all equivalent to every compact subset of $X$ being countable, and $X[A]$ is compactly generated if and only if $X$ is countable.
+3. **Continuous maps and homeomorphism groups.** For sequential $X$ and sequential $Y$ with unique sequential limits and $G_\delta$ points, a map $f \colon X[A] \to Y[B]$ is continuous if and only if $f \colon X \to Y$ is continuous and, for every mark $a \in A$, either $f(a) \in \overline{B}$ and $f^{-1}(y)$ is countable for all $y \neq f(a)$, or $f(a) \notin \overline{B}$ and $f^{-1}(f(a))$ is cocountable. For uncountable such spaces, the homeomorphisms $X[A] \to Y[B]$ are precisely the homeomorphisms $X \to Y$ carrying $\overline{A}$ onto $\overline{B}$, identifying $\operatorname{Homeo}(X[A])$ with the setwise stabiliser of $\overline{A}$ in $\operatorname{Homeo}(X)$.
+4. **Classification and fixed points on marked circles.** On a nonempty finite disjoint union of circles with finite mark sets $A_i$ of sizes $n_i = |A_i|$, the unordered multiset of counts $(n_i)$ classifies $X[A]$ up to homeomorphism, and two points lie in the same homeomorphism orbit if and only if their circles carry the same number of marks and both points have the same marked status. Every continuous self-map of $X[A]$ has a fixed point if and only if $\sum_i n_i = 1$, whereas every homeomorphism has a fixed point if and only if a unique circle satisfies $n_i = 1$ (in which case its lone mark is fixed by every homeomorphism).
 
-Here is the obstruction in the case of three marks. Choose one extra
-point. For each of the four distinguished points take the complement
-of the other three. These four cofinite open sets form a cover. In any
-open refinement choose one member through each distinguished point.
-All four must be different. The three members through marks miss only
-countably many points between them, while the fourth contains an arc.
-Some point belongs to all four members, forcing dimension at least
-three.
+### How the proof works
 
-For the matching upper bound, put $k\ge 1$ marks on a regular $T_1$
-space. Keep one member of a finite open cover per mark. Only countably
-many points remain. Delete the marks from the original cover members
-and refine the resulting old open sets by pairwise disjoint old open
-pieces over the remainder. The pieces miss the marks, so they remain
-open. The multiplicity is at most $k+1$. The dimension is therefore at
-most $k$, with equality if every nonempty old open set is uncountable.
+Three clean mechanisms control the dimension, the maps, and the circle classification:
 
-On a nonempty finite disjoint union of circles with finitely many marks,
-the three tests now have short answers. Dimension counts all marks when
-there is at least one. Every continuous self-map has a fixed point
-exactly when there is one mark in total. Every homeomorphism has a
-fixed point exactly when precisely one circle has a single mark,
-however many marks lie on the other circles.
+1. **Cocountable obstruction and disjointification of countable remainders.** Given $n + 1$ points with only cocountable neighbourhoods and one extra point $p_0$ without countable neighbourhoods, the $n + 2$ cofinite open sets omitting all but one of these points form a cover whose shrinkings must meet in a point of multiplicity $n + 2$, forcing $\dim \ge n + 1$. For the upper bound with $1 \le |A| \le n$ marks on a regular $T_1$ space, keeping one cover member per mark already leaves at most a countable remainder $L$; deleting $A$ and refining over $L$ by pairwise disjoint open sets missing $A$ (built inductively by regularity) produces a refinement of multiplicity at most $n + 1$.
+2. **Preservation of countable closed sets and $G_\delta$ recognition.** Because every countable closed subset of $X$ remains closed in $X[A]$, the countable-closed-set lifting criterion of [TBE-J-00077](https://topologybyexample.com/journal/00077/) immediately implies that sequential convergence, compact subsets, and continuous maps from compactly generated domains are unchanged. Meanwhile, in an uncountable space whose points are $G_\delta$, countable intersections of cocountable sets remain cocountable, so the non-$G_\delta$ points of $X[A]$ recover $\overline{A}$ intrinsically—forcing every homeomorphism to preserve the closure of the marks.
+3. **Polygon normalisation on finite disjoint unions of circles.** Removing a prescribed point identifies a circle with the one-point compactification of $\mathbb{R}$, where any two equal-size finite sets are matched by a piecewise-linear increasing homeomorphism. This lets us normalise each nonempty finite mark set $A_i$ to the $n_i$th roots of unity: rotations provide fixed-point-free homeomorphisms on circles with $n_i \neq 1$, cycling multiple singly marked circles eliminates fixed points when at least two circles have $n_i = 1$, and power maps $z \mapsto z^{n_i}$ between two marked circles send marks to marks with finite fibres, producing fixed-point-free continuous self-maps whenever $\sum_i n_i \ge 2$.

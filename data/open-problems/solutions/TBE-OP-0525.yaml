@@ -1,17 +1,33 @@
 problem_id: TBE-OP-0525
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5CBella.bellaLeastWeightCompactSequentialNonFrechetEqA_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1), proved via the
-  Alexandroff one-point compactification of the Mrowka-Isbell Psi-space built
-  from a MAD family of cardinality a = aleph_1, which is compact Hausdorff,
-  sequential, not Frechet-Urysohn, and admits an explicit open basis of
-  cardinality aleph_1 = a (Bella, QAGT 39(2), Question 8).
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5CBella.bellaLeastWeightCompactSequentialNonFrechetEqA_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1), proved via the
+      Alexandroff one-point compactification of the Mrowka-Isbell Psi-space built
+      from a MAD family of cardinality a = aleph_1, which is compact Hausdorff,
+      sequential, not Frechet-Urysohn, and admits an explicit open basis of
+      cardinality aleph_1 = a (Bella, QAGT 39(2), Question 8).
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0258
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BellaMinima.bellaLeastWeight_iff_leastChar
+    points: 90
+    notes: >-
+      In a compact sequential space failing the Fréchet–Urysohn property,
+      map into a product of lines using a local basis at a point witnessing
+      failure. The compact image preserves that failure and has weight at most
+      the original character. The reverse bound follows from character at
+      most weight.

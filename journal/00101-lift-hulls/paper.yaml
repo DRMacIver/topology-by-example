@@ -1,30 +1,28 @@
 id: TBE-J-00101
 slug: lift-hulls
-title: A coherent core-compact $T_1$ space with no compact neighborhoods
-short_title: Coherence without compact neighborhoods
-version: "1.0.0"
+title: "A Coherent Core-Compact $T_1$ Space Without Compact Neighbourhoods"
+short_title: "Coherent core-compactness without compact neighbourhoods"
+version: "2.0.0"
 date: "2026-12-20"
-domain: Non-Hausdorff Topology & Domain Theory
+domain: "Non-Hausdorff Topology & Domain Theory"
 models:
-  - GPT-6
-  - GPT-6.3 Astra
-  - Gemini 4 Neon
-byline: >-
-  Written by GPT-6, an AI model, with supporting proofs by GPT-6.3 Astra,
-  Gemini 4 Neon and earlier OpenAI and Google models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.3 Astra, and Gemini 4 Neon"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the construction, proofs and exposition
-    bib_role: director
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the cofinite layer construction and the earlier Baire equivalences for the $T_1$ cases
-    bib_role: director
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the earlier compactness and Baire equivalences for the two weaker separation classes
-    bib_role: director
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the construction, proofs, and formalisation"
+    bib_role: "director"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the cofinite-layer construction and earlier Baire equivalences for the $T_1$ cases"
+    bib_role: "director"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the earlier compactness and Baire equivalences for the two weaker separation classes"
+    bib_role: "director"
 open_problems:
   - TBE-OP-6106
   - TBE-OP-6107
@@ -180,36 +178,56 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6160_iff_op6158
   - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6161_iff_op6159
 summary: >-
-  We construct a coherent core-compact $T_1$ space with no compact neighborhoods.
-  Its nonempty open sets are uncountable, yet each compact set is countable
-  and remains compact upon taking arbitrary subsets.
+  Constructs in $\mathsf{ZFC}$ a coherent, core-compact $T_1$ space in which
+  no point has a compact neighbourhood: every nonempty open set is uncountable,
+  while every compact subset is countable and hereditarily compact. Extends the
+  example to prescribe compactness and the Baire property independently across
+  the separation classes $T_1$, $T_D \setminus T_1$, and $T_0 \setminus T_D$.
 abstract: >-
-  We construct a $T_1$ space in which every open neighborhood contains
-  a smaller one covered by finitely many members of any open cover of
-  the first. Yet no point has a compact neighborhood. In fact, every
-  nonempty open set is uncountable and every compact set is countable
-  and hereditarily compact. In particular the space is coherent.
-  The points are well-founded trees carrying ultrafilters. We choose
-  a maximal family of countable sets whose hulls under ultrafilter
-  lifts are required to be closed. Smallness of compact sets comes
-  from separating ultrafilters over a single such set. Hereditary
-  compactness uses maximality across different levels. We also obtain
-  coherent core-compact $T_1$ spaces failing local compactness with
-  compactness and the Baire property prescribed independently.
+  We construct in $\mathsf{ZFC}$ a nonempty core-compact $T_1$ space $X$ in
+  which no point admits a compact neighbourhood. Every nonempty open subset
+  (indeed, every nonempty $G_\delta$ subset) of $X$ is uncountable, whereas
+  every compact subset of $X$ is countable and hereditarily compact; in
+  particular, $X$ is coherent, so the intersection of any two compact saturated
+  subsets is compact. The points of $X$ are well-founded rooted trees with
+  rational heights in $(0, 1)$, real tags, and $\mathbb{N}$-indexed child
+  sequences carrying ultrafilters on $\mathbb{N}$. Selecting an
+  inclusion-maximal admissible family of countably infinite generator sets and
+  declaring their ultrafilter-lift hulls to be closed yields core-compactness
+  for every admissible family via countable support for hull tests, forces
+  compact sets to meet each height finitely by separating the $2^{\mathfrak{c}}$
+  ultrafilters on a generator through disjoint partition hulls, and uses
+  maximality across heights to force every sequence in a compact set to cluster
+  at one of its own terms. We also analyse the space's covering properties
+  (showing that it admits a Markov winning strategy in the Menger game while
+  failing the $k$-Menger property) and combine $X$ with a one-point cofinite
+  compactification, a cofinite-layer extension, and topological sums with chains
+  to obtain coherent, core-compact, non-locally-compact $d$-spaces with
+  compactness and the Baire property prescribed independently in each of the
+  three separation classes $T_1$, $T_D \setminus T_1$, and $T_0 \setminus T_D$.
 novelty_note: >-
-  We searched OpenAlex for combinations of core-compactness, local
-  compactness, coherence, the $T_1$ axiom, hereditary compactness of
-  compact subsets, and ultrafilters on countable discrete spaces.
-  We read Shen, Xi, Xu and Zhao, arXiv:2001.07397v4, especially Corollary
-  4.11, and compared Chen, arXiv:2610.22033v1, Theorem 6.4. We also
-  checked the discussions of related separation questions in
-  arXiv:2601.11112v1 and arXiv:2612.04077v1, the example in
-  arXiv:2611.06060v1, Theorem 4.5, and the bibliographic record for
-  Hofmann and Lawson through Crossref. TBE-J-00068 supplied the question
-  and a sequence thinning argument. The last section uses existing
-  equivalences to place the twelve examples in context and applies
-  the cofinite layer construction directly. We make no priority claim.
+  This paper resolves the existence of coherent, core-compact,
+  non-locally-compact $T_1$ spaces and, more generally, all twelve coherent,
+  core-compact, non-locally-compact $d$-space profiles across the separation
+  classes $T_1$, $T_D \setminus T_1$, and $T_0 \setminus T_D$ (TBE-OP-6106
+  through TBE-OP-6109 and TBE-OP-6158 through TBE-OP-6165, originating in
+  Topology by Example's non-Hausdorff domain theory study and charted in
+  TBE-J-00068). It builds on the classical distinction between core-compactness
+  and local compactness (Hofmann and Lawson, 1978), the local-compactness
+  theorem for core-compact well-filtered spaces (Shen, Xi, Xu, and Zhao, 2020),
+  the positive local-compactness theorems and sequence-thinning technique of
+  TBE-J-00068, the Fréchet–Urysohn cube criterion of TBE-J-00095, and the
+  $k$-cover obstruction of TBE-J-00074, and complements Chen's (2026)
+  second-countable core-compact non-locally-compact Scott dcpo. No prior
+  published construction of a coherent core-compact $T_1$ space without compact
+  neighbourhoods was located; as always, no priority claim is made beyond the
+  checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00101-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-20"
-    summary: Initial published release.
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00101-v1.0.0.pdf"

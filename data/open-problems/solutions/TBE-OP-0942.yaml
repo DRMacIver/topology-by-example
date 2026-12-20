@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0942
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherenceTower.groupwise_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH the tower number is the continuum. A descending chain of infinite
+  sets modulo finite separates a free ultrafilter from a fixed one under
+  every finite-to-one map. The implication holds because its antecedent fails.
+  This gives no inequality in a model of near coherence.

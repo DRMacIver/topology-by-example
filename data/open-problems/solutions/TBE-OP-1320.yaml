@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1320
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterContinuumSides.preservation
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The premise requires CH, so the implication holds when CH fails. This leaves the ideal construction under CH unresolved.

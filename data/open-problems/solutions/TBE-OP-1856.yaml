@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1856
+resolution: equivalent
+equivalent_to: TBE-OP-11242
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquarePowers.hereditaryLindelof
+points: 60
+notes: >-
+  A finite power of Cₚ(X) is the pointwise function space on a finite
+  disjoint sum of copies of X. Squaring it contains the next power as
+  a retract, so the square assertion gives hereditary Lindelöfness of
+  every finite power by induction. The converse takes the second power.

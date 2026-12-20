@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0779
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSequenceBounds.op0779
+forcing_declaration: TopologyByExample.Forcing.weakSeparationModel
+points: 90
+notes: >-
+  In a countably compact space the union of the closures of the countable subsets
+  of any set is countably compact. Thus C-closedness gives countable tightness.
+  Apply Balogh's sequentiality conclusion in the joint model of PFA and 𝔱 = 𝔠,
+  relative to a supercompact cardinal.

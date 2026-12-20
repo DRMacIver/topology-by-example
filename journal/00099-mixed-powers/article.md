@@ -1,85 +1,35 @@
-Take two topological groups $G$ and $H$. Suppose every positive
-finite power of either group has the same tightness. What can happen
-when we take a product involving both?
+Suppose $G$ and $H$ are topological groups such that every positive finite power of $G$ alone and every positive finite power of $H$ alone has tightness $\mu$. Can the mixed product $G \times H$ nevertheless jump to a strictly larger tightness? More generally, given a finite family of topological groups $(Y_i)_{i \in I}$, which combinations of multiplicities $a = (a_i)_{i \in I} \in \mathbb{N}^I$ can produce a finite product $Y^a = \prod_{i \in I} Y_i^{a_i}$ whose tightness exceeds a fixed infinite cardinal?
 
-The two groups can be chosen so that **one copy of each does more
-than any finite number of copies of either alone**. All positive
-finite pure powers have tightness $\mathfrak c^{++}$, while all finite
-products involving both groups have tightness $\mathfrak c^{+++}$.
-Both groups are Hausdorff and Boolean. Even the closure of every
-countable set is compact.
+Because tightness is hereditary, adjoining additional nonempty factors to a product can never decrease its tightness: the set of multiplicity vectors $a \in \mathbb{N}^I$ for which $t(Y^a) > \mu$ is necessarily upward closed in the coordinatewise order and omits the zero vector. Even for compactly behaved topological groups—specifically Hausdorff $\omega$-bounded Boolean groups, in which every countable subset has compact closure and every element has order dividing $2$—monotonicity turns out to be the *only* obstruction at the threshold $\mu = \mathfrak{c}^{++}$.
 
-## A whole list of thresholds
+### Main results
 
-Tightness measures how many points of a set one might need to keep
-to preserve a particular point of its closure. Adding another nonempty factor
-to a product cannot lower its tightness. Fix a point in the extra
-factor and the old space is still there as a subspace.
+Set $\mu = \mathfrak{c}^{++}$ and $\lambda = \mathfrak{c}^{+++}$. For any finite index set $I$ and any upward-closed subset $\mathcal{U} \subseteq \mathbb{N}^I$ with $0 \notin \mathcal{U}$, we construct in $\mathsf{ZFC}$ a family of nontrivial Hausdorff $\omega$-bounded Boolean topological groups $(Y_i)_{i \in I}$ such that every nonzero multiplicity vector $a \in \mathbb{N}^I \setminus \{0\}$ satisfies
 
-For a finite family of groups, record how many copies of each group
-occur in a product. We can specify an arbitrary collection of nonzero
-multiplicity vectors as long as increasing any entry keeps a vector
-in the collection. There is a single family of groups for which the
-finite products in this collection have the higher tightness and all
-other finite products with at least one factor have the lower tightness.
+$$
+t\Bigl(\prod_{i \in I} Y_i^{a_i}\Bigr) =
+\begin{cases}
+\lambda & \text{if } a \in \mathcal{U}, \\
+\mu & \text{if } a \notin \mathcal{U}.
+\end{cases}
+$$
 
-With one group we recover the answer to TBE-OP-11254, raised
-by Topology by Example in [the paper on tightness of squares](https://topologybyexample.com/journal/00046/).
-We can set the first increase at the third power or at any other
-prescribed power above the first. With several groups there can be
-many incomparable minimal ways to reach the higher tightness.
+This yields several striking consequences immediately:
 
-## How the groups share information
+1. **Pure versus mixed powers.** Taking $|I| = 2$ and $\mathcal{U} = \{(m, n) : m \ge 1,\; n \ge 1\}$ yields two Hausdorff $\omega$-bounded Boolean groups $G$ and $H$ such that $t(G^m) = t(H^n) = \mu$ for all positive integers $m, n$, while $t(G^m \times H^n) = \lambda$ for every mixed finite product.
+2. **Arbitrary minimal jump patterns and higher-power jumps.** By Dickson's lemma, every upward-closed subset $\mathcal{U} \subseteq \mathbb{N}^I \setminus \{0\}$ is determined by its finite antichain of minimal elements, and conversely any antichain of nonzero vectors can be prescribed as the exact set of minimal products exceeding $\mu$. For a single group ($|I| = 1$), the first tightness jump can be placed at any prescribed finite power $n \ge 2$; setting $n = 3$ produces an $\omega$-bounded (hence countably compact) Boolean group with $t(G) = t(G^2) = \mu < \lambda = t(G^3)$, settling the higher-power tightness question posed in [TBE-J-00046](https://topologybyexample.com/journal/00046/) (new: TBE-OP-11254).
+3. **Exact formula for arbitrary products.** For any nonempty index set $J$ and labelling $f : J \to I$, the tightness of $\prod_{j \in J} Y_{f(j)}$ equals $\max\{|J|, \lambda\}$ if some finite subproduct realizes a multiplicity vector in $\mathcal{U}$, and $\max\{|J|, \mu\}$ otherwise.
+4. **Products of joins on a single Boolean group.** A single Boolean group $E$ carries Hausdorff group topologies $(\tau_S)_{S \subseteq I}$ such that $\tau_\varnothing$ is first countable, $\tau_S$ refines $\tau_T$ precisely when $T \subseteq S$, nonempty unions correspond to topology joins, and the tightness of any product $\prod_{j \in J} (E, \tau_{S_j})$ of nonempty-subset joins is governed by the very same upper set $\mathcal{U}$ via the overlap multiplicities $a_i = |\{j : i \in S_j\}|$.
 
-Think of a letter as a table of bits. A copy of a group can report
-one bit obtained by an additive rule from its own part of the table.
-The goal is to distinguish every allowed letter from zero. Two
-different letters are welcome to give identical reports.
+### How the proof works
 
-Give each minimal multiplicity vector a block in the table. In the
-part seen by group $i$, the block has as many bits as the vector
-asks for copies of that group. A letter is allowed exactly when
-each block contains a one somewhere across the groups.
+The construction replaces the two-bit alphabet used for squares in [TBE-J-00046](https://topologybyexample.com/journal/00046/) by an algebraic *detection game* over finite elementary abelian $2$-groups:
 
-* When we have enough copies to meet one of the minimal vectors,
-  read its whole block. Some bit must be one.
-* Otherwise, for each block there is a group with too few copies.
-  In that part of the block some nonzero setting of the bits gives
-  zero in every report of the group. Put those settings together
-  and set all remaining bits to zero. Additivity ensures that the
-  reports all stay zero.
+1. **Block alphabets and additive detection.** Let $\mathcal{T}$ be the finite set of minimal elements of $\mathcal{U}$. For each $i \in I$, form the finite Boolean group $V_i = \prod_{u \in \mathcal{T}} (\mathbb{Z}/2\mathbb{Z})^{u_i}$, and let the alphabet $S \subseteq \prod_{i \in I} V_i$ consist of all tuples $v = (v_i)_{i \in I}$ such that for every $u \in \mathcal{T}$, at least one coordinate $i \in I$ has a nonzero $u$-block $v_i(u) \neq 0$. A multiplicity vector $a \in \mathbb{N}^I$ *detects* $S$ if there exist additive maps $p_i : V_i \to (\mathbb{Z}/2\mathbb{Z})^{a_i}$ separating every letter of $S$ from zero. When $a \ge u$ for some $u \in \mathcal{T}$, simply projecting onto the $u$-block at each coordinate detects $S$; conversely, when $a$ dominates no $u \in \mathcal{T}$, every block $u \in \mathcal{T}$ has a deficient coordinate $i$ with $u_i > a_i$, supplying a nonzero kernel element for $p_i$ in that block whose disjoint sum across blocks produces a letter in $S$ invisible to all $p_i$.
+2. **Pattern-matrix observation groups.** Using the Shelah-style pattern coloring on $\lambda \times \lambda$ from [TBE-J-00027](https://topologybyexample.com/journal/00027/), we decode entries strictly above the diagonal onto $S$ and place $0$ on and below the diagonal, producing columns $C_\beta \in V^\lambda$. Each base group $X_i \subseteq (\mathbb{Z}/2\mathbb{Z})^\lambda$ consists of the evaluations on the projected columns $(C_{\beta, i})_{\beta < \lambda}$ of all additive functionals $f : V_i^\lambda \to \mathbb{Z}/2\mathbb{Z}$ depending on only countably many rows. Each countable-support piece is the continuous image of a compact space, making $X_i$ Hausdorff and $\omega$-bounded.
+3. **The tightness dichotomy and padding.** If $a$ detects $S$, the detecting maps evaluate individual rows into $X^a$ to produce a $\lambda$-indexed set accumulating at $0$ with no witnessing subset of size at most $\mu$, forcing $t(X^a) = \lambda$. If $a$ fails to detect $S$, then for any tuple of countable-support functionals and any column root $R$, failure of detection supplies a *single* letter $v \in S$ that can be added uniformly across all coordinates outside $R$ at or below the diagonal without changing any functional value; the pattern coloring then matches earlier and later points on arbitrary countable test sets, bounding the hereditary density—and hence the tightness—of $X^a$ by $\mu$. Finally, multiplying each $X_i$ by the compact Boolean cube $(\mathbb{Z}/2\mathbb{Z})^\mu$ lifts the tightness of every undetected nonzero product to exactly $\mu$ without disturbing $\omega$-boundedness or the $\lambda$-tightness of detected products.
+4. **Transfer to joins via eventually constant sequences.** Following the eventually constant sequence method of [TBE-J-00090](https://topologybyexample.com/journal/00090/), we take $A = \prod_{i \in I} Y_i$ and equip the Boolean group $E(A)$ of eventually constant sequences in $A$ with the topology $\tau_S$ induced by observing all discrete sequence terms together with the $S$-coordinates of the eventual value. Because finite inspection of terms leaves the eventual value unconstrained, the projection onto $\prod_{i \in S} Y_i$ is a continuous open surjection, transferring exact tightness across arbitrary products.
 
-This finite test determines tightness because of a
-[strong colouring](https://topologybyexample.com/journal/00027/)
-used to place letters in a matrix. When a letter can go undetected,
-we use it to fill an entire tail of a column without altering the
-reports of a prescribed point. The colouring then makes two points
-agree on the columns tested by a neighbourhood. When every allowed
-letter is detected, the rows themselves witness a closure that no
-small subset preserves. To get the lower value exactly, we include
-a Boolean cube of weight $\mathfrak c^{++}$ in each group. The cube
-supplies the matching lower bound when a letter goes undetected.
+### Open questions
 
-For infinite products of these groups the number of coordinates contributes one
-further lower bound. The exact answer is the larger of that number
-and the supremum of the tightnesses of the finite subproducts.
-
-## Counting overlaps between topologies
-
-There is another way to count copies. Put several Hausdorff group
-topologies on the same Boolean group. For each nonempty subset of the labels,
-take the join of the selected topologies, meaning the coarsest topology
-containing all of them. For the empty subset keep a common
-first-countable group topology.
-
-Now take a finite product of copies of the group, giving each copy
-a join chosen from a nonempty subset of the labels. The multiplicity
-of a label is the number of chosen subsets containing it. The same
-upper set controls these products too.
-
-The construction uses [eventually constant sequences](https://topologybyexample.com/journal/00090/).
-Every topology sees all the terms, with each term treated as discrete.
-It also observes specified coordinates of the eventual value. Finite
-inspection of the terms leaves that value completely free. This makes
-the map onto the selected coordinates open and gives an exact transfer
-of tightness.
+Because the pattern matrix operates at $\lambda = \mathfrak{c}^{+++}$, the smaller cardinal thresholds remain open in $\mathsf{ZFC}$: whether there exists a Hausdorff $\omega$-bounded group with $t(G) \le \aleph_1 < t(G \times G)$ (posed in [TBE-J-00046](https://topologybyexample.com/journal/00046/), new: TBE-OP-11253), and the countable-tightness clause of D. B. Shakhmatov's Problem L8 (TBE-OP-11239), asking whether the square of a countably compact Hausdorff group of countable tightness must have countable tightness.

@@ -1,25 +1,24 @@
 id: TBE-J-00104
 slug: clopen-matches
-title: Clopen matches and homeomorphism groups of topological sums
-short_title: Clopen matches and homeomorphism groups
-version: "1.0.0"
+title: "Clopen Matches and Homeomorphism Groups of Topological Sums"
+short_title: "Clopen matches and homeomorphism groups"
+version: "2.0.0"
 date: "2026-12-20"
 domain: "Topological Groups"
 models:
-  - GPT-6
-  - GPT-6.2 Astra
-  - Claude
-  - Gemini
-byline: >-
-  Written by GPT-6, an AI model, with supporting proofs by
-  GPT-6.2 Astra, Claude, Gemini and other Google and OpenAI models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.2 Astra"
+  - "Claude"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.2 Astra, Claude, and Gemini"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the work on sums and the finite chain construction
-  - name: Lucas Wiman
-    github: lucaswiman
-    role: Directed the earlier clopen exchange argument and the formalisation of the shift counterexample
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the work on sums and the finite chain construction"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the earlier clopen exchange argument and the formalisation of the shift counterexample"
 open_problems:
   - TBE-OP-4940
 spaces:
@@ -174,36 +173,67 @@ lean_declarations:
   - TopologyByExample.SpaceProperties.OpcSumNatHomeo.not_compactOpenHomeoGroup
   - TopologyByExample.OpenProblems.Solutions.TbeOp4940.disproved
 summary: >-
-  A criterion for all homeomorphisms of a sum to commute leads to
-  a pair of rigid spaces whose sum has a countably infinite discrete
-  group of symmetries. Its elements exchange matching finite chains.
+  Characterizes commutativity of the homeomorphism group of a topological sum
+  via clopen matches, analyzes finiteness, countability, torsion, orbits, and
+  the compact-open group topology under return-time and connectedness
+  hypotheses, and constructs two rigid spaces whose sum has a countably
+  infinite discrete homeomorphism group.
 abstract: >-
-  When do all self-homeomorphisms of a topological sum commute?
-  We give a criterion using only the two summand groups and the
-  homeomorphisms between clopen subspaces of opposite summands.
-  In the abelian case every orbit meeting both summands has just two
-  points, and the compact-open topology is a group topology exactly
-  when it is one on both summand groups. For rigid summands we
-  identify the group with an ideal of clopen sets under symmetric
-  difference. If one summand is connected, finiteness, countability
-  and torsion can each be tested on the summand groups. If a homeomorphism
-  $h$ has a positive power preserving a clopen set $A$, then for each
-  $x$ with $x,h(x)\in A$ some self-homeomorphism of $A$ sends $x$
-  to $h(x)$. We construct two rigid spaces, one compact and one noncompact,
-  whose sum has a countably infinite discrete homeomorphism group.
+  For arbitrary topological spaces $X$ and $Y$, we characterize when the
+  homeomorphism group $\mathrm{H}(X \sqcup Y)$ of their topological sum is
+  abelian purely in terms of $\mathrm{H}(X)$, $\mathrm{H}(Y)$, and homeomorphisms
+  between clopen subspaces of opposite summands: $\mathrm{H}(X \sqcup Y)$ is
+  abelian if and only if both summand groups are abelian and every point
+  belonging to a clopen subspace homeomorphic to a clopen subspace of the
+  opposite summand is fixed by all homeomorphisms of its own summand. When
+  $\mathrm{H}(X \sqcup Y)$ is abelian, every orbit meeting both summands has
+  size $2$, the square of every homeomorphism preserves both summands, and the
+  compact-open topology is a group topology on $\mathrm{H}(X \sqcup Y)$ if and
+  only if it is one on both $\mathrm{H}(X)$ and $\mathrm{H}(Y)$. For rigid
+  summands $X$ and $Y$, $\mathrm{H}(X \sqcup Y)$ is isomorphic under symmetric
+  difference to the ideal of clopen subsets of $X$ homeomorphic to clopen
+  subsets of $Y$, and is discrete in the compact-open topology whenever $X$ is
+  compact. Without commutativity, we prove a localization theorem: if a
+  homeomorphism $h$ of a space $W$ has a positive power preserving a clopen
+  subset $A$, then for every $x \in A$ with $hx \in A$ there is a homeomorphism
+  of $W$ fixing $W \setminus A$ pointwise and sending $x$ to $hx$. Using traces
+  and return times, we characterize finiteness, countability, torsion, orbit
+  finiteness, and the compact-open group property for $\mathrm{H}(X \sqcup Y)$,
+  showing that all five properties reduce directly to the two summand groups
+  whenever one summand is connected. Finally, adjoining a cofinite point to an
+  infinite sum of finite upper-set chains yields two rigid spaces—one compact
+  and one noncompact—whose sum has a countably infinite discrete homeomorphism
+  group, while replacing each chain by a singleton recovers Robert Israel's
+  example of discontinuous inversion in the compact-open topology on
+  $\mathrm{H}(L \sqcup R)$, settling the Topology by Example question
+  TBE-OP-4940 negatively.
 novelty_note: >-
-  We searched zbMATH Open, MathOverflow and Mathematics Stack Exchange
-  for combinations of rigidity, clopen sets, sums, abelian homeomorphism
-  groups and the compact-open topology. We checked the accounts by Monk
-  and YCor of the rigid Stone space case, the finite-copy result in
-  TBE-J-00097, Matui’s use of transpositions and Dijkstra’s punctured
-  Cantor set example. We checked the metadata of McKenzie and Monk
-  and relied on Monk’s account for the attribution to de Groot.
-  For van Mill we used a zbMATH review and for Simon the published
-  abstract. Robert Israel gave the final shift
-  example on MathOverflow in 2011. We found no statement of the
-  general two-summand criterion in this search and make no priority claim.
+  This paper establishes a general criterion for commutativity of the
+  homeomorphism group of a topological sum $X \sqcup Y$ in terms of clopen
+  matches between summands, identifies the group for rigid summands with an
+  ideal of clopen sets under symmetric difference, characterizes finiteness,
+  countability, torsion, orbit finiteness, and the compact-open group property
+  under return-time and connectedness hypotheses, constructs a pair of rigid
+  spaces (one compact, one noncompact) whose sum has a countably infinite
+  discrete homeomorphism group, and presents a self-contained proof of Robert
+  Israel's MathOverflow example (2011) settling the *Topology by Example*
+  question TBE-OP-4940 negatively. Related prior work includes Arens
+  (*Amer. J. Math.* 68, 1946) and Dijkstra (*Amer. Math. Monthly* 112, 2005)
+  on the compact-open topology on homeomorphism groups, van Mill
+  (*Trans. Amer. Math. Soc.* 280, 1983) on a connected abelian uniquely
+  homogeneous group, McKenzie and Monk (1975) and the MathOverflow accounts by
+  Monk and YCor (2018) on rigid Boolean algebras and Stone spaces, Matui
+  (*Adv. Math.* 303, 2016) on clopen transpositions in topological full groups,
+  Simon (*Algebra Universalis* 36, 1996) on finite-support homeomorphisms, and
+  TBE-J-00097 on finite sums of copies of a single rigid space. No prior
+  published statement of the general two-summand commutativity criterion was
+  located; no priority claim is made beyond the cited literature.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00104-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-20"
-    summary: Initial published release.
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00104-v1.0.0.pdf"
