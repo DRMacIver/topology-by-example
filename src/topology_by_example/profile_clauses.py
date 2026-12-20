@@ -101,12 +101,29 @@ def operator_exclusions(c: Content, theory: TheoryCNF) -> Iterable[tuple[int, ..
                 yield tuple(-v for v in inputs)
 
 
+_IRREDUNDANT_CACHE: dict[int, tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]] = {}
+
+
 def irredundant_prefix(clauses: Iterable[tuple[int, ...]]) -> tuple[tuple[int, ...], ...]:
     """Preserve the model set, omitting clauses implied by earlier retained clauses."""
+    cache_key = id(clauses) if type(clauses) is tuple else None
+    if cache_key is not None:
+        hit = _IRREDUNDANT_CACHE.get(cache_key)
+        if hit is not None and hit[0] is clauses:
+            return hit[1]
     kept = []
     with Solver(name="g4") as solver:
         for clause in sorted(clauses, key=lambda cl: (len(cl), cl)):
-            if solver.solve(assumptions=[-v for v in clause]):
+            neg = [-v for v in clause]
+            # Most redundant clauses are already falsified by unit propagation alone;
+            # skip the full CDCL solve when propagate detects conflict.
+            ok, _ = solver.propagate(assumptions=neg)
+            if ok and solver.solve(assumptions=neg):
                 solver.add_clause(clause)
                 kept.append(clause)
-    return tuple(kept)
+    res = tuple(kept)
+    if cache_key is not None:
+        if len(_IRREDUNDANT_CACHE) >= 8:
+            _IRREDUNDANT_CACHE.clear()
+        _IRREDUNDANT_CACHE[cache_key] = (clauses, res)  # type: ignore[assignment]
+    return res

@@ -55,10 +55,14 @@ def formal_carriers(c: Content) -> set[str]:
 
 def named_rows(c: Content):
     """Named inputs with independently checked answers to named-space questions."""
+    from .content import prefetch_space_rows
+
     by_space = {}
     for sid, prop, truth in named_facts(c):
         by_space.setdefault(sid, []).append((prop, truth))
-    for sid in sorted(formal_carriers(c)):
+    carriers = sorted(formal_carriers(c))
+    prefetch_space_rows(c, carriers)
+    for sid in carriers:
         values = verified_values(space_row(c, sid))
         for prop, truth in by_space.get(sid, ()):
             supplement(values, prop, truth, sid)

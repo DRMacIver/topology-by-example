@@ -550,7 +550,7 @@ class CompiledOperator:
     @property
     def clauses(self) -> tuple[Clause, ...]:
         if self._clauses is None:
-            self._clauses = tuple(sorted(self._theory_clauses + list(self.own_clauses)))
+            self._clauses = tuple(self._theory_clauses) + self.own_clauses
         return self._clauses
 
     def var_for(self, target: str, prop_var: int) -> int:
@@ -628,34 +628,37 @@ class OperatorEngine:
                 if cached is not None and cached[0] is zfc:
                     held = theory_copies[arity] = (cached[1], cached[2])
                 else:
-                    copies: set[Clause] = set()
-                    offsets = (0, n, 2 * n) if arity == 2 else (0, n)
-                    copies_add = copies.add
+                    # `zfc` is already deduplicated, and the variable blocks [1..n], [n+1..2n],
+                    # [2n+1..3n] are pairwise disjoint, so shifted copies never collide and
+                    # need no 75k-element set/sort.
+                    zfc_set = frozenset(zfc)
+                    s_list: list[Clause] = list(zfc)
+                    s_extend = s_list.extend
+                    offsets = (n, 2 * n) if arity == 2 else (n,)
                     for offset in offsets:
-                        if offset == 0:
-                            copies.update(zfc)
-                            continue
+                        shifted: list[Clause] = []
+                        s_add = shifted.append
                         for cl in zfc:
                             k = len(cl)
                             if k == 2:
                                 a, b = cl
-                                copies_add((a + offset if a > 0 else a - offset,
-                                            b + offset if b > 0 else b - offset))
+                                s_add((a + offset if a > 0 else a - offset,
+                                       b + offset if b > 0 else b - offset))
                             elif k == 3:
                                 a, b, c_ = cl
-                                copies_add((a + offset if a > 0 else a - offset,
-                                            b + offset if b > 0 else b - offset,
-                                            c_ + offset if c_ > 0 else c_ - offset))
+                                s_add((a + offset if a > 0 else a - offset,
+                                       b + offset if b > 0 else b - offset,
+                                       c_ + offset if c_ > 0 else c_ - offset))
                             elif k == 1:
                                 a = cl[0]
-                                copies_add((a + offset if a > 0 else a - offset,))
+                                s_add((a + offset if a > 0 else a - offset,))
                             else:
-                                copies_add(tuple(l + offset if l > 0 else l - offset for l in cl))
-                    fset, s_list = frozenset(copies), sorted(copies)
+                                s_add(tuple(l + offset if l > 0 else l - offset for l in cl))
+                        s_extend(shifted)
                     if len(_THEORY_COPIES_CACHE) > 8:
                         _THEORY_COPIES_CACHE.clear()
-                    _THEORY_COPIES_CACHE[ckey] = (zfc, fset, s_list)
-                    held = theory_copies[arity] = (fset, s_list)
+                    _THEORY_COPIES_CACHE[ckey] = (zfc, zfc_set, s_list)
+                    held = theory_copies[arity] = (zfc_set, s_list)
             return held
 
         for op_id, op in sorted(self.content.operators.items()):
@@ -746,7 +749,19 @@ class OperatorEngine:
                         s = set(rc)
                         if s and not any(-x in s for x in s):
                             cl = tuple(sorted(s, key=abs))
-                            if cl not in theory_set:
+                            # Check whether `cl` lies wholly in one variable block and is already in `zfc`.
+                            block = (abs(cl[0]) - 1) // n
+                            if block == 0:
+                                in_theory = all(abs(x) <= n for x in cl) and cl in theory_set
+                            else:
+                                lo = block * n
+                                hi = lo + n
+                                if all(lo < abs(x) <= hi for x in cl):
+                                    unshifted = tuple(x - lo if x > 0 else x + lo for x in cl)
+                                    in_theory = unshifted in theory_set
+                                else:
+                                    in_theory = False
+                            if not in_theory:
                                 clauses.add(cl)
 
             if used:
@@ -1005,18 +1020,31 @@ class OperatorEngine:
             # First ensure satisfiability under assumptions
             if not solver.solve(assumptions=assumps):
                 return None
+            model = solver.get_model()
+            var = self.theory.var
+            mlen = len(model)
+            # Every unforced target property already has one satisfiable sign in `model`,
+            # so only its negation needs testing and each SAT counter-model eliminates ~half
+            # of the remaining candidates (reducing ~600 SAT calls to ~15).
+            rest_lits: set[int] = set()
+            lit_to_prop: dict[int, str] = {}
             for p in targets:
                 if p in forced:
                     continue
-                rv = op.var_for("result", self.theory.var[p])
-                can_true = solver.solve(assumptions=assumps + [rv])
-                can_false = solver.solve(assumptions=assumps + [-rv])
-                if not can_true and not can_false:
-                    return None
-                if can_true and not can_false:
-                    forced[p] = True
-                elif can_false and not can_true:
-                    forced[p] = False
+                rv = res_off + var[p]
+                if rv > mlen:
+                    continue
+                mlit = model[rv - 1]
+                rest_lits.add(mlit)
+                lit_to_prop[mlit] = p
+            known = list(assumps)
+            while rest_lits:
+                lit = rest_lits.pop()
+                if solver.solve(assumptions=known + [-lit]):
+                    rest_lits.intersection_update(solver.get_model())
+                else:
+                    known.append(lit)
+                    forced[lit_to_prop[lit]] = lit > 0
 
         if check_props is not None:
             return {p: forced[p] for p in check_props if p in forced}

@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from .content import parse_expr
+from .content import parse_expr, space_requirements, space_row
 from .finite_sums import EMPTY, HFPP, _moves_clopens, forced_rows, sum_laws
-from .profile_seeds import named_rows
+from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
 from .recipe_validation import validate_unconditional_recipe
+from .reuse_evidence import named_facts
 
 
 def _marker(row):
@@ -17,7 +18,11 @@ def _usable(row, moves):
 
 
 def _named(engine):
-    return {n: r for n, zfc, r in named_rows(engine.content) if zfc}
+    cached = getattr(engine, "_cube_named_rows", None)
+    if cached is None:
+        cached = {n: r for n, zfc, r in named_rows(engine.content) if zfc}
+        engine._cube_named_rows = cached
+    return cached
 
 
 def _operator(engine, name):
@@ -49,13 +54,79 @@ def replay(engine, certificate):
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
-    named = _named(engine)
+    # Parse all recipes up front, collect unique leaf spaces, and compute rows ONLY for the
+    # referenced leaves (avoiding deriving all 2,500+ named spaces during a 25-leaf replay).
+    items = [(change, recipe, parse_expr(recipe))
+             for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]]
+    for _, _, expr in items:
+        validate_unconditional_recipe(engine.content, expr)
+
+    carriers = getattr(engine, "_cube_formal_carriers", None)
+    if carriers is None:
+        carriers = formal_carriers(engine.content)
+        engine._cube_formal_carriers = carriers
+    facts_by_space = getattr(engine, "_cube_named_facts", None)
+    if facts_by_space is None:
+        facts_by_space = {}
+        for sid, prop, truth in named_facts(engine.content):
+            facts_by_space.setdefault(sid, []).append((prop, truth))
+        engine._cube_named_facts = facts_by_space
+
+    leaves: list[str] = []
+    seen_leaves: set[str] = set()
+
+    def collect_leaves(expr):
+        if isinstance(expr, str):
+            if expr not in seen_leaves:
+                if expr not in carriers or space_requirements(engine.content, expr):
+                    raise ValueError(f"no unconditional formal carrier for {expr}")
+                seen_leaves.add(expr)
+                leaves.append(expr)
+            return
+        op, args = expr
+        _operator(engine, op)
+        for a in args:
+            collect_leaves(a)
+
+    for _, _, expr in items:
+        collect_leaves(expr)
+
+    # Deduplicate leaves with identical named rows so forced_rows yields once per distinct row.
+    leaf_cache = getattr(engine, "_cube_leaf_forced", None)
+    if leaf_cache is None:
+        leaf_cache = {}
+        engine._cube_leaf_forced = leaf_cache
+    missing_leaves = [n for n in leaves if n not in leaf_cache]
+    if missing_leaves:
+        row_to_names: dict[frozenset[tuple[str, bool]], list[str]] = {}
+        unique_rows: list[dict[str, bool]] = []
+        unique_keys: list[frozenset[tuple[str, bool]]] = []
+        for n in missing_leaves:
+            r = verified_values(space_row(engine.content, n))
+            for prop, truth in facts_by_space.get(n, ()):
+                supplement(r, prop, truth, n)
+            rk = frozenset(r.items())
+            if rk not in row_to_names:
+                row_to_names[rk] = [n]
+                unique_rows.append(r)
+                unique_keys.append(rk)
+            else:
+                row_to_names[rk].append(n)
+        for rk, closed in zip(unique_keys, forced_rows(engine.theory, unique_rows), strict=True):
+            for n in row_to_names[rk]:
+                leaf_cache[n] = closed
+
+    eval_cache = getattr(engine, "_cube_eval_cache", None)
+    if eval_cache is None:
+        eval_cache = {}
+        engine._cube_eval_cache = eval_cache
 
     def evaluate(expr):
         if isinstance(expr, str):
-            if expr not in named:
-                raise ValueError(f"no unconditional formal carrier for {expr}")
-            return next(forced_rows(engine.theory, [named[expr]])), False
+            return leaf_cache[expr], False
+        hit = eval_cache.get(expr)
+        if hit is not None:
+            return hit
         op, args = expr
         _operator(engine, op)
         operands = [evaluate(a)[0] for a in args]
@@ -63,11 +134,11 @@ def replay(engine, certificate):
         if row is None:
             raise ValueError(f"inconsistent transfer for {expr}")
         moves = op == "product" and any(_moves_clopens(x) for x in operands)
-        return row, moves
+        res = (row, moves)
+        eval_cache[expr] = res
+        return res
 
-    for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
-        expr = parse_expr(recipe)
-        validate_unconditional_recipe(engine.content, expr)
+    for change, recipe, expr in items:
         row, moves = evaluate(expr)
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")

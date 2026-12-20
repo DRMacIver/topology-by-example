@@ -109,20 +109,32 @@ def sum_laws(engine: OperatorEngine, target: Sequence[str]) -> dict[str, bool]:
 def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     """Deduplicate and add literals true in every completion of each partial row."""
     seen = set()
-    prop = {i: p for p, i in theory.var.items()}
+    all_props = theory.all_props
+    var = theory.var
+    nvars = theory.nvars
     with Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses)) as solver:
-        solver.add_clause([theory.nvars, -theory.nvars])
+        solver.add_clause([nvars, -nvars])
         for row in rows:
             key = frozenset(theory.lit(p, v) for p, v in row.items())
             if key in seen:
                 continue
             seen.add(key)
             known = sorted(key)
+            ok, prop_lits = solver.propagate(assumptions=known)
+            if not ok:
+                raise ValueError(f"inconsistent sum input: {row}")
+            result = dict(row)
+            for l in prop_lits:
+                idx = l if l > 0 else -l
+                if idx <= nvars:
+                    p = all_props[idx - 1]
+                    if p not in result:
+                        result[p] = l > 0
+                        known.append(l)
             if not solver.solve(assumptions=known):
                 raise ValueError(f"inconsistent sum input: {row}")
             model = solver.get_model()
-            rest = {model[i-1] for p, i in theory.var.items() if p not in row}
-            result = dict(row)
+            rest = {model[i - 1] for p, i in var.items() if p not in result}
             while rest:
                 lit = rest.pop()
                 if solver.solve(assumptions=known + [-lit]):
@@ -130,7 +142,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                     rest.intersection_update(solver.get_model())
                 else:
                     known.append(lit)
-                    result[prop[abs(lit)]] = lit > 0
+                    result[all_props[abs(lit) - 1]] = lit > 0
             yield result
 
 
