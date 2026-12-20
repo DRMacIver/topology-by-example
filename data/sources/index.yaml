@@ -3308,3 +3308,63 @@
   issue: 3
   pages: 565–576
   url: https://dml.cz/handle/10338.dmlcz/118863
+
+- id: farhangi-katznelson-2026
+  kind: reference
+  authors: [Sohail Farhangi]
+  title: Extensions of Katznelson’s Question and a hierarchy of recurrence properties
+  year: 2026
+  url: https://github.com/Sohail-Farhangi/Extensions-of-Katznelsons-Question-and-a-hierarchy-of-recurrence-properties/tree/f1505581dfffdf5140bb9b40c9d9a3554d103c19
+  notes: Proof project for the manuscript of 16 December 2026. The project credits OpenAI Codex with producing the formal proofs.
+
+- id: monothetic-glasner-2026
+  kind: reference
+  authors: [OpenAI Codex]
+  title: A monothetic Polish group answering Glasner’s question
+  year: 2026
+  url: https://github.com/Sohail-Farhangi/Lean-Certificates/tree/edd249e3a16cdc65c8fc4aa1650309e15cfd32ec
+  notes: Sohail Farhangi maintains the proof project for this research note of 16 December 2026.
+
+- id: ginsburg-sands-1979
+  kind: reference
+  authors: [John Ginsburg, Bill Sands]
+  title: Minimal infinite topological spaces
+  year: 1979
+  publisher: American Mathematical Monthly 86, 574–576
+  url: https://doi.org/10.1080/00029890.1979.11994858
+  notes: Crossref record checked. The selection proof was consulted in Benham et al., §2.
+- id: benham-et-al-ginsburg-sands-2024
+  kind: reference
+  authors: [Heidi Benham, Andrew DeLapo, Damir D. Dzhafarov, Reed Solomon, Java Darleen Villano]
+  title: The Ginsburg–Sands theorem and computability theory
+  year: 2024
+  publisher: arXiv
+  url: https://arxiv.org/abs/2402.05990v2
+  notes: Checked Theorem 1.1 and the account of the selection proof in §2.
+- id: matthews-mcmaster-1994
+  kind: reference
+  authors: [P. T. Matthews, T. B. M. McMaster]
+  title: A viewpoint on minimality in topology
+  year: 1994
+  publisher: Irish Mathematical Society Bulletin 32, 7–16
+  url: https://doi.org/10.33232/bims.0032.7.16
+  notes: Checked the definitions on pp. 8–9, the classification on p. 9 and Problem 1 on p. 15 in the original issue.
+- id: brian-toronto-2014
+  kind: reference
+  authors: [William Rea Brian]
+  title: The Toronto problem
+  year: 2014
+  publisher: Topology and its Applications 162, 76–90
+  url: https://doi.org/10.1016/j.topol.2013.11.009
+  notes: Checked Theorem 6.1 and Corollary 6.2 in the author’s manuscript and publication data in Crossref.
+
+- id: orenshtein-tsaban-2011
+  kind: reference
+  authors: [Tal Orenshtein, Boaz Tsaban]
+  title: Linear σ-additivity and some applications
+  year: 2011
+  journal: Transactions of the American Mathematical Society
+  volume: 363
+  pages: 3621–3637
+  url: https://arxiv.org/abs/0906.5136v3
+  notes: Checked the proofs of Theorems 2.8 and 5.2 in the preprint.

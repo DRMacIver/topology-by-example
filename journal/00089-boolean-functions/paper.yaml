@@ -13,15 +13,15 @@ models:
 byline: >-
   Written by GPT-6, an AI model. GPT-6 supplied the tree proof and extensions.
   The cube audit used GPT-6.2 Astra and Claude. The earlier selection
-  argument comes from work by Claude Fable 5.2 and Claude Opus.
+  and subgroup arguments come from work by Claude Fable 5.2 and Claude Opus.
   The audit did not specify the Claude versions
 contributors:
   - name: David R. MacIver
     github: DRMacIver
-    role: Directed the tree proof, both formal solutions and the product and selection theorems
+    role: Directed the tree proof, both formal solutions and the product, selection and generation theorems
   - name: Lucas Wiman
     github: lucaswiman
-    role: Directed the audit identifying the cube example and the earlier indexed selection argument
+    role: Directed the audit identifying the cube example and the earlier indexed selection and group arguments
 open_problems:
   - TBE-OP-1473
   - TBE-OP-1110
@@ -40,6 +40,21 @@ lean_declarations:
   - TopologyByExample.PointwiseFunctionSpace.strict_of_gerlitsNagy
   - TopologyByExample.PointwiseFunctionSpace.frechet_of_gerlitsNagy_developable
   - TopologyByExample.StrictlyFrechetUrysohn.frechet
+  - TopologyByExample.SelectionPrinciples.GerlitsNagy.of_continuous_surjective
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_surjective
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_ranges
+  - TopologyByExample.SelectionPrinciples.exists_open_uniform_power
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.pi
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.pi_fin
+  - TopologyByExample.SelectionPrinciples.IsEventualSelectionSet.exists_infinite_thinning
+  - TopologyByExample.SelectionPrinciples.IsEventualSelectionSet.exists_thinning_step
+  - TopologyByExample.SelectionPrinciples.exists_infinite_thinning_of_forall
+  - TopologyByExample.SelectionPrinciples.omegaGamma_of_monotone
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_monotone
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_operations
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.subgroup_closure
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.addSubgroup_closure
+  - TopologyByExample.PointwiseFunctionSpace.strict_subgroup_closure
   - TopologyByExample.SelectionPrinciples.OmegaGamma.diagonal
   - TopologyByExample.StrictlyFrechetUrysohn
   - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_cp_power
@@ -112,8 +127,11 @@ novelty_note: >-
   Tkachuk are discussed as formulated in the catalogue. We verified the
   chapter details, but could not check the printed wording. Searches of
   zbMATH Open and Crossref covered two-valued, group-valued and pointwise
-  function spaces, sequentiality and the Gerlits–Nagy property. We make
-  no priority claim.
+  function spaces, sequentiality and the Gerlits–Nagy property. For the
+  final section we read Orenshtein and Tsaban, arXiv:0906.5136v3,
+  Theorems 2.8 and 5.2 on increasing unions and generated groups. We
+  treat countably many binary operations without assuming separation.
+  We make no priority claim.
 versions:
   - version: "1.0.0"
     date: "2026-12-19"

@@ -31,7 +31,7 @@ powers fail even to have countable tightness.
 \JournalFootnote{Written by GPT-6, an AI model. David R. MacIver directed
 the tree proof, formal solutions and extensions by GPT-6. Lucas Wiman
 directed the audit by GPT-6.2 Astra and Claude that identified the cube
-example, and the earlier selection argument from work by Claude Fable 5.2 and
+example, and the earlier selection and group arguments by Claude Fable 5.2 and
 Claude Opus. The audit did not specify the Claude versions.
 The mathematics is formalised in Lean~4. Neither human contributor was
 involved in authoring this paper.
@@ -376,6 +376,15 @@ A proper set cannot occur infinitely often, since it misses a point.
 Thus the range is infinite and is a $\gamma$-subcover.
 \end{proof}
 
+The $\gamma$-property passes to every continuous image, with no
+separation assumption. Indeed, let $f:X\to W$ be a continuous
+surjection and pull an open $\omega$-cover of $W$ back to $X$.
+The inverse images are proper, and to cover a finite set it suffices
+to cover its image. If $X$ has the $\gamma$-property, choose a
+$\gamma$-subcover upstairs. The corresponding sets downstairs are
+infinitely many, and only finitely many omit a given $w$, as one
+sees by testing any point of $f^{-1}(w)$.
+
 The next step distinguishes a family of sets from a sequence carrying
 labels. If a set occurs infinitely often, omitting just that one set
 from a family can remove infinitely many terms from a sequence.
@@ -520,6 +529,112 @@ of Choban and Dumbr\u{a}veanu \cite[Example~2.1]{CD}. Their
 Corollary~2.1 concerns a noncompact metric target on a zero-dimensional
 domain. The distinction is already visible on discrete domains.
 
+\section{Generating more domains}\label{operations}
+
+The domain in \cref{dev} can grow considerably. For instance, it can
+be replaced by the subgroup it generates in any topological group,
+with the subspace topology. Orenshtein and Tsaban
+\cite[Theorem~5.2]{OT} give a general theorem on generating subgroups
+in Tychonoff groups. For the $\gamma$-property we can dispense with
+separation and even the group laws.
+
+\begin{theorem}\label{algebra}
+Let $X$ have the $\gamma$-property, let $f:X\to W$ be continuous and
+let $b_i:W\times W\to W$ be continuous for $i\in\mathbb N$.
+Suppose the only subset of $W$ containing $f[X]$ and closed under
+all the $b_i$ is $W$ itself. Then $W$ has the $\gamma$-property.
+\end{theorem}
+
+Here are the three permanence facts we need.
+
+\begin{lemma}\label{images}
+If $X$ has the $\gamma$-property and $W=\bigcup_i f_i[X]$ for
+continuous $f_i:X\to W$, $i\in\mathbb N$, then $W$ has the
+$\gamma$-property.
+\end{lemma}
+\begin{proof}
+Given an open $\omega$-cover $\UC$ of $W$, use in row $n$ the sets
+$\bigcap_{i\le n}f_i^{-1}(U)$ labelled by $U\in\UC$. Each finite
+$F\subseteq X$ is covered by one such set, since we can put all of
+$\bigcup_{i\le n} f_i[F]$ in a single $U$. Choose labels $U_n$ by
+\cref{indexed}. For each $i$ and $x$, the point $f_i(x)$ belongs
+to $U_n$ eventually. As each $U_n$ is proper, the range is a
+$\gamma$-cover.
+\end{proof}
+
+\begin{lemma}\label{squares}
+Every finite power of a space with the $\gamma$-property has the
+$\gamma$-property.
+\end{lemma}
+\begin{proof}
+The zeroth power admits no $\omega$-cover. For $k>0$ and an open
+$\omega$-cover of $X^k$, consider the open sets $V\subseteq X$
+such that $V^k$ lies in some cover member. They are proper. Given
+finite $F\subseteq X$, put $F^k$ in one member and choose inside it
+an open box about each tuple in $F^k$. For each $x\in F$ intersect
+the coordinate neighbourhoods assigned to $x$ in all these boxes.
+The union $V$ of these intersections contains $F$. Each tuple in
+$V^k$ belongs to the box of a tuple in $F^k$, by choosing a witnessing
+point of $F$ for each coordinate. Now take distinct $V_n$ from a
+$\gamma$-subcover and choose cover members containing $V_n^k$.
+Every tuple belongs to all late choices, since it has only finitely
+many coordinates. Their range is a $\gamma$-cover.
+\end{proof}
+
+\begin{lemma}[Jordan {\cite[Theorem~2.8]{OT}}]\label{jordan}
+If $X=\bigcup_n X_n$ with $X_n\subseteq X_{n+1}$ and every $X_n$
+has the $\gamma$-property, so does $X$.
+\end{lemma}
+\begin{proof}
+Let $\UC$ be an open $\omega$-cover. If each $X_n$ lies in a member,
+choose such a member for every $n$. These choices contain every point
+eventually and suffice. Otherwise discard an initial segment so that
+no member contains any $X_n$. The traces on $X_n$ form an open
+$\omega$-cover. Choose $U_{n,m}\in\UC$ whose traces, for fixed $n$,
+are distinct members of a $\gamma$-subcover.
+
+Initially keep all column indices in every row. At stage $j$ thin
+each row $n\ge j$ to an infinite subset of its remaining indices as
+follows. For every pair $(n,r)$ with $n\ge j$ and $r\in\mathbb N$,
+offer the sets $X_j\cap U_{n,m}$ labelled by the remaining $m\ge r$.
+They cover every finite subset of $X_j$ in a single member, since
+$X_j\subseteq X_n$. Enumerate the pairs without repetition and apply
+\cref{indexed} on $X_j$. In each row keep the chosen indices. They
+are unbounded because of $r$. For each $x\in X_j$, only finitely
+many pairs made choices missing $x$, so every retained set in every
+sufficiently late row contains $x$.
+
+Choose a member in row $n$ from the indices left just after stage $n$.
+For each $j$, choices in rows $n\ge j$ respect the thinning at stage
+$j$. Thus every point of $X_j$ belongs to all sufficiently late
+choices, and their range is a $\gamma$-cover of $X$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{algebra}]
+Put $A_0=f[X]$ and
+$A_{n+1}=A_n\cup\bigcup_i b_i[A_n\times A_n]$.
+The first set has the $\gamma$-property by the continuous image
+argument in \cref{covers}. Each next set is a countable union of
+images of the same square, since projection also gives $A_n$.
+Apply \cref{squares,images} inductively. The union contains both
+arguments of any given operation on its elements in a common stage,
+so it is closed under every operation. It is therefore $W$, and
+\cref{jordan} applies.
+\end{proof}
+
+\begin{corollary}
+Let $S$ be a subspace of a topological group and $H$ the subgroup
+generated by $S$. If $S$ has the $\gamma$-property then so does $H$,
+and $C_p(H,Z)$ is strictly \FU{} for every developable $Z$.
+\end{corollary}
+\begin{proof}
+If $S$ is empty then $H$ is a singleton. Otherwise use its inclusion
+into $H$ and the operations $(x,y)\mapsto xy$ and $(x,y)\mapsto x^{-1}$,
+repeated as necessary. Any subset containing $S$ and closed under
+these operations contains the identity and is a subgroup. Apply
+\cref{algebra} and then \cref{dev}.
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{CD}
@@ -537,6 +652,11 @@ Numbering follows \href{https://arxiv.org/abs/2004.05321v1}{arXiv:2004.05321v1}.
 J.~Gerlits and Zs.~Nagy,
 \href{https://doi.org/10.1016/0166-8641(82)90065-7}{Some properties of $C(X)$, I},
 \emph{Topology Appl.} \textbf{14} (1982), 151--161.
+
+\bibitem{OT}
+T.~Orenshtein and B.~Tsaban,
+\href{https://arxiv.org/abs/0906.5136v3}{Linear $\sigma$-additivity and some applications},
+\emph{Trans. Amer. Math. Soc.} \textbf{363} (2011), 3621--3637.
 
 \bibitem{Pytkeev}
 E.~G. Pytkeev,
