@@ -1024,17 +1024,27 @@ impl<'a> ProverState<'a> {
             // 6 properties of a constructed space (e.g. `franklin-rajagopalan-power`) builds
             // the SAT solver ONCE instead of 6 times!
             let res = match atom {
-                Atom::Prop { space, .. } | Atom::Cond { space, .. } => {
-                    let cached_env = self
-                        .space_env_cache
-                        .entry(space.clone())
-                        .or_insert_with(|| {
+                Atom::Prop { prop, space } => {
+                    if let Some(direct) = self.try_direct_space_fact(env, prop, space, positive, atom) {
+                        Some(direct)
+                    } else {
+                        self.space_env_cache.entry(space.clone()).or_insert_with(|| {
                             let mut e = env.clone();
                             e.intern_space(space, self.kb);
                             e
-                        })
-                        .clone();
-                    self.prove_signed_atom(&cached_env, atom, positive)
+                        });
+                        let cached_env = &self.space_env_cache[space];
+                        self.prove_signed_atom(cached_env, atom, positive)
+                    }
+                }
+                Atom::Cond { space, .. } => {
+                    self.space_env_cache.entry(space.clone()).or_insert_with(|| {
+                        let mut e = env.clone();
+                        e.intern_space(space, self.kb);
+                        e
+                    });
+                    let cached_env = &self.space_env_cache[space];
+                    self.prove_signed_atom(cached_env, atom, positive)
                 }
                 Atom::CardCmp { left, right, .. } => {
                     let mut single_space: Option<&SpaceExpr> = None;
@@ -1074,16 +1084,13 @@ impl<'a> ProverState<'a> {
                     visit_card(right, &mut single_space, &mut only_one);
                     if only_one {
                         if let Some(space) = single_space {
-                            let cached_env = self
-                                .space_env_cache
-                                .entry(space.clone())
-                                .or_insert_with(|| {
-                                    let mut e = env.clone();
-                                    e.intern_space(space, self.kb);
-                                    e
-                                })
-                                .clone();
-                            self.prove_signed_atom(&cached_env, atom, positive)
+                            self.space_env_cache.entry(space.clone()).or_insert_with(|| {
+                                let mut e = env.clone();
+                                e.intern_space(space, self.kb);
+                                e
+                            });
+                            let cached_env = &self.space_env_cache[space];
+                            self.prove_signed_atom(cached_env, atom, positive)
                         } else {
                             self.prove_signed_atom(env, atom, positive)
                         }
@@ -1098,6 +1105,58 @@ impl<'a> ProverState<'a> {
         } else {
             self.prove_signed_atom(env, atom, positive)
         }
+    }
+
+    fn try_direct_space_fact(
+        &self,
+        env: &DpllEnv,
+        prop: &str,
+        space: &SpaceExpr,
+        positive: bool,
+        atom: &Atom,
+    ) -> Option<ProofNode> {
+        let SpaceExpr::Named { id } = space else {
+            return None;
+        };
+        let &si = self.kb.space_idx.get(id)?;
+        let sp = &self.kb.kb.spaces[si];
+        if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+            return None;
+        }
+        let fact = sp
+            .facts
+            .iter()
+            .find(|f| f.property == *prop && f.value == positive)?;
+        let raw = fact
+            .lean_expr
+            .as_ref()
+            .or(fact.lean_proof.as_ref())
+            .or(fact.lean.as_ref())?;
+        let lean_term = if raw == "instance" {
+            "inferInstance".to_string()
+        } else {
+            raw.clone()
+        };
+        let mut imports = sp.lean_modules.clone();
+        imports.extend(fact.lean_modules.iter().cloned());
+        if let Some(ref m) = sp.lean_module {
+            imports.push(m.clone());
+        }
+        if let Some(&pi) = self.kb.prop_idx.get(prop) {
+            imports.extend(self.kb.kb.properties[pi].lean_modules.iter().cloned());
+        }
+        Some(ProofNode::DirectAtom {
+            atom: atom.to_string(),
+            english: format!(
+                "{} {}.",
+                space_subject(self.kb, id),
+                property_phrase(self.kb, prop, positive)
+            ),
+            lean_term,
+            imports,
+            cited_theorems: Vec::new(),
+            cited_spaces: vec![id.clone()],
+        })
     }
 
     fn prove_signed_atom(&self, env: &DpllEnv, atom: &Atom, positive: bool) -> Option<ProofNode> {
@@ -1221,50 +1280,8 @@ impl<'a> ProverState<'a> {
         // 2. Direct single-space fact shortcut ONLY when an actual direct Lean proof is recorded
         //    on the space (derived facts fall through to DPLL so they get full Lean derivations!).
         if let Atom::Prop { prop, space } = atom {
-            if let SpaceExpr::Named { id } = space {
-                if let Some(&si) = self.kb.space_idx.get(id) {
-                    let sp = &self.kb.kb.spaces[si];
-                    if sp.requires.iter().all(|r| env.axioms.contains(r)) {
-                        if let Some(fact) = sp
-                            .facts
-                            .iter()
-                            .find(|f| f.property == *prop && f.value == positive)
-                        {
-                            if let Some(raw) = fact
-                                .lean_expr
-                                .as_ref()
-                                .or(fact.lean_proof.as_ref())
-                                .or(fact.lean.as_ref())
-                            {
-                                let lean_term = if raw == "instance" {
-                                    "inferInstance".to_string()
-                                } else {
-                                    raw.clone()
-                                };
-                                let mut imports = sp.lean_modules.clone();
-                                imports.extend(fact.lean_modules.iter().cloned());
-                                if let Some(ref m) = sp.lean_module {
-                                    imports.push(m.clone());
-                                }
-                                if let Some(&pi) = self.kb.prop_idx.get(prop) {
-                                    imports.extend(self.kb.kb.properties[pi].lean_modules.iter().cloned());
-                                }
-                                return Some(ProofNode::DirectAtom {
-                                    atom: atom.to_string(),
-                                    english: format!(
-                                        "{} {}.",
-                                        space_subject(self.kb, id),
-                                        property_phrase(self.kb, prop, positive)
-                                    ),
-                                    lean_term,
-                                    imports,
-                                    cited_theorems: Vec::new(),
-                                    cited_spaces: vec![id.clone()],
-                                });
-                            }
-                        }
-                    }
-                }
+            if let Some(direct) = self.try_direct_space_fact(env, prop, space, positive, atom) {
+                return Some(direct);
             }
         }
 

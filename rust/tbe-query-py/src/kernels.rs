@@ -822,16 +822,17 @@ fn yaml_node_interned<'py>(
         }
         Node::Float(f) => f.into_pyobject(py)?.into_any(),
         Node::Str(s) => {
-            if is_key && s.len() <= 48 {
+            if (is_key && s.len() <= 48) || (s.len() <= 32 && s.is_ascii()) {
                 if let Some(cached) = keys.get(s.as_str()) {
                     return Ok(cached.bind(py).clone().into_any());
                 }
-                let ps = pyo3::types::PyString::intern(py, s);
-                keys.insert(s.clone(), ps.clone().unbind());
-                ps.into_any()
-            } else {
-                pyo3::types::PyString::new(py, s).into_any()
+                if is_key || keys.len() < 8192 {
+                    let ps = pyo3::types::PyString::intern(py, s);
+                    keys.insert(s.clone(), ps.clone().unbind());
+                    return Ok(ps.into_any());
+                }
             }
+            pyo3::types::PyString::new(py, s).into_any()
         }
         Node::Seq(items) => {
             let mut vals = Vec::with_capacity(items.len());

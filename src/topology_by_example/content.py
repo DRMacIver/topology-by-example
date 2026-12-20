@@ -744,10 +744,15 @@ class Theorem:
 
     def implication_clause(self) -> tuple[Literal, ...]:
         """The implication as a disjunction of literals."""
+        cached = self.__dict__.get("_imp_clause")
+        if cached is not None:
+            return cached
         out = [(p, not v) for p, v in self.hypotheses]
         if self.conclusion is not None:
             out.append(self.conclusion)
-        return tuple(out)
+        res = tuple(out)
+        self.__dict__["_imp_clause"] = res
+        return res
 
     def forbidden(self) -> frozenset[Literal]:
         """The assignment the implication rules out."""
@@ -3361,19 +3366,31 @@ def _asserted_facts(sp: Space, axioms: Iterable[str] = (), c: Content | None = N
 def _implication_ground_with_est(theorems: Iterable[Theorem], subject: str,
                                  established: Mapping[str, str] | None) -> list[GroundClause]:
     out = []
+    append = out.append
+    ranks = STATUS_RANK
+    est_get = None if established is None else established.get
     for t in theorems:
-        statuses = []
-        for role, cid in t.conditions:
-            if role is not None or established is None:
-                break
-            st = established.get(cid)
-            if st is None:
-                break
-            statuses.append(st)
+        conds = t.conditions
+        if not conds:
+            st = t.status
+            status = st if st in ranks else weakest([st, weakest([])])
         else:
-            status = (t.status if not statuses and t.status in STATUS_RANK
-                      else weakest([t.status, weakest(statuses)]))
-            out.append((t.id, status, tuple([(subject, p, v) for p, v in t.implication_clause()])))
+            if est_get is None:
+                continue
+            statuses = []
+            for role, cid in conds:
+                if role is not None:
+                    break
+                st = est_get(cid)
+                if st is None:
+                    break
+                statuses.append(st)
+            else:
+                status = (t.status if not statuses and t.status in ranks
+                          else weakest([t.status, weakest(statuses)]))
+            if len(statuses) != len(conds):
+                continue
+        append((t.id, status, tuple((subject, p, v) for p, v in t.implication_clause())))
     return out
 
 
@@ -3587,10 +3604,14 @@ def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozen
     packed_lits = [tuple([((s, p), v) for s, p, v in cl[2]]) for cl in clauses]
     secondary = frozenset(c.secondary_properties)
     position = {p: i for i, p in enumerate(c.property_order)}
-    phase_blocked = {
-        (level, phase): [_phase_blocks(cl, STATUS_RANK[level], phase, deferred) for cl in clauses]
-        for level in STATUS_RANK for phase in (0, 1)
-    }
+    rank_get = STATUS_RANK.get
+    ranks = [rank_get(cl[1], -1) for cl in clauses]
+    in_deferred = [cl[0] in deferred for cl in clauses]
+    phase_blocked = {}
+    for level, threshold in STATUS_RANK.items():
+        by_rank = [r < threshold for r in ranks]
+        phase_blocked[(level, 1)] = by_rank
+        phase_blocked[(level, 0)] = [b or d for b, d in zip(by_rank, in_deferred)]
     return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
 
 
@@ -3999,6 +4020,9 @@ class InducedClause:
 
     @property
     def spaces(self) -> tuple[str, ...]:
+        tspaces = self.theorem.spaces
+        if len(tspaces) == len(self.derivations):
+            return tspaces if isinstance(tspaces, tuple) else tuple(tspaces)
         return tuple(s for s, _ in self.derivations)
 
 
@@ -4046,8 +4070,11 @@ def induced_implications(c: Content, axioms: Iterable[str] = (), subject: str | 
     (whose clauses rest on its own values)."""
     allowed = set(axioms)
     base = None if subject is None else _COPY_SUFFIX_RE.sub("", subject)
+    if base is None:
+        return [x.theorem for x in induced_clauses(c)
+                if not x.theorem.axioms or allowed.issuperset(x.theorem.axioms)]
     return [x.theorem for x in induced_clauses(c)
-            if set(x.theorem.axioms) <= allowed and base not in x.spaces]
+            if (not x.theorem.axioms or allowed.issuperset(x.theorem.axioms)) and base not in x.theorem.spaces]
 
 
 # ---------------------------------------------------------------------------

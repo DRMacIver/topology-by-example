@@ -193,7 +193,7 @@ def _implication_lean_expr(content: Content, th) -> str | None:
     return proof
 
 
-def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
+def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, Any] | None = None) -> str | None:
     """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness."""
     sp = content.spaces[sid]
     if not sp.family or sp.family not in content.families:
@@ -201,19 +201,28 @@ def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
     fam = content.families[sp.family]
     if not fam.lean or not sp.witness:
         return None
-    closure = condition_closure(fam, sp.hypothesis)
-    lines: list[str] = []
-    # Bind member's witness conditions
-    for cid in sp.hypothesis:
-        cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
-        wproof = sp.witness_proofs.get(cid, "inferInstance")
-        cname = _cond_name(cid)
-        if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
-            lines.append(f"have {cname} : {cond_expr} := {wproof}")
-            lines.append(f"let := {cname}")
-        else:
-            lines.append(f"have {cname} : {cond_expr} := {wproof}")
+    cached = None if _cache is None else _cache.get(sid)
+    if cached is None:
+        closure = condition_closure(fam, sp.hypothesis)
+        base_lines: list[str] = []
+        # Bind member's witness conditions
+        for cid in sp.hypothesis:
+            cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
+            wproof = sp.witness_proofs.get(cid, "inferInstance")
+            cname = _cond_name(cid)
+            if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
+                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+                base_lines.append(f"let := {cname}")
+            else:
+                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+        step_lines: dict[str, list[str]] = {}
+        cached = (closure, base_lines, step_lines)
+        if _cache is not None:
+            _cache[sid] = cached
+    else:
+        closure, base_lines, step_lines = cached
 
+    lines = list(base_lines)
     need: list[str] = []
 
     def add(x: str) -> None:
@@ -226,13 +235,17 @@ def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
         add(x)
 
     for x in need:
-        parent = fam.conditions[closure[x]]
-        cond_expr = substitute(fam.conditions[x].lean, sp.witness)
-        imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
-        cname = _cond_name(x)
-        lines.append(f"have {cname} : {cond_expr} := {imp_p}")
-        if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
-            lines.append(f"let := {cname}")
+        sl = step_lines.get(x)
+        if sl is None:
+            parent = fam.conditions[closure[x]]
+            cond_expr = substitute(fam.conditions[x].lean, sp.witness)
+            imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
+            cname = _cond_name(x)
+            sl = [f"have {cname} : {cond_expr} := {imp_p}"]
+            if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
+                sl.append(f"let := {cname}")
+            step_lines[x] = sl
+        lines.extend(sl)
 
     body_proof = substitute(_family_value_proof(fam, fv), sp.witness)
     if not lines:
@@ -886,14 +899,20 @@ def _make_mod_resolver():
         return _python_mod_resolver(decl_to_mods, space_ext), decl_to_mods
     reference: list[Any] = []
     native = index.resolve
+    memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+        key = (text, extra)
+        hit = memo.get(key)
+        if hit is not None:
+            return hit
         found = native(text, extra)
         if found is None:
             if not reference:
                 decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
                 reference.append(_python_mod_resolver(decl_to_mods, space_ext))
             found = reference[0](text, extra)
+        memo[key] = found
         return found
 
     return resolve, _DeclModules(index)
@@ -1721,6 +1740,7 @@ def compile_kb(
         content = load_content(CONTENT_DIR)
 
     _mods_for, decl_to_mods = _make_mod_resolver()
+    _member_proof_cache: dict[str, Any] = {}
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
 
     properties = [
@@ -1965,13 +1985,15 @@ def compile_kb(
                 })
 
         # 2. Inherited family values for family members (compiled with member witness proofs!)
+        app_fvs = None
         if sp.family and sp.family in content.families:
             fam = content.families[sp.family]
             fam_mod = fam.lean.get("module", "") if fam.lean else ""
-            for fv in applicable_family_values(content, sid):
+            app_fvs = applicable_family_values(content, sid)
+            for fv in app_fvs:
                 if fv.status not in allowed_statuses or not fv.property or fv.property in direct_prop_set:
                     continue
-                inh_expr = _member_inherited_proof(content, sid, fv)
+                inh_expr = _member_inherited_proof(content, sid, fv, _member_proof_cache)
                 if inh_expr:
                     sp_lean_text_parts.append(inh_expr)
                     direct_prop_set.add(fv.property)
@@ -2014,11 +2036,11 @@ def compile_kb(
                     "lean_expr": cexpr,
                 })
         # Also include inherited family side conditions (e.g. `nonempty`)!
-        if sp.family and sp.family in content.families:
+        if app_fvs is not None:
             existing_cids = {c["condition"] for c in sp_conds}
-            for fv in applicable_family_values(content, sid):
+            for fv in app_fvs:
                 if fv.status in allowed_statuses and fv.condition and fv.value and fv.condition not in existing_cids:
-                    inh_expr = _member_inherited_proof(content, sid, fv)
+                    inh_expr = _member_inherited_proof(content, sid, fv, _member_proof_cache)
                     if inh_expr:
                         sp_lean_text_parts.append(inh_expr)
                         sp_conds.append({
