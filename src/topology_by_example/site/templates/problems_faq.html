@@ -225,5 +225,6 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
     <li><strong>Combinatorial bounds progress:</strong> capture a post-change bounds snapshot with <code>tools/scoring.py snapshot</code>, compute your exact bit delta with <code>uv run tools/scoring.py diff --base &lt;BASE-SNAP&gt; --head &lt;HEAD-SNAP&gt;</code>, and add <code>data/row-awards/&lt;ID&gt;.yaml</code>. Verify with <code>uv run tools/scoring.py check</code> and <code>uv run tools/check_solution_points.py --base origin/main</code>. See <code>data/row-awards/README.md</code> for the full schema.</li>
   </ul>
   <p>A single pull request can earn both awards. Automatic snapshots measure progress without assigning it to a contributor. Run <code>uv run tools/scoring.py check</code> to find unclaimed improvements and verify the attribution before recording a bounds award.</p>
+  <p>When several contributors share a snapshot, we measure the extra progress from each contribution. We take the earliest opened pull request whose prerequisites are in place. If two changes work only in combination, the second earns the gain they unlock together. We round down the cumulative score at each step and subtract the points already assigned.</p>
 </section>
 {% endblock %}

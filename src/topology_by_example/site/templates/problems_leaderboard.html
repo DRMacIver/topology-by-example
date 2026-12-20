@@ -40,7 +40,7 @@
             {% for a in site.row_awards if a.points and (a.contributor if people else a.model_label) == name %}
             <li>
               {% if site.config.source_base_url %}<a href="{{ site.source_url('data/row-awards/' ~ a.id ~ '.yaml', root) }}">{% endif %}{{ "{:,}".format(a.points) }} points{% if site.config.source_base_url %}</a>{% endif %}
-              · {{ "%.6f"|format(a.delta_bits_mature + a.delta_bits_cooldown) }} bits · {{ a.date }}{% if a.pr %} · PR #{{ a.pr }}{% endif %}
+              · {{ "%.6f"|format(a.delta_bits_mature + a.delta_bits_cooldown) }} bits · {{ a.date }}{% if a.pr %} · PR #{{ a.pr }}{% endif %}{% for n in a.prs %} · #{{ n }}{% endfor %}
             </li>
             {% endfor %}
           </ul>

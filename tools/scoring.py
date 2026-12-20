@@ -107,6 +107,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     if missing:
         prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
         print(f"{prefix}Unclaimed bounds gains. Check who contributed before recording credit in data/row-awards/.")
+        print("For mixed contributions, use tools/attribute_bounds.py with the reviewed PR list and --plan.")
         for base, head, report in missing:
             print(f"  {base} -> {head}: {report.effective_delta_bits:.6f} bits ({report.points:,} points)")
     return 0

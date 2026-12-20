@@ -350,3 +350,31 @@ def test_row_awards_may_not_overlap_or_rewrite_history():
     assert any("bounds snapshot s0: changed since the base" in e for e in errors)
     errors, _ = tool.check({}, cat, {}, cat, snapshots={k: snaps[k] for k in ("s1", "s2")}, base_snapshots=snaps)
     assert any("removed or reordered" in e for e in errors)
+
+
+def test_shared_award_guards_the_interval_and_all_shares():
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    def snap(name, upper):
+        b = ScopeBounds(8, upper, upper, 1)
+        return BoundsSnapshot(name, "2026-12-19", name, name, b, all_props=b)
+
+    snaps = {"base": snap("base", 128), "head": snap("head", 32)}
+    data = dict(id="split", date="2026-12-19", scope="all", base_snapshot="base", head_snapshot="head",
+                points=6000, delta_bits_mature=2, steps=[
+                    dict(number=1, createdAt="2026-12-19T01:01:00Z", contributor="A", points=3000,
+                         after=dict(commit="abc", n_props=8, u_zfc=64, u_cons=64, l_zfc=1, l_cons=1)),
+                    dict(number=2, createdAt="2026-12-19T01:02:00Z", contributor="B", points=3000),
+                ])
+
+    def errors(records, base=None):
+        return tool.check({}, _catalogue(), {}, _catalogue(), snapshots=snaps, row_awards=records,
+                          base_row_awards=base, points_per_bit=3000)[0]
+
+    old = {"split": data}
+    assert not errors(old)
+    assert errors({}, old)
+    assert errors({"split": dict(data, steps=[dict(data["steps"][0], points=4000), data["steps"][1]])})
+    assert errors({"split": dict(data, steps=[dict(data["steps"][0], contributor="B"), data["steps"][1]])}, old)
+    extra = dict(data, id="duplicate")
+    assert any("overlap" in e for e in errors({"duplicate": extra, **old}))

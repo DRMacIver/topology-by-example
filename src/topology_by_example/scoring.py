@@ -1467,6 +1467,9 @@ class RowAward:
     pr: int | None = None
     commit: str | None = None
     notes: str = ""
+    # A shared interval occupies one ledger slot. Its credits link to that same file.
+    shares: tuple[RowAward, ...] = ()
+    prs: tuple[int, ...] = ()
 
     @property
     def model_label(self) -> str:
@@ -1513,6 +1516,12 @@ def parse_row_award(raw: Any, *, source: str, expected_id: str) -> RowAward:
     )
 
 
+def row_credits(awards: Iterable[RowAward]) -> Iterable[RowAward]:
+    """Expand only for display and aggregation, never for overlap checks."""
+    for award in awards:
+        yield from award.shares or (award,)
+
+
 def load_row_awards(path: Path | str | None) -> list[RowAward]:
     """Load all pinned row-resolution awards from ``data/row-awards/<ID>.yaml``."""
     if path is None:
@@ -1521,9 +1530,17 @@ def load_row_awards(path: Path | str | None) -> list[RowAward]:
     if not p.exists():
         return []
     out: list[RowAward] = []
+    history = None
     for f in sorted(p.glob("*.yaml")):
         raw = safe_load_yaml(f.read_text(encoding="utf-8"))
-        out.append(parse_row_award(raw, source=str(f), expected_id=f.stem))
+        if isinstance(raw, dict) and "steps" in raw:
+            from .bounds_credit import parse_shared_award
+
+            if history is None:
+                history = load_bounds_history(p.parent / "bounds-history" / "snapshots.yaml")
+            out.append(parse_shared_award(raw, history, source=str(f), expected_id=f.stem))
+        else:
+            out.append(parse_row_award(raw, source=str(f), expected_id=f.stem))
     return out
 
 
@@ -1628,7 +1645,7 @@ def compute_unified_leaderboard(
                 if a:
                     acc["models"].add(a)
 
-    for ra in row_awards:
+    for ra in row_credits(row_awards):
         if ra.waived and ra.points == 0:
             continue
         acc = by_name[ra.contributor]
@@ -1763,7 +1780,7 @@ def compute_unified_model_leaderboard(
             if rec.contributor:
                 acc["contributors"].add(rec.contributor)
 
-    for ra in row_awards:
+    for ra in row_credits(row_awards):
         if ra.waived and ra.points == 0:
             continue
         acc = by_model[ra.model_label]

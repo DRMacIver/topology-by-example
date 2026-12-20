@@ -488,6 +488,7 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
 
 def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
     import shutil
+    from dataclasses import replace
 
     from test_site import FIXTURE, leanify
     from topology_by_example import scoring
@@ -502,7 +503,11 @@ def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
                          base_snapshot="b", head_snapshot="c", delta_bits_mature=0.25,
                          delta_bits_cooldown=0, points=750, model="GPT-5"),
     ]
-    monkeypatch.setattr(scoring, "load_row_awards", lambda path: awards)
+    # A shared interval has one source, even when two people and two models earn points.
+    shares = tuple(replace(a, id="shared", prs=(n,)) for n, a in enumerate(awards, 71))
+    interval = replace(awards[0], id="shared", contributor="Shared", model=None, points=1125,
+                       delta_bits_mature=0.375, head_snapshot="c", shares=shares)
+    monkeypatch.setattr(scoring, "load_row_awards", lambda path: [interval])
     out = tmp_path / "site"
     build_site(out, content_dir, config=SiteConfig(
         lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
@@ -518,8 +523,8 @@ def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
     assert "resolved/index.html?agent=Claude%20Opus" in models
     assert "Claude Opus / GPT-5" in models and "Claude Opus / GPT-5" not in contributors
     for section in (contributors, models):
-        assert section.count('href="https://example.org/source/data/row-awards/curves.yaml"') == 1
-        assert section.count('href="https://example.org/source/data/row-awards/fans.yaml"') == 1
+        assert section.count('href="https://example.org/source/data/row-awards/shared.yaml"') == 2
+        assert section.count("· #71") == section.count("· #72") == 1
 
 
 def test_open_problems_site_fixture_build(tmp_path):
