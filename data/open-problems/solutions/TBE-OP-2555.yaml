@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2555
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RemainderEmbeddingConsequences.not_op2555"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH the embedding theorem for compact zero-dimensional F-spaces of weight at most the continuum applies to every basically disconnected compact Hausdorff space of the stated weight. A consistent nonembeddable example remains open.
