@@ -1,6 +1,6 @@
 """Forcing × Open-Problems Discovery Engine.
 
-Cross-joins the machine-checked 15-model × 24-axiom CTM forcing library
+Cross-joins the machine-checked CTM forcing library
 (``lean/TopologyByExample/Forcing/`` and ``Axioms/Independence/``) against the
 formalized open-problems catalogue (``notes/open-problems-survey/catalogue.json``,
 ``lean/TopologyByExample/OpenProblems/``, and ``data/open-problems/solutions/``).
@@ -11,7 +11,7 @@ Provides:
 - Live detection of Lean-level conditional certificates
   (``SplitByConsistentHypotheses``, ``IndependentOfZFC``, ``ConsistentWithZFC``)
   across ``OpenProblems/Conditional/`` and ``OpenProblems/Solutions/``.
-- Joint-consistency queries against the 15 machine-checked countable transitive
+- Joint-consistency queries against the machine-checked countable transitive
   models of ZFC.
 - Ranked discovery queues:
     * ``unregistered``: Lean-verified certificates or solutions without YAML entries.
@@ -22,7 +22,7 @@ Provides:
     * ``single-side``: unsolved problems where one set-theoretic direction is
       known/noted, paired with compatible models for the opposite side.
     * ``missing-models``: demand ranking of forcing notions / large-cardinal
-      models not yet in the 15-model library.
+      models not yet in the library.
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ TIER_WEIGHTS: dict[str, float] = {"S": 10.0, "A": 5.0, "B": 2.0, "C": 1.0}
 
 
 # ---------------------------------------------------------------------------
-# 15-Model × 24-Axiom Forcing Matrix
+# Forcing matrix
 # ---------------------------------------------------------------------------
 
 
@@ -421,6 +421,17 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
             r"(?!\s+(?:for|on)\s+(?:aspherical|closed|manifolds|[$\x60\\(]*S[_₁(]))",
         ),
     ),
+    ForcingAxiomSpec(
+        id="miller-principles",
+        symbol="Miller",
+        name="Reaping, grouping and simultaneous approximation",
+        group="D: Combinatorial principles",
+        forcing_sentence="millerPrinciplesSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.MillerPrinciples",
+        lean_prop="TopologyByExample.SelectionPrinciples.MillerPrinciples",
+        zfc_independent_in_forcing=True,
+        patterns=(r"\bMillerPrinciples\b", r"\bMiller(?:['’]s)?\s+model\b"),
+    ),
 )
 
 AXIOM_BY_ID: dict[str, ForcingAxiomSpec] = {a.id: a for a in FORCING_AXIOMS}
@@ -434,7 +445,10 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 
 # Columns follow AXIOM_ORDER:
 # [ch, c=ℵ₂, ℵ₂<c, ℵ_ω≤c, ℵ_ω≤2^c, 2^{ℵ₁}=c, b=ℵ₁, t=ℵ₁, t=c, s=ℵ₁, p=c, d=ℵ₁,
-#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC]
+#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller]
+# In each model MillerReapingIn implies b=ℵ₁ and rules out MA(ℵ₁).
+# MillerApproximationIn rules out CH and d=ℵ₁. For the negative entries
+# see Forcing.Miller.CardinalsReaping and Forcing.Miller.Cardinals.
 FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
     ForcingModelSpec(
         id="model1-L",
@@ -446,7 +460,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "T", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T",
-            "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?", "?",
+            "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -460,7 +474,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -473,7 +487,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -486,7 +500,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?",
+            "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -499,7 +513,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "T", "F", "F", "F", "T", "F", "T", "T", "T", "T", "T", "T",
-            "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?", "?",
+            "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -512,7 +526,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?",
+            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -525,7 +539,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?", "?",
+            "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -538,7 +552,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "?", "T", "?", "F", "T", "F", "T", "F",
-            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?",
+            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -551,7 +565,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?",
+            "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -564,7 +578,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "F", "?", "?", "F", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -577,7 +591,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?",
+            "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -590,7 +604,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
-            "F", "F", "?", "F", "F", "?", "?", "?", "?", "?", "?", "?",
+            "F", "F", "?", "F", "F", "?", "?", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -603,7 +617,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "?", "F", "F", "?", "F", "?", "F",
-            "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?",
+            "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -617,7 +631,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
-            "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T",
+            "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -630,12 +644,25 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="supercompact cardinal (+ GCH at κ for ¬(ℵ_ω ≤ 2^c))",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?", "?",
+            "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?", "?", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model13-miller",
+        number="13",
+        name="Miller model over CH",
+        short_name="Miller",
+        lean_module="TopologyByExample.Forcing.Miller.Model",
+        lean_theorem="exists_ctm_model13_miller",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "?", "?", "?", "?", "?", "T", "?", "?", "?", "?", "F",
+            "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "T",
         ]),
     ),
 )
 
-# Forcing / large-cardinal extensions NOT yet in the 15-model library
+# Forcing / large-cardinal extensions NOT yet in the library
 MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
         "sacks-model",
@@ -643,9 +670,9 @@ MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         (r"\bSacks\b",),
     ),
     (
-        "miller-model",
-        "Miller rational perfect set model (no Q-points, cov(M) < d, u < g)",
-        (r"\bMiller\s+(?:forcing|model|real|extension)\b", r"no Q-points"),
+        "no-q-points",
+        "A model with no Q-points",
+        (r"no Q-?points",),
     ),
     (
         "mathias-model",
@@ -874,7 +901,7 @@ def parse_literal(token: str) -> tuple[str, bool]:
 
 @dataclass(frozen=True)
 class ConsistencyQueryResult:
-    """Result of querying joint consistency of axiom literals across the 15 CTMs."""
+    """Result of querying joint consistency of axiom literals across the registered CTMs."""
 
     literals: tuple[tuple[str, bool], ...]
     witnessing_models: tuple[ForcingModelSpec, ...]
@@ -897,7 +924,7 @@ def query_joint_consistency(
     bridges: Mapping[str, BridgeInfo] | None = None,
     repo_root: Path = REPO_ROOT,
 ) -> ConsistencyQueryResult:
-    """Check which of the 15 CTMs satisfy all given axiom literals."""
+    """Check which of the registered CTMs satisfy all given axiom literals."""
     if bridges is None:
         bridges = scan_axiom_bridges(repo_root)
     parsed: list[tuple[str, bool]] = []
@@ -1014,7 +1041,7 @@ def analyze_problem(
     bridges: Mapping[str, BridgeInfo],
     lean_certs: Mapping[str, list[LeanCertificateHit]],
 ) -> ProblemForcingProfile:
-    """Classify one open problem against the 15-model forcing library."""
+    """Classify one open problem against the forcing library."""
     corpus = " \n ".join(
         [
             entry.title,
@@ -1122,7 +1149,7 @@ class MissingModelDemand:
 
 @dataclass(frozen=True)
 class DiscoveryReport:
-    """Complete cross-join of the 15-model forcing library against the catalogue."""
+    """Complete cross-join of the forcing library against the catalogue."""
 
     total_problems: int
     solved_yaml_count: int
@@ -1594,7 +1621,7 @@ def _format_targets_text(
 
 def _format_missing_models_text(report: DiscoveryReport) -> str:
     lines = [
-        "Demand for Forcing Models / Large Cardinals Not Yet in the 15-Model Library:",
+        "Demand for additional forcing models and large cardinals",
         f"{'Model / Family':38s} {'Hits':>5s} {'B/C':>4s} {'S':>3s} {'A':>4s} {'Score':>7s}  Samples",
     ]
     for d in report.missing_model_demands:
@@ -1608,14 +1635,14 @@ def _format_missing_models_text(report: DiscoveryReport) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="forcing_discovery",
-        description="Cross-join the 15-model CTM forcing library with the 4,830-problem topology catalogue.",
+        description="Cross-join the CTM forcing library with the topology catalogue.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_mat = sub.add_parser("matrix", help="Show the forcing matrix and live Lean bridge coverage.")
     p_mat.add_argument("--format", choices=("text", "json"), default="text")
 
-    p_con = sub.add_parser("consistent", help="Query joint consistency of axiom literals across the 15 CTMs.")
+    p_con = sub.add_parser("consistent", help="Query joint consistency of axiom literals across the registered CTMs.")
     p_con.add_argument("literals", nargs="+", help="Axiom literals, e.g. ~ch bounding-number-aleph-one ~dominating-number-aleph-one")
     p_con.add_argument("--format", choices=("text", "json"), default="text")
 
@@ -1634,7 +1661,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_tgt.add_argument("--limit", type=int, default=25)
     p_tgt.add_argument("--format", choices=("text", "json"), default="text")
 
-    p_mm = sub.add_parser("missing-models", help="Rank forcing models not yet in the 15-model library by catalogue demand.")
+    p_mm = sub.add_parser("missing-models", help="Rank forcing models not yet in the library by catalogue demand.")
     p_mm.add_argument("--format", choices=("text", "json"), default="text")
 
     p_pr = sub.add_parser("problem", help="Show a deep forcing dossier for one TBE-OP-XXXX problem.")
@@ -1643,7 +1670,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     p_fc = sub.add_parser(
         "frontier-crossjoin",
-        help="Cross-join unsolved FrontierMined problems against content/ spaces, conditional theorems, and the 15 forcing models.",
+        help="Cross-join unsolved FrontierMined problems against content/ spaces, conditional theorems, and the registered forcing models.",
     )
     p_fc.add_argument("--construct", action="append", default=[], metavar="RECIPE",
                       help="Also test a construction over each unconditional named space X, "
