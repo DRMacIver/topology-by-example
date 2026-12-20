@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4045
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountablePredictionFamilies.binary
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  For each predictor and threshold in a countable family assign a distinct coordinate beyond the
+  threshold, then disagree at each assigned coordinate. Every nontrivial countable alphabet thus
+  has prediction number ℵ₁ under CH. Consistency of unequal prediction numbers remains open.
