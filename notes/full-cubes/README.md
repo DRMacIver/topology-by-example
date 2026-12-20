@@ -1,21 +1,50 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-Other properties of the witnesses may vary freely. At `3dc0c955d`, with
-312 properties, we have two reproducible 24-dimensional examples. Each gives
-$2^{24}=16{,}777{,}216$ distinct profiles. They may overlap. The second extends informally
-to dimension 25 and, after changing the witnesses, to dimension 26.
+Other properties of the witnesses may vary freely. We have a
+[26-cube](cube26.json) and a [27-cube](cube27.json) extending it by the
+compact-open group property. The latter gives **134,217,728** distinct
+profiles. Their contributions to a union need an overlap calculation.
 
-The certificates are external calculations from the project's unconditional
-formal inputs and transfer theorems. The code replays them independently of
-the search. Neither optimality nor a new Lean declaration for the whole cube
-is claimed. The [SAT experiments](../cube-shattering/README.md) address a
-different question. Satisfying every known constraint on a row still leaves
-the task of constructing a space.
+Keeping the original 26 coordinates and adding only homeomorphism group
+properties gives **at most 30** dimensions. This is a mathematical
+obstruction independent of the constructions. The exact maximum for the
+current SAT constraints through the same 26 coordinates is **35** if
+other properties are allowed. Realising 31 this way remains undecided.
 
-## Reproduce the search
+Lean proves the inputs and the general theorems turning them into full
+cubes. Following the [verification scheme](../../docs/verification.md),
+the particular lists of witnesses and the derived signs are checked
+externally. There is no generated Lean statement enumerating the rows.
+The [SAT experiments](../cube-shattering/README.md) concern the weaker
+requirement that every assignment be compatible with the recorded clauses.
 
-From the repository root, after `uv sync`, run
+## Reproduce the certificates
+
+After `uv sync`, run from the repository root
+
+```sh
+for name in cube26 cube27; do
+    uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json \
+        --frontier --pairs --samples 256 --exact-bound
+done
+axes() {
+    uv run python -c 'import json, sys; print(*json.load(open(sys.argv[1]))["changes"])' "$1"
+}
+uv run python tools/full_cubes.py --expanded --marked --require $(axes notes/full-cubes/cube27.json) \
+    --repeat 'product(discrete-naturals,real-line)' --frontier
+```
+
+The first commands verify every obligation in each certificate, then
+compute the SAT bound. Omit the frontier options for replay alone.
+The last command looks for additional sum coordinates with the 27 fixed.
+The helper lists the sum coordinates. The separate `--marked` flag asks
+for the homeomorphism fixed point property (HFPP).
+
+### Earlier search at `3dc0c955d`
+
+Both 24-cubes below still replay. The historical search counts and the
+union calculation at the end of this note use the earlier catalogue.
 
 ```sh
 uv run python tools/full_cubes.py --expanded --marked --nodes 2000 --frontier --save work/found.json
@@ -29,9 +58,6 @@ choices of coordinates can tie. For a specific starting cube, the following
 commands reproduce the extension search and the second certificate.
 
 ```sh
-axes() {
-    uv run python -c 'import json, sys; print(*json.load(open(sys.argv[1]))["changes"])' "$1"
-}
 uv run python tools/full_cubes.py --expanded --marked --require $(axes notes/full-cubes/cube24.json) --frontier
 uv run python tools/full_cubes.py --expanded --marked --require $(axes notes/full-cubes/ray24.json) \
     --preserve finitely-generated-fundamental-group --save work/ray.json
@@ -87,7 +113,7 @@ The [replay](../../src/topology_by_example/cube_recipes.py) checks the
 named recipes, nonemptiness, invariance, marker evidence, sum laws and
 every required sign using exact SAT consequences.
 
-## Where growth stops
+### Screening the earlier cubes
 
 The frontier tests each missing sum obligation and reports a minimal
 subprojection still lacking suppliers. All immediate deletions of that
@@ -128,201 +154,175 @@ is a construction task. Before recording an open problem, check the
 literature and the precise signed statement. A new mathematical obstruction
 should be formalised and added to the theory, then the frontier rerun.
 
-## An informal 25th coordinate
+## From 23 to 26
 
-The strongest immediate lead came from looking for extensions missing just
-one supplier. In [ray24.json](ray24.json) the marker and every supplier have
-finitely generated fundamental groups at every basepoint, checked by
-`preserve`. To switch this property off independently we need a connected
-space neutral on the 23 sum coordinates whose fundamental group is
-infinitely generated.
+[The core](local23.json) has the closed square as marker and 22
+single changes. All 23 inputs have the remaining three neutral signs.
+The new [26-cube](cube26.json) keeps these inputs and adds three witnesses.
 
-Take the [four-block Higman complex](../../content/spaces/higman-four-block-complex/index.md)
-$H$. It is a finite, connected, aspherical, acyclic simplicial complex
-with nonabelian fundamental group. Attach a copy at each nonnegative
-integer on a [ray](../../content/families/attached-rays/index.md), identifying
-one chosen vertex of each copy with its integer. Call the space $R$.
+* **Infinitely generated fundamental group.** Attach copies of the
+  [Higman complex](../../content/spaces/higman-four-block-complex/index.md)
+  at the nonnegative integers of a [ray](../../content/spaces/higman-ray/index.md).
+  Every finite list of loops misses a later copy. Retraction onto that
+  copy kills those generators but is surjective on fundamental groups.
+  The ray is still acyclic and aspherical. For
+  [asphericity](../../content/families/attached-rays/values/aspherical.md)
+  lift overlapping strips to the universal cover. The lifted strips have
+  contractible components and the overlaps are unions of intervals.
+  Mayer–Vietoris on finite prefixes and bounded height of singular cycles
+  give the required homology vanishing.
+* **Containing a copy of $\beta\mathbb N$.** Take the open extension of
+  the product of its closed extension with the unit interval. To check
+  [coherence of the product](../../content/theorems/product-coherent-locally-compact-well-filtered.md),
+  any two limits of an ultrafilter have a common upper limit in the
+  specialization order, coordinate by coordinate. This gives coherence
+  and supplies a missing hypothesis for compact generation.
+* **Failure of weak local simple connectivity.** Adjoin a separate
+  [unit interval at the tip](../../content/spaces/long-ray-interval-tip/index.md)
+  of the closed long ray. Make the interval open and require every open
+  set containing the endpoint to contain the entire interval. It gives a
+  local $\pi$-base at the endpoint without introducing isolated points.
+  Collapsing the interval back onto the endpoint shows that no path can
+  join it to a lower point. Every neighbourhood there meets both path
+  components.
 
-* Every finite list of based loops has bounded height. Retraction to a later
-  copy kills them all but induces a surjection on fundamental groups, since
-  any loop there can be reached along the ray and followed by the return
-  path. Thus the list cannot generate.
-* Every singular cycle and every sphere map lies in a finite prefix.
-  Collapsing the initial interval in that prefix gives a homotopy equivalent
-  finite wedge of copies of $H$. Such a wedge is acyclic and aspherical.
-  Its universal cover is a tree of copies of the contractible universal
-  covers of the summands glued at lifts of the wedge point. Finite subtrees
-  are contractible by successively removing leaves, and compact sphere
-  images lie in finite subtrees by the CW topology. Hence $R$ is aspherical
-  and acyclic, with finitely generated torsion-free homology and trivial
-  first homology.
-* This is a connected, locally finite, countable simplicial complex of
-  bounded dimension. It has contractible neighbourhoods, no isolated
-  points and finite covering dimension by the dimension theorem for
-  locally finite polyhedra. It is countable-dimensional also directly.
-  Split each simplex by the rational or irrational status of each
-  barycentric coordinate. The pieces lie in finite products of
-  zero-dimensional metric spaces.
-* Its locally compact second-countable metric topology gives Baire,
-  weak local compactness, compact generation, Lindelöfness, countable
-  paracompactness, collectionwise normality and countable $\pi$-character.
-  The cardinality and density bounds follow from second countability.
-  Hausdorffness gives coherence, quasi-sobriety and $T_0$. Metrizability
-  rules out a copy of $\beta\mathbb N$. Every open set is cozero and the
-  exterior of its closure is a cozero complement. For $\alpha_3$, intersect
-  the $n$th converging set with the $n$th member of a decreasing local base
-  at their common limit and take the union. Each intersection is infinite
-  and only finitely many can contribute points outside any given
-  neighbourhood, each contributing only finitely many.
+The theorem [`SumCoordinates.ncard_markedProfiles`](../../lean/TopologyByExample/Theorems/FullSumCube.lean)
+gives $2^{25+1}=67{,}108{,}864$ profiles from this basis. As before,
+the disjunctive properties are containing a copy of $\beta\mathbb N$
+and having an isolated point.
 
-The changed fundamental group separates $R$ from the marker. Adding it
-therefore gives all $2^{25}$ assignments informally. The next formal task
-is to specialise the existing [acyclicity](../../content/families/attached-rays/values/acyclic.md)
-and [infinite generation](../../content/families/attached-rays/values/finitely-generated-fundamental-group.md)
-results, prove asphericity for these rays and fill the required neutral
-signs. Then add the resulting carrier to the pool and replay the enlarged
-cube. The count below uses none of this proposed extension.
+## A 27th coordinate
 
-## An informal 26th coordinate
+Does the compact-open topology make the homeomorphism group a topological
+group? On a sum $A\sqcup B$ the answer is the conjunction of the answers
+on $A$ and $B$ when [one summand has finitely many clopens](../../lean/TopologyByExample/Theorems/FiniteClopenSumGroup.lean).
+Near the identity a finite list of tests keeps the summands invariant.
+In the [27-cube](cube27.json) only $D=\mathbb N\times\mathbb R$, used for
+failure of finite generation of homology, needs special treatment.
+Since $D\sqcup D\cong D$, the class of spaces with finitely many clopens,
+optionally summed with $D$, is closed under sums and the same
+[conjunction law](../../lean/TopologyByExample/Theorems/SumGroupAdmissible.lean)
+holds. This also covers doubling to turn off HFPP.
 
-Add local connectedness to the preceding 25 properties. This requires
-changing the recipes, including the marker. The [local23 certificate](local23.json)
-uses the closed square. It varies 22 sum coordinates and HFPP, keeping three
-further sum coordinates neutral. In particular, the closed infinite broom
-now supplies failure of local connectedness. The Higman ray is locally
-connected, so it still changes only finite generation of the fundamental
-group. Here are the other two suppliers, both connected.
+The open extension of the countable metric hedgehog gives the negative
+sign. The other suppliers and the square must all give the positive sign.
 
-### Containing a copy of $\beta\mathbb N$
+* Replace the points of a countable dense set by [finite chains of distinct
+  lengths](../../content/families/dense-finite-chains/index.md). Specialization
+  recognises those chains and forces rigidity. Apply this to the metric
+  hedgehog for failure of weak local compactness, and to the rational
+  grid followed by open extension for failure of Baireness.
+* Use the [extended comb product](../../content/spaces/extended-comb-product/index.md)
+  for failure of countable paracompactness. For the Stone–Čech change and
+  the failure of compact generation, take open extensions of the
+  [Stone–Čech](../../content/spaces/stone-cech-extension-cylinder/index.md)
+  and [tree layer](../../content/spaces/tree-layer-extension-cylinder/index.md)
+  cylinders respectively. Their compact-open group arguments use the
+  distinguished layers of the products.
 
-Take the [closed extension](../../content/operators/closed-extension.md)
-of $B=\beta\mathbb N$ by a point $p$, multiply by $I=[0,1]$, then take
-the [open extension](../../content/operators/open-extension.md).
-The [replay test](../../tests/test_full_cubes.py) checks the required signs
-except coherence and compact generation. These two follow directly.
+## Why the group properties alone cannot give 31
 
-In the product, a compact saturated set intersects $B\times I$ in a compact
-set since this subspace is closed. Its section at $p$ equals its projection
-onto $I$ by saturation, and so is compact. Intersecting two such sets
-preserves compactness on each of the two Hausdorff pieces. The open
-extension preserves this argument since its only saturated set containing
-the new point is the whole space.
+The 26 coordinates include $|X|\le 2^{\mathfrak c}$. Fix its negative sign.
+Every assignment to any new group axes must still occur on an uncountable
+space. The six remaining group candidates contain two disjoint conflicts.
 
-For compact generation, suppose a set pulls back to an open set under
-every map from a compact Hausdorff space. It is saturated. Indeed, whenever
-every neighbourhood of $x$ contains $y$, the map from $I$ taking zero to
-$x$ and every positive point to $y$ is continuous and tests this pair.
-The traces on $B\times I$ and $\{p\}\times I$ are open. If $(b,t)$ belongs
-to the set, take an open rectangle about it in the first trace. Saturation
-adds the corresponding interval at $p$, giving a product neighbourhood.
-The second trace is already open in the product. Finally, a set containing
-the outer extension point must be the whole space.
+* Finiteness implies torsion.
+* A countable group with finitely many orbits acts on a countable set.
 
-### Failure of weak local simple connectivity
+At most one member of each pair can occur, even with entirely different
+constructions for each assignment. Commutativity and the compact-open
+property account for the other two possibilities. Thus the dimension
+is at most $26+4=30$ by [`GroupAxis.extension_le_thirty`](../../lean/TopologyByExample/Theorems/HomeomorphismCubeBound.lean).
+The frontier below also excludes the other action properties in the
+catalogue individually, including rigidity, open orbits and homogeneity.
+For a 30-cube formed this way, the four group axes would have to be
+countability, torsion, commutativity and the compact-open property.
+Indeed finiteness forces countability and the compact-open property,
+and the pair of torsion and finitely many orbits has a signed obstruction
+on this cube too.
 
-Start with the [closed long ray](../../content/spaces/closed-long-ray/index.md)
-$L$ with last point $e$. Adjoin one open point $s$. A set is open precisely
-when its trace on $L$ is open and it contains $s$ whenever it contains $e$.
-Write $D$ for the resulting space and take $X=D\times I$. The added point
-gives a countable local $\pi$-base along $\{e\}\times I$, using intervals
-at $s$. The interval factor removes isolated points.
+The limit of four on uncountable spaces is **sharp**. [group13](group13.json)
+realises these four axes alongside nine of the original coordinates,
+including the cardinal bound. [group14](group14.json) uses a different
+selection of ten coordinates. Neither gives all four axes alongside all
+26 original ones.
 
-* The retraction $r:D\to L$ sends $s$ to $e$. No path in $L$ joins $e$
-  to a smaller point, since its separable image would contain an entire
-  final interval with uncountably many disjoint open intervals. Every
-  neighbourhood of $(e,t)$ includes lower heights, so applying $r$ to
-  the first coordinate shows that none is path connected. The two path components
-  of $X$ are the products of $I$ with $L\setminus\{e\}$ and with
-  $\{e,s\}$. The latter factor contracts to $e$ by sending $s$ to $e$
-  at the final instant. In the first component any sphere image or finite
-  singular chain lies in the product of $I$ with a bounded closed initial
-  interval, hence in a contractible rectangle. This gives asphericity,
-  trivial fundamental groups, $H_0=\mathbb Z^2$ and zero higher homology.
-* Intervals in $L$ containing $e$ stay connected on adjoining $s$,
-  since $e$ belongs to its closure. This gives connectedness and local
-  connectedness. The closed piece $L\times I$ and the open piece
-  $\{s\}\times I$ are compact Hausdorff. The compact generation argument
-  above applies with saturation required only over $e$. For coherence the
-  section of a compact saturated set at $s$ is the projection of its
-  intersection with the **closed** strip $\{e,s\}\times I$. The section
-  is therefore compact. The other piece works as before.
-* The space is $T_0$ and quasi-sober. An irreducible closed set projects
-  under $r\times\mathrm{id}$ to a singleton in a Hausdorff space. Its
-  fibre is a singleton or a Sierpiński pair, where every nonempty
-  irreducible closed subset has a generic point. Compactness gives weak
-  local compactness, Lindelöfness and countable paracompactness. A discrete
-  family of nonempty closed sets is finite by compactness. Each set contains
-  its retracted image. These compact images are closed in $L\times I$,
-  so disjoint images can be separated there and the separating open
-  sets pulled back. This gives collectionwise
-  normality. The open dense complement of $\{e\}\times I$ is locally compact
-  Hausdorff, giving the Baire property.
-* Away from $\{e\}\times I$ there is a countable local base. At $(e,t)$
-  every convergent countably infinite set is eventually in
-  $\{e,s\}\times I$, since its other heights are bounded below $e$ by
-  uncountable cofinality. The decreasing-base argument for $\alpha_3$
-  works inside this strip. The space has cardinality $\mathfrak c$, giving
-  both size bounds and ruling out a copy of $\beta\mathbb N$.
-* The compact ordered space $L$ has covering dimension one, so $L\times I$
-  has covering dimension at most two by the product theorem for compact
-  Hausdorff spaces. Shrink a cover there and pull back along the retraction.
-  The resulting open sets refine the original cover by saturation.
-  For countable dimension split $L$ into the ordinal points (including
-  $e$) and the disjoint union of the intervening open intervals. The
-  ordinal subspace has a clopen base. Split each interval and the factor
-  $I$ into rational and irrational parts, and include the extra singleton
-  in $D$ separately.
-* Every continuous real function on $X$ factors through the retraction
-  since it agrees at $(e,t)$ and $(s,t)$. On $L\times I$ it is constant
-  in the first variable on some final strip. Indeed, this holds for each
-  rational second coordinate by continuity at $e$ and uncountable
-  cofinality, hence on a common strip for all second coordinates by density.
-  Clamp the first coordinate at a point strictly inside this strip and
-  below $e$. On the resulting metrizable compact rectangle the exterior
-  of the closure of the cozero set is cozero. Its pullback is disjoint
-  from the original cozero set and their union is dense. To see density
-  past the clamping point, both sets there are products in the height
-  direction, with the same traces as on the last part of the rectangle.
-  This also covers the open strip at $s$.
+Here we need [a different sum argument](../../lean/TopologyByExample/Theorems/GroupSumCube.lean).
+Choose one of 16 connected markers according to the four group signs.
+Each marker is neutral on the sum coordinates. Each single change is
+connected and satisfies all four group properties. Its changed sign
+distinguishes it from every other component, so the group is a direct
+product. In particular no exchange of isomorphic components can spoil
+commutativity. This argument does not use doubling or provide an HFPP switch.
 
-Thus the three added spaces supply the three missing changes individually.
-Together with the replayed certificate they give **67,108,864** assignments
-informally. A useful first formal step is to prove the two transfer facts
-for the $\beta\mathbb N$ supplier. They are independent of the topology of
-the modified long ray. The next steps are the Higman attachment and the
-modified ray, followed by replay on all 26 coordinates. None of these
-informal additions is used for the numerical improvement below.
-
-### What would reaching 31 take?
-
-Running the same frontier on the proposed 26 coordinates rules out 275
-of the other 286 by ZFC clauses alone. The eleven survivors include six
-homeomorphism group properties with six pair conflicts. The upper bound
-through this cube remains 35. To reach 31 without a homeomorphism group
-coordinate we would have to add **all five** of the other survivors,
-namely the H-space property, vanishing Euler characteristic, pseudoradiality,
-semilocal contractibility and semiregularity. This makes the homeomorphism
-group refinements a useful direction to test alongside sum constructions.
-
-To reproduce the probe, use the same `content` and `theory` as in the
-counting script below. The two new entries give trial neutral signs for
-sampling. The probe is independent of the informal existence argument.
-
-```python
-import json
-from pathlib import Path
-from topology_by_example.cube_recipes import replay
-from topology_by_example.full_cubes import Frontier, contexts
-
-with OperatorEngine(content, theory) as engine:
-    neutral = replay(engine, json.loads(Path("notes/full-cubes/ray24.json").read_text()))
-neutral.update({"finitely-generated-fundamental-group": True, "locally-connected": True})
-with Frontier(theory, contexts(content, theory)) as sat:
-    report = sat.probe(neutral, samples=512, seed=0, pairs=True)
-print(report["pending"], report["upper_dimension"])
+```sh
+uv run python tools/full_cubes.py --group-base notes/full-cubes/group13.json --expanded \
+    --require cardinality-at-most-2-to-c --nodes 500000 --within $(axes notes/full-cubes/cube26.json)
+uv run python tools/full_cubes.py --group-base notes/full-cubes/group13.json --expanded \
+    --require cardinality-at-most-2-to-c --nodes 500000
 ```
 
-## Counting the union
+Both searches exhausted the indicated pool with these markers and the
+cardinal bound required, in 53 and 196,693 branch nodes respectively.
+Other choices of markers, other suppliers or another construction may
+allow more axes.
+
+## A sharp SAT bound and the next construction problems
+
+With the 312-property catalogue the initial probes give the following
+results. Every exclusion and pair conflict in this table uses only ZFC.
+
+| Starting cube | Excluded singly | Pending | Pair conflicts | Exact maximum in the SAT projection |
+| --- | ---: | ---: | ---: | ---: |
+| cube26 | 275 | 11 | 6 | 35 |
+| cube27 | 276 | 9 | 2 | 35 |
+
+The same 35 axes work in each of the 13 distinct clause sets checked by
+`contexts`. Take the 26 axes, the four group axes above, and the H-space
+property, vanishing Euler characteristic, pseudoradiality, semilocal
+contractibility and semiregularity. For **every** assignment, each clause
+set has a satisfying completion on the hidden properties, which may depend
+on the context. The current clauses therefore cannot rule out even a
+31-cube through these 26, once other coordinates are allowed.
+
+The [exact check](../../src/topology_by_example/full_cubes.py) alternates
+between a maximum set of axes avoiding known obstructions and a test of
+every assignment on those axes. For the latter replace the two polarities
+of each selected variable by independent positive selectors. On fixed
+coordinates disable the false polarity. On free coordinates disable both.
+If the result is satisfiable, one choice of hidden variables works
+throughout this subcube. Otherwise split on a free coordinate in the
+unsatisfiable core. If none occurs, the fixed signs alone give an
+obstruction. Recheck it on the original clauses, shrink it and forbid
+including all its new coordinates together. This procedure can take
+exponential time. Here the first maximum after the pair test passed,
+with 235 solver calls per context. Deferrals do not enter the bound.
+
+### Where to look next
+
+* The expanded search through 27 used 9,220 distinct eligible rows on 225
+  sum coordinates. Of the 199 remaining sum coordinates, 195 have signed
+  obstructions. The four survivors lack 20 suppliers for the H-space
+  property, 10 for semiregularity and three each for pseudoradiality and
+  semilocal contractibility. These counts describe the present pool.
+* For **pseudoradiality**, find positive replacements for the Stone–Čech
+  and compact generation changes, plus a negative witness neutral
+  everywhere else. For **semilocal contractibility**, the two replacements
+  concern cozero complementation and weak local simple connectivity.
+  The interval tip cannot serve here. A neighbourhood with null-homotopic
+  inclusion must lie in a single path component.
+* For **more group axes**, first try to keep countability on the
+  homology change. Permuting the countably many real lines already gives
+  an uncountable group, and permutations also prevent torsion and
+  commutativity. A candidate replacement is a sum of countably many
+  pairwise nonhomeomorphic rigid connected contractible components.
+  Different dense chain lengths can distinguish them. This would give
+  infinitely generated degree-zero homology and trivial group. Check
+  the remaining signs and extend the compact-open sum proof to its
+  double before using it. The other challenge is to switch HFPP without
+  doubling a nonrigid marker when commutativity is required.
+
+## Counting the union at `3dc0c955d`
 
 A cube of dimension $k$ contributes at least $\max(0,2^k-b)$ new
 profiles if at most $b$ old profiles can match its witnesses. Here the
