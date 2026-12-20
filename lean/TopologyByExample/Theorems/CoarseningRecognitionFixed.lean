@@ -112,8 +112,8 @@ theorem fixedPoint_of_no_isolated (h : ¬ HasIsolatedPoint X) :
 
 end Fixed
 
-/-- The coarsening preserves total path disconnectedness of compact metrizable spaces. -/
-theorem totallyPathDisconnected [CompactSpace X] [MetrizableSpace X]
+/-- The coarsening preserves total path disconnectedness of metrizable spaces. -/
+theorem totallyPathDisconnected [MetrizableSpace X]
     [TotallyPathDisconnectedSpace X] : TotallyPathDisconnectedSpace (CocountableAt X p) := by
   refine ⟨fun x y ⟨f⟩ ↦ congrArg mk (TotallyPathDisconnectedSpace.eq_of_joined x.val y.val ?_)⟩
   exact ⟨⟨⟨val ∘ f, continuous_val_comp f.continuous⟩,
