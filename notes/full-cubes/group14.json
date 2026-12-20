@@ -1,0 +1,38 @@
+{
+  "group_axes": [
+    "abelian-homeomorphism-group",
+    "countable-homeomorphism-group",
+    "torsion-homeomorphism-group",
+    "compact-open-homeo-group"
+  ],
+  "markers": [
+    "open-extension(closed-extension(one-point-space))",
+    "open-extension(closed-extension(t2-cyclic-torsion-non-compact-open-space))",
+    "open-extension(closed-extension(sparse-gap-grid))",
+    "open-extension(closed-extension(gap-grid))",
+    "open-extension(closed-extension(rigid-slots-two-each))",
+    "open-extension(closed-extension(sum(open-extension(rigid-slots-two-each),t2-cyclic-torsion-non-compact-open-space)))",
+    "open-extension(closed-extension(sum(open-extension(rigid-slots-two-each),sparse-gap-grid)))",
+    "open-extension(closed-extension(sum(open-extension(rigid-slots-two-each),gap-grid)))",
+    "open-extension(closed-extension(three-point-discrete))",
+    "open-extension(closed-extension(sum(open-extension(t2-cyclic-torsion-non-compact-open-space),three-point-discrete)))",
+    "open-extension(closed-extension(affine-order))",
+    "open-extension(closed-extension(cone-dihedral-space))",
+    "open-extension(closed-extension(rigid-slots-three-each))",
+    "open-extension(closed-extension(t2-torsion-non-compact-open-space))",
+    "open-extension(closed-extension(plane))",
+    "open-extension(closed-extension(omega-one))"
+  ],
+  "changes": {
+    "basically-disconnected": "open-rigid-dendrite",
+    "cardinality-at-most-2-to-c": "closed-extension(large-rigid-dyadic-continuum)",
+    "countable-chain-condition": "open-extension(punctured-rigid-square-sum)",
+    "density-at-most-c": "upper-set-supercontinuum-ordinal",
+    "k1-space": "closed-extension-rigid-tree-layer",
+    "locally-path-connected": "open-extension(marker-tree-cut-rigid)",
+    "sigma-compact": "closed-extension(marker-tree-cut-rigid)",
+    "strongly-choquet": "right-order-naturals",
+    "t-d": "indiscrete-pair-open-extension",
+    "van-douwen-d-space": "right-order-reverse-naturals"
+  }
+}
