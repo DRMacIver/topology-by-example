@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3629
+resolution: equivalent
+equivalent_to: TBE-OP-2090
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TransfiniteInductiveComparison.compact_iff
+points: 60
+notes: >-
+  For both small and large transfinite inductive dimension, an embedding carries the relative frontier to the boundary inside its range. This converts the induction principle on spaces to a certificate on ambient subsets and back, with a left ordinal shift by one to reserve zero for the empty set. Both sides of TBE-OP-2090 remain open.
