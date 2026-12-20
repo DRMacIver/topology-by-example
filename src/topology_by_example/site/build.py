@@ -37,6 +37,7 @@ from ..content import (
     Content,
     Expr,
     Forms,
+    GLOSSARY_TOPICS,
     HOME_FILE,
     RESULTS_DIR,
     Theorem,
@@ -76,6 +77,13 @@ from ..open_problems import (
 )
 from ..problem_links import consequences, link_proofs, negate, read_links
 from .check import PageScan, check_output, scan_text
+from .glossary import (
+    GLOSSARY_KINDS,
+    GLOSSARY_TOPIC_LABELS,
+    GlossaryItem,
+    build_glossary_items,
+    glossary_client_data,
+)
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
@@ -154,7 +162,7 @@ DECIDE_LOOKUP_MAX = 8
 
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems",
-             "family": "families"}
+             "family": "families", "glossary": "glossary"}
 #: where each kind's pages are in the built site (named as the reader meets them: a slice is a
 #: "monograph", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
 OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
@@ -162,7 +170,8 @@ OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
-    ("Catalogue", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
+    ("Catalogue", (("glossary/index.html", "Glossary", "glossary"),
+                   ("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
                    ("cardinals/index.html", "Cardinal functions", None),
                    ("theorems/index.html", "Theorems", "theorem"),
                    ("constructions/index.html", "Constructions", "operator"))),
@@ -1362,7 +1371,8 @@ class Site:
                   + [("problem", "Open problem", p.id, p) for p in self.problems_sorted()]
                   + [("operator", "Construction", o, c.operators[o]) for o in sorted(c.operators)]
                   + [("axiom", "Axiom", a, c.axioms[a]) for a in sorted(c.axioms)]
-                  + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)])
+                  + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)]
+                  + [("glossary", "Concept", g, c.glossary[g]) for g in sorted(c.glossary)])
         for kind, word, rid, rec in others:
             yield (Citation("other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid))),
                    rec.body, rec.path, (kind, rid))
@@ -1675,7 +1685,8 @@ class Site:
     def record(self, kind: str, rid: str):
         table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
                  "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                 "problem": self.c.open_problems, "family": self.c.families}[kind]
+                 "problem": self.c.open_problems, "family": self.c.families,
+                 "glossary": self.c.glossary}[kind]
         if rid not in table:
             raise SiteError(f"reference to unknown {kind} {rid!r}")
         return table[rid]
@@ -1933,7 +1944,8 @@ class Site:
         """A body link to an item the full content has but this build does not list."""
         table = {"property": self.all.properties, "space": self.all.spaces, "theorem": self.all.theorems,
                  "operator": self.all.operators, "axiom": self.all.axioms, "slice": self.all.slices,
-                 "problem": self.all.open_problems, "family": self.all.families}[kind]
+                 "problem": self.all.open_problems, "family": self.all.families,
+                 "glossary": self.all.glossary}[kind]
         if rid not in table:
             return None
         if (self._current_body, rel) not in self.exclusions.links:
@@ -3818,7 +3830,8 @@ class Site:
     def _table(self, kind: str) -> dict:
         return {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                "problem": self.c.open_problems, "family": self.c.families}[kind]
+                "problem": self.c.open_problems, "family": self.c.families,
+                "glossary": self.c.glossary}[kind]
 
     @functools.cached_property
     def nav_groups(self) -> list[tuple[str, list[dict]]]:
@@ -3849,9 +3862,10 @@ class Site:
                     children = []
                 count = ((len(self.monographs) if self.monographs else len(self.c.slices))
                          if kind == "slice" else
-                         (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
-                          else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
-                                else (len(self._table(kind)) if kind and kind != "bibliography" else None))))
+                         (len(self.glossary_items) if kind == "glossary" else
+                          (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
+                           else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
+                                 else (len(self._table(kind)) if kind and kind != "bibliography" else None)))))
                 xs.append({"path": path, "label": label, "section": path.split("/")[0],
                            "count": count, "children": children})
             out.append((heading, xs))
@@ -3989,13 +4003,61 @@ class Site:
         """A family's entry in the spaces list is matched by its names and its members'."""
         return " | ".join([self.filter_text("family", fid)] + [self.filter_text("space", s) for s in self.members(fid)])
 
+    @functools.cached_property
+    def glossary_items(self) -> list[GlossaryItem]:
+        """Unified glossary entries across concepts, properties, spaces, families, constructions,
+        cardinal functions and axioms."""
+        return build_glossary_items(self)
+
+    @property
+    def glossary_kinds(self) -> tuple[tuple[str, str], ...]:
+        return GLOSSARY_KINDS
+
+    @property
+    def glossary_topics(self) -> tuple[tuple[str, str], ...]:
+        return GLOSSARY_TOPICS
+
+    @staticmethod
+    def glossary_topic_label(slug: str) -> str:
+        return GLOSSARY_TOPIC_LABELS.get(slug, slug)
+
+    def glossary_kind_counts(self) -> dict[str, int]:
+        counts = {k: 0 for k, _ in GLOSSARY_KINDS}
+        for item in self.glossary_items:
+            counts[item.kind] = counts.get(item.kind, 0) + 1
+        return counts
+
+    def glossary_topic_counts(self) -> dict[str, int]:
+        counts = {slug: 0 for slug, _ in GLOSSARY_TOPICS}
+        for item in self.glossary_items:
+            for t in item.topics:
+                counts[t] = counts.get(t, 0) + 1
+        return counts
+
+    def glossary_by_letter(self) -> list[tuple[str, list[GlossaryItem]]]:
+        buckets: dict[str, list[GlossaryItem]] = {}
+        for item in self.glossary_items:
+            buckets.setdefault(item.letter, []).append(item)
+        letters = sorted((k for k in buckets if k != "#")) + (["#"] if "#" in buckets else [])
+        return [(letter, buckets[letter]) for letter in letters]
+
+    def glossary_client_data(self) -> dict[str, Any]:
+        return glossary_client_data(self.glossary_items)
+
+    @functools.cached_property
+    def glossary_has_math(self) -> bool:
+        return any(
+            bool(_HAS_MATH.search(str(item.name_html))) or bool(_HAS_MATH.search(str(item.summary_html)))
+            for item in self.glossary_items
+        )
+
     def search_index(self) -> list[dict]:
         """The pages the sidebar's "find a page" box looks through: kind, name, aliases, href (from
         the site root)."""
         out = []
-        for kind, label in (("space", "Space"), ("family", "Family of spaces"), ("property", "Property"),
-                            ("slice", "Monograph"), ("theorem", "Theorem"), ("operator", "Construction"),
-                            ("problem", "Open problem"), ("axiom", "Axiom")):
+        for kind, label in (("glossary", "Concept"), ("space", "Space"), ("family", "Family of spaces"),
+                            ("property", "Property"), ("slice", "Monograph"), ("theorem", "Theorem"),
+                            ("operator", "Construction"), ("problem", "Open problem"), ("axiom", "Axiom")):
             ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
                    else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
             for rid in ids:
@@ -4024,6 +4086,8 @@ class Site:
                     out.append({"k": f"Open problem (Tier S · {p.id})", "n": notation_text(p.title, p.id),
                                 "h": p.page_path,
                                 "a": [p.id, p.title, p.short_lean_name, *p.origin_authors]})
+        out.append({"k": "Page", "n": "Glossary", "h": "glossary/index.html",
+                    "a": ["concepts", "definitions", "terms", "index"]})
         out.append({"k": "Page", "n": "Bibliography", "h": "bibliography.html",
                     "a": ["references", "sources", "books", "papers", "citations"]})
         return out
@@ -5022,7 +5086,11 @@ class Site:
                 html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
-        return self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
+        return self._mathjax(
+            html, root,
+            force=(path == "grid.html" and self.grid_has_math)
+            or (path == "glossary/index.html" and self.glossary_has_math),
+        )
 
     def write_page(self, path: str, html: str) -> PageScan:
         """Write a rendered page into the output being built and return its scan for the site check."""
@@ -5082,7 +5150,8 @@ class Site:
                               functools.partial(dict, key=key, function=function)))
         for fid, f in c.families.items():
             specs.append((self.page_path("family", fid), "family.html", functools.partial(dict, rid=fid, rec=f)))
-        for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
+        for kind, table, tmpl in (("glossary", c.glossary, "glossary.html"),
+                                  ("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
                                   ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html"),
                                   ("problem", c.open_problems, "problem.html")):
@@ -5172,6 +5241,8 @@ class Site:
                                         encoding="utf-8")
         (out / GRID_DATA).write_text("window.TBX_GRID = " + json_script(self.grid_client_data()) + ";\n",
                                      encoding="utf-8")
+        (out / GLOSSARY_INDEX).write_text("window.TBX_GLOSSARY = " + json_script(self.glossary_client_data()) + ";\n",
+                                          encoding="utf-8")
         if self.catalogue is not None:
             (out / PROBLEMS_INDEX).write_text(
                 "window.TBX_PROBLEMS = " + json_script(self.catalogue_client_index()) + ";\n",
@@ -5199,6 +5270,7 @@ class Site:
 
 SEARCH_INDEX = "static/search-index.js"
 GRID_DATA = "static/grid-data.js"
+GLOSSARY_INDEX = "static/glossary-index.js"
 PROBLEMS_INDEX = "static/problems-index.js"
 RESOLVED_INDEX = "static/resolved-index.js"
 

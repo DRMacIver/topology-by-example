@@ -72,7 +72,8 @@ def lean_only(c: Content) -> Content:
         for fid, f in c.families.items()
     }
     return dataclasses.replace(c, spaces=spaces, theorems=theorems, properties=dict(c.properties),
-                               slices=dict(c.slices), problems=list(c.problems), families=families)
+                               slices=dict(c.slices), problems=list(c.problems), families=families,
+                               glossary=dict(c.glossary))
 
 
 @dataclass

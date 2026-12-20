@@ -48,6 +48,7 @@ theorems/<id>.md
 axioms/<id>.md
 slices/<id>.md
 problems/<id>.md
+glossary/<id>.md              a standalone glossary concept (not already a property, space, family, operator, cardinal or axiom)
 conditions.yaml               side conditions theorems may carry ("X is nonempty")
 consistency.yaml              sets of axiom literals known to be jointly consistent
 property-order.yaml           the main properties, most basic first (breaks ties between reasons)

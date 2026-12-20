@@ -2361,3 +2361,115 @@ def test_scan_text_ignores_template_syntax_in_code():
     )
     assert "unrendered template syntax in the text" not in scan_text(page.format("")).problems
     assert "unrendered template syntax in the text" in scan_text(page.format("<p>{{ name }}</p>")).problems
+
+
+def test_glossary_pages_backlinks_and_index(tmp_path):
+    """Standalone glossary concepts get their own pages with backlinks, appear in quick-find
+    search, and join properties, spaces, constructions and axioms in the unified glossary."""
+    content = leanify(_copy_fixture(tmp_path))
+    gdir = content / "glossary"
+    gdir.mkdir()
+    (gdir / "scott-topology.md").write_text(
+        "---\n"
+        "name: Scott topology\n"
+        "aliases: [Scott-open set]\n"
+        "topics: [order-and-domain]\n"
+        "summary: Upward-closed sets inaccessible by directed suprema.\n"
+        "---\n"
+        "## Definition\n\n"
+        "The Scott topology on a poset is related to [alpha](../properties/alpha.md).\n",
+        encoding="utf-8",
+    )
+    # Link to the glossary page from a space's prose
+    s011 = content / "spaces" / "s011" / "index.md"
+    s011.write_text(
+        s011.read_text(encoding="utf-8")
+        + "\nSee [Scott topology](../../glossary/scott-topology.md).\n",
+        encoding="utf-8",
+    )
+    res = build_site(tmp_path / "site", content, with_sources=False)
+
+    # Individual concept page exists and records backlinks from s011
+    concept_html = (res.out / "glossary" / "scott-topology.html").read_text(encoding="utf-8")
+    assert "<h1>Scott topology</h1>" in concept_html
+    assert "Scott-open set" in concept_html
+    assert 'href="../glossary/index.html#topic-order-and-domain"' in concept_html
+    assert 'href="../properties/alpha.html"' in concept_html
+    assert "Where it is used" in concept_html
+    assert 'href="../spaces/s011.html"' in concept_html
+
+    # Space page resolves relative link to glossary concept
+    s011_html = (res.out / "spaces" / "s011.html").read_text(encoding="utf-8")
+    assert 'href="../glossary/scott-topology.html"' in s011_html
+
+    # Unified glossary page and client data include concepts, properties, spaces, constructions
+    index_html = (res.out / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert 'id="glossary-browser"' in index_html
+    assert 'id="topic-order-and-domain"' in index_html
+    assert 'id="kind-concept"' in index_html
+    assert 'src="../static/glossary-index.js"' in index_html
+    assert 'href="../glossary/scott-topology.html"' in index_html  # no-JS static fallback
+
+    js_text = (res.out / "static" / "glossary-index.js").read_text(encoding="utf-8")
+    assert js_text.startswith("window.TBX_GLOSSARY = ") and js_text.endswith(";\n")
+    payload = json.loads(js_text[len("window.TBX_GLOSSARY = "):-2])
+    by_kind = {}
+    for e in payload["entries"]:
+        by_kind.setdefault(e["k"], []).append(e["n"])
+    assert "Scott topology" in by_kind["concept"]
+    assert "Alpha" in by_kind["property"]
+    assert len(by_kind["construction"]) == len(res.site.c.operators)
+    assert len(by_kind["space"]) == len(res.site.c.spaces)
+
+    # Quick-find search index includes glossary concepts and the Glossary page itself
+    search_text = (res.out / "static" / "search-index.js").read_text(encoding="utf-8")
+    search_items = json.loads(search_text[len("window.TBX_SEARCH = "):-2])
+    hrefs = {x["h"] for x in search_items}
+    assert "glossary/scott-topology.html" in hrefs
+    assert "glossary/index.html" in hrefs
+
+
+@needs_node
+def test_glossary_faceted_search_in_node():
+    """The browser's faceted search helpers (filterGlossaryEntries, glossaryFacetCounts) match
+    names/aliases/summaries, rank exact matches first, and compute disjunctive facet counts."""
+    from topology_by_example.site.jscheck import glossary_filter_in_node
+
+    entries = [
+        {"k": "concept", "kl": "Concept", "n": "Dcpo", "a": ["directed-complete partial order"],
+         "l": "D", "h": "glossary/dcpo.html", "t": ["order-and-domain"],
+         "s": "A poset where directed sets have suprema."},
+        {"k": "concept", "kl": "Concept", "n": "Scott topology", "a": ["Scott-open"],
+         "l": "S", "h": "glossary/scott-topology.html", "t": ["order-and-domain"],
+         "s": "Upward-closed sets inaccessible by directed suprema."},
+        {"k": "property", "kl": "Main property", "n": "Compact", "a": [],
+         "l": "C", "h": "properties/compact.html", "t": ["compactness"],
+         "s": "Every open cover has a finite subcover."},
+        {"k": "space", "kl": "Space", "n": "Scott topology on ω + 1", "a": [],
+         "l": "S", "h": "spaces/nat-top-scott.html", "t": ["order-and-domain"],
+         "s": "Ordinal ω + 1 equipped with its Scott topology."},
+        {"k": "construction", "kl": "Construction", "n": "Product", "a": [],
+         "l": "P", "h": "constructions/product.html", "t": ["basics"],
+         "s": "Cartesian product with the product topology."},
+    ]
+    res = glossary_filter_in_node(entries, [
+        # 1. Text search ranks exact name match ahead of prefix/substring matches
+        {"q": "scott topology", "kinds": [], "topics": [], "letter": "", "sort": "alpha"},
+        # 2. Alias match
+        {"q": "directed-complete", "kinds": [], "topics": [], "letter": "", "sort": "alpha"},
+        # 3. Disjunctive facet counts: kind=concept preserves topic counts for concepts,
+        #    while kind counts ignore the active kind filter
+        {"q": "", "kinds": ["concept"], "topics": [], "letter": "", "sort": "alpha"},
+        # 4. Combining topic + kind + letter
+        {"q": "", "kinds": ["concept", "space"], "topics": ["order-and-domain"], "letter": "S", "sort": "alpha"},
+        # 5. Sort by kind
+        {"q": "", "kinds": [], "topics": [], "letter": "", "sort": "kind"},
+    ])
+    assert res[0]["names"] == ["Scott topology", "Scott topology on ω + 1"]
+    assert res[1]["names"] == ["Dcpo"]
+    assert res[2]["names"] == ["Dcpo", "Scott topology"]
+    assert res[2]["counts"]["kinds"] == {"concept": 2, "property": 1, "space": 1, "construction": 1}
+    assert res[2]["counts"]["topics"] == {"order-and-domain": 2}
+    assert res[3]["names"] == ["Scott topology", "Scott topology on ω + 1"]
+    assert res[3]["counts"]["letters"] == {"D": 1, "S": 2}
+    assert res[4]["names"] == ["Dcpo", "Scott topology", "Compact", "Product", "Scott topology on ω + 1"]

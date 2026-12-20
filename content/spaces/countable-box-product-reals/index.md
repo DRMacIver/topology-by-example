@@ -17,7 +17,7 @@ forms:
 ## Definition
 
 The **countable box product of the reals** is the set $X = \mathbb{R}^{\mathbb{N}}$ of all real
-sequences $x = (x(n))_{n \in \mathbb{N}}$, equipped with the *box topology*: a base consists of all
+sequences $x = (x(n))_{n \in \mathbb{N}}$, equipped with the *[box topology](../../glossary/box-topology.md)*: a base consists of all
 boxes
 $$\prod_{n \in \mathbb{N}} U_n,$$
 where each $U_n$ is open in $\mathbb{R}$ (with the Euclidean topology). These sets form a base

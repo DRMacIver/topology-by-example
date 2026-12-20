@@ -152,9 +152,15 @@ other than About, Errata and the Lean pages carry no Lean identifiers (tested).
 **Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
 `<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and
 aliases in `static/search-index.js`, written at build time and loaded on first use, as a script so that it works from
-`file://`), Home, *Catalogue* (Spaces, Properties, Theorems, Constructions), *Explore* (the grid,
+`file://`), Home, *Catalogue* (Glossary, Spaces, Properties, Cardinal functions, Theorems, Constructions), *Explore* (the grid,
 Implications, Find an example), *Research* (Monographs, Open problems, Axioms beyond ZFC, the Lean library)
-and *About* (About, Bibliography, Errata). The current section and page carry `aria-current`. Only the current
+and *About* (About, Bibliography, Errata). The **Glossary** (`glossary/index.html`, built by `site/glossary.py` with
+client payload `static/glossary-index.js` as `window.TBX_GLOSSARY`) unifies standalone concepts (`content/glossary/<id>.md`,
+each with its own page `glossary/<id>.html`, topic pills, and "Where it is used" backlinks) together with all published
+properties, named spaces, families, constructions, cardinal functions, and axioms, providing client-side faceted search
+(text search with exact/prefix ranking, multi-select kind and topic chips with disjunctive live counts, alphabetical
+letter bar, sort toggle, and URL-hash state; tested in Node via `site/jscheck.py`) and a complete no-script alphabetical
+fallback. The current section and page carry `aria-current`. Only the current
 section shows its child links. The sidebar is sticky on wide screens and folds behind the Menu button below 56rem.
 **It works without JavaScript**: an inline script in each page's head adds the class `js` to `<html>` before the page
 is drawn, so script-only controls (`.js-only`: the Menu button, filter boxes, the decide control and the combination

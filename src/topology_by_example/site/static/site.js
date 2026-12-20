@@ -2565,6 +2565,368 @@
   }
 
 
+  // ----- unified glossary with faceted search
+
+  var GLOSSARY_KIND_ORDER = {
+    concept: 0,
+    property: 1,
+    construction: 2,
+    cardinal: 3,
+    axiom: 4,
+    family: 5,
+    space: 6
+  };
+
+  function glossaryEntryMatchesQuery(entry, q) {
+    if (!q) return true;
+    var hay = entry.n + " | " + (entry.a ? entry.a.join(" | ") : "") + " | " + (entry.s || "") + " | " + (entry.kl || "") + " | " + (entry.sub || "");
+    return matches(hay, q);
+  }
+
+  function glossaryQueryRank(entry, q) {
+    var fq = fold(q);
+    var fn = fold(entry.n);
+    if (fn === fq) return 0;
+    if (fn.indexOf(fq) === 0) return 1;
+    if (entry.a && entry.a.some(function (a) { return fold(a) === fq; })) return 2;
+    if (entry.a && entry.a.some(function (a) { return fold(a).indexOf(fq) === 0; })) return 3;
+    if (fn.indexOf(fq) >= 0) return 4;
+    if (entry.a && entry.a.some(function (a) { return fold(a).indexOf(fq) >= 0; })) return 5;
+    if (matches(entry.n + " | " + (entry.a ? entry.a.join(" | ") : ""), q)) return 6;
+    return 7;
+  }
+
+  function glossaryMatchesFacet(entry, opts, ignore) {
+    var q = (opts.q || "").trim();
+    if (q && !glossaryEntryMatchesQuery(entry, q)) return false;
+    if (ignore !== "kind" && opts.kinds && opts.kinds.length) {
+      if (opts.kinds.indexOf(entry.k) < 0) return false;
+    }
+    if (ignore !== "topic" && opts.topics && opts.topics.length) {
+      var ts = entry.t || [];
+      if (!opts.topics.some(function (t) { return ts.indexOf(t) >= 0; })) return false;
+    }
+    if (ignore !== "letter" && opts.letter) {
+      if (entry.l !== opts.letter) return false;
+    }
+    return true;
+  }
+
+  function filterGlossaryEntries(entries, opts) {
+    opts = opts || {};
+    var q = (opts.q || "").trim();
+    var sort = opts.sort || "alpha";
+    var hits = entries.filter(function (e) { return glossaryMatchesFacet(e, opts, null); });
+    if (q) {
+      return hits.map(function (e, idx) {
+        return { e: e, r: glossaryQueryRank(e, q), idx: idx };
+      }).sort(function (a, b) {
+        if (a.r !== b.r) return a.r - b.r;
+        if (sort === "kind") {
+          var ka = GLOSSARY_KIND_ORDER[a.e.k] !== undefined ? GLOSSARY_KIND_ORDER[a.e.k] : 99;
+          var kb = GLOSSARY_KIND_ORDER[b.e.k] !== undefined ? GLOSSARY_KIND_ORDER[b.e.k] : 99;
+          if (ka !== kb) return ka - kb;
+        }
+        return a.idx - b.idx;
+      }).map(function (x) { return x.e; });
+    }
+    if (sort === "kind") {
+      return hits.map(function (e, idx) { return { e: e, idx: idx }; }).sort(function (a, b) {
+        var ka = GLOSSARY_KIND_ORDER[a.e.k] !== undefined ? GLOSSARY_KIND_ORDER[a.e.k] : 99;
+        var kb = GLOSSARY_KIND_ORDER[b.e.k] !== undefined ? GLOSSARY_KIND_ORDER[b.e.k] : 99;
+        if (ka !== kb) return ka - kb;
+        return a.idx - b.idx;
+      }).map(function (x) { return x.e; });
+    }
+    return hits;
+  }
+
+  function glossaryFacetCounts(entries, opts) {
+    opts = opts || {};
+    var kinds = {};
+    var topics = {};
+    var letters = {};
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (glossaryMatchesFacet(e, opts, "kind")) {
+        kinds[e.k] = (kinds[e.k] || 0) + 1;
+      }
+      if (glossaryMatchesFacet(e, opts, "topic")) {
+        var ts = e.t || [];
+        for (var j = 0; j < ts.length; j++) {
+          topics[ts[j]] = (topics[ts[j]] || 0) + 1;
+        }
+      }
+      if (glossaryMatchesFacet(e, opts, "letter")) {
+        letters[e.l] = (letters[e.l] || 0) + 1;
+      }
+    }
+    return { kinds: kinds, topics: topics, letters: letters };
+  }
+
+  function initGlossaryBrowser(sec) {
+    var root = sec.getAttribute("data-root") || "";
+    var form = document.getElementById("glossary-controls");
+    var qEl = document.getElementById("glossary-q");
+    var sortEl = document.getElementById("glossary-sort");
+    var resetBtn = document.getElementById("glossary-reset");
+    var countEl = document.getElementById("glossary-count");
+    var countBottomEl = document.getElementById("glossary-count-bottom");
+    var pagerTop = document.getElementById("glossary-pager-top");
+    var pagerBottom = document.getElementById("glossary-pager-bottom");
+    var toolbarBottom = document.getElementById("glossary-toolbar-bottom");
+    var resultsEl = document.getElementById("glossary-results");
+    var kindButtons = Array.prototype.slice.call(sec.querySelectorAll('[data-facet="kind"]'));
+    var topicButtons = Array.prototype.slice.call(sec.querySelectorAll('[data-facet="topic"]'));
+    var letterButtons = Array.prototype.slice.call(sec.querySelectorAll('[data-letter]'));
+    var pageSize = 60;
+
+    var state = { q: "", kinds: [], topics: [], letter: "", sort: "alpha" };
+    var page = 0;
+    var data = null;
+    var topicLabels = {};
+    var kindLabels = {};
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+
+    function parseLocation() {
+      var next = { q: "", kinds: [], topics: [], letter: "", sort: "alpha" };
+      var hash = (window.location.hash || "").replace(/^#/, "");
+      var validKinds = {};
+      var validTopics = {};
+      kindButtons.forEach(function (b) { validKinds[b.getAttribute("data-value")] = true; });
+      topicButtons.forEach(function (b) { validTopics[b.getAttribute("data-value")] = true; });
+      if (hash.indexOf("topic-") === 0) {
+        var slug = hash.slice(6);
+        if (validTopics[slug]) next.topics = [slug];
+      } else if (hash.indexOf("kind-") === 0) {
+        var k = hash.slice(5);
+        if (validKinds[k]) next.kinds = [k];
+      } else if (hash && hash.indexOf("=") >= 0) {
+        var hp = new URLSearchParams(hash);
+        if (hp.get("q")) next.q = hp.get("q");
+        if (hp.get("kind")) next.kinds = hp.get("kind").split(",").filter(function (x) { return validKinds[x]; });
+        if (hp.get("topic")) next.topics = hp.get("topic").split(",").filter(function (x) { return validTopics[x]; });
+        if (hp.get("letter")) next.letter = hp.get("letter");
+        if (hp.get("sort") === "kind") next.sort = "kind";
+      } else if (typeof URLSearchParams !== "undefined" && window.location.search) {
+        var sp = new URLSearchParams(window.location.search);
+        if (sp.get("q")) next.q = sp.get("q");
+        if (sp.get("kind")) next.kinds = sp.get("kind").split(",").filter(function (x) { return validKinds[x]; });
+        if (sp.get("topic")) next.topics = sp.get("topic").split(",").filter(function (x) { return validTopics[x]; });
+        if (sp.get("letter")) next.letter = sp.get("letter");
+        if (sp.get("sort") === "kind") next.sort = "kind";
+      }
+      state = next;
+      if (qEl) qEl.value = state.q;
+      if (sortEl) sortEl.value = state.sort;
+    }
+
+    function syncHash() {
+      if (!window.history || !window.history.replaceState) return;
+      var parts = [];
+      if (state.q.trim()) parts.push("q=" + encodeURIComponent(state.q.trim()));
+      if (state.kinds.length) parts.push("kind=" + encodeURIComponent(state.kinds.join(",")));
+      if (state.topics.length) parts.push("topic=" + encodeURIComponent(state.topics.join(",")));
+      if (state.letter) parts.push("letter=" + encodeURIComponent(state.letter));
+      if (state.sort && state.sort !== "alpha") parts.push("sort=" + encodeURIComponent(state.sort));
+      var target = window.location.pathname + (parts.length ? "#" + parts.join("&") : "");
+      try { window.history.replaceState(null, "", target); } catch (e) {}
+    }
+
+    function hasActiveFilters() {
+      return Boolean(state.q.trim() || state.kinds.length || state.topics.length || state.letter || state.sort !== "alpha");
+    }
+
+    function updateFacetUI(counts) {
+      kindButtons.forEach(function (btn) {
+        var v = btn.getAttribute("data-value");
+        var active = state.kinds.indexOf(v) >= 0;
+        var n = counts.kinds[v] || 0;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("is-empty", !active && n === 0);
+        var span = btn.querySelector(".glossary-chip-count");
+        if (span) span.textContent = n.toLocaleString();
+      });
+      topicButtons.forEach(function (btn) {
+        var v = btn.getAttribute("data-value");
+        var active = state.topics.indexOf(v) >= 0;
+        var n = counts.topics[v] || 0;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("is-empty", !active && n === 0);
+        var span = btn.querySelector(".glossary-chip-count");
+        if (span) span.textContent = n.toLocaleString();
+      });
+      letterButtons.forEach(function (btn) {
+        var v = btn.getAttribute("data-letter");
+        var active = state.letter === v;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+        if (v) {
+          var n = counts.letters[v] || 0;
+          btn.disabled = !active && n === 0;
+        }
+      });
+      if (resetBtn) resetBtn.hidden = !hasActiveFilters();
+    }
+
+    function renderEntry(x) {
+      var nameHtml = x.nh || esc(x.n);
+      var badges = '<span class="glossary-kind-badge glossary-kind-' + esc(x.k) + '">' + esc(x.kl) + "</span>";
+      if (x.sub && x.k === "space") {
+        badges += ' <span class="item-note">(' + esc(x.sub) + ")</span>";
+      } else if (x.sub && (x.k === "cardinal" || x.k === "axiom")) {
+        badges += ' <span class="glossary-symbol">' + esc(x.sub) + "</span>";
+      }
+      var aliasHtml = "";
+      if (x.a && x.a.length) {
+        aliasHtml = ' <span class="glossary-aliases">also ' + esc(x.a.slice(0, 4).join("; ")) + "</span>";
+      }
+      var topicHtml = "";
+      if (x.t && x.t.length) {
+        topicHtml = '<div class="glossary-entry-topics">' + x.t.map(function (slug) {
+          return '<button type="button" class="glossary-topic-tag" data-pick-topic="' + esc(slug) + '">' + esc(topicLabels[slug] || slug) + "</button>";
+        }).join("") + "</div>";
+      }
+      var summaryHtml = x.s ? "<dd>" + (x.sh || esc(x.s)) + topicHtml + "</dd>" : (topicHtml ? "<dd>" + topicHtml + "</dd>" : "");
+      return '<div class="glossary-entry"><dt><a href="' + esc(root + x.h) + '">' + nameHtml + "</a> " + badges + aliasHtml + "</dt>" + summaryHtml + "</div>";
+    }
+
+    var currentHits = [];
+
+    function goToPage(targetZero, scrollUp) {
+      page = targetZero;
+      renderPage();
+      if (scrollUp) scrollIntoViewIfAbove(document.getElementById("glossary-toolbar-top"));
+    }
+
+    function renderPage() {
+      var total = currentHits.length;
+      var pages = Math.max(1, Math.ceil(total / pageSize));
+      if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
+      var start = page * pageSize;
+      var slice = currentHits.slice(start, start + pageSize);
+      if (!total) {
+        countEl.textContent = "No matching entries.";
+        resultsEl.innerHTML = '<p class="glossary-empty">No glossary entries match the current filters.</p>';
+      } else {
+        var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " entr" + (total === 1 ? "y" : "ies") + pageSuffix + ".";
+        var html = "";
+        if (state.sort === "kind" && !state.q.trim()) {
+          var lastKind = null;
+          for (var i = 0; i < slice.length; i++) {
+            var item = slice[i];
+            if (item.k !== lastKind) {
+              if (lastKind !== null) html += "</dl>";
+              html += '<h2 class="glossary-group-heading">' + esc(kindLabels[item.k] || item.kl) + '</h2><dl class="glossary-list">';
+              lastKind = item.k;
+            }
+            html += renderEntry(item);
+          }
+          if (lastKind !== null) html += "</dl>";
+        } else {
+          html = '<dl class="glossary-list">' + slice.map(renderEntry).join("") + "</dl>";
+        }
+        resultsEl.innerHTML = html;
+        if (resultsEl.querySelector(".math")) typeset(resultsEl);
+      }
+      renderPaginationBar(pagerTop, page, pages, function (p) { goToPage(p, false); });
+      if (toolbarBottom) {
+        toolbarBottom.hidden = pages <= 1;
+        if (countBottomEl) countBottomEl.textContent = "Page " + (page + 1) + " of " + pages;
+        renderPaginationBar(pagerBottom, page, pages, function (p) { goToPage(p, true); });
+      }
+    }
+
+    function apply(resetPage) {
+      if (!data) return;
+      if (resetPage !== false) page = 0;
+      var entries = data.entries || [];
+      var counts = glossaryFacetCounts(entries, state);
+      updateFacetUI(counts);
+      currentHits = filterGlossaryEntries(entries, state);
+      renderPage();
+    }
+
+    function toggleIn(arr, val) {
+      var idx = arr.indexOf(val);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(val);
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    if (qEl) qEl.addEventListener("input", function () { state.q = qEl.value; syncHash(); apply(true); });
+    if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; syncHash(); apply(true); });
+    kindButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        toggleIn(state.kinds, btn.getAttribute("data-value"));
+        syncHash();
+        apply(true);
+      });
+    });
+    topicButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        toggleIn(state.topics, btn.getAttribute("data-value"));
+        syncHash();
+        apply(true);
+      });
+    });
+    letterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.letter = btn.getAttribute("data-letter") || "";
+        syncHash();
+        apply(true);
+      });
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        state = { q: "", kinds: [], topics: [], letter: "", sort: "alpha" };
+        if (qEl) qEl.value = "";
+        if (sortEl) sortEl.value = "alpha";
+        syncHash();
+        apply(true);
+      });
+    }
+    resultsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-pick-topic]");
+      if (!btn) return;
+      var slug = btn.getAttribute("data-pick-topic");
+      if (slug) {
+        state.topics = [slug];
+        syncHash();
+        apply(true);
+      }
+    });
+    window.addEventListener("hashchange", function () {
+      parseLocation();
+      apply(true);
+    });
+
+    function start() {
+      data = window.TBX_GLOSSARY;
+      if (!data) {
+        countEl.textContent = "Glossary index could not be loaded.";
+        return;
+      }
+      (data.topics || []).forEach(function (pair) { topicLabels[pair[0]] = pair[1]; });
+      (data.kinds || []).forEach(function (pair) { kindLabels[pair[0]] = pair[1]; });
+      parseLocation();
+      apply(true);
+    }
+
+    if (window.TBX_GLOSSARY) start();
+    else window.addEventListener("load", start);
+  }
+
+
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("#finite-test"), initFiniteTest);
     Array.prototype.forEach.call(document.querySelectorAll(".cardinal-controls"), initCardinals);
@@ -2588,6 +2950,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".grid-panel"), initDynamicGrid);
     Array.prototype.forEach.call(document.querySelectorAll(".op-browser"), initProblemBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".op-resolved-browser"), initResolvedBrowser);
+    Array.prototype.forEach.call(document.querySelectorAll(".glossary-browser"), initGlossaryBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
@@ -2608,6 +2971,8 @@
       computeGridView: computeGridView,
       filterOpenProblems: filterOpenProblems,
       filterResolvedLog: filterResolvedLog,
+      filterGlossaryEntries: filterGlossaryEntries,
+      glossaryFacetCounts: glossaryFacetCounts,
       paginationItems: paginationItems,
       pickWeightedProblem: pickWeightedProblem
     };

@@ -12,7 +12,7 @@ forms:
 ---
 ## Definition
 
-The power set $\mathcal{P}(\omega_1)$ of the set of countable ordinals, ordered by inclusion and equipped with its Scott topology. A set $U$ is open exactly when every member $A \in U$ contains a finite set $F$ such that every superset of $F$ lies in $U$; the sets $\uparrow F = \{A : F \subseteq A\}$ for finite $F \subseteq \omega_1$ form a base.
+The power set $\mathcal{P}(\omega_1)$ of the set of countable ordinals, ordered by inclusion and equipped with its [Scott topology](../../glossary/scott-topology.md). A set $U$ is open exactly when every member $A \in U$ contains a finite set $F$ such that every superset of $F$ lies in $U$; the sets $\uparrow F = \{A : F \subseteq A\}$ for finite $F \subseteq \omega_1$ form a base.
 
 ## Description
 
