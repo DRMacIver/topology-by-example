@@ -32,6 +32,8 @@ def main():
     parser.add_argument("--nodes", type=int, default=0, help="branch-and-bound node budget")
     parser.add_argument("--frontier", action="store_true", help="classify all possible additions")
     parser.add_argument("--pairs", action="store_true", help="bound extensions using pair conflicts")
+    parser.add_argument("--exact-bound", action="store_true",
+                        help="maximise the full SAT projection through this cube (can be exponential)")
     parser.add_argument("--samples", type=int, default=64, help="extra random rows per sign")
     parser.add_argument("--defer", type=Path, help="JSON list of property sets to park in the frontier")
     args = parser.parse_args()
@@ -40,8 +42,8 @@ def main():
         parser.error("replay takes its coordinates and recipes from the certificate")
     if args.group_base and (args.repeat or args.preserve or args.marked):
         parser.error("group markers use connected suppliers and their own neutral signs")
-    if args.samples < 0 or (args.defer or args.pairs) and not args.frontier:
-        parser.error("samples must be nonnegative and --defer and --pairs require --frontier")
+    if args.samples < 0 or (args.defer or args.pairs or args.exact_bound) and not args.frontier:
+        parser.error("use nonnegative samples and --frontier for --defer, --pairs or --exact-bound")
     c = load_content(study_manifests=False)
     if c.problems:
         raise ValueError(c.problems)
@@ -102,7 +104,7 @@ def main():
                 if pool is not None:
                     report["sums"] = sat.extensions(pool, cube, laws, deferred)
                 report["frontier"] = sat.probe(neutral, samples=args.samples, seed=args.seed,
-                                               pairs=args.pairs)
+                                               pairs=args.pairs, exact=args.exact_bound)
                 pending = report["frontier"]["pending"]
                 parked = [p for p in pending if any(set(d) <= neutral.keys() | {p} for d in deferred)]
                 report["frontier"]["deferred"] = parked

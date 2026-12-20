@@ -141,6 +141,49 @@ def test_conflicts_bound_joint_extensions_and_keep_the_old_coordinates():
         assert sat.pair_bound([], [{}]) == (0, [])
 
 
+def test_exact_extension_allows_hidden_choices_and_finds_higher_arity_conflicts():
+    # h must track a in one regime and its complement in the other.
+    # Only a joint request for b, c and d can detect the last clause.
+    th = theory("a", "b", "c", "d", "h")
+    left = ((-1, 5), (1, -5))
+    right = ((1, 5), (-1, -5), (-2, -3, -4))
+    with Frontier(th, [(("left",), left), (("right",), right)]) as sat:
+        result = sat.probe({"a": True}, samples=0, seed=0, pairs=True, exact=True)
+        assert result["conflicts"] == [] and result["pending"] == ["b", "c", "d"]
+        projection = result["sat_projection"]
+        assert projection["dimension"] == result["upper_dimension"] == 3
+        assert len(projection["additions"]) == 2
+        assert projection["learned"] == [
+            {"assumptions": ["right"], "forbidden": dict.fromkeys("bcd", True)}]
+        assert [c["calls"] for c in projection["checks"]] == [3, 3]
+        with pytest.raises(ValueError, match="starting cube"):
+            sat.exact_bound({"a": True, "h": False}, [])
+
+
+def test_exact_projections_match_explicit_completions():
+    rng = Random(533)
+    th = theory("a", "b", "c", "d", "e")
+    for _ in range(30):
+        regimes = []
+        completions = []
+        for name in ("left", "right"):
+            clauses = []
+            for _ in range(7):
+                i, j, k = rng.sample(range(1, 6), 3)
+                clauses.append((-i, rng.choice([j, -j]), rng.choice([k, -k])))
+            regimes.append(((name,), clauses))
+            completions.append([bits for bits in product((False, True), repeat=5)
+                                if all(any(bits[abs(x)-1] == (x > 0) for x in clause)
+                                       for clause in clauses)])
+        full = [axes for axes in subsets(th.all_props)
+                if all(len({tuple(bits[th.var[p]-1] for p in axes) for bits in rows})
+                       == 2 ** len(axes) for rows in completions)]
+        with Frontier(th, regimes) as sat:
+            result = sat.exact_bound({}, th.all_props)
+        assert tuple(result["additions"]) in full
+        assert result["dimension"] == max(map(len, full))
+
+
 def test_only_the_last_corner_of_a_triple_is_missing():
     pool = Pool(("a", "b", "c"), ["000", "100", "010", "101", "011"])
     cube = pool.build(["a", "b"])
