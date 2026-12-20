@@ -5,6 +5,9 @@ conditions:
   - id: acyclic
     statement: '$B$ is acyclic'
     lean: '(TopologyByExample.AcyclicSpace (TopologyByExample.AttachedRay.Attachment.carrier A))'
+  - id: aspherical
+    statement: '$B$ is aspherical'
+    lean: '(TopologyByExample.AsphericalSpace (TopologyByExample.AttachedRay.Attachment.carrier A))'
   - id: rational
     statement: '$B$ is rationally acyclic'
     lean: '(TopologyByExample.RationallyAcyclicSpace (TopologyByExample.AttachedRay.Attachment.carrier A))'

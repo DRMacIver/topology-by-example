@@ -149,7 +149,9 @@ def finite_sum_claims(c):
         ]
         yield claim(name, binders, projection + "MarkerAvoids M (X × Y)", name, ["h"])
     namespace = projection + "SumCoordinates."
-    for name in ("realise_without_hfpp", "realise_with_hfpp"):
+    yield declaration("TopologyByExample.HomeoGroups.GroupAxis.Free.card_le_four")
+    for name in ("realise_without_hfpp", "realise_with_hfpp",
+                 "markedProfiles_eq_univ", "ncard_markedProfiles"):
         yield declaration(namespace + name)
     for pid, meaning in (
         ("empty-space-property", "IsEmpty X"),

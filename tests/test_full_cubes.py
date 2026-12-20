@@ -149,14 +149,13 @@ def test_catalogue_cube_replays(real_content):
         assert set(local["changes"]) | set(local["preserve"]) == (
             set(certificate["changes"]) | {"locally-connected", "finitely-generated-fundamental-group"}
         )
-        # The proposed beta-N supplier has two remaining informal signs.
-        # Check every other sign in the reduced certificate.
-        local["preserve"].remove("contains-beta-nat")
-        for p in ("coherent", "k2-space"):
-            del local["changes"][p]
-        local["changes"]["contains-beta-nat"] = (
-            "open-extension(product(closed-extension(stone-cech-naturals),unit-interval))"
-        )
-        assert replay(engine, local)["contains-beta-nat"] is False
+        full = json.loads((directory / "cube26.json").read_text())
+        assert set(full["changes"]) == set(local["changes"]) | set(local["preserve"])
+        neutral = replay(engine, full)
+        assert len(neutral) == 26 and neutral[HFPP]
+        assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
+        full["changes"]["weakly-locally-simply-connected"] = "closed-square"
+        with pytest.raises(ValueError, match="sign for weakly-locally-simply-connected"):
+            replay(engine, full)
         with pytest.raises(ValueError, match="sign"):
             replay(engine, {"base": "circle", "changes": {"finite-fundamental-group": "circle"}})
