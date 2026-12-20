@@ -781,18 +781,28 @@ class _SpaceCells:
         if lean:
             lean = f" {lean}"
         if d.family:
+            cache = site.__dict__.get("_view_family_how")
+            if cache is None:
+                cache = site.__dict__["_view_family_how"] = {}
+            key = (d.family, root, lean)
+            hit = cache.get(key)
+            if hit is not None:
+                return hit
             fv = site.family_of_value(d.family)
             when = f" when {site.when_html(fv.family, fv.when)}" if fv.when else ""
             target = site.href("family", fv.family, site.family_value_anchor(fv.id))
-            return (f'      <p class="how">Proved for every space of the family{when}: '
-                    f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
+            out = (f'      <p class="how">Proved for every space of the family{when}: '
+                   f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
+            cache[key] = out
+            return out
         return f'      <p class="how">{escape(site.how_word(cell))} for this space.{lean}</p>\n'
 
     def _recorded(self, v: Any) -> str:
         """The recorded proof of a value, with its references."""
         site, root = self.site, self.root
-        return (f'      <div class="prose">{site.body(v.body, v.path, root, shift=3 if self.member else 2)}</div>\n'
-                f'      {_proof_references(site, v, root)}\n')
+        body = site.body(v.body, v.path, root, shift=3 if self.member else 2) if v.body.strip() else ""
+        refs = _proof_references(site, v, root) if v.references else ""
+        return f'      <div class="prose">{body}</div>\n      {refs}\n'
 
     def own(self, table: Any) -> list[tuple[int, str | None, str | None]]:
         """What the native cell table does not make of the sections of the space's proofs: for

@@ -3630,24 +3630,39 @@ class Site:
     def _conditional_proof(self, sid, pid, axioms, root) -> Markup:
         from ..content import space_row
 
+        sub_cache = self.__dict__.get("_cond_proof_sub")
+        if sub_cache is None:
+            sub_cache = self.__dict__["_cond_proof_sub"] = {}
+        ctx_cache = sub_cache.get((axioms, root))
+        if ctx_cache is None:
+            ctx_cache = sub_cache[(axioms, root)] = {}
+
         def proof(space, prop, seen):
             key = (space, prop)
             if key in seen:
                 raise SiteError(f"cyclic conditional proof: {space}/{prop}")
+            hit = ctx_cache.get(key)
+            if hit is not None:
+                return hit
             d = space_row(self.c, space, axioms).derivations[prop]
             # (markup throughout: what is not markup already is escaped here)
             assertion = (f'{escape(self.arg_subject_link(space, root))} '
                          f'{escape(self.predicate(prop, d.value, subject=""))}')
             if d.asserted:
-                return (f'{assertion} (<a href="{escape(root)}{escape(self.href("space", space, "p-" + prop))}">'
-                        f'the proof</a>)')
-            steps = [f"<li>{proof(subj, p, seen | {key})}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
+                out = (f'{assertion} (<a href="{escape(root)}{escape(self.href("space", space, "p-" + prop))}">'
+                       f'the proof</a>)')
+                ctx_cache[key] = out
+                return out
+            next_seen = seen | {key}
+            steps = [f"<li>{proof(subj, p, next_seen)}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
             branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
                                d, False, {}, [])
             for subj, cid in self.step_conditions(branch_cell):
                 steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
-            return (f'{assertion} by “{escape(self.link("theorem", d.theorem, root))}”'
-                    f'<ul>{"".join(steps)}</ul>')
+            out = (f'{assertion} by “{escape(self.link("theorem", d.theorem, root))}”'
+                   f'<ul>{"".join(steps)}</ul>')
+            ctx_cache[key] = out
+            return out
 
         return Markup(proof(sid, pid, set()))
 

@@ -65,6 +65,40 @@ pub enum SolveResult {
     Unsat(Vec<Lit>),
 }
 
+/// Inline small-vector watch list: ~94% of literals in `KbIndex::zfc_space0_sat` (all ~4,800
+/// clause selector variables) have 0 or 1 watcher, so keeping up to 2 watchers inline eliminates
+/// ~9,600 heap allocations per `SatSolver::clone()` and `append_shifted_template()`.
+#[derive(Clone, Default)]
+enum WatchList {
+    #[default]
+    Empty,
+    One(usize),
+    Two(usize, usize),
+    Many(Vec<usize>),
+}
+
+impl WatchList {
+    #[inline]
+    fn push(&mut self, cid: usize) {
+        match self {
+            WatchList::Empty => *self = WatchList::One(cid),
+            WatchList::One(a) => *self = WatchList::Two(*a, cid),
+            WatchList::Two(a, b) => *self = WatchList::Many(vec![*a, *b, cid]),
+            WatchList::Many(v) => v.push(cid),
+        }
+    }
+
+    #[inline]
+    fn shifted(&self, delta: usize) -> Self {
+        match self {
+            WatchList::Empty => WatchList::Empty,
+            WatchList::One(a) => WatchList::One(*a + delta),
+            WatchList::Two(a, b) => WatchList::Two(*a + delta, *b + delta),
+            WatchList::Many(v) => WatchList::Many(v.iter().map(|&cid| cid + delta).collect()),
+        }
+    }
+}
+
 /// Incremental CDCL SAT solver with 2-watched-literals, 1-UIP learning, and UNSAT cores.
 #[derive(Clone)]
 pub struct SatSolver {
@@ -73,7 +107,7 @@ pub struct SatSolver {
     /// not one per clause); clause `cid` is `lits[starts[cid]..starts[cid + 1]]`.
     lits: Vec<Lit>,
     starts: Vec<u32>,
-    watches: Vec<Vec<usize>>, // indexed by Lit.0
+    watches: Vec<WatchList>, // indexed by Lit.0
     assigns: Vec<Val>,
     level: Vec<usize>,
     reason: Vec<Option<usize>>,
@@ -141,8 +175,8 @@ impl SatSolver {
     fn alloc_var(&mut self, is_decision: bool) -> usize {
         let v = self.num_vars;
         self.num_vars += 1;
-        self.watches.push(Vec::new());
-        self.watches.push(Vec::new());
+        self.watches.push(WatchList::Empty);
+        self.watches.push(WatchList::Empty);
         self.assigns.push(Val::Unassigned);
         self.level.push(0);
         self.reason.push(None);
@@ -201,9 +235,7 @@ impl SatSolver {
         self.starts.extend(tpl.starts[1..].iter().map(|&s| s + lits_base));
         self.watches.reserve(tpl.watches.len());
         for ws in &tpl.watches {
-            let mut shifted = Vec::with_capacity(ws.len());
-            shifted.extend(ws.iter().map(|&cid| cid + clause_base));
-            self.watches.push(shifted);
+            self.watches.push(ws.shifted(clause_base));
         }
         self.assigns.resize(self.num_vars, Val::Unassigned);
         self.level.resize(self.num_vars, 0);
@@ -425,66 +457,106 @@ impl SatSolver {
         }
     }
 
+    /// Inspect a single watched clause `cid` for falsified literal `false_lit`.
+    /// Returns `(keep_watching, conflict_cid)`.
+    #[inline]
+    fn check_watch(&mut self, cid: usize, false_lit: Lit) -> (bool, Option<usize>) {
+        let at = self.starts[cid] as usize;
+        if self.lits[at] == false_lit {
+            self.lits.swap(at, at + 1);
+        }
+        let first = self.lits[at];
+        if self.lit_val(first) == Val::True {
+            return (true, None);
+        }
+        let len = self.starts[cid + 1] as usize - at;
+        for k in 2..len {
+            let lk = self.lits[at + k];
+            if self.lit_val(lk) != Val::False {
+                self.lits.swap(at + 1, at + k);
+                self.watches[lk.not().0 as usize].push(cid);
+                return (false, None);
+            }
+        }
+        if self.lit_val(first) == Val::False {
+            (true, Some(cid))
+        } else {
+            self.enqueue(first, Some(cid));
+            (true, None)
+        }
+    }
+
     fn propagate(&mut self) -> Option<usize> {
         while self.qhead < self.trail.len() {
             let p = self.trail[self.qhead];
             self.qhead += 1;
+            let false_lit = p.not();
 
-            let mut ws = std::mem::take(&mut self.watches[p.0 as usize]);
-            let mut i = 0;
-            let mut j = 0;
-            let mut conflict = None;
-
-            while i < ws.len() {
-                let cid = ws[i];
-                i += 1;
-                let false_lit = p.not();
-                let at = self.starts[cid] as usize;
-                if self.lits[at] == false_lit {
-                    self.lits.swap(at, at + 1);
-                }
-                let first = self.lits[at];
-                if self.lit_val(first) == Val::True {
-                    ws[j] = cid;
-                    j += 1;
-                    continue;
-                }
-                // Try to find a replacement watched literal.
-                let mut found = false;
-                let len = self.starts[cid + 1] as usize - at;
-                for k in 2..len {
-                    let lk = self.lits[at + k];
-                    if self.lit_val(lk) != Val::False {
-                        self.lits.swap(at + 1, at + k);
-                        self.watches[lk.not().0 as usize].push(cid);
-                        found = true;
-                        break;
+            match std::mem::take(&mut self.watches[p.0 as usize]) {
+                WatchList::Empty => {}
+                WatchList::One(cid) => {
+                    let (keep, conflict) = self.check_watch(cid, false_lit);
+                    if keep {
+                        self.watches[p.0 as usize] = WatchList::One(cid);
+                    }
+                    if conflict.is_some() {
+                        self.qhead = self.trail.len();
+                        return conflict;
                     }
                 }
-                if found {
-                    continue;
+                WatchList::Two(c0, c1) => {
+                    let (k0, conf0) = self.check_watch(c0, false_lit);
+                    if conf0.is_some() {
+                        self.watches[p.0 as usize] = WatchList::Two(c0, c1);
+                        self.qhead = self.trail.len();
+                        return conf0;
+                    }
+                    let (k1, conf1) = self.check_watch(c1, false_lit);
+                    self.watches[p.0 as usize] = match (k0, k1) {
+                        (true, true) => WatchList::Two(c0, c1),
+                        (true, false) => WatchList::One(c0),
+                        (false, true) => WatchList::One(c1),
+                        (false, false) => WatchList::Empty,
+                    };
+                    if conf1.is_some() {
+                        self.qhead = self.trail.len();
+                        return conf1;
+                    }
                 }
-                // Keep watching `false_lit`.
-                ws[j] = cid;
-                j += 1;
-                if self.lit_val(first) == Val::False {
-                    conflict = Some(cid);
-                    // Copy remaining watches untouched.
+                WatchList::Many(mut ws) => {
+                    let mut i = 0;
+                    let mut j = 0;
+                    let mut conflict = None;
                     while i < ws.len() {
-                        ws[j] = ws[i];
-                        j += 1;
+                        let cid = ws[i];
                         i += 1;
+                        let (keep, conf) = self.check_watch(cid, false_lit);
+                        if keep {
+                            ws[j] = cid;
+                            j += 1;
+                        }
+                        if conf.is_some() {
+                            conflict = conf;
+                            while i < ws.len() {
+                                ws[j] = ws[i];
+                                j += 1;
+                                i += 1;
+                            }
+                            self.qhead = self.trail.len();
+                            break;
+                        }
                     }
-                    self.qhead = self.trail.len();
-                    break;
-                } else {
-                    self.enqueue(first, Some(cid));
+                    ws.truncate(j);
+                    self.watches[p.0 as usize] = match ws.len() {
+                        0 => WatchList::Empty,
+                        1 => WatchList::One(ws[0]),
+                        2 => WatchList::Two(ws[0], ws[1]),
+                        _ => WatchList::Many(ws),
+                    };
+                    if conflict.is_some() {
+                        return conflict;
+                    }
                 }
-            }
-            ws.truncate(j);
-            self.watches[p.0 as usize] = ws;
-            if conflict.is_some() {
-                return conflict;
             }
         }
         None
