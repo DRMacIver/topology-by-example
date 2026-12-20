@@ -763,13 +763,13 @@ def generate_appendix_spaces(content, props: list[str],
                 for cand_ax in (("diamond",), ("ch",), ("binary-souslin-tree",)):
                     try:
                         r = evaluate(content, sid, cand_ax)
-                        if all(isinstance(r.values.get(p), bool) for p in props):
+                        if all(isinstance(r.get(p), bool) for p in props):
                             ax = cand_ax
                             break
                     except Exception:
                         pass
             r = evaluate(content, sid, ax)
-            pat = "".join("1" if r.values.get(p) is True else ("0" if r.values.get(p) is False else "?") for p in props)
+            pat = "".join("1" if r.get(p) is True else ("0" if r.get(p) is False else "?") for p in props)
             bc = f"\\texttt{{{format_bitcode(pat)}}}"
             lean_mod = ""
             if isinstance(sp.lean, dict) and sp.lean.get("module"):

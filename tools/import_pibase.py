@@ -110,6 +110,8 @@ def comment_lines(front: list[str]) -> list[str]:
     """
     out = []
     for line in front:
+        if "#" not in line:
+            continue
         in_single = in_double = False
         for i, ch in enumerate(line):
             if ch == "'" and not in_double:
@@ -286,8 +288,67 @@ def _str(dumper: yaml.SafeDumper, data: str):
 
 _Dumper.add_representer(str, _str)
 
+_CDumper: type | None
+if hasattr(yaml, "CSafeDumper"):
+    class _CDumperImpl(yaml.CSafeDumper):
+        pass
+
+    _CDumperImpl.add_representer(str, _str)
+    _CDumper = _CDumperImpl
+else:
+    _CDumper = None
+
+
+def _safe_for_cdumper(obj) -> bool:
+    """True when libyaml's CSafeDumper emits byte-for-byte identical YAML to PyYAML's SafeDumper."""
+    if isinstance(obj, str):
+        if "\t" in obj or "\r" in obj:
+            return False
+        if "\n" in obj:
+            if " \n" in obj or obj.endswith(" "):
+                return False
+            for ch in obj:
+                o = ord(ch)
+                if (o < 0x20 and ch != "\n") or (0x7F <= o <= 0x9F):
+                    return False
+            return True
+        return len(obj) <= 75
+    if isinstance(obj, dict):
+        return all(isinstance(k, str) and _safe_for_cdumper(v) for k, v in obj.items())
+    if isinstance(obj, list):
+        return all(_safe_for_cdumper(v) for v in obj)
+    return True
+
 
 def dump(data, header: str) -> str:
+    if _CDumper is not None and isinstance(data, list) and data:
+        parts = [header]
+        buf: list = []
+        buf_c = True
+
+        def flush() -> None:
+            if not buf:
+                return
+            parts.append(
+                yaml.dump(
+                    buf,
+                    Dumper=_CDumper if buf_c else _Dumper,
+                    sort_keys=False,
+                    allow_unicode=True,
+                    default_flow_style=False,
+                    width=100,
+                )
+            )
+            buf.clear()
+
+        for rec in data:
+            c_ok = _safe_for_cdumper(rec)
+            if c_ok != buf_c:
+                flush()
+                buf_c = c_ok
+            buf.append(rec)
+        flush()
+        return "".join(parts)
     body = yaml.dump(
         data,
         Dumper=_Dumper,

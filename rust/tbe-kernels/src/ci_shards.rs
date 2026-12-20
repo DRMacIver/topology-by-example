@@ -207,6 +207,45 @@ impl ShardGraph {
         Ok(rank)
     }
 
+    /// Exact lexicographic topological order matching `_topo_order(nodes, deps)`.
+    pub fn topo_order_lex(&self, mask: &[bool]) -> Result<Vec<u32>, String> {
+        let mut indeg = vec![0u32; self.n];
+        let mut rev: Vec<Vec<u32>> = vec![Vec::new(); self.n];
+        let mut count = 0usize;
+        for u in 0..self.n {
+            if !mask[u] {
+                continue;
+            }
+            count += 1;
+            for &v in &self.deps[u] {
+                if mask[v as usize] {
+                    indeg[u] += 1;
+                    rev[v as usize].push(u as u32);
+                }
+            }
+        }
+        let mut heap: BinaryHeap<std::cmp::Reverse<u32>> = BinaryHeap::new();
+        for u in 0..self.n {
+            if mask[u] && indeg[u] == 0 {
+                heap.push(std::cmp::Reverse(u as u32));
+            }
+        }
+        let mut order = Vec::with_capacity(count);
+        while let Some(std::cmp::Reverse(u)) = heap.pop() {
+            order.push(u);
+            for &w in &rev[u as usize] {
+                indeg[w as usize] -= 1;
+                if indeg[w as usize] == 0 {
+                    heap.push(std::cmp::Reverse(w));
+                }
+            }
+        }
+        if order.len() != count {
+            return Err("Cycle detected in Lean module import graph".to_string());
+        }
+        Ok(order)
+    }
+
     /// Exact port of `_sim_4cpu(nodes, deps, cpu, topo_rank)`.
     pub fn sim_4cpu(&self, nodes: &[u32], topo_rank: Option<&[u32]>) -> Result<(f64, f64, f64), String> {
         if nodes.is_empty() {
@@ -903,13 +942,88 @@ pub struct PlanResult {
 
 /// Scan Lean file headers in parallel to extract top-of-file imports and line counts
 /// matching `tools/lean_ci_shards.py::_scan_header_imports` + `raw.count(b"\n") + 1`.
-pub fn scan_lean_headers(paths: &[String]) -> Result<Vec<(Vec<String>, usize)>, String> {
-    crate::par::try_map_indexed(paths, 0, 16, |p| {
-        let raw = fs::read(p).map_err(|e| format!("{p}: {e}"))?;
-        let lines_count = memchr::memchr_iter(b'\n', &raw).count() + 1;
-        let imports = scan_header_imports_bytes(&raw);
-        Ok((imports, lines_count))
+/// When `need_lines` is provided, files with `need_lines[i] == false` only read the header
+/// prefix (in 4KB chunks) and return `0` for the line count.
+pub fn scan_lean_headers(
+    paths: &[String],
+    need_lines: Option<&[bool]>,
+) -> Result<Vec<(Vec<String>, usize)>, String> {
+    let indices: Vec<usize> = (0..paths.len()).collect();
+    crate::par::try_map_indexed(&indices, 0, 16, |&i| {
+        let p = &paths[i];
+        let want_lines = need_lines.map_or(true, |nl| nl[i]);
+        if want_lines {
+            let raw = fs::read(p).map_err(|e| format!("{p}: {e}"))?;
+            let lines_count = memchr::memchr_iter(b'\n', &raw).count() + 1;
+            let imports = scan_header_imports_bytes(&raw);
+            Ok((imports, lines_count))
+        } else {
+            let imports = scan_header_imports_prefix(std::path::Path::new(p))?;
+            Ok((imports, 0))
+        }
     })
+}
+
+/// Read only the header prefix of a `.lean` file in 4KB chunks using the exact same
+/// line grammar as `scan_header_imports_bytes`.
+fn scan_header_imports_prefix(path: &std::path::Path) -> Result<Vec<String>, String> {
+    use std::io::Read;
+    let mut file = fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut buf = [0u8; 4096];
+    let mut carry: Vec<u8> = Vec::new();
+    let mut ds: Vec<String> = Vec::new();
+    let mut in_block: i32 = 0;
+
+    loop {
+        let n = file.read(&mut buf).map_err(|e| format!("{}: {e}", path.display()))?;
+        let eof = n == 0;
+        if n > 0 {
+            carry.extend_from_slice(&buf[..n]);
+        }
+        let mut start = 0usize;
+        let len = carry.len();
+        let mut done = false;
+        while start < len {
+            let nl = memchr::memchr(b'\n', &carry[start..len]);
+            let line_end = match nl {
+                Some(rel) => start + rel,
+                None if eof => len,
+                None => break,
+            };
+            let line = carry[start..line_end].strip_suffix(b"\r").unwrap_or(&carry[start..line_end]);
+            let st = trim_ascii_bytes(line);
+            if !st.is_empty() {
+                if in_block > 0 {
+                    in_block += count_pair(st, b'/', b'-') - count_pair(st, b'-', b'/');
+                    if in_block < 0 {
+                        in_block = 0;
+                    }
+                } else if st.starts_with(b"--") {
+                    // line comment
+                } else if st.starts_with(b"/-") {
+                    in_block = count_pair(st, b'/', b'-') - count_pair(st, b'-', b'/');
+                    if in_block < 0 {
+                        in_block = 0;
+                    }
+                } else if st != b"module" && st != b"prelude" {
+                    if let Some(mod_name) = match_import_line(st) {
+                        if !ds.iter().any(|s| s == mod_name) {
+                            ds.push(mod_name.to_string());
+                        }
+                    } else {
+                        done = true;
+                        break;
+                    }
+                }
+            }
+            start = if nl.is_some() { line_end + 1 } else { len };
+        }
+        if done || eof {
+            break;
+        }
+        carry.drain(..start);
+    }
+    Ok(ds)
 }
 
 fn scan_header_imports_bytes(raw: &[u8]) -> Vec<String> {

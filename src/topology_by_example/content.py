@@ -2648,7 +2648,14 @@ class Row:
 
     @property
     def values(self) -> dict[str, bool]:
-        return {p: d.value for p, d in self.derivations.items()}
+        state = self.__dict__
+        derivations = state.get("derivations")
+        if derivations is not None:
+            return {p: d.value for p, d in derivations.items()}
+        given, result, _, _ = state["_native"]
+        out = {p: d.value for p, d in given.items()}
+        out.update(result.min_status_values(-128))
+        return out
 
     def get(self, prop: str) -> bool | None:
         known = self.known(prop)

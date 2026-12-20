@@ -1511,11 +1511,18 @@ pub fn parse_lean_files(
 
 /// Parallel Lean header scanner (`tools/lean_ci_shards.py::_build_graph`).
 #[pyfunction]
+#[pyo3(signature = (paths, need_lines=None))]
 pub fn scan_lean_headers(
     py: Python<'_>,
     paths: Vec<String>,
+    need_lines: Option<Vec<bool>>,
 ) -> PyResult<Vec<(Vec<String>, usize)>> {
-    py.detach(|| tbe_kernels::ci_shards::scan_lean_headers(&paths))
+    if let Some(ref nl) = need_lines {
+        if nl.len() != paths.len() {
+            return Err(PyValueError::new_err("need_lines length mismatch"));
+        }
+    }
+    py.detach(|| tbe_kernels::ci_shards::scan_lean_headers(&paths, need_lines.as_deref()))
         .map_err(PyValueError::new_err)
 }
 
@@ -1604,6 +1611,58 @@ pub fn sim_ci_4cpu(
         rcp: vec![0.0; n],
     };
     py.detach(|| graph.sim_4cpu(&nodes, None))
+        .map_err(PyValueError::new_err)
+}
+
+/// Native single-wave CP-first packer (`tools/lean_ci_shards.py::_pack_wave_cp_first`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn pack_ci_wave(
+    py: Python<'_>,
+    deps: Vec<Vec<u32>>,
+    rdeps: Vec<Vec<u32>>,
+    cpu: Vec<f64>,
+    rcp: Vec<f64>,
+    rem: Vec<u32>,
+    done: Vec<u32>,
+    speeds: Vec<f64>,
+    budget: f64,
+    max_dup: f64,
+) -> PyResult<(Vec<Vec<u32>>, Vec<u32>)> {
+    let n = cpu.len();
+    let mut rem_mask = vec![false; n];
+    for &u in &rem {
+        rem_mask[u as usize] = true;
+    }
+    let mut done_mask = vec![false; n];
+    for &u in &done {
+        done_mask[u as usize] = true;
+    }
+    let graph = tbe_kernels::ci_shards::ShardGraph { n, deps, rdeps, cpu, rcp };
+    py.detach(|| graph.pack_wave_cp_first(&rem_mask, &done_mask, &speeds, budget, max_dup, None))
+        .map_err(PyValueError::new_err)
+}
+
+/// Native lexicographic topological order (`tools/lean_ci_shards.py::_topo_order`).
+#[pyfunction]
+pub fn topo_order_ci(
+    py: Python<'_>,
+    deps: Vec<Vec<u32>>,
+    nodes: Vec<u32>,
+) -> PyResult<Vec<u32>> {
+    let n = deps.len();
+    let mut mask = vec![false; n];
+    for &u in &nodes {
+        mask[u as usize] = true;
+    }
+    let graph = tbe_kernels::ci_shards::ShardGraph {
+        n,
+        deps,
+        rdeps: vec![Vec::new(); n],
+        cpu: vec![0.0; n],
+        rcp: vec![0.0; n],
+    };
+    py.detach(|| graph.topo_order_lex(&mask))
         .map_err(PyValueError::new_err)
 }
 

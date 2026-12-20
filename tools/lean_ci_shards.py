@@ -59,9 +59,11 @@ except Exception:
 
 _NATIVE_SCAN_HEADERS = getattr(_NATIVE_QUERY, "scan_lean_headers", None)
 _NATIVE_PLAN_WAVES = getattr(_NATIVE_QUERY, "plan_ci_waves", None)
+_NATIVE_PACK_WAVE = getattr(_NATIVE_QUERY, "pack_ci_wave", None)
+_NATIVE_TOPO_ORDER = getattr(_NATIVE_QUERY, "topo_order_ci", None)
 _NATIVE_STAT_FP = getattr(_NATIVE_QUERY, "stat_fingerprint", None)
 _GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = {}
-_WAVE_INDEX_CACHE: dict[tuple[int, int, int], tuple[list[str], dict[str, int], list[list[int]], list[list[int]]]] = {}
+_GRAPH_INDEX_CACHE: dict[int, tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]] = {}
 _TOPO_CACHE: dict[tuple[int, int], list[str]] = {}
 
 IMPORT_LINE_RE = re.compile(
@@ -256,20 +258,24 @@ def _build_graph(
     timings = known_timings or {}
 
     if _NATIVE_SCAN_HEADERS is not None and len(mod_to_path) >= 32:
-        uncached: list[tuple[str, str, tuple[int, int]]] = []
+        uncached: list[tuple[str, str, tuple[int, int], bool]] = []
         for m, p in mod_to_path.items():
             key = os.fspath(p)
             st = os.stat(key)
             stamp = (st.st_mtime_ns, st.st_size)
+            need_lines = m not in timings
             hit = _FILE_SCANS.get(key)
-            if hit is not None and hit[0] == stamp:
+            if hit is not None and hit[0] == stamp and (not need_lines or hit[2] > 0):
                 imps, lines_map[m] = hit[1], hit[2]
                 raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
             else:
-                uncached.append((m, key, stamp))
+                uncached.append((m, key, stamp, need_lines))
         if uncached:
-            scanned = _NATIVE_SCAN_HEADERS([key for _, key, _ in uncached])
-            for (m, key, stamp), (imps_list, nlines) in zip(uncached, scanned):
+            scanned = _NATIVE_SCAN_HEADERS(
+                [key for _, key, _, _ in uncached],
+                [nl for _, _, _, nl in uncached],
+            )
+            for (m, key, stamp, _), (imps_list, nlines) in zip(uncached, scanned):
                 imps_f = frozenset(imps_list)
                 _FILE_SCANS[key] = (stamp, imps_f, nlines)
                 lines_map[m] = nlines
@@ -328,6 +334,12 @@ def _load_graph(
         hit = _GRAPH_CACHE.get(cache_key)
         if hit is not None and hit[0] == fp:
             _, m2p, rglobs, reach, deps, rdeps, lmap = hit
+            timings = known_timings or {}
+            missing_lines = [m for m in reach if lmap.get(m, 0) <= 0 and m not in timings]
+            if missing_lines:
+                for m in missing_lines:
+                    _, nl = _file_imports_and_lines(m2p[m])
+                    lmap[m] = nl
             return (
                 dict(m2p),
                 set(rglobs),
@@ -390,12 +402,50 @@ def _closure(
     return out
 
 
+def _graph_index(
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]] | None = None,
+) -> tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]:
+    """Cached integer index for a full ``deps`` graph (for native kernels)."""
+    key = id(deps)
+    hit = _GRAPH_INDEX_CACHE.get(key)
+    if hit is not None and len(hit[0]) == len(deps):
+        all_names, idx_of, deps_i, rdeps_i = hit
+        if rdeps is not None and rdeps_i is None:
+            rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+            _GRAPH_INDEX_CACHE[key] = (all_names, idx_of, deps_i, rdeps_i)
+        return all_names, idx_of, deps_i, rdeps_i
+    all_names = sorted(deps)
+    idx_of = {u: i for i, u in enumerate(all_names)}
+    deps_i = [[idx_of[v] for v in deps[u] if v in idx_of] for u in all_names]
+    rdeps_i = (
+        [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+        if rdeps is not None
+        else None
+    )
+    if len(all_names) >= 100:
+        if len(_GRAPH_INDEX_CACHE) >= 8:
+            _GRAPH_INDEX_CACHE.clear()
+        _GRAPH_INDEX_CACHE[key] = (all_names, idx_of, deps_i, rdeps_i)
+    return all_names, idx_of, deps_i, rdeps_i
+
+
 def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
     if len(nodes) == len(deps) and len(nodes) >= 100:
         ck = (id(deps), len(nodes))
         cached = _TOPO_CACHE.get(ck)
         if cached is not None and len(cached) == len(nodes):
             return list(cached)
+    if _NATIVE_TOPO_ORDER is not None and len(nodes) >= 100 and len(deps) >= len(nodes):
+        all_names, idx_of, deps_i, _ = _graph_index(deps)
+        if all(u in idx_of for u in nodes):
+            order_i = _NATIVE_TOPO_ORDER(deps_i, [idx_of[u] for u in nodes])
+            order = [all_names[i] for i in order_i]
+            if len(nodes) == len(deps):
+                if len(_TOPO_CACHE) >= 8:
+                    _TOPO_CACHE.clear()
+                _TOPO_CACHE[(id(deps), len(nodes))] = list(order)
+            return order
     # (the order of a node's dependants does not matter: the heap orders the free nodes by name)
     indeg: dict[str, int] = {}
     rev: dict[str, list[str]] = defaultdict(list)
@@ -1049,6 +1099,25 @@ def _pack_wave_cp_first(
     topo_rank: dict[str, int] | None = None,
 ) -> tuple[list[set[str]], set[str]]:
     """Pack one wave using critical-path-first bounded-overlap scheduling."""
+    if (
+        _NATIVE_PACK_WAVE is not None
+        and eff_cores == EFF_CORES_PER_RUNNER
+        and topo_rank is None
+        and len(rem) >= 100
+        and len(deps) >= len(rem)
+    ):
+        all_names, idx_of, deps_i, rdeps_i = _graph_index(deps, rdeps)
+        assert rdeps_i is not None
+        if all(u in idx_of for u in rem) and all(u in idx_of for u in done):
+            cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+            rcp_i = [float(rcp.get(u, 0.0)) for u in all_names]
+            rem_i = [idx_of[u] for u in rem]
+            done_i = [idx_of[u] for u in done]
+            wn_i, wd_i = _NATIVE_PACK_WAVE(
+                deps_i, rdeps_i, cpu_i, rcp_i, rem_i, done_i,
+                [float(s) for s in speeds], float(budget), float(max_dup),
+            )
+            return [{all_names[x] for x in w} for w in wn_i], {all_names[x] for x in wd_i}
     if topo_rank is None:
         topo_rank = {u: idx for idx, u in enumerate(_topo_order(rem, deps))}
     k = len(speeds)
@@ -1326,19 +1395,14 @@ def _plan_remaining_waves(
 
     if _NATIVE_PLAN_WAVES is not None:
         all_set = rem0 | done0 | base_merge_set
-        wkey = (id(deps), id(rdeps), len(all_set))
-        cached_idx = _WAVE_INDEX_CACHE.get(wkey)
-        if cached_idx is not None and len(cached_idx[1]) == len(all_set) and all_set <= cached_idx[1].keys():
-            all_names, idx_of, deps_i, rdeps_i = cached_idx
+        if len(deps) >= len(all_set) and all_set <= deps.keys():
+            all_names, idx_of, deps_i, rdeps_i = _graph_index(deps, rdeps)
+            assert rdeps_i is not None
         else:
             all_names = sorted(all_set)
             idx_of = {u: i for i, u in enumerate(all_names)}
             deps_i = [[idx_of[v] for v in deps.get(u, ()) if v in idx_of] for u in all_names]
             rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
-            if len(all_names) >= 100:
-                if len(_WAVE_INDEX_CACHE) >= 8:
-                    _WAVE_INDEX_CACHE.clear()
-                _WAVE_INDEX_CACHE[wkey] = (all_names, idx_of, deps_i, rdeps_i)
         cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
         rcp_i = [float(rcp.get(u, 0.0)) for u in all_names]
         rem0_i = [idx_of[u] for u in rem0]
