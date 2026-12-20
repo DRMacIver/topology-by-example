@@ -455,13 +455,20 @@ def test_sparse_named_witnesses_link_to_their_solution_proofs(built):
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
-    for sid in c.spaces:
-        # (the ids of the page once, not a search of the page for each property)
-        ids = set(re.findall(r'id="p-([^"]*)"', space_html(built, sid)))
-        for pid in c.main_properties:
-            assert pid in ids, (sid, pid)
-        for cell in built.site.shown_facts[sid]:
-            assert cell.property in ids, (sid, cell.property)
+    main_props = list(c.main_properties)
+    scans = built.site.scans
+    shown_facts = built.site.shown_facts
+    for sid, sp in c.spaces.items():
+        if sp.family is None:
+            ids = scans[f"spaces/{sid}.html"].ids
+            prefix = "p-"
+        else:
+            ids = scans[f"families/{sp.family}.html"].ids
+            prefix = f"m-{sid}-p-"
+        for pid in main_props:
+            assert f"{prefix}{pid}" in ids, (sid, pid)
+        for cell in shown_facts[sid]:
+            assert f"{prefix}{cell.property}" in ids, (sid, cell.property)
 
 
 def _facts_listed(html: str) -> list[str]:
@@ -475,17 +482,29 @@ def test_facts_section_follows_the_scope_rule(built):
     theorems), its directly proved negative and independent facts, and the open questions a recorded problem asks, in
     the order of content.facts."""
     c = built.site.c
+    by_space: dict[str, list] = {sid: [] for sid in c.spaces}
+    for cell in built.site.fact_cells:
+        if cell.space in by_space:
+            by_space[cell.space].append(cell)
+    standalone = [sid for sid, sp in c.spaces.items() if sp.family is None]
+    standalone_listed = dict(
+        zip(
+            standalone,
+            _query.site_facts_listed([str(built.out / "spaces" / f"{sid}.html") for sid in standalone]),
+            strict=True,
+        )
+    )
     seen_negative_derived = False
-    for sid in c.spaces:
-        html = space_html(built, sid)
+    for sid, sp in c.spaces.items():
+        listed = standalone_listed[sid] if sp.family is None else _facts_listed(space_html(built, sid))
         want = []
-        for cell in facts(c, sid):
+        for cell in by_space[sid]:
             direct = cell.derivation is not None and cell.derivation.asserted
             if cell.value in ("true", "independent") or (cell.value == "false" and direct) or cell.explained:
                 want.append(cell.property)
             elif cell.value == "false":
                 seen_negative_derived = True
-        assert _facts_listed(html) == want, sid
+        assert listed == want, sid
     assert seen_negative_derived  # the rule is not vacuous (e.g. the lexicographic square is not finite)
 
 
@@ -537,25 +556,59 @@ def test_references_sections_match_record_references(built, content):
     checked = 0
     spaces_seen = []
     content = built.site.c
+    records = []
+    jobs = []
+    family_spaces = []
     for rec in iter_records(content):
         kind = type(rec).__name__
-        refs = record_references(rec, ctx)
         if kind in ("Value", "SpaceResult", "FamilyValue", "FamilyResult"):
             continue  # shown with the proof or the result (below)
         if kind == "Space":
-            html = space_html(built, rec.id)
-            # a value's references are shown with its proof (checked here, with the page in hand)
-            for pid, v in rec.values.items():
-                sec = _section_at(html, f'<section class="cell-detail" id="p-{pid}"')
-                assert sec.count('<div class="proof-refs">') == (1 if record_references(v, ctx) else 0), (rec.id, pid)
-            for rid, r in rec.results.items():
-                sec = _section_at(html, f'<section class="result-detail" id="r-{rid}"')
-                assert sec.count('<div class="proof-refs">') == (1 if record_references(r, ctx) else 0), (rec.id, rid)
             spaces_seen.append(rec.id)
+            if rec.family is not None:
+                family_spaces.append(rec)
+                continue
+            path = str(built.out / "spaces" / f"{rec.id}.html")
+            openings = [f'<section class="cell-detail" id="p-{pid}"' for pid in rec.values]
+            openings += [f'<section class="result-detail" id="r-{rid}"' for rid in rec.results]
         elif kind == "Slice":
-            html = (built.out / built.site.page_path("slice", rec.id)).read_text(encoding="utf-8")
+            path = str(built.out / built.site.page_path("slice", rec.id))
+            openings = []
         else:
-            html = (built.out / kinds[kind] / f"{rec.id}.html").read_text(encoding="utf-8")
+            path = str(built.out / kinds[kind] / f"{rec.id}.html")
+            openings = []
+        records.append((rec, kind))
+        jobs.append((path, openings))
+
+    inspected = _query.site_references_inspect(jobs)
+    for (rec, kind), (items, counts) in zip(records, inspected, strict=True):
+        if kind == "Space":
+            idx = 0
+            for pid, v in rec.values.items():
+                assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                idx += 1
+            for rid, r in rec.results.items():
+                assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                idx += 1
+        refs = record_references(rec, ctx)
+        if not refs:
+            assert items is None, rec.id
+            continue
+        assert items is not None and len(items) == len(refs), rec.id
+        for item, r in zip(items, refs):
+            assert r.locator in item, (rec.id, item)
+            if r.source == "steen-seebach-2e":
+                assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
+        checked += 1
+    for rec in family_spaces:
+        html = space_html(built, rec.id)
+        for pid, v in rec.values.items():
+            sec = _section_at(html, f'<section class="cell-detail" id="p-{pid}"')
+            assert sec.count('<div class="proof-refs">') == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+        for rid, r in rec.results.items():
+            sec = _section_at(html, f'<section class="result-detail" id="r-{rid}"')
+            assert sec.count('<div class="proof-refs">') == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+        refs = record_references(rec, ctx)
         items = _ref_items(html)
         if not refs:
             assert items is None, rec.id

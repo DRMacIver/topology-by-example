@@ -37,8 +37,8 @@ if TYPE_CHECKING:
 
 #: environment variable giving the default number of processes for a site build
 JOBS_ENV = "TBX_SITE_JOBS"
-#: the most processes a build uses by default (beyond this the serial work dominates)
-MAX_DEFAULT_JOBS = 12
+#: the most processes a build uses by default (beyond this fork/IPC overhead outweighs gains)
+MAX_DEFAULT_JOBS = 4
 #: a build with fewer pages renders them in its own process unless a number of jobs is given
 PARALLEL_MIN_PAGES = 200
 
@@ -150,7 +150,9 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
         # every page starts from the state the parent had before rendering, so that what a page
         # records does not depend on which pages this worker rendered before it
         for name, items in base.items():
-            setattr(ex, name, list(items))
+            cur = getattr(ex, name)
+            if cur or items:
+                setattr(ex, name, list(items))
         if site.is_view_page(template):
             # what the page records, it records while its view is made
             views.append((len(out), (path, template, args())))
@@ -160,10 +162,11 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
         added = {}
         for name, items in base.items():
             now = getattr(ex, name)
-            if now[:len(items)] != items:
-                raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
-            if len(now) > len(items):
-                added[name] = now[len(items):]
+            n_base = len(items)
+            if len(now) != n_base or (n_base and now[:n_base] != items):
+                if now[:n_base] != items:
+                    raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
+                added[name] = now[n_base:]
         out.append(RenderedPage(path, scan, added))
     if views:
         # a forked process has no thread pool: the worker's pages are rendered one by one
@@ -174,7 +177,7 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
 
 def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
     """Consecutive chunks of page indices, small enough to share the work out evenly."""
-    size = max(1, min(16, len(indices) // (jobs * 8)))
+    size = max(1, min(256, len(indices) // (jobs * 8)))
     return [indices[i:i + size] for i in range(0, len(indices), size)]
 
 

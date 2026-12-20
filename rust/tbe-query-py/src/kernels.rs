@@ -1502,3 +1502,20 @@ pub fn copy_tree(py: Python<'_>, src: &str, dst: &str) -> PyResult<()> {
     py.detach(|| tbe_kernels::par::copy_tree(&s, &d))
         .map_err(PyValueError::new_err)
 }
+
+/// Parallel extraction of `<ul class="facts-list">` links from built space HTML pages.
+#[pyfunction]
+pub fn site_facts_listed(py: Python<'_>, paths: Vec<String>) -> PyResult<Vec<Vec<String>>> {
+    py.detach(|| tbe_kernels::readertext::facts_listed_of_files(&paths))
+        .map_err(PyValueError::new_err)
+}
+
+/// Parallel extraction of reference-section items and proof-refs section counts from built HTML pages.
+#[pyfunction]
+pub fn site_references_inspect(
+    py: Python<'_>,
+    jobs: Vec<(String, Vec<String>)>,
+) -> PyResult<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>> {
+    py.detach(|| tbe_kernels::readertext::references_of_files(&jobs))
+        .map_err(PyValueError::new_err)
+}

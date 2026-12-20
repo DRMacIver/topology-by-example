@@ -148,6 +148,118 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
     })
 }
 
+/// Extract `href="#p-([a-z0-9-]+)"` entries from the first `<ul class="facts-list">...</ul>`.
+pub fn facts_listed(html: &str) -> Vec<String> {
+    const OPEN: &str = "<ul class=\"facts-list\">";
+    const CLOSE: &str = "</ul>";
+    const HREF: &str = "href=\"#p-";
+    let Some(start) = html.find(OPEN) else { return Vec::new() };
+    let after = &html[start + OPEN.len()..];
+    let Some(end) = after.find(CLOSE) else { return Vec::new() };
+    let mut block = &after[..end];
+    let mut out = Vec::new();
+    while let Some(i) = block.find(HREF) {
+        let rest = &block[i + HREF.len()..];
+        let len = rest
+            .bytes()
+            .take_while(|&b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            .count();
+        if len > 0 && rest.as_bytes().get(len) == Some(&b'"') {
+            out.push(rest[..len].to_string());
+        }
+        block = &rest[len..];
+    }
+    out
+}
+
+/// Parallel [`facts_listed`] over a slice of file paths.
+pub fn facts_listed_of_files(paths: &[String]) -> Result<Vec<Vec<String>>, String> {
+    crate::par::try_map_indexed(paths, 0, 16, |p| {
+        let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+        Ok(facts_listed(&html))
+    })
+}
+
+/// Strip HTML tags (replacing with empty string, matching `re.sub(r"<[^>]+>", "", s)`) and unescape
+/// basic HTML character references.
+fn strip_tags_unescape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(i) = rest.find(['<', '&']) {
+        out.push_str(&rest[..i]);
+        rest = &rest[i..];
+        if rest.starts_with('<') {
+            match rest[1..].find('>') {
+                Some(j) if j > 0 => rest = &rest[j + 2..],
+                _ => {
+                    out.push('<');
+                    rest = &rest[1..];
+                }
+            }
+        } else if let Some((ch, len)) = entity(rest) {
+            out.push(ch);
+            rest = &rest[len..];
+        } else {
+            out.push('&');
+            rest = &rest[1..];
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Reference section items and (optionally) per-section `proof-refs` counts for a built page.
+pub fn references_inspect(
+    html: &str,
+    check_sections: &[String],
+) -> (Option<Vec<String>>, Vec<Option<usize>>) {
+    const REFS_OPEN: &str = "<section class=\"references\" aria-labelledby=\"refs-h\">";
+    let items = if let Some(start) = html.find(REFS_OPEN) {
+        let after = &html[start + REFS_OPEN.len()..];
+        if let Some(end) = after.find("</section>") {
+            let mut body = &after[..end];
+            let mut list = Vec::new();
+            while let Some(li_start) = body.find("<li>") {
+                let inner = &body[li_start + 4..];
+                let Some(li_end) = inner.find("</li>") else { break };
+                list.push(strip_tags_unescape(&inner[..li_end]));
+                body = &inner[li_end + 5..];
+            }
+            Some(list)
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
+    let counts = if check_sections.is_empty() {
+        Vec::new()
+    } else {
+        check_sections
+            .iter()
+            .map(|opening| {
+                let start = html.find(opening.as_str())?;
+                let after = &html[start + opening.len()..];
+                let end = after.find("</section>")?;
+                let sec = &html[start..start + opening.len() + end + "</section>".len()];
+                Some(sec.matches("<div class=\"proof-refs\">").count())
+            })
+            .collect()
+    };
+    (items, counts)
+}
+
+/// Parallel [`references_inspect`] over `(path, section_openings)` pairs.
+pub fn references_of_files(
+    jobs: &[(String, Vec<String>)],
+) -> Result<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>, String> {
+    crate::par::try_map_indexed(jobs, 0, 16, |(p, openings)| {
+        let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+        Ok(references_inspect(&html, openings))
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
