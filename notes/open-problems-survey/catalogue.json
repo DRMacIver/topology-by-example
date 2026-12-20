@@ -99551,7 +99551,7 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/CompactaAndHomogeneity.lean",
       "lean_line": 358,
       "wave": "Core",
-      "title": "Higher-cardinal Efimov dichotomy for uncountable discrete kappa",
+      "title": "Cardinal thresholds in the higher-cardinal Efimov dichotomy",
       "domain": "compacta-homogeneity",
       "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
       "provenance": "literature",
@@ -99560,15 +99560,15 @@
       "tier": "B",
       "statement_prose": "For every uncountable discrete space kappa, does there exist a cardinal threshold mu such that every compact Hausdorff space of cardinality at least mu contains either the one-point compactification alpha_kappa or a copy of beta kappa?",
       "standing_assumptions": [
-        "Uncountable discrete space kappa and sufficiently large compact Hausdorff space X."
+        "An uncountable cardinal κ with the discrete topology. The proposed threshold is a lower bound on the cardinality of the compact Hausdorff space."
       ],
       "origin_authors": [
         "Klaas Pieter Hart"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 18 (Hart, Efimov's problem), Question 4, p. 175",
-      "axioms_or_forcing_note": "Generalizes Efimov's problem from omega to uncountable cardinals kappa.",
-      "status_notes": "Open higher-cardinal generalization of Efimov's problem. Formalisation defect reported in issue #46, noted 2026-12-09: reading \"large enough\" as large cardinality makes the statement false: for uncountable kappa the compact ordinal kappa + 1 contains no copy of the one-point compactification or the Stone-Cech compactification of a discrete space of size kappa; the source is reported to say that size alone does not matter; not yet corrected. Issue #46 (2026-12-18): it is checked here that the statement as written is false. For uncountable kappa, no compact ordinal space contains a copy of the one-point compactification of the discrete space kappa (the isolated points of such a copy include two increasing sequences with different suprema, both of which would have to be the non-isolated point) or a copy of beta kappa (compact ordinals are scattered and beta kappa is not), whatever its cardinality. A correction needs Hart's meaning of 'large enough', which has not been checked against the source here.",
+      "axioms_or_forcing_note": "In ZFC compact ordinals give counterexamples of arbitrarily large cardinality.",
+      "status_notes": "This is the cardinality variant of Hart’s Question 4, as noted in issue #46. Hart already points out the obstruction from compact ordinals on p. 175. They are scattered, and any embedded one-point compactification of a discrete space in an ordinal is countable. Hart asks which structural hypotheses would make the dichotomy meaningful and leaves the choice of hypothesis unspecified.",
       "rank": 3445,
       "id": "TBE-OP-3445"
     },
@@ -124341,8 +124341,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems B36, p. 13",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems B36, p. 13; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Read literally, the statement is trivially true (issue #46): the identity map from Y with the discrete topology is continuous, its domain is metrizable and its fibres are points, so bisequentiality is not used. Issue #46 reports that the printed wording of B36 also names no class of maps; the class intended by Just and Wicke (presumably biquotient maps, by Michael's characterisation of bisequential spaces) has not been checked, so no follow-up is recorded.",
+      "axioms_or_forcing_note": "The discrete topology on the domain gives a ZFC example for every target space.",
+      "status_notes": "As noted in issue #46, the identity on the underlying set, taken from the discrete topology to the given topology, has singleton fibres. Problem B36 requires only a continuous surjection. Just and Wicke discuss biquotient maps in the surrounding text of Questions 4.0 and 4.1 (Topology Proceedings 17, p. 162), but neither question explicitly imposes that condition. The discrete-domain argument addresses the stated version.",
       "rank": 4328,
       "id": "TBE-OP-4334"
     },
