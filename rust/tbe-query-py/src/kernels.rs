@@ -1500,6 +1500,122 @@ fn parsed_module_to_py(
     Ok(out.into_pyobject(py)?.into_any().unbind())
 }
 
+/// Rust-owned collection of parsed Lean modules (`parse_lean_library`), passed directly
+/// into `LeanPages` without round-tripping 200k declarations/items back through Python.
+#[pyclass(name = "LeanLibrary")]
+pub struct PyLeanLibrary {
+    pub modules: std::sync::Arc<Vec<tbe_kernels::leanparse::ParsedModule>>,
+}
+
+fn parsed_module_ref_to_py(
+    py: Python<'_>,
+    m: &tbe_kernels::leanparse::ParsedModule,
+    release_nondef_proofs: bool,
+) -> PyResult<Py<PyAny>> {
+    use pyo3::types::{PyList, PyString};
+    use tbe_kernels::leanparse::ParsedItem;
+
+    let empty_opens = PyTuple::empty(py);
+    let items = PyList::empty(py);
+    let release = release_nondef_proofs && !m.certificate_mode;
+    for it in &m.items {
+        match it {
+            ParsedItem::Doc { text, line } => {
+                items.append((0u8, text.as_str(), *line))?;
+            }
+            ParsedItem::Context {
+                text,
+                line,
+                namespace,
+                opens,
+            } => {
+                let ns = PyString::intern(py, namespace);
+                let opens_t = if opens.is_empty() {
+                    empty_opens.clone()
+                } else {
+                    PyTuple::new(py, opens)?
+                };
+                items.append((1u8, text.as_str(), *line, ns, opens_t))?;
+            }
+            ParsedItem::Decl(d) => {
+                let kind = PyString::intern(py, &d.kind);
+                let ns = PyString::intern(py, &d.namespace);
+                let opens_t = if d.opens.is_empty() {
+                    empty_opens.clone()
+                } else {
+                    PyTuple::new(py, &d.opens)?
+                };
+                let is_def = matches!(d.kind.as_str(), "def" | "abbrev" | "opaque");
+                let proof_obj: Py<PyAny> = if release && !is_def {
+                    // Boolean marker: True -> RELEASED, False -> None (avoids allocating
+                    // ~190k Python strings that Site immediately releases).
+                    d.proof.is_some().into_pyobject(py)?.to_owned().into_any().unbind()
+                } else {
+                    d.proof.as_deref().into_pyobject(py)?.into_any().unbind()
+                };
+                let subject_obj: Py<PyAny> = match &d.subject {
+                    Some((a, b)) => (a.as_str(), b.as_str()).into_pyobject(py)?.into_any().unbind(),
+                    None => py.None(),
+                };
+                items.append((
+                    2u8,
+                    kind,
+                    d.name.as_deref(),
+                    d.anchor.as_str(),
+                    d.line,
+                    ns,
+                    opens_t,
+                    d.doc.as_deref(),
+                    d.statement.as_str(),
+                    proof_obj,
+                    d.label.as_deref(),
+                    subject_obj,
+                ))?;
+            }
+        }
+    }
+    let out = (
+        m.name.as_str(),
+        m.path.as_str(),
+        &m.imports,
+        items,
+        m.role,
+        m.certificate_mode,
+        &m.endpoints,
+        m.source_sha256.as_str(),
+    );
+    Ok(out.into_pyobject(py)?.into_any().unbind())
+}
+
+/// Read, SHA-256 hash, and parse Lean modules in parallel, returning `(LeanLibrary, raw_modules)`.
+#[pyfunction]
+#[pyo3(signature = (jobs, release_nondef_proofs=false))]
+pub fn parse_lean_library(
+    py: Python<'_>,
+    jobs: Vec<(String, String, String, Option<Vec<String>>)>,
+    release_nondef_proofs: bool,
+) -> PyResult<(Py<PyLeanLibrary>, Vec<Py<PyAny>>)> {
+    let rust_jobs: Vec<tbe_kernels::leanparse::FileJob> = jobs
+        .into_iter()
+        .map(|(file_path, name, repo_rel, endpoints)| tbe_kernels::leanparse::FileJob {
+            file_path,
+            name,
+            repo_rel,
+            endpoints,
+        })
+        .collect();
+    let parsed = py
+        .detach(|| tbe_kernels::leanparse::parse_files_parallel(&rust_jobs))
+        .map_err(PyValueError::new_err)?;
+    let arc = std::sync::Arc::new(parsed);
+    let mut out = Vec::with_capacity(arc.len());
+    for m in arc.iter() {
+        out.push(parsed_module_ref_to_py(py, m, release_nondef_proofs)?);
+    }
+    let lib = Py::new(py, PyLeanLibrary { modules: arc })?;
+    Ok((lib, out))
+}
+
 /// Parse a single Lean module string (`lean_pages.parse_module`).
 #[pyfunction]
 #[pyo3(signature = (text, name, path, endpoints=None))]

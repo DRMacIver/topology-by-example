@@ -974,7 +974,10 @@ class Site:
         # Only a module's own page shows its proofs: each is read again when that page renders
         # (the native renderer keeps them, for it renders the module pages here).
         if NATIVE_LEAN_PAGES and self.lean_modules:
-            self._native_lean_proofs = native.lean_proofs(self)
+            if all("_native_lib" in m.__dict__ and not m.compact and not m.certificate_mode for m in self.lean_modules):
+                self._native_lean_proofs = True
+            else:
+                self._native_lean_proofs = native.lean_proofs(self)
         for m in self.lean_modules:
             m.release_proofs()
 
@@ -1300,6 +1303,12 @@ class Site:
                 _links_thread.start()
                 self._links_thread = (_links_thread, _bodies, _links_box, _links_err)
             meanwhile()
+            # Overlap CardinalTables + read-only caches while waiting for derived_case_table
+            # and study processes on the other cores (none of these read axiom cases).
+            self.cardinals = cardinals_done()
+            cardinals_done = None
+            _ = self.implications
+            _ = self.lean_decl_hrefs
             for part, cases_done in zip(parts, waits):
                 done = cases_done()
                 adopt_derived_cases(c, part, derived_case_table(c, part) if done is None else done[0])
@@ -1308,7 +1317,8 @@ class Site:
         # facts (values of secondary properties): all of them can be premises of a derivation
         self.fact_cells = all_facts(c)
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
-        self.cardinals = cardinals_done()
+        if cardinals_done is not None:
+            self.cardinals = cardinals_done()
         self._compute_facts()
         self._proofs_aside = self._conditional_proofs_aside()
         # --strict checks each published study's coordinates, not unrelated profile gaps.
@@ -3521,13 +3531,16 @@ class Site:
         parse_cache = None
         if os.environ.get("TBX_SITE_CACHE", "1") != "0" and self.lean_dir == CONTENT_DIR.resolve().parent / "lean":
             parse_cache = CONTENT_DIR.resolve().parent / "work" / "site-cache" / "lean-parse.pkl"
-        self.lean_modules = load_library(self.lean_dir, self.repo_root, parse_cache=parse_cache)
+        self.lean_modules = load_library(
+            self.lean_dir, self.repo_root, parse_cache=parse_cache, release_nondef_proofs=NATIVE_LEAN_PAGES
+        )
         for m in self.lean_modules:
             self.lean_module[m.name] = m
+            is_cc = is_content_check_module(m.name)
             for d in m.decls:
                 if d.name:
                     self.lean_decl.setdefault(d.name, (m, d))
-                if is_content_check_module(m.name) and d.subject is not None:
+                if is_cc and d.subject is not None:
                     self.check_anchor[d.subject] = (m.page, d.anchor)
 
     def _compact_lean_modules(self) -> None:
@@ -7626,6 +7639,10 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     with contextlib.ExitStack() as frozen:
         frozen.callback(gc.unfreeze)
         site.prepare_output(scan_resources)
+        # Compact duplicate links in Rust before IPC/check_output: mode 2 (per-dir + self-link
+        # verification) for non-cached full builds, mode 1 (per-page dedup) for incremental cache.
+        if jobs != 1:
+            site._compact_links_mode = 1 if use_cache else 2
         if jobs != 1 and parallel.start_method() == "fork":
             # Warm read-only caches once before forking so every rendering worker shares them via
             # copy-on-write instead of rebuilding Lean decl hrefs, near-space rows, implications,

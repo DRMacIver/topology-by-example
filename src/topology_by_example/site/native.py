@@ -127,8 +127,24 @@ def lean_data(site: Site) -> str:
         })
     source_rel = {}
     if not cfg.source_base_url:
+        out_str = str(site.out)
+        root_dir = site.repo_root
+        dir_rel: dict[str, str] = {}
         for m in site.lean_modules:
-            source_rel[m.path] = Path(os.path.relpath(site.repo_root / m.path, site.out)).as_posix()
+            p = m.path
+            slash = p.rfind("/")
+            parent = p[:slash] if slash >= 0 else ""
+            base = p[slash + 1:] if slash >= 0 else p
+            rel_parent = dir_rel.get(parent)
+            if rel_parent is None:
+                rel_parent = Path(os.path.relpath(root_dir / parent if parent else root_dir, out_str)).as_posix()
+                dir_rel[parent] = rel_parent
+            source_rel[p] = base if rel_parent == "." else f"{rel_parent}/{base}"
+    title_plain = {}
+    for m in site.lean_modules:
+        t = m.title
+        if t not in title_plain:
+            title_plain[t] = t if ("$" not in t and "`" not in t) else site.lean_doc_plain(t)
     data = {
         "title": cfg.title,
         "source_base_url": cfg.source_base_url or None,
@@ -147,18 +163,20 @@ def lean_data(site: Site) -> str:
         "mathlib_decls": mathlib,
         "uses": [[[page, anchor], [[_text(label), href] for label, href in uses]]
                  for (page, anchor), uses in site.decl_uses.items()],
-        "title_plain": {m.title: site.lean_doc_plain(m.title) for m in site.lean_modules},
+        "title_plain": title_plain,
         "modules": modules,
     }
     return json.dumps(data)
 
 
-def lean_pages(site: Site, proofs: list[list[str | None]]) -> Any:
+def lean_pages(site: Site, proofs: list[list[str | None]] | bool) -> Any:
     """The native renderer's copy of what the Lean module pages read (``_query.LeanPages``)."""
     def heading(m: Any, d: Any) -> str:
         return str(site.decl_heading(m, d, ROOT_SENTINEL))
 
-    return _query.LeanPages(lean_data(site), site.lean_modules, proofs, site.lean_decl_hrefs, heading)
+    return _query.LeanPages(
+        lean_data(site), site.lean_modules, None if proofs is True else proofs, site.lean_decl_hrefs, heading
+    )
 
 
 def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dict[str, PageScan | None]]:
@@ -175,7 +193,8 @@ def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dic
 
     def run() -> None:
         try:
-            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS)
+            compact = getattr(site, "_compact_links_mode", 0)
+            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact)
         except BaseException as e:  # raised again by ``finish``, in the thread that waits
             result["error"] = e
 
@@ -285,7 +304,8 @@ def start_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], o
     batch = renderer.prepare(pages)
 
     def render() -> list[tuple[str, PageScan | None]]:
-        written = renderer.render(batch, out, resources, parallel, SiteError, CHECK_SCANS)
+        compact = getattr(site, "_compact_links_mode", 0)
+        written = renderer.render(batch, out, resources, parallel, SiteError, CHECK_SCANS, compact)
         return [(path, None if scan is None else PageScan.of(native_page(scan))) for path, scan in written]
 
     return render

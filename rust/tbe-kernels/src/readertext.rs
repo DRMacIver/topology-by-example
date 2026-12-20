@@ -201,6 +201,7 @@ fn scan_segment(
     let len = tb.len();
     if names.is_empty() {
         if !*rule_hit
+            && len >= 5
             && (memchr::memmem::find(tb, b"TopologyByExample.").is_some()
                 || memchr::memmem::find(tb, b"Counterexamples.").is_some()
                 || memchr::memmem::find(tb, "×ₗ".as_bytes()).is_some())
@@ -208,6 +209,14 @@ fn scan_segment(
             *rule_hit = true;
         }
         return;
+    }
+    if all_triggered {
+        // Every target name contains `.`, `[a-z][A-Z]`, or `[A-Z][0-9]`; every rule contains `.`,
+        // uppercase ASCII, or non-ASCII (`×ₗ`). Pure lowercase/digit/punctuation segments can
+        // never match anything.
+        if !tb.iter().any(|&b| b == b'.' || b.is_ascii_uppercase() || b >= 0x80) {
+            return;
+        }
     }
     let mut i = 0;
     while i < len {
@@ -333,10 +342,11 @@ fn findings_with_buf(
     // Fast single-pass zero-copy scan over text runs between HTML tags. Falls back to
     // `findings_slow` only if a skipped block sits directly adjacent to word chars on both
     // sides (potentially joining two words across the block).
+    let seg_min = min_len.min(5);
     while let Some(i) = memchr::memchr(b'<', rest.as_bytes()) {
         let seg = &rest[..i];
-        let ends_word = seg.chars().next_back().is_some_and(word_char);
-        if !seg.is_empty() {
+        let ends_word = !seg.is_empty() && seg.chars().next_back().is_some_and(word_char);
+        if seg.len() >= seg_min {
             if memchr::memchr(b'&', seg.as_bytes()).is_none() {
                 scan_segment(seg, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
             } else {
@@ -346,16 +356,31 @@ fn findings_with_buf(
         }
         rest = &rest[i..];
         let rb = rest.as_bytes();
-        let skipped = if rb.starts_with(b"<script") {
-            memchr::memmem::find(&rb[7..], b"</script>").map(|j| 7 + j + 9)
-        } else if rb.starts_with(b"<noscript>") {
-            memchr::memmem::find(&rb[10..], b"</noscript>").map(|j| 10 + j + 11)
-        } else if rb.starts_with(b"<section class=\"references\"") {
-            memchr::memmem::find(&rb[27..], b"</section>").map(|j| 27 + j + 10)
-        } else if rb.starts_with(b"<div class=\"proof-refs\">") {
-            memchr::memmem::find(&rb[24..], b"</div>").map(|j| 24 + j + 6)
-        } else {
-            None
+        let skipped = match rb.get(1) {
+            Some(b's') => {
+                if rb.starts_with(b"<script") {
+                    memchr::memmem::find(&rb[7..], b"</script>").map(|j| 7 + j + 9)
+                } else if rb.starts_with(b"<section class=\"references\"") {
+                    memchr::memmem::find(&rb[27..], b"</section>").map(|j| 27 + j + 10)
+                } else {
+                    None
+                }
+            }
+            Some(b'n') => {
+                if rb.starts_with(b"<noscript>") {
+                    memchr::memmem::find(&rb[10..], b"</noscript>").map(|j| 10 + j + 11)
+                } else {
+                    None
+                }
+            }
+            Some(b'd') => {
+                if rb.starts_with(b"<div class=\"proof-refs\">") {
+                    memchr::memmem::find(&rb[24..], b"</div>").map(|j| 24 + j + 6)
+                } else {
+                    None
+                }
+            }
+            _ => None,
         };
         if let Some(skip_len) = skipped {
             if !has_code && memchr::memmem::find(&rb[..skip_len], b"<code>").is_some() {
@@ -367,7 +392,7 @@ fn findings_with_buf(
             }
             continue;
         }
-        if !has_code && rb.starts_with(b"<code>") {
+        if !has_code && rb.get(1) == Some(&b'c') && rb.starts_with(b"<code>") {
             has_code = true;
         }
         match memchr::memchr(b'>', &rb[1..]) {
@@ -379,7 +404,7 @@ fn findings_with_buf(
             }
         }
     }
-    if !rest.is_empty() {
+    if rest.len() >= seg_min {
         if memchr::memchr(b'&', rest.as_bytes()).is_none() {
             scan_segment(rest, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
         } else {

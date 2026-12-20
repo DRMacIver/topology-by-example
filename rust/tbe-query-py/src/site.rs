@@ -83,6 +83,73 @@ impl Host for PyHost {
     }
 }
 
+/// Compact `written`'s links in Rust before converting to Python strings:
+/// - `mode == 1`: per-page unique href deduplication (incremental-cache safe).
+/// - `mode == 2`: per-directory deduplication across pages rendered by this worker + inline
+///   verification of pure `#fragment` self-links against each page's own `ids` (keeping broken
+///   self-links for `check_output`, and keeping per-page unique hrefs on `implications/index.html`
+///   and `properties/*.html`).
+fn compact_written_links(
+    written: &mut [tbe_site::engine::Written],
+    mode: u8,
+    seen_by_dir: &mut rustc_hash::FxHashMap<String, rustc_hash::FxHashSet<String>>,
+) {
+    use rustc_hash::FxHashSet;
+    if mode == 0 {
+        return;
+    }
+    for w in written.iter_mut() {
+        let Some(scan) = w.scan.as_mut() else { continue };
+        if scan.links.is_empty() {
+            continue;
+        }
+        let preserve_page = mode == 1
+            || w.path == "implications/index.html"
+            || (w.path.starts_with("properties/") && !w.path.ends_with("/index.html"));
+        if preserve_page {
+            let mut page_seen: FxHashSet<String> = FxHashSet::default();
+            scan.links.retain(|(href, _)| {
+                if page_seen.contains(href.as_str()) {
+                    false
+                } else {
+                    page_seen.insert(href.clone());
+                    true
+                }
+            });
+            continue;
+        }
+        let dir = match w.path.rfind('/') {
+            Some(k) => &w.path[..k],
+            None => "",
+        };
+        let dir_set = match seen_by_dir.get_mut(dir) {
+            Some(s) => s,
+            None => seen_by_dir.entry(dir.to_owned()).or_default(),
+        };
+        let mut own_ids: Option<FxHashSet<&str>> = None;
+        let ids_ref = &scan.ids;
+        scan.links.retain(|(href, _)| {
+            if let Some(frag) = href.strip_prefix('#') {
+                if !frag.is_empty() && !frag.contains([':', '?', '%']) {
+                    let set = own_ids
+                        .get_or_insert_with(|| ids_ref.iter().map(String::as_str).collect());
+                    return !set.contains(frag);
+                }
+                return true;
+            }
+            if href.is_empty() || href.starts_with('?') {
+                return true;
+            }
+            if dir_set.contains(href.as_str()) {
+                false
+            } else {
+                dir_set.insert(href.clone());
+                true
+            }
+        });
+    }
+}
+
 /// The Lean module pages' data (`LeanPages(data, modules, proofs, decls, heading)`): the
 /// builder's JSON of the small parts, and the large ones read from its objects (each module's
 /// declarations and items, with `proofs` the declarations' proofs, module by module; `decls`,
@@ -112,19 +179,62 @@ impl PyLeanPages {
         py: Python<'_>,
         data: &str,
         modules: &Bound<'_, PyList>,
-        proofs: &Bound<'_, PyList>,
+        proofs: Option<&Bound<'_, PyList>>,
         decls: std::collections::HashMap<String, String>,
         heading: &Bound<'_, PyAny>,
     ) -> PyResult<Self> {
         use pyo3::intern;
+        use tbe_kernels::leanparse::ParsedItem;
         let mut site: tbe_site::lean::LeanSite = serde_json::from_str(data)
             .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
         site.decls = decls;
         let text = |x: &Bound<'_, PyAny>, name: &Bound<'_, PyString>| -> PyResult<String> {
             Ok(x.getattr(name)?.cast::<PyString>()?.to_str()?.to_owned())
         };
-        for ((out, m), mproofs) in site.modules.iter_mut().zip(modules.iter()).zip(proofs.iter()) {
+        // Fast path: collect `(site_idx, Arc<Vec<ParsedModule>>, mod_idx, headings)` for modules
+        // whose data is already held in Rust by `PyLeanLibrary` (and unmodified by compact/cert).
+        #[allow(clippy::type_complexity)]
+        let mut native_fill: Vec<(
+            usize,
+            Arc<Vec<tbe_kernels::leanparse::ParsedModule>>,
+            usize,
+            Vec<(usize, String)>,
+        )> = Vec::new();
+        for (site_idx, (out, m)) in site.modules.iter_mut().zip(modules.iter()).enumerate() {
             let certificate = out.certificate_mode;
+            if !certificate && !out.compact {
+                if let Ok(nref) = m.getattr(intern!(py, "_native_lib")) {
+                    if let Ok((lib_obj, mod_idx)) = nref.extract::<(Py<crate::kernels::PyLeanLibrary>, usize)>() {
+                        let arc = lib_obj.borrow(py).modules.clone();
+                        let pm = &arc[mod_idx];
+                        let mut headings = Vec::new();
+                        let mut decl_idx = 0usize;
+                        let mut mdecls_opt = None;
+                        for it in &pm.items {
+                            if let ParsedItem::Decl(d) = it {
+                                if d.subject.is_some() {
+                                    let mdecls = match &mdecls_opt {
+                                        Some(v) => v,
+                                        None => {
+                                            mdecls_opt = Some(m.getattr(intern!(py, "decls"))?);
+                                            mdecls_opt.as_ref().unwrap()
+                                        }
+                                    };
+                                    let py_d = mdecls.get_item(decl_idx)?;
+                                    let h = heading.call1((&m, &py_d))?.str()?.to_str()?.to_owned();
+                                    headings.push((decl_idx, h));
+                                }
+                                decl_idx += 1;
+                            }
+                        }
+                        native_fill.push((site_idx, arc, mod_idx, headings));
+                        continue;
+                    }
+                }
+            }
+            let mproofs = proofs
+                .ok_or_else(|| pyo3::exceptions::PyValueError::new_err("missing proofs for non-native module"))?
+                .get_item(site_idx)?;
             let mdecls = m.getattr(intern!(py, "decls"))?;
             let mut index = rustc_hash::FxHashMap::default();
             for (k, (d, proof)) in mdecls.try_iter()?.zip(mproofs.try_iter()?).enumerate() {
@@ -168,6 +278,74 @@ impl PyLeanPages {
                 });
             }
         }
+        if !native_fill.is_empty() {
+            py.detach(|| {
+                let built: Vec<(usize, Vec<tbe_site::lean::DeclData>, Vec<tbe_site::lean::ItemData>)> =
+                    tbe_kernels::par::map_indexed(&native_fill, 0, 64, |(site_idx, arc, mod_idx, headings)| {
+                        let pm = &arc[*mod_idx];
+                        let mut out_decls = Vec::new();
+                        let mut out_items = Vec::with_capacity(pm.items.len());
+                        let mut h_iter = headings.iter().peekable();
+                        for it in &pm.items {
+                            match it {
+                                ParsedItem::Doc { text, .. } => {
+                                    out_items.push(tbe_site::lean::ItemData {
+                                        kind: "doc".to_owned(),
+                                        text: text.clone(),
+                                        namespace: String::new(),
+                                        opens: Vec::new(),
+                                        decl: None,
+                                    });
+                                }
+                                ParsedItem::Context { text, namespace, opens, .. } => {
+                                    out_items.push(tbe_site::lean::ItemData {
+                                        kind: "context".to_owned(),
+                                        text: text.clone(),
+                                        namespace: namespace.clone(),
+                                        opens: opens.clone(),
+                                        decl: None,
+                                    });
+                                }
+                                ParsedItem::Decl(d) => {
+                                    let k = out_decls.len();
+                                    let h = match h_iter.peek() {
+                                        Some((idx, s)) if *idx == k => {
+                                            h_iter.next();
+                                            Some(s.clone())
+                                        }
+                                        _ => None,
+                                    };
+                                    out_decls.push(tbe_site::lean::DeclData {
+                                        kind: d.kind.clone(),
+                                        name: d.name.clone(),
+                                        anchor: d.anchor.clone(),
+                                        line: d.line as i64,
+                                        namespace: d.namespace.clone(),
+                                        opens: d.opens.clone(),
+                                        doc: d.doc.clone(),
+                                        statement: d.statement.clone(),
+                                        proof: d.proof.clone(),
+                                        label: d.label.clone(),
+                                        heading: h,
+                                    });
+                                    out_items.push(tbe_site::lean::ItemData {
+                                        kind: "decl".to_owned(),
+                                        text: String::new(),
+                                        namespace: d.namespace.clone(),
+                                        opens: d.opens.clone(),
+                                        decl: Some(k),
+                                    });
+                                }
+                            }
+                        }
+                        (*site_idx, out_decls, out_items)
+                    });
+                for (site_idx, out_decls, out_items) in built {
+                    site.modules[site_idx].decls = out_decls;
+                    site.modules[site_idx].items = out_items;
+                }
+            });
+        }
         Ok(PyLeanPages {
             site: Mutex::new(Some(site)),
         })
@@ -177,7 +355,7 @@ impl PyLeanPages {
     /// order of the modules. `site_error` is the build's error class, raised with the native
     /// message. With `check_scan`, each page is scanned twice, from what the renderer noted of
     /// its code as it wrote it and whole, and it is an error for the two scans to differ.
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -188,6 +366,7 @@ impl PyLeanPages {
         host: Py<PyAny>,
         site_error: Bound<'_, PyAny>,
         check_scan: bool,
+        compact_links: u8,
     ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
@@ -202,8 +381,16 @@ impl PyLeanPages {
             error: Mutex::new(None),
         });
         let h: Arc<dyn Host> = host.clone();
-        let result =
-            py.detach(|| tbe_site::lean::render(site, &templates, &out, resources, chars, h, check_scan));
+        let result = py.detach(|| {
+            let mut res = tbe_site::lean::render(site, &templates, &out, resources, chars, h, check_scan);
+            if compact_links > 0 {
+                if let Ok(ref mut written) = res {
+                    let mut seen = rustc_hash::FxHashMap::default();
+                    compact_written_links(written, compact_links, &mut seen);
+                }
+            }
+            res
+        });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
@@ -417,6 +604,7 @@ pub struct PyPageRenderer {
     /// the environment of the pages that read the builder itself (`live`)
     live: std::sync::OnceLock<minijinja::Environment<'static>>,
     templates: PathBuf,
+    compact_seen: Mutex<rustc_hash::FxHashMap<String, rustc_hash::FxHashSet<String>>>,
 }
 
 #[pymethods]
@@ -454,6 +642,7 @@ impl PyPageRenderer {
             lean_chars,
             live: std::sync::OnceLock::new(),
             templates,
+            compact_seen: Mutex::new(rustc_hash::FxHashMap::default()),
         })
     }
 
@@ -504,7 +693,7 @@ impl PyPageRenderer {
     /// Render, write (below `out`) and scan the pages of `batch` (`prepare`); returns
     /// `(path, scan)` for each, in order. `site_error` is the build's error class, raised with
     /// the native message. `check_scan`: as for the Lean module pages.
-    #[pyo3(signature = (batch, out, resources, parallel, site_error, check_scan=false))]
+    #[pyo3(signature = (batch, out, resources, parallel, site_error, check_scan=false, compact_links=0))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -515,12 +704,22 @@ impl PyPageRenderer {
         parallel: bool,
         site_error: Bound<'_, PyAny>,
         check_scan: bool,
+        compact_links: u8,
     ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let renderer = &self.renderer;
         let batch = batch.batch.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the batch was rendered already")
         })?;
-        let result = py.detach(|| renderer.render(batch, &out, resources, parallel, check_scan));
+        let result = py.detach(|| {
+            let mut res = renderer.render(batch, &out, resources, parallel, check_scan);
+            if compact_links > 0 {
+                if let Ok(ref mut written) = res {
+                    let mut seen = self.compact_seen.lock().unwrap();
+                    compact_written_links(written, compact_links, &mut seen);
+                }
+            }
+            res
+        });
         if let Some(e) = self.host.error.lock().unwrap().take() {
             return Err(e);
         }

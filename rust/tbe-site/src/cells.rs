@@ -221,6 +221,9 @@ pub struct Table {
     pub theorem_conditions: Vec<bool>,
     /// the cells each theorem gives, in the order of the lists
     pub derived: Vec<Vec<u32>>,
+    /// for each value (false = 0, true = 1) and each property, the spaces whose Facts section
+    /// lists that property with that value, in `space_order`
+    pub fact_spaces: [Vec<Vec<u32>>; 2],
     pub fixed: Fixed,
     pub drafts: bool,
     pub supplied: RwLock<Supplied>,
@@ -460,6 +463,7 @@ impl Table {
             item_ok: true,
             item_links: Vec::new(),
             item_ids: Vec::new(),
+            at_buf: String::with_capacity(64),
         };
         match spec {
             Spec::Rows { space } => n.rows(*space),
@@ -696,10 +700,38 @@ impl Table {
     /// The spaces whose Facts section lists `property` with `value`, in the order of the lists
     /// (`Site.spaces_with_fact`).
     pub fn spaces_with_fact(&self, property: u32, value: bool) -> impl Iterator<Item = u32> + '_ {
+        self.fact_spaces[value as usize]
+            .get(property as usize)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+            .iter()
+            .copied()
+    }
+
+    /// Up to `limit` listed spaces with `value` of `property` (those proved directly first),
+    /// and the total number of listed spaces with that value (`Site.property_examples`).
+    pub fn property_examples(&self, property: u32, value: bool, limit: usize) -> (Vec<u32>, usize) {
         let wanted = if value { TRUE } else { FALSE };
-        self.space_order.iter().copied().filter(move |&s| {
-            self.listed[s as usize].contains(&property) && self.cell(s, property).value == wanted
-        })
+        let mut direct = Vec::with_capacity(limit);
+        let mut rest = Vec::with_capacity(limit);
+        let mut total = 0usize;
+        for &s in &self.space_order {
+            let cell = self.cell(s, property);
+            if cell.value != wanted {
+                continue;
+            }
+            total += 1;
+            if cell.has(DERIVATION) && cell.has(ASSERTED) {
+                if direct.len() < limit {
+                    direct.push(s);
+                }
+            } else if direct.len() + rest.len() < limit {
+                rest.push(s);
+            }
+        }
+        let need = limit.saturating_sub(direct.len());
+        direct.extend(rest.into_iter().take(need));
+        (direct, total)
     }
 
     /// `views._fact_spaces`.
@@ -765,6 +797,19 @@ impl Table {
             cells.sort_by_key(|&index| (rank[(index / n) as usize], index % n));
         }
         self.derived = derived;
+        let n_props = self.properties.len();
+        let mut fs_false: Vec<Vec<u32>> = vec![Vec::new(); n_props];
+        let mut fs_true: Vec<Vec<u32>> = vec![Vec::new(); n_props];
+        for &s in &self.space_order {
+            for &p in &self.listed[s as usize] {
+                match self.cell(s, p).value {
+                    TRUE => fs_true[p as usize].push(s),
+                    FALSE => fs_false[p as usize].push(s),
+                    _ => {}
+                }
+            }
+        }
+        self.fact_spaces = [fs_false, fs_true];
     }
 }
 
@@ -780,6 +825,7 @@ struct Noter<'a> {
     item_ok: bool,
     item_links: Vec<(String, u32)>,
     item_ids: Vec<(String, u32)>,
+    at_buf: String,
 }
 
 impl<'a> Noter<'a> {
@@ -896,25 +942,20 @@ impl<'a> Noter<'a> {
         }
     }
 
-    fn push_at(&mut self, space: u32, property: u32, into: &mut String) {
+    fn fill_at(&mut self, space: u32, property: u32) {
+        self.at_buf.clear();
         let sp = &self.table.spaces[space as usize];
         let pid = &self.table.properties[property as usize];
         if !is_plain_attr(&sp.id) || !is_plain_attr(pid) {
             self.item_ok = false;
         }
         if sp.member {
-            into.push_str("m-");
-            into.push_str(&sp.id);
-            into.push('-');
+            self.at_buf.push_str("m-");
+            self.at_buf.push_str(&sp.id);
+            self.at_buf.push('-');
         }
-        into.push_str("p-");
-        into.push_str(pid);
-    }
-
-    fn at_string(&mut self, space: u32, property: u32) -> String {
-        let mut s = String::with_capacity(32);
-        self.push_at(space, property, &mut s);
-        s
+        self.at_buf.push_str("p-");
+        self.at_buf.push_str(pid);
     }
 
     fn rows(&mut self, space: u32) {
@@ -922,15 +963,18 @@ impl<'a> Noter<'a> {
         for p in 0..self.table.main as u32 {
             let index = self.table.cell_index(space, p);
             let cell = &self.table.cells[index as usize];
-            let at = self.at_string(space, p);
             self.out.push_str("      ");
             self.begin_item();
+            self.fill_at(space, p);
             self.out.push_str("<tr><th scope=\"row\">");
             let a1 = self.off();
             self.out.push_str("<a href=\"#");
-            self.out.push_str(&at);
+            self.out.push_str(&self.at_buf);
             self.out.push_str("\">");
-            self.item_links.push((format!("#{at}"), a1));
+            let mut href = String::with_capacity(self.at_buf.len() + 1);
+            href.push('#');
+            href.push_str(&self.at_buf);
+            self.item_links.push((href, a1));
             self.slot(Slot::new(PROP_NAME, 0, p, 0));
             self.out.push_str("</a></th>\n      <td>");
             self.fixed_value(cell.value);
@@ -940,9 +984,12 @@ impl<'a> Noter<'a> {
             } else {
                 let a2 = self.off();
                 self.out.push_str("<a href=\"#");
-                self.out.push_str(&at);
+                self.out.push_str(&self.at_buf);
                 self.out.push_str("\">");
-                self.item_links.push((format!("#{at}"), a2));
+                let mut href2 = String::with_capacity(self.at_buf.len() + 1);
+                href2.push('#');
+                href2.push_str(&self.at_buf);
+                self.item_links.push((href2, a2));
                 self.how(index, true);
                 self.out.push_str("</a>");
                 if !cell.has(EXPLAINED) {
@@ -958,12 +1005,14 @@ impl<'a> Noter<'a> {
     }
 
     fn facts(&mut self, space: u32, root: u8) {
-        for &p in &self.table.listed[space as usize] {
+        let listed = &self.table.listed[space as usize];
+        self.out.reserve(listed.len() * 140);
+        for &p in listed {
             let index = self.table.cell_index(space, p);
             let cell = &self.table.cells[index as usize];
-            let at = self.at_string(space, p);
             self.out.push_str("    ");
             self.begin_item();
+            self.fill_at(space, p);
             self.out.push_str("<li>");
             if cell.value == UNKNOWN {
                 self.out.push_str("Whether ");
@@ -977,9 +1026,12 @@ impl<'a> Noter<'a> {
             self.out.push_str(" — ");
             let a1 = self.off();
             self.out.push_str("<a href=\"#");
-            self.out.push_str(&at);
+            self.out.push_str(&self.at_buf);
             self.out.push_str("\">");
-            self.item_links.push((format!("#{at}"), a1));
+            let mut href = String::with_capacity(self.at_buf.len() + 1);
+            href.push('#');
+            href.push_str(&self.at_buf);
+            self.item_links.push((href, a1));
             self.how(index, false);
             self.out.push_str("</a>");
             self.draft(cell);
@@ -1004,19 +1056,19 @@ impl<'a> Noter<'a> {
                 }
                 _ => (None, None),
             };
-            let at = self.at_string(space, p);
             self.out.push_str("  ");
             self.begin_item();
+            self.fill_at(space, p);
             if how.is_some() || body.is_some() {
                 self.item_ok = false;
             }
             let sec_off = self.off();
             self.out.push_str("<section class=\"cell-detail\" id=\"");
-            self.out.push_str(&at);
+            self.out.push_str(&self.at_buf);
             self.out.push_str("\" aria-labelledby=\"");
-            self.out.push_str(&at);
+            self.out.push_str(&self.at_buf);
             self.out.push_str("-h\">\n");
-            self.item_ids.push((at.clone(), sec_off));
+            self.item_ids.push((self.at_buf.clone(), sec_off));
             if known {
                 self.out.push_str("<details class=\"derivation\"><summary>");
             }
@@ -1025,9 +1077,12 @@ impl<'a> Noter<'a> {
             self.out.push('<');
             self.out.push_str(h);
             self.out.push_str(" id=\"");
-            self.out.push_str(&at);
+            self.out.push_str(&self.at_buf);
             self.out.push_str("-h\">");
-            self.item_ids.push((format!("{at}-h"), h_off));
+            let mut h_id = String::with_capacity(self.at_buf.len() + 2);
+            h_id.push_str(&self.at_buf);
+            h_id.push_str("-h");
+            self.item_ids.push((h_id, h_off));
             self.slot(Slot::new(PROP_LINK, root, p, 0));
             self.out.push_str(": ");
             self.fixed_value(cell.value);
@@ -1075,13 +1130,16 @@ impl<'a> Noter<'a> {
             let pc_index = self.table.cell_index(x.space, x.property);
             let pc = &self.table.cells[pc_index as usize];
             if x.space == space {
-                let at = self.at_string(space, x.property);
+                self.fill_at(space, x.property);
                 self.out.push_str("        <li>");
                 let a = self.off();
                 self.out.push_str("<a href=\"#");
-                self.out.push_str(&at);
+                self.out.push_str(&self.at_buf);
                 self.out.push_str("\">");
-                self.item_links.push((format!("#{at}"), a));
+                let mut href = String::with_capacity(self.at_buf.len() + 1);
+                href.push('#');
+                href.push_str(&self.at_buf);
+                self.item_links.push((href, a));
                 self.slot(Slot::new(PRED_THIS, 0, x.property, x.value as u32));
             } else {
                 let pid = &self.table.properties[x.property as usize];
@@ -1097,7 +1155,10 @@ impl<'a> Noter<'a> {
                 self.out.push_str(pid);
                 self.out.push_str("\">");
                 if let Some(pref) = pref {
-                    self.item_links.push((format!("{pref}{pid}"), a));
+                    let mut href = String::with_capacity(pref.len() + pid.len());
+                    href.push_str(pref);
+                    href.push_str(pid);
+                    self.item_links.push((href, a));
                 }
                 self.slot(Slot::new(PRED_BARE, 0, x.property, x.value as u32));
             }
@@ -1112,6 +1173,7 @@ impl<'a> Noter<'a> {
     fn column(&mut self, property: u32, root: u8) {
         let id = &self.table.properties[property as usize];
         let id_plain = is_plain_attr(id);
+        self.out.reserve(self.table.space_order.len() * 220);
         for &space in &self.table.space_order {
             let index = self.table.cell_index(space, property);
             let cell = &self.table.cells[index as usize];
@@ -1129,7 +1191,10 @@ impl<'a> Noter<'a> {
             self.out.push_str(id);
             self.out.push_str("\">");
             if let Some(pref) = pref1 {
-                self.item_links.push((format!("{pref}{id}"), a1));
+                let mut href = String::with_capacity(pref.len() + id.len());
+                href.push_str(pref);
+                href.push_str(id);
+                self.item_links.push((href, a1));
             }
             self.slot(Slot::new(SPACE_NAME, 0, space, 0));
             self.out.push_str("</a></th>\n      <td>");
@@ -1145,7 +1210,10 @@ impl<'a> Noter<'a> {
                 self.out.push_str(id);
                 self.out.push_str("\">");
                 if let Some(pref) = pref2 {
-                    self.item_links.push((format!("{pref}{id}"), a2));
+                    let mut href = String::with_capacity(pref.len() + id.len());
+                    href.push_str(pref);
+                    href.push_str(id);
+                    self.item_links.push((href, a2));
                 }
                 self.how(index, true);
                 self.out.push_str("</a>");
@@ -1176,7 +1244,10 @@ impl<'a> Noter<'a> {
             self.out.push_str(id);
             self.out.push_str("\">");
             if let Some(pref) = pref {
-                self.item_links.push((format!("{pref}{id}"), a));
+                let mut href = String::with_capacity(pref.len() + id.len());
+                href.push_str(pref);
+                href.push_str(id);
+                self.item_links.push((href, a));
             }
             self.slot(Slot::new(SPACE_NAME, 0, space, 0));
             self.out.push_str("</a>");
@@ -1272,6 +1343,7 @@ mod tests {
             theorem_own: vec![true],
             theorem_conditions: vec![false],
             derived: Vec::new(),
+            fact_spaces: [Vec::new(), Vec::new()],
             fixed: Fixed {
                 values: ["T".into(), "F".into(), "I".into(), "U".into()],
                 draft: "<draft>".into(),

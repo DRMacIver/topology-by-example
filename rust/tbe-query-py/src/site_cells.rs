@@ -425,6 +425,7 @@ impl PyCellTable {
             theorem_own,
             theorem_conditions,
             derived: Vec::new(),
+            fact_spaces: [Vec::new(), Vec::new()],
             fixed: cells::Fixed { values, draft, witness_only },
             drafts,
             supplied: Default::default(),
@@ -583,6 +584,14 @@ impl PyCellTable {
     /// The rows of the table of a property's value on every space (`views._column_rows`).
     fn column(&self, py: Python<'_>, property: &str, root: &str) -> PyResult<PyCellMarkup> {
         self.markup(py, Spec::Column { property: self.property(property)? }, root)
+    }
+
+    /// Up to `limit` listed spaces with `value` of `property` (directly proved first), and
+    /// the total count (`Site.property_examples`).
+    fn property_examples(&self, property: &str, value: bool, limit: usize) -> PyResult<(Vec<String>, usize)> {
+        let p = self.property(property)?;
+        let (spaces, total) = self.table.property_examples(p, value, limit);
+        Ok((spaces.into_iter().map(|s| self.spaces[s as usize].clone()).collect(), total))
     }
 
     /// The spaces whose facts give a secondary property the value (`views._fact_spaces`), or

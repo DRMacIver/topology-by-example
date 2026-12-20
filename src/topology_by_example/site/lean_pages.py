@@ -58,9 +58,11 @@ from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, St
 
 try:
     from .._query import parse_lean_files as _native_parse_lean_files
+    from .._query import parse_lean_library as _native_parse_lean_library
     from .._query import parse_lean_module as _native_parse_lean_module
 except ImportError:
     _native_parse_lean_files = None
+    _native_parse_lean_library = None
     _native_parse_lean_module = None
 
 NATIVE_LEAN_PARSE = _native_parse_lean_files is not None
@@ -224,6 +226,12 @@ class Module:
         finally:
             for d, _ in released:
                 d.proof = RELEASED
+
+    def __getstate__(self) -> dict:
+        state = self.__dict__.copy()
+        state.pop("_native_lib", None)
+        state.pop("_decls_cache", None)
+        return state
 
     def is_endpoint(self, d: Decl) -> bool:
         """Is the declaration's statement shown on a certificate-mode page?"""
@@ -692,10 +700,18 @@ def _parse_large_certificate(text: str, name: str, path: str, endpoint_names: fr
                   text.encode("utf-8"))
 
 
-def _module_from_native(raw: tuple, raw_source: bytes | None = None, source_file: Path | None = None) -> Module:
+def _module_from_native(
+    raw: tuple,
+    raw_source: bytes | None = None,
+    source_file: Path | None = None,
+    *,
+    release_nondef_proofs: bool = False,
+    native_lib: tuple | None = None,
+) -> Module:
     name, path, imports, raw_items, role, cert_mode, endpoints, sha = raw
     items: list[Item] = []
     append = items.append
+    released = release_nondef_proofs and not cert_mode
     for entry in raw_items:
         tag = entry[0]
         if tag == 0:
@@ -703,12 +719,18 @@ def _module_from_native(raw: tuple, raw_source: bytes | None = None, source_file
         elif tag == 1:
             append(Item("context", entry[1], line=entry[2], namespace=entry[3], opens=entry[4]))
         else:
+            proof = entry[9]
+            if released and type(proof) is bool:
+                proof = RELEASED if proof else None
             d = Decl(
                 entry[1], entry[2], entry[3], entry[4], entry[5], entry[6],
-                entry[7], entry[8], entry[9], entry[10], entry[11],
+                entry[7], entry[8], proof, entry[10], entry[11],
             )
             append(Item("decl", decl=d, line=entry[4], namespace=entry[5], opens=entry[6]))
-    m = Module(name, path, imports, items, role, cert_mode, frozenset(endpoints), raw_source, source_file, sha or None)
+    m = Module(name, path, imports, items, role, cert_mode, frozenset(endpoints), raw_source, source_file, sha or None,
+               proofs_released=released)
+    if native_lib is not None:
+        m.__dict__["_native_lib"] = native_lib
     return m
 
 
@@ -998,7 +1020,8 @@ def _load_modules_cached(jobs: list[tuple[Path, str, str, Collection[str] | None
 
 def load_library(lean_dir: Path, repo_root: Path, *,
                  certificates: Mapping[str, Collection[str]] | None = None,
-                 parse_cache: Path | None = None) -> list[Module]:
+                 parse_cache: Path | None = None,
+                 release_nondef_proofs: bool = False) -> list[Module]:
     """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name, except
     those in a holding directory (:data:`HOLDING_DIRS`).
 
@@ -1097,8 +1120,18 @@ def load_library(lean_dir: Path, repo_root: Path, *,
                     raise ValueError("certificate endpoints must be a collection of declaration names")
                 if any(not isinstance(ep, str) or not ep for ep in endpoints):
                     raise ValueError("certificate endpoint names must be nonempty strings")
-        parsed = _native_parse_lean_files(native_jobs)
-        out = [_module_from_native(raw, None, job[0]) for raw, job in zip(parsed, jobs)]
+        if _native_parse_lean_library is not None:
+            do_release = release_nondef_proofs and not any(
+                name.startswith(COMPACT_PREFIX) for _, name, _, _ in jobs
+            )
+            lib, parsed = _native_parse_lean_library(native_jobs, do_release)
+            out = [
+                _module_from_native(raw, None, job[0], release_nondef_proofs=do_release, native_lib=(lib, idx))
+                for idx, (raw, job) in enumerate(zip(parsed, jobs))
+            ]
+        else:
+            parsed = _native_parse_lean_files(native_jobs)
+            out = [_module_from_native(raw, None, job[0]) for raw, job in zip(parsed, jobs)]
     elif not isinstance(parse_cache, Path):
         out = [_load_module(job) for job in jobs]
     else:

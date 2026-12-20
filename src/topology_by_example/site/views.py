@@ -1177,11 +1177,19 @@ def property_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         "main": bool(p.main),
     }
     if p.main:
+        from .build import EXAMPLES_MAX
+
+        table = cell_table(site)
         examples = []
         for value in (True, False):
-            xs, total = site.property_examples(rid, value)
+            if table is not None:
+                sids, total = table.property_examples(rid, value, EXAMPLES_MAX)
+                spaces_html = [link("space", sid, root) for sid in sids]
+            else:
+                xs, total = site.property_examples(rid, value)
+                spaces_html = [link("space", x.space, root) for x in xs]
             examples.append({"predicate": site.predicate(rid, value, form="plural"), "total": total,
-                             "spaces": [link("space", x.space, root) for x in xs], "more": total - len(xs)})
+                             "spaces": spaces_html, "more": total - len(spaces_html)})
         view["examples"] = examples
     ts = site.theorems_for_property(rid)
     view["theorems"] = None
