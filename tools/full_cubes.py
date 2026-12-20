@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from topology_by_example.content import load_content
-from topology_by_example.cube_recipes import COMPACT_OPEN, group_laws, matrix, replay
+from topology_by_example.cube_recipes import COMPACT_OPEN, group_laws, matrix, replay, replay_cover
 from topology_by_example.finite_sums import HFPP, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_clauses import irredundant_prefix
@@ -16,6 +16,8 @@ from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=Path, help="verify a certificate without search")
+    parser.add_argument("--cover", nargs="+", metavar="RECIPE",
+                        help="use extra summands to cover the opposite face of one preserved axis")
     parser.add_argument("--save", type=Path, help="save a verified construction certificate")
     parser.add_argument("--expanded", action="store_true", help="include short compositions")
     parser.add_argument("--marked", action="store_true", help="also switch HFPP")
@@ -90,7 +92,10 @@ def main():
                 certificate["preserve"] = list(preserve)
             report.update(columns=len(laws), inputs=len(rows), nodes=visited,
                           exhaustive_in_pool=complete)
-        neutral = replay(engine, certificate)
+        if args.cover:
+            neutral, report["cover"] = replay_cover(engine, certificate, args.cover)
+        else:
+            neutral = replay(engine, certificate)
         report.update(dimension=len(neutral), profiles=1 << len(neutral),
                       neutral=neutral, certificate=certificate)
         if args.frontier:
