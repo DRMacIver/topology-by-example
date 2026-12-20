@@ -202,13 +202,13 @@ def test_projection_inputs_replay_without_enumerating_unions(content):
 
 
 def test_dispersion_profiles(content):
-    """Every combination counted in the three disjoint families has a replayable witness."""
+    """Every combination counted in the two main families has a replayable witness."""
     from topology_by_example.profile_dag import count_profile_family, family_witness
 
     seen = set()
     props = tuple(dict(content.profile_families["dispersion-bridges"].initial))
     assert len(props) == 16
-    for name, size in (("bridges", 3072), ("corners", 15), ("squares", 6)):
+    for name, size in (("bridges", 3968), ("undispersed", 30720)):
         family = content.profile_families[f"dispersion-{name}"]
         assert tuple(dict(family.initial)) == props
         changes = {g.lean: frozenset(g.changes) for g in family.active(None)}
@@ -224,8 +224,8 @@ def test_dispersion_profiles(content):
             positive = frozenset(p for p in props if request[p])
             assert positive not in seen
             seen.add(positive)
-    assert len(seen) == 3093
-    assert sum("has-countable-dispersion-set" in row for row in seen) == 1152
+    assert len(seen) == 34688
+    assert sum("has-countable-dispersion-set" in row for row in seen) == 3968
 
 
 def test_references_render(content):
