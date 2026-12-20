@@ -3084,3 +3084,6 @@ a branching multiplicity that records the history at each rational.
 `Spaces/MadLimit` uses a maximal almost disjoint family to separate
 the Pytkeev property and countable strong fan tightness from the
 $k_1$ property on a countable space.
+
+`Theorems/PairAlphaMiller` groups ω-covers of ω-Rothberger and
+$k$-Rothberger spaces under reaping and grouping in the Miller model.

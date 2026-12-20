@@ -3365,6 +3365,7 @@ public import TopologyByExample.Theorems.PLimitClosure
 public import TopologyByExample.Theorems.PSpaceParacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PairAlphaGroupable
+public import TopologyByExample.Theorems.PairAlphaMiller
 public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairFanKannan
 public import TopologyByExample.Theorems.PairFanUltrafilter
