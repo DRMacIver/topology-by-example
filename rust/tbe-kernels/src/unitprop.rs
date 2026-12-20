@@ -404,6 +404,92 @@ impl UnitPropagator {
         Ok(out)
     }
 
+    /// Prepare direct `assign` checks for `read_edge_fast` when all `ambient` and `targets`
+    /// variables are unassigned at the current trail `mark` (so any non-zero `assign[v]` after
+    /// further propagation is guaranteed to be above `mark`, eliminating `above` tracking and
+    /// trail scans). Returns `None` if any required variable is out of bounds or already set
+    /// at or below `mark` (in which case `read_edge` would always return `None`).
+    fn prepare_edge_checks(
+        &self,
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Option<(Vec<(usize, i8)>, Vec<usize>)> {
+        let n = self.assign.len() as u64;
+        let mut amb_checks = Vec::with_capacity(ambient.len());
+        for &l in ambient {
+            let shifted = if l > 0 { l + offset } else { l - offset };
+            let v = shifted.unsigned_abs();
+            if v == 0 || v > n {
+                return None;
+            }
+            let idx = (v - 1) as usize;
+            if self.assign[idx] != 0 {
+                return None;
+            }
+            amb_checks.push((idx, if shifted < 0 { -1 } else { 1 }));
+        }
+        let mut tgt_vars = Vec::with_capacity(targets.len());
+        for &t in targets {
+            let shifted = t + offset;
+            let v = shifted.unsigned_abs();
+            if v == 0 || v > n {
+                return None;
+            }
+            let idx = (v - 1) as usize;
+            if self.assign[idx] != 0 {
+                return None;
+            }
+            tgt_vars.push(idx);
+        }
+        Some((amb_checks, tgt_vars))
+    }
+
+    #[inline]
+    fn read_edge_u64(&self, amb_checks: &[(usize, i8)], tgt_vars: &[usize]) -> Option<u64> {
+        for &(v, want) in amb_checks {
+            if self.assign[v] != want {
+                return None;
+            }
+        }
+        let mut bits = 0u64;
+        for (i, &v) in tgt_vars.iter().enumerate() {
+            let a = self.assign[v];
+            if a == 0 {
+                return None;
+            }
+            if a == 1 {
+                bits |= 1u64 << i;
+            }
+        }
+        Some(bits)
+    }
+
+    #[inline]
+    fn read_edge_buf(
+        &self,
+        amb_checks: &[(usize, i8)],
+        tgt_vars: &[usize],
+        buf: &mut [u8],
+    ) -> bool {
+        for &(v, want) in amb_checks {
+            if self.assign[v] != want {
+                return false;
+            }
+        }
+        buf.fill(0);
+        for (i, &v) in tgt_vars.iter().enumerate() {
+            let a = self.assign[v];
+            if a == 0 {
+                return false;
+            }
+            if a == 1 {
+                buf[i >> 3] |= 1u8 << (i & 7);
+            }
+        }
+        true
+    }
+
     /// Parallel matrix evaluation: evaluate `given + shared + assump` for every
     /// `(shared, assump)` in `shared_list × each`, returning all distinct non-None results
     /// (sorted lexicographically). Clones the propagator at most once per worker thread.
@@ -429,71 +515,146 @@ impl UnitPropagator {
             self.undo();
             return Ok(Vec::new());
         }
+        let Some((amb_checks, tgt_vars)) = self.prepare_edge_checks(offset, ambient, targets) else {
+            self.undo();
+            return Ok(Vec::new());
+        };
         let mark = self.trail.len();
+        let n_bytes = targets.len().div_ceil(8).max(1);
+        let use_u64 = targets.len() <= 64;
         let total_work = shared_list.len() * each.len();
         let nthreads = if total_work >= 512 && shared_list.len() >= 2 {
             crate::par::thread_count(shared_list.len(), 0, 2)
         } else {
             1
         };
-        let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
-        if nthreads <= 1 {
-            for shared in shared_list {
-                if self.assume(shared) {
-                    let kept = self.trail.len();
-                    for assumptions in each {
-                        if self.assume(assumptions) {
-                            if let Some(bits) = self.read_edge(mark, offset, ambient, targets) {
-                                found.insert(bits);
-                            }
-                        }
-                        self.undo_to(kept);
-                    }
-                }
-                self.undo_to(mark);
-            }
-        } else {
-            let base = &*self;
-            let chunk_size = shared_list.len().div_ceil(nthreads);
-            let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
-                let handles: Vec<_> = shared_list
-                    .chunks(chunk_size)
-                    .map(|chunk| {
-                        scope.spawn(move || {
-                            let mut local = base.clone();
-                            let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
-                                rustc_hash::FxHashSet::default();
-                            for shared in chunk {
-                                if local.assume(shared) {
-                                    let kept = local.trail.len();
-                                    for assumptions in each {
-                                        if local.assume(assumptions) {
-                                            if let Some(bits) =
-                                                local.read_edge(mark, offset, ambient, targets)
-                                            {
-                                                local_found.insert(bits);
-                                            }
-                                        }
-                                        local.undo_to(kept);
-                                    }
+        let mut out: Vec<Vec<u8>> = if use_u64 {
+            let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                for shared in shared_list {
+                    if self.assume(shared) {
+                        let kept = self.trail.len();
+                        for assumptions in each {
+                            if self.assume(assumptions) {
+                                if let Some(bits) = self.read_edge_u64(&amb_checks, &tgt_vars) {
+                                    found.insert(bits);
                                 }
-                                local.undo_to(mark);
                             }
-                            local_found
+                            self.undo_to(kept);
+                        }
+                    }
+                    self.undo_to(mark);
+                }
+            } else {
+                let base = &*self;
+                let amb_ref = &amb_checks;
+                let tgt_ref = &tgt_vars;
+                let chunk_size = shared_list.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = shared_list
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<u64> =
+                                    rustc_hash::FxHashSet::default();
+                                for shared in chunk {
+                                    if local.assume(shared) {
+                                        let kept = local.trail.len();
+                                        for assumptions in each {
+                                            if local.assume(assumptions) {
+                                                if let Some(bits) =
+                                                    local.read_edge_u64(amb_ref, tgt_ref)
+                                                {
+                                                    local_found.insert(bits);
+                                                }
+                                            }
+                                            local.undo_to(kept);
+                                        }
+                                    }
+                                    local.undo_to(mark);
+                                }
+                                local_found
+                            })
                         })
-                    })
-                    .collect();
-                handles
-                    .into_iter()
-                    .map(|h| h.join().expect("unitprop matrix worker panicked"))
-                    .collect()
-            });
-            for part in parts {
-                found.extend(part);
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
             }
-        }
+            found
+                .into_iter()
+                .map(|b| b.to_le_bytes()[..n_bytes].to_vec())
+                .collect()
+        } else {
+            let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                let mut buf = vec![0u8; n_bytes];
+                for shared in shared_list {
+                    if self.assume(shared) {
+                        let kept = self.trail.len();
+                        for assumptions in each {
+                            if self.assume(assumptions)
+                                && self.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
+                                && !found.contains(buf.as_slice())
+                            {
+                                found.insert(buf.clone());
+                            }
+                            self.undo_to(kept);
+                        }
+                    }
+                    self.undo_to(mark);
+                }
+            } else {
+                let base = &*self;
+                let amb_ref = &amb_checks;
+                let tgt_ref = &tgt_vars;
+                let chunk_size = shared_list.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = shared_list
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                    rustc_hash::FxHashSet::default();
+                                let mut buf = vec![0u8; n_bytes];
+                                for shared in chunk {
+                                    if local.assume(shared) {
+                                        let kept = local.trail.len();
+                                        for assumptions in each {
+                                            if local.assume(assumptions)
+                                                && local.read_edge_buf(amb_ref, tgt_ref, &mut buf)
+                                                && !local_found.contains(buf.as_slice())
+                                            {
+                                                local_found.insert(buf.clone());
+                                            }
+                                            local.undo_to(kept);
+                                        }
+                                    }
+                                    local.undo_to(mark);
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+            }
+            found.into_iter().collect()
+        };
         self.undo();
-        let mut out: Vec<Vec<u8>> = found.into_iter().collect();
         out.sort();
         Ok(out)
     }
@@ -515,69 +676,156 @@ impl UnitPropagator {
         if givens.is_empty() || each.is_empty() {
             return Ok(Vec::new());
         }
+        let n_bytes = targets.len().div_ceil(8).max(1);
+        let use_u64 = targets.len() <= 64;
         let total_work = givens.len() * each.len();
         let nthreads = if total_work >= 512 && givens.len() >= 2 {
             crate::par::thread_count(givens.len(), 0, 2)
         } else {
             1
         };
-        let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
-        if nthreads <= 1 {
-            for given in givens {
-                if self.assume(given) {
-                    let mark = self.trail.len();
-                    for assumptions in each {
-                        if self.assume(assumptions) {
-                            if let Some(bits) = self.read_edge(mark, offset, ambient, targets) {
-                                found.insert(bits);
-                            }
-                        }
-                        self.undo_to(mark);
-                    }
-                }
-                self.undo();
-            }
-        } else {
-            let base = &*self;
-            let chunk_size = givens.len().div_ceil(nthreads);
-            let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
-                let handles: Vec<_> = givens
-                    .chunks(chunk_size)
-                    .map(|chunk| {
-                        scope.spawn(move || {
-                            let mut local = base.clone();
-                            let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
-                                rustc_hash::FxHashSet::default();
-                            for given in chunk {
-                                if local.assume(given) {
-                                    let mark = local.trail.len();
-                                    for assumptions in each {
-                                        if local.assume(assumptions) {
-                                            if let Some(bits) =
-                                                local.read_edge(mark, offset, ambient, targets)
-                                            {
-                                                local_found.insert(bits);
-                                            }
-                                        }
-                                        local.undo_to(mark);
+        let mut out: Vec<Vec<u8>> = if use_u64 {
+            let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                for given in givens {
+                    if self.assume(given) {
+                        if let Some((amb_checks, tgt_vars)) =
+                            self.prepare_edge_checks(offset, ambient, targets)
+                        {
+                            let mark = self.trail.len();
+                            for assumptions in each {
+                                if self.assume(assumptions) {
+                                    if let Some(bits) = self.read_edge_u64(&amb_checks, &tgt_vars) {
+                                        found.insert(bits);
                                     }
                                 }
-                                local.undo();
+                                self.undo_to(mark);
                             }
-                            local_found
+                        }
+                    }
+                    self.undo();
+                }
+            } else {
+                let base = &*self;
+                let chunk_size = givens.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = givens
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<u64> =
+                                    rustc_hash::FxHashSet::default();
+                                for given in chunk {
+                                    if local.assume(given) {
+                                        if let Some((amb_checks, tgt_vars)) =
+                                            local.prepare_edge_checks(offset, ambient, targets)
+                                        {
+                                            let mark = local.trail.len();
+                                            for assumptions in each {
+                                                if local.assume(assumptions) {
+                                                    if let Some(bits) =
+                                                        local.read_edge_u64(&amb_checks, &tgt_vars)
+                                                    {
+                                                        local_found.insert(bits);
+                                                    }
+                                                }
+                                                local.undo_to(mark);
+                                            }
+                                        }
+                                    }
+                                    local.undo();
+                                }
+                                local_found
+                            })
                         })
-                    })
-                    .collect();
-                handles
-                    .into_iter()
-                    .map(|h| h.join().expect("unitprop multi_given worker panicked"))
-                    .collect()
-            });
-            for part in parts {
-                found.extend(part);
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
             }
-        }
-        let mut out: Vec<Vec<u8>> = found.into_iter().collect();
+            found
+                .into_iter()
+                .map(|b| b.to_le_bytes()[..n_bytes].to_vec())
+                .collect()
+        } else {
+            let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                let mut buf = vec![0u8; n_bytes];
+                for given in givens {
+                    if self.assume(given) {
+                        if let Some((amb_checks, tgt_vars)) =
+                            self.prepare_edge_checks(offset, ambient, targets)
+                        {
+                            let mark = self.trail.len();
+                            for assumptions in each {
+                                if self.assume(assumptions)
+                                    && self.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
+                                    && !found.contains(buf.as_slice())
+                                {
+                                    found.insert(buf.clone());
+                                }
+                                self.undo_to(mark);
+                            }
+                        }
+                    }
+                    self.undo();
+                }
+            } else {
+                let base = &*self;
+                let chunk_size = givens.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = givens
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                    rustc_hash::FxHashSet::default();
+                                let mut buf = vec![0u8; n_bytes];
+                                for given in chunk {
+                                    if local.assume(given) {
+                                        if let Some((amb_checks, tgt_vars)) =
+                                            local.prepare_edge_checks(offset, ambient, targets)
+                                        {
+                                            let mark = local.trail.len();
+                                            for assumptions in each {
+                                                if local.assume(assumptions)
+                                                    && local.read_edge_buf(
+                                                        &amb_checks,
+                                                        &tgt_vars,
+                                                        &mut buf,
+                                                    )
+                                                    && !local_found.contains(buf.as_slice())
+                                                {
+                                                    local_found.insert(buf.clone());
+                                                }
+                                                local.undo_to(mark);
+                                            }
+                                        }
+                                    }
+                                    local.undo();
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+            }
+            found.into_iter().collect()
+        };
         out.sort();
         Ok(out)
     }

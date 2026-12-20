@@ -4267,21 +4267,26 @@ class InducedClause:
     theorem: Theorem
     _lazy_rows: tuple[tuple[str, Row], ...] | None = field(default=None, repr=False, compare=False)
 
-    def __getattribute__(self, name: str):
-        val = object.__getattribute__(self, name)
-        if name == "derivations" and val is None:
-            lazy = object.__getattribute__(self, "_lazy_rows")
+    def __post_init__(self) -> None:
+        if self.derivations is None and self._lazy_rows is not None:
+            del self.__dict__["derivations"]
+
+    def __getattr__(self, name: str):
+        if name == "derivations":
+            lazy = self._lazy_rows
             if lazy is not None:
-                pid = object.__getattribute__(self, "property")
+                pid = self.property
                 val = tuple((s, r.derivation(pid)) for s, r in lazy)
-                object.__setattr__(self, "derivations", val)
-                object.__setattr__(self, "_lazy_rows", None)
-        return val
+                self.__dict__["derivations"] = val
+                self._lazy_rows = None
+                return val
+            return None
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
 
     @property
     def spaces(self) -> tuple[str, ...]:
         tspaces = self.theorem.spaces
-        lazy = object.__getattribute__(self, "_lazy_rows")
+        lazy = self._lazy_rows
         if lazy is not None:
             if len(tspaces) == len(lazy):
                 return tspaces if isinstance(tspaces, tuple) else tuple(tspaces)
@@ -5793,9 +5798,19 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
                 transfers.setdefault(t.operator, []).append(t)
         extra = ac["branch_theorems"][lit] = (allowed, implications, transfers)
     allowed, implications, transfers = extra
-    for v in sp.values.values():
-        if v.value == "independent" and any(cs.axioms and set(cs.axioms) <= allowed for cs in v.cases):
-            return False
+    ind_cache = ac.setdefault("ind_case_axioms", {})
+    ind_ax = ind_cache.get(sid)
+    if ind_ax is None:
+        ind_ax = tuple(
+            frozenset(cs.axioms)
+            for v in sp.values.values()
+            if v.value == "independent"
+            for cs in v.cases
+            if cs.axioms
+        )
+        ind_cache[sid] = ind_ax
+    if ind_ax and any(ax <= allowed for ax in ind_ax):
+        return False
     if not all(_branch_adds_nothing(c, a, lit, ac) for a in sp.args):
         return False
     plain_cache = ac.setdefault("plain_id", {})
@@ -5825,12 +5840,23 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
                     all_idx.append(cl_idx)
                 else:
                     scoped.append((cl_idx, spaces))
-            compiled = (all_idx, scoped) if ok else False
+            if ok:
+                qc_cls = getattr(_query, "QuietClauses", None)
+                all_compiled = qc_cls(all_idx) if (qc_cls is not None and all_idx) else all_idx
+                compiled = (all_compiled, scoped, qc_cls is not None)
+            else:
+                compiled = False
             ac["branch_compiled"][idx_key] = compiled
         if compiled is not False:
-            all_idx, scoped = compiled
-            if all_idx and not base_res.clauses_quiet(all_idx):
-                return False
+            all_compiled, scoped, is_native_qc = compiled
+            if all_compiled:
+                quiet = (
+                    base_res.clauses_quiet_compiled(all_compiled)
+                    if is_native_qc
+                    else base_res.clauses_quiet(all_compiled)
+                )
+                if not quiet:
+                    return False
             if scoped:
                 active = [cl for cl, spaces in scoped if plain not in spaces]
                 if active and not base_res.clauses_quiet(active):

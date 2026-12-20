@@ -301,14 +301,23 @@ impl PyEngine {
     }
 }
 
+/// Compute the irredundant prefix of `clauses` (sorted by `(len, clause)`), omitting any
+/// clause already implied by earlier retained clauses (`profile_clauses.irredundant_prefix`).
+#[pyfunction]
+fn irredundant_prefix(py: Python<'_>, clauses: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+    py.detach(|| tbe_query_core::sat::SatSolver::irredundant_prefix(clauses))
+}
+
 #[pymodule]
 fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyEngine>()?;
+    m.add_function(wrap_pyfunction!(irredundant_prefix, m)?)?;
     m.add_class::<kernels::PyClauseSet>()?;
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;
     m.add_class::<theory::PyPresent>()?;
     m.add_class::<theory::PyRowResult>()?;
+    m.add_class::<theory::PyQuietClauses>()?;
     m.add_function(wrap_pyfunction!(grid::row_cells, m)?)?;
     m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
     m.add_function(wrap_pyfunction!(grid::compute_facts, m)?)?;

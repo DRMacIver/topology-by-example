@@ -1011,6 +1011,56 @@ impl SatSolver {
         self.backtrack(0);
         Ok(forced)
     }
+
+    /// Compute the irredundant prefix of `clauses` (sorted by `(len, clause)`), omitting any
+    /// clause already implied by earlier retained clauses. Matches `profile_clauses.irredundant_prefix`.
+    pub fn irredundant_prefix(mut clauses: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+        clauses.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+        let max_var = clauses
+            .iter()
+            .flat_map(|c| c.iter())
+            .map(|&l| l.unsigned_abs() as usize)
+            .max()
+            .unwrap_or(0);
+        let mut solver = SatSolver::new();
+        solver.ensure_vars(max_var);
+        let mut kept: Vec<Vec<i32>> = Vec::new();
+        let mut neg_buf: Vec<Lit> = Vec::new();
+        for clause in clauses {
+            solver.backtrack(0);
+            if !solver.ok {
+                continue;
+            }
+            neg_buf.clear();
+            neg_buf.reserve(clause.len());
+            let mut valid = true;
+            for &l in &clause {
+                if l == 0 {
+                    valid = false;
+                    break;
+                }
+                let v = (l.unsigned_abs() - 1) as usize;
+                neg_buf.push(Lit::from_signed(v, l < 0));
+            }
+            if !valid {
+                continue;
+            }
+            // Fast unit-propagation-only conflict check (avoids full CDCL search on implied clauses).
+            if !solver.enter_level1_assumptions(&neg_buf) {
+                continue;
+            }
+            solver.backtrack(0);
+            if matches!(solver.solve(&neg_buf), SolveResult::Sat) {
+                let pos: Vec<Lit> = clause
+                    .iter()
+                    .map(|&l| Lit::from_signed((l.unsigned_abs() - 1) as usize, l > 0))
+                    .collect();
+                solver.add_clause(pos);
+                kept.push(clause);
+            }
+        }
+        kept
+    }
 }
 
 #[cfg(test)]

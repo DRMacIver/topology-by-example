@@ -1022,6 +1022,32 @@ impl PyRowResult {
         true
     }
 
+    /// Like [`Self::clauses_quiet`], taking a pre-compiled [`PyQuietClauses`] object.
+    fn clauses_quiet_compiled(&self, compiled: &PyQuietClauses) -> bool {
+        let truth = self.truth();
+        for w in compiled.starts.windows(2) {
+            let mut open = 0usize;
+            let mut sat = false;
+            for &(p, v) in &compiled.lits[w[0] as usize..w[1] as usize] {
+                let tv = truth.get(p as usize).copied().unwrap_or(-1);
+                if tv < 0 {
+                    open += 1;
+                    if open >= 2 {
+                        sat = true;
+                        break;
+                    }
+                } else if tv == v as i8 {
+                    sat = true;
+                    break;
+                }
+            }
+            if !sat {
+                return false;
+            }
+        }
+        true
+    }
+
     /// Add the derived values to the dict ``into`` by property id, in order, each a derivation
     /// (as `Grounding.row` does: see there for ``make``, ``statuses`` and ``fields``).
     #[pyo3(signature = (into, make, statuses, fields=None))]
@@ -1158,5 +1184,33 @@ impl Slots {
             };
             Some((slot(0)?, slot(1)?))
         }
+    }
+}
+
+/// Pre-compiled flat clause list for [`PyRowResult::clauses_quiet_compiled`].
+#[pyclass(name = "QuietClauses", module = "topology_by_example._query", frozen)]
+pub struct PyQuietClauses {
+    starts: Vec<u32>,
+    lits: Vec<(u32, bool)>,
+}
+
+#[pymethods]
+impl PyQuietClauses {
+    #[new]
+    fn new(clauses: Vec<Vec<(usize, bool)>>) -> Self {
+        let mut starts = Vec::with_capacity(clauses.len() + 1);
+        let mut lits = Vec::new();
+        starts.push(0);
+        for cl in clauses {
+            for (p, v) in cl {
+                lits.push((p as u32, v));
+            }
+            starts.push(lits.len() as u32);
+        }
+        PyQuietClauses { starts, lits }
+    }
+
+    fn __bool__(&self) -> bool {
+        self.starts.len() > 1
     }
 }

@@ -2706,6 +2706,56 @@ fn has_quantifier(f: &Formula, q: Quantifier) -> bool {
     }
 }
 
+/// Return true if `c` mentions any small cardinal characteristic constant (`b`, `s`, `t`, `p`).
+fn card_expr_uses_small_chars(c: &CardExpr) -> bool {
+    match c {
+        CardExpr::Const { id } => matches!(
+            id.as_str(),
+            "bounding" | "splitting" | "tower" | "pseudoIntersection"
+        ),
+        CardExpr::Succ { inner } => card_expr_uses_small_chars(inner),
+        CardExpr::Pow { base, exp }
+        | CardExpr::Max { left: base, right: exp }
+        | CardExpr::Min { left: base, right: exp }
+        | CardExpr::Mul { left: base, right: exp } => {
+            card_expr_uses_small_chars(base) || card_expr_uses_small_chars(exp)
+        }
+        CardExpr::Func { .. } | CardExpr::Nat { .. } | CardExpr::Var { .. } => false,
+    }
+}
+
+fn formula_uses_small_chars(f: &Formula) -> bool {
+    match f {
+        Formula::True | Formula::False => false,
+        Formula::Not(a) => formula_uses_small_chars(a),
+        Formula::And(fs) | Formula::Or(fs) => fs.iter().any(formula_uses_small_chars),
+        Formula::Implies(a, b) | Formula::Iff(a, b) => {
+            formula_uses_small_chars(a) || formula_uses_small_chars(b)
+        }
+        Formula::Quant { body, .. } | Formula::MemberQuant { body, .. } => {
+            formula_uses_small_chars(body)
+        }
+        Formula::Atom(Atom::CardCmp { left, right, .. }) => {
+            card_expr_uses_small_chars(left) || card_expr_uses_small_chars(right)
+        }
+        Formula::Atom(_) => false,
+    }
+}
+
+fn kb_spaces_use_small_chars(kb: &KbIndex) -> bool {
+    let is_small = |s: &str| {
+        matches!(
+            s,
+            "bounding" | "splitting" | "tower" | "pseudoIntersection"
+        )
+    };
+    kb.kb.spaces.iter().any(|sp| {
+        sp.cardinals
+            .iter()
+            .any(|cf| is_small(&cf.left) || is_small(&cf.right))
+    })
+}
+
 /// Compute the exact set of axiom-gated KB items activated by `closed` axioms
 /// (plus the truth values of any axioms directly referenced in the query formula).
 fn effective_theory_signature(
@@ -2713,6 +2763,7 @@ fn effective_theory_signature(
     closed: &HashSet<String>,
     query_axioms: &HashSet<String>,
     include_card_axioms: bool,
+    include_small_card_axioms: bool,
     query_ops: Option<&HashSet<String>>,
 ) -> (
     Vec<usize>,
@@ -2756,7 +2807,17 @@ fn effective_theory_signature(
         })
         .collect();
     let card_ax: Vec<usize> = if include_card_axioms {
-        let card_ax_names = [
+        const BASE_CARD_AX: [&str; 8] = [
+            "ch",
+            "~ch",
+            "continuum-aleph-two",
+            "continuum-above-aleph-two",
+            "continuum-at-least-aleph-omega",
+            "~continuum-at-least-aleph-omega",
+            "continuum-power-aleph-one",
+            "power-continuum-at-least-aleph-omega",
+        ];
+        const ALL_CARD_AX: [&str; 18] = [
             "ch",
             "~ch",
             "continuum-aleph-two",
@@ -2776,7 +2837,12 @@ fn effective_theory_signature(
             "pseudo-intersection-number-continuum",
             "~pseudo-intersection-number-continuum",
         ];
-        card_ax_names
+        let names: &[&str] = if include_small_card_axioms {
+            &ALL_CARD_AX
+        } else {
+            &BASE_CARD_AX
+        };
+        names
             .iter()
             .enumerate()
             .filter(|(_, name)| closed.contains(**name))
@@ -3173,6 +3239,7 @@ fn candidate_extensions(
     card_assumptions: &[(CardExpr, CmpOp, CardExpr)],
     query_axioms: &HashSet<String>,
     include_card_axioms: bool,
+    include_small_card_axioms: bool,
 ) -> Vec<(Vec<String>, HashSet<String>, bool)> {
     let mut raw: Vec<(Vec<String>, HashSet<String>, bool)> = Vec::new();
     let mut seen_closed: HashSet<Vec<String>> = HashSet::new();
@@ -3232,11 +3299,19 @@ fn candidate_extensions(
         base_closed,
         query_axioms,
         include_card_axioms,
+        include_small_card_axioms,
         None,
     ));
     let mut regimes = Vec::new();
     for (lits, closed, large) in raw {
-        let sig = effective_theory_signature(kb, &closed, query_axioms, include_card_axioms, None);
+        let sig = effective_theory_signature(
+            kb,
+            &closed,
+            query_axioms,
+            include_card_axioms,
+            include_small_card_axioms,
+            None,
+        );
         if seen_sigs.insert(sig) {
             regimes.push((lits, closed, large));
         }
@@ -3498,6 +3573,13 @@ pub fn evaluate_query(
 
         let include_card_ax =
             !query.card_assumptions.is_empty() || formula_has_card_or_bridge(&query.formula, kb);
+        let include_small_card_ax = include_card_ax
+            && (formula_uses_small_chars(&query.formula)
+                || query
+                    .card_assumptions
+                    .iter()
+                    .any(|(l, _, r)| card_expr_uses_small_chars(l) || card_expr_uses_small_chars(r))
+                || kb_spaces_use_small_chars(kb));
         let mut query_ops = HashSet::new();
         collect_formula_ops(&query.formula, &mut query_ops);
         let base_sig = effective_theory_signature(
@@ -3505,6 +3587,7 @@ pub fn evaluate_query(
             &base_closed,
             &query_axioms,
             include_card_ax,
+            include_small_card_ax,
             Some(&query_ops),
         );
         let base_space_set: HashSet<usize> = base_sig.0.iter().copied().collect();
@@ -3543,12 +3626,14 @@ pub fn evaluate_query(
             &query.card_assumptions,
             &query_axioms,
             include_card_ax,
+            include_small_card_ax,
         ) {
             let sig = effective_theory_signature(
                 kb,
                 &ext_closed,
                 &query_axioms,
                 include_card_ax,
+                include_small_card_ax,
                 Some(&query_ops),
             );
             let th_sig = (

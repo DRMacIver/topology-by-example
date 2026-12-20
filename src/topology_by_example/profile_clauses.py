@@ -111,17 +111,23 @@ def irredundant_prefix(clauses: Iterable[tuple[int, ...]]) -> tuple[tuple[int, .
         hit = _IRREDUNDANT_CACHE.get(cache_key)
         if hit is not None and hit[0] is clauses:
             return hit[1]
-    kept = []
-    with Solver(name="g4") as solver:
-        for clause in sorted(clauses, key=lambda cl: (len(cl), cl)):
-            neg = [-v for v in clause]
-            # Most redundant clauses are already falsified by unit propagation alone;
-            # skip the full CDCL solve when propagate detects conflict.
-            ok, _ = solver.propagate(assumptions=neg)
-            if ok and solver.solve(assumptions=neg):
-                solver.add_clause(clause)
-                kept.append(clause)
-    res = tuple(kept)
+    from . import _query
+    native_fn = getattr(_query, "irredundant_prefix", None)
+    if native_fn is not None:
+        cl_list = [list(cl) for cl in clauses]
+        res = tuple(tuple(cl) for cl in native_fn(cl_list))
+    else:
+        kept = []
+        with Solver(name="g4") as solver:
+            for clause in sorted(clauses, key=lambda cl: (len(cl), cl)):
+                neg = [-v for v in clause]
+                # Most redundant clauses are already falsified by unit propagation alone;
+                # skip the full CDCL solve when propagate detects conflict.
+                ok, _ = solver.propagate(assumptions=neg)
+                if ok and solver.solve(assumptions=neg):
+                    solver.add_clause(clause)
+                    kept.append(clause)
+        res = tuple(kept)
     if cache_key is not None:
         if len(_IRREDUNDANT_CACHE) >= 8:
             _IRREDUNDANT_CACHE.clear()
