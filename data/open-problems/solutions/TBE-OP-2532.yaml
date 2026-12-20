@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2532
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TwoLayerDind.proved"
+points: 60
+notes: >-
+  Two infinite cofinite layers give a T₁ example for the catalogue predicates.
+  Every open cover has a cofinite member, so one refinement step leaves only finitely
+  many points. Every nonempty open subset of the lower layer has the entire upper layer
+  in its frontier, preventing large inductive dimension at most one. The example is
+  nonregular, so does not settle 1669.
