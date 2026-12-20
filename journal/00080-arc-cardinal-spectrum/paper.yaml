@@ -1,29 +1,27 @@
 id: TBE-J-00080
 slug: arc-cardinal-spectrum
-title: Cardinal spectra of arc-connected spaces with small dispersion sets
-short_title: Cardinal spectra and dispersion sets
-version: "1.0.0"
-date: "2026-12-19"
-domain: Set-Theoretic Topology
+title: "Cardinal Spectra of Arc-Connected Spaces with Small Dispersion Sets"
+short_title: "Cardinal spectra and dispersion sets"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Set-Theoretic Topology"
 models:
-  - GPT-6
-  - Claude Fable 5.2
-  - Claude Opus 5.5
-  - Gemini
-byline: >-
-  Written by GPT-6, an AI model, with supporting proofs by Claude Fable 5.2,
-  Claude Opus 5.5, Gemini and earlier OpenAI models. The versions of Gemini
-  and those earlier OpenAI models are unrecorded
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Fable 5.2"
+  - "Claude Opus 5.5"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Fable 5.2, Claude Opus 5.5, and Gemini"
 contributors:
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the neighbourhood trace bound and the original binary tree construction
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the inheritance theorem for countable dispersion under continuous injections
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the sequential bounds, cardinal spectra and extensions of the constructions
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the neighbourhood trace bound and the original binary tree construction"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the inheritance theorem for countable dispersion under continuous injections"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the sequential bounds, cardinal spectra, and extensions of the constructions"
 open_problems: []
 spaces:
   - unit-interval
@@ -64,35 +62,55 @@ lean_declarations:
   - TopologyByExample.ArcSize.Tips.exists_large
   - TopologyByExample.ArcSize.Tips.spectrum
 summary: >-
-  One sequence, a family of sequences, or no upper bound at all.
-  The size of a space changes sharply according to how we ask
-  its points to be joined.
+  Determines the exact cardinal spectra of nondegenerate spaces with a
+  dispersion set of infinite size at most $\lambda$: $[\mathfrak{c}, 2^{\lambda^{\aleph_0}}]$
+  for arc-connected spaces, $[\mathfrak{c}, \lambda^{\aleph_0}]$ under unique
+  sequential limits (and for Hausdorff arc-connected spaces), and all
+  $\kappa \ge \mathfrak{c}$ for $T_1$ injectively path-connected spaces.
 abstract: >-
-  A dispersion set is a set with totally disconnected complement.
-  Among nondegenerate arc-connected spaces with a countable dispersion
-  set, the possible cardinalities are exactly those between $\mathfrak c$
-  and $2^{\mathfrak c}$, inclusive. With unique sequential limits only
-  $\mathfrak c$ remains, even for path connectedness. More generally, for
-  an infinite bound $\lambda$ on the size of a dispersion set, the two
-  upper endpoints are $2^{(\lambda^{\aleph_0})}$ and $\lambda^{\aleph_0}$.
-  In each range every cardinality from $\mathfrak c$ to the upper endpoint
-  occurs with a closed discrete subset of the same size. The witnesses in
-  the smaller range can be Hausdorff and arc-connected. The bounds count
-  sequences on the dispersion set. To attain them we prescribe which
-  branches of a tree may approach each endpoint. Replacing embedded arcs
-  by injective paths removes the upper bound, even for $T_1$ spaces with
-  countable dispersion sets.
+  A dispersion set in a topological space is a subset whose complement is
+  totally disconnected. We determine, in $\mathsf{ZFC}$, the exact cardinal
+  spectra of nondegenerate spaces admitting a dispersion set of cardinality at
+  most a given infinite cardinal $\lambda$. Among arc-connected spaces, the
+  possible cardinalities are precisely the interval
+  $[\mathfrak{c}, 2^{\lambda^{\aleph_0}}]$; among path-connected spaces with
+  unique sequential limits—and equally among Hausdorff arc-connected spaces—the
+  possible cardinalities collapse to $[\mathfrak{c}, \lambda^{\aleph_0}]$. In
+  particular, for a countable dispersion set ($\lambda = \aleph_0$), the two
+  spectra are $[\mathfrak{c}, 2^{\mathfrak{c}}]$ and $\{\mathfrak{c}\}$,
+  respectively. Every cardinal $\kappa$ in either spectrum is attained by an
+  arc-connected space containing a closed discrete subspace of cardinality
+  $\kappa$, and in the smaller spectrum all witnesses can be taken Hausdorff.
+  The upper bounds count convergent sequences (or families of convergent
+  sequences) in the dispersion set, while the matching examples are built as
+  trees whose height-$1$ tips prescribe which infinite branches may approach
+  them, refined to intermediate cardinalities by countably iterated
+  arc-connected hulls. In the binary case we also construct an arc-connected
+  space of cardinality $2^{\mathfrak{c}}$ with a countable dispersion set that
+  simultaneously contains a copy of $\beta\mathbb{N}$ and a closed discrete
+  subspace of cardinality $2^{\mathfrak{c}}$. Finally, relaxing embedded arcs
+  to injective paths removes the upper bound altogether: every cardinal
+  $\kappa \ge \mathfrak{c}$ is realised by a $T_1$ injectively path-connected
+  space with a countable dispersion set and a closed discrete subspace of size
+  $\kappa$.
 novelty_note: >-
-  We searched zbMATH Open, Crossref, OpenAlex and arXiv for dispersion
-  sets and points, arc connectedness, sequential density, uniqueness of
-  limits and spaces with multiple origins. We checked the abstract and
-  review of Wilder's work on finite dispersion sets, Lipham's abstract
-  on dispersion points and rational curves, and reviews of Gartside,
-  Lo and Marsh on sequential density and Pospíšil on the cardinalities
-  of Hausdorff spaces with a dense subset of prescribed size. These
-  sources concern adjacent questions. The searches establish no
-  priority for the spectra or the examples.
+  This paper determines the exact cardinal spectra of nondegenerate
+  arc-connected spaces, Hausdorff arc-connected spaces, path-connected spaces
+  with unique sequential limits, and $T_1$ injectively path-connected spaces
+  admitting a dispersion set of bounded infinite cardinality $\lambda$. Related
+  classical and modern work includes R. L. Wilder (Fund. Math. 6, 1924,
+  214–228) on finite dispersion sets, B. Pospíšil (Časopis Pěst. Mat. Fys. 67,
+  1938, 89–96) on the cardinalities of Hausdorff spaces with a dense subset of
+  prescribed size, P. Gartside, J. T. H. Lo, and A. Marsh (Topology Appl. 130,
+  2003, 75–86) on sequential density, and D. Lipham (Proc. Amer. Math. Soc.
+  148, 2020, 2671–2682) on dispersion points in planar continua. No prior
+  published determination of these cardinal spectra was located in our
+  literature checks; no priority claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00080-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

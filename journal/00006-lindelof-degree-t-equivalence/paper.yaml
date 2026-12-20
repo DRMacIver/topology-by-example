@@ -2,8 +2,8 @@ id: TBE-J-00006
 slug: lindelof-degree-t-equivalence
 title: "Invariance of the Lindelöf Property and Lindelöf Degree Under t-Equivalence"
 short_title: "Lindelöf degree under t-equivalence"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
@@ -50,12 +50,15 @@ novelty_note: >-
   under $l$-equivalence (linear homeomorphism of $C_p$), Bouziad (2001) extended
   $l$-invariance to the Lindelöf degree $l(X)$, and Okunev established
   $t$-invariance for $\sigma$-compact, $K$-analytic, and Lindelöf
-  $\Sigma$-spaces, leaving general $t$-equivalence open. The Lean 4 proof was
-  contributed by Evgenii Pavlov (using GPT-6). No prior proof of $t$-invariance
-  of the Lindelöf property or Lindelöf degree for arbitrary Tychonoff spaces was
-  located in our literature checks; as always, no priority claim is made beyond
-  the checked references.
+  $\Sigma$-spaces, leaving general $t$-equivalence open. No prior proof of
+  $t$-invariance of the Lindelöf property or Lindelöf degree for arbitrary
+  Tychonoff spaces was located in our literature checks; as always, no priority
+  claim is made beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove contributor-attribution and formalisation prose from the paper body, web essay, and novelty note."
+    pdf: "releases/TBE-J-00006-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

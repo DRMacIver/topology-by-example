@@ -2,8 +2,8 @@ id: TBE-J-00003
 slug: covering-dimension-t-equivalence
 title: "Preservation of Covering Dimension Under t-Equivalence"
 short_title: "Covering dimension under t-equivalence"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
@@ -55,10 +55,13 @@ novelty_note: >-
   TBE-OP-0641). Pestov (1982) proved invariance under $l$-equivalence (linear
   homeomorphism of $C_p$) and Gul'ko (1988) proved invariance under
   $u$-equivalence (uniform homeomorphism), leaving general $t$-equivalence open.
-  The Lean 4 proof was contributed by Evgenii Pavlov (using GPT-6). No
-  prior proof of the general $t$-equivalence theorem was located in our checks;
-  as always, no priority claim is made beyond the checked references.
+  No prior proof of the general $t$-equivalence theorem was located in our
+  checks; as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove contributor-attribution and formalisation prose from the paper body, web essay, and novelty note."
+    pdf: "releases/TBE-J-00003-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

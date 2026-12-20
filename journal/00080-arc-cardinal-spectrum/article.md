@@ -1,64 +1,28 @@
-Delete countably many points from a space and suppose what remains
-is totally disconnected. Call the deleted set $D$. If two points
-of the original space are joined by an arc, every nontrivial stretch
-of the arc has to meet $D$.
+A *dispersion set* in a topological space $X$ is a subset $D \subseteq X$ whose removal leaves a totally disconnected space—for example, the rational numbers inside the real line. When a space is rich in paths or arcs, every nontrivial subarc must intersect $D$, forcing points of $X$ to be approximated by sequences drawn from $D$. How large can such a space be?
 
-Take a sequence of these meetings running back towards the first
-endpoint. It converges to that endpoint. Could it also converge to
-the other one?
+The answer exhibits a sharp three-way trichotomy governed by the separation of limits and the distinction between embedded arcs and merely injective paths. Without any global separation axiom, an arc between distinct points $x$ and $y$ supplies a sequence in $D$ converging to $x$ that cannot converge to $y$ (since convergence along the embedded arc coincides with convergence in $[0,1]$). Thus each point is uniquely identified by its *family* of convergent sequences in $D$, capping the cardinality of an arc-connected space with a countable dispersion set at $2^{\mathfrak{c}}$. Imposing unique sequential limits sharpens this immediately: a single convergent sequence in $D$ suffices to identify each point, collapsing the upper bound to $\mathfrak{c}$. Conversely, replacing embedded arcs by injective paths removes the upper bound entirely, even among $T_1$ spaces.
 
-No. Both endpoints and the whole sequence lie on the arc, where
-convergence is just convergence in a real interval. The sequence
-might have other limits elsewhere in the space. To tell two points
-apart, we only need an arc between those two.
+### Main results
 
-### How many ways are there to approach a point?
+In this paper we determine the exact cardinal spectra in $\mathsf{ZFC}$ for every infinite cardinal bound $\lambda$ on the size of a dispersion set:
 
-Suppose every pair of distinct points is joined by an arc.
-For each $x$, record all the sequences in $D$ converging to $x$.
-The records distinguish every pair. There are at most $\mathfrak c$
-sequences, so at most $2^{\mathfrak c}$ possible records.
+1. **Arc-connected spaces.** The possible cardinalities of nondegenerate arc-connected spaces admitting a dispersion set of size at most $\lambda$ are precisely the cardinals $\kappa$ satisfying
+   $$
+   \mathfrak{c} \le \kappa \le 2^{\lambda^{\aleph_0}}.
+   $$
+   For a countable dispersion set ($\lambda = \aleph_0$), this spectrum is $[\mathfrak{c}, 2^{\mathfrak{c}}]$.
+2. **Unique sequential limits and Hausdorff arc-connected spaces.** The possible cardinalities of nondegenerate path-connected spaces with unique sequential limits admitting a dispersion set of size at most $\lambda$ are precisely the cardinals $\kappa$ satisfying
+   $$
+   \mathfrak{c} \le \kappa \le \lambda^{\aleph_0},
+   $$
+   and the same spectrum holds for Hausdorff arc-connected spaces. For a countable dispersion set, the only possible cardinality is $\mathfrak{c}$.
+3. **Closed discrete extent and a binary $\beta\mathbb{N}$ witness.** Every cardinal $\kappa$ in either spectrum is attained by an arc-connected space containing a closed discrete subspace of cardinality $\kappa$ (and Hausdorff in the second spectrum). In the countable case, we also construct a binary-tree arc-connected space of cardinality $2^{\mathfrak{c}}$ with a countable dispersion set that simultaneously contains a copy of $\beta\mathbb{N}$ and a closed discrete subspace of size $2^{\mathfrak{c}}$ (hence is neither Lindelöf nor of weight at most $\mathfrak{c}$).
+4. **Injective paths have no upper bound.** Among nondegenerate $T_1$ injectively path-connected spaces with a countable dispersion set, every cardinal $\kappa \ge \mathfrak{c}$ occurs, again with a closed discrete subspace of size $\kappa$.
 
-We can use the same idea to build a very large example. Imagine a
-binary tree in which the branches keep splitting as they approach
-height one. A ray is described by an infinite word of zeros and ones.
-A tip at height one can have many rays approaching it, and a ray
-can approach many tips.
+### How the proof works
 
-Give a tip a rule which reads the tail of a word and predicts its
-first letter. A ray approaches that tip whenever the prediction is
-right. Two different rules disagree on some tail. Prefixing that
-tail by each of the two possible answers gives two rays, each
-accepted by one tip and rejected by the other. The two rays together
-contain an arc joining the tips.
+Both the bounds and the realisations revolve around the geometry of sequences approaching endpoints.
 
-There are $2^{\mathfrak c}$ rules. At each height below one only
-finitely many letters have become visible, so deleting the rational
-levels below one costs just countably many points. This is the idea
-behind the large example. The paper gives a version which also
-contains a copy of $\beta\mathbb N$.
-
-### Where the answer changes
-
-With unique sequential limits, one sequence in $D$ per point suffices
-as soon as each point can be joined by a path to a different point.
-A nondegenerate path-connected space with these properties has exactly
-$\mathfrak c$ points.
-
-The argument scales. Allow a dispersion set of size at most an infinite cardinal
-$\lambda$. The largest arc-connected example then has
-$2^{(\lambda^{\aleph_0})}$ points, while the largest path-connected
-example with unique sequential limits has $\lambda^{\aleph_0}$.
-In each construction a closed discrete set of tips has the maximum
-size. To get an intermediate size $\kappa$ above the continuum, choose
-$\kappa$ tips from that set and repeatedly add arcs between all pairs
-of points so far. After countably many stages every pair has been
-joined. The size stays $\kappa$, and the chosen tips remain closed
-and discrete.
-
-At the other extreme, replace arcs by injective paths and drop uniqueness
-of limits. Keep the open interval and supply as many possible endpoints
-as you wish. Allow any two of them to serve as the ends of the interval.
-The ordinary rational points still form a dispersion set. Even if every
-singleton must be closed, there is now **no upper bound** on the size
-of the space.
+1. **Counting sequences and traces.** For an arc-connected space with dispersion set $D$, every pair of distinct points is separated by a sequence in $D$ converging to one endpoint along an arc between them—and also by the traces of open neighbourhoods on $D$—yielding both $|X| \le 2^{\lambda^{\aleph_0}}$ and the Pospíšil-style bound $|X| \le 2^{2^{\lambda}}$. Under unique sequential limits, every point in a nondegenerate path component is the limit of a sequence in $D$, giving $|X| \le \lambda^{\aleph_0}$, while quotienting $[0,1]$ by the closed coincidence relation of a nonconstant path yields a nondegenerate compact Hausdorff connected image and hence $|X| \ge \mathfrak{c}$ via Urysohn's lemma.
+2. **Trees with prescribed branch endpoints.** To reach the maximum cardinalities, we build a tree over an infinite alphabet $A$ of size $\lambda$ in which the $n$-th letter of an infinite word $b \in A^{\mathbb{N}}$ becomes visible above height $n/(n+1) < 1$. At height $1$ we attach a set $L$ of tips, each equipped with a family $P_x \subseteq A^{\mathbb{N}}$ of permitted rays, and give the space the final topology induced by all permitted rays. Whenever the families $P_x$ cover $A^{\mathbb{N}}$ and are pairwise incomparable ($P_x \setminus P_y \neq \emptyset$ for $x \neq y$), the union of two stopped rays joining any pair of points is Hausdorff, so the path-to-arc theorem supplies an embedded arc in the ambient space; deleting the rational heights below $1$ leaves a totally disconnected space at cost at most $|A| = \lambda$. Taking $L = A^{A^{\mathbb{N}}}$ (tips that predict the first letter of a word from its tail) yields $2^{\lambda^{\aleph_0}}$ closed discrete tips, while taking $L = A^{\mathbb{N}}$ with singleton permissions $P_x = \{x\}$ makes the entire space Hausdorff with $\lambda^{\aleph_0}$ closed discrete tips.
+3. **Iterated arc-connected hulls and split tips.** To realise any intermediate cardinal $\kappa \ge \mathfrak{c}$, we pick $\kappa$ tips from the closed discrete set and close under chosen arcs in $\omega$ steps, preserving both the dispersion-set bound and the closed discrete copy of size $\kappa$. For the binary $\beta\mathbb{N}$ witness, we endow the tip set with a product of a Cantor cube $2^{2^{\mathbb{N}}}$ and a discrete copy of $2^{2^{\mathbb{N}}}$, using a selector bit in each binary word to switch between the two coordinates. Finally, for injective paths, we take the disjoint union of $(0,1)$ with $\kappa$ tips endowed with the final topology of all charts $[0,1] \to X$ attaching distinct tips to $0$ and $1$; the rational points of $(0,1)$ still disperse the space, while every singleton is closed and every pair of points lies on an injective chart.

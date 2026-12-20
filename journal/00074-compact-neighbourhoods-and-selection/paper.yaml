@@ -1,18 +1,19 @@
 id: TBE-J-00074
 slug: compact-neighbourhoods-and-selection
-title: Detecting compact neighbourhoods by a game on filters
-short_title: Compact neighbourhoods and selection
-version: "1.0.0"
-date: "2026-12-19"
-domain: Selection Principles & Games
+title: "Compact Neighbourhoods, Filter Games, and $k$-Cover Selection Principles"
+short_title: "Compact neighbourhoods and selection principles"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
 models:
-  - GPT-6
-  - Claude
-byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and by OpenAI and Google models whose versions were unrecorded
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the research and formalisation
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
 open_problems: []
 spaces:
   - cross-fan
@@ -46,30 +47,49 @@ lean_declarations:
   - TopologyByExample.CrossFan.not_markovKRothberger
   - TopologyByExample.CrossFan.exists_not_canHitCompact
 summary: >-
-  On a $k$-Menger space, asking for points in successive filter members
-  can force a hit in every neighbourhood of some compact set
-  chosen before play exactly
-  when the filter has a compact member.
+  Proves a separation-free filter-game criterion for compact members on
+  $k$-Menger spaces, deduces the collapse of $k$-Menger selection,
+  hemicompactness, and Markov $k$-Rothberger strategies for spaces of
+  pointwise countable type and $W$-spaces, and constructs the cross fan
+  separating full-history from Markov strategies.
 abstract: >-
-  On a $k$-Menger space, if a filter has no compact member, we can
-  restrict the replies to a countable set on which every finite
-  intersection of the strategy’s moves still has unbounded trace.
-  This gives a criterion for the existence of a compact neighbourhood
-  at a point.
-  For spaces of pointwise countable type and for $W$-spaces we deduce
-  the equivalence of $k$-Menger selection, hemicompactness and a Markov
-  win in the $k$-Rothberger game. The cross fan separates a full-history
-  win from a Markov win even for a Fréchet–Urysohn space with Hausdorff
-  compact subspaces.
+  We study a two-player game on a filter $\mathcal{F}$ in a topological space
+  $X$, in which the first player names members $A_n \in \mathcal{F}$, the
+  second player responds with points $x_n \in A_n$, and the first player wins
+  if the replies meet every open neighbourhood of a compact target $K$ fixed
+  before play. We prove, with no separation axiom assumed, that on any
+  $k$-Menger space the first player has a winning strategy for some compact
+  target if and only if $\mathcal{F}$ contains a compact set. The proof
+  restricts the second player's replies to a countable set on which every
+  finite intersection of moves prescribed by the strategy remains unbounded.
+  Applying this criterion to neighbourhood filters yields a general collapsing
+  theorem: whenever the local filter game is winnable at every point—in
+  particular, on all spaces of pointwise countable type (including first-countable
+  and Čech-complete spaces) and all $W$-spaces—the $k$-Menger property,
+  hemicompactness, being Lindelöf with compact neighbourhoods at every point,
+  and the existence of a Markov winning strategy for the second player in the
+  $k$-Rothberger game are all equivalent, together with every intermediate
+  selection or memory variant. Finally, we give a general sufficient condition
+  for a full-history winning strategy in the $k$-Rothberger game and construct
+  the cross fan, a $T_1$ Fréchet–Urysohn space whose compact subspaces are all
+  Hausdorff, on which the second player wins the $k$-Rothberger game with full
+  history yet has no Markov winning strategy.
 novelty_note: >-
-  The comparisons of compact-cover games by Caruvana and Holshouser,
-  and by Caruvana, Clontz and Holshouser, give context for the Markov
-  criterion. We checked bibliographic records, indexed statements
-  and the latter paper’s abstract, and searched for related results on
-  pointwise countable type, Gruenhage’s game and filters. These checks
-  do not establish priority for the filter criterion or the example.
-  We include proofs without assuming a separation axiom.
+  Comparisons of $k$-cover selection principles and their associated games—including
+  Markov characterisations of hemicompactness—were studied by Caruvana and
+  Holshouser (2020) and Caruvana, Clontz, and Holshouser (2024). Spaces of
+  pointwise countable type (Engelking, 1989) and Gruenhage's $W$-spaces (1976)
+  provide the classical local settings for the collapsing theorem. This paper
+  establishes a separation-free filter-game criterion for compact members on
+  $k$-Menger spaces, deduces the equivalence of $k$-Menger selection,
+  hemicompactness, and Markov $k$-Rothberger strategies in those local classes,
+  and presents the cross fan separating full-history from Markov strategies.
+  No priority claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00074-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

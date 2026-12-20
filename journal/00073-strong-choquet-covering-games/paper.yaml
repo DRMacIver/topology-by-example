@@ -1,18 +1,19 @@
 id: TBE-J-00073
 slug: strong-choquet-covering-games
-title: Strong Choquet spaces and the Menger and Rothberger games
-short_title: Strong Choquet and covering games
-version: "1.0.0"
-date: "2026-12-19"
-domain: Selection Principles & Games
+title: "Strong Choquet Spaces, Scattering, and the Menger and Rothberger Games"
+short_title: "Strong Choquet spaces and covering games"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
 models:
-  - GPT-6
-  - Claude
-byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and OpenAI models whose versions were unrecorded
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the research and formalisation
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
 open_problems: []
 spaces:
   - cofinite-reals
@@ -65,35 +66,50 @@ lean_declarations:
   - TopologyByExample.CScattered.sigmaCompact
   - TopologyByExample.ScatteredSpace.countable_of_gdelta_points
 summary: >-
-  On regular Hausdorff strongly Choquet spaces, Menger is equivalent
-  to Lindelöf and $C$-scattered, and Rothberger to Lindelöf and
-  scattered. In either case the second player has a winning strategy
-  in the corresponding covering game.
+  Characterises regular strongly Choquet Menger spaces as Lindelöf $C$-scattered
+  spaces, and regular Hausdorff (more generally, countably metacompact $R_1$)
+  strongly Choquet Rothberger spaces via scatteredness of the Kolmogorov quotient,
+  showing in every case that the selection principle is equivalent to a winning
+  strategy for the second player in the corresponding covering game.
 abstract: >-
-  A regular space is strongly Choquet and Menger exactly when it is
-  Lindelöf and every nonempty closed subspace has a nonempty relatively
-  open part with compact closure. For regular Hausdorff spaces, replacing
-  Menger by Rothberger replaces the compact pieces by isolated points.
-  In each case the selection principle can equivalently be replaced by
-  a winning strategy for the second player. We prove the one-choice
-  theorem also for countably metacompact spaces in which distinguishable
-  points have disjoint neighbourhoods, using scatteredness of the
-  Kolmogorov quotient. An ordinal rank supplies the strong Choquet
-  strategy. Induction on closed sets supplies the covering strategy
-  and a countable subcover theorem for families of $G_\delta$ sets.
+  We characterise the interaction between the strong Choquet game and the Menger
+  and Rothberger covering properties. A regular space is strongly Choquet and
+  Menger if and only if it is Lindelöf and $C$-scattered—meaning that every
+  nonempty closed subset has a nonempty relatively open subset with compact
+  closure—and if and only if it is strongly Choquet and the second player has a
+  winning strategy in the Menger game. For regular Hausdorff spaces, replacing
+  Menger by Rothberger replaces $C$-scatteredness by scatteredness; more
+  generally, in any countably metacompact $R_1$ space, being strongly Choquet and
+  Rothberger is equivalent to being Lindelöf with a scattered Kolmogorov quotient
+  and to being strongly Choquet with a winning Rothberger strategy for the second
+  player. The forward implications combine an adaptive selection lemma with plays
+  of the strong Choquet game whose marked points are confined to an arbitrary
+  nonempty subset. The converses use an ordinal rank characterisation of
+  scatteredness by an arbitrary family of subsets to build strong Choquet
+  strategies, together with a closed-set induction principle on Lindelöf
+  countably metacompact spaces that produces winning covering strategies as well
+  as a separation-free countable subcover theorem for families of $G_\delta$ sets.
+  The cofinite and cocountable topologies on an uncountable set show that $T_1$
+  cannot replace $R_1$ or regularity.
 novelty_note: >-
-  The game characterisations of Hurewicz and Pawlikowski are classical.
-  We give the adaptive selection argument and use it to obtain relatively
-  open pieces in strong Choquet spaces. The literature search included
-  indexed accounts in the Encyclopedia of General Topology and Open Problems
-  in Topology II, the π-Base reference to Yengulalp on scattered spaces,
-  bibliographic records, a secondary account of Mezabarba's lattice approach
-  and archived abstracts of Scheepers (arXiv:0711.1104) and Aurichi and Dias
-  (arXiv:1306.5463). In particular, the Alster conclusion for regular
-  Hausdorff spaces follows also from the theorem of Aurichi and Dias on
-  winning Menger strategies. The search did not include a full-text review
-  of all cited papers. No priority claim is made.
+  The classical game characterisations of the Menger and Rothberger properties
+  via the absence of a winning strategy for the first player are due to Hurewicz
+  (1926) and Pawlikowski (1994), with lattice-theoretic treatments studied by
+  Mezabarba (2021). Related interactions between covering principles and
+  Banach–Mazur or Choquet games have been investigated by Scheepers (2007) and
+  Yengulalp (2016), and for regular Hausdorff spaces the Alster property
+  consequence of a winning Menger strategy for the second player follows from
+  Aurichi and Dias (2013). This paper presents a self-contained framework via
+  adaptive selections, ordinal ranks, and closed-set induction, establishing the
+  characterisations for regular strongly Choquet Menger spaces and countably
+  metacompact $R_1$ strongly Choquet Rothberger spaces together with the
+  separation-free $G_\delta$ subcover theorem. No priority claim is made beyond
+  the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00073-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

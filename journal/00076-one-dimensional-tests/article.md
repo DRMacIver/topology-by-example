@@ -1,52 +1,28 @@
-Take a loop and go around it three times. Suppose this longer loop
-can be filled by a disk. Can the original loop be filled?
+Take a loop in a topological space $X$ and suppose that traversing it $m$ times bounds a disk. Must the original loop itself be nullhomotopic? More generally, when do the homotopy groups and integral singular homology groups of a space exhibit the characteristic one-dimensional behaviour—vanishing in degrees $n \ge 2$ and torsion-free in degree $1$—even when the space fails to be metrizable, normal, or even $T_1$?
 
-A picture suggests a way to find out. Draw a circle. Glue the rim
-of a disk to it so that the rim wraps three times around the circle.
-The original loop tells us how to map the circle into our space and
-the filling tells us how to map the disk. The two instructions agree
-on the rim. We have **one map on a compact space**.
+The classical theorems of Curtis and Fort (for one-dimensional separable metric spaces) and Eda and Kawamura (for one-dimensional normal Hausdorff spaces) suggest a simple conceptual mechanism. If one tries to test the relation $a^m = 1$ in $\pi_1(X, x)$ by factoring the loop alone through a nicer intermediate space $Y$, the disk filling $a^m$ is lost. Attaching the disk to the circle along the $m$-fold winding map first produces a single continuous map on a compact metrizable locally connected space $M_m$ that remembers the relation. Factoring this entire map through $Y$—even only up to free homotopy—transports the filling into $Y$, where one-dimensionality kills the loop. An analogous finite simplex-gluing construction preserves any singular homology relation $mv = 0$ on a compact metrizable locally connected, semilocally simply connected domain.
 
-### Keeping the relation
+### Main results
 
-A factorisation of the original loop through another space would
-leave us looking for a filling in that space. With the disk attached,
-the first map in any factorisation already supplies the filling.
-We can even deform the whole map before factoring. If the circle
-contracts in the intermediate space, we can carry that contraction
-forward, then use the deformation to contract the original loop.
+Given a class $\mathcal{C}$ of topological spaces, we write $X \in \mathcal{T}(\mathcal{C})$ if every continuous map $f : A \to X$ from a compact metrizable locally connected space factors up to free homotopy as $f \simeq i \circ g$ through some space $Y \in \mathcal{C}$ (which is allowed to depend on $f$). Writing $\mathcal{C}_1$ for the class of Hausdorff spaces of covering dimension at most $1$, we prove:
 
-For singular homology the same idea works with a cycle and a chain
-whose boundary is, say, three times that cycle. There are only
-finitely many simplices in these two chains. Glue their matching
-faces and the boundary equation survives on the resulting compact
-space. This is the starting point of the homology argument, following
-work of Eda and Kawamura on one-dimensional spaces.
+1. **General transfer principle.** Membership in $\mathcal{T}(\mathcal{C})$ transfers three families of algebraic invariants individually from $\mathcal{C}$ to $X$: vanishing of $\pi_n$ for any fixed $n \ge 1$, absence of $m$-torsion in $\pi_1$ for any fixed $m \ge 1$, and absence of $m$-annihilated classes in $H_j(-; \mathbb{Z})$ for any fixed $j \ge 1$ and $m \in \mathbb{Z}$ (including $m = 0$ for full vanishing).
+2. **One-dimensional theorem.** Whenever $X \in \mathcal{T}(\mathcal{C}_1)$, we have $\pi_n(X, x) = 0$ for all $n \ge 2$ and every basepoint $x \in X$, every fundamental group $\pi_1(X, x)$ is torsion-free, $H_n(X; \mathbb{Z}) = 0$ for all $n \ge 2$, and $H_j(X; \mathbb{Z})$ is torsion-free for all $j \ge 0$.
+3. **Three broad classes of spaces in $\mathcal{T}(\mathcal{C}_1)$.** The criterion holds whenever:
+   - $X$ is weak Hausdorff with $\dim X \le 1$;
+   - convergent sequences in $X$ have unique limits and $X$ has a countable dispersion set (requiring no ambient dimension assumption);
+   - every point of $X$ has a closed specialisation, every closed point can be separated by disjoint open sets from every countable closed discrete set missing it (for instance, when $X$ is pseudonormal or collectionwise Hausdorff with closed specialisations), and either $\dim X \le 1$ or $X$ has a countable dispersion set.
 
-### A space at a time
+### How the proof works
 
-Suppose every map from a compact metrizable locally connected space
-can be deformed to factor through a Hausdorff space of covering
-dimension at most one. The intermediate space can change with the
-map. The paper shows that in this setting the answer to the loop
-question is yes, for every positive number of traversals. All
-fundamental groups and integral homology groups are torsion-free,
-and homotopy and integral homology vanish above degree one.
+Once a homotopy or homology relation is represented by a map $f : A \to X$ on a compact metrizable locally connected domain $A$, factoring $f$ through a space $B \in \mathcal{C}_1$ and applying monotone–light factorisation replaces $B$ by a compact metrizable locally connected quotient $Y$ with $\dim Y \le 1$, via a monotone surjection $p : A \to Y$ followed by a light map $q : Y \to B$.
 
-For a weak Hausdorff space of dimension at most one the image of
-each test map does the job. There is another route if convergent
-sequences have unique limits and deleting countably many points
-leaves a totally disconnected space. Identify points of the domain
-with equal images. This gives a compact Hausdorff quotient with the
-same countable deletion property, which forces its dimension down
-to at most one. The quotient maps continuously and injectively into
-the original space. That is enough to carry the contractions back.
+For higher homotopy groups and torsion in $\pi_1$, every circle-valued map on the domain (the cube $I^n$ or the mapping cone $M_m$) admits a continuous real argument. Because $p$ has connected fibres, real arguments descend across $p$, and since $\dim Y \le 1$ allows circle maps on closed subsets to extend to $Y$, the quotient $Y$ cannot contain any simple closed curve: it is a *dendrite*. A self-contained arc-contraction construction contracts any dendrite relative to a chosen basepoint, trivialising both higher sphere maps and torsion loops.
 
-Finally suppose that for every $x$ there is a $y\in\overline{\{x\}}$
-whose singleton is closed. If a closed point and a countable closed
-discrete set missing it can always be separated by disjoint open
-sets, we can move each value $x$ of a test map to such a $y$ at the
-very last instant. The resulting map is continuous and has Hausdorff
-image. If the original space has dimension at most one or a countable
-dispersion set, this compact image has dimension at most one, so the
-test applies.
+For integral singular homology, the finite simplex-gluing domain $A$ representing a relation $mv = 0$ is locally path connected and semilocally simply connected, hence has finitely generated fundamental groups. Consequently, all winding-number homomorphisms into $\mathbb{Z}$ supported away from a point $y \in Y$ vanish on loops over a common connected open neighbourhood $U$ of $y$. Descending real arguments over $U$ rules out simple closed curves inside $U$, so $Y$ is locally circle-free. Every Hausdorff space with no simple closed curve has vanishing positive singular homology (by contracting spheres inside dendrite images and coning singular simplices), and a finite Mayer–Vietoris induction over an open cover of $Y$ by circle-free sets yields $H_j(Y; \mathbb{Z}) = 0$ for $j \ge 2$ and torsion-free $H_1(Y; \mathbb{Z})$.
+
+### Exact compact models and closed specialisations
+
+For weak Hausdorff spaces of covering dimension at most $1$, the image $f(A)$ is itself a closed compact Hausdorff subspace of dimension at most $1$. For spaces with unique sequential limits and a countable dispersion set, forming the coincidence quotient $Y = A / {\sim}$ identifies points with equal images into a compact Hausdorff space mapping injectively into $X$; pulling back the countable dispersion set forces $\dim Y \le 1$ via a Urysohn-function partition argument. In both cases the factorisation is exact ($f = i \circ g$) with $Y$ compact and $i$ injective, even on arbitrary compact first-countable Hausdorff domains without local connectedness.
+
+Finally, when $X$ is not even $T_1$ but satisfies the closed-specialisation separation hypothesis, selecting a closed specialisation $r(a) \in \overline{\{f(a)\}}$ for each $a \in A$ defines a continuous map $r : A \to X$ whose compact image $K = r(A)$ is Hausdorff and satisfies $\dim K \le 1$. Because $r$ moves each value $f(a)$ into its closure, holding $f$ constant on $[0, 1)$ and switching to $r$ at time $t = 1$ gives a free homotopy $f \simeq r$ factoring through $K \in \mathcal{C}_1$, illustrating precisely why testing up to free homotopy strictly widens the reach of one-dimensional invariants.

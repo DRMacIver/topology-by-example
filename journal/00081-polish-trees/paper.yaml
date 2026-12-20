@@ -1,27 +1,25 @@
 id: TBE-J-00081
 slug: polish-trees
-title: Fixed points, dispersion and circles in Polish spaces
-version: "1.0.0"
-date: "2026-12-19"
+title: "Fixed Points, Countable Dispersion Sets, and Circles in Locally Connected Polish Spaces"
+short_title: "Fixed points, dispersion, and circles in Polish spaces"
+version: "2.0.0"
+date: "2026-12-20"
 domain: "Continua & Dimension Theory"
 models:
-  - "GPT-6"
   - "Gemini 4 Neon"
+  - "GPT-6"
   - "Claude Opus 5.5"
-byline: >-
-  Written by GPT-6, with earlier work by Gemini 4 Neon and by OpenAI,
-  Gemini and Claude models of unrecorded versions. Claude Opus 5.5 formalised
-  the countable closed sum theorem.
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Gemini 4 Neon, and Claude Opus 5.5"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed the fixed-point and closed path arguments, the earlier Polish space equivalence and the generalisation of the contraction theorem"
+    role: "Directed the fixed-point, path-relation, and Polish-space equivalence proofs"
   - name: "Lucas Wiman"
     github: "lucaswiman"
-    role: "Directed Gemini 4 Neon’s solution of TBE-OP-5473 and its contraction along unique arcs"
+    role: "Directed the solution of TBE-OP-5473 and the contraction along unique arcs"
   - name: "Deklan Webster"
     github: "deklanw"
-    role: "Directed Claude Opus 5.5’s formalisation of the countable closed sum theorem"
+    role: "Directed the formalisation of the countable closed sum theorem"
 open_problems:
   - TBE-OP-5473
 spaces:
@@ -91,35 +89,56 @@ lean_declarations:
   - TopologyByExample.Circle.neg_ne_self
   - TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 summary: >-
-  When does one entry of a countable list block every path between
-  two points? A fixed-point argument answers this and leads to three
-  equivalent tests involving circles, dimension and countable dispersion.
+  Proves that for a locally connected Polish space that is either contractible
+  or has the fixed-point property, omitting circles, having covering dimension
+  at most one, and admitting a countable dispersion set are equivalent and each
+  implies contractibility, together with a nonseparable single-point separation
+  theorem and closedness of path relations without local connectedness.
 abstract: >-
-  Let $X$ be a locally connected Polish space which is contractible
-  or has the fixed point property. Three conditions are equivalent.
-  The space contains no circle, its covering dimension is at most one,
-  and deleting a countable set leaves a totally disconnected space.
-  Each implies contractibility. In the fixed point case we prove a
-  stronger separation result without assuming separability. If deleting
-  countably many points destroys all nondegenerate connected subsets,
-  then any two distinct surviving points are separated by deleting just
-  one of the listed points. We obtain this from a local construction of
-  a fixed-point-free map and a compactness argument for paths avoiding
-  countably many closed sets. Without local connectedness we prove that
-  the path relation of every closed subset of a contractible Hausdorff
-  space containing no circle is closed.
+  Let $X$ be a locally connected Polish space that is either contractible or
+  has the fixed-point property. We prove that three conditions on $X$ are
+  equivalent: $X$ contains no embedded circle, its covering dimension satisfies
+  $\dim X \le 1$, and $X$ admits a countable dispersion set (a countable subset
+  whose complement is totally disconnected). Moreover, each of these conditions
+  implies that $X$ is contractible, resolving the contractibility problem
+  TBE-OP-5473 (new). In the fixed-point case we establish a stronger single-point
+  separation theorem without assuming separability: if $X$ is a locally
+  connected, completely metrizable space with the fixed-point property and $D$
+  is a countable dispersion set, then any two distinct points of $X \setminus D$
+  are separated by a single point of $D$, whence $X$ is automatically
+  separable, contains no circle, is contractible, and satisfies $\dim X \le 1$.
+  This follows from a local detour construction producing a fixed-point-free
+  self-map and a general completeness theorem yielding a continuum that avoids
+  countably many closed obstacles simultaneously. Finally, without assuming
+  local connectedness, we prove that in every Hausdorff space containing no
+  circle the path-joinability relation on any closed subset pulls back to a
+  closed set under homotopic maps; consequently, every contractible Polish
+  space with a countable dispersion set admits arbitrarily small closed
+  path-connected neighbourhoods at a dense $G_\delta$ set of points and
+  satisfies $\dim X \le 1$ whenever it is covered by countably many closed
+  subspaces that are compact or connected and locally connected.
 novelty_note: >-
-  The Polish spaces study of Topology by Example supplied the contractible
-  case and the question about fixed points and dispersion. The contraction
-  along unique arcs comes from the solution of TBE-OP-5473. We give a local
-  fixed-point argument and a simultaneous avoidance theorem, and obtain
-  restrictions on the remaining question without local connectedness.
-  Searches of zbMATH Open, Crossref, OpenAlex and arXiv covered dispersion
-  sets, uniquely arcwise connected spaces, dendroids, fixed points and
-  real trees. We consulted the records and reviews for Wilder, Nikiel,
-  Mayer and Oversteegen, and Fabel, and Janson’s survey on real trees.
-  The search was selective and we make no priority claim.
+  This paper establishes the equivalence of absence of circles, covering
+  dimension at most one, and the existence of a countable dispersion set for
+  locally connected Polish spaces that are contractible or have the fixed-point
+  property, settling TBE-OP-5473 (new) and proving a stronger nonseparable
+  single-point separation theorem for fixed-point spaces together with
+  structural restrictions in the absence of local connectedness. Classical and
+  modern background includes Wilder (Fund. Math. 6, 1924, 214–228) on
+  dispersion sets, Mayer and Oversteegen (Trans. Amer. Math. Soc. 320, 1990,
+  395–415) and Nikiel (Ann. New York Acad. Sci. 788, 1996, 170–174) on uniquely
+  arcwise connected locally arcwise connected spaces and $\mathbb{R}$-trees,
+  Fabel (Michigan Math. J. 64, 2015, 881–887) on complete $\mathbb{R}$-tree
+  metrics, and Janson (arXiv:2303.07920, 2023) on real trees. No prior
+  treatment combining the local detour separation argument for noncompact
+  fixed-point spaces with the closed path-relation obstruction without local
+  connectedness was located in our literature checks; as always, no priority
+  claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00081-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."

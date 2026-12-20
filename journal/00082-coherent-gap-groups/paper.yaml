@@ -1,22 +1,23 @@
 id: TBE-J-00082
 slug: coherent-gap-groups
-title: One nonisolated point and no embedding in a countably tight group
-short_title: A gap obstructing group embeddings
-version: "1.0.0"
-date: "2026-12-19"
-domain: Topological Groups
+title: "A Normal Fréchet–Urysohn Space Not Embeddable in Any Countably Tight Topological Group"
+short_title: "A Fréchet–Urysohn space outside every countably tight group"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
 models:
-  - GPT-6
-  - Claude
-  - Gemini
-byline: Written by GPT-6, an AI model, with original proofs by GPT-6 and supporting proofs by Claude and Gemini of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude, and Gemini"
 contributors:
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the coherent gap construction, the group obstruction and the formal solutions of twelve embedding problems
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the generalisations and the underlying library proofs
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the coherent gap construction, the group obstruction, and the solutions of twelve embedding problems"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the generalisations and supporting library proofs"
 open_problems:
   - TBE-OP-1994
   - TBE-OP-11158
@@ -87,33 +88,64 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Resolved.FrechetGap.op3242
   - TopologyByExample.OpenProblems.Resolved.FrechetGap.op2389
 summary: >-
-  We construct a normal Fréchet–Urysohn space which embeds in no
-  group of countable tightness. Every separable subspace is
-  countable and metrizable.
+  Constructs in ZFC a normal $T_1$ Fréchet–Urysohn space with a single
+  nonisolated point whose separable subspaces are all countable and
+  metrizable, yet which embeds in no countably tight topological group,
+  settling twelve embedding questions of Arhangel'skii, Comfort, Hrušák,
+  Shakhmatov, Shibakov, and Tkachenko.
 abstract: >-
-  We construct a normal $T_1$ Fréchet–Urysohn space with just one
-  nonisolated point which embeds in no topological group of countable
-  tightness. Every separable subspace is countable and metrizable,
-  yet the square fails countable tightness. We prove both obstructions
-  by following the same set of pairs through a continuous map from
-  the square. For a group embedding this map takes a pair to its
-  difference. We need no separation axiom on the group. We deduce
-  consequences for sequential groups, ultrafilter limits, free abelian
-  groups and topological vector spaces.
+  We construct in $\mathsf{ZFC}$ a normal $T_1$ Fréchet–Urysohn space $X$
+  with exactly one nonisolated point such that every separable subspace of $X$
+  is countable and metrizable, yet $X^2$ fails to be countably tight and $X$
+  embeds in no countably tight topological group (with no separation axiom
+  assumed on the ambient group). The space is obtained by wedging two discrete
+  copies of $\omega_1 \times \mathbb{N}$ at a single limit point using a pair
+  of families defined from coherent finite-to-one functions on $\omega_1$. We
+  isolate a general recovery criterion for continuous maps on $X^2$ that
+  simultaneously yields the failure of countable tightness in $X^2$ and in
+  every topological group containing $X$ via the difference map
+  $(x, y) \mapsto x^{-1} y$. Combining this obstruction with a general
+  filter-closure criterion for countable tightness resolves twelve embedding
+  problems in $\mathsf{ZFC}$, including Arhangel'skii's question on countably
+  tight groups (TBE-OP-1994) and real topological vector spaces (TBE-OP-1449,
+  TBE-OP-1094), the normal Fréchet–Urysohn and sequential strengthenings of
+  Hrušák and Shibakov's Question 20(b) (TBE-OP-11158, TBE-OP-11159),
+  Shakhmatov's closed-embedding questions (TBE-OP-3292, TBE-OP-2857),
+  Comfort's questions on $p$-sequential groups and tightness-preserving
+  embeddings (TBE-OP-2389, TBE-OP-3310), and Arhangel'skii and Tkachenko's
+  questions on pseudocompact sequential groups and free abelian groups
+  (TBE-OP-2381, TBE-OP-2803, TBE-OP-3242).
 novelty_note: >-
-  The example and the twelve formal applications are due to work directed by
-  Evgenii Pavlov. We isolate a criterion for continuous maps on a square,
-  remove the separation hypothesis on the ambient group and analyse
-  the separable subspaces. We checked the recorded problem statements
-  in the cited books and surveys. Example 39 of Hrušák and Shibakov
-  already gives a nonnormal example sufficient for five of the
-  sequential-group consequences. They also discuss first countability
-  under an additional axiom. Searches of zbMATH Open and OpenAlex for countable tightness,
-  embeddings, Fréchet spaces, products, sequential groups and coherent
-  functions located related work on products and groups. We did not
-  identify an earlier answer to the general countably tight group
-  question in those records. We make no claim of priority.
+  This paper resolves in $\mathsf{ZFC}$ twelve embedding problems for
+  countably tight, sequential, and $p$-sequential topological groups, free
+  abelian groups, and topological vector spaces: Arhangel'skii's Problem
+  10.4(b) (Hušek and van Mill, 2002; TBE-OP-1994) and Problem 4.1.2 (Tkachuk,
+  2011; TBE-OP-1449, TBE-OP-1094), the Fréchet–Urysohn and sequential
+  strengthenings of Hrušák and Shibakov's Question 20(b) (Questions Answers
+  Gen. Topology 41, 2023, 29–46; TBE-OP-11158, TBE-OP-11159), Shakhmatov's
+  closed-embedding questions (Hušek and van Mill, 2002; TBE-OP-3292,
+  TBE-OP-2857), Comfort's Questions 1A.10(b) and 1A.14 (van Mill and Reed,
+  1990; TBE-OP-2389, TBE-OP-3310), and Arhangel'skii and Tkachenko's Problems
+  7.1.5 and 9.11.2 (2008; TBE-OP-2803, TBE-OP-3242, TBE-OP-2381). Hrušák and
+  Shibakov (2023, Example 39) previously constructed a nonnormal separable
+  zero-dimensional Fréchet–Urysohn space embedding in no Hausdorff sequential
+  group (which already resolves the five non-normal sequential-group problems
+  TBE-OP-3292, TBE-OP-2857, TBE-OP-2381, TBE-OP-2803, and TBE-OP-3242) as well
+  as a first-countable example under the Invariant Ideal Axiom. The present
+  construction uses coherent finite-to-one functions on $\omega_1$ (cf. Moore,
+  J. Amer. Math. Soc. 19, 2006, 717–736; TBE-J-00017) to achieve normality in
+  $\mathsf{ZFC}$ and obstruct embeddings into all countably tight topological
+  groups without separation assumptions. No prior $\mathsf{ZFC}$ resolution of
+  Arhangel'skii's countably tight group embedding problem or normal
+  Fréchet–Urysohn counterexample to Hrušák and Shibakov's Question 20(b) was
+  located in our literature checks; as always, no priority claim is made
+  beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00082-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.
+    pdf: "releases/TBE-J-00082-v1.0.0.pdf"

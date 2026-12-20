@@ -1,79 +1,22 @@
-Can a group move every point of a compact space even when every
-continuous homomorphism from it to the circle is trivial?
+Can a topological group act continuously without a common fixed point on a nonempty compact Hausdorff space even when every continuous homomorphism from the group to the circle is trivial? For abelian groups, the absence of nontrivial continuous circle characters is called *minimal almost periodicity*, while the fixed-point property for all continuous compact actions is *extreme amenability*.
 
-The last section of [our survey of topological groups](https://topologybyexample.com/journal/00066/)
-left two versions of this question open. We can now answer both.
-**There is such a group, even one generated densely by a single
-element** (TBE-OP-0079). This refutes the proposed fixed-point
-theorem for abelian groups (TBE-OP-0078).
+In 1998, Eli Glasner asked whether every minimally almost periodic monothetic Polish group (one generated densely by a single element) must be extremely amenable—a question highlighted by Vladimir Pestov in *Open Problems in Topology II* (Question 1, TBE-OP-0079), alongside the broader abelian question of Arhangel'skii and Tkachenko (Problem 10.2.1, TBE-OP-0078), Pestov's Question 3 on free compact actions (TBE-OP-0482), and the classical Bogoliuboff–Følner difference-set question (Pestov's Question 2, TBE-OP-0050). Both TBE-OP-0078 and TBE-OP-0079 were left open in the final section of the survey [TBE-J-00066](https://topologybyexample.com/journal/00066/).
 
-The solution is a compact shift from the [proof project maintained
-by Sohail Farhangi](https://github.com/Sohail-Farhangi/Lean-Certificates/tree/edd249e3a16cdc65c8fc4aa1650309e15cfd32ec).
-Evgenii Pavlov brought it to Topology by Example. Here we explain
-how its periodic approximations fit together and how to obtain a
-free action, in which *every* element except the identity moves
-*every* point.
+### Main results
 
-## Test the generator
+In this paper we construct a single compact shift system that settles all four questions simultaneously:
 
-Think of a circle character as a way to assign a rotation to each
-group element, continuously and respecting multiplication. If $t$
-generates densely, a character is determined by the angle
-$\alpha\in\mathbb R/\mathbb Z$ it assigns to $t$.
+1. **A minimally almost periodic monothetic Polish group with a free minimal action.** There exist a nontrivial abelian Polish group $G$, a topological generator $t \in G$, and a free minimal continuous action of $G$ on a nonempty compact metrizable space $X$ such that every continuous circle character of $G$—and of its dense infinite cyclic subgroup $\langle t \rangle$ in the subspace topology—is trivial, and every positive power $t^q$ ($q \ge 1$) still generates $G$ densely. This refutes extreme amenability for minimally almost periodic abelian and monothetic Polish groups (TBE-OP-0078 and TBE-OP-0079) and gives an affirmative answer to Pestov's Question 3 on free compact actions (TBE-OP-0482).
+2. **Characterization by simultaneous countable approximation.** The generator $t$ satisfies a strong dynamical approximation property: for every sequence $(\alpha_j)_{j \ge 0}$ in $\mathbb{T} = \mathbb{R}/\mathbb{Z}$, there exist integers $u_k$ such that $t^{u_k} \to t$ in $G$ while $u_k \alpha_j \to 0$ in $\mathbb{T}$ for every $j$. Conversely, for any dense generator of a first-countable topological group, we prove via a closed-subgroup lifting argument that triviality of all continuous characters is *equivalent* to this simultaneous countable approximation property.
+3. **A syndetic set whose difference set has empty Bohr interior.** Applying a return-time construction to any minimal compact Hausdorff action satisfying simultaneous countable approximation produces a syndetic subset $A \subseteq \mathbb{Z}$ whose difference set $A - A$ has empty interior in the Bohr topology—in fact, at every integer $m \in \mathbb{Z}$ and for every countable list of angles, integers approaching $m$ in those Bohr seminorms eventually avoid $A - A$. This yields a direct dynamical resolution of Pestov's Question 2 (TBE-OP-0050).
 
-What if we can find integers $u_k$ with
-$$
-          t^{u_k}\longrightarrow t,\qquad
-          u_k\alpha\longrightarrow 0?
-$$
-Continuity would force the character to assign angle zero to $t$.
-The trick is to build a single shift $t$ with this property for
-every proposed angle. The sequence of integers can depend on the
-angle. In fact it can handle any countable list of angles at once.
+Note that the compact metrizable space $X$ here is one minimal flow of $G$; by a theorem of Lionel Nguyen Van Thé (2019), no monothetic Polish group whose *universal* minimal flow is metrizable can be minimally almost periodic without being extremely amenable.
 
-For a dense generator in a first countable group, this test works
-both ways. If all the characters are trivial, there must be such a
-sequence for each countable list. We prove this by pairing each
-power of the generator with the corresponding rotations and taking
-the closure of the pairs.
+### How the proof works
 
-## A step bounded away from zero
+The construction operates in four stages, turning finite recurrence estimates on tori and spheres into a free minimal shift action.
 
-Our points are two-sided sequences of points on a three-sphere.
-The shift moves the entry in position one to position zero. To
-rule out fixed points we keep those two entries a definite distance
-apart.
-
-At a finite stage we have a periodic sequence. We want a finite
-list of shifts, each of which looks almost like moving by one
-place, and between them returning every test vector of angles
-close to zero. The number of angles tested together grows at
-each stage.
-
-A periodic function supplies the extra motion. Over short times it
-hardly changes. At each selected time it undergoes nearly the same
-rotation. Multiply it by a fast rotation that completes a whole
-number of turns at each selected time. Now the short times
-reproduce the old motion and the selected times reproduce one
-step. With summable errors we can keep both promises indefinitely.
-
-## Why take the closure last?
-
-The shift moves every point of the resulting compact space. Pass
-to a minimal closed invariant subset, where each two-sided orbit
-is dense. Only now take the closure of the powers of the restricted
-shift in its homeomorphism group.
-
-If an element of this closure fixes one point, it fixes the whole
-orbit, since it commutes with the shift. By density it fixes the
-entire space, so it is the identity. This gives the free action
-asked for in Pestov’s Question 3 (TBE-OP-0482). The group is Polish and the space is
-compact metrizable.
-
-There is also a consequence on the integers. Record the times
-a point visits a sufficiently small open neighbourhood of itself.
-These times have bounded gaps. Yet their pairwise differences have
-empty interior in the Bohr topology, the topology of simultaneous
-tests by finitely many circle rotations. The same two limits give
-a direct route to the negative answer to the difference-set question
-recorded by Pestov as Question 2 (TBE-OP-0050).
+1. **Enforcing trivial characters via simultaneous limits.** If $t$ generates $G$ densely and every continuous character $\chi : G \to \mathbb{T}$ must vanish, then testing $\alpha = \chi(t)$ against integers $u_k$ with $t^{u_k} \to t$ and $u_k \alpha \to 0$ immediately forces $\chi(t) = \lim_k \chi(t^{u_k}) = \lim_k u_k \chi(t) = 0$. Conversely, when all characters of $G$ are trivial and $K$ is any compact abelian group with a homomorphism $b : \mathbb{Z} \to K$, the closure $L$ of $\{(t^n, b(n)) : n \in \mathbb{Z}\}$ in $G \times K$ must contain $G \times \{1\}$—otherwise abelian Peter–Weyl on $K/H$ (where $H$ is the vertical kernel of $L$) would descend to a nontrivial continuous character of $G$. Taking $K = \mathbb{T}^{\mathbb{N}}$ yields simultaneous countable approximation whenever $G$ is first countable.
+2. **Periodic approximations and equivariant bridge maps on $S^3$.** Using three prior recurrence inputs—a cyclic equivariant map $S^7 \to S^3$, a torus-rotation map $\mathbb{T}^p \to S^3$, and the linear free-phases theorem—we build periodic functions $z : \mathbb{R} \to S^3$ that vary slowly over short integer times while undergoing an approximate rotation by $\xi_b = \exp(2\pi i / b)$ at a finite test set $S$ of times that simultaneously approximates $0$ on $\mathbb{T}^d$. Multiplying $z(Nx)$ by a fast rotation $\exp(2\pi i (N/b)x)$ that makes an integer number of full turns at each $s \in S$, and combining two phases on $S^3$ through a normalized weighted join composed with the equivariant map $S^7 \to S^3$, yields an equivariant bridge map $P : S^3 \to S^3$ that preserves all previously built short powers while making every $s \in S$ act like a single step.
+3. **Iterated compact shift and freeness via a minimal subsystem.** Iterating the bridge maps with geometrically summable tolerances $r_k \to 0$ over an expanding family of finite test sets $S_k$ produces periodic two-sided sequences $w_n \in (S^3)^{\mathbb{Z}}$ whose consecutive entries stay separated by at least $\sqrt{2}/2$, and on which the shift powers $\sigma^s$ ($s \in S_k$) uniformly approximate $\sigma$ within $2r_k$. Taking the tail limit set $X_0 \subseteq (S^3)^{\mathbb{Z}}$ gives a compact metrizable shift system with no fixed points and simultaneous countable approximation in $\operatorname{Homeo}(X_0)$. We then pass to a *minimal* closed invariant subsystem $X \subseteq X_0$ *before* closing the powers of $t = \sigma|_X$ in $\operatorname{Homeo}(X)$ to form the abelian Polish group $G$. Because every $g \in G$ commutes with $t$, fixing a single point forces $g$ to fix its entire dense orbit, so $g = \mathrm{id}$ and the action of $G$ on $X$ is free and minimal.
+4. **Return times and empty Bohr interior.** Picking a point $x \in X$ and an open neighbourhood $U = \operatorname{int}(K)$ whose closed neighbourhood $K$ is mapped by $t$ into a disjoint open set $V$, minimality and compactness make the return-time set $A = \{n \in \mathbb{Z} : t^n x \in U\}$ syndetic. For any $m \in \mathbb{Z}$ and any sequence of angles $(\alpha_j)$, the shifted integers $v_k = m + (1 - m) u_k$ satisfy $v_k \alpha_j \to m \alpha_j$ and $t^{v_k} \to t$ in the two-sided compact-open topology, so eventually $t^{v_k}[K] \subseteq V$, forcing $v_k \notin A - A$. Hence the complement of $A - A$ is dense in the Bohr topology.

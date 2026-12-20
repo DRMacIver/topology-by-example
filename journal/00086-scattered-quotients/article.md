@@ -1,74 +1,21 @@
-## Two parallel lines
+In any topological space $Y$, the *quasicomponent* $Q_Y(x)$ of a point $x \in Y$ is the intersection of all clopen (simultaneously closed and open) subsets of $Y$ containing $x$—equivalently, the set of points that no clopen set can separate from $x$. A space is *totally separated* if every quasicomponent is a singleton, *zero-dimensional* if it admits a base of clopen sets, and *scattered* if every nonempty subspace has an isolated point.
 
-Could a clopen set in the plane contain the entire vertical line at $0$
-and miss the entire vertical line at $1$? With the usual topology every
-horizontal line is connected, so any one of them rules this out. Suppose we
-refine the topology so much that every nonempty subset has an isolated
-point. Can we still use a horizontal line to rule out such a separator?
+Because scattered spaces are built out of isolated points by transfinite iteration, one might expect strong normality axioms to force them to have abundant clopen sets. For locally compact Hausdorff spaces this is true, and R. C. Solomon's classical 1976 example of a scattered space failing zero-dimensionality is not completely normal. Under extra set-theoretic axioms, however, strong separation and scatteredness can coexist with failures of clopen separation: under Jensen's diamond principle $\diamondsuit$, A. J. Ostaszewski constructed a perfectly normal, countably compact, scattered space that is not strongly zero-dimensional, and under the Continuum Hypothesis, the refinement method of [I. Juhász, K. Kunen, and M. E. Rudin](https://doi.org/10.4153/CJM-1976-098-8) yields a locally compact, perfectly normal, zero-dimensional, scattered refinement of the Euclidean plane in which no clopen set separates two vertical lines. This raised three $\mathsf{ZFC}$ questions in *Topology by Example*: whether there exists a completely normal Hausdorff scattered space that is not zero-dimensional (TBE-OP-1371, motivated by [Solomon](https://doi.org/10.1112/blms/8.3.239) and Juhász–Kunen–Rudin), and whether there exist perfectly normal scattered Hausdorff spaces failing zero-dimensionality (TBE-OP-4504) or total separation (TBE-OP-4505).
 
-Under the continuum hypothesis a refinement from the work of
-[Juhász, Kunen and Rudin](https://doi.org/10.4153/CJM-1976-098-8)
-makes this possible. In the plane version, taking the ordinary closure of
-a set closed in the finer topology adds only countably many points. Apply
-this both to a clopen set and to its complement. Their common Euclidean
-boundary is countable. Choose a horizontal line missing that boundary.
-On this line the two sets have open traces in the **ordinary** topology.
-So the connectedness argument still works. The choice of the line can
-wait until we have seen the proposed separator.
+### Main results
 
-## Choosing the line after seeing the sets
+In this paper we answer all three questions affirmatively in $\mathsf{ZFC}$ and show that a single quasicomponent in a perfectly normal scattered Hausdorff space can realise any prescribed perfectly normal scattered Hausdorff topology:
 
-There is a ZFC construction in which the same choice works simultaneously
-for any countable family of open sets. It uses points
-$(\alpha,t,z)$ with a countable ordinal $\alpha$ for the rank and two
-reals for the label $t$ and a code $z$. The topology makes the label
-continuous. To make the space scattered, each point has a clopen
-neighbourhood containing only points of lower rank besides itself.
-To give it perfect normality, each open set has a continuous function
-vanishing exactly on its complement.
+1. **Simultaneous open-trace reflection.** There exists in $\mathsf{ZFC}$ a zero-dimensional, perfectly normal, scattered Hausdorff space $X$ with a continuous surjection $h \colon X \to \mathbb{R}$ such that for every countable family $\mathcal{U}$ of open subsets of $X$, there is a set-theoretic section $b \colon \mathbb{R} \to X$ of $h$ making $b^{-1}(U)$ open in $\mathbb{R}$ for every $U \in \mathcal{U}$. In particular, no clopen subset of $X$ separates two distinct fibres $F_s = h^{-1}(\{s\})$ and $F_t = h^{-1}(\{t\})$, so $X$ is zero-dimensional yet not strongly zero-dimensional.
+2. **One-fibre and two-fibre quotients.** Collapsing the fibre $F_0$ of $X$ to a point yields a perfectly normal, scattered, totally separated Hausdorff space that has a clopen neighbourhood base at precisely the points other than the collapsed point (settling TBE-OP-1371 and TBE-OP-4504). Collapsing $F_0$ and $F_1$ separately to two distinct points yields a perfectly normal, scattered Hausdorff space whose unique nonsingleton quasicomponent is that pair (settling TBE-OP-4505).
+3. **Prescribed closed quasicomponents.** Every perfectly normal Hausdorff space $S$ embeds as a closed subspace of a perfectly normal Hausdorff space $Y$ such that $Q_Y(x) = S$ for all $x \in S$, $Q_Y(x) = \{x\}$ for all $x \notin S$, and every point outside $S$ has a clopen neighbourhood base disjoint from $S$. Whenever $S$ is scattered, $Y$ is scattered as well.
 
-These generators must leave room to choose the line. We want one rank
-and one code such that for every set on the list the labels $t$ with
-$(\alpha,t,z)$ in that set form an ordinary open subset of the real line.
-The code can prescribe countably many instructions, but a neighbourhood
-of a point we eventually choose might involve generators we never
-anticipated.
+### How the proofs work
 
-For each input we first fix an open set of labels, its proposed trace,
-that no further strengthening of the instructions can enlarge.
-If a basic interval contains
-a point missing from the proposed trace, we
-find infinitely many lower ranks at which no finite list of extra
-instructions outside a countable set of indices chosen for that rank could put the tested
-part of the interval inside the given open set. We bring those countably
-many indices into the construction. Later, if an unexpected neighbourhood
-made the trace too large, its finitely many tests would give just such
-a list at all but finitely many of the chosen ranks.
+In the $\mathsf{CH}$ plane refinement of Juhász, Kunen, and Rudin, taking the Euclidean closure of any refined closed set adds only countably many points. Applying this to a clopen set $C$ and its complement shows that the Euclidean boundary of $C$ is countable, so some horizontal line misses it; on that line $C$ and its complement have Euclidean-open traces, and connectedness of the line forbids $C$ from separating two vertical lines.
 
-For a clopen set use the set and its complement as the list. The resulting
-line lies entirely on one side. This proves that no clopen can separate
-two whole fibres of the label map, even though clopens form a base.
+To replicate this connectedness obstruction in $\mathsf{ZFC}$ without restricting the size of the continuum, we replace the plane by the space $X = \omega_1 \times \mathbb{R} \times \mathbb{R}$, where each point $(\alpha, t, z)$ carries a countable ordinal rank $\alpha$, a real label $t = h(\alpha, t, z)$, and a real code $z$:
 
-## Prescribing the points clopens cannot distinguish
-
-Collapse the fibre at $0$. The result is totally separated, yet the
-collapsed point has no clopen neighbourhood base. Collapse the fibres
-at $0$ and $1$ separately and the two resulting points have exactly the
-same clopen neighbourhoods. These perfectly normal scattered examples
-answer the questions TBE-OP-4504 and TBE-OP-4505 of *Topology by Example*.
-The first also answers TBE-OP-1371, the question with complete normality
-motivated by [Solomon](https://doi.org/10.1112/blms/8.3.239) and by
-Juhász, Kunen and Rudin.
-
-The points with the same clopen neighbourhoods as a given point form its
-*quasicomponent*. We can prescribe a whole quasicomponent, including its
-topology. Start with any nonempty perfectly normal Hausdorff space $S$.
-For each pair of points attach a copy of the construction by identifying
-its two fibres with those points. A clopen distinguishing the points
-would separate the fibres in their copy.
-
-The paper shows how to extend a continuous function defining a closed
-set by its zeros across all the copies at once. This keeps the ambient
-space perfectly normal. The resulting space contains $S$ as a closed
-quasicomponent and all other quasicomponents are singletons. If $S$ is
-scattered, the ambient space is scattered too.
+1. **Recursively generated topology.** Using a Balogh-style coding lemma, a single real $z$ can realise any countable assignment of pairs in $\{0,1\} \times C(\mathbb{R}, \mathbb{R})$ across $2^{\mathfrak{c}}$ potential operation indices. Starting from the topology induced by $h$, we iterate over $\mathfrak{c}^+$ stages: at each stage, for every already-open set $A$, centred operations add clopen neighbourhoods inside $A$ restricted to points of strictly smaller rank (ensuring zero-dimensionality and scatteredness), while centreless operations add continuous functions whose nonzero locus is precisely $A$ (ensuring perfect normality). Regularity of $\mathfrak{c}^+$ guarantees that every open set of the final topology appears before the end of the recursion.
+2. **Conditions, decided traces, and obstructions.** Given a countable list of open sets, we want a single rank $\delta < \omega_1$ and a single code $z \in \mathbb{R}$ such that the section $b(t) = (\delta, t, z)$ pulls every set in the list back to an open subset of $\mathbb{R}$. We work with countable conditions recording intended open traces for a countable root of indices together with countable row instructions at each rank. A condition is *legal* if no legal strengthening can enlarge the asymptotic trace of any root input. Whenever a basic open interval $J \subseteq \mathbb{R}$ is not contained in the decided trace of an input $A_i$, we extract infinitely many ranks $\alpha$ equipped with countable sets of forbidden earlier indices outside which no finite instruction assignment forces membership in $A_i$ on $J$. Adding these forbidden indices into a countable chain of strengthenings and choosing $\delta$ above all selected ranks and centres produces a section $b(t) = (\delta, t, z)$ whose pullbacks match the decided open traces exactly: any unexpected basic neighbourhood of $b(t) \in A_i$ unwinds along strictly decreasing stages into a finite instruction assignment outside the root, contradicting one of the infinitely many obstructions below $\delta$.
+3. **Quotients and gluing along $S$.** Collapsing one or two fibres of $h$ preserves perfect normality, Hausdorffness, and scatteredness via saturated open sets, while the reflection theorem prevents any clopen set from separating $F_0$ from $F_1$. To prescribe an arbitrary perfectly normal Hausdorff quasicomponent $S$, we attach a disjoint copy of $X \setminus (F_0 \cup F_1)$ for every ordered pair $(s, t) \in S^2$, identifying $F_0$ with $s$ and $F_1$ with $t$, and endow the union $Y$ with the final topology. Any clopen set separating $s$ from $t$ would pull back to a clopen separator of $F_0$ and $F_1$ in their attached copy. Finally, to keep $Y$ perfectly normal across all copies simultaneously, we prove a boundary-value lemma showing that on any perfectly normal space, any closed set $H$ compatible with prescribed constants $a, b \in [0, 1]$ on disjoint closed sets $A, B$ is the exact zero set of a continuous $[0, 1]$-valued function taking value $a$ on $A$ and $b$ on $B$; gluing these functions onto a defining function on $S$ establishes perfect normality of $Y$.

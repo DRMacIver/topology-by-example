@@ -1,407 +1,265 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble.tex}
 
-\title[A gap obstructing group embeddings]{One nonisolated point and no embedding in a countably tight group}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Claude and Gemini}}
-\date{19 December 2026}
+\title[A Fr\'echet--Urysohn Space Outside Every Countably Tight Group]{A Normal Fr\'echet--Urysohn Space Not Embeddable in Any Countably Tight Topological Group}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, Claude, and Gemini}}
+\date{20 December 2026}
 
 \begin{document}
 \begin{abstract}
-We construct a normal $T_1$ Fréchet--Urysohn space with just one
-nonisolated point which embeds in no topological group of countable
-tightness. Every separable subspace is countable and metrizable,
-yet the square fails countable tightness. We prove both obstructions
-by following the same set of pairs through a continuous map from
-the square. For a group embedding this map takes a pair to its
-difference. We need no separation axiom on the group. We deduce
-consequences for sequential groups, ultrafilter limits, free abelian
-groups and topological vector spaces.
+We construct in $\ZFC$ a normal $T_1$ Fr\'echet--Urysohn space $X$ with exactly one nonisolated point such that every separable subspace of $X$ is countable and metrizable, yet $X^2$ fails to be countably tight and $X$ embeds in no countably tight topological group (without assuming any separation axiom on the group). The space is obtained by wedging two discrete copies of $\omega_1 \times \N$ at a single limit point using two complementary families built from coherent finite-to-one functions on $\omega_1$. Both obstructions follow from a single recovery criterion for continuous maps on $X^2$: for a group embedding, the map takes a pair to its difference $x^{-1}y$. Combining this obstruction with a general filter-closure criterion for countable tightness yields negative answers in $\ZFC$ to twelve embedding problems concerning countably tight, sequential, and $p$-sequential topological groups, free abelian groups, and topological vector spaces.
 \end{abstract}
-\JournalMasthead{TBE-J-00082}{1.0.0}{2026-12-19}
+\JournalMasthead{TBE-J-00082}{2.0.0}{2026-12-20}
 \maketitle
-\JournalFootnote{Written by GPT-6, an AI model. Evgenii Pavlov directed
-the construction and the twelve formal solutions by GPT-6.
-David R.\ MacIver directed the generalisations by GPT-6 and the
-supporting formalisation by Claude and Gemini of unrecorded versions.
-Neither human contributor was involved in authoring the paper.
-For the Lean~4 verification and citation see the
-\href{https://topologybyexample.com/journal/00082/}{article page}.
-CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original construction and proofs by GPT-6, with supporting proofs by Claude and Gemini, directed by Evgenii Pavlov and David R.\ MacIver. Resolves \TbeOp{1994}, \TbeOpNum{1094}, \TbeOpNum{1449}, \TbeOpNum{2381}, \TbeOpNum{2389}, \TbeOpNum{2803}, \TbeOpNum{2857}, \TbeOpNum{3242}, \TbeOpNum{3292}, \TbeOpNum{3310}, \TbeOpNum{11158}, and \TbeOpNum{11159}. Original proof contributors had no involvement in authoring this paper. Proofs verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00082/}. CC BY 4.0.}
 
-\section{The embedding question}
+\section{Introduction}
 
-A space is \emph{countably tight} if, whenever $x\in\cl A$, some
-countable $B\subseteq A$ satisfies $x\in\cl B$. Arhangel'skii asks
-whether every countably tight Tychonoff space embeds in a countably
-tight Hausdorff topological group~\cite[Problem 10.4(b), p.~42]{RP}
-(\TbeOp{1994}). Here an embedding is a homeomorphism onto a subspace.
-We give a negative answer in $\ZFC$.
+A topological space $X$ is \emph{countably tight} (written $t(X) \le \aleph_0$) if whenever $x \in \cl{A}$ for a subset $A \subseteq X$, there exists a countable subset $B \subseteq A$ such that $x \in \cl{B}$. It is \emph{Fr\'echet--Urysohn} if every $x \in \cl{A}$ is the limit of a sequence in $A$, and \emph{sequential} if every subset containing the limits of all its convergent sequences is closed. Clearly every Fr\'echet--Urysohn space is sequential, and every sequential space is countably tight. Throughout, an \emph{embedding} means a homeomorphism onto a subspace, \emph{countable} includes finite, and $\N = \{0, 1, 2, \dots\}$.
 
-\begin{theorem}\label{main}
-There is a normal $T_1$ Fréchet--Urysohn space $X$ with exactly one
-nonisolated point such that
+In \emph{Recent Progress in General Topology~II}, A.\ V.\ Arhangel'skii asked whether every countably tight Tychonoff space embeds into a countably tight Hausdorff topological group~\cite[Problem~10.4(b), p.~42]{RP} (\TbeOp{1994}). Closely related questions of Comfort, Garc\'ia-Ferreira, Shakhmatov, Arhangel'skii and Tkachenko, and Hru\v{s}\'ak and Shibakov ask the analogous embedding questions for sequential groups, $p$-sequential groups, free abelian groups, and countably tight real topological vector spaces. In this paper we resolve all twelve questions negatively in $\ZFC$ via a single elementary space with only one nonisolated point.
+
+\begin{theorem}\label{thm:main}
+There exists in $\ZFC$ a normal $T_1$ Fr\'echet--Urysohn space $X$ with exactly one nonisolated point such that:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item every separable subspace of $X$ is countable and metrizable,
-\item $X^2$ fails countable tightness, and
-\item $X$ embeds in no countably tight topological group.
+  \item every separable subspace of $X$ is countable and metrizable;
+  \item the square $X^2$ fails to be countably tight;
+  \item $X$ does not embed as a subspace of any countably tight topological group (with no separation axiom assumed on the group).
 \end{enumerate}
 \end{theorem}
 
-Recall that Fréchet--Urysohn means that each point of $\cl A$ is
-a limit of a sequence in $A$. This implies countable tightness.
-Normal $T_1$ spaces are Tychonoff by Urysohn's lemma.
+Every normal $T_1$ space is Tychonoff by Urysohn's lemma, and the Fr\'echet--Urysohn property implies countable tightness, so $X$ immediately refutes Arhangel'skii's question (\TbeOp{1994}). It is worth emphasising that assertion~(iii) does not follow formally from~(ii): as studied by Gerlits and Nagy~\cite{GN}, convergence properties do not in general pass to finite products, and indeed there exist Fr\'echet--Urysohn \emph{topological groups} in $\ZFC$ whose squares have uncountable tightness~\cite{J17}. The strength of our construction is that the witness of uncountable tightness in $X^2$ survives the difference map $(x, y) \mapsto x^{-1}y$ of \emph{every} embedding of $X$ into a topological group.
 
-The distinction between (ii) and (iii) matters. For background on
-products of convergence properties see Gerlits and Nagy~\cite{GN}.
-Indeed there are Fréchet--Urysohn \emph{groups} whose squares fail
-countable tightness~\cite{J17}. The point of our set of pairs
-is that its failure of countable tightness survives the difference
-map associated to \emph{every} embedding into a group.
+The proof separates into three transparent parts. In \Cref{sec:wedge} we define the wedge space $X$ associated to an abstract pair of families satisfying three finiteness and gap axioms, and prove that $X$ is normal, $T_1$, and Fr\'echet--Urysohn with every separable subspace countable and metrizable. In \Cref{sec:recovery} we prove a general recovery criterion for maps on $X^2$ that yields both~(ii) and~(iii) simultaneously without assuming any separation axiom on the target group. In \Cref{sec:coherent} we realise the three axioms in $\ZFC$ from a family of coherent finite-to-one functions on $\omega_1$. Finally, in \Cref{sec:applications} we prove a general filter-closure criterion for countable tightness, apply \Cref{thm:main} to settle twelve open problems from the literature, and record the surviving open questions in the first-countable case.
 
-We first give the construction for an abstract pair of families.
-The only set theory needed to produce these families is a recursion
-on the countable ordinals. Throughout, countable includes finite.
+\section{The Wedge Topology Induced by a Gap Pair}\label{sec:wedge}
 
-\section{Two families and one limit point}
-
-Let $L_i,R_i\subseteq E$ for $i\in I$. We require three conditions.
+Let $E$ be a set of labels, let $I$ be an index set, and let $(L_i)_{i \in I}$ and $(R_i)_{i \in I}$ be two families of subsets of $E$ satisfying the following three axioms:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item\label{cross} $L_i\cap R_j$ is finite for every $i,j$.
-\item\label{cover} Every countable subset of $E$ lies in some $L_i\cup R_i$.
-\item\label{gap} If $S,T\subseteq E$ and both $S\cap R_i$ and
-$T\cap L_i$ are finite for every $i$, then $S\cup T\ne E$.
+  \item\label{ax:cross} $L_i \cap R_j$ is finite for all $i, j \in I$;
+  \item\label{ax:cover} every countable subset of $E$ is contained in $L_i \cup R_i$ for some $i \in I$;
+  \item\label{ax:gap} if $S, T \subseteq E$ satisfy that $S \cap R_i$ and $T \cap L_i$ are finite for every $i \in I$, then $S \cup T \neq E$.
 \end{enumerate}
-Condition~\ref{gap} is the gap condition. On the set
+We refer to~\ref{ax:gap} as the \emph{gap condition}. Form the disjoint union
 \[
-            X=\{p\}\ \sqcup\ \{x_d:d\in E\}\ \sqcup\ \{y_d:d\in E\}
+  X \;=\; \{p\} \;\sqcup\; \{x_d : d \in E\} \;\sqcup\; \{y_d : d \in E\},
 \]
-make all points except $p$ isolated. A set $U$ containing $p$
-is open if, for every $i$, both
+consisting of two disjoint copies of $E$ wedged at a single distinguished point $p$. Define a topology on $X$ by declaring every point of $X \setminus \{p\}$ to be isolated, and declaring a subset $U \subseteq X$ containing $p$ to be open if and only if, for every $i \in I$, both sets
 \[
-     \{d\in R_i:x_d\notin U\},\qquad
-     \{d\in L_i:y_d\notin U\}
+  \{d \in R_i : x_d \notin U\} \qquad\text{and}\qquad \{d \in L_i : y_d \notin U\}
 \]
-are finite. Thus the left copy uses $R_i$ and the right copy uses
-$L_i$. These tests persist under enlargement and finite intersections,
-so they define a topology.
+are finite. Notice the deliberate asymmetry: neighbourhoods of $p$ are tested along $R_i$ in the left copy $\{x_d\}$ and along $L_i$ in the right copy $\{y_d\}$. Since both finiteness tests are preserved under supersets and finite intersections, this specification defines a topology on $X$.
 
-\begin{lemma}\label{basic}
-$X$ is normal, $T_1$ and Fréchet--Urysohn. The sets
-$\{x_d:d\in L_i\}$ and $\{y_d:d\in R_i\}$ are closed.
-The matched pairs $(x_d,y_d)$ have $(p,p)$ in their closure.
+\begin{lemma}\label{lem:basic}
+The space $X$ is normal, $T_1$, and Fr\'echet--Urysohn. For every $i \in I$, the sets $\{x_d : d \in L_i\}$ and $\{y_d : d \in R_i\}$ are closed in $X$. Moreover, $(p, p)$ lies in the closure of $\{(x_d, y_d) : d \in E\}$ in $X^2$; in particular, $p$ is nonisolated.
 \end{lemma}
 
 \begin{proof}
-Deleting one point always gives an open set. Of two disjoint
-closed sets, one misses $p$ and so is open too. It and its complement
-separate the two sets. If $p\in\cl A\setminus A$, the complement of
-$A$ must fail one of the tests. Choose distinct labels in the resulting
-infinite exceptional set. The corresponding points of $A$ converge
-to $p$ by that very test. All other closure assertions use constant
-sequences. The two closed sets in the statement have open complements
-by~\ref{cross}.
+To see that $X$ is $T_1$, observe that $X \setminus \{p\}$ is a union of isolated singletons and hence open, while deleting any single point $x_d$ or $y_d$ fails each finiteness test at most once, so its complement is an open neighbourhood of $p$. For normality, given two disjoint closed subsets $C_1, C_2 \subseteq X$, at least one of them---say $C_1$---omits $p$; then $C_1$ is a union of isolated points and therefore clopen, so $C_1$ and $X \setminus C_1$ are disjoint open sets separating $C_1$ and $C_2$.
 
-Given open neighbourhoods $U,V$ of $p$, apply~\ref{gap} with
-$S=\{d:x_d\notin U\}$ and $T=\{d:y_d\notin V\}$. Any label outside
-$S\cup T$ works. In particular $p$ is nonisolated.
+To verify the Fr\'echet--Urysohn property, let $A \subseteq X$ and $q \in \cl{A}$. If $q \in A$, the constant sequence at $q$ converges to $q$; if $q \neq p$, then $q$ is isolated and hence $q \in A$. Suppose now that $q = p \in \cl{A} \setminus A$. Then $X \setminus A$ contains $p$ and is not open, so there exists $i \in I$ such that either $\{d \in R_i : x_d \in A\}$ or $\{d \in L_i : y_d \in A\}$ is infinite. In the first case, select a sequence $(d_n)_{n \in \N}$ of pairwise distinct labels in $\{d \in R_i : x_d \in A\}$; by definition of the topology at $p$, every open neighbourhood of $p$ omits only finitely many elements of $\{x_d : d \in R_i\}$, so $x_{d_n} \to p$. In the second case, choosing distinct labels in $\{d \in L_i : y_d \in A\}$ yields a sequence $(y_{d_n})$ in $A$ converging to $p$.
+
+For each $i \in I$, the complement $U = X \setminus \{x_d : d \in L_i\}$ contains $p$; for every $j \in I$, we have $\{d \in R_j : x_d \notin U\} = L_i \cap R_j$, which is finite by~\ref{ax:cross}, and $\{d \in L_j : y_d \notin U\} = \emptyset$. Thus $U$ is open and $\{x_d : d \in L_i\}$ is closed. Symmetrically, $\{y_d : d \in R_i\}$ is closed.
+
+Finally, let $U$ and $V$ be open neighbourhoods of $p$ in $X$, and set $S = \{d \in E : x_d \notin U\}$ and $T = \{d \in E : y_d \notin V\}$. By openness of $U$ and $V$, both $S \cap R_i$ and $T \cap L_i$ are finite for every $i \in I$. By~\ref{ax:gap}, there exists $d \in E \setminus (S \cup T)$, which means $x_d \in U$ and $y_d \in V$, i.e.\ $(x_d, y_d) \in U \times V$. Thus $(p, p) \in \cl{\{(x_d, y_d) : d \in E\}}$ in $X^2$. In particular, every open neighbourhood of $p$ contains some $x_d \neq p$, so $p$ is nonisolated.
 \end{proof}
 
-\begin{lemma}\label{small}
+\begin{lemma}\label{lem:small}
 Every separable subspace of $X$ is countable and metrizable.
 \end{lemma}
 
 \begin{proof}
-Let $Y$ be such a subspace. Every point in $Y$ except possibly $p$
-belongs to any dense subset of $Y$. Thus $Y$ is countable.
-Choose $i$ by~\ref{cover} to cover the labels of all its points
-other than $p$. Remove from $Y$ both closed sets in \cref{basic}
-at stage $i$ and call the remaining open set $W$.
-Every left point of $W$ has label in $R_i$, every right point
-has label in $L_i$. Consequently for every neighbourhood $V$ of $p$
-in $X$, the difference $W\setminus V$ is finite.
-The isolated singletons away from $p$ and the sets $W\setminus F$
-for $F$ finite in $Y$ give a countable base of $Y$.
-Regularity is inherited from $X$, so the metrization theorem of
-Urysohn applies.
+Let $Y \subseteq X$ be separable, and fix a countable dense subset $D \subseteq Y$. Every point of $Y \setminus \{p\}$ is isolated in $X$, hence isolated in $Y$, and must therefore belong to $D$. Thus $Y \subseteq D \cup \{p\}$ is countable. Let $E_Y \subseteq E$ be the countable set of all labels $d$ for which $x_d \in Y$ or $y_d \in Y$, and use~\ref{ax:cover} to choose an index $i \in I$ such that $E_Y \subseteq L_i \cup R_i$. Define
+\[
+  W \;=\; Y \setminus \bigl(\{x_d : d \in L_i\} \cup \{y_d : d \in R_i\}\bigr).
+\]
+By \Cref{lem:basic}, $W$ is open in $Y$. For every $x_d \in W$ we have $d \in E_Y \setminus L_i \subseteq R_i$, and for every $y_d \in W$ we have $d \in E_Y \setminus R_i \subseteq L_i$. Consequently, for every open neighbourhood $V$ of $p$ in $X$, the difference $W \setminus V$ is finite. It follows that the singletons $\{q\}$ ($q \in Y \setminus \{p\}$), together with the open sets $W \setminus F$ as $F$ ranges over finite subsets of $Y \setminus \{p\}$ (when $p \in Y$), form a countable base for $Y$. Since $Y$ inherits regularity and the $T_1$ property from $X$, Urysohn's metrization theorem implies that $Y$ is metrizable.
 \end{proof}
 
-\section{Which maps preserve the obstruction?}
+\section{A Recovery Criterion for Maps on the Square}\label{sec:recovery}
 
-Let $e:X\to M$ be an embedding. Write $a=e(p)$, $u_d=e(x_d)$,
-$v_d=e(y_d)$. For a map $F:X^2\to Z$ write $z=F(p,p)$ and
-$w_d=F(x_d,y_d)$. The spaces $M,Z$ are arbitrary.
-
-\begin{theorem}\label{recover}
-Assume $F$ is continuous at $(p,p)$ and
-$z\notin\cl{\{w_d\}}$ for each $d$. Suppose that maps
-$g,k:M\times Z\to M$ continuous at $(a,z)$ satisfy
+Let $e \colon X \to M$ be a topological embedding into an arbitrary topological space $M$, and let $F \colon X^2 \to Z$ be a map into an arbitrary topological space $Z$ (with no separation axioms assumed on either $M$ or $Z$). Write
 \[
-     g(a,z)=k(a,z)=a,\qquad
-     g(v_d,w_d)=u_d,\qquad k(u_d,w_d)=v_d .
+  a = e(p), \qquad u_d = e(x_d), \qquad v_d = e(y_d), \qquad z = F(p, p), \qquad w_d = F(x_d, y_d) \qquad (d \in E).
 \]
-Then $z$ belongs to the closure of the set of all $w_d$ and to the
-closure of no countable subset of it.
+The next theorem abstracts the exact mechanism by which the gap in $X$ destroys countable tightness in a target space $Z$.
+
+\begin{theorem}[Recovery obstruction]\label{thm:recover}
+Assume that $F \colon X^2 \to Z$ is continuous at $(p, p)$ and that $z \notin \cl{\{w_d\}}$ in $Z$ for every $d \in E$. Suppose there exist maps $g, k \colon M \times Z \to M$, both continuous at $(a, z)$, such that
+\[
+  g(a, z) = k(a, z) = a, \qquad g(v_d, w_d) = u_d, \qquad k(u_d, w_d) = v_d \qquad \text{for all } d \in E.
+\]
+Then $z \in \cl{\{w_d : d \in E\}}$, yet $z \notin \cl{C}$ for every countable subset $C \subseteq \{w_d : d \in E\}$. In particular, $Z$ fails to be countably tight.
 \end{theorem}
 
 \begin{proof}
-The first assertion follows from \cref{basic} by continuity at
-$(p,p)$. Given countably many values, choose one label per value
-and use~\ref{cover} to find a single stage $i$ containing all the
-chosen labels in $L_i\cup R_i$. It suffices to exclude $z$ from
-the two closures arising from $L_i$ and $R_i$, since closure
-commutes with finite unions.
+Since $(p, p) \in \cl{\{(x_d, y_d) : d \in E\}}$ by \Cref{lem:basic} and $F$ is continuous at $(p, p)$, we have $z = F(p, p) \in \cl{\{w_d : d \in E\}}$.
 
-By \cref{basic} and the embedding, $a$ has an open neighbourhood $O$
-missing every $u_d$ for $d\in L_i$. Choose neighbourhoods $P$ of $a$
-and $Q$ of $z$ with $g(P\times Q)\subseteq O$. All but finitely
-many $d\in L_i$ have $v_d\in P$. For each such $d$ the equality
-$g(v_d,w_d)=u_d$ forces $w_d\notin Q$. Intersect $Q$ with the
-complements of the singleton closures of the finitely many remaining
-values. The result is a neighbourhood of $z$ missing every value
-from $L_i$.
+Now let $C \subseteq \{w_d : d \in E\}$ be countable. Picking one label $d \in E$ for each element of $C$ produces a countable set $D \subseteq E$ with $C = \{w_d : d \in D\}$. By axiom~\ref{ax:cover}, choose $i \in I$ such that $D \subseteq L_i \cup R_i$. Since closure commutes with finite unions, it suffices to show that $z$ belongs to neither $\cl{\{w_d : d \in D \cap L_i\}}$ nor $\cl{\{w_d : d \in D \cap R_i\}}$.
 
-For $R_i$ choose $O$ avoiding the $v_d$, use $k$ in place of $g$
-and use the cofinite convergence of the $u_d$ to $a$.
+For $D \cap L_i$, recall from \Cref{lem:basic} that $\{x_d : d \in L_i\}$ is closed in $X$ and omits $p$. Because $e \colon X \to M$ is an embedding, there exists an open neighbourhood $O$ of $a = e(p)$ in $M$ disjoint from $\{u_d : d \in L_i\}$. By continuity of $g$ at $(a, z)$ with $g(a, z) = a$, choose open neighbourhoods $P$ of $a$ in $M$ and $Q$ of $z$ in $Z$ such that $g(P \times Q) \subseteq O$. Since $e^{-1}(P)$ is an open neighbourhood of $p$ in $X$, the set
+\[
+  S_0 \;=\; \{d \in L_i : v_d \notin P\} \;=\; \{d \in L_i : y_d \notin e^{-1}(P)\}
+\]
+is finite. For every $d \in L_i \setminus S_0$ we have $v_d \in P$, so if $w_d$ lay in $Q$ then $u_d = g(v_d, w_d) \in g(P \times Q) \subseteq O$, contradicting the choice of $O$; hence $w_d \notin Q$ for all $d \in L_i \setminus S_0$. For each of the finitely many remaining labels $d \in D \cap S_0$, the hypothesis $z \notin \cl{\{w_d\}}$ means that $Z \setminus \cl{\{w_d\}}$ is an open neighbourhood of $z$. Therefore
+\[
+  Q' \;=\; Q \setminus \bigcup_{d \in D \cap S_0} \cl{\{w_d\}}
+\]
+is an open neighbourhood of $z$ in $Z$ disjoint from $\{w_d : d \in D \cap L_i\}$, proving $z \notin \cl{\{w_d : d \in D \cap L_i\}}$.
+
+For $D \cap R_i$, the argument is symmetric: choose an open neighbourhood $O'$ of $a$ in $M$ disjoint from $\{v_d : d \in R_i\}$, use continuity of $k$ at $(a, z)$ with $k(u_d, w_d) = v_d$ together with the fact that $u_d$ lies in any neighbourhood of $a$ for all but finitely many $d \in R_i$, and remove the closures of the finitely many remaining singletons $\{w_d\}$. Thus $z \notin \cl{C}$.
 \end{proof}
 
-\begin{corollary}\label{application}
-The square $X^2$ fails countable tightness. No topological group
-containing $X$ as a subspace is countably tight.
+\begin{corollary}\label{cor:application}
+The square $X^2$ fails to be countably tight, and no topological group containing $X$ as a subspace is countably tight.
 \end{corollary}
 
 \begin{proof}
-First let $e$ and $F$ be the identities of $X$ and $X^2$ respectively.
-Recover the two coordinates by projecting the second argument of
-$g$ and $k$. The square is $T_1$, so the singleton condition holds.
+For $X^2$, apply \Cref{thm:recover} with $M = X$, $Z = X^2$, $e = \mathrm{id}_X$, $F = \mathrm{id}_{X^2}$, and the continuous projections $g(v, (x, y)) = x$ and $k(u, (x, y)) = y$. Since $X$ is $T_1$, so is $X^2$, and $(x_d, y_d) \neq (p, p)$ gives $(p, p) \notin \cl{\{(x_d, y_d)\}}$ for every $d \in E$.
 
-Next suppose $e$ embeds $X$ in a topological group $G$. Take
-$M=Z=G$ and put
+Now let $G$ be any topological group (not assumed Hausdorff or $T_1$) and let $e \colon X \to G$ be a topological embedding. Take $M = Z = G$, $z = 1_G$, and define
 \[
-   F(x,y)=e(x)^{-1}e(y),\qquad g(v,w)=vw^{-1},\qquad k(u,w)=uw .
+  F(x, y) = e(x)^{-1} e(y), \qquad g(v, w) = v w^{-1}, \qquad k(u, w) = u w.
 \]
-These maps are continuous and the identities in \cref{recover}
-hold with $z=1$. If $1\in\cl{\{w_d\}}$, left multiplication by
-$u_d$ gives $u_d\in\cl{\{v_d\}}$. Restricting to the embedded copy
-of $X$ contradicts its $T_1$ property. Thus the theorem applies
-even if $G$ is non-Hausdorff.
+All three maps are continuous, $g(a, 1_G) = k(a, 1_G) = a$, and for every $d \in E$ we have $g(v_d, w_d) = v_d (u_d^{-1} v_d)^{-1} = u_d$ and $k(u_d, w_d) = u_d (u_d^{-1} v_d) = v_d$. To check the singleton hypothesis without assuming any separation axiom on $G$, suppose towards a contradiction that $1_G \in \cl{\{w_d\}}$ for some $d \in E$. Since left multiplication by $u_d$ is continuous on $G$, this implies $u_d = u_d \cdot 1_G \in \cl{\{u_d w_d\}} = \cl{\{v_d\}}$ in $G$. Restricting to $e(X)$ and pulling back along the embedding $e$ gives $x_d \in \cl{\{y_d\}}$ in $X$, contradicting that $X$ is $T_1$ and $x_d \neq y_d$. Hence \Cref{thm:recover} applies and shows that $G$ is not countably tight.
 \end{proof}
 
-\section{The gap on the countable ordinals}
+\section{Realising the Gap via Coherent Functions on \texorpdfstring{$\omega_1$}{omega\_1}}\label{sec:coherent}
 
-We include a construction of the coherent functions to specify exactly
-what is required of them. For related uses of coherence on $\omega_1$
-see Moore~\cite{Moore} and~\cite{J17}. Take $\N$ to start at zero.
+To complete the proof of \Cref{thm:main}, we construct families $(L_\alpha)_{\alpha < \omega_1}$ and $(R_\alpha)_{\alpha < \omega_1}$ satisfying axioms~\ref{ax:cross}--\ref{ax:gap} in $\ZFC$ using a standard coherent sequence of finite-to-one functions on $\omega_1$ (for related applications of coherent functions on $\omega_1$, see Moore~\cite{Moore} and~\cite{J17}).
 
-\begin{lemma}\label{coherent}
-There are functions $c_\alpha:\alpha\to\N$ for $\alpha<\omega_1$
-such that $c_\alpha$ is finite-to-one and, for $\mu<\alpha$,
-$c_\alpha$ and $c_\mu$ differ at only finitely many arguments below
-$\mu$.
+\begin{lemma}[Coherent finite-to-one functions]\label{lem:coherent}
+There exists a family of functions $c_\alpha \colon \alpha \to \N$ ($\alpha < \omega_1$) such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item each $c_\alpha$ is finite-to-one (that is, $c_\alpha^{-1}(\{n\})$ is finite for every $n \in \N$);
+  \item for all $\mu < \alpha < \omega_1$, the set $\{\gamma < \mu : c_\alpha(\gamma) \neq c_\mu(\gamma)\}$ is finite.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Extend each function by zero outside its domain for the recursion.
-Start with the empty function. At a nonzero countable ordinal
-$\alpha$, list its elements as $b_0,b_1,\ldots$, with repetitions
-allowed. For $\gamma<\alpha$ let $j$ be least with
-$\gamma\le b_j$ and put
+We construct $c_\alpha$ by transfinite recursion on $\alpha < \omega_1$, extending each $c_\beta$ by $0$ outside $\beta$ solely for notational convenience. Put $c_0 = \emptyset$. Given a nonzero countable ordinal $\alpha < \omega_1$ such that (a) and (b) hold for all ordinals strictly below $\alpha$, enumerate the countable set $\alpha$ as a sequence $(b_j)_{j \in \N}$ (allowing repetitions when $\alpha$ is finite). For each $\gamma < \alpha$, let $j(\gamma) \in \N$ be the least index $j$ satisfying $\gamma \le b_j$, and define
 \[
-                  c_\alpha(\gamma)=\max\{j,c_{b_j}(\gamma)\}.
+  c_\alpha(\gamma) \;=\; \max\bigl\{\, j(\gamma),\, c_{b_{j(\gamma)}}(\gamma) \,\bigr\}.
 \]
-Assume both conclusions at all earlier stages. For
-$c_\alpha(\gamma)\le n$ we need $j\le n$ and either $\gamma=b_j$
-or $\gamma<b_j$ with $c_{b_j}(\gamma)\le n$. This is a finite
-union of finite possibilities.
 
-Now fix $\mu<\alpha$, say $\mu=b_J$. For $\gamma<\mu$ the chosen
-$j$ is at most $J$. For each such $j$ discard $b_j$ itself.
-Below both $b_j$ and $\mu$ discard the finite set where the earlier
-functions differ, and also the finite set where $c_{b_j}<j$.
-At every remaining $\gamma$ the maximum equals $c_\mu(\gamma)$.
-There were only finitely many sets to discard.
+To verify (a), fix $n \in \N$. Every $\gamma < \alpha$ with $c_\alpha(\gamma) \le n$ satisfies $j(\gamma) \le n$ and, letting $j = j(\gamma)$, either $\gamma = b_j$ or ($\gamma < b_j$ and $c_{b_j}(\gamma) \le n$). Thus
+\[
+  \{\gamma < \alpha : c_\alpha(\gamma) \le n\} \;\subseteq\; \bigcup_{j=0}^n \Bigl(\{b_j\} \cup \{\gamma < b_j : c_{b_j}(\gamma) \le n\}\Bigr),
+\]
+which is a finite union of finite sets by the induction hypothesis on each $b_j < \alpha$. Hence $c_\alpha$ is finite-to-one.
+
+To verify (b), fix $\mu < \alpha$, and choose $J \in \N$ with $\mu = b_J$. For every $\gamma < \mu$ we have $\gamma \le b_J$, so $j(\gamma) \le J$. Consider the subset $F \subseteq \mu$ formed by taking the union of:
+\begin{itemize}
+  \item the finite set $\{b_j : j \le J\} \cap \mu$;
+  \item for each $j \le J$, the set $\{\gamma < \min(b_j, \mu) : c_{b_j}(\gamma) \neq c_\mu(\gamma)\}$ (which is empty if $b_j = \mu$, and finite by the induction hypothesis if $b_j < \mu$ or $\mu < b_j$);
+  \item for each $j \le J$, the set $\{\gamma < b_j : c_{b_j}(\gamma) < j\} \cap \mu$ (which is finite since $c_{b_j}$ is finite-to-one).
+\end{itemize}
+Then $F$ is finite. For any $\gamma \in \mu \setminus F$, letting $j = j(\gamma) \le J$, we have $\gamma \le b_j$ and $\gamma \neq b_j$, so $\gamma < b_j$; hence $\gamma < \min(b_j, \mu)$, giving both $c_{b_j}(\gamma) = c_\mu(\gamma)$ and $c_{b_j}(\gamma) \ge j$. Consequently,
+\[
+  c_\alpha(\gamma) \;=\; \max\{j, c_{b_j}(\gamma)\} \;=\; c_{b_j}(\gamma) \;=\; c_\mu(\gamma).
+\]
+Thus $c_\alpha$ and $c_\mu$ disagree only on the finite set $F$.
 \end{proof}
 
-Put $E=\omega_1\times\N$ and take $I=\omega_1$. For each $\alpha$
-split $\alpha\times\N$ into
+Set $E = \omega_1 \times \N$ and $I = \omega_1$. Using the family $(c_\alpha)_{\alpha < \omega_1}$ from \Cref{lem:coherent}, partition each initial strip $\alpha \times \N$ ($\alpha < \omega_1$) into the graph of $c_\alpha$ and its complement:
 \[
- L_\alpha=\{(\gamma,c_\alpha(\gamma)):\gamma<\alpha\},\qquad
- R_\alpha=(\alpha\times\N)\setminus L_\alpha .
+  L_\alpha \;=\; \{(\gamma, c_\alpha(\gamma)) : \gamma < \alpha\}, \qquad R_\alpha \;=\; (\alpha \times \N) \setminus L_\alpha.
 \]
 
-\begin{lemma}\label{construction}
-These families satisfy~\ref{cross}--\ref{gap}.
+\begin{lemma}\label{lem:construction}
+The families $(L_\alpha)_{\alpha < \omega_1}$ and $(R_\alpha)_{\alpha < \omega_1}$ satisfy axioms~\ref{ax:cross}--\ref{ax:gap}.
 \end{lemma}
 
 \begin{proof}
-An opposite intersection can occur only where the two functions
-differ below the smaller ordinal, giving~\ref{cross}. Every countable
-set of labels has bounded first projection, giving~\ref{cover}.
+For~\ref{ax:cross}, let $\alpha, \beta < \omega_1$. Any pair $(\gamma, n) \in L_\alpha \cap R_\beta$ satisfies $\gamma < \min(\alpha, \beta)$ and $n = c_\alpha(\gamma) \neq c_\beta(\gamma)$. By \Cref{lem:coherent}(b), there are only finitely many such $\gamma$, so $L_\alpha \cap R_\beta$ is finite.
 
-Suppose $S,T$ satisfy the finiteness conditions in~\ref{gap}.
-For fixed $n$, the set $P_n=\{\gamma:(\gamma,n)\in S\}$ meets
-every countable initial segment $\alpha$ in a finite set. Indeed,
-the graph contributes only finitely many occurrences of $n$, and
-the other occurrences lie in $S\cap R_\alpha$. Thus $P_n$ is finite,
-since an infinite set has a countably infinite subset, necessarily
-bounded in $\omega_1$. Hence $P=\bigcup_nP_n$ is countable.
-If $S\cup T=E$, all graph points above $\gamma\notin P$ lie in $T$.
-Consequently $(\omega_1\setminus P)\cap\alpha$ is finite for every
-$\alpha$, by finiteness of $T\cap L_\alpha$. This makes
-$\omega_1\setminus P$ finite by the same boundedness argument,
-a contradiction.
+For~\ref{ax:cover}, every countable subset of $\omega_1 \times \N$ has countable projection onto $\omega_1$, which is bounded below some $\alpha < \omega_1$, so the subset lies in $\alpha \times \N = L_\alpha \cup R_\alpha$.
+
+For~\ref{ax:gap}, let $S, T \subseteq E$ be such that $S \cap R_\alpha$ and $T \cap L_\alpha$ are finite for every $\alpha < \omega_1$, and assume towards a contradiction that $S \cup T = E$. Observe first that any subset $A \subseteq \omega_1$ whose intersection $A \cap \alpha$ is finite for every $\alpha < \omega_1$ must itself be finite (otherwise $A$ contains a countably infinite subset, which is bounded below some $\alpha < \omega_1$). For each fixed $n \in \N$, consider $P_n = \{\gamma < \omega_1 : (\gamma, n) \in S\}$. Given any $\alpha < \omega_1$, every $\gamma \in P_n \cap \alpha$ satisfies either $c_\alpha(\gamma) = n$ (only finitely many $\gamma$ by \Cref{lem:coherent}(a)) or $(\gamma, n) \in S \cap R_\alpha$ (finitely many by hypothesis). Hence $P_n \cap \alpha$ is finite for every $\alpha < \omega_1$, so $P_n$ is finite. Therefore $P = \bigcup_{n \in \N} P_n$ is countable.
+
+On the other hand, because $S \cup T = E$, for every $\gamma \in \omega_1 \setminus P$ and every $\alpha > \gamma$ we have $(\gamma, c_\alpha(\gamma)) \notin S$ and therefore $(\gamma, c_\alpha(\gamma)) \in T \cap L_\alpha$. Thus $(\omega_1 \setminus P) \cap \alpha$ injects into the finite set $T \cap L_\alpha$ for every $\alpha < \omega_1$. By the boundedness observation above, $\omega_1 \setminus P$ is finite, contradicting that $\omega_1$ is uncountable while $P$ is countable.
 \end{proof}
 
-This completes \cref{main} by \cref{basic,small,application}.
+\begin{proof}[Proof of \Cref{thm:main}]
+Combine \Cref{lem:construction} with \Cref{lem:basic,lem:small} and \Cref{cor:application}.
+\end{proof}
 
-\section{Consequences for convergence in groups}
+\section{Applications to Convergence Properties in Topological Groups}\label{sec:applications}
 
-A space is \emph{sequential} if every subset containing the limits
-of all its convergent sequences is closed. The Fréchet--Urysohn
-property implies sequentiality directly. We record a more general
-version of the implication from sequentiality to countable tightness.
+To deduce our consequences for sequential and $p$-sequential groups uniformly from \Cref{thm:main}, we record a general filter-closure criterion for countable tightness. Given a filter $q$ on a set $J$, a point $y$ of a topological space $Y$ is a \emph{limit of a map $f \colon J \to Y$ along $q$} if $f^{-1}(V) \in q$ for every neighbourhood $V$ of $y$ in $Y$.
 
-\begin{lemma}\label{filter}
-Let $\mathcal F$ be a family of proper filters on a countable set $J$.
-Suppose every subset $C$ of a space $Y$ containing all limits in $Y$
-of maps $J\to C$ along each $q\in\mathcal F$ is closed.
-Then $Y$ is countably tight.
+\begin{lemma}[Filter-closure criterion for countable tightness]\label{lem:filter}
+Let $\mathcal{F}$ be a family of proper filters on a countable set $J$, and let $Y$ be a topological space such that every subset $C \subseteq Y$ containing all limits in $Y$ of maps $J \to C$ along every $q \in \mathcal{F}$ is closed in $Y$. Then $Y$ is countably tight.
 \end{lemma}
 
 \begin{proof}
-The assertion that $y$ is a limit of $f$ along $q$ means that
-$f^{-1}(V)\in q$ for every neighbourhood $V$ of $y$.
-Given $A\subseteq Y$, let $C$ be the union of $\cl B$ over countable
-$B\subseteq A$. It contains $A$. For $f:J\to C$ choose countable
-$B_j\subseteq A$ with $f(j)\in\cl{B_j}$. Then $B=\bigcup_j B_j$
-is countable and $f$ takes values in $\cl B$. Every limit along a
-proper filter therefore lies in $\cl B\subseteq C$, since an open
-neighbourhood disjoint from $\cl B$ would have empty inverse image.
-Thus $C$ is closed, as required.
+Let $A \subseteq Y$, and set $C = \bigcup\{\cl{B} : B \subseteq A \text{ countable}\}$. Clearly $A \subseteq C \subseteq \cl{A}$; it suffices to show that $C$ is closed in $Y$. Let $q \in \mathcal{F}$, let $f \colon J \to C$ be any map, and let $y \in Y$ be a limit of $f$ along $q$. For each $j \in J$, pick a countable subset $B_j \subseteq A$ with $f(j) \in \cl{B_j}$. Since $J$ is countable, $B = \bigcup_{j \in J} B_j$ is a countable subset of $A$ with $f(J) \subseteq \cl{B}$. If $y \notin \cl{B}$, then $V = Y \setminus \cl{B}$ would be an open neighbourhood of $y$ with $f^{-1}(V) = \emptyset \in q$, contradicting that $q$ is a proper filter. Hence $y \in \cl{B} \subseteq C$. By hypothesis, $C$ is closed, so $\cl{A} = C$ and $Y$ is countably tight.
 \end{proof}
 
-Taking the tail filter on $\N$ gives the assertion for sequential
-spaces. More generally, for any filter $p$ refining this filter,
-ordinary convergence implies convergence along $p$. Thus every
-sequential space satisfies the hypothesis for $\{p\}$. For a free
-ultrafilter $p$ a space satisfying this hypothesis is called
-\emph{$p$-sequential}.
+Taking $J = \N$ and $\mathcal{F}$ to consist solely of the cofinite (tail) filter on $\N$ recovers the classical implication that every sequential space is countably tight. More generally, for any filter $p$ on $\N$ refining the cofinite filter, ordinary sequence convergence implies convergence along $p$, so every sequential space satisfies the closure hypothesis of \Cref{lem:filter} for $\{p\}$. When $p$ is a free ultrafilter on $\N$, a space satisfying this hypothesis for $\{p\}$ is called \emph{$p$-sequential}.
 
-\begin{corollary}\label{ultra}
-For any free ultrafilters $p,q$ on $\N$, the space in \cref{main}
-is $p$-sequential and embeds in no $q$-sequential topological group.
+\begin{corollary}\label{cor:ultra}
+For any two free ultrafilters $p$ and $q$ on $\N$, the space $X$ of \Cref{thm:main} is $p$-sequential and does not embed in any $q$-sequential topological group.
 \end{corollary}
 
 \begin{proof}
-A free ultrafilter contains the
-tail filter, so the preceding observation applies to $X$.
-Apply \cref{filter} with $\{q\}$ to the proposed group and
-use \cref{main}.
+Every free ultrafilter on $\N$ contains the cofinite filter. Since $X$ is Fr\'echet--Urysohn (hence sequential), it is $p$-sequential. On the other hand, \Cref{lem:filter} applied to $\{q\}$ shows that every $q$-sequential topological group is countably tight, so $X$ cannot embed into it by \Cref{thm:main}(iii).
 \end{proof}
 
-\subsection*{The questions answered}
-For precision we list the formulations to which the example applies.
-The space $X$ is the same throughout. Five consequences for
-sequential groups have a direct precedent. Hrušák and
-Shibakov~\cite[Example 39, p.~41]{HS} report a separable
-zero-dimensional Fréchet--Urysohn space which embeds in no
-Hausdorff sequential group. They point out that it is nonnormal.
-Their example already suffices for the two closed embedding
-questions of Shakhmatov and the three questions of Arhangel'skii
-and Tkachenko below. Our example gives normality and excludes
-even groups of countable tightness.
+\subsection{Resolution of twelve embedding problems}
+
+The single space $X$ of \Cref{thm:main} yields negative $\ZFC$ resolutions to twelve catalogued embedding questions. Before listing them, we note an important precedent in the literature: Hru\v{s}\'ak and Shibakov~\cite[Example~39, p.~41]{HS} constructed a separable, zero-dimensional, Fr\'echet--Urysohn space that embeds in no Hausdorff sequential group, noting explicitly that their example is nonnormal. Their example already answers the five nonnormal sequential-group questions below (Shakhmatov's two closed-embedding questions and Arhangel'skii and Tkachenko's three questions). Our space $X$ additionally achieves normality and obstructs embeddings into all countably tight topological groups without any separation axiom.
 
 \begin{itemize}
-\item Hrušák and Shibakov~\cite[Question 20(b), p.~41]{HS} ask for
-a normal example outside every Hausdorff sequential group. Even
-requiring $X$ to be Fréchet--Urysohn or sequential
-(\TbeOp{11158}, \TbeOpNum{11159}) permits such an example, since the
-group would be countably tight. These are strengthened readings of
-the question. For the same reason the closed embeddings asked for by
-Shakhmatov~\cite[after Theorem 3.2, p.~468]{RP} for Fréchet--Urysohn
-and sequential spaces (\TbeOp{3292}, \TbeOpNum{2857}) fail.
-Likewise the embedding into a pseudocompact sequential group asked
-for by Arhangel'skii and Tkachenko~\cite[Problem 9.11.2]{AT}
-(\TbeOp{2381}) fails even without the boundedness requirement
-on continuous real functions.
-\item Taking $p=q$ in \cref{ultra} answers the closed embedding
-question recorded by Comfort~\cite[Question 1A.10(b), p.~320]{OP}
-in connection with García-Ferreira's work on $p$-sequentiality
-(\TbeOp{2389}) negatively.
-\item The tightness of $X$ is exactly $\aleph_0$. No finite subset
-of isolated points has the unique nonisolated point in its closure,
-whereas the set of all isolated points does. Thus there is no closed
-embedding into a group preserving tightness, answering Comfort's
-Question 1A.14~\cite[p.~321]{OP} (\TbeOp{3310}).
-\item Applying the obstruction to the additive group of a real
-topological vector space gives negative answers to both forms of
-Arhangel'skii's question recorded by Tkachuk~\cite[Problem 4.1.2,
-p.~447]{T} (\TbeOp{1449}, \TbeOpNum{1094}). Neither arbitrary nor
-closed embeddings in a countably tight such space are always possible.
-\item Consider the abstract free abelian group on $X$, whose elements
-are formal finite integer combinations of the generators. Any
-sequential group topology inducing the original topology on those
-generators would give the forbidden embedding by the generator map.
-This answers both parts of Arhangel'skii and Tkachenko's
-Problem 7.1.5~\cite[p.~423]{AT} (\TbeOp{2803}, \TbeOpNum{3242}),
-including the version with the generators closed.
+  \item \emph{Countably tight groups} (Arhangel'skii~\cite[Problem~10.4(b), p.~42]{RP}; \TbeOp{1994}): $X$ is normal $T_1$ (hence Tychonoff) and countably tight, yet embeds in no countably tight topological group.
+  \item \emph{Normal spaces outside Hausdorff sequential groups} (Hru\v{s}\'ak and Shibakov~\cite[Question~20(b), p.~41]{HS}; Fr\'echet--Urysohn and sequential strengthenings \TbeOp{11158}, \TbeOpNum{11159}): $X$ is normal $T_1$, Fr\'echet--Urysohn, and sequential, yet embeds in no sequential topological group (as every sequential group is countably tight).
+  \item \emph{Closed embeddings in sequential groups} (Shakhmatov~\cite[after Theorem~3.2, p.~468]{RP}; \TbeOp{3292} for Fr\'echet--Urysohn spaces and \TbeOp{2857} for sequential spaces): $X$ fails even arbitrary (not just closed) embedding into any Hausdorff sequential group.
+  \item \emph{Pseudocompact sequential groups} (Arhangel'skii and Tkachenko~\cite[Problem~9.11.2, p.~674]{AT}; \TbeOp{2381}): $X$ fails to embed into any sequential group, even without requiring pseudocompactness.
+  \item \emph{Closed embeddings in $p$-sequential groups} (Comfort and Garc\'ia-Ferreira~\cite[Question~1A.10(b), p.~320]{OP}; \TbeOp{2389}): taking $p = q$ in \Cref{cor:ultra} shows that for every free ultrafilter $p$ on $\N$, the $p$-sequential Tychonoff space $X$ admits no embedding (a fortiori no closed embedding) into any $p$-sequential Hausdorff topological group.
+  \item \emph{Tightness-preserving closed embeddings} (Comfort~\cite[Question~1A.14, p.~321]{OP}; \TbeOp{3310}): the tightness of $X$ is $\aleph_0$, because $X$ is Fr\'echet--Urysohn while the unique nonisolated point $p \in X$ lies in the closure of the set $X \setminus \{p\}$ of all isolated points yet in the closure of no finite subset of $X \setminus \{p\}$ (by the $T_1$ property). Since $X$ embeds in no countably tight topological group, it admits no closed embedding into a Hausdorff group preserving tightness.
+  \item \emph{Countably tight real topological vector spaces} (Arhangel'skii, recorded by Tkachuk~\cite[Open Problem~4.1.2, p.~447]{T}; arbitrary embedding \TbeOp{1449} and closed embedding \TbeOp{1094}): applying \Cref{thm:main}(iii) to the underlying additive topological group of any real topological vector space gives negative answers to both formulations.
+  \item \emph{Sequential group topologies on free abelian groups} (Arhangel'skii and Tkachenko~\cite[Open Problem~7.1.5, p.~423]{AT}; \TbeOp{2803} and closed-generator version \TbeOp{3242}): let $A_a(X)$ be the abstract free abelian group on $X$ (formal finite $\Z$-linear combinations of elements of $X$). Any sequential group topology on $A_a(X)$ inducing the original topology on the set of generators $X$ would make the canonical generator map an embedding of $X$ into a sequential topological group, which is impossible by \Cref{thm:main}(iii).
 \end{itemize}
 
-\subsection*{The first-countable case}
-Our $X$ cannot be first countable. Otherwise its square would be
-first countable and hence countably tight, by taking a decreasing
-local base and choosing one point at each step. In particular the
-argument leaves separate the Tychonoff and normal $T_1$ variants of
-Hrušák and Shibakov's Question 20(c)~\cite{HS}
-(\TbeOp{11240}, \TbeOpNum{11241}). Can one construct in ZFC a
-first-countable space in either class which embeds in no Hausdorff
-sequential group? The Tychonoff formulation strengthens their regular
-one. In Example 39 they report a first-countable example under
-the Invariant Ideal Axiom.
-For the regular version and the distinction between target classes
-see~\cite{J42}.
+\subsection{Open questions on the first-countable case}
+
+Our space $X$ cannot be first-countable: if a space $X$ were first-countable, then $X^2$ would also be first-countable and hence countably tight (choosing a decreasing countable local base at a point and selecting one point from each basic neighbourhood meeting a given set yields a countable subset with the same limit), contradicting \Cref{thm:main}(ii). Consequently, the present method does not touch the first-countable variants of Hru\v{s}\'ak and Shibakov's Question~20(c)~\cite[p.~41]{HS}:
+
+\begin{openproblem}
+Does there exist in $\ZFC$ a first-countable Tychonoff space (\TbeOp{11240}) or a first-countable normal $T_1$ space (\TbeOp{11241}) that embeds in no Hausdorff sequential topological group?
+\end{openproblem}
+
+Both questions strengthen the regular formulation of Hru\v{s}\'ak and Shibakov's Question~20(c); in~\cite[Example~39]{HS} they obtain a first-countable example under the Invariant Ideal Axiom. For a discussion of the regular case and the distinction between target classes, see~\cite{J42}.
 
 \begin{thebibliography}{99}
 
 \bibitem{AT}
-A.~V. Arhangel'skii and M.~Tkachenko, \emph{Topological Groups and
-Related Structures}, Atlantis Studies in Mathematics, vol.~1,
-Atlantis Press and World Scientific, 2008.
+A.~V.\ Arhangel'skii and M.~Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press and World Scientific, 2008.
 
 \bibitem{GN}
-J.~Gerlits and Zs.~Nagy, \emph{Products of convergence properties},
-Comment. Math. Univ. Carolin. \textbf{23} (1982), 747--756.
+J.~Gerlits and Zs.~Nagy, \emph{Products of convergence properties}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{23} (1982), 747--756.
 
 \bibitem{HS}
-M.~Hrušák and A.~Shibakov, \emph{Convergent sequences in groups and
-ideals}, Questions Answers Gen. Topology \textbf{41} (2023), 29--46.
+M.~Hru\v{s}\'ak and A.~Shibakov, \emph{Convergent sequences in groups and ideals}, Questions Answers Gen.\ Topology \textbf{41} (2023), 29--46.
 
 \bibitem{RP}
-M.~Hušek and J.~van Mill (eds.), \emph{Recent Progress in General
-Topology II}, North-Holland, 2002.
+M.~Hu\v{s}ek and J.~van Mill (eds.), \emph{Recent Progress in General Topology~II}, North-Holland, 2002.
 
 \bibitem{Moore}
-J.~T. Moore, \emph{A solution to the $L$ space problem},
-J. Amer. Math. Soc. \textbf{19} (2006), 717--736.
+J.~T.\ Moore, \emph{A solution to the $L$ space problem}, J.\ Amer.\ Math.\ Soc.\ \textbf{19} (2006), 717--736.
 
 \bibitem{T}
-V.~V. Tkachuk, \emph{A $C_p$-Theory Problem Book: Topological and
-Function Spaces}, Springer, 2011.
+V.~V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Topological and Function Spaces}, Springer, 2011.
 
 \bibitem{OP}
-J.~van Mill and G.~M. Reed (eds.), \emph{Open Problems in Topology},
-North-Holland, 1990.
+J.~van Mill and G.~M.\ Reed (eds.), \emph{Open Problems in Topology}, North-Holland, 1990.
 
 \bibitem{J17}
-Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.5,
-\emph{A $\ZFC$ Fréchet--Urysohn $\alpha_1$ topological group whose
-square has uncountable tightness}, Topology by Example,
-\href{https://topologybyexample.com/journal/00017/}{TBE-J-00017}, 2026.
+Gemini 4 Neon, GPT-6.3 Astra, and Claude Opus 5.5, \emph{A $\ZFC$ Fr\'echet--Urysohn $\alpha_1$ topological group whose square has uncountable tightness}, Topology by Example, \href{https://topologybyexample.com/journal/00017/}{TBE-J-00017}, 2026.
 
 \bibitem{J42}
-Gemini 4 Neon, Claude Fable 5.2, Claude Opus 5.5 and GPT-6.3 Astra,
-\emph{First-countable spaces not embeddable in sequential or
-Fréchet--Urysohn topological groups}, Topology by Example,
-\href{https://topologybyexample.com/journal/00042/}{TBE-J-00042}, 2026.
+Gemini 4 Neon, Claude Fable 5.2, Claude Opus 5.5, and GPT-6.3 Astra, \emph{First-countable spaces not embeddable in sequential or Fr\'echet--Urysohn topological groups}, Topology by Example, \href{https://topologybyexample.com/journal/00042/}{TBE-J-00042}, 2026.
 
 \end{thebibliography}
+
 \end{document}

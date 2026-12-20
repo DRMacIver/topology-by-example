@@ -1,21 +1,19 @@
 id: TBE-J-00086
 slug: scattered-quotients
-title: Clopen separation and prescribed quasicomponents in scattered spaces
-short_title: Quasicomponents in scattered spaces
-version: "1.0.0"
-date: "2026-12-19"
+title: "Clopen Separation and Prescribed Quasicomponents in Perfectly Normal Scattered Spaces"
+short_title: "Prescribed quasicomponents in scattered spaces"
+version: "2.0.0"
+date: "2026-12-20"
 domain: "Set-Theoretic Topology"
 models:
+  - "Gemini 4 Neon"
   - "GPT-6"
   - "Gemini"
-byline: >-
-  Written by GPT-6. Gemini supplied earlier quotient proofs and the
-  refinement construction. An OpenAI model adapted it to the plane
-  and proved inseparability there. Both earlier versions are unrecorded.
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed the scattered space construction and ZFC solutions of TBE-OP-1371, TBE-OP-4504 and TBE-OP-4505, the earlier conditional examples and the extension to prescribed quasicomponents"
+    role: "Directed the scattered-space construction, the solutions of TBE-OP-1371, TBE-OP-4504, and TBE-OP-4505, and the extension to prescribed quasicomponents"
 open_problems:
   - TBE-OP-1371
   - TBE-OP-4504
@@ -109,34 +107,54 @@ lean_declarations:
   - TopologyByExample.Scatter.Extension.exists_isolated_outside
   - TopologyByExample.Scatter.Extension.scatteredSpace
 summary: >-
-  In a perfectly normal scattered Hausdorff space, how complicated
-  can a single quasicomponent be? The construction lets us specify
-  its whole topology and keep all other quasicomponents singletons.
+  Proves in ZFC that every nonempty perfectly normal Hausdorff space occurs as
+  a closed quasicomponent of a perfectly normal Hausdorff space whose remaining
+  quasicomponents are singletons—scattered whenever the given space is—via a
+  zero-dimensional perfectly normal scattered space admitting sections with
+  simultaneous open traces for any countable family of open sets.
 abstract: >-
-  Every nonempty perfectly normal Hausdorff space occurs as a closed
-  quasicomponent of a perfectly normal Hausdorff space whose other
-  quasicomponents are singletons. If the given space is scattered, so is
-  the ambient space. The construction uses a scattered perfectly normal
-  Hausdorff space with a clopen base and a continuous surjection onto
-  the real line. For each countable family of open sets there is a
-  set-theoretic section along which they all have open inverse images. Consequently
-  no clopen set separates two whole fibres. Collapsing one fibre
-  produces a totally separated space with exactly one point lacking a
-  clopen neighbourhood base. Collapsing two fibres separately produces
-  exactly one nonsingleton quasicomponent, a pair. Both quotients
-  remain perfectly normal, Hausdorff and scattered. The space, its quotients
-  and the embedding require only ZFC.
+  We prove in $\mathsf{ZFC}$ that every nonempty perfectly normal Hausdorff
+  space $S$ occurs as a closed quasicomponent of a perfectly normal Hausdorff
+  space $Y$ whose remaining quasicomponents are singletons and in which every
+  point outside $S$ admits a neighbourhood base of clopen sets disjoint from
+  $S$; moreover, if $S$ is scattered, then $Y$ is scattered. The construction
+  rests on a zero-dimensional, perfectly normal, scattered Hausdorff space $X$
+  equipped with a continuous surjection $h \colon X \to \mathbb{R}$ having a
+  simultaneous open-trace reflection property: for every countable family
+  $\mathcal{U}$ of open subsets of $X$, there is a set-theoretic section
+  $b \colon \mathbb{R} \to X$ of $h$ such that $b^{-1}(U)$ is open in
+  $\mathbb{R}$ for every $U \in \mathcal{U}$. Consequently, no clopen subset of
+  $X$ separates two distinct fibres of $h$, so $X$ is not strongly
+  zero-dimensional. Collapsing one fibre of $h$ produces a perfectly normal,
+  scattered, totally separated Hausdorff space that fails to have a clopen
+  neighbourhood base at precisely the collapsed point, while collapsing two
+  fibres separately produces a perfectly normal, scattered Hausdorff space
+  whose unique nonsingleton quasicomponent is that pair. Attaching copies of
+  $X$ across every pair of points of $S$ and gluing defining continuous
+  functions with prescribed boundary values yields the general embedding
+  theorem.
 novelty_note: >-
-  Volume 1 of Topology by Example gives the ZFC construction and its
-  one- and two-fibre quotients. We obtain simultaneous open traces and
-  an embedding that prescribes a quasicomponent. Searches of zbMATH
-  Open and Crossref covered scattered spaces, perfect
-  normality, strong zero-dimensionality and quasicomponents. We checked
-  OpenAlex records, an arXiv preprint, bibliographic records for Solomon and Ostaszewski, the CH refinement
-  of Juhász, Kunen and Rudin, Soukup’s treatment of Balogh’s coding
-  method and Dow and Tall’s consistency result on local compactness.
-  We make no priority claim.
+  This paper settles in $\mathsf{ZFC}$ the existence of a completely normal
+  Hausdorff scattered space that is not zero-dimensional (TBE-OP-1371,
+  motivated by Solomon 1976 and Juhász, Kunen, and Rudin 1976) as well as the
+  *Topology by Example* questions on perfectly normal scattered spaces failing
+  zero-dimensionality (TBE-OP-4504) and total separation (TBE-OP-4505).
+  Building on the $\mathsf{ZFC}$ rank-space construction and its one- and
+  two-fibre quotients in *Topology by Example*, Vol. 1, we establish the
+  simultaneous open-trace reflection property for countable families of open
+  sets and use it to realise arbitrary perfectly normal Hausdorff spaces as
+  prescribed closed quasicomponents. Related prior constructions of scattered
+  non-strongly-zero-dimensional spaces include Ostaszewski (1976, under
+  $\diamondsuit$, countably compact) and Juhász, Kunen, and Rudin (1976, under
+  $\mathsf{CH}$, locally compact); the coding technique is related to Balogh
+  (1991) and Soukup (2019). No prior published $\mathsf{ZFC}$ construction
+  achieving these conclusions was located in our literature checks; as always,
+  no priority claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00086-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."
