@@ -1612,8 +1612,26 @@ def check_index(index, names):
     if SOURCES_YAML.exists():
         known |= bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
     id_pattern = re.compile(longest_literal_pattern(known)) if known else None
-    for path in sorted(index.rglob("*")):
-        if path.is_file():
+    try:
+        from topology_by_example._query import scan_reference_index_files as _native_scan_ref
+    except ImportError:
+        _native_scan_ref = None
+    all_files = [p for p in sorted(index.rglob("*")) if p.is_file()]
+    if _native_scan_ref is not None and all_files:
+        hits = _native_scan_ref(
+            [str(p) for p in all_files],
+            sorted(known),
+            list(names),
+            [sources_dir in p.parents for p in all_files],
+        )
+        for idx_i, leak_count, telltale_pats in hits:
+            path = all_files[idx_i]
+            for _ in range(leak_count):
+                report.error(f"{path.relative_to(index)} contains the local file name of a reference copy; remove it")
+            for pat in telltale_pats:
+                report.error(f"{path.relative_to(index)} contains {pat!r}, which looks like a file name")
+    else:
+        for path in all_files:
             text = path.read_text(encoding="utf-8", errors="replace").lower()
             stripped = id_pattern.sub(" ", text) if id_pattern else text
             for name in names:

@@ -690,8 +690,15 @@ def count_table(c, m, direct) -> list[str]:
         return mask, value
 
     rules = {masks(t.forbidden()) for t in direct if t.unconditional} - {None}
-    remaining = [x for x in range(1 << len(props))
-                 if all(x & mask != value for mask, value in rules)]
+    try:
+        from topology_by_example._query import sieve_cube as _native_sieve_cube
+    except ImportError:
+        _native_sieve_cube = None
+    if _native_sieve_cube is not None:
+        remaining = _native_sieve_cube(len(props), list(rules))
+    else:
+        remaining = [x for x in range(1 << len(props))
+                     if all(x & mask != value for mask, value in rules)]
     rows = [rf"Direct implications without side conditions & {len(remaining):,} \\"]
     for chain in CHAINS:
         if any(not c.theorems[t].zfc or c.theorems[t].status != "lean" for t in chain):

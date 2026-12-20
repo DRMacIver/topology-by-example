@@ -968,6 +968,31 @@ impl PyUnitPropagator {
             })
             .collect()
     }
+
+    /// Parallel matrix evaluation over `shared_list × each`, returning unique non-None ints.
+    fn edge_bits_matrix_unique<'py>(
+        &mut self,
+        py: Python<'py>,
+        given: Vec<i32>,
+        shared_list: Vec<Vec<i32>>,
+        each: Vec<Vec<i32>>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Vec<Bound<'py, PyAny>>> {
+        let inner = &mut self.inner;
+        let answers = py
+            .detach(|| inner.edge_bits_matrix_unique(&given, &shared_list, &each, offset, &ambient, &targets))
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        let int = py.get_type::<pyo3::types::PyInt>();
+        answers
+            .into_iter()
+            .map(|bytes| {
+                let raw = pyo3::types::PyBytes::new(py, &bytes);
+                int.call_method1("from_bytes", (raw, "little"))
+            })
+            .collect()
+    }
 }
 
 /// The rules of a string rewriting system, for normal forms (`tbe_kernels::rewrite`; the
@@ -1765,4 +1790,49 @@ pub fn lp_feasible<'py>(
         LpOutcome::Infeasible => Ok(py.None()),
         LpOutcome::Overflow => Ok("overflow".into_pyobject(py)?.into_any().unbind()),
     }
+}
+
+/// Walk a Lean directory in Rust and extract header imports in parallel.
+#[pyfunction]
+#[pyo3(signature = (root, exclude_top=Vec::new(), exclude_any=Vec::new()))]
+pub fn scan_lean_dir_imports(
+    py: Python<'_>,
+    root: String,
+    exclude_top: Vec<String>,
+    exclude_any: Vec<String>,
+) -> PyResult<Vec<(String, Vec<String>)>> {
+    py.detach(|| tbe_kernels::ci_shards::scan_lean_dir_imports(&root, &exclude_top, &exclude_any))
+        .map_err(PyValueError::new_err)
+}
+
+/// Sieve `[0, 2^n_bits)` keeping all `x` such that `x & mask != value` for every `(mask, value)`.
+#[pyfunction]
+pub fn sieve_cube(py: Python<'_>, n_bits: u32, rules: Vec<(u32, u32)>) -> Vec<u32> {
+    py.detach(|| tbe_kernels::poset::sieve_cube(n_bits, &rules))
+}
+
+/// Unary construction closure (`tools/gen_finite_t0_compact.py::closure`).
+#[pyfunction]
+pub fn compact_closure(
+    py: Python<'_>,
+    words: Vec<u32>,
+    connected_only: bool,
+    rigidify: bool,
+) -> Vec<u32> {
+    py.detach(|| tbe_kernels::poset::compact_closure(&words, connected_only, rigidify))
+}
+
+/// Parallel reference-index leak and telltale file scanner (`tools/reference_index.py::check_index`).
+#[pyfunction]
+pub fn scan_reference_index_files(
+    py: Python<'_>,
+    paths: Vec<String>,
+    known_ids: Vec<String>,
+    names: Vec<String>,
+    check_telltales: Vec<bool>,
+) -> PyResult<Vec<(usize, usize, Vec<String>)>> {
+    py.detach(|| {
+        tbe_kernels::refindex::scan_reference_index_files(&paths, &known_ids, &names, &check_telltales)
+    })
+    .map_err(PyValueError::new_err)
 }

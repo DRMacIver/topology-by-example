@@ -5536,35 +5536,14 @@ def _undetermined(c: Content, sid: str) -> tuple[Row, list[str]]:
     return row, [pid for pid in c.properties if pid not in row.derivations and pid not in values]
 
 
-def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
-    """Derive in parallel (via Rust threads) the non-skipped axiom-branch rows that
-    :func:`_space_cases` / :func:`derived_case_table` / :func:`grid` will ask for."""
-    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS):
+def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) -> None:
+    """Derive in parallel (via Rust threads) the ``(sid, axiom_literal)`` space rows listed in
+    ``targets_by_ax`` (mapping ``axiom_literal -> sids``), respecting space construction depth."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS) or not targets_by_ax:
         return
-    sids_list = list(sids)
-    if len(sids_list) < 16:
-        return
-    prefetch_space_rows(c, sids_list)
     rows = c._rows
     known = c.spaces
-    # Collect needed (sid, axiom_lit) pairs and group by space construction depth so
-    # operator arguments are always derived before their parent spaces.
-    targets_by_ax: dict[str, list[str]] = {}
-    for sid in sids_list:
-        if sid not in known:
-            continue
-        row = space_row(c, sid)
-        viable_aids = _case_axioms(c, sid, row)[1]
-        for aid in viable_aids:
-            literals = (aid, '~' + aid)
-            if any(_branch_adds_nothing(c, sid, a) for a in literals):
-                continue
-            for a in literals:
-                targets_by_ax.setdefault(a, []).append(sid)
-    if not targets_by_ax:
-        return
     threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
-    # Build depth map once over all spaces reachable from any target.
     depth: dict[str, int] = {}
     for sids_for_ax in targets_by_ax.values():
         for start in sids_for_ax:
@@ -5586,7 +5565,6 @@ def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
     max_depth = max((d for d in depth.values() if d >= 0), default=-1)
     if max_depth < 0:
         return
-    # Expand each (ax, sid) with its argument ancestors so every dependency is included.
     ax_closures: dict[str, tuple[str, ...]] = {}
     level_tasks: list[list[tuple[str, tuple[str, ...]]]] = [[] for _ in range(max_depth + 1)]
     seen_tasks: set[tuple[str, tuple[str, ...]]] = set()
@@ -5634,6 +5612,31 @@ def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
             for (key, _), row in zip(jobs, _derive_deferred([job for _, job in jobs], threads)):
                 if row is not None:
                     rows[key] = row
+
+
+def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
+    """Derive in parallel (via Rust threads) the non-skipped axiom-branch rows that
+    :func:`_space_cases` / :func:`derived_case_table` / :func:`grid` will ask for."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS):
+        return
+    sids_list = list(sids)
+    if len(sids_list) < 16:
+        return
+    prefetch_space_rows(c, sids_list)
+    known = c.spaces
+    targets_by_ax: dict[str, list[str]] = {}
+    for sid in sids_list:
+        if sid not in known:
+            continue
+        row = space_row(c, sid)
+        viable_aids = _case_axioms(c, sid, row)[1]
+        for aid in viable_aids:
+            literals = (aid, '~' + aid)
+            if any(_branch_adds_nothing(c, sid, a) for a in literals):
+                continue
+            for a in literals:
+                targets_by_ax.setdefault(a, []).append(sid)
+    prefetch_axiom_rows(c, targets_by_ax)
 
 
 @_without_collection

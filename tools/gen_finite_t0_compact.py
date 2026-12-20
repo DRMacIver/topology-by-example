@@ -181,6 +181,12 @@ def circle(w: int, abelian: bool) -> int | None:
 
 def closure(words: set[int], *, connected_only: bool = False, rigidify: bool = True) -> set[int]:
     """Close under the unary constructions, including iterated twins."""
+    try:
+        from topology_by_example._query import compact_closure as _native_closure
+    except ImportError:
+        _native_closure = None
+    if _native_closure is not None:
+        return set(_native_closure(list(words), connected_only, rigidify))
     seen = set(words)
     queue = list(seen)
     while queue:

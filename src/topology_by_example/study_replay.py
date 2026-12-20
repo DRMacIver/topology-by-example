@@ -5,14 +5,17 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 
-from .content import load_content, no_collection  # noqa: F401 (no_collection: used by callers too)
+from .catalogue_recipes import solution_ids, substitute
+from .content import load_content, no_collection, prefetch_space_rows  # noqa: F401 (no_collection: used by callers too)
 from .sparse_studies import (
     candidate_theory,
     check_witness,
     conditional_witnesses,
     enumerate_candidates,
     load_witnesses_config,
+    prefetch_recipes,
     solution_catalogue,
+    solution_id,
     word,
 )
 
@@ -45,15 +48,40 @@ def replay(content, study, *, theory=None):
         )
     )
     rows = set()
+    prefetch_space_rows(content, content.spaces)
     catalogue = solution_catalogue(content, config["witnesses"])
     with no_collection():
+        checked = prefetch_recipes(
+            content,
+            [(w["recipe"], ()) for w in config["witnesses"] if not solution_ids(w["recipe"])]
+            + [(e.recipe, e.axioms) for e in study.sparse.conditional_recipes],
+        )
+        carrier_checked = None
+        if catalogue is not None and catalogue.carriers is not None:
+            carrier_checked = prefetch_recipes(
+                catalogue.carriers,
+                [
+                    (substitute(content, w["recipe"]), ())
+                    for w in config["witnesses"]
+                    if solution_ids(w["recipe"]) and not solution_id(w["recipe"])
+                ],
+            )
         for witness in config["witnesses"]:
             try:
-                check_witness(content, study, witness, catalogue=catalogue)
+                if carrier_checked is not None and solution_ids(witness["recipe"]) and not solution_id(witness["recipe"]):
+                    sub_recipe = substitute(content, witness["recipe"])
+                    from .sparse_studies import recipe_pattern
+                    if recipe_pattern(
+                        catalogue.carriers, study.properties, sub_recipe,
+                        ambient=study.ambient, checked=carrier_checked,
+                    )[0] != word(witness["pattern"]):
+                        raise ValueError("sparse witness pattern does not match its recipe")
+                else:
+                    check_witness(content, study, witness, checked=checked, catalogue=catalogue)
             except (ValueError, KeyError) as exc:
                 raise ValueError(f"{study.id}/{witness['recipe']}: {exc}") from exc
             rows.add(word(witness["pattern"]))
-        conditional = frozenset(conditional_witnesses(content, study))
+        conditional = frozenset(conditional_witnesses(content, study, checked=checked))
     outside = (rows | conditional) - candidates
     if outside:
         raise ValueError(

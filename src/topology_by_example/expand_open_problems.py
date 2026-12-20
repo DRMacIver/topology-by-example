@@ -1981,28 +1981,39 @@ def _modules_transitively_importing(lean_dir: Path, target_module: str) -> set[s
     root = lean_dir / "TopologyByExample"
     if not root.is_dir():
         return set()
-    for lean_file in root.rglob("*.lean"):
-        rel = lean_file.relative_to(lean_dir).with_suffix("")
-        mod = ".".join(rel.parts)
-        try:
-            text = lean_file.read_text(encoding="utf-8")
-        except OSError:
-            continue
-        # An import is ``^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)`` (multiline),
-        # but that pattern has no literal prefix and is tried at every line of every file. Find
-        # the candidates by the literal instead, and keep those at the start of a line, alone or
-        # after ``public`` (itself at the start of a line) and whitespace.
-        for m in _IMPORT_CANDIDATE_RE.finditer(text):
-            start = m.start()
-            if start and text[start - 1] != "\n":
-                end = start
-                while end and text[end - 1].isspace():
-                    end -= 1
-                if end == start or not text.startswith("public", max(end - 6, 0), end) or end < 6:
-                    continue
-                if end > 6 and text[end - 7] != "\n":
-                    continue
-            rev_graph.setdefault(m.group(1), set()).add(mod)
+    try:
+        from ._query import scan_lean_dir_imports as _native_scan
+    except ImportError:
+        _native_scan = None
+    if _native_scan is not None:
+        for rel, imps in _native_scan(str(root), [], []):
+            mod = "TopologyByExample." + rel.removesuffix(".lean").replace("/", ".")
+            for imp in imps:
+                if imp.startswith("TopologyByExample."):
+                    rev_graph.setdefault(imp, set()).add(mod)
+    else:
+        for lean_file in root.rglob("*.lean"):
+            rel = lean_file.relative_to(lean_dir).with_suffix("")
+            mod = ".".join(rel.parts)
+            try:
+                text = lean_file.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            # An import is ``^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)`` (multiline),
+            # but that pattern has no literal prefix and is tried at every line of every file. Find
+            # the candidates by the literal instead, and keep those at the start of a line, alone or
+            # after ``public`` (itself at the start of a line) and whitespace.
+            for m in _IMPORT_CANDIDATE_RE.finditer(text):
+                start = m.start()
+                if start and text[start - 1] != "\n":
+                    end = start
+                    while end and text[end - 1].isspace():
+                        end -= 1
+                    if end == start or not text.startswith("public", max(end - 6, 0), end) or end < 6:
+                        continue
+                    if end > 6 and text[end - 7] != "\n":
+                        continue
+                rev_graph.setdefault(m.group(1), set()).add(mod)
     visited: set[str] = {target_module}
     stack = [target_module]
     while stack:

@@ -89,8 +89,9 @@ def match_rows(rows: Mapping[str, Sequence[Literal]], states: Mapping[str, str],
 def candidate_rows(c, operators: Sequence[str] = (), assume: Sequence[str] = (), min_status: str = "lean"):
     """``(name, values, requires)`` for every content space (and ``OP(space)``): first its row in
     ZFC (requires: the construction's axioms), then, with ``assume``, its row under them."""
-    from .content import axiom_closure, space_requirements
+    from .content import axiom_closure, prefetch_space_rows, space_requirements
 
+    prefetch_space_rows(c, c.spaces)
     for name, sid, values in content_rows(c, (), operators, min_status):
         yield name, values, space_requirements(c, sid)
     if assume:

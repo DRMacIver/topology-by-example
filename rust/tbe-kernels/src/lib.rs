@@ -24,6 +24,7 @@ pub mod par;
 pub mod poset;
 pub mod propagate;
 pub mod readertext;
+pub mod refindex;
 pub mod rewrite;
 pub mod satproject;
 pub mod notation;

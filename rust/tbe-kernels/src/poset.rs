@@ -830,6 +830,74 @@ impl DistinctSumIndex {
     }
 }
 
+/// Sieve `[0, 2^n_bits)` keeping all `x` such that `x & mask != value` for every `(mask, value)`
+/// in `rules` (`monographs/wip/compact-connected-cw-complexes/generate.py::count_table`).
+pub fn sieve_cube(n_bits: u32, rules: &[(u32, u32)]) -> Vec<u32> {
+    let total = 1u32 << n_bits;
+    let mut out = Vec::new();
+    for x in 0..total {
+        if rules.iter().all(|&(m, v)| (x & m) != v) {
+            out.push(x);
+        }
+    }
+    out
+}
+
+/// Unary construction closure (`tools/gen_finite_t0_compact.py::closure`).
+pub fn compact_closure(words: &[u32], connected_only: bool, rigidify: bool) -> Vec<u32> {
+    const PRESERVED_MASK: u32 = (1 << 8)
+        | (1 << 9)
+        | (1 << 10)
+        | (1 << 11)
+        | (1 << 12)
+        | (1 << 21)
+        | (1 << 23)
+        | (1 << 24)
+        | (1 << 25)
+        | (1 << 26)
+        | (1 << 29)
+        | (1 << 30)
+        | (1 << 31);
+    const NO_TWIN_OR_RIGID: u32 = (1 << 8) | (1 << 11);
+
+    let mut seen: FxHashSet<u32> = words.iter().copied().collect();
+    let mut queue: Vec<u32> = seen.iter().copied().collect();
+    while let Some(w) = queue.pop() {
+        // double(w, connected_only)
+        if (!connected_only || (w & (1 << 13)) != 0) && (w & 1) == 0 {
+            let v = (w & PRESERVED_MASK) | ((w & (1 << 6)) << 1);
+            if seen.insert(v) {
+                queue.push(v);
+            }
+        }
+        // twin(w) & rigid(w)
+        if (w & NO_TWIN_OR_RIGID) == 0 {
+            let t = (w & !192) | 1024 | ((w & 64) << 1);
+            if seen.insert(t) {
+                queue.push(t);
+            }
+            if rigidify {
+                let r = (w & 4_293_406_720u32)
+                    | 192
+                    | (1 << 20)
+                    | if (w & 4096) != 0 { 0 } else { 1024 };
+                if seen.insert(r) {
+                    queue.push(r);
+                }
+            }
+        }
+    }
+    // caps(seen): w ^ (1 << 10) where w & (1 << 10) and not w & ((1 << 8) | (1 << 11))
+    let caps: Vec<u32> = seen
+        .iter()
+        .copied()
+        .filter(|&w| (w & (1 << 10)) != 0 && (w & NO_TWIN_OR_RIGID) == 0)
+        .map(|w| w ^ (1 << 10))
+        .collect();
+    seen.extend(caps);
+    seen.into_iter().collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

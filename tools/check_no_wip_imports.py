@@ -63,7 +63,19 @@ def is_wip_module(module: str) -> bool:
 
 def find_wip_import_violations(lean_dir: Path = Path("lean")) -> list[tuple[str, str]]:
     """Return sorted (non_wip_file, wip_import) pairs across `lean_dir`."""
+    try:
+        from topology_by_example._query import scan_lean_dir_imports as _native_scan
+    except ImportError:
+        _native_scan = None
     violations: list[tuple[str, str]] = []
+    if _native_scan is not None:
+        for rel, imps in _native_scan(str(lean_dir), ["Textbooks"], []):
+            if rel.startswith("TopologyByExample/Wip/"):
+                continue
+            for imp in imps:
+                if is_wip_module(imp):
+                    violations.append((rel, imp))
+        return violations
     for path in sorted(lean_dir.rglob("*.lean")):
         rel_parts = path.relative_to(lean_dir).parts
         if any(p.startswith(".lake") for p in rel_parts):

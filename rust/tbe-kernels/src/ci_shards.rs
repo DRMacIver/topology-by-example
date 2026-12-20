@@ -918,7 +918,7 @@ fn count_pair(b: &[u8], a: u8, c: u8) -> i32 {
     count
 }
 
-/// Match `^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)`
+/// Match `^\s*(?:public\s+|meta\s+|private\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)`
 fn match_import_line(mut s: &[u8]) -> Option<&str> {
     loop {
         if let Some(r) = s.strip_prefix(b"public") {
@@ -929,6 +929,13 @@ fn match_import_line(mut s: &[u8]) -> Option<&str> {
             }
         }
         if let Some(r) = s.strip_prefix(b"meta") {
+            let t = trim_start_ws(r);
+            if t.len() < r.len() {
+                s = t;
+                continue;
+            }
+        }
+        if let Some(r) = s.strip_prefix(b"private") {
             let t = trim_start_ws(r);
             if t.len() < r.len() {
                 s = t;
@@ -956,6 +963,166 @@ fn match_import_line(mut s: &[u8]) -> Option<&str> {
         return None;
     }
     std::str::from_utf8(&t[..end]).ok()
+}
+
+/// Strip nested `/- ... -/` and `-- ...` comments from a single header line, updating `depth`.
+fn strip_header_line_comments(line: &[u8], depth: &mut usize) -> Vec<u8> {
+    let mut out = Vec::with_capacity(line.len());
+    let mut i = 0;
+    let n = line.len();
+    while i < n {
+        if i + 1 < n && line[i] == b'/' && line[i + 1] == b'-' {
+            *depth += 1;
+            i += 2;
+        } else if *depth > 0 && i + 1 < n && line[i] == b'-' && line[i + 1] == b'/' {
+            *depth -= 1;
+            i += 2;
+        } else if *depth == 0 {
+            if i + 1 < n && line[i] == b'-' && line[i + 1] == b'-' {
+                break;
+            }
+            out.push(line[i]);
+            i += 1;
+        } else {
+            i += 1;
+        }
+    }
+    out
+}
+
+/// Read only the header of a `.lean` file (in 4KB chunks) and extract its ordered imports,
+/// matching `lean_dependencies.imports` / `check_no_wip_imports.header_imports`.
+fn scan_header_imports_fast(path: &std::path::Path) -> Result<Vec<String>, String> {
+    use std::io::Read;
+    let mut file = fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut buf = [0u8; 4096];
+    let mut carry: Vec<u8> = Vec::new();
+    let mut imports: Vec<String> = Vec::new();
+    let mut depth = 0usize;
+
+    loop {
+        let n = file.read(&mut buf).map_err(|e| format!("{}: {e}", path.display()))?;
+        let eof = n == 0;
+        if n > 0 {
+            carry.extend_from_slice(&buf[..n]);
+        }
+        let mut start = 0usize;
+        let len = carry.len();
+        let mut done = false;
+        while start < len {
+            let nl = carry[start..len].iter().position(|&b| b == b'\n');
+            let line_end = match nl {
+                Some(rel) => start + rel,
+                None if eof => len,
+                None => break,
+            };
+            let mut line = &carry[start..line_end];
+            if line.ends_with(b"\r") {
+                line = &line[..line.len() - 1];
+            }
+            let code = strip_header_line_comments(line, &mut depth);
+            let st = trim_ascii_bytes(&code);
+            if !st.is_empty() && st != b"module" && st != b"prelude" {
+                if let Some(m) = match_import_line(st) {
+                    imports.push(m.to_string());
+                } else if !contains_word_import(st) {
+                    done = true;
+                    break;
+                }
+            }
+            start = if nl.is_some() { line_end + 1 } else { len };
+        }
+        if done || eof {
+            break;
+        }
+        carry.drain(..start);
+    }
+    Ok(imports)
+}
+
+fn contains_word_import(s: &[u8]) -> bool {
+    let needle = b"import";
+    if s.len() < needle.len() {
+        return false;
+    }
+    for i in 0..=s.len() - needle.len() {
+        if &s[i..i + needle.len()] == needle {
+            let left_ok = i == 0 || !(s[i - 1].is_ascii_alphanumeric() || s[i - 1] == b'_');
+            let right_ok = i + needle.len() == s.len()
+                || !(s[i + needle.len()].is_ascii_alphanumeric() || s[i + needle.len()] == b'_');
+            if left_ok && right_ok {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Walk a Lean source directory in Rust (skipping `.lake*`, `exclude_top` at top level, and
+/// `exclude_any` at any path component) and extract header imports in parallel.
+/// Returns sorted `(relative_posix_path, imports)` pairs.
+pub fn scan_lean_dir_imports(
+    root: &str,
+    exclude_top: &[String],
+    exclude_any: &[String],
+) -> Result<Vec<(String, Vec<String>)>, String> {
+    use std::path::{Path, PathBuf};
+
+    fn walk(
+        dir: &Path,
+        root: &Path,
+        depth: usize,
+        exclude_top: &[String],
+        exclude_any: &[String],
+        out: &mut Vec<(String, PathBuf)>,
+    ) -> Result<(), String> {
+        let entries = fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+        for entry in entries {
+            let entry = entry.map_err(|e| format!("{}: {e}", dir.display()))?;
+            let name_os = entry.file_name();
+            let Some(name) = name_os.to_str() else {
+                continue;
+            };
+            if name.starts_with(".lake") {
+                continue;
+            }
+            if depth == 0 && exclude_top.iter().any(|x| x == name) {
+                continue;
+            }
+            if exclude_any.iter().any(|x| x == name) {
+                continue;
+            }
+            let path = entry.path();
+            let ft = entry.file_type().map_err(|e| format!("{}: {e}", path.display()))?;
+            if ft.is_dir() {
+                walk(&path, root, depth + 1, exclude_top, exclude_any, out)?;
+            } else if ft.is_file() && name.ends_with(".lean") {
+                let rel = path
+                    .strip_prefix(root)
+                    .map_err(|e| format!("{}: {e}", path.display()))?;
+                let posix = rel
+                    .components()
+                    .map(|c| c.as_os_str().to_string_lossy())
+                    .collect::<Vec<_>>()
+                    .join("/");
+                out.push((posix, path));
+            }
+        }
+        Ok(())
+    }
+
+    let root_path = Path::new(root);
+    if !root_path.is_dir() {
+        return Ok(Vec::new());
+    }
+    let mut files: Vec<(String, PathBuf)> = Vec::new();
+    walk(root_path, root_path, 0, exclude_top, exclude_any, &mut files)?;
+    files.sort_by(|a, b| a.0.cmp(&b.0));
+
+    crate::par::try_map_indexed(&files, 0, 16, |(rel, path)| {
+        let imps = scan_header_imports_fast(path)?;
+        Ok::<(String, Vec<String>), String>((rel.clone(), imps))
+    })
 }
 
 fn trim_start_ws(b: &[u8]) -> &[u8] {

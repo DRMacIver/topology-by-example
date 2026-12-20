@@ -12,6 +12,18 @@ from .reuse_evidence import named_facts, named_support
 def verified_values(row: Row) -> dict[str, bool]:
     if row.contradictions:
         raise ValueError(f"contradictory profile: {row.subject}")
+    state = row.__dict__
+    if "derivations" not in state and "_native" in state:
+        from .content import STATUS_RANK
+        given, result, _, _ = state["_native"]
+        lean_rank = STATUS_RANK["lean"]
+        out = result.status_values(lean_rank)
+        for p, d in given.items():
+            if d.status == "lean":
+                out[p] = d.value
+            elif p in out:
+                del out[p]
+        return out
     return {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
 
 

@@ -760,6 +760,29 @@ class OperatorEngine:
             )
         return [self._edge_literals_reference(op_id, shared + lits, plan) for lits in each]
 
+    def evaluate_edge_literals_matrix_unique(
+        self,
+        op_id: str,
+        shared_list: Sequence[list[int]],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[ProfileBits]:
+        """Parallel matrix evaluation over ``shared_list x each``, returning unique hits."""
+        if plan is None or not shared_list or not each:
+            return []
+        if _NATIVE_UNIT is not None and op_id not in self._solvers:
+            op = self.operators[op_id]
+            propagator, selector = self._propagator(op.arity)
+            return propagator.edge_bits_matrix_unique(
+                (selector[op_id],), shared_list, each, op.result_offset, *plan
+            )
+        found: set[ProfileBits] = set()
+        for shared in shared_list:
+            for img in self.evaluate_edge_literals_each(op_id, shared, each, plan):
+                if img is not None:
+                    found.add(img)
+        return sorted(found)
+
     def _propagator(self, arity: int) -> tuple[Any, dict[str, int]]:
         """The Rust unit propagator (``_query.UnitPropagator``) for the operators of ``arity``,
         and the variable selecting each of them.
@@ -2522,10 +2545,9 @@ def _close_witnesses_on_slice(
     # (each row's assumption literals are made once and shared by every operator applied to it)
     plan = engine.slice_plan(target_props, ambient)
     n = engine.theory.nvars
-    for _sid, vals in dedup_full:
-        lits = engine.arg_literals(vals)
-        for op_id in unary_ops:
-            img = engine.evaluate_edge_literals(op_id, lits, plan)
+    dedup_lits = [engine.arg_literals(vals) for _sid, vals in dedup_full]
+    for op_id in unary_ops:
+        for img in engine.evaluate_edge_literals_each(op_id, [], dedup_lits, plan):
             if img is not None:
                 witnessed.add(img)
 
@@ -2539,9 +2561,8 @@ def _close_witnesses_on_slice(
             engine.arg_literals({**amb_vals, **decode_profile(bits, target_props)})
             for bits in frontier_list
         ]
-        for l1 in frontier_lits:
-            for op_id in unary_ops:
-                img = engine.evaluate_edge_literals(op_id, l1, plan)
+        for op_id in unary_ops:
+            for img in engine.evaluate_edge_literals_each(op_id, [], frontier_lits, plan):
                 if img is not None and img not in witnessed:
                     new_found.add(img)
         # Binary operators: frontier x (capped witnessed pool merged with anchor seeds)
@@ -2555,10 +2576,9 @@ def _close_witnesses_on_slice(
         # (each second argument with every frontier row: its propagation, often of a full
         # row, is then done once for them all)
         for op_id in binary_ops:
-            for l2 in bin_lits:
-                for img in engine.evaluate_edge_literals_each(op_id, l2, frontier_lits, plan):
-                    if img is not None and img not in witnessed:
-                        new_found.add(img)
+            for img in engine.evaluate_edge_literals_matrix_unique(op_id, bin_lits, frontier_lits, plan):
+                if img not in witnessed:
+                    new_found.add(img)
         if not new_found:
             break
         witnessed |= new_found
@@ -2599,11 +2619,14 @@ def _collect_study_witness_bits(
 ) -> tuple[set[ProfileBits], set[ProfileBits]]:
     """Return independently replayed unconditional and guarded witness sets."""
     from . import compact_profiles
-    from .content import CONTENT_DIR
+    from .content import CONTENT_DIR, prefetch_space_rows
+    from .catalogue_recipes import solution_ids, substitute
     from .sparse_studies import (
-        check_witness, conditional_witnesses, load_witnesses_config, solution_catalogue, word,
+        check_witness, conditional_witnesses, load_witnesses_config,
+        prefetch_recipes, solution_catalogue, word,
     )
 
+    prefetch_space_rows(c, c.spaces)
     unconditional, conditional = set(), set()
     for sl in c.slices.values():
         if tuple(sl.properties) != tuple(target_props) or set(sl.ambient) != set(ambient):
@@ -2612,14 +2635,19 @@ def _collect_study_witness_bits(
             continue
         config = sl.sparse.manifest or load_witnesses_config(sl.sparse.path, sl.properties)
         catalogue = solution_catalogue(c, config["witnesses"])
+        checked = prefetch_recipes(
+            c,
+            [(w["recipe"], ()) for w in config["witnesses"] if not solution_ids(w["recipe"])]
+            + [(e.recipe, e.axioms) for e in sl.sparse.conditional_recipes],
+        )
         for witness in config["witnesses"]:
-            check_witness(c, sl, witness, catalogue=catalogue)
+            check_witness(c, sl, witness, checked=checked, catalogue=catalogue)
             unconditional.add(word(witness["pattern"]))
         if (sl.id == compact_profiles.STUDY and sl.sparse.manifest
                 and c.root.resolve() == CONTENT_DIR.resolve()):
             unconditional.update(compact_profiles.construction_words(
                 sl.sparse.candidates, set(sl.sparse.witnesses)))
-        conditional.update(conditional_witnesses(c, sl))
+        conditional.update(conditional_witnesses(c, sl, checked=checked))
     return unconditional, conditional - unconditional
 
 

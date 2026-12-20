@@ -346,6 +346,10 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyDistinctSumIndex>()?;
     m.add_function(wrap_pyfunction!(kernels::count_finite_sums, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::lp_feasible, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::scan_lean_dir_imports, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::sieve_cube, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::compact_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::scan_reference_index_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;
     m.add_class::<kernels::PySink>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;

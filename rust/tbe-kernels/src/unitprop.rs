@@ -356,6 +356,100 @@ impl UnitPropagator {
         Ok(out)
     }
 
+    /// Parallel matrix evaluation: evaluate `given + shared + assump` for every
+    /// `(shared, assump)` in `shared_list × each`, returning all distinct non-None results
+    /// (sorted lexicographically). Clones the propagator at most once per worker thread.
+    pub fn edge_bits_matrix_unique(
+        &mut self,
+        given: &[i32],
+        shared_list: &[Vec<i32>],
+        each: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Result<Vec<Vec<u8>>, ()> {
+        if !self.grow(given)
+            || shared_list.iter().any(|s| !self.grow(s))
+            || each.iter().any(|a| !self.grow(a))
+        {
+            return Err(());
+        }
+        if shared_list.is_empty() || each.is_empty() {
+            return Ok(Vec::new());
+        }
+        if !self.assume(given) {
+            self.undo();
+            return Ok(Vec::new());
+        }
+        let mark = self.trail.len();
+        let total_work = shared_list.len() * each.len();
+        let nthreads = if total_work >= 512 && shared_list.len() >= 2 {
+            crate::par::thread_count(shared_list.len(), 0, 2)
+        } else {
+            1
+        };
+        let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+        if nthreads <= 1 {
+            for shared in shared_list {
+                if self.assume(shared) {
+                    let kept = self.trail.len();
+                    for assumptions in each {
+                        if self.assume(assumptions) {
+                            if let Some(bits) = self.read_edge(mark, offset, ambient, targets) {
+                                found.insert(bits);
+                            }
+                        }
+                        self.undo_to(kept);
+                    }
+                }
+                self.undo_to(mark);
+            }
+        } else {
+            let base = &*self;
+            let chunk_size = shared_list.len().div_ceil(nthreads);
+            let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                let handles: Vec<_> = shared_list
+                    .chunks(chunk_size)
+                    .map(|chunk| {
+                        scope.spawn(move || {
+                            let mut local = base.clone();
+                            let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                rustc_hash::FxHashSet::default();
+                            for shared in chunk {
+                                if local.assume(shared) {
+                                    let kept = local.trail.len();
+                                    for assumptions in each {
+                                        if local.assume(assumptions) {
+                                            if let Some(bits) =
+                                                local.read_edge(mark, offset, ambient, targets)
+                                            {
+                                                local_found.insert(bits);
+                                            }
+                                        }
+                                        local.undo_to(kept);
+                                    }
+                                }
+                                local.undo_to(mark);
+                            }
+                            local_found
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                    .collect()
+            });
+            for part in parts {
+                found.extend(part);
+            }
+        }
+        self.undo();
+        let mut out: Vec<Vec<u8>> = found.into_iter().collect();
+        out.sort();
+        Ok(out)
+    }
+
     /// The answer of [`Self::edge_bits`] for the propagation in progress, whose literals are
     /// the trail from `mark` on.
     fn read_edge(&mut self, mark: usize, offset: i64, ambient: &[i64], targets: &[i64]) -> Option<Vec<u8>> {

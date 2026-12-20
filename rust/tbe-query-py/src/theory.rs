@@ -834,6 +834,29 @@ impl PyRowResult {
         out
     }
 
+    /// Return `{prop_id: bool}` for all facts (given and derived) whose status rank equals
+    /// `exact_rank` (or `>= 0` when `exact_rank < 0`), without constructing Python `Derivation` objects.
+    #[pyo3(signature = (exact_rank=-1))]
+    fn status_values<'py>(&self, py: Python<'py>, exact_rank: i8) -> PyResult<Bound<'py, PyDict>> {
+        let names = &self.grounding.get().names;
+        let dict = PyDict::new(py);
+        // Derived values match `Row.derivations` (where asserted/given facts are also in `derived`
+        // or already present; mirror exact semantics: `derived` has all derived entries, and
+        // `given` has asserted facts on role 0).
+        for &(prop, value, status, _) in &self.derived {
+            if exact_rank < 0 || status == exact_rank {
+                dict.set_item(names.props[prop as usize].bind(py), value)?;
+            }
+        }
+        for &(prop, value, status) in &self.given {
+            let key = names.props[prop as usize].bind(py);
+            if !dict.contains(key)? && (exact_rank < 0 || status == exact_rank) {
+                dict.set_item(key, value)?;
+            }
+        }
+        Ok(dict)
+    }
+
     /// Add the derived values to the dict ``into`` by property id, in order, each a derivation
     /// (as `Grounding.row` does: see there for ``make``, ``statuses`` and ``fields``).
     #[pyo3(signature = (into, make, statuses, fields=None))]
