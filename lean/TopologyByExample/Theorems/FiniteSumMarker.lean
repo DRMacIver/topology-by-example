@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Deklan Webster
 -/
 module
 
@@ -25,6 +25,8 @@ automatically discards every other copy of the distinguished example.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
+The product extension was written by Codex (OpenAI's AI model) working under the
+direction of Deklan Webster.
 -/
 
 public section
@@ -32,6 +34,38 @@ public section
 open Finset TopologicalSpace
 
 namespace TopologyByExample.IndependentProjection
+
+variable {X Y M : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace M]
+
+/-- A clopen subset of a product contains whole fibres of the connected factor.
+Every homeomorphism of that factor restricts to the subset by acting on its coordinate. -/
+theorem not_hfpp_clopen_prod [ConnectedSpace Y] (hy : ¬ HomeomorphismFixedPointProperty Y)
+    {S : Set (X × Y)} (hs : IsClopen S) : ¬ HomeomorphismFixedPointProperty S := by
+  intro h
+  refine hy ⟨fun f ↦ ?_⟩
+  let e := (_root_.Homeomorph.refl X).prodCongr f
+  have fibre (x : X) (y z : Y) (hxy : (x, y) ∈ S) : (x, z) ∈ S := by
+    have hc : IsClopen ((fun w : Y ↦ (x, w)) ⁻¹' S) :=
+      hs.preimage (continuous_const.prodMk continuous_id)
+    exact Set.eq_univ_iff_forall.mp (hc.eq_univ ⟨y, hxy⟩) z
+  have hi (p : X × Y) : p ∈ S ↔ e p ∈ S :=
+    ⟨fibre p.1 p.2 (f p.2), fibre p.1 (f p.2) p.2⟩
+  obtain ⟨p, hp⟩ := h.out (e.subtype hi)
+  exact ⟨p.val.2, congrArg (fun q : S ↦ q.val.2) hp⟩
+
+/-- A connected second factor failing HFPP rules out every clopen copy of an HFPP marker. -/
+theorem MarkerAvoids.prod_right [HomeomorphismFixedPointProperty M] [ConnectedSpace Y]
+    (hy : ¬ HomeomorphismFixedPointProperty Y) : MarkerAvoids M (X × Y) := by
+  rintro S hs ⟨e⟩
+  exact not_hfpp_clopen_prod hy hs (Homeomorph.homeomorphismFixedPointProperty_of_homeomorph e)
+
+/-- Interchanging the factors gives the same exclusion for a connected first factor. -/
+theorem MarkerAvoids.prod_left [HomeomorphismFixedPointProperty M] [ConnectedSpace X]
+    (hx : ¬ HomeomorphismFixedPointProperty X) : MarkerAvoids M (X × Y) := by
+  rintro S hs ⟨e⟩
+  let c := _root_.Homeomorph.prodComm X Y
+  exact MarkerAvoids.prod_right (M := M) hx (c '' S)
+    ⟨c.isClosedMap _ hs.isClosed, c.isOpenMap _ hs.isOpen⟩ ⟨e.trans (c.image S)⟩
 
 /-- A nontrivial connected space cannot occur in a totally disconnected space. -/
 theorem MarkerAvoids.of_totallyDisconnected {M X : Type} [TopologicalSpace M]
@@ -115,11 +149,13 @@ theorem realise_without_hfpp {Z : Type} [TopologicalSpace Z] [Nonempty Z]
 /-- A nontrivial connected marker controls the homeomorphism fixed point property.
 For each requested change missing on the marker, a connected supplier must be
 non-homeomorphic to the marker, and a totally disconnected one cannot contain it.
-Thus the sum of the suppliers admits no clopen copy of the marker. -/
+Alternatively a supplier may directly exclude clopen copies, as in
+`MarkerAvoids.prod_right` and `MarkerAvoids.prod_left`. -/
 theorem realise_with_hfpp {M : Type} [TopologicalSpace M] [Nontrivial M] [ConnectedSpace M]
     [HomeomorphismFixedPointProperty M] (hm : p.admissible M) (fit : p.Fits t M)
     (supply : ∀ i ∈ t, ¬ p.changed M i → ∃ (X : Type) (_ : TopologicalSpace X),
-      Nonempty X ∧ p.admissible X ∧ (ConnectedSpace X ∨ TotallyDisconnectedSpace X) ∧
+      Nonempty X ∧ p.admissible X ∧
+        (ConnectedSpace X ∨ TotallyDisconnectedSpace X ∨ MarkerAvoids M X) ∧
         p.Fits t X ∧ p.changed X i) :
     ∃ (X : Type) (_ : TopologicalSpace X), HomeomorphismFixedPointProperty X ∧
       ∀ i, p.changed X i ↔ i ∈ t := by
@@ -131,11 +167,12 @@ theorem realise_with_hfpp {M : Type} [TopologicalSpace M] [Nontrivial M] [Connec
     obtain ⟨hit, hmi⟩ := mem_filter.mp hi
     obtain ⟨X, tx, nx, ha, h, fx, hx⟩ := supply i hit hmi
     refine ⟨X, tx, nx, ⟨ha, ?_⟩, fx, hx⟩
-    rcases h with hc | hd
+    rcases h with hc | hd | havoid
     · apply MarkerAvoids.of_connected
       rintro ⟨e⟩
       exact hmi ((p.invariant e i).mpr hx)
     · exact MarkerAvoids.of_totallyDisconnected
+    · exact havoid
   by_cases h : s.Nonempty
   · obtain ⟨i, hi⟩ := h
     obtain ⟨Z, tz, nz, hz, fz, _⟩ := hs i hi

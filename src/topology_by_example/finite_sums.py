@@ -8,9 +8,11 @@ nonempty condition matters also for Y empty.
 
 For the positive HFPP branch, a required extra bit selects a nontrivial
 connected marker with HFPP. Every supplier needed for a change not on the
-marker is either totally disconnected or connected and non-homeomorphic
-to it. For the negative branch double the sum. See SumCoordinates in
-Theorems/FiniteSumMarker.lean. Only add these counts when HFPP is observed.
+marker is totally disconnected, connected and non-homeomorphic to it,
+or a product with a connected factor failing HFPP. Such a factor acts
+without fixed points on every clopen subset of the product. See
+SumCoordinates.realise_with_hfpp in Theorems/FiniteSumMarker.lean.
+For the negative branch double the sum. Only add these counts when HFPP is observed.
 
 Within either class we can refine the projection for spaces with finitely
 many clopens. Count the refined outputs and subtract their old projections
@@ -20,6 +22,7 @@ before adding them. See Theorems/ProjectionGroups.lean.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import replace
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,6 +39,16 @@ if TYPE_CHECKING:
 HFPP = "homeomorphism-fixed-point-property"
 EMPTY = "empty-space-property"
 GROUPS = ("finitely-many-orbits", "compact-open-homeo-group")
+
+# A fixed list keeps product generation linear in the witness pool.
+# The first five partners account for most of the gain on the current alphabet.
+PRODUCT_PARTNERS = (
+    "indiscrete-pair", "indiscrete-reals", "cofinite-naturals", "cofinite-reals",
+    "one-point-open-extension", "unit-interval", "circle", "sphere", "rationals",
+    "cantor-set", "sierpinski-space", "omega-one", "real-line", "sequential-fan",
+    "baire-space", "discrete-reals", "sorgenfrey-line", "long-line",
+    "topologists-sine-curve", "hilbert-cube", "discrete-naturals",
+)
 
 
 def sum_laws(engine: OperatorEngine, target: Sequence[str]) -> dict[str, bool]:
@@ -94,19 +107,90 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
             yield result
 
 
-def matrices(rows, laws, keep, split):
+def matrices(rows, laws, keep, split, *, avoids_marker=frozenset()):
     """Encode deduplicated ternary rows and a separate mandatory marker column."""
     general, marked = set(), set()
-    for row in rows:
+    for index, row in enumerate(rows):
         if row.get(EMPTY) is not False:
             continue
         bits = "".join("?" if p not in row else "0" if row[p] == laws[p] else "1"
                        for p in keep)
         general.add(bits)
-        if split and (row.get("connected") or row.get("totally-disconnected")):
+        if split and index in avoids_marker:
+            marked.add(bits + "0")
+        elif split and (row.get("connected") or row.get("totally-disconnected")):
             marker = row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
             marked.add(bits + ("1" if marker else "0"))
     return general, marked
+
+
+def _moves_clopens(row):
+    """This factor acts without fixed points on every clopen set of a product."""
+    return row.get("connected") is True and row.get(HFPP) is False
+
+
+def _product_batches(engine, eligible, partners):
+    """Use only the original unconditional inputs as factors, one partner at a time."""
+    from .profile_dag import OperatorEngine
+
+    if not partners or "product" not in engine.operators:
+        return
+    op = engine.content.operators["product"]
+    if op.arity != 2 or op.stub or not op.lean:
+        return
+    # Unit propagation depends on the clause presentation. Use the same
+    # reduced CNF in bounds_gain and snapshots, with no prior solver history.
+    theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
+    with OperatorEngine(engine.content, theory, only={"product"}) as products:
+        for partner in forced_rows(theory, partners):
+            if partner.get(EMPTY) is not False:
+                continue
+            batch = []
+            avoids_marker = set()
+            partner_moves = _moves_clopens(partner)
+            for row in eligible:
+                if row.get(EMPTY) is not False:
+                    continue
+                product = products.forced_result_literals("product", row, partner)
+                if product is None:
+                    raise ValueError("inconsistent product of unconditional sum inputs")
+                if partner_moves or _moves_clopens(row):
+                    if product.get(HFPP) is True:
+                        raise ValueError("product with a fixed-point-free factor has HFPP")
+                    avoids_marker.add(len(batch))
+                batch.append(product)
+            yield batch, avoids_marker
+
+
+def _compact(rows: set[str]) -> set[str]:
+    """Preserve every certified output while reducing a large ternary matrix.
+
+    Equal supports are usable together. A bit already supplied by a smaller
+    support can be dropped from the supplies but must remain a requirement.
+    Preserve the zero row, which witnesses the empty output. Apply separately
+    to each matrix so a supplier never crosses a marker or group restriction.
+    """
+    if not rows:
+        return set()
+    width = len(next(iter(rows)))
+    grouped = {}
+    for row in rows:
+        support = int(row.replace("?", "1"), 2)
+        supplies = int(row.replace("?", "0"), 2)
+        grouped[support] = grouped.get(support, 0) | supplies
+    kept = []
+    for support in sorted(grouped, key=int.bit_count):
+        supplies = grouped[support]
+        for required, given in kept:
+            if required & support == required:
+                supplies &= ~given
+                if not supplies:
+                    break
+        if supplies or not support:
+            kept.append((support, supplies))
+    bits = [1 << i for i in reversed(range(width))]
+    return {"".join("1" if supplies & b else "?" if support & b else "0" for b in bits)
+            for support, supplies in kept}
 
 
 def count_cnf(rows: set[str], marker: bool) -> int:
@@ -169,8 +253,20 @@ def group_refinement(rows, laws, keep, split, extras):
         yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
 
 
-def count_projections(engine, target, rows, *, extra_keep_sets=(), trial_rules=()):
-    """Keep the best single projection, retaining prior winners for monotonicity."""
+def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozenset()):
+    general, marked = matrices(rows, laws, keep, split, avoids_marker=avoids_marker)
+    yield general, False
+    if split:
+        yield marked, True
+    if extras:
+        # Marker avoidance alone supplies no bound on the clopen algebra.
+        # Preserve the original, independently certified refinement family.
+        for pair in group_refinement(rows, laws, keep, split, extras):
+            yield from pair
+
+
+def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_rules=()):
+    """Compare the preferred projection with previous winners on the current inputs."""
     laws = sum_laws(engine, target)
     for prop, rule in trial_rules:  # Only for the bounds_gain what-if command.
         if prop not in target or rule not in ("AND", "OR"):
@@ -181,9 +277,7 @@ def count_projections(engine, target, rows, *, extra_keep_sets=(), trial_rules=(
     # HFPP is the distinguishing bit. Never count it twice, even if a future
     # theory makes it a sum column or a query supplies a hypothetical law.
     eligible = list(forced_rows(engine.theory, rows))
-    split = (HFPP in target and HFPP not in laws and
-             any(row.get(HFPP) and row.get("connected") and row.get("subsingleton") is False
-                 and row.get(EMPTY) is False for row in eligible))
+    split = HFPP in target and HFPP not in laws
     # A fixed high-yield projection from the review. Preserve previous winners
     # even if the population or the set of sum laws changes.
     omit = {"h-space", "cardinality-less-than-c"}
@@ -198,17 +292,18 @@ def count_projections(engine, target, rows, *, extra_keep_sets=(), trial_rules=(
         if not keep or keep in keeps:
             continue
         use_marker = split and all(engine.content.properties[p].lean_invariant for p in keep)
-        general, marked = matrices(eligible, laws, keep, use_marker)
-        keeps[keep] = (len(cases), len(general), use_marker)
-        cases.append((general, False))
-        if use_marker:
-            cases.append((marked, True))
-        if extras:
-            for pair in group_refinement(eligible, laws, keep, use_marker, extras):
-                cases.extend(pair)
-    counts = count_matrices(cases)
+        keeps[keep] = (len(cases), use_marker)
+        cases.extend(_projection_cases(eligible, laws, keep, use_marker, extras))
+    for batch, avoids_marker in _product_batches(engine, eligible, partners):
+        for keep, (i, use_marker) in keeps.items():
+            additions = _projection_cases(batch, laws, keep, use_marker, extras,
+                                          avoids_marker=avoids_marker)
+            for j, (matrix, _) in enumerate(additions, i):
+                cases[j][0].update(matrix)
+    counts = count_matrices((_compact(rows), marker) for rows, marker in cases)
     best, info = 0, {}
-    for keep, (i, seeds, use_marker) in keeps.items():
+    for keep, (i, use_marker) in keeps.items():
+        seeds = len(cases[i][0])
         positive = counts[i+1] if use_marker else 0
         refinements = []
         if extras:

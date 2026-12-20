@@ -5,12 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.FinishCardinalityOrbits
+public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.OrbitIntersections
 import all TopologyByExample.Theorems.OrbitIntersections
-import TopologyByExample.Wip.FinishCardinalityBoxes
+import TopologyByExample.Theorems.CountableBoxes
 import TopologyByExample.Theorems.VectorQuotient
-import all TopologyByExample.Wip.FinishCardinalityOrbits
+import all TopologyByExample.Theorems.SemiHausdorffOrbits
 import all TopologyByExample.Theorems.OrbitRestrictions
 
 /-!

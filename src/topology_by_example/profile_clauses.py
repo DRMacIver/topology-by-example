@@ -68,6 +68,22 @@ kolmogorov-quotient collectionwise-normal gdelta-space k2-space ~sequential
 kolmogorov-quotient ~aspherical coherent has-countable-dispersion-set locally-pseudometrizable
 kolmogorov-quotient anticompact ~aspherical open-orbits
 kolmogorov-quotient ~alpha-1 basically-disconnected completely-regular countable-chain-condition pseudoradial
+cofinite-refinement has-countable-dispersion-set ~has-nontrivial-convergent-sequence ~well-filtered
+kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set ~aspherical
+kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set ~torsion-free-fundamental-group
+kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set ~torsion-free-homology
+kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set locally-path-connected cardinality-2-to-c ~countable-dense-homogeneous
+kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set injectively-path-connected cardinality-2-to-c
+kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c ~aspherical
+kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c ~torsion-free-fundamental-group
+kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c ~torsion-free-homology
+kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c locally-path-connected ~partition-topology
+kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c path-connected ~indiscrete
+kolmogorov-quotient abelian-homeomorphism-group basically-disconnected connected core-compact countable-dimensional ~countably-compact countably-metacompact pseudonormal
+kolmogorov-quotient acyclic basically-disconnected compact-open-basis ~countable-extent countable-homeomorphism-group pseudonormal
+kolmogorov-quotient core-compact countable-homeomorphism-group ~limit-point-compact pseudocompact pseudonormal
+kolmogorov-quotient countable-dimensional ~countably-compact countably-metacompact extremally-disconnected finitely-generated-homology pseudonormal torsion-homeomorphism-group
+kolmogorov-quotient abelian-homeomorphism-group closed-discrete-continuum compact-open-basis pseudocompact pseudonormal
 """
 
 

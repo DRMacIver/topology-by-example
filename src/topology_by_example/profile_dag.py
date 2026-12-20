@@ -441,11 +441,12 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
 
     if c.root.resolve() != CONTENT_DIR.resolve():
         return theory
-    # These consequences need only the original theory. Establish operator
-    # impossibility without assuming any of the proposed clauses themselves.
-    extra = set(checked_clauses(c, var))
+    # Both input and output satisfy the independently checked clauses. Keep
+    # the operator queries themselves out of the theory used to verify them.
+    zfc_set.update(checked_clauses(c, var))
+    premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
+    extra = set(operator_exclusions(c, premises))
     extra.update(by_cases(c, theory, "ch"))
-    extra.update(operator_exclusions(c, theory))
     return replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
 
 
@@ -1638,12 +1639,14 @@ def exact_sum_semilattice_count(
 ) -> tuple[int, dict[str, Any]]:
     """Count certified sum outputs, including incomplete and constructed inputs.
 
+    Replay one product layer on the unconditional named and compound rows.
+    A partner is available only through its formal named input in space_rows.
     The fixed projection from the review competes with the previous winning
     projections. Conditional rows may only be combined under a common guard,
     which is not part of SpaceRowCache. The trial rules option is reserved
     for hypothetical estimates in bounds_gain, never for snapshots.
     """
-    from .finite_sums import count_projections
+    from .finite_sums import PRODUCT_PARTNERS, count_projections
     from .profile_seeds import compound_rows
     from itertools import chain
 
@@ -1651,7 +1654,8 @@ def exact_sum_semilattice_count(
         raise ValueError("conditional sums require a common certified assumption")
     rows = chain((v for _, zfc, v in space_rows if zfc),
                  (v for _, v in compound_rows(engine.content)))
-    return count_projections(engine, target_props, rows,
+    partners = [v for sid, zfc, v in space_rows if zfc and sid in PRODUCT_PARTNERS]
+    return count_projections(engine, target_props, rows, partners=partners,
                              extra_keep_sets=extra_keep_sets, trial_rules=trial_rules)
 
 
