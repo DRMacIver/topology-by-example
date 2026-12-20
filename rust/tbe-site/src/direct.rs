@@ -132,7 +132,7 @@ fn assemble_page(
     let has = nav.has_math || crate::engine::has_math(&title) || crate::engine::has_math(&body);
     let (mj_head, mj_note) = mathjax.head_and_note(root, has);
     let mut out = crate::engine::take_buffer(body.len() + nav.html.len() + mj_head.len() + 1024);
-    let mut regions = Vec::with_capacity(body_regions.len() + 1);
+    let mut regions = Vec::with_capacity(body_regions.len() + 3);
     out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     out.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
@@ -148,11 +148,33 @@ fn assemble_page(
     out.push_str(&mj_head);
     out.push_str("\n</head>\n");
     out.push_str("<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
-    out.push_str("<header class=\"site-header\">\n  <a class=\"brand\" href=\"");
+    let hdr_start = out.len();
+    out.push_str("<header class=\"site-header\">\n  ");
+    let brand_off = (out.len() - hdr_start) as u32;
+    out.push_str("<a class=\"brand\" href=\"");
     out.push_str(root);
     out.push_str("index.html\">");
+    let title_start = out.len();
     write_escaped(&mut out, site_title);
-    out.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  <a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>\n");
+    let title_clean = !out[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+    out.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
+    let menu_off = (out.len() - hdr_start) as u32;
+    out.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
+    let hdr_end = out.len();
+    if title_clean && !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%')) {
+        let mut brand_href = String::with_capacity(root.len() + 10);
+        brand_href.push_str(root);
+        brand_href.push_str("index.html");
+        regions.push(Region {
+            start: hdr_start,
+            end: hdr_end,
+            links: vec![(brand_href, brand_off), ("#site-nav".to_string(), menu_off)],
+            ids: Vec::new(),
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    }
+    out.push('\n');
     if drafts {
         out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
     }
@@ -226,14 +248,43 @@ fn write_direct_lean_code(
     Ok(())
 }
 
-fn write_base_footer(out: &mut String, root: &str) {
-    out.push_str("</main>\n<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. <a href=\"");
+fn write_base_footer(out: &mut String, regions: &mut Vec<Region>, root: &str) {
+    out.push_str("</main>\n");
+    let f_start = out.len();
+    out.push_str("<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. ");
+    let a1 = (out.len() - f_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
-    out.push_str("about.html\">About the project, verification boundaries, and sources</a>.</p>\n  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on <a href=\"");
+    out.push_str("about.html\">About the project, verification boundaries, and sources</a>.</p>\n  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on ");
+    let a2 = (out.len() - f_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
-    out.push_str("about.html#pi-base-credit\">π-Base</a>, a community database of topological spaces, and includes material from it under <a href=\"");
+    out.push_str("about.html#pi-base-credit\">π-Base</a>, a community database of topological spaces, and includes material from it under ");
+    let a3 = (out.len() - f_start) as u32;
+    out.push_str("<a href=\"");
     out.push_str(root);
-    out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>\n</div>\n</div>\n</body>\n</html>");
+    out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>");
+    let f_end = out.len();
+    if !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%')) {
+        let mut h1 = String::with_capacity(root.len() + 10);
+        h1.push_str(root);
+        h1.push_str("about.html");
+        let mut h2 = String::with_capacity(root.len() + 25);
+        h2.push_str(root);
+        h2.push_str("about.html#pi-base-credit");
+        let mut h3 = String::with_capacity(root.len() + 18);
+        h3.push_str(root);
+        h3.push_str("about.html#pi-base");
+        regions.push(Region {
+            start: f_start,
+            end: f_end,
+            links: vec![(h1, a1), (h2, a2), (h3, a3)],
+            ids: Vec::new(),
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    }
+    out.push_str("\n</div>\n</div>\n</body>\n</html>");
 }
 
 /// Direct renderer for `theorem.html`.
@@ -397,7 +448,7 @@ pub fn render_theorem(
         out.push_str("</ul>\n</section>\n");
     }
     out.push('\n');
-    write_base_footer(&mut out, root);
+    write_base_footer(&mut out, &mut regions, root);
     Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
         let _ = write_val(o, &mut Vec::new(), &title_text);
     }))
@@ -1027,7 +1078,7 @@ pub fn render_catalogue_problem(
     }
     out.push_str("</div>\n</nav>\n");
 
-    write_base_footer(&mut out, root);
+    write_base_footer(&mut out, &mut regions, root);
     Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, id);
         o.push_str(" · ");
@@ -1444,7 +1495,7 @@ pub fn render_space(
     write_val(&mut out, &mut regions, &get(v, "name"))?;
     out.push_str("</h1>\n");
     write_space_body(&mut out, &mut regions, v, root)?;
-    write_base_footer(&mut out, root);
+    write_base_footer(&mut out, &mut regions, root);
     Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))
@@ -1713,7 +1764,7 @@ pub fn render_family(
     }
     write_val(&mut out, &mut regions, &get(view, "references"))?;
     out.push('\n');
-    write_base_footer(&mut out, root);
+    write_base_footer(&mut out, &mut regions, root);
     Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))
@@ -1890,7 +1941,7 @@ pub fn render_property(
     }
     write_val(&mut out, &mut regions, &get(view, "references"))?;
     out.push('\n');
-    write_base_footer(&mut out, root);
+    write_base_footer(&mut out, &mut regions, root);
     Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))

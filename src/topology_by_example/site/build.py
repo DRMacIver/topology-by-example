@@ -6645,6 +6645,8 @@ class Site:
     # ----- rendering
 
     def body(self, text: str, path: Path, root: str, shift: int = 0) -> Markup:
+        if not text or not text.strip():
+            return Markup("")
         # (the name of a file is asked for with each of its bodies, at every depth)
         # (by its text: most bodies are files of their own, and a path is slow to hash and to
         # compare by its parts)

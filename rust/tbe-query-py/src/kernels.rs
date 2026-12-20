@@ -877,9 +877,17 @@ pub fn yaml_subset<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyAn
 pub fn front_matter_tree<'py>(py: Python<'py>, root: &str) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     let files = py.detach(|| tbe_kernels::frontmatter::read_tree(root));
     let out = pyo3::types::PyDict::new(py);
+    let empty_body = pyo3::types::PyString::intern(py, "\n");
     let mut keys = rustc_hash::FxHashMap::default();
     for (path, node, body) in &files {
-        out.set_item(path, (yaml_node_interned(py, node, &mut keys, false)?, body))?;
+        let py_node = yaml_node_interned(py, node, &mut keys, false)?;
+        let py_body = if body == "\n" {
+            empty_body.clone()
+        } else {
+            pyo3::types::PyString::new(py, body)
+        };
+        let pair = PyTuple::new(py, [py_node, py_body.into_any()])?;
+        out.set_item(path, pair)?;
     }
     Ok(out)
 }

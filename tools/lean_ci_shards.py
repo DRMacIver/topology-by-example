@@ -157,21 +157,30 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
     for sd in src_dirs:
         if not sd.is_dir():
             continue
-        # The files in the order of their sorted paths, without entering hidden top-level
+        # Walk with os.scandir in sorted name order without entering hidden top-level
         # directories (the build directory) or ``Wip``.
-        found: list[tuple[str, ...]] = []
-        top = str(sd)
-        for dirpath, dirnames, filenames in os.walk(top):
-            here = tuple(Path(dirpath).relative_to(sd).parts)
-            dirnames[:] = [d for d in dirnames if d != "Wip" and not (not here and d.startswith("."))]
-            found.extend(here + (f,) for f in filenames if f.endswith(".lean"))
-        for rel in sorted(found):
-            name = rel[-1]
-            parts = [*rel[:-1], name if name == ".lean" else name[:-5]]
-            if parts[0].startswith(".") or "Wip" in parts:
-                continue
-            mod = ".".join(parts)
-            mod_to_path.setdefault(mod, sd.joinpath(*rel))
+        top = os.fspath(sd)
+
+        def _walk_lean(dirpath: str, parts: tuple[str, ...]) -> None:
+            with os.scandir(dirpath) as it:
+                entries = sorted(it, key=lambda e: e.name)
+            subdirs: list[tuple[str, tuple[str, ...]]] = []
+            for entry in entries:
+                ename = entry.name
+                if entry.is_dir(follow_symlinks=False):
+                    if ename == "Wip" or (not parts and ename.startswith(".")):
+                        continue
+                    subdirs.append((entry.path, (*parts, ename)))
+                elif ename.endswith(".lean"):
+                    stem = ename if ename == ".lean" else ename[:-5]
+                    if (not parts and stem.startswith(".")) or stem == "Wip":
+                        continue
+                    mod = ".".join((*parts, stem)) if parts else stem
+                    mod_to_path.setdefault(mod, Path(entry.path))
+            for sp, sparts in subdirs:
+                _walk_lean(sp, sparts)
+
+        _walk_lean(top, ())
 
     default_set = set(default_targets)
     root_globs: set[str] = set()

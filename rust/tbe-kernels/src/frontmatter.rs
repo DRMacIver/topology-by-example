@@ -38,18 +38,26 @@ pub fn python_space(c: char) -> bool {
 /// The front matter (a mapping) and the body of a file's text, or `None` for a text the
 /// reference must read itself.
 pub fn split(text: &str) -> Option<(Node, String)> {
-    if !text.starts_with("---\n") || text.contains('\r') {
+    let bytes = text.as_bytes();
+    if !bytes.starts_with(b"---\n") || memchr::memchr(b'\r', bytes).is_some() {
         return None;
     }
     // Python: `text.find("\n---\n", 3)`, so the opening line's own break may close an empty block
-    let end = 3 + text[3..].find("\n---\n")?;
+    let end = 3 + memchr::memmem::find(&bytes[3..], b"\n---\n")?;
     let front = if end > 4 { &text[4..end] } else { "" };
     let node = match yamlsubset::parse(front) {
         Ok(node @ Node::Map(_)) => node,
         _ => return None,
     };
-    let mut body = text[end + 5..].trim_matches(python_space).to_string();
-    body.push('\n');
+    let rest = text[end + 5..].trim_matches(python_space);
+    let body = if rest.is_empty() {
+        "\n".to_string()
+    } else {
+        let mut s = String::with_capacity(rest.len() + 1);
+        s.push_str(rest);
+        s.push('\n');
+        s
+    };
     Some((node, body))
 }
 
