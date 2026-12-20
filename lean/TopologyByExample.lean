@@ -1208,6 +1208,7 @@ public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RankExtensionOrdinalTrace
+public import TopologyByExample.Spaces.RankedSupports
 public import TopologyByExample.Spaces.RationalAffinePlaneHomeomorphisms
 public import TopologyByExample.Spaces.RationalAlpha
 public import TopologyByExample.Spaces.RationalAttachment

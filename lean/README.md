@@ -2660,3 +2660,10 @@ one-point compactifications can destroy realcompactness.
 `Spaces/OrdinalBernsteinGraph` constructs a hereditarily realcompact
 space of countable extent that fails to be Lindelöf and hence fails
 to be a D-space.
+
+## Neighbourhood assignments
+
+`Spaces/RankedSupports` constructs a zero-dimensional Lindelöf Hausdorff
+space that fails to be a D-space. It uses finite patterns on trees of
+countable rank to select a countable subcover. The support of a point
+can encode the representatives of an entire closed discrete set.
