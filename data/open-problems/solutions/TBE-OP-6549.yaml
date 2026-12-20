@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6549
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6549"
+points: 120
+notes: >-
+  The oscillating Polish dispersion space with a fixed-point-free map has dimension
+  at most one by a decomposition into two zero-dimensional subspaces. Wedging it
+  at the dispersion point with the countable Erdős star gives unbounded dimension
+  while preserving countable dimensionality.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9261
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op9261"
+points: 10
+notes: >-
+  Wedge the Polish oscillating fan at its dispersion point with the one-point
+  compactification of the rational line at infinity. Dense neighborhoods at
+  infinity obstruct semiregularity. The fan is a retract, ruling out the
+  fixed-point property.
