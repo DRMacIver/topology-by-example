@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0458
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofGroupCellularity.op0458
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  A countable cover for each open set controls the ternary group operation
+  on pairs from a common cover member. A closing-off argument then bounds
+  the cellularity of a Lindelöf group by the continuum. CH yields the
+  positive consistency direction. The opposite side remains open.
