@@ -11,8 +11,6 @@ use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
-use rayon::prelude::*;
-
 /// Which files of a tree count.
 #[derive(Clone, Debug, Default)]
 pub struct Filter {
@@ -145,13 +143,10 @@ pub fn tree_files(
             !matches!(cache.entries.get(key.as_ref()), Some((s, m, _)) if (*s, *m) == stats[i])
         })
         .collect();
-    let hashed: Vec<Result<String, String>> = todo
-        .par_iter()
-        .map(|&i| {
-            let data = fs::read(&files[i]).map_err(|e| format!("{}: {e}", files[i].display()))?;
-            Ok(blake3::hash(&data).to_hex().to_string())
-        })
-        .collect();
+    let hashed: Vec<Result<String, String>> = crate::par::map_indexed(&todo, 0, 16, |&i| {
+        let data = fs::read(&files[i]).map_err(|e| format!("{}: {e}", files[i].display()))?;
+        Ok(blake3::hash(&data).to_hex().to_string())
+    });
     for (&i, h) in todo.iter().zip(hashed) {
         let (size, mtime) = stats[i];
         cache.entries.insert(files[i].to_string_lossy().into_owned(), (size, mtime, h?));

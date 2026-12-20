@@ -140,16 +140,12 @@ pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     Some(Findings { code: after.contains("<code>"), rule: rule(&text), names: found })
 }
 
-/// [`findings`] of each file, read in parallel; an error names the file that cannot be read.
+/// [`findings`] of each file, read in parallel (fork-safe scoped threads); an error names the file that cannot be read.
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
-    use rayon::prelude::*;
-    paths
-        .par_iter()
-        .map(|p| {
-            let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
-            Ok(findings(&html, names))
-        })
-        .collect()
+    crate::par::try_map_indexed(paths, 0, 16, |p| {
+        let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+        Ok(findings(&html, names))
+    })
 }
 
 #[cfg(test)]

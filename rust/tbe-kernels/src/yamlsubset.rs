@@ -469,6 +469,103 @@ fn plain(s: &str, flow: bool) -> R<Node> {
     Ok(Node::Str(s.to_string()))
 }
 
+/// Entry produced by [`read_yaml_dir`].
+pub struct YamlDirEntry {
+    pub name: String,
+    pub mtime_ns: i128,
+    pub size: u64,
+    pub hash: [u8; 32],
+    /// Whether the file text is NOT a single-award `side: consistent` record
+    /// (`not ("side: consistent" in text and "awards:" not in text)`).
+    pub closes: bool,
+    /// `true` when `(name, hash)` matched `known`, so parsing was skipped.
+    pub cached: bool,
+    /// Parsed YAML node if `yamlsubset::parse` accepted the text and `!cached`.
+    pub node: Option<Node>,
+    /// Raw UTF-8 text when `!cached` and `yamlsubset::parse` declined (for Python fallback).
+    pub raw_text: Option<String>,
+}
+
+/// Read and parse every `*.yaml` / `*.yml` regular file directly inside `dir` in parallel
+/// (fork-safe scoped threads), sorted by filename.
+///
+/// Entries whose `(name, blake3_hash)` is present in `known` skip YAML parsing and Python
+/// object construction (`cached = true`). Any file that is not valid UTF-8 or fails to read
+/// returns an `Err` so the caller can let Python raise the standard error.
+pub fn read_yaml_dir(
+    dir: &std::path::Path,
+    known: &rustc_hash::FxHashMap<String, [u8; 32]>,
+) -> Result<Vec<YamlDirEntry>, String> {
+    let entries = std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let mut names: Vec<String> = Vec::new();
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("{}: {e}", dir.display()))?;
+        let fname = entry.file_name();
+        let Some(name) = fname.to_str() else { continue };
+        if !(name.ends_with(".yaml") || name.ends_with(".yml")) {
+            continue;
+        }
+        let Ok(ty) = entry.file_type() else { continue };
+        let is_file = if ty.is_symlink() {
+            entry.path().is_file()
+        } else {
+            ty.is_file()
+        };
+        if is_file {
+            names.push(name.to_string());
+        }
+    }
+    names.sort();
+    crate::par::try_map_indexed(&names, 0, 32, |name| {
+        let path = dir.join(name);
+        let data = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let meta = std::fs::metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let size = meta.len();
+        let mtime_ns = meta
+            .modified()
+            .ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map_or(0, |d| d.as_nanos() as i128);
+        let text = String::from_utf8(data).map_err(|e| format!("{}: invalid UTF-8: {e}", path.display()))?;
+        let hash = *blake3::hash(text.as_bytes()).as_bytes();
+        let closes = !(text.contains("side: consistent") && !text.contains("awards:"));
+        if known.get(name).is_some_and(|h| *h == hash) {
+            return Ok(YamlDirEntry {
+                name: name.clone(),
+                mtime_ns,
+                size,
+                hash,
+                closes,
+                cached: true,
+                node: None,
+                raw_text: None,
+            });
+        }
+        match parse(&text) {
+            Ok(node) => Ok(YamlDirEntry {
+                name: name.clone(),
+                mtime_ns,
+                size,
+                hash,
+                closes,
+                cached: false,
+                node: Some(node),
+                raw_text: None,
+            }),
+            Err(_) => Ok(YamlDirEntry {
+                name: name.clone(),
+                mtime_ns,
+                size,
+                hash,
+                closes,
+                cached: false,
+                node: None,
+                raw_text: Some(text),
+            }),
+        }
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

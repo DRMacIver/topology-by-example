@@ -4,7 +4,6 @@
 //! open scope tracking, declaration classification, statement/proof splitting, anchors, docstrings,
 //! and ContentCheck labels) plus parallel file loading with SHA-256 hashing over `rayon`.
 
-use rayon::prelude::*;
 use rustc_hash::FxHashSet;
 use std::fs;
 
@@ -1269,24 +1268,22 @@ pub struct FileJob {
     pub endpoints: Option<Vec<String>>,
 }
 
-/// Read, SHA-256 hash, and parse all Lean files in parallel via rayon.
+/// Read, SHA-256 hash, and parse all Lean files in parallel (fork-safe scoped threads).
 pub fn parse_files_parallel(jobs: &[FileJob]) -> Result<Vec<ParsedModule>, String> {
-    jobs.par_iter()
-        .map(|job| {
-            let data = fs::read(&job.file_path)
-                .map_err(|e| format!("{}: {e}", job.file_path))?;
-            let sha = sha256_hex(&data);
-            let text = String::from_utf8(data)
-                .map_err(|e| format!("{}: invalid UTF-8: {e}", job.file_path))?;
-            parse_module(
-                &text,
-                &job.name,
-                &job.repo_rel,
-                job.endpoints.as_deref(),
-                sha,
-            )
-        })
-        .collect()
+    crate::par::try_map_indexed(jobs, 0, 16, |job| {
+        let data = fs::read(&job.file_path)
+            .map_err(|e| format!("{}: {e}", job.file_path))?;
+        let sha = sha256_hex(&data);
+        let text = String::from_utf8(data)
+            .map_err(|e| format!("{}: invalid UTF-8: {e}", job.file_path))?;
+        parse_module(
+            &text,
+            &job.name,
+            &job.repo_rel,
+            job.endpoints.as_deref(),
+            sha,
+        )
+    })
 }
 
 #[cfg(test)]

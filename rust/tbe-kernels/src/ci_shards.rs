@@ -8,7 +8,6 @@
 //! integer comparison, membership checks are O(1) array lookups, and results match Python
 //! bit-for-bit.
 
-use rayon::prelude::*;
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 use std::fs;
@@ -782,7 +781,7 @@ impl ShardGraph {
         };
 
         let results: Vec<Result<Option<(f64, PlanResult)>, String>> =
-            budgets.par_iter().map(|&b| eval_budget(b)).collect();
+            crate::par::map_indexed(budgets, 0, 2, |&b| eval_budget(b));
         let mut best: Option<(f64, PlanResult)> = None;
         for r in results {
             if let Some((score, plan)) = r? {
@@ -845,15 +844,12 @@ pub struct PlanResult {
 /// Scan Lean file headers in parallel to extract top-of-file imports and line counts
 /// matching `tools/lean_ci_shards.py::_scan_header_imports` + `raw.count(b"\n") + 1`.
 pub fn scan_lean_headers(paths: &[String]) -> Result<Vec<(Vec<String>, usize)>, String> {
-    paths
-        .par_iter()
-        .map(|p| {
-            let raw = fs::read(p).map_err(|e| format!("{p}: {e}"))?;
-            let lines_count = memchr::memchr_iter(b'\n', &raw).count() + 1;
-            let imports = scan_header_imports_bytes(&raw);
-            Ok((imports, lines_count))
-        })
-        .collect()
+    crate::par::try_map_indexed(paths, 0, 16, |p| {
+        let raw = fs::read(p).map_err(|e| format!("{p}: {e}"))?;
+        let lines_count = memchr::memchr_iter(b'\n', &raw).count() + 1;
+        let imports = scan_header_imports_bytes(&raw);
+        Ok((imports, lines_count))
+    })
 }
 
 fn scan_header_imports_bytes(raw: &[u8]) -> Vec<String> {

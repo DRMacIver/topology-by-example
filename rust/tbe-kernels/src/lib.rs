@@ -18,6 +18,7 @@ pub mod leanscan;
 pub mod md;
 pub mod mdlinks;
 pub mod modelcount;
+pub mod par;
 pub mod propagate;
 pub mod readertext;
 pub mod rewrite;

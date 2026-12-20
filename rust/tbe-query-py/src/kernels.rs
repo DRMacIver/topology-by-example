@@ -1443,3 +1443,53 @@ pub fn sim_ci_4cpu(
     py.detach(|| graph.sim_4cpu(&nodes, None))
         .map_err(PyValueError::new_err)
 }
+
+/// Read and parse every `*.yaml` / `*.yml` file directly in `dir` in parallel (fork-safe).
+///
+/// `known` maps filename -> 32-byte BLAKE3 digest of previously cached file contents.
+/// Returns a list of `(name, mtime_ns, size, hash_bytes, closes, cached, parsed_obj, raw_text)`.
+#[pyfunction]
+#[pyo3(signature = (dir, known=None))]
+pub fn read_yaml_dir<'py>(
+    py: Python<'py>,
+    dir: &str,
+    known: Option<Bound<'py, pyo3::types::PyDict>>,
+) -> PyResult<Vec<Py<PyAny>>> {
+    use pyo3::types::PyBytes;
+    let mut known_map = rustc_hash::FxHashMap::default();
+    if let Some(d) = known {
+        for (k, v) in d.iter() {
+            let name: String = k.extract()?;
+            let bytes: &[u8] = v.cast::<PyBytes>()?.as_bytes();
+            if bytes.len() == 32 {
+                let mut h = [0u8; 32];
+                h.copy_from_slice(bytes);
+                known_map.insert(name, h);
+            }
+        }
+    }
+    let dir_path = std::path::PathBuf::from(dir);
+    let entries = py
+        .detach(|| tbe_kernels::yamlsubset::read_yaml_dir(&dir_path, &known_map))
+        .map_err(PyValueError::new_err)?;
+    let mut out = Vec::with_capacity(entries.len());
+    for e in entries {
+        let hash_py = PyBytes::new(py, &e.hash);
+        let obj: Py<PyAny> = match &e.node {
+            Some(n) => yaml_node(py, n)?.unbind(),
+            None => py.None(),
+        };
+        let tup = (
+            e.name,
+            e.mtime_ns,
+            e.size,
+            hash_py,
+            e.closes,
+            e.cached,
+            obj,
+            e.raw_text,
+        );
+        out.push(tup.into_pyobject(py)?.into_any().unbind());
+    }
+    Ok(out)
+}

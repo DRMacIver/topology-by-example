@@ -24,6 +24,11 @@ from typing import Any, Iterable, Mapping
 from . import REPO_ROOT
 from .yaml_load import safe_load_yaml
 
+try:
+    from ._query import read_yaml_dir as _READ_YAML_DIR
+except ImportError:
+    _READ_YAML_DIR = None
+
 DEFAULT_CATALOGUE_PATH = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
 DEFAULT_SOLUTIONS_PATH = REPO_ROOT / "data" / "open-problems" / "solutions"
 DEFAULT_SOURCES_INDEX = REPO_ROOT / "data" / "sources" / "index.yaml"
@@ -928,6 +933,8 @@ def _resolve_contributor_names(records: list[Any]) -> list[Any]:
 #: new. The key is the whole text, not the file's times, so a file rewritten at once is read
 #: afresh; the records are immutable, and a file that does not parse is not kept.
 _SOLUTION_FILES: dict[tuple[str, str, str], tuple[SolutionRecord, ...]] = {}
+#: Parallel Rust cache keyed by ``directory -> (name -> (blake3_bytes, records))``.
+_SOLUTION_DIR_CACHE: dict[str, dict[str, tuple[bytes, tuple[SolutionRecord, ...]]]] = {}
 
 
 #: By directory and file name, for each solution file :func:`load_solutions` has read: its time
@@ -958,12 +965,36 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     if not path.is_dir():
         raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
+    directory = str(path)
+    seen = _SOLUTION_TEXTS.setdefault(directory, {})
+    if _READ_YAML_DIR is not None:
+        dir_cache = _SOLUTION_DIR_CACHE.setdefault(directory, {})
+        known = {name: entry[0] for name, entry in dir_cache.items()}
+        try:
+            entries = _READ_YAML_DIR(directory, known)
+        except ValueError:
+            entries = None
+        if entries is not None:
+            out = []
+            for name, mtime_ns, size, digest, closes, cached, parsed, raw_text in entries:
+                seen[name] = (mtime_ns, size, closes)
+                if cached:
+                    records = dir_cache[name][1]
+                else:
+                    f = path / name
+                    raw = safe_load_yaml(raw_text) if raw_text is not None else parsed
+                    if raw is None:
+                        raise ValueError(f"{f}: empty solution file")
+                    records = tuple(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+                    if len(dir_cache) >= 50_000:
+                        dir_cache.clear()
+                    dir_cache[name] = (digest, records)
+                out.extend(records)
+            return _resolve_contributor_names(out)
     # (thousands of files: one directory scan says which are files, and names sort as paths do)
     with os.scandir(path) as entries:
         names = sorted(e.name for e in entries
                        if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
-    directory = str(path)
-    seen = _SOLUTION_TEXTS.setdefault(directory, {})
     for name in names:
         with open(os.path.join(directory, name), encoding="utf-8") as handle:
             text = handle.read()

@@ -8,11 +8,10 @@
 
 use std::collections::BTreeMap;
 use std::path::Path;
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 
 use minijinja::value::Value;
 use minijinja::{Error, ErrorKind};
-use rayon::prelude::*;
 use serde::Deserialize;
 
 use crate::engine::{write_and_scan_with, MathJax, Written};
@@ -198,11 +197,6 @@ pub struct Renderer {
     shared: Arc<Shared>,
     mathjax: MathJax,
     site: Value,
-    /// The threads that render the batches: the renderer's own, for the pool every parallel
-    /// loop shares takes work given to it from outside only when it has none of its own, and
-    /// the Lean library's pages, which wait on the builder for much of their time, are in it
-    /// for as long as the builder makes the views.
-    pool: OnceLock<rayon::ThreadPool>,
 }
 
 impl Renderer {
@@ -236,7 +230,6 @@ impl Renderer {
                 sri: head.mathjax.sri,
             },
             site: value(&head.site, &Default::default()),
-            pool: OnceLock::new(),
         }
     }
 
@@ -297,13 +290,9 @@ impl Renderer {
                     .get_template(&page.template)
                     .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
             }
-            let pool = self.pool.get_or_init(|| {
-                rayon::ThreadPoolBuilder::new()
-                    .thread_name(|i| format!("view-pages-{i}"))
-                    .build()
-                    .expect("the threads that render the view pages")
-            });
-            pool.install(|| batch.pages.par_iter().map(|page| self.page(page, out, resources, check)).collect())
+            tbe_kernels::par::try_map_indexed(&batch.pages, 0, 8, |page| {
+                self.page(page, out, resources, check)
+            })
         } else {
             batch.pages.iter().map(|page| self.page(page, out, resources, check)).collect()
         }

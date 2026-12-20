@@ -7,7 +7,6 @@ use std::sync::Arc;
 
 use minijinja::value::{Enumerator, Object, ObjectRepr, Value};
 use minijinja::{context, Environment, Error, ErrorKind, State};
-use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
@@ -999,27 +998,22 @@ pub fn render(
         .get_template("lean_module.html")
         .map_err(|e| RenderError::Site(format!("lean_module.html: {e:#}")))?;
     let site_value = Value::from_object(SiteObj(ctx.clone()));
-    let result: Result<Vec<Written>, RenderError> = site
-        .modules
-        .into_par_iter()
-        .map(|m| {
-            // (the module's values are made, and dropped, by the thread that renders its page)
-            let page = &m.page.clone();
-            let module = &module_value(m);
-            let root = "../".repeat(page.matches('/').count());
-            let (html, mut regions) = render_page(&tmpl, context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone() })
-                .map_err(|e| {
-                    ctx.failure
-                        .lock()
-                        .unwrap()
-                        .take()
-                        .unwrap_or_else(|| RenderError::Site(format!("{page}: template lean_module.html: {e:#}")))
-                })?;
-            let html = mathjax.apply_to(html, &root, false, &mut regions)?;
-            let written = write_and_scan_with(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
-            recycle(html);
-            written
-        })
-        .collect();
-    result
+    tbe_kernels::par::try_map_owned(site.modules, 0, 8, |m| {
+        // (the module's values are made, and dropped, by the thread that renders its page)
+        let page = &m.page.clone();
+        let module = &module_value(m);
+        let root = "../".repeat(page.matches('/').count());
+        let (html, mut regions) = render_page(&tmpl, context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone() })
+            .map_err(|e| {
+                ctx.failure
+                    .lock()
+                    .unwrap()
+                    .take()
+                    .unwrap_or_else(|| RenderError::Site(format!("{page}: template lean_module.html: {e:#}")))
+            })?;
+        let html = mathjax.apply_to(html, &root, false, &mut regions)?;
+        let written = write_and_scan_with(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
+        recycle(html);
+        written
+    })
 }
