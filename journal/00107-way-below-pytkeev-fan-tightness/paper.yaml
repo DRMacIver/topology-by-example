@@ -1,0 +1,111 @@
+id: TBE-J-00107
+slug: way-below-pytkeev-fan-tightness
+title: "Way-Below Chains, Local $\\pi$-Bases, the Pytkeev Property, and Strong Fan Tightness"
+short_title: "Way-below chains, Pytkeev spaces, and strong fan tightness"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Non-Hausdorff Topology & Domain Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and GPT-6.3 Astra"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the work on local $\\pi$-bases, core-compact fan tightness, compact Hausdorff probes, and pseudoradial thinning"
+    bib_role: "director"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the work on way-below Pytkeev criteria, core-compact strong fan tightness, local compact testing, and independent-family splitting"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.WayBelowOpen.exists_mapClusterPt
+  - TopologyByExample.CompactTests.OnOpens
+  - TopologyByExample.CompactTests.onOpens_of_compactlyGenerated
+  - TopologyByExample.CompactTests.onOpens_of_compactlyCoherent
+  - TopologyByExample.CountablePiCharacter.of_dense
+  - TopologyByExample.CountablePiCharacter.exists_of_wayBelow
+  - TopologyByExample.CountablePiCharacter.dense_of_coreCompact
+  - TopologyByExample.CountablePiCharacter.of_coreCompact
+  - TopologyByExample.PytkeevSpace.of_wayBelow
+  - TopologyByExample.PytkeevSpace.of_coreCompact
+  - TopologyByExample.PytkeevSpace.of_compactlyCoherent
+  - TopologyByExample.PytkeevSpace.of_compactlyGenerated_of_local_test
+  - TopologyByExample.PytkeevSpace.of_probe_closure
+  - TopologyByExample.PytkeevSpace.of_compactlyGenerated
+  - TopologyByExample.CoreCompactSpace.fanTightness
+  - TopologyByExample.CoreCompactSpace.strongFanTightness
+  - TopologyByExample.FanTightness.of_strong
+  - TopologyByExample.FanTightness.countablyTight
+  - TopologyByExample.FanTightness.strong_of_families
+  - TopologyByExample.FanTightness.strong_of_pytkeev
+  - TopologyByExample.FanTightness.strong_of_compactlyGenerated
+  - TopologyByExample.FanTightness.strong_of_compactlyGenerated_of_local_test
+  - TopologyByExample.FanTightness.strong_of_compactlyCoherent
+  - TopologyByExample.Cardinals.indepSet_bool_comb_infinite
+  - TopologyByExample.RadialMore.Pseudo.subsequence_in_open
+  - TopologyByExample.RadialMore.Pseudo.subsequence_of_wayBelow
+  - TopologyByExample.PytkeevSpace.of_subsequence
+  - TopologyByExample.PytkeevSpace.of_pseudoradial
+  - TopologyByExample.pytkeevSpace_of_pseudoradial
+  - TopologyByExample.FanTightness.strong_of_pseudoradial
+summary: >-
+  Proves that every core-compact space of countable tightness has countable
+  strong fan tightness. Semiregularity also gives countable $\pi$-character,
+  and $T_1$ gives the Pytkeev property. Further results treat compactly
+  generated, compactly coherent KC and pseudoradial spaces.
+abstract: >-
+  Classical theorems of Šapirovskiĭ (1975), Malykhin and Tironi (2000), and
+  Arhangel'skiĭ and Bella (1996) show that countable tightness forces strong
+  local convergence and selection properties—countable $\pi$-character, the
+  Pytkeev property, and countable fan tightness—in compact Hausdorff or
+  countably compact regular spaces. We develop a unified non-Hausdorff
+  framework that replaces compactness and regularity by decreasing way-below
+  chains $V_{m+1} \ll V_m$ and local compact testing, obtaining sharp
+  extensions across core-compact, compactly generated ($k_2$), compactly
+  coherent KC ($k_1$ KC), and pseudoradial spaces. First, an $\omega_1$
+  closed-tail obstruction built along a way-below chain yields two parallel
+  theorems: every semiregular core-compact space of countable tightness has
+  countable $\pi$-character (more generally, any way-below chain of
+  somewhere-dense sets below $O$ in a semiregular countably tight space
+  contains a point of $O$ with a countable local $\pi$-base), and every $T_1$
+  space of countable tightness that is core-compact, $k_1$ KC, or $k_2$ has
+  the Pytkeev property. For $k_2$-spaces of countable tightness, a direct
+  compact Hausdorff probe eliminates the $T_1$ hypothesis entirely for
+  closure points outside all singleton closures. Second, every core-compact
+  space of countable tightness has countable strong fan tightness without any
+  separation axiom, proved via almost-disjoint coding of initial segments of
+  countable selections. Third, we establish three mechanisms for thinning
+  countable fan tightness to countable strong fan tightness without separation
+  assumptions: via Pytkeev families (covering all Pytkeev spaces and all
+  $k_2$-spaces), via an independent-family sequence-splitting theorem for
+  continuous images of compact spaces (covering every space satisfying local
+  compact testing, including all $k_1$ KC and $k_2$ spaces), and via
+  subsequential limits in pseudoradial spaces (where countable tightness and
+  $T_1$ also force the Pytkeev property).
+novelty_note: >-
+  This paper unifies and extends classical theorems on local $\pi$-bases, the
+  Pytkeev property, and countable (strong) fan tightness to non-Hausdorff
+  core-compact, $k_1$ KC, $k_2$, and pseudoradial spaces. It builds on
+  Šapirovskiĭ (1975, 1980) and Juhász (1980) for $\pi$-character under
+  countable tightness, Pytkeev (1983) and Malykhin and Tironi (2000) for the
+  Pytkeev property in compact Hausdorff spaces, Arhangel'skiĭ (1986), Sakai
+  (1988), and Arhangel'skiĭ and Bella (1996) for countable fan tightness and
+  countable strong fan tightness, Hofmann and Lawson (1978) and TBE-J-00068
+  and TBE-J-00101 for core-compact non-Hausdorff spaces, Fichtenholz and
+  Kantorovich (1934) and Hausdorff (1936) for independent families, Wilansky
+  (1967) for KC spaces, and Herrlich (1967) for pseudoradial spaces. While the
+  compact Hausdorff prototypes of several results are classical, literature
+  searches located no prior published unified treatment of the way-below
+  closed-tail obstruction, the separation-free core-compact strong fan
+  tightness theorem, or the independent-family sequence-splitting thinning
+  theorem for non-Hausdorff $k_1$ KC and $k_2$ spaces; no priority claim is
+  made beyond the checked literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00107-v1.0.0.pdf"
