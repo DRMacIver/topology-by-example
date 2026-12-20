@@ -11,7 +11,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
-use crate::engine::{escape, escape_into, recycle, render_page, write_and_scan_with, Code, MathJax, Written};
+use crate::engine::{ensure_parent_dirs, escape, escape_into, recycle, render_page, write_and_scan_in_dir, Code, MathJax, Written};
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
 
@@ -998,6 +998,7 @@ pub fn render(
         .get_template("lean_module.html")
         .map_err(|e| RenderError::Site(format!("lean_module.html: {e:#}")))?;
     let site_value = Value::from_object(SiteObj(ctx.clone()));
+    ensure_parent_dirs(out, site.modules.iter().map(|m| m.page.as_str()))?;
     tbe_kernels::par::try_map_owned(site.modules, 0, 8, |m| {
         // (the module's values are made, and dropped, by the thread that renders its page)
         let page = &m.page.clone();
@@ -1012,7 +1013,7 @@ pub fn render(
                     .unwrap_or_else(|| RenderError::Site(format!("{page}: template lean_module.html: {e:#}")))
             })?;
         let html = mathjax.apply_to(html, &root, false, &mut regions)?;
-        let written = write_and_scan_with(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
+        let written = write_and_scan_in_dir(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
         recycle(html);
         written
     })

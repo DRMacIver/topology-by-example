@@ -407,6 +407,21 @@ pub struct Written {
     pub scan: Option<tbe_kernels::htmlscan::Scan>,
 }
 
+/// Pre-create every unique parent directory for `paths` below `out`.
+pub fn ensure_parent_dirs<'a>(out: &Path, paths: impl Iterator<Item = &'a str>) -> Result<(), RenderError> {
+    let mut created: rustc_hash::FxHashSet<&'a str> = rustc_hash::FxHashSet::default();
+    for path in paths {
+        if let Some((parent, _)) = path.rsplit_once('/') {
+            if created.insert(parent) {
+                let dir = out.join(parent);
+                std::fs::create_dir_all(&dir)
+                    .map_err(|e| RenderError::Site(format!("{}: {e}", dir.display())))?;
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Write a page below `out` and scan it as `check.scan_text` does. The page's renderer vouches
 /// for `regions` ([`render_page`]), which the scan does not read; with `check`, the page is also scanned whole, and it is an error for
 /// the two scans to differ.
@@ -424,7 +439,33 @@ pub fn write_and_scan_with(
         std::fs::create_dir_all(dir)
             .map_err(|e| RenderError::Site(format!("{}: {e}", dir.display())))?;
     }
-    std::fs::write(&p, html).map_err(|e| RenderError::Site(format!("{}: {e}", p.display())))?;
+    write_and_scan_file(&p, path, html, resources, host, regions, check)
+}
+
+/// Like [`write_and_scan_with`] when parent directories were already created via [`ensure_parent_dirs`].
+pub fn write_and_scan_in_dir(
+    out: &Path,
+    path: &str,
+    html: &str,
+    resources: bool,
+    host: &dyn Host,
+    regions: &mut [Region],
+    check: bool,
+) -> Result<Written, RenderError> {
+    let p = out.join(path);
+    write_and_scan_file(&p, path, html, resources, host, regions, check)
+}
+
+fn write_and_scan_file(
+    p: &Path,
+    path: &str,
+    html: &str,
+    resources: bool,
+    host: &dyn Host,
+    regions: &mut [Region],
+    check: bool,
+) -> Result<Written, RenderError> {
+    std::fs::write(p, html).map_err(|e| RenderError::Site(format!("{}: {e}", p.display())))?;
     let normalised;
     let mut regions = regions;
     let text = if memchr::memchr(b'\r', html.as_bytes()).is_some() {

@@ -253,6 +253,7 @@ impl<'a> Parser<'a> {
         let folded = header.starts_with('>');
         let mut out = String::new();
         let mut blank = 0usize;
+        let mut prev_more = false;
         for (n, line) in self.lines[start..end].iter().enumerate() {
             if line.text.is_empty() {
                 blank += 1;
@@ -261,14 +262,13 @@ impl<'a> Parser<'a> {
             if line.indent < at {
                 return no("block scalar indentation");
             }
-            if folded && line.indent > at {
-                return no("more indented line of a folded scalar");
-            }
+            let more = line.indent > at;
             if n > 0 {
-                if folded && blank == 0 {
+                if folded && !prev_more && !more && blank == 0 {
                     out.push(' ');
                 } else {
-                    for _ in 0..(if folded { blank } else { blank + 1 }) {
+                    let nl = if folded && !prev_more && !more { blank } else { blank + 1 };
+                    for _ in 0..nl {
                         out.push('\n');
                     }
                 }
@@ -278,6 +278,7 @@ impl<'a> Parser<'a> {
             }
             out.push_str(line.text);
             blank = 0;
+            prev_more = more;
         }
         if !header.ends_with('-') && self.lines[end - 1].broken {
             out.push('\n');
@@ -406,6 +407,16 @@ fn double_quoted(s: &str) -> R<(Node, usize)> {
                 Some((_, 'n')) => out.push('\n'),
                 Some((_, 't')) => out.push('\t'),
                 Some((_, ' ')) => out.push(' '),
+                Some((_, 'u')) => {
+                    let mut code: u32 = 0;
+                    for _ in 0..4 {
+                        let Some((_, h)) = chars.next() else { return no("escape") };
+                        let Some(d) = h.to_digit(16) else { return no("escape") };
+                        code = (code << 4) | d;
+                    }
+                    let Some(ch) = char::from_u32(code) else { return no("escape") };
+                    out.push(ch);
+                }
                 _ => return no("escape"),
             },
             _ => out.push(c),
@@ -596,9 +607,18 @@ mod tests {
     #[test]
     fn declines_what_it_does_not_know() {
         for text in ["a: 1.5", "a: b\n  c", "a: b # c", "# c\na: b", "a: &x b", "a:\tb", "a: 2001-01-01", "a: [b,\n  c]",
-                     "a: 0x10", "a b: c", "a: |+\n  x", "a: \"\\u00e9\"", "- - a", "a: {b: c: d}", "a: [b?]"] {
+                     "a: 0x10", "a b: c", "a: |+\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]"] {
             assert!(parse(text).is_err(), "{text}");
         }
+    }
+
+    #[test]
+    fn unicode_escape_and_indented_folded_scalar() {
+        assert_eq!(parse("a: \"T\\u2080\"").unwrap(), Node::Map(vec![(s("a"), s("T\u{2080}"))]));
+        assert_eq!(
+            parse("a: >-\n  foo\n    bar\n\n  baz\n").unwrap(),
+            Node::Map(vec![(s("a"), s("foo\n  bar\n\nbaz"))])
+        );
     }
 
     #[test]

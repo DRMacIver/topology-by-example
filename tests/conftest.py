@@ -37,6 +37,14 @@ if os.environ.get("PYTEST_XDIST_WORKER"):
 # test_content.py and test_expand_open_problems.py in one process, against 30 collections and
 # 1.5 to 2 s with a young generation of 100000 (the same peak memory; measured 2026-12-20).
 # (A build of the site sets its own threshold while it renders and puts this one back.)
+# Avoid copying 201 vendored MathJax files into every synthetic test build's output directory;
+# test_site_is_self_contained unsets this to exercise the real copy.
+os.environ.setdefault("TBX_SITE_SYMLINK_VENDOR", "1")
+# On ephemeral CI runners, writing an incremental site cache wastes ~10s pickling state
+# that is discarded when the job ends.
+if os.environ.get("CI"):
+    os.environ.setdefault("TBX_SITE_CACHE", "0")
+
 gc.set_threshold(100_000, 20, 100)
 
 

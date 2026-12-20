@@ -14,7 +14,7 @@ use minijinja::value::Value;
 use minijinja::{Error, ErrorKind};
 use serde::Deserialize;
 
-use crate::engine::{write_and_scan_with, MathJax, Written};
+use crate::engine::{ensure_parent_dirs, write_and_scan_in_dir, MathJax, Written};
 use crate::mathtext::TexLint;
 use crate::notation::{notation_html, Tables};
 use crate::{Host, RenderError};
@@ -251,7 +251,7 @@ impl Renderer {
         })?;
         let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
         let written =
-            write_and_scan_with(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
+            write_and_scan_in_dir(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
         crate::engine::recycle(html);
         written
     }
@@ -283,6 +283,7 @@ impl Renderer {
         check: bool,
     ) -> Result<Vec<Written>, RenderError> {
         self.shared.tables.chars.write().unwrap().extend(batch.chars);
+        ensure_parent_dirs(out, batch.pages.iter().map(|p| p.path.as_str()))?;
         if parallel {
             // every template is compiled before the threads start
             for page in &batch.pages {

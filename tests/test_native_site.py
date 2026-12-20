@@ -485,10 +485,10 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         assert (got is None) == (not cells), tid
         assert got is None or got.__html__() == str(reference(cells, root)), tid
         compared += got is not None
-    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
+    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table, spaces)
 
 
-def _assert_reasons_match(site, table):
+def _assert_reasons_match(site, table, spaces=None):
     """The reason of every derived value, as the native table words it of its own grammar
     (``tbe_site::reasons``), is what ``Site.reason`` words; returns how many it worded."""
     from topology_by_example.site import views
@@ -497,15 +497,20 @@ def _assert_reasons_match(site, table):
         return 0
     host = views._CellHost(site)
     listed = set(site.property_order) | set(site.c.secondary_properties)
+    allowed_spaces = set(site.c.spaces) if spaces is None else (set(spaces) & set(site.c.spaces))
     worded = 0
-    for (sid, pid), cell in site.cell.items():
-        d = cell.derivation
-        if sid not in site.c.spaces or pid not in listed or d is None or d.asserted or cell.value == "independent":
-            continue
-        got = table.native_reason_of(sid, pid)
-        if got is not None:
-            assert tuple(got) == host.reason(sid, pid), (sid, pid)
-            worded += 1
+    for sid in allowed_spaces:
+        for pid in listed:
+            cell = site.cell.get((sid, pid))
+            if cell is None:
+                continue
+            d = cell.derivation
+            if d is None or d.asserted or cell.value == "independent":
+                continue
+            got = table.native_reason_of(sid, pid)
+            if got is not None:
+                assert tuple(got) == host.reason(sid, pid), (sid, pid)
+                worded += 1
     return worded
 
 
