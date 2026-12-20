@@ -52,6 +52,14 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+try:
+    from topology_by_example import _query as _NATIVE_QUERY
+except Exception:
+    _NATIVE_QUERY = None
+
+_NATIVE_SCAN_HEADERS = getattr(_NATIVE_QUERY, "scan_lean_headers", None)
+_NATIVE_PLAN_WAVES = getattr(_NATIVE_QUERY, "plan_ci_waves", None)
+
 IMPORT_LINE_RE = re.compile(
     rb"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)"
 )
@@ -243,9 +251,29 @@ def _build_graph(
     lines_map: dict[str, int] = {}
     timings = known_timings or {}
 
-    for m, p in mod_to_path.items():
-        imps, lines_map[m] = _file_imports_and_lines(p)
-        raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
+    if _NATIVE_SCAN_HEADERS is not None and len(mod_to_path) >= 32:
+        uncached: list[tuple[str, str, tuple[int, int]]] = []
+        for m, p in mod_to_path.items():
+            key = os.fspath(p)
+            st = os.stat(key)
+            stamp = (st.st_mtime_ns, st.st_size)
+            hit = _FILE_SCANS.get(key)
+            if hit is not None and hit[0] == stamp:
+                imps, lines_map[m] = hit[1], hit[2]
+                raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
+            else:
+                uncached.append((m, key, stamp))
+        if uncached:
+            scanned = _NATIVE_SCAN_HEADERS([key for _, key, _ in uncached])
+            for (m, key, stamp), (imps_list, nlines) in zip(uncached, scanned):
+                imps_f = frozenset(imps_list)
+                _FILE_SCANS[key] = (stamp, imps_f, nlines)
+                lines_map[m] = nlines
+                raw_deps[m] = {imp for imp in imps_f if imp in mod_to_path and imp != m}
+    else:
+        for m, p in mod_to_path.items():
+            imps, lines_map[m] = _file_imports_and_lines(p)
+            raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
 
     reachable: set[str] = set()
     stack = [m for m in root_globs if m in raw_deps]
@@ -1194,6 +1222,65 @@ def _plan_remaining_waves(
     """Auto-tune Waves ``start_wave .. W-1`` (up to ``max_waves`` total) for live ``speeds``."""
     if not rem0:
         return [], set(), {"mode": "empty_tail", "budget_s": 0.0, "md1": 0.0, "md": 0.0}
+
+    if _NATIVE_PLAN_WAVES is not None:
+        all_names = sorted(rem0 | done0 | base_merge_set)
+        idx_of = {u: i for i, u in enumerate(all_names)}
+        n = len(all_names)
+        deps_i = [[idx_of[v] for v in deps.get(u, ()) if v in idx_of] for u in all_names]
+        rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+        cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+        rcp_i = [float(rcp.get(u, 0.0)) for u in all_names]
+        rem0_i = [idx_of[u] for u in rem0]
+        done0_i = [idx_of[u] for u in done0]
+        base_merge_i = [idx_of[u] for u in base_merge_set]
+        k = len(worker_ids)
+        avg_s = sum(speeds) / max(k, 1)
+        budgets = [round(b_base * avg_s, 1) for b_base in (58.0, 62.0, 65.0, 68.0, 71.0, 74.0)]
+        fallback_b = round(90.0 * avg_s, 1)
+        rejoin_cands = list(silo_rejoin_candidates or ())
+        (
+            raw_waves,
+            raw_extra,
+            mode,
+            budget_s,
+            md1,
+            md,
+            est_score,
+            rejoin_pairs,
+            wave_rosters,
+        ) = _NATIVE_PLAN_WAVES(
+            deps_i,
+            rdeps_i,
+            cpu_i,
+            rcp_i,
+            rem0_i,
+            done0_i,
+            base_merge_i,
+            list(worker_ids),
+            [float(s) for s in speeds],
+            start_wave,
+            max_waves,
+            budgets,
+            fallback_b,
+            rejoin_cands,
+            float(elapsed_before_start),
+        )
+        waves_out = [
+            ([{all_names[x] for x in w} for w in wn], {all_names[x] for x in wd})
+            for wn, wd in raw_waves
+        ]
+        extra_merge = {all_names[x] for x in raw_extra}
+        meta: dict = {"mode": mode, "budget_s": budget_s}
+        if mode != "cp_first_fallback":
+            meta["md1"] = md1
+            meta["md"] = md
+        if est_score is not None:
+            meta["est_rem_score_s"] = est_score
+        if rejoin_pairs:
+            meta["silo_rejoin"] = dict(rejoin_pairs)
+            meta["_wave_rosters"] = wave_rosters
+        return waves_out, extra_merge, meta
 
     k = len(worker_ids)
     avg_s = sum(speeds) / max(k, 1)

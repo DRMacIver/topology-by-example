@@ -4,6 +4,7 @@
 //! and the Python test suite compares the two on the real content.
 
 pub mod cardinals;
+pub mod ci_shards;
 pub mod cosets;
 pub mod fingerprint;
 pub mod frontmatter;

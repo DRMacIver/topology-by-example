@@ -1345,3 +1345,101 @@ pub fn parse_lean_files(
     }
     Ok(out)
 }
+
+/// Parallel Lean header scanner (`tools/lean_ci_shards.py::_build_graph`).
+#[pyfunction]
+pub fn scan_lean_headers(
+    py: Python<'_>,
+    paths: Vec<String>,
+) -> PyResult<Vec<(Vec<String>, usize)>> {
+    py.detach(|| tbe_kernels::ci_shards::scan_lean_headers(&paths))
+        .map_err(PyValueError::new_err)
+}
+
+/// Native multi-budget wave planner (`tools/lean_ci_shards.py::_plan_remaining_waves`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn plan_ci_waves(
+    py: Python<'_>,
+    deps: Vec<Vec<u32>>,
+    rdeps: Vec<Vec<u32>>,
+    cpu: Vec<f64>,
+    rcp: Vec<f64>,
+    rem0: Vec<u32>,
+    done0: Vec<u32>,
+    base_merge: Vec<u32>,
+    worker_ids: Vec<String>,
+    speeds: Vec<f64>,
+    start_wave: usize,
+    max_waves: usize,
+    budgets: Vec<f64>,
+    fallback_budget: f64,
+    silo_rejoin_candidates: Vec<(String, f64, f64)>,
+    elapsed_before_start: f64,
+) -> PyResult<(
+    Vec<(Vec<Vec<u32>>, Vec<u32>)>,
+    Vec<u32>,
+    String,
+    f64,
+    f64,
+    f64,
+    Option<f64>,
+    Vec<(String, usize)>,
+    Vec<(Vec<String>, Vec<f64>)>,
+)> {
+    let graph = tbe_kernels::ci_shards::ShardGraph {
+        n: cpu.len(),
+        deps,
+        rdeps,
+        cpu,
+        rcp,
+    };
+    let res = py
+        .detach(|| {
+            graph.plan_remaining_waves(
+                &rem0,
+                &done0,
+                &base_merge,
+                &worker_ids,
+                &speeds,
+                start_wave,
+                max_waves,
+                &budgets,
+                fallback_budget,
+                &silo_rejoin_candidates,
+                elapsed_before_start,
+            )
+        })
+        .map_err(PyValueError::new_err)?;
+    Ok((
+        res.waves,
+        res.extra_merge,
+        res.mode.to_string(),
+        res.budget_s,
+        res.md1,
+        res.md,
+        res.est_rem_score_s,
+        res.silo_rejoin,
+        res.wave_rosters,
+    ))
+}
+
+/// Native 4-CPU simulator (`tools/lean_ci_shards.py::_sim_4cpu`).
+#[pyfunction]
+pub fn sim_ci_4cpu(
+    py: Python<'_>,
+    deps: Vec<Vec<u32>>,
+    cpu: Vec<f64>,
+    nodes: Vec<u32>,
+) -> PyResult<(f64, f64, f64)> {
+    let n = cpu.len();
+    let graph = tbe_kernels::ci_shards::ShardGraph {
+        n,
+        deps,
+        rdeps: vec![Vec::new(); n],
+        cpu,
+        rcp: vec![0.0; n],
+    };
+    py.detach(|| graph.sim_4cpu(&nodes, None))
+        .map_err(PyValueError::new_err)
+}
