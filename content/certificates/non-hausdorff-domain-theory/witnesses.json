@@ -5704,6 +5704,246 @@
     {
       "pattern": "00001000100111000000001",
       "recipe": "open-extension(closed-extension(he-dcpo))"
+    },
+    {
+      "pattern": "00000000000100010001000",
+      "recipe": "solution(tbe-op-6086)"
+    },
+    {
+      "pattern": "00000000000100010001001",
+      "recipe": "solution(tbe-op-6087)"
+    },
+    {
+      "pattern": "00000000000110010001000",
+      "recipe": "solution(tbe-op-6090)"
+    },
+    {
+      "pattern": "00000000000110010001001",
+      "recipe": "solution(tbe-op-6091)"
+    },
+    {
+      "pattern": "00000000100100010000000",
+      "recipe": "solution(tbe-op-6094)"
+    },
+    {
+      "pattern": "00000000100100010000001",
+      "recipe": "solution(tbe-op-6095)"
+    },
+    {
+      "pattern": "00000000100100010000100",
+      "recipe": "solution(tbe-op-6096)"
+    },
+    {
+      "pattern": "00000000100100010000101",
+      "recipe": "solution(tbe-op-6097)"
+    },
+    {
+      "pattern": "00000000100100010000110",
+      "recipe": "solution(tbe-op-6098)"
+    },
+    {
+      "pattern": "00000000100100010000111",
+      "recipe": "solution(tbe-op-6099)"
+    },
+    {
+      "pattern": "00000000100110010000000",
+      "recipe": "solution(tbe-op-6100)"
+    },
+    {
+      "pattern": "00000000100110010000001",
+      "recipe": "solution(tbe-op-6101)"
+    },
+    {
+      "pattern": "00000000100110010000100",
+      "recipe": "solution(tbe-op-6102)"
+    },
+    {
+      "pattern": "00000000100110010000101",
+      "recipe": "solution(tbe-op-6103)"
+    },
+    {
+      "pattern": "00000000100110010000110",
+      "recipe": "solution(tbe-op-6104)"
+    },
+    {
+      "pattern": "00000000100110010000111",
+      "recipe": "solution(tbe-op-6105)"
+    },
+    {
+      "pattern": "10000000000100010000000",
+      "recipe": "solution(tbe-op-6130)"
+    },
+    {
+      "pattern": "10000000000100010000001",
+      "recipe": "solution(tbe-op-6131)"
+    },
+    {
+      "pattern": "10000000000100010000100",
+      "recipe": "solution(tbe-op-6132)"
+    },
+    {
+      "pattern": "10000000000100010000101",
+      "recipe": "solution(tbe-op-6133)"
+    },
+    {
+      "pattern": "10000000000100010001000",
+      "recipe": "solution(tbe-op-6136)"
+    },
+    {
+      "pattern": "10000000000100010001001",
+      "recipe": "solution(tbe-op-6137)"
+    },
+    {
+      "pattern": "10000000000101010001000",
+      "recipe": "solution(tbe-op-6140)"
+    },
+    {
+      "pattern": "10000000000101010001001",
+      "recipe": "solution(tbe-op-6141)"
+    },
+    {
+      "pattern": "10000000000101010001110",
+      "recipe": "solution(tbe-op-6142)"
+    },
+    {
+      "pattern": "10000000000101010001111",
+      "recipe": "solution(tbe-op-6143)"
+    },
+    {
+      "pattern": "10000000000110010000000",
+      "recipe": "solution(tbe-op-6144)"
+    },
+    {
+      "pattern": "10000000000110010000001",
+      "recipe": "solution(tbe-op-6145)"
+    },
+    {
+      "pattern": "10000000000110010000100",
+      "recipe": "solution(tbe-op-6146)"
+    },
+    {
+      "pattern": "10000000000110010000101",
+      "recipe": "solution(tbe-op-6147)"
+    },
+    {
+      "pattern": "10000000000110010001000",
+      "recipe": "solution(tbe-op-6150)"
+    },
+    {
+      "pattern": "10000000000110010001001",
+      "recipe": "solution(tbe-op-6151)"
+    },
+    {
+      "pattern": "10000000000111010001000",
+      "recipe": "solution(tbe-op-6154)"
+    },
+    {
+      "pattern": "10000000000111010001001",
+      "recipe": "solution(tbe-op-6155)"
+    },
+    {
+      "pattern": "10000000000111010001110",
+      "recipe": "solution(tbe-op-6156)"
+    },
+    {
+      "pattern": "10000000000111010001111",
+      "recipe": "solution(tbe-op-6157)"
+    },
+    {
+      "recipe": "sum(finite-lower-query-cylinder, nat-top-scott)",
+      "pattern": "00000000000100010001110"
+    },
+    {
+      "recipe": "closed-extension(sum(finite-lower-query-cylinder, nat-top-scott))",
+      "pattern": "00000000000100010001111"
+    },
+    {
+      "recipe": "open-extension(sum(finite-lower-query-cylinder, nat-top-scott))",
+      "pattern": "00000000000110010001110"
+    },
+    {
+      "recipe": "closed-extension(open-extension(sum(finite-lower-query-cylinder, nat-top-scott)))",
+      "pattern": "00000000000110010001111"
+    },
+    {
+      "recipe": "sum(finite-lower-query-cylinder, real-line)",
+      "pattern": "10000000000100010000110"
+    },
+    {
+      "recipe": "closed-extension(sum(finite-lower-query-cylinder, real-line))",
+      "pattern": "10000000000100010000111"
+    },
+    {
+      "recipe": "finite-lower-query-cylinder",
+      "pattern": "10000000000100010001110"
+    },
+    {
+      "recipe": "closed-extension(finite-lower-query-cylinder)",
+      "pattern": "10000000000100010001111"
+    },
+    {
+      "recipe": "open-extension(sum(finite-lower-query-cylinder, real-line))",
+      "pattern": "10000000000110010000110"
+    },
+    {
+      "recipe": "closed-extension(open-extension(sum(finite-lower-query-cylinder, real-line)))",
+      "pattern": "10000000000110010000111"
+    },
+    {
+      "recipe": "open-extension(finite-lower-query-cylinder)",
+      "pattern": "10000000000110010001110"
+    },
+    {
+      "recipe": "closed-extension(open-extension(finite-lower-query-cylinder))",
+      "pattern": "10000000000110010001111"
+    },
+    {
+      "pattern": "00001000000100010000000",
+      "recipe": "sum(lift-hull, nat-top-scott)"
+    },
+    {
+      "pattern": "00001000000100010000001",
+      "recipe": "sum(cofinite-layer(lift-hull), nat-top-scott)"
+    },
+    {
+      "pattern": "00001000000110010000000",
+      "recipe": "sum(compact-lift-hull, nat-top-scott)"
+    },
+    {
+      "pattern": "00001000000110010000001",
+      "recipe": "sum(cofinite-layer(compact-lift-hull), nat-top-scott)"
+    },
+    {
+      "pattern": "10001000000100010000000",
+      "recipe": "sum(lift-hull, sierpinski-space)"
+    },
+    {
+      "pattern": "10001000000100010000001",
+      "recipe": "sum(cofinite-layer(lift-hull), sierpinski-space)"
+    },
+    {
+      "pattern": "10001000000110010000000",
+      "recipe": "sum(compact-lift-hull, sierpinski-space)"
+    },
+    {
+      "pattern": "10001000000110010000001",
+      "recipe": "sum(cofinite-layer(compact-lift-hull), sierpinski-space)"
+    },
+    {
+      "pattern": "11001000000100010000000",
+      "recipe": "lift-hull"
+    },
+    {
+      "pattern": "11001000000100010000001",
+      "recipe": "cofinite-layer(lift-hull)"
+    },
+    {
+      "pattern": "11001000000110010000000",
+      "recipe": "compact-lift-hull"
+    },
+    {
+      "pattern": "11001000000110010000001",
+      "recipe": "cofinite-layer(compact-lift-hull)"
     }
   ]
 }

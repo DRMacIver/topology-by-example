@@ -9,8 +9,8 @@ cover.
 \section{What Is Already Complete}
 
 Before examining the unresolved frontier, it is worth emphasising how much of
-the non-Hausdorff landscape is already $100\%$ settled in $\ZFC$ inside our
-Lean~4 certificate:
+the non-Hausdorff landscape is already settled in $\ZFC$ by the
+verified constructions and implications:
 \begin{itemize}
   \item \textbf{Zero unresolved pairs:} Every one of the $1{,}012$ signed
     pairs across the twenty-three properties is either excluded by a
@@ -119,19 +119,121 @@ to find one such summand where that property fails. This reduces a search
 over sums of arbitrary length to a finite covering problem whenever the
 list of available examples is finite.
 
-The remaining cases divide into four groups. The largest consists
-of $56$ coherent core-compact spaces sought without local compactness.
-For $d$-spaces, either countability or first countability together with
-coherence and core compactness forces local compactness. Removing the
-$d$-space assumption leaves even some countable cases unsettled.
+The finite lower Vietoris construction accounts for the last
+twelve cases outside the class of $d$-spaces. Take the nonempty finite
+subsets of a different countable second-countable cylinder space. Its
+points are labelled binary words with rational heights. Impose the open
+conditions that a set must meet each of finitely many prescribed opens.
+Union is continuous. For compact saturated families $K,L$ their
+intersection is the image of $K\times L$ under union, proving coherence.
+The infinite ground space is $T_1$, so the specialisation order is
+inclusion. An increasing chain of finite sets with infinite union has
+no upper bound in this hyperspace.
 
-A further eight profiles ask for countable coherent locally compact
-$T_D$ spaces without a compact open basis. Eight more ask for
-first-countable coherent Scott dcpos that fail both core compactness
-and well-filteredness.
+Here a path encodes a proposed compact neighbourhood of the root
+singleton. A query asks whether some member of the family has all its
+points outside the accumulated finite set supported inside a prescribed
+cylinder and above a prescribed height. Failed queries allow points to be added without
+containing such a member. Persistent success imposes a family of closed
+constraints directed downwards under inclusion. The complementary open
+hit conditions are directed upwards. No one of them covers the proposed
+compact neighbourhood. Compactness would therefore give a member satisfying
+all the closed constraints, entirely in the union of the finite sets accumulated over all stages.
+This is impossible. Core compactness survives because each path still admits
+arbitrarily deep words supported on that path in every open interval of heights.
 
-The last twelve ask for locally compact non-sober Scott dcpos.
-He's example is neither coherent nor first countable. Its variants
-realise all four choices of compactness and the Baire property in
-that case. The unresolved profiles require coherence, first
-countability, or both. Second countability would imply sobriety.
+The hyperspace is countable, second countable and $T_D$. A sum with the
+real line removes countability. Alternatively a sum with the Scott chain
+$\omega+1$ removes $T_D$. For each of the three examples the open
+extension gives compactness, and the closed extension gives the Baire
+property. This supplies four choices in each case.
+
+\subsection{A different source of coherence}
+
+In a $T_1$ space every set is saturated. If every subset of a compact
+set is compact, coherence follows at once. To combine this with failure
+of local compactness, one can arrange that all compact sets are countable
+and all nonempty open sets uncountable. This is the route taken by the
+ultrafilter lift space.
+
+Its points are well-founded trees with a rational height in $(0,1)$
+and a real tag at every vertex. A new root may carry any sequence
+of children and any ultrafilter on their indices. The real tags give
+uncountably many choices for the new root. A lift is valid when the
+children are distinct, the ultrafilter is free and, on one of its members,
+the children's heights have a common bound strictly below the root height.
+Close a set of points under these lifts, allowing the children
+to belong to the growing set on a member of the ultrafilter. The resulting
+hull records a choice of possible limits.
+
+The topology starts with strict lower rays in height and allows the
+deletion of finitely many points and finitely many selected hulls.
+The selection includes the hull of every countably infinite set at
+a fixed height and the hulls of its infinite subsets. If a compact set
+contained such a level set, each free ultrafilter on it would have a
+limit in the compact set. Disjoint pieces of the level set have
+disjoint closed hulls, so distinct ultrafilters force distinct limits
+higher up. Consider the supremum of the heights at which the compact
+set has infinitely many points. We also close the hulls of countably
+infinite sets whose heights converge cofinitely to their supremum,
+allowing equality. Applying the same argument at this supremum rules
+out any infinite level in a compact set. The maximal family selected
+in Sections~3 and~7 of TBE-J-00101 also controls heights approaching
+a level from above. It ensures that every sequence in a compact set has a
+cluster point among its own terms. Countability then gives hereditary
+compactness. The lifts supply enough limits for lowering a cutoff to
+give a way-below neighbourhood.
+
+Two operations separate compactness from the Baire property. Adjoin
+one point with cofinite neighbourhoods and keep the old space open.
+Every set containing that point is compact. If the intersection of two compact sets misses the new point,
+at least one of the sets is compact in the old space. Hereditary compactness now gives coherence. Alternatively,
+adjoin a disjoint copy of the reals and require each nonempty open set
+to have open trace on the old space and cofinite trace on the new layer.
+The layer makes the extension Baire. Compactness of any subset is
+equivalent to compactness of its old trace, since the old part is closed
+and a single nonempty open set covers all but finitely many new points.
+Applying this to either example gives four $T_1$ spaces. Sums with the
+Sierpiński space and with the Scott chain $\omega+1$ give two further
+sets of four with weaker separation.
+
+\subsection{Where the Scott topology intervenes}
+
+In a $W$-space the neighbourhood player has a winning strategy at each
+point $x$. The player chooses successive neighbourhoods of $x$ so that
+whatever point the opponent selects from each, the replies converge
+to $x$. Two simultaneous strategies, at two limits of an ultrafilter
+missing its limit set, allow a common sequence of replies with no
+term a cluster point. At each step one can require the reply to be a
+nonlimit and exclude a neighbourhood of each earlier term.
+
+If the two limits have no common upper limit, the intersection of their
+upper cones is compact by coherence and misses the limit set. A finite
+cover by open sets outside the ultrafilter gives a closed member $C$ of
+the ultrafilter missing that intersection. Require every reply to lie
+in $C$. Adjoining either limit to the range of the sequence gives a
+compact set. Intersect their two saturations with $C$. This compact
+set contains the sequence, so contains a cluster point. That point
+cannot lie above a term, since the term would then be a cluster point.
+Thus it lies above both limits, contradicting the choice of $C$.
+This argument leads to local compactness for coherent core-compact
+$d$-spaces with the game property, as shown in TBE-J-00095.
+
+For a first-countable coherent core-compact dcpo with the Scott topology
+one can go further and prove sobriety. In an irreducible closed set $A$
+choose two points and decreasing countable open local bases at them.
+Local compactness and irreducibility give a sequence of compact sets
+meeting $A$, each inside the corresponding two basic neighbourhoods,
+each meeting $A$ in its interior and containing the next compact set
+in its interior. The nested intersection theorem for first-countable
+coherent Scott dcpos gives a common point in $A$. This is an upper bound
+of the chosen pair. Thus $A$ is directed and is the closure of its
+supremum.
+
+All \DTNumUnresolved{} remaining cases ask for Scott dcpos failing
+well-filteredness. Eight are coherent and first countable but fail
+core-compactness. Four are coherent and core-compact but fail local
+compactness. Of the eight locally compact cases, four require coherence
+without first countability and four require first countability without
+coherence. He's example has neither property. The argument above
+excludes their conjunction.
