@@ -3927,11 +3927,11 @@ def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[st
             return row
         axioms_t: tuple[str, ...] = ()
     else:
-        raw_reqs = space_requirements(c, sid)
+        raw_reqs = () if (sp is not None and not sp.requires and not sp.args) else space_requirements(c, sid)
         if not axioms and not raw_reqs:
             axioms_t = ()
         else:
-            raw_tuple = tuple(axioms) if not raw_reqs else (*axioms, *raw_reqs)
+            raw_tuple = (axioms if type(axioms) is tuple else tuple(axioms)) if not raw_reqs else (*axioms, *raw_reqs)
             acache = _axiom_cache(c)
             ctbl = acache["closure_of"]
             cached_t = ctbl.get(raw_tuple)
@@ -4489,7 +4489,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     if len(c.spaces) >= 32:
         prefetch_space_rows(c, c.spaces)
     if (c.root / "cardinals.yaml").exists():
-        from .cardinals import INPUTS, premises, profile, read_computations
+        from .cardinals import INPUTS, prefetch_profiles, premises, profile, read_computations
 
         for pid in sorted(INPUTS):
             if pid not in c.properties or not c.properties[pid].lean:
@@ -4497,8 +4497,10 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if not problems:
             try:
                 direct = read_computations(c)
-                for sid, items in direct.items():
-                    profile(premises(c, sid), items)
+                contexts = [(premises(c, sid), items) for sid, items in direct.items()]
+                prefetch_profiles(contexts)
+                for facts, items in contexts:
+                    profile(facts, items)
             except (ValueError, yaml.YAMLError) as exc:
                 problems.append(f"cardinals.yaml: {exc}")
     root_prefix = str(c.root) + os.sep
@@ -4805,12 +4807,14 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for msg in row.contradictions:
             problems.append(f"spaces/{sid}: asserted values contradict the theorems: {msg}")
         for pid, v in c.spaces[sid].values.items():
-            d = row.derivations.get(pid)
-            if v.value == "unknown" and d is not None:
-                problems.append(f"spaces/{sid}/{pid}.md: recorded as unknown, but {d.theorem} derives it")
-            if v.value == "independent" and d is not None:
-                problems.append(f"spaces/{sid}/{pid}.md: independent, but {d.theorem} derives it in ZFC")
-            if v.value == "independent":
+            if v.value == "unknown":
+                d = row.derivation(pid)
+                if d is not None:
+                    problems.append(f"spaces/{sid}/{pid}.md: recorded as unknown, but {d.theorem} derives it")
+            elif v.value == "independent":
+                d = row.derivation(pid)
+                if d is not None:
+                    problems.append(f"spaces/{sid}/{pid}.md: independent, but {d.theorem} derives it in ZFC")
                 for k, cs in enumerate(v.cases, start=1):
                     if not cs.axioms or _contradictory(c, cs.axioms):
                         continue
@@ -5598,24 +5602,35 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
 
 
 def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...], minimum: int,
-                     seen: frozenset = frozenset()) -> bool:
+                     seen: frozenset = frozenset(), memo: dict | None = None) -> bool:
     """Is the value of ``prop`` in the row of ``space`` under ``axioms`` derived, at status rank
     ``minimum`` at least, by implications and transfer theorems from recorded values?"""
     key = space, prop
     if key in seen or space not in c.spaces:
         return False
     branch = space_row(c, space, axioms)
+    if memo is not None:
+        mkey = (space, prop, axioms, minimum)
+        hit = memo.get(mkey)
+        if hit is not None and hit[0] is branch:
+            return hit[1]
     d = branch.derivation(prop)
     if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
-        return False
-    if d.asserted:
-        return True
-    theorem = c.theorems.get(d.theorem)
-    if theorem is None or theorem.kind not in ("implication", "transfer"):
-        return False
-    return all(_reconstructible(c, subj, p, axioms, minimum, seen | {key})
-               and (k := space_row(c, subj, axioms).known(p)) is not None and k[0] == value
-               for subj, p, value in d.premises)
+        ok = False
+    elif d.asserted:
+        ok = True
+    else:
+        theorem = c.theorems.get(d.theorem)
+        if theorem is None or theorem.kind not in ("implication", "transfer"):
+            ok = False
+        else:
+            next_seen = seen | {key}
+            ok = all(_reconstructible(c, subj, p, axioms, minimum, next_seen, memo)
+                     and (k := space_row(c, subj, axioms).known(p)) is not None and k[0] == value
+                     for subj, p, value in d.premises)
+    if memo is not None and (ok or not seen):
+        memo[(space, prop, axioms, minimum)] = (branch, ok)
+    return ok
 
 
 def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[DerivedCase, ...]:
@@ -5723,12 +5738,13 @@ def _space_cases(c: Content, sid: str, row: Row, ac: dict | None = None) -> dict
         if branches is None:
             continue
         literals = (aid, '~' + aid)
+        recon_memo = ac.setdefault("reconstructible", {})
         # (the properties the two rows decide differently: few, of hundreds)
         for pid in _differing(c, *branches):
             if pid in settled or pid in values or row.known(pid) is not None:
                 continue
             ds = [branch.derivation(pid) for branch in branches]
-            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status])
+            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status], memo=recon_memo)
                        for a, d in zip(literals, ds)):
                 continue
             pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))

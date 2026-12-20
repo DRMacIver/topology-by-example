@@ -1140,12 +1140,21 @@ class Site:
         if n_workers <= 1 or len(all_sids) <= 4:
             buckets = [all_sids]
         else:
-            # Balance sparse studies (heaviest) and regular studies round-robin across workers.
-            sparse_sids = [sid for sid in all_sids if self.full.slices[sid].sparse is not None]
-            dense_sids = [sid for sid in all_sids if self.full.slices[sid].sparse is None]
-            ordered = sparse_sids + dense_sids
-            buckets = [ordered[k::n_workers] for k in range(n_workers)]
-            buckets = [b for b in buckets if b]
+            # Balance studies heaviest-first (LPT) across workers by witness/property weight
+            # so large sparse studies like homeomorphism-groups don't cluster in one bucket.
+            def _study_weight(sid: str) -> int:
+                sl = self.full.slices[sid]
+                if sl.sparse is not None:
+                    return 200 + len(sl.sparse.manifest.get("witnesses", ())) + len(sl.sparse.conditional_recipes) * 10
+                return 20 + len(sl.properties) * 5
+
+            buckets = [[] for _ in range(n_workers)]
+            loads = [0] * n_workers
+            for sid in sorted(all_sids, key=lambda s: (-_study_weight(s), s)):
+                k = min(range(n_workers), key=loads.__getitem__)
+                buckets[k].append(sid)
+                loads[k] += _study_weight(sid)
+            buckets = [sorted(b) for b in buckets if b]
 
         def make_task(chunk: list[str]):
             def task():
@@ -7555,13 +7564,15 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                              + "\n  ".join(problems))
 
         if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
-            # Warm the solutions cache once before forking so validate_content, _studies_aside,
-            # and catalogue() share the parsed awards via copy-on-write instead of each re-reading
-            # thousands of YAML files.
+            # Warm the solutions and reconstruction catalogue-target caches once before forking so
+            # validate_content, _studies_aside, and catalogue() share the parsed awards and mined
+            # targets via copy-on-write instead of each re-reading thousands of files.
             try:
                 from ..open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
                 if DEFAULT_SOLUTIONS_PATH.is_dir():
                     load_solutions(DEFAULT_SOLUTIONS_PATH)
+                from ..reconstruction import catalogue_targets
+                catalogue_targets(c)
             except Exception:  # noqa: BLE001
                 pass
             # the rows in ZFC, which validation and every process of the model read, are derived
