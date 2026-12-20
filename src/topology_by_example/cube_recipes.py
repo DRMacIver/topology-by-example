@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from functools import cache
+
 from .content import parse_expr, space_requirements, space_row
 from .finite_sums import EMPTY, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
 from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
@@ -194,6 +196,10 @@ def replay(engine, certificate):
     """
     if "group_axes" in certificate:
         return _replay_groups(engine, certificate)
+    return _replay_sum(engine, certificate, ())[0]
+
+
+def _replay_sum(engine, certificate, extras):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
     if set(certificate) - {"preserve"} != {base, "changes"} or not isinstance(certificate["changes"], dict):
@@ -214,10 +220,14 @@ def replay(engine, certificate):
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
-    named = _inputs(engine, [certificate[base], *certificate["changes"].values()])
+    if extras and len(preserve) != 1:
+        raise ValueError("extra suppliers require exactly one preserved coordinate")
+    named = _inputs(engine, [certificate[base], *certificate["changes"].values(), *extras])
 
     repeated = None
-    for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
+
+    def checked_row(recipe, *, marker=False):
+        nonlocal repeated
         expr = parse_expr(recipe)
         row, moves, absorbs_double = _evaluate(engine, named, expr)
         if row.get(EMPTY) is not False:
@@ -226,15 +236,64 @@ def replay(engine, certificate):
             if not absorbs_double or (repeated is not None and expr != repeated):
                 raise ValueError(f"missing compact-open sum evidence: {recipe}")
             repeated = expr
-        if marked and not (_marker(row) if change is None else _usable(row, moves)):
+        if marked and not (_marker(row) if marker else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
+        return row
+
+    for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
+        row = checked_row(recipe, marker=change is None)
         for p, neutral in laws.items():
             if row.get(p) != (neutral != (p == change)):
                 raise ValueError(f"missing or incorrect sign for {p} in {recipe}")
+    costs = {}
+    for recipe in extras:
+        row = checked_row(recipe)
+        if not laws.keys() <= row.keys():
+            raise ValueError(f"incomplete signs for {recipe}")
+        axis = preserve[0]
+        if row[axis] == laws[axis]:
+            raise ValueError(f"{recipe} does not change {axis}")
+        costs[recipe] = frozenset(p for p in certificate["changes"] if row[p] != laws[p])
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
-    return result
+    return result, costs
+
+
+def _upward_count(dimension, costs):
+    """Count subsets containing at least one required set, splitting only on its support."""
+    @cache
+    def visit(n, family):
+        if not family:
+            return 0
+        if frozenset() in family:
+            return 1 << n
+        p = next(iter(next(iter(family))))
+        return (visit(n - 1, frozenset(s for s in family if p not in s))
+                + visit(n - 1, frozenset(s - {p} for s in family)))
+
+    return visit(dimension, frozenset(costs))
+
+
+def replay_cover(engine, certificate, extras):
+    """Check the part of the opposite face reached by extra summands.
+
+    Each extra changes the preserved sign. Its other changes are compulsory,
+    and the original singleton suppliers add any further changes. Taking
+    multiple extras cannot reach anything beyond this union. HFPP, when
+    present, remains free by the same marker argument on both faces.
+    """
+    if not extras or "group_axes" in certificate:
+        raise ValueError("expected extra suppliers for a sum certificate")
+    neutral, costs = _replay_sum(engine, certificate, extras)
+    size = 1 << len(neutral)
+    gain = _upward_count(len(neutral), costs.values())
+    return neutral, {
+        "axis": certificate["preserve"][0],
+        "required_changes": {recipe: sorted(cost) for recipe, cost in costs.items()},
+        "covered": size + gain,
+        "uncovered": size - gain,
+    }
 
 
 def _close(theory, inputs):

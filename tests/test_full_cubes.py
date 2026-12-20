@@ -7,7 +7,9 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_recipes import COMPACT_OPEN, group_laws, matrix, replay
+from topology_by_example.cube_recipes import (
+    COMPACT_OPEN, _upward_count, group_laws, matrix, replay, replay_cover,
+)
 from topology_by_example.finite_sums import HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
@@ -16,6 +18,14 @@ from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_t
 def subsets(items):
     for i in range(len(items) + 1):
         yield from combinations(items, i)
+
+
+def test_opposite_face_overlap():
+    # Every family on three axes, with another two axes always free.
+    supports = [frozenset(s) for s in subsets(range(3))]
+    for family in subsets(supports):
+        expected = sum(any(s <= row for s in family) for row in supports)
+        assert _upward_count(5, family) == 4 * expected
 
 
 def brute(rows, indices):
@@ -219,6 +229,30 @@ def test_catalogue_cube_replays(real_content):
         assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
         extended = json.loads((directory / "cube27.json").read_text())
         assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
+        semilocal = json.loads((directory / "cube28.json").read_text())
+        assert replay(engine, semilocal) == neutral | {
+            COMPACT_OPEN: True, "semilocally-contractible": True,
+        }
+        radial = json.loads((directory / "radial28.json").read_text())
+        cylinder = semilocal["changes"]["contains-beta-nat"]
+        power = "open-extension(scott-power-chain)"
+        free, cover = replay_cover(engine, radial, [cylinder, power])
+        expected = neutral | {
+            COMPACT_OPEN: True, "pseudoradial": True, "semilocally-contractible": True,
+        }
+        del expected["contains-beta-nat"]
+        assert free == expected
+        assert cover == {
+            "axis": "contains-beta-nat",
+            "required_changes": {
+                cylinder: ["pseudoradial"], power: ["alpha-3", "countable-dimensional"],
+            },
+            "covered": 13 * 2**25, "uncovered": 3 * 2**25,
+        }
+        with pytest.raises(ValueError, match="does not change contains-beta-nat"):
+            replay_cover(engine, radial, ["closed-square"])
+        with pytest.raises(ValueError, match="exactly one preserved"):
+            replay_cover(engine, semilocal, [power])
         # The proof requires an infinite discrete *first* factor. The swapped
         # product has the same signs but lacks this particular evidence.
         extended["changes"]["finitely-generated-homology"] = "product(real-line,discrete-naturals)"
