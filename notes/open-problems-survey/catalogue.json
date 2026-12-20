@@ -93307,7 +93307,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 2.2.3 (left topology T_p), Sec. 2.2, p. 109",
       "axioms_or_forcing_note": "ZFC (if such a topology is extremally disconnected, it relates directly to Malykhin's theorem requiring an open Boolean subgroup).",
-      "status_notes": "Arhangel’skii–Tkachenko 2.2.3 asks about an arbitrary infinite discrete group and allows either of the two topologies. This entry isolates the left variant. The issue reports a refutation for the integer group.",
+      "status_notes": "As suggested in the report on Arhangel’skii and Tkachenko’s Problem 2.2.3, the integers give a counterexample. One ray from zero belongs to the free ultrafilter and is open in the left topology. Continuity of inversion would make the other ray open too, isolating zero. But every neighbourhood of zero belongs to the free ultrafilter. The right topology is treated in TBE-OP-3550.",
       "rank": 3221,
       "id": "TBE-OP-3221"
     },
@@ -102473,7 +102473,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 2.2.3 (right topology T'_p), Sec. 2.2, p. 109",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Arhangel’skii–Tkachenko 2.2.3 asks about an arbitrary infinite discrete group and allows either of the two topologies. This entry isolates the right variant. The issue reports a refutation for the integer group.",
+      "status_notes": "The integer counterexample reported for Arhangel’skii and Tkachenko’s Problem 2.2.3 applies to the right topology as well. Commutativity identifies it with the left topology, for which the two rays from zero obstruct continuity of inversion as in TBE-OP-3221.",
       "rank": 3550,
       "id": "TBE-OP-3550"
     },
@@ -117412,7 +117412,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 5 (Debs), Problem 7.5(b), p. 223",
       "axioms_or_forcing_note": "ZFC strengthening of Problem 7.5(a) inside an ambient separable Rosenthal compactum.",
-      "status_notes": "Debs includes the fixed-ambient variant in the printed statement. That variant fails if the original compactum is the whole nonempty ambient space. TBE-OP-3026 is the preceding question, with the ambient extension to be chosen.",
+      "status_notes": "The fixed-ambient variant in Debs’s Problem 7.5(a) fails for a one-point space taken as its own ambient compactum. Any intermediate extension has empty complement, which cannot be dense. TBE-OP-3026 asks about choosing the ambient extension.",
       "rank": 4082,
       "id": "TBE-OP-4088"
     },
