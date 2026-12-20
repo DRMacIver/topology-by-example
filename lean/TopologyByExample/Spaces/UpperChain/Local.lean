@@ -66,17 +66,23 @@ theorem not_pseudo (h : ¬RadialMore.Pseudo K) : ¬RadialMore.Pseudo (Point K) :
   fun _ ↦ h (RadialMore.Pseudo.of_closedEmbedding (lowerEmbedding (K := K)))
 
 /-- The compact-open homeomorphism group is controlled by the two invariant parts. -/
-theorem compactOpen_of_base [Nonempty K] [T1Space K] [CompactOpenHomeoGroup K] :
+theorem compactOpen_of_invariant [CompactOpenHomeoGroup K]
+    (inv : ∀ (e : Point K ≃ₜ Point K) (z : Point K), e z ∈ range ι₀ ↔ z ∈ range ι₀) :
     CompactOpenHomeoGroup (Point K) := by
   have : CompactOpenHomeoGroup NatTopScottSpace := compactOpen_of_noetherian
-  have inv (e : Point K ≃ₜ Point K) (z : Point K) : e z ∈ range ι₀ ↔ z ∈ range ι₀ := by
-    rw [lower_iff, lower_iff, ← image_singleton, e.isClosed_image]
   refine HomeoGroups.compactOpenHomeoGroup_of_saturated_cover lowerEmbedding.isEmbedding
     upperEmbedding.isEmbedding cover (fun h _ ↦ lowerEmbedding.isCompact_preimage h)
     (fun _ _ ↦ NoetherianSpace.isCompact _) inv ?_
   have he : range ι₁ = (range ι₀)ᶜ := by ext z; cases z <;> simp
   intro e z
   rw [he, mem_compl_iff, mem_compl_iff, inv]
+
+/-- A nonempty T₁ lower layer is the set of closed points. -/
+theorem compactOpen_of_base [Nonempty K] [T1Space K] [CompactOpenHomeoGroup K] :
+    CompactOpenHomeoGroup (Point K) := by
+  apply compactOpen_of_invariant
+  intro e z
+  rw [lower_iff, lower_iff, ← image_singleton, e.isClosed_image]
 
 /-- A compact Hausdorff lower layer has a topological homeomorphism group. -/
 theorem compactOpen [Nonempty K] [CompactSpace K] [T2Space K] :
