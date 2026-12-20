@@ -31,6 +31,9 @@ unmarked side. Positive numbers of figure-eights and isolated points
 give the same disjunctive changes for all multiplicities. They adjust
 Euler characteristic by any integer before doubling the sum. See
 Theorems/EulerCorrection.lean.
+
+Finally, connected_images counts projections copied to connected spaces
+and deducts a bound on possible overlaps with the marker-only outputs.
 """
 
 from __future__ import annotations
@@ -365,6 +368,7 @@ def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozense
 def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_rules=(),
                       named=(), conditional=False):
     """Compare the preferred projection with previous winners on the current inputs."""
+    from .connected_images import connected_images, extra_profiles, project
     from .sum_witnesses import (
         CH_CONTEXT, _context_theory, construction_batches, disjoint_under_not_ch,
         extension_product_batches, guarded_batches, require_uncountable,
@@ -425,6 +429,18 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
             euler_index = len(cases)
             cases.append((correction, False))
     sizes = [len(rows) for rows, _ in cases]
+    images = list(connected_images(engine, target, laws)) if split else []
+    image_cases = [(_compact(project(cases[0][0], laws, image)), False) for image in images]
+    # Charge every distinct marker signature on each projection *before*
+    # compaction. One representative per signature works for every use of
+    # this marker in that matrix. The fine group layers can use new markers.
+    marker_caps = {}
+    if images:
+        for keep, (i, use_marker) in keeps.items():
+            # Each layer has four matrices, ending with the fine marked
+            # one. The first marked matrix precedes the layers.
+            indices = range(i + 1, i + 2 + 4 * layers, 4) if use_marker else ()
+            marker_caps[keep] = sum(row.endswith("1") for k in indices for row in cases[k][0])
     cases = [(_compact(rows), marker) for rows, marker in cases]
     # Only the unrestricted branches use adaptive counting. Each fully
     # certified coarse group output has its own leaf. Replace that leaf by
@@ -450,7 +466,8 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
     # On small alphabets preserve the exact portable semantics. The native
     # decision tree is a lower bound, and can change as the pool grows.
     use_tree = len(full) > 24
-    adaptive_counts = count_matrices(adaptive, adaptive=use_tree)
+    results = count_matrices(adaptive + image_cases, adaptive=use_tree)
+    adaptive_counts, image_counts = results[:len(adaptive)], results[len(adaptive):]
     counts = adaptive_counts[:branches] + count_matrices(cases[branches:])
     best, info, conditional_count = 0, {}, 0
     for keep, (i, use_marker) in keeps.items():
@@ -475,6 +492,10 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
         if keep == full and len(adaptive_counts) > branches:
             # Each ZFC refinement remains valid in the first context.
             conditional_count = sum(adaptive_counts[branches:]) + sum(refinements) + euler
+        # The guarded pool may have additional markers. Only the ZFC
+        # count below uses the cap on unconditional markers.
+        gain = extra_profiles(images, image_counts, marker_caps[keep]) if images else 0
+        total += gain
         if total > best:
             best = total
             info = dict(ao_props=len(keep), uniq_seeds=sizes[i], sum_semilattice=total,
@@ -482,6 +503,10 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
                         group_refinements=refinements)
             if euler:
                 info["euler_refinement"] = euler
+            if images:
+                info["connected_images"] = dict(zip((im.name for im in images), image_counts))
+                info["marker_cap"] = marker_caps[keep]
+                info["connected_gain"] = gain
     if conditional:
         info["conditional_count"] = max(best, conditional_count)
     return best, info

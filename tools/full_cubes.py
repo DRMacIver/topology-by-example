@@ -1,0 +1,92 @@
+"""Search for full ZFC projections or replay a short certificate. See notes/full-cubes."""
+
+import argparse
+from dataclasses import replace
+import json
+from pathlib import Path
+
+from topology_by_example.content import load_content
+from topology_by_example.cube_recipes import matrix, replay
+from topology_by_example.finite_sums import HFPP, sum_laws
+from topology_by_example.full_cubes import Frontier, Pool, contexts
+from topology_by_example.profile_clauses import irredundant_prefix
+from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay", type=Path, help="verify a certificate without search")
+    parser.add_argument("--save", type=Path, help="save a verified construction certificate")
+    parser.add_argument("--expanded", action="store_true", help="include short compositions")
+    parser.add_argument("--marked", action="store_true", help="also switch HFPP")
+    parser.add_argument("--require", nargs="+", default=[], help="grow this set of sum properties")
+    parser.add_argument("--preserve", nargs="+", default=[], help="hold these sum properties neutral")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--restarts", type=int, default=16)
+    parser.add_argument("--swaps", type=int, default=100)
+    parser.add_argument("--nodes", type=int, default=0, help="branch-and-bound node budget")
+    parser.add_argument("--frontier", action="store_true", help="classify all possible additions")
+    parser.add_argument("--pairs", action="store_true", help="bound extensions using pair conflicts")
+    parser.add_argument("--samples", type=int, default=64, help="extra random rows per sign")
+    parser.add_argument("--defer", type=Path, help="JSON list of property sets to park in the frontier")
+    args = parser.parse_args()
+    if args.replay and (args.require or args.preserve or args.marked or args.expanded):
+        parser.error("replay takes its coordinates and recipes from the certificate")
+    if args.samples < 0 or (args.defer or args.pairs) and not args.frontier:
+        parser.error("samples must be nonnegative and --defer and --pairs require --frontier")
+    c = load_content(study_manifests=False)
+    if c.problems:
+        raise ValueError(c.problems)
+    theory = extract_theory_cnf(c)
+    theory = replace(theory, zfc_clauses=irredundant_prefix(theory.zfc_clauses))
+    report = {}
+    pool = None
+    with OperatorEngine(c, theory) as engine:
+        if args.replay:
+            certificate = json.loads(args.replay.read_text())
+        else:
+            laws = sum_laws(engine, theory.all_props)
+            if args.marked:
+                laws = {p: v for p, v in laws.items() if p != HFPP and c.properties[p].lean_invariant}
+            if set(args.require + args.preserve) - laws.keys():
+                parser.error("required and preserved properties must have the selected sum laws")
+            if set(args.require).intersection(args.preserve):
+                parser.error("a coordinate cannot be both required and preserved")
+            preserve = {p: laws.pop(p) for p in dict.fromkeys(args.preserve)}
+            rows, labels = matrix(engine, laws, marked=args.marked, expanded=args.expanded,
+                                  preserve=preserve)
+            pool = Pool(tuple(laws), rows, marked=args.marked)
+            cube, visited, complete = pool.search(required=args.require, seed=args.seed,
+                                                  restarts=args.restarts, swaps=args.swaps,
+                                                  nodes=args.nodes)
+            certificate = cube.certificate(labels, marked=args.marked)
+            if preserve:
+                certificate["preserve"] = list(preserve)
+            report.update(columns=len(laws), inputs=len(rows), nodes=visited,
+                          exhaustive_in_pool=complete)
+        neutral = replay(engine, certificate)
+        report.update(dimension=len(neutral), profiles=1 << len(neutral),
+                      neutral=neutral, certificate=certificate)
+        if args.frontier:
+            deferred = json.loads(args.defer.read_text()) if args.defer else []
+            if not isinstance(deferred, list) or any(
+                not isinstance(row, list) or not row or not set(row) <= theory.var.keys()
+                for row in deferred
+            ):
+                parser.error("expected a list of nonempty lists of known properties")
+            with Frontier(theory, contexts(c, theory)) as sat:
+                if pool is not None:
+                    report["sums"] = sat.extensions(pool, cube, laws, deferred)
+                report["frontier"] = sat.probe(neutral, samples=args.samples, seed=args.seed,
+                                               pairs=args.pairs)
+                pending = report["frontier"]["pending"]
+                parked = [p for p in pending if any(set(d) <= neutral.keys() | {p} for d in deferred)]
+                report["frontier"]["deferred"] = parked
+                report["frontier"]["pending"] = [p for p in pending if p not in parked]
+    if args.save:
+        args.save.write_text(json.dumps(certificate, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

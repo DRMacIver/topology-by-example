@@ -6,6 +6,10 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
+- `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
+  growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
+  to check a saved construction and add `--frontier --pairs` to bound its extensions.
+  See the [search and counting notes](../../notes/full-cubes/README.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
   pair of profiles (including self-pairs) under sum, product and wedge, and every
   implemented unary operator on each profile. The fingerprint contains signed property facts and
