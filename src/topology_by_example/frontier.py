@@ -319,11 +319,9 @@ class _Bits:
         self.cond = {cid: 2 * n + i for i, cid in enumerate(sorted(c.conditions))}
 
     def of(self, c: Content, subject: str, row: Row, min_status: str) -> int:
-        out = 0
         min_rank = STATUS_RANK[min_status]
-        for i, kv in enumerate(row.known_each(self.prop_names)):
-            if kv is not None and STATUS_RANK[kv[1]] >= min_rank:
-                out |= 1 << (2 * i + (0 if kv[0] else 1))
+        out = row.frontier_mask(self.prop_names, self.prop, min_rank, False)
+        assert out is not None
         for cid, st in established_conditions(c, subject).items():
             if cid in self.cond and _good(st, min_status):
                 out |= 1 << self.cond[cid]
@@ -400,15 +398,11 @@ class _CandidateEvaluator:
             conditions = established_conditions(self.c, row.subject)
             min_rank = STATUS_RANK[self.min_status]
             supported = all(_good(st, self.min_status) for st in conditions.values())
-            state = 0
             if supported:
-                for i, kv in enumerate(row.known_each(self.bits.prop_names)):
-                    if kv is not None:
-                        if STATUS_RANK[kv[1]] < min_rank:
-                            supported = False
-                            break
-                        state |= 1 << (2 * i + (0 if kv[0] else 1))
-            res = (state, frozenset(conditions)) if supported else None
+                state_opt = row.frontier_mask(self.bits.prop_names, self.bits.prop, min_rank, True)
+                res = (state_opt, frozenset(conditions)) if state_opt is not None else None
+            else:
+                res = None
         self.inputs[node.expr] = res
         return res
 
@@ -602,9 +596,17 @@ class _CandidateEvaluator:
         long_clauses = tuple(long_clauses_list)
         try:
             from . import _query as _q
+            _native_prog = getattr(_q, "FrontierProgram", None)
             _native_fc = getattr(_q, "compile_frontier_closure", None)
         except Exception:
+            _native_prog = None
             _native_fc = None
+        if _native_prog is not None:
+            native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+            cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+            prog = ("native", native, cond_mask, long_clauses, n_lits)
+            self.programs[key] = prog
+            return prog
         if _native_fc is not None:
             lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b = _native_fc(
                 n_lits, unit_lits, bin_edges, long_starts, long_lits
@@ -721,6 +723,20 @@ class _CandidateEvaluator:
         program = self._program(op, (conditions,) + arg_conditions)
         if program is None:
             return None
+        if program[0] == "native":
+            _, native, cond_mask, _, _ = program
+            w = self.width
+            wb = (w + 7) // 8 or 1
+            if len(args) == 2:
+                arg_bytes = [in0[0].to_bytes(wb, "little"), in1[0].to_bytes(wb, "little")]
+            elif len(args) == 1:
+                arg_bytes = [in0[0].to_bytes(wb, "little")]
+            else:
+                arg_bytes = [x[0].to_bytes(wb, "little") for x in inputs]
+            out_bytes = native.apply(w, arg_bytes)
+            if out_bytes is None:
+                return None
+            return (int.from_bytes(out_bytes, "little") & self.mask) | cond_mask
         (
             unit_closed, unit_sat, unit_wake,
             bin_closure, sat_closure, wake_closure,

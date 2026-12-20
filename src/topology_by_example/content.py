@@ -2692,6 +2692,56 @@ class Row:
             return out
         return [None if (d := derivations.get(p)) is None else (d.value, d.status) for p in props]
 
+    def frontier_mask(
+        self,
+        props: Sequence[str],
+        prop_to_idx: Mapping[str, int],
+        min_rank: int,
+        reject_below: bool = False,
+    ) -> int | None:
+        """Pack known values for ``props`` into a 2-bit-per-property integer mask
+        (bit ``2*i + (0 if val else 1)``) using ``RowResult.frontier_mask`` when available."""
+        state = self.__dict__
+        derivations = state.get("derivations")
+        if derivations is None:
+            given, result, prop_index, _ = state["_native"]
+            idx_key = (id(prop_index), props if type(props) is tuple else tuple(props))
+            indices = _KNOWN_EACH_IDX.get(idx_key)
+            if indices is None:
+                indices = [prop_index.get(p) for p in props]
+                if len(_KNOWN_EACH_IDX) >= 64:
+                    _KNOWN_EACH_IDX.clear()
+                _KNOWN_EACH_IDX[idx_key] = indices
+            fn = getattr(result, "frontier_mask", None)
+            if fn is not None:
+                raw = fn(indices, min_rank, reject_below)
+                if raw is None:
+                    return None
+                mask = int.from_bytes(raw, "little")
+                if given:
+                    for p, d in given.items():
+                        pi = prop_to_idx.get(p)
+                        if pi is None:
+                            continue
+                        ni = prop_index.get(p)
+                        if ni is not None and result.at(ni) is not None:
+                            continue
+                        if STATUS_RANK[d.status] < min_rank:
+                            if reject_below:
+                                return None
+                            continue
+                        mask |= 1 << (2 * pi + (0 if d.value else 1))
+                return mask
+        mask = 0
+        for i, kv in enumerate(self.known_each(props)):
+            if kv is not None:
+                if STATUS_RANK[kv[1]] < min_rank:
+                    if reject_below:
+                        return None
+                    continue
+                mask |= 1 << (2 * i + (0 if kv[0] else 1))
+        return mask
+
     def theorems(self) -> set[str | None]:
         """The theorems of the row's derivations (with None, if a value is asserted)."""
         state = self.__dict__

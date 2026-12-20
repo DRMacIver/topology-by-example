@@ -344,8 +344,8 @@ impl UnitPropagator {
             let mark = self.trail.len();
             if self.assume(shared) {
                 let kept = self.trail.len();
-                let nthreads = if each.len() >= 128 {
-                    crate::par::thread_count(each.len(), 0, 64)
+                let nthreads = if each.len() >= 512 {
+                    crate::par::thread_count(each.len(), 0, 128)
                 } else {
                     1
                 };
@@ -473,12 +473,89 @@ impl UnitPropagator {
         Ok(out)
     }
 
+    /// Parallel matrix evaluation returning indexed `(shared_idx, each_idx) -> Option<Vec<u8>>`
+    /// results: evaluates `given + shared + assump` for every `shared` in `shared_list` and
+    /// every `assump` in `each`, cloning the propagator at most once per worker thread.
+    pub fn edge_bits_matrix_indexed(
+        &mut self,
+        given: &[i32],
+        shared_list: &[Vec<i32>],
+        each: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Result<Vec<Vec<Option<Vec<u8>>>>, ()> {
+        if !self.grow(given)
+            || shared_list.iter().any(|s| !self.grow(s))
+            || each.iter().any(|a| !self.grow(a))
+        {
+            return Err(());
+        }
+        let mut out: Vec<Vec<Option<Vec<u8>>>> =
+            vec![vec![None; each.len()]; shared_list.len()];
+        if shared_list.is_empty() || each.is_empty() {
+            return Ok(out);
+        }
+        if !self.assume(given) {
+            self.undo();
+            return Ok(out);
+        }
+        let mark = self.trail.len();
+        let total_work = shared_list.len() * each.len();
+        let nthreads = if total_work >= 512 && shared_list.len() >= 2 {
+            crate::par::thread_count(shared_list.len(), 0, 2)
+        } else {
+            1
+        };
+        if nthreads <= 1 {
+            for (row_out, shared) in out.iter_mut().zip(shared_list) {
+                if self.assume(shared) {
+                    let kept = self.trail.len();
+                    for (slot, assumptions) in row_out.iter_mut().zip(each) {
+                        if self.assume(assumptions) {
+                            *slot = self.read_edge(mark, offset, ambient, targets);
+                        }
+                        self.undo_to(kept);
+                    }
+                }
+                self.undo_to(mark);
+            }
+        } else {
+            let base = &*self;
+            let chunk_size = shared_list.len().div_ceil(nthreads);
+            std::thread::scope(|scope| {
+                for (out_chunk, sh_chunk) in
+                    out.chunks_mut(chunk_size).zip(shared_list.chunks(chunk_size))
+                {
+                    scope.spawn(move || {
+                        let mut local = base.clone();
+                        for (row_out, shared) in out_chunk.iter_mut().zip(sh_chunk) {
+                            if local.assume(shared) {
+                                let kept = local.trail.len();
+                                for (slot, assumptions) in row_out.iter_mut().zip(each) {
+                                    if local.assume(assumptions) {
+                                        *slot = local.read_edge(mark, offset, ambient, targets);
+                                    }
+                                    local.undo_to(kept);
+                                }
+                            }
+                            local.undo_to(mark);
+                        }
+                    });
+                }
+            });
+        }
+        self.undo();
+        Ok(out)
+    }
+
     /// The answer of [`Self::edge_bits`] for the propagation in progress, whose literals are
     /// the trail from `mark` on.
     fn read_edge(&mut self, mark: usize, offset: i64, ambient: &[i64], targets: &[i64]) -> Option<Vec<u8>> {
         let mut above = std::mem::take(&mut self.above);
-        above.clear();
-        above.resize(self.assign.len(), false);
+        if above.len() < self.assign.len() {
+            above.resize(self.assign.len(), false);
+        }
         for &lit in &self.trail[mark..] {
             above[(lit >> 1) as usize] = true;
         }
@@ -500,6 +577,9 @@ impl UnitPropagator {
             if missing {
                 out = None;
             }
+        }
+        for &lit in &self.trail[mark..] {
+            above[(lit >> 1) as usize] = false;
         }
         self.above = above;
         out
@@ -526,6 +606,333 @@ fn words_to_le_bytes(words: &[u64]) -> Vec<u8> {
     out
 }
 
+/// Compiled bitset propagation program for `frontier._CandidateEvaluator`.
+///
+/// Holds all binary-implication closures, long-clause wake/sat masks, and long-clause bitsets
+/// natively as `u64` words so both `apply()` and `export_closure_data()` avoid unpacking
+/// tens of thousands of Python bigints.
+pub struct FrontierProgram {
+    pub n_lits: usize,
+    pub n_long: usize,
+    pub lw: usize,
+    pub cw: usize,
+    pub unit_closed: Vec<u64>,
+    pub unit_sat: Vec<u64>,
+    pub unit_wake: Vec<u64>,
+    pub bin_closure: Vec<u64>,
+    pub sat_closure: Vec<u64>,
+    pub wake_closure: Vec<u64>,
+    /// Flat `n_long * lw` bitsets for the long clauses (length >= 3).
+    pub long_clauses: Vec<u64>,
+}
+
+impl FrontierProgram {
+    pub fn compile(
+        n_lits: usize,
+        unit_lits: &[u32],
+        bin_edges: &[(u32, u32)],
+        long_starts: &[u32],
+        long_lits: &[u32],
+    ) -> Self {
+        let n_long = long_starts.len().saturating_sub(1);
+        let lw = n_lits.div_ceil(64);
+        let cw = n_long.div_ceil(64);
+
+        let mut bin_adj = vec![0u64; n_lits * lw];
+        let mut has_adj = vec![false; n_lits];
+        for &(u, v) in bin_edges {
+            let u = u as usize;
+            let v = v as usize;
+            if u < n_lits && v < n_lits {
+                bin_adj[u * lw + (v >> 6)] |= 1u64 << (v & 63);
+                has_adj[u] = true;
+            }
+        }
+
+        let mut lit_clauses = vec![0u64; n_lits * cw];
+        let mut long_clauses = vec![0u64; n_long * lw];
+        for j in 0..n_long {
+            let s = long_starts[j] as usize;
+            let e = long_starts[j + 1] as usize;
+            let w_idx = j >> 6;
+            let bit = 1u64 << (j & 63);
+            let lc_base = j * lw;
+            for &l in &long_lits[s..e] {
+                let l = l as usize;
+                if l < n_lits {
+                    if cw > 0 {
+                        lit_clauses[l * cw + w_idx] |= bit;
+                    }
+                    if lw > 0 {
+                        long_clauses[lc_base + (l >> 6)] |= 1u64 << (l & 63);
+                    }
+                }
+            }
+        }
+
+        let mut bin_closure = vec![0u64; n_lits * lw];
+        let mut sat_closure = vec![0u64; n_lits * cw];
+        let mut wake_closure = vec![0u64; n_lits * cw];
+
+        let mut todo = vec![0u64; lw];
+        let mut closed = vec![0u64; lw];
+        let mut s_mask = vec![0u64; cw];
+        let mut w_mask = vec![0u64; cw];
+
+        for lit in 0..n_lits {
+            let opp = lit ^ 1;
+            if cw > 0 {
+                s_mask.copy_from_slice(&lit_clauses[lit * cw..(lit + 1) * cw]);
+                if opp < n_lits {
+                    w_mask.copy_from_slice(&lit_clauses[opp * cw..(opp + 1) * cw]);
+                } else {
+                    w_mask.fill(0);
+                }
+            }
+            if has_adj[lit] {
+                let adj_slice = &bin_adj[lit * lw..(lit + 1) * lw];
+                closed.copy_from_slice(adj_slice);
+                closed[lit >> 6] |= 1u64 << (lit & 63);
+                todo.copy_from_slice(adj_slice);
+                let mut word_cursor = 0usize;
+                while word_cursor < lw {
+                    let wval = todo[word_cursor];
+                    if wval == 0 {
+                        word_cursor += 1;
+                        continue;
+                    }
+                    let tz = wval.trailing_zeros() as usize;
+                    let idx = (word_cursor << 6) + tz;
+                    if idx < lit {
+                        let done_base = idx * lw;
+                        for k in 0..lw {
+                            let d = bin_closure[done_base + k];
+                            closed[k] |= d;
+                            todo[k] &= !d;
+                        }
+                        if cw > 0 {
+                            let cbase = idx * cw;
+                            for k in 0..cw {
+                                s_mask[k] |= sat_closure[cbase + k];
+                                w_mask[k] |= wake_closure[cbase + k];
+                            }
+                        }
+                        continue;
+                    }
+                    todo[word_cursor] ^= 1u64 << tz;
+                    if cw > 0 {
+                        let lc = &lit_clauses[idx * cw..(idx + 1) * cw];
+                        for k in 0..cw {
+                            s_mask[k] |= lc[k];
+                        }
+                        let idx_opp = idx ^ 1;
+                        if idx_opp < n_lits {
+                            let lco = &lit_clauses[idx_opp * cw..(idx_opp + 1) * cw];
+                            for k in 0..cw {
+                                w_mask[k] |= lco[k];
+                            }
+                        }
+                    }
+                    if has_adj[idx] {
+                        let nxt_base = idx * lw;
+                        for k in 0..lw {
+                            let nxt = bin_adj[nxt_base + k] & !closed[k];
+                            if nxt != 0 {
+                                closed[k] |= nxt;
+                                todo[k] |= nxt;
+                                if k < word_cursor {
+                                    word_cursor = k;
+                                }
+                            }
+                        }
+                    }
+                }
+                bin_closure[lit * lw..(lit + 1) * lw].copy_from_slice(&closed);
+            } else if lw > 0 {
+                bin_closure[lit * lw + (lit >> 6)] = 1u64 << (lit & 63);
+            }
+            if cw > 0 {
+                sat_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&s_mask);
+                wake_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&w_mask);
+            }
+        }
+
+        let mut unit_closed = vec![0u64; lw];
+        let mut unit_sat = vec![0u64; cw];
+        let mut unit_wake = vec![0u64; cw];
+        for &u in unit_lits {
+            let idx = u as usize;
+            if idx < n_lits {
+                for k in 0..lw {
+                    unit_closed[k] |= bin_closure[idx * lw + k];
+                }
+                for k in 0..cw {
+                    unit_sat[k] |= sat_closure[idx * cw + k];
+                    unit_wake[k] |= wake_closure[idx * cw + k];
+                }
+            }
+        }
+
+        FrontierProgram {
+            n_lits,
+            n_long,
+            lw,
+            cw,
+            unit_closed,
+            unit_sat,
+            unit_wake,
+            bin_closure,
+            sat_closure,
+            wake_closure,
+            long_clauses,
+        }
+    }
+
+    pub fn to_closure(&self) -> FrontierClosure {
+        FrontierClosure {
+            lit_bytes: self.lw * 8,
+            clause_bytes: self.cw * 8,
+            unit_closed: words_to_le_bytes(&self.unit_closed),
+            unit_sat: words_to_le_bytes(&self.unit_sat),
+            unit_wake: words_to_le_bytes(&self.unit_wake),
+            bin_closure: words_to_le_bytes(&self.bin_closure),
+            sat_closure: words_to_le_bytes(&self.sat_closure),
+            wake_closure: words_to_le_bytes(&self.wake_closure),
+        }
+    }
+
+    /// Execute the compiled unit-propagation program on argument bitmasks `args` (each a
+    /// little-endian byte slice of width `width` bits, placed at literal offset `(i + 1) * width`).
+    /// Returns the result's `width`-bit mask as little-endian bytes, or `None` on contradiction.
+    pub fn apply(&self, width: usize, args: &[&[u8]]) -> Option<Vec<u8>> {
+        const EVEN: u64 = 0x5555_5555_5555_5555;
+        const ODD: u64 = 0xAAAA_AAAA_AAAA_AAAA;
+        let lw = self.lw;
+        let cw = self.cw;
+        let mut known = self.unit_closed.clone();
+        let mut satisfied = self.unit_sat.clone();
+        let mut pending = self.unit_wake.clone();
+
+        for (arg_idx, bytes) in args.iter().enumerate() {
+            let base_bit = (arg_idx + 1) * width;
+            for (byte_i, &b) in bytes.iter().enumerate() {
+                let mut v = b;
+                while v != 0 {
+                    let tz = v.trailing_zeros() as usize;
+                    v &= v - 1;
+                    let rel = byte_i * 8 + tz;
+                    if rel >= width {
+                        break;
+                    }
+                    let idx = base_bit + rel;
+                    if idx < self.n_lits {
+                        let bbase = idx * lw;
+                        for k in 0..lw {
+                            known[k] |= self.bin_closure[bbase + k];
+                        }
+                        if cw > 0 {
+                            let cbase = idx * cw;
+                            for k in 0..cw {
+                                satisfied[k] |= self.sat_closure[cbase + k];
+                                pending[k] |= self.wake_closure[cbase + k];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        let mut falsified = vec![0u64; lw];
+        for k in 0..lw {
+            let w = known[k];
+            let f = ((w & EVEN) << 1) | ((w & ODD) >> 1);
+            if (w & f) != 0 {
+                return None;
+            }
+            falsified[k] = f;
+        }
+        if cw > 0 {
+            for k in 0..cw {
+                pending[k] &= !satisfied[k];
+            }
+            let mut p_cursor = 0usize;
+            while p_cursor < cw {
+                let pw = pending[p_cursor];
+                if pw == 0 {
+                    p_cursor += 1;
+                    continue;
+                }
+                let tz = pw.trailing_zeros() as usize;
+                pending[p_cursor] ^= 1u64 << tz;
+                let cj = (p_cursor << 6) + tz;
+                let lc_base = cj * lw;
+                let mut found_lit: Option<usize> = None;
+                let mut count = 0u32;
+                for k in 0..lw {
+                    let m = self.long_clauses[lc_base + k] & !falsified[k];
+                    if m != 0 {
+                        let c = m.count_ones();
+                        count += c;
+                        if count > 1 {
+                            break;
+                        }
+                        found_lit = Some((k << 6) + m.trailing_zeros() as usize);
+                    }
+                }
+                if count == 0 {
+                    return None;
+                }
+                if count > 1 {
+                    continue;
+                }
+                let idx = found_lit.unwrap();
+                let bbase = idx * lw;
+                let mut any_new = false;
+                for k in 0..lw {
+                    let nb = self.bin_closure[bbase + k] & !known[k];
+                    if nb != 0 {
+                        any_new = true;
+                        let w = known[k] | nb;
+                        let f = falsified[k] | ((nb & EVEN) << 1) | ((nb & ODD) >> 1);
+                        if (w & f) != 0 {
+                            return None;
+                        }
+                        known[k] = w;
+                        falsified[k] = f;
+                    }
+                }
+                if !any_new {
+                    continue;
+                }
+                let cbase = idx * cw;
+                for k in 0..cw {
+                    satisfied[k] |= self.sat_closure[cbase + k];
+                    let np = (pending[k] | self.wake_closure[cbase + k]) & !satisfied[k];
+                    if np != 0 && k < p_cursor {
+                        p_cursor = k;
+                    }
+                    pending[k] = np;
+                }
+            }
+        }
+
+        let out_bytes = width.div_ceil(8).max(1);
+        let mut out = vec![0u8; out_bytes];
+        for byte_i in 0..out_bytes {
+            let word_i = byte_i >> 3;
+            let shift = (byte_i & 7) * 8;
+            if word_i < lw {
+                out[byte_i] = ((known[word_i] >> shift) & 0xFF) as u8;
+            }
+        }
+        let rem = width & 7;
+        if rem != 0 {
+            out[out_bytes - 1] &= (1u8 << rem) - 1;
+        }
+        Some(out)
+    }
+}
+
 /// Compute `bin_closure`, `sat_closure`, `wake_closure`, `unit_closed`, `unit_sat`, and `unit_wake`
 /// matching `frontier._CandidateEvaluator._compile` bit-for-bit using native `u64` bitsets.
 pub fn compile_frontier_closure(
@@ -535,152 +942,7 @@ pub fn compile_frontier_closure(
     long_starts: &[u32],
     long_lits: &[u32],
 ) -> FrontierClosure {
-    let n_long = long_starts.len().saturating_sub(1);
-    let lw = n_lits.div_ceil(64);
-    let cw = n_long.div_ceil(64);
-
-    // Adjacency bitsets for binary clauses: bin_adj[lit * lw .. (lit + 1) * lw]
-    let mut bin_adj = vec![0u64; n_lits * lw];
-    let mut has_adj = vec![false; n_lits];
-    for &(u, v) in bin_edges {
-        let u = u as usize;
-        let v = v as usize;
-        if u < n_lits && v < n_lits {
-            bin_adj[u * lw + (v >> 6)] |= 1u64 << (v & 63);
-            has_adj[u] = true;
-        }
-    }
-
-    // Long-clause occurrence bitsets: lit_clauses[lit * cw .. (lit + 1) * cw]
-    let mut lit_clauses = vec![0u64; n_lits * cw];
-    if cw > 0 {
-        for j in 0..n_long {
-            let s = long_starts[j] as usize;
-            let e = long_starts[j + 1] as usize;
-            let w_idx = j >> 6;
-            let bit = 1u64 << (j & 63);
-            for &l in &long_lits[s..e] {
-                let l = l as usize;
-                if l < n_lits {
-                    lit_clauses[l * cw + w_idx] |= bit;
-                }
-            }
-        }
-    }
-
-    let mut bin_closure = vec![0u64; n_lits * lw];
-    let mut sat_closure = vec![0u64; n_lits * cw];
-    let mut wake_closure = vec![0u64; n_lits * cw];
-
-    let mut todo = vec![0u64; lw];
-    let mut closed = vec![0u64; lw];
-    let mut s_mask = vec![0u64; cw];
-    let mut w_mask = vec![0u64; cw];
-
-    for lit in 0..n_lits {
-        let opp = lit ^ 1;
-        if cw > 0 {
-            s_mask.copy_from_slice(&lit_clauses[lit * cw..(lit + 1) * cw]);
-            if opp < n_lits {
-                w_mask.copy_from_slice(&lit_clauses[opp * cw..(opp + 1) * cw]);
-            } else {
-                w_mask.fill(0);
-            }
-        }
-        if has_adj[lit] {
-            let adj_slice = &bin_adj[lit * lw..(lit + 1) * lw];
-            closed.copy_from_slice(adj_slice);
-            closed[lit >> 6] |= 1u64 << (lit & 63);
-            todo.copy_from_slice(adj_slice);
-            let mut word_cursor = 0usize;
-            while word_cursor < lw {
-                let wval = todo[word_cursor];
-                if wval == 0 {
-                    word_cursor += 1;
-                    continue;
-                }
-                let tz = wval.trailing_zeros() as usize;
-                let idx = (word_cursor << 6) + tz;
-                if idx < lit {
-                    let done_base = idx * lw;
-                    for k in 0..lw {
-                        let d = bin_closure[done_base + k];
-                        closed[k] |= d;
-                        todo[k] &= !d;
-                    }
-                    if cw > 0 {
-                        let cbase = idx * cw;
-                        for k in 0..cw {
-                            s_mask[k] |= sat_closure[cbase + k];
-                            w_mask[k] |= wake_closure[cbase + k];
-                        }
-                    }
-                    continue;
-                }
-                todo[word_cursor] ^= 1u64 << tz;
-                if cw > 0 {
-                    let lc = &lit_clauses[idx * cw..(idx + 1) * cw];
-                    for k in 0..cw {
-                        s_mask[k] |= lc[k];
-                    }
-                    let idx_opp = idx ^ 1;
-                    if idx_opp < n_lits {
-                        let lco = &lit_clauses[idx_opp * cw..(idx_opp + 1) * cw];
-                        for k in 0..cw {
-                            w_mask[k] |= lco[k];
-                        }
-                    }
-                }
-                if has_adj[idx] {
-                    let nxt_base = idx * lw;
-                    for k in 0..lw {
-                        let nxt = bin_adj[nxt_base + k] & !closed[k];
-                        if nxt != 0 {
-                            closed[k] |= nxt;
-                            todo[k] |= nxt;
-                            if k < word_cursor {
-                                word_cursor = k;
-                            }
-                        }
-                    }
-                }
-            }
-            bin_closure[lit * lw..(lit + 1) * lw].copy_from_slice(&closed);
-        } else if lw > 0 {
-            bin_closure[lit * lw + (lit >> 6)] = 1u64 << (lit & 63);
-        }
-        if cw > 0 {
-            sat_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&s_mask);
-            wake_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&w_mask);
-        }
-    }
-
-    let mut unit_closed = vec![0u64; lw];
-    let mut unit_sat = vec![0u64; cw];
-    let mut unit_wake = vec![0u64; cw];
-    for &u in unit_lits {
-        let idx = u as usize;
-        if idx < n_lits {
-            for k in 0..lw {
-                unit_closed[k] |= bin_closure[idx * lw + k];
-            }
-            for k in 0..cw {
-                unit_sat[k] |= sat_closure[idx * cw + k];
-                unit_wake[k] |= wake_closure[idx * cw + k];
-            }
-        }
-    }
-
-    FrontierClosure {
-        lit_bytes: lw * 8,
-        clause_bytes: cw * 8,
-        unit_closed: words_to_le_bytes(&unit_closed),
-        unit_sat: words_to_le_bytes(&unit_sat),
-        unit_wake: words_to_le_bytes(&unit_wake),
-        bin_closure: words_to_le_bytes(&bin_closure),
-        sat_closure: words_to_le_bytes(&sat_closure),
-        wake_closure: words_to_le_bytes(&wake_closure),
-    }
+    FrontierProgram::compile(n_lits, unit_lits, bin_edges, long_starts, long_lits).to_closure()
 }
 
 #[cfg(test)]

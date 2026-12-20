@@ -773,6 +773,34 @@ impl PyRowResult {
         props.into_iter().map(|p| p.and_then(|p| self.at(p))).collect()
     }
 
+    /// Pack derived values for ``props`` into little-endian bitmask bytes matching
+    /// ``frontier._Bits.of`` / ``_CandidateEvaluator._input``: bit ``2*i + (0 if val else 1)``
+    /// is set for every property with status rank >= ``min_rank``. If ``reject_below`` is true
+    /// and any property has a value with status rank < ``min_rank``, returns ``None``.
+    fn frontier_mask<'py>(
+        &self,
+        py: Python<'py>,
+        props: Vec<Option<usize>>,
+        min_rank: i8,
+        reject_below: bool,
+    ) -> Option<Bound<'py, PyBytes>> {
+        let mut bytes = vec![0u8; (2 * props.len()).div_ceil(8).max(1)];
+        for (i, p) in props.into_iter().enumerate() {
+            if let Some(code) = p.and_then(|p| self.at(p)) {
+                let rank = code >> 1;
+                if rank < min_rank {
+                    if reject_below {
+                        return None;
+                    }
+                    continue;
+                }
+                let bit = 2 * i + usize::from((code & 1) == 0);
+                bytes[bit / 8] |= 1 << (bit % 8);
+            }
+        }
+        Some(PyBytes::new(py, &bytes))
+    }
+
     /// How many of the facts the row was given are kept here (those about a property of the
     /// table).
     #[getter]

@@ -1099,6 +1099,38 @@ impl PyUnitPropagator {
             })
             .collect()
     }
+
+    /// Parallel matrix evaluation over `shared_list × each`, returning indexed `list[list[int | None]]`.
+    fn edge_bits_matrix_indexed<'py>(
+        &mut self,
+        py: Python<'py>,
+        given: Vec<i32>,
+        shared_list: Vec<Vec<i32>>,
+        each: Vec<Vec<i32>>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Vec<Vec<Option<Bound<'py, PyAny>>>>> {
+        let inner = &mut self.inner;
+        let matrix = py
+            .detach(|| inner.edge_bits_matrix_indexed(&given, &shared_list, &each, offset, &ambient, &targets))
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        let int = py.get_type::<pyo3::types::PyInt>();
+        matrix
+            .into_iter()
+            .map(|row| {
+                row.into_iter()
+                    .map(|item| {
+                        item.map(|bytes| {
+                            let raw = pyo3::types::PyBytes::new(py, &bytes);
+                            int.call_method1("from_bytes", (raw, "little"))
+                        })
+                        .transpose()
+                    })
+                    .collect::<PyResult<Vec<_>>>()
+            })
+            .collect()
+    }
 }
 
 /// The rules of a string rewriting system, for normal forms (`tbe_kernels::rewrite`; the
@@ -2135,6 +2167,231 @@ pub fn compile_frontier_closure<'py>(
         pyo3::types::PyBytes::new(py, &fc.sat_closure),
         pyo3::types::PyBytes::new(py, &fc.wake_closure),
     ))
+}
+
+/// Compiled native bitset propagation program for `frontier._CandidateEvaluator`.
+#[pyclass(name = "FrontierProgram", module = "topology_by_example._query", frozen)]
+pub struct PyFrontierProgram {
+    inner: tbe_kernels::unitprop::FrontierProgram,
+}
+
+#[pymethods]
+impl PyFrontierProgram {
+    #[new]
+    fn new(
+        py: Python<'_>,
+        n_lits: usize,
+        unit_lits: Vec<u32>,
+        bin_edges: Vec<(u32, u32)>,
+        long_starts: Vec<u32>,
+        long_lits: Vec<u32>,
+    ) -> Self {
+        let inner = py.detach(|| {
+            tbe_kernels::unitprop::FrontierProgram::compile(
+                n_lits,
+                &unit_lits,
+                &bin_edges,
+                &long_starts,
+                &long_lits,
+            )
+        });
+        Self { inner }
+    }
+
+    /// Execute the program on argument little-endian byte masks; returns result bytes or None.
+    fn apply<'py>(
+        &self,
+        py: Python<'py>,
+        width: usize,
+        args: Vec<Vec<u8>>,
+    ) -> Option<Bound<'py, pyo3::types::PyBytes>> {
+        let refs: Vec<&[u8]> = args.iter().map(Vec::as_slice).collect();
+        self.inner
+            .apply(width, &refs)
+            .map(|out| pyo3::types::PyBytes::new(py, &out))
+    }
+
+    /// Export raw little-endian closure byte buffers for `export_closure_data`.
+    fn raw_buffers<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> (
+        usize,
+        usize,
+        Bound<'py, pyo3::types::PyBytes>,
+        Bound<'py, pyo3::types::PyBytes>,
+        Bound<'py, pyo3::types::PyBytes>,
+        Bound<'py, pyo3::types::PyBytes>,
+        Bound<'py, pyo3::types::PyBytes>,
+        Bound<'py, pyo3::types::PyBytes>,
+    ) {
+        let fc = self.inner.to_closure();
+        (
+            fc.lit_bytes,
+            fc.clause_bytes,
+            pyo3::types::PyBytes::new(py, &fc.unit_closed),
+            pyo3::types::PyBytes::new(py, &fc.unit_sat),
+            pyo3::types::PyBytes::new(py, &fc.unit_wake),
+            pyo3::types::PyBytes::new(py, &fc.bin_closure),
+            pyo3::types::PyBytes::new(py, &fc.sat_closure),
+            pyo3::types::PyBytes::new(py, &fc.wake_closure),
+        )
+    }
+}
+
+#[inline]
+fn dimacs_to_lit(l: i32) -> tbe_query_core::sat::Lit {
+    if l > 0 {
+        tbe_query_core::sat::Lit::pos((l - 1) as usize)
+    } else {
+        tbe_query_core::sat::Lit::neg(((-l) - 1) as usize)
+    }
+}
+
+#[inline]
+fn shift_dimacs(l: i32, offset: i32) -> i32 {
+    if l > 0 {
+        l + offset
+    } else {
+        l - offset
+    }
+}
+
+/// Incremental pure-Rust CDCL SAT solver wrapping `tbe_query_core::sat::SatSolver` for
+/// `profile_dag.py` (`verify_symbolic_reduction`, `_check_conditional_exclusions`).
+#[pyclass(name = "SatSolver", module = "topology_by_example._query")]
+pub struct PySatSolver {
+    inner: tbe_query_core::sat::SatSolver,
+}
+
+#[pymethods]
+impl PySatSolver {
+    #[new]
+    #[pyo3(signature = (clauses=None, shift=0, guard_lit=0))]
+    fn new(
+        py: Python<'_>,
+        clauses: Option<Vec<Vec<i32>>>,
+        shift: i32,
+        guard_lit: i32,
+    ) -> Self {
+        let mut inner = tbe_query_core::sat::SatSolver::new();
+        if let Some(cls) = clauses {
+            py.detach(|| {
+                for cl in cls {
+                    let mut v = Vec::with_capacity(cl.len() + usize::from(guard_lit != 0));
+                    for l in cl {
+                        v.push(dimacs_to_lit(shift_dimacs(l, shift)));
+                    }
+                    if guard_lit != 0 {
+                        v.push(dimacs_to_lit(guard_lit));
+                    }
+                    inner.add_clause(v);
+                }
+            });
+        }
+        Self { inner }
+    }
+
+    #[pyo3(signature = (clauses, shift=0, guard_lit=0))]
+    fn add_clauses(&mut self, py: Python<'_>, clauses: Vec<Vec<i32>>, shift: i32, guard_lit: i32) {
+        let inner = &mut self.inner;
+        py.detach(|| {
+            for cl in clauses {
+                let mut v = Vec::with_capacity(cl.len() + usize::from(guard_lit != 0));
+                for l in cl {
+                    v.push(dimacs_to_lit(shift_dimacs(l, shift)));
+                }
+                if guard_lit != 0 {
+                    v.push(dimacs_to_lit(guard_lit));
+                }
+                inner.add_clause(v);
+            }
+        });
+    }
+
+    /// Add one clause directly.
+    fn add_clause(&mut self, clause: Vec<i32>) {
+        let v: Vec<_> = clause.into_iter().map(dimacs_to_lit).collect();
+        self.inner.add_clause(v);
+    }
+
+    /// Solve under DIMACS assumption literals; returns True if SAT, False if UNSAT.
+    #[pyo3(signature = (assumptions=vec![]))]
+    fn solve(&mut self, py: Python<'_>, assumptions: Vec<i32>) -> bool {
+        let lits: Vec<_> = assumptions.into_iter().map(dimacs_to_lit).collect();
+        let inner = &mut self.inner;
+        py.detach(|| matches!(inner.solve(&lits), tbe_query_core::sat::SolveResult::Sat))
+    }
+
+    /// Solve a batch of assumption lists sequentially on the same incremental solver.
+    fn solve_batch(&mut self, py: Python<'_>, assumptions_list: Vec<Vec<i32>>) -> Vec<bool> {
+        let inner = &mut self.inner;
+        py.detach(|| {
+            assumptions_list
+                .into_iter()
+                .map(|a| {
+                    let lits: Vec<_> = a.into_iter().map(dimacs_to_lit).collect();
+                    matches!(inner.solve(&lits), tbe_query_core::sat::SolveResult::Sat)
+                })
+                .collect()
+        })
+    }
+}
+
+/// Parallel conditional exclusion checker for `profile_dag._check_conditional_exclusions`.
+/// Returns sorted indices into `rows_bytes` that are UNSAT in at least one conditional context.
+#[pyfunction]
+pub fn check_conditional_exclusions(
+    py: Python<'_>,
+    zfc_clauses: Vec<Vec<i32>>,
+    amb_units: Vec<Vec<i32>>,
+    ctx_clauses_list: Vec<Vec<Vec<i32>>>,
+    target_vars: Vec<i32>,
+    rows_bytes: Vec<Vec<u8>>,
+) -> Vec<usize> {
+    py.detach(|| {
+        let mut base = tbe_query_core::sat::SatSolver::new();
+        for cl in &zfc_clauses {
+            base.add_clause(cl.iter().map(|&l| dimacs_to_lit(l)).collect());
+        }
+        for cl in &amb_units {
+            base.add_clause(cl.iter().map(|&l| dimacs_to_lit(l)).collect());
+        }
+        let n_rows = rows_bytes.len();
+        let n_vars = target_vars.len();
+        let row_assumps: Vec<Vec<tbe_query_core::sat::Lit>> = rows_bytes
+            .iter()
+            .map(|bytes| {
+                (0..n_vars)
+                    .map(|i| {
+                        let bit = bytes.get(i / 8).copied().unwrap_or(0) >> (i % 8) & 1;
+                        let v = target_vars[i];
+                        dimacs_to_lit(if bit != 0 { v } else { -v })
+                    })
+                    .collect()
+            })
+            .collect();
+        let per_ctx: Vec<Vec<usize>> = tbe_kernels::par::map_indexed(&ctx_clauses_list, 0, 1, |extra| {
+            let mut solver = base.clone();
+            for cl in extra {
+                solver.add_clause(cl.iter().map(|&l| dimacs_to_lit(l)).collect());
+            }
+            let mut bad = Vec::new();
+            for (idx, assumps) in row_assumps.iter().enumerate() {
+                if !matches!(solver.solve(assumps), tbe_query_core::sat::SolveResult::Sat) {
+                    bad.push(idx);
+                }
+            }
+            bad
+        });
+        let mut mask = vec![false; n_rows];
+        for bad in per_ctx {
+            for idx in bad {
+                mask[idx] = true;
+            }
+        }
+        (0..n_rows).filter(|&i| mask[i]).collect()
+    })
 }
 
 /// Fast batch builder for `Site.lean_decl_hrefs`: maps `(name, page_prefix, anchor)` triples

@@ -67,6 +67,13 @@ except ImportError:
     _NATIVE_MODEL_COUNTER = None
 
 try:
+    from ._query import SatSolver as _NATIVE_SAT
+    from ._query import check_conditional_exclusions as _NATIVE_COND_EXCL
+except ImportError:
+    _NATIVE_SAT = None
+    _NATIVE_COND_EXCL = None
+
+try:
     import pyganak as _pyganak
 except ImportError:  # pragma: no cover - optional fast #SAT backend
     _pyganak = None
@@ -563,7 +570,8 @@ class OperatorEngine:
         self._propagators.clear()
         for held in self._reduction_solvers.values():
             for s in held["solvers"].values():
-                s.delete()
+                if hasattr(s, "delete"):
+                    s.delete()
         self._reduction_solvers.clear()
         self._shift_cache.clear()
 
@@ -804,6 +812,24 @@ class OperatorEngine:
                 if img is not None:
                     found.add(img)
         return sorted(found)
+
+    def evaluate_edge_literals_matrix_indexed(
+        self,
+        op_id: str,
+        shared_list: Sequence[list[int]],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[list[ProfileBits | None]]:
+        """Parallel matrix evaluation over ``shared_list x each``, returning indexed rows."""
+        if plan is None or not shared_list or not each:
+            return [[None] * len(each) for _ in shared_list]
+        if _NATIVE_UNIT is not None and op_id not in self._solvers:
+            op = self.operators[op_id]
+            propagator, selector = self._propagator(op.arity)
+            fn = getattr(propagator, "edge_bits_matrix_indexed", None)
+            if fn is not None:
+                return fn((selector[op_id],), shared_list, each, op.result_offset, *plan)
+        return [self.evaluate_edge_literals_each(op_id, shared, each, plan) for shared in shared_list]
 
     def _propagator(self, arity: int) -> tuple[Any, dict[str, int]]:
         """The Rust unit propagator (``_query.UnitPropagator``) for the operators of ``arity``,
@@ -2631,6 +2657,13 @@ def _check_conditional_exclusions(
     t_vars = [theory.var[p] for p in target_props]
     amb_units = theory.ambient_units(ambient)
 
+    if _NATIVE_COND_EXCL is not None:
+        nb = max(1, (len(t_vars) + 7) // 8)
+        row_bytes = [bits.to_bytes(nb, "little") for bits in rows]
+        ctx_list = [list(extra_cls) for extra_cls in theory.conditional_clauses.values()]
+        bad_indices = _NATIVE_COND_EXCL(list(theory.zfc_clauses), amb_units, ctx_list, t_vars, row_bytes)
+        return {rows[i] for i in bad_indices}
+
     for _ctx, extra_cls in theory.conditional_clauses.items():
         clauses = list(theory.zfc_clauses) + amb_units + list(extra_cls)
         with Solver(name="g4", bootstrap_with=[list(c) for c in clauses]) as solver:
@@ -2802,11 +2835,13 @@ def build_profile_dag(
                             adj[i].add(j)
                             edges[(i, j)] = EdgeProvenance(operator=op_id)
                             edge_by_op[op_id] += 1
-            # 2. Binary operator sections G(-, S) (batched per fixed anchor S)
+            # 2. Binary operator sections G(-, S) (batched across all fixed anchors S)
             section_lits = [(sid, eng.arg_literals(svals, nvars)) for sid, svals in section_spaces]
+            s_lits_only = [s_lits for _, s_lits in section_lits]
             for op_id in binary_ops:
-                for sid, s_lits in section_lits:
-                    for i, img in enumerate(eng.evaluate_edge_literals_each(op_id, s_lits, unresolved_lits, plan)):
+                matrix = eng.evaluate_edge_literals_matrix_indexed(op_id, s_lits_only, unresolved_lits, plan)
+                for (sid, _), imgs in zip(section_lits, matrix):
+                    for i, img in enumerate(imgs):
                         if img is not None and img in idx_of:
                             j = idx_of[img]
                             if j != i and j not in adj[i]:

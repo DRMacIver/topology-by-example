@@ -228,15 +228,20 @@ def export_closure_data(content: Content, out_dir: Path, *,
             )
             key = (result, *(cs & needed for cs in args))
             if key not in seen:
-                raw_prog = ev._program_raw(o.id, key)
-                if raw_prog is not None:
+                prog = ev._program(o.id, key)
+                if prog is not None and prog[0] == "native":
+                    _, native, _, long_clauses, n_lits = prog
                     seen[key] = len(programs)
-                    programs.append((o.id, o.arity, fset_to_mask(result), True, raw_prog))
+                    programs.append((o.id, o.arity, fset_to_mask(result), True, (n_lits, long_clauses, native.raw_buffers())))
                 else:
-                    prog = ev._program(o.id, key)
-                    assert prog is not None
-                    seen[key] = len(programs)
-                    programs.append((o.id, o.arity, fset_to_mask(result), False, prog))
+                    raw_prog = ev._program_raw(o.id, key)
+                    if raw_prog is not None:
+                        seen[key] = len(programs)
+                        programs.append((o.id, o.arity, fset_to_mask(result), True, raw_prog))
+                    else:
+                        assert prog is not None
+                        seen[key] = len(programs)
+                        programs.append((o.id, o.arity, fset_to_mask(result), False, prog))
             prog_ids.append(seen[key])
         op_meta.append({"id": o.id, "arity": o.arity, "prog_ids": prog_ids})
 
