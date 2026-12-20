@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Collection
 from datetime import date
 import hashlib
 import itertools
@@ -133,8 +134,8 @@ def state_layout(n_props: int) -> tuple[int, int, int, int, int]:
 
 
 def int_to_u64s(val: int, n_words: int) -> list[int]:
-    mask = (1 << 64) - 1
-    return [(val >> (64 * i)) & mask for i in range(n_words)]
+    raw = (val & ((1 << (64 * n_words)) - 1)).to_bytes(8 * n_words, "little")
+    return list(struct.unpack(f"<{n_words}Q", raw))
 
 
 def compile_engine(
@@ -164,8 +165,11 @@ def compile_engine(
     return bin_path
 
 
-def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
-    """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``."""
+def export_closure_data(content: Content, out_dir: Path, *,
+                        operators: Collection[str] | None = None) -> tuple[Path, Path]:
+    """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``.
+
+    ``operators`` restricts the export to those operator ids (a test checks the engine on a few)."""
     t0 = time.perf_counter()
     out_dir.mkdir(parents=True, exist_ok=True)
     cl0 = closure(content, max_depth=0)
@@ -181,7 +185,8 @@ def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
     cond_idx = {cid: i for i, cid in enumerate(conds)}
 
     ops = sorted(
-        (o for o in content.operators.values() if not o.stub and o.arity in (1, 2)),
+        (o for o in content.operators.values() if not o.stub and o.arity in (1, 2)
+         and (operators is None or o.id in operators)),
         key=lambda o: o.id,
     )
 
@@ -230,10 +235,10 @@ def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
     bin_path = out_dir / "closure_data.bin"
     with bin_path.open("wb") as f:
         f.write(struct.pack("<6I", n_props, len(conds), len(base_nodes), len(op_meta), len(programs), nw))
+        state_mask = (1 << (64 * nw)) - 1
         for n in base_nodes:
             state, cs = ev._input(n)
-            words = int_to_u64s(state, nw)
-            f.write(struct.pack(f"<{nw}QI", *words, fset_to_mask(cs)))
+            f.write((state & state_mask).to_bytes(8 * nw, "little") + struct.pack("<I", fset_to_mask(cs)))
         for om in op_meta:
             pids = om["prog_ids"] + [0] * (n_cond_masks ** 2 - len(om["prog_ids"]))
             f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
@@ -250,17 +255,18 @@ def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
             max_lw = max(max_lw, n_lit_words)
             max_cw = max(max_cw, n_clause_words)
             f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
-            f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(unit_closed, n_lit_words)))
-            f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(unit_sat, n_clause_words)))
-            f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(unit_wake, n_clause_words)))
-            for x in bin_closure:
-                f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(x, n_lit_words)))
-            for x in sat_closure:
-                f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(x, n_clause_words)))
-            for x in wake_closure:
-                f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(x, n_clause_words)))
-            for x in long_clauses:
-                f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(x, n_lit_words)))
+            # Each bitset is written as little-endian 64-bit words, which is its little-endian
+            # byte string: one conversion a bitset, not one a word. (``to_bytes`` raises on a
+            # value that does not fit, where the engine's layout would be violated anyway.)
+            lit_bytes = 8 * n_lit_words
+            clause_bytes = 8 * n_clause_words
+            f.write(unit_closed.to_bytes(lit_bytes, "little"))
+            f.write(unit_sat.to_bytes(clause_bytes, "little"))
+            f.write(unit_wake.to_bytes(clause_bytes, "little"))
+            f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in bin_closure]))
+            f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in sat_closure]))
+            f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in wake_closure]))
+            f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
 
     # Test each condition mask that occurs, including rare side conditions
     # whose carriers need not occur among the first few named spaces.

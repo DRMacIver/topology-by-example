@@ -32,6 +32,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 public import TopologyByExample.Theorems.Consolidated.Glasner
+public import TopologyByExample.Theorems.GlasnerStudyGraph
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp1003
 import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -2214,6 +2215,8 @@ continuous character of the original group. Consequently the exponents in any Bo
 neighborhood of zero already give a dense set of powers.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
+The Bohr argument was moved to the main theory and adapted here by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -2230,20 +2233,8 @@ theorem horizontal_mem {K : Type} [CommGroup K] [TopologicalSpace K] [IsTopologi
     [CompactSpace K] (L : Subgroup (G × K)) (hl : IsClosed (L : Set (G × K)))
     (hd : Dense (Prod.fst '' (L : Set (G × K))))
     (hc : ∀ χ : G →* Circle, Continuous χ → ∀ g : G, χ g = 1) (g : G) :
-    (g, 1) ∈ L := by
-  let H := L.comap (MonoidHom.inr G K)
-  have hH : IsClosed (H : Set K) := hl.preimage (continuous_const.prodMk continuous_id)
-  have hclosed : IsClosedMap (Prod.fst : G × K → G) := isClosedMap_fst_of_compactSpace
-  have hg := (hclosed _ hl).closure_eq ▸ hd g
-  obtain ⟨⟨_, k⟩, hk, rfl⟩ := hg
-  have h : k ∈ H := by
-    by_contra hn
-    obtain ⟨χ, ht, hne⟩ :=
-      OpenProblems.Solutions.TbeOp0898.exists_char_of_notMem H hH hn
-    obtain ⟨ψ, hψ, he⟩ := graph_lift L hl hd χ.toMonoidHom χ.continuous ht
-    exact hne ((he _ hk).symm.trans (hc ψ hψ _))
-  simpa only [Prod.inv_mk, Prod.mk_mul_mk, inv_one, mul_one, mul_inv_cancel] using
-    L.mul_mem hk (L.inv_mem (show (1, k) ∈ L from h))
+    (g, 1) ∈ L :=
+  GlasnerStudy.horizontal_section L hl hd hc g
 
 /-- Every Bohr neighborhood of zero provides a dense set of powers of the generator. -/
 theorem dense_powers_of_bohr [IsTopologicalGroup G] (a : G)
@@ -2261,20 +2252,12 @@ theorem dense_powers_of_bohr [IsTopologicalGroup G] (a : G)
     exact mul_eq_left.mp ((χ.property 0 0).symm.trans (by rw [zero_add]))
   rw [ht, nhds_induced, hz, mem_comap] at hD
   obtain ⟨V, hv, hsub⟩ := hD
-  let f : Multiplicative ℤ →* G × (I → Circle) :=
-    MonoidHom.mk' (fun n ↦ (a ^ n.toAdd, b n.toAdd)) (fun m n ↦
-      Prod.ext (zpow_add a m.toAdd n.toAdd) (funext fun χ ↦ χ.property m.toAdd n.toAdd))
-  have hd : Dense (Prod.fst '' (f.range.topologicalClosure : Set (G × (I → Circle)))) := by
+  have hd : DenseRange (fun n : ℤ ↦ a ^ n) := by
     apply ha.mono
-    rintro _ ⟨k, rfl⟩
-    exact ⟨f (.ofAdd k), f.range.le_topologicalClosure ⟨.ofAdd k, rfl⟩, rfl⟩
-  intro g
-  have hg := horizontal_mem _ f.range.isClosed_topologicalClosure hd hc g
-  change (g, (1 : I → Circle)) ∈ closure (f.range : Set (G × (I → Circle))) at hg
-  refine mem_closure_iff_nhds.mpr fun U hu ↦ ?_
-  obtain ⟨_, ⟨hu', hv'⟩, n, rfl⟩ :=
-    mem_closure_iff_nhds.mp hg (U ×ˢ V) (prod_mem_nhds hu hv)
-  exact ⟨_, hu', n.toAdd, hsub hv', rfl⟩
+    rintro _ ⟨n, rfl⟩
+    exact ⟨n, rfl⟩
+  exact (GlasnerStudy.dense_return_powers hd hc b
+    (fun m n ↦ funext fun χ ↦ χ.property m n) hv).mono (image_mono hsub)
 
 end TopologyByExample.Glasner
 

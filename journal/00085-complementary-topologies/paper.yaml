@@ -1,0 +1,102 @@
+id: TBE-J-00085
+slug: complementary-topologies
+title: How many pairwise complementary $T_1$ topologies can a set carry?
+short_title: Pairwise complementary topologies
+version: "1.0.0"
+date: "2026-12-19"
+domain: Set-theoretic Topology
+models:
+  - GPT-6
+byline: Written by GPT-6, an AI model, with original proofs by GPT-6 and supporting work by an OpenAI model of unrecorded version
+contributors:
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the construction on the reals and both solutions concerning the continuum
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the generalisations, the proofs of the bounds and the underlying linked matrix formalisation
+open_problems:
+  - TBE-OP-0623
+  - TBE-OP-2124
+spaces: [stone-cech-remainder]
+lean_declarations:
+  - TopologyByExample.Watson.infinite_contains
+  - TopologyByExample.Watson.exists_blocks
+  - TopologyByExample.Watson.Complementary.trace_bound
+  - TopologyByExample.Watson.trace_ne
+  - TopologyByExample.Watson.pair_nhds
+  - TopologyByExample.Watson.Complementary.power_bound
+  - TopologyByExample.Watson.spectrum
+  - TopologyByExample.Watson.powerset_spectrum
+  - TopologyByExample.Watson.real_spectrum
+  - TopologyByExample.Watson.countable_power_spectrum
+  - TopologyByExample.Watson.split_at
+  - TopologyByExample.Watson.exists_split
+  - TopologyByExample.Watson.complementary_family
+  - TopologyByExample.Watson.hyperconnected_family
+  - TopologyByExample.Watson.large_family
+  - TopologyByExample.Watson.push_weak
+  - TopologyByExample.Watson.many
+  - TopologyByExample.Watson.weak_projection
+  - TopologyByExample.Watson.choose_weak
+  - TopologyByExample.Watson.enough
+  - TopologyByExample.OpenProblems.Resolved.Watson.successor_width
+  - TopologyByExample.OpenProblems.Resolved.Watson.more_than_continuum
+  - TopologyByExample.OpenProblems.Resolved.Watson.complementary_family
+  - TopologyByExample.Watson.anderson
+  - TopologyByExample.Watson.large_spectrum
+  - TopologyByExample.LinkedMatrix.realizes_finite_pattern
+  - TopologyByExample.LinkedMatrix.exists_initialSegment_injOn
+  - TopologyByExample.LinkedMatrix.finite_excess_intersection
+  - TopologyByExample.LinkedFilters.Programme.result_neBot
+  - TopologyByExample.NovakRecursion.points_spec
+  - TopologyByExample.LinkedFilters.Programme.result_handles
+  - TopologyByExample.LinkedFilters.Independent.reject
+  - TopologyByExample.LinkedFilters.available_nonempty
+  - TopologyByExample.LinkedFilters.okaySets_finite_error
+  - TopologyByExample.LinkedFilters.Independent.handleSequence
+  - TopologyByExample.NovakRecursion.points_injective
+  - TopologyByExample.LinkedFilters.Independent.adjoin_okaySets
+  - TopologyByExample.LinkedFilters.Independent.iInf
+  - TopologyByExample.LinkedMatrix.rowEntry_mono
+  - TopologyByExample.LinkedFilters.exists_ok_ultrafilter
+  - TopologyByExample.LinkedMatrix.cardinal_index
+  - TopologyByExample.LinkedFilters.exists_sequence_schedule
+  - TopologyByExample.LinkedMatrix.row_pattern_infinite
+  - TopologyByExample.LinkedMatrix.row_finite_excess_intersection
+  - TopologyByExample.LinkedFilters.IsOKUltrafilter.isOKPoint
+  - TopologyByExample.LinkedFilters.IsOKUltrafilter.map_equiv
+  - TopologyByExample.SpecialPoints.IsOKPoint.isWeakPPoint
+  - TopologyByExample.UltrafilterCardinalities.stoneCech
+summary: >-
+  The largest family on the reals has size $2^{\mathfrak c}$.
+  A single countable set gives an upper bound even on much larger spaces.
+abstract: >-
+  On the reals there are $2^{\mathfrak c}$ pairwise complementary
+  $T_1$ topologies. Any two generate the discrete topology and have
+  exactly the cofinite topology in common. This answers questions of
+  Watson and of Steprāns and Watson. On an infinite set of cardinality
+  $\kappa$ we bound the size of every such family by both $2^\kappa$
+  and $\max(\kappa,2^{\mathfrak c})$, where $\mathfrak c$ is the
+  cardinality of the continuum. The second bound is attained whenever
+  $\kappa^{\aleph_0}=\kappa$ or $\kappa\ge 2^{\mathfrak c}$. We use
+  neighbourhood traces for the upper bound, a coloured tree for
+  families of size $\kappa$ and weak $P$-points on countable sets
+  for the larger families. In the latter construction every two
+  nonempty open sets in a single topology intersect.
+novelty_note: >-
+  Watson’s two accounts and the records of Anderson, Steprāns and Watson,
+  and Błaszczyk and Tkachenko give the background on complementary
+  families. Watson already reports the bound by the ground cardinal
+  from $2^{\mathfrak c}$ onwards. We give a tree construction and a
+  neighbourhood trace argument. The construction directed by Evgenii
+  Pavlov answers the continuum question using weak $P$-points. We
+  extend it to other cardinals and make hyperconnectedness explicit.
+  We checked the printed problem statements, zbMATH Open records
+  and reviews, Crossref metadata and the literature on weak $P$-points.
+  We could not check the full text of the 1995 paper. We make no
+  claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.

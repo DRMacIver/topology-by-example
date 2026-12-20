@@ -1,0 +1,144 @@
+id: TBE-J-00094
+slug: marked-chains
+title: Marked singular chains and torsion in the homology of aspherical spaces
+short_title: Marked singular chains
+version: "1.0.0"
+date: "2026-12-19"
+domain: Algebraic Topology
+models:
+  - GPT-6
+  - Gemini 4 Neon
+byline: Written by GPT-6, an AI model, with earlier proofs by GPT-6, Gemini 4 Neon and OpenAI and Gemini models of unrecorded versions
+contributors:
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the original marked cones and component retractions
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the denominator argument for singular chains
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the marked resolution, the abelian and finite group arguments and their extensions
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.AveragedCones.torsion_of_lifted_prime
+  - TopologyByExample.AveragedCones.prime_torsion_of_finite
+  - TopologyByExample.AveragedCones.torsion_of_cyclic_retract
+  - TopologyByExample.AveragedCones.odd_torsion_of_abelian
+  - TopologyByExample.AveragedCones.torsion_of_polygon_action
+  - TopologyByExample.AveragedCones.marked_resolution
+  - TopologyByExample.AveragedCones.of_marked_chains
+  - TopologyByExample.AveragedCones.binomial_of_quotient
+  - TopologyByExample.AveragedCones.torsionFreeHomology
+  - TopologyByExample.AveragedCones.of_pathConnected
+  - TopologyByExample.AveragedCones.binomial_cycles
+  - TopologyByExample.AveragedCones.integral_binomial
+  - TopologyByExample.AveragedCones.binomial_betti
+  - TopologyByExample.AveragedCones.euler_zero
+  - TopologyByExample.AveragedCones.unbounded_of_finite_fundamentalGroup
+  - TopologyByExample.asphericalSpace_pathComponent
+  - TopologyByExample.torsionFreeHomology_of_pathComponents
+  - TopologyByExample.abelianFundamentalGroupSpace_pathComponent
+  - TopologyByExample.torsionFreeFundamentalGroupSpace_pathComponent
+  - TopologyByExample.torsionFreeHomology_of_aspherical_components
+  - TopologyByExample.CWComplexes.CyclicChains.augmentation
+  - TopologyByExample.CWComplexes.CyclicChains.project
+  - TopologyByExample.CWComplexes.CyclicChains.translate
+  - TopologyByExample.CWComplexes.CyclicChains.diff
+  - TopologyByExample.CWComplexes.CyclicChains.norm
+  - TopologyByExample.CWComplexes.CyclicChains.rels
+  - TopologyByExample.CWComplexes.CyclicChains.rels_fg
+  - TopologyByExample.CWComplexes.CyclicChains.map_rels
+  - TopologyByExample.CWComplexes.CyclicChains.rels_bot
+  - TopologyByExample.CWComplexes.CyclicChains.rels_mono
+  - TopologyByExample.CWComplexes.CyclicChains.diff_mem_rels
+  - TopologyByExample.CWComplexes.CyclicChains.project_eq_zero_iff
+  - TopologyByExample.CWComplexes.CyclicChains.BasisStep.decompose
+  - TopologyByExample.CWComplexes.CyclicChains.BasisStep.inject
+  - TopologyByExample.CWComplexes.CyclicChains.induction_fg
+  - TopologyByExample.CWComplexes.CyclicChains.chains_torsionFree
+  - TopologyByExample.CWComplexes.CyclicChains.basis_of_steps
+  - TopologyByExample.CWComplexes.CyclicChains.MultipleBasis
+  - TopologyByExample.CWComplexes.CyclicChains.alt
+  - TopologyByExample.CWComplexes.CyclicChains.alt_alt
+  - TopologyByExample.CWComplexes.CyclicChains.alt_exact
+  - TopologyByExample.CWComplexes.CyclicChains.fill
+  - TopologyByExample.CWComplexes.CyclicChains.alt_fill
+  - TopologyByExample.CWComplexes.CyclicChains.normalized_kernel
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.fixedCosetCount
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.fixedCosetCount_pos
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.prime_action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.retract_action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.bd
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.bd_bd
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.contract
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.hom
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.rotate
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.bd_rotate
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.rotate_mul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.sign
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.op_anti
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.boundary_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.contraction
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.fill_cycle
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.pinned
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.grade
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.grade_of_pinned
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.top_chain
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.count
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.count_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.count_zero
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.koszul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.koszul_fixed
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.koszul_update
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.koszul_mul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action_mul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action_mem
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.count_action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta_delta
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.count_delta
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta_exact
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.Witness
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.witness_zero
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.witness_succ
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.witness_not_dvd
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.odd_torsion
+summary: >-
+  On a path connected aspherical space, marking singular simplices by
+  paths to a vertex gives a free resolution for the fundamental group.
+  A comparison with products of polygons detects torsion in specified
+  odd degrees, even for some infinite fundamental groups.
+abstract: >-
+  Mark a singular simplex by the homotopy class of a path to one
+  vertex. On a path connected aspherical space the resulting integral
+  chains give a free resolution for the fundamental group, with an
+  explicit contraction and no local assumptions on the space.
+  We use these chains to compute binomial ranks for abelian fundamental
+  groups with a free quotient of finite rank and finite kernel.
+  Torsion-free abelian groups give torsion-free homology even without
+  finite generation. For a prime-order subgroup of a finite quotient
+  that lifts to the fundamental group, products of polygons detect
+  torsion of that prime order in an arithmetic progression of odd
+  degrees. A finite cyclic retract gives torsion in every positive
+  odd degree when the retract is nontrivial.
+novelty_note: >-
+  The relation between higher homotopy and group homology goes back
+  to Eilenberg and Mac Lane. We give a direct construction on singular
+  chains and use a finite quotient acting on products of polygons to
+  locate torsion. We checked Crossref and zbMATH Open for the classical
+  comparison, abelian group homology and finite group detection. We
+  read Eilenberg and Mac Lane’s short 1943 paper, Adem’s treatment
+  of classifying spaces and the statement of Cruz and Marczinzik’s
+  recent divisibility theorem on arXiv. The latter is for comparison
+  only. For the longer 1945 paper, Breen and Swan we used bibliographic
+  records or reviews. We make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.

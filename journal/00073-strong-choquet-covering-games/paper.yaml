@@ -1,0 +1,100 @@
+id: TBE-J-00073
+slug: strong-choquet-covering-games
+title: Strong Choquet spaces and the Menger and Rothberger games
+short_title: Strong Choquet and covering games
+version: "1.0.0"
+date: "2026-12-19"
+domain: Selection Principles & Games
+models:
+  - GPT-6
+  - Claude
+byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and OpenAI models whose versions were unrecorded
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research and formalisation
+open_problems: []
+spaces:
+  - cofinite-reals
+  - cocountable-reals
+lean_declarations:
+  - TopologyByExample.choquet_menger_iff
+  - TopologyByExample.choquet_strategicallyMenger_iff
+  - TopologyByExample.choquet_rothberger_iff_of_regular
+  - TopologyByExample.choquet_strategicallyRothberger_iff_of_regular
+  - TopologyByExample.choquet_rothberger_iff
+  - TopologyByExample.choquet_strategicallyRothberger_iff
+  - TopologyByExample.CoverGames.Wins.selection
+  - TopologyByExample.CoverGames.Wins.finite
+  - TopologyByExample.CoverGames.menger_lindelof
+  - TopologyByExample.CoverGames.adaptive_selection
+  - TopologyByExample.SatE.exists_relative_dense_of_choquet
+  - TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
+  - TopologyByExample.SatE.isCompact_of_finite_dense_of_paracompact
+  - TopologyByExample.StronglyChoquetSpace.cScattered_of_menger
+  - TopologyByExample.scatteredSpace_iff_exists_isolated
+  - TopologyByExample.ScatteredBy.exists_piece
+  - TopologyByExample.scatteredBy_inseparable_iff
+  - TopologyByExample.scattered_separationQuotient_iff
+  - TopologyByExample.StronglyChoquetSpace.scattered_quotient_of_rothberger
+  - TopologyByExample.StronglyChoquetSpace.scattered_of_rothberger
+  - TopologyByExample.scatteredBy_iff_rank
+  - TopologyByExample.StronglyChoquetSpace.tactic
+  - TopologyByExample.StronglyChoquetSpace.of_countablyCompact_pieces
+  - TopologyByExample.CScattered.stronglyChoquet
+  - TopologyByExample.StronglyChoquetSpace.of_scattered_quotient
+  - TopologyByExample.metacompactSpace_of_paracompactSpace
+  - TopologyByExample.countablyMetacompactSpace_of_metacompactSpace
+  - TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+  - TopologyByExample.closed_piece_induction
+  - TopologyByExample.CoverGames.strategic_of_relative_selections
+  - TopologyByExample.CScattered.strategicallyMenger
+  - TopologyByExample.CoverGames.strategicallyRothberger_of_scattered_quotient
+  - TopologyByExample.CoverGames.strategicallyRothberger_of_scattered
+  - TopologyByExample.CoverGames.strategicallyRothberger_of_choquet
+  - TopologyByExample.CofiniteTopology.choquet_games
+  - TopologyByExample.CocountableTopology.choquet_games
+  - TopologyByExample.StronglyChoquetSpace.small_complements
+  - TopologyByExample.StronglyChoquetSpace.cocountable
+  - TopologyByExample.CocountableTopology.anticompactSpace
+  - TopologyByExample.CoverGames.cofinite_space
+  - TopologyByExample.CoverGames.cocountable
+  - TopologyByExample.ScatteredBy.countable_cover
+  - TopologyByExample.CScattered.alster
+  - TopologyByExample.StronglyChoquetSpace.alster_of_menger
+  - TopologyByExample.CScattered.sigmaCompact
+  - TopologyByExample.ScatteredSpace.countable_of_gdelta_points
+summary: >-
+  On regular Hausdorff strongly Choquet spaces, Menger is equivalent
+  to Lindelöf and $C$-scattered, and Rothberger to Lindelöf and
+  scattered. In either case the second player has a winning strategy
+  in the corresponding covering game.
+abstract: >-
+  A regular space is strongly Choquet and Menger exactly when it is
+  Lindelöf and every nonempty closed subspace has a nonempty relatively
+  open part with compact closure. For regular Hausdorff spaces, replacing
+  Menger by Rothberger replaces the compact pieces by isolated points.
+  In each case the selection principle can equivalently be replaced by
+  a winning strategy for the second player. We prove the one-choice
+  theorem also for countably metacompact spaces in which distinguishable
+  points have disjoint neighbourhoods, using scatteredness of the
+  Kolmogorov quotient. An ordinal rank supplies the strong Choquet
+  strategy. Induction on closed sets supplies the covering strategy
+  and a countable subcover theorem for families of $G_\delta$ sets.
+novelty_note: >-
+  The game characterisations of Hurewicz and Pawlikowski are classical.
+  We give the adaptive selection argument and use it to obtain relatively
+  open pieces in strong Choquet spaces. The literature search included
+  indexed accounts in the Encyclopedia of General Topology and Open Problems
+  in Topology II, the π-Base reference to Yengulalp on scattered spaces,
+  bibliographic records, a secondary account of Mezabarba's lattice approach
+  and archived abstracts of Scheepers (arXiv:0711.1104) and Aurichi and Dias
+  (arXiv:1306.5463). In particular, the Alster conclusion for regular
+  Hausdorff spaces follows also from the theorem of Aurichi and Dias on
+  winning Menger strategies. The search did not include a full-text review
+  of all cited papers. No priority claim is made.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00073-v1.0.0.pdf

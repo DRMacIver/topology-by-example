@@ -24,7 +24,9 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.Escaping
 
-/-- A copy of a Hausdorff space with the cocompact topology. -/
+/-- A copy of a Hausdorff space with the cocompact topology.
+The topology and its Hausdorff proof index the copy so that instance search can
+recover both when the underlying type carries several topologies. -/
 structure Dual (X : Type) [TopologicalSpace X] [T2Space X] where
   /-- The corresponding point in the original space. -/
   val : X

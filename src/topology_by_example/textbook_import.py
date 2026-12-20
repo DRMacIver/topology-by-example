@@ -22,6 +22,8 @@ from typing import Any, Sequence
 
 import yaml
 
+from .yaml_load import safe_load_yaml
+
 from . import REPO_ROOT
 from .content import CONTENT_DIR, Content, load_content
 from .lean_index import (
@@ -331,7 +333,7 @@ def check_manifest(
     errors: list[str] = []
     if not manifest_path.is_file():
         return [f"manifest not found: {manifest_path}"]
-    data = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    data = safe_load_yaml(manifest_path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return ["manifest must be a YAML mapping"]
     for req in ("id", "name", "lean_lib", "tier"):
@@ -398,7 +400,7 @@ def list_textbooks(lean_root: Path = LEAN_ROOT) -> list[dict[str, Any]]:
             "has_bridge": (sub / "Bridge.lean").is_file(),
         }
         if manifest_path.is_file():
-            data = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
+            data = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
             meta["id"] = data.get("id")
             meta["name"] = data.get("name")
             bridges = data.get("bridges") or []

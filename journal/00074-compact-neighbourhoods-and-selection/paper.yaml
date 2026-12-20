@@ -1,0 +1,76 @@
+id: TBE-J-00074
+slug: compact-neighbourhoods-and-selection
+title: Detecting compact neighbourhoods by a game on filters
+short_title: Compact neighbourhoods and selection
+version: "1.0.0"
+date: "2026-12-19"
+domain: Selection Principles & Games
+models:
+  - GPT-6
+  - Claude
+byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and by OpenAI and Google models whose versions were unrecorded
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research and formalisation
+open_problems: []
+spaces:
+  - cross-fan
+lean_declarations:
+  - TopologyByExample.CoverGames.canHitCompact_iff
+  - TopologyByExample.CoverGames.compact_bound_of_eventually_subset
+  - TopologyByExample.CoverGames.weaklyLocallyCompact_iff_canHitCompact
+  - TopologyByExample.CoverGames.hemicompact_iff_markovKRothberger
+  - TopologyByExample.CoverGames.wins_of_hemicompact
+  - TopologyByExample.CoverGames.kMenger_iff_hemicompact
+  - TopologyByExample.CoverGames.kMenger_iff_lindelof_weaklyLocallyCompact
+  - TopologyByExample.CoverGames.wins_iff_hemicompact
+  - TopologyByExample.CoverGames.canHitCompact_of_pointwiseCountableType
+  - TopologyByExample.pointwiseCountableType_of_firstCountable
+  - TopologyByExample.pointwiseCountableType_of_cechComplete
+  - TopologyByExample.CoverGames.pointwiseCountableType_kMenger_iff
+  - TopologyByExample.CoverGames.firstCountable_kMenger_iff
+  - TopologyByExample.CoverGames.cechComplete_kMenger_iff
+  - TopologyByExample.CoverGames.canHitCompact_of_wSpace
+  - TopologyByExample.CoverGames.wSpace_kMenger_iff
+  - TopologyByExample.CoverGames.strategicK_of_compactPieces
+  - TopologyByExample.CrossFan.instT1Space
+  - TopologyByExample.CrossFan.instFrechetUrysohnSpace
+  - TopologyByExample.CrossFan.isOpen_iff
+  - TopologyByExample.SatA.exists_outer_base_of_isGδ
+  - TopologyByExample.CrossFan.not_t2Space
+  - TopologyByExample.CrossFan.exists_finite_cover
+  - TopologyByExample.CrossFan.t2Space_of_isCountablyCompact
+  - TopologyByExample.CrossFan.strategicKRothberger
+  - TopologyByExample.CrossFan.not_hemicompact
+  - TopologyByExample.CrossFan.not_markovKRothberger
+  - TopologyByExample.CrossFan.exists_not_canHitCompact
+summary: >-
+  On a $k$-Menger space, asking for points in successive filter members
+  can force a hit in every neighbourhood of some compact set
+  chosen before play exactly
+  when the filter has a compact member.
+abstract: >-
+  On a $k$-Menger space, if a filter has no compact member, we can
+  restrict the replies to a countable set on which every finite
+  intersection of the strategy’s moves still has unbounded trace.
+  This gives a criterion for the existence of a compact neighbourhood
+  at a point.
+  For spaces of pointwise countable type and for $W$-spaces we deduce
+  the equivalence of $k$-Menger selection, hemicompactness and a Markov
+  win in the $k$-Rothberger game. The cross fan separates a full-history
+  win from a Markov win even for a Fréchet–Urysohn space with Hausdorff
+  compact subspaces.
+novelty_note: >-
+  The comparisons of compact-cover games by Caruvana and Holshouser,
+  and by Caruvana, Clontz and Holshouser, give context for the Markov
+  criterion. We checked bibliographic records, indexed statements
+  and the latter paper’s abstract, and searched for related results on
+  pointwise countable type, Gruenhage’s game and filters. These checks
+  do not establish priority for the filter criterion or the example.
+  We include proofs without assuming a separation axiom.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00074-v1.0.0.pdf

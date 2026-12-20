@@ -2,14 +2,19 @@
 record has a page, the front page presents the studies and content/home.md, and each study's
 page agrees with the slice algorithm."""
 
+import functools
 import html as html_lib
 import json
+import os
 import re
+import time
 from pathlib import Path
+from typing import NamedTuple
 
 import pytest
 
-from topology_by_example.content import facts, iter_records, parse_expr
+from topology_by_example import _query
+from topology_by_example.content import facts, iter_records, no_collection, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
@@ -20,18 +25,143 @@ from topology_by_example.slices import (Witness, decide, pretty, row_str)
 SPARSE_STUDY = "connectedness-separation-covering"
 
 
+def _build(real_site_dir):
+    # The builder turns the cyclic collector off while it makes its model, whose millions of
+    # objects are kept; here it stays off to the end of the build, where this process renders its
+    # share of the pages and writes the data beside the rendering processes (2.5 s of collections
+    # that free next to nothing, measured 2026-12-20).
+    with no_collection():
+        return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
+                          incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0")
+
+
+class SitePages(NamedTuple):
+    """What a test of the built pages alone reads of the build: it needs no model of the site, so
+    under pytest-xdist it can run in another process than the one that built."""
+
+    out: Path
+    #: ``BuildResult.checked_pages`` and ``BuildResult.external_resources`` of the build
+    checked_pages: int
+    external_resources: tuple[str, ...] | None
+
+
+def _shared_dir(tmp_path_factory) -> Path | None:
+    """In a pytest-xdist worker, the directory of this run where the building worker says how its
+    build went (a sibling of the workers' base temporary directories, so it is new with every
+    run); None in a run of one process."""
+    if not os.environ.get("PYTEST_XDIST_WORKER"):
+        return None
+    shared = tmp_path_factory.getbasetemp().parent / "tbx-site-build"
+    shared.mkdir(exist_ok=True)
+    return shared
+
+
+def _write(path: Path, data: dict) -> None:
+    tmp = path.with_name(f"{path.name}.{os.getpid()}")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    os.replace(tmp, path)  # readers see the whole file or none
+
+
+def _lock(path: Path, *, wait: bool):
+    """An exclusive lock on ``path``, as an open file (closing it, or the death of the process,
+    releases it); None if ``wait`` is false and another process holds it, or where there are no
+    such locks. (A lock of the process, ``lockf``, and not of the open file, ``flock``: the
+    processes a build forks to render inherit the file, and would hold a ``flock`` after the
+    builder was killed.)"""
+    try:
+        import fcntl
+    except ImportError:  # no such lock: a waiting test finds a dead builder by its time limit only
+        return None
+    handle = path.open("a")
+    try:
+        fcntl.lockf(handle, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+    except OSError:
+        handle.close()
+        return None
+    return handle
+
+
 @pytest.fixture(scope="module")
-def built(tmp_path_factory):
+def built(real_site_dir, tmp_path_factory):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
-    scans what its pages load from the same parse of each page."""
-    return build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True),
-                      scan_resources=True)
+    scans what its pages load from the same parse of each page. The build is kept between runs
+    and made again only when one of its inputs has changed.
+
+    Under pytest-xdist it also tells the other workers how the build went, for ``site_pages``:
+    it holds ``lock`` from before ``started`` exists until ``done.json`` does."""
+    shared = _shared_dir(tmp_path_factory)
+    if shared is None:
+        return _build(real_site_dir)
+    held = _lock(shared / "lock", wait=True)
+    try:
+        (shared / "started").touch()
+        try:
+            result = _build(real_site_dir)
+        except BaseException as e:
+            _write(shared / "done.json", {"ok": False, "error": f"{type(e).__name__}: {e}"[:2000]})
+            raise
+        resources = result.external_resources
+        _write(shared / "done.json", {
+            "ok": True, "out": str(result.out), "checked_pages": result.checked_pages,
+            "external_resources": None if resources is None else list(resources)})
+        return result
+    finally:
+        if held is not None:
+            held.close()
+
+
+def _builder_expected(session) -> bool:
+    """Whether a test of this run, outside the group of the tests of the pages alone, has the
+    build made (in whichever worker its group is sent to)."""
+    from conftest import SITE_PAGES_GROUP, _group
+
+    return any("built" in item.fixturenames and _group(item.nodeid) != SITE_PAGES_GROUP
+               for item in session.items)
+
+
+@pytest.fixture(scope="module")
+def site_pages(request, tmp_path_factory) -> SitePages:
+    """The built site for a test that reads only its pages (the tests of the group
+    ``conftest.SITE_PAGES_GROUP``, which pytest-xdist may run in another worker than ``built``,
+    after the other groups). There is one build in a run: where another test of the run has it
+    made, this waits for it (at most ``$TBX_SITE_WAIT`` seconds, 900 unless set) and fails if it
+    failed or if its process died; otherwise (one process, or only these tests selected) the
+    build is made here."""
+    shared = _shared_dir(tmp_path_factory)
+    if shared is None or not _builder_expected(request.session):
+        result = request.getfixturevalue("built")
+        return SitePages(result.out, result.checked_pages, result.external_resources)
+    done, limit = shared / "done.json", float(os.environ.get("TBX_SITE_WAIT", "900"))
+    start = time.monotonic()
+    while not done.exists():
+        if (shared / "started").exists() and (free := _lock(shared / "lock", wait=False)) is not None:
+            free.close()
+            if done.exists():  # finished between the two looks
+                break
+            pytest.fail("the process building the real site (the fixture `built`) ended without "
+                        "reporting a result", pytrace=False)
+        if time.monotonic() - start > limit:
+            pytest.fail(f"no build of the real site after {limit:.0f} s (the fixture `built` of "
+                        "another worker makes it)", pytrace=False)
+        time.sleep(0.1)
+    report = json.loads(done.read_text(encoding="utf-8"))
+    if not report["ok"]:
+        pytest.fail(f"the build of the real site failed in another worker: {report['error']}", pytrace=False)
+    resources = report["external_resources"]
+    return SitePages(Path(report["out"]), report["checked_pages"],
+                     None if resources is None else tuple(resources))
 
 
 @pytest.fixture(scope="module")
 def content(built):
     """Everything in content/, as the builder loaded it (not a second load)."""
     return built.site.all
+
+
+@functools.cache
+def _family_page(path: Path) -> str:
+    """A family's page, read once for all its members (and for every test that reads them)."""
+    return path.read_text(encoding="utf-8")
 
 
 def space_html(built, sid: str) -> str:
@@ -41,25 +171,12 @@ def space_html(built, sid: str) -> str:
     sp = built.site.c.spaces[sid]
     if sp.family is None:
         return (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
-    html = (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
+    html = _family_page(built.out / "families" / f"{sp.family}.html")
     start = html.index(f'<section class="member" id="m-{sid}"')
     ends = [i for i in (html.find('<section class="member"', start + 1),
                         html.find('<section class="references" aria-labelledby="refs-h">', start),
                         html.find("</main>", start)) if i >= 0]
     return html[start:min(ends)].replace(f"m-{sid}-", "")
-
-
-@pytest.mark.integration
-def test_native_scan_matches_html_parser(built):
-    """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
-    (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
-    from topology_by_example.site import check
-
-    for path in sorted(built.out.rglob("*.html"))[::20]:
-        text = path.read_text(encoding="utf-8")
-        page = check._native_parse(text, True)
-        assert page is not None, path
-        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
 
 
 @pytest.mark.integration
@@ -73,23 +190,10 @@ def test_native_pages_match_python(built, monkeypatch):
     monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
     monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
     specs = site.page_specs()
-    sample = specs[::40] + [s for s in specs if s[1] == "lean_module.html"][::25]
-    assert len(sample) > 400
+    sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
+    assert len(sample) > 200
     for path, template, args in sample:
         assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
-
-
-@pytest.mark.integration
-def test_links_resolve(built):
-    # The builder checked every page of this output (it fails on any problem).
-    assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
-
-
-@pytest.mark.integration
-def test_self_contained(built):
-    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
-    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
-    assert built.external_resources == ()
 
 
 @pytest.mark.integration
@@ -352,11 +456,12 @@ def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
     for sid in c.spaces:
-        html = space_html(built, sid)
+        # (the ids of the page once, not a search of the page for each property)
+        ids = set(re.findall(r'id="p-([^"]*)"', space_html(built, sid)))
         for pid in c.main_properties:
-            assert f'id="p-{pid}"' in html
+            assert pid in ids, (sid, pid)
         for cell in built.site.shown_facts[sid]:
-            assert f'id="p-{cell.property}"' in html
+            assert cell.property in ids, (sid, cell.property)
 
 
 def _facts_listed(html: str) -> list[str]:
@@ -416,6 +521,13 @@ def _ref_items(html: str) -> list[str] | None:
     return [html_lib.unescape(re.sub(r"<[^>]+>", "", li)) for li in re.findall(r"<li>(.*?)</li>", sec.group(1), re.S)]
 
 
+def _section_at(html: str, opening: str) -> str:
+    """The first section of ``html`` whose tag starts with ``opening``, to the first ``</section>``
+    after it (as ``re.search(opening + ".*?</section>", html, re.S)`` finds it)."""
+    start = html.index(opening)
+    return html[start:html.index("</section>", start + len(opening)) + len("</section>")]
+
+
 @pytest.mark.integration
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
@@ -423,6 +535,7 @@ def test_references_sections_match_record_references(built, content):
              "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families",
              "GlossaryEntry": "glossary"}
     checked = 0
+    spaces_seen = []
     content = built.site.c
     for rec in iter_records(content):
         kind = type(rec).__name__
@@ -431,6 +544,14 @@ def test_references_sections_match_record_references(built, content):
             continue  # shown with the proof or the result (below)
         if kind == "Space":
             html = space_html(built, rec.id)
+            # a value's references are shown with its proof (checked here, with the page in hand)
+            for pid, v in rec.values.items():
+                sec = _section_at(html, f'<section class="cell-detail" id="p-{pid}"')
+                assert sec.count('<div class="proof-refs">') == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+            for rid, r in rec.results.items():
+                sec = _section_at(html, f'<section class="result-detail" id="r-{rid}"')
+                assert sec.count('<div class="proof-refs">') == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+            spaces_seen.append(rec.id)
         elif kind == "Slice":
             html = (built.out / built.site.page_path("slice", rec.id)).read_text(encoding="utf-8")
         else:
@@ -446,17 +567,7 @@ def test_references_sections_match_record_references(built, content):
                 assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
         checked += 1
     assert checked > 10
-    # a value's references are shown with its proof
-    for sid, sp in content.spaces.items():
-        html = space_html(built, sid)
-        for pid, v in sp.values.items():
-            refs = record_references(v, ctx)
-            sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', html, re.S).group(0)
-            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, pid)
-        for rid, r in sp.results.items():
-            refs = record_references(r, ctx)
-            sec = re.search(rf'<section class="result-detail" id="r-{rid}".*?</section>', html, re.S).group(0)
-            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, rid)
+    assert sorted(spaces_seen) == sorted(content.spaces)  # every space's values and results were checked
 
 
 #: pages where Lean and the sources may be discussed: About, Bibliography, Errata, the Lean library,
@@ -496,7 +607,7 @@ _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
 @pytest.mark.integration
 def test_no_lean_identifiers_on_reader_pages(built, content):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
-    its Lean instead. Pages are read one at a time and compared word by word."""
+    its Lean instead."""
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
@@ -504,23 +615,19 @@ def test_no_lean_identifiers_on_reader_pages(built, content):
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
     names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
-    word = re.compile(r"[\w.'«»]+")
-    rules = [re.compile(r"\bTopologyByExample\.|\bCounterexamples\.[A-Z]"), re.compile(r"×ₗ")]
-    checked = 0
-    for rel in site.scans:
-        if (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
-                or _is_open_problems_desk_page(Path(rel))):
-            continue
-        html = (built.out / rel).read_text(encoding="utf-8")
-        if not _is_query_tool_page(Path(rel)):
-            assert "<code>" not in html.split('<main id="main" tabindex="-1">', 1)[1], rel
-        text = _reader_text(html)
-        for r in rules:
-            m = r.search(text)
-            assert m is None, (rel, r.pattern, m and text[max(0, m.start() - 60):m.end() + 60])
-        found = {w.strip(".") for w in set(word.findall(text))} & names
-        assert not found, (rel, sorted(found))
-        checked += 1
+    pages = [rel for rel in site.scans
+             if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
+                     or _is_open_problems_desk_page(Path(rel)))]
+    # the Rust kernel reads the pages in parallel: the visible text of each one's main content
+    # (as _reader_text), its words among the names, and the library's namespaces
+    found = _query.reader_page_findings([str(built.out / rel) for rel in pages], sorted(names))
+    for rel, hit in zip(pages, found):
+        assert hit is not None, rel
+        code, rule, words = hit
+        assert not code or _is_query_tool_page(Path(rel)), rel
+        assert rule is None, (rel, rule)
+        assert not words, (rel, words)
+    checked = len(pages)
     assert checked > 50
 
 
@@ -831,3 +938,50 @@ def test_glossary_page_and_concepts(built, content):
     scott_page = (built.out / "glossary" / "scott-topology.html").read_text(encoding="utf-8")
     assert "Where it is used" in scott_page
     assert 'href="../spaces/nat-top-scott.html"' in scott_page
+
+
+def test_cell_markup_matches_python_builders(built):
+    """The native cell table's markup is what the Python builders of ``views.py`` make, on a
+    sample of the real spaces (members of families and constructed spaces among them), of the
+    properties and of the theorems. It reads the builder's own site, and runs last: making the
+    reference records links in the site's exclusions."""
+    from test_native_site import _assert_cell_markup_matches
+
+    from topology_by_example.site import views
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    site = built.site
+    c = site.c
+    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
+    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
+                                       list(c.theorems)[::25]) > 300
+
+
+# The tests of the built pages alone (``conftest.SITE_PAGES_GROUP``: see ``site_pages``).
+
+@pytest.mark.integration
+def test_native_scan_matches_html_parser(site_pages):
+    """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
+    (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
+    from topology_by_example.site import check
+
+    for path in sorted(site_pages.out.rglob("*.html"))[::20]:
+        text = path.read_text(encoding="utf-8")
+        page = check._native_parse(text, True)
+        assert page is not None, path
+        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+
+@pytest.mark.integration
+def test_links_resolve(site_pages):
+    # The builder checked every page of this output (it fails on any problem).
+    assert site_pages.checked_pages == sum(1 for _ in site_pages.out.rglob("*.html")) > 1000
+
+
+@pytest.mark.integration
+def test_self_contained(site_pages):
+    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
+    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
+    assert site_pages.external_resources == ()

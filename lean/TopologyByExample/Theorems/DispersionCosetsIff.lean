@@ -28,23 +28,46 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample.DispersionCosets
 
+universe u
+
 variable {X : Type*} [TopologicalSpace X]
+
+private theorem of_countable_factor {Y : Type*} [TopologicalSpace Y] [T2Space Y]
+    [Nonempty Y] [Countable Y] (hy : AdmitsTopologicalGroupStructure Y) (e : X ≃ₜ Circle × Y) :
+    T2Space X ∧ AdmitsTopologicalGroupStructure X ∧
+      HasCountableDispersionSet X ∧ ¬FiniteFundamentalGroupSpace X := by
+  obtain ⟨g, ht⟩ := hy
+  have : HasCountableDispersionSet Circle := PolishSpaces.circle_hasCountableDispersionSet
+  have : AdmitsTopologicalGroupStructure (Circle × Y) := ⟨inferInstance, inferInstance⟩
+  refine ⟨e.isEmbedding.t2Space, (Homeomorph.admitsTopologicalGroupStructure_iff e).mpr this,
+    (Homeomorph.hasCountableDispersionSet_iff e).mpr
+      PolishSpaces.prod_hasCountableDispersionSet_of_cds_countable_td, fun h ↦ ?_⟩
+  exact CWManifolds.circle_not_finiteFundamentalGroup
+    (CWComplexes.prod_finiteFundamentalGroup_iff.mp
+      ((Homeomorph.finiteFundamentalGroupSpace_iff e).mp h)).1
+
+/-- Without metrizability the possible second factors are exactly the underlying
+spaces of countable Hausdorff groups. -/
+theorem countable_products_iff {Z : Type u} [TopologicalSpace Z] :
+    (T2Space Z ∧ AdmitsTopologicalGroupStructure Z ∧
+      HasCountableDispersionSet Z ∧ ¬FiniteFundamentalGroupSpace Z) ↔
+    ∃ (Y : Type u) (_ : TopologicalSpace Y), T2Space Y ∧ Countable Y ∧
+      AdmitsTopologicalGroupStructure Y ∧ Nonempty (Z ≃ₜ Circle × Y) := by
+  constructor
+  · rintro ⟨_, ⟨g, ht⟩, _, h⟩
+    have hl := loop_of_not_finite h
+    obtain ⟨hc, hT, -⟩ := quotient hl
+    exact ⟨Z ⧸ Subgroup.pathComponentOne Z, inferInstance, hT, hc,
+      ⟨inferInstance, inferInstance⟩, circle_product hl⟩
+  · rintro ⟨Y, t, hT, hc, ⟨g, ht⟩, ⟨e⟩⟩
+    exact of_countable_factor ⟨g, ht⟩ e
 
 private theorem converse {Y : Type} [TopologicalSpace Y] [MetrizableSpace Y] [Nonempty Y]
     [Countable Y] (hy : AdmitsTopologicalGroupStructure Y) (e : X ≃ₜ Circle × Y) :
     T2Space X ∧ FirstCountableTopology X ∧ AdmitsTopologicalGroupStructure X ∧
       HasCountableDispersionSet X ∧ ¬FiniteFundamentalGroupSpace X := by
   have : MetrizableSpace X := e.isEmbedding.metrizableSpace
-  have : AdmitsTopologicalGroupStructure Circle := ⟨inferInstance, inferInstance⟩
-  have : HasCountableDispersionSet Circle := PolishSpaces.circle_hasCountableDispersionSet
-  refine ⟨inferInstance, inferInstance,
-    (Homeomorph.admitsTopologicalGroupStructure_iff e).mpr
-      PolishSpaces.prod_admitsTopologicalGroupStructure,
-    (Homeomorph.hasCountableDispersionSet_iff e).mpr
-      PolishSpaces.prod_hasCountableDispersionSet_of_cds_countable_td, fun h ↦ ?_⟩
-  exact CWManifolds.circle_not_finiteFundamentalGroup
-    (CWComplexes.prod_finiteFundamentalGroup_iff.mp
-      ((Homeomorph.finiteFundamentalGroupSpace_iff e).mp h)).1
+  exact ⟨inferInstance, inferInstance, (of_countable_factor hy e).2⟩
 
 /-- The full product classification, including the converse for every finite size. -/
 theorem products_iff :

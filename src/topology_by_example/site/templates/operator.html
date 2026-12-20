@@ -1,42 +1,39 @@
 {% extends "base.html" %}
-{% import "_macros.html" as m with context %}
-{% set o = rec %}
-{% block title %}{{ site.plain("operator", rid) }}{% endblock %}
+{# Rendered from a view (views.operator_view): the template calls nothing of the builder. #}
+{% block title %}{{ view.title_text }}{% endblock %}
 {% block main %}
-{{ m.crumb("constructions/index.html", "Constructions") }}
-<h1>{{ site.name("operator", rid) }}</h1>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ root }}index.html">Home</a><span class="crumb-sep" aria-hidden="true"> › </span><a href="{{ root }}constructions/index.html">Constructions</a></nav>
+
+<h1>{{ view.name }}</h1>
 <dl class="facts">
-  <div><dt>Notation</dt><dd>{{ site.operator_formula(rid, ["X", "Y", "Z", "W"][:o.arity] if o.arity <= 4 else []) }}</dd></div>
+  <div><dt>Notation</dt><dd>{{ view.formula }}</dd></div>
 </dl>
-{% if site.lean_href("operator", rid, root) %}<p class="see-lean-line">{{ site.see_lean("operator", rid, root) }}</p>{% endif %}
+{% if view.see_lean is not none %}<p class="see-lean-line">{{ view.see_lean }}</p>{% endif %}
 <div class="prose">
-{{ site.body(o.body, o.path, root) }}
+{{ view.body }}
 </div>
-{% set ts = site.sorted_theorems()|selectattr("operator", "equalto", rid)|list %}
-{% if ts %}
+{% if view.sections %}
 <section aria-labelledby="tr-h">
   <h2 id="tr-h">How the properties behave under it</h2>
-  {% for key, label, gts in site.theorems_by_property_group(ts, root) %}
-  <section aria-labelledby="tr-{{ key }}">
-  <h3 id="tr-{{ key }}">{{ label }} <span class="group-count">{{ gts|length }}</span></h3>
-  <ul class="theorems">{% for t in gts %}{{ m.theorem_item(t) }}{% endfor %}</ul>
+  {% for g in view.sections %}
+  <section aria-labelledby="tr-{{ g.key }}">
+  <h3 id="tr-{{ g.key }}">{{ g.label }} <span class="group-count">{{ g.count }}</span></h3>
+  <ul class="theorems">{{ g.theorems }}</ul>
   </section>
   {% endfor %}
 </section>
 {% endif %}
-{% set built = site.space_order|select("in", site.spaces_built_with(rid))|list %}
-{% if built %}
+{% if view.built %}
 <section aria-labelledby="sp-h">
   <h2 id="sp-h">Spaces built with it</h2>
-  <ul>{% for b in built %}<li>{{ site.link("space", b, root) }}{% if not site.construction_restates_name(b) %}: {{ site.construction_html(rid, site.c.spaces[b].args, root) }}{% endif %}</li>{% endfor %}</ul>
+  <ul>{% for b in view.built %}<li>{{ b }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
-{% set cited = site.citations("operator", rid) %}
-{% if cited %}
+{% if view.cited is not none %}
 <section aria-labelledby="cited-h">
   <h2 id="cited-h">Where it is used</h2>
-  {{ m.citations(cited) }}
+  {{ view.cited }}
 </section>
 {% endif %}
-{{ m.references(o) }}
+{{ view.references }}
 {% endblock %}

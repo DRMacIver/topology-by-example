@@ -4,10 +4,9 @@ import re
 from pathlib import Path
 import pytest
 import yaml
-from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.sparse_studies import selected_inventory, word
-from topology_by_example.study_replay import replay
+from topology_by_example.study_replay import no_collection, replay
 
 
 pytestmark = pytest.mark.integration
@@ -16,23 +15,25 @@ STUDY = "connectedness-separation-covering"
 
 
 @pytest.fixture(scope="module")
-def sparse_content():
-    return load_content(CONTENT_DIR)
+def sparse_content(real_content):
+    return real_content
 
 
-def test_selected_witnesses_match_exact_candidate_projection(sparse_content):
-    for study in sparse_content.slices.values():
-        if not study.sparse:
-            continue
-        table = study.sparse.manifest
-        assert not study.lean and table["external_sat"]
-        report = replay(sparse_content, study)
-        assert report.candidates == set(study.sparse.candidates)
-        assert report.unconditional == set(study.sparse.witnesses)
-        assert report.conditional.isdisjoint(report.unconditional)
-        assert len(report.missing | report.conditional) == table["unresolved_candidate_count"]
-        inventory = selected_inventory(table)
-        assert [word(row["pattern"]) for row in inventory["rows"]] == sorted(report.unconditional)
+def test_selected_witnesses_match_exact_candidate_projection(sparse_content, real_candidate_theory):
+    theory = real_candidate_theory  # the same for every study: made once
+    with no_collection():  # (the replays keep millions of objects: see its docstring)
+        for study in sparse_content.slices.values():
+            if not study.sparse:
+                continue
+            table = study.sparse.manifest
+            assert not study.lean and table["external_sat"]
+            report = replay(sparse_content, study, theory=theory)
+            assert report.candidates == set(study.sparse.candidates)
+            assert report.unconditional == set(study.sparse.witnesses)
+            assert report.conditional.isdisjoint(report.unconditional)
+            assert len(report.missing | report.conditional) == table["unresolved_candidate_count"]
+            inventory = selected_inventory(table)
+            assert [word(row["pattern"]) for row in inventory["rows"]] == sorted(report.unconditional)
     spec = yaml.safe_load((ROOT / "notes/connectedness-separation-study/study.yaml").read_text())
     assert spec["properties"] == list(sparse_content.slices[STUDY].properties)
 

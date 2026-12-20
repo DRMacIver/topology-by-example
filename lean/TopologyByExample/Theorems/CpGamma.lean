@@ -53,8 +53,8 @@ theorem SelectionPrinciples.OmegaGamma.eventually_mem {ι : Type*}
 
 namespace PointwiseFunctionSpace
 
-/-- On a T₁ γ-space, pointwise convergence into a metrizable space is Fréchet–Urysohn. -/
-theorem frechet_of_gerlitsNagy [T1Space X] [MetrizableSpace Y] (h : GerlitsNagy X) :
+/-- On a γ-space, pointwise convergence into a metrizable space is Fréchet–Urysohn. -/
+theorem frechet_of_gerlitsNagy [MetrizableSpace Y] (h : GerlitsNagy X) :
     FrechetUrysohnSpace (PointwiseFunctionSpace X Y) := by
   let := metrizableSpaceMetric Y
   have hγ := omegaGamma_of_selectionS1 h
@@ -105,7 +105,7 @@ theorem omegaGamma_of_frechet [CompletelyRegularSpace X] [T1Space Y]
   exact hev.mono fun n hn ↦ by_contra fun hx ↦ hn (he n x hx)
 
 /-- The Gerlits–Nagy theorem for continuous real functions with pointwise convergence. -/
-theorem frechet_iff_gerlitsNagy [CompletelyRegularSpace X] [T1Space X] :
+theorem frechet_iff_gerlitsNagy [CompletelyRegularSpace X] :
     FrechetUrysohnSpace (PointwiseFunctionSpace X ℝ) ↔ GerlitsNagy X :=
   ⟨fun h ↦ selectionS1_of_omegaGamma (omegaGamma_of_frechet
     (fun ht ↦ zero_ne_one (ht.eq_of_joined 0 1 (PathConnectedSpace.joined 0 1))) h),

@@ -80,6 +80,7 @@ from .profile_dag import (
     has_pyganak,
     precompute_space_rows,
 )
+from .yaml_load import safe_load_yaml
 
 # ---------------------------------------------------------------------------
 # Scoring policy constants
@@ -438,7 +439,7 @@ def load_bounds_history(path: Path | str) -> list[BoundsSnapshot]:
     p = Path(path)
     if not p.exists():
         return []
-    raw = yaml.safe_load(p.read_text(encoding="utf-8"))
+    raw = safe_load_yaml(p.read_text(encoding="utf-8"))
     if not raw:
         return []
     snaps_raw = raw.get("snapshots", []) if isinstance(raw, dict) else raw
@@ -1099,7 +1100,7 @@ def load_bounties(path: Path | str | None) -> list[ObstructionBounty]:
     for f in sorted(p.glob("*.yaml")):
         if f.name == DEFAULT_CATALOGUE_BOUNTIES_REL.name:
             continue
-        raw = yaml.safe_load(f.read_text(encoding="utf-8"))
+        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         out.append(parse_bounty(raw, source=str(f), expected_id=f.stem))
     return out
 
@@ -1151,7 +1152,7 @@ def load_catalogue_bounties(
     p = Path(path)
     if not p.exists():
         return None, []
-    raw = yaml.safe_load(p.read_text(encoding="utf-8"))
+    raw = safe_load_yaml(p.read_text(encoding="utf-8"))
     if not raw or not isinstance(raw, dict):
         return None, []
     since = str(raw["bounty_since"]) if raw.get("bounty_since") else None
@@ -1521,7 +1522,7 @@ def load_row_awards(path: Path | str | None) -> list[RowAward]:
         return []
     out: list[RowAward] = []
     for f in sorted(p.glob("*.yaml")):
-        raw = yaml.safe_load(f.read_text(encoding="utf-8"))
+        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         out.append(parse_row_award(raw, source=str(f), expected_id=f.stem))
     return out
 

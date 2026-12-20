@@ -9,6 +9,7 @@ import re
 DIRECTORY = Path(__file__).resolve().parents[1] / "lean/TopologyByExample/Wip"
 BASE = "ReducedCosets"
 PRESERVED = (8, 9, 10, 11, 12, 21, 23, 24, 25, 26, 29, 30, 31)
+PRESERVED_MASK = sum(1 << i for i in PRESERVED)
 
 
 @dataclass(frozen=True, order=True)
@@ -22,7 +23,7 @@ def double(word: int, *, connected_only: bool = True) -> int | None:
     """Mirror FastSum.doubleRow on nondiscrete rows, optionally restricting the seed list."""
     if (connected_only and not word & (1 << 13)) or word & 1:
         return None
-    return (word & sum(1 << i for i in PRESERVED)) | ((word & (1 << 6)) << 1)
+    return (word & PRESERVED_MASK) | ((word & (1 << 6)) << 1)
 
 
 def allowed() -> set[int]:

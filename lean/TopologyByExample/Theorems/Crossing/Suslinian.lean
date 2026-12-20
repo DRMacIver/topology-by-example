@@ -18,7 +18,9 @@ public import TopologyByExample.Theorems.Crossing.SuslinianFibres
 A countable monotone refinement detects both the original projection and a height
 separating two disjoint closed sets. Over each centre, only countably many heights
 can still contain a nontrivial fibre. A compact choice of the other heights gives
-a metrizable lift of the overlap. Countably many such lifts suffice for a crossing.
+a metrizable lift of the overlap. Countably many such lifts suffice for a crossing
+if each subcontinuum of a fibre has a countable base. Martin's axiom supplies
+just this last condition.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -113,12 +115,13 @@ theorem compact_lifts_of_suslinian {Y : Type} [MetricSpace Y] [CompactSpace Y]
   have h2 : h x = r := Subtype.ext he
   exact ⟨x, show (p x, h x) ∈ K by rwa [h1, h2], h1⟩
 
-/-- Over a connected open set saturated for a monotone metric projection with
-Suslinian fibres, every pair lies in a connected second-countable subspace. -/
-theorem crossing_of_projection {Y : Type} [MetricSpace Y] [CompactSpace Y]
-    (oca : SetTheory.OCA) (ma : SetTheory.MartinsAxiomKappa (Cardinal.aleph.{0} 1))
+/-- Over a connected saturated open set, open colouring suffices for crossings
+if the connected Suslinian fibres have countable bases. -/
+theorem crossing_of_projection_of_secondCountable {Y : Type} [MetricSpace Y] [CompactSpace Y]
+    (oca : SetTheory.OCA)
     {p : X → Y} (hp : Continuous p) (sp : Function.Surjective p)
     (hc : ∀ y, IsPreconnected (p ⁻¹' {y})) (hs : HasSuslinianFibres p)
+    (hb : ∀ y, SecondCountableTopology ↥(p ⁻¹' {y}))
     {W : Set X} (hw : IsOpen W) (cw : IsConnected W)
     (sw : ∀ a b, p a = p b → a ∈ W → b ∈ W) {x z : X} (hx : x ∈ W) (hz : z ∈ W) :
     ∃ T : Set X, T ⊆ W ∧ x ∈ T ∧ z ∈ T ∧ IsConnected T ∧ SecondCountableTopology T := by
@@ -147,16 +150,29 @@ theorem crossing_of_projection {Y : Type} [MetricSpace Y] [CompactSpace Y]
   have pair : ({x, z} : Set X) ⊆ p ⁻¹' range γ := insert_subset xs (singleton_subset_iff.mpr zs)
   obtain ⟨T, st, dt, ct, sc⟩ := compact_lift hp sp (isCompact_range γ.continuous)
     (isConnected_range γ.continuous) hL
-    (fun y hy a ha b hb ↦ ⟨p ⁻¹' {y}, inside y hy, ha, hb, ⟨⟨a, ha⟩, hc y⟩,
-      secondCountable_of_suslinian ma monotone_projection (isClosed_singleton.preimage hp) (hs y)⟩)
+    (fun y hy a ha b h ↦ ⟨p ⁻¹' {y}, inside y hy, ha, h, ⟨⟨a, ha⟩, hc y⟩, hb y⟩)
     ck hk (fun y _ ↦ hit y) (by simp) pair
   exact ⟨T, st, dt (by simp), dt (by simp), ct, sc⟩
 
-/-- A map into an arbitrary metrizable space whose individual fibres contain no
-uncountable family of disjoint nondegenerate subcontinua gives crossings. -/
-theorem crossings_of_suslinian_fibres {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
+/-- Over a connected open set saturated for a monotone metric projection with
+Suslinian fibres, every pair lies in a connected second-countable subspace. -/
+theorem crossing_of_projection {Y : Type} [MetricSpace Y] [CompactSpace Y]
     (oca : SetTheory.OCA) (ma : SetTheory.MartinsAxiomKappa (Cardinal.aleph.{0} 1))
-    {p : X → Y} (hp : Continuous p) (hs : HasSuslinianFibres p) : HasCrossings X := by
+    {p : X → Y} (hp : Continuous p) (sp : Function.Surjective p)
+    (hc : ∀ y, IsPreconnected (p ⁻¹' {y})) (hs : HasSuslinianFibres p)
+    {W : Set X} (hw : IsOpen W) (cw : IsConnected W)
+    (sw : ∀ a b, p a = p b → a ∈ W → b ∈ W) {x z : X} (hx : x ∈ W) (hz : z ∈ W) :
+    ∃ T : Set X, T ⊆ W ∧ x ∈ T ∧ z ∈ T ∧ IsConnected T ∧ SecondCountableTopology T :=
+  crossing_of_projection_of_secondCountable oca hp sp hc hs
+    (fun y ↦ secondCountable_of_suslinian ma monotone_projection
+      (isClosed_singleton.preimage hp) (hs y)) hw cw sw hx hz
+
+/-- For an arbitrary metrizable target, only the subcontinua of individual
+fibres need have countable bases. -/
+theorem crossings_of_suslinian_subcontinua {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
+    (oca : SetTheory.OCA) {p : X → Y} (hp : Continuous p) (hs : HasSuslinianFibres p)
+    (hb : ∀ y, ∀ K : Set X, K ⊆ p ⁻¹' {y} → IsCompact K → IsConnected K →
+      SecondCountableTopology K) : HasCrossings X := by
   rintro W - hw cw A B - - ⟨x, hx⟩ ⟨z, hz⟩ sa sb
   let : CompactSpace (range p) := isCompact_iff_compactSpace.mp (isCompact_range hp)
   let : MetricSpace (range p) := metrizableSpaceMetric _
@@ -170,11 +186,37 @@ theorem crossings_of_suslinian_fibres {Y : Type*} [TopologicalSpace Y] [Metrizab
     have he : q ⁻¹' {y} = f ⁻¹' {y.val} := by ext; exact Subtype.ext_iff
     rw [he]
     exact cf _
-  have sq : HasSuslinianFibres q := hs.refine fun a b he ↦
+  have ref (a b) (he : q a = q b) : p a = p b :=
     congrArg Subtype.val (href a b (congrArg Subtype.val he))
-  obtain ⟨T, st, xt, zt, ct, sc⟩ := crossing_of_projection oca ma hq rangeFactorization_surjective
-    cq sq hw cw (fun a b he ↦ sat a b (congrArg Subtype.val he)) (sa hx) (sb hz)
+  have cb (y) : SecondCountableTopology ↥(q ⁻¹' {y}) := by
+    obtain ⟨a, ha⟩ : ∃ a, q a = y := rangeFactorization_surjective y
+    exact hb (p a) _ (fun b h ↦ ref b a (Eq.trans h ha.symm))
+      (isClosed_singleton.preimage hq).isCompact ⟨⟨a, ha⟩, cq y⟩
+  obtain ⟨T, st, xt, zt, ct, sc⟩ := crossing_of_projection_of_secondCountable oca hq
+    rangeFactorization_surjective cq (hs.refine ref) cb hw cw
+    (fun a b he ↦ sat a b (congrArg Subtype.val he)) (sa hx) (sb hz)
   exact ⟨T, st, ct, sc, ⟨x, xt, hx⟩, ⟨z, zt, hz⟩⟩
+
+/-- Under open colouring, Suslinian fibres with second-countable subcontinua
+give local path connectedness. -/
+theorem locallyPathConnectedSpace_of_suslinian_subcontinua
+    {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
+    (oca : SetTheory.OCA) {p : X → Y} (hp : Continuous p) (hs : HasSuslinianFibres p)
+    (hb : ∀ y, ∀ K : Set X, K ⊆ p ⁻¹' {y} → IsCompact K → IsConnected K →
+      SecondCountableTopology K) : LocallyPathConnectedSpace X :=
+  (locallyPathConnectedSpace_iff_crossings oca).mpr
+    (crossings_of_suslinian_subcontinua oca hp hs hb)
+
+/-- A map into an arbitrary metrizable space whose individual fibres contain no
+uncountable family of disjoint nondegenerate subcontinua gives crossings. -/
+theorem crossings_of_suslinian_fibres {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
+    (oca : SetTheory.OCA) (ma : SetTheory.MartinsAxiomKappa (Cardinal.aleph.{0} 1))
+    {p : X → Y} (hp : Continuous p) (hs : HasSuslinianFibres p) : HasCrossings X := by
+  apply crossings_of_suslinian_subcontinua oca hp hs
+  intro y K hK hk _
+  apply secondCountable_of_suslinian ma monotone_projection hk.isClosed
+  intro 𝒞 h𝒞
+  exact hs y 𝒞 fun L hL ↦ ⟨(h𝒞 L hL).1.trans hK, (h𝒞 L hL).2⟩
 
 /-- Under open colouring and Martin's axiom at ℵ₁, a locally connected perfectly
 normal compact Hausdorff space admitting a map to a metrizable space with Suslinian

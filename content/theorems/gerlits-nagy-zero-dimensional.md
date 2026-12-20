@@ -1,14 +1,14 @@
 ---
 name: The γ-property and Boolean pointwise convergence
 kind: general
-concerns: {properties: [zero-dimensional, t1, metrizable, frechet-urysohn]}
+concerns: {properties: [zero-dimensional, metrizable, frechet-urysohn]}
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.frechet_iff_gerlitsNagy_of_zeroDimensional
 ---
 ## Statement
 
-Let $X$ be [zero-dimensional](../properties/zero-dimensional.md) and
-[$T_1$](../properties/t1.md). For any [metrizable](../properties/metrizable.md)
+Let $X$ be [zero-dimensional](../properties/zero-dimensional.md).
+For any [metrizable](../properties/metrizable.md)
 space $Y$ with at least two points, including the discrete two-point space,
 the [pointwise function space](../operators/pointwise-function-space.md)
 $C_p(X,Y)$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md)
@@ -17,7 +17,7 @@ $S_1(\Omega,\Gamma)$.
 
 ## Proof
 
-Suppose $C_p(X,Y)$ is Fréchet–Urysohn and take an open
+*The covering property.* Suppose $C_p(X,Y)$ is Fréchet–Urysohn and take an open
 [$\omega$-cover](gamma-and-omega-covers.md) $\mathcal U$. Choose
 distinct $a,b\in Y$. By [clopen interpolation](pointwise-function-space-omega-zero-dimensional.md),
 the constant $a$ is in the closure of the continuous functions equal
@@ -29,7 +29,7 @@ finite some proper member would recur infinitely often. Thus it is a
 $\gamma$-subcover. The [single-cover criterion](gamma-cover-diagonal-selection.md)
 gives $S_1(\Omega,\Gamma)$.
 
-Conversely, suppose $X$ has this selection property. Fix a compatible
+*The Fréchet–Urysohn property.* Suppose $X$ has this selection property. Fix a compatible
 metric $d$ on $Y$ and $f\in\overline A$ in $C_p(X,Y)$. For $n\ge 1$
 the open sets
 $$

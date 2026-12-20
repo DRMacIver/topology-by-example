@@ -1,0 +1,585 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\off}[1]{P(#1)}
+\newcommand{\ADfam}{\mathcal A}
+\newcommand{\blk}[1]{B_{#1}}
+\title[Countable images of deleted squares]{Nonseparable compacta with\\functionally countable deleted squares}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with a supporting proof by GPT-6.3 Astra}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\mathsf{ZFC}$ two compact Hausdorff spaces with
+uncountably many isolated points such that every continuous real
+function on the complement of the diagonal in the square has
+countable range. One space is Fréchet–Urysohn and the other fails
+this property. They answer Problems 75–77 of V. V. Tkachuk.
+For a Hausdorff Baire space with a point whose neighbourhoods have
+countable complement, we give an exact criterion in terms of
+accumulation of pairs of isolated points. Whenever it holds, every
+continuous map on the deleted square to a Hausdorff space with a
+$G_\delta$ diagonal has countable range. In fact, outside a countable
+set of indices any two rows agree wherever both are defined, and
+the same holds for columns.
+\end{abstract}
+\JournalMasthead{TBE-J-00083}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI). Evgenii Pavlov directed both
+constructions and the original proofs by GPT-6. David R. MacIver
+directed the generalisations and their proofs by GPT-6. Deklan Webster
+directed the supporting proof of Mycielski's theorem by GPT-6.3 Astra.
+None of the human contributors had any involvement in authoring this
+paper. All results proved here have been verified in Lean 4.
+\url{https://topologybyexample.com/journal/00083/}. CC BY 4.0.}
+
+\section{The missing diagonal}
+
+Every isolated point of a space $X$ has to belong to every dense
+subset. If there are uncountably many such points, then even after
+we remove the diagonal from the square, uncountably many open
+singletons remain. Can a continuous real function distinguish
+uncountably many points there by their values?
+
+Write $\Delta_X=\{(x,x):x\in X\}$ and give the \emph{deleted square}
+\[
+                    \off X=X^2\setminus\Delta_X
+\]
+the subspace topology. A space is \emph{functionally countable} if every
+continuous real function on it has countable range. Tkachuk's survey
+\cite[pp.~119--120]{Survey} describes the situation for $\off X$.
+For Corson compacta $X$ this property forces $X$ to be countable
+\cite{Corson}. The survey also gives a nonseparable $\sigma$-compact
+example in $\ZFC$ and, under additional set-theoretic hypotheses,
+a separable nonmetrizable compact example \cite[Examples 7.11 and 7.12]{Survey}.
+
+In Problems 75--77 of \cite[p.~120]{Survey}, V.~V. Tkachuk asks,
+assuming $\off X$ functionally countable,
+\begin{enumerate}[label=\textup{(\arabic*)},start=75]
+\item Can $X$ be a nonmetrizable compact Hausdorff space in $\ZFC$?
+      \TbeOp{0439}
+\item Must a compact Hausdorff $X$ be separable? \TbeOp{0827}
+\item Must a $\sigma$-compact Tychonoff $X$ have countable
+      cellularity? \TbeOp{3184}
+\end{enumerate}
+The Fréchet--Urysohn restriction of Problem 76 is \TbeOp{2716}.
+Here Fréchet--Urysohn means that every point of the closure of a
+set is the limit of a sequence from that set.
+
+\begin{theorem}\label{main}
+In $\ZFC$ there are two compact Hausdorff spaces $X$, one
+Fréchet--Urysohn and one failing that property, with the following
+features.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X$ has uncountably many isolated points. In particular it is
+nonseparable, nonmetrizable and has uncountable cellularity.
+\item For every Hausdorff space $Y$ with a $G_\delta$ diagonal, every
+continuous map $\off X\to Y$ has countable range.
+\end{enumerate}
+\end{theorem}
+
+Every metrizable target qualifies, since for a compatible metric $d$
+the open sets $\{(u,v):d(u,v)<1/n\}$, $n\ge1$, intersect in the
+diagonal. Taking $Y=\R$ gives answers yes, no, no respectively.
+For the third answer, compact Hausdorff spaces are Tychonoff and
+are themselves $\sigma$-compact. Cellularity is the supremum of sizes
+of disjoint families of nonempty open sets.
+
+The constructions and the argument using exceptional entries of
+a real function are due to the work directed by Pavlov \cite{Pavlov}.
+We separate out the exact role of the topology in that argument.
+The point is to find an accumulation point where the function is
+defined. Accumulation at a pair $(a,a)$ gives no control at all.
+
+\begin{definition}
+A \emph{matching} in $D\subseteq X$ is a family of ordered pairs
+$(x_i,y_i)$ in $D^2$ with $x_i\ne y_i$ for each $i$, all the $x_i$
+distinct, and all the $y_i$ distinct. We allow $x_i=y_j$ for
+$i\ne j$. Consider the condition
+\begin{equation}\label{acc}\tag{M}
+\begin{gathered}
+\text{Every uncountable matching in $D$ has an accumulation}\\
+\text{point in $\off X$.}
+\end{gathered}
+\end{equation}
+An accumulation point here has infinitely many matched pairs in
+every neighbourhood.
+\end{definition}
+
+\begin{theorem}\label{test}
+Let $X$ be Hausdorff and let $p\in X$ be a point all of whose
+neighbourhoods have countable complement.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If a dense $D\subseteq X\setminus\{p\}$ satisfies \eqref{acc},
+then every continuous $f:\off X\to Y$, for $Y$ Hausdorff with
+$G_\delta$ diagonal, has countable range. In fact it has
+\emph{countable support} in the following sense. Some countable
+$E\subseteq X$ satisfies
+\begin{align*}
+ f(x,y)&=f(z,y) &&(x,z\notin E,\ y\notin\{x,z\}),\\
+ f(x,y)&=f(x,w) &&(y,w\notin E,\ x\notin\{y,w\}).
+\end{align*}
+\item If $X$ is Baire, then $\off X$ is functionally countable if
+and only if \eqref{acc} holds for the set of isolated points of $X$.
+When it holds, the conclusion of \textup{(i)} follows.
+\end{enumerate}
+\end{theorem}
+
+We first exhibit the combinatorics behind \cref{main}. We then prove
+\cref{test} and finally construct the Fréchet--Urysohn example.
+
+\section{Two different limit points}
+
+Let $D$ be uncountable and $\ADfam$ a family of countably infinite
+subsets of $D$. Assume it is \emph{almost disjoint}, meaning
+$A\cap B$ is finite for distinct $A,B\in\ADfam$. Start with $D$
+discrete. For each $A\in\ADfam$ add a distinct point $a_A$, and add
+one further point $p$. Write
+\[
+       \blk A=A\cup\{a_A\},\qquad
+       X(\ADfam)=D\cup\{a_A:A\in\ADfam\}\cup\{p\}.
+\]
+At $a_A$ use the basic neighbourhoods $\blk A\setminus F$ for finite
+$F\subset A$. At $p$ use complements of finitely many whole blocks
+$\blk A$ and finitely many additional points of $D$. This is the
+compactification of a generalized Mrówka space. For related work on
+diagonals in such spaces see Xuan, Song and Shi \cite{Mrowka}.
+
+\begin{lemma}\label{family}
+$X(\ADfam)$ is compact Hausdorff, $D$ is dense in it, and every
+neighbourhood of $p$ has countable complement. Suppose that
+\begin{equation}\label{rectangle}\tag{R}
+\begin{gathered}
+\text{every uncountable matching in $D$ has infinitely many pairs}\\
+\text{in $A\times B$ for some distinct $A,B\in\ADfam$.}
+\end{gathered}
+\end{equation}
+Then $D$ satisfies \eqref{acc} in $X(\ADfam)$.
+\end{lemma}
+
+\begin{proof}
+The neighbourhoods specified at any point are closed under finite
+intersection. If a basic neighbourhood of $p$ contains $a_A$, it
+omits only finitely many points of $A$ by almost disjointness. Thus
+the specified neighbourhoods are open and form a base. Each block
+and each singleton from $D$ is clopen. For a block the only issue
+away from $p$ is openness of its complement at other added points,
+again given by almost disjointness. These clopen sets distinguish
+every pair of points, giving the Hausdorff property.
+
+Every block is compact, since a member of a cover containing $a_A$
+leaves only finitely many of its points uncovered. In any open cover
+of $X(\ADfam)$ a member containing $p$ therefore leaves a subset of a
+finite union of compact blocks and singletons. Cover that whole
+union by finitely many members. This proves compactness. The omitted
+set at $p$ is countable, so every neighbourhood there meets $D$.
+At $a_A$ density follows from infinitude of $A$.
+
+For \eqref{acc}, take the rectangle of \eqref{rectangle}. A
+neighbourhood of $(a_A,a_B)$ contains the product of cofinite subsets
+of $A$ and $B$. Each omitted coordinate loses at most one of the
+matched pairs, leaving infinitely many. Since $A\ne B$, the pair
+of limit points belongs to $\off{X(\ADfam)}$.
+\end{proof}
+
+Take $D=\R$. Its order is an auxiliary tool. All its points will
+still be isolated in $X(\ADfam)$.
+
+\begin{proposition}\label{cuts}
+There is an almost disjoint family $\ADfam$ of countably infinite
+sets of reals satisfying \eqref{rectangle} such that every infinite
+subset of $\R$ meets some member infinitely often. For this family
+$X(\ADfam)$ fails the Fréchet--Urysohn property.
+\end{proposition}
+
+\begin{proof}
+Impose the following restriction on every member $A$. For each
+$r\in\R$, at least one of
+\[
+           A\cap(-\infty,r),\qquad A\cap(r,\infty)
+\]
+is finite. Choose an almost disjoint family maximal subject to this
+restriction, by Zorn's lemma. Unions along chains preserve both
+requirements.
+
+Every infinite subset of the line contains a strictly monotone
+sequence. Indeed take any sequence of distinct points from it.
+If infinitely many terms exceed every later term, those terms
+decrease strictly. Otherwise from some stage on each term
+has a larger successor somewhere later, giving an increasing subsequence. The range of either subsequence
+obeys the restriction, since a strictly monotone sequence can cross
+a given cut at most once. If the original infinite set met each
+member of $\ADfam$ only finitely often, this range could be added.
+Thus every infinite set meets some member infinitely often.
+
+For an uncountable matching there is a rational $r$ strictly
+between the coordinates of infinitely many pairs. Keep an infinite
+set of these pairs with the same orientation. Some member $A$
+contains infinitely many first coordinates. Among the corresponding
+pairs some member $B$ contains infinitely many second coordinates.
+If $A=B$, it has infinitely many points on both sides of $r$,
+a contradiction. This proves \eqref{rectangle}.
+
+Finally $p$ belongs to the closure of $D$. A sequence in $D$
+converging to $p$ would have infinite range since finite sets are
+closed. Some $A$ would meet that range infinitely often. Yet the
+sequence must eventually be outside $\blk A$, a contradiction.
+\end{proof}
+
+Every $X(\ADfam)$ here is nonseparable because all the isolated points
+must lie in every dense set. It is nonmetrizable because compact
+metric spaces are separable, as seen by taking finite $1/n$-nets
+for $n\ge1$. Its isolated singletons witness uncountable cellularity.
+Thus \cref{test}(i) will complete the first example.
+
+\section{Controlling the exceptional entries}
+
+The first lemma does not require density. Think of a particular
+value $h(x)$ as ordinary for row $x$. A matching of exceptional
+entries can be large even when every row has just one exception.
+We need an extra condition on the two remaining corners of each
+rectangle formed by two matched pairs.
+
+\begin{lemma}\label{cover}
+Let $D\subseteq X$ satisfy \eqref{acc}, and let $Y$ have a $G_\delta$
+diagonal. Suppose $F:X^2\to Y$ is continuous at each point of
+$\off X$. Let $h:D\to Y$ satisfy
+\[
+                \{y\in D:F(x,y)\ne h(x)\}
+                 \text{ is countable for each }x\in D.
+\]
+There is a countable $T\subseteq D$ such that
+\[
+       F(x,y)=h(x) \qquad (x,y\in D,\ x\ne y,\ y\notin T).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_Y=\bigcap_nG_n$ for open $G_n\subseteq Y^2$.
+Fix $n$, put $G=G_n$, and call $(x,y)\in\off D$ bad if
+$(F(x,y),h(x))\notin G$. Choose a maximal matching $M$ of bad
+pairs subject to the rule that for any two distinct pairs, say $(x,y)$
+and $(z,w)$,
+\begin{equation}\label{cross}
+               F(x,w)=h(x)\qquad\text{or}\qquad F(z,y)=h(z).
+\end{equation}
+Here we use $F$ even on the diagonal. Unions of chains preserve
+the matching and the pairwise rule, so Zorn's lemma applies.
+
+If $M$ is uncountable, take an accumulation point $(a,b)$ with
+$a\ne b$. Since $(F(a,b),F(a,b))\in G$, there is a neighbourhood
+$W$ of $F(a,b)$ with $W\times W\subseteq G$. By continuity we have
+a rectangle $U\times V$ about $(a,b)$ with
+$F[U\times V]\subseteq W$. Take two distinct pairs of $M$ in the
+rectangle. Interchange them if necessary so that the first
+alternative of \eqref{cross} holds. Then
+\[
+            (F(x,y),h(x))=(F(x,y),F(x,w))\in W\times W,
+\]
+contrary to badness.
+
+Thus $M$ is countable. Put into $T_n$ all its second coordinates
+and all exceptional columns in every matched row. This list is
+countable. Suppose a bad pair $(u,v)$ has $v\notin T_n$.
+Its row is unmatched, since $F(u,v)\ne h(u)$. Its column too is
+unmatched. For each $(x,y)\in M$ we have $F(x,v)=h(x)$, so we can
+add $(u,v)$ to $M$, contradicting maximality. Thus $T_n$ catches
+every bad pair. Taking $T=\bigcup_n T_n$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{test}\textup{(i)}]
+If $X$ is countable take $E=X$. Otherwise extend $f$ by any value
+on the diagonal to obtain $F:X^2\to Y$. Since $X$ is Hausdorff,
+$\off X$ is open and $F$ is continuous at each of its points.
+
+\emph{Sections.}
+For any $x\ne p$ put $h(x)=F(x,p)$. The set
+\[
+                 \{y\in X:F(x,y)\ne h(x)\}
+\]
+is countable. Indeed each singleton of $Y$ is $G_\delta$ by taking
+a section of the diagonal. If $\{h(x)\}=\bigcap_n W_n$ with each
+$W_n$ open, then $\{y:F(x,y)\in W_n\}$ is a neighbourhood of $p$
+and has countable complement. Take the union of those complements.
+Likewise for $y\ne p$ there are only countably many $x$ for which
+$F(x,y)\ne F(p,y)$.
+
+\emph{Extending agreement.}
+Apply \cref{cover} on $D$ with the ordinary values $h(x)$.
+For $y\in D\setminus T$ we obtain
+\begin{equation}\label{ordinary}
+            F(x,y)=F(x,p) \qquad(x\in X\setminus\{y,p\}).
+\end{equation}
+In fact the lemma first gives this on $D\setminus\{y\}$.
+That set is dense in the open subspace $X\setminus\{y,p\}$,
+where both sides are continuous as functions of $x$. The equalizer
+is closed there because $Y$ is Hausdorff.
+
+If $D\setminus T$ is nonempty choose $k$ in it and put
+$L=T\cup\{k\}$. Otherwise put $L=T$. Define
+\[
+        E_r=\{p\}\cup L\cup
+            \bigcup_{y\in L}\{x\in X:F(x,y)\ne F(p,y)\}.
+\]
+This set is countable. For $x,z\notin E_r$ the rows $x$ and $z$
+agree in every column of $L$. When $k$ exists they therefore
+agree also in column $p$, by \eqref{ordinary} at $k$. Another
+application of \eqref{ordinary} gives agreement on the rest of
+$D$ wherever both entries are defined. If $L=D$ this last step
+is unnecessary. Density and continuity on $X\setminus\{x,z\}$
+give agreement on that entire subspace.
+
+\emph{Two spare indices.}
+Apply the row argument to $(x,y)\mapsto F(y,x)$ to obtain a
+corresponding $E_c$ for the columns. Thus $E=E_r\cup E_c$ gives
+countable support. Fix distinct $a,b\notin E$. In computing $f(x,y)$,
+if $x\notin E$ replace $x$ by one of $a,b$ different from $y$.
+Next, if $y\notin E$ replace it by one of $a,b$ different from
+the current first coordinate. Each replacement preserves the value
+and stays off the diagonal. The pairs from $E\cup\{a,b\}$ already
+give the entire range.
+\end{proof}
+
+\begin{proof}[Proof of \cref{test}\textup{(ii)}]
+Suppose a matching of isolated points fails to accumulate anywhere
+in $\off X$. Its pairs are open singletons and form a locally finite
+family there. Their union is closed, since about each point one need
+avoid only finitely many closed singletons to avoid all pairs other
+than the point itself. An arbitrary real labelling of the pairs
+therefore extends continuously by zero to $\off X$.
+If the matching is uncountable, we can choose labels with uncountable
+range. Either inject its index set into $\R$ or label a subset
+bijectively by $\R$ and give all remaining pairs label zero.
+This proves necessity, even without the Baire assumption or $p$.
+
+For sufficiency we can suppose $X$ uncountable. Then $p$ is
+nonisolated. We show that the isolated points are dense. Each
+nonempty open set contains a point $x\ne p$, and disjoint
+neighbourhoods of $x$ and $p$ give a smaller nonempty open set
+whose points lie outside a neighbourhood of $p$. This smaller
+open set is countable. If it contained no isolated point, it
+would be a countable union of closed nowhere dense singletons,
+impossible in a Baire space. Thus we can take the isolated
+points as $D$ in part~(i).
+\end{proof}
+
+\begin{corollary}\label{sep}
+For a separable Hausdorff $X$ with a point $p$ as in \cref{test},
+the conclusion of part~\textup{(i)} always holds.
+\end{corollary}
+
+\begin{proof}
+For uncountable $X$, the point $p$ is nonisolated. Removing it
+from a countable dense set leaves a dense set, since each nonempty
+open set contains a nonempty open set missing $p$. The remaining
+set has no uncountable matching. The countable case is immediate.
+\end{proof}
+
+\section{Forcing convergence at the last point}
+
+The maximality in \cref{cuts} is precisely what blocked sequences
+of isolated points from converging to $p$. For the second example,
+we shall still have \eqref{rectangle}, but all members of $\ADfam$
+will converge to distinct limits in the ordinary topology of $\R$.
+The reason this helps is a general lifting argument.
+
+\begin{lemma}\label{lift}
+Let $X,Y$ be compact Hausdorff spaces, with $Y$ Fréchet--Urysohn.
+Let $g:X\to Y$ have finite fibres. If $g$ is continuous on
+$X\setminus H$ for a finite set $H$, then $X$ is Fréchet--Urysohn.
+\end{lemma}
+
+\begin{proof}
+Given $x\in\cl S$, consider the closed sets
+$\cl{g[S\cap U]}$ for all neighbourhoods $U$ of $x$.
+They have the finite intersection property since a finite intersection
+of neighbourhoods of $x$ meets $S$. By compactness of $Y$ choose
+$y$ in their intersection.
+
+Choose a closed neighbourhood $U$ of $x$ avoiding every point of
+$H\cup g^{-1}\{y\}$ other than $x$. This is possible by separating
+$x$ from finitely many points with disjoint neighbourhoods and
+taking the closure on its side. Since $y\in\cl{g[S\cap U]}$, choose
+a sequence $v_n\in g[S\cap U]$ tending to $y$. Lift it term by term
+to $u_n\in S\cap U$ with $g(u_n)=v_n$.
+
+For an open neighbourhood $V$ of $x$, the compact set
+$U\setminus V$ misses $H$ and the entire fibre of $y$.
+Its image is compact by continuity there, hence closed in $Y$,
+and misses $y$. Thus eventually $v_n$ misses this image, forcing
+$u_n\in V$. This proves $u_n\to x$.
+\end{proof}
+
+\begin{corollary}\label{labels}
+Suppose every $A\in\ADfam$ on the reals has a label $\ell_A\in\R$
+such that each ordinary neighbourhood of $\ell_A$ contains all but
+finitely many points of $A$. If the labels are distinct, then
+$X(\ADfam)$ is Fréchet--Urysohn.
+\end{corollary}
+
+\begin{proof}
+Into the extended real line $[-\infty,+\infty]$ send an isolated
+real to itself, $a_A$ to $\ell_A$, and $p$ to $+\infty$.
+The target is compact Hausdorff and first countable, hence
+Fréchet--Urysohn by choosing points of the set along a decreasing
+local base at any closure point. Each fibre is finite, by injectivity
+on the isolated reals and on the set of points $a_A$. The map is
+continuous off $p$ by the condition on the labels. Apply \cref{lift}.
+\end{proof}
+
+\section{Choosing the labels without repetition}
+
+The choice of limits uses the ordinary topology on the line.
+The supply of candidate pairs comes from a more general fact. Write
+$\cont=2^{\aleph_0}$.
+
+\begin{lemma}\label{sample}
+Let $Z$ be second countable and completely metrizable. Every
+uncountable matching $M$ in $Z$ contains a countable subset whose
+closure in $Z^2$ contains a matching of size $\cont$.
+\end{lemma}
+
+\begin{proof}
+Choose a compatible complete metric on $Z$. Give $Z^2$ the maximum
+metric, which is complete since Cauchy sequences converge in each
+coordinate. Products of members of a countable base of $Z$ give
+a countable base of $Z^2$. From $M$ remove its intersections
+with all basic open sets meeting $M$ in at most countably many
+points. We have removed only countably many points. Write $T$
+for the remainder and $K=\cl T$. Every nonempty relatively open
+subset of $K$ meets $T$ uncountably. Indeed, around one of its
+points in $T$ take a basic open set whose intersection with $K$
+lies in the given subset. This basic open set met $M$ uncountably,
+so it still meets $T$ uncountably.
+
+Here is the binary construction for the special case of Mycielski's
+theorem \cite{Mycielski} that we need. Start with a nonempty
+relatively open ball in $K$ whose relative closure misses the
+diagonal, using any point of $T$ as centre and a small enough
+radius. Inside it choose two points of $T$. They differ in both
+coordinates. Take relatively open balls about them so small that
+their closures lie inside the parent ball and the projections of
+the two closures in each coordinate are disjoint. Take the radii
+smaller than a third of the distance between first coordinates and
+of that between second coordinates, and small enough to keep the
+closures inside the parent.
+Continue at both children and then at every subsequent node,
+also making diameters at level $n\ge1$ less than $2^{-n}$.
+
+Along each infinite binary branch the nested closed sets have a
+unique common point, since $K$ is closed in the complete space $Z^2$ and
+their diameters tend to zero. Two branches first split into siblings
+with disjoint projections in each coordinate. Their points therefore
+differ in both coordinates, and all the points are off the diagonal.
+This gives the required matching indexed by the $\cont$ branches.
+Finally choose a countable dense subset of $T$, taking a point from
+each basic open set that meets $T$. Its closure is $K$.
+\end{proof}
+
+For $Z=\R$ a countable sample thus gives a continuum of possible limits.
+This lets us enumerate sequences in place of all uncountable matchings.
+
+\begin{proposition}\label{fresh}
+There is an almost disjoint family of countably infinite subsets
+of $\R$ satisfying both \eqref{rectangle} and the labelling hypothesis
+of \cref{labels}.
+\end{proposition}
+
+\begin{proof}
+Consider all sequences of pairs of reals whose range closure
+contains a matching of size $\cont$. Call each such sequence a
+request. There are at most $\cont$ requests, since
+$(\cont^2)^{\aleph_0}=\cont$. Well order them in the initial ordinal
+of their cardinality, so each has fewer than $\cont$ predecessors.
+
+At the current request with range $S$, choose a matching of size
+$\cont$ in $\cl S$. Forbid all real numbers used as labels at earlier
+stages and both coordinates of every point of $S$. Fewer than
+$\cont$ values are forbidden. Indeed we used just two labels per
+earlier stage and have added countably many forbidden values now.
+This estimate uses only a finite sum of cardinals smaller than
+$\cont$ and requires no regularity assumption on $\cont$. Each
+forbidden value excludes at most two pairs of the chosen matching.
+Hence we can choose a pair $(u,v)$ with both coordinates allowed.
+They are distinct.
+
+Choose points $(s_n,t_n)\in S$ tending to $(u,v)$. Put
+\[
+                 A=\{s_n:n\in\N\},\qquad
+                 B=\{t_n:n\in\N\}
+\]
+into the family with labels $u$ and $v$ respectively. Neither
+coordinate range is finite, since then it would be closed and
+contain its limit, contrary to the choice of the labels. Each
+neighbourhood of a label misses only finitely many terms, so
+it misses only finitely many points of the corresponding set.
+All assigned labels are distinct. Two resulting sets have finite
+intersection, since disjoint neighbourhoods of their labels
+contain all but finitely many points of the respective sets.
+In particular the sets are all different and the labelling is
+well defined.
+
+Given an uncountable matching $M$, take the sample from \cref{sample}
+and enumerate it as a sequence. This was one of the requests.
+At its stage every selected pair $(s_n,t_n)$ belonged to $M$.
+Infinitely many distinct pairs therefore lie in $M\cap(A\times B)$
+for the two distinct members contributed at that stage. This proves
+\eqref{rectangle}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{main}]
+Apply \cref{family} and \cref{test}\textup{(i)} to the families of
+\cref{cuts,fresh}. The isolated points in both cases are the original
+reals. The first family prevents sequential approach to $p$ from
+these points. For the second, \cref{labels} gives the Fréchet--Urysohn
+property at every point.
+\end{proof}
+
+\begin{remark}
+The use of the order on the reals in \cref{cuts} concerns the choice
+of sets. In the resulting space all reals are isolated. The argument
+does not decide Tkachuk's Problem~78 \cite[p.~120]{Survey},
+\TbeOp{3172}. If $X$ carries the order topology of a linear order
+and $\off X$ is functionally countable, must $X$ be separable?
+For results in that direction see Gutiérrez-Domínguez and
+Hernández-Gutiérrez \cite{Lots}.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Lots}
+L.~E. Gutiérrez-Domínguez and R.~Hernández-Gutiérrez,
+\href{https://doi.org/10.1007/s10474-023-01314-w}{\emph{When is the
+complement of the diagonal of a LOTS functionally countable?}},
+Acta Math. Hungar. \textbf{169} (2023), 534--552.
+\href{https://arxiv.org/abs/2211.14408}{arXiv:2211.14408}.
+
+\bibitem{Mycielski}
+J.~Mycielski,
+\href{https://doi.org/10.4064/fm-55-2-139-147}{\emph{Independent sets
+in topological algebras}}, Fund. Math. \textbf{55} (1964), 139--147.
+
+\bibitem{Pavlov}
+E.~Pavlov (director), with GPT-6,
+\href{https://github.com/DRMacIver/topology-by-example/pull/1130}{\emph{Construct a
+nonseparable compactum with functionally countable deleted square in ZFC}},
+Topology by Example, contribution 1130, 2026.
+
+\bibitem{Corson}
+V.~V. Tkachuk,
+\href{https://doi.org/10.1556/012.2021.58.3.1508}{\emph{A Corson compact
+space is countable if the complement of its diagonal is functionally
+countable}}, Studia Sci. Math. Hungar. \textbf{58} (2021), 398--407.
+
+\bibitem{Survey}
+V.~V. Tkachuk,
+\href{https://doi.org/10.82665/qagt.41.2_75}{\emph{$C_p$-theory in 2022}},
+Questions Answers Gen. Topology \textbf{41} (2023), 75--133.
+
+\bibitem{Mrowka}
+W.-F. Xuan, Y.-K. Song and W.-X. Shi,
+\href{https://doi.org/10.36045/bbms/1590199304}{\emph{Generalized
+Mrówka spaces and diagonal properties}}, Bull. Belg. Math. Soc.
+Simon Stevin \textbf{27} (2020), 61--69.
+
+\end{thebibliography}
+\end{document}

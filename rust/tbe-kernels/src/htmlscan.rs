@@ -58,20 +58,93 @@ pub struct Scan {
     pub problems: Vec<Problem>,
     /// (tag, id, aria-label, class) of each `<nav>`, `<main>` and `<a href="#main">`.
     pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
-    /// The text outside scripts and code, joined.
-    pub text: String,
+    /// Whether the text outside scripts and code, joined, has template syntax left in it:
+    /// `{{` (and any white space) before a letter or `_`, `{%`, or `%}`
+    /// (`check._UNRENDERED`).
+    pub unrendered: bool,
     /// Only when resources were asked for.
     pub resources: Vec<Resource>,
 }
 
-const VOID: &[&str] = &[
-    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track",
-    "wbr",
-];
+/// A stretch of a page that its renderer vouches for: highlighted code (`leanhl`), which is
+/// text, `<span class="l?">` tokens and links, every element closed, whose links the renderer
+/// noted as it wrote them. Inside code (a `<pre>` or `<code>`) the scan of such a stretch finds
+/// its links and nothing else, so there [`scan_with`] takes them from here and passes over the
+/// stretch; anywhere else it reads the stretch like the rest of the page, unless the stretch is
+/// vouched for `whole`: markup that was scanned once on its own ([`vouch`]) and is printed in
+/// many pages, which is passed over wherever a scan of it would find what the scan of it alone
+/// found.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Region {
+    /// where the stretch begins and ends in the page
+    pub start: usize,
+    pub end: usize,
+    /// each link's address (as a scan decodes it) and the offset of its tag in the stretch, in
+    /// order
+    pub links: Vec<(String, u32)>,
+    /// whether the stretch is one that [`vouch`] answered for (or several, one after another)
+    pub whole: bool,
+}
+
+/// The links of `fragment` (as [`Region::links`] has them) where it may be a [`Region`] that is
+/// `whole`: markup that begins and ends with a tag, in which every element is closed and
+/// nothing but links is found (no id, no landmark, no problem), and whose text can neither
+/// begin nor be part of an unrendered template expression. `None` for any other.
+pub fn vouch(fragment: &str) -> Option<Vec<(String, u32)>> {
+    let b = fragment.as_bytes();
+    if b.first() != Some(&b'<') || b.last() != Some(&b'>') || memchr::memchr3(b'{', b'%', b'\r', b).is_some() {
+        return None;
+    }
+    // (no numeric character reference, which may stand for `{` or `%`; a named one that is
+    // not among the common ones is refused below)
+    if memchr::memmem::find(b, b"&#").is_some() {
+        return None;
+    }
+    let odd = std::cell::Cell::new(false);
+    let un = |raw: &str| {
+        fast_unescape(raw).unwrap_or_else(|| {
+            odd.set(true);
+            String::new()
+        })
+    };
+    let scan = scan(fragment, false, un, un)?;
+    if odd.get() || scan.unrendered || !(scan.ids.is_empty() && scan.problems.is_empty() && scan.landmarks.is_empty()) {
+        return None;
+    }
+    // a link's line, as the offset the line begins at (the lines before it are the same)
+    let mut starts = vec![0u32];
+    starts.extend(memchr::memchr_iter(b'\n', b).map(|i| i as u32 + 1));
+    Some(scan.links.into_iter().map(|(href, line)| (href, starts[line as usize - 1])).collect())
+}
+
+/// The void elements.
+#[inline]
+fn is_void(tag: &str) -> bool {
+    matches!(
+        tag,
+        "area" | "base" | "br" | "col" | "embed" | "hr" | "img" | "input" | "link" | "meta" | "source" | "track"
+            | "wbr"
+    )
+}
 /// Raw-text elements. Python 3.14 reads all of these as raw text; earlier versions only
 /// `script` and `style`, so the others are scanned only when their content has no `<`.
-const CDATA_ELEMENTS: &[&str] = &["script", "style", "xmp", "iframe", "noembed", "noframes"];
-const RCDATA_ELEMENTS: &[&str] = &["textarea", "title"];
+#[inline]
+fn is_cdata(tag: &str) -> bool {
+    matches!(tag, "script" | "style" | "xmp" | "iframe" | "noembed" | "noframes")
+}
+#[inline]
+fn is_rcdata(tag: &str) -> bool {
+    matches!(tag, "textarea" | "title")
+}
+/// The attributes of an element that load something.
+#[inline]
+fn resource_attrs(tag: &str) -> Option<&'static [&'static str]> {
+    // (a tag of the table begins with one of these letters: most tags do not)
+    if !matches!(tag.as_bytes().first(), Some(b's' | b'l' | b'i' | b'e' | b'v' | b'a' | b't' | b'o' | b'u')) {
+        return None;
+    }
+    RESOURCE_ATTRS.iter().find(|(t, _)| *t == tag).map(|(_, k)| *k)
+}
 const RESOURCE_ATTRS: &[(&str, &[&str])] = &[
     ("script", &["src"]),
     ("link", &["href"]),
@@ -113,19 +186,34 @@ fn is_awkward(c: char) -> bool {
         || matches!(c, '\x1c'..='\x1f')
 }
 
-/// Whether `s` has a character [`is_awkward`] rejects (by bytes when it is ASCII).
+/// Whether `s` has a character [`is_awkward`] rejects: in one pass over its bytes, decoding
+/// only where a character could be one of Unicode's spaces (their UTF-8 begins C2, E1, E2 or E3).
 fn has_awkward(s: &str) -> bool {
-    if s.is_ascii() {
-        s.bytes()
-            .any(|b| matches!(b, b'\0' | b'\x0b' | b'\x1c'..=b'\x1f'))
-    } else {
-        s.chars().any(is_awkward)
+    let b = s.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        // eight bytes at once where none is a control character or beyond ASCII
+        if let Some(chunk) = b.get(i..i + 8) {
+            let w = u64::from_le_bytes(chunk.try_into().unwrap());
+            const HIGH: u64 = 0x8080_8080_8080_8080;
+            if (w | w.wrapping_sub(0x2020_2020_2020_2020)) & HIGH == 0 {
+                i += 8;
+                continue;
+            }
+        }
+        let x = b[i];
+        if x < 0x80 {
+            if matches!(x, b'\0' | b'\x0b' | b'\x1c'..=b'\x1f') {
+                return true;
+            }
+        } else if matches!(x, 0xc2 | 0xe1 | 0xe2 | 0xe3) {
+            if s[i..].chars().next().is_some_and(is_awkward) {
+                return true;
+            }
+        }
+        i += 1;
     }
-}
-
-fn is_plain_name(name: &str) -> bool {
-    name.bytes()
-        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b':' | b'.'))
+    false
 }
 
 use std::borrow::Cow;
@@ -154,19 +242,94 @@ fn lower(name: &str) -> Cow<'_, str> {
     }
 }
 
-struct Scanner<'s, U, A> {
+/// [`lower`] of a name of ASCII letters, digits and `-_:.`; `None` for any other.
+#[inline]
+fn plain_lower(name: &str) -> Option<Cow<'_, str>> {
+    let mut upper = false;
+    for b in name.bytes() {
+        if !(b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'_' | b':' | b'.')) {
+            if !b.is_ascii_uppercase() {
+                return None;
+            }
+            upper = true;
+        }
+    }
+    Some(if upper { Cow::Owned(name.to_ascii_lowercase()) } else { Cow::Borrowed(name) })
+}
+
+/// `html.unescape` of text whose every `&` either begins one of the common character references,
+/// ended by its semicolon, or stands before a space (or ends the text) and so is no reference;
+/// `None` for anything else, which Python decodes. `html.parser` decodes attribute values the
+/// same way in these cases.
+pub fn fast_unescape(raw: &str) -> Option<String> {
+    let mut out = String::with_capacity(raw.len());
+    let mut rest = raw;
+    while let Some(at) = rest.find('&') {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at + 1..];
+        if tail.is_empty() || tail.starts_with(' ') {
+            out.push('&');
+            rest = tail;
+            continue;
+        }
+        let end = tail.as_bytes().iter().take(10).position(|&b| b == b';')?;
+        let name = &tail[..end];
+        let ch = match name {
+            "amp" => '&',
+            "lt" => '<',
+            "gt" => '>',
+            "quot" => '"',
+            "apos" => '\'',
+            "nbsp" => '\u{a0}',
+            _ => {
+                let digits = name.strip_prefix('#')?;
+                let num = match digits.strip_prefix(['x', 'X']) {
+                    Some(hex) if !hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit()) => {
+                        u32::from_str_radix(hex, 16).ok()?
+                    }
+                    Some(_) => return None,
+                    None if !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()) => {
+                        digits.parse::<u32>().ok()?
+                    }
+                    None => return None,
+                };
+                // the code points Python maps to themselves
+                if !matches!(num, 0x20..=0x7e | 0xa0..=0xd7ff | 0xe000..=0xfdcf | 0xfdf0..=0xfffd) {
+                    return None;
+                }
+                char::from_u32(num)?
+            }
+        };
+        out.push(ch);
+        rest = &tail[end + 1..];
+    }
+    out.push_str(rest);
+    Some(out)
+}
+
+struct Scanner<'s, 'r, U, A> {
     src: &'s str,
     bytes: &'s [u8],
-    /// the line of `pos_line_at`
+    /// the line of `pos_line_at` (lines are counted only where one is reported: at a link, a
+    /// problem or a resource)
     line: u32,
     pos_line_at: usize,
     unescape: U,
     unescape_attr: A,
     resources: bool,
     scan: Scan,
+    /// the stretches the renderer vouches for that are still ahead, in order
+    regions: &'r mut [Region],
+    /// how many of them are behind
+    behind: usize,
+    /// the last character of the text so far, for [`Scan::unrendered`]
+    text_last: char,
+    /// whether the text so far ends with `{{` and any white space
+    text_open: bool,
     // _Page state
-    stack: Vec<(Cow<'s, str>, u32)>,
-    seen_ids: std::collections::HashSet<String>,
+    /// the open elements, each with the offset of its tag
+    stack: Vec<(Cow<'s, str>, usize)>,
+    seen_ids: rustc_hash::FxHashSet<String>,
     in_script: bool,
     in_code: u32,
     // _Resources state
@@ -174,33 +337,73 @@ struct Scanner<'s, U, A> {
     res_script: bool,
 }
 
-impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
+impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, A> {
     /// The line of byte offset `i` (offsets only move forward).
     fn line_at(&mut self, i: usize) -> u32 {
         debug_assert!(i >= self.pos_line_at);
-        self.line += self.bytes[self.pos_line_at..i]
-            .iter()
-            .filter(|&&b| b == b'\n')
-            .count() as u32;
+        self.line += memchr::memchr_iter(b'\n', &self.bytes[self.pos_line_at..i]).count() as u32;
         self.pos_line_at = i;
         self.line
     }
 
-    fn data(&mut self, raw: &str, line: u32, escapable: bool) {
+    /// The line of byte offset `i`, wherever it is (of an element opened earlier).
+    fn line_of(&self, i: usize) -> u32 {
+        1 + memchr::memchr_iter(b'\n', &self.bytes[..i]).count() as u32
+    }
+
+    /// Carry the search for template syntax ([`Scan::unrendered`]) over the next piece of text.
+    fn unrendered(&mut self, text: &str) {
+        let Some(last) = text.chars().next_back() else {
+            return;
+        };
+        let quiet = !self.text_open && self.text_last != '{' && self.text_last != '%';
+        if quiet && memchr::memchr2(b'{', b'%', text.as_bytes()).is_none() {
+            self.text_last = last;
+            return;
+        }
+        let (mut prev, mut open) = (self.text_last, self.text_open);
+        for c in text.chars() {
+            if (prev == '{' && c == '%')
+                || (prev == '%' && c == '}')
+                || (open && (c.is_ascii_alphabetic() || c == '_'))
+            {
+                self.scan.unrendered = true;
+                return;
+            }
+            // (Python's `\s`: Unicode white space and the separators U+001C to U+001F)
+            open = (prev == '{' && c == '{')
+                || (open && (c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)));
+            prev = c;
+        }
+        self.text_last = prev;
+        self.text_open = open;
+    }
+
+    /// The text `raw` at offset `at`.
+    fn data(&mut self, raw: &str, at: usize, escapable: bool) {
         if raw.is_empty() {
             return;
         }
+        let tracked = !self.in_script && self.in_code == 0 && !self.scan.unrendered;
+        let loads = self.resources && (self.res_style || self.res_script);
+        if !tracked && !loads {
+            return; // (nothing reads it)
+        }
         let owned;
-        let text: &str = if escapable && raw.contains('&') {
-            owned = (self.unescape)(raw);
+        let text: &str = if escapable && memchr::memchr(b'&', raw.as_bytes()).is_some() {
+            owned = match fast_unescape(raw) {
+                Some(v) => v,
+                None => (self.unescape)(raw),
+            };
             &owned
         } else {
             raw
         };
-        if !self.in_script && self.in_code == 0 {
-            self.scan.text.push_str(text);
+        if tracked {
+            self.unrendered(text);
         }
-        if self.resources {
+        if loads {
+            let line = self.line_at(at);
             if self.res_style {
                 self.scan.resources.push(Resource::Css {
                     line,
@@ -231,11 +434,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         while k < n && !is_tag_space(b[k]) && b[k] != b'/' && b[k] != b'>' {
             k += 1;
         }
-        let name = &src[i..k];
-        if !is_plain_name(name) {
-            return None;
-        }
-        let tag = lower(name);
+        let tag = plain_lower(&src[i..k])?;
         loop {
             // separators: [\t\n\r\f ] or a slash not followed by '>'
             while k < n && (is_tag_space(b[k]) || (b[k] == b'/' && k + 1 < n && b[k + 1] != b'>')) {
@@ -263,9 +462,10 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 k += 1;
             }
             let aname = &src[start..k];
-            if aname.is_empty() || !is_plain_name(aname) {
+            if aname.is_empty() {
                 return None;
             }
+            let aname = plain_lower(aname)?;
             let mut j = k;
             while j < n && is_tag_space(b[j]) {
                 j += 1;
@@ -281,7 +481,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 }
                 let raw = match b[j] {
                     q @ (b'"' | b'\'') => {
-                        let close = src[j + 1..].find(q as char)? + j + 1;
+                        let close = memchr::memchr(q, &b[j + 1..])? + j + 1;
                         let v = &src[j + 1..close];
                         k = close + 1;
                         v
@@ -302,13 +502,16 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                         v
                     }
                 };
-                value = Some(if !raw.is_empty() && raw.contains('&') {
-                    Cow::Owned((self.unescape_attr)(raw))
+                value = Some(if memchr::memchr(b'&', raw.as_bytes()).is_some() {
+                    Cow::Owned(match fast_unescape(raw) {
+                        Some(v) => v,
+                        None => (self.unescape_attr)(raw),
+                    })
                 } else {
                     Cow::Borrowed(raw)
                 });
             }
-            attrs.push((lower(aname), value));
+            attrs.push((aname, value));
             if k < n && !is_tag_space(b[k]) && !matches!(b[k], b'/' | b'>') {
                 // e.g. a quoted value followed at once by another attribute: allowed (the
                 // lookbehind above accepts a quote), so carry on
@@ -319,7 +522,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         }
     }
 
-    fn start_tag(&mut self, tag: Cow<'s, str>, attrs: &Attrs<'s>, line: u32, selfclosing: bool) {
+    /// The start tag at offset `at`.
+    fn start_tag(&mut self, tag: Cow<'s, str>, attrs: &Attrs<'s>, at: usize, selfclosing: bool) {
         // _Page
         if !attrs.is_empty() {
             let id_val = attr_str(attrs, "id")
@@ -341,6 +545,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
             }
             if let Some(id) = id_val {
                 if !selfclosing && !self.seen_ids.insert(id.clone()) {
+                    let line = self.line_at(at);
                     self.scan.problems.push(Problem::DuplicateId {
                         line,
                         id: id.clone(),
@@ -352,9 +557,11 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 self.scan.ids.push(id);
             }
             if let Some(h) = href {
+                let line = self.line_at(at);
                 self.scan.links.push((h, line));
             }
             if let Some(s) = src {
+                let line = self.line_at(at);
                 self.scan.links.push((s, line));
             }
         } else if !selfclosing && (tag == "nav" || tag == "main") {
@@ -363,9 +570,6 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 .push((tag.to_string(), None, None, None));
         }
         if !selfclosing {
-            if !VOID.contains(&tag.as_ref()) {
-                self.stack.push((tag.clone(), line));
-            }
             if tag == "script" {
                 self.in_script = true;
             } else if tag == "pre" || tag == "code" {
@@ -374,16 +578,17 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         }
         // _Resources (the same for a self-closing tag)
         if self.resources {
+            let line = self.line_at(at);
             self.resource_tag(&tag, attrs, line);
+        }
+        if !selfclosing && !is_void(&tag) {
+            self.stack.push((tag, at));
         }
     }
 
     fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, line: u32) {
         if !attrs.is_empty() {
-            let res_keys = RESOURCE_ATTRS
-                .iter()
-                .find(|(t, _)| *t == tag)
-                .map(|(_, k)| *k);
+            let res_keys = resource_attrs(tag);
             if res_keys.is_some() || tag == "script" {
                 if let Some(keys) = res_keys {
                     let rels_not_loaded = if tag == "link" {
@@ -437,7 +642,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         self.res_script = tag == "script";
     }
 
-    fn end_tag(&mut self, tag: Cow<'s, str>, line: u32) {
+    /// The end tag at offset `at`.
+    fn end_tag(&mut self, tag: Cow<'s, str>, at: usize) {
         if (tag == "pre" || tag == "code") && self.in_code > 0 {
             self.in_code -= 1;
         }
@@ -446,20 +652,25 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         }
         self.res_style = false;
         self.res_script = false;
-        if VOID.contains(&tag.as_ref()) {
+        if is_void(&tag) {
             return;
         }
         match self.stack.last() {
-            None => self.scan.problems.push(Problem::NothingOpen {
-                line,
-                tag: tag.into_owned(),
-            }),
-            Some((top, top_line)) if *top != tag => {
+            None => {
+                let line = self.line_at(at);
+                self.scan.problems.push(Problem::NothingOpen {
+                    line,
+                    tag: tag.into_owned(),
+                })
+            }
+            Some((top, top_at)) if *top != tag => {
+                let (top, top_line) = (top.to_string(), self.line_of(*top_at));
+                let line = self.line_at(at);
                 self.scan.problems.push(Problem::Mismatch {
                     line,
                     tag: tag.to_string(),
-                    top: top.to_string(),
-                    top_line: *top_line,
+                    top,
+                    top_line,
                 });
                 if let Some(at) = self.stack.iter().rposition(|(t, _)| *t == tag) {
                     self.stack.truncate(at);
@@ -481,6 +692,41 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         let mut attrs: Attrs<'s> = Vec::new();
         let src: &'s str = self.src;
         while i < n {
+            // a stretch that is behind (it was read with the text around it) is forgotten
+            while self.regions.get(self.behind).is_some_and(|r| r.start < i) {
+                self.behind += 1;
+            }
+            // text that nothing reads: inside code, where no script or style sheet is open
+            let unread = cdata.is_none() && self.in_code > 0 && !self.in_script && !self.res_style && !self.res_script;
+            if self.regions.get(self.behind).is_some_and(|r| r.start == i) {
+                let k = self.behind;
+                self.behind += 1;
+                let end = self.regions[k].end;
+                // (a stretch vouched for whole: as a scan of it alone began, between tags with
+                // no template expression half open, or where its text is not looked at)
+                let whole = self.regions[k].whole
+                    && cdata.is_none()
+                    && !self.resources
+                    && (self.in_script
+                        || self.in_code > 0
+                        || self.scan.unrendered
+                        || (!self.text_open && self.text_last != '{' && self.text_last != '%'));
+                if ((unread && !self.regions[k].whole) || whole) && end > i && end <= n && src.is_char_boundary(end) {
+                    // its links, each at its line; the rest of it changes nothing
+                    let mut line = self.line_at(i);
+                    let mut at = i;
+                    for (href, offset) in self.regions[k].links.drain(..) {
+                        let tag = i + offset as usize;
+                        line += memchr::memchr_iter(b'\n', &b[at..tag]).count() as u32;
+                        at = tag;
+                        self.scan.links.push((href, line));
+                    }
+                    self.line = line + memchr::memchr_iter(b'\n', &b[at..end]).count() as u32;
+                    self.pos_line_at = end;
+                    i = end;
+                    continue;
+                }
+            }
             if let Some((elem, escapable)) = cdata.take() {
                 // up to `</elem` followed by [\t\n\r\f />], case-insensitively
                 let mut j = i;
@@ -503,27 +749,56 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 if elem != "script" && elem != "style" && self.src[i..j].contains('<') {
                     return None;
                 }
-                let line = self.line_at(i);
                 let raw = &self.src[i..j];
-                self.data(raw, line, escapable);
+                self.data(raw, i, escapable);
                 i = j;
                 // the end tag itself is read below
             }
-            let j = match self.src[i..].find('<') {
+            let mut j = match memchr::memchr(b'<', &b[i..]) {
                 Some(at) => i + at,
                 None => n,
             };
+            // (unread text stops where a stretch begins, which is then taken whole)
+            let stretch = self
+                .regions
+                .get(self.behind)
+                .filter(|r| unread && r.start < j && src.is_char_boundary(r.start))
+                .map(|r| r.start);
+            if let Some(start) = stretch {
+                j = start;
+            }
             if i < j {
-                let line = self.line_at(i);
                 let raw = &self.src[i..j];
-                self.data(raw, line, true);
+                self.data(raw, i, true);
             }
             i = j;
             if i >= n {
                 break;
             }
-            let line = self.line_at(i);
+            if stretch.is_some() {
+                continue;
+            }
             let rest = &b[i..];
+            // A token of highlighted code, `<span class="lk">text</span>` (most of the tags of
+            // a page of the Lean library): an element with nothing the scan records, opened and
+            // closed, so only its text is read.
+            if rest.len() > 17
+                && rest.starts_with(b"<span class=\"l")
+                && matches!(rest[14], b'c' | b'k' | b'n' | b'o' | b's')
+                && rest[15] == b'"'
+                && rest[16] == b'>'
+            {
+                let from = i + 17;
+                if let Some(to) = memchr::memchr(b'<', &b[from..]).map(|k| from + k) {
+                    if b[to..].starts_with(b"</span>") {
+                        self.res_style = false;
+                        self.res_script = false;
+                        self.data(&src[from..to], from, true);
+                        i = to + 7;
+                        continue;
+                    }
+                }
+            }
             if rest.len() > 1 && rest[1].is_ascii_alphabetic() {
                 let (tag, end, selfclosing) = self.tag(i + 1, &mut attrs)?;
                 if tag == "plaintext" {
@@ -542,14 +817,11 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                     }
                 }
                 let enters = !selfclosing
-                    && (CDATA_ELEMENTS.contains(&tag.as_ref())
-                        || RCDATA_ELEMENTS.contains(&tag.as_ref()));
-                let escapable = RCDATA_ELEMENTS.contains(&tag.as_ref());
-                let name = tag.clone();
-                self.start_tag(tag, &attrs, line, selfclosing);
+                    && (is_cdata(&tag) || is_rcdata(&tag));
                 if enters {
-                    cdata = Some((name, escapable));
+                    cdata = Some((tag.clone(), is_rcdata(&tag)));
                 }
+                self.start_tag(tag, &attrs, i, selfclosing);
                 i = end;
             } else if rest.starts_with(b"</") {
                 // `</` name [\t\n\r\f ]* `>`, the name of HTML's usual characters
@@ -569,7 +841,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 if k >= n || b[k] != b'>' {
                     return None;
                 }
-                self.end_tag(tag, line);
+                self.end_tag(tag, i);
                 i = k + 1;
             } else if rest.starts_with(b"<!--") {
                 let body_start = i + 4;
@@ -587,7 +859,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 i = gt + 1;
             } else if rest.len() > 1 && !matches!(rest[1], b'!' | b'?' | b'/') {
                 // a lone '<' is text
-                self.data("<", line, false);
+                self.data("<", i, false);
                 i += 1;
             } else {
                 return None;
@@ -596,7 +868,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         if cdata.is_some() {
             return None;
         }
-        for (tag, line) in std::mem::take(&mut self.stack) {
+        for (tag, at) in std::mem::take(&mut self.stack) {
+            let line = self.line_of(at);
             self.scan.problems.push(Problem::NeverClosed {
                 line,
                 tag: tag.into_owned(),
@@ -615,7 +888,19 @@ pub fn scan<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
     unescape: U,
     unescape_attr: A,
 ) -> Option<Scan> {
-    if src.contains('\r') {
+    scan_with(src, resources, unescape, unescape_attr, &mut [])
+}
+
+/// [`scan`] of a page whose renderer vouches for `regions` (in order, none inside another): the
+/// same scan, made without reading them (and with their links, which it takes).
+pub fn scan_with<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
+    src: &str,
+    resources: bool,
+    unescape: U,
+    unescape_attr: A,
+    regions: &mut [Region],
+) -> Option<Scan> {
+    if memchr::memchr(b'\r', src.as_bytes()).is_some() {
         return None;
     }
     Scanner {
@@ -627,6 +912,10 @@ pub fn scan<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
         unescape_attr,
         resources,
         scan: Scan::default(),
+        regions,
+        behind: 0,
+        text_last: '\0',
+        text_open: false,
         stack: Vec::new(),
         seen_ids: Default::default(),
         in_script: false,
@@ -635,6 +924,19 @@ pub fn scan<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
         res_script: false,
     }
     .run()
+}
+
+#[cfg(test)]
+mod awkward_tests {
+    use super::*;
+
+    #[test]
+    fn has_awkward_agrees_with_the_definition_for_every_character() {
+        for c in (0..=0x10ffffu32).filter_map(char::from_u32) {
+            let s = format!("a{c}é");
+            assert_eq!(has_awkward(&s), is_awkward(c), "{:?}", c);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -665,7 +967,116 @@ mod tests {
                 id: "a".into()
             }]
         );
-        assert_eq!(sc.text, "\nx\ny\n");
+        assert!(!sc.unrendered);
+    }
+
+    #[test]
+    fn code_tokens_are_elements_like_any_other() {
+        // (the short way through a token of highlighted code gives what the long way gives)
+        for page in [
+            "<pre><span class=\"lk\">theorem</span> <span class=\"ln\">a\nb</span></pre>",
+            "<span class=\"lk\">{{</span><span class=\"lc\"> x</span>",
+            "<span class=\"lk\">{</span>%<span class=\"lo\">&amp;</span>",
+            "<style>a{}</style><span class=\"ls\">url(a)</span><script>1</script><span class=\"ls\">http://a</span>",
+            "<span class=\"lk\"><b>x</b></span><span class=\"lk\">x</b>\n</span>",
+            "<span class=\"lk\">never closed",
+        ] {
+            let long = page.replace("<span class=\"l", "<span  class=\"l");
+            assert_eq!(s(page), s(&long), "{page}");
+        }
+    }
+
+    #[test]
+    fn a_vouched_stretch_is_scanned_as_if_read() {
+        let code = "<span class=\"lk\">theorem</span> <a href=\"../a.html#x&#39;\">x&#39;</a>\n  <a href=\"b.html\">y</a> z\n";
+        let links = |code: &str| -> Vec<(String, u32)> {
+            code.match_indices("<a href=\"")
+                .map(|(k, _)| {
+                    let rest = &code[k + 9..];
+                    (rest[..rest.find('"').unwrap()].replace("&#39;", "'"), k as u32)
+                })
+                .collect()
+        };
+        for (before, after) in [
+            ("<p id=\"a\">t</p>\n<pre><code>", "</code></pre>\n<a href=\"c\">c</a>"),
+            ("<pre><code>some text ", " more</code></pre><a href=\"c\">c</a>"),
+            // outside code the stretch is read like any text
+            ("<p>{{ ", "</p>"),
+            ("<p>", "</p>"),
+            ("<style>", "</style>"),
+            ("<pre><script>", "</script></pre>"),
+            ("<pre><style>a{}</style>", "</pre>"),
+            ("<pre><b ", ">x</b></pre>"),
+            ("<pre><!-- ", " --></pre>"),
+        ] {
+            let page = format!("{before}{code}{after}{before}{code}{after}");
+            let mut regions: Vec<Region> = [before.len(), before.len() * 2 + code.len() + after.len()]
+                .iter()
+                .map(|&start| Region { start, end: start + code.len(), links: links(code), whole: false })
+                .collect();
+            let un = |t: &str| t.replace("&#39;", "'").replace("&amp;", "&");
+            let plain = scan(&page, true, un, un);
+            let vouched = scan_with(&page, true, un, un, &mut regions);
+            assert_eq!(plain, vouched, "{page}");
+        }
+        // a stretch that begins where no text is read, is empty or runs past the page's end
+        // is not taken
+        let page = format!("<pre><code>{code}</code></pre>");
+        let plain = scan(&page, true, |t| t.to_string(), |t| t.to_string());
+        for (start, end) in [(0, 5), (3, 9), (11, 10_000), (11, 11)] {
+            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], whole: false }];
+            let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions);
+            assert_eq!(got, plain, "{start} {end}");
+        }
+    }
+
+    #[test]
+    fn markup_vouched_for_whole_is_scanned_as_if_read() {
+        let items = [
+            "<li><a href=\"../s.html#c-1\">A &amp; B ⊔ C</a></li>",
+            "<li><a href=\"x?a=1&amp;b=2\">one</a>\n<a href=\"y\">two</a>\n</li>",
+            "<li><code>x</code><br><img src=\"i.png\"></li>",
+        ];
+        let un = |t: &str| t.replace("&amp;", "&");
+        // what may not be passed over is refused: text at either end, an element left open or
+        // closed twice, an id, a landmark, and what could be (part of) a template expression
+        for refused in [
+            "a<li>b</li>", "<li>b</li>c", "<li><b>x</li>", "<li>x</li></ul>", "<li id=\"a\">x</li>",
+            "<nav>x</nav>", "<li>{</li>", "<li>50%</li>", "<li>&#123;</li>", "<li>&lbrace;</li>", "<li>x\r\n</li>", "",
+        ] {
+            assert_eq!(vouch(refused), None, "{refused}");
+        }
+        assert_eq!(vouch(items[1]), Some(vec![("x?a=1&b=2".to_string(), 0), ("y".to_string(), items[1].find('\n').unwrap() as u32 + 1)]));
+        for (before, after) in [
+            ("<ul id=\"a\">\n", "</ul><a href=\"c\">c</a>"),
+            ("<p>text</p><ul>", "</ul>{{ x }}"),
+            // (where an expression is half open, or the text is not looked at)
+            ("<p>{{ </p><ul>", "</ul>"),
+            ("<p>{</p><ul>", "</ul><p>%</p>"),
+            ("<p>%</p><ul>", "</ul><p>}</p>"),
+            ("<p>{% x %}</p><ul>", "</ul>"),
+            ("<pre><ul>", "</ul></pre>"),
+            ("<title>", "</title>"),
+            ("<script>", "</script>"),
+            ("<b title='", "'>x</b>"),
+            ("<!-- ", " -->"),
+        ] {
+            for resources in [false, true] {
+                let mut page = before.to_string();
+                let mut regions = Vec::new();
+                for round in 0..3 {
+                    for item in &items[round..] {
+                        let links = vouch(item).unwrap();
+                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, whole: true });
+                        page.push_str(item);
+                    }
+                    page.push_str("<li>{\n</li>");
+                }
+                page.push_str(after);
+                let plain = scan(&page, resources, un, un);
+                assert_eq!(scan_with(&page, resources, un, un, &mut regions), plain, "{page}");
+            }
+        }
     }
 
     #[test]
@@ -695,7 +1106,19 @@ mod tests {
     #[test]
     fn script_text_is_raw_and_not_text() {
         let sc = s("<script>if (a<b) x = '<p>';</script><code>{{c}}</code>{%").unwrap();
-        assert_eq!(sc.text, "{%");
+        assert!(sc.unrendered);
+        for (page, left) in [
+            ("{<b></b>%", true),
+            ("%<i>}</i>", true),
+            ("{{ <b>\n</b>\u{a0}x", true),
+            ("{{ <b>1</b>x", false),
+            ("{ {x} % }", false),
+            ("<code>{%</code><script>{{a}}</script>", false),
+            ("{{{_", true),
+            ("{{}}", false),
+        ] {
+            assert_eq!(s(page).unwrap().unrendered, left, "{page}");
+        }
         assert_eq!(
             sc.resources,
             vec![Resource::Script {

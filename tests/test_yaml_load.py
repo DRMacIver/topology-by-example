@@ -2,6 +2,7 @@
 
 import io
 import random
+from pathlib import Path
 
 import pytest
 import yaml
@@ -59,7 +60,7 @@ def test_tab_after_colon_is_an_error():
 ])
 def test_ordinary_documents(document, monkeypatch):
     expected = outcome(yaml.safe_load, document)
-    if hasattr(yaml, "CSafeLoader"):  # these take libyaml alone
+    if hasattr(yaml, "CSafeLoader"):  # these take libyaml alone (or the Rust parser)
         monkeypatch.setattr(yaml, "safe_load", None)
     assert outcome(safe_load_yaml, document) == expected
 
@@ -102,6 +103,7 @@ def test_stream_is_read_once():
 
 def test_without_libyaml(monkeypatch):
     monkeypatch.setattr(yaml_load, "_FAST_LOADER", None)
+    monkeypatch.setattr(yaml_load, "_NATIVE_SUBSET", None)
     calls = []
     real = yaml.safe_load
     monkeypatch.setattr(yaml, "safe_load", lambda s: calls.append(s) or real(s))
@@ -109,3 +111,217 @@ def test_without_libyaml(monkeypatch):
     assert calls == ["a: [1, 2]"]
     for document in DIVERGENT:
         assert outcome(safe_load_yaml, document) == outcome(real, document)
+
+
+# The Rust parser of the plain subset (``_query.yaml_subset``), which safe_load_yaml asks first.
+
+needs_native = pytest.mark.skipif(yaml_load._NATIVE_SUBSET is None, reason="the extension is not built")
+
+#: (document, the reason it is in the list)
+SUBSET = [
+    ("name: \"A: b\"\nprops: [t0, t1]\nrefs:\n  - {source: w, locator: \"19.2\", n: 3}\n  - link: a/b.md\n    on: yes\n",
+     "the usual shapes"),
+    ("a:\n- x\n- y: 1\n  z:\n  - [p, [q]]\nb: 'it''s'\nc:\nd: ~\n", "sequences at their key's indentation"),
+    ("note: >-\n  one\n  two\n\n  three\nproof: |\n  x\n   y\n\n  z\nlast: |\n  kept", "block scalars"),
+    ("a: -1\nb: +7\nc: 0\nd: No\ne: nulls\nf: 2-manifold\ng: http://x/y\n1: one\ntrue: yes\n", "plain scalars"),
+    ("- a\n- b: c\n- \"d\"\n- [e]\n", "a sequence as the document"),
+    ("\n\n", "blank lines only"),
+]
+#: documents the parser must leave to PyYAML (each has something outside the subset)
+NOT_SUBSET = [
+    "a: 1.5", "a: 1e3", "a: 0x10", "a: 010", "a: 1_000", "a: 2001-01-01", "a: 1:30", "a: .inf", "<<: b", "a: =",
+    "a: b\n  c", "a: b # c", "# c\na: b", "a: &x b", "a: *x", "a: !!str b", "a:\tb", "a: [b,\n  c]", "a b: c",
+    "a: |+\n  x", "a: |2\n  x", "a: \"\\u00e9\"", "- - a", "a: {b: c: d}", "a: [b?]", "a: b \nc: d", "a: 'b\n  c'",
+    "---\na: b", "a: b\n...", "a: >\n  x\n    y\n  z", "a: |\n\n  x", "a: \x85", "? a\n: b", "a: {b}", "a: [b, ]",
+    "a: - b", "\"a\": b", "a:b",
+]
+
+
+@needs_native
+@pytest.mark.parametrize("document", [d for d, _ in SUBSET])
+def test_native_subset_reads_plain_documents(document, monkeypatch):
+    expected = outcome(yaml.safe_load, document)
+    monkeypatch.setattr(yaml, "safe_load", None)
+    monkeypatch.setattr(yaml_load, "_FAST_LOADER", None)
+    assert outcome(safe_load_yaml, document) == expected
+
+
+@needs_native
+@pytest.mark.parametrize("document", NOT_SUBSET)
+def test_native_subset_declines_the_rest(document):
+    assert yaml_load._NATIVE_SUBSET(document) is NotImplemented
+    assert outcome(safe_load_yaml, document) == outcome(yaml.safe_load, document)
+
+
+def _front_matters(step):
+    from topology_by_example.content import CONTENT_DIR
+
+    for path in sorted(CONTENT_DIR.rglob("*.md"))[::step]:
+        text = path.read_text(encoding="utf-8")
+        end = text.find("\n---\n", 3)
+        if text.startswith("---\n") and end > 0:
+            yield text[4:end]
+
+
+_MUTATIONS = list(" \n:-,[]{}\"'#|>&*!%@?~.019abyesno_=<+\\$/") + ["\n  ", "\n- ", ": ", "  ", "null", "|-\n", ">\n"]
+
+
+@needs_native
+@pytest.mark.integration
+def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
+    """Whatever the Rust parser reads, it reads as ``yaml.safe_load`` does: on a sample of the
+    content's front matter (nearly all of which it reads) and on texts made from them by random
+    edits (a good half of which are still in its subset, most of the rest being errors)."""
+    native = yaml_load._NATIVE_SUBSET
+    documents = list(_front_matters(60))
+    read = 0
+    for document in documents:
+        value = native(document)
+        if value is not NotImplemented:
+            read += 1
+            assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
+    assert read > 0.9 * len(documents) > 300
+    rng = random.Random(20261219)
+    read = 0
+    for _ in range(1500):
+        d = rng.choice(documents)[:600]
+        for _ in range(rng.randint(1, 3)):
+            i = rng.randrange(len(d) + 1)
+            d = d[:i] + rng.choice(_MUTATIONS) + d[i:] if rng.random() < 0.6 else d[:i] + d[i + rng.randint(1, 3):]
+        value = native(d)
+        if value is not NotImplemented:
+            read += 1
+            assert ("value", repr(value)) == outcome(yaml.safe_load, d), d
+    assert read > 300
+
+
+# ---------------------------------------------------------------------------
+# front_matter_tree: the files of a tree read at once, as split_front_matter reads each
+
+needs_tree = pytest.mark.skipif(yaml_load._NATIVE_TREE is None or yaml_load._NATIVE_SUBSET is None,
+                                reason="the extension is not built")
+
+
+def _split_outcome(path):
+    from topology_by_example.content import split_front_matter
+
+    try:
+        return ("value", split_front_matter(path.read_text(encoding="utf-8")))
+    except Exception as exc:  # noqa: BLE001
+        return ("error", type(exc).__name__, str(exc))
+
+
+#: files the tree reader must take, and files it must leave to the reference
+_PLAIN_FILES = {
+    "plain.md": b"---\nname: A\nlist: [a, b]\n---\n\nBody.\n",
+    "no-body.md": b"---\nname: A\n---\n",
+    "rule-in-body.md": b"---\nname: A\n---\n---\nmore\n---\n",
+    "spaces-around.md": "---\nname: A\n---\n\u3000\x1c\x1d\x1e\x1f \x0b\x0c\x85\u2028Body \u00e9\u2029\u205f\u202f\u1680\u2000\u200a\n".encode(),
+    "not-spaces.md": "---\nname: A\n---\n\u200b\u180eBody\ufeff\u2060\x00\n".encode(),
+    "sub/dir/deep.md": b"---\nvalue: true\nstatus: lean\n---\nDeep.\n",
+    ".hidden.md": b"---\nname: H\n---\nHidden.\n",
+}
+_LEFT_FILES = {
+    "empty.md": b"",
+    "no-front.md": b"name: A\n",
+    "bom.md": b"\xef\xbb\xbf---\nname: A\n---\nBody\n",
+    "unclosed.md": b"---\nname: A\n",
+    "unclosed-at-end.md": b"---\nname: A\n---",
+    "crlf.md": b"---\r\nname: A\r\n---\r\nBody\r\n",
+    "cr-in-body.md": b"---\nname: A\n---\nBody\rmore\n",
+    "cr.md": b"---\rname: A\r---\rBody\r",
+    "sequence.md": b"---\n- a\n---\nBody\n",
+    "scalar.md": b"---\nword\n---\nBody\n",
+    "empty-front.md": b"---\n---\nBody\n",
+    "blank-front.md": b"---\n\n---\nBody\n",
+    "bad-yaml.md": b"---\nname: [a\n---\nBody\n",
+    "tab.md": b"---\nname:\t1\n---\nBody\n",
+    "comment.md": b"---\nname: A # note\n---\nBody\n",
+    "not-utf8.md": b"---\nname: A\n---\nBody \xff\n",
+    "nul-front.md": b"---\nname: \"a\x00b\"\n---\nBody\n",
+}
+
+
+@needs_tree
+def test_front_matter_tree_reads_plain_files_and_leaves_the_rest(tmp_path):
+    for name, data in {**_PLAIN_FILES, **_LEFT_FILES}.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (tmp_path / "directory.md").mkdir()
+    (tmp_path / "dangling.md").symlink_to(tmp_path / "nowhere.md")
+    (tmp_path / "link.md").symlink_to(tmp_path / "plain.md")
+    (tmp_path / "other.txt").write_bytes(_PLAIN_FILES["plain.md"])
+    tree = yaml_load.front_matter_tree(tmp_path)
+    assert set(tree) == {str(tmp_path / name) for name in [*_PLAIN_FILES, "link.md"]}
+    for key, value in tree.items():
+        assert _split_outcome(Path(key)) == ("value", value), key
+    # the same through a root written otherwise
+    assert yaml_load.front_matter_tree(str(tmp_path) + "/") == tree
+    assert yaml_load.front_matter_tree(tmp_path / "missing") == {}
+
+
+_FRONT_LINES = ["name: A\n", "a: 1\n", "b: [x, y]\n", "k: |\n  x\n", "c: 'q'\n", "d:\n  - e\n  - f: g\n", "h: {i: j}\n"]
+_ODD_LINES = ["- a\n", "x:\ty\n", "# c\n", "text\n", "\n", "name: B\n", "l: \"m\rn\"\n", "o: !!str p\n", "---\n", "\ufeffq: r\n"]
+_BODY_PIECES = ["Body.", "\n", " ", "\n---\n", "---", "\t", "\r\n", "\ufeff", "\u2028", "\x85", "\x1c", "\xa0", "\u3000",
+                "\u200b", "\x00", "é", "name: A\n"]
+
+
+@needs_tree
+def test_front_matter_tree_fuzz(tmp_path):
+    """Whatever file the tree reader takes, it reads as ``split_front_matter`` does, and it takes
+    none that the reference rejects."""
+    rng = random.Random(20261220)
+    paths = []
+    for i in range(1200):
+        lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
+        if rng.random() < 0.25:
+            lines.insert(rng.randrange(len(lines) + 1), rng.choice(_ODD_LINES))
+        text = (rng.choice(["---\n"] * 9 + ["", "--- \n", "\n---\n"]) + "".join(lines)
+                + rng.choice(["---\n"] * 9 + ["", "---", "--\n"])
+                + "".join(rng.choice(_BODY_PIECES) for _ in range(rng.randint(0, 6))))
+        path = tmp_path / f"d{i % 7}" / f"f{i}.md"
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(text.encode("utf-8"))
+        paths.append(path)
+    tree = yaml_load.front_matter_tree(tmp_path)
+    assert set(tree) <= {str(p) for p in paths}
+    taken = errors = 0
+    for path in paths:
+        expected = _split_outcome(path)
+        errors += expected[0] == "error"
+        if str(path) in tree:
+            taken += 1
+            assert expected == ("value", tree[str(path)]), path.read_bytes()
+    assert taken > 300 and errors > 100
+
+
+@needs_tree
+@pytest.mark.integration
+def test_front_matter_tree_agrees_on_the_content():
+    from topology_by_example.content import CONTENT_DIR, split_front_matter
+
+    tree = yaml_load.front_matter_tree(CONTENT_DIR)
+    files = list(CONTENT_DIR.rglob("*.md"))
+    assert set(tree) <= {str(p) for p in files}
+    assert len(tree) > 0.95 * len(files) > 1000
+    for path in files:
+        if str(path) in tree:
+            assert tree[str(path)] == split_front_matter(path.read_text(encoding="utf-8")), path
+
+
+@needs_tree
+def test_the_tree_reader_strips_what_python_strips():
+    from topology_by_example._query import python_space
+
+    points = [c for c in range(0x110000) if not 0xD800 <= c < 0xE000]
+    assert [c for c in points if python_space(chr(c))] == [c for c in points if chr(c).isspace()]
+
+
+def test_front_matter_tree_without_the_extension(tmp_path, monkeypatch):
+    (tmp_path / "a.md").write_bytes(_PLAIN_FILES["plain.md"])
+    monkeypatch.setattr(yaml_load, "_NATIVE_TREE", None)
+    assert yaml_load.front_matter_tree(tmp_path) == {}
+    monkeypatch.undo()
+    monkeypatch.setattr(yaml_load, "_NATIVE_SUBSET", None)
+    assert yaml_load.front_matter_tree(tmp_path) == {}

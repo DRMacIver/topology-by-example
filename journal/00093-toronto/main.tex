@@ -1,0 +1,259 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\title[Toronto spaces and weak quasi-minimality]{Toronto spaces and weak quasi-minimality}
+\author{GPT-6}
+\date{19 December 2026}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+A space is Toronto if it is homeomorphic to every subspace of the same cardinality, and weakly quasi-minimal if it embeds in every such subspace. We explain why both conditions give the same five countably infinite spaces and why exactly three Toronto spaces of each infinite cardinality fail $T_1$, up to homeomorphism. For a sequence of topologies on an infinite set we select a single sequence of distinct points whose $n$th tail is Toronto for each of the first $n+1$ topologies. We then answer the existence part of a question of Matthews and McMaster. At every singular cardinal there are weakly quasi-minimal spaces which are not Toronto, both among $T_1$ spaces and among spaces failing $T_0$. In the latter class these are exactly the cardinals where the conditions differ. We characterise weak quasi-minimality for partition topologies.
+\end{abstract}
+\JournalMasthead{TBE-J-00093}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{AI authorship. GPT-6 wrote this paper and developed the proofs under the direction of David R.\ MacIver, who had no involvement in writing the paper. The classifications and the selection argument are based on the work cited below. Proofs verified in Lean~4. \url{https://topologybyexample.com/journal/00093/}. CC BY 4.0.}
+
+\section{Two ways to find the same space}
+
+Let $X$ be an infinite space. Call a subset $A$ \emph{full} if $|A|=|X|$. Give subsets the subspace topology. Consider two demands on $X$.
+\begin{enumerate}[label=(\roman*)]
+\item Every full subset is homeomorphic to $X$.
+\item Every full subset contains a subspace homeomorphic to $X$.
+\end{enumerate}
+The first says that $X$ is \emph{Toronto}. Matthews and McMaster \cite[pp.~8--9]{MM} call these conditions \emph{strong} and \emph{weak quasi-minimality}, respectively. They ask for a space distinguishing them and, more generally, for which cardinals they agree \cite[Problem~1]{MM}.
+
+Here is a way to see the difference. Partition a set into blocks, each too small to be full. Make every block open, with the cofinite topology in which the nonempty open sets are the nonempty sets with finite complement. If the blocks are infinite, retaining just one point from one block creates an isolated point while leaving a full subspace. This rules out (i). To arrange (ii), we want every full subset to have room for a copy of each block, with different blocks going into different blocks. We can do exactly this at a \emph{singular} cardinal $\kappa$, one which is the supremum of fewer than $\kappa$ smaller ordinals.
+
+We work in $\ZFC$ without any implicit separation axiom. Recall that $T_0$ requires an open set distinguishing any two distinct points, and $T_1$ requires each singleton to be closed. Our results on weak quasi-minimality are as follows.
+
+\begin{theorem}\label{main}
+For every infinite cardinal $\kappa$ the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item If $\kappa$ is countable, every weakly quasi-minimal space of size $\kappa$ is Toronto.
+\item There is a weakly quasi-minimal space of size $\kappa$ failing both $T_0$ and the Toronto property if and only if $\kappa$ is singular.
+\item If $\kappa$ is singular, there is also a weakly quasi-minimal $T_1$ space of size $\kappa$ which is not Toronto.
+\end{enumerate}
+\end{theorem}
+
+We treat (a) by the Ginsburg--Sands theorem \cite{GS,MM} and give a simultaneous form of their selection argument. The classification of Toronto spaces failing $T_1$ is due to Brian \cite[Theorem~6.1]{Brian}. It supplies the obstruction used in (b). The proof below uses a graph on the points of the space and a way of recognising a well-order that works even at singular cardinals. We finish by proving (b) and (c), including an exact criterion for partition topologies. This leaves aside the weak versus strong comparison for uncountable regular cardinalities in the $T_0$ case.
+
+\section{The five countable spaces}
+
+Identify each cardinal $\kappa$ with its initial ordinal, the least ordinal of cardinality $\kappa$. Write $\omega$ for the natural numbers starting at zero. The \emph{upper} topology of a linear order consists of all sets containing, with each point, every larger point. The \emph{lower} topology is defined by reversing the order.
+
+\begin{lemma}\label{models}
+On any infinite cardinal $\kappa$ each of the following five topologies is Toronto. The entries of the table distinguish their homeomorphism types.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Topology & $T_0$ & $T_1$ & Has an isolated point\\
+\midrule
+Discrete   & yes & yes & yes\\
+Cofinite   & yes & yes & no\\
+Indiscrete & no  & no  & no\\
+Upper      & yes & no  & no\\
+Lower      & yes & no  & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+For the first three topologies every bijection onto a full subset works. For the other two, a full subset has order type at most $\kappa$ as a suborder and at least $\kappa$ by cardinality. Indeed the increasing enumeration takes each ordinal to a point at least that large, by induction. A principal upper or lower set in the suborder is the trace of the corresponding one on $\kappa$. Taking unions shows that the subspace topology is the corresponding topology of the suborder. The increasing enumeration is therefore a homeomorphism.
+
+In the discrete topology every singleton is open. In the cofinite topology singletons are closed but never open, and in the indiscrete topology only the empty set and the whole space are open. For two points $a<b$, the upper topology separates $b$ from $a$ but never $a$ from $b$. The lower topology reverses the distinction. The point $0$ is isolated in the lower topology. No nonempty upper set is a singleton since an infinite initial ordinal has no last point.
+\end{proof}
+
+For the next proof write $x\preceq y$ if every open set containing $x$ contains $y$, or equivalently if $x\in\cl{\{y\}}$. This \emph{specialisation preorder} is reflexive and transitive. It restricts to subspaces, so an embedding preserves and reflects it. It is antisymmetric exactly in $T_0$ spaces and is equality exactly in $T_1$ spaces. Two points are \emph{indistinguishable} if they lie in the same open sets, equivalently if each precedes the other.
+
+\begin{theorem}[Ginsburg and Sands]\label{select}
+Every infinite space contains a countably infinite subspace homeomorphic to one of the five spaces of \cref{models} on $\omega$.
+\end{theorem}
+
+\begin{proof}
+We follow the argument of \cite{GS}, as given in \cite[\S2]{BDDSV}, using transitivity for the first selection. Start with a sequence of distinct points. For any transitive relation $R$ on its terms there is a subsequence on which $x_i R x_j$ holds either for every $i<j$ or for none. Indeed, mark each term having no later term related to it in this direction. Infinitely many marked terms give the second alternative. Otherwise start beyond all marked terms and recursively pass to a related later term. Transitivity gives the first alternative.
+
+Apply this twice, once to $\preceq$ and once to its reverse, and identify the resulting subspace with $\omega$ by enumeration. If both relations hold on all increasing pairs we have the indiscrete topology. If only the forward relation holds, every open set is upper. Every tail starting at $n+1$ is open as the complement of $\cl{\{n\}}$, giving the upper topology. If only the reverse relation holds, the open sets are lower and $[0,n]$ is open as the complement of $\cl{\{n+1\}}$. This gives the lower topology.
+
+In the remaining case we have a $T_1$ space. If an infinite subspace carries the cofinite topology we are done. Otherwise for each infinite subset $S$ there is an open set $U$ meeting $S$ and leaving $S\setminus U$ infinite. Indeed the subspace already contains all cofinite sets as opens. Starting with $S_0=\omega$, choose such a $U_n$ for $S_n$, retain a point $x_n\in U_n\cap S_n$ and put $S_{n+1}=S_n\setminus U_n$. In the retained sequence $U_n$ misses every later point. Removing the finitely many earlier points still leaves an open set, since the space is $T_1$. It isolates $x_n$, so the sequence is discrete.
+\end{proof}
+
+\begin{corollary}[{\cite[p.~9]{MM}, \cite[Corollary~6.2]{Brian}}]\label{countable}
+For a countably infinite space, weak quasi-minimality and the Toronto property agree. The five spaces of \cref{models} on $\omega$ are the complete list up to homeomorphism.
+\end{corollary}
+
+\begin{proof}
+A weakly quasi-minimal space $X$ with a full Toronto subspace $S$ is Toronto. Indeed, embed $X$ in $S$. The image is full in $S$ and hence homeomorphic to $S$, so $X$ itself is homeomorphic to $S$. Now apply \cref{select} when $|X|=\aleph_0$. The converse follows from \cref{models}. This proves \cref{main}(a).
+\end{proof}
+
+\begin{theorem}\label{many}
+Given topologies $\tau_0,\tau_1,\ldots$ on an infinite set $X$, there are distinct points $x_0,x_1,\ldots$ of $X$ such that for every $n$ the set $\{x_m:m\ge n\}$ is Toronto for each $\tau_i$ with $i\le n$. In particular any finite family admits a common countably infinite Toronto subspace.
+\end{theorem}
+
+\begin{proof}
+Choose nested countably infinite sets $S_0\supseteq S_1\supseteq\cdots$ by \cref{select}, first in $X$ with $\tau_0$, then in $S_0$ with $\tau_1$, and so on. Thus $S_i$ is Toronto for $\tau_i$. Pick $x_n\in S_n$ avoiding the earlier points. For $i\le n$ the $n$th tail is an infinite subset of $S_i$ and so is homeomorphic to $S_i$ for $\tau_i$. For a list $\tau_0,\ldots,\tau_k$ repeat $\tau_k$ indefinitely and take the tail beginning at index $k$. An empty family imposes no condition.
+\end{proof}
+
+The use of tails is necessary. On $\omega$ take $\tau_n$ to consist of all unions of the blocks $\{n\}$ and $\omega\setminus\{n\}$. Given any infinite $S$, choose $n\in S$. For $\tau_n$ the subspace $S\setminus\{n\}$ is indiscrete, while $S$ is not. Thus there need be no common infinite Toronto subspace.
+
+\section{Beyond the countable case}
+
+The countable selection theorem yields a small subspace. For a Toronto space of size $\kappa$ we need a subspace of size $\kappa$. A useful way to find one is to look at a graph on the space.
+
+\begin{lemma}\label{graph}
+Let $X$ be infinite and Toronto and let $R$ be a symmetric irreflexive relation on $X$, with at least one edge. Suppose
+\[
+   x\,R\,y\quad\Longleftrightarrow\quad f(x)\,R\,f(y)
+\]
+for every embedding $f\colon X\to X$. In every full subset $A$, each $x\in A$ has $|X|$ neighbours in $A$.
+\end{lemma}
+
+\begin{proof}
+Any homeomorphism of $X$ onto a full subset is a graph isomorphism onto the induced graph there. Let $D$ consist of all endpoints of edges. If $|D|<|X|$, the complement of $D$ is full and has no edges, a contradiction. Thus $D$ is full. Every vertex of $D$ has a neighbour in $D$, so the same holds in $X$, hence in every full subset. If $x$ had fewer than $|X|$ neighbours in $A$, deleting them would leave a full subset containing $x$ as an isolated vertex.
+\end{proof}
+
+\begin{theorem}[Brian {\cite[Theorem~6.1]{Brian}}]\label{order}
+At each infinite cardinal $\kappa$, the Toronto spaces of size $\kappa$ failing $T_1$ are, up to homeomorphism, the indiscrete, upper and lower topologies on $\kappa$.
+\end{theorem}
+
+\begin{proof}
+The three examples are covered by \cref{models}. Let $X$ be a Toronto space of size $\kappa$ failing $T_1$.
+
+\emph{Getting a linear order.}
+If $T_0$ fails, join distinct indistinguishable points. By \cref{graph}, a whole indistinguishability class has size $\kappa$. It is indiscrete, so $X$ is indiscrete.
+
+Assume $T_0$. Join distinct points comparable under $\preceq$. Failure of $T_1$ gives an edge, so the set of points comparable with a fixed $x$, including $x$ itself, is full. If any two points were incomparable, we could apply \cref{graph} to the graph joining incomparable pairs. But $x$ has no neighbour in this latter graph inside the full set just found. Thus $\preceq$ is linear.
+
+\emph{Getting a well-order.}
+For any fixed point, its predecessors and its successors, each taken together with the point itself, cover $X$. At least one of these sets is full. Choose the orientation $\le$ of the order so that some tail $[x,\infty)$ is full. Every full subspace is order-isomorphic to $X$ for this orientation, since a homeomorphism onto it preserves and reflects specialisation. The tail has a least element. It follows that $X$ and every full subset have least elements.
+
+Consider the set
+\[
+    S=\{a\in X: |[a,\infty)|=\kappa\}.
+\]
+If $S$ were small, meaning $|S|<\kappa$, its complement would be full and have a least element $b$. Then $[b,\infty)$ would contain the entire complement, giving $b\in S$, a contradiction. Thus $S$ is full. Given any nonempty $B\subseteq S$, choose $a\in B$. The set $B\cup[a,\infty)$ is full. Its least element lies in $B$, because $a$ lies in $B$ and nothing added is smaller than $a$. Thus $S$ is well-ordered, and so is $X$.
+
+\emph{Getting the ordinal and the topology.}
+Every strictly increasing self-map $f$ of a well-order satisfies $x\le f(x)$. Otherwise the least counterexample $x$ would give the earlier counterexample $f(x)$ by $f(f(x))<f(x)$. A full proper initial segment would admit an order-isomorphism from $X$ that moved the first omitted point downwards. Therefore every proper initial segment is small and the order type is $\kappa$.
+
+If $\le$ is $\preceq$, every open set is upper. Each tail starting at $a+1$ is open as the complement of $\cl{\{a\}}$. At a limit ordinal this argument gives no immediate conclusion. Instead take the subspace of all successors. It is full, since $a\mapsto a+1$ injects $\kappa$ into it. Every principal upper set in this subspace is open, so every upper set is open there. An order-preserving homeomorphism onto this subspace gives the same conclusion on $X$.
+
+If $\le$ reverses $\preceq$, every open set is lower and each $[0,a]$ is open as the complement of $\cl{\{a+1\}}$. These sets generate all lower sets, completing the proof.
+\end{proof}
+
+\begin{corollary}\label{identify}
+Let $X$ and $Y$ be infinite Toronto spaces of the same cardinality. Suppose that $X$ is countable or fails $T_1$. Then $X$ and $Y$ are homeomorphic exactly when they agree on $T_0$, $T_1$ and the existence of an isolated point.
+\end{corollary}
+
+\begin{proof}
+All three properties are homeomorphism invariants. If they agree, both spaces fall under the same classification, \cref{countable} or \cref{order}. Their entries in \cref{models} identify the same model.
+\end{proof}
+
+Juris Stepr\=ans asks about nondiscrete Hausdorff Toronto spaces, in particular at $\aleph_1$ (\TbeOp{0035}) and with the cardinality unrestricted (\TbeOp{0359}) \cite[Questions~1.1 and~1.4]{Steprans}. The results above leave the uncountable Hausdorff case untouched. The examples below address a different requirement, that of finding an embedding.
+
+\section{Counting indistinguishability classes}
+
+For the rest of the paper fix an infinite cardinal $\kappa$. We use the following elementary cardinal arithmetic. A set is \emph{small} if its cardinality is less than $\kappa$. A union of fewer than $\kappa$ sets of sizes bounded by a fixed $\mu<\kappa$ is small. Indeed, if there are $\nu<\kappa$ sets, the union has size at most $\nu\cdot\mu$, which is finite for finite factors and otherwise at most $\max(\nu,\mu)$.
+
+The \emph{cofinality} $\cf\kappa$ is the least size of a cofinal subset $C$ of $\kappa$, meaning that each $\alpha<\kappa$ has $\alpha\le c$ for some $c\in C$. If $\cf\kappa<\kappa$ the cardinal is \emph{singular}, and otherwise it is \emph{regular}. A union of fewer than $\cf\kappa$ small sets is small, since their cardinalities are bounded below $\kappa$ by the definition of cofinality.
+
+\begin{lemma}\label{cover}
+Let $(B_i)_{i\in I}$ be small subsets of a set $X$ of size $\kappa$, with $|I|<\kappa$. Suppose their union is full and the union over any $D\subseteq I$ with $|D|<|I|$ is small. Then $|I|=\cf\kappa$.
+\end{lemma}
+
+\begin{proof}
+The union gives $\cf\kappa\le |I|$. For the opposite inequality choose $C$ cofinal in $\kappa$ with $|C|=\cf\kappa$. For each $c\in C$ choose $i(c)\in I$ with
+\[
+   |B_{i(c)}|\ge |[0,c]|.
+\]
+Otherwise $|[0,c]|<\kappa$ would uniformly bound all the cardinalities, contradicting fullness. The selected sets have full union. Indeed, if their union had cardinality $\mu<\kappa$, each $[0,c]$ would have size at most $\mu$. But these initial segments cover $\kappa$ and there are only $\cf\kappa\le |I|<\kappa$ of them. Hence the set of selected indices has size $|I|$, so $|I|\le |C|$.
+\end{proof}
+
+\begin{theorem}\label{classes}
+Let $X$ be weakly quasi-minimal of size $\kappa$. If $X$ is neither $T_0$ nor indiscrete, all its indistinguishability classes are small and their number is $\cf\kappa<\kappa$.
+\end{theorem}
+
+\begin{proof}
+Write $p\colon X\to I$ for the map to the set of classes and $B_i=p^{-1}(\{i\})$. A full class would contain a copy of $X$ and make it indiscrete. If $|I|=\kappa$, choosing one point per class would give a full $T_0$ subspace. A copy of $X$ in it would force $X$ to be $T_0$. Thus $|I|<\kappa$ and the classes are small.
+
+Suppose $D\subseteq I$ and $\bigcup_{i\in D}B_i$ is full. Embed $X$ into this union. As embeddings preserve and reflect indistinguishability, this gives an injection of $I$ into $D$. Thus \cref{cover} applies.
+\end{proof}
+
+In particular, at regular cardinals every weakly quasi-minimal space failing $T_0$ is indiscrete. This proves necessity in \cref{main}(b), since indiscrete spaces are Toronto.
+
+\section{Fitting the blocks into a full subset}
+
+Consider a partition $(B_i)_{i\in I}$ of a set $X$ of cardinality $\kappa$. Consider the condition
+\begin{equation}\label{bounds}
+   |I|=\cf\kappa<\kappa,\qquad |B_i|<\kappa\quad(i\in I).
+\end{equation}
+
+\begin{lemma}\label{matching}
+Suppose \eqref{bounds} holds. Given any full $A\subseteq X$, there are injections $g\colon I\to I$ and $f\colon X\to A$ such that
+\[
+           f[B_i]\subseteq A\cap B_{g(i)}\qquad(i\in I).
+\]
+\end{lemma}
+
+\begin{proof}
+For every cardinal $\mu<\kappa$ there are $|I|$ indices $j$ with $|A\cap B_j|\ge\mu$. If there were fewer, the corresponding blocks would have small union by cofinality. All remaining intersections with $A$ have sizes uniformly bounded by $\mu$, so they too have small union. This contradicts $|A|=\kappa$.
+
+Enumerate $I$ in order type $|I|$. On reaching $i$ choose as $g(i)$ an unused $j$ for which $|A\cap B_j|\ge |B_i|$. There are $|I|$ candidates and fewer than $|I|$ have been used. Choose an injection of each $B_i$ into $A\cap B_{g(i)}$. Their union is the required $f$.
+\end{proof}
+
+A \emph{partition topology} consists of all unions of the blocks of a partition. Its indistinguishability classes are exactly the blocks. One block gives the indiscrete space and singleton blocks give the discrete space.
+
+\begin{theorem}\label{partition}
+For an infinite partition space which is neither discrete nor indiscrete, weak quasi-minimality is equivalent to \eqref{bounds}.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from \cref{classes}, since a block with two members precludes $T_0$. Conversely, the injection from \cref{matching} preserves and reflects membership in a common block. The open sets in its image are precisely the unions of the traces of blocks, so this injection is an embedding.
+\end{proof}
+
+\begin{construction}\label{realise}
+Let $\kappa$ be singular. Take $C$ cofinal in $\kappa$ of cardinality $\cf\kappa$. Assign each $\alpha<\kappa$ to a $c\in C$ with $\alpha\le c$, assigning each $c$ to itself. This gives a partition into nonempty blocks $B_c\subseteq[0,c]$, so \eqref{bounds} holds.
+
+There are at least two blocks since no finite subset of $\kappa$ is cofinal. Some block has at least two points since there are fewer than $\kappa$ blocks. Thus the partition topology is neither indiscrete nor $T_0$. By \cref{partition} it is weakly quasi-minimal. By \cref{order} it cannot be Toronto, since the two order topologies are $T_0$. This proves sufficiency in \cref{main}(b). The construction applies, for instance, to $\aleph_\omega$, the supremum of the strictly increasing sequence $(\aleph_n)_{n<\omega}$.
+\end{construction}
+
+\begin{theorem}\label{sum}
+Suppose a partition satisfies \eqref{bounds} and each block is infinite. Give $X$ the topology in which $U$ is open exactly when $U\cap B_i$ is empty or cofinite in $B_i$ for every $i$. Then $X$ is $T_1$ and weakly quasi-minimal, but it is not Toronto.
+\end{theorem}
+
+\begin{proof}
+The condition on each block defines the cofinite topology there, so it is preserved by arbitrary unions and finite intersections. All singleton complements are open. Each point has to share every neighbourhood with all but finitely many points of its block, so there are no isolated points.
+
+Take $A$, $g$ and $f$ from \cref{matching}. On a single block, the preimage of a cofinite set under an injection is cofinite. Thus the inverse image of an open set under $f$ is open. Conversely, given an open $U$ in $X$, take the union of the blocks meeting $f[U]$ and remove $f[X\setminus U]$. In each of those blocks only finitely many points are removed, because $g$ is injective and $U$ is cofinite in each block it meets. The resulting open set has inverse image $U$. This proves that $f$ is an embedding.
+
+Finally, choose one block and delete all but one of its points. We deleted fewer than $\kappa$ points, leaving a full set, and the retained point is isolated there since its block is open. This full subspace cannot be homeomorphic to $X$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}(c)]
+Replace every block $B_c$ of \cref{realise} by $B_c\times\omega$. There are still $\kappa$ points in total. Since $\kappa$ is singular it exceeds $\aleph_0$, so the blocks remain small and are now infinite. Apply \cref{sum}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BDDSV}
+H.\ Benham, A.\ DeLapo, D.~D.\ Dzhafarov, R.\ Solomon and J.~D.\ Villano,
+\emph{The Ginsburg--Sands theorem and computability theory},
+\href{https://arxiv.org/abs/2402.05990v2}{arXiv:2402.05990v2} (2024).
+
+\bibitem{Brian}
+W.~R.\ Brian, \emph{The Toronto problem},
+\href{https://doi.org/10.1016/j.topol.2013.11.009}{Topology Appl. \textbf{162} (2014), 76--90}.
+
+\bibitem{GS}
+J.\ Ginsburg and B.\ Sands, \emph{Minimal infinite topological spaces},
+\href{https://doi.org/10.1080/00029890.1979.11994858}{Amer. Math. Monthly \textbf{86} (1979), 574--576}.
+
+\bibitem{MM}
+P.~T.\ Matthews and T.~B.~M.\ McMaster, \emph{A viewpoint on minimality in topology},
+\href{https://doi.org/10.33232/bims.0032.7.16}{Irish Math. Soc. Bull. \textbf{32} (1994), 7--16}.
+
+\bibitem{Steprans}
+J.\ Stepr\=ans, \emph{Stepr\=ans' problems}, in \emph{Open Problems in Topology}
+(J.\ van Mill and G.~M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~13--20.
+
+\end{thebibliography}
+\end{document}

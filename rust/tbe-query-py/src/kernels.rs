@@ -95,16 +95,16 @@ impl PyClauseSet {
 
 pub type ScanTuple = (
     Vec<String>,
-    Vec<(String, u32)>,
+    Py<PyAny>,
     Vec<Py<PyAny>>,
     Vec<(String, Option<String>, Option<String>, Option<String>)>,
-    String,
+    bool,
     Vec<Py<PyAny>>,
 );
 
 /// Scan a built page for the site check (see `tbe_kernels::htmlscan`). Returns ``None`` when the
 /// page should be parsed by ``html.parser`` instead, otherwise ``(ids, links, problems,
-/// landmarks, text, resources)`` with problems and resources as tagged tuples.
+/// landmarks, unrendered, resources)`` with problems and resources as tagged tuples.
 #[pyfunction]
 pub fn scan_html(
     py: Python<'_>,
@@ -135,6 +135,12 @@ pub fn scan_html(
     }
     let Some(sc) = result else { return Ok(None) };
     scan_to_py(py, sc).map(Some)
+}
+
+/// `tbe_kernels::htmlscan::fast_unescape`, for the tests that compare it with ``html.unescape``.
+#[pyfunction]
+pub fn fast_unescape(text: &str) -> Option<String> {
+    tbe_kernels::htmlscan::fast_unescape(text)
 }
 
 /// A native page scan as the tuple `check` takes.
@@ -189,7 +195,22 @@ pub fn scan_to_py(py: Python<'_>, sc: tbe_kernels::htmlscan::Scan) -> PyResult<S
             })
         })
         .collect::<PyResult<Vec<_>>>()?;
-    Ok((sc.ids, sc.links, problems, sc.landmarks, sc.text, res))
+    // the links packed as `site.check.Links` keeps them, unless a URL has the separator in it
+    let links = if sc.links.iter().any(|(h, _)| h.contains('\0')) {
+        sc.links.into_pyobject(py)?.into_any().unbind()
+    } else {
+        let mut packed = String::with_capacity(sc.links.iter().map(|(h, _)| h.len() + 6).sum());
+        for (k, (href, line)) in sc.links.iter().enumerate() {
+            if k > 0 {
+                packed.push('\0');
+            }
+            packed.push_str(&line.to_string());
+            packed.push('\0');
+            packed.push_str(href);
+        }
+        packed.into_pyobject(py)?.into_any().unbind()
+    };
+    Ok((sc.ids, links, problems, sc.landmarks, sc.unrendered, res))
 }
 
 /// Fills a character table with Python's own answers for the non-ASCII characters of `texts`
@@ -323,6 +344,15 @@ pub fn near_rows(py: Python<'_>, rows: Vec<Option<Vec<u8>>>, max_diff: usize) ->
 }
 
 /// Python-Markdown's ``convert`` for the subset of `tbe_kernels::md`, with headings moved down
+/// ``shift`` levels and inline links written for the caller to resolve
+/// (`tbe_kernels::md::LINK_OPEN`); None for a document outside the subset.
+#[pyfunction]
+#[pyo3(signature = (text, shift=0))]
+pub fn markdown_links(text: &str, shift: usize) -> Option<String> {
+    tbe_kernels::md::convert_links(text, shift)
+}
+
+/// Python-Markdown's ``convert`` for the subset of `tbe_kernels::md`, with headings moved down
 /// ``shift`` levels; None for a document outside the subset.
 #[pyfunction]
 #[pyo3(signature = (text, shift=0))]
@@ -360,4 +390,800 @@ pub fn index_lean_modules(
         out.has_instance,
         out.decl_sigs,
     ))
+}
+
+/// Content digests of directory trees (see `tbe_kernels::fingerprint`): one per root, each root
+/// ``(path, excluded directory names, extensions)``. ``stat_cache`` is the file remembering the
+/// content hash of each file by its size and modification time.
+#[pyfunction]
+#[pyo3(signature = (roots, stat_cache=None))]
+pub fn tree_digests(
+    py: Python<'_>,
+    roots: Vec<(String, Vec<String>, Vec<String>)>,
+    stat_cache: Option<String>,
+) -> PyResult<Vec<String>> {
+    use tbe_kernels::fingerprint::{tree_digest, Filter, StatCache};
+    py.detach(|| {
+        let mut cache = match &stat_cache {
+            Some(p) => StatCache::load(std::path::Path::new(p)),
+            None => StatCache::default(),
+        };
+        let mut out = Vec::with_capacity(roots.len());
+        for (root, exclude_dirs, extensions) in roots {
+            let filter = Filter { exclude_dirs, extensions };
+            out.push(tree_digest(std::path::Path::new(&root), &filter, &mut cache)?);
+        }
+        if let Some(p) = &stat_cache {
+            cache.save(std::path::Path::new(p));
+        }
+        Ok::<_, String>(out)
+    })
+    .map_err(PyValueError::new_err)
+}
+
+/// What each built page (a file) shows of Lean in the visible text of its main content, read in
+/// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
+/// None, the words that are among names)``, or None for a page without the main element.
+#[pyfunction]
+#[allow(clippy::type_complexity)]
+pub fn reader_page_findings(
+    py: Python<'_>,
+    paths: Vec<String>,
+    names: Vec<String>,
+) -> PyResult<Vec<Option<(bool, Option<String>, Vec<String>)>>> {
+    let names: rustc_hash::FxHashSet<String> = names.into_iter().collect();
+    py.detach(|| tbe_kernels::readertext::findings_of_files(&paths, &names))
+        .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
+        .map_err(PyValueError::new_err)
+}
+
+/// What a path names on disk: a directory, anything else, or nothing.
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Dir,
+    File,
+    Missing,
+}
+
+fn kind_of(cache: &mut rustc_hash::FxHashMap<String, Kind>, path: &str) -> Kind {
+    if let Some(k) = cache.get(path) {
+        return *k;
+    }
+    let k = match std::fs::metadata(path) {
+        Ok(m) if m.is_dir() => Kind::Dir,
+        Ok(_) => Kind::File,
+        Err(_) => Kind::Missing,
+    };
+    cache.insert(path.to_string(), k);
+    k
+}
+
+fn is_html(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    name.ends_with(".html") && name != ".html"
+}
+
+/// `os.path.normpath(os.path.join(here, rel))` for an absolute normal `here` and a relative `rel`.
+fn join_norm(here: &str, rel: &str) -> String {
+    let mut parts: Vec<&str> = here.split('/').filter(|s| !s.is_empty()).collect();
+    for seg in rel.split('/') {
+        match seg {
+            "" | "." => {}
+            ".." => {
+                parts.pop();
+            }
+            s => parts.push(s),
+        }
+    }
+    let mut out = String::with_capacity(here.len() + rel.len() + 1);
+    for p in &parts {
+        out.push('/');
+        out.push_str(p);
+    }
+    if out.is_empty() {
+        out.push('/');
+    }
+    out
+}
+
+/// The state of [`check_links`].
+struct LinkCheck<'a, 'py> {
+    pages: &'a [(String, Bound<'py, PyAny>, Bound<'py, PyAny>)],
+    index: rustc_hash::FxHashMap<&'a str, usize>,
+    kinds: rustc_hash::FxHashMap<String, Kind>,
+    /// what a path of a link names, by the directory of the page: (target, kind, page index)
+    targets: rustc_hash::FxHashMap<(usize, String), (String, Kind, Option<usize>)>,
+    by_dir: Vec<rustc_hash::FxHashMap<String, bool>>,
+    within: rustc_hash::FxHashMap<String, bool>,
+    hard: &'a Bound<'py, PyAny>,
+}
+
+impl LinkCheck<'_, '_> {
+    /// Whether the link `href` of page `at` (in directory `here`, number `dir`) is wrong.
+    fn wrong(&mut self, at: usize, dir: usize, here: &str, href: &str) -> PyResult<bool> {
+        let own = matches!(href.as_bytes().first(), None | Some(b'#') | Some(b'?'));
+        let known = if own { &self.within } else { &self.by_dir[dir] };
+        if let Some(v) = known.get(href) {
+            return Ok(*v);
+        }
+        let spath = self.pages[at].0.as_str();
+        let simple = !href.contains([':', '?', '%']) && !href.starts_with('/');
+        let v = if !simple {
+            self.hard.call1((spath, here, href))?.is_truthy()?
+        } else {
+            let (upath, fragment) = href.split_once('#').unwrap_or((href, ""));
+            let (kind, checked, page) = if upath.is_empty() {
+                let k = kind_of(&mut self.kinds, spath);
+                (k, k == Kind::File && is_html(spath), Some(at))
+            } else {
+                let key = (dir, upath.to_string());
+                if !self.targets.contains_key(&key) {
+                    let mut target = join_norm(here, upath);
+                    if !self.index.contains_key(target.as_str())
+                        && kind_of(&mut self.kinds, &target) == Kind::File
+                    {
+                        if let Ok(real) = std::fs::canonicalize(&target) {
+                            target = real
+                                .to_str()
+                                .ok_or_else(|| PyValueError::new_err("check_links: a path is not UTF-8"))?
+                                .to_string();
+                        }
+                    }
+                    let k = kind_of(&mut self.kinds, &target);
+                    let page = self.index.get(target.as_str()).copied();
+                    self.targets.insert(key.clone(), (target, k, page));
+                }
+                let (target, k, page) = &self.targets[&key];
+                (*k, *k == Kind::File && is_html(target), *page)
+            };
+            match kind {
+                Kind::Missing | Kind::Dir => true,
+                Kind::File if fragment.is_empty() || !checked => false,
+                Kind::File => match page {
+                    Some(p) => !self.pages[p].1.contains(fragment)?,
+                    // the ids of an HTML file that is not a page: Python reads it
+                    None => self.hard.call1((spath, here, href))?.is_truthy()?,
+                },
+            }
+        };
+        let known = if own { &mut self.within } else { &mut self.by_dir[dir] };
+        known.insert(href.to_string(), v);
+        Ok(v)
+    }
+}
+
+/// The links of a built site that are wrong (`site.check._check_site`): `(page index, line,
+/// href)` in order. `pages` is a list of `(path, ids, links)` with absolute normal paths and the
+/// links either a list of `(href, line)` or packed in a string (`site.check.Links`); a link
+/// this does not judge itself (one with a scheme, a query, an escape or an absolute path, or to
+/// an HTML file that is not a page) is judged by `hard(path, directory, href)`, true when wrong.
+#[pyfunction]
+pub fn check_links(
+    pages: Vec<(String, Bound<'_, PyAny>, Bound<'_, PyAny>)>,
+    hard: Bound<'_, PyAny>,
+) -> PyResult<Vec<(usize, u32, String)>> {
+    let mut check = LinkCheck {
+        pages: &pages,
+        index: pages.iter().enumerate().map(|(i, (p, _, _))| (p.as_str(), i)).collect(),
+        kinds: Default::default(),
+        targets: Default::default(),
+        by_dir: Vec::new(),
+        within: Default::default(),
+        hard: &hard,
+    };
+    let mut dirs: rustc_hash::FxHashMap<&str, usize> = Default::default();
+    let mut bad = Vec::new();
+    for (at, (spath, _, links)) in pages.iter().enumerate() {
+        if !spath.starts_with('/') {
+            return Err(PyValueError::new_err("check_links: page paths must be absolute"));
+        }
+        let here = match spath.rfind('/') {
+            Some(0) | None => "/",
+            Some(k) => &spath[..k],
+        };
+        let next = check.by_dir.len();
+        let dir = *dirs.entry(here).or_insert(next);
+        if dir == next {
+            check.by_dir.push(Default::default());
+        }
+        check.within.clear();
+        if let Ok(packed) = links.cast::<pyo3::types::PyString>() {
+            // line, href, line, href, ... separated by NULs
+            let packed = packed.to_str()?;
+            let mut parts = packed.split('\0');
+            while let Some(line) = parts.next() {
+                if packed.is_empty() {
+                    break;
+                }
+                let malformed = || PyValueError::new_err("check_links: malformed packed links");
+                let href = parts.next().ok_or_else(malformed)?;
+                if check.wrong(at, dir, here, href)? {
+                    bad.push((at, line.parse::<u32>().map_err(|_| malformed())?, href.to_string()));
+                }
+            }
+        } else {
+            for item in links.try_iter()? {
+                let (href, line): (pyo3::pybacked::PyBackedStr, u32) = item?.extract()?;
+                if check.wrong(at, dir, here, &href)? {
+                    bad.push((at, line, href.to_string()));
+                }
+            }
+        }
+    }
+    Ok(bad)
+}
+
+/// What a template writes for a value under autoescaping, for the site's templates
+/// (``site/build.py``): the text with ``& < > ' "`` replaced as ``markupsafe.escape`` replaces
+/// them for a plain ``str``, and a ``markupsafe.Markup`` as it is. Anything else (a number, an
+/// undefined value, an object with ``__html__``) goes to ``markupsafe.escape`` itself. Unlike
+/// ``markupsafe.escape`` the answer is not wrapped in a new ``Markup``: a template only joins
+/// what it writes.
+#[pyfunction]
+pub fn escape_out<'py>(py: Python<'py>, value: Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+    use pyo3::sync::PyOnceLock;
+    use pyo3::types::{PyString, PyType};
+    static MARKUP: PyOnceLock<Py<PyType>> = PyOnceLock::new();
+    static ESCAPE: PyOnceLock<Py<PyAny>> = PyOnceLock::new();
+    if value.is_exact_instance_of::<PyString>() {
+        let text = value.cast::<PyString>()?.to_str()?;
+        let Some(first) = text.bytes().position(|b| matches!(b, b'&' | b'<' | b'>' | b'\'' | b'"')) else {
+            return Ok(value);
+        };
+        let mut out = String::with_capacity(text.len() + 16);
+        out.push_str(&text[..first]);
+        let mut from = first;
+        for (i, b) in text.bytes().enumerate().skip(first) {
+            let to = match b {
+                b'&' => "&amp;",
+                b'<' => "&lt;",
+                b'>' => "&gt;",
+                b'\'' => "&#39;",
+                b'"' => "&#34;",
+                _ => continue,
+            };
+            out.push_str(&text[from..i]);
+            out.push_str(to);
+            from = i + 1;
+        }
+        out.push_str(&text[from..]);
+        return Ok(PyString::new(py, &out).into_any());
+    }
+    let markup = MARKUP.get_or_try_init(py, || -> PyResult<_> {
+        Ok(py.import("markupsafe")?.getattr("Markup")?.cast_into::<PyType>()?.unbind())
+    })?;
+    if value.get_type().is(markup.bind(py)) {
+        return Ok(value);
+    }
+    let escape = ESCAPE.get_or_try_init(py, || -> PyResult<_> {
+        Ok(py.import("markupsafe")?.getattr("escape")?.unbind())
+    })?;
+    escape.bind(py).call1((value,))
+}
+
+/// `tbe_kernels::texlint::plain_tex`: is the formula in the small grammar the TeX lint accepts
+/// without asking its reference parser?
+#[pyfunction]
+pub fn plain_tex(latex: &str) -> bool {
+    tbe_kernels::texlint::plain_tex(latex)
+}
+
+/// The tables of `tbe_kernels::texlint`: the symbol commands, the commands with one and with two
+/// arguments, the punctuation that is an atom and the punctuation that may be a bare script.
+#[pyfunction]
+pub fn plain_tex_tables() -> (Vec<&'static str>, Vec<&'static str>, Vec<&'static str>, String, String) {
+    use tbe_kernels::texlint::{MARKS, ONE, SCRIPT_MARKS, SYMBOLS, TWO};
+    (
+        SYMBOLS.to_vec(),
+        ONE.to_vec(),
+        TWO.to_vec(),
+        String::from_utf8_lossy(MARKS).into_owned(),
+        String::from_utf8_lossy(SCRIPT_MARKS).into_owned(),
+    )
+}
+
+/// `tbe_kernels::notation::Notation`: the catalogue's informal notation as HTML.
+#[pyclass(name = "Notation", module = "topology_by_example._query", frozen)]
+pub struct PyNotation {
+    inner: tbe_kernels::notation::Notation,
+}
+
+#[pymethods]
+impl PyNotation {
+    #[new]
+    fn new(words: std::collections::HashMap<String, String>) -> Self {
+        PyNotation { inner: tbe_kernels::notation::Notation::new(words) }
+    }
+
+    /// The HTML of `text`; `classes` has, for each character, a character whose code has bit 0
+    /// set for `str.isalnum` and bit 2 for `str.isspace`.
+    fn html(&self, text: &str, classes: &str) -> PyResult<String> {
+        let s: Vec<char> = text.chars().collect();
+        let c: Vec<u8> = classes.bytes().collect();
+        if s.len() != c.len() {
+            return Err(pyo3::exceptions::PyValueError::new_err("one class for each character"));
+        }
+        Ok(self.inner.html(&s, &c))
+    }
+}
+
+/// What became of a page given to a [`PySink`].
+enum Sunk {
+    /// Written and scanned.
+    Scan(Box<tbe_kernels::htmlscan::Scan>),
+    /// Written; the scan is left to Python (a carriage return, a character reference the
+    /// scanner does not decode itself, or a page it leaves to `html.parser`).
+    Python,
+    /// Not written.
+    Failed(String),
+}
+
+/// Writes and scans rendered pages on a thread of its own, without the interpreter lock, while
+/// Python renders the next ones (`Site.build_pages` of a build in one process).
+#[pyclass(name = "PageSink", module = "topology_by_example._query")]
+pub struct PySink {
+    tx: Option<std::sync::mpsc::SyncSender<(String, String)>>,
+    worker: Option<std::thread::JoinHandle<Vec<Sunk>>>,
+}
+
+#[pymethods]
+impl PySink {
+    /// A sink whose scans include what the pages load if `resources`.
+    #[new]
+    fn new(resources: bool) -> Self {
+        // (a short queue: the pages waiting are held in memory twice)
+        let (tx, rx) = std::sync::mpsc::sync_channel::<(String, String)>(32);
+        let worker = std::thread::Builder::new()
+            .name("page-sink".into())
+            .spawn(move || {
+                let mut out = Vec::new();
+                for (file, html) in rx {
+                    if let Err(e) = std::fs::write(&file, html.as_bytes()) {
+                        out.push(Sunk::Failed(format!("{file}: {e}")));
+                        continue;
+                    }
+                    if html.contains('\r') {
+                        out.push(Sunk::Python);
+                        continue;
+                    }
+                    let asked = std::cell::Cell::new(false);
+                    let ask = |_: &str| {
+                        asked.set(true);
+                        String::new()
+                    };
+                    let scan = tbe_kernels::htmlscan::scan(&html, resources, ask, ask);
+                    out.push(match scan {
+                        Some(sc) if !asked.get() => Sunk::Scan(Box::new(sc)),
+                        _ => Sunk::Python,
+                    });
+                }
+                out
+            })
+            .expect("a thread for the page sink");
+        PySink { tx: Some(tx), worker: Some(worker) }
+    }
+
+    /// Give a page (the file to write and its HTML) to the sink.
+    fn submit(&mut self, py: Python<'_>, file: String, html: String) -> PyResult<()> {
+        let tx = self.tx.as_ref().ok_or_else(|| pyo3::exceptions::PyRuntimeError::new_err("the sink is finished"))?;
+        py.detach(|| tx.send((file, html)))
+            .map_err(|_| pyo3::exceptions::PyRuntimeError::new_err("the page sink has stopped"))
+    }
+
+    /// Wait for the pages to be written: for each, in the order given, its scan as
+    /// `scan_html` returns it, or `None` where the scan is left to Python.
+    fn finish(&mut self, py: Python<'_>) -> PyResult<Vec<Option<ScanTuple>>> {
+        self.tx = None;
+        let Some(worker) = self.worker.take() else { return Ok(Vec::new()) };
+        let sunk = py
+            .detach(|| worker.join())
+            .map_err(|_| pyo3::exceptions::PyRuntimeError::new_err("the page sink failed"))?;
+        sunk.into_iter()
+            .map(|s| match s {
+                Sunk::Scan(sc) => scan_to_py(py, *sc).map(Some),
+                Sunk::Python => Ok(None),
+                Sunk::Failed(e) => Err(pyo3::exceptions::PyOSError::new_err(e)),
+            })
+            .collect()
+    }
+}
+
+fn yaml_node<'py>(py: Python<'py>, node: &tbe_kernels::yamlsubset::Node) -> PyResult<Bound<'py, PyAny>> {
+    use tbe_kernels::yamlsubset::Node;
+    Ok(match node {
+        Node::Null => py.None().into_bound(py),
+        Node::Bool(b) => pyo3::types::PyBool::new(py, *b).to_owned().into_any(),
+        Node::Int(n) => n.into_pyobject(py)?.into_any(),
+        Node::Str(s) => pyo3::types::PyString::new(py, s).into_any(),
+        Node::Seq(items) => {
+            let list = pyo3::types::PyList::empty(py);
+            for item in items {
+                list.append(yaml_node(py, item)?)?;
+            }
+            list.into_any()
+        }
+        Node::Map(entries) => {
+            let dict = pyo3::types::PyDict::new(py);
+            for (k, v) in entries {
+                dict.set_item(yaml_node(py, k)?, yaml_node(py, v)?)?;
+            }
+            dict.into_any()
+        }
+    })
+}
+
+/// The value of a YAML document written in the plain subset `tbe_kernels::yamlsubset` reads
+/// (exactly what ``yaml.safe_load`` gives), or ``NotImplemented`` for any other text.
+#[pyfunction]
+pub fn yaml_subset<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyAny>> {
+    match tbe_kernels::yamlsubset::parse(text) {
+        Ok(node) => yaml_node(py, &node),
+        Err(_) => Ok(py.NotImplemented().into_bound(py)),
+    }
+}
+
+/// Every ``*.md`` file under ``root`` whose front matter and body are beyond doubt (see
+/// `tbe_kernels::frontmatter`), read and parsed in parallel: ``{path: (front matter, body)}``
+/// with what ``content.split_front_matter`` gives for the file's text. A file that is not in
+/// the result is read by the caller.
+#[pyfunction]
+pub fn front_matter_tree<'py>(py: Python<'py>, root: &str) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    let files = py.detach(|| tbe_kernels::frontmatter::read_tree(root));
+    let out = pyo3::types::PyDict::new(py);
+    for (path, node, body) in &files {
+        out.set_item(path, (yaml_node(py, node)?, body))?;
+    }
+    Ok(out)
+}
+
+/// Whether ``str.strip`` removes the character, as `tbe_kernels::frontmatter` has it (for the
+/// test that compares it with ``str.isspace``).
+#[pyfunction]
+pub fn python_space(c: char) -> bool {
+    tbe_kernels::frontmatter::python_space(c)
+}
+
+/// A clause set prepared for `tbe_kernels::satproject`: the projections of its models onto some
+/// of its variables (`sparse_studies.enumerate_candidates`).
+#[pyclass(name = "Projector", module = "topology_by_example._query", frozen)]
+pub struct PyProjector {
+    inner: tbe_kernels::satproject::Projector,
+}
+
+#[pymethods]
+impl PyProjector {
+    /// ``clauses``: lists of literals ``±v`` for the variables ``1..=n_vars``.
+    #[new]
+    fn new(py: Python<'_>, n_vars: usize, clauses: Vec<Vec<i32>>) -> PyResult<Self> {
+        py.detach(|| tbe_kernels::satproject::Projector::new(n_vars, &clauses))
+            .map(|inner| PyProjector { inner })
+            .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
+    }
+
+    /// The projections onto the variables ``coords`` of the models in which the variables
+    /// ``units`` are true, as strings of ``0`` and ``1``, each once, in no particular order;
+    /// ``"limit"`` if there are more than ``limit`` of them, ``"budget"`` if the search took
+    /// more than ``budget`` steps (the caller then asks a SAT solver).
+    fn project<'py>(
+        &self,
+        py: Python<'py>,
+        coords: Vec<u32>,
+        units: Vec<u32>,
+        limit: usize,
+        budget: u64,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        use tbe_kernels::satproject::Stop;
+        if coords.iter().chain(&units).any(|&v| v == 0 || v > u32::MAX / 4) {
+            return Err(PyValueError::new_err("variables are numbered from 1"));
+        }
+        match py.detach(|| self.inner.project(&coords, &units, limit, budget)) {
+            Ok(patterns) => Ok(patterns.into_pyobject(py)?.into_any()),
+            Err(Stop::Limit) => Ok(pyo3::types::PyString::new(py, "limit").into_any()),
+            Err(Stop::Budget) => Ok(pyo3::types::PyString::new(py, "budget").into_any()),
+        }
+    }
+}
+
+/// A clause set prepared for `tbe_kernels::unitprop`: unit propagation of assumptions, as
+/// PySAT's ``Solver.propagate`` does it on a solver that was only given the clauses
+/// (`profile_dag.OperatorEngine`).
+#[pyclass(name = "UnitPropagator", module = "topology_by_example._query")]
+pub struct PyUnitPropagator {
+    inner: tbe_kernels::unitprop::UnitPropagator,
+}
+
+#[pymethods]
+impl PyUnitPropagator {
+    /// ``clauses``: sequences of literals ``±v`` for variables ``v ≥ 1``.
+    #[new]
+    fn new(py: Python<'_>, clauses: Vec<Vec<i32>>) -> PyResult<Self> {
+        py.detach(|| tbe_kernels::unitprop::UnitPropagator::new(&clauses))
+            .map(|inner| PyUnitPropagator { inner })
+            .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
+    }
+
+    /// ``(True, literals)`` with the literals the assumptions set and propagate, in the order
+    /// set, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
+    /// their own, and those that ``given`` sets and propagates (the propagation is that of the
+    /// clauses with the literals of ``given`` as further unit clauses).
+    #[pyo3(signature = (assumptions, given=Vec::new()))]
+    fn propagate(&mut self, assumptions: Vec<i32>, given: Vec<i32>) -> PyResult<(bool, Vec<i32>)> {
+        match self.inner.propagate(&given, &assumptions) {
+            Ok(Some(lits)) => Ok((true, lits)),
+            Ok(None) => Ok((false, Vec::new())),
+            Err(()) => Err(PyValueError::new_err("an assumption is zero or of a variable out of range")),
+        }
+    }
+
+    /// What ``OperatorEngine.evaluate_edge_literals`` reads off a propagation of
+    /// ``assumptions`` with ``given`` (as in ``propagate``): ``None`` on a conflict, or if a
+    /// literal of ``ambient`` shifted by ``offset`` is not propagated, or a variable of
+    /// ``targets`` shifted by ``offset`` is propagated with neither sign; otherwise the integer
+    /// with bit ``i`` set where ``targets[i]`` is propagated true.
+    fn edge_bits<'py>(
+        &mut self,
+        py: Python<'py>,
+        given: Vec<i32>,
+        assumptions: Vec<i32>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Option<Bound<'py, PyAny>>> {
+        match self.inner.edge_bits(&given, &assumptions, offset, &ambient, &targets) {
+            Ok(Some(bytes)) => {
+                let int = py.get_type::<pyo3::types::PyInt>();
+                let raw = pyo3::types::PyBytes::new(py, &bytes);
+                Ok(Some(int.call_method1("from_bytes", (raw, "little"))?))
+            }
+            Ok(None) => Ok(None),
+            Err(()) => Err(PyValueError::new_err("an assumption is zero or of a variable out of range")),
+        }
+    }
+
+    /// ``[edge_bits(given, shared + assumptions, offset, ambient, targets) for assumptions in
+    /// each]``, with the propagation of ``shared`` done once.
+    fn edge_bits_each<'py>(
+        &mut self,
+        py: Python<'py>,
+        given: Vec<i32>,
+        shared: Vec<i32>,
+        each: Vec<Vec<i32>>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Vec<Option<Bound<'py, PyAny>>>> {
+        let answers = self
+            .inner
+            .edge_bits_each(&given, &shared, &each, offset, &ambient, &targets)
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        let int = py.get_type::<pyo3::types::PyInt>();
+        answers
+            .into_iter()
+            .map(|answer| match answer {
+                Some(bytes) => {
+                    let raw = pyo3::types::PyBytes::new(py, &bytes);
+                    Ok(Some(int.call_method1("from_bytes", (raw, "little"))?))
+                }
+                None => Ok(None),
+            })
+            .collect()
+    }
+}
+
+/// The rules of a string rewriting system, for normal forms (`tbe_kernels::rewrite`; the
+/// Python reference is ``KnuthBendix.normal_form_reference`` in
+/// ``tools/finite_t0_group_certificates.py``). Letters are ``0..alphabet``.
+#[pyclass(name = "RewriteTrie", module = "topology_by_example._query")]
+pub struct PyRewriteTrie {
+    inner: tbe_kernels::rewrite::RewriteTrie,
+}
+
+fn rewrite_refused(why: tbe_kernels::rewrite::Refused) -> PyErr {
+    use tbe_kernels::rewrite::Refused;
+    match why {
+        Refused::Letter => pyo3::exceptions::PyIndexError::new_err("a letter outside the alphabet"),
+        Refused::Overlap => PyValueError::new_err("a left-hand side inside another"),
+        Refused::Missing => pyo3::exceptions::PyKeyError::new_err("no rule with that left-hand side"),
+    }
+}
+
+#[pymethods]
+impl PyRewriteTrie {
+    #[new]
+    fn new(alphabet: usize) -> Self {
+        PyRewriteTrie { inner: tbe_kernels::rewrite::RewriteTrie::new(alphabet) }
+    }
+
+    /// Add the rule ``lhs -> rhs``, or give the rule ``lhs`` the right-hand side ``rhs``.
+    fn set(&mut self, lhs: Vec<u32>, rhs: Vec<u32>) -> PyResult<()> {
+        self.inner.set(&lhs, &rhs).map_err(rewrite_refused)
+    }
+
+    fn remove(&mut self, lhs: Vec<u32>) -> PyResult<()> {
+        self.inner.remove(&lhs).map_err(rewrite_refused)
+    }
+
+    fn __len__(&self) -> usize {
+        self.inner.len()
+    }
+
+    /// The normal form of ``after + word`` as a tuple, for ``after`` with no left-hand side in it.
+    #[pyo3(signature = (word, after=Vec::new()))]
+    fn normal_form<'py>(
+        &self,
+        py: Python<'py>,
+        word: Vec<u32>,
+        after: Vec<u32>,
+    ) -> PyResult<Bound<'py, pyo3::types::PyTuple>> {
+        let out = self.inner.normal_form(&word, &after).map_err(rewrite_refused)?;
+        pyo3::types::PyTuple::new(py, out)
+    }
+}
+
+/// Todd–Coxeter enumeration of the cosets of the subgroup generated by the words ``subgens``
+/// (`tbe_kernels::cosets`; the Python references are ``todd_coxeter_reference`` in
+/// ``tools/finite_t0_reduce.py`` and ``coset_enumerate_reference`` in
+/// ``tools/finite_t0_rules_groups.py``): the table, or ``None`` past ``limit`` cosets.
+#[pyfunction]
+#[pyo3(signature = (gens, rels, limit, subgens=Vec::new()))]
+pub fn todd_coxeter(
+    py: Python<'_>,
+    gens: usize,
+    rels: Vec<Vec<u32>>,
+    limit: usize,
+    subgens: Vec<Vec<u32>>,
+) -> PyResult<Option<Vec<Vec<u32>>>> {
+    py.detach(|| tbe_kernels::cosets::coset_table(gens, &rels, &subgens, limit))
+        .map_err(|()| pyo3::exceptions::PyIndexError::new_err("a letter of a word outside the generators"))
+}
+
+/// What `mathematical_json` knows of a class of records: its fields in the order of their
+/// names, each with the name as a JSON string.
+type RecordFields = Option<std::rc::Rc<Vec<(Vec<u8>, Py<pyo3::types::PyString>)>>>;
+
+struct MathematicalJson<'a, 'py> {
+    out: Vec<u8>,
+    fields_of: &'a Bound<'py, PyAny>,
+    /// by the address of a type (the values hold their types for the length of the call)
+    records: rustc_hash::FxHashMap<usize, RecordFields>,
+}
+
+/// A string as ``json.dumps(..., ensure_ascii=False)`` writes it.
+fn json_string(text: &str, out: &mut Vec<u8>) {
+    out.push(b'"');
+    let bytes = text.as_bytes();
+    let mut from = 0;
+    for (i, &b) in bytes.iter().enumerate() {
+        if b >= 0x20 && b != b'"' && b != b'\\' {
+            continue;
+        }
+        out.extend_from_slice(&bytes[from..i]);
+        from = i + 1;
+        match b {
+            b'"' => out.extend_from_slice(b"\\\""),
+            b'\\' => out.extend_from_slice(b"\\\\"),
+            b'\n' => out.extend_from_slice(b"\\n"),
+            b'\r' => out.extend_from_slice(b"\\r"),
+            b'\t' => out.extend_from_slice(b"\\t"),
+            0x08 => out.extend_from_slice(b"\\b"),
+            0x0c => out.extend_from_slice(b"\\f"),
+            _ => out.extend_from_slice(format!("\\u{b:04x}").as_bytes()),
+        }
+    }
+    out.extend_from_slice(&bytes[from..]);
+    out.push(b'"');
+}
+
+impl MathematicalJson<'_, '_> {
+    /// Write the value; false for one that is left to the reference.
+    fn write(&mut self, value: &Bound<'_, PyAny>, depth: usize) -> PyResult<bool> {
+        use pyo3::types::{PyBool, PyDict, PyInt, PyList, PyString};
+        if depth > 64 {
+            return Ok(false);
+        }
+        if value.is_none() {
+            self.out.extend_from_slice(b"null");
+        } else if value.is_exact_instance_of::<PyString>() {
+            let Ok(text) = value.cast::<PyString>()?.to_str() else { return Ok(false) };
+            json_string(text, &mut self.out);
+        } else if value.is_exact_instance_of::<PyBool>() {
+            self.out.extend_from_slice(if value.is_truthy()? { b"true" } else { b"false" });
+        } else if value.is_exact_instance_of::<PyInt>() {
+            match value.extract::<i64>() {
+                Ok(n) => self.out.extend_from_slice(n.to_string().as_bytes()),
+                Err(_) => self.out.extend_from_slice(value.str()?.to_str()?.as_bytes()),
+            }
+        } else if value.is_exact_instance_of::<PyList>() || value.is_exact_instance_of::<PyTuple>() {
+            self.out.push(b'[');
+            for (i, item) in value.try_iter()?.enumerate() {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                if !self.write(&item?, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b']');
+        } else if value.is_exact_instance_of::<PyDict>() {
+            let mut items = Vec::new();
+            for (key, item) in value.cast::<PyDict>()?.iter() {
+                if !key.is_exact_instance_of::<PyString>() {
+                    return Ok(false);
+                }
+                let Ok(text) = key.cast::<PyString>()?.to_str() else { return Ok(false) };
+                items.push((text.to_owned(), item));
+            }
+            items.sort_by(|a, b| a.0.cmp(&b.0));
+            self.out.push(b'{');
+            for (i, (key, item)) in items.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                json_string(key, &mut self.out);
+                self.out.push(b':');
+                if !self.write(item, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b'}');
+        } else {
+            let kind = value.get_type();
+            let known = match self.records.get(&(kind.as_ptr() as usize)) {
+                Some(known) => known.clone(),
+                None => {
+                    let names = self.fields_of.call1((value,))?;
+                    let known = if names.is_none() {
+                        None
+                    } else {
+                        let mut fields = Vec::new();
+                        for name in names.try_iter()? {
+                            let name = name?.cast_into::<PyString>()?;
+                            let Ok(text) = name.to_str() else { return Ok(false) };
+                            let mut key = Vec::new();
+                            json_string(text, &mut key);
+                            fields.push((text.to_owned(), key, name.unbind()));
+                        }
+                        fields.sort_by(|a, b| a.0.cmp(&b.0));
+                        if fields.windows(2).any(|w| w[0].0 == w[1].0) {
+                            return Ok(false);
+                        }
+                        Some(std::rc::Rc::new(fields.into_iter().map(|(_, key, name)| (key, name)).collect()))
+                    };
+                    self.records.insert(kind.as_ptr() as usize, known.clone());
+                    known
+                }
+            };
+            let Some(fields) = known else { return Ok(false) };
+            self.out.push(b'{');
+            for (i, (key, name)) in fields.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                self.out.extend_from_slice(key);
+                self.out.push(b':');
+                if !self.write(&value.getattr(name.bind(value.py()))?, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b'}');
+        }
+        Ok(true)
+    }
+}
+
+/// The JSON text, in UTF-8, that `sparse_studies.input_digest` hashes: ``json.dumps`` (sorted
+/// keys, no spaces, not only ASCII) of ``sparse_studies._mathematical(value)``, written in one
+/// pass over the records. ``fields_of(record)`` gives the names of the mathematical fields of
+/// a record's class, or ``None`` for a value that is not a record. ``None`` for a value with
+/// anything in it but strings, integers, booleans, ``None``, lists, tuples, dictionaries with
+/// strings for keys (all of exactly those types) and such records: the reference handles it.
+#[pyfunction]
+pub fn mathematical_json<'py>(
+    py: Python<'py>,
+    value: &Bound<'py, PyAny>,
+    fields_of: &Bound<'py, PyAny>,
+) -> PyResult<Option<Bound<'py, pyo3::types::PyBytes>>> {
+    let mut writer =
+        MathematicalJson { out: Vec::with_capacity(1 << 16), fields_of, records: Default::default() };
+    Ok(if writer.write(value, 0)? { Some(pyo3::types::PyBytes::new(py, &writer.out)) } else { None })
 }

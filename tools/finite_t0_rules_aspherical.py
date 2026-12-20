@@ -163,22 +163,20 @@ def torsion_search(gens: int, rels: list[Word], max_len: int = 5, max_k: int = 1
 
     try:
         with R.time_limit(seconds):
-            kb = gc.KnuthBendix(gc.Pres(gens, [tuple(r) for r in rels]), max_rules=max_rules)
-            confluent = True
-            try:
-                kb.complete()
-            except RuntimeError:
-                confluent = False
+            # (only normal forms are read: the system `analyse_factor` completed, if it finished)
+            kb, confluent = gc.normal_form_system(gens, rels, max_rules)
             for length in range(1, max_len + 1):
                 for word in itertools.product(range(2 * gens), repeat=length):
                     if any(word[i] == word[i + 1] ^ 1 for i in range(length - 1)):
                         continue
                     if length > 1 and word[0] == word[-1] ^ 1:
                         continue
-                    if kb.reduce(word)[0] == ():
+                    power = kb.normal_form(word)
+                    if power == ():
                         continue
                     for k in range(2, max_k + 1):
-                        if kb.reduce(word * k)[0] != ():
+                        power = kb.normal_form(word, power)  # (of word ** k, from word ** (k - 1))
+                        if power != ():
                             continue
                         why = nontrivial(word, gens, rels)
                         if why is None and confluent:

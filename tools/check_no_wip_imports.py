@@ -18,11 +18,25 @@ IMPORT_RE = re.compile(
 WIP_PREFIX = "TopologyByExample.Wip"
 
 
+def header_lines(source: str, chunk: int = 4096):
+    """The lines of ``source`` as ``source.splitlines()`` gives them, split a piece at a time
+    (each piece ends at a line feed, so the lines are the same): a reader of the header stops
+    after the imports, without splitting the thousands of lines below them."""
+    start = 0
+    while start < len(source):
+        end = source.find("\n", start + chunk)
+        if end < 0:
+            yield from source[start:].splitlines()
+            return
+        yield from source[start:end + 1].splitlines()
+        start = end + 1
+
+
 def header_imports(source: str) -> list[str]:
     """Return imported module names from the header, skipping Lean comments."""
     result: list[str] = []
     depth = 0
-    for line in source.splitlines():
+    for line in header_lines(source):
         code: list[str] = []
         for part in re.split(r"(/-|-/|--)", line):
             if part == "/-":

@@ -11,6 +11,8 @@ notes: [notes/polish-spaces-study/2026-12-19.md]
 lean:
   - declaration: TopologyByExample.DendriteTheory.noSimpleClosedCurve_of_contractible_cds
     statement: A contractible Hausdorff space with a countable dispersion set contains no embedded circle.
+  - declaration: TopologyByExample.DendriteTheory.dimAtMostOne_of_contractible_cds_closed_cover
+    statement: A contractible Polish space with a countable dispersion set has dimension at most one if it has a countable closed cover in which each piece is either compact or connected and locally connected.
 ---
 ## Statement
 
@@ -25,6 +27,13 @@ A counterexample must fail both
 [local connectedness](../theorems/polish-locally-connected-contractible-dispersion-dimension.md)
 and [$\sigma$-compactness](../theorems/sigma-compact-regular-t1-cds-implies-dim-at-most-one.md).
 
+More generally, it cannot have a
+[countable closed cover](../theorems/contractible-dispersion-closed-cover.md)
+in which each piece is either compact or connected and locally connected.
+Yet even in a counterexample there would be a
+[dense $G_\delta$ set](../theorems/polish-dispersion-path-neighbourhoods.md)
+of points with arbitrarily small closed path connected neighbourhoods.
+
 The obstruction to an embedded circle survives without either assumption.
 A contraction of a circle inside the space would have compact image.
 That image inherits a countable dispersion set, so its dimension is at
@@ -35,5 +44,5 @@ contraction of the circle in itself.
 The difficulty is passing from this restriction on compact subspaces
 to a bound on the whole space. In the locally connected case the proof
 uses open components of narrow strips of a continuous function to build
-clopen bases on two complementary subspaces. Without local connectedness
-a component of an open strip need not be open.
+clopen bases on two complementary subspaces. The proof uses local connectedness to ensure that every component
+of an open strip is open.

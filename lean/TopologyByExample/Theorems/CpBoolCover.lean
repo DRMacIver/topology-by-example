@@ -74,9 +74,9 @@ theorem omega_of_zeroDimensional (hx : ZeroDimensionalSpace X) (hy : T1Space Y)
   exact ⟨_, mem_range_self (f := u) ⟨g, hg⟩, fun x hx ↦
     by_contra fun hxu ↦ hn x hx (he ⟨g, hg⟩ x hxu)⟩
 
-/-- For zero-dimensional T₁ domains and nontrivial metrizable targets,
+/-- For zero-dimensional domains and nontrivial metrizable targets,
 the Fréchet–Urysohn property is equivalent to the γ-property of the domain. -/
-theorem frechet_iff_gerlitsNagy_of_zeroDimensional [ZeroDimensionalSpace X] [T1Space X]
+theorem frechet_iff_gerlitsNagy_of_zeroDimensional [ZeroDimensionalSpace X]
     [MetrizableSpace Y] [Nontrivial Y] :
     FrechetUrysohnSpace (PointwiseFunctionSpace X Y) ↔ GerlitsNagy X := by
   classical

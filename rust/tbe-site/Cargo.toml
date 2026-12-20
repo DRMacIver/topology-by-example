@@ -8,6 +8,7 @@ description = "Native renderer of the Topology by Example site's pages."
 [dependencies]
 minijinja = { version = "3.1", features = ["speedups"] }
 minijinja-contrib = { version = "3.1", features = ["pycompat"] }
+memchr = "2"
 rayon = "1.12"
 rustc-hash = "2"
 serde.workspace = true

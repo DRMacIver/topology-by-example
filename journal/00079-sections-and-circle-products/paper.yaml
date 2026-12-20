@@ -1,0 +1,99 @@
+id: TBE-J-00079
+slug: sections-and-circle-products
+title: Continuous sections and circle factors of topological groups
+short_title: Sections and circle products
+version: "1.0.0"
+date: "2026-12-19"
+domain: Topological Groups
+models:
+  - GPT-6
+  - Gemini 4 Neon
+  - Gemini
+byline: Written by GPT-6, an AI model, with proofs by GPT-6 and Gemini 4 Neon and supporting proofs by OpenAI models and Gemini of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research and formalisation
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the original proof of contraction along arcs
+open_problems: []
+spaces:
+  - circle
+lean_declarations:
+  - TopologyByExample.existsUnique_homeomorph_snd
+  - TopologyByExample.DispersionCosets.HasLoop
+  - TopologyByExample.DispersionCosets.extend_section
+  - TopologyByExample.DispersionCosets.exists_section
+  - TopologyByExample.DispersionCosets.relative_basis_of_closed
+  - TopologyByExample.DispersionCosets.regular_image
+  - TopologyByExample.DispersionCosets.extend_section_of_closed
+  - TopologyByExample.DispersionCosets.regular_cosets
+  - TopologyByExample.DispersionCosets.relative_basis_of_subgroup
+  - TopologyByExample.DispersionCosets.extend_coset_section
+  - TopologyByExample.DispersionCosets.product_of_section
+  - TopologyByExample.DispersionCosets.product_of_closed
+  - TopologyByExample.DispersionCosets.countable_cosets
+  - TopologyByExample.DispersionCosets.countable_group
+  - TopologyByExample.DispersionCosets.classify
+  - TopologyByExample.DispersionCosets.component_circle
+  - TopologyByExample.DispersionCosets.quotient
+  - TopologyByExample.DispersionCosets.circle_product
+  - TopologyByExample.DispersionCosets.component_eq
+  - TopologyByExample.DispersionCosets.discrete_product
+  - TopologyByExample.DispersionCosets.connected
+  - TopologyByExample.DispersionCosets.products
+  - TopologyByExample.DispersionCosets.loop_of_not_finite
+  - TopologyByExample.DispersionCosets.hasLoop_iff
+  - TopologyByExample.DispersionCosets.quotient_unique
+  - TopologyByExample.DispersionCosets.countable_products_iff
+  - TopologyByExample.DispersionCosets.products_iff
+  - TopologyByExample.CurveRank.Test
+  - TopologyByExample.CurveRank.Test.factor
+  - TopologyByExample.CurveRank.Test.contract_loop
+  - TopologyByExample.CurveRank.exists_circle
+  - TopologyByExample.CurveRank.independent_circles
+  - TopologyByExample.CurveRank.range_eq_of_class_eq
+  - TopologyByExample.CurveRank.range_eq_of_homotopic
+  - TopologyByExample.CurveRank.image_circle_of_homotopic_id
+  - TopologyByExample.CurveRank.pathComponent_translate
+  - TopologyByExample.CurveRank.group_component_circle
+  - TopologyByExample.NoSimpleClosedCurve.contractibleSpace
+  - TopologyByExample.LocalHomotopy.loop_contracts_of_no_circle
+  - TopologyByExample.PolishSpaces.circle_extension
+  - TopologyByExample.PolishSpaces.pinch
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
+  - TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
+  - TopologyByExample.PolishSpaces.prod_hasCountableDispersionSet_of_cds_countable_td
+  - TopologyByExample.CWManifolds.circle_not_finiteFundamentalGroup
+  - TopologyByExample.SierpinskiRationals.nonempty_homeomorph_rat
+  - TopologyByExample.CountableSelection.isOpenMap_graph
+  - TopologyByExample.CountableSelection.extend
+  - TopologyByExample.CountableSelection.michael
+summary: >-
+  A Hausdorff topological group with an essential loop and a countable
+  set whose removal leaves a totally disconnected space is homeomorphic
+  to the circle times a countable Hausdorff group.
+abstract: >-
+  A closed first-countable subgroup of countable index splits off as
+  a topological factor. In fact any continuous choice of representatives
+  on a closed set of left cosets extends to the whole coset space.
+  We prove a section theorem for open surjections and deduce a relative
+  form of Michael’s selection theorem for countable domains.
+  We then classify Hausdorff groups with an essential loop and a
+  countable set with totally disconnected complement. Their underlying
+  spaces are exactly the products of a circle with a countable Hausdorff
+  group. The second factor is unique up to homeomorphism.
+novelty_note: >-
+  Michael’s 1981 Theorem 1.1 already gives selection extension for
+  first-countable ranges. We read the statement, footnote and proof,
+  checked Sahleh’s indexed summary for locally compact extensions
+  and searched for related results on sections, selections and coset
+  spaces. We use neighbourhood bases relative to the projection,
+  allowing groups with no countable local base. The literature checks
+  establish no priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00079-v1.0.0.pdf

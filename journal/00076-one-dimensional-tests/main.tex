@@ -1,0 +1,858 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\test}{\mathcal T}
+\newcommand{\clss}{\mathcal C}
+\newcommand{\Sn}{S^n}
+\newcommand{\cir}{S^1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\title[One-dimensional tests]{One-dimensional tests for homotopy and singular homology}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with a supporting proof by Gemini 4 Neon}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+Suppose every map into $X$ from a compact metrizable locally connected
+space factors, up to free homotopy, through a Hausdorff space of covering
+dimension at most one. Then all fundamental groups and integral singular
+homology groups of $X$ are torsion-free. Homotopy and integral homology
+vanish in degrees at least two. The test works for weak Hausdorff spaces
+of dimension at most one and for spaces with unique sequential limits
+and a countable dispersion set. Under a separation condition on closed
+points, moving values to closed specialisations gives the same test
+when the space has dimension at most one or a countable dispersion set.
+The transfer argument tests each positive homotopy degree and each
+possible torsion relation separately.
+\end{abstract}
+\JournalMasthead{TBE-J-00076}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. David R. MacIver
+directed the proofs and Lean~4 formalisation by GPT-6 and earlier
+OpenAI and Google models of unrecorded versions. The arc contraction
+adapts a proof by Gemini 4 Neon directed by Lucas Wiman.
+Neither human contributor was involved in authoring the paper.
+\href{https://topologybyexample.com/journal/00076/}{Article page and citation}. CC BY 4.0.}
+
+\section{What should a compact test remember?}
+
+A loop represents a possible torsion element of a fundamental group.
+To test the relation $a^m=1$ one needs two pieces of information,
+the loop and a disk filling its $m$-fold traversal. A factorisation
+of the loop alone does not specify a filling. Attaching the disk first gives a
+single map on a compact domain, and any factorisation of that map
+retains the relation. The same principle works for a singular cycle
+and a chain bounding a multiple of it.
+
+All maps are continuous. We use singular homology with coefficients in
+$\Z$, writing $H_j(X)$, and put $I=\I$. Our convention for
+$\dim X\le n$ is that every finite open cover $(U_i)$ has an open
+cover $(V_i)$ with $V_i\subseteq U_i$ and each point in at most $n+1$
+of the $V_i$. We impose no separation convention in this definition.
+
+\begin{definition}
+For a class $\clss$ of spaces, write $X\in\test(\clss)$ if every map
+$f:A\to X$ from a compact metrizable locally connected space admits
+maps
+\[
+ A\xrightarrow{g}Y\xrightarrow{i}X,\qquad
+ Y\in\clss,\qquad f\simeq i g .
+\]
+The homotopy is free, with no basepoint condition. We allow $Y$
+to depend on $f$. Write $\clss_1$ for the Hausdorff spaces of
+dimension at most one.
+\end{definition}
+
+\begin{theorem}\label{main}
+If $X\in\test(\clss_1)$, then at every $x\in X$
+\[
+ \pi_n(X,x)=0\quad(n\ge2),\qquad
+ \pi_1(X,x)\text{ is torsion-free}.
+\]
+Moreover $H_n(X)=0$ for $n\ge2$ and $H_j(X)$ is torsion-free for
+every $j\ge0$.
+\end{theorem}
+
+A space is \emph{weak Hausdorff} if images of compact Hausdorff
+spaces in it are closed. A \emph{dispersion set} is a set whose
+complement is totally disconnected, meaning that each connected
+subset has at most one point.
+
+\begin{theorem}\label{two}
+Each of the following conditions implies $X\in\test(\clss_1)$.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $X$ is weak Hausdorff and $\dim X\le1$.
+\item Convergent sequences in $X$ have unique limits and $X$ has
+a countable dispersion set.
+\end{enumerate}
+In both cases the factorisation can be taken exact with $Y$ compact
+and $i$ injective, even for a compact first-countable Hausdorff
+domain without local connectedness.
+\end{theorem}
+
+The second case requires no ambient dimension bound. In
+\cref{closed} we give a further application in which the homotopy
+in the test has a particular purpose. It allows each value of a map
+to move to a closed point at the last instant.
+
+\subsection*{Earlier work}
+Curtis and Fort studied homotopy, the fundamental group, and singular
+homology of one-dimensional spaces~\cite{CF1,CF2,CF3}. Their
+higher homology vanishing theorem for separable metric spaces was
+extended to normal Hausdorff spaces by Eda and Kawamura~\cite{EK2},
+who also obtained torsion-freeness in degree one. Our proof follows
+their method of lifting a class together with its relation, then
+using monotone--light factorisation. In place of the compact CW model
+of~\cite[Theorem 2.3]{EK2} we give a finite gluing construction,
+checking the local properties directly. We use winding numbers and
+Mayer--Vietoris on the intermediate quotient. The homology argument
+then applies through a factorisation up to homotopy, even when $X$
+itself has no separation hypothesis.
+
+For the fundamental group, Eda and Kawamura~\cite{EK1} study comparison
+with the \v{C}ech fundamental group. See also Cannon and
+Conner~\cite{CC} on fundamental groups, and Eda~\cite{E} on homology
+of one-dimensional Peano continua. We use a mapping cone to bring
+the torsion question under the same argument as higher homotopy.
+
+\section{Transfer through compact domains}
+
+The operation $\test$ can be iterated without changing the class.
+Indeed $\clss\subseteq\test(\clss)$ by the identity map. If a map
+from a test domain factors up to homotopy through $Y\in\test(\clss)$,
+factor its first map once more and compose the homotopies. This proves
+$\test(\test(\clss))=\test(\clss)$. Also, if $a:X\to Z$ and
+$b:Z\to X$ satisfy $ba\simeq\mathrm{id}_X$ and $Z\in\test(\clss)$,
+then $X\in\test(\clss)$. Apply the test to $af$ and compose with $b$.
+
+\begin{theorem}\label{transfer}
+Suppose $X\in\test(\clss)$. Each of the following properties passes
+from all members $Y$ of $\clss$ to $X$, with the indicated parameters
+fixed.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $\pi_n(Y,y)=0$ at every $y$, for a fixed $n\ge1$.
+\item At every $y$, $a^m=1$ implies $a=1$ in $\pi_1(Y,y)$, for a
+fixed integer $m\ge1$.
+\item $mv=0$ implies $v=0$ in $H_j(Y)$, for a fixed $j\ge1$ and
+$m\in\Z$. In particular $m=0$ tests vanishing of the group.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Homotopy groups.} Write $\Sn=I^n/\partial I^n$. For a map
+$\Sn\to Y$ the based cube obtained by precomposition with the
+quotient map contracts relative to the boundary, by hypothesis.
+The contraction descends to $\Sn$ since the quotient map times the
+identity of $I$ is still a compact-to-Hausdorff surjection and
+therefore quotient. Thus every map from $\Sn$ to $Y$ contracts.
+Applying the test gives a free contraction of every map $\Sn\to X$.
+This suffices at any chosen basepoint. The contraction gives an
+extension over the ball by identifying the final sphere to a point.
+Move each point of the sphere along the straight line in the ball
+to the chosen point and apply the extension. This contracts the
+map while fixing its value there.
+
+\emph{Power relations.} Let $d_m(z)=z^m$ on the unit circle.
+A loop representing $a$ descends to a circle map $f$ by identifying
+the ends of $I$. The map $f d_m$ traces $a^m$. For any circle map,
+triviality of the corresponding loop is equivalent to free
+nullhomotopy. Indeed a based contraction descends through the
+endpoint identifications. Conversely cut a free contraction open along
+the track of $1\in\cir$. The resulting square shows the loop followed
+by this track is homotopic relative to endpoints to the track alone.
+Cancel the track.
+
+Suppose $a^m=1$ in $X$. Adjoin a disk to the base circle by $d_m$.
+Equivalently, form $M_m$ from $I\times\cir$ by collapsing the top
+circle to one point and identifying $(0,z)$ and $(0,w)$ exactly
+when $z^m=w^m$. This quotient is the image of the cylinder under
+\[
+ (t,z)\longmapsto \bigl(t,(1-t)z^m,t(1-t)z\bigr)
+        \in I\times\mathbb C^2 .
+\]
+Indeed this map makes exactly the stated identifications and is closed.
+It follows that $M_m$ is compact metrizable. It is locally connected,
+as is any quotient of a locally connected space. The preimage of each
+component of an open set is a union of components of the open preimage,
+hence open.
+
+Write $b:\cir\to M_m$ for the base inclusion, so $b(z^m)=[0,z]$.
+It is continuous since $d_m$ is a quotient map. A free contraction
+of $f d_m$ gives $F:M_m\to X$ with $Fb=f$. Choose $F\simeq i g$
+by the test. The cylinder contracts $g b d_m$, so by (ii) on $Y$
+the circle map $g b$ contracts. Thus $f\simeq i g b$ contracts and
+$a=1$.
+
+\emph{Singular homology.} Let $v\in H_j(X)$ satisfy $mv=0$.
+By \cref{model} below there is a test domain $A$, a map $f:A\to X$
+and a class $w\in H_j(A)$ with $f_*w=v$ and $mw=0$.
+Write $f\simeq i g$. Then $g_*w$ satisfies the same relation on $Y$,
+so it vanishes. Hence $v=i_*g_*w=0$.
+\end{proof}
+
+\section{Gluing finitely many simplices for a homology relation}
+
+A space is \emph{semilocally simply connected} if each point $a$ has a
+neighbourhood in which every loop based at $a$ contracts in the whole
+space. We include the construction because the local topology of
+the domain will matter in the proof for $\clss_1$.
+
+\begin{lemma}\label{model}
+Let $j>0$, $m\in\Z$ and $v\in H_j(X)$ satisfy $mv=0$. There is a
+compact metrizable, locally path connected, semilocally simply
+connected space $A$, a map $f:A\to X$, and $w\in H_j(A)$ such that
+\[
+                  f_*w=v,\qquad mw=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a singular cycle $z$ representing $v$ and a chain $c$ with
+$\partial c=mz$. Use the standard simplex $\Delta^{j+1}$ with
+$j+2$ barycentric coordinates. For every simplex in $c$ use a copy
+of $\Delta^{j+1}$ with its given map to $X$. For each simplex in
+$z$ use another copy, extending its map by adding the first two
+coordinates together. Restriction to the face with first coordinate
+zero recovers the original map. We have a finite disjoint union $B$
+of simplices with maps $F_\alpha$ on its summands.
+
+For a point $t$ of a simplex let $L_t$ be its smallest face, obtained
+by keeping its zero coordinates zero. Identify $(\alpha,t)$ with
+$(\beta,u)$ if some permutation $\sigma$ of the vertices satisfies
+\[
+        u=\sigma t,\qquad
+        F_\beta(\sigma s)=F_\alpha(s)\quad(s\in L_t).
+\]
+This is an equivalence relation because $\sigma L_t=L_{\sigma t}$.
+It is closed. For each pair of summands and each permutation, take
+the graphs of that permutation restricted to all closed faces on
+which the two maps agree as indicated. This finite union of compact
+graphs gives exactly the relation, irrespective of separation in $X$.
+
+We recall two quotient facts used here and below. For a closed
+equivalence relation on a compact Hausdorff space the quotient map
+is closed, since the saturation of a closed set is the projection
+of a compact part of the relation. The fibres are closed. Disjoint
+fibres have disjoint open neighbourhoods, and for each such
+neighbourhood $U$ the complement of the image of $U^c$ gives an
+open neighbourhood downstairs with preimage in $U$. Thus the
+quotient is Hausdorff. A Hausdorff image of a compact metrizable
+space is metrizable. Indeed these same neighbourhoods for finite
+unions $U$ of members of a countable base form a base by compactness
+of the fibres. Apply the metrization theorem for regular second
+countable spaces.
+
+Consequently $A=B/{\sim}$ is compact metrizable. The quotient map
+$p:B\to A$ also gives local path connectedness by the open path
+component argument, just as for connected components. The maps
+$F_\alpha$ descend to $f:A\to X$.
+
+Each singular simplex represented by a parametrised face of a
+summand has a well-defined lift to $A$ using that face. Two such
+representations give identical maps into $A$ because the bijection
+between their ordered vertices extends to a permutation of all
+vertices. The same holds for faces of faces. Thus lifting represented
+simplices commutes with boundary on the two chains. In particular,
+all cancellations survive, and the lifts satisfy
+$\partial z'=0$ and $\partial c'=mz'$. Put $w=[z']$.
+
+We check the remaining local assertion. Fix $a\in A$. Its
+representatives in $B$ are finite in number. Take disjoint open
+intervals centred at their distinct coordinate values, including zero
+among the values considered. In each summand take the open coordinate
+boxes around its representatives using these intervals. There is a
+closed neighbourhood $W$ of $a$ whose full preimage lies in this
+union, by closedness of $p$ and regularity of $A$.
+
+On $p^{-1}W$ round every coordinate to the centre of its interval.
+This gives a locally constant choice of representative of $a$.
+Rounding preserves zero coordinates and commutes with permutations.
+Straight-line interpolation to the rounded point stays in the
+original supporting face. Consequently equivalent points remain
+equivalent throughout the interpolation. Composing with $p$ gives
+a homotopy descending to $I\times W$ since the product quotient
+is a compact-to-Hausdorff surjection. It contracts the inclusion
+$W\hookrightarrow A$ to $a$. Thus every loop in $W$ based at $a$
+contracts in $A$ by cancellation of the basepoint path as in
+\cref{transfer}.
+\end{proof}
+
+\begin{lemma}\label{fg}
+In a compact Hausdorff locally path connected semilocally simply
+connected space, each fundamental group is finitely generated.
+\end{lemma}
+
+\begin{proof}
+Work in one path component $A$, which is clopen and hence compact.
+Fix $a\in A$. Use the space $E$ of endpoint-preserving homotopy
+classes of paths from $a$, with projection to their endpoints.
+Small path connected open sets in $A$ have the property that paths
+in the set with the same endpoints are homotopic in $A$ relative to
+the endpoints. Indeed conjugate their difference loop back to the
+centre of a neighbourhood given by semilocal simple connectivity.
+Over each such open set, continue a path class by paths in the set.
+This gives a sheet, with one class over each point of the set,
+and two sheets there are equal or disjoint. These sheets form a
+base by taking smaller such open sets in intersections. Thus the
+projection is a covering. Initial segments of paths join the
+constant class to each other class. The group $G=\pi_1(A,a)$ acts
+by prepending loops, freely and transitively on each fibre.
+
+Choose a compact $K\subseteq E$ whose interior $U$ projects onto
+$A$. To do so, lift a compact neighbourhood of each point inside
+one sheet and use finitely many whose projected interiors cover.
+Only finitely many $g\in G$ satisfy $gK\cap K\ne\varnothing$.
+Indeed, each pair in $K\times K$ has a neighbourhood meeting at
+most one of the graphs of the action. For distinct projections
+use disjoint neighbourhoods downstairs. For $(z,gz)$ use
+$V\times gV$ with $V$ a sheet, since the projection is injective
+there and the action is free. Compactness gives the assertion.
+
+Let $L$ be the subgroup generated by those finitely many elements.
+If $gU$ meets $hU$ then $h^{-1}g\in L$. Since the translates of
+$U$ cover $E$, their unions over $L$ and over its complement are
+disjoint open sets covering $E$. Connectedness gives $G=L$.
+\end{proof}
+
+\section{The intermediate quotient}
+
+We now prove the results needed for members of $\clss_1$.
+A surjection is \emph{monotone} if its fibres are connected. A map
+is \emph{light} if its fibres are totally disconnected.
+
+\begin{lemma}\label{light}
+Every map $f:A\to B$ from a compact Hausdorff space to a Hausdorff
+space factors as
+\[
+              A\xrightarrow{p}Y\xrightarrow{q} B
+\]
+where $Y$ is compact Hausdorff, $p$ is monotone onto $Y$, and $q$
+is light. If $\dim B\le n$ then $\dim Y\le n$.
+\end{lemma}
+
+\begin{proof}
+In a compact Hausdorff space a component is the intersection of the
+clopen sets containing one of its points. To see this, call the
+intersection $D$. If it splits into two nonempty closed pieces,
+separate them by disjoint open sets. A finite intersection of the
+clopen sets already lies in the union of those opens by compactness.
+Its part on the side containing the chosen point is a clopen set
+missing the other piece, a contradiction. Thus $D$ is connected,
+and the reverse containment follows from connectedness of the
+component.
+
+Identify points belonging to the same connected component of a
+fibre of $f$. Write $p$ for the projection onto the quotient and
+$q$ for the induced map. To separate two distinct classes over
+$b\in B$, split the compact fibre by a clopen partition separating
+their components. Thicken its two parts to disjoint open sets in
+$A$. Their union contains the full preimage of a neighbourhood
+of $b$ since $f$ is closed. On that preimage the two open sets
+are saturated, by connectedness of each class. Their images separate
+the classes. Points over distinct values of $f$ are separated by $q$.
+Thus $Y$ is Hausdorff.
+
+The inverse image under $p$ of any connected set is connected.
+Indeed $p$ is closed and remains closed on restriction over the set.
+A separation would have disjoint closed images covering that set,
+since the fibres are connected. Consequently a connected subset
+of a fibre of $q$ lifts to a connected subset of a single fibre
+of $f$ and must be a singleton if nonempty.
+
+For the dimension bound start with a finite open cover $(U_i)$ of
+$Y$. Each fibre of $q$ is compact totally disconnected and hence
+has a clopen base by the intersection argument above and compactness.
+Partition it into finitely many clopen pieces subordinate to the
+cover, by subtracting earlier members of a finite clopen refinement.
+Group the pieces assigned to each $U_i$. For a fibre over $b$ thicken
+the resulting disjoint compact sets to disjoint open sets
+$O_{b,i}\subseteq U_i$ in $Y$. This uses normality, separating
+each pair of compact sets and taking finite intersections.
+Then
+\[
+       V_b=B\setminus q\bigl(Y\setminus\textstyle\bigcup_i O_{b,i}\bigr)
+\]
+is open and contains $b$. If $Y$ is nonempty, finitely many $V_b$
+cover $q(Y)$ and hence all of $B$, since each contains $B\setminus q(Y)$.
+Shrink this finite cover to an open cover $(W_b)$ of multiplicity
+at most $n+1$. The sets
+\[
+               \bigcup_b\bigl(q^{-1}(W_b)\cap O_{b,i}\bigr)
+\]
+cover $Y$ and refine $(U_i)$. Each $b$ contributes at most one index
+at a given point, proving the bound. The empty case is immediate.
+\end{proof}
+
+\begin{lemma}\label{extend}
+In a compact Hausdorff space $Y$ with $\dim Y\le1$ every map from
+a closed subspace to $\cir$ extends to $Y$.
+\end{lemma}
+
+\begin{proof}
+For a map on a closed set $C$, extend the two coordinates separately
+by Tietze's theorem to obtain $F=(a,b):Y\to\R^2$. We seek a map $G$
+avoiding zero which agrees in sign with $a$ where $|a|\ge1/2$ in its
+first coordinate, and likewise for $b$ in its second coordinate.
+For each of the four sign pairs take the open set where both indicated
+signs are allowed. For example the pair $(+,-)$ allows $a>-1/2$
+and $b<1/2$. Shrink this cover to one of multiplicity at most two.
+Take a subordinate partition of unity. In the prescribed open
+quadrant for each member choose a vector, avoiding the lines
+through zero and earlier vectors. The weighted sum $G$ has the
+required signs and cannot vanish since at most two weights are
+positive.
+
+The closed set $L=F^{-1}([-1/2,1/2]^2)$ misses $C$. Choose a
+continuous $w:Y\to I$ equal to zero on $L$ and one on $C$.
+Then $wF+(1-w)G$ never vanishes. On $L$ it equals $G$, and elsewhere
+one coordinate has the same strict sign in $F$ and $G$. Radial
+projection gives the extension.
+\end{proof}
+
+\section{Contracting through a dendrite}
+
+Call a nonempty compact connected locally connected metrizable space
+with no simple closed curve a \emph{dendrite}. A point is allowed.
+We give the contraction argument since the control of a based map
+on the boundary of a cube is useful here.
+
+\begin{lemma}\label{tree}
+A dendrite contracts to any chosen point while keeping that point
+fixed.
+\end{lemma}
+
+\begin{proof}
+First, the space is locally path connected. Here is the metric
+argument. In a connected open set $V$, any two points can be
+linked by a finite chain of connected open subsets of $V$ of
+arbitrarily small diameter. The points reachable by such chains
+and the remaining points form disjoint open sets. Put intermediate
+vertices in consecutive overlaps and assign consecutive subintervals
+of $I$ to the links. Refine each link by such a chain joining its
+assigned endpoints inside the link, at stage $n$ using diameter
+less than $2^{-n}$. We may repeat links so the mesh of the
+partitions tends to zero. The assigned values on the dense set of
+partition points are uniformly continuous. Indeed at a fixed stage,
+points closer than the shortest subinterval belong to the same
+or adjacent subintervals, and their images are within $2^{1-n}$.
+Completeness extends the map to a path in $\cl V$. Each point in
+an open set has such a $V$ around it with closure in that open set.
+Thus path components of open sets are open.
+
+A path $p:I\to Y$ between distinct points of a Hausdorff space
+contains an arc between them. For clarity, take a minimal closed
+$K\subseteq I$ containing the endpoints such that $p$ agrees at
+the two ends of each complementary interval. Such sets are closed
+under nonempty decreasing chain intersections. Indeed, if the
+ends of a gap of the intersection had distinct images, use short
+end intervals with images in disjoint open sets. By compactness
+some member of the chain misses the closed middle interval, giving
+a gap in that member with ends in the two short intervals, a
+contradiction. Apply Zorn's lemma. Equal values at two distinct
+points of $K$ now force a gap between them by minimality. Extend
+$p|_K$ constantly across gaps. This is continuous, since on the
+compact set of triples $a\le t\le b$ with $a,b\in K$ and
+$(a,b)\cap K=\emptyset$, projection to $t$ is quotient and $p(a)$
+descends. The resulting map $q$ has closed interval fibres.
+
+To parametrise its image, take a uniformly dense sequence
+$(u_k)_{k\ge1}$ in $C(q(I),I)$, available since $q(I)$ is compact
+metrizable. The continuous nondecreasing functions
+\[
+             R_k(t)=\max_{s\le t}u_k(q(s))
+\]
+are constant on each fibre. Continuity follows from uniform
+continuity of $u_k q$. If $s<t$ and $q(s)\ne q(t)$, then
+$q(t)\notin q([0,s])$. Approximate a continuous function equal
+to zero on $q([0,s])$ and one at $q(t)$ to within $1/4$ by some
+$u_k$. Thus $R_k(s)<R_k(t)$. The sum $\sum_{k\ge1}2^{-k}R_k$
+is a continuous surjection onto a nondegenerate compact interval
+with exactly the fibres of $q$. Descending $q$ through it gives
+the desired arc.
+
+In a dendrite the arc between two points is unique. If one arc
+left the other, the closure of a component of the excursion,
+together with the corresponding subarc of the other, would form
+a simple closed curve. Write $[x,y]$ for the arc, allowing a
+singleton. Fix a root $o$, a metric $d$ and a dense sequence
+$(q_k)_{k\ge1}$. The arcs $A_x=[o,x]$ vary continuously in
+Hausdorff distance. Indeed, near $x$ take a path connected
+neighbourhood of small diameter. It contains $[x,y]$ for every
+$y$ in it. Each of $A_x,A_y$ is contained in the union of the
+other with $[x,y]$, by applying the arc assertion to a concatenation.
+
+The function
+\[
+         L(x)=\sum_{k\ge1}2^{-k}\max_{z\in A_x}
+                       \frac{1}{1+d(z,q_k)}
+\]
+is continuous by uniform convergence. If $y\in A_x$ and $y\ne x$,
+then $A_y\subseteq A_x$ and some $q_k$ is closer to $x$ than to
+the compact set $A_y$. Thus $L(y)<L(x)$. Define $H(t,x)$ to be
+the unique point of $A_x$ at level $(1-t)L(x)+tL(o)$.
+For any convergent sequence of parameters and endpoints, every
+subsequential limit of the selected points lies on the limiting
+arc and has the required level. Compactness and uniqueness give
+continuity. This is the desired contraction.
+\end{proof}
+
+A \emph{real argument} of a circle-valued map $h$ is a continuous
+real function $u$ with $\exp(iu)=h$.
+
+\begin{proposition}\label{dendrite}
+Let $A$ be compact, metrizable, connected, locally connected and
+nonempty. Suppose every map $A\to\cir$ has a real argument.
+Every map $f:A\to B$ with $B\in\clss_1$ factors by a monotone
+surjection onto a dendrite followed by a light map. In particular
+$f$ is nullhomotopic.
+\end{proposition}
+
+\begin{proof}
+In \cref{light}, $Y$ is a connected locally connected compact
+metrizable space, by the quotient facts above, and $\dim Y\le1$.
+If it contained a circle, an inverse parametrisation of that circle
+would extend by \cref{extend} to $r:Y\to\cir$. A real argument for
+$rp$ is constant on each connected fibre of $p$ because the real
+arguments of one value form a discrete set. Since $p$ is quotient,
+the argument descends to $Y$. Restriction would give a real argument
+for the identity on $\cir$, impossible by winding number.
+Now apply \cref{tree}.
+\end{proof}
+
+\begin{proposition}\label{pi}
+For $B\in\clss_1$ the higher homotopy groups vanish and all
+fundamental groups are torsion-free.
+\end{proposition}
+
+\begin{proof}
+For $n\ge2$ take a map of the cube $I^n$ constant on the boundary.
+Every circle map on the cube has a real argument by lifting a
+contraction in reverse through the exponential covering.
+In the factorisation of \cref{dendrite}, the first map is constant
+on the boundary. Indeed the boundary is connected, being the union
+of the faces, with opposite faces joined by a transverse one.
+Its image lies in a single totally disconnected fibre of the
+second map. Contract the dendrite to this value by \cref{tree}
+and compose. This gives a contraction relative to the boundary.
+
+For $m>0$ use the space $M_m$ of \cref{transfer}, which is also
+nonempty and connected. Any circle map on it gives a circle map on
+the cylinder constant at the top. Lift it there starting at one
+real argument at the top, using homotopy lifting. Write $u(z)$
+for the value of the lift at $(0,z)$. For $\zeta^m=1$ the difference
+$u(\zeta z)-u(z)$ takes values in $2\pi\Z$, hence is constant.
+At a maximum of $u$ it is nonpositive, and at a minimum it is
+nonnegative. Thus the lift respects the bottom identifications
+and descends. By \cref{dendrite}, every map $M_m\to B$ contracts.
+If $a^m=1$, its representing circle map extends over $M_m$ as
+in \cref{transfer}, so the restriction contracts and $a=1$.
+\end{proof}
+
+\section{Homology in dimension one}
+
+For homology it suffices to exclude simple closed curves locally
+in the intermediate quotient of \cref{light}.
+
+\begin{lemma}\label{small}
+Suppose $p:A\to Y$ is a monotone surjection, $A$ is compact and
+locally path connected with finitely generated fundamental groups,
+and $Y\in\clss_1$. Every point of $Y$ has an open neighbourhood
+containing no simple closed curve.
+\end{lemma}
+
+\begin{proof}
+Fix $y=p(a)$. For each $r:Y\to\cir$ equal to $1$ near $y$, take
+the homomorphism
+\[
+       \lambda_r:\pi_1(A,a)\longrightarrow\Z
+\]
+given by winding after $rp$. These homomorphisms generate a
+finitely generated group. Indeed evaluation on a finite generating
+set embeds the group of homomorphisms into a finite power of $\Z$,
+whose subgroups are finitely generated. Thus finitely many of the
+$\lambda_r$ suffice to generate their span.
+
+Since $Y$ is locally connected, take a connected open neighbourhood
+$U$ of $y$ where all the corresponding finitely many maps are $1$.
+Every loop based at $a$ in $p^{-1}U$ has zero winding under $rp$
+for \emph{every} $r$ as above. The open set $p^{-1}U$ is connected
+by the closed-map argument in \cref{light}, hence path connected.
+It follows that $rp$ has a real argument there. Indeed start with
+one argument at $a$ and continue along a path to each point.
+Zero winding on loops gives independence of path. Small path
+connected neighbourhoods mapping into open arcs give continuity.
+The argument is constant on each connected fibre, so descends
+through the restriction of $p$ over $U$, which is quotient.
+Thus $r|_U$ has a real argument.
+
+Suppose $e:\cir\to U$ is an embedding. Choose an open $V$ around
+one point of the circle distinct from $y$, disjoint from a
+neighbourhood of $y$. There is a degree-one map $b:\cir\to\cir$
+constant at $1$ outside $e^{-1}V$. Indeed cut the parameter circle
+at a point of $e^{-1}V$ and extend the resulting argument on the
+closed complement of $e^{-1}V$ to a real function $u$ on the
+circle by Tietze's theorem. Then $b(z)=z\exp(-iu(z))$ works,
+as scaling $u$ to zero gives a homotopy to the identity.
+
+On the closed union $e(\cir)\cup(Y\setminus V)$ prescribe $b$
+via $e$ and the constant $1$ off $V$. These prescriptions agree.
+By \cref{extend} they extend to a map $r:Y\to\cir$ equal to
+$1$ near $y$. The argument just obtained on $U$ gives one for
+$b$, contradicting its degree.
+\end{proof}
+
+\begin{lemma}\label{local}
+A compact Hausdorff space $Y$ locally without simple closed curves
+has $H_j(Y)=0$ for $j\ge2$ and torsion-free $H_1(Y)$.
+\end{lemma}
+
+\begin{proof}
+First let $Z$ be any Hausdorff space containing no simple closed
+curve. Every map of a positive-dimensional sphere into $Z$ contracts
+inside its image. This image is compact metrizable, connected and
+locally connected by the quotient facts, so \cref{tree} applies.
+
+We spell out why all positive homology of $Z$ vanishes. In each
+path component fix a point $o$. For each singular vertex choose a
+path from $o$ to it. Inductively cone each singular simplex $s$
+to $o$, placing the cone vertex first. Prescribe $s$ on face zero
+and the previously chosen cones on the other faces corresponding
+to the faces of $s$. These agree on overlaps by construction.
+The boundary of the new simplex is a sphere whose map extends
+because it contracts in the component. Using this extension as
+$Cs$ and extending linearly gives
+$\partial Cs=s-C\partial s$ in every positive degree. This kills
+all positive homology, since each simplex lies in a path component.
+
+Take a finite open cover of $Y$ by sets without simple closed curves.
+Induct on the number of members in a union. If $U$ is the preceding
+union and $V$ is the next member, $U\cap V$ has no circle either.
+Mayer--Vietoris gives vanishing in degrees at least two on $U\cup V$.
+In degree one the relevant part is
+\[
+  0\longrightarrow H_1(U)\longrightarrow H_1(U\cup V)
+     \longrightarrow H_0(U\cap V).
+\]
+The group on the right is free abelian on path components.
+A torsion element in the middle must therefore come from the
+group on the left, which is torsion-free by induction and maps
+injectively. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{reduce}
+If $X\in\test(\clss_1)$, the factorisation up to homotopy for
+each test domain $A$ can be taken through a compact metrizable
+locally connected member of $\clss_1$, with first map a monotone
+surjection. When every fundamental group of $A$ is finitely
+generated the model can be taken locally without circles.
+If $A$ is connected and nonempty and all its circle maps have
+real arguments, every map $A\to X$ is nullhomotopic.
+\end{corollary}
+
+\begin{proof}
+Given $f\simeq ig$ with $g:A\to B$ and $B\in\clss_1$, apply
+\cref{light} to $g$. Its intermediate quotient has all the
+required topological properties by the quotient facts of
+\cref{transfer,model}. Compose the second map with $i$.
+The local assertion follows from \cref{small}, since the first
+paragraph of the proof of \cref{tree} gives local path connectedness
+of $A$. In the last case \cref{dendrite} contracts $g$, and
+hence $f$ contracts as well.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}]
+For $B\in\clss_1$ and $j>0$, take $mv=0$ in $H_j(B)$.
+Apply \cref{model} to get $f:A\to B$ carrying $w$ to $v$ and
+$mw=0$. In \cref{light} applied to $f$ we have $\dim Y\le1$.
+By \cref{fg,small}, $Y$ is locally without circles. By \cref{local},
+$p_*w=0$ if $j\ge2$ or $m>0$, so in either case $v=q_*p_*w=0$.
+Taking $m=0$ gives the higher vanishing statement and taking
+$m>0$ excludes torsion.
+
+This proves the homology assertions on $\clss_1$, with degree zero
+automatic. Combine with \cref{pi} and apply \cref{transfer}.
+\end{proof}
+
+\section{Obtaining compact models}
+
+We use two facts about covering dimension. First, the bound
+$\dim X\le n$ passes to closed subspaces. Extend the members of
+a finite open cover of a closed set to open sets of $X$, add the
+complement, shrink and restrict. Second, the following argument
+turns a countable set into a dimension bound.
+
+\begin{lemma}\label{disp}
+If a compact Hausdorff space $K$ has a countable dispersion set $D$,
+then $\dim K\le1$.
+\end{lemma}
+
+\begin{proof}
+Given a finite open cover $(U_i)$, choose an open cover $(V_i)$ with
+$\cl{V_i}\subseteq U_i$ by normality. Take continuous $f_i:K\to I$
+equal to zero on $\cl{V_i}$ and one outside $U_i$. Choose
+$t_i\in(0,1)\setminus f_i(D)$. The union $L$ of the level sets
+$f_i^{-1}(t_i)$ is compact and totally disconnected since it misses
+$D$. The disjoint open sets
+\[
+       O_i=\{f_i<t_i\}\setminus\bigcup_{k<i}\{f_k\le t_k\}
+\]
+lie in $U_i$ and cover $K\setminus L$ in the sense that their union
+contains it. Indeed take the first index with $f_i<t_i$.
+Partition $L$ into clopen sets subordinate to the original cover
+and thicken them to disjoint open sets $W_i\subseteq U_i$ in $K$,
+as for a fibre in \cref{light}. The sets $O_i\cup W_i$ form an
+open cover of multiplicity at most two.
+\end{proof}
+
+\begin{proof}[Proof of \cref{two}]
+Take a map $f:A\to X$ with $A$ compact first-countable Hausdorff.
+In case (i), $Y=f(A)$
+is closed. The surjection onto $Y$ is closed since every closed
+subset of $A$ is compact Hausdorff. Singletons in $X$ are closed
+by applying weak Hausdorffness to maps from a point. Thus the
+fibres are closed, and disjoint fibres can be separated upstairs
+and then downstairs as in \cref{model}. So $Y$ is Hausdorff, and
+as a closed subspace has dimension at most one.
+
+In case (ii), identify points $a,b\in A$ with $f(a)=f(b)$.
+The relation is closed. Indeed if $(a_k,b_k)\to(a,b)$ through
+related pairs, the same sequence of values tends to $f(a)$ and
+$f(b)$. Uniqueness and first countability of $A^2$ give closedness.
+The resulting quotient $Y$ is compact Hausdorff by the argument
+in \cref{model}. The induced map $i:Y\to X$ is a continuous
+injection. The inverse image of a countable dispersion set is
+countable, and every connected set in its complement maps into
+a totally disconnected space. Injectivity makes such a set have
+at most one point, so \cref{disp} applies. This proof requires no
+continuity of an inverse on $i(Y)$.
+\end{proof}
+
+\subsection*{Moving to closed points}
+A \emph{closed point} is one whose singleton is closed.
+We say $y$ is a \emph{specialisation} of $x$ if $y\in\cl{\{x\}}$,
+equivalently every open neighbourhood of $y$ contains $x$.
+Two sets are \emph{separated by open sets} if they are contained in
+disjoint open sets.
+
+\begin{lemma}\label{closedDim}
+Suppose distinct closed points of $X$ can be separated by open sets.
+Let $K$ be a compact subset consisting of closed points, and suppose
+each point of $\cl K$ has a closed specialisation in $X$.
+If $\dim X\le n$ then $\dim K\le n$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\cl K$ choose a closed specialisation $y$.
+If $y\notin K$, separate $y$ from each point of $K$. Finitely many
+of the neighbourhoods on the $K$ side cover $K$. The intersection
+of the corresponding neighbourhoods of $y$ contains $x$ and misses
+$K$, a contradiction. Thus $y\in K$. Extend any finite open cover
+of $K$ to open sets in $\cl K$. These cover $\cl K$ as well since
+an open set containing $y$ contains $x$. Shrink there by closed
+heredity and restrict to $K$.
+\end{proof}
+
+\begin{theorem}\label{closed}
+Suppose each point of $X$ has a closed specialisation and each
+closed point can be separated by open sets from every countable
+closed discrete subset missing it. If either $\dim X\le1$ or $X$
+has a countable dispersion set, then $X\in\test(\clss_1)$ and
+all conclusions of \cref{main} hold.
+\end{theorem}
+
+\begin{proof}
+For a map $f:A\to X$ on a test domain, choose a closed
+specialisation $r(a)$ of each $f(a)$. Continuity of $r$ holds more
+generally when $A$ is sequential and closed specialisations exist
+on $\cl{f(A)}$. Indeed take $a_k\to a$ and let $V$ be an open
+neighbourhood of $r(a)$.
+Consider the countable set
+\[
+                D=\{r(a_k):k\in\N\}\setminus V .
+\]
+We claim $D$ has no accumulation point. For $x\in\cl D$ take a
+closed specialisation $y$ of $x$, possible since $D\subseteq\cl{f(A)}$.
+If $y=r(a)$, the set $V$
+already contains $x$ and misses $D$. Otherwise the hypothesis for
+singletons gives disjoint open neighbourhoods $U,W$ of $y,r(a)$.
+Now $x\in U$ and $f(a)\in W$, so eventually $f(a_k)\in W$.
+For these indices $r(a_k)$ cannot be in $U$, since that would put
+$f(a_k)$ in $U$. Remove the finitely many remaining values of
+$r(a_k)$ other than $x$ from $U$. They are closed points, so this
+leaves a neighbourhood of $x$ missing $D\setminus\{x\}$.
+
+Thus $D$ is closed discrete. Separate it from $r(a)$ by disjoint
+open sets. Eventually $f(a_k)$ is in the open set around $r(a)$.
+Then $r(a_k)$ cannot belong to $D$, again by specialisation.
+We have proved $r(a_k)\to r(a)$, which suffices for a sequential
+domain, in particular for our compact metrizable $A$.
+
+The compact image $K=r(A)$ is Hausdorff by the separation hypothesis.
+It has dimension at most one by \cref{closedDim} in the first case,
+and by \cref{disp} in the second, since countable dispersion passes
+to subspaces. As a map to $X$, $r$ factors through $K$.
+Finally $f\simeq r$. Keep $f$ until time $1$ and use $r$ at
+time $1$. The preimage of an open set $U$ is
+\[
+         [0,1)\times f^{-1}U\ \cup\ I\times r^{-1}U
+\]
+because $r^{-1}U\subseteq f^{-1}U$. This gives the required
+homotopy and proves the test.
+\end{proof}
+
+Two sufficient conditions for the separation hypothesis in
+\cref{closed} are worth noting. In a \emph{pseudonormal} space two
+disjoint closed sets can be separated by open sets if one is
+countable. Apply this with the closed singleton. In a
+\emph{collectionwise Hausdorff} space each closed discrete set
+admits pairwise disjoint open neighbourhoods of its points. Adjoin
+the closed point to the closed discrete set, which remains closed
+discrete, and take its neighbourhood and the union of all the
+others. In both cases we still require the existence of closed
+specialisations.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{CC}
+J.\,W. Cannon and G.\,R. Conner,
+\emph{On the fundamental groups of one-dimensional spaces},
+Topology Appl. \textbf{153} (2006), 2648--2672.
+\doi{10.1016/j.topol.2005.10.008}.
+
+\bibitem{CF1}
+M.\,L. Curtis and M.\,K. Fort, Jr.,
+\emph{Homotopy groups of one-dimensional spaces},
+Proc. Amer. Math. Soc. \textbf{8} (1957), 577--579.
+\doi{10.1090/S0002-9939-1957-0086296-1}.
+
+\bibitem{CF2}
+M.\,L. Curtis and M.\,K. Fort, Jr.,
+\emph{The fundamental group of one-dimensional spaces},
+Proc. Amer. Math. Soc. \textbf{10} (1959), 140--148.
+\doi{10.1090/S0002-9939-1959-0105102-1}.
+
+\bibitem{CF3}
+M.\,L. Curtis and M.\,K. Fort, Jr.,
+\emph{Singular homology of one-dimensional spaces},
+Ann. of Math. (2) \textbf{69} (1959), 309--313.
+\doi{10.2307/1970184}.
+
+\bibitem{E}
+K. Eda,
+\emph{Singular homology groups of one-dimensional Peano continua},
+Fund. Math. \textbf{232} (2016), 99--115.
+\doi{10.4064/fm232-2-1}.
+
+\bibitem{EK1}
+K. Eda and K. Kawamura,
+\emph{The fundamental groups of one-dimensional spaces},
+Topology Appl. \textbf{87} (1998), 163--172.
+\doi{10.1016/S0166-8641(97)00167-3}.
+
+\bibitem{EK2}
+K. Eda and K. Kawamura,
+\emph{The singular homology of the Hawaiian earring},
+J. London Math. Soc. (2) \textbf{62} (2000), 305--310.
+\doi{10.1112/S0024610700001071}.
+
+\end{thebibliography}
+\end{document}

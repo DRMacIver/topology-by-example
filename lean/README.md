@@ -2351,6 +2351,17 @@ the abelian case. On the free group this controls length after abelianisation.
 
 ### Cover selections and cardinal characteristics
 
+The covering games in Journal 71–74 use the two response sizes and
+four information rules of `Theorems/CoverGames.lean`.
+`FortissimoPowers`, `FortissimoLookups` and `FortissimoBounded` also
+allow arbitrary prescribed sets of visible innings. `TargetFamilies`
+gives the finite-to-single selection theorem for families of filters
+and the Markov criterion for families of subsets. `ChoquetCharacterization`
+uses an ordinal rank and induction on closed sets to construct
+strategies. `CompactFilterGame` detects compact filter members on
+$k$-Menger spaces. `PointwiseCountableType` applies this to neighbourhood
+filters, including those of $W$-spaces and Čech-complete spaces.
+
 `Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
 when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
 criterion to countable tightness of spaces of continuous functions with

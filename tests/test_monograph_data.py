@@ -79,12 +79,12 @@ def test_monograph_manifests_valid():
 
 
 @pytest.mark.integration
-def test_monograph_generated_files_up_to_date():
-    from functools import cache
+def test_monograph_generated_files_up_to_date(real_content):
+    def shared():
+        """The generators' ``load_content()``: they only read the content, so the session's
+        one load of the real content serves them all (and what they derive stays on it)."""
+        return real_content
 
-    from topology_by_example.content import load_content
-
-    shared = cache(load_content)  # the generators only read the content: one load serves them all
     for meta, mdir in _discover_monographs():
         gen_path = mdir / "generate.py"
         if not gen_path.is_file():
