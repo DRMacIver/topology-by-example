@@ -542,7 +542,7 @@ def generate_zfc_appendix(c, m, space_names: dict[str, str]) -> str:
     # Show complete witness tables for the 7 fully-closed headline layers (compact and readable!)
     lines = [
         "% Auto-generated headline-layer witness tables",
-        r"Because the full Lean-verified certificate witnesses \DTNumWitnessed{} distinct profiles across the 23 properties, we print below the complete profile-by-profile witness tables for three representative $100\%$-classified landmark classes: algebraic domains (\DTNumAlgWit{} profiles), spectral spaces (\DTNumSpecWit{} profiles), and Alexandrov / Kripke $T_0$ spaces (\DTNumAlexWit{} profiles). The complete machine-checked catalogue of all \DTNumWitnessed{} verified recipes is stored in \texttt{content/certificates/non-hausdorff-domain-theory/manifest.json}.",
+        r"The constructions realise \DTNumWitnessed{} distinct profiles across the 23 properties. We print below the complete profile-by-profile witness tables for three representative $100\%$-classified landmark classes: algebraic domains (\DTNumAlgWit{} profiles), spectral spaces (\DTNumSpecWit{} profiles), and Alexandrov / Kripke $T_0$ spaces (\DTNumAlexWit{} profiles). The catalogue of all \DTNumWitnessed{} verified recipes is stored in \path{content/certificates/non-hausdorff-domain-theory/witnesses.json}.",
         "",
     ]
 
@@ -645,7 +645,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem table",
-        f"Under the ambient Kolmogorov hypothesis ($T_0$), the canonical Lean~4 implication library restricts all $T_0$ spaces to \\DTNumCandidates{{}} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.NonHausdorffDomainTheory.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified $\\ZFC$ implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary library properties).",
+        f"Under the ambient Kolmogorov hypothesis ($T_0$), the canonical Lean~4 implication library restricts all $T_0$ spaces to \\DTNumCandidates{{}} candidate combinations after projection to the study properties. The table below lists all {len(direct)} unconditional Lean-verified $\\ZFC$ implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary library properties).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}",

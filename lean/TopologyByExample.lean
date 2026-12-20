@@ -515,6 +515,7 @@ public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofinitePointCompactTests
 public import TopologyByExample.Operators.CofinitePointEscape
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
@@ -1198,6 +1199,7 @@ public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LiftHull.Variants
 public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
 public import TopologyByExample.Spaces.LiphamCategoryModels
@@ -1248,11 +1250,13 @@ public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Spaces.MarkedLine
 public import TopologyByExample.Spaces.MarkedRationalFan
 public import TopologyByExample.Spaces.MarkedWordSpace
+public import TopologyByExample.Spaces.MarkedCoarseningExamples
 public import TopologyByExample.Spaces.MarkerCut
 public import TopologyByExample.Spaces.MarkerNat
 public import TopologyByExample.Spaces.MarkerRSW
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MarkerSum
+public import TopologyByExample.Spaces.MarkerTriple
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 public import TopologyByExample.Spaces.MengerRecognition
 public import TopologyByExample.Spaces.MengerRecognitionDimension
@@ -1398,6 +1402,8 @@ public import TopologyByExample.Theorems.CohenConeNormal
 public import TopologyByExample.Theorems.CoherentGap
 public import TopologyByExample.Theorems.CoherentGapWedge
 public import TopologyByExample.Theorems.CoherentKThree
+public import TopologyByExample.Theorems.CoherentLimitsExamples
+public import TopologyByExample.Theorems.FirstScottSobriety
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
@@ -1414,6 +1420,9 @@ public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars
+public import TopologyByExample.Theorems.MarkedSheetsCorollaries
+public import TopologyByExample.Theorems.MarkedGraphTree
+public import TopologyByExample.Spaces.MarkedGraphProfiles
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
@@ -1538,6 +1547,13 @@ public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
 public import TopologyByExample.Theorems.CofiniteContractible
 public import TopologyByExample.Theorems.CofiniteRowCovers
+public import TopologyByExample.Operators.CofiniteLayerMaps
+public import TopologyByExample.Operators.CofiniteLayerTransfers
+public import TopologyByExample.Spaces.CofinitePointSwapChains
+public import TopologyByExample.Theorems.EulerCorrection
+public import TopologyByExample.Theorems.FiniteClopenTests
+public import TopologyByExample.Theorems.ProjectionGroupSupports
+public import TopologyByExample.Theorems.ProjectionGroupConnectedOperations
 public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.DispersionMinimal
@@ -1647,6 +1663,7 @@ public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteClosedSpecialisations
 public import TopologyByExample.Theorems.FiniteComponentHomology
 public import TopologyByExample.Theorems.FiniteDenseCovers
+public import TopologyByExample.Theorems.FiniteLowerIrreducible
 public import TopologyByExample.Theorems.GDeltaRadial
 public import TopologyByExample.Theorems.GenericCovers
 public import TopologyByExample.Theorems.HSpaceEulerCharacteristic
@@ -1667,6 +1684,8 @@ public import TopologyByExample.Theorems.MarkedChainStudyTransfer
 public import TopologyByExample.Theorems.MarkedSingularChains
 public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
+public import TopologyByExample.Theorems.MixedPowersExamples
+public import TopologyByExample.Theorems.MixedPowersJoinSpectrum
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NormalDisjointExtent
 public import TopologyByExample.Theorems.OpenExpansions
@@ -1810,6 +1829,7 @@ public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.QuasicomponentPairs
+public import TopologyByExample.Spaces.QueryCylinderVariants
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval
@@ -3494,6 +3514,9 @@ public import TopologyByExample.Theorems.ProjectionFilterTrace
 public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionGroups
+public import TopologyByExample.Theorems.ProjectionGroupMatches
+public import TopologyByExample.Theorems.ProjectionGroupCompact
+public import TopologyByExample.Theorems.ProjectionGroupReturns
 public import TopologyByExample.Theorems.ProjectionHomology
 public import TopologyByExample.Theorems.ProjectionHomologyComb
 public import TopologyByExample.Theorems.ProjectionHomologyDimension
@@ -3644,6 +3667,7 @@ public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottBridge
+public import TopologyByExample.Theorems.ScottRadialTests
 public import TopologyByExample.Theorems.ScottChains
 public import TopologyByExample.Theorems.ScottComponents
 public import TopologyByExample.Theorems.ScottPairs
@@ -3821,6 +3845,7 @@ public import TopologyByExample.Theorems.T1BiconnectedBingMainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TargetFamilies
 public import TopologyByExample.Theorems.TargetSpaceClosures
+public import TopologyByExample.Theorems.TargetSumsCylinder
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct
 public import TopologyByExample.Theorems.ThinProductSigma

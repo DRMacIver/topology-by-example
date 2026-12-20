@@ -56,15 +56,29 @@ the twelve studied properties restrict every nondegenerate biconnected Polish sp
 
 ## Examples in ZFC
 
-In ZFC, 1 of the 125 candidate combinations is currently realised by the
-[complete Erdős dispersion space](../spaces/complete-erdos-dispersion-space/index.md), which
-has a dispersion point, covering dimension at most one, and an uncountable non-abelian
-homeomorphism group fixing the dispersion point. Additional nondegenerate biconnected Polish
-spaces — including the [two-point Erdős dispersion double](../spaces/dispersion-point-double/index.md),
-the [clopen dispersion tree](../spaces/clopen-dispersion-tree/index.md), and the
-[high-dimensional dispersion Polish space](../spaces/high-dim-dispersion-polish-space/index.md) —
-populate partial profiles across the dimension and puncture hierarchies. On the dispersion-free
-side, under
+Twelve of the 35 combinations with a dispersion point have examples.
+Four roots give four dimension ranges. The trees over
+[the natural numbers](../spaces/marker-tree-nat-triple/index.md) have
+[dimension one](../spaces/marker-tree-nat-triple/results/dimension.md). Those over
+[a finite-dimensional section](../spaces/marker-tree-cut-triple/index.md)
+have [dimension two](../spaces/marker-tree-cut-triple/results/dimension.md). Those over
+[a sum of sections](../spaces/marker-tree-sum-triple/index.md)
+have infinite dimension and are countable-dimensional. The trees over
+[the full Rubin–Schori–Walsh–Pol space](../spaces/marker-tree-rsw-triple/index.md)
+fail weak infinite dimensionality.
+
+In each range a single tree gives a rigid space. With two or three
+sheets the group is uncountable. Each homeomorphism fixes the point
+at infinity and acts by a [permutation of the sheets](../spaces/marker-tree-rsw-triple/results/sheet-action.md)
+at every point of the tree. Two sheets give an abelian group. Three
+sheets admit noncommuting permutations even when the permutation is
+constant over the tree. The
+[complete Erdős dispersion space](../spaces/complete-erdos-dispersion-space/index.md)
+also realises the nonabelian case of dimension at most one.
+
+## A conditional example
+
+Under
 [Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md)
 (which holds in $V = L$), the
 [Polish biconnected space without a dispersion point ($V = L$)](../spaces/polish-biconnected-vl/index.md)
@@ -73,6 +87,6 @@ homeomorphism-group coordinates currently unsettled).
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 1 of the 125 candidate combinations is realised
-in ZFC and 124 candidate combinations remain unresolved. An unresolved candidate records only the
-absence of an example or refutation here, not an open problem in the literature.
+The 113 remaining combinations comprise 23 with a dispersion point and
+90 without one. These are gaps in this classification. Some may have
+known examples or exclusions in the literature.

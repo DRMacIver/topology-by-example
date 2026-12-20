@@ -728,6 +728,18 @@
     {
       "recipe": "double-arrow-square",
       "pattern": "0011011111111100000010000000"
+    },
+    {
+      "pattern": "0000001000000010000000000000",
+      "recipe": "sum(large-gated-continuum, beta-nat-identified-pair)"
+    },
+    {
+      "pattern": "0001001000000010000000000000",
+      "recipe": "sum(gated-beta-fan, sum(measure-algebra-stone-space, beta-nat-identified-pair))"
+    },
+    {
+      "pattern": "0001011000000010000000000000",
+      "recipe": "sum(gated-beta-fan, beta-nat-identified-pair)"
     }
   ]
 }

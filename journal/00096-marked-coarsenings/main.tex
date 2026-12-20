@@ -1,0 +1,609 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\mc}[2]{#1[#2]}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\Sing}{\operatorname{Sing}}
+\title[Marked coarsenings]{Prescribing dimension and fixed points\\
+  while keeping the compact tests}
+\author{GPT-6}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+Mark a nonempty set of points of a space and retain the old open sets
+which miss the marks or have countable complement. For regular $T_1$
+spaces without nonempty countable open sets, the covering dimension of
+the result equals the number of marks, with infinitely many marks giving
+infinite dimension. On a metrizable space all markings preserve compact
+subsets and continuous maps from every compactly generated space. For
+uncountable metrizable spaces we identify the homeomorphism group with
+the setwise stabiliser of the closure of the marks. A fibre criterion
+describes all continuous maps.
+On a nonempty finite disjoint union of circles with finitely many marks, every continuous
+self-map has a fixed point exactly when there is one mark in total.
+Every homeomorphism has a fixed point exactly when a unique circle is
+singly marked.
+\end{abstract}
+\JournalMasthead{TBE-J-00096}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), with supporting proofs by Claude and Gemini, under the direction of David R.\
+MacIver. The results on several marks build on the pointed construction
+directed by MacIver and the extension to noncompact metrizable spaces
+directed by Deklan Webster. Neither had any involvement in authoring
+the paper. All results proved here have been verified in Lean 4.
+\url{https://topologybyexample.com/journal/00096/}. CC BY 4.0.}
+
+\section{Three topologies on two circles}
+
+Take the disjoint union of two circles. Mark one point of the first
+circle. On the second circle mark no points, one point or two points.
+Keep an open set meeting a mark only if its complement in the
+\emph{whole union} is countable. Every open set avoiding the marks
+survives. The resulting three spaces admit exactly the same continuous
+maps from each compact Hausdorff space, on the same underlying sets.
+Yet they give the following answers to two fixed point tests.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Marks per circle & Dimension & All continuous maps & All homeomorphisms\\
+\midrule
+$(1,0)$ & $1$ & Yes & Yes\\
+$(1,1)$ & $2$ & No  & No\\
+$(1,2)$ & $3$ & No  & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry in the last two columns asks whether every self-map of the
+indicated kind has a fixed point. The third line illustrates the
+distinction. Place the two marks at $1,-1$ on the second circle,
+and the lone mark at $1$ on the first. Send the first circle to the
+second by $z\mapsto z$ and the second back to the first by $z\mapsto z^2$.
+The map is continuous in the original topology, sends marks to marks and has finite fibres. These facts make
+it continuous in the new topology, and it moves every point. A
+homeomorphism has to match marks bijectively and preserve the original
+circles up to permutation. The lone mark must stay fixed.
+
+Two general results explain the table. In a $T_1$ space with no nonempty
+countable open set, the number of points with only cocountable
+neighbourhoods bounds covering dimension from below.
+For the construction here, keeping one cover member per mark gives the
+matching upper bound. The second result describes the continuous maps
+by counting fibres, and gives the entire action of the homeomorphism
+group. On finite families of circles the action admits an explicit
+orbit classification.
+
+The construction at a single point and the tests with countable
+closed sets come from \cite{Pointed}, which treats the single-mark map and homeomorphism criteria in \S7 and marking the whole space in \S9. For background on detection
+by sequences see Franklin \cite{Franklin}, and for separation by
+compact tests see Clontz \cite{Clontz} and Clontz and Williams
+\cite{CW}. Two related questions about changing the topology or
+convergence conditions concern intersections of zero-dimensional
+extensions \cite{GHMS} and preservation of fixed points under limits
+of maps \cite{Kupka}. Here we vary the topology while fixing the
+class of maps \emph{into} the space from each prescribed domain.
+
+\section{Marking a set of points}
+
+For $A\subseteq X$, write $\mc XA$ for the space on the set $X$ with
+open sets
+\[
+ \{U\subseteq X: U\text{ open in }X,\quad
+            U\cap A=\varnothing\ \text{or}\ X\setminus U\text{ countable}\}.
+\]
+We call elements of $A$ \emph{marks}. The complement of a set called
+\emph{cocountable} is allowed to be finite or empty. A union meeting
+$A$ has a member meeting $A$. In a finite intersection meeting $A$,
+each member has countable complement. These observations verify the
+topology axioms. The identity $i_A\colon X\to\mc XA$ is continuous.
+Every old countable closed set stays closed. In particular, $T_1$
+is preserved.
+
+The topology depends only on the old closure $\overline A$, since an
+old open set meets $\overline A$ precisely when it meets $A$. Away from
+$\overline A$ all old neighbourhoods remain neighbourhoods, by deleting
+$\overline A$ from their open interiors. At points of $\overline A$
+every neighbourhood is cocountable.
+
+\begin{proposition}\label{recover}
+If $X$ is uncountable and every point is a $G_\delta$ in $X$, the
+non-$G_\delta$ points of $\mc XA$ form exactly $\overline A$. In
+particular, for $A,D\subseteq X$,
+\[
+ \operatorname{id}\colon \mc XA\longrightarrow \mc XD
+ \text{ is continuous}\quad\Longleftrightarrow\quad
+ \overline A\subseteq\overline D .
+\]
+\end{proposition}
+\begin{proof}
+A countable intersection of cocountable sets is cocountable, hence
+cannot be a singleton. Outside $\overline A$ remove $\overline A$
+from a sequence of old open sets cutting out the point. This proves
+the first assertion. A continuous injection pulls a $G_\delta$
+singleton in its image back to a $G_\delta$ singleton. Thus the
+identity must send $\overline A$ into $\overline D$. Conversely the
+inclusion of closures makes every open set of $\mc XD$ open in $\mc XA$.
+\end{proof}
+
+\begin{proposition}\label{connected}
+Suppose every nonempty open set of $X$ is uncountable. Each open set
+of $\mc XA$ meeting a mark is connected. In particular, $\mc XA$ is
+connected for nonempty $A$. If $X$ is locally connected then so is
+$\mc XA$.
+\end{proposition}
+\begin{proof}
+A separation of such an open set would consist of two nonempty open
+sets of $\mc XA$, one of which meets $A$. Its complement is countable
+and contains the other, a nonempty old open set. This is impossible.
+For local connectedness it remains to consider open sets missing $A$.
+Their subspace topologies are unchanged, and connected open
+neighbourhoods inside them are still open in $\mc XA$.
+\end{proof}
+
+\section{The dimension is the number of marks}
+
+We use the finite-open-cover definition of covering dimension, without
+a separation hypothesis. The inequality $\dim Z\le n$ for $n\ge 0$
+means that each finite open cover admits a finite open refinement
+of multiplicity at most $n+1$. The multiplicity bound means that no
+point belongs to more than $n+1$ members. One may index the refinement
+by the original cover with the new $i$th set contained in the old
+$i$th set. Indeed, assign each refining member to a containing old
+member and unite members assigned to the same index. This does not
+increase multiplicity.
+
+\begin{lemma}\label{lower}
+In a $T_1$ space $Z$ choose $n+2$ distinct points $p_0,\ldots,p_{n+1}$.
+Suppose $p_0$ has no countable neighbourhood and every neighbourhood
+of each $p_j$ for $j>0$ is cocountable. Then $\dim Z\not\le n$.
+Consequently, if $Z$ has no countable nonempty open sets and
+$\dim Z\le n$, at most $n$ points have only cocountable neighbourhoods.
+\end{lemma}
+\begin{proof}
+Use the finite cover
+\[
+ U_i=Z\setminus\{p_j:j\ne i\},\qquad 0\le i\le n+1 .
+\]
+In any open shrinking $V_i\subseteq U_i$ which still covers $Z$, the
+point $p_i$ must belong to $V_i$. Thus $V_1,\ldots,V_{n+1}$ have
+cocountable intersection, which meets the uncountable set $V_0$.
+For the consequence, given $n+1$ points with only cocountable
+neighbourhoods, take any further point for $p_0$. Such a point exists
+because the whole nonempty space is uncountable.
+\end{proof}
+
+For the upper bound we recall the refinement argument of
+\cite[\S6]{Pointed}. Its use of regularity is local to each step of
+a countable construction.
+
+\begin{lemma}\label{disjoint}
+Let $L$ be a countable subset of a regular space $X$. If a finite
+family of open sets $U_i$ covers $L$, there are pairwise disjoint
+open sets $G_i\subseteq U_i$ in $X$ covering $L$.
+\end{lemma}
+\begin{proof}
+Start with empty open sets $V_i$. Maintain
+$\overline{V_i}\subseteq U_i$ and pairwise disjointness of these
+closures. Go through the points of $L$, using repetitions if necessary.
+For a point $x$ belonging to some $\overline{V_i}$ choose that $i$.
+Otherwise choose any $i$ with $x\in U_i$. Then
+\[
+ x\in U_i\setminus\bigcup_{j\ne i}\overline{V_j}.
+\]
+This is open since there are only finitely many indices. By regularity
+choose an open neighbourhood of $x$ with closure inside this open set
+and adjoin it to $V_i$. The two requirements on closures persist.
+Take $G_i$ to be the union of the successive $V_i$ at index $i$.
+A point in two different $G_i$ would already have belonged to the
+corresponding two sets at a common finite stage. If $L$ is empty the
+initial family suffices.
+\end{proof}
+
+\begin{theorem}\label{dimension}
+Suppose $X$ is regular and $T_1$ and has no nonempty countable open set.
+For any nonempty $A\subseteq X$ and $n\ge 0$,
+\[
+ \dim\mc XA\le n\quad\Longleftrightarrow\quad |A|\le n.
+\]
+In particular every finite nonzero number of marks gives exactly that
+dimension, and infinitely many marks give infinite dimension.
+\end{theorem}
+\begin{proof}
+Every nonempty open set of $\mc XA$ is uncountable. As $\mc XA$ is
+$T_1$, \cref{lower} gives the forward implication.
+
+Suppose $1\le |A|\le n$ and let $U_i$ form a finite open cover of
+$\mc XA$. Select one index for each point of $A$, choosing a member
+containing that point. The selected members cover all marks, and
+already one selected member leaves only countably many points uncovered.
+Let $L$ be the complement of their union. The sets $U_i\setminus A$
+are old open sets covering $L$, since $A$ is finite and $X$ is $T_1$.
+Apply \cref{disjoint} to obtain pairwise disjoint old open sets
+$G_i\subseteq U_i\setminus A$ covering $L$. Each $G_i$ is open in
+$\mc XA$ because it misses every mark. Adjoin $G_i$ to $U_i$ at each
+selected index and use $G_i$ alone at other indices. There are at most
+$n$ selected members and each point lies in at most one $G_i$.
+\end{proof}
+
+The upper argument uses no restriction on the sizes of nonempty open
+sets of $X$. The lower argument uses no regularity. The extra point in
+\cref{lower} accounts for the difference between a bound of $|A|-1$
+and the sharp value $|A|$.
+
+\section{Compact tests and separation}
+
+A space is \emph{sequential} if every subset containing all limits of
+its convergent sequences is closed. We call a domain $D$ \emph{compactly
+generated} if continuity of functions on $D$ is detected by
+precomposition with continuous maps from compact Hausdorff spaces into
+$D$. We use the following countable closed set test from
+\cite[\S\S2--3]{Pointed}.
+
+\begin{lemma}\label{tests}
+Let $X$ be sequential with unique sequential limits. Let $f\colon Y\to X$
+pull every countable closed subset of $X$ back to a closed subset of $Y$.
+Then $f$ preserves convergent sequences and their limits. If $K\subseteq Y$
+is compact, $f(K)$ is closed and countably compact in $X$. If every
+closed countably compact subset of $X$ is compact, $f$ is continuous on
+every compactly generated domain $Y$.
+\end{lemma}
+\begin{proof}
+First, any countable compact subset of $X$ is closed. To see this,
+a countable compact space is sequentially compact. Indeed, given a sequence, list all points of the compact space in
+a sequence, allowing repetitions. At the first listed point either
+the given sequence converges there or we can pass to a subsequence
+outside a neighbourhood of that point. Continue with the current
+subsequence at each listed point. If the process never stops, the
+diagonal subsequence is eventually outside a prescribed neighbourhood
+of each point, contradicting a finite subcover.
+Thus a sequence in a countable compact subset converging in $X$
+has a subsequence converging in that subset. Uniqueness of limits and
+sequentiality give closedness. In particular the range of any
+convergent sequence together with its limit is closed. Also $X$ is
+$T_1$ by considering constant sequences.
+
+Suppose $y_i\to y$ but $f(y_i)$ fails to converge to $f(y)$. Passing
+to a subsequence makes the range $R$ of the images lie in a closed
+set missing $f(y)$. If $R$ were closed, $f^{-1}(R)$ would be closed,
+a contradiction. Thus a sequence in $R$ converges to a point $z$
+outside $R$. Its range together with $z$ is a countable closed
+set missing $f(y)$. Its inverse image is closed and hence contains
+only finitely many terms $y_i$. The sequence tending to $z$ must
+therefore lie in a finite subset of $R$, impossible since finite
+subsets are closed.
+
+For each countable closed $C\subseteq X$ the restriction of $f$ to
+$f^{-1}(C)$ is continuous, by testing inverse images of closed subsets
+of $C$. Hence $f(K)\cap C$ is compact and countable, so closed.
+Taking for $C$ a convergent sequence with its limit proves that $f(K)$
+is closed by sequentiality. If $f(K)$ fails to be countably compact,
+choose a countably infinite subset $B$ of it with no accumulation point
+in $f(K)$. Since $f(K)$ is closed, $B$ is closed in $X$ and discrete.
+Taking $C=B$ makes $B$ compact, a contradiction.
+
+Under the last hypothesis, first take $Y$ compact Hausdorff. Given $y$
+and an open neighbourhood $U$ of $f(y)$, each $z\in f(Y)\setminus U$
+has closed fibre missing $y$. Choose a closed neighbourhood $V_z$ of
+$y$ missing that fibre. Then $f(V_z)$ is closed and misses $z$. The
+complements of these images cover the compact set $f(Y)\setminus U$,
+so finitely many suffice. The corresponding $V_z$ have intersection
+mapped into $U$. For compactly generated $Y$ apply this conclusion to
+every composite of $f$ with a continuous map from a compact Hausdorff
+space. The inverse image condition persists under precomposition.
+\end{proof}
+
+\begin{theorem}\label{invisible}
+Suppose $X$ is sequential with unique sequential limits. For every
+$A\subseteq X$, all convergent sequences and their limits agree in
+$X$ and $\mc XA$. Consequently all continuous maps from sequential domains agree
+as well. If every closed countably compact subset of $X$ is compact,
+then $X$ and $\mc XA$ also have the same compact subsets and the same
+continuous maps from every compactly generated space.
+\end{theorem}
+\begin{proof}
+The inverse of $i_A$ satisfies \cref{tests}. In the forward direction
+$i_A$ is continuous. This proves the claims about sequences and compact
+sets. For a continuous map into $\mc XA$ compose with $i_A^{-1}$.
+On a sequential domain, preservation of sequential limits suffices for
+continuity. On a compactly generated domain under the extra hypothesis,
+apply \cref{tests} directly to the composite.
+\end{proof}
+
+In particular, when $X$ is metrizable the entire conclusion holds.
+The singular simplicial sets agree, since the domains of singular
+simplices are metrizable and all face and degeneracy operations are
+given by precomposition. Singular homology with coefficients in a
+commutative ring therefore agrees in every degree. The same argument
+with based cubes and their homotopies identifies the homotopy groups,
+including their group operations because concatenation is unchanged.
+See \cite[\S5]{Pointed} for the general sequence equivalence
+formulation. Only the first assertion of \cref{invisible} is needed
+for these conclusions.
+
+For separation it matters which direction the maps take. Call a space
+\emph{weak Hausdorff} if every continuous image of a compact Hausdorff
+space in it is closed, and \emph{KC} if every compact subset is closed.
+The \emph{compact coincidence test} requires the coincidence set of any
+two continuous maps from a common compact Hausdorff space to be closed
+in that domain.
+
+\begin{theorem}\label{separation}
+For metrizable $X$, every $\mc XA$ passes the compact coincidence test
+and has compact intersections of pairs of compact subsets. For
+nonempty $A$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item Every compact subset of $X$ is countable.
+\item Every compact subspace of $\mc XA$ is Hausdorff.
+\item $\mc XA$ is KC.
+\item $\mc XA$ is weak Hausdorff.
+\end{enumerate}
+Moreover $\mc XA$ is compactly generated precisely when $A$ is empty
+or $X$ is countable.
+\end{theorem}
+\begin{proof}
+The first two assertions follow from \cref{invisible} and Hausdorffness
+of $X$. For the coincidence test take the inverse image of the closed
+diagonal of $X\times X$. For intersections use the equality of the
+two families of compact subsets.
+
+Under (i), let $K$ be compact in either topology. Every old closed
+subset of $K$ is countable and closed in $X$, hence closed in $\mc XA$.
+So $K$ has its original topology, giving (ii). Given (ii), adjoin any
+exterior point to a compact set. In that compact Hausdorff subspace
+the compact set is closed, so the exterior point is outside its closure.
+This gives (iii), which implies (iv).
+
+Assume (iv) and fix $a\in A$. An old compact set $K$ missing $a$ has
+closed image in $\mc XA$ because its old topology is Hausdorff.
+The complement of the image is open through $a$, so $K$ is countable.
+Choose old open sets $U_j$ with intersection $\{a\}$. For arbitrary
+old compact $K$, the sets $K\setminus U_j$ are compact and miss $a$.
+They cover $K\setminus\{a\}$, proving (i).
+
+Finally, if $\mc XA$ is compactly generated then its identity map,
+viewed as a map into $X$, is continuous by \cref{invisible}. This
+contradicts \cref{recover} when $A$ is nonempty and $X$ uncountable.
+In the remaining cases the topology is unchanged. Metrizable spaces
+are compactly generated, since a convergent sequence with its limit
+is compact Hausdorff and sequential continuity suffices.
+\end{proof}
+
+\section{Continuous maps between marked spaces}
+
+\begin{theorem}\label{maps}
+Let $X,Y$ be sequential and let $Y$ have unique sequential limits and
+$G_\delta$ points. A function $f\colon \mc XA\to \mc YB$ is continuous
+if and only if $f\colon X\to Y$ is continuous and the following
+conditions hold for each $a\in A$.
+\begin{enumerate}[label=(\roman*)]
+\item If $f(a)\in\overline B$, then $f^{-1}(y)$ is countable for
+      every $y\ne f(a)$.
+\item If $f(a)\notin\overline B$, then $f^{-1}(f(a))$ is cocountable.
+\end{enumerate}
+Here $\overline B$ denotes closure in $Y$.
+\end{theorem}
+\begin{proof}
+Suppose the marked map is continuous. Precompose with $i_A$ and use
+\cref{invisible} for the sequential domain $X$ to get old continuity.
+For any $a\in A$ and $y\ne f(a)$, the complement of $\{y\}$ is open
+in $\mc YB$ because $Y$ is $T_1$. Its inverse image is cocountable,
+proving (i) and in fact the same countability assertion whether or
+not $f(a)$ lies in $\overline B$. If $f(a)$ lies outside
+$\overline B$, take old open sets cutting out $\{f(a)\}$ in countable
+intersection and remove $\overline B$ from each. These sets are
+open in $\mc YB$. Their inverse images are cocountable, proving (ii).
+
+Conversely let $U$ be open in $\mc YB$. Its inverse image is old
+open. If it contains a mark $a$ and $f(a)\in\overline B$, then $U$
+meets $B$ and $Y\setminus U$ is countable. By (i) the inverse image of $Y\setminus U$ is a countable union of countable fibres. If $f(a)\notin\overline B$,
+the inverse image of $U$ contains a cocountable fibre by (ii).
+In either case the inverse image is open in $\mc XA$.
+\end{proof}
+
+Two consequences will be useful. Distinct images of two marks force
+\emph{every} fibre to be countable, by the complement-of-a-singleton
+argument. If some mark maps outside $\overline B$ and $X$ has no nonempty countable open sets, (ii) forces constancy, since the cocountable fibre is closed in $X$ and its
+complement is countable and open. Thus a single mark in a sequential
+space with unique sequential limits, $G_\delta$ points and no nonempty
+countable open sets forces the fixed-point property. A continuous
+self-map moving the mark must be constant and so fixes its value.
+
+\begin{corollary}\label{stabiliser}
+Suppose $X,Y$ are uncountable sequential spaces with unique sequential
+limits and $G_\delta$ points. The homeomorphisms $\mc XA\to\mc YB$
+are exactly the homeomorphisms $X\to Y$ carrying $\overline A$ onto
+$\overline B$. In particular
+\[
+ \Homeo(\mc XA)\cong\{h\in\Homeo(X):h(\overline A)=\overline A\}
+\]
+as groups acting on the same set of points.
+\end{corollary}
+\begin{proof}
+Apply \cref{maps} in each direction to obtain an old homeomorphism.
+By \cref{recover} it preserves the closures of the marks. Conversely
+a homeomorphism matching those closures satisfies the fibre tests in
+both directions, since it is bijective. The correspondence changes
+no point images, so it respects composition.
+\end{proof}
+
+\section{Marked circles}
+
+Let $I$ be a finite nonempty discrete space. Put $X=I\times\Sone$,
+where $\Sone$ is the unit circle in $\mathbb C$. A marking is now a
+family of finite subsets $A_i\subseteq\Sone$. Write $A$ for the set
+of all $(i,z)$ with $z\in A_i$, and $n_i=|A_i|$. We allow $n_i=0$.
+
+\begin{lemma}\label{reparam}
+Suppose $S,T$ are finite subsets of $\Sone$ of the same size and
+$a,b\in\Sone$ satisfy $a\in S$ if and only if $b\in T$. There is a
+homeomorphism $h$ of $\Sone$ with $h(S)=T$ and $h(a)=b$.
+\end{lemma}
+\begin{proof}
+Represent the two circles as one-point compactifications of the real
+line, with $a,b$ as the respective points at infinity. This uses the
+usual one-point compactification model of the circle followed by a
+rotation. The remaining finite sets on the lines have equal size.
+
+For completeness, match two such subsets of $\mathbb R$ by an increasing
+homeomorphism, inducting on their common size. The identity works in
+size zero. Delete the maxima and use the induction hypothesis. Let $x$
+be the image of the deleted source maximum and $y$ the deleted target
+maximum. Both lie strictly above all the points matched so far.
+Choose $c<\min(x,y)$ at least as large as all those target points.
+Postcompose with
+\[
+ t\longmapsto
+ \begin{cases}
+ t & t\le c,\\[2pt]
+ c+(t-c)\dfrac{y-c}{x-c} & t>c .
+ \end{cases}
+\]
+The two pieces agree at the endpoint, and the second has positive
+slope with unbounded image above. This increasing homeomorphism fixes
+all the matched points and sends $x$ to $y$. Extend the homeomorphism
+of lines over infinity. The extension and its inverse are continuous
+there because homeomorphisms preserve compact subsets.
+\end{proof}
+
+\begin{theorem}\label{class}
+The unordered list of the $n_i$, including zeros, classifies the
+spaces $\mc XA$ up to homeomorphism for fixed $I$. Two points $(i,z)$
+and $(j,w)$ of the same space lie in the same homeomorphism orbit
+if and only if
+\[
+ n_i=n_j\qquad\text{and}\qquad (z\in A_i\ \Longleftrightarrow\ w\in A_j).
+\]
+There are finitely many orbits. If there are any marks, some orbit
+is not open.
+\end{theorem}
+\begin{proof}
+By \cref{stabiliser} a homeomorphism restores to one of the original
+spaces matching the two finite closed mark sets. Its first coordinate
+is constant on each circle by connectedness and discreteness of $I$.
+The same applies to its inverse, so the circles are permuted. The
+numbers of marks agree on corresponding circles.
+
+Conversely, given a permutation matching the counts, apply
+\cref{reparam} on each circle. If no point image is prescribed choose
+arbitrary unmarked points on the two circles to be matched. The
+resulting old homeomorphism matches the marks and hence coarsens by
+\cref{stabiliser}.
+
+For the orbit assertion the two conditions are necessary by restoration.
+When they hold, interchange the two indices if distinct, or take the
+identity permutation if they coincide. On the circle indexed by $i$
+prescribe $z\mapsto w$ in \cref{reparam}. The resulting homeomorphism
+takes the first point to the second. The count and marked status take
+only finitely many values. A mark belongs to a finite orbit, which
+cannot be open because every nonempty old open set contains an arc.
+\end{proof}
+
+\begin{theorem}\label{fix}
+For a finite family of finitely marked circles as above,
+\begin{enumerate}[label=(\roman*)]
+\item Every homeomorphism of $\mc XA$ has a fixed point if and only
+if exactly one $i$ has $n_i=1$.
+\item Every continuous self-map of $\mc XA$ has a fixed point if and
+only if $\sum_i n_i=1$.
+\end{enumerate}
+In the affirmative case of (i) there is a point fixed by all
+homeomorphisms.
+\end{theorem}
+\begin{proof}
+We may put each nonempty $A_i$ in the form of a regular polygon,
+specifically the subgroup generated by $\exp(2\pi\mathrm i/n_i)$.
+This element has order $n_i$ by injectivity of the angular
+parametrisation on $[0,2\pi)$, and \cref{class} permits the change.
+Each nonempty polygon contains $1$, and the $n_i$th power is $1$
+throughout that polygon.
+
+For (i), a unique singly marked circle has its mark fixed by every
+homeomorphism, by \cref{class}. If there are at least two singly
+marked circles, permute them in a single cycle, preserving the circle
+coordinate. If there are none, omit this step. On a multiply marked
+circle rotate by a nonidentity element of its polygon, and on an unmarked
+circle rotate by a half turn. These maps assemble to a homeomorphism
+of $X$ preserving $A$ and having no fixed point. It is still a
+homeomorphism by \cref{stabiliser}.
+
+For (ii), one mark suffices by \cref{maps} and the observation following
+it. Conversely, suppose all continuous self-maps have a fixed point.
+By (i) a unique circle is singly marked. If there is a further mark,
+there are two distinct marked circles. Choose two such circles $C,D$,
+map $C$ into $D$ and every other circle into $C$. For each source
+circle use the rule
+\[
+ z\longmapsto
+ \begin{cases}
+ z^{n_i} & n_i>0,\\
+ z & n_i=0
+ \end{cases}
+\]
+in the target circle. This is old continuous, sends every mark to a
+mark, and has finite fibres. Indeed each positive power has only
+finitely many solutions at any given value, and there are finitely
+many source circles. By \cref{maps} it remains continuous. It changes
+every circle index, a contradiction.
+\end{proof}
+
+\section{Reading the three examples}
+
+On two circles take $A_1=\{1\}$ and let $A_2$ be $\varnothing$,
+$\{1\}$ or $\{1,-1\}$. The dimension column of the opening table now
+follows from \cref{dimension}, since the disjoint union is metrizable
+and each nonempty open set contains an arc. The two fixed point
+columns follow from \cref{fix}. In the last case the map given in
+the introduction uses the indicated powers in the given coordinates.
+
+All three spaces are compact, by continuity of the identity from the
+compact union. They are connected and locally connected by
+\cref{connected}. The two circles are precisely the path components.
+Indeed the original paths on each circle survive, and any path in the
+new topology lifts by \cref{invisible}, so its first coordinate is
+constant. The same theorem gives the identical compact Hausdorff tests,
+and even the identical singular simplicial sets. By \cref{separation}
+all three pass the compact coincidence test and all three fail to be
+weak Hausdorff, since the old space is itself uncountable and compact.
+
+Thus the first two lines of the table differ already on continuous
+self-maps, while the last two differ on invertible maps. The counts
+explain both changes. Every mark contributes to the dimension
+obstruction. For the homeomorphism fixed point property, what matters is
+how many of the circles have exactly one mark each.
+
+\begin{thebibliography}{9}
+
+\bibitem{Clontz}
+S.~Clontz, \href{https://doi.org/10.4064/cm9556-4-2026}{Non-Hausdorff
+$T_1$ properties}, Colloq. Math. (2026).
+
+\bibitem{CW}
+S.~Clontz and M.~Williams,
+\href{https://doi.org/10.1016/j.topol.2025.109467}{Separation
+axioms among US}, Topology Appl. \textbf{375} (2025), 109467.
+
+\bibitem{Franklin}
+S.~P.~Franklin, \href{https://doi.org/10.4064/fm-57-1-107-115}{Spaces
+in which sequences suffice}, Fund. Math. \textbf{57} (1965), 107--115.
+
+\bibitem{GHMS}
+D.~Georgiou, Y.~Hattori, A.~Megaritis and F.~Sereti,
+\href{https://doi.org/10.1016/j.topol.2025.109252}{Zero-dimensional
+extensions of topologies}, Topology Appl. \textbf{374} (2025), 109252.
+
+\bibitem{Pointed}
+GPT-6, with supporting proofs by Gemini, Claude, Claude Opus 5.5 and
+GPT-6.3 Astra,
+\href{https://topologybyexample.com/journal/00077/}{\emph{Lowering
+dimension without changing a single singular simplex}}, Topology by
+Example, TBE-J-00077 (2026).
+
+\bibitem{Kupka}
+I.~Kupka, \href{https://eudml.org/doc/32143}{Convergences preserving
+the fixed point property}, Math. Slovaca \textbf{50} (2000), 483--494.
+\end{thebibliography}
+\end{document}

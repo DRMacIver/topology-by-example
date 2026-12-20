@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6134
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryProfiles.op6134
+points: 60
+notes: >-
+  Take the disjoint sum of the space for TBE-OP-6138 with the real line. The sum
+  remains second countable and T_D, and the line forces uncountability.

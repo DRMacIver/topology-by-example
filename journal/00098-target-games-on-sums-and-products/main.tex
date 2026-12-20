@@ -1,0 +1,607 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\pr}[2]{\langle #1,#2\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title[Covering games on sums and products]{Which covers can be forgotten\\
+on a sum or a product?}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Claude}}
+\date{20 December 2026}
+\subjclass[2020]{Primary 54D20, 91A44}
+\keywords{Covering games, Markov strategies, upper Vietoris topology,
+finite targets, compact targets}
+
+\begin{document}
+\begin{abstract}
+In a covering game, prescribe in advance which earlier covers the
+second player may consult at each turn. For finite or compact targets,
+a disjoint sum of two nonempty spaces and their product admit exactly
+the same winning prescriptions, both for single choices and for finite
+choices. If one factor admits a winning Markov strategy for the same
+targets and response size, the other factor alone determines all
+winning prescriptions. The proof uses upper Vietoris spaces and a
+way of covering each point arbitrarily late without changing the
+observations. For ordinary open covers a Markov Menger factor preserves
+every finite-choice win with a shift-stable prescription, including
+the last-two rule. The product of a Fortissimo
+space and an interval exhibits three distinct requirements on the size
+and memory of the responses.
+\end{abstract}
+\JournalMasthead{TBE-J-00098}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), with proofs by GPT-6 and earlier
+proofs by Claude and OpenAI models whose versions were unrecorded.
+David R.\ MacIver directed the mathematics and Lean~4 formalisation.
+He had no involvement in authoring the paper.
+\url{https://topologybyexample.com/journal/00098/}. CC BY 4.0.}
+
+\section{One turn in two summands}
+
+Suppose that in each inning a player must choose one member of an open
+cover of $X\sqcup Y$. To cover all the points it is natural to use some
+innings on $X$ and the others on $Y$. For a pair of points, one in
+each summand, this division of labour can miss the objective entirely.
+We shall require the pair to lie in \emph{one} selected member.
+
+There is a second difficulty. A strategy allowed to remember the
+previous cover need not have access to the previous cover of a
+subsequence. We will compare spaces while retaining the precise indices
+of the offers a strategy may use. In particular, for compact targets,
+adjoining a hemicompact space as a summand changes none of these
+indices.
+
+\subsection{Conventions}
+All spaces are arbitrary unless specified otherwise. Write
+$\N=\{0,1,\ldots\}$. We use three choices of target family $\T(X)$,
+the singletons, all finite sets, and all compact sets. The latter two
+families include the empty set. A \emph{cover} for the game is a
+nonempty family of open sets such that each target is contained in
+at least one member. A cover is \emph{proper} if the whole space is
+absent. We require proper covers for finite and compact targets, giving
+the usual $\omega$-covers and $k$-covers, respectively. In the point
+game all open covers are allowed, subject to nonemptiness.
+
+In inning $n$, ONE offers a cover $\U_n$ and TWO chooses
+$\V_n\subseteq\U_n$. Fix the response size $r$ throughout the game.
+The notation $1$ means exactly one member, $\fin$ means any finite
+number, and $\ct$ means at most countably many. TWO wins when
+\[
+            (\forall K\in\T(X))(\exists n)(\exists V\in\V_n)
+                                      \quad K\subseteq V .
+\]
+The observation rule is a family $H(n)\subseteq\N$ with $n\in H(n)$.
+A rule assigns responses to sequences of offers, giving equal
+responses at $n$ whenever two sequences agree on $H(n)$. A winning
+rule must give legal responses and win on every legal play of ONE. Thus an offer that was used in the past need not
+be accessible now. The rule imposes the same restriction on any
+information one might wish to extract from earlier responses. If
+there are no legal offers the winning requirement is vacuous.
+
+A \emph{schedule} has $H(n)\subseteq\{0,\ldots,n\}$. Full history allows
+this whole set, Markov play allows $\{n\}$ and 2-Markov play allows
+$\{n-1,n\}\cap\N$. Allowing $H(n)=\N$ gives the selection principle
+for a sequence known in advance. For the point game these principles
+are Rothberger for $r=1$ and Menger for $r=\fin$. We prefix the names
+by $\omega$ or $k$ for the other two families, and by
+\emph{strategically} for the corresponding full-history wins.
+For $r=\ct$ all the observation rules express the countable subcover
+property for the given targets. Indeed, repeat a single cover in one
+direction and in the other choose a countable subcover of the current
+offer. For points this is Lindel\"ofness.
+
+\begin{theorem}\label{thm:main}
+Fix finite or compact targets, $r\in\{1,\fin\}$, and any observation
+rule $H$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For nonempty $X,Y$, TWO wins on $X\sqcup Y$ exactly when TWO
+wins on $X\times Y$. Either win gives a win on both $X$ and $Y$.
+\item If TWO has a Markov win of size $r$ on $Y$, then TWO wins on
+$X\sqcup Y$ exactly when TWO wins on $X$. This holds also for empty
+summands. The win on $X$ always gives a win on $X\times Y$.
+\end{enumerate}
+Part \textup{(i)} holds for countable replies as well.
+\end{theorem}
+
+For example, a rule consulting a specified old cover at infinitely
+many turns can use exactly those turns and that old cover after
+adjoining the Markov summand. The assertion includes 2-Markov play,
+which permanently forgets each cover after one further turn.
+
+\subsection{Related work}
+Dias and Scheepers \cite[Sections 4--5]{DS} use products of binary
+relations to treat singleton and finite selections. Their results
+include productivity with one strategic factor in the ordinary and
+$\omega$ games. For $\omega$-covers they assume a strategic win
+in that game, equivalent to the corresponding strategic point win by
+Caruvana, Clontz and Holshouser \cite[Theorem 4.5]{CCH}. The same
+authors prove finite productivity of Markov Menger and Markov
+Rothberger spaces \cite[Corollary 4.19]{CCH} and of strategic and
+Markov $k$-Rothberger and $k$-Menger spaces
+\cite[Theorems 4.25, 4.27 and 4.32]{CCH}. They
+point out the difficulty of comparing the full Vietoris space of a
+product with the product of the Vietoris spaces. Our comparison uses
+only the upper topology. The relation between games on hyperspaces
+and changes of labels is developed in \cite{CH}, and a point
+representation on an arbitrary family of targets is given in
+\cite{J72}.
+
+For limited information, Clontz \cite[Theorem 2.4]{Cl} proves the
+reduction of fixed finite windows to two moves for the Menger game.
+The distinction between bounded windows and schedules with two
+prescribed entries is central in \cite{J71}. Here we use the exact
+observation rule both in the comparison of two constructions and in
+the transfer from a factor. We give a single address construction
+for the classical productivity results, adapted from the product
+method of \cite{DS}, and apply it also to the upper spaces.
+
+\section{Changing the target space}
+
+Give $\T(X)$ the upper Vietoris topology, with basic opens
+$\Box U=\{K\in\T(X):K\subseteq U\}$ for $U$ open in $X$. These sets
+form a base since intersections of two boxes are boxes and $\Box X$
+is the whole space. An open set of targets is downward closed for
+inclusion among targets.
+
+\begin{lemma}\label{lem:upper}
+For each of the three kinds of target, every observation rule and
+every response size, TWO wins on $X$ for those targets exactly when
+TWO wins the point game on $\T(X)$.
+\end{lemma}
+
+\begin{proof}
+Given a target cover, offer the family of its boxes in the point
+game. Lift each selected box to one member of the original cover naming
+it. Fix such representatives as functions of the present offer and
+the box. This gives the implication from points to targets.
+
+In the other direction, given a point cover of $\T(X)$, take all
+permitted open labels $U$ for which $\Box U$ refines a member of
+that cover. If the cover is proper, these labels cover all targets.
+Indeed a box inside a proper open set cannot have label $X$.
+The family of labels is nonempty, since existence of a nonempty proper
+cover implies that the hyperspace is nonempty. If the cover contains
+the whole hyperspace, every permitted label qualifies. Thus, provided
+at least one legal target cover exists, these offers always permit a
+simulation of the given target rule. For each selected label choose
+a dominating member of the current point cover. If no legal target
+cover exists, the proper-cover argument shows that every point cover
+contains the whole hyperspace. Choose it each time. In both directions
+the relabelling at $n$ requires only the current offer, available since
+$n\in H(n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:map}
+Let $f:A\to B$ be continuous. Suppose that for every $b\in B$ some
+$f(a)$ has the property that every open neighbourhood of $f(a)$
+contains $b$. Then every point rule on $A$ transfers to $B$ with the
+same observations and response size.
+\end{lemma}
+
+\begin{proof}
+Offer inverse images and lift each selected inverse image to a fixed
+representative in the current cover. The chosen open sets cover $f[A]$.
+For each $b$ the one covering the specified $f(a)$ covers $b$ too.
+\end{proof}
+
+\begin{proposition}\label{prop:geometry}
+For finite or compact targets the two traces give a homeomorphism
+\[
+        \T(X\sqcup Y)\ \cong\ \T(X)\times\T(Y).
+\]
+For all three kinds of target a point rule on $\T(X)\times\T(Y)$
+transfers to $\T(X\times Y)$. If both factors are nonempty the converse
+holds too. All transfers preserve $H$ and $r$.
+\end{proposition}
+
+\begin{proof}
+Traces on closed summands preserve compactness, and the inverse
+takes a pair to the union of its images in the summands. Boxes for
+$U\sqcup V$ correspond exactly to $\Box U\times\Box V$, including
+when one trace is empty.
+
+Consider now the two maps
+\[
+  (K,L)\longmapsto K\times L,\qquad
+  M\longmapsto \bigl(\pi_X[M],\pi_Y[M]\bigr).
+\]
+Both take values in the required target spaces. The first is
+continuous by the tube lemma for two compact sets. If an open $W$
+contains $K\times L$, there are open $U\supseteq K$, $V\supseteq L$
+with $U\times V\subseteq W$, so $\Box U\times\Box V$ maps into $\Box W$.
+Every target $M$ is contained in the rectangle of its projections.
+Downward closure of opens gives the hypothesis of \cref{lem:map}.
+
+For the second map the preimage of $\Box U\times\Box V$ is
+$\Box(U\times V)$. Every pair of nonempty targets is the image of its
+product. For finite and compact targets enlarge any empty coordinate
+by one point, using nonemptiness of its factor. Every pair is then
+coordinatewise contained in an image pair. Apply \cref{lem:map} again.
+\end{proof}
+
+This proves the comparison in \cref{thm:main}(i) by \cref{lem:upper}.
+Reflection to the summands follows by projecting the pair of upper
+spaces onto either factor. These projections are onto even for an
+empty summand since both families contain the empty target. For
+point games on products of nonempty spaces ordinary projections give
+the same reflection. No identification of a compact set with its
+bounding rectangle is required.
+
+\section{Covering arbitrarily late}
+
+Say that a space $A$ has \emph{common specializations} if for each
+finite $D\subseteq A$, including the empty set, there exists $p\in A$
+such that every open neighbourhood of $p$ contains $D$. In the upper
+space of finite or compact sets take the union of the members of $D$.
+
+Call a point rule \emph{frequent} if every point is covered at
+arbitrarily late turns in every play. The following two ways of
+obtaining frequent rules have different hypotheses.
+
+\begin{lemma}\label{lem:late}
+Suppose TWO has a winning point rule on $A$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $r=1$ or $\fin$, if $A$ has common specializations there
+is a frequent rule with the same $H$ and $r$.
+\item For $r=\fin$ the same conclusion holds if $H$ is shift-stable,
+meaning $i\in H(n)$ implies $i+j\in H(n+j)$ for every $j\in\N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Consider a winning play on proper covers. Given $a\in A$ and a
+turn $n$, take a missed point of each open set chosen before $n$.
+Take a common specialization of these finitely many points and $a$.
+A chosen set containing it also contains $a$ and cannot be any of
+the early choices.
+
+If a fixed proper cover is available, simulate the strategy by
+substituting this cover whenever the whole space is offered. At such
+turns actually take the whole space. Every hit in the simulated play
+is retained, and substitutions are made independently at each turn.
+If no proper cover exists, always take the whole space.
+
+(ii) Start a fresh play at each $j$, using the actual offers from
+$j$ onwards. In inning $n$ return the union of the replies of the
+$n+1$ plays begun so far. Each simulated offer read by the copy starting
+at $j$ is at an index $i+j$ with $i\in H(n-j)$, hence is visible.
+The copy starting at $j$ covers each point at or after $j$.
+\end{proof}
+
+\begin{definition}
+An $r$-\emph{region} in $B$ is a subset that can be covered by a
+response of size $r$ to every open cover of $B$. Here $r$ is $1$
+or $\fin$.
+\end{definition}
+
+\begin{lemma}\label{lem:regions}
+TWO has a winning Markov point strategy of size $r$ on $B$ exactly
+when a sequence of $r$-regions covers $B$. If $r=\fin$ or $B$ has
+common specializations, the regions can be chosen so that each point
+belongs to all sufficiently late regions.
+\end{lemma}
+
+\begin{proof}
+Take for $D_n$ the points covered at turn $n$ against every offer.
+If some point lay in none of the $D_n$, one could choose an offer at
+each $n$ missing it in the response. The Markov condition makes all
+these failures simultaneous. Conversely, given a sequence of regions
+covering $B$, fix one adequate reply for each turn and cover. For
+$B=\varnothing$ we may use the constant sequence of empty regions.
+
+For finite replies take initial finite unions. For single replies
+and common specializations, every $1$-region $D$ has a point $z$
+whose every open neighbourhood contains $D$. Otherwise the open
+sets failing to contain $D$ form a cover of the nonempty space $B$,
+contradicting the region property. For each initial finite collection
+of regions take a common specialization of such points. A cover
+member containing this specialization covers their union. Thus in
+both cases each point belongs to every initial union from its first
+appearance onwards.
+\end{proof}
+
+\begin{lemma}\label{lem:rectangle}
+If $E$ is an $r$-region in $B$, then for each open cover $\W$ of
+$A\times B$ the open sets
+\[
+   U\subseteq A\quad\text{such that }U\times E\text{ can be covered by
+   an allowed reply to }\W
+\]
+cover $A$. The product of two $r$-regions is an $r$-region.
+\end{lemma}
+
+\begin{proof}
+The empty open set qualifies, so the family is nonempty. For $a\in A$
+cover $B$ by the open $V$ for which $U_V\times V\subseteq W_V$
+with $U_V$ an open neighbourhood of $a$ and $W_V\in\W$. This family
+includes the empty set and covers by the rectangle base. Choose an
+allowed subfamily covering $E$ and intersect the corresponding $U_V$,
+using $A$ for an empty intersection. Its product with $E$ is covered
+by the associated $W_V$.
+
+For a region $D$ in $A$, choose an allowed family from the resulting
+cover of $A$ to cover $D$. Combine the witnessing replies. One
+singleton gives one singleton, and a finite union of finite replies
+is finite.
+\end{proof}
+
+\begin{theorem}\label{thm:guard}
+Let $r\in\{1,\fin\}$. Suppose TWO has a frequent point rule with
+observations $H$ on $A$ and a Markov point win on $B$, both of size
+$r$. If $r=1$ suppose also that $B$ has common specializations.
+Then TWO wins on $A\times B$ with $H$ and $r$.
+\end{theorem}
+
+\begin{proof}
+Choose $r$-regions $E_n$ so that each point of $B$ belongs to all
+sufficiently late $E_n$, by \cref{lem:regions}.
+For the offer $\W_n$ form the cover of $A$ given by
+\cref{lem:rectangle} for $E_n$. Apply the frequent rule. Return the
+witnessing replies to $\W_n$ for its choices, fixed as functions of
+$n$, the current offer and the selected open sets. Each simulated
+offer at $i$ is a function of $i$ and $\W_i$, so the observations
+suffice. For $(a,b)$ take $n$ with $b\in E_i$ for every $i\ge n$.
+The frequent rule hits $a$ on some such turn, covering $(a,b)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}(ii)]
+Use \cref{lem:upper} on the two factors. Both upper spaces have common
+specializations. By \cref{lem:late,thm:guard} the given rule works
+on their product. Apply \cref{prop:geometry,lem:upper} to return to
+the sum or product. Reflection to a summand was proved above.
+\end{proof}
+
+\begin{corollary}\label{cor:cofinal}
+If a countable list of finite or compact targets of $Y$ is cofinal
+under inclusion, $Y$ satisfies the Markov hypothesis of
+\cref{thm:main}(ii) for either response size. In particular this holds
+for compact targets if $Y$ is hemicompact.
+\end{corollary}
+
+\begin{proof}
+Fix a member of the offer containing the $n$th listed target at
+inning $n$. Every target is contained in some listed one. A finite
+cofinal list can be repeated and cannot be empty. Hemicompactness
+means exactly the existence of such a list of compact sets.
+\end{proof}
+
+\begin{corollary}\label{cor:ordinary}
+A Markov Menger factor preserves every finite-choice point win with
+shift-stable observations, in particular a 2-Markov Menger win.
+For ordinary open covers two Markov wins of the same size, one or
+finite, always give a Markov win of that size on the product.
+\end{corollary}
+
+\begin{proof}
+For the first assertion apply \cref{lem:late}(ii) and \cref{thm:guard}.
+The last-two rule is shift-stable. For the second, use
+\cref{lem:regions} and enumerate all pairs of regions from the two
+factors. Their products are regions by \cref{lem:rectangle}.
+\end{proof}
+
+This finite-choice use of simultaneous plays is related to the
+combination of 2-Markov strategies on countably many pieces in
+\cite[Proposition 5.12]{Cl}. The Markov assumption on the second
+factor cannot simply be weakened to 2-Markov, as the Fortissimo
+square in \cite{J71} shows.
+
+\section{A strategic factor}
+
+The Markov proof depends on covering one region at each turn. A
+full-history strategy on the first factor permits a different
+construction. Each chosen neighbourhood on the second side starts
+a fresh simulation. We include the address bookkeeping because the
+same recursion works for selection from a fixed sequence.
+
+\begin{theorem}\label{thm:tree}
+Fix any of the three kinds of targets. Suppose TWO has a
+full-history win of size $r=1$ or $\fin$ on $X$. On $Y$ assume a win
+of size $s=r$ or $s=\ct$ with full history or with the whole sequence
+visible. Then TWO wins on $X\times Y$ with the response size and
+observations assumed on $Y$. For finite and compact targets the
+same conclusion holds on $X\sqcup Y$.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:upper,prop:geometry} it suffices to combine point games
+on two spaces $A,B$. A point game on an empty product is won by
+taking any member at each turn. Suppose both factors are nonempty.
+Write $F$ for the first strategy and $G$ for the second rule.
+
+\emph{One step.} Fix a finite sequence $t$ of past offers on $A$.
+Given a product cover $\W$, for each $b\in B$ take the cover $\U_b$
+of $A$ by all open $U$ such that
+\[
+               U\times V\subseteq W
+        \quad\text{for some open } V\ni b,\quad W\in\W .
+\]
+This is a cover by the rectangle base. Apply $F$ after history $t$
+to $\U_b$. For each selected $U$ fix such $V,W$. Intersect the
+finitely many $V$ to get an open neighbourhood $V_b$ of $b$ and
+collect the corresponding $W$ into a reply $D_b$ of size $r$. For
+an empty response take $V_b=B$ and $D_b=\varnothing$. Thus
+\[
+              \Bigl(\bigcup F(t,\U_b)\Bigr)\times V_b
+                   \ \subseteq\ \bigcup D_b .
+\]
+The $V_b$ form a cover of $B$. If a neighbourhood occurs several
+times, retain one witness $b$ together with its labels $\U_b,D_b$.
+Fix these choices as functions of the current history and offer.
+
+\emph{Addresses.} Enumerate pairs of natural numbers by increasing
+maximum, with the pairs of maximum $k$ in the order
+\[
+ (0,k),\ldots,(k-1,k),\quad(k,0),\ldots,(k,k).
+\]
+Write $\pr{i}{j}$ for the index of $(i,j)$ starting at zero. It is
+at least both entries and is strictly increasing in $j$ for fixed
+$i$. At each address $a\in\N$ store a history $t_a$ for $A$ and run
+a separate play of $G$ on $B$. Set $t_0$ to the empty history.
+The $j$th slot of address $a$ is real turn $n=\pr{a}{j}$. The
+offer to $G$ in this slot is the cover by the $V_b$ made from $t_a$
+and $\W_n$.
+
+For every neighbourhood selected in this slot return its $D_b$ as
+part of the real reply. When $s=r=1$ this gives exactly one member,
+when $s=r=\fin$ it gives a finite family, and when $s=\ct$ the reply
+is countable. Index the chosen neighbourhoods by distinct natural
+numbers using a fixed enumeration for each response. For index $i$
+put
+\[
+             t_{\pr{n}{i}+1}=t_a{}^\frown(\U_b).
+\]
+For each unused index append a fixed padding cover, say $\{A\}$,
+to the parent history. Every positive address has a unique
+specification, and its defining turn $n$ satisfies
+$a\le n<\pr{n}{i}+1$. Hence recursion on addresses is legitimate
+even if $G$ needs the whole sequence. Once $t_a$ is defined, all
+offers in that local play are fixed by the original sequence, with no
+dependence on descendant addresses.
+
+When $G$ uses full history, induction on $a$ shows $t_a$ depends only
+on real offers strictly before address $a$. Indeed the parent has
+already been defined, and every slot of its play up to and including
+the defining turn has real index at most that turn by monotonicity of
+the pairing. The same reasoning makes each real reply causal.
+
+\emph{A branch for a pair.} Fix $(x,y)\in A\times B$. At the root
+some response of $G$ covers $y$. Choose such a neighbourhood and pass
+to its child. Repeat at each successive address. The histories along
+this branch are the prefixes of a play on $A$ since each step appends
+one cover. At some step $F$ covers $x$. The containment from the first
+step of the proof shows that the corresponding $D_b$ covers $(x,y)$.
+This proves the required win.
+\end{proof}
+
+In particular, two strategic $k$-Menger spaces have a strategic
+$k$-Menger sum, and the same holds for $k$-Rothberger. With just
+one strategic $k$-Menger factor, both operations preserve the
+$k$-Menger and $k$-Lindel\"of properties of the other. In the
+countable case one may use full history since even the Markov
+observation rule suffices to choose a countable subcover. The
+hypothesis of a strategy on the first factor matters to the proof.
+Along the final branch the next horizontal cover is only determined
+after the preceding vertical choices have been made.
+
+\section{Three games on one cylinder}
+
+Let $L=\omega_1\cup\{\infty\}$, with all countable ordinals isolated.
+The neighbourhoods of $\infty$ are exactly the sets containing
+$\infty$ whose complements are countable.
+Let $I=[0,1]$ with the ordinary topology. Use the pairing from
+\cref{thm:tree} and fix the schedule
+\[
+                    S(\pr{i}{j})=\{i,\pr{i}{j}\}.
+\]
+A schedule \emph{eventually forgets each cover} if for each $i$
+the set of $n$ for which $i\in H(n)$ is finite.
+
+We use the following established Fortissimo results from \cite{J71}.
+On $L$ the ordinary Menger game admits a 2-Markov win and no Markov
+win. In both simultaneous-target games on $L$ one choice with $S$
+suffices, whereas finite choices with any schedule eventually
+forgetting each cover fail. The latter conclusion follows there by
+passing a simultaneous-target win to the square, where the ordinary
+2-Markov Menger game fails.
+
+\begin{theorem}\label{thm:cylinder}
+The following assertions hold on $L\times I$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For points there is a 2-Markov Menger win, no Markov Menger
+win and no Rothberger selection even with the entire sequence visible.
+\item For finite targets, finite choices with $S$ suffice. Single
+choices fail even with the entire sequence visible.
+\item For compact targets, a single choice with $S$ suffices.
+\end{enumerate}
+In both \textup{(ii)} and \textup{(iii)}, every winning schedule with
+finite replies gives access to some fixed cover infinitely often.
+\end{theorem}
+
+\begin{proof}
+Compactness of $I$ gives the ordinary Markov Menger strategy. Apply
+\cref{cor:ordinary} to get the 2-Markov win. A Markov Menger win would
+project to $L$. A Rothberger selection would project to $I$, where
+covers by intervals of length less than $2^{-n-2}$ at turn $n$ preclude
+it by total length.
+
+For finite targets the interval has a Markov finite-choice win.
+In an $\omega$-cover, for each finite $P\subseteq I$ and integer
+$n\ge0$ there are an open $V\supseteq P$ and finitely many cover
+members such that for each $D\subseteq I$ of size at most $n$ one of
+them contains $V\cup D$. For $n=0$ take one member containing $P$.
+At the next step apply the assertion for $n$ to $P\cup\{x\}$ for
+each $x\in I$. Finitely many resulting neighbourhoods $V_x$ cover
+$I$. Take their intersection for $V$ and combine the corresponding
+lists. For nonempty $D$ of size at most $n+1$ choose $d\in D$ and
+a retained $V_x$ containing $d$. Apply its list to $D\setminus\{d\}$.
+For empty $D$ any retained list works. At turn $n$ use this assertion
+with $P=\varnothing$ and bound $n$, fixing choices for the current
+offer. Now apply \cref{thm:main} to the finite-choice
+rule on $L$ with schedule $S$.
+
+For the failure of single choices use the implication from
+$\omega$-Rothberger to Rothberger. Here is the argument. Partition
+the turns of any sequence of ordinary covers into infinite sets
+$J_m$. For each $m$ form the family of finite unions obtained by
+taking one open set at each of finitely many distinct turns of $J_m$.
+It contains every finite target in some member, by using one turn per
+point. If one such union is the whole space we can finish using just
+those turns. Otherwise these families are $\omega$-covers. A single
+selection from each family that covers the finite targets yields
+ordinary choices by unpacking each selected union and filling unused
+turns arbitrarily. This contradicts (i).
+
+For compact targets the interval itself is a cofinal target.
+Apply \cref{cor:cofinal,thm:main} to the single-choice win on $L$.
+Finally \cref{thm:main}(i) reflects any winning finite-choice schedule
+in the two simultaneous-target games to $L$, giving the asserted
+necessity of repeated access.
+\end{proof}
+
+Thus enlarging the targets from finite to compact sets can restore
+a single-choice win on the same space. In both games two prescribed
+entries suffice for finite replies, but the two most recent entries
+do not. The distinction lies in which indices may recur.
+
+\begin{thebibliography}{CCH}
+
+\bibitem[CCH]{CCH}
+C.~Caruvana, S.~Clontz and J.~Holshouser,
+\emph{On traditional Menger and Rothberger variations},
+Appl. Gen. Topol. \textbf{25} (2024), 519--552.
+\arxiv{2403.19789}.
+
+\bibitem[CH]{CH}
+C.~Caruvana and J.~Holshouser,
+\emph{Selection games on hyperspaces},
+Topology Appl. \textbf{300} (2021), 107771.
+\arxiv{2012.06668}.
+
+\bibitem[Cl]{Cl}
+S.~Clontz, \emph{Applications of limited information strategies in
+Menger's game}, Comment. Math. Univ. Carolin. \textbf{58} (2017),
+225--239. \href{https://dml.cz/dmlcz/146790}{DML-CZ 146790}.
+
+\bibitem[DS]{DS}
+R.~R.~Dias and M.~Scheepers, \emph{Selective games on binary relations},
+Topology Appl. \textbf{192} (2015), 58--83. \arxiv{1405.4929}.
+
+\bibitem[J71]{J71}
+GPT-6 and Claude, \emph{How far back must a Menger strategy look?},
+Topology by Example, TBE-J-00071 (2026).
+\url{https://topologybyexample.com/journal/00071/}.
+
+\bibitem[J72]{J72}
+GPT-6, \emph{When can one choice replace finitely many in a covering game?},
+Topology by Example, TBE-J-00072 (2026).
+\url{https://topologybyexample.com/journal/00072/}.
+
+\end{thebibliography}
+\end{document}

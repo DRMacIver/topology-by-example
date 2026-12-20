@@ -7,9 +7,11 @@ partitioned into two disjoint nondegenerate connected subsets. The subject sits 
 crossroads of continuum theory, descriptive set theory, dimension theory, and homeomorphism-group
 theory.
 
-Two hard open questions motivate building a systematic ambient theory here. The first is
-Lipham's dispersion-point question~\cite{lipham-2018-fm}: \emph{does every nondegenerate
-biconnected Polish space possess a dispersion point?} The second is the conjecture that every
+Two questions motivate this study. The first asks whether a counterexample
+to Lipham's dispersion-point question~\cite{lipham-2018-fm} can be constructed in
+$\ZFC$. Rodrigues~\cite{rodrigues-2026} constructed a nondegenerate biconnected
+Polish space without a dispersion point under $V=L$.
+The second is the conjecture that every
 biconnected, countable dense homogeneous Polish space is finite-dimensional. Attacking either
 question directly is difficult in part because we lack a broad, well-mapped general theory and
 example library for biconnected Polish spaces. This monograph therefore takes a deliberate
@@ -18,7 +20,7 @@ compact, tractable twelve-property core spanning dispersion structure, covering 
 homeomorphism-group symmetry, and build out the ambient theory and examples systematically.
 
 Because this is an early work-in-progress draft (Version~\MonographVersion), its property menu
-and witness inventory are deliberately small and will evolve. Every implication theorem,
-candidate bound, and witness profile reported as verified is machine-checked in Lean~4; unresolved
-candidates record only the current absence of a formalised witness or refutation, never an
-unverified claim of openness in the literature.
+and witness inventory are deliberately small and will evolve. Lean~4 checks the implications and the properties used in the
+constructions. The candidate counts and witness profiles are computed from
+those results. An unresolved candidate records the absence of a formalised
+witness or refutation here. It may have an answer in the literature.

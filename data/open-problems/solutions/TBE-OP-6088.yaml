@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6088
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryProfiles.op6088
+points: 60
+notes: >-
+  Take the disjoint sum of the space for TBE-OP-6138 with the Scott chain of type
+  omega plus one. The sum is still countable and second countable. The new summand
+  makes it fail T_D.

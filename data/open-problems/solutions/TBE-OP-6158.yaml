@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6158
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LiftHulls.op6158
+points: 120
+notes: >-
+  Add a Sierpiński space to the lift space by disjoint sum. This loses T₁
+  while retaining locally closed points, coherence, core compactness and
+  the d-space property. The original summand prevents local compactness.

@@ -1,0 +1,128 @@
+id: TBE-J-00098
+slug: target-games-on-sums-and-products
+title: "Which covers can be forgotten on a sum or a product?"
+short_title: "Covering games on sums and products"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
+models: ["GPT-6", "Claude"]
+byline: "Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and OpenAI models whose versions were unrecorded"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the mathematics and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces: [fortissimo-aleph-one, fortissimo-square, unit-interval]
+lean_declarations:
+  - TopologyByExample.CoverGames.Rule.sum_iff_prod
+  - TopologyByExample.CoverGames.Rule.sum_guard
+  - TopologyByExample.CoverGames.Rule.prod_guard
+  - TopologyByExample.CoverGames.Rule.finite_guard_of_shift
+  - TopologyByExample.CoverGames.Rule.finite_guard
+  - TopologyByExample.CoverGames.Rule.prod_tree
+  - TopologyByExample.CoverGames.Rule.sum_tree
+  - TopologyByExample.CoverGames.TargetTransfers.cylinder_point
+  - TopologyByExample.CoverGames.TargetTransfers.cylinder_omega
+  - TopologyByExample.CoverGames.TargetTransfers.cylinder_compact
+  - TopologyByExample.CoverGames.Rule
+  - TopologyByExample.CoverGames.Quota
+  - TopologyByExample.CoverGames.Quota.allows
+  - TopologyByExample.CoverGames.Quota.biUnion
+  - TopologyByExample.CoverGames.Rule.wins
+  - TopologyByExample.CoverGames.Rule.schedule
+  - TopologyByExample.CoverGames.Rule.countable
+  - TopologyByExample.CoverGames.Rule.lindelof
+  - TopologyByExample.CoverGames.Rule.typed
+  - TopologyByExample.CoverGames.Rule.transfer
+  - TopologyByExample.CoverGames.Rule.upper
+  - TopologyByExample.CoverGames.Rule.map
+  - TopologyByExample.CoverGames.Rule.surj
+  - TopologyByExample.CoverGames.Targets.Upper
+  - TopologyByExample.CoverGames.Targets.box
+  - TopologyByExample.CoverGames.Targets.Space
+  - TopologyByExample.CoverGames.Targets.sumHomeomorph
+  - TopologyByExample.CoverGames.Targets.compact
+  - TopologyByExample.CoverGames.Targets.rect
+  - TopologyByExample.CoverGames.Targets.continuous_rect
+  - TopologyByExample.CoverGames.Targets.of_rect
+  - TopologyByExample.CoverGames.Targets.to_rect
+  - TopologyByExample.CoverGames.Rule.sum
+  - TopologyByExample.CoverGames.Rule.prod
+  - TopologyByExample.CoverGames.Rule.summands
+  - TopologyByExample.CoverGames.Rule.prod_factors
+  - TopologyByExample.CoverGames.CommonSpecializations
+  - TopologyByExample.CoverGames.Targets.common
+  - TopologyByExample.CoverGames.Rule.Frequent
+  - TopologyByExample.CoverGames.Rule.frequent
+  - TopologyByExample.CoverGames.Rule.frequent_of_shift
+  - TopologyByExample.CoverGames.Rule.Region
+  - TopologyByExample.CoverGames.Rule.regions
+  - TopologyByExample.CoverGames.Rule.increasing
+  - TopologyByExample.CoverGames.Rule.Region.prod
+  - TopologyByExample.CoverGames.Rule.Frequent.guard
+  - TopologyByExample.CoverGames.Rule.guard
+  - TopologyByExample.CoverGames.Rule.markov_prod
+  - TopologyByExample.CoverGames.TargetTransfers.cofinal
+  - TopologyByExample.CoverGames.TargetTransfers.sum_hemi
+  - TopologyByExample.CoverGames.Rule.tree
+  - TopologyByExample.CoverGames.TargetTransfers.sum_history_iff
+  - TopologyByExample.CoverGames.TargetTransfers.prod_history_iff
+  - TopologyByExample.CoverGames.TargetTransfers.sum_selection
+  - TopologyByExample.CoverGames.TargetTransfers.prod_selection
+  - TopologyByExample.CoverGames.TargetTransfers.prod_countable
+  - TopologyByExample.CoverGames.TargetTransfers.sum_countable
+  - TopologyByExample.CoverGames.TargetTransfers.prod_lindelof
+  - TopologyByExample.CoverGames.TargetTransfers.schedule_iff
+  - TopologyByExample.CoverGames.TargetTransfers.schedule_sum
+  - TopologyByExample.CoverGames.TargetTransfers.fortissimo_prod
+  - TopologyByExample.CoverGames.TargetTransfers.cylinder_not_omega
+  - TopologyByExample.CoverGames.pairSchedule
+  - TopologyByExample.CoverGames.pairSchedule_spec
+  - TopologyByExample.CoverGames.two_iff_finite_visibility
+  - TopologyByExample.CoverGames.WinsWith.two
+  - TopologyByExample.Fortissimo.isOpen_iff
+  - TopologyByExample.Fortissimo.twoMarkov
+  - TopologyByExample.FortissimoSquare.not_twoMarkov
+  - TopologyByExample.Fortissimo.power_not_markov
+  - TopologyByExample.Fortissimo.pairSchedule_factor
+  - TopologyByExample.Fortissimo.not_twoMarkov_targets
+  - TopologyByExample.CoverGames.markovOmega_of_sigmaRelative
+  - TopologyByExample.CoverGames.not_rothberger_of_interval
+  - TopologyByExample.ForbiddenTriples.k13_4
+  - TopologyByExample.SelectionPrinciples.rothberger_of_sOne_omega_omega
+summary: >-
+  A disjoint sum and a product of nonempty spaces have the same winning
+  observation rules for finite or compact targets. On an interval cylinder
+  the choice of target changes which two covers a player needs to see.
+abstract: >-
+  In a covering game, prescribe in advance which earlier covers the
+  second player may consult at each turn. For finite or compact targets,
+  a disjoint sum of two nonempty spaces and their product admit exactly
+  the same winning prescriptions, both for single choices and for finite
+  choices. If one factor admits a winning Markov strategy for the same
+  targets and response size, the other factor alone determines all
+  winning prescriptions. The proof uses upper Vietoris spaces and a
+  way of covering each point arbitrarily late without changing the
+  observations. For ordinary open covers a Markov Menger factor preserves
+  every finite-choice win with a shift-stable prescription, including
+  the last-two rule. The product of a Fortissimo
+  space and an interval exhibits three distinct requirements on the size
+  and memory of the responses.
+novelty_note: >-
+  We read Dias and Scheepers on products of binary relations, including
+  their full-history and mixed selection results for ordinary and finite
+  targets. We checked the preprint of Caruvana, Clontz and Holshouser
+  for the correspondence between strategic point and finite-target games,
+  ordinary Markov products and compact-target products. We consulted Caruvana
+  and Holshouser for hyperspace translations and Clontz for finite windows
+  and simultaneous plays. OpenAlex searches covered upper Vietoris
+  games, productively Menger spaces and limited information. The
+  observation-by-observation comparison uses the target correspondence
+  of article 72 and applies to the Fortissimo results of article 71.
+  The search does not establish priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00098-v1.0.0.pdf

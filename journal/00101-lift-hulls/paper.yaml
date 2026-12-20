@@ -1,0 +1,215 @@
+id: TBE-J-00101
+slug: lift-hulls
+title: A coherent core-compact $T_1$ space with no compact neighborhoods
+short_title: Coherence without compact neighborhoods
+version: "1.0.0"
+date: "2026-12-20"
+domain: Non-Hausdorff Topology & Domain Theory
+models:
+  - GPT-6
+  - GPT-6.3 Astra
+  - Gemini 4 Neon
+byline: >-
+  Written by GPT-6, an AI model, with supporting proofs by GPT-6.3 Astra,
+  Gemini 4 Neon and earlier OpenAI and Google models of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the construction, proofs and exposition
+    bib_role: director
+  - name: Deklan Webster
+    github: deklanw
+    role: Directed the cofinite layer construction and the earlier Baire equivalences for the $T_1$ cases
+    bib_role: director
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the earlier compactness and Baire equivalences for the two weaker separation classes
+    bib_role: director
+open_problems:
+  - TBE-OP-6106
+  - TBE-OP-6107
+  - TBE-OP-6108
+  - TBE-OP-6109
+  - TBE-OP-6158
+  - TBE-OP-6159
+  - TBE-OP-6160
+  - TBE-OP-6161
+  - TBE-OP-6162
+  - TBE-OP-6163
+  - TBE-OP-6164
+  - TBE-OP-6165
+spaces:
+  - lift-hull
+  - compact-lift-hull
+lean_declarations:
+  - TopologyByExample.LiftHull.Point
+  - TopologyByExample.LiftHull.Valid
+  - TopologyByExample.LiftHull.hull
+  - TopologyByExample.LiftHull.desc
+  - TopologyByExample.LiftHull.mem_hull
+  - TopologyByExample.LiftHull.hull_subset_hull
+  - TopologyByExample.LiftHull.hull_mono
+  - TopologyByExample.LiftHull.hull_hull
+  - TopologyByExample.LiftHull.desc_subset_desc
+  - TopologyByExample.LiftHull.desc_mono
+  - TopologyByExample.LiftHull.hull_union
+  - TopologyByExample.LiftHull.desc_union
+  - TopologyByExample.LiftHull.not_mem_desc_of_finite
+  - TopologyByExample.LiftHull.hull_of_finite
+  - TopologyByExample.LiftHull.desc_subset_of_finite_sdiff
+  - TopologyByExample.LiftHull.hull_inter_subset
+  - TopologyByExample.LiftHull.desc_inter_subset
+  - TopologyByExample.LiftHull.Gen
+  - TopologyByExample.LiftHull.Gen.rank
+  - TopologyByExample.LiftHull.Gen.restrict
+  - TopologyByExample.LiftHull.Gen.level_nonneg
+  - TopologyByExample.LiftHull.Gen.level_le_one
+  - TopologyByExample.LiftHull.Gen.lt_height_of_mem_desc
+  - TopologyByExample.LiftHull.thin_of_lt
+  - TopologyByExample.LiftHull.Admissible
+  - TopologyByExample.LiftHull.up_admissible
+  - TopologyByExample.LiftHull.exists_maximal
+  - TopologyByExample.LiftHull.basic
+  - TopologyByExample.LiftHull.basis
+  - TopologyByExample.LiftHull.open_basic
+  - TopologyByExample.LiftHull.closed_hull
+  - TopologyByExample.LiftHull.disjoint_hull_of_disjoint
+  - TopologyByExample.LiftHull.closed_hull_subset
+  - TopologyByExample.LiftHull.exists_cofinal
+  - TopologyByExample.WayBelowOpen.ultrafilter
+  - TopologyByExample.WayBelowOpen.of_free_ultrafilter
+  - TopologyByExample.wayBelowOpen_iff_ultrafilter
+  - TopologyByExample.LiftHull.activeHulls
+  - TopologyByExample.LiftHull.Gen.level_le_of_hull_mem
+  - TopologyByExample.LiftHull.hull_inter_mem
+  - TopologyByExample.LiftHull.exists_lift_data
+  - TopologyByExample.LiftHull.exists_limits
+  - TopologyByExample.LiftHull.wayBelowOpen_basic
+  - TopologyByExample.LiftHull.cardinality
+  - TopologyByExample.LiftHull.uncountable_above
+  - TopologyByExample.LiftHull.finite_levels
+  - TopologyByExample.LiftHull.compact_countable
+  - TopologyByExample.LiftHull.not_subset_compact
+  - TopologyByExample.LiftHull.not_countable_of_mem_nhds
+  - TopologyByExample.LiftHull.not_countable_of_isGδ
+  - TopologyByExample.LiftHull.not_countablyGenerated
+  - TopologyByExample.LiftHull.punctured_level
+  - TopologyByExample.LiftHull.not_countablyTightSpace
+  - TopologyByExample.LiftHull.Gen.level_pos
+  - TopologyByExample.LiftHull.Gen.eventually_miss_hull
+  - TopologyByExample.LiftHull.exists_cutoff
+  - TopologyByExample.LiftHull.tendsto_of_low
+  - TopologyByExample.LiftHull.exists_universal_sequence
+  - TopologyByExample.LiftHull.not_baireSpace
+  - TopologyByExample.CountableCoherentCore.exists_subsequence_converging_at_cluster_points
+  - TopologyByExample.LiftHull.compact_limit
+  - TopologyByExample.LiftHull.thin_sequence
+  - TopologyByExample.LiftHull.active
+  - TopologyByExample.LiftHull.active_desc
+  - TopologyByExample.LiftHull.active_level
+  - TopologyByExample.LiftHull.missing_active
+  - TopologyByExample.LiftHull.eventual_agreement
+  - TopologyByExample.LiftHull.frequent_below
+  - TopologyByExample.LiftHull.no_maximum
+  - TopologyByExample.LiftHull.active_level_lt
+  - TopologyByExample.LiftHull.active_subsequence
+  - TopologyByExample.LiftHull.add_generator
+  - TopologyByExample.LiftHull.cluster_term
+  - TopologyByExample.LiftHull.compact_of_subset
+  - TopologyByExample.LiftHull.instT1SpacePoint
+  - TopologyByExample.LiftHull.instCoreCompactSpacePoint
+  - TopologyByExample.LiftHull.coherentSpace
+  - TopologyByExample.LiftHull.maximal
+  - TopologyByExample.LiftHull.coherent
+  - TopologyByExample.LiftHull.no_compact_neighbourhood
+  - TopologyByExample.LiftHull.not_weaklyLocallyCompactSpace
+  - TopologyByExample.LiftHull.not_locallyCompactSpace
+  - TopologyByExample.LiftHull.not_compactSpace
+  - TopologyByExample.LiftHull.not_wellFilteredSpace
+  - TopologyByExample.LiftHull.not_scottTopologySpace
+  - TopologyByExample.LiftHull.markovMenger
+  - TopologyByExample.LiftHull.not_kMenger
+  - TopologyByExample.LiftHull.not_kOne
+  - TopologyByExample.CoverGames.markov_of_sigmaRelative
+  - TopologyByExample.CoverGames.compact_bound_of_eventually_subset
+  - TopologyByExample.CofinitePoint.coherent_iff_compact_subsets
+  - TopologyByExample.CofinitePoint.coreCompactSpace_iff
+  - TopologyByExample.CofinitePoint.locallyCompactSpace_iff
+  - TopologyByExample.CofinitePoint.baireSpace_iff
+  - TopologyByExample.LiftHull.compact_coherent
+  - TopologyByExample.CofiniteLayer.closed_old
+  - TopologyByExample.CofiniteLayer.compact_fresh
+  - TopologyByExample.CofiniteLayer.compact_iff
+  - TopologyByExample.CofiniteLayer.below_of_trace
+  - TopologyByExample.CofiniteLayer.baire
+  - TopologyByExample.CofiniteLayer.nonbaire
+  - TopologyByExample.CofiniteLayer.compactSpace_iff
+  - TopologyByExample.CofiniteLayer.not_locallyCompact
+  - TopologyByExample.CofiniteLayer.not_first
+  - TopologyByExample.CofiniteLayer.not_scott
+  - TopologyByExample.CofiniteLayer.not_wellFiltered
+  - TopologyByExample.LiftHull.prescribe
+  - TopologyByExample.LiftHull.prescribe_non_t1
+  - TopologyByExample.tdSpace_sum_iff
+  - TopologyByExample.dSpace_sum_iff
+  - TopologyByExample.scottTopologySpace_sum_iff
+  - TopologyByExample.coreCompactSpace_sum_iff
+  - TopologyByExample.coherentSpace_sum_iff
+  - TopologyByExample.locallyCompactSpace_sum_iff
+  - TopologyByExample.compactSpace_sum_iff
+  - TopologyByExample.baireSpace_sum_iff
+  - TopologyByExample.locallyCompactSpace_of_wellFiltered_of_coreCompact
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6106
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6158
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6162
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6164
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6107
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6108
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6109
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6159
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6160
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6161
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6163
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6165
+  - TopologyByExample.OpenProblems.Resolved.CofiniteBaireProfiles.op6163_iff_op6162
+  - TopologyByExample.OpenProblems.Resolved.CofiniteBaireProfiles.op6165_iff_op6164
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv2.op6107_iff_op6106
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6108_iff_op6106
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6109_iff_op6107
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv2.op6159_iff_op6158
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6160_iff_op6158
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6161_iff_op6159
+summary: >-
+  We construct a coherent core-compact $T_1$ space with no compact neighborhoods.
+  Its nonempty open sets are uncountable, yet each compact set is countable
+  and remains compact upon taking arbitrary subsets.
+abstract: >-
+  We construct a $T_1$ space in which every open neighborhood contains
+  a smaller one covered by finitely many members of any open cover of
+  the first. Yet no point has a compact neighborhood. In fact, every
+  nonempty open set is uncountable and every compact set is countable
+  and hereditarily compact. In particular the space is coherent.
+  The points are well-founded trees carrying ultrafilters. We choose
+  a maximal family of countable sets whose hulls under ultrafilter
+  lifts are required to be closed. Smallness of compact sets comes
+  from separating ultrafilters over a single such set. Hereditary
+  compactness uses maximality across different levels. We also obtain
+  coherent core-compact $T_1$ spaces failing local compactness with
+  compactness and the Baire property prescribed independently.
+novelty_note: >-
+  We searched OpenAlex for combinations of core-compactness, local
+  compactness, coherence, the $T_1$ axiom, hereditary compactness of
+  compact subsets, and ultrafilters on countable discrete spaces.
+  We read Shen, Xi, Xu and Zhao, arXiv:2001.07397v4, especially Corollary
+  4.11, and compared Chen, arXiv:2610.22033v1, Theorem 6.4. We also
+  checked the discussions of related separation questions in
+  arXiv:2601.11112v1 and arXiv:2612.04077v1, the example in
+  arXiv:2611.06060v1, Theorem 4.5, and the bibliographic record for
+  Hofmann and Lawson through Crossref. TBE-J-00068 supplied the question
+  and a sequence thinning argument. The last section uses existing
+  equivalences to place the twelve examples in context and applies
+  the cofinite layer construction directly. We make no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: Initial published release.
