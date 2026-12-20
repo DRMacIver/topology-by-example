@@ -678,18 +678,26 @@ def read_computations(c) -> dict[str, tuple[tuple[str, str, str, str], ...]]:
     return {sid: tuple(items) for sid, items in by_space.items()}
 
 
+_TRAIL_CARD = Trail(results=(NS + "card",))
+_TRAIL_POWER_MONO = Trail(results=("Cardinal.power_le_power_left",))
+_TRAIL_SUCC_LE = Trail(results=("Order.succ_le_iff",))
+_TRAIL_LT_SUCC = Trail(results=("Order.lt_succ_iff",))
+
+
 class Order:
     """Incremental transitive closure. A strict path beats any weak path."""
     def __init__(self):
         self.paths = {(k, k): (False, Trail()) for k in SYMBOLS}
         self.before = {k: [k] for k in SYMBOLS}
         self.after = {k: [k] for k in SYMBOLS}
+        self._strict_count = 0
 
     def copy(self) -> Order:
         new = Order.__new__(Order)
         new.paths = dict(self.paths)
         new.before = {k: list(v) for k, v in self.before.items()}
         new.after = {k: list(v) for k, v in self.after.items()}
+        new._strict_count = self._strict_count
         return new
 
     def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
@@ -702,24 +710,31 @@ class Order:
             raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {rev}")
         # (the hot loop of the cardinal tables: the lists are read as they grow)
         before = self.before
-        get, after_b = paths.get, self.after[b]
+        get = paths.get
+        after_b_items = [(y, *paths[b, y]) for y in self.after[b]]
+        added_strict = 0
         for x in tuple(before[a]):
             sx, px = paths[x, a]
             after_x = self.after[x]
             base = strict or sx
             px_proof = None
-            for y in after_b:
-                sy, py = paths[b, y]
+            for y, sy, py in after_b_items:
                 stronger = base or sy
                 old = get((x, y))
                 if old is None:
                     before[y].append(x)
                     after_x.append(y)
+                    if stronger:
+                        added_strict += 1
                 elif old[0] >= stronger:
                     continue
+                else:
+                    added_strict += 1
                 if px_proof is None:
                     px_proof = px + proof
                 paths[x, y] = stronger, px_proof + py
+        if added_strict:
+            self._strict_count += added_strict
 
     def compare(self, a: str, b: str) -> str:
         paths = self.paths
@@ -863,41 +878,52 @@ _RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.ri
 def _close(g: Order, unequal: list, todo: list) -> None:
     """Close ``g`` under the rules of the calculus (the reference for the Rust kernel's
     ``Calculus::close``, which applies the same steps in the same order)."""
+    paths = g.paths
+    pget = paths.get
+    add = g.add
+    symbols = tuple(SYMBOLS)
     while True:
-        state = (len(g.paths), sum(s for s, _ in g.paths.values()))
+        prev_len = len(paths)
+        prev_strict = g._strict_count
         for a, b, proof in unequal:
-            if (a, b) in g.paths:
-                g.add(a, b, proof + g.paths[a, b][1], True)
-            elif (b, a) in g.paths:
-                g.add(b, a, proof + g.paths[b, a][1], True)
-        if g.paths["aleph0", "card"][0]:
-            g.add("card", "size", g.paths["aleph0", "card"][1] + Trail(results=(NS + "card",)))
+            if (a, b) in paths:
+                add(a, b, proof + paths[a, b][1], True)
+            elif (b, a) in paths:
+                add(b, a, proof + paths[b, a][1], True)
+        if paths["aleph0", "card"][0]:
+            add("card", "size", paths["aleph0", "card"][1] + _TRAIL_CARD)
         for a, p in POWERS:
             for b, q in POWERS:
-                if (a, b) in g.paths and (p, q) not in g.paths:
-                    g.add(p, q, g.paths[a, b][1] + Trail(results=("Cardinal.power_le_power_left",)))
-        for k in SYMBOLS:
-            if (("c", k) in g.paths and ("uniformCharacter", k) in g.paths
-                    and ("uniformWeight", k) not in g.paths):
-                g.add("uniformWeight", k, g.paths["c", k][1] + g.paths["uniformCharacter", k][1])
-            if ("aleph0", k) in g.paths and ("size", k) in g.paths and ("card", k) not in g.paths:
-                g.add("card", k, g.paths["aleph0", k][1] + g.paths["size", k][1] + Trail(results=(NS + "card",)))
+                if (a, b) in paths and (p, q) not in paths:
+                    add(p, q, paths[a, b][1] + _TRAIL_POWER_MONO)
+        for k in symbols:
+            if (("c", k) in paths and ("uniformCharacter", k) in paths
+                    and ("uniformWeight", k) not in paths):
+                add("uniformWeight", k, paths["c", k][1] + paths["uniformCharacter", k][1])
+            if ("aleph0", k) in paths and ("size", k) in paths and ("card", k) not in paths:
+                add("card", k, paths["aleph0", k][1] + paths["size", k][1] + _TRAIL_CARD)
             for a, b in SUCCESSORS:
-                if (b, k) not in g.paths and g.paths.get((a, k), (False,))[0]:
-                    g.add(b, k, g.paths[a, k][1] + Trail(results=("Order.succ_le_iff",)))
-                if (k, a) not in g.paths and g.paths.get((k, b), (False,))[0]:
-                    g.add(k, a, g.paths[k, b][1] + Trail(results=("Order.lt_succ_iff",)))
+                if (b, k) not in paths:
+                    ak = pget((a, k))
+                    if ak is not None and ak[0]:
+                        add(b, k, ak[1] + _TRAIL_SUCC_LE)
+                if (k, a) not in paths:
+                    kb = pget((k, b))
+                    if kb is not None and kb[0]:
+                        add(k, a, kb[1] + _TRAIL_LT_SUCC)
         for a, b in _SMALL_STEPS:
-            if g.paths.get((a, "size"), (False,))[0]:
-                g.add(b, "size", g.paths[a, "size"][1])
-            if g.paths.get(("size", b), (False,))[0]:
-                g.add("size", a, g.paths["size", b][1])
+            as_ = pget((a, "size"))
+            if as_ is not None and as_[0]:
+                add(b, "size", as_[1])
+            sb = pget(("size", b))
+            if sb is not None and sb[0]:
+                add("size", a, sb[1])
         for rule, proof in todo:
-            if (rule.left, rule.right) not in g.paths and all(p in g.paths for p in rule.needs):
+            if (rule.left, rule.right) not in paths and all(p in paths for p in rule.needs):
                 for p in rule.needs:
-                    proof += g.paths[p][1]
-                g.add(rule.left, rule.right, proof)
-        if state == (len(g.paths), sum(s for s, _ in g.paths.values())):
+                    proof += paths[p][1]
+                add(rule.left, rule.right, proof)
+        if prev_len == len(paths) and prev_strict == g._strict_count:
             break
 
 

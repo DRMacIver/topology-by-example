@@ -2888,6 +2888,31 @@ def _occurrences(clauses: Sequence[GroundClause]) -> dict[tuple[str, str], list[
     return occurs
 
 
+def _occurrences_split(
+    clauses: Sequence[GroundClause],
+) -> tuple[dict[tuple[str, str], list[int]], dict[tuple[str, str], list[int]]]:
+    """Where each (subject, property) occurs positively vs negatively: clause indices in order."""
+    pos: dict[tuple[str, str], list[int]] = {}
+    neg: dict[tuple[str, str], list[int]] = {}
+    pget, nget = pos.get, neg.get
+    for j, (_, _, lits) in enumerate(clauses):
+        for s, p, v in lits:
+            k = (s, p)
+            if v:
+                at = pget(k)
+                if at is None:
+                    pos[k] = [j]
+                else:
+                    at.append(j)
+            else:
+                at = nget(k)
+                if at is None:
+                    neg[k] = [j]
+                else:
+                    at.append(j)
+    return pos, neg
+
+
 def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
                            target: Mapping[tuple[str, str], Derivation],
                            secondary: frozenset[str],
@@ -2897,8 +2922,12 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                            *,
                            clause_lens: Sequence[int] | None = None,
                            phase_blocked: Mapping[tuple[str, int], list[bool]] | None = None,
+                           phase_overrides: tuple[dict[int, GroundClause], list[int]] | None = None,
                            position: Mapping[str, int] | None = None,
                            subj_of: Mapping[str, str] | None = None,
+                           occurs_split: tuple[Mapping[tuple[str, str], Sequence[int]],
+                                               Mapping[tuple[str, str], Sequence[int]]] | None = None,
+                           unit_init: Sequence[int] | None = None,
                            ) -> dict[tuple[str, str], Derivation]:
     """A preferred derivation of each value of ``target`` (the result of unit propagation).
 
@@ -2920,14 +2949,23 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     (:func:`_occurrences` of ``clauses``) keeps count of that, so that a round looks only at the
     clauses whose values have just been assigned. The steps, and so the choices, are those of the
     full scans; values are assigned in the order a scan would first meet them.)"""
-    if occurs is None:
-        occurs = _occurrences(clauses)
+    if occurs_split is None and occurs is None:
+        occurs_split = _occurrences_split(clauses)
     if position is None:
         position = {p: i for i, p in enumerate(order)}
     n_pos = len(position)
     pos_get = position.get
     if clause_lens is None:
         clause_lens = [len(cl[2]) for cl in clauses]
+    if unit_init is None:
+        unit_init = [j for j, u in enumerate(clause_lens) if u == 1]
+
+    occ_pos = occurs_split[0] if occurs_split is not None else None
+    occ_neg = occurs_split[1] if occurs_split is not None else None
+    occ_pos_get = occ_pos.get if occ_pos is not None else None
+    occ_neg_get = occ_neg.get if occ_neg is not None else None
+    rank_get = STATUS_RANK.get
+    restated_ov, absent_ov = phase_overrides if phase_overrides is not None else (None, None)
 
     known: dict[tuple[str, str], Derivation] = dict(facts)
     depth: dict[tuple[str, str], int] = {k: 0 for k in facts}
@@ -2946,19 +2984,56 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
         unknown = list(clause_lens)
         if phase_blocked is not None:
             blocked = list(phase_blocked[(level, phase)])
+            if restated_ov:
+                for j, clause in restated_ov.items():
+                    blocked[j] = _phase_blocks(clause, threshold, phase, deferred)
+            if absent_ov:
+                for j in absent_ov:
+                    blocked[j] = True
         else:
             blocked = [
                 not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold and (phase or cl[0] not in deferred))
                 for cl in clauses
             ]
-        for k, d in known.items():
-            low = STATUS_RANK.get(d.status, -1) < threshold
-            for j, v in occurs.get(k, ()):
-                if not blocked[j]:
-                    if low or d.value == v:
+        init_ready: list[int] = list(unit_init)
+        init_append = init_ready.append
+        if occ_pos_get is not None:
+            for k, d in known.items():
+                if rank_get(d.status, -1) < threshold:
+                    for j in occ_pos_get(k, ()):
                         blocked[j] = True
-                    else:
-                        unknown[j] -= 1
+                    for j in occ_neg_get(k, ()):
+                        blocked[j] = True
+                elif d.value:
+                    for j in occ_pos_get(k, ()):
+                        blocked[j] = True
+                    for j in occ_neg_get(k, ()):
+                        if not blocked[j]:
+                            u = unknown[j] - 1
+                            unknown[j] = u
+                            if u == 1:
+                                init_append(j)
+                else:
+                    for j in occ_neg_get(k, ()):
+                        blocked[j] = True
+                    for j in occ_pos_get(k, ()):
+                        if not blocked[j]:
+                            u = unknown[j] - 1
+                            unknown[j] = u
+                            if u == 1:
+                                init_append(j)
+        else:
+            for k, d in known.items():
+                low = rank_get(d.status, -1) < threshold
+                for j, v in occurs.get(k, ()):
+                    if not blocked[j]:
+                        if low or d.value == v:
+                            blocked[j] = True
+                        else:
+                            u = unknown[j] - 1
+                            unknown[j] = u
+                            if u == 1:
+                                init_append(j)
         # for each value some step can assign: the least (key, clause index) with its derivation,
         # and the first clause giving such a step
         best: dict[tuple[str, str], tuple[tuple, int, Derivation]] = {}
@@ -3015,8 +3090,8 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                 st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
                 best[k] = (key, j, Derivation(target_v, st, tid, premises))
 
-        for j, u in enumerate(unknown):
-            if u == 1 and not blocked[j]:
+        for j in init_ready:
+            if not blocked[j] and unknown[j] == 1:
                 consider(j)
         while True:
             if len(known) == len(target):
@@ -3027,20 +3102,52 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             # in the order a scan of the clauses would first meet each value
             chosen = sorted((first[k], k) for k, (key, _, _) in best.items() if key[0] == least)
             ready: list[int] = []
-            for _, k in chosen:
-                _, _, d = best.pop(k)
-                del first[k]
-                known[k] = d
-                depth[k] = least
-                low = STATUS_RANK.get(d.status, -1) < threshold
-                for j, v in occurs.get(k, ()):
-                    if not blocked[j]:
-                        if low or d.value == v:
+            ready_append = ready.append
+            if occ_pos_get is not None:
+                for _, k in chosen:
+                    _, _, d = best.pop(k)
+                    del first[k]
+                    known[k] = d
+                    depth[k] = least
+                    if rank_get(d.status, -1) < threshold:
+                        for j in occ_pos_get(k, ()):
                             blocked[j] = True
-                        else:
-                            unknown[j] -= 1
-                            if unknown[j] == 1:
-                                ready.append(j)
+                        for j in occ_neg_get(k, ()):
+                            blocked[j] = True
+                    elif d.value:
+                        for j in occ_pos_get(k, ()):
+                            blocked[j] = True
+                        for j in occ_neg_get(k, ()):
+                            if not blocked[j]:
+                                u = unknown[j] - 1
+                                unknown[j] = u
+                                if u == 1:
+                                    ready_append(j)
+                    else:
+                        for j in occ_neg_get(k, ()):
+                            blocked[j] = True
+                        for j in occ_pos_get(k, ()):
+                            if not blocked[j]:
+                                u = unknown[j] - 1
+                                unknown[j] = u
+                                if u == 1:
+                                    ready_append(j)
+            else:
+                for _, k in chosen:
+                    _, _, d = best.pop(k)
+                    del first[k]
+                    known[k] = d
+                    depth[k] = least
+                    low = rank_get(d.status, -1) < threshold
+                    for j, v in occurs.get(k, ()):
+                        if not blocked[j]:
+                            if low or d.value == v:
+                                blocked[j] = True
+                            else:
+                                u = unknown[j] - 1
+                                unknown[j] = u
+                                if u == 1:
+                                    ready_append(j)
             for j in ready:
                 if not blocked[j] and unknown[j] == 1:
                     consider(j)
@@ -3053,6 +3160,9 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                     clause_lens: Sequence[int] | None = None,
                     subj_of: Mapping[str, str] | None = None,
                     packed_lits: Sequence[tuple[tuple[tuple[str, str], bool], ...]] | None = None,
+                    occurs_split: tuple[Mapping[tuple[str, str], Sequence[int]],
+                                        Mapping[tuple[str, str], Sequence[int]]] | None = None,
+                    unit_init: Sequence[int] | None = None,
                     ) -> tuple[dict, list[str]]:
     """Plain unit propagation in clause order: the derived values and the violated clauses.
 
@@ -3062,22 +3172,52 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
     its values is assigned; so only such clauses are visited, at the point the sweeps would reach
     them next (``occurs``, :func:`_occurrences` of ``clauses``, keeps the counts). The other visits
     would do nothing."""
-    if occurs is None:
-        occurs = _occurrences(clauses)
+    if occurs_split is None and occurs is None:
+        occurs_split = _occurrences_split(clauses)
     known: dict[tuple[str, str], Derivation] = dict(facts)
     problems: list[str] = []
     unknown = list(clause_lens) if clause_lens is not None else [len(cl[2]) for cl in clauses]
     satisfied = [False] * len(clauses)
-    occurs_get = occurs.get
-    for k, d in known.items():
-        dv = d.value
-        for j, v in occurs_get(k, ()):
-            if dv == v:
-                satisfied[j] = True
+    occ_pos = occurs_split[0] if occurs_split is not None else None
+    occ_neg = occurs_split[1] if occurs_split is not None else None
+    occ_pos_get = occ_pos.get if occ_pos is not None else None
+    occ_neg_get = occ_neg.get if occ_neg is not None else None
+    cand_pending: list[int] = list(unit_init) if unit_init is not None else [j for j, u in enumerate(unknown) if u <= 1]
+    cand_append = cand_pending.append
+    if occ_pos_get is not None:
+        for k, d in known.items():
+            if d.value:
+                for j in occ_pos_get(k, ()):
+                    satisfied[j] = True
+                for j in occ_neg_get(k, ()):
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
             else:
-                unknown[j] -= 1
+                for j in occ_neg_get(k, ()):
+                    satisfied[j] = True
+                for j in occ_pos_get(k, ()):
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
+    else:
+        occurs_get = occurs.get
+        for k, d in known.items():
+            dv = d.value
+            for j, v in occurs_get(k, ()):
+                if dv == v:
+                    satisfied[j] = True
+                else:
+                    u = unknown[j] - 1
+                    unknown[j] = u
+                    if u <= 1:
+                        cand_append(j)
     # this sweep's clauses still to visit (a heap of clause indices) and those of the next sweep
-    pending = [j for j, u in enumerate(unknown) if u <= 1 and not satisfied[j]]
+    pending = sorted({j for j in cand_pending if not satisfied[j] and unknown[j] <= 1})
     queued = set(pending)
     later: set[int] = set()
     known_get = known.get
@@ -3122,19 +3262,36 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                         )
                         st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
                         known[open_k] = Derivation(open_v, st, tid, premises)
-                        for q, w in occurs[open_k]:
-                            if satisfied[q]:
-                                continue
-                            if w == open_v:
+                        if occ_pos_get is not None:
+                            sat_list = occ_pos_get(open_k, ()) if open_v else occ_neg_get(open_k, ())
+                            dec_list = occ_neg_get(open_k, ()) if open_v else occ_pos_get(open_k, ())
+                            for q in sat_list:
                                 satisfied[q] = True
-                                continue
-                            unknown[q] -= 1
-                            if unknown[q] <= 1:
-                                if q <= j:
-                                    later.add(q)
-                                elif q not in queued:
-                                    queued.add(q)
-                                    heappush(pending, q)
+                            for q in dec_list:
+                                if not satisfied[q]:
+                                    u = unknown[q] - 1
+                                    unknown[q] = u
+                                    if u <= 1:
+                                        if q <= j:
+                                            later.add(q)
+                                        elif q not in queued:
+                                            queued.add(q)
+                                            heappush(pending, q)
+                        else:
+                            for q, w in occurs[open_k]:
+                                if satisfied[q]:
+                                    continue
+                                if w == open_v:
+                                    satisfied[q] = True
+                                    continue
+                                u = unknown[q] - 1
+                                unknown[q] = u
+                                if u <= 1:
+                                    if q <= j:
+                                        later.add(q)
+                                    elif q not in queued:
+                                        queued.add(q)
+                                        heappush(pending, q)
                 continue
             tid, status, lits = clauses[j]
             open_lit = None
@@ -3165,20 +3322,38 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                         if subj_of is not None else raw_premises
                     )
                     st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
-                    known[(s, p)] = Derivation(v, st, tid, premises)
-                    for q, w in occurs[(s, p)]:
-                        if satisfied[q]:
-                            continue
-                        if w == v:
+                    open_k = (s, p)
+                    known[open_k] = Derivation(v, st, tid, premises)
+                    if occ_pos_get is not None:
+                        sat_list = occ_pos_get(open_k, ()) if v else occ_neg_get(open_k, ())
+                        dec_list = occ_neg_get(open_k, ()) if v else occ_pos_get(open_k, ())
+                        for q in sat_list:
                             satisfied[q] = True
-                            continue
-                        unknown[q] -= 1
-                        if unknown[q] <= 1:
-                            if q <= j:
-                                later.add(q)
-                            elif q not in queued:
-                                queued.add(q)
-                                heappush(pending, q)
+                        for q in dec_list:
+                            if not satisfied[q]:
+                                u = unknown[q] - 1
+                                unknown[q] = u
+                                if u <= 1:
+                                    if q <= j:
+                                        later.add(q)
+                                    elif q not in queued:
+                                        queued.add(q)
+                                        heappush(pending, q)
+                    else:
+                        for q, w in occurs[open_k]:
+                            if satisfied[q]:
+                                continue
+                            if w == v:
+                                satisfied[q] = True
+                                continue
+                            u = unknown[q] - 1
+                            unknown[q] = u
+                            if u <= 1:
+                                if q <= j:
+                                    later.add(q)
+                                elif q not in queued:
+                                    queued.add(q)
+                                    heappush(pending, q)
         pending = sorted(later)
         queued = set(pending)
         later = set()
@@ -3570,13 +3745,17 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     if entry is None:
         entry = c._combine_cache[cache_key] = _python_clause_set(
             c, axioms, operator, arg_roles, induced, subject, est_r, est_by_role)
-    clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
+    clauses, occ_bundle, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
+    occurs_split = (occ_bundle[0], occ_bundle[1])
+    unit_init = occ_bundle[2]
     known, problems = _unit_propagate(
-        facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
+        facts, clauses, None, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
+        occurs_split=occurs_split, unit_init=unit_init,
     )
     best = _preferred_derivations(
-        facts, clauses, known, secondary, (), deferred, occurs,
-        clause_lens=clause_lens, phase_blocked=phase_blocked, position=position, subj_of=subj_of,
+        facts, clauses, known, secondary, (), deferred, None,
+        clause_lens=clause_lens, phase_blocked=phase_blocked,
+        position=position, subj_of=subj_of, occurs_split=occurs_split, unit_init=unit_init,
     )
     row = Row(subject)
     for (s, p), d in known.items():
@@ -3598,8 +3777,9 @@ LAZY_ROWS = hasattr(_query, "RowResult")
 
 def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
     """The structures the reference implementation uses for these clauses."""
-    occurs = _occurrences(clauses)
+    occurs_split = _occurrences_split(clauses)
     clause_lens = [len(cl[2]) for cl in clauses]
+    unit_init = [j for j, u in enumerate(clause_lens) if u <= 1]
     packed_lits = [tuple([((s, p), v) for s, p, v in cl[2]]) for cl in clauses]
     secondary = frozenset(c.secondary_properties)
     position = {p: i for i, p in enumerate(c.property_order)}
@@ -3611,7 +3791,7 @@ def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozen
         by_rank = [r < threshold for r in ranks]
         phase_blocked[(level, 1)] = by_rank
         phase_blocked[(level, 0)] = [b or d for b, d in zip(by_rank, in_deferred)]
-    return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+    return occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, secondary, deferred, position
 
 
 def _phase_blocks(clause: GroundClause, threshold: int, phase: int, deferred: frozenset[str]) -> bool:
@@ -3683,7 +3863,7 @@ def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, ar
             cache[of_all] = (clauses, varying, of_space, *_python_structures(c, clauses, deferred))
         shared = cache[of_all]
         if operator is not None and shared is not None:
-            clauses, varying, of_space, occurs, clause_lens, packed_lits, phase_blocked, *rest = shared
+            clauses, varying, of_space, occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, *rest = shared
             more: list[GroundClause] = []
             varying = list(varying)
             all_established = {role: everything for role in ("_r", *arg_roles)}
@@ -3692,18 +3872,56 @@ def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, ar
                 if t.conditions:
                     varying.append((t, True, len(clauses) + len(more), len(ground)))
                 more += ground
-            occurs_more, lens_more, packed_more, blocked_more, *_ = _python_structures(c, more, deferred)
-            occurs = dict(occurs)
+            (pos_more, neg_more), lens_more, packed_more, blocked_more, unit_more, *_ = _python_structures(c, more, deferred)
             n = len(clauses)
-            for k, ats in occurs_more.items():
-                occurs[k] = occurs.get(k, []) + [(n + j, v) for j, v in ats]
-            shared = (clauses + more, varying, of_space, occurs, clause_lens + lens_more,
+            occ_pos = dict(occurs_split[0])
+            for k, js in pos_more.items():
+                occ_pos[k] = occ_pos.get(k, []) + [n + j for j in js]
+            occ_neg = dict(occurs_split[1])
+            for k, js in neg_more.items():
+                occ_neg[k] = occ_neg.get(k, []) + [n + j for j in js]
+            shared = (clauses + more, varying, of_space, (occ_pos, occ_neg), clause_lens + lens_more,
                       packed_lits + packed_more,
-                      {at: blocked + blocked_more[at] for at, blocked in phase_blocked.items()}, *rest)
+                      {at: blocked + blocked_more[at] for at, blocked in phase_blocked.items()},
+                      unit_init + [n + j for j in unit_more], *rest)
     except KeyError:
         shared = None
     cache[key] = shared
     return shared
+
+
+class _LazyPhaseBlocked:
+    """Per-(level, phase) blocked-clause vectors derived lazily from a shared base + small overrides."""
+
+    __slots__ = ("_base", "_restated", "_absent", "_deferred", "_cache")
+
+    def __init__(self, base: Mapping[tuple[str, int], list[bool]], restated: dict[int, GroundClause],
+                 absent: list[int], deferred: frozenset[str]) -> None:
+        self._base = base
+        self._restated = restated
+        self._absent = absent
+        self._deferred = deferred
+        self._cache: dict[tuple[str, int], list[bool]] = {}
+
+    def __getitem__(self, key: tuple[str, int]) -> list[bool]:
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        level, phase = key
+        threshold = STATUS_RANK[level]
+        blocked = list(self._base[key])
+        if self._restated:
+            deferred = self._deferred
+            for j, clause in self._restated.items():
+                blocked[j] = _phase_blocks(clause, threshold, phase, deferred)
+        if self._absent:
+            for j in self._absent:
+                blocked[j] = True
+        self._cache[key] = blocked
+        return blocked
+
+    def items(self):
+        return [(key, self[key]) for key in self._base]
 
 
 def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None, arg_roles: Sequence[str],
@@ -3718,8 +3936,11 @@ def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None
     if shared is None:
         clauses = _python_ground(c, axioms, operator, arg_roles, induced, subject, est_r, est_by_role)
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
-        return (clauses, *_python_structures(c, clauses, deferred))
-    clauses, varying, of_space, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = shared
+        occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, secondary, deferred, position = (
+            _python_structures(c, clauses, deferred)
+        )
+        return clauses, (*occurs_split, unit_init), clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+    clauses, varying, of_space, occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, secondary, deferred, position = shared
     absent: list[int] = []
     restated: dict[int, GroundClause] = {}
     for t, transfer, start, n in varying:
@@ -3742,18 +3963,19 @@ def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None
             absent.append(j)
             restated.pop(j, None)
     if absent or restated:
-        clauses = list(clauses)
-        clause_lens = list(clause_lens)
-        phase_blocked = {at: list(blocked) for at, blocked in phase_blocked.items()}
-        for j, clause in restated.items():
-            clauses[j] = clause
-            for (level, phase), blocked in phase_blocked.items():
-                blocked[j] = _phase_blocks(clause, STATUS_RANK[level], phase, deferred)
-        for j in absent:
-            clause_lens[j] = _NO_CLAUSE
-            for blocked in phase_blocked.values():
-                blocked[j] = True
-    return clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+        if restated:
+            clauses = list(clauses)
+            for j, clause in restated.items():
+                clauses[j] = clause
+        if absent:
+            clause_lens = list(clause_lens)
+            for j in absent:
+                clause_lens[j] = _NO_CLAUSE
+            if unit_init:
+                absent_set = set(absent)
+                unit_init = [j for j in unit_init if j not in absent_set]
+        phase_blocked = _LazyPhaseBlocked(phase_blocked, restated, absent, deferred)
+    return clauses, (*occurs_split, unit_init), clause_lens, packed_lits, phase_blocked, secondary, deferred, position
 
 
 #: how many grounded theories :func:`_combine` keeps (each is a few megabytes, and grounding one

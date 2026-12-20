@@ -234,19 +234,26 @@ _SINGLETON_TEMPLATES = frozenset({"index.html", "slice.html", "bibliography.html
                                     "problems_resolved.html", "implications.html", "list_spaces.html",
                                     "list_theorems.html", "list_glossary.html", "cardinals.html"})
 _HEAVY_TEMPLATES = frozenset({"family.html", "property.html", "glossary.html", "problems_domain.html"})
+_MEDIUM_TEMPLATES = frozenset({"space.html"})
 
 
 def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
     """Chunks of page indices ordered heaviest-first (LPT) so slow pages (studies, families,
-    properties) are distributed across workers instead of clustering on one worker at the tail."""
+    properties, spaces) are distributed across workers instead of clustering on one worker at the tail."""
     singletons = [[i] for i in range(stop) if specs[i][1] in _SINGLETON_TEMPLATES]
     heavy = [i for i in range(stop) if specs[i][1] in _HEAVY_TEMPLATES]
+    medium = [i for i in range(stop) if specs[i][1] in _MEDIUM_TEMPLATES]
     light = [i for i in range(stop)
-             if specs[i][1] not in _SINGLETON_TEMPLATES and specs[i][1] not in _HEAVY_TEMPLATES]
+             if specs[i][1] not in _SINGLETON_TEMPLATES
+             and specs[i][1] not in _HEAVY_TEMPLATES
+             and specs[i][1] not in _MEDIUM_TEMPLATES]
     chunks: list[list[int]] = list(singletons)
     if heavy:
         hsize = max(1, min(8, (len(heavy) + jobs * 4 - 1) // (jobs * 4)))
         chunks.extend(heavy[i:i + hsize] for i in range(0, len(heavy), hsize))
+    if medium:
+        msize = max(1, min(64, (len(medium) + jobs * 8 - 1) // (jobs * 8)))
+        chunks.extend(medium[i:i + msize] for i in range(0, len(medium), msize))
     if light:
         lsize = max(1, min(256, max(1, len(light) // (jobs * 8))))
         chunks.extend(light[i:i + lsize] for i in range(0, len(light), lsize))
