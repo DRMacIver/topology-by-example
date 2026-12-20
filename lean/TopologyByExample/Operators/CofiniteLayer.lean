@@ -28,8 +28,10 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample
 
+universe u v
+
 /-- The extension of X by a set Y meeting every nonempty open in a cofinite set. -/
-inductive CofiniteLayer (X Y : Type) where
+inductive CofiniteLayer (X : Type u) (Y : Type v) where
   /-- A point of the closed copy of X. -/
   | old (x : X)
   /-- A point of the open cofinite subspace. -/
@@ -37,7 +39,7 @@ inductive CofiniteLayer (X Y : Type) where
 
 namespace CofiniteLayer
 
-variable {X Y : Type} [TopologicalSpace X]
+variable {X : Type u} {Y : Type v} [TopologicalSpace X]
 
 instance : TopologicalSpace (CofiniteLayer X Y) where
   IsOpen U := IsOpen (old ⁻¹' U) ∧ (U = ∅ ∨ (fresh ⁻¹' U)ᶜ.Finite)
@@ -60,7 +62,8 @@ instance : TopologicalSpace (CofiniteLayer X Y) where
     exact Or.inr (((hS U hU).2.resolve_left (ne_empty_iff_nonempty.mpr ⟨x, hxU⟩)).subset
       (compl_subset_compl.mpr (preimage_mono (subset_sUnion_of_mem hU))))
 
-private theorem misses_finite {U : Set (CofiniteLayer X Y)} (ho : IsOpen U) (hn : U.Nonempty) :
+/-- A nonempty open set omits only finitely many new points. -/
+theorem misses_finite {U : Set (CofiniteLayer X Y)} (ho : IsOpen U) (hn : U.Nonempty) :
     (fresh ⁻¹' U)ᶜ.Finite :=
   ho.2.resolve_left hn.ne_empty
 
@@ -75,10 +78,12 @@ instance [T1Space X] : T1Space (CofiniteLayer X Y) where
       | fresh _ => simp [preimage]
     · cases z <;> simp [preimage]
 
-private def enlarge (V : Set X) : Set (CofiniteLayer X Y) :=
+/-- Add the full fresh layer to the image of a set. -/
+def enlarge (V : Set X) : Set (CofiniteLayer X Y) :=
   (old '' V) ∪ range fresh
 
-private theorem open_enlarge {V : Set X} (h : IsOpen V) :
+/-- Enlarging an open set gives an open set in the extension. -/
+theorem open_enlarge {V : Set X} (h : IsOpen V) :
     IsOpen (enlarge V : Set (CofiniteLayer X Y)) := by
   refine ⟨?_, Or.inr ?_⟩
   · simpa [enlarge, preimage] using h

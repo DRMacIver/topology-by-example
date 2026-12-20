@@ -1403,6 +1403,7 @@ public import TopologyByExample.Theorems.CoherentGap
 public import TopologyByExample.Theorems.CoherentGapWedge
 public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.CoherentLimitsExamples
+public import TopologyByExample.Theorems.FirstScottSobriety
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
