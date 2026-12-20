@@ -1,23 +1,24 @@
 id: TBE-J-00087
 slug: twisted-paths
-title: Where can paths go in a perfectly normal continuum?
-short_title: Twisted paths and circle fibres
-version: "1.0.0"
-date: "2026-12-19"
-domain: Set-Theoretic Topology
+title: "Path Components and Suslinian Fibres in Locally Connected Perfectly Normal Continua"
+short_title: "Path components and Suslinian fibres"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Set-Theoretic Topology"
 models:
-  - GPT-6
-  - Gemini
-  - Claude
-byline: >-
-  Written by GPT-6, an AI model, with earlier proofs by OpenAI, Gemini and
-  Claude models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Gemini"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Gemini, and Claude"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the twisted disk construction, the crossing criterion, the supporting proofs and their extensions
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the twisted disk construction, the crossing criterion, and the Lean 4 formalisation"
 open_problems: []
-spaces: [circle, sphere]
+spaces:
+  - circle
+  - sphere
 lean_declarations:
   - TopologyByExample.TwistedDisk.sphere_alternatives
   - TopologyByExample.TwistedDisk.SphereResolution
@@ -102,40 +103,53 @@ lean_declarations:
   - TopologyByExample.Crossing.secondCountable_of_suslinian
   - TopologyByExample.Crossing.crossings_of_suslinian_fibres
 summary: >-
-  Under the continuum hypothesis a locally connected perfectly normal
-  continuum admits a continuous surjection onto the two-sphere whose
-  fibres are its path components, some points and some circles.
-  The open colouring axiom rules out such a map.
-  Countable sets meeting the nondegenerate subcontinua of individual
-  fibres explain why.
+  Under the continuum hypothesis, constructs a locally connected perfectly normal
+  continuum mapping onto the two-sphere whose path components are precisely its
+  point and circle fibres; under the open colouring axiom, rules out such a map
+  via a general local path connectedness criterion for maps with Suslinian fibres
+  or countable transversals.
 abstract: >-
-  Under the continuum hypothesis we construct a locally connected
-  perfectly normal continuum mapping onto the two-sphere. Its path
-  components are precisely the fibres, each a point or a circle, with
-  both kinds present. The open colouring axiom rules out such a map.
-  Indeed, under this axiom a locally connected perfectly normal compact
-  Hausdorff space is locally path connected if it admits a continuous
-  map to a metrizable space such that in each fibre a countable set
-  meets every nondegenerate subcontinuum. We prove a more general
-  criterion for Suslinian fibres and show how Martin's axiom at
-  $\aleph_1$ removes the remaining countability hypothesis on their
-  subcontinua.
+  We investigate the path-component structure of locally connected, perfectly normal
+  compact Hausdorff spaces from both sides of independence. Under the continuum
+  hypothesis $\mathsf{CH}$, we construct a locally connected, perfectly normal
+  continuum $X$ together with a continuous surjection $p : X \to S^2$ whose path
+  components are precisely the fibres of $p$, each of which is either a singleton or
+  homeomorphic to the unit circle $\mathbb{T}$, with both types occurring. The space
+  is obtained by blowing up a set of interior points of the closed unit disk into
+  circles with radially twisted direction coordinates chosen along an $\omega_1$-enumeration
+  of nonconstant planar paths and closed subsets, and then collapsing the boundary
+  circle to a point. In the opposite direction, we prove under Todorčević's open
+  colouring axiom $\mathsf{OCA}$ that no such map exists. More generally, under
+  $\mathsf{OCA}$, a compact Hausdorff, locally connected, perfectly normal space $X$
+  is locally path connected whenever it admits a continuous map $p : X \to Y$ to a
+  metrizable space such that every fibre of $p$ is Suslinian and every
+  subcontinuum of every fibre is second countable—a
+  condition satisfied in particular whenever each fibre has a countable transversal
+  (such as fibres admitting piecewise light real-valued maps with countable level sets
+  on a dense set of heights). Assuming $\mathsf{OCA} + \mathsf{MA}(\aleph_1)$, the
+  Suslinian fibre condition alone suffices.
 novelty_note: >-
-  We searched zbMATH Open, Crossref and OpenAlex for locally connected
-  perfectly normal continua, Suslinian fibres and light maps. Gruenhage’s
-  earlier example under the continuum hypothesis is described in §4 of
-  Nyikos’s Classic Problems III. We checked that account and the
-  bibliographic record, without comparing the original construction.
-  We checked Kunen’s account of Filippov’s construction and his
-  three-neighbourhood argument, the weight and metrizability results of
-  Banakh, Fedorchuk, Nikiel and Tuncali, and Lum’s review of Minc’s
-  example. The paper pairs a twisted disk with a crossing argument and
-  isolates the case in which open colouring alone suffices. It makes
-  no priority claim and leaves Mary Ellen Rudin’s general consistency
-  question, recorded by Gruenhage in Open Problems in Topology (1990),
-  Question 2.3, open.
+  Under the continuum hypothesis, Gruenhage (1990) constructed a locally connected
+  perfectly normal continuum that is not arcwise connected (see also Nyikos, *Classic
+  Problems III*, §4). The present paper builds a twisted-disk continuum over $S^2$
+  whose path components are precisely its point and circle fibres, adapting the
+  direction coordinates of Filippov's construction as presented by Kunen (2008), and
+  pairs it with a crossing criterion under $\mathsf{OCA}$ (and
+  $\mathsf{OCA} + \mathsf{MA}(\aleph_1)$) establishing local path connectedness in
+  the presence of maps with Suslinian fibres or countable transversals. The positive
+  argument adapts Kunen's three-neighbourhood overlap method and relates to the
+  weight and metrizability results of Banakh, Fedorchuk, Nikiel, and Tuncali (2009)
+  as well as Minc's (1984) Suslinian continuum without a countable transversal. Mary
+  Ellen Rudin's general consistency question on the metrizability of locally connected
+  perfectly normal compacta (Gruenhage, *Open Problems in Topology*, 1990,
+  Question 2.3; TBE-OP-0399) remains open. No priority claim is made beyond the
+  checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00087-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00087-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00087-v1.0.0.pdf"

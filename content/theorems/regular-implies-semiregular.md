@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [regular]
 conclusion: semiregular
 status: lean
-lean: instance
+lean: TopologyByExample.semiregularSpace_of_regularSpace
 cross_ids:
   pi-base: [T000155]
 ---

@@ -6,13 +6,13 @@
 
 \title[An Abelian Group Not Minimizable Modulo Compact]{An Abelian Group Not Minimizable Modulo Compact}
 \author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
-\date{17 December 2026}
+\date{20 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that not every abelian group is minimizable modulo compact: there exists an abelian group $G$ that is not algebraically isomorphic to $H / K$ for any minimal abelian Hausdorff topological group $H$ and compact subgroup $K \le H$. Specifically, let $I = \pow{\T^{\N}}$ (of cardinality $2^{\cont}$) and let $G$ be the torsion subgroup of the product $\T^I$ of $|I|$ copies of the circle group $\T$. Because $G$ is divisible and has cardinality strictly greater than $|\T^{\N}| = \cont$, every point-separating subgroup $B$ of the abstract character group $\Hom(G, \T)$ is both uncountable and torsion-free, and therefore admits a surjective homomorphism $q : B \to \Q$. We show that this property obstructs minimizability modulo compact for any torsion abelian group $G$: if $G \cong H / K$ with $H$ minimal abelian Hausdorff and $K \le H$ compact, then by the Prodanov--Stoyanov theorem $H$ embeds densely into its compact completion $C$, the continuous characters of $C$ vanishing on $K$ yield a point-separating subgroup $B \le \Hom(G, \T)$ embedded in the Pontryagin dual $\widehat{C}$, and extending $q : B \to \Q$ to a homomorphism $p : \widehat{C} \to \Q$ produces a nontrivial closed annihilator $N = (\ker p)^\perp \le C$ that meets $H$ trivially, contradicting the minimality of $H$. This answers Question~2.3 of Dikranjan, He, and Peng (2024) in the negative.
 \end{abstract}
-\JournalMasthead{TBE-J-00058}{1.0.1}{2026-12-17}
+\JournalMasthead{TBE-J-00058}{1.0.2}{2026-12-20}
 \maketitle
 \JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0887}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00058/}. CC BY 4.0.}
 
@@ -35,7 +35,7 @@ Let $\T = \{z \in \mathbb{C} : |z| = 1\}$ be the circle group, let $I = \pow{\T^
 The proof proceeds in three short steps. In \cref{sec:prelim} we recall the Prodanov--Stoyanov theorem, the standard closed-subgroup non-minimality criterion for dense subgroups, and the basic character-separation properties of compact Hausdorff abelian groups, together with an elementary lemma showing that every uncountable torsion-free abelian group maps onto $\Q$. In \cref{sec:obstruction} we prove a general obstruction (\cref{thm:obstruction}): a torsion abelian group $G$ cannot be minimizable modulo compact if every point-separating subgroup of its abstract character group $\Hom(G, \T)$ surjects onto $\Q$. Finally, in \cref{sec:counterexample} we verify that the torsion subgroup $G$ of $\T^I$ satisfies this hypothesis and deduce \cref{thm:main}.
 
 \begin{remark}[Literature status]
-\Cref{thm:main} settles in the negative Question~2.3 (\TbeOp{0887}) of Dikranjan, He, and Peng~\cite{DHP2024}. The argument rests on classical results in the theory of minimal abelian groups due to Stephenson~\cite{Stephenson1971}, Banaschewski~\cite{Banaschewski1974}, and Prodanov and Stoyanov~\cite{ProdanovStoyanov1984} (see~\cite{DPS1990}). The counterexample and character-extension obstruction were developed with GPT-6 and contributed by Evgenii Pavlov. Literature searches through 2026 located no prior published resolution of Question~2.3 of~\cite{DHP2024}; no priority claim is made beyond the checked references.
+\Cref{thm:main} settles in the negative Question~2.3 (\TbeOp{0887}) of Dikranjan, He, and Peng~\cite{DHP2024}. The argument rests on classical results in the theory of minimal abelian groups due to Stephenson~\cite{Stephenson1971}, Banaschewski~\cite{Banaschewski1974}, and Prodanov and Stoyanov~\cite{ProdanovStoyanov1984} (see~\cite{DPS1990}). Literature searches through 2026 located no prior published resolution of Question~2.3 of~\cite{DHP2024}; no priority claim is made beyond the checked references.
 \end{remark}
 
 \section{Preliminaries}\label{sec:prelim}

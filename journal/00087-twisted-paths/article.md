@@ -1,81 +1,31 @@
-Suppose a continuous map takes a compact connected space onto the
-sphere. Pick a point over the north pole and another over the south
-pole. Could the space be locally connected, yet offer no path between
-these two points?
+By the Hahn–Mazurkiewicz theorem, every locally connected metrizable continuum is locally path connected, and in particular path connected. Once metrizability is weakened to perfect normality, however, the connection between local connectedness and the existence of paths becomes sensitive to set-theoretic axioms. Under the continuum hypothesis ($\mathsf{CH}$), Gary Gruenhage constructed a locally connected, perfectly normal continuum that fails to be arcwise connected, while Mary Ellen Rudin asked whether it is consistent that every locally connected, perfectly normal compact Hausdorff space is metrizable (recorded by Gruenhage in *Open Problems in Topology*, 1990, Question 2.3; TBE-OP-0399).
 
-Under the continuum hypothesis we can make it much harder to travel
-than that. **Every path stays over a single point of the sphere.**
-There are still paths to take. Over some points we have a whole
-circle to walk around. Over the others we have just one point.
-Those are exactly the path components, and the space is locally
-connected, Hausdorff and perfectly normal.
+In this paper we pin down an exact boundary between $\mathsf{CH}$ and Todorčević's open colouring axiom ($\mathsf{OCA}$) using continuous maps onto metrizable spaces whose fibres have simple continuum structure. Under $\mathsf{CH}$, a locally connected perfectly normal continuum can map onto the two-sphere $S^2$ in such a way that *every* continuous path stays trapped inside a single fibre—each fibre being either a point or a circle—whereas under $\mathsf{OCA}$ no such configuration can exist.
 
-Gary Gruenhage had already shown under the continuum hypothesis
-that even a locally connected perfectly normal continuum can fail
-to be arcwise connected. Here the extra information about what
-the path components look like makes it possible to ask a precise
-question in the other direction. The open colouring axiom rules
-out this arrangement of points and circles.
+### Main results
 
-## How to stop a path
+We establish a sharp dichotomy for maps onto the two-sphere together with a general positive criterion for local path connectedness:
 
-Begin with a closed disk. At one interior point $p$, replace the
-point by a circle of directions. On the rest of the disk a point
-$q$ has a prescribed direction
-$$
-                 u_p(|q-p|)\frac{q-p}{|q-p|},
-$$
-where $u_p$ is a continuous rotation depending on the distance.
-Think of this as a coordinate which has to vary continuously along
-a path. Exactly at $p$ the coordinate is free.
+1. **Independence of point-and-circle sphere resolutions.** Consider the assertion that there exist a locally connected, perfectly normal continuum $X$ and a continuous surjection $p : X \to S^2$ whose path components are precisely the fibres of $p$, with every fibre either a singleton or homeomorphic to the unit circle $\mathbb{T}$, and both types occurring. We prove that $\mathsf{CH}$ implies this assertion, while $\mathsf{OCA}$ implies its negation. In the $\mathsf{CH}$ example, $X$ fails to be path connected, locally path connected, or metrizable; in the $\mathsf{OCA}$ direction, it already suffices to require that $p$ be constant on paths and have point or circle fibres.
+2. **Local path connectedness from Suslinian fibres under $\mathsf{OCA}$.** Assume $\mathsf{OCA}$, and let $X$ be a compact Hausdorff, locally connected, perfectly normal space admitting a continuous map $p : X \to Y$ to a metrizable space. Then $X$ is locally path connected under any of the following fibrewise conditions:
+   - every fibre of $p$ is *Suslinian* (every pairwise disjoint family of nondegenerate subcontinua of the fibre is countable) and every subcontinuum of every fibre is second countable;
+   - every fibre of $p$ has a *countable transversal* (a countable subset meeting every nondegenerate subcontinuum of the fibre);
+   - every fibre of $p$ admits a continuous light map to $\mathbb{R}$ with countable level sets on a dense set of heights (or is covered by countably many closed sets each admitting such a map).
+3. **Removing the subcontinuum base hypothesis under $\mathsf{MA}(\aleph_1)$.** Under $\mathsf{OCA} + \mathsf{MA}(\aleph_1)$, the Suslinian fibre hypothesis alone implies that $X$ is locally path connected.
 
-Given a proposed nonconstant trip through $p$, choose the rotation so that
-in every short time window around a suitable visit, the coordinate
-off $p$ comes arbitrarily close to every direction. What value
-could we give it at the visit itself? Even allowing a pause at
-$p$ does not help. Use a boundary point of the set of times
-spent there, taking the boundary within the time interval.
+### How the proof works
 
-Under the continuum hypothesis we can assign a different centre
-to every proposed nonconstant trip meeting the interior. Each
-rotation can also be asked to pass countably many other tests.
-These govern how closed sets approach the circle, and they are
-what gives perfect normality. Collapsing the boundary turns the
-disk into a sphere.
+The two halves of the paper combine a twisted geometric blow-up with a Baire-category and open-colouring reduction to metrizable quotients.
 
-## Why a circle matters
+1. **Twisted direction coordinates under $\mathsf{CH}$.** Starting from the closed unit disk $D \subseteq \mathbb{C}$, we blow up an interior point $p$ into a circle of directions by adjoining a continuous coordinate $z_p \in \mathbb{T}$ constrained away from $p$ by
+   $$
+   d_p(q) = u_p(|q-p|)\,\frac{q-p}{|q-p|},
+   $$
+   where $u_p : (0,\infty) \to \mathbb{T}$ is a continuous radial rotation. By choosing $u_p$ to spiral arbitrarily rapidly along a sequence of radii tending to $0$, a single rotation can force $d_p$ to accumulate on every point of $\mathbb{T}$ along any prescribed countable family of sets accumulating at $p$. Under $\mathsf{CH}$, an $\omega_1$-recursion assigns a distinct interior centre $p$ to each nonconstant planar path meeting the open disk, choosing $u_p$ both to obstruct any continuous extension of $d_p$ across a boundary visit of the path to $p$ and to pass the accumulation test for all earlier closed sets accumulating at $p$. The latter condition forces every closed subset of the resulting space $X_0 \subseteq D \times \mathbb{T}^E$ to contain the entire circle fibre at all but countably many of its centres, making $X_0$ perfectly normal, while local connectedness is preserved via radial sectors. Collapsing the preimage of the boundary circle $\partial D$ to a single point yields the desired continuum over $S^2$.
+2. **Monotone metric projections and countable transversals.** In the reverse direction, every open subset of a compact Hausdorff, locally connected, perfectly normal space $X$ is a cozero set, and every countable family of open sets can be saturated by a monotone projection $q : X \to Z$ onto a locally connected compact metrizable space $Z$. On a circle, the points with rational real part form a countable transversal; more generally, piecewise light maps to $\mathbb{R}$ with dense countable heights yield countable transversals via Baire category and boundary bumping, and any closed subset of $X$ with a countable transversal is automatically second countable and Suslinian.
+3. **Open colouring and compact fibre selectors.** Using Todorčević's $\mathsf{OCA}$ together with a three-neighbourhood overlap argument (adapting a mechanism of Kunen), the nondegenerate fibres of a monotone projection $q : X \to Z$ are indexed by a countable union of closed overlaps $q[A] \cap q[B]$ with $A, B \subseteq X$ disjoint and closed; in particular, the singleton fibres form a $G_\delta$ set $G \subseteq Z$. Separating $A$ and $B$ by a Urysohn function $h : X \to [0,1]$ and refining $(q,h)$ shows that when the fibres of $q$ are Suslinian, a second application of $\mathsf{OCA}$ and a compact $G_\delta$-selection lemma produce countably many compact second-countable subsets $K_n \subseteq X$ meeting every nondegenerate fibre of $q$.
+4. **From connected crossings to paths.** Using the compact selectors $K_n$, a countable collection of contact points over complementary components of $q[K_n]$, and second-countable fibrewise connectors, we lift any locally connected subcontinuum $L \subseteq Z$ to a connected second-countable subspace of $X$ containing any prescribed pair of points over $L$. This yields *crossings*—connected second-countable subspaces joining arbitrary pairs of nonempty open subsets inside any connected open set $U \subseteq X$. A final monotone projection saturates isolating tests for a closed family of crossings, ensuring that the singleton-fibre $G_\delta$ set $G \cap q[W]$ is connected, locally connected, and completely metrizable, hence path connected; lifting a path in $G \cap q[W]$ yields a path in $W$. Finally, under $\mathsf{MA}(\aleph_1)$, a ccc poset of nested nondegenerate subcontinua shows that every Suslinian closed subset of $X$ is already second countable.
 
-On a circle, mark the points with rational first coordinate.
-There are only countably many marks, since a vertical line hits
-the circle at most twice. Yet every connected subset containing
-two distinct points meets a mark. Its first coordinates form an
-interval of positive length.
+### Open questions
 
-The open colouring argument works whenever each fibre has some
-countable set meeting every nondegenerate compact connected
-subset of that fibre. The sets can be chosen independently, with
-no continuity requirement as the base point varies. The target
-can be any metrizable space.
-
-Under the same hypotheses on the total space, the conclusion is
-local path connectedness. The hard part is getting from connected
-sets to paths. First we find connected subspaces with countable
-bases crossing between prescribed open sets. Then we make a
-metrizable projection which keeps enough of these crossings intact
-to build a path downstairs and lift it back up. Since our space
-is connected, paths can now join any two points, including our
-two travellers over opposite poles.
-
-The paper also treats a weaker condition on each fibre. Ask that
-every family of pairwise disjoint compact connected sets with more
-than one point be countable. This is the Suslinian condition.
-It suffices under open colouring if the individual compact connected
-sets in the fibre have countable bases. Adding Martin's axiom at
-$\aleph_1$ gives those bases automatically.
-
-Mary Ellen Rudin asked whether it is consistent that every locally
-connected perfectly normal compact Hausdorff space is metrizable.
-Her question, recorded by Gruenhage in *Open Problems in Topology*
-(1990), Question 2.3 (TBE-OP-0399), remains open. Our positive
-theorem uses a map with a condition on the fibres and concludes
-local path connectedness.
+Mary Ellen Rudin's question on whether it is consistent that every locally connected, perfectly normal compact Hausdorff space is metrizable (Gruenhage, *Open Problems in Topology*, 1990, Question 2.3; TBE-OP-0399) remains open. The results here establish local path connectedness under $\mathsf{OCA}$ (or $\mathsf{OCA} + \mathsf{MA}(\aleph_1)$) in the presence of a continuous map to a metrizable space whose fibres satisfy Suslinianity or countable-transversal hypotheses, rather than metrizability of the ambient space itself.

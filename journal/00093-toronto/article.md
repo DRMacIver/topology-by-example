@@ -1,66 +1,23 @@
-## What can be lost by taking a subset?
+When does passing to a subspace of the same cardinality leave the homeomorphism type of a topological space unchanged? Consider the natural numbers equipped with the topology whose nonempty open sets are the tails $\{k \in \omega : k \ge n\}$. Any infinite subset, listed in strictly increasing order as $a_0 < a_1 < \dots$, inherits precisely the tails of that enumeration as its nonempty open sets, so $n \mapsto a_n$ is a homeomorphism onto the subspace.
 
-Start with the natural numbers and declare every tail open, along with
-the empty set. Choose any infinite subset and list its points in
-increasing order as $a_0,a_1,\ldots$. Its nonempty open sets are
-exactly the tails of this list, so $n\mapsto a_n$ is a homeomorphism
-onto the subset.
+An infinite topological space $X$ with this rigidity property—that every full-sized subspace $A \subseteq X$ (meaning $|A| = |X|$) is homeomorphic to $X$—is called a **Toronto space**, or **strongly quasi-minimal** in the terminology of P. T. Matthews and T. B. M. McMaster (1994). A natural relaxation asks only that every full-sized subspace contain an embedded copy of $X$, possibly omitting some points of the subspace; such spaces are called **weakly quasi-minimal**. In Problem 1 of their 1994 paper, Matthews and McMaster asked whether there exists a weakly quasi-minimal space that is not Toronto, and more generally at which cardinalities the two notions coincide.
 
-A space with this property at its own cardinality is called **Toronto**.
-A space is **weakly quasi-minimal** if each subset of the same size
-contains some copy of the space. Now the copy may leave points over.
-P. T. Matthews and T. B. M. McMaster asked in 1994 whether this extra
-freedom makes a difference.
+### Main results
 
-## Five choices become three
+Working in $\mathsf{ZFC}$ without implicit separation axioms, we present a unified treatment of the countable and non-$T_1$ Toronto classifications, a simultaneous selection theorem, and a complete resolution of the existence part of Matthews and McMaster's question at all singular cardinals:
 
-On a countably infinite set the answer is no. Ginsburg and Sands
-showed that every infinite space contains a copy of at least one of
-five spaces on the natural numbers. There are the discrete and
-indiscrete topologies, the cofinite topology, the topology of tails
-and the topology of initial segments. All five are Toronto. If the
-original space is countably infinite and weakly quasi-minimal, it
-embeds back into the selected copy. Its image must be homeomorphic to
-the copy, which proves the classification.
+1. **Countable classification and simultaneous selection.** For countably infinite spaces, weak quasi-minimality and the Toronto property coincide, yielding exactly five homeomorphism types: the discrete, cofinite, indiscrete, upper, and lower topologies on $\omega$ (originally following from Ginsburg and Sands, 1979; Matthews and McMaster, 1994; Brian, 2014). Moreover, given any sequence of topologies $\tau_0, \tau_1, \dots$ on an infinite set $X$, there exists a sequence of distinct points $x_0, x_1, \dots \in X$ such that for every $n$, the tail $\{x_m : m \ge n\}$ is Toronto for each of the first $n+1$ topologies $\tau_0, \dots, \tau_n$; in particular, every finite family of topologies admits a common countably infinite Toronto subspace, whereas passing to tails is necessary for infinite families.
+2. **Non-$T_1$ Toronto spaces at all infinite cardinals.** Following Brian (2014), at every infinite cardinal $\kappa$ there are exactly three non-$T_1$ Toronto spaces of size $\kappa$ up to homeomorphism: the indiscrete, upper, and lower topologies on the initial ordinal $\kappa$. Consequently, two infinite Toronto spaces of the same cardinality—at least one of which is countable or fails $T_1$—are homeomorphic if and only if they agree on $T_0$, $T_1$, and the existence of an isolated point.
+3. **Separating weak quasi-minimality from the Toronto property at singular cardinals.** For every infinite cardinal $\kappa$, there exists a weakly quasi-minimal space of cardinality $\kappa$ failing both $T_0$ and the Toronto property if and only if $\kappa$ is singular. Furthermore, for every singular cardinal $\kappa$ there also exists a weakly quasi-minimal $T_1$ space of cardinality $\kappa$ that is not Toronto. For partition topologies that are neither discrete nor indiscrete, weak quasi-minimality holds precisely when the partition has $\operatorname{cf}(\kappa) < \kappa$ blocks, each of cardinality strictly less than $\kappa$.
 
-Brian showed that at **every** infinite cardinal $\kappa$ there are
-exactly three Toronto spaces failing $T_1$, up to homeomorphism.
-Besides the indiscrete space there are the topologies of upper sets
-and of lower sets on the least ordinal of size $\kappa$. One subtlety
-arises at limit ordinals. How can we tell whether a tail beginning at
-a limit is open? In the upper case, once we have identified the
-specialization order with $\kappa$, restrict attention to the successor
-ordinals. Every tail of this subspace is open. The tail starting at
-$a+1$ is cut out by the complement of the closure of $\{a\}$ in
-the whole space. There are still $\kappa$ points. The Toronto property transfers the answer
-back to the whole order.
+### How the proof works
 
-## Leaving points over
+The countable classification flows directly from the Ginsburg–Sands selection theorem: every infinite space contains a countably infinite subspace homeomorphic to one of the five canonical topologies on $\omega$, each of which is Toronto. If a countably infinite space $X$ is weakly quasi-minimal, it embeds into that Toronto subspace as a full-sized subset, so $X$ must be homeomorphic to it. Iterating the selection along nested subspaces and picking one fresh point at each step yields the simultaneous selection theorem.
 
-Now take a singular cardinal $\kappa$, for example $\aleph_\omega$,
-the supremum of the first countably many infinite cardinals.
-Partition a set of size $\kappa$ into infinite blocks of smaller sizes.
-Use exactly $\operatorname{cf}(\kappa)$ blocks, the least number of
-ordinals below $\kappa$ needed to have supremum $\kappa$. Give each
-block the cofinite topology and make the blocks open.
+For uncountable non-$T_1$ Toronto spaces, we exploit a general graph lemma: any embedding-invariant symmetric irreflexive relation with at least one edge must give every point in every full-sized subspace $|X|$ neighbours. Applied to topological indistinguishability, this forces every non-$T_0$ Toronto space to be indiscrete; applied to comparability and incomparability in the specialisation order, it forces the specialisation order of a $T_0$, non-$T_1$ Toronto space to be linear. Choosing the orientation with a full tail shows that the points with full tails form a well-ordered full subspace of order type $\kappa$. A subtlety arises in the upper topology at limit ordinals, where complements of singleton closures directly witness openness only for tails starting at successor ordinals; passing to the full-sized subspace of successor ordinals resolves all tails at once, and the Toronto property transfers the topology back to the whole space.
 
-No point is isolated. But keep just one point from the first block
-and keep all the other blocks intact. The retained point is isolated,
-and there are still $\kappa$ points. This space fails the Toronto test.
+To separate weak quasi-minimality from the Toronto property, consider a singular cardinal $\kappa$ (such as $\aleph_\omega$) and partition a set of size $\kappa$ into $\operatorname{cf}(\kappa)$ blocks, each of size strictly less than $\kappa$. In the resulting partition topology—or, after enlarging every block to be infinite, in the topological sum of the cofinite topologies on the blocks—we can embed the whole space into any full-sized subset $A$ by matching blocks one by one: for any cardinal $\mu < \kappa$, cofinality ensures that $\operatorname{cf}(\kappa)$ blocks meet $A$ in at least $\mu$ points, so transfinite recursion of length $\operatorname{cf}(\kappa)$ assigns each source block a distinct target block large enough to receive it. Yet neither space is Toronto: the partition topology is neither $T_0$ nor indiscrete, while in the cofinite sum, deleting all but one point from a single block removes fewer than $\kappa$ points and creates an isolated point where previously there were none. Conversely, in any non-$T_0$, non-indiscrete weakly quasi-minimal space, the indistinguishability classes must all be small and must number exactly $\operatorname{cf}(\kappa) < \kappa$, showing that no such counterexample can exist at a regular cardinal.
 
-Why can we always fit a copy into a subset of size $\kappa$? Fix any
-one source block. There are as many target blocks with enough retained
-points for it as there were blocks to begin with. Otherwise those
-large intersections together would be too small, by cofinality. The
-remaining intersections would have a uniform bound below $\kappa$ on
-their sizes, so their union would be too small as well. We can
-therefore assign a different target to each block in turn.
-Any injection within a block is an embedding for the cofinite
-topologies. The resulting space is weakly quasi-minimal and $T_1$.
+### Open questions
 
-This answers the existence part of Matthews and McMaster’s question.
-If we ask for examples failing $T_0$, the paper shows that the
-singular cardinals are exactly the possible sizes. The questions of
-Juris Steprāns in *Open Problems in Topology* about nondiscrete
-Hausdorff Toronto spaces, at $\aleph_1$ (TBE-OP-0035) and in general
-(TBE-OP-0359), remain outside this argument.
+Two central questions lie beyond the methods developed here. First, the $T_0$ case of Problem 1 of Matthews and McMaster remains open at uncountable regular cardinals: does there exist a weakly quasi-minimal $T_0$ (or $T_1$) space of regular uncountable cardinality that is not Toronto? Second, the classical Toronto problem of Juris Steprāns in *Open Problems in Topology*—whether there exists a nondiscrete Hausdorff Toronto space of cardinality $\aleph_1$ (TBE-OP-0035) or of any uncountable cardinality (TBE-OP-0359)—requires entirely different techniques from the non-$T_1$ and singular-cardinal constructions studied here.

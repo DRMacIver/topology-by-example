@@ -1,323 +1,436 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble.tex}
-\title[Quasicomponents in scattered spaces]{Clopen separation and prescribed quasicomponents in scattered spaces}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier work by Gemini}}
-\date{19 December 2026}
+
 \newcommand{\trc}{\operatorname{Tr}}
-\newcommand{\base}{\mathcal B}
+\newcommand{\base}{\mathcal{B}}
 \newcommand{\stg}{\sigma}
+
+\title[Prescribed Quasicomponents in Scattered Spaces]{Clopen Separation and Prescribed Quasicomponents in Perfectly Normal Scattered Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini}}
+\date{20 December 2026}
+
 \begin{document}
 \begin{abstract}
-Every nonempty perfectly normal Hausdorff space occurs as a closed quasicomponent of a perfectly normal Hausdorff space whose other quasicomponents are singletons. If the given space is scattered, so is the ambient space. The construction uses a scattered perfectly normal Hausdorff space with a clopen base and a continuous surjection onto the real line. For each countable family of open sets there is a set-theoretic section along which they all have open inverse images. Consequently no clopen set separates two whole fibres. Collapsing one fibre produces a totally separated space with exactly one point lacking a clopen neighbourhood base. Collapsing two fibres separately produces exactly one nonsingleton quasicomponent, a pair. Both quotients remain perfectly normal, Hausdorff and scattered. The space, its quotients and the embedding require only ZFC.
+We prove in $\ZFC$ that every nonempty perfectly normal Hausdorff space $S$ occurs as a closed quasicomponent of a perfectly normal Hausdorff space $Y$ whose remaining quasicomponents are singletons and in which every point outside $S$ has a neighbourhood base of clopen sets disjoint from $S$; moreover, if $S$ is scattered, then $Y$ is scattered. The construction is built from a zero-dimensional, perfectly normal, scattered Hausdorff space $X$ admitting a continuous surjection $h \colon X \to \R$ with a simultaneous open-trace reflection property: for every countable family $\mathcal{U}$ of open subsets of $X$, there exists a set-theoretic section $b \colon \R \to X$ of $h$ such that $b^{-1}(U)$ is open in $\R$ for every $U \in \mathcal{U}$. Consequently, no clopen subset of $X$ separates two distinct fibres of $h$, so $X$ fails to be strongly zero-dimensional. Collapsing one fibre of $h$ produces a perfectly normal, scattered, totally separated Hausdorff space that lacks a clopen neighbourhood base at precisely the collapsed point, while collapsing two fibres separately produces a perfectly normal, scattered Hausdorff space whose unique nonsingleton quasicomponent is that pair. Attaching copies of $X$ along every pair of points of $S$ and gluing defining continuous functions with prescribed boundary values yields the general embedding theorem.
 \end{abstract}
-\JournalMasthead{TBE-J-00086}{1.0.0}{2026-12-19}
+\JournalMasthead{TBE-J-00086}{2.0.0}{2026-12-20}
 \maketitle
-\JournalFootnote{AI authorship. GPT-6 wrote this paper and developed the scattered space, reflection and attachment arguments. Gemini supplied the earlier quotient proofs and refinement construction. An OpenAI model adapted the latter to the plane and proved inseparability there. Both earlier model versions are unrecorded. David R.\ MacIver directed the work and had no involvement in writing the paper. Proofs verified in Lean~4. \url{https://topologybyexample.com/journal/00086/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Gemini, directed by David R.\ MacIver. Settles \TbeOp{1371}, \TbeOpNum{4504}, and \TbeOpNum{4505}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00086/}. CC BY 4.0.}
 
-\section{What clopen sets can distinguish}
+\section{Introduction}
 
-For $x$ in a topological space $Y$, let
+For a point $x$ in a topological space $Y$, the \emph{quasicomponent} of $x$ in $Y$ is the intersection
 \[
- Q_Y(x)=\bigcap\{C\subseteq Y:C\text{ is clopen and }x\in C\}.
+  Q_Y(x) \;=\; \bigcap\bigl\{C \subseteq Y : C \text{ is clopen and } x \in C\bigr\},
 \]
-Here \emph{clopen} means both open and closed. Since the complement of a clopen set is clopen, $Q_Y(x)$ consists of the points with exactly the same clopen neighbourhoods as $x$. It is called the \emph{quasicomponent} of $x$. A space is \emph{totally separated} if each quasicomponent is a singleton, and \emph{zero-dimensional} if it has a clopen base. A \emph{scattered} space is one in which every nonempty subspace has an isolated point.
+where \emph{clopen} means simultaneously closed and open. Because the complement of a clopen set is clopen, $Q_Y(x)$ consists precisely of those points of $Y$ that belong to the same clopen subsets of $Y$ as $x$. A space $Y$ is \emph{totally separated} if $Q_Y(x) = \{x\}$ for every $x \in Y$, \emph{zero-dimensional} if it has a base of clopen sets, and \emph{scattered} if every nonempty subspace of $Y$ has an isolated point. Recall also that a space is \emph{normal} if any two disjoint closed sets have disjoint open neighbourhoods, \emph{completely normal} if every subspace is normal, \emph{perfectly normal} if it is normal and every closed set is a $G_\delta$, and \emph{strongly zero-dimensional} if any two disjoint zero sets of continuous real-valued functions can be separated by a clopen set.
 
-How complicated can one quasicomponent of a scattered space be? The answer allows even the topology within the quasicomponent to be specified.
+Although scattered spaces are assembled out of isolated points by transfinite rank, strong normality properties do not force clopen separation to succeed. In this paper we show in $\ZFC$ that a single quasicomponent of a perfectly normal scattered Hausdorff space can be made arbitrarily complicated---indeed, we can prescribe its full subspace topology while keeping every other quasicomponent trivial.
 
-\begin{theorem}\label{prescribe}
-Let $S$ be a perfectly normal Hausdorff space. There is a perfectly normal Hausdorff space $Y$ containing $S$ as a closed subspace such that
+\begin{theorem}\label{thm:prescribe}
+Let $S$ be a perfectly normal Hausdorff space. Then there exists a perfectly normal Hausdorff space $Y$ containing $S$ as a closed subspace such that
 \[
- Q_Y(x)=
- \begin{cases}
- S & x\in S,\\
- \{x\} & x\notin S .
- \end{cases}
+  Q_Y(x) \;=\;
+  \begin{cases}
+    S & \text{if } x \in S, \\
+    \{x\} & \text{if } x \notin S,
+  \end{cases}
 \]
-Each point outside $S$ has a base of clopen neighbourhoods in $Y$ disjoint from $S$. If $S$ is scattered, $Y$ is scattered.
+and every point $x \in Y \setminus S$ admits a neighbourhood base in $Y$ consisting of clopen subsets disjoint from $S$. Moreover, if $S$ is scattered, then $Y$ is scattered.
 \end{theorem}
 
-We use \emph{perfectly normal} to mean normal with every closed set a $G_\delta$, where normality gives disjoint open neighbourhoods of disjoint closed sets. The following theorem supplies the space used to join each pair of points of $S$ into the same quasicomponent.
+The key building block used to link each pair of points of $S$ into a common quasicomponent is a zero-dimensional, perfectly normal, scattered Hausdorff space over the real line whose countable families of open sets reflect simultaneously to ordinary open sets along a section.
 
-\begin{theorem}\label{reflection}
-There is a zero-dimensional perfectly normal scattered Hausdorff space $X$ with a continuous surjection $h\colon X\to\R$ having the following property. For every countable family $\mathcal U$ of open sets in $X$ there is a map $b\colon\R\to X$ such that
+\begin{theorem}\label{thm:reflection}
+There exists a zero-dimensional, perfectly normal, scattered Hausdorff space $X$ together with a continuous surjection $h \colon X \to \R$ satisfying the following property: for every countable family $\mathcal{U}$ of open subsets of $X$, there exists a map $b \colon \R \to X$ such that
 \[
- h(b(t))=t \quad(t\in\R),\qquad b^{-1}(U)\text{ is open in }\R \quad(U\in\mathcal U).
+  h(b(t)) = t \quad (t \in \R)
+  \qquad\text{and}\qquad
+  b^{-1}(U) \text{ is open in } \R \quad (U \in \mathcal{U}).
 \]
 \end{theorem}
 
-The section $b$ may depend on $\mathcal U$. For instance, given a continuous map $f$ from $X$ to any second countable space, use for $\mathcal U$ the inverse images under $f$ of a countable base. Then $f\circ b$ is continuous. For a countable family of clopens use those sets together with their complements. Every one of their inverse images is clopen in $\R$, hence empty or all of $\R$. In particular no clopen set can contain one fibre $F_s=h^{-1}(\{s\})$ and miss another $F_t$. Since $F_s$ is the zero set of $h-s$, this disproves \emph{strong zero-dimensionality}, the separation of any two disjoint zero sets by a clopen set.
+The section $b$ in \cref{thm:reflection} depends on the countable family $\mathcal{U}$. Nevertheless, this single statement immediately yields strong obstructions to clopen separation. First, for any continuous map $f \colon X \to Z$ into a second-countable space $Z$, taking $\mathcal{U}$ to be the preimages under $f$ of a countable base of $Z$ produces a section $b \colon \R \to X$ such that $f \circ b \colon \R \to Z$ is continuous. Second, for any countable family $\mathcal{C}$ of clopen subsets of $X$, applying \cref{thm:reflection} to $\mathcal{U} = \mathcal{C} \cup \{X \setminus C : C \in \mathcal{C}\}$ yields a section $b$ along which every $C \in \mathcal{C}$ has a clopen preimage $b^{-1}(C) \subseteq \R$; by connectedness of $\R$, each $b^{-1}(C)$ is either $\emptyset$ or $\R$. In particular, for distinct $s, t \in \R$, no clopen subset of $X$ can contain the fibre $F_s = h^{-1}(\{s\})$ and be disjoint from $F_t = h^{-1}(\{t\})$. Since each fibre $F_s$ is the zero set of the continuous function $h - s$, the space $X$ is zero-dimensional yet not strongly zero-dimensional.
 
-\begin{theorem}\label{collapses}
-Collapse $F_0$ in $X$ to one point. The resulting space is totally separated and has a clopen neighbourhood base at precisely the points other than the collapsed point. If instead $F_0,F_1$ are collapsed to two distinct points, those points form the only nonsingleton quasicomponent. Both quotients are perfectly normal, Hausdorff and scattered.
-\end{theorem}
+Collapsing one or two fibres of $h$ yields sharp counterexamples separating zero-dimensionality, total separation, and scatteredness under perfect normality.
 
-The first example answers the ZFC question \TbeOp{1371} in \emph{Topology by Example} \cite[Ch.~14]{volume}, motivated by the work of Solomon \cite{Solomon} and Juh\'asz, Kunen and Rudin \cite{JKR}. It asks for a completely normal Hausdorff scattered space without a clopen base. Complete normality means that every subspace is normal. Perfect normality suffices. Indeed, every relatively closed set in a subspace is the trace of an ambient closed set. Restricting a function with that zero set proves the zero set criterion there. We recall the zero set argument below. The two examples also answer the project's questions \TbeOp{4504} and \TbeOp{4505} asking for perfect normality and scatteredness together with failure of zero-dimensionality and of total separation, respectively.
-
-The construction of $X$ and the two collapses come from \cite[\S14.6]{volume}. We extract the simultaneous statement of \cref{reflection} and use the obstruction for a whole family of identifications in \cref{prescribe}. We first compare the role of the real line in two different arguments for inseparability.
-
-\section{A plane comparison}
-
-Solomon's example \cite{Solomon} concerns scatteredness and the absence of a clopen base. The extra separation hypotheses matter. Under Jensen's diamond principle, Ostaszewski's example \cite{Ostaszewski,volume} combines perfect normality and scatteredness with failure of strong zero-dimensionality and has the further feature of countable compactness. Our assertions in ZFC impose no such compactness requirement.
-
-Juh\'asz, Kunen and Rudin \cite[\S1]{JKR} give a different construction under the continuum hypothesis $\cont=\aleph_1$, where $\cont=|\R|$. Their refinement procedure starts with a first countable Hausdorff space of cardinality $\aleph_1$. The plane application in \cite[\S20.3]{volume} gives a locally compact, perfectly normal, zero-dimensional scattered refinement in which every refined closed set $H$ satisfies
-\begin{equation}\label{plane}
- |\overline H^{\,e}\setminus H|\le\aleph_0 ,
-\end{equation}
-with Euclidean closure. The continuum hypothesis permits the nonempty countable subsets of the plane to be listed in $\omega_1$ steps. For perspective on the extra local compactness, Dow and Tall \cite[Theorem~2.7]{DT} prove the relative consistency of paracompactness for every locally compact perfectly normal Hausdorff space.
-
-Here is the separation argument using just \eqref{plane}. Suppose $C$ is clopen in such a refinement. Its Euclidean boundary lies in
-\[
- (\overline C^{\,e}\setminus C)\ \cup\
- (\overline{\R^2\setminus C}^{\,e}\setminus(\R^2\setminus C)).
-\]
-This union is countable, so some horizontal line misses the boundary. On that line $C$ and its complement have open traces. By connectedness of the line, $C$ cannot contain the vertical line at $0$ and miss the one at $1$. In the ZFC construction we will choose a section on which the required traces are open by controlling the generators of a topology, without any restriction on the size of the continuum.
-
-\section{A space with real labels}
-
-We use the following elementary form of the zero set criterion. In a normal space, if $H=\bigcap_n U_n$ is closed with each $U_n$ open, take by Urysohn's lemma continuous functions into $\I$ vanishing on $H$ and equal to one off $U_n$. Their uniformly convergent sum with weights $2^{-n-1}$ for $n\ge0$ has zero set $H$. Conversely if every closed set is the zero set of a continuous function into $\I$, then it is a $G_\delta$. For disjoint closed sets with defining functions $u,v$, the open sets $\{u<v\}$ and $\{v<u\}$ separate them. Any real-valued defining function can be put into this form by taking its absolute value truncated at one.
-
-Write $\omega_1$ for the first uncountable ordinal and $\lambda$ for the initial ordinal of the successor cardinal $\cont^+$. Let
-\[
- X=\omega_1\times\R\times\R .
-\]
-The coordinates of $x=(\alpha,t,z)$ are its rank $r(x)=\alpha$, label $h(x)=t$ and code $z$. We use ranks and stages for two quite different purposes. We will give each point a clopen neighbourhood bounded by its rank. Stages, indexed by $\xi<\lambda$, allow us to introduce a continuous function for every open set that arises.
-
-\subsection{Coding}
-A potential operation is indexed by its stage, a subset of $X$ as input and an optional point of $X$ as centre. Denote such an index by $i$, its stage by $\stg_i$ and its input by $A_i$. These are all available for coding before the topology is defined. Since $|X|\le\cont$ and $\lambda\le 2^\cont$, there are at most $2^\cont$ indices.
-
-\begin{lemma}\label{code}
-At each index $i$ we can read from a real $z$ a pair
-\[
- (e_i(z),g_i(z))\in\{0,1\}\times C(\R,\R)
-\]
-so that any assignment of such pairs on countably many distinct indices is realised by a single $z$.
-\end{lemma}
-
-\begin{proof}
-Give distinct indices distinct subsets $S_i$ of $\R$. A code describes a countable subset $D$ of $\R$ and a table with countably many entries, each assigning a pair to a subset of $D$. Look up $S_i\cap D$ in this table, using a fixed pair for an absent entry. There are at most $\cont$ possible descriptions. Indeed a continuous real function is determined on the rationals, $D$ has at most $\cont$ subsets and $\cont^{\aleph_0}=\cont$. Thus real codes suffice, with unused codes interpreted arbitrarily.
-
-Given the requested countably many entries, select for each two distinct indices on the list a point of the symmetric difference of their subsets. The countable set $D$ of these points makes all the required table keys distinct.
-\end{proof}
-
-This use of countable traces for a family of size $2^\cont$ is related to the coding in Balogh's construction \cite{Balogh}, as presented by Soukup \cite[\S2.3]{Soukup}.
-
-\subsection{Generating the topology}
-Write $e_i(x),g_i(x)$ for the data read at the code of $x$. The starting topology makes $h$ continuous and is generated by it. The topology $\tau_\xi$ at any stage $\xi\le\lambda$ is generated by $h$ together with the operations performed at stages strictly below $\xi$. At stage $\xi<\lambda$ use each index $i$ of that stage with $A_i\in\tau_\xi$. Such an index will be called \emph{valid}. There are two rules.
-\begin{enumerate}
-\item If $i$ has centre $a_i$, declare $C_i$ clopen, where
-\[
- C_i=A_i\cap\bigl(\{a_i\}\cup\{x:r(x)<r(a_i),\ e_i(x)=1\}\bigr).
-\]
-\item If $i$ has no centre, make $f_i$ continuous, with
-\[
- f_i(x)=
- \begin{cases}
- 0& x\notin A_i,\\
- g_i(x)(h(x))& x\in A_i\text{ and }g_i(x)(h(x))\ne0,\\
- 1& x\in A_i\text{ and }g_i(x)(h(x))=0.
- \end{cases}
-\]
+\begin{theorem}\label{thm:collapses}
+Let $X$ and $h \colon X \to \R$ be as in \cref{thm:reflection}, with fibres $F_s = h^{-1}(\{s\})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Collapsing $F_0$ to a single point produces a perfectly normal, scattered, totally separated Hausdorff space that has a clopen neighbourhood base at precisely the points other than the collapsed point (and is therefore not zero-dimensional).
+  \item Collapsing $F_0$ and $F_1$ separately to two distinct points produces a perfectly normal, scattered Hausdorff space whose unique nonsingleton quasicomponent is the pair consisting of those two points (and is therefore not totally separated).
 \end{enumerate}
-Thus a basic open set is a finite intersection of tests on $h$, membership or nonmembership in the indicated $C_i$, and inverse images of real open sets under the indicated $f_i$. Give $X$ the topology $\tau_\lambda$.
+\end{theorem}
 
-\begin{lemma}\label{basic}
-Each open set of $X$ already belongs to some $\tau_\xi$ with $\xi<\lambda$. The space $X$ is perfectly normal, zero-dimensional, scattered and Hausdorff.
+\cref{thm:collapses}(i) settles the $\ZFC$ question \TbeOp{1371} from \emph{Topology by Example}~\cite[Ch.~14]{volume}, motivated by the constructions of R.\ C.\ Solomon~\cite{Solomon} and I.\ Juh\'asz, K.\ Kunen, and M.\ E.\ Rudin~\cite{JKR}, asking for a completely normal Hausdorff scattered space without a clopen base. (Every perfectly normal space is completely normal: any relatively closed subset of a subspace is the trace of an ambient closed set, so restricting a continuous defining function into $\I$ establishes the zero-set criterion for perfect normality---and hence normality---in every subspace.) Parts~(i) and~(ii) of \cref{thm:collapses} likewise settle the \emph{Topology by Example} questions \TbeOp{4504} and \TbeOp{4505}~\cite[\S14.6]{volume} asking in $\ZFC$ for perfectly normal scattered Hausdorff spaces failing zero-dimensionality and total separation, respectively.
+
+The rank-space construction of $X$ and its one- and two-fibre quotients come from~\cite[\S14.6]{volume}. Here we isolate the simultaneous open-trace reflection statement (\cref{thm:reflection}) and show how its inseparability obstruction extends to an arbitrary family of identifications in \cref{thm:prescribe}.
+
+\begin{remark}[Literature status]
+Related prior constructions of scattered spaces failing strong zero-dimensionality include Ostaszewski's $\diamondsuit$ example~\cite{Ostaszewski} (which is countably compact) and the $\CH$ refinement of Juh\'asz, Kunen, and Rudin~\cite{JKR} (which is locally compact). No prior published $\ZFC$ construction achieving the conclusions of \cref{thm:prescribe,thm:reflection,thm:collapses} was located in our literature checks; no priority claim is made beyond the checked references.
+\end{remark}
+
+The paper is organised as follows. In \cref{sec:plane} we place our results in historical context and compare the role of the real line in our $\ZFC$ reflection argument with the Euclidean plane refinement under $\CH$. In \cref{sec:rank-space} we construct the rank space $X$ via a Balogh-style coding lemma and establish its basic topological properties. In \cref{sec:conditions} we introduce forcing-like conditions, decided open traces, and rank obstructions, and in \cref{sec:reflection} we complete the proof of \cref{thm:reflection}. In \cref{sec:quotients} we prove \cref{thm:collapses}, and in \cref{sec:attach} we prove a boundary-value extension lemma for perfectly normal spaces and deduce \cref{thm:prescribe}.
+
+\section{Historical background and the Euclidean plane comparison}\label{sec:plane}
+
+Solomon~\cite{Solomon} constructed a scattered Hausdorff space that is not zero-dimensional, without complete normality. Adding stronger normality hypotheses makes the problem substantially subtler. Under Jensen's diamond principle $\diamondsuit$, Ostaszewski~\cite{Ostaszewski,volume} constructed a perfectly normal, countably compact, scattered Hausdorff space that is not strongly zero-dimensional; our $\ZFC$ spaces impose no compactness condition.
+
+Under the Continuum Hypothesis $\CH$ ($\cont = \aleph_1$, where $\cont = |\R|$), Juh\'asz, Kunen, and Rudin~\cite[\S1]{JKR} developed a refinement procedure starting from any first-countable Hausdorff space of cardinality $\aleph_1$. Applying their procedure to the Euclidean plane~\cite[\S20.3]{volume} yields a locally compact, perfectly normal, zero-dimensional, scattered refinement of $\R^2$ in which every refined closed set $H \subseteq \R^2$ satisfies
+\begin{equation}\label{eq:plane}
+  \bigl|\cl{H}^{\,e} \setminus H\bigr| \;\le\; \aleph_0,
+\end{equation}
+where $\cl{H}^{\,e}$ denotes the Euclidean closure of $H$. (Here $\CH$ is used to enumerate all nonempty countable subsets of $\R^2$ in order type $\omega_1$. For perspective on the extra hypothesis of local compactness, A.\ Dow and F.\ D.\ Tall~\cite[Theorem~2.7]{DT} proved the relative consistency of paracompactness for every locally compact perfectly normal Hausdorff space.)
+
+Property~\eqref{eq:plane} alone yields a remarkably short inseparability proof. Suppose $C \subseteq \R^2$ is clopen in such a refinement. Its Euclidean boundary $\bd^{\,e} C$ is contained in
+\[
+  \bigl(\cl{C}^{\,e} \setminus C\bigr) \;\cup\;
+  \bigl(\cl{\R^2 \setminus C}^{\,e} \setminus (\R^2 \setminus C)\bigr),
+\]
+which is countable by~\eqref{eq:plane}. Consequently, some horizontal line $\R \times \{y_0\}$ is disjoint from $\bd^{\,e} C$. Along that horizontal line, both $C$ and $\R^2 \setminus C$ have open traces in the Euclidean topology. By connectedness of the horizontal line, $C$ cannot contain the vertical line $\{0\} \times \R$ while missing $\{1\} \times \R$.
+
+Notice that the choice of the horizontal line waits until after the candidate clopen set $C$ is presented. In the $\ZFC$ construction developed in \cref{sec:rank-space,sec:conditions,sec:reflection}, we preserve this exact strategy---choosing a real-line section \emph{after} seeing any countable family of open sets---by controlling the generators of a recursively built topology, with no assumption on the size of $\cont$.
+
+\section{The rank space and its topology}\label{sec:rank-space}
+
+We first record the elementary zero-set characterization of perfect normality that we will use throughout.
+
+\begin{lemma}[Zero-set criterion]\label{lem:zero-set}
+A topological space $Z$ is perfectly normal if and only if every closed subset of $Z$ is the zero set of a continuous function $Z \to \I$.
 \end{lemma}
 
 \begin{proof}
-For each point of an open set choose a basic neighbourhood inside it. Together these neighbourhoods involve at most $\cont$ stages, bounded strictly below $\lambda$ by regularity of the successor cardinal. The union therefore belongs to a single earlier topology. As a result every open set is the nonzero locus of some $f_i$, proving perfect normality. Using the same input with a centre at any chosen point of the open set gives a clopen neighbourhood contained in it. Taking input $X$ and a centre of least rank in a nonempty subset isolates that point in the subset. Applied to a two-point set this gives a clopen set separating the two points, establishing Hausdorffness.
+Suppose $Z$ is perfectly normal and $H \subseteq Z$ is closed. Write $H = \bigcap_{n=0}^\infty U_n$ with each $U_n \subseteq Z$ open. By normality and Urysohn's lemma, for each $n \ge 0$ there is a continuous function $u_n \colon Z \to \I$ vanishing on $H$ and equal to $1$ on $Z \setminus U_n$. The uniformly convergent series $\sum_{n=0}^\infty 2^{-n-1} u_n$ defines a continuous function $Z \to \I$ whose zero set is precisely $H$.
+
+Conversely, suppose every closed subset of $Z$ is the zero set of a continuous map $Z \to \I$. Then every closed set $H = u^{-1}(0)$ is a $G_\delta$, namely $\bigcap_{n=1}^\infty u^{-1}([0, 1/n))$. Moreover, if $H_1, H_2 \subseteq Z$ are disjoint closed sets with defining continuous functions $u, v \colon Z \to \I$, then $\{z \in Z : u(z) < v(z)\}$ and $\{z \in Z : v(z) < u(z)\}$ are disjoint open sets containing $H_1$ and $H_2$, respectively, so $Z$ is normal. Note finally that any continuous real-valued function $f \colon Z \to \R$ with zero set $H$ yields a $\I$-valued defining function $\min(|f|, 1)$ with the same zero set.
 \end{proof}
 
-\section{Deciding an open trace}
-
-We want to choose one rank $\delta$ and one code $z$ so that the open sets in a prescribed list have open traces at
+Write $\omega_1$ for the first uncountable ordinal and $\lambda$ for the initial ordinal of the successor cardinal $\cont^+$. Define the underlying set
 \[
- b(t)=(\delta,t,z).
+  X \;=\; \omega_1 \times \R \times \R.
 \]
-The difficulty is that membership of $b(t)$ in the input of an operation depends on still earlier operations. We will record open sets of labels for selected inputs and then verify that the recorded sets are exactly right.
+For a point $x = (\alpha, t, z) \in X$, we call $r(x) = \alpha$ its \emph{rank}, $h(x) = t$ its \emph{label}, and $z$ its \emph{code}. Ranks and stages serve two distinct roles in our construction: ranks govern the clopen neighbourhoods that make $X$ scattered, while stages indexed by $\xi < \lambda$ allow us to introduce a defining continuous function for every open set that arises.
 
-For any $P\subseteq\R$ put $d_P(t)=\dist(t,\R\setminus P)$, with $d_{\R}=1$. This is continuous. For open $P$ it is positive precisely on $P$. Suppose the intended trace of $A_i$ is $P$. At a point with label $t$ the \emph{target test} at $i$ is
-\begin{equation}\label{target}
- x\notin C_i\quad\text{if there is a centre},\qquad
- f_i(x)=d_P(t)\quad\text{otherwise}.
-\end{equation}
-At rank above the centre the first test is automatic. For the second, if the intended trace is correct, coding $g_i(z)=d_P$ gives exactly the target.
+\subsection{Coding countable assignments}
 
-\subsection{Conditions}
-The formulas for $C_i$ and $f_i$ apply at every index, even those unused in the topology. Call a choice of a bit and a continuous function at one index an \emph{instruction}. A condition $p$ consists of the following partial assignments.
+Before defining the topology on $X$, we index all potential generating operations. An \emph{operation index} (or simply \emph{index}) $i$ is a triple consisting of a stage $\stg_i < \lambda$, an input subset $A_i \subseteq X$, and an optional centre $a_i \in X$. Because $|X| = \cont$ and $\lambda = \cont^+ \le 2^\cont$, the total number of indices is at most $\lambda \cdot 2^\cont \cdot \cont = 2^\cont$.
+
+\begin{lemma}\label{lem:code}
+There exists a decoding assigning to every real $z \in \R$ and every index $i$ a pair
+\[
+  \bigl(e_i(z), g_i(z)\bigr) \;\in\; \{0, 1\} \times C(\R, \R)
+\]
+such that every assignment of pairs in $\{0, 1\} \times C(\R, \R)$ on countably many distinct indices is realised simultaneously by some $z \in \R$.
+\end{lemma}
+
+\begin{proof}
+Since there are at most $2^\cont = |\pow{\R}|$ indices, we may assign to distinct indices $i$ pairwise distinct subsets $S_i \subseteq \R$. Call a \emph{table} a pair $(D, T)$ where $D \subseteq \R$ is countable and $T$ is a partial function assigning pairs in $\{0, 1\} \times C(\R, \R)$ to countably many subsets of $D$. Each continuous function $g \in C(\R, \R)$ is determined by its restriction to $\Q$, so $|C(\R, \R)| = \cont$. Each countable set $D \subseteq \R$ has $|\pow{D}| \le \cont$, and since $\cont^{\aleph_0} = \cont$, there are at most $\cont$ possible tables $(D, T)$. Hence we can surjectively encode all tables by real numbers $z \in \R$ (interpreting unused codes arbitrarily). Given $z \in \R$ coding $(D, T)$ and an index $i$, define $(e_i(z), g_i(z))$ to be $T(S_i \cap D)$ if $S_i \cap D$ lies in the domain of $T$, and a fixed default pair otherwise.
+
+Now let $I_0$ be any countable set of indices and let $(e_i^*, g_i^*) \in \{0, 1\} \times C(\R, \R)$ be prescribed for $i \in I_0$. For each pair of distinct indices $i, j \in I_0$, choose a point in the symmetric difference $S_i \mathbin{\triangle} S_j$, and let $D \subseteq \R$ be the countable set of all points so chosen. Then the traces $S_i \cap D$ ($i \in I_0$) are pairwise distinct subsets of $D$, so defining $T(S_i \cap D) = (e_i^*, g_i^*)$ for $i \in I_0$ produces a valid table $(D, T)$. Any real $z \in \R$ coding $(D, T)$ realises the prescribed assignment on $I_0$.
+\end{proof}
+
+This use of countable traces to code assignments on a family of size $2^\cont$ is related to the coding technique in Balogh's construction~\cite{Balogh}, as presented by Soukup~\cite[\S2.3]{Soukup}.
+
+\subsection{Recursive generation of the topology}
+
+For $x = (\alpha, t, z) \in X$ and an index $i$, write $e_i(x) = e_i(z)$ and $g_i(x) = g_i(z)$. We define an increasing chain of topologies $(\tau_\xi)_{\xi \le \lambda}$ on $X$ by transfinite recursion on $\xi$. The initial topology $\tau_0$ is the topology generated by the projection $h \colon X \to \R$. For $\xi > 0$, $\tau_\xi$ is the topology generated by $h$ together with all operations performed at stages strictly below $\xi$. At each stage $\xi < \lambda$, call an index $i$ with $\stg_i = \xi$ \emph{valid} if its input satisfies $A_i \in \tau_\xi$, and perform the following operation for every valid index $i$ of stage $\xi$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item If $i$ has centre $a_i \in X$, declare clopen the set
+  \[
+    C_i \;=\; A_i \cap \bigl(\{a_i\} \cup \{x \in X : r(x) < r(a_i) \text{ and } e_i(x) = 1\}\bigr).
+  \]
+  \item If $i$ has no centre, declare continuous the function $f_i \colon X \to \R$ defined by
+  \[
+    f_i(x) \;=\;
+    \begin{cases}
+      0 & \text{if } x \notin A_i, \\
+      g_i(x)(h(x)) & \text{if } x \in A_i \text{ and } g_i(x)(h(x)) \neq 0, \\
+      1 & \text{if } x \in A_i \text{ and } g_i(x)(h(x)) = 0.
+    \end{cases}
+  \]
+\end{enumerate}
+Thus a basic open set of $\tau_\xi$ is a finite intersection of preimages $h^{-1}(V)$ ($V \subseteq \R$ open), sets $C_i$ or $X \setminus C_i$ for valid centred indices $i$ with $\stg_i < \xi$, and preimages $f_i^{-1}(V)$ ($V \subseteq \R$ open) for valid centreless indices $i$ with $\stg_i < \xi$. We equip $X$ with the final topology $\tau_\lambda$.
+
+\begin{lemma}\label{lem:basic}
+Every open subset of $(X, \tau_\lambda)$ belongs to $\tau_\xi$ for some $\xi < \lambda$. Consequently, $X$ is perfectly normal, zero-dimensional, scattered, and Hausdorff.
+\end{lemma}
+
+\begin{proof}
+Let $U \in \tau_\lambda$. For each $x \in U$, choose a basic $\tau_\lambda$-open neighbourhood $B_x$ of $x$ with $B_x \subseteq U$. Each $B_x$ involves only finitely many indices of stages strictly below $\lambda$. Since $|U| \le |X| = \cont$ and $\lambda = \cont^+$ is regular, there exists a stage $\xi < \lambda$ strictly above all stages occurring in $\bigcup_{x \in U} B_x$. Then $B_x \in \tau_\xi$ for every $x \in U$, and hence $U = \bigcup_{x \in U} B_x \in \tau_\xi$.
+
+We deduce the four topological properties from this stage-boundedness:
 \begin{itemize}
-\item The \emph{root} assigns subsets $P_i$ of the line to countably many indices.
-\item The \emph{row} $p_\alpha$ assigns instructions to countably many indices for each rank $\alpha<\omega_1$. Each fixed index must be absent from all sufficiently late rows.
+  \item \emph{Zero-dimensionality.} Given $U \in \tau_\lambda$ and $a \in U$, pick $\xi < \lambda$ with $U \in \tau_\xi$ and let $i$ be the valid index with stage $\xi$, input $A_i = U$, and centre $a_i = a$. Then $C_i$ is $\tau_\lambda$-clopen and satisfies $a \in C_i \subseteq U$.
+  \item \emph{Scatteredness.} Let $E \subseteq X$ be nonempty, and pick $a \in E$ of minimal rank $r(a)$. Let $i$ be the valid index with stage $0$, input $A_i = X$, and centre $a_i = a$. Every point of $C_i \setminus \{a\}$ has rank strictly less than $r(a)$ and therefore lies outside $E$, so $C_i \cap E = \{a\}$. Thus $a$ is isolated in $E$.
+  \item \emph{Hausdorffness.} Applying the scatteredness argument to a two-point set $E = \{x, y\}$ produces a clopen set $C_i$ containing one of the two points and excluding the other; in particular $X$ is Hausdorff (and $T_1$).
+  \item \emph{Perfect normality.} Given any closed set $H \subseteq X$, put $U = X \setminus H \in \tau_\lambda$ and choose $\xi < \lambda$ with $U \in \tau_\xi$. Let $i$ be the valid centreless index with stage $\xi$ and input $A_i = U$. By definition of $f_i$, we have $f_i(x) = 0$ if and only if $x \notin U$, i.e., $x \in H$. Hence $H$ is the zero set of the continuous function $f_i$, and \cref{lem:zero-set} shows that $X$ is perfectly normal. \qedhere
 \end{itemize}
-Empty assignments are allowed. When working below stage $\xi<\lambda$ we test only entries at indices $i$ with $\stg_i<\xi$. Let $E_p^\xi(\alpha)$ consist of the points of rank $\alpha$ that pass the target tests of the root below $\xi$ and whose code obeys all instructions in $p_\alpha$ below $\xi$. Root tests are requirements on actual values, independent of how those values arise. In particular, a set $E_p^\xi(\alpha)$ could at this point be empty.
-
-Say $q$ strengthens $p$ below $\xi$ if it extends the root below $\xi$ and $q_\alpha$ extends $p_\alpha$ for every sufficiently large $\alpha$. For convenience the extension of rows here includes entries at all stages. Unqualified strengthening extends the whole root and has the same requirement on rows.
-
-Fix a countable base $\base$ of the line. For $W\subseteq X$, the trace $\trc_p^\xi(W)$ is the union of all $J\in\base$ such that
-\begin{equation}\label{tail}
- E_p^\xi(\alpha)\cap h^{-1}(J)\subseteq W
- \qquad\text{for all sufficiently large }\alpha.
-\end{equation}
-The trace is open. Since $\base$ is countable and $\omega_1$ regular, \eqref{tail} holds on one tail with $J$ replaced by the whole trace. Strengthening below $\xi$ can only enlarge this trace, since it can only shrink the tested sets on a tail.
-
-Define legality below $\xi$ by recursion on $\xi$. For each entry $i\mapsto P_i$ of the root with $\stg_i<\xi$, require that $i$ be valid and that
-\begin{equation}\label{legal}
- \trc_q^{\stg_i}(A_i)=P_i
-\end{equation}
-for every $q$ strengthening $p$ below $\stg_i$ that is legal below $\stg_i$. The strict decrease makes the definition well founded. Legality below $\xi$ implies legality at each smaller bound. In particular $q=p$ is admissible in \eqref{legal}, so each such $P_i$ is open.
-
-A condition legal below $\xi$ \emph{decides} $W$ below $\xi$ if its trace of $W$ at this bound agrees with that of every strengthening below $\xi$ legal there. Thus \eqref{legal} records a decision on each input at its own stage. Decisions persist under legal strengthening by transitivity.
-
-\begin{lemma}\label{decide}
-Suppose $p$ is legal below $\xi$. For $\eta\le\xi$ and $W\subseteq X$ there is a strengthening of $p$ legal below $\xi$ which decides $W$ below $\eta$. Also, any countable collection of valid indices below $\xi$ can be included in the root of a strengthening legal below $\xi$.
-\end{lemma}
-
-\begin{proof}
-First observe two ways to preserve legality.
-\begin{enumerate}
-\item Suppose $p^0,p^1,\ldots$ are legal below the same bound and each strengthens its predecessor. Unite the roots. Take a common threshold above which all successive row extensions hold. Unite the rows rank by rank above it and use empty rows elsewhere. These are partial assignments by nesting. Any given index is still eventually absent, because the countably many bounds on its occurrences have a countable supremum. For any root entry, every strengthening of the union below that entry's stage is also a strengthening there of the condition which supplied the entry. Thus \eqref{legal} holds at the union, giving a common legal strengthening.
-\item Suppose $q$ strengthens $p$ below $\eta$ and is legal below $\eta$. Use the rows of $q$ and its root below $\eta$, retaining the root of $p$ from $\eta$ onwards. The resulting condition strengthens $p$ and is legal below $\xi$. For entries earlier than $\eta$ use \eqref{legal} for $q$. For the others use \eqref{legal} for $p$. The condition has the same tests as $q$ below $\eta$.
-\end{enumerate}
-
-Consider each $J\in\base$ in turn, starting with $p$. If a legal strengthening below $\eta$ can put $J$ inside the trace of $W$ below $\eta$, take one and extend it to the full bound by the second observation. Otherwise leave the condition unchanged. Take a common strengthening by the first observation. If a further legal strengthening below $\eta$ enlarged the trace, some $J$ in the enlarged trace would contain a point outside the old one. But that further strengthening was already an option at the step for $J$, a contradiction.
-
-To add $i$ to the root decide $A_i$ below $\stg_i$. Record the resulting trace at $i$ if not already there. This leaves the tests below $\stg_i$ unchanged, so the new entry satisfies \eqref{legal}. Old entries continue to satisfy it by transitivity. For countably many indices iterate and take a common strengthening.
 \end{proof}
 
-\subsection{When a basic open set is omitted}
-Let $p$ be legal below $\xi$ and $i$ a root entry below $\xi$. Fix $J\in\base$. Say a finite assignment of instructions at valid indices below $\stg_i$ \emph{suffices} at rank $\alpha$ if
-\begin{equation}\label{suffices}
- x\in E_p^{\stg_i}(\alpha),\quad h(x)\in J,\quad
- x\text{ obeys the assignment}\quad\Longrightarrow\quad x\in A_i .
+\section{Conditions, decided traces, and obstructions}\label{sec:conditions}
+
+To prove \cref{thm:reflection}, we will choose a single rank $\delta < \omega_1$ and a single code $z \in \R$ such that along the section $b(t) = (\delta, t, z)$, every open set in a prescribed countable family pulls back to an open subset of $\R$. The main subtlety is that membership of $b(t)$ in an open set $A_i$ depends recursively on generators from earlier stages, including generators outside our prescribed family. We handle this by recording open sets of labels as intended traces for a countable family of indices and using forcing-like conditions to freeze those traces.
+
+For any subset $P \subseteq \R$, define $d_P \colon \R \to \R$ by $d_P(t) = \dist(t, \R \setminus P)$ if $P \neq \R$, and $d_\R(t) = 1$. Then $d_P$ is continuous, and when $P$ is open in $\R$ we have $d_P(t) > 0$ if and only if $t \in P$. Note that the formulas defining $C_i$ and $f_i$ make sense at every index $i$ (even if $i$ is not valid). Given an index $i$ and an intended trace $P \subseteq \R$, the \emph{target test} at $(i, P)$ for a point $x \in X$ with label $t = h(x)$ is the requirement
+\begin{equation}\label{eq:target}
+  x \notin C_i \quad \text{(if $i$ has a centre)},
+  \qquad\qquad
+  f_i(x) = d_P(t) \quad \text{(if $i$ has no centre)}.
 \end{equation}
-The assignment need only work on the one indicated rank.
+Observe that if $r(x) > r(a_i)$ in the centred case, then $x \notin C_i$ holds automatically. In the centreless case, whenever $g_i(x) = d_P$ and $P$ is open with $(x \in A_i \iff t \in P)$, we automatically have $f_i(x) = d_P(t)$ (as $d_P(t) > 0$ precisely when $t \in P$).
 
-\begin{lemma}\label{obstruction}
-If $J\not\subseteq P_i$, then at infinitely many ranks $\alpha$ there is a countable set $D_\alpha$ of valid indices below $\stg_i$ such that no finite assignment outside $D_\alpha$ suffices at $\alpha$.
-\end{lemma}
+\subsection{Conditions and legality}
 
-\begin{proof}
-Otherwise, at every sufficiently large rank and for every countable set of earlier valid indices to avoid, a sufficient finite assignment exists. Starting at such a threshold, choose one at each rank by transfinite recursion. Avoid the earlier valid indices of the current row and every index chosen at a previous rank. This is possible because every rank has countably many predecessors.
+An \emph{instruction} at an index $i$ is a pair $(e, g) \in \{0, 1\} \times C(\R, \R)$. A point $x \in X$ \emph{obeys} an instruction $(e, g)$ at $i$ if $(e_i(x), g_i(x)) = (e, g)$.
 
-Add the assignment at each rank to the corresponding row. Each index has been added at most once, so is still eventually absent. With the root unchanged, legality is preserved, since every strengthening below a root entry's stage still strengthens the original condition there. Now \eqref{suffices} gives \eqref{tail} at stage $\stg_i$ with $W=A_i$. This puts $J$ in the decided trace $P_i$, a contradiction.
-\end{proof}
-
-\section{Realising the traces}
-
-\begin{lemma}\label{realise}
-Let $p$ be legal below $\xi$. There are $\delta<\omega_1$ and $z\in\R$ such that for $b(t)=(\delta,t,z)$ and every root entry $i\mapsto P_i$ below $\xi$,
-\[
- b^{-1}(A_i)=P_i .
-\]
-\end{lemma}
-
-\begin{proof}
-\emph{Choosing indices.}
-Starting at $p^0=p$ build successive strengthenings $p^n$ legal below $\xi$. For each root entry $i$ of $p^n$ below $\xi$ and each $J\in\base$ with $J\not\subseteq P_i$, select countably infinitely many ranks and their countable sets $D_\alpha$ as in \cref{obstruction}. Include all these indices in the next root by \cref{decide}. There are only countably many additions at each step.
-
-Let $M$ be the union of the root domains below $\xi$. The recorded values $P_i$ agree across all occurrences. Choose a countable ordinal $\delta$ strictly above every selected rank and every rank of a centre from $M$. At $\delta$ require the following three conditions.
-\begin{enumerate}
-\item the rows $p^n_\delta$ increase by extension,
-\item none of these rows mentions any member of $M$,
-\item for every $n$ and every root entry $i$ of $p^n$ below $\xi$,
-\[
- E_{p^n}^{\stg_i}(\delta)\cap h^{-1}(P_i)\subseteq A_i .
-\]
-\end{enumerate}
-The last requirement holds eventually by \eqref{legal} and the single tail for the entire trace. All the requirements hold simultaneously on a tail since there are only countably many. Use \cref{code} to take $z$ satisfying the union of the rows at $\delta$ and giving $(0,d_{P_i})$ at each $i\in M$. Define $b$ as in the statement.
-
-\emph{Induction.}
-We prove the assertion for all $i\in M$ by induction on $\stg_i$. Fix $t$ and $i$. By induction, for each $j\in M$ below $\stg_i$ the point $b(t)$ passes \eqref{target} at $j$. Indeed it is above every relevant centre and for a function test the induction hypothesis identifies membership of $b(t)$ in $A_j$ with positivity of $d_{P_j}(t)$. Together with the rows this places $b(t)$ in $E_{p^n}^{\stg_i}(\delta)$ for every $n$. The third requirement with any $n$ recording $i$ gives $b(t)\in A_i$ when $t\in P_i$.
-
-\emph{Reducing an actual neighbourhood.}
-For the other direction suppose $b(t)\in A_i$. We will find $J\in\base$ containing $t$, finitely many earlier indices $K\subseteq M$, a finite assignment at valid indices outside $M$ below $\stg_i$, and a finite exceptional set of ranks, with the following property. A point $x$ of rank below $\delta$ outside those exceptions belongs to $A_i$ whenever
+\begin{definition}[Conditions and strengthening]
+A \emph{condition} $p$ consists of:
 \begin{itemize}
-\item $h(x)\in J$,
-\item $x$ passes \eqref{target} at the indices in $K$, and
-\item $x$ obeys the finite assignment.
+  \item a \emph{root}, which is a partial function assigning subsets $P_i \subseteq \R$ to countably many indices $i$; and
+  \item for each rank $\alpha < \omega_1$, a \emph{row} $p_\alpha$, which is a partial function assigning instructions in $\{0, 1\} \times C(\R, \R)$ to countably many indices, subject to the requirement that each fixed index $i$ belongs to $\operatorname{dom}(p_\alpha)$ only for a bounded set of ranks $\alpha < \omega_1$ (that is, $i$ is absent from $p_\alpha$ for all sufficiently large $\alpha < \omega_1$).
 \end{itemize}
-
-Take a basic neighbourhood of $b(t)$ in $\tau_{\stg_i}$ contained in $A_i$. Retain all label tests and all tests at indices of $M$. For a test at any other index $j$ use the following rules.
-\begin{enumerate}
-\item For a requirement of membership in $C_j$, the centre has rank at least $\delta$ because $b(t)\in C_j$. Prescribe bit one and require $x\in A_j$. These suffice for $r(x)<\delta$.
-\item For nonmembership in $C_j$, prescribe bit zero and exclude the rank of the centre.
-\item For $f_j(x)\in V$ with $f_j(b(t))\ne0$, prescribe the constant function of value $f_j(b(t))$ and require $x\in A_j$.
-\item For $f_j(x)\in V$ with $f_j(b(t))=0$, the open set $V$ contains zero. Prescribe a small positive constant $\varepsilon\in V$. Then $f_j(x)$ is either $0$ or $\varepsilon$, so the input needs no further test.
+Empty roots and empty rows are permitted. For any stage bound $\xi < \lambda$ and any rank $\alpha < \omega_1$, let $E_p^\xi(\alpha)$ denote the set of all points $x \in X$ of rank $r(x) = \alpha$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item for every $i \in \operatorname{dom}(\operatorname{root}(p))$ with $\stg_i < \xi$, the point $x$ satisfies the target test~\eqref{eq:target} at $(i, P_i)$; and
+  \item for every $i \in \operatorname{dom}(p_\alpha)$ with $\stg_i < \xi$, the point $x$ obeys the instruction $p_\alpha(i)$ at $i$.
 \end{enumerate}
+For a condition $q$, we say that $q$ \emph{strengthens $p$ below $\xi$} if $\operatorname{root}(q)$ extends the restriction of $\operatorname{root}(p)$ to indices with $\stg_i < \xi$, and $q_\alpha$ extends $p_\alpha$ (at all stages) for all sufficiently large $\alpha < \omega_1$. We say simply that $q$ \emph{strengthens $p$} if $\operatorname{root}(q)$ extends the entire $\operatorname{root}(p)$ and $q_\alpha$ extends $p_\alpha$ for all sufficiently large $\alpha < \omega_1$.
+\end{definition}
 
-Whenever a rule requires membership in $A_j$, we have $b(t)\in A_j$. Replace this requirement by another finite basic neighbourhood of $b(t)$, now in $\tau_{\stg_j}$ and contained in $A_j$, and continue. The resulting tree is finite. Otherwise, from a node with infinitely many descendants one could always choose a child with infinitely many descendants, producing a strictly decreasing infinite sequence of stages. Repeated occurrences of an index give compatible instructions because membership and the function value at $b(t)$ are fixed. In the fourth rule choose a single $\varepsilon>0$ after all tests have been collected, small enough for every occurrence. Complete the unused part of each instruction arbitrarily.
+Note that the root tests in (a) constrain the actual values of $C_i$ and $f_i$ at $x$, regardless of how those values arise; in particular, a set $E_p^\xi(\alpha)$ might in principle be empty.
 
-Let $K$ be the finite set of retained operation indices. On replacing the corresponding tests by their targets, the retained restrictions on labels are open and hold at $t$. For centred indices the target is constant nonmembership, and for the others the target is continuous. Choose $J\in\base$ about $t$ inside this finite intersection. Reading the rules back up the finite tree proves the asserted property.
-
-\emph{Using the chosen obstructions.}
-Choose $n$ large enough that $i$ and $K$ occur in the root of $p^n$. The finite assignment now suffices in \eqref{suffices} for this condition at every rank below $\delta$ outside the finite exceptional set. If $J\not\subseteq P_i$, infinitely many obstructing ranks were selected for $(n,i,J)$ below $\delta$. At least one avoids the exceptions. Its forbidden indices are all in $M$, yet the assignment is outside $M$. This contradiction gives $t\in J\subseteq P_i$ and completes the induction.
-\end{proof}
-
-\begin{proof}[Proof of \cref{reflection}]
-For each $U\in\mathcal U$ use \cref{basic} to choose a valid index with input $U$ and no centre. The countably many stages have a common strict bound $\xi<\lambda$. Starting with the empty condition, put all those indices into the root below $\xi$ by \cref{decide}. The section from \cref{realise} has the required open inverse images. Surjectivity of $h$ follows also directly from the definition of $X$.
-\end{proof}
-
-\section{One or two identifications}
-
-\begin{proof}[Proof of \cref{collapses}]
-We give the argument for any perfectly normal scattered Hausdorff space $X$ with a clopen base and disjoint nonempty closed sets $A,B$ such that no clopen contains $A$ and misses $B$. In our application use $F_0,F_1$ by \cref{reflection} and connectedness of the line.
-
-Let $q$ denote the quotient map collapsing $A$ alone or collapsing $A$ and $B$ separately. Call a subset of $X$ saturated if it is a union of fibres of $q$. Closedness in the quotient is tested by inverse images. Each fibre is closed, so the quotient is $T_1$.
-
-For disjoint closed sets downstairs take disjoint open neighbourhoods of their inverse images upstairs. A collapsed fibre meeting either inverse image lies wholly in the corresponding neighbourhood and misses the other. Remove from both neighbourhoods every collapsed fibre meeting neither inverse image. These are still open and now saturated, so they give disjoint open neighbourhoods downstairs.
-
-For a closed set $F$ downstairs write $q^{-1}(F)=\bigcap_n U_n$ with $U_n$ open. The union $D$ of the collapsed fibres disjoint from $q^{-1}(F)$ is closed. By normality choose an open $G$ containing $q^{-1}(F)$ and disjoint from $D$. Each $U_n\cap G$ is saturated, since every collapsed fibre meeting $q^{-1}(F)$ lies in that inverse image. Thus $q(U_n\cap G)$ is open, and by saturation and surjectivity their intersection is $F$. This proves perfect normality and, with $T_1$, Hausdorffness.
-
-The complement of the collapsed points is open and homeomorphic to the corresponding open subset upstairs. Indeed open subsets there are open saturated sets. Any subset meeting this part has an isolated point in it by scatteredness, and every nonempty subset of the remaining finite Hausdorff space has an isolated point as well.
-
-For an uncollapsed point and an open neighbourhood downstairs, choose a clopen neighbourhood upstairs inside the preimage and avoiding the collapsed fibres. It is saturated, so its image is clopen. In particular the point can be distinguished from any other by first taking the complement of that other point.
-
-When only $A$ is collapsed, every distinct pair includes an uncollapsed point. Nevertheless the open complement of $q(B)$ contains no clopen neighbourhood of the collapsed point. Such a neighbourhood would pull back to a forbidden separator. When both $A$ and $B$ are collapsed separately, the same inverse image argument rules out any clopen distinguishing their two images. This proves both assertions.
-\end{proof}
-
-\section{Attaching copies along a prescribed space}
-
-Collapsing two fibres gives two prescribed points that cannot be distinguished by clopens. We now use a copy of the same construction for each pair of points of $S$. The main issue is retaining perfect normality across all the identifications. We solve this by prescribing two values as well as a zero set.
-
-\begin{lemma}\label{values}
-Let $H,A,B$ be closed in a perfectly normal space with $A\cap B=\varnothing$. Suppose $a,b\in\I$ satisfy
+Fix once and for all a countable base $\base$ of open subsets of $\R$. For any condition $p$, stage $\xi < \lambda$, and subset $W \subseteq X$, define the \emph{trace} $\trc_p^\xi(W) \subseteq \R$ to be the union of all $J \in \base$ such that
+\begin{equation}\label{eq:tail}
+  E_p^\xi(\alpha) \cap h^{-1}(J) \;\subseteq\; W
+  \qquad\text{for all sufficiently large } \alpha < \omega_1.
+\end{equation}
+Then $\trc_p^\xi(W)$ is open in $\R$. Because $\base$ is countable and $\omega_1$ is regular, there is a single threshold $\alpha_0 < \omega_1$ such that
 \[
- x\in H\iff a=0\quad(x\in A),\qquad
- x\in H\iff b=0\quad(x\in B).
+  E_p^\xi(\alpha) \cap h^{-1}\bigl(\trc_p^\xi(W)\bigr) \;\subseteq\; W
+  \qquad\text{for all } \alpha \ge \alpha_0.
 \]
-There is a continuous map to $\I$ with zero set exactly $H$, equal to $a$ on $A$ and $b$ on $B$.
+Moreover, if $q$ strengthens $p$ below $\xi$, then $E_q^\xi(\alpha) \subseteq E_p^\xi(\alpha)$ for all sufficiently large $\alpha < \omega_1$, and therefore $\trc_p^\xi(W) \subseteq \trc_q^\xi(W)$.
+
+We define \emph{legality below $\xi$} for conditions $p$ by well-founded recursion on $\xi < \lambda$: a condition $p$ is \emph{legal below $\xi$} if for every entry $i \mapsto P_i$ of $\operatorname{root}(p)$ with $\stg_i < \xi$, the index $i$ is valid and
+\begin{equation}\label{eq:legal}
+  \trc_q^{\stg_i}(A_i) \;=\; P_i
+\end{equation}
+for every condition $q$ that strengthens $p$ below $\stg_i$ and is legal below $\stg_i$. Since $\stg_i < \xi$, this recursion is well-founded. Clearly, if $p$ is legal below $\xi$ and $\eta \le \xi$, then $p$ is legal below $\eta$. In particular, taking $q = p$ in~\eqref{eq:legal} shows that $P_i = \trc_p^{\stg_i}(A_i)$ is open in $\R$ for every root entry $i \mapsto P_i$ with $\stg_i < \xi$.
+
+Finally, a condition $p$ legal below $\xi$ \emph{decides} a subset $W \subseteq X$ \emph{below $\xi$} if $\trc_q^\xi(W) = \trc_p^\xi(W)$ for every condition $q$ that strengthens $p$ below $\xi$ and is legal below $\xi$. Thus~\eqref{eq:legal} asserts precisely that $p$ decides each root input $A_i$ below $\stg_i$ with trace $P_i$. By transitivity of strengthening, decisions persist under legal strengthenings.
+
+\begin{lemma}\label{lem:decide}
+Let $p$ be a condition legal below $\xi < \lambda$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $\eta \le \xi$ and every $W \subseteq X$, there exists a strengthening of $p$ that is legal below $\xi$ and decides $W$ below $\eta$.
+  \item For every countable set $I_0$ of valid indices with stages strictly below $\xi$, there exists a strengthening of $p$ that is legal below $\xi$ and whose root domain contains $I_0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Choose a continuous $u$ into $\I$ with zero set $H\cup A\cup B$. If $a=0$ put $v=0$. Otherwise $A$ misses $H\cup B$, so Urysohn's lemma followed by multiplication by $a$ gives a continuous $v$ into $\I$ equal to $a$ on $A$ and zero on $H\cup B$. Obtain $w$ equal to $b$ on $B$ and zero on $H\cup A$ in the same way. The maximum of $u,v,w$ has the prescribed values and vanishes on $H$. Outside $H$ it is positive by the prescribed values on $A\cup B$ and by $u$ elsewhere.
+We first record two basic operations that preserve legality.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Countable chains.} Suppose $p^0, p^1, \dots$ is a sequence of conditions legal below $\xi$ such that each $p^{n+1}$ strengthens $p^n$. For each $n$, pick a threshold $\alpha_n < \omega_1$ above which $p^{n+1}_\alpha$ extends $p^n_\alpha$, and set $\alpha^* = \sup_n \alpha_n < \omega_1$. Define a condition $p^\infty$ whose root is the union of the roots of the $p^n$, and whose row $p^\infty_\alpha$ is $\bigcup_{n \in \N} p^n_\alpha$ for $\alpha \ge \alpha^*$ and empty for $\alpha < \alpha^*$. By nesting, the root and rows are well-defined partial functions with countable domains. For any fixed index $i$, each $p^n$ omits $i$ above some bound $\beta_n < \omega_1$, so $p^\infty$ omits $i$ above $\sup_n \beta_n < \omega_1$. Thus $p^\infty$ is a condition strengthening every $p^n$. For any root entry $i \mapsto P_i$ of $p^\infty$ with $\stg_i < \xi$, pick $n$ such that $i$ appears in $\operatorname{root}(p^n)$; every condition $q$ strengthening $p^\infty$ below $\stg_i$ also strengthens $p^n$ below $\stg_i$, so~\eqref{eq:legal} for $p^n$ gives $\trc_q^{\stg_i}(A_i) = P_i$. Hence $p^\infty$ is legal below $\xi$.
+  \item \emph{Lifting from $\eta$ to $\xi$.} Suppose $\eta \le \xi$, and let $q$ strengthen $p$ below $\eta$ and be legal below $\eta$. Define a condition $r$ with rows $r_\alpha = q_\alpha$ for all $\alpha < \omega_1$, and whose root agrees with $\operatorname{root}(q)$ on indices of stage $< \eta$ and with $\operatorname{root}(p)$ on indices of stage $\ge \eta$. Then $r$ strengthens $p$ and defines the same tested sets $E_r^{\eta'}(\alpha) = E_q^{\eta'}(\alpha)$ for all $\eta' \le \eta$. Moreover, $r$ is legal below $\xi$: for root entries of stage $< \eta$ this follows from legality of $q$ below $\eta$, while for root entries $i \mapsto P_i$ with $\eta \le \stg_i < \xi$, every condition $q'$ strengthening $r$ below $\stg_i$ also strengthens $p$ below $\stg_i$, so legality of $p$ below $\xi$ gives~\eqref{eq:legal}.
+\end{enumerate}
+
+To prove~(i), enumerate the countable base $\base = \{J_0, J_1, \dots\}$. Define a chain $p^0, p^1, \dots$ of conditions legal below $\xi$, starting with $p^0 = p$, as follows. Given $p^n$, if there exists a condition $q$ strengthening $p^n$ below $\eta$ and legal below $\eta$ such that $J_n \subseteq \trc_q^\eta(W)$, let $p^{n+1}$ be the lifting of $q$ to $\xi$ given by~(b); otherwise set $p^{n+1} = p^n$. Let $p^\infty$ be the common strengthening of $(p^n)_{n \in \N}$ given by~(a), which is legal below $\xi$. Suppose towards a contradiction that some strengthening $q$ of $p^\infty$ below $\eta$, legal below $\eta$, satisfies $\trc_q^\eta(W) \supsetneq \trc_{p^\infty}^\eta(W)$. Since $\trc_q^\eta(W)$ is a union of basic sets in $\base$ witnessing~\eqref{eq:tail}, some $J_n \in \base$ satisfies $J_n \subseteq \trc_q^\eta(W)$ and $J_n \not\subseteq \trc_{p^\infty}^\eta(W)$. Because $q$ strengthens $p^n$ below $\eta$ and is legal below $\eta$, step~$n$ would have chosen a strengthening $p^{n+1}$ with $J_n \subseteq \trc_{p^{n+1}}^\eta(W) \subseteq \trc_{p^\infty}^\eta(W)$, a contradiction. Hence $p^\infty$ decides $W$ below $\eta$.
+
+To prove~(ii), first consider a single valid index $i$ with $\stg_i < \xi$. By~(i), take a strengthening $p'$ of $p$ legal below $\xi$ that decides $A_i$ below $\stg_i$. If $i$ is already in $\operatorname{dom}(\operatorname{root}(p'))$, we are done. Otherwise, adjoin the entry $i \mapsto \trc_{p'}^{\stg_i}(A_i)$ to $\operatorname{root}(p')$ without changing any rows, obtaining a condition $p''$. Because $\stg_i$ is unchanged and tests below $\stg_i$ ignore indices of stage $\stg_i$, $E_{p''}^{\stg_i}(\alpha) = E_{p'}^{\stg_i}(\alpha)$ for all $\alpha$, so the new entry satisfies~\eqref{eq:legal} by the decision property of $p'$. All existing root entries continue to satisfy~\eqref{eq:legal} since every strengthening of $p''$ below their stages is also a strengthening of $p'$. Thus $p''$ is legal below $\xi$. For a countable set $I_0$, apply this step inductively along an enumeration of $I_0$ and take the common strengthening via~(a).
 \end{proof}
 
-\begin{proof}[Proof of \cref{prescribe}]
-Use $X$ from \cref{reflection}, with $A=F_0$ and $B=F_1$. Start with $S$ and for each ordered pair $(s,t)\in S^2$ add a disjoint copy of $X\setminus(A\cup B)$. Call the union $Y$. Let $e\colon S\to Y$ be the inclusion and $j_{st}\colon X\to Y$ send $A$ to $s$, $B$ to $t$, and the remaining points to their copies for $(s,t)$. This includes the case $s=t$. Declare a subset of $Y$ open exactly when its inverse images by $e$ and by all $j_{st}$ are open. The inverse image laws for arbitrary unions and finite intersections give a topology, in which closedness has the analogous test.
+\subsection{Obstructions for omitted basic intervals}
 
-Each closed subset of $S$ is closed in $Y$, since its inverse image in any copy is one of $\varnothing,A,B,A\cup B$. Continuity of $e$ gives the converse for the subspace topology. Thus $S$ is a closed subspace. Every singleton outside $S$ is closed as well, by the same test, so $Y$ is $T_1$.
+Fix a condition $p$ legal below $\xi < \lambda$, a root entry $i \mapsto P_i$ of $p$ with $\stg_i < \xi$, and a basic open set $J \in \base$. For a rank $\alpha < \omega_1$, we say that a finite partial assignment $\varphi$ of instructions at valid indices with stages strictly below $\stg_i$ \emph{suffices for $(p, i, J)$ at rank $\alpha$} if
+\begin{equation}\label{eq:suffices}
+  \forall x \in E_p^{\stg_i}(\alpha),\qquad
+  \bigl(h(x) \in J \text{ and } x \text{ obeys } \varphi\bigr) \;\Longrightarrow\; x \in A_i.
+\end{equation}
+Notice that sufficiency is a purely single-rank condition.
 
-For a closed set $L\subseteq Y$ choose a continuous function $u\colon S\to\I$ with zero set $L\cap S$. In each copy apply \cref{values} with $H=j_{st}^{-1}(L)$ and values $u(s)$ and $u(t)$. The hypotheses hold by definition of $j_{st}$. Define $v$ on $Y$ to equal $u$ on $S$ and use the chosen function on the rest of each copy. Then $v\circ j_{st}$ is the chosen function on all of $X$, even when $s=t$. Thus $v$ is continuous by the open set test and $v^{-1}(0)=L$. This proves perfect normality and hence Hausdorffness.
+\begin{lemma}\label{lem:obstruction}
+Let $p$ be legal below $\xi < \lambda$, let $i \mapsto P_i$ be a root entry of $p$ with $\stg_i < \xi$, and let $J \in \base$. If $J \not\subseteq P_i$, then for infinitely many ranks $\alpha < \omega_1$ there exists a countable set $D_\alpha$ of valid indices of stage strictly below $\stg_i$ such that no finite assignment supported outside $D_\alpha$ suffices for $(p, i, J)$ at rank $\alpha$.
+\end{lemma}
 
-If a clopen set in $Y$ distinguishes $s,t\in S$, its inverse image by $j_{st}$ separates $A$ from $B$, which is impossible. At a point outside $S$ every open neighbourhood pulls back in its copy to an open neighbourhood containing a clopen one missing $A\cup B$. The image of this smaller set is clopen in $Y$ since it pulls back to itself in that copy and to the empty set elsewhere, including on $S$. Such a set and its complement separate the point from $S$. By starting with the complement of any other point we also separate it from that point. This proves the two formulas for $Q_Y$.
+\begin{proof}
+Suppose towards a contradiction that the conclusion fails. Then there exists a threshold $\alpha_0 < \omega_1$ such that for every $\alpha \ge \alpha_0$ and every countable set $D$ of valid indices of stage $< \stg_i$, there is a finite assignment $\varphi$ supported on valid indices of stage $< \stg_i$ disjoint from $D$ that suffices for $(p, i, J)$ at rank $\alpha$.
 
-Finally each added copy of $X\setminus(A\cup B)$ is open with its own topology, by the same inverse image test. Any subset meeting one of them has a relatively isolated point there. For nonempty subsets contained in $S$ use scatteredness of $S$ when assumed.
+By transfinite recursion on $\alpha < \omega_1$, choose for each $\alpha \ge \alpha_0$ a finite assignment $\varphi_\alpha$ sufficing for $(p, i, J)$ at rank $\alpha$ whose domain avoids both $\operatorname{dom}(p_\alpha)$ and $\bigcup_{\alpha_0 \le \beta < \alpha} \operatorname{dom}(\varphi_\beta)$. This is possible at every stage $\alpha < \omega_1$ because $\alpha$ has only countably many predecessors, so the forbidden set is countable. Define a condition $q$ with the same root as $p$, rows $q_\alpha = p_\alpha \cup \varphi_\alpha$ for $\alpha \ge \alpha_0$, and $q_\alpha = p_\alpha$ for $\alpha < \alpha_0$. Since the domains of the $\varphi_\alpha$ are pairwise disjoint, each fixed index is added at most once and therefore remains absent from $q_\alpha$ for all sufficiently large $\alpha < \omega_1$. Thus $q$ is a condition strengthening $p$. Because $\operatorname{root}(q) = \operatorname{root}(p)$ and every strengthening of $q$ below any stage is also a strengthening of $p$ below that stage, $q$ is legal below $\xi$ (and in particular below $\stg_i$).
+
+By~\eqref{eq:suffices}, every $x \in E_q^{\stg_i}(\alpha) \cap h^{-1}(J)$ with $\alpha \ge \alpha_0$ lies in $E_p^{\stg_i}(\alpha)$ and obeys $\varphi_\alpha$, so $x \in A_i$. Hence $J \subseteq \trc_q^{\stg_i}(A_i)$. By~\eqref{eq:legal} applied to $p$, however, $\trc_q^{\stg_i}(A_i) = P_i$, contradicting $J \not\subseteq P_i$.
+\end{proof}
+
+\section{Realising open traces along a section}\label{sec:reflection}
+
+We now combine \cref{lem:code,lem:decide,lem:obstruction} to find a single rank $\delta$ and code $z$ realising all root traces of a legal condition simultaneously.
+
+\begin{lemma}\label{lem:realise}
+Let $p$ be a condition legal below $\xi < \lambda$. Then there exist $\delta < \omega_1$ and $z \in \R$ such that the section $b \colon \R \to X$ defined by $b(t) = (\delta, t, z)$ satisfies
+\[
+  b^{-1}(A_i) \;=\; P_i
+\]
+for every root entry $i \mapsto P_i$ of $p$ with $\stg_i < \xi$.
+\end{lemma}
+
+\begin{proof}
+We divide the proof into four steps.
+
+\emph{Step 1: Closing under obstructions and choosing $\delta$ and $z$.}
+Set $p^0 = p$. Recursively construct a sequence $p^0, p^1, \dots$ of conditions legal below $\xi$, each strengthening its predecessor, as follows. Given $p^n$, for every root entry $i \mapsto P_i$ of $p^n$ with $\stg_i < \xi$ and every $J \in \base$ with $J \not\subseteq P_i$, use \cref{lem:obstruction} to select a countably infinite set $R(n, i, J) \subseteq \omega_1$ of ranks together with, for each $\alpha \in R(n, i, J)$, a countable set $D_\alpha(n, i, J)$ of valid indices of stage $< \stg_i$ such that no finite assignment supported outside $D_\alpha(n, i, J)$ suffices for $(p^n, i, J)$ at rank $\alpha$. The union of all $D_\alpha(n, i, J)$ over the countably many triples $(n, i, J)$ and $\alpha \in R(n, i, J)$ is a countable set of valid indices of stage $< \xi$. Apply \cref{lem:decide}(ii) to obtain a strengthening $p^{n+1}$ of $p^n$ legal below $\xi$ whose root domain includes all of these indices.
+
+Let $M = \bigcup_{n \in \N} \{i \in \operatorname{dom}(\operatorname{root}(p^n)) : \stg_i < \xi\}$, which is countable. By strengthening, the recorded open set $P_i \subseteq \R$ is independent of $n$ for each $i \in M$. Choose a countable ordinal $\delta < \omega_1$ strictly greater than every rank in $\bigcup_{n, i, J} R(n, i, J)$ and strictly greater than $r(a_i)$ for every centred index $i \in M$, such that at rank $\delta$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $p^{n+1}_\delta$ extends $p^n_\delta$ for every $n \in \N$;
+  \item no index in $M$ belongs to $\operatorname{dom}(p^n_\delta)$ for any $n \in \N$; and
+  \item for every $n \in \N$ and every root entry $i \mapsto P_i$ of $p^n$ with $\stg_i < \xi$,
+  \[
+    E_{p^n}^{\stg_i}(\delta) \cap h^{-1}(P_i) \;\subseteq\; A_i.
+  \]
+\end{enumerate}
+Each of these requirements holds on a tail of $\omega_1$---for~(2) because each index is eventually absent from the rows of $p^n$, and for~(3) because $P_i = \trc_{p^n}^{\stg_i}(A_i)$ holds on a single tail---and there are only countably many requirements in total, so such a $\delta < \omega_1$ exists by regularity of $\omega_1$.
+
+By~(1) and~(2), the union $\bigcup_{n \in \N} p^n_\delta$ is a consistent countable assignment of instructions disjoint from $M$. Applying \cref{lem:code}, choose $z \in \R$ obeying all instructions in $\bigcup_{n \in \N} p^n_\delta$ and satisfying $(e_i(z), g_i(z)) = (0, d_{P_i})$ for every $i \in M$. Set $b(t) = (\delta, t, z)$ for $t \in \R$.
+
+\emph{Step 2: Induction on $\stg_i$ and the inclusion $P_i \subseteq b^{-1}(A_i)$.}
+We prove by well-founded induction on $\stg_i$ that $b^{-1}(A_i) = P_i$ for every $i \in M$. Fix $i \in M$ and $t \in \R$, and assume $b^{-1}(A_j) = P_j$ for every $j \in M$ with $\stg_j < \stg_i$.
+
+We check that $b(t)$ satisfies the target test~\eqref{eq:target} at every $j \in M$ with $\stg_j < \stg_i$. If $j$ has a centre $a_j$, then $r(b(t)) = \delta > r(a_j)$, so $b(t) \notin C_j$. If $j$ has no centre, then $g_j(b(t)) = d_{P_j}$; since $P_j$ is open and $b(t) \in A_j \iff t \in P_j$ by the induction hypothesis, we have $d_{P_j}(t) > 0$ precisely when $b(t) \in A_j$, whence $f_j(b(t)) = d_{P_j}(t)$. Because $z$ also obeys $p^n_\delta$ for every $n$, it follows that $b(t) \in E_{p^n}^{\stg_i}(\delta)$ for every $n \in \N$. Choosing $n$ such that $i \in \operatorname{dom}(\operatorname{root}(p^n))$, condition~(3) immediately yields $b(t) \in A_i$ whenever $t \in P_i$.
+
+\emph{Step 3: Unwinding a basic neighbourhood of $b(t) \in A_i$.}
+For the reverse inclusion, assume $b(t) \in A_i$. We claim that there exist $J \in \base$ with $t \in J$, a finite set $K \subseteq M$ of indices with stages $< \stg_i$, a finite assignment $\varphi$ of instructions at valid indices outside $M$ with stages $< \stg_i$, and a finite set $F_{\mathrm{ex}} \subseteq \omega_1$ of exceptional ranks such that for every $x \in X$ with $r(x) < \delta$ and $r(x) \notin F_{\mathrm{ex}}$:
+\begin{equation}\label{eq:unwound}
+  \bigl(h(x) \in J,\; x \text{ satisfies~\eqref{eq:target} on } K,\text{ and } x \text{ obeys } \varphi\bigr) \;\Longrightarrow\; x \in A_i.
+\end{equation}
+
+To construct these data, start with the requirement $x \in A_i$ (noting $b(t) \in A_i$ and $A_i \in \tau_{\stg_i}$). Recursively expand any requirement of the form $x \in A_k$ (with $b(t) \in A_k$ and $k$ valid) as follows: pick a basic $\tau_{\stg_k}$-open neighbourhood $B$ of $b(t)$ contained in $A_k$. The basic set $B$ is a finite conjunction of:
+\begin{itemize}
+  \item label tests $h(x) \in V$ ($V \subseteq \R$ open, $t \in V$);
+  \item operation tests at valid indices $j \in M$ with $\stg_j < \stg_k$; and
+  \item operation tests at valid indices $j \notin M$ with $\stg_j < \stg_k$.
+\end{itemize}
+We retain all label tests and all operation tests at indices $j \in M$ as leaves. For each operation test at a valid index $j \notin M$ (with $\stg_j < \stg_k$), we reduce it using four rules:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{Test $x \in C_j$.} Since $b(t) \in C_j$, we must have $r(a_j) \ge r(b(t)) = \delta$ and $b(t) \in A_j$. Prescribe bit $e_j = 1$ and spawn the sub-requirement $x \in A_j$. (For any $x$ with $r(x) < \delta \le r(a_j)$, obeying $e_j(x) = 1$ and $x \in A_j$ implies $x \in C_j$.)
+  \item \emph{Test $x \notin C_j$.} Prescribe bit $e_j = 0$ and add $r(a_j)$ to the exceptional rank set $F_{\mathrm{ex}}$. (For any $x$ with $r(x) \neq r(a_j)$ and $e_j(x) = 0$, we have $x \notin C_j$.)
+  \item \emph{Test $f_j(x) \in V$ with $f_j(b(t)) = c \neq 0$.} Since $f_j(b(t)) \neq 0$, we have $b(t) \in A_j$ and $c \in V$. Prescribe the constant function $g_j \equiv c$ and spawn the sub-requirement $x \in A_j$. (For any $x \in A_j$ with $g_j(x) \equiv c \neq 0$, we have $f_j(x) = c \in V$.)
+  \item \emph{Test $f_j(x) \in V$ with $f_j(b(t)) = 0$.} Then $0 \in V$, so $V$ contains $(-\varepsilon_0, \varepsilon_0)$ for some $\varepsilon_0 > 0$. Record the constraint $0 < \varepsilon < \varepsilon_0$ on a positive constant function $g_j \equiv \varepsilon$ to be chosen at the end, with no sub-requirement on $A_j$. (Regardless of whether $x \in A_j$, if $g_j(x) \equiv \varepsilon \in V \setminus \{0\}$ then $f_j(x) \in \{0, \varepsilon\} \subseteq V$.)
+\end{enumerate}
+
+Whenever a sub-requirement $x \in A_j$ is spawned, $j$ is valid, $b(t) \in A_j$, and $\stg_j < \stg_k$. Thus the expansion tree is finitely branching and has no infinite branch (as stages strictly decrease along every branch), so it is finite. Consequently, only finitely many indices $j \notin M$ are encountered, only finitely many ranks are added to $F_{\mathrm{ex}}$, and only finitely many label tests and indices $K \subseteq M$ are retained.
+
+Moreover, the prescriptions collected across the finite tree are compatible at every index $j \notin M$: rules~(i) and~(ii) cannot both occur for the same $j$ because $b(t)$ cannot simultaneously belong and not belong to $C_j$, and rules~(iii) and~(iv) cannot conflict for the same $j$ because the value $f_j(b(t))$ is fixed. In rule~(iv), choosing a single $\varepsilon > 0$ smaller than all finitely many bounds $\varepsilon_0$ satisfies every rule~(iv) occurrence at $j$ simultaneously. Completing the unused half of each instruction $(e_j, g_j)$ arbitrarily yields a well-defined finite assignment $\varphi$ at valid indices outside $M$ with stages $< \stg_i$.
+
+Now consider the retained tests at indices $j \in K \subseteq M$. By Step~2, $b(t)$ satisfies the target test~\eqref{eq:target} at every $j \in K$. For a centred $j \in K$, the target test is $x \notin C_j$; since $b(t)$ satisfies both the retained test and $b(t) \notin C_j$, the retained test at $j$ must be $x \notin C_j$, so passing~\eqref{eq:target} directly satisfies it. For a centreless $j \in K$, the target test is $f_j(x) = d_{P_j}(h(x))$, so the retained open condition $f_j(x) \in V$ becomes the open label condition $d_{P_j}(h(x)) \in V$, which holds at $h(b(t)) = t$. Intersecting all retained label tests with these finitely many open label conditions $d_{P_j}^{-1}(V)$ yields an open neighbourhood of $t$ in $\R$; choose $J \in \base$ containing $t$ inside this intersection. Reading the reduction rules back up the finite expansion tree establishes~\eqref{eq:unwound}.
+
+\emph{Step 4: Applying the selected obstructions.}
+Choose $n \in \N$ large enough that $\{i\} \cup K \subseteq \operatorname{dom}(\operatorname{root}(p^n))$. Then every $x \in E_{p^n}^{\stg_i}(\alpha)$ satisfies the target test~\eqref{eq:target} on $K$, so~\eqref{eq:unwound} implies that the finite assignment $\varphi$ suffices for $(p^n, i, J)$ at every rank $\alpha < \delta$ with $\alpha \notin F_{\mathrm{ex}}$. If $J \not\subseteq P_i$, then the infinite set $R(n, i, J)$ of obstructing ranks selected in Step~1 lies strictly below $\delta$; hence some $\alpha \in R(n, i, J) \setminus F_{\mathrm{ex}}$ avoids the finite exceptional set. By Step~1, every index in $D_\alpha(n, i, J)$ was added to $\operatorname{root}(p^{n+1})$ and thus lies in $M$. Since $\varphi$ is supported outside $M$, $\varphi$ is supported outside $D_\alpha(n, i, J)$ and yet suffices for $(p^n, i, J)$ at rank $\alpha$, contradicting the choice of $D_\alpha(n, i, J)$. Therefore $J \subseteq P_i$, which yields $t \in J \subseteq P_i$ and completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:reflection}]
+By \cref{lem:basic}, $X$ is zero-dimensional, perfectly normal, scattered, and Hausdorff, and $h \colon X \to \R$ is clearly a continuous surjection. Let $\mathcal{U}$ be a countable family of open subsets of $X$. By \cref{lem:basic}, for each $U \in \mathcal{U}$ there exists $\xi_U < \lambda$ with $U \in \tau_{\xi_U}$, yielding a valid centreless index $i_U$ with stage $\xi_U$ and input $A_{i_U} = U$. Since $\mathcal{U}$ is countable and $\lambda = \cont^+$ is regular, there is a stage $\xi < \lambda$ strictly above $\xi_U$ for every $U \in \mathcal{U}$. Starting from the empty condition (which is vacuously legal below $\xi$), apply \cref{lem:decide}(ii) to obtain a condition $p$ legal below $\xi$ whose root contains $\{i_U : U \in \mathcal{U}\}$. Applying \cref{lem:realise} to $p$ yields a section $b \colon \R \to X$ of $h$ such that $b^{-1}(U) = b^{-1}(A_{i_U}) = P_{i_U}$, which is open in $\R$ by legality of $p$, for every $U \in \mathcal{U}$.
+\end{proof}
+
+\section{One-fibre and two-fibre quotients}\label{sec:quotients}
+
+We now prove \cref{thm:collapses} in the natural generality of any zero-dimensional, perfectly normal, scattered Hausdorff space containing two disjoint nonempty closed subsets that no clopen set can separate.
+
+\begin{proof}[Proof of \cref{thm:collapses}]
+Let $X$ be a zero-dimensional, perfectly normal, scattered Hausdorff space, and let $A, B \subseteq X$ be disjoint nonempty closed subsets such that no clopen subset of $X$ contains $A$ and is disjoint from $B$. For \cref{thm:collapses}, take $X$ from \cref{thm:reflection} with $A = F_0$ and $B = F_1$; by the discussion following \cref{thm:reflection}, no clopen subset of $X$ separates $F_0$ from $F_1$.
+
+Let $q \colon X \to Q$ denote either the quotient map collapsing $A$ to a single point $a^* = q(A)$ (leaving $X \setminus A$ untouched), or the quotient map collapsing $A$ and $B$ separately to two distinct points $a^* = q(A)$ and $b^* = q(B)$ (leaving $X \setminus (A \cup B)$ untouched). Call a subset $S \subseteq X$ \emph{saturated} if $S = q^{-1}(q(S))$. Recall that $W \subseteq Q$ is open (respectively closed) in $Q$ if and only if $q^{-1}(W)$ is open (respectively closed) in $X$; equivalently, the images of open (respectively closed) saturated subsets of $X$ are open (respectively closed) in $Q$. Since every fibre of $q$ is either a singleton, $A$, or $B$---all closed in $X$---every singleton in $Q$ is closed, so $Q$ is $T_1$.
+
+We verify normality of $Q$. Let $K_1, K_2 \subseteq Q$ be disjoint closed sets. Then $q^{-1}(K_1)$ and $q^{-1}(K_2)$ are disjoint closed saturated subsets of $X$. By normality of $X$, choose disjoint open sets $U_1, U_2 \subseteq X$ with $q^{-1}(K_1) \subseteq U_1$ and $q^{-1}(K_2) \subseteq U_2$. Let $D$ be the union of those collapsed fibres (among $A$, or among $A$ and $B$) that meet neither $q^{-1}(K_1)$ nor $q^{-1}(K_2)$. Since $D$ is closed in $X$, the sets $U_1' = U_1 \setminus D$ and $U_2' = U_2 \setminus D$ remain open, disjoint, and still contain $q^{-1}(K_1)$ and $q^{-1}(K_2)$. Moreover, $U_1'$ and $U_2'$ are saturated: any collapsed fibre meeting $q^{-1}(K_1)$ is already wholly contained in $q^{-1}(K_1) \subseteq U_1'$ (and misses $U_2'$), any collapsed fibre meeting $q^{-1}(K_2)$ lies wholly in $U_2'$ (and misses $U_1'$), and all remaining collapsed fibres were removed via $D$. Thus $q(U_1')$ and $q(U_2')$ are disjoint open neighbourhoods of $K_1$ and $K_2$ in $Q$. Since $Q$ is $T_1$ and normal, $Q$ is Hausdorff.
+
+Next we show that every closed set $K \subseteq Q$ is a $G_\delta$, establishing perfect normality of $Q$. Because $X$ is perfectly normal, we may write $q^{-1}(K) = \bigcap_{n=0}^\infty U_n$ with each $U_n \subseteq X$ open. Let $D$ be the union of all collapsed fibres disjoint from $q^{-1}(K)$, which is closed in $X$ and disjoint from $q^{-1}(K)$. By normality of $X$, choose an open set $G \subseteq X$ with $q^{-1}(K) \subseteq G$ and $G \cap D = \emptyset$. For every $n$, the open set $U_n \cap G$ contains $q^{-1}(K)$ and misses $D$, so every collapsed fibre is either entirely inside $q^{-1}(K) \subseteq U_n \cap G$ or entirely outside $U_n \cap G$; hence $U_n \cap G$ is saturated. Consequently each $q(U_n \cap G)$ is open in $Q$, and by saturation and surjectivity of $q$,
+\[
+  \bigcap_{n=0}^\infty q(U_n \cap G) \;=\; q\Bigl(\bigcap_{n=0}^\infty (U_n \cap G)\Bigr) \;=\; q\bigl(q^{-1}(K)\bigr) \;=\; K.
+\]
+
+To prove that $Q$ is scattered, let $U_0 \subseteq Q$ be the complement of the collapsed point(s). Then $q^{-1}(U_0)$ is open in $X$ (being $X \setminus A$ or $X \setminus (A \cup B)$), and $q$ maps $q^{-1}(U_0)$ homeomorphically onto $U_0$ because every open subset of $q^{-1}(U_0)$ is saturated. Now let $E \subseteq Q$ be nonempty. If $E \cap U_0 \neq \emptyset$, then $E \cap U_0$ has an isolated point in $E \cap U_0$ because $U_0 \cong q^{-1}(U_0)$ is scattered, and since $U_0$ is open in $Q$, that point is isolated in $E$. Otherwise $E \subseteq Q \setminus U_0$, which is a finite Hausdorff (hence discrete) subspace of $Q$, so every point of $E$ is isolated in $E$.
+
+Next, let $y \in U_0$ be any uncollapsed point, with unique preimage $x \in q^{-1}(U_0)$, and let $W \subseteq Q$ be an open neighbourhood of $y$. Since $q^{-1}(W) \cap q^{-1}(U_0)$ is an open neighbourhood of $x$ in the zero-dimensional space $X$, there exists a clopen neighbourhood $C \subseteq X$ of $x$ contained in $q^{-1}(W) \cap q^{-1}(U_0)$. Because $C$ is disjoint from the collapsed fibre(s), $C$ is saturated, so $q(C)$ is a clopen neighbourhood of $y$ in $Q$ contained in $W$. Thus every uncollapsed point has a clopen neighbourhood base in $Q$. In particular, since $Q$ is $T_1$, for any distinct $y' \in Q \setminus \{y\}$ taking $W = Q \setminus \{y'\}$ yields a clopen set containing $y$ and excluding $y'$, so $Q_Q(y) = \{y\}$.
+
+Finally, we check the behaviour at the collapsed point(s):
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item When only $A$ is collapsed to $a^*$, every pair of distinct points in $Q$ contains at least one uncollapsed point, which can be separated from the other by a clopen set; hence $Q$ is totally separated. However, $W = Q \setminus q(B)$ is an open neighbourhood of $a^*$ containing no clopen neighbourhood of $a^*$: if $C \subseteq W$ were clopen in $Q$ with $a^* \in C$, then $q^{-1}(C)$ would be a clopen subset of $X$ containing $A$ and disjoint from $B$, a contradiction. Thus $Q$ has a clopen neighbourhood base at precisely the points of $Q \setminus \{a^*\}$.
+  \item When $A$ and $B$ are collapsed separately to $a^*$ and $b^*$, every uncollapsed point $y \in U_0$ has $Q_Q(y) = \{y\}$ and can be separated from both $a^*$ and $b^*$ by clopen sets, so $Q_Q(a^*), Q_Q(b^*) \subseteq \{a^*, b^*\}$. On the other hand, no clopen set $C \subseteq Q$ can contain $a^*$ and miss $b^*$, since $q^{-1}(C)$ would be a clopen subset of $X$ separating $A$ from $B$. Therefore $Q_Q(a^*) = Q_Q(b^*) = \{a^*, b^*\}$, and $\{a^*, b^*\}$ is the unique nonsingleton quasicomponent of $Q$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Prescribing an arbitrary closed quasicomponent}\label{sec:attach}
+
+To prove \cref{thm:prescribe}, we attach a disjoint copy of $X$ across every ordered pair of points $(s, t) \in S^2$, identifying the fibre $F_0$ with $s$ and the fibre $F_1$ with $t$. To guarantee that the resulting space remains perfectly normal across all identifications simultaneously, we need a boundary-value version of \cref{lem:zero-set} that prescribes both the zero set and constant values on two disjoint closed sets.
+
+\begin{lemma}\label{lem:values}
+Let $Z$ be a perfectly normal space, let $H, A, B \subseteq Z$ be closed subsets with $A \cap B = \emptyset$, and let $a, b \in \I$ satisfy
+\[
+  \forall x \in A,\; (x \in H \iff a = 0)
+  \qquad\text{and}\qquad
+  \forall x \in B,\; (x \in H \iff b = 0).
+\]
+Then there exists a continuous function $f \colon Z \to \I$ whose zero set is precisely $H$, such that $f(x) = a$ for all $x \in A$ and $f(x) = b$ for all $x \in B$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:zero-set}, choose a continuous function $u \colon Z \to \I$ whose zero set is the closed set $H \cup A \cup B$. Define $v \colon Z \to \I$ as follows: if $a = 0$, set $v \equiv 0$; if $a > 0$, then the hypothesis gives $A \cap H = \emptyset$, so $A$ and $H \cup B$ are disjoint closed subsets of the normal space $Z$, and Urysohn's lemma followed by multiplication by $a$ yields a continuous function $v \colon Z \to \I$ equal to $a$ on $A$ and equal to $0$ on $H \cup B$. Symmetrically, define $w \colon Z \to \I$ to be $0$ if $b = 0$, and otherwise a continuous function into $\I$ equal to $b$ on $B$ and equal to $0$ on $H \cup A$.
+
+Put $f = \max(u, v, w) \colon Z \to \I$, which is continuous. On $H$, all three functions $u, v, w$ vanish, so $f$ vanishes on $H$. On $A$, we have $u = 0$, $v = a$, and $w = 0$ (even if $a = 0$, since $A \subseteq H \cup A$), so $f = a$ on $A$. Symmetrically, $f = b$ on $B$. Finally, for any $x \in Z \setminus H$: if $x \in A$ then $f(x) = a > 0$; if $x \in B$ then $f(x) = b > 0$; and if $x \notin A \cup B$ then $x \notin H \cup A \cup B$, so $f(x) \ge u(x) > 0$. Thus $f^{-1}(0) = H$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:prescribe}]
+Let $S$ be a perfectly normal Hausdorff space. Let $X$ and $h \colon X \to \R$ be given by \cref{thm:reflection}, and set $A = F_0 = h^{-1}(\{0\})$ and $B = F_1 = h^{-1}(\{1\})$, so $A$ and $B$ are disjoint nonempty closed subsets of $X$ separated by no clopen set.
+
+Define the underlying set $Y$ as the disjoint union
+\[
+  Y \;=\; S \;\sqcup\; \bigl(S^2 \times (X \setminus (A \cup B))\bigr).
+\]
+Let $e \colon S \to Y$ be the inclusion of $S$, and for each ordered pair $(s, t) \in S^2$ (including diagonal pairs $s = t$), define $j_{st} \colon X \to Y$ by
+\[
+  j_{st}(x) \;=\;
+  \begin{cases}
+    s & \text{if } x \in A, \\
+    t & \text{if } x \in B, \\
+    (s, t, x) & \text{if } x \in X \setminus (A \cup B).
+  \end{cases}
+\]
+Equip $Y$ with the final topology induced by $e$ and the family $\{j_{st} : (s, t) \in S^2\}$: a subset $U \subseteq Y$ is open in $Y$ if and only if $e^{-1}(U)$ is open in $S$ and $j_{st}^{-1}(U)$ is open in $X$ for every $(s, t) \in S^2$. Since preimages preserve arbitrary unions, finite intersections, and complements, this defines a topology on $Y$ in which a set $L \subseteq Y$ is closed if and only if $e^{-1}(L)$ is closed in $S$ and $j_{st}^{-1}(L)$ is closed in $X$ for every $(s, t) \in S^2$, and a map $v \colon Y \to Z$ into any topological space $Z$ is continuous if and only if $v \circ e$ and every $v \circ j_{st}$ are continuous.
+
+\emph{Closed embedding of $S$ and $T_1$.} For any closed subset $K \subseteq S$, we have $e^{-1}(K) = K$ (closed in $S$) and, for every $(s, t) \in S^2$, the preimage $j_{st}^{-1}(K)$ is one of $\emptyset$, $A$, $B$, or $A \cup B$, all of which are closed in $X$. Hence every closed subset of $S$ is closed in $Y$. Conversely, continuity of $e$ implies that the trace on $S$ of every closed subset of $Y$ is closed in $S$. Thus $e \colon S \to Y$ is a closed topological embedding; identifying $S$ with $e(S)$, $S$ is a closed subspace of $Y$. Moreover, every singleton $\{(s, t, x)\} \subseteq Y \setminus S$ has empty preimage under $e$ and under $j_{s't'}$ for $(s', t') \neq (s, t)$, and singleton preimage $\{x\}$ under $j_{st}$, which is closed in the Hausdorff space $X$. Combined with the fact that $S$ is $T_1$ and closed in $Y$, every singleton in $Y$ is closed, so $Y$ is $T_1$.
+
+\emph{Perfect normality and Hausdorffness.} Let $L \subseteq Y$ be closed. Since $L \cap S = e^{-1}(L)$ is closed in the perfectly normal space $S$, \cref{lem:zero-set} yields a continuous function $u \colon S \to \I$ with $u^{-1}(0) = L \cap S$. For each $(s, t) \in S^2$, the preimage $H_{st} = j_{st}^{-1}(L)$ is closed in $X$, and for every $x \in A$ we have
+\[
+  x \in H_{st} \iff s \in L \iff s \in L \cap S \iff u(s) = 0,
+\]
+and likewise $x \in H_{st} \iff u(t) = 0$ for every $x \in B$. Applying \cref{lem:values} to $(X, H_{st}, A, B, u(s), u(t))$ yields a continuous function $f_{st} \colon X \to \I$ with $f_{st}^{-1}(0) = H_{st}$ such that $f_{st} = u(s)$ on $A$ and $f_{st} = u(t)$ on $B$. Define $v \colon Y \to \I$ by setting $v(s) = u(s)$ for $s \in S$ and $v(s, t, x) = f_{st}(x)$ for $(s, t, x) \in Y \setminus S$. Then $v \circ e = u$ is continuous, and for every $(s, t) \in S^2$ we have $v \circ j_{st} = f_{st}$ on all of $X$ (even when $s = t$, since then $u(s) = u(t)$), which is continuous. Hence $v$ is continuous on $Y$, and clearly $v^{-1}(0) = L$. By \cref{lem:zero-set}, $Y$ is perfectly normal, and being $T_1$ and normal, $Y$ is Hausdorff.
+
+\emph{Quasicomponents and clopen bases outside $S$.} First let $y = (s, t, x) \in Y \setminus S$ and let $W \subseteq Y$ be an open neighbourhood of $y$. Then $j_{st}^{-1}(W) \cap (X \setminus (A \cup B))$ is an open neighbourhood of $x$ in the zero-dimensional space $X$, so there exists a clopen subset $C \subseteq X$ with $x \in C \subseteq j_{st}^{-1}(W) \cap (X \setminus (A \cup B))$. Its image $C' = j_{st}(C) = \{(s, t, z) : z \in C\} \subseteq W \setminus S$ satisfies $e^{-1}(C') = \emptyset$, $j_{st}^{-1}(C') = C$ (clopen in $X$), and $j_{s't'}^{-1}(C') = \emptyset$ for $(s', t') \neq (s, t)$. Therefore $C'$ is clopen in $Y$, showing that $y$ has a neighbourhood base in $Y$ of clopen subsets disjoint from $S$. In particular, for any $y' \in Y \setminus \{y\}$, applying this to the open neighbourhood $W = Y \setminus \{y'\}$ produces a clopen set containing $y$ and excluding $y'$. Thus $Q_Y(y) = \{y\}$ for all $y \in Y \setminus S$, and no point outside $S$ belongs to $Q_Y(s)$ for any $s \in S$.
+
+Now let $s, t \in S$. If $C \subseteq Y$ is a clopen subset with $s \in C$ and $t \notin C$, then $j_{st}^{-1}(C)$ is a clopen subset of $X$ containing $A$ and disjoint from $B$, contradicting the inseparability of $A$ and $B$. Thus $t \in Q_Y(s)$ for all $s, t \in S$, and combined with the previous paragraph we obtain $Q_Y(s) = S$ for every $s \in S$.
+
+\emph{Scatteredness.} For each $(s, t) \in S^2$, the copy $U_{st} = \{(s, t, x) : x \in X \setminus (A \cup B)\}$ is open in $Y$ and homeomorphic to the open subspace $X \setminus (A \cup B)$ of $X$ (by the same preimage test used above). Suppose $S$ is scattered, and let $E \subseteq Y$ be nonempty. If $E$ meets some $U_{st}$, then since $U_{st} \cong X \setminus (A \cup B)$ is scattered and open in $Y$, $E \cap U_{st}$ contains a point isolated in $E \cap U_{st}$ and hence isolated in $E$. Otherwise $E \subseteq S$, in which case $E$ has an isolated point because $S$ is scattered. Thus $Y$ is scattered.
 \end{proof}
 
 \begin{thebibliography}{9}
 \bibitem{Balogh}
-Z.~Balogh, \emph{There is a $Q$-set space in ZFC}, Proc. Amer. Math. Soc. \textbf{113} (1991), 557--561.
+Z.\ Balogh, \emph{There is a $Q$-set space in ZFC}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{113} (1991), 557--561.
+
 \bibitem{DT}
-A.~Dow and F.~D.~Tall, \emph{PFA$(S)[S]$ and countably compact spaces}, \href{https://arxiv.org/abs/1607.04368}{arXiv:1607.04368}.
+A.\ Dow and F.\ D.\ Tall, \emph{PFA$(S)[S]$ and countably compact spaces}, \href{https://arxiv.org/abs/1607.04368}{arXiv:1607.04368}.
+
 \bibitem{JKR}
-I.~Juh\'asz, K.~Kunen and M.~E.~Rudin, \emph{Two more hereditarily separable non-Lindel\"of spaces}, Canad. J. Math. \textbf{28} (1976), 998--1005. \href{https://doi.org/10.4153/CJM-1976-098-8}{doi:10.4153/CJM-1976-098-8}.
+I.\ Juh\'asz, K.\ Kunen, and M.\ E.\ Rudin, \emph{Two more hereditarily separable non-Lindel\"of spaces}, Canad.\ J.\ Math.\ \textbf{28} (1976), 998--1005. \href{https://doi.org/10.4153/CJM-1976-098-8}{doi:10.4153/CJM-1976-098-8}.
+
 \bibitem{Ostaszewski}
-A.~J.~Ostaszewski, \emph{A perfectly normal countably compact scattered space which is not strongly zero-dimensional}, J. London Math. Soc. (2) \textbf{14} (1976), 167--177. \href{https://doi.org/10.1112/jlms/s2-14.1.167}{doi:10.1112/jlms/s2-14.1.167}.
+A.\ J.\ Ostaszewski, \emph{A perfectly normal countably compact scattered space which is not strongly zero-dimensional}, J.\ London Math.\ Soc.\ (2) \textbf{14} (1976), 167--177. \href{https://doi.org/10.1112/jlms/s2-14.1.167}{doi:10.1112/jlms/s2-14.1.167}.
+
 \bibitem{Solomon}
-R.~C.~Solomon, \emph{A scattered space that is not zero-dimensional}, Bull. London Math. Soc. \textbf{8} (1976), 239--240. \href{https://doi.org/10.1112/blms/8.3.239}{doi:10.1112/blms/8.3.239}.
+R.\ C.\ Solomon, \emph{A scattered space that is not zero-dimensional}, Bull.\ London Math.\ Soc.\ \textbf{8} (1976), 239--240. \href{https://doi.org/10.1112/blms/8.3.239}{doi:10.1112/blms/8.3.239}.
+
 \bibitem{Soukup}
-D.~T.~Soukup, \emph{Modern techniques in combinatorial set theory}, \href{https://www.math.uni-hamburg.de/home/joo/InfGraph2/AdvancedLogic2019S_notes.pdf}{lecture notes}, 2019.
+D.\ T.\ Soukup, \emph{Modern techniques in combinatorial set theory}, \href{https://www.math.uni-hamburg.de/home/joo/InfGraph2/AdvancedLogic2019S_notes.pdf}{lecture notes}, 2019.
+
 \bibitem{volume}
 \emph{Topology by Example}, \href{https://topologybyexample.com/monographs/01-separation-connectedness-covering.html}{\emph{Separation, Connectedness, and Covering}}, Vol.~1, Chs.~14 and~20.
 \end{thebibliography}
+
 \end{document}

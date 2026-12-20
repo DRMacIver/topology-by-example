@@ -2,8 +2,8 @@ id: TBE-J-00058
 slug: abelian-group-not-minimizable-modulo-compact
 title: "An Abelian Group Not Minimizable Modulo Compact"
 short_title: "An abelian group not minimizable modulo compact"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
@@ -50,11 +50,14 @@ novelty_note: >-
   $\mathsf{ZFC}$. The proof builds on the classical structure theory of minimal
   abelian groups due to R. M. Stephenson, Jr. (1971), B. Banaschewski (1974),
   and I. Prodanov and L. Stoyanov (1984), as presented in Dikranjan, Prodanov,
-  and Stoyanov (1990). The counterexample and character-extension obstruction
-  were developed with GPT-6 and contributed by Evgenii Pavlov. Literature
-  searches through 2026 located no prior published resolution of Question 2.3;
-  as always, no priority claim is made beyond the checked references.
+  and Stoyanov (1990). Literature searches through 2026 located no prior
+  published resolution of Question 2.3; as always, no priority claim is made
+  beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove contributor and model-attribution prose from the literature-status remark and novelty note."
+    pdf: "releases/TBE-J-00058-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
