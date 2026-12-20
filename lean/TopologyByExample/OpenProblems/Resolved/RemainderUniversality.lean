@@ -50,7 +50,8 @@ private theorem boolWeight {J : Type} (hj : #J ≤ ℵ₁) :
   exact WeightAtMost.of_isInducing (IsEmbedding.piMap fun _ : J => he).isInducing
     ⟨B, hb, hc.le.trans (topWeight_pi_unitInterval_le Cardinal.aleph0_lt_aleph_one.le hj)⟩
 
-private theorem image {K : Type} [TopologicalSpace K] [CompactSpace K] [T2Space K]
+/-- Each nonempty compact Hausdorff space of weight at most ℵ₁ is a continuous image of ℕ*. -/
+theorem image {K : Type} [TopologicalSpace K] [CompactSpace K] [T2Space K]
     [Nonempty K] (hw : topWeight K ≤ ℵ₁) :
     ∃ f : StoneCechRemainder → K, Continuous f ∧ Surjective f := by
   classical
