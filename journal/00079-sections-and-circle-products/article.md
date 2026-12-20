@@ -17,7 +17,7 @@ The loop contains an embedded circle. Pick a point on it and translate
 that point to $x$. If we move $x$ along a path to $y$, we get a free
 homotopy from the circle through $x$ to the one through $y$.
 
-Now use the [marked-circle argument](../00078/). Two injective circle
+Now use the [marked-circle argument](https://topologybyexample.com/journal/00078/). Two injective circle
 maps with different images give independent classes in first homology,
 since we can put the circle with an unshared point first. Homotopic
 maps give the same class. So the moving parametrisation sweeps out

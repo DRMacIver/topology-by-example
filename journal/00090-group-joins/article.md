@@ -24,7 +24,7 @@ topology. All the letters together determine the eventual value.
 Yet after **any finite** inspection, that value is still completely
 free. This is why the second kind of question makes such a difference.
 
-Take $G$ from [the paper on Fréchet–Urysohn group squares](../00017/).
+Take $G$ from [the paper on Fréchet–Urysohn group squares](https://topologybyexample.com/journal/00017/).
 It is Fréchet–Urysohn and its square fails countable tightness.
 Adding any one test $h$ to the finite inspections preserves the
 Fréchet–Urysohn property. The resulting space sits inside a product
