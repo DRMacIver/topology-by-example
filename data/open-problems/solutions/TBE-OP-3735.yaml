@@ -9,6 +9,6 @@ model: GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PearlEquivalentStatements.shift_iff
 points: 60
 notes: >-
-  As observed in issue 46, both shift problems use the same remainder,
-  with the free ultrafilter condition expanded in one formulation.
-  Existence of the sequence remains open.
+  As observed in issue 46, both shift problems use the same remainder, with the free
+  ultrafilter condition expanded in one formulation. The equivalence alone does not decide
+  whether such a sequence exists.

@@ -10,4 +10,7 @@ lean_declaration: "TopologyByExample.OpenProblems.Resolved.RemainderEmbeddingCon
 forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
 points: 30
 notes: >-
-  Under CH the embedding theorem for compact zero-dimensional F-spaces of weight at most the continuum applies to every basically disconnected compact Hausdorff space of the stated weight. A consistent nonembeddable example remains open.
+  Under CH the embedding theorem for compact zero-dimensional F-spaces of weight at most
+  the continuum applies to every basically disconnected compact Hausdorff space of the
+  stated weight. A witness for the other side would be a nonembeddable example in a
+  certified model.

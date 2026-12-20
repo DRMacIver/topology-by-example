@@ -11,5 +11,5 @@ forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1Independe
 points: 30
 notes: >-
   The two definitions of eventual domination yield the same dominating number. Its
-  inequality with ℵ₁ contradicts the first conjunct. Consistency of the full
-  conjunction with dominating number ℵ₁ remains open.
+  inequality with ℵ₁ contradicts the first conjunct. The other direction requires all
+  three conditions in the same model.

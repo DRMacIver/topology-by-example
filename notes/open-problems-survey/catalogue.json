@@ -8547,7 +8547,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 2, Problem 2, p. 3",
       "axioms_or_forcing_note": "Under CH, Aut(N*) is simple (Fuchino/Koppelberg/Shelah-Steprans). Open in ZFC whether merely having a nontrivial (or totally nontrivial) autohomeomorphism forces simplicity.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 2; the variant assuming a totally nontrivial autohomeomorphism is also open).",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. A countermodel requires a nontrivial autohomeomorphism together with failure of simplicity. Open in 2025 (Hart-van Mill Problem 2; the variant assuming a totally nontrivial autohomeomorphism is also open).",
       "rank": 193,
       "id": "TBE-OP-0193"
     },
@@ -29835,7 +29835,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section d-2, p. 153",
       "axioms_or_forcing_note": "Conditional ZFC implication; PMEA implies both statements, while whether NMSC alone implies CWN for all normal first-countable spaces is open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "A normal nonmetrizable Moore space makes the premise false. A countermodel must satisfy the normal Moore space conjecture and contain a first-countable normal T₁ space that fails collectionwise normality.",
       "rank": 952,
       "id": "TBE-OP-0952"
     },
@@ -29863,7 +29863,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 2(b)(ii), p. 722",
       "axioms_or_forcing_note": "Consistency question; Fleissner proved full NMSC requires an inner model with a measurable cardinal, while the consistency strength of NMSC for size <= c remains open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The normal Moore plane over an uncountable Q-set refutes the stated universal assertion in one model. The question asks for the other direction, a model in which every normal Moore space of size at most 𝔠 is metrizable.",
       "rank": 953,
       "id": "TBE-OP-0953"
     },
@@ -63241,7 +63241,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 2, Problem 4, p. 3; van Mill-Reed 1990, Ch. 2 Question 3.2, p. 18",
       "axioms_or_forcing_note": "Shelah and Steprans showed it is consistent with MA(aleph_1) that all autohomeomorphisms are somewhere trivial while a nontrivial one exists, but not with every I(h) a finite intersection of prime ideals.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 4; Steprans Question 3.2). Lean statement corrected on 2026-12-09: allowed a finite exception set K in InjOn φ (A \\ K) so triviality ideals absorb finite modifications.",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. The positive direction requires a nontrivial map in a model where all the triviality ideals have the stated finite representation. Open in 2025 (Hart-van Mill Problem 4; Steprans Question 3.2). Lean statement corrected on 2026-12-09: allowed a finite exception set K in InjOn φ (A \\ K) so triviality ideals absorb finite modifications.",
       "rank": 2144,
       "id": "TBE-OP-2144"
     },
@@ -63551,7 +63551,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 1 (Comments)",
       "axioms_or_forcing_note": "Consistency question on the structure of Aut(N*) relative to Triv.",
-      "status_notes": "Open in Hart–van Mill (2025).",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. The positive direction requires the subgroup of trivial maps to be proper and finitely many additional maps to generate the whole group together with that subgroup.",
       "rank": 2155,
       "id": "TBE-OP-2155"
     },
@@ -74807,7 +74807,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 4, p. 103",
       "axioms_or_forcing_note": "Under CH both hold (Stepanek-Rubin 1989); open in ZFC whether a totally nontrivial autohomeomorphism forces simplicity.",
-      "status_notes": "Distinct from Question 5 (arbitrary nontrivial autohomeomorphism); open.",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. A countermodel requires a totally nontrivial autohomeomorphism together with failure of simplicity. Distinct from Question 5 (arbitrary nontrivial autohomeomorphism); open.",
       "rank": 2559,
       "id": "TBE-OP-2559"
     },
@@ -87508,7 +87508,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 7",
       "axioms_or_forcing_note": "Consistency question.",
-      "status_notes": "Open in Hart–van Mill (2025). Problem 7 asks for which κ this is consistent; the Lean statement fixes one representative, asking whether it is consistent for some κ with 1 < κ < 2^𝔠 (a scoping choice noted in issue #46).",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. The positive direction requires a nontrivial map and the proposed uniform bound on changes of Rudin–Keisler type. Problem 7 asks for which κ this is consistent; the Lean statement fixes one representative, asking whether it is consistent for some κ with 1 < κ < 2^𝔠 (a scoping choice noted in issue #46).",
       "rank": 3011,
       "id": "TBE-OP-3011"
     },
@@ -121954,7 +121954,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 8, p. 104",
       "axioms_or_forcing_note": "Open consistency question; requires a nontrivial autohomeomorphism since PFA makes every autohomeomorphism trivially 1-weakly trivial.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. The positive direction requires a nontrivial map together with the specified bound for some κ ≤ 𝔠.",
       "rank": 4244,
       "id": "TBE-OP-4250"
     },
@@ -129127,7 +129127,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 9, p. 104",
       "axioms_or_forcing_note": "Open consistency question.",
-      "status_notes": "Open in ZFC. Lean statement corrected on 2026-12-09: indexed exceptions S by RK-equivalence classes and bounded the number of exceptional classes (< κ) rather than points.",
+      "status_notes": "PFA, consistent relative to a supercompact cardinal, makes every autohomeomorphism of ℕ* trivial. The positive direction requires a nontrivial map in a model where every map satisfies the stated quasi-triviality bound. Lean statement corrected on 2026-12-09: indexed exceptions S by RK-equivalence classes and bounded the number of exceptional classes (< κ) rather than points.",
       "rank": 4500,
       "id": "TBE-OP-4506"
     },
