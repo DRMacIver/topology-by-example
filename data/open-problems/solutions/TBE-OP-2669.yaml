@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2669
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneLindelofGoMA.op2669
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Monotone Lindelöfness on all subspaces gives hereditary Lindelöfness.
+  The countable chain condition then gives first countability of this
+  GO-space. Under MA(ℵ₁) Szentmiklóssy's theorem gives separability.
+  The opposite consistency side remains open.
