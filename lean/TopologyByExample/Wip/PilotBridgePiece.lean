@@ -43,6 +43,18 @@ theorem simplyConnected {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   exact CWManifolds.simplyConnected_of_open_simplyConnected_cover
     (open_left x y) (open_right x y) (open_cover x y)
 
+private theorem arm_t1 {Z : Type*} [TopologicalSpace Z] [T1Space Z] (z : Z) : T1Space (Arm z) :=
+    (WedgeAt.t1Space_iff isClosed_singleton isClosed_singleton).mpr
+      ⟨inferInstance, inferInstance⟩
+
+/-- All points stay closed, including those on the interval. -/
+theorem t1Space {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [T1Space X] [T1Space Y] (x : X) (y : Y) : T1Space (Space x y) := by
+  have := arm_t1 x
+  have := arm_t1 y
+  exact (WedgeAt.t1Space_iff isClosed_singleton isClosed_singleton).mpr
+    ⟨inferInstance, inferInstance⟩
+
 end TopologyByExample.PilotBridge
 
 namespace TopologyByExample.Pilot
@@ -92,8 +104,8 @@ open PilotCorner in
 /-- Any combination of Baire, subparacompactness and arc connectedness is realized
 with local arc connectedness, a cut point, and failure of semilocal contractibility.
 Two corners control the last two choices and adding the finite-support tail loses Baire. -/
-theorem bridgeRows (b c A : Prop) :
-    ∃ (Z : Type) (_ : TopologicalSpace Z), Row Z b True False c A True := by
+theorem bridgePieces (b c A : Prop) :
+    ∃ (Z : Type) (_ : TopologicalSpace Z), T1Space Z ∧ Piece Z b True False c A True := by
   obtain ⟨r, s, hc, hA⟩ := cornerChoices c A
   let x := up r 0
   let y := up s 0
@@ -103,12 +115,19 @@ theorem bridgeRows (b c A : Prop) :
     simpa only [true_and, false_and, hc, hA] using
       (cornerPiece r).bridge (cornerPiece s) hx hy
   by_cases hb : b
-  · refine ⟨PilotBridge.Space x y, inferInstance, ?_⟩
-    simpa only [hb] using pair.row
+  · refine ⟨PilotBridge.Space x y, inferInstance, PilotBridge.t1Space x y, ?_⟩
+    simpa only [hb] using pair
   have hm := closed_midpoint hx hy
   have hv : IsClosed {PilotTail.Space.vertex} := isClosed_singleton
+  have := PilotBridge.t1Space x y
   refine ⟨PilotBridge.Space PilotTail.Space.vertex (WedgeAt.glue : PilotBridge.Space x y),
-    inferInstance, ?_⟩
-  simpa only [hb, false_and, true_and] using (tailPiece.bridge pair hv hm).row
+    inferInstance, PilotBridge.t1Space _ _, ?_⟩
+  simpa only [hb, false_and, true_and] using tailPiece.bridge pair hv hm
+
+/-- Read off all sixteen signs for the eight choices. -/
+theorem bridgeRows (b c A : Prop) :
+    ∃ (Z : Type) (_ : TopologicalSpace Z), Row Z b True False c A True := by
+  obtain ⟨Z, t, _, h⟩ := bridgePieces b c A
+  exact ⟨Z, t, h.row⟩
 
 end TopologyByExample.Pilot
