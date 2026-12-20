@@ -1,0 +1,32 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-3": "open-extension(countable-bouquet-of-circles)",
+    "aspherical": "complex-projective-plane",
+    "baire": "open-extension(bernstein-connected-set)",
+    "cardinality-at-most-2-to-c": "open-extension(product(closed-extension-discrete-supercontinuum,unit-interval))",
+    "coherent": "open-extension(circle-two-origins)",
+    "collectionwise-normal": "product(four-point-y-poset,unit-interval)",
+    "countable-dimensional": "power-nat-scott",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-paracompact": "product(punctured-open-interval-open-extension,descending-comb)",
+    "cozero-complemented": "long-circle",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-homology": "product(discrete-naturals,real-line)",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(product(closed-extension-rigid-tree-layer,unit-interval))",
+    "lindelof": "long-line",
+    "locally-connected": "closed-infinite-broom",
+    "quasi-sober": "right-order-rational-unit-interval",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "complete-q-branching-tree"
+  },
+  "preserve": [
+    "contains-beta-nat",
+    "weakly-locally-simply-connected",
+    "finitely-generated-fundamental-group"
+  ]
+}

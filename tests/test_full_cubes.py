@@ -1,0 +1,162 @@
+"""Compare the cube certificates with direct construction on small ternary pools."""
+
+from itertools import combinations, product
+import json
+from pathlib import Path
+from random import Random
+
+import pytest
+
+from topology_by_example.cube_recipes import matrix, replay
+from topology_by_example.finite_sums import HFPP
+from topology_by_example.full_cubes import Frontier, Pool
+from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
+
+
+def subsets(items):
+    for i in range(len(items) + 1):
+        yield from combinations(items, i)
+
+
+def brute(rows, indices):
+    outputs = set()
+    for chosen in subsets(rows):
+        if chosen:
+            outputs.add(tuple(max((row[i] for row in chosen), key="0?1".index) for i in indices))
+    return set(product("01", repeat=len(indices))) <= outputs
+
+
+def test_search_and_bound_agree_with_all_sums():
+    rng = Random(117)
+    for _ in range(35):
+        props = tuple(range(rng.randint(1, 6)))
+        rows = ["".join(rng.choices("01?", k=len(props))) for _ in range(rng.randint(1, 6))]
+        pool = Pool(props, rows)
+        best = 0
+        for indices in subsets(props):
+            expected = brute(rows, indices)
+            assert all(pool.build(indices).witnesses) == expected
+            if expected:
+                best = max(best, len(indices))
+        cube, _, done = pool.search(restarts=1, swaps=0, nodes=1000)
+        assert done and len(cube.properties) == best
+        assert not pool.candidates(cube, props)
+
+
+def test_swaps_markers_and_required_properties():
+    # Only the first row is an eligible marker. It must stay neutral.
+    rows = ["0011", "1000", "0100", "0000"]
+    pool = Pool(("a", "b", "c"), rows, marked=True)
+    cube, _, complete = pool.search(required=["a"])
+    assert complete
+    assert cube.certificate("MABC", marked=True) == {"marker": "M", "changes": {"a": "A", "b": "B"}}
+    with pytest.raises(ValueError, match="missing witnesses"):
+        pool.search(required=["c"])
+    with pytest.raises(ValueError, match="duplicate"):
+        pool.build(["a", "a"])
+    with pytest.raises(ValueError, match="eligible"):
+        Pool(("a",), ["00"], marked=True)
+
+
+def test_budget_does_not_claim_a_global_optimum():
+    pool = Pool(("a", "b", "c"), ["000", "100", "011"])
+    cube, visited, done = pool.search(nodes=0)
+    assert visited == 0 and not done
+    assert not pool.candidates(cube, pool.properties)
+
+
+def test_holding_a_future_coordinate_neutral_filters_even_unknowns(monkeypatch):
+    row = {"empty-space-property": False, "a": True}
+    seeds = [("unknown", row, False), ("wrong", row | {"b": True}, False),
+             ("usable", row | {"b": False}, False)]
+    monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
+    assert matrix(None, {"a": True}, marked=False, expanded=False,
+                  preserve={"b": False}) == (("0",), ("usable",))
+
+
+def theory(*props):
+    return TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+
+
+def test_independent_contexts_hidden_variables_and_minimal_cores():
+    th = theory("a", "b", "aux", "c")
+    # The same projected a is possible with opposing values of the hidden variable.
+    regimes = [((), ()), (("ch",), [(-1, 3), (-3, -2)]), (("~ch",), [(-1, -3)])]
+    with Frontier(th, regimes) as sat:
+        assert sat.obstruction({"a": True}) is None
+        bad = sat.obstruction({"c": False, "b": True, "a": True})
+        assert bad == {"assumptions": ["ch"], "forbidden": {"a": True, "b": True}}
+        assert sat.obstruction({"a": True, "b": True}) == bad
+        assert sat.obstruction({"a": False, "b": True}) is None
+        result = sat.probe({"a": True}, samples=5, seed=7)
+        assert result["excluded"]["b"] == bad and "c" in result["pending"]
+    with pytest.raises(ValueError, match="inconsistent"):
+        Frontier(th, [((), [(1,), (-1,)])])
+
+
+def test_deferred_and_missing_corners_are_not_exclusions():
+    props = ("a", "b", "c", "d", "e", "f")
+    laws = {p: p != "c" for p in props}
+    pool = Pool(props, ["000000", "100000", "010000", "001000", "000100"])
+    with Frontier(theory(*props), [((), ())]) as sat:
+        result = sat.extensions(pool, pool.build(["a", "b"]), laws, [["a", "e"]])
+        assert result["validated"] == ["c", "d"]
+        assert result["deferred"] == {"e": ["a", "e"]}
+        assert result["pending"]["f"]["minimal"] == ("f",)
+        assert not sat.cores
+
+
+def test_conflicts_bound_joint_extensions_and_keep_the_old_coordinates():
+    props = ("a", "b", "c", "d", "e")
+    # With a true, b, c and d are pairwise incompatible as new coordinates,
+    # even though each extension alone is possible. Either value of e is free.
+    clauses = ((-1, 2, -3), (-1, -2, 4), (-1, -3, 4))
+    th = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, clauses, {})
+    with Frontier(th, [((), clauses)]) as sat:
+        result = sat.probe({"a": False}, samples=0, seed=0, pairs=True)
+        assert result["pending"] == list(props[1:])
+        assert result["upper_dimension"] == 3
+        assert len(result["conflicts"]) == 3
+        assert all(edge["forbidden"]["a"] for edge in result["conflicts"])
+        assert sat.pair_bound([], [{}]) == (0, [])
+
+
+def test_only_the_last_corner_of_a_triple_is_missing():
+    pool = Pool(("a", "b", "c"), ["000", "100", "010", "101", "011"])
+    cube = pool.build(["a", "b"])
+    laws = {"a": True, "b": True, "c": False}
+    with Frontier(theory("a", "b", "c"), [((), ())]) as sat:
+        result = sat.extensions(pool, cube, laws)
+        assert result["pending"]["c"] == {
+            "missing": [{"a": True, "b": True, "c": True}], "minimal": ("a", "b", "c")}
+        assert not result["excluded"]
+
+
+@pytest.mark.integration
+def test_catalogue_cube_replays(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    operators = {"sum", "product", "open-extension", "closed-extension", "countable-power"}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        for name in ("cube24", "ray24"):
+            certificate = json.loads((directory / f"{name}.json").read_text())
+            neutral = replay(engine, certificate)
+            assert len(neutral) == 24 and neutral[HFPP]
+            assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
+        assert certificate["preserve"] == ["finitely-generated-fundamental-group"]
+        assert "finitely-generated-fundamental-group" not in neutral
+        local = json.loads((directory / "local23.json").read_text())
+        assert len(replay(engine, local)) == 23
+        assert set(local["changes"]) | set(local["preserve"]) == (
+            set(certificate["changes"]) | {"locally-connected", "finitely-generated-fundamental-group"}
+        )
+        # The proposed beta-N supplier has two remaining informal signs.
+        # Check every other sign in the reduced certificate.
+        local["preserve"].remove("contains-beta-nat")
+        for p in ("coherent", "k2-space"):
+            del local["changes"][p]
+        local["changes"]["contains-beta-nat"] = (
+            "open-extension(product(closed-extension(stone-cech-naturals),unit-interval))"
+        )
+        assert replay(engine, local)["contains-beta-nat"] is False
+        with pytest.raises(ValueError, match="sign"):
+            replay(engine, {"base": "circle", "changes": {"finite-fundamental-group": "circle"}})
