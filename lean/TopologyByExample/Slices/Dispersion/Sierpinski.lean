@@ -14,7 +14,8 @@ import Mathlib.Tactic.TypeStar
 # The Sierpiński product
 
 Each vertical pair consists of comparable points. They obstruct embedded arcs,
-force a dispersion set to meet every fibre, and give fixed points over a T₁ base.
+force a dispersion set to meet every fibre, and allow a continuous choice of
+fixed point for the vertical coordinate of a self-map.
 An intact horizontal copy and the remaining vertical fibres rule out cut points.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -41,23 +42,26 @@ theorem embedding_level (p : Prop) : IsEmbedding (level (X := X) p) :=
   .of_leftInverse (f := Prod.fst) (fun _ ↦ rfl) continuous_fst
     (continuous_id.prodMk continuous_const)
 
-/-- For T₁ spaces the fixed-point property is unchanged. -/
-theorem fixedPointProperty_iff [T1Space X] :
+/-- The vertical coordinate at the upper point selects a fixed point of the
+vertical function. Apply the horizontal fixed-point property along that section. -/
+theorem fixedPointProperty_iff :
     FixedPointProperty (X × Prop) ↔ FixedPointProperty X := by
   constructor
   · exact fun h ↦ by_contra fun hn ↦ PolishSpaces.prod_not_fixedPointProperty_of_left hn h
   intro h
   refine ⟨fun f hf ↦ ?_⟩
-  obtain ⟨x, hx⟩ := h.out (Prod.fst ∘ f ∘ level False)
-    (continuous_fst.comp (hf.comp (embedding_level False).continuous))
-  change (f (x, False)).1 = x at hx
-  by_cases hp : (f (x, False)).2
-  · have hft := (top_specializes x False).map hf
-    have hs := specializes_prod.mp hft
-    have ht : (f (x, True)).2 ∈ ({True} : Set Prop) :=
-      hs.2.mem_open isOpen_singleton_true (eq_true hp)
-    exact ⟨(x, True), Prod.ext (hs.1.eq.trans hx) ht⟩
-  · exact ⟨(x, False), Prod.ext hx (eq_false hp)⟩
+  let p (x : X) := (f (x, True)).2
+  have hp : Continuous p := continuous_snd.comp (hf.comp (embedding_level True).continuous)
+  obtain ⟨x, hx⟩ := h.out (fun x ↦ (f (x, p x)).1)
+    (continuous_fst.comp (hf.comp (continuous_id.prodMk hp)))
+  refine ⟨(x, p x), Prod.ext hx ?_⟩
+  change (f (x, p x)).2 = p x
+  by_cases e : p x
+  · exact congrArg (fun q ↦ (f (x, q)).2) (eq_true e)
+  · have hft := (top_specializes x (p x)).map hf
+    have hs := (specializes_prod.mp hft).2
+    exact (eq_false fun h ↦ e (of_eq_true (hs.mem_open isOpen_singleton_true
+      (eq_true h)))).trans (eq_false e).symm
 
 private theorem no_arc {x y : X} (hs : x ⤳ y) (hne : x ≠ y) (h : ArcConnectedSpace X) :
     False := by

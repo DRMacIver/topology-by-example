@@ -27,7 +27,7 @@ namespace TopologyByExample.PilotSierpinski
 
 open Pilot CWComplexes
 
-variable {X : Type} [TopologicalSpace X] [T1Space X] {b l m c A C : Prop}
+variable {X : Type} [TopologicalSpace X] {b l m c A C : Prop}
 
 /-- On the stronger input data the product also preserves simple connectedness
 and acyclicity. -/
