@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3409
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.op3409"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  The Model 7a plane over a Q-set is normal and Moore. Its uncountable closed discrete boundary gives a discrete family of metrizable singletons admitting no disjoint open expansion. The consistency of the premise without such a witness remains open.

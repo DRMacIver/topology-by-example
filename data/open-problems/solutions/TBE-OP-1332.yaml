@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1332
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinSorgenfrey.op1332
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  In a compact Suslin interval the closure of any countable set has
+  countably many gaps and hence a Gδ diagonal. Such closures are metrizable.
+  Every Sorgenfrey subspace is separable, so one embedded in this interval
+  must be second countable and thus countable. This gives negative
+  consistency. Positive consistency remains open.

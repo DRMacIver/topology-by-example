@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3389
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.sSpace
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The compact S-space under CH falsifies the premise. A model with no S-spaces and
+  with a Luzin space is still required for the opposite side.

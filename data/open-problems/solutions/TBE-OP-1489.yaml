@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1489
+resolution: equivalent
+equivalent_to: TBE-OP-1117
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExtremallyDisconnectedInversion.para_iff
+points: 60
+notes: >-
+  Semiregularization preserves Hausdorffness and extremal disconnectedness here. Once inversion is continuous in that regular topology, its fixed points contain an open neighbourhood of the identity. Translation gives continuity in the original topology. The question stays open as TBE-OP-1117.

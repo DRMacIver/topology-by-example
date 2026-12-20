@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2599
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedComparisonsCH.weak_point
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Transport van Mill's theorem (1986, pp. 81–83), already formalized as
+  StoneCechRemainder.not_normalSpace_puncture_of_ch for the canonical remainder,
+  across the punctured homeomorphism induced by TbeOp2653.remainderHomeomorph.
+  This proves the CH direction for the free ultrafilter formulation, even
+  without either point hypothesis. The ZFC question and consistency of
+  a normal puncture at a weak P-point that is not a P-point remain unsettled.
+points: 30

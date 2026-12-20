@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3763
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinMetricFibres.op3763
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  On a compact Suslin interval, mark one point in each of countably many convex open sets
+  covering preimages of a countable basis of the metric image. Some
+  nonempty interval misses all marks and is covered by the two endpoint fibres. They cannot
+  both be metrizable because the interval is nonseparable. This proves
+  negative consistency. Positive consistency remains open.

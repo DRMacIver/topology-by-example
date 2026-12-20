@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4060
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScatteredWidthBounds.propagation_of_ch
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Under CH the antecedent fails. A locally compact scattered Hausdorff space
+  with countably many isolated points has at most ℵ₁ points, whereas height ω₂
+  requires ℵ₂ points. It remains open whether the assumed space can exist
+  while some other nonzero height below ω₃ fails.
+points: 30

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4255
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EuclideanDensityPremises.euclidean
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the only eligible cardinal is ℵ₁. Euclidean space and its punctured
+  subspace are both ℵ₁-dense but cannot be exchanged by an ambient homeomorphism, so
+  the premise fails. The opposite direction requires the ambient equivalence property
+  and a failure of its indexed strengthening.

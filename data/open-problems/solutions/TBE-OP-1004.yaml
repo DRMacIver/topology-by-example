@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1004
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.gammaPowers
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  Borel’s conjecture implies countability via Rothberger’s property after thinning
+  open ω-covers. Every finite power is countable and admits selections covering
+  successively larger initial segments. The remaining side asks for a failure of
+  preservation by finite powers.

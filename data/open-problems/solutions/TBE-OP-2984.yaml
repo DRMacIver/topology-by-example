@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2984
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SmallColourRectangles.op2984"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH a square of size ℵ₂ is larger than the continuum, so pigeonholing countable sequences of rows yields the desired rectangle independently of the graph hypothesis. The consistency of the hypothesis with a counterexample remains open.

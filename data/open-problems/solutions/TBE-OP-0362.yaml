@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0362
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinearLindelofUnderCH.op0362
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The first-countable Hausdorff linear Lindelöf theorem used in TBE-OP-0745 applies under CH, even without local compactness. Consistency of a locally compact counterexample remains open.

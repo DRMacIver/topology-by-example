@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3762
+resolution: equivalent
+equivalent_to: TBE-OP-0353
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointedCccCosmic.cosmic_iff
+points: 60
+notes: >-
+  An uncountable weakly separated subset supplies an indexed witness by choosing ℵ₁ of its points. Conversely, any family witnessing failure of the pointed ccc has distinct points and weakly separates its range. Cosmicity stays open as TBE-OP-0353.

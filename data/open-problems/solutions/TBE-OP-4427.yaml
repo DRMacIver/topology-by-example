@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4427
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseOTightnessTransfer.proved
+points: 60
+notes: >-
+  Verifies the dense-subspace observation in issue 46. Lift the open
+  family to the ambient space, select countably many open sets there and
+  restrict them to the dense subspace. Each chosen open set lies in the
+  closure of its restriction, so the needed closure membership persists.

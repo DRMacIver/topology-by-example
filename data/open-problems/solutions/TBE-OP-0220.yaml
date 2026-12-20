@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0220
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RegularClubTowers.alephOne
+points: 90
+notes: Under GCH the two invariants at the first uncountable cardinal are both ℵ₂. The proof specializes
+  the diagonal club construction for arbitrary regular uncountable cardinals. Consistency of inequality
+  remains open.
+side: consistent
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC

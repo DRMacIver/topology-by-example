@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3844
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoughnutFusion.uniformity
+points: 30
+notes: Under CH there is a cover by at most ℵ₁ null singletons. Every countable set is null by fusion,
+  so uniformity is at least ℵ₁. Consistency of the reverse strict inequality remains open.
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent

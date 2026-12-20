@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1265
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinearLindelofUnderCH.op1265
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  At any nonisolated point, successively choosing strictly smaller basic neighbourhoods gives a countable local base by the base of countable order condition. Apply the first-countable linear Lindelöf theorem of TBE-OP-0745 under CH. Consistency of a counterexample remains open.

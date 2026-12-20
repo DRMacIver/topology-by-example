@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2143
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitePartitionFubini.proved
+points: 60
+notes: >-
+  Use square shells in ℕ × ℕ. A Fubini sum has the required one-way matching
+  property with the ultrafilter on row zero, since any large set contains a row
+  meeting sufficiently many shells. The outer ultrafilter lies outside all
+  Rudin–Keisler images of the row ultrafilter by the TBE-OP-2874 cardinal lemma.
+  This proves the one-directional condition flagged by issue 46 and makes no
+  claim for a symmetrised relation.

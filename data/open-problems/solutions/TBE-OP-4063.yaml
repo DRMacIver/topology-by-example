@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4063
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CleavableGCH.small_closure
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  Each subset of the closure is coded by its image under a cleaving map and
+  the restriction of the map to the original set. For a set of size at most
+  continuum, GCH bounds the number of codes by the successor of continuum.
+  Cantor's theorem gives the claimed bound. A countermodel remains open.
+points: 30

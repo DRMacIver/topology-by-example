@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1679
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FailureOfContinuumPremises.regular
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The failure of CH rules out the GCH premise, so the implication holds. The other
+  direction requires a model of GCH in which the conclusion fails.

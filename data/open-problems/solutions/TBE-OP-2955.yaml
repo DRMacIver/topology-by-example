@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2955
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumPremises.separable
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH rules out the premise MA together with the failure of CH, so the implication
+  holds. The other side requires a model of MA and the failure of CH with a
+  counterexample to the conclusion.

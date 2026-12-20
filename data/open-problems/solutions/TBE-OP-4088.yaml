@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4088
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RosenthalFixedAmbient.disproved
+points: 60
+notes: >-
+  As observed in the catalogue, H = K leaves no room for a dense
+  complement. The singleton compactum has an explicit analytic coding.
+  This refutes the fixed-ambient version only and leaves TBE-OP-3026 untouched.

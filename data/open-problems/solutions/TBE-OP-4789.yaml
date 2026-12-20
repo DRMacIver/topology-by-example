@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4789
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.powers
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 10
+notes: >-
+  An open τ-cover is an ω-cover, so the selection hypothesis gives Rothberger’s
+  property. Under Borel’s conjecture every finite power is then countable, and
+  enumeration yields γ-cover selections. The opposite direction requires failure of
+  preservation under finite powers.

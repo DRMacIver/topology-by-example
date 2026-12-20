@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2242
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoughnutFusion.additivity
+points: 30
+notes: Countable unions preserve complete doughnut nullity by fusion, keeping a growing set of coordinates
+  free. Under CH the singleton cover gives the matching ℵ₁ upper bound. Consistency of larger additivity
+  remains open.
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent

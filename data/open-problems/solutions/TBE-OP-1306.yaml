@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1306
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RemainderEmbeddingConsequences.op1306"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH a clopen partition of a punctured remainder with both wings accumulating at the deleted point gives a bounded continuous indicator with no continuous extension. The consistency of C*-embeddedness for every puncture remains open.

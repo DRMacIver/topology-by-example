@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3387
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableWidthBoundedHeight.disproved
+points: 60
+notes: >-
+  Applies the existing Weiss.card_le_continuum bound to the formulation
+  issue recorded in issue 46. A regular scattered space with countably many
+  isolated points cannot have a nonempty derivative at the initial ordinal
+  of the successor of the continuum. This refutes the universal quantifier
+  in the catalogue. It does not settle the ω₃ case in TBE-OP-0092 or
+  identify the intended source question.

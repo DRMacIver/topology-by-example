@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1817
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.aronszajn
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
+  separable via the caliber of open sets. A countable dense sequence induces a
+  monotone real map with fibers of size at most two, contradicting the Aronszajn
+  assumption. A countermodel must satisfy the order and tree assumptions but omit such
+  a subtree.

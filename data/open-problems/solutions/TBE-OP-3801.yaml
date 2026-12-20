@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3801
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.hattori
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH rules out the required intermediate size of the dense complement, so the implication holds
+  vacuously. It remains open whether the specified Hattori power can consistently fail countable
+  dense homogeneity with all the stated hypotheses.

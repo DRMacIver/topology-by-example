@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0774
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OBoundedSquareCH.product_of_ch
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  The CH subgroup from TBE-OP-2447 is o-bounded by singleton translates while
+  its square fails o-boundedness. This establishes consistency of a counterexample.
+  Existence in ZFC and consistency of productivity remain unsettled.
+points: 90

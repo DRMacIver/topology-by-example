@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1746
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedComparisonsCH.comparison
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Under CH both punctures are nonnormal. Transport van Mill's theorem (1986,
+  pp. 81–83), formalized as StoneCechRemainder.not_normalSpace_puncture_of_ch,
+  to the free ultrafilter presentation using TbeOp2653.remainderHomeomorph,
+  and apply Evgenii Pavlov's TBE-OP-0136 result for βℕ. The equivalence in
+  ZFC and the consistency of its failure remain unsettled.
+points: 30

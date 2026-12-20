@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0834
+resolution: equivalent
+equivalent_to: TBE-OP-0650
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformCpCompleteMetrizability.uniform_iff
+points: 180
+notes: >-
+  Čech completeness is equivalent to complete metrizability on metrizable spaces by the Gδ criterion in a metric completion. Applying the preservation implication to the inverse uniform equivalence gives both directions. Both sides of TBE-OP-0650 remain open.

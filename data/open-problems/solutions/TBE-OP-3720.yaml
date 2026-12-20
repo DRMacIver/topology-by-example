@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3720
+resolution: equivalent
+equivalent_to: TBE-OP-2109
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedDiscreteGDeltaEquivalence.iff_handbook
+points: 60
+notes: >-
+  The two catalogue statements differ only in the order of the normality and T₁
+  assumptions. The handbook source asks under MA plus the negation of CH, but the
+  catalogue omits that hypothesis explicitly. The survivor already has a positive
+  consistency proof. Neither a decision in ZFC nor the handbook implication follows
+  from this equivalence.

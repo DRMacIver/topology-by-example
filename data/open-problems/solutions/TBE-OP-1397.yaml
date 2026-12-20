@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1397
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitMadCoideal.disproved
+points: 60
+notes: >-
+  Every almost disjoint family satisfies the stated decreasing-sequence property by the positive
+  pseudointersection lemma. Split countably many members of a MAD family simultaneously, then keep
+  all infinite pieces of all members. The resulting MAD family has two positive complementary
+  sets, and none of its members meets both infinitely.
