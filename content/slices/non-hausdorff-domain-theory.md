@@ -67,7 +67,7 @@ including individual $T_0$ spaces and constructions using [disjoint sums](../ope
 [cofinite layers](../operators/cofinite-layer.md) and
 [one-point compactifications](../operators/one-point-compactification.md). Every pairwise
 combination of properties is settled, and the finite, Hausdorff, Alexandrov, algebraic domain,
-continuous domain, spectral and stably compact classes are completely classified.
+continuous domain, spectral, stably compact and Noetherian classes are completely classified.
 
 ## Status of the classification
 
@@ -97,4 +97,18 @@ directed complete partial order and failure of well-filteredness.
 
 For a dcpo with its Scott topology, coherence, first countability and
 core-compactness together [force sobriety](../theorems/first-countable-coherent-core-compact-scott-d-space-implies-sober.md).
+
+These questions are related even when no single example can answer two of them.
+Among the first eight combinations, an example with a countable base
+would also give one without a countable base. Take its
+[sum](../operators/sum.md) with an [uncountable discrete space](../spaces/discrete-reals/index.md)
+and, if compactness is required, adjoin a least point by the
+[open extension](../operators/open-extension.md).
+
+Among the other twelve, a non-Baire example would give a Baire example
+with all other answers unchanged. In the
+[closed extension](../operators/closed-extension.md) the added point is
+open and dense, so the space is [Baire](../theorems/closed-extension-baire.md).
+The extension preserves the [Scott topology](../theorems/closed-extension-scott.md)
+of a dcpo and reflects [well-filteredness](../theorems/closed-extension-well-filtered.md).
 These twenty gaps in the classification may have answers in the literature.
