@@ -1,0 +1,16 @@
+id: 2026-12-19-drmaciver-study-constructions
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-1913-e0f3df42f
+head_snapshot: 2026-12-19-2019-ebde05c0c
+delta_bits_mature: 0.415598
+delta_bits_cooldown: 0.0
+points: 1246
+commit: ebde05c0c
+notes: >-
+  The interval covers the constructions and exclusions in #1309 and #1325.
+  David R. MacIver directed all changes to the mathematical inputs and
+  counting tools over this interval on 312 properties.

@@ -116,7 +116,16 @@ def check(content, ranked):
     exclusions = {
         "308": ("omega-rothberger-implies-rothberger",
                 "locally-hausdorff-rothberger-totally-path-disconnected"),
+        "348": ("unique-limits-countable-dimensional-well-filtered",),
     }
+    # These existential proofs need no named space in the site catalogue.
+    # check_awards.py checks their declarations against the Lean questions.
+    proved = {
+        9, 46, 61, 70, 79, 108, 120, 136, 144, 181, 182, 192, 193, 235, 244, 252, 261, 262,
+        335, 417, 478, 484, 491, 496, 498, 524, 527, 540, 555, 599, 600, 610, 616, 620, 629,
+        681, 684, 727, 735, 749, 760, 783, 793, 799, 801, 834, 883, 884, 936, 941, 963, 974,
+    }
+    literature = {362, 422}
     if list(map(query, rows)) != list(map(query, ranked)):
         raise ValueError("Signed assignments changed")
     catalogue = load_open_problems_catalogue().by_id
@@ -135,9 +144,15 @@ def check(content, ranked):
         if bool(row["assumption"]) != status.startswith("conditional"):
             raise ValueError(f"Check assumptions at rank {rank}")
         if status.startswith("conditional") or status == "open":
+            by_proof = int(rank) in proved or int(rank) in literature
             if (not pid or catalogue[pid].bounty != int(row["bounty"])
-                    or catalogue[pid].is_resolved != (rank in later or rank in exclusions)):
+                    or catalogue[pid].is_resolved != (rank in later or rank in exclusions or by_proof)):
                 raise ValueError(f"Check open problem at rank {rank}")
+            if by_proof:
+                solution = catalogue[pid].solution
+                expected = "literature_resolution" if int(rank) in literature else "proved"
+                if not solution or solution.resolution != expected or not solution.lean_declaration:
+                    raise ValueError(f"Check catalogue witness at rank {rank}")
         elif row["bounty"]:
             raise ValueError(f"Unexpected bounty at rank {rank}")
         if pid and set(targets[pid]) != set(query(row)):
