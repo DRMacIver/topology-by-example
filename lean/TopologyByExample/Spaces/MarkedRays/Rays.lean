@@ -21,9 +21,12 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.Rays
 
+/-- The disjoint union of positive rays indexed by a partially ordered set. -/
 @[ext]
 public structure Y (ι : Type) where
+  /-- The index of the ray containing this point. -/
   tag : ι
+  /-- The positive coordinate of the point on its ray. -/
   ht : Ioi (0 : ℝ)
 
 variable {ι : Type} [PartialOrder ι]
