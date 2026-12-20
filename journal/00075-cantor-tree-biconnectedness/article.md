@@ -1,74 +1,25 @@
-## A countable set of meeting points
+A connected space with at least two points is *biconnected* if it cannot be partitioned into two disjoint nondegenerate connected subsets. The prototypical example—Knaster and Kuratowski's 1921 fan—achieves biconnectedness through a single *dispersion point* whose deletion leaves the remainder totally disconnected. In 1937, E. W. Miller used the continuum hypothesis ($\mathsf{CH}$) to build a planar biconnected space without a dispersion point, but his space is not completely metrizable.
 
-Take two connected subsets of a space, each with at least two points. Suppose
-that they always meet, and that one can always find a point of intersection
-on the same countable list. Can we choose the same entry for every pair?
+This left open the question posed by David S. Lipham in his 2016 dissertation (§2.2, Question 1; TBE-OP-1186): does there exist a *completely metrizable* biconnected space without a dispersion point? An [earlier article](https://topologybyexample.com/journal/00002/) gave a nonseparable completely metrizable example under $\mathsf{CH}$ and a Polish (separable completely metrizable) example under $V = L$. In the present paper, we eliminate the continuum hypothesis completely and answer Lipham's dissertation question unconditionally in $\mathsf{ZFC}$.
 
-Such an entry would be a *dispersion point*. Removing it would leave
-no connected set with two or more points. In the complete metric space
-constructed here, every finite deletion leaves the space connected.
-The list itself is a closed discrete set. Its points are a unit apart,
-yet every nondegenerate connected set meets it.
+### Main results
 
-The intersection property makes this connected space *biconnected*. It
-cannot be partitioned into two nondegenerate connected sets. In his 2016
-dissertation David Lipham asked whether a completely metrizable biconnected
-space could lack a dispersion point (TBE-OP-1186). The construction answers
-yes in ZFC.
+We construct in $\mathsf{ZFC}$ a complete metric space $X$ containing a countably infinite closed discrete subset $D_X$ (whose points stand at mutual distance $1$) with three sharp properties:
 
-## Counting the cost of a separator
+1. **Resilient connectedness.** For every finite subset $F \subset X$, the complement $X \setminus F$ remains connected; in particular, $X$ has no dispersion point.
+2. **Common-point intersection.** Any two nondegenerate connected subsets of $X$ intersect in at least one point of $D_X$. Thus $X$ is biconnected and $D_X$ is a countable dispersion set.
+3. **Nonseparable connectedness.** Every separable subspace of $X$ is totally disconnected; in particular, $X$ is nonseparable and is *nonseparably connected* in the sense of Banakh, Vovk, and Wójcik.
 
-The main difficulty occurs before we choose a complete metric. We first
-need a planar set with a countable dense subset $D$. Any two nondegenerate
-connected subsets must meet in $D$. To achieve this we prescribe a separator
-for each red and blue colouring of $D$. It will meet the planar set only
-in points of one colour. If two nondegenerate connected sets missed each
-other on $D$, we could give their traces opposite colours. Each is dense
-in the surrounding continuum and hence has to cross the separator,
-making the prescribed colour impossible for one of them.
+To build $X$, we first construct in $\mathsf{ZFC}$ a separable, widely connected, biconnected subspace $M$ of the plane with a countably infinite dense subset $D \subset M$ such that any two nondegenerate connected subsets of $M$ meet in $D$, every finite deletion leaves $M$ connected, $M$ admits no compatible complete metric, and every nonconstant binary colouring of $D \setminus P$ (for finite $P \subset D$) admits a Cantor witness $Q \subset M \setminus P$ in which $D \cap Q$ is dense and both colours share a limit point in $Q$.
 
-To keep the planar set connected, whenever both colours occur we also
-need a common limit of the two colours. It may already be in $D$. If it
-lies outside $D$ it must avoid all earlier separators. How can we be sure
-that the points still available contain a common limit? We first prove that the available set is connected.
-Since the surviving points of $D$ are dense there, the closures of the
-two colours cover this set and must meet in it.
+### How the proof works
 
-To prove this connectedness it suffices to meet each continuum that
-separates the surrounding space. In the
-[earlier construction](https://topologybyexample.com/journal/00002/)
-the continuum hypothesis made avoidance of earlier choices a countable
-problem. Without it there might already be uncountably many such choices.
+The transition from $\mathsf{CH}$ to $\mathsf{ZFC}$ takes place entirely in the planar construction inside the Knaster bucket-handle continuum $K$. During a transfinite recursion of length $\mathfrak{c}$, we alternate between choosing common limit points for colourings of $D$ (to maintain connectedness and supply Cantor witnesses) and choosing monochromatic separators of $K$ (to force any two nondegenerate connected subsets to meet in $D$). At stage $\alpha < \mathfrak{c}$, a new point outside $D$ must avoid all earlier separators and all earlier chosen *composants* (equivalence classes of points joined by proper subcontinua of $K$). Under $\mathsf{CH}$, there are only countably many earlier stages, so avoidance is a Baire-category argument; in $\mathsf{ZFC}$, however, there may be uncountably many earlier separators even while $\alpha < \mathfrak{c}$.
 
-Our separating graphs come from branches of one countable tree of compact
-sets. Away from $D$ a point on a branch has a code, the list of tree nodes
-containing it. Within the window of a given graph, this code identifies
-membership in the graph. In the key case, a piece of the separating
-continuum extends across a range of longitudes. We choose continuum many
-longitudes and a point over each, arranging that each earlier graph
-contains at most one of these points. Each earlier stage used two graphs
-and also excluded one *composant* outside $D$. Two points are in the
-same composant if some proper compact connected subset of the ambient
-continuum contains them both. Our candidates are in distinct composants.
-An earlier stage therefore rules out at most three of them. Some candidate
-survives because there have been fewer than continuum many stages.
+To overcome this without $\mathsf{CH}$, we draw every separating graph in the recursion from branches of a single **countable tree $\mathcal{T}$ of compact bundles** inside the middle strip $C \times [-1,1]$ of $K$. Away from $D$, a point $p$ on a branch graph is completely identified by its countable membership code $\tau(p) = \{B \in \mathcal{T} : p \in B\}$. To show that the set of surviving points remains connected, it suffices to meet every plane continuum $B$ separating $K$. In the decisive nonvertical case, $B$ projects onto a Cantor window $U \subseteq C$; selecting the lowest point $z(x) \in B$ over each $x \in U$ defines a Borel selector, so after shrinking to a dense $G_\delta$ subset $G \subseteq U$ the coding map $\sigma(x) = \tau(z(x))$ becomes continuous. At any longitude $x \in G$ where $z(x)$ hits one of the earlier separating graphs, $\sigma$ cannot be locally constant (otherwise the graph would cover an open piece of $B$'s projection, forcing infinitely many points of $D$ into $B$). A Mycielski-style perfect set argument then extracts $\mathfrak{c}$ points $z(x)$ lying in pairwise distinct composants such that each earlier graph contains at most one of them. Each earlier stage thus eliminates at most three candidates (one composant and two graphs), leaving a surviving point in $B$ even when $\mathfrak{c}$ is singular.
 
-## Where separability is lost
+Once the planar space $M$ and its Cantor witnesses are in hand, we pass to the complete metric space $X$ via metric amalgamation. Adapting the completed jump-graph construction of Dijkstra and Lipham yields a totally disconnected Polish space $Z$ with a countable closed discrete set of ports projecting onto a dense set $B \subset C$ such that continuous binary colourings of $Z$ propagate across the ports in a controlled way. Matching $B$ onto $D \cap Q$ for admissible Cantor witnesses $Q \subset M$, indexing uncountably many repeated copies of $Z$, and gluing them along a discrete copy $D_X$ of $D$ produces the complete metric space $X$ together with a nonexpanding light map $f : X \to M$ that is one-to-one over $D$. Finally, a general light-map theorem shows that any subspace $A \subset X$ for which $A \setminus D_X$ is Lindelöf maps into a $\sigma$-compact subset of the regular punctiform space $M$, forcing $A$ to be totally disconnected.
 
-The planar set remains connected after every finite deletion. It is
-separable and admits no compatible complete metric. We use its Cantor
-subsets to attach complete pieces along a common copy of $D$, now discrete.
-Each piece is totally disconnected. Together the pieces prevent every
-nonconstant continuous two-colouring of the resulting space, even after
-finitely many points are removed.
+### Open questions
 
-A separable subspace meets only countably many pieces off the common set.
-Its image in the plane therefore lies in a countable union of compact sets
-inside the planar example. The paper proves a general criterion that turns
-this observation into a sharp restriction on the example. Every separable
-subspace is totally disconnected.
-
-In §7 of his [2018 paper](https://arxiv.org/abs/1608.00292), Lipham asks
-whether every **separable** completely metrizable biconnected space has a
-dispersion point. A negative answer would give a nondegenerate Polish
-counterexample (TBE-OP-0169). This remains open in ZFC.
+In §7 of his [2018 paper](https://arxiv.org/abs/1608.00292), Lipham asked whether every *separable* completely metrizable (Polish) biconnected space has a dispersion point—equivalently, whether there exists a nondegenerate Polish biconnected space without a dispersion point (TBE-OP-0169). Our theorem on separable subspaces shows that no subspace of $X$ can yield such an example. While a Polish example exists under $V = L$ (see [TBE-J-00002](https://topologybyexample.com/journal/00002/)), the existence of a Polish biconnected space without a dispersion point remains open in $\mathsf{ZFC}$ (and under $\mathsf{CH}$ alone).

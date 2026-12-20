@@ -1,45 +1,19 @@
-Suppose you can ask for a point near $x$. Each time you name a
-neighbourhood of $x$, someone else picks a point in it. You see all
-the points picked so far. Can you force the list of replies to meet
-every open neighbourhood of a compact set you chose at the outset?
+Suppose you play a local probing game at a point $x$ of a topological space $X$: before play begins you choose a compact target set $K \subseteq X$, and in each round $n \in \mathbb{N}$ you name a neighbourhood $A_n$ of $x$ while your opponent chooses a point $x_n \in A_n$, winning if the sequence of replies meets every open neighbourhood of $K$. If $x$ already has a compact neighbourhood $C$, you win trivially by taking $K = C$ and playing $C$ at every round. Yet there are other ways to win without any compact neighbourhood in sight: at a first-countable point, you can take $K = \{x\}$ and simply march down a countable neighbourhood base; more generally, in a space of pointwise countable type or a Gruenhage $W$-space, you can always win at every point.
 
-If $x$ has a compact neighbourhood the answer is easy. Choose that
-neighbourhood as the target and keep asking for points in it. There
-is another way to win. At a first countable point, play through a
-countable neighbourhood base and take $\{x\}$ as the target.
+This paper investigates what happens when this local filter game is combined with global compact-covering selection principles. A *$k$-cover* of $X$ is a family of proper open subsets such that every compact subset of $X$ lies in a single member, and $X$ is *$k$-Menger* if for every sequence of $k$-covers one can select finitely many members from each to form a $k$-cover. In the *$k$-Rothberger game*, Player I offers a $k$-cover each round and Player II selects a single member, trying to build a $k$-cover over $\omega$ rounds. When does the weakest selection principle ($k$-Menger) collapse all the way to the strongest game-theoretic property—a *Markov* winning strategy in the $k$-Rothberger game, which uses only the round number and the current cover?
 
-### When does a winning strategy give a compact neighbourhood?
+### Main results
 
-A $k$-cover consists of proper open sets and puts every compact set
-inside some one member. In a **$k$-Menger space** one can select
-finitely many members from each of a sequence of $k$-covers to
-obtain a $k$-cover. In such a space you can win at $x$ exactly when $x$ has
-a compact neighbourhood. In fact the argument works with any filter in place of
-the neighbourhoods of $x$.
+We establish three closely connected theorems, all proved without assuming any separation axiom unless explicitly noted:
 
-The difficulty is that a strategy might make uncountably many
-different requests, while the selection principle only deals with
-sequences. Suppose the filter has no compact member.
-We can then find a countable supply of possible replies that preserves
-this feature even for finite intersections of requests. Restrict the
-opponent to that supply. Now we can list all the requests and take
-successive intersections. The winning condition forces those
-intersections, traced on the supply, eventually into every neighbourhood
-of the target. The selection principle then puts one of them inside
-a compact set.
+1. **Filter-game criterion for compact members.** On any $k$-Menger space $X$ and any filter $\mathcal{F}$ on $X$, the first player has a winning strategy in the $\mathcal{F}$-filter game for some compact target $K \subseteq X$ if and only if $\mathcal{F}$ contains a compact set. Taking $\mathcal{F}$ to be the neighbourhood filter of a point $x$ shows that on a $k$-Menger space, winning the local neighbourhood game at $x$ forces $x$ to have a compact neighbourhood.
+2. **Collapse of $k$-cover selection principles and games.** In any topological space, hemicompactness (the existence of a countable cofinal family of compact subsets) is equivalent to the existence of a Markov winning strategy for Player II in the $k$-Rothberger game. Whenever the local neighbourhood-filter game is winnable at every point of $X$—in particular, whenever $X$ has pointwise countable type (including every first-countable space and every Čech-complete space) or is a $W$-space—the $k$-Menger property, being Lindelöf with compact neighbourhoods at every point, hemicompactness, a Markov winning strategy in the $k$-Rothberger game, and every intermediate finite-choice or memory variant are all equivalent.
+3. **Separating full-history from Markov strategies.** We prove a general sufficient condition for a full-history winning strategy in the $k$-Rothberger game via compact pieces clustering around a core compact set $P$, and apply it to the *cross fan*—a $T_1$ Fréchet–Urysohn space on a grid of countably many rows and continuum-many columns together with two limit points—whose compact subspaces are all Hausdorff, on which Player II wins the $k$-Rothberger game with full history yet has no Markov winning strategy (and hence the local filter-game hypothesis must fail).
 
-### What does the player need to remember?
+### How the proof works
 
-If this local strategy exists at every point, $k$-Menger selection
-already gives a countable family of compact sets containing every
-compact set in some member. Play these targets in order. Each time
-a $k$-cover arrives, we need only choose one member containing the
-current target. The round number and the current cover suffice.
+The core technical obstacle in the filter-game criterion is cardinality: a winning strategy for the first player can issue uncountably many distinct moves across all possible play histories, whereas the $k$-Menger property controls only countable sequences of $k$-covers.
 
-The **cross fan** shows how much the local assumption does. Its
-isolated points form a grid with countably many rows and uncountably
-many columns. The grid points of any compact set
-lie in the union of finitely many rows and finitely many columns. A player who remembers earlier
-covers can discover the pieces still needed during play and win
-with one choice each time. A player who sees just the round number
-and the current cover cannot win that way.
+1. **Countable thinning and boundedness via saturations.** Call a subset $A \subseteq X$ *bounded* if it lies in some compact set. Even without the $T_1$ axiom, the saturation $C^*$ (intersection of all open supersets) of any compact set $C$ is compact, so for any unbounded set $A$ the family $\mathcal{U}(A) = \{X \setminus \overline{\{a\}} : a \in A\}$ is a $k$-cover of $X$. On a $k$-Menger space this immediately implies that every unbounded set contains a countable unbounded subset, and that any sequence $(A_n)_{n \in \mathbb{N}}$ eventually contained in every open neighbourhood of a compact set $K$ must have a bounded term.
+2. **Closure under finite intersections of strategy moves.** Assuming towards a contradiction that $\mathcal{F}$ has no compact member, every member of $\mathcal{F}$ is unbounded. We build a countable set $D = \bigcup_{m \in \mathbb{N}} D_m$ by recursively adjoining, for every finite family of histories $t_1, \dots, t_r$ with entries in $D_m$, a countable unbounded subset of the filter member $\bigcap_{i=1}^r U(t_i)$. Restricting the second player to replies in $D$ and enumerating all finite histories in $D$ as $(t_i)_{i \in \mathbb{N}}$, the winning condition forces every open neighbourhood $V$ of the target $K$ to contain $D \cap U(t_i)$ for some $i$ (otherwise the second player could play forever inside $D \setminus V$). The decreasing sets $A_n = D \cap \bigcap_{i < n} U(t_i)$ are therefore eventually inside every open neighbourhood of $K$, contradicting the sequence lemma because every $A_n$ is unbounded by construction.
+3. **Tree-scheduled full-history strategies and the cross fan.** To separate full-history from Markov wins, suppose every compact set lies in a compact core $P$ together with finitely many compact pieces $K_i$ ($i \in I$), and every open neighbourhood of $P$ contains all but countably many $K_i$. By assigning each round infinitely many later child rounds in a tree, Player II can pick an open set covering $P$ and the current finite set of pieces, then dispatch the countably many missed piece indices to its child rounds to be added to future targets; any compact set is eventually captured by minimizing the number of missing pieces. In the cross fan, compact sets meet the grid in finitely many rows and finitely many columns, satisfying this tree condition (with $P = \{p, q\}$ and compact rows and columns as pieces), whereas a diagonal argument over the continuum-many columns refutes hemicompactness and thus rules out any Markov strategy.

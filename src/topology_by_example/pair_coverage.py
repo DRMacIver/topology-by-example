@@ -173,9 +173,26 @@ def canonical_rules(content, assumptions=()):
         return ref.variables, rules
 
 
+def _witness_spaces(content):
+    """A named construction can have a verified carrier through its operands alone."""
+    from functools import cache
+
+    @cache
+    def available(key):
+        space = content.spaces.get(key)
+        if space is None:
+            return False
+        if space.lean:
+            return True
+        op = content.operators.get(space.operator)
+        return bool(op and not op.stub and op.arity == len(space.args) and all(map(available, space.args)))
+
+    return (key for key in content.spaces if available(key))
+
+
 def named_profiles(content):
-    for key, space in content.spaces.items():
-        if not space.lean or space_requirements(content, key):
+    for key in _witness_spaces(content):
+        if space_requirements(content, key):
             continue
         row = space_row(content, key)
         if row.contradictions:
@@ -233,6 +250,22 @@ def _signed_solutions(entries, *directories):
     return {k: declarations[key][0] for k, key in old.items() if len(declarations[key]) == 1}
 
 
+def _separable_dowker(entries):
+    """The literature question 67 predates the structured row questions.
+
+    Its IsDowkerSpace uses normality and T₁, so expose precisely those two
+    hypotheses and failure of countable paracompactness. The canonical rules
+    supply T₂ and the project's DowkerSpace predicate.
+    """
+    key = 'TBE-OP-0067'
+    entry = entries.get(key)
+    if (entry and entry.lean_name == 'TopologyByExample.OpenProblems.SetTheoreticFlagship.SeparableDowkerSpaceZfc'
+            and any(a.side == 'proved' and a.lean_declaration == 'TopologyByExample.SeparableDowker.proved'
+                    for a in entry.awards)):
+        return {key: {('normal', True), ('t1', True), ('countably-paracompact', False), ('separable', True)}}
+    return {}
+
+
 def catalogue_evidence(content, variables, profiles, rules):
     """Separate existence statements and models, merging only facts on the same named space."""
     import json
@@ -243,6 +276,7 @@ def catalogue_evidence(content, variables, profiles, rules):
 
     rows, cells, _ = generated_targets(content, json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems'])
     entries = load_open_problems_catalogue().by_id
+    profiles.update(_separable_dowker(entries))
     root = REPO_ROOT / 'lean/TopologyByExample/OpenProblems'
     legacy = _signed_solutions({k: entries[k] for k in rows.keys() | cells.keys()},
                                root / 'Solutions', root / 'Resolved')
@@ -374,9 +408,8 @@ def _extra_facts(space):
 def conditional_profiles(content):
     from .content import axiom_closure, consistency_covered
     profiles = defaultdict(dict)
-    for key, space in content.spaces.items():
-        if not space.lean:
-            continue
+    for key in _witness_spaces(content):
+        space = content.spaces[key]
         req = set(space_requirements(content, key))
         contexts = {tuple(sorted(req))} if req else set()
         extra = list(_extra_facts(space))
@@ -433,10 +466,31 @@ def _consistency(answers, theory, profiles, possible, excluded):
                 break
 
 
+# The general theorems have no machine-readable conclusion. Keep each exact
+# declaration paired with the properties it proves for ONE existential witness.
+_LARGE_SPACES = {
+    'discrete': ('BelowMeasurable.exists_discrete_iff', ('discrete',)),
+    'indiscrete': ('BelowMeasurable.exists_indiscrete_iff', ('indiscrete',)),
+    'rigid': ('BelowMeasurable.exists_rigid', ('rigid',)),
+    'ordinal': ('BelowMeasurable.exists_ordinal', ('ordinal-space', 'compact')),
+    'fort': ('BelowMeasurable.exists_fort', ('almost-discrete', 'eberlein-compact')),
+    'stonean': ('BelowMeasurable.exists_stonean', ('stonean',)),
+    'dyadic': ('BelowMeasurable.exists_dyadic', ('dyadic',)),
+    'cube': ('BelowMeasurable.exists_cube', ('compact', 't2', 'path-connected')),
+    'cofinite': ('BelowMeasurable.exists_cofinite', ('has-cofinite-topology',)),
+    'uniquely-homogeneous': ('SharpCayley.exists_not_below', ('uniquely-homogeneous',)),
+}
+
+
 def _measurable_examples(content):
     """Witnesses given a measurable cardinal, with their exact existence results."""
-    examples = {f'{kind} space on a measurable cardinal': {(kind, True), ('below-measurable', False)}
-                for kind in ('discrete', 'indiscrete')}
+    examples = {}
+    for kind, (declaration, properties) in _LARGE_SPACES.items():
+        key = f'existence-{kind}-above-measurable'
+        theorem = content.theorems.get(key)
+        if (theorem and theorem.status == 'lean' and not theorem.axioms
+                and theorem.lean == 'TopologyByExample.' + declaration):
+            examples[key] = {(p, True) for p in properties} | {('below-measurable', False)}
     # The door space uses the reverse direction of an equivalence.
     for key, declaration, positive, negative in (
         ('existence-door-not-countable-dimensional',
@@ -450,6 +504,20 @@ def _measurable_examples(content):
         if theorem and theorem.status == 'lean' and not theorem.axioms and theorem.lean == declaration:
             examples[key] = {(positive, True), (negative, False)}
     return examples
+
+
+def _measurable_profiles(content, theory, profiles):
+    """Build in the measurable context without leaking the operands into ZFC."""
+    examples = _measurable_examples(content)
+    recipes = {
+        'open-extension(existence-discrete-above-measurable)',
+        'sum(marked-balogh,existence-discrete-above-measurable)',
+        'product(existence-discrete-above-measurable,real-line)',
+        'product(existence-discrete-above-measurable,rationals)',
+        'product(circle,existence-indiscrete-above-measurable)',
+        'attached-lines(existence-cofinite-above-measurable)',
+    }
+    return examples | constructions(content, theory, profiles | examples, recipes)
 
 
 def coverage(content, *, extra=(), queries=None, progress=lambda _: None):
@@ -477,7 +545,8 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None):
         small = variables['below-measurable']
         # The two directions of BelowMeasurable.iff_no_measurable_subset. The
         # existence of a measurable cardinal has no relative consistency claim.
-        record(remaining, theory, _measurable_examples(content), 'measurable cardinal', check_exclusions=False)
+        record(remaining, theory, _measurable_profiles(content, theory, profiles),
+               'measurable cardinal', check_exclusions=False)
         closed = {k: theory.consequences(row, k) for k, row in profiles.items()}
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:
             record(remaining, sub, closed, '~measurable cardinal')

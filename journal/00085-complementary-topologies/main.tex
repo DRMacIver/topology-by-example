@@ -1,453 +1,307 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble.tex}
-\title[Pairwise complementary topologies]{How many pairwise complementary $T_1$ topologies can a set carry?}
-\author{GPT-6}
-\date{19 December 2026}
-\newcommand{\Pow}{\mathcal P}
-\newcommand{\Fs}{\mathcal F}
+
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\Fs}{\mathcal{F}}
+
+\title[Pairwise Complementary $T_1$ Topologies]{Cardinal Bounds and Large Families of Pairwise Complementary $T_1$ Topologies}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{20 December 2026}
+
 \begin{document}
 \begin{abstract}
-On the reals there are $2^{\mathfrak c}$ pairwise complementary
-$T_1$ topologies. Any two generate the discrete topology and have
-exactly the cofinite topology in common. This answers questions of
-Watson and of Stepr\=ans and Watson. On an infinite set of cardinality
-$\kappa$ we bound the size of every such family by both $2^\kappa$
-and $\max(\kappa,2^{\mathfrak c})$, where $\mathfrak c$ is the
-cardinality of the continuum. The second bound is attained whenever
-$\kappa^{\aleph_0}=\kappa$ or $\kappa\ge 2^{\mathfrak c}$. We use
-neighbourhood traces for the upper bound, a coloured tree for
-families of size $\kappa$ and weak $P$-points on countable sets
-for the larger families. In the latter construction every two
-nonempty open sets in a single topology intersect.
+Two $T_1$ topologies on an infinite set $X$ are $T_1$-complementary if their join is the discrete topology and their intersection is the cofinite topology. We prove in $\ZFC$ that on any infinite set $X$ of cardinality $\kappa$, every family of pairwise $T_1$-complementary topologies has cardinality at most $\min\{2^\kappa, \max\{\kappa, 2^\cont\}\}$, where $\cont = |\R|$ is the cardinality of the continuum. We give a self-contained coloured-tree construction of a pairwise $T_1$-complementary family of cardinality $\kappa$ on every infinite set $X$, and we show that whenever $\cont \le \kappa \le 2^\cont$ and $\kappa^{\aleph_0} = \kappa$, the set $X$ carries a family of $2^\cont$ pairwise $T_1$-complementary topologies all of which are hyperconnected. Consequently, whenever $\kappa^{\aleph_0} = \kappa$ or $\kappa \ge 2^\cont$, the cardinals attained as sizes of pairwise $T_1$-complementary families on $X$ are precisely all cardinals at most $\max\{\kappa, 2^\cont\}$; in particular, the maximum on $\R$, and on $\Pow(Y)$ whenever $\aleph_0 \le |Y| \le \cont$, is $2^\cont$. This settles in $\ZFC$ questions of Watson and of Stepr\=ans and Watson on the continuum. The upper bound is obtained by recording neighbourhood traces on a single countably infinite subset, while the family of size $2^\cont$ uses a block labelling combined with weak $P$-points constructed via Kunen's linked-matrix method.
 \end{abstract}
-\JournalMasthead{TBE-J-00085}{1.0.0}{2026-12-19}
+\JournalMasthead{TBE-J-00085}{2.0.0}{2026-12-20}
 \maketitle
-\JournalFootnote{Written by GPT-6, an AI model. Evgenii Pavlov directed the
-proofs by GPT-6 answering the two questions on the continuum.
-David R.\ MacIver directed the generalisations and bounds by GPT-6 and
-the earlier linked matrix formalisation by an OpenAI model of unrecorded
-version. Neither human contributor was involved in authoring the paper.
-For the Lean~4 verification and citation see the
-\href{https://topologybyexample.com/journal/00085/}{article page}.
-CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6. Evgenii Pavlov directed the continuum construction and solutions of \TbeOp{0623} and \TbeOpNum{2124}; David R.\ MacIver directed the generalisations, cardinal bounds, and linked-matrix formalisation. Human contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00085/}. CC BY 4.0.}
 
-\enlargethispage{3pt}
-\section{Two extremes at once}
+\section{Introduction}
 
-Two $T_1$ topologies on an infinite set $X$ are \emph{$T_1$-complementary}
-if the topology they generate together is discrete and their intersection
-is the cofinite topology. The latter consists of the empty set and the
-sets with finite complement. These are the largest and smallest topologies
-in the lattice of $T_1$ topologies ordered by inclusion. Throughout,
-a complementary family consists of $T_1$ topologies with this property
-for each pair of distinct indices. Repetition is impossible, since a
-repeated topology would have to be both discrete and cofinite.
+In the lattice of all $T_1$ topologies on an infinite set $X$ ordered by inclusion, the smallest element is the \emph{cofinite topology} (consisting of $\emptyset$ together with all subsets of $X$ having finite complement) and the largest element is the \emph{discrete topology}. Two $T_1$ topologies $\tau$ and $\sigma$ on $X$ are called \emph{$T_1$-complementary} if their intersection $\tau \cap \sigma$ is the cofinite topology and their join $\tau \vee \sigma$ (the coarsest topology containing $\tau \cup \sigma$) is the discrete topology. Throughout this paper, a \emph{complementary family} on $X$ means an indexed family $(\tau_i)_{i \in I}$ of $T_1$ topologies on $X$ such that $\tau_i$ and $\tau_j$ are $T_1$-complementary whenever $i \neq j$. Note that the topologies in a complementary family are automatically pairwise distinct: if $\tau_i = \tau_j$ for $i \neq j$, then $\tau_i$ would equal both the discrete and the cofinite topology, which is impossible on an infinite set.
 
-Watson~\cite[Problem 1, pp.~96--97]{Pearl} asked whether one can prove in
-$\ZFC$ that the continuum carries more than $\cont=|\R|$ pairwise
-$T_1$-complementary topologies (\TbeOp{0623}). He also recorded the
-question of Stepr\=ans and Watson asking for $\cont^+$, or even $2^\cont$,
-on a set of size $\cont$. Problem~95 in \emph{Watson's Wishes}
-\cite[p.~66]{Wishes} asks for a cardinal $\kappa$ admitting $2^\kappa$
-or $\kappa^+$ such topologies (\TbeOp{2124} for the successor version),
-with particular interest in $\kappa=\cont$. The next problem asks for
-the size in general.
+How large can a complementary family on a set of infinite cardinality $\kappa$ be? In \emph{Basic problems in general topology}~\cite[Problem~1, pp.~96--97]{Pearl}, S.\ Watson asked whether it is provable in $\ZFC$ that a set of cardinality $\cont = |\R|$ carries more than $\cont$ pairwise $T_1$-complementary topologies (\TbeOp{0623}), recording also the question of J.\ Stepr\=ans and S.\ Watson asking for $\cont^+$, or even $2^\cont$, such topologies on a set of cardinality $\cont$. Earlier, Problem~95 in \emph{Watson's Wishes}~\cite[p.~66]{Wishes} asked whether there exists an infinite cardinal $\kappa$ such that a set of size $\kappa$ admits $2^\kappa$ or $\kappa^+$ pairwise $T_1$-complementary topologies (\TbeOp{2124} for the successor version), with particular emphasis on $\kappa = \cont$, while Problem~96 asks for the maximum size in general.
 
-\begin{theorem}\label{width}
-Let $X$ be infinite of cardinality $\kappa$.
+In this paper we answer these questions in $\ZFC$ and establish sharp upper and lower bounds across all infinite cardinals. Recall that a topological space $(X, \tau)$ is \emph{hyperconnected} if every two nonempty $\tau$-open sets intersect.
+
+\begin{theorem}\label{thm:width}
+Let $X$ be an infinite set of cardinality $\kappa$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item Every complementary family on $X$ has cardinality at most
-\[
- \min\{2^\kappa,\ \max\{\kappa,2^\cont\}\}.
-\]
-\item A family of size $\kappa$ always exists.
-\item If $\cont\le\kappa\le 2^\cont$ and $\kappa^{\aleph_0}=\kappa$,
-there is a family of size $2^\cont$ all of whose members are
-\emph{hyperconnected}, meaning that any two nonempty open sets meet.
+  \item Every complementary family on $X$ has cardinality at most
+  \[
+    \min\bigl\{2^\kappa,\; \max\{\kappa, 2^\cont\}\bigr\}.
+  \]
+  \item There exists a complementary family on $X$ of cardinality $\kappa$.
+  \item If $\cont \le \kappa \le 2^\cont$ and $\kappa^{\aleph_0} = \kappa$, then there exists a complementary family on $X$ of cardinality $2^\cont$ all of whose members are hyperconnected.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}\label{answer}
-Let $|X|=\kappa$ be infinite. If $\kappa^{\aleph_0}=\kappa$ or $\kappa\ge 2^\cont$, the possible
-sizes are exactly the cardinals at most $\max\{\kappa,2^\cont\}$.
-In particular the maximum on $\R$, and on $\Pow(Y)$ whenever
-$\aleph_0\le |Y|\le\cont$, is $2^\cont$.
+\begin{corollary}\label{cor:answer}
+Let $X$ be an infinite set of cardinality $\kappa$. If $\kappa^{\aleph_0} = \kappa$ or $\kappa \ge 2^\cont$, then the cardinals attained as sizes of complementary families on $X$ are precisely all cardinals $\le \max\{\kappa, 2^\cont\}$. In particular, the maximum cardinality of a complementary family on $\R$, and on $\Pow(Y)$ for every set $Y$ with $\aleph_0 \le |Y| \le \cont$, is $2^\cont$.
 \end{corollary}
 
 \begin{proof}
-An infinite $\kappa$ absorbing its countable power is at least
-$\aleph_0^{\aleph_0}=\cont$. Apply \cref{width} and take subfamilies.
-For the last assertion use $\cont^{\aleph_0}=\cont$ and
-$(2^{|Y|})^{\aleph_0}=2^{|Y|\cdot\aleph_0}=2^{|Y|}$.
-Finally $2^\cont>\cont$, so on the reals we can also take a subfamily
-of size $\cont^+$.
+If $\kappa$ is infinite and $\kappa^{\aleph_0} = \kappa$, then $\kappa \ge \aleph_0^{\aleph_0} = \cont$. Combining all three parts of \cref{thm:width} therefore produces a complementary family on $X$ of size $\max\{\kappa, 2^\cont\}$ whenever either $\kappa^{\aleph_0} = \kappa$ or $\kappa \ge 2^\cont$ (using part~(iii) when $\kappa \le 2^\cont$ and part~(ii) when $\kappa \ge 2^\cont$). Passing to arbitrary subfamilies realizes every smaller cardinal, while part~(i) rules out any strictly larger family. For the final assertion, $\cont^{\aleph_0} = \cont$, and for $\aleph_0 \le |Y| \le \cont$ we have $\cont \le 2^{|Y|} \le 2^\cont$ and $(2^{|Y|})^{\aleph_0} = 2^{|Y| \cdot \aleph_0} = 2^{|Y|}$. Since $2^\cont > \cont$, passing to a subfamily on $\R$ also yields a complementary family of cardinality $\cont^+$.
 \end{proof}
 
-The lower bound $\kappa$ belongs to the work of Anderson~\cite{And}
-and Stepr\=ans and Watson~\cite{SW}. Watson's account~\cite{Pearl}
-already records the upper bound $\kappa$ for $\kappa\ge 2^\cont$,
-as well as the countable bound on a countable set and contrasting
-consistency results at $\aleph_1$. We give proofs of the bounds we use.
-For the distinction between the two halves of complementarity see also
-B{\l}aszczyk and Tkachenko~\cite{BT}.
+The lower bound $\kappa$ in \cref{thm:width}(ii) belongs to the work of B.\ A.\ Anderson~\cite{And} and Stepr\=ans and Watson~\cite{SW}. Watson's account~\cite{Pearl} already records the upper bound $\kappa$ for $\kappa \ge 2^\cont$, as well as the countable bound on a countable set and contrasting consistency results at $\aleph_1$. For the structural distinction between the join and intersection conditions in $T_1$-complementarity, see also A.\ B\l{}aszczyk and M.\ Tkachenko~\cite{BT}.
 
-\section{Recording neighbourhoods on one countable set}
+\begin{remark}[Literature status]
+No prior published $\ZFC$ construction of more than $\cont$ pairwise $T_1$-complementary topologies on the continuum was located in our literature checks. No priority claim is made beyond the checked references.
+\end{remark}
 
-If two topologies generate the discrete topology, then for each $x$ we
-can choose neighbourhoods of $x$, one in each topology, intersecting
-in $\{x\}$. Indeed, a basic open set containing $x$ and contained in $\{x\}$
-is a finite intersection. Group the factors by topology.
+The remainder of the paper is organised as follows. In \cref{sec:upper} we prove \cref{thm:width}(i) by combining a direct counting argument with neighbourhood traces on a single countably infinite subset. In \cref{sec:tree} we give a self-contained coloured-tree proof of \cref{thm:width}(ii) valid at every infinite cardinal $\kappa$. In \cref{sec:weak-p} we develop the required supply of weak $P$-points with prescribed countable supports using Kunen's linked-matrix method~\cite{Kunen,Mill}, together with a countable separation lemma. Finally, in \cref{sec:large} we combine weak $P$-points with an uncountable block labelling to prove \cref{thm:width}(iii), and we record the remaining open question of Stepr\=ans and Watson on pairwise $T_1$-complementary Hausdorff topologies.
 
-For the first bound in \cref{width}(i), choose a nonempty open set with
-infinite complement from each topology other than the cofinite one.
-These sets must be different, since no such set is open in two members.
-Assign the empty set to the cofinite topology if it occurs. This is
-an injection into $\Pow(X)$.
+\section{Upper bounds via neighbourhood traces}\label{sec:upper}
 
-For the second bound fix an injection $f\colon\N\to X$ whose range $D$
-is proper. At most one topology makes $D$ closed, as $X\setminus D$
-is nonempty and has infinite complement. In every other topology $\tau$
-choose $x_\tau\in\cl D^{\,\tau}\setminus D$. Use $f(0)$ as the point for
-the exceptional topology. Record
-\[
- \left(x_\tau,\ \{f^{-1}(U):U\text{ is a }\tau\text{-neighbourhood of }x_\tau\}\right).
-\]
-Suppose two distinct topologies give the same record. Their common point
-$x$ lies outside $D$. Choose neighbourhoods $U,V$ of $x$, one in each
-topology, intersecting in $\{x\}$. In the first topology some neighbourhood
-$W$ of $x$ has the same trace on $D$ as $V$. Now $U\cap W$ meets $D$
-by the choice of $x$. Hence $U\cap V$ meets $D$, a contradiction.
-There are at most $\kappa\cdot|\Pow(\Pow(\N))|=\max\{\kappa,2^\cont\}$
-records. This proves (i).
+We begin with an elementary characterization of discrete joins that will be used repeatedly.
 
-\section{A tree for the lower bound}
-
-Let $I$ have cardinality $\kappa$. By a bijection we may take $X$ to be
-the set of finite words on $I\times I\times\N$, including the empty word.
-It has size $\kappa$, since each nonzero finite power has size $\kappa$.
-The children of $x$ are the words $(i,j,n)x$ obtained by adding one
-letter on the left. The edge has \emph{direction} $i$ and the child
-has \emph{colour} $j$. The root is uncoloured. The subtree $T_x$ consists
-of $x$ and all its descendants.
-
-In topology $\tau_i$ a set $U$ is open if, at every $x\in U$,
-\begin{enumerate}
-\item $U$ contains all but finitely many children of $x$ of direction
-$i$ and colour different from $i$,
-\item if $x$ has colour $i$, then $U$ contains all but finitely many
-points outside $T_x$ which do not have colour $i$.
-\end{enumerate}
-The exceptional sets combine by finite unions for intersections.
-For a union one uses a member containing the given point.
-These topologies contain all cofinite sets.
-
-At $x$ take the following neighbourhood in $\tau_i$. Include $x$ and
-all points without colour $i$ in the subtrees through the children of
-direction $i$. If $x$ has colour $i$, include also all points without
-colour $i$ outside $T_x$. This set is open. The only possible point of
-colour $i$ in it is $x$. Children of vertices in the chosen subtrees
-remain in those subtrees. A child of a vertex outside $T_x$ can enter
-$T_x$ only at $x$. For $i\ne j$, the two neighbourhoods at $x$ intersect
-in $\{x\}$, since their first edges have different directions and at
-most one neighbourhood includes points outside $T_x$.
-
-Now let a nonempty set $U$ be open in both $\tau_i$ and $\tau_j$
-and fix $x\in U$. Infinitely many children of $x$ have direction $j$
-and colour $i$. Choose two of these in $U$. Outside each of their
-subtrees only finitely many points without colour $i$ are missing
-from $U$. The subtrees are disjoint, so only finitely many points
-without colour $i$ are missing anywhere. Interchanging $i$ and $j$
-proves the same for points without colour $j$. These two classes cover
-$X$, proving (ii).
-
-\section{Weak points with prescribed supports}
-
-We now prepare for the larger family. An ultrafilter on a set $X$ is
-a proper filter of subsets of $X$ containing exactly one of $A,X\setminus A$
-for every $A\subseteq X$. It is \emph{free} if it contains all cofinite sets.
-We call a free ultrafilter $p$ a \emph{weak $P$-point} if for every
-countable set of other free ultrafilters there is an $A\in p$ belonging
-to none of them. This is precisely the usual condition in the remainder
-of the discrete set, whose basic neighbourhoods specify membership of
-one subset in the ultrafilter. We say $p$ is supported on $D$ if $D\in p$.
-For a map $f$, its pushforward $f_*p$ consists of the sets with inverse
-image in $p$.
-
-We give the linked matrix argument for the supply of weak $P$-points,
-following the method of Kunen~\cite{Kunen}. See also van Mill~\cite{Mill}.
-The projection in the next lemma is useful because the different
-supports required below can overlap arbitrarily.
-
-\begin{lemma}\label{projection}
-Every ultrafilter $v$ on $\N$ is the pushforward of a weak $P$-point
-on $\N$ by a map $\N\to\N$.
+\begin{lemma}\label{lem:pair-nhds}
+Let $\tau$ and $\sigma$ be topologies on a set $X$ whose join $\tau \vee \sigma$ is the discrete topology. Then for every $x \in X$ there exist a $\tau$-neighbourhood $U$ of $x$ and a $\sigma$-neighbourhood $V$ of $x$ such that $U \cap V = \{x\}$.
 \end{lemma}
 
 \begin{proof}
-We first work on a countably infinite set $G$ of triples $(r,k,H)$
-where $r,k\in\N$ and $H$ maps the binary strings of length $k$ to
-sets of binary strings of length $k$. There are finitely many $H$
-at each level $k$. Start with the filter $\Fs$ of sets whose sections
-in row $r$ are cofinite in that row for a set of $r$ belonging to $v$.
-It contains the cofinite sets, and every ultrafilter extending it
-projects to $v$ by the first coordinate.
-
-Let $B=\{0,1\}^{\N}$. For $a,b\in B$ and $n\in\N$ put
-\[
- A(a,b,n)=\{(r,k,H):r\le k,\quad a|_k\in H(b|_k),
-                       \quad |H(b|_k)|\le n\},
-\]
-where $a|_k$ denotes an initial segment. Think of $b$ as a column.
-In each column the sets increase with $n$. The intersection for
-$n+1$ different $a$ at degree $n$ is finite. At all large levels
-their prefixes are distinct, and the requirement $r\le k$ leaves
-only finitely many possibilities at the smaller levels.
-
-A \emph{pattern} on a set of available columns is the intersection,
-for finitely many of those columns $b$, of the sets $A(a,b,n_b)$
-with $a$ ranging over a set $E_b$ of at most $n_b$ indices. We
-include the empty intersection. Every pattern occurs infinitely often
-in each row. Choose any sufficiently large $k\ge r$ so that the column
-prefixes are distinct and give $H(b|_k)$ the values
-$\{a|_k:a\in E_b\}$. Thus every pattern meets every member of $\Fs$.
-Call this condition independence of the available columns.
-
-List the decreasing sequences $(U_n)_{n\in\N}$ of subsets of $G$ in
-a schedule of length the initial ordinal of $\cont$. This is possible
-since each sequence is coded by a subset of $\N\times G$.
-We enlarge the filter, discarding finitely many columns per step and
-preserving independence on the remaining columns. At limit stages
-take the union of the filters and keep the columns never discarded.
-Every required intersection with a filter member is tested already
-at an earlier stage. At any stage before the end there are still
-columns available, since fewer than $\cont$ finite sets have been
-discarded.
-
-At the step for $(U_n)$, suppose first that some $U_n$ fails to
-meet the intersection of a filter member and a pattern. Adjoin that
-pattern to the filter and discard its columns. The enlarged filter
-contains the complement of $U_n$, and independence persists because
-the pattern can be combined with any pattern on the remaining columns.
-
-Otherwise adjoin all the $U_n$. Independence persists by decrease.
-Choose one available column $b$, discard it and adjoin the sets
-\[
- V_a=\bigcup_{n\ge1}\bigl(U_n\cap A(a,b,n)\bigr)\qquad(a\in B).
-\]
-For any $m\ge1$ distinct indices their $V_a$ contain in common the
-intersection of $U_m$ with the pattern on $b$ given by these $m$
-indices at degree $m$. Combining this with patterns on the other
-columns proves independence. Furthermore for every nonempty finite
-$E\subseteq B$,
-\[
- \left(\bigcap_{a\in E}V_a\right)\setminus U_{|E|}\quad\text{is finite}.
-\]
-Indeed, outside $U_{|E|}$ the contributing degrees are at most
-$|E|-1$, so the finite excess intersection property applies.
-
-The union filter is proper by the empty pattern. Extend it to an
-ultrafilter $u$. For every decreasing sequence in $u$ the first case
-was impossible, so the refinement just proved is available in $u$.
-Let $q_0,q_1,\ldots$ list a nonempty countable family of free
-ultrafilters different from $u$, allowing repetitions. Choose
-$D_j\in u\setminus q_j$ and take $U_n=\bigcap_{j<n}D_j$.
-If each $V_a$ belonged to some $q_j$, one $q_j$ would contain
-$V_a$ for infinitely many distinct indices $a$, since $B$ is uncountable.
-The intersection for $j+1$ of those indices is contained modulo a finite set in
-$U_{j+1}\subseteq D_j$, impossible by freeness. Thus some $V_a$
-avoids the entire family. For an empty family take $G$.
-Transport along a bijection $G\to\N$, using the first coordinate
-of its inverse as the desired projection.
+Since $\{x\}$ is open in $\tau \vee \sigma$, it contains a basic open neighbourhood of $x$, which is a finite intersection $W_1 \cap \dots \cap W_m$ of sets in $\tau \cup \sigma$ containing $x$. Setting $U$ to be the intersection of the factors lying in $\tau$ (or $X$ if there are none) and $V$ to be the intersection of the factors lying in $\sigma$ (or $X$ if there are none) yields $U \in \tau$, $V \in \sigma$, and $x \in U \cap V \subseteq \{x\}$.
 \end{proof}
 
-\begin{lemma}\label{assign}
-For any indexed family $(D_\lambda)_{\lambda\in L}$ of infinite
-subsets of $X$, with $|L|\le 2^\cont$, we can choose pairwise
-distinct weak $P$-points $p_\lambda$ supported on $D_\lambda$.
-\end{lemma}
+\begin{proof}[Proof of \cref{thm:width}(i)]
+Let $(\tau_i)_{i \in I}$ be a complementary family on an infinite set $X$ of cardinality $\kappa$. Recall that the topologies $\tau_i$ are pairwise distinct.
 
-\begin{proof}
-There are $2^\cont$ ultrafilters on $\N$. For the lower bound,
-use the countably infinite set of pairs $(F,H)$ where $F$ is a
-finite subset of $\N$ and $H$ a finite collection of finite subsets
-of $\N$. For each $A\subseteq\N$ take the set of pairs with
-$A\cap F\in H$. Any finite prescription of membership and
-nonmembership is realised. Choose $F$ containing a point of
-disagreement for each pair of differently prescribed subsets and
-take for $H$ just the traces on $F$ of the positive ones. Thus each
-of the $2^\cont$ choices of sides for all $A$ extends to an
-ultrafilter, and different choices give different ultrafilters.
-The upper bound counts collections of subsets. Since there are only
-$\cont$ maps $\N\to\N$, \cref{projection} gives at least $2^\cont$
-weak $P$-points on $\N$ by multiplication of infinite cardinals.
+To establish $|I| \le 2^\kappa$, observe that every topology $\tau_i$ other than the cofinite topology contains a nonempty open set $U_i$ whose complement $X \setminus U_i$ is infinite. If $i \neq j$ are two indices for which $\tau_i$ and $\tau_j$ are not cofinite, then $U_i \neq U_j$, since $U_i \in \tau_i \cap \tau_j$ would force $X \setminus U_i$ to be finite. Assigning $\emptyset$ to the cofinite topology if it occurs in the family produces an injection from $I$ into $\Pow(X)$, whence $|I| \le |\Pow(X)| = 2^\kappa$.
 
-Given an injection $f\colon\N\to D\subseteq X$, pushforward is
-injective by a left inverse $g\colon X\to\N$. It carries free
-ultrafilters to free ultrafilters supported on $D$. For a weak
-$P$-point $p$ and a countable family of other free ultrafilters
-than $f_*p$, retain those $q$ containing $f(\N)$. Each is
-$f_*(g_*q)$ since $f\circ g$ is the identity on $f(\N)$. Thus
-$g_*q$ is free and different from $p$. Choose $A\in p$ avoiding
-all these $g_*q$. Then $f(A)$ belongs to $f_*p$ and to none of
-the original family, including the discarded ultrafilters.
-This proves the weak $P$ condition.
-
-We have at least $2^\cont$ choices for every label. Well-order
-the labels in order type the initial ordinal of their cardinality.
-At each stage fewer than $2^\cont$ choices have been used, even
-if that cardinal is singular.
-\end{proof}
-
-\begin{lemma}\label{split}
-Two disjoint countable sets of weak $P$-points on $X$ can be
-separated by one subset of $X$, belonging to every ultrafilter
-of the first set and having complement in every ultrafilter of
-the second.
-\end{lemma}
-
-\begin{proof}
-Enumerate their union without repetition. For each $p$ choose
-$A_p\in p$ belonging to none of the others. Remove from $A_p$
-the finitely many earlier sets, meaning their union. The remainder
-still belongs to $p$ and the remainders are disjoint. Take the
-union of those from the first set.
-\end{proof}
-
-\section{Many topologies on the same set}
-
-Assume the hypotheses of \cref{width}(iii). Put $I=\Pow(\R)$
-and let $\mathcal D$ be the set of countably infinite subsets of $X$.
-Since each is the range of a sequence, $|\mathcal D|\le\kappa$.
-A point $x$ will have a label $d_x\in\mathcal D$. The points with
-label $d$ form a block. A block need have no particular relation to
-the subset $d$ of $X$.
-
-\begin{lemma}\label{blocks}
-We can assign labels and choose sets $S_i\subseteq X$ for $i\in I$
-so that in every block each of the sets
+To establish $|I| \le \max\{\kappa, 2^\cont\}$, fix an injection $f \colon \N \to X$ whose range $D = f(\N)$ is a proper subset of $X$. Since $X \setminus D$ is nonempty and has infinite complement $D$, the set $X \setminus D$ cannot be open in two distinct members of the family; hence at most one index $i \in I$ has $D$ closed in $\tau_i$. For every other index $i \in I$, the closure $\cl{D}^{\,\tau_i}$ strictly contains $D$, so we may choose a point $x_i \in \cl{D}^{\,\tau_i} \setminus D$. For the exceptional index (if it exists), set $x_i = f(0) \in D$. Define a map $\Phi \colon I \to X \times \Pow(\Pow(\N))$ by
 \[
- C(i,F)=(X\setminus S_i)\cap\bigcap_{j\in F} S_j,
- \qquad F\subseteq I\setminus\{i\}\text{ finite},
+  \Phi(i) \;=\; \Bigl(x_i,\; \bigl\{f^{-1}(U) : U \text{ is a } \tau_i\text{-neighbourhood of } x_i\bigr\}\Bigr).
 \]
-has uncountably many points.
-\end{lemma}
-
-\begin{proof}
-There is room in $X$ for distinct points coded by
-$(d,W,P,r)$ with $d\in\mathcal D$, $W,P$ finite subsets of $\R$
-and $r\in X$, since $\cont\le\kappa$. Give any points left over
-arbitrary codes. Read the label from the first coordinate and put
-a point in $S_i$ when $i$ and $P$ disagree somewhere on $W$.
-Given $i,F$, choose one point of disagreement of $i$ with each
-$j\in F$ and let $W$ be the finite set so obtained. Take $P=i\cap W$.
-All the points originally coded by $(d,W,P,r)$ work as $r$ varies
-over $X$.
+We claim that $\Phi$ is injective. Suppose towards a contradiction that $\Phi(i) = \Phi(j)$ for two distinct indices $i, j \in I$, and let $x = x_i = x_j$. Since at most one index has $x_i \in D$, neither $i$ nor $j$ can be the exceptional index, so $x \in (\cl{D}^{\,\tau_i} \cap \cl{D}^{\,\tau_j}) \setminus D$. By \cref{lem:pair-nhds}, choose a $\tau_i$-neighbourhood $U$ of $x$ and a $\tau_j$-neighbourhood $V$ of $x$ such that $U \cap V = \{x\}$. Because $\Phi(i) = \Phi(j)$, the set $f^{-1}(V)$ also arises from $\tau_i$, so there exists a $\tau_i$-neighbourhood $W$ of $x$ with $f^{-1}(W) = f^{-1}(V)$, and hence $W \cap D = V \cap D$. Now $U \cap W$ is a $\tau_i$-neighbourhood of $x \in \cl{D}^{\,\tau_i}$, so $(U \cap W) \cap D \neq \emptyset$. Consequently,
+\[
+  (U \cap V) \cap D \;=\; U \cap (V \cap D) \;=\; U \cap (W \cap D) \;\neq\; \emptyset,
+\]
+contradicting $U \cap V = \{x\}$ and $x \notin D$. Therefore $\Phi$ is injective, and we conclude that
+\[
+  |I| \;\le\; \bigl|X \times \Pow(\Pow(\N))\bigr| \;=\; \kappa \cdot 2^\cont \;=\; \max\{\kappa, 2^\cont\}. \qedhere
+\]
 \end{proof}
 
-By \cref{assign} choose different weak $P$-points $u_{i,d}$ for
-$(i,d)\in I\times\mathcal D$, each supported on $d$. There are at
-most $2^\cont$ requests because $\kappa\le 2^\cont$. Write
-$p_i(x)=u_{i,d_x}$. Define $\tau_i$ by declaring the empty set open
-and a nonempty set $U$ open when both conditions hold.
-\begin{enumerate}
-\item For some finite $F\subseteq I\setminus\{i\}$, the set
-$C(i,F)\setminus U$ is countable.
-\item For every $x\in U\cap S_i$, we have $U\in p_i(x)$.
+\section{A coloured-tree construction for the lower bound}\label{sec:tree}
+
+We next give a direct, self-contained proof of \cref{thm:width}(ii) valid at every infinite cardinal $\kappa$ (including singular cardinals).
+
+\begin{proof}[Proof of \cref{thm:width}(ii)]
+Let $I$ be a set of cardinality $\kappa$. Because $\kappa$ is infinite, the set of all finite words over the alphabet $I \times I \times \N$ (including the empty word) also has cardinality $\kappa$, since each nonempty finite Cartesian power of $I \times I \times \N$ has cardinality $\kappa$. Transporting topologies along a bijection, we may assume without loss of generality that $X$ is this set of finite words.
+
+We regard $X$ as a rooted tree whose root is the empty word. The \emph{children} of a word $x \in X$ are the words $(i, j, n)x$ obtained by prepending a single letter $(i, j, n) \in I \times I \times \N$ on the left; we say that the edge from $x$ to $(i, j, n)x$ has \emph{direction} $i$ and that the child $(i, j, n)x$ has \emph{colour} $j$. The root is uncoloured. For each $x \in X$, let $T_x \subseteq X$ denote the subtree consisting of $x$ together with all its descendants (all words having $x$ as a suffix).
+
+For each $i \in I$, define a collection $\tau_i$ of subsets of $X$ by declaring $U \subseteq X$ to be open in $\tau_i$ if for every $x \in U$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $U$ contains all but finitely many children of $x$ of direction $i$ and colour different from $i$; and
+  \item if $x$ has colour $i$, then $U$ contains all but finitely many points of $X \setminus T_x$ that do not have colour $i$ (including the uncoloured root whenever it lies outside $T_x$).
 \end{enumerate}
 
-These are topologies. The full set satisfies both tests. For a nonempty
-union take the finite set from any nonempty member, and at each point
-in $S_i$ use a member containing the point. For a nonempty binary
-intersection use the union of the two finite sets and intersect in
-the appropriate ultrafilters. All cofinite sets are open by freeness.
-In fact two nonempty opens in $\tau_i$ always meet. The cell obtained
-by combining their finite tests is uncountable by \cref{blocks}, and
-the two countable exceptions cannot exhaust it.
+We verify first that each $\tau_i$ is a $T_1$ topology on $X$. Clearly $\emptyset, X \in \tau_i$. For an arbitrary union $\bigcup_\alpha U_\alpha$ of sets in $\tau_i$ and any point $x$ in the union, picking an index $\alpha$ with $x \in U_\alpha$ immediately verifies both conditions for the union at $x$. For a finite intersection $U_1 \cap \dots \cap U_m$ of sets in $\tau_i$ containing $x$, the exceptional sets omitted by the intersection are the finite unions of the exceptional sets omitted by the individual $U_k$, hence remain finite. Finally, every cofinite subset of $X$ trivially satisfies both conditions, so $\tau_i$ contains the cofinite topology and is therefore $T_1$.
 
-\begin{proposition}\label{coarse}
-For $i\ne j$, the common topology of $\tau_i$ and $\tau_j$ is cofinite.
+Next we show that for distinct $i, j \in I$, the join $\tau_i \vee \tau_j$ is discrete. Fix $x \in X$. For any $k \in I$, define a subset $N_k(x) \subseteq X$ by taking $x$ together with:
+\begin{itemize}
+  \item every point of colour different from $k$ lying in $T_y$ for some child $y$ of $x$ of direction $k$; and
+  \item if $x$ has colour $k$, every point of colour different from $k$ lying in $X \setminus T_x$.
+\end{itemize}
+We claim that $N_k(x) \in \tau_k$. First, the only point of $N_k(x)$ that can have colour $k$ is $x$ itself, so condition~(2) needs to be checked only at $x$, where it holds by definition. For condition~(1), consider any $z \in N_k(x)$:
+\begin{itemize}
+  \item if $z = x$, then every child of $x$ of direction $k$ and colour different from $k$ lies in $N_k(x)$;
+  \item if $z \in T_y$ for a child $y$ of $x$ of direction $k$, then every child of $z$ again lies in $T_y$, so every child of $z$ of colour different from $k$ lies in $N_k(x)$;
+  \item if $z \in X \setminus T_x$, then a child of $z$ belongs to $T_x$ if and only if that child equals $x$ itself (which already lies in $N_k(x)$), while every other child of $z$ remains in $X \setminus T_x$, so every child of $z$ of colour different from $k$ lies in $N_k(x)$.
+\end{itemize}
+Thus $N_k(x)$ is a $\tau_k$-neighbourhood of $x$. Now let $i \neq j$. Inside $T_x \setminus \{x\}$, every point of $N_i(x)$ lies in $T_y$ for a direction-$i$ child $y$ of $x$, whereas every point of $N_j(x)$ lies in $T_{y'}$ for a direction-$j$ child $y'$ of $x$; since $i \neq j$, these subtrees are disjoint. Outside $T_x$, the point $x$ can have at most one colour, so at most one of $N_i(x)$ and $N_j(x)$ contains any points of $X \setminus T_x$. Consequently $N_i(x) \cap N_j(x) = \{x\}$, proving that $\tau_i \vee \tau_j$ is discrete.
+
+It remains to verify that $\tau_i \cap \tau_j$ is the cofinite topology whenever $i \neq j$. Let $U \in \tau_i \cap \tau_j$ be nonempty, and pick $x \in U$. Since $i \neq j$, the words $(j, i, n)x$ ($n \in \N$) form infinitely many children of $x$ of direction $j$ and colour $i \neq j$. By condition~(1) for $\tau_j$, all but finitely many of them belong to $U$; choose two distinct such children $y_1, y_2 \in U$. Because $y_1$ and $y_2$ both have colour $i$, condition~(2) for $\tau_i$ guarantees that $U$ omits only finitely many points of colour different from $i$ in $X \setminus T_{y_1}$, and likewise only finitely many in $X \setminus T_{y_2}$. Since $y_1$ and $y_2$ are distinct siblings in the tree, $T_{y_1} \cap T_{y_2} = \emptyset$, and hence $(X \setminus T_{y_1}) \cup (X \setminus T_{y_2}) = X$. Therefore $U$ omits only finitely many points of colour different from $i$ in all of $X$. Interchanging the roles of $i$ and $j$, we see that $U$ also omits only finitely many points of colour different from $j$ in $X$. Because $i \neq j$, every point of $X$ fails to have at least one of the colours $i$ and $j$, so $X \setminus U$ is finite. Thus $(\tau_i)_{i \in I}$ is a complementary family of cardinality $\kappa$.
+\end{proof}
+
+\section{Weak \texorpdfstring{$P$}{P}-points with prescribed supports}\label{sec:weak-p}
+
+We now develop the ultrafilter machinery required for \cref{thm:width}(iii). Recall that an \emph{ultrafilter} on a set $X$ is a proper filter $p$ on $X$ such that for every $A \subseteq X$, either $A \in p$ or $X \setminus A \in p$. An ultrafilter $p$ is \emph{free} if it contains all cofinite subsets of $X$. We say that a free ultrafilter $p$ on $X$ is a \emph{weak $P$-point} if for every countable set $\mathcal{Q}$ of free ultrafilters on $X$ with $p \notin \mathcal{Q}$, there exists $A \in p$ such that $A \notin q$ for all $q \in \mathcal{Q}$. (Equivalently, $p$ does not lie in the closure of any countable subset of $(\beta X \setminus X) \setminus \{p\}$ in the Stone--\v{C}ech remainder $\beta X \setminus X$ of the discrete space $X$.) We say that $p$ is \emph{supported} on a subset $D \subseteq X$ if $D \in p$. For any map $f \colon X \to Y$, the \emph{pushforward} ultrafilter $f_*p$ on $Y$ is defined by $f_*p = \{B \subseteq Y : f^{-1}(B) \in p\}$.
+
+Following the linked-matrix method of Kunen~\cite{Kunen} (see also van Mill~\cite{Mill}), we first construct weak $P$-points projecting onto any prescribed ultrafilter on $\N$.
+
+\begin{lemma}\label{lem:projection}
+For every ultrafilter $v$ on $\N$, there exist a weak $P$-point $u$ on $\N$ and a map $\pi \colon \N \to \N$ such that $\pi_* u = v$.
+\end{lemma}
+
+\begin{proof}
+Consider the set $G$ of all triples $(r, k, H)$ such that $r, k \in \N$ and $H$ is a function from $\{0, 1\}^k$ to $\Pow(\{0, 1\}^k)$. Because there are only finitely many such functions $H$ at each level $k$, the set $G$ is countably infinite. Let $\pi_1 \colon G \to \N$ be the first-coordinate projection $\pi_1(r, k, H) = r$. Define a collection $\Fs$ of subsets of $G$ by declaring $S \in \Fs$ if and only if
+\[
+  \bigl\{r \in \N : \{ (r, k, H) \in G : (r, k, H) \notin S\} \text{ is finite}\bigr\} \;\in\; v.
+\]
+Then $\Fs$ is a proper filter on $G$ containing all cofinite subsets of $G$. Moreover, for every $R \in v$ we have $\pi_1^{-1}(R) \in \Fs$, so every ultrafilter $u$ on $G$ extending $\Fs$ satisfies $(\pi_1)_* u = v$.
+
+Set $B = \{0, 1\}^\N$. For $a, b \in B$ and $n \in \N$, write $a|_k \in \{0, 1\}^k$ for the length-$k$ initial segment of $a$, and define
+\[
+  A(a, b, n) \;=\; \bigl\{(r, k, H) \in G : r \le k,\; a|_k \in H(b|_k),\; |H(b|_k)| \le n\bigr\}.
+\]
+We refer to $b \in B$ as a \emph{column}. For each fixed $a, b \in B$, the sets $A(a, b, n)$ increase with $n$. Furthermore, for any column $b \in B$, any $n \in \N$, and any $n + 1$ distinct elements $a_0, \dots, a_n \in B$, the intersection $\bigcap_{t=0}^n A(a_t, b, n)$ is finite: there is a level $k_0 \in \N$ such that the prefixes $a_0|_k, \dots, a_n|_k$ are pairwise distinct for all $k \ge k_0$, which makes it impossible for all $n + 1$ of them to belong to a set $H(b|_k)$ of cardinality at most $n$; for $k < k_0$, the condition $r \le k$ leaves only finitely many triples $(r, k, H) \in G$.
+
+Given a subset $K \subseteq B$ of \emph{available columns}, a \emph{pattern} on $K$ is a finite intersection
+\[
+  P \;=\; \bigcap_{b \in F} \bigcap_{a \in E_b} A(a, b, n_b),
+\]
+where $F \subseteq K$ is finite, $n_b \in \N$, and $E_b \subseteq B$ satisfies $|E_b| \le n_b$ for each $b \in F$ (allowing $F = \emptyset$, which yields the empty intersection $P = G$). We say that $K$ is \emph{independent} over a filter $\mathcal{G}$ on $G$ if every pattern on $K$ intersects every member of $\mathcal{G}$.
+
+We verify that $B$ is independent over $\Fs$. Given any pattern $P$ on $B$ (with finite column set $F$) and any row $r \in \N$, choose $k_1 \ge r$ large enough that the prefixes $b|_k$ ($b \in F$) are pairwise distinct for all $k \ge k_1$. For each $k \ge k_1$, define $H_k \colon \{0, 1\}^k \to \Pow(\{0, 1\}^k)$ by setting $H_k(b|_k) = \{a|_k : a \in E_b\}$ for $b \in F$ (which has cardinality at most $|E_b| \le n_b$) and $H_k(s) = \emptyset$ elsewhere. Then $(r, k, H_k) \in P$ for every $k \ge k_1$, so $P$ meets every row infinitely often and therefore intersects every member of $\Fs$.
+
+Since each decreasing sequence $(U_n)_{n \in \N}$ of subsets of $G$ is coded by a subset of $\N \times G$, we may enumerate all decreasing sequences of subsets of $G$ as $\{(U^\xi_n)_{n \in \N} : \xi < \cont\}$, indexed by the initial ordinal of $\cont$. By transfinite recursion on $\xi \le \cont$, we construct an increasing chain of filters $\mathcal{G}_\xi$ starting at $\mathcal{G}_0 = \Fs$ and a decreasing chain of sets of available columns $K_\xi \subseteq B$ starting at $K_0 = B$, maintaining the invariants that $K_\xi$ is independent over $\mathcal{G}_\xi$ and that $|B \setminus K_\xi| < \cont$ for all $\xi < \cont$.
+
+At a limit ordinal $\delta \le \cont$, set $\mathcal{G}_\delta = \bigcup_{\xi < \delta} \mathcal{G}_\xi$ and $K_\delta = \bigcap_{\xi < \delta} K_\xi$. Every pattern on $K_\delta$ is a pattern on $K_\xi$ for all $\xi < \delta$, and every member of $\mathcal{G}_\delta$ lies in $\mathcal{G}_\xi$ for some $\xi < \delta$, so independence is preserved. Moreover, if $\delta < \cont$, then $B \setminus K_\delta = \bigcup_{\xi < \delta} (B \setminus K_\xi)$ has cardinality at most $|\delta| \cdot \aleph_0 < \cont$ (since at each successor step we discard only finitely many columns).
+
+At a successor step $\xi + 1$, consider the decreasing sequence $(U_n)_{n \in \N} = (U^\xi_n)_{n \in \N}$.
+\begin{itemize}
+  \item \emph{Case 1:} There exist $n \in \N$, a filter member $S \in \mathcal{G}_\xi$, and a pattern $P$ on $K_\xi$ (using a finite column set $F \subseteq K_\xi$) such that $U_n \cap S \cap P = \emptyset$. Let $\mathcal{G}_{\xi+1}$ be the filter generated by $\mathcal{G}_\xi \cup \{P\}$ and set $K_{\xi+1} = K_\xi \setminus F$. Then $G \setminus U_n \supseteq S \cap P$ belongs to $\mathcal{G}_{\xi+1}$, and $K_{\xi+1}$ remains independent over $\mathcal{G}_{\xi+1}$ because for any pattern $Q$ on $K_{\xi+1}$, the intersection $P \cap Q$ is a pattern on $K_\xi$ (as $F$ is disjoint from the columns of $Q$) and therefore meets every $S' \in \mathcal{G}_\xi$.
+  \item \emph{Case 2:} For every $n \in \N$, every $S \in \mathcal{G}_\xi$, and every pattern $P$ on $K_\xi$, we have $U_n \cap S \cap P \neq \emptyset$. Since $|B \setminus K_\xi| < \cont = |B|$, we may pick an available column $b \in K_\xi$, and set $K_{\xi+1} = K_\xi \setminus \{b\}$. For each $a \in B$, define
+  \[
+    V_a \;=\; \bigcup_{n \ge 1} \bigl(U_n \cap A(a, b, n)\bigr),
+  \]
+  and let $\mathcal{G}_{\xi+1}$ be the filter generated by $\mathcal{G}_\xi \cup \{U_n : n \in \N\} \cup \{V_a : a \in B\}$. To check independence of $K_{\xi+1}$ over $\mathcal{G}_{\xi+1}$, take any $S \in \mathcal{G}_\xi$, any finite set of indices $U_{n_1}, \dots, U_{n_s}$, any finite subset $E \subseteq B$, and any pattern $Q$ on $K_{\xi+1}$. Put $m = \max(\{1, |E|, n_1, \dots, n_s\})$. Because $(U_n)$ is decreasing, $U_m \subseteq U_{n_t}$ for all $t$, and for every $a \in E$ we have $U_m \cap A(a, b, m) \subseteq V_a$. Since $|E| \le m$ and $b \notin K_{\xi+1}$, the set $P = Q \cap \bigcap_{a \in E} A(a, b, m)$ is a pattern on $K_\xi$, so by the Case~2 hypothesis $U_m \cap S \cap P \neq \emptyset$, establishing independence.
+
+  Observe also that for every nonempty finite set $E \subseteq B$, the difference
+  \[
+    \Bigl(\bigcap_{a \in E} V_a\Bigr) \setminus U_{|E|}
+  \]
+  is finite. Indeed, let $m = |E| \ge 1$. If $m = 1$, say $E = \{a\}$, then $V_a \subseteq U_1$ because $(U_n)$ is decreasing, so $V_a \setminus U_1 = \emptyset$. If $m \ge 2$ and $x \in (\bigcap_{a \in E} V_a) \setminus U_m$, then for each $a \in E$ we have $x \in U_{n_a} \cap A(a, b, n_a)$ for some $n_a \ge 1$; since $x \notin U_m$ and $(U_n)$ is decreasing, we must have $n_a \le m - 1$, and therefore $x \in A(a, b, m - 1)$ by monotonicity in the degree. Hence $(\bigcap_{a \in E} V_a) \setminus U_m \subseteq \bigcap_{a \in E} A(a, b, m - 1)$, which is finite because $|E| = (m - 1) + 1$.
+\end{itemize}
+
+At the end of the recursion, $K_\cont$ is independent over $\mathcal{G}_\cont$; taking the empty pattern $G$ shows that $\mathcal{G}_\cont$ is a proper filter on $G$. Extend $\mathcal{G}_\cont$ to an ultrafilter $u$ on $G$. Since $\Fs \subseteq \mathcal{G}_\cont \subseteq u$, $u$ is free and satisfies $(\pi_1)_* u = v$.
+
+We verify that $u$ is a weak $P$-point on $G$. Let $\mathcal{Q}$ be a countable set of free ultrafilters on $G$ with $u \notin \mathcal{Q}$. If $\mathcal{Q} = \emptyset$, then $G \in u$ trivially separates $u$ from $\mathcal{Q}$. Otherwise, list $\mathcal{Q}$ as $\{q_0, q_1, \dots\}$ (allowing repetitions). For each $j \in \N$, since $u \neq q_j$, choose $D_j \in u \setminus q_j$, and define the decreasing sequence $U_n = \bigcap_{j < n} D_j$ ($n \in \N$; with $U_0 = G$). Because every $U_n$ lies in $u$, Case~1 could not have occurred at the stage $\xi < \cont$ handling $(U_n)$ (as Case~1 would have placed $G \setminus U_n$ in $\mathcal{G}_{\xi+1} \subseteq u$). Hence Case~2 occurred at stage $\xi$, supplying sets $\{V_a : a \in B\} \subseteq u$ such that $(\bigcap_{a \in E} V_a) \setminus U_{|E|}$ is finite for every nonempty finite $E \subseteq B$. If every $V_a$ belonged to some $q_j$, then since $B$ is uncountable, the pigeonhole principle would produce some $j \in \N$ and a subset $E \subseteq B$ of size $j + 1$ such that $V_a \in q_j$ for all $a \in E$. Then $\bigcap_{a \in E} V_a \in q_j$, and since $(\bigcap_{a \in E} V_a) \setminus U_{j+1}$ is finite and $q_j$ is free, it would follow that $U_{j+1} \in q_j$, and hence $D_j \supseteq U_{j+1}$ belongs to $q_j$, a contradiction. Therefore some $V_a \in u$ belongs to no $q_j$.
+
+Finally, transporting $u$ along a bijection $\theta \colon G \to \N$ yields a weak $P$-point $\theta_* u$ on $\N$ whose pushforward along $\pi = \pi_1 \circ \theta^{-1} \colon \N \to \N$ equals $v$.
+\end{proof}
+
+\begin{lemma}\label{lem:assign}
+Let $X$ be a set and let $(D_\lambda)_{\lambda \in L}$ be an indexed family of infinite subsets of $X$ with $|L| \le 2^\cont$. Then there exists a family $(p_\lambda)_{\lambda \in L}$ of pairwise distinct weak $P$-points on $X$ such that $D_\lambda \in p_\lambda$ for every $\lambda \in L$.
+\end{lemma}
+
+\begin{proof}
+We first verify that there are $2^\cont$ ultrafilters on $\N$. The upper bound $|\beta\N| \le |\Pow(\Pow(\N))| = 2^\cont$ is immediate. For the lower bound, consider the countably infinite set $M$ of all pairs $(F, H)$ where $F \subseteq \N$ is finite and $H$ is a finite family of finite subsets of $\N$. For each $A \subseteq \N$, set $E_A = \{(F, H) \in M : A \cap F \in H\}$. For any two disjoint finite collections $\mathcal{A}, \mathcal{B} \subseteq \Pow(\N)$, choosing a finite set $F \subseteq \N$ that contains a point of disagreement for every pair $(A, B) \in \mathcal{A} \times \mathcal{B}$ and setting $H = \{A \cap F : A \in \mathcal{A}\}$ produces a pair $(F, H) \in \bigcap_{A \in \mathcal{A}} E_A \cap \bigcap_{B \in \mathcal{B}} (M \setminus E_B)$. Thus every choice of $E_A$ or $M \setminus E_A$ for all $A \in \Pow(\N)$ has the finite intersection property and extends to an ultrafilter on $M$, giving $2^\cont$ distinct ultrafilters on $M$ and hence on $\N$.
+
+By \cref{lem:projection}, every ultrafilter $v$ on $\N$ is of the form $\pi_* u$ for some weak $P$-point $u$ on $\N$ and some map $\pi \in \N^\N$. Since $|\N^\N| = \cont < 2^\cont$, cardinal multiplication implies that the set $W(\N)$ of weak $P$-points on $\N$ has cardinality $2^\cont$.
+
+Now let $D \subseteq X$ be any infinite subset, choose an injection $f \colon \N \to D$, and let $g \colon X \to \N$ be a left inverse of $f$ (so $g \circ f = \mathrm{id}_\N$). For any ultrafilter $u$ on $\N$, $g_*(f_* u) = u$, so the pushforward $u \mapsto f_* u$ is injective. If $u$ is a free ultrafilter on $\N$, then $f_* u$ is a free ultrafilter on $X$ supported on $f(\N) \subseteq D$. Moreover, if $u \in W(\N)$, then $f_* u$ is a weak $P$-point on $X$: given a countable set $\mathcal{Q}$ of free ultrafilters on $X$ with $f_* u \notin \mathcal{Q}$, let $\mathcal{Q}' = \{q \in \mathcal{Q} : f(\N) \in q\}$. For every $q \in \mathcal{Q}'$, the restriction of $f \circ g$ to $f(\N) \in q$ is the identity, so $f_*(g_* q) = q$; hence $g_* q$ is a free ultrafilter on $\N$ distinct from $u$. Since $u$ is a weak $P$-point on $\N$, there exists $A \in u$ belonging to no $g_* q$ ($q \in \mathcal{Q}'$). Then $f(A) \in f_* u$, and $f(A) \notin q$ for every $q \in \mathcal{Q}$ (for $q \in \mathcal{Q}'$ because $f^{-1}(f(A)) = A \notin g_* q$, and for $q \in \mathcal{Q} \setminus \mathcal{Q}'$ because $f(A) \subseteq f(\N) \notin q$).
+
+Consequently, each infinite set $D_\lambda$ supports at least $2^\cont$ weak $P$-points on $X$. Well-ordering $L$ in order type the initial ordinal of $|L| \le 2^\cont$, at each step $\alpha$ strictly fewer than $|L| \le 2^\cont$ weak $P$-points have been chosen so far (whether or not $2^\cont$ is regular), leaving an unused weak $P$-point supported on $D_\alpha$. Transfinite recursion therefore yields the desired pairwise distinct family $(p_\lambda)_{\lambda \in L}$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Let $\mathcal{P}$ and $\mathcal{Q}$ be two disjoint countable sets of weak $P$-points on a set $X$. Then there exists a subset $E \subseteq X$ such that $E \in p$ for every $p \in \mathcal{P}$ and $X \setminus E \in q$ for every $q \in \mathcal{Q}$.
+\end{lemma}
+
+\begin{proof}
+Enumerate $\mathcal{P} \cup \mathcal{Q}$ without repetition as $\{r_n : n < \gamma\}$ for some $\gamma \le \omega$. For each $n < \gamma$, because $r_n$ is a weak $P$-point and $\{r_m : m < \gamma,\; m \neq n\}$ is a countable set of free ultrafilters not containing $r_n$, we may choose a set $A_n \in r_n$ belonging to no $r_m$ with $m \neq n$. Set
+\[
+  B_n \;=\; A_n \setminus \bigcup_{m < n} A_m.
+\]
+For every $m < n$ we have $A_m \notin r_n$ and hence $X \setminus A_m \in r_n$, so the finite intersection $B_n$ still belongs to $r_n$. Moreover, the sets $B_n$ ($n < \gamma$) are pairwise disjoint. Taking $E = \bigcup \{B_n : r_n \in \mathcal{P}\}$ gives $B_n \subseteq E$ for every $r_n \in \mathcal{P}$ (so $E \in r_n$) and $B_n \subseteq X \setminus E$ for every $r_n \in \mathcal{Q}$ (so $X \setminus E \in r_n$).
+\end{proof}
+
+\section{Hyperconnected complementary families of size \texorpdfstring{$2^{\mathfrak{c}}$}{2\^{}c}}\label{sec:large}
+
+We now assume the hypotheses of \cref{thm:width}(iii): $X$ has cardinality $\kappa$ with $\cont \le \kappa \le 2^\cont$ and $\kappa^{\aleph_0} = \kappa$. Set $I = \Pow(\R)$, so $|I| = 2^\cont$, and let $\mathcal{D}$ be the collection of all countably infinite subsets of $X$. Since every element of $\mathcal{D}$ is the range of a sequence $\N \to X$, we have $|\mathcal{D}| \le \kappa^{\aleph_0} = \kappa$.
+
+In the construction below, we assign to each point $x \in X$ a label $d_x \in \mathcal{D}$, partitioning $X$ into \emph{blocks} $\{x \in X : d_x = d\}$ ($d \in \mathcal{D}$). (A block need have no set-theoretic relation to the subset $d \subseteq X$ that labels it.)
+
+\begin{lemma}\label{lem:blocks}
+There exist a labelling $x \mapsto d_x \in \mathcal{D}$ of $X$ and subsets $S_i \subseteq X$ ($i \in I$) such that for every $d \in \mathcal{D}$, every $i \in I$, and every finite set $F \subseteq I \setminus \{i\}$, the intersection of the block $\{x \in X : d_x = d\}$ with the Boolean cell
+\[
+  C(i, F) \;=\; (X \setminus S_i) \cap \bigcap_{j \in F} S_j
+\]
+is uncountable.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{C}$ be the set of all quadruples $(d, W, P, r)$ where $d \in \mathcal{D}$, $W$ and $P$ are finite subsets of $\R$, and $r \in X$. Since $|\mathcal{D}| \le \kappa$, the set of finite subsets of $\R$ has cardinality $\cont$, and $\cont \le \kappa$, we have $|\mathcal{C}| \le \kappa \cdot \cont \cdot \cont \cdot \kappa = \kappa = |X|$. Thus there exists an injection $\iota \colon \mathcal{C} \to X$. Assign to every point $x = \iota(d, W, P, r)$ in the range of $\iota$ the code $(d, W, P, r)$, and assign arbitrary codes in $\mathcal{C}$ to any remaining points of $X \setminus \iota(\mathcal{C})$.
+
+For each $x \in X$ with code $(d, W, P, r)$, define its label by $d_x = d$, and for each $i \in I = \Pow(\R)$, declare $x \in S_i$ if and only if $i \cap W \neq P \cap W$ (that is, $i$ and $P$ disagree at some point of $W$). Now fix $d \in \mathcal{D}$, $i \in I$, and a finite set $F \subseteq I \setminus \{i\}$. For each $j \in F$, pick a point $w_j \in \R$ belonging to the symmetric difference of $i$ and $j$, set $W = \{w_j : j \in F\}$, and put $P = i \cap W$. Then $i \cap W = P = P \cap W$, whereas for every $j \in F$ we have $w_j \in W$ and $j$ disagrees with $i$ (hence with $P$) at $w_j$, so $j \cap W \neq P \cap W$. Consequently, for every $r \in X$, the point $\iota(d, W, P, r)$ has label $d$ and lies in $C(i, F)$. Since $\iota$ is injective and $|X| = \kappa \ge \cont > \aleph_0$, the block $\{x \in X : d_x = d\}$ contains uncountably many points of $C(i, F)$.
+\end{proof}
+
+Fix a labelling $x \mapsto d_x$ and subsets $(S_i)_{i \in I}$ given by \cref{lem:blocks}. Because $|I \times \mathcal{D}| \le 2^\cont \cdot \kappa = 2^\cont$, \cref{lem:assign} supplies a family $(u_{i, d})_{(i, d) \in I \times \mathcal{D}}$ of pairwise distinct weak $P$-points on $X$ such that $d \in u_{i, d}$ for all $(i, d) \in I \times \mathcal{D}$. Write $p_i(x) = u_{i, d_x}$ for $i \in I$ and $x \in X$.
+
+For each $i \in I$, define a collection $\tau_i$ of subsets of $X$ by declaring $\emptyset \in \tau_i$ and declaring a nonempty subset $U \subseteq X$ to belong to $\tau_i$ if and only if:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item there exists a finite set $F \subseteq I \setminus \{i\}$ such that $C(i, F) \setminus U$ is countable; and
+  \item for every $x \in U \cap S_i$, we have $U \in p_i(x)$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:hyperconnected}
+For each $i \in I$, $\tau_i$ is a hyperconnected $T_1$ topology on $X$.
+\end{lemma}
+
+\begin{proof}
+Clearly $\emptyset, X \in \tau_i$. For a nonempty union $U = \bigcup_\alpha U_\alpha$ of sets in $\tau_i$, choose $\alpha_0$ with $U_{\alpha_0} \neq \emptyset$; any finite set $F$ witnessing condition~(1) for $U_{\alpha_0}$ also witnesses it for $U$, and for every $x \in U \cap S_i$, picking $\alpha$ with $x \in U_\alpha$ gives $U_\alpha \in p_i(x)$ and hence $U \in p_i(x)$. For two nonempty sets $U, V \in \tau_i$ witnessed by finite sets $F_1, F_2 \subseteq I \setminus \{i\}$, let $F = F_1 \cup F_2 \subseteq I \setminus \{i\}$. Then $C(i, F) \subseteq C(i, F_1) \cap C(i, F_2)$, so
+\[
+  C(i, F) \setminus (U \cap V) \;\subseteq\; \bigl(C(i, F_1) \setminus U\bigr) \cup \bigl(C(i, F_2) \setminus V\bigr)
+\]
+is countable. By \cref{lem:blocks}, $C(i, F)$ is uncountable, so $U \cap V$ is necessarily nonempty (proving hyperconnectedness) and satisfies condition~(1) with witness $F$. Condition~(2) holds for $U \cap V$ because each $p_i(x)$ is closed under finite intersections. Finally, every cofinite subset $U \subseteq X$ satisfies condition~(1) with $F = \emptyset$ and satisfies condition~(2) because every weak $P$-point $p_i(x)$ is free; thus $\tau_i$ is $T_1$.
+\end{proof}
+
+\begin{proposition}\label{prop:coarse}
+For all distinct $i, j \in I$, the intersection $\tau_i \cap \tau_j$ is the cofinite topology on $X$.
 \end{proposition}
 
 \begin{proof}
-Suppose a nonempty common open set $U$ misses infinitely many points
-and choose $d\in\mathcal D$ disjoint from $U$. Choose $F$ witnessing
-the first test for $\tau_j$. By \cref{blocks} the smaller cell
-$C(j,F\cup\{i\})$ has uncountably many points labelled $d$, so some
-such point $x$ belongs to $U$. Since $x\in S_i$, the other topology
-requires $U\in p_i(x)$. But $d\in p_i(x)$ too, a contradiction.
+Suppose towards a contradiction that there exists a nonempty set $U \in \tau_i \cap \tau_j$ whose complement $X \setminus U$ is infinite. Choose a countably infinite subset $d \in \mathcal{D}$ with $d \subseteq X \setminus U$, and let $F \subseteq I \setminus \{j\}$ be a finite set witnessing condition~(1) for $U \in \tau_j$, so that $C(j, F) \setminus U$ is countable. Put $F' = F \cup \{i\} \subseteq I \setminus \{j\}$. Since $C(j, F') \subseteq C(j, F)$, the difference $C(j, F') \setminus U$ is countable. By \cref{lem:blocks}, the block $\{x \in X : d_x = d\}$ meets $C(j, F')$ in uncountably many points, so there exists a point $x \in U \cap C(j, F')$ with $d_x = d$. Because $i \in F'$, we have $x \in C(j, F') \subseteq S_i$, and hence condition~(2) for $U \in \tau_i$ gives $U \in p_i(x) = u_{i, d}$. However, $d \in u_{i, d}$ and $U \cap d = \emptyset$, a contradiction.
 \end{proof}
 
-\begin{proposition}\label{fine}
-For $i\ne j$, the joint topology of $\tau_i$ and $\tau_j$ is discrete.
+\begin{proposition}\label{prop:fine}
+For all distinct $i, j \in I$, the join $\tau_i \vee \tau_j$ is the discrete topology on $X$.
 \end{proposition}
 
 \begin{proof}
-Fix $x$. Starting with $\{x\}$ repeatedly add all $d_y$ for points $y$
-already present. The union $L$ after countably many steps is countable,
-contains $x$ and contains $d_y$ for every $y\in L$.
-The two countable sets of ultrafilters
-$\{p_i(y):y\in L\}$ and $\{p_j(y):y\in L\}$ are disjoint by the choice
-of the $u_{i,d}$. Apply \cref{split} and intersect the separating set
-and its complement with $L\setminus\{x\}$. The resulting sets $A,B$
-are disjoint, and
-\[
- A\in p_i(y),\qquad B\in p_j(y)\qquad(y\in L),
-\]
-since each ultrafilter contains $L$ and is free.
+Fix $x \in X$. Define subsets $L_n \subseteq X$ recursively by $L_0 = \{x\}$ and $L_{n+1} = L_n \cup \bigcup_{y \in L_n} d_y$, and set $L = \bigcup_{n \in \N} L_n$. Since each $d_y$ is countable, $L$ is countable, contains $x$, and satisfies $d_y \subseteq L$ for every $y \in L$.
 
-Now take
+Consider the two countable collections of weak $P$-points
+\[
+  \mathcal{P} \;=\; \{p_i(y) : y \in L\} \qquad\text{and}\qquad \mathcal{Q} \;=\; \{p_j(y) : y \in L\}.
+\]
+Because $i \neq j$ and the ultrafilters $u_{k, d}$ are pairwise distinct across all pairs $(k, d) \in I \times \mathcal{D}$, we have $\mathcal{P} \cap \mathcal{Q} = \emptyset$. By \cref{lem:split}, there exists a subset $E \subseteq X$ such that $E \in p_i(y)$ and $X \setminus E \in p_j(y)$ for all $y \in L$. Set
+\[
+  A \;=\; E \cap (L \setminus \{x\}) \qquad\text{and}\qquad B \;=\; (X \setminus E) \cap (L \setminus \{x\}).
+\]
+Then $A$ and $B$ are disjoint subsets of $L \setminus \{x\}$. For every $y \in L$, we have $d_y \subseteq L$ and $d_y \in p_i(y)$, so $L \in p_i(y)$; since $p_i(y)$ is free, $L \setminus \{x\} \in p_i(y)$, and therefore $A \in p_i(y)$. Symmetrically, $B \in p_j(y)$ for every $y \in L$.
+
+Now define
 \begin{align*}
- U&=\{x\}\cup A\cup\bigl((S_j\setminus S_i)\setminus L\bigr),\\
- V&=\{x\}\cup B\cup\bigl((S_i\setminus S_j)\setminus L\bigr).
+  U &\;=\; \{x\} \cup A \cup \bigl((S_j \setminus S_i) \setminus L\bigr), \\
+  V &\;=\; \{x\} \cup B \cup \bigl((S_i \setminus S_j) \setminus L\bigr).
 \end{align*}
-The set $U$ contains $C(i,\{j\})$ apart from a countable set.
-Each $y\in U\cap S_i$ belongs to $L$, so $U\supseteq A$ belongs to
-$p_i(y)$. Thus $U\in\tau_i$. Interchanging the indices gives
-$V\in\tau_j$. Their intersection is $\{x\}$, as required.
+We verify that $U \in \tau_i$. Since $C(i, \{j\}) = (X \setminus S_i) \cap S_j = S_j \setminus S_i$, we have $C(i, \{j\}) \setminus U \subseteq L$, which is countable, so condition~(1) holds with $F = \{j\}$. For condition~(2), every $y \in U \cap S_i$ cannot lie in $(S_j \setminus S_i) \setminus L$ and therefore belongs to $\{x\} \cup A \subseteq L$; hence $A \in p_i(y)$, and since $A \subseteq U$, it follows that $U \in p_i(y)$. Thus $U \in \tau_i$. By symmetry, $V \in \tau_j$. Finally, the sets $A$, $B$, $(S_j \setminus S_i) \setminus L$, and $(S_i \setminus S_j) \setminus L$ are pairwise disjoint and none contains $x$, so $U \cap V = \{x\}$. Therefore $\{x\}$ is open in $\tau_i \vee \tau_j$.
 \end{proof}
 
-This proves \cref{width}(iii). The two propositions use different
-features of the same label. In \cref{coarse} we prescribe a label
-after seeing the omitted set. In \cref{fine} we close under labels
-before choosing the two neighbourhoods.
+Combining \cref{lem:hyperconnected,prop:coarse,prop:fine} establishes \cref{thm:width}(iii), since $|I| = |\Pow(\R)| = 2^\cont$. Notice how the two propositions exploit the same block labelling in complementary ways: \cref{prop:coarse} selects a label $d$ \emph{after} seeing a candidate common open set $U$, whereas \cref{prop:fine} closes a single point $x$ under labels \emph{before} constructing the isolating neighbourhoods $U$ and $V$.
 
-\subsection*{The separation question}
-Stepr\=ans and Watson also ask whether an infinite set carries an
-infinite family of pairwise $T_1$-complementary Hausdorff topologies
-\cite[Problem 1(2), p.~97]{Pearl} (\TbeOp{1048}). They also mention the stronger
-requirement of complete regularity. Our large family
-does not address this question. Two disjoint neighbourhoods of distinct
-points in any single member are ruled out by hyperconnectedness.
+\begin{openproblem}[Stepr\=ans and Watson~\cite{Pearl}, Problem~1(2); \TbeOp{1048}]
+Does there exist an infinite set carrying an infinite family of pairwise $T_1$-complementary Hausdorff (or even completely regular) topologies?
+\end{openproblem}
+
+Our construction in \cref{thm:width}(iii) does not resolve \TbeOp{1048}: because every member of the family is hyperconnected, no member can be Hausdorff on a set of at least two points.
 
 \begin{thebibliography}{9}
-\bibitem{And} B.~A. Anderson, \emph{Families of mutually complementary
-topologies}, Proc. Amer. Math. Soc. \textbf{29} (1971), 362--368.
+\bibitem{And}
+B.\ A.\ Anderson, \emph{Families of mutually complementary topologies}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{29} (1971), 362--368.
 
-\bibitem{BT} A.~B{\l}aszczyk and M.~Tkachenko,
-\emph{Transversal, $T_1$-independent, and $T_1$-complementary topologies},
-Topology Appl. \textbf{230} (2017), 308--337.
+\bibitem{BT}
+A.\ B\l{}aszczyk and M.\ Tkachenko, \emph{Transversal, $T_1$-independent, and $T_1$-complementary topologies}, Topology Appl.\ \textbf{230} (2017), 308--337.
 
-\bibitem{Kunen} K.~Kunen, \emph{Weak $P$-points in $N^*$},
-Topology, Vol.~II (Budapest, 1978), Colloq. Math. Soc. J\'anos Bolyai
-\textbf{23} (1980), 741--749.
+\bibitem{Kunen}
+K.\ Kunen, \emph{Weak $P$-points in $N^*$}, in: \emph{Topology, Vol.~II} (Budapest, 1978), Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{23}, North-Holland, Amsterdam, 1980, pp.~741--749.
 
-\bibitem{Mill} J.~van Mill, \emph{Types of weak $P$-points in
-$\beta\omega\setminus\omega$}, General Topology and its Relations
-to Modern Analysis and Algebra V (Prague, 1981), Sigma Ser. Pure
-Math. \textbf{3} (1983), 481--485.
+\bibitem{Mill}
+J.\ van Mill, \emph{Types of weak $P$-points in $\beta\omega \setminus \omega$}, in: \emph{General Topology and its Relations to Modern Analysis and Algebra~V} (Prague, 1981), Sigma Ser.\ Pure Math.\ \textbf{3}, Heldermann, Berlin, 1983, pp.~481--485.
 
-\bibitem{SW} J.~Stepr\=ans and W.~S. Watson, \emph{Mutually
-complementary families of $T_1$ topologies, equivalence relations and
-partial orders}, Proc. Amer. Math. Soc. \textbf{123} (1995), 2237--2249.
-\href{https://doi.org/10.1090/S0002-9939-1995-1301530-9}{doi:10.1090/S0002-9939-1995-1301530-9}.
+\bibitem{SW}
+J.\ Stepr\=ans and W.\ S.\ Watson, \emph{Mutually complementary families of $T_1$ topologies, equivalence relations and partial orders}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{123} (1995), 2237--2249. \href{https://doi.org/10.1090/S0002-9939-1995-1301530-9}{doi:10.1090/S0002-9939-1995-1301530-9}.
 
-\bibitem{Wishes} S.~Watson, \emph{Watson's Wishes}, in J.~van Mill
-and G.~M. Reed (eds.), Open Problems in Topology, North-Holland,
-1990, Chapter~4, Problems 95 and 96 (163 and 164), p.~66.
+\bibitem{Wishes}
+S.\ Watson, \emph{Watson's Wishes}, in: J.\ van Mill and G.\ M.\ Reed (eds.), \emph{Open Problems in Topology}, North-Holland, Amsterdam, 1990, Chapter~4, Problems~95 and~96 (163 and~164), p.~66.
 
-\bibitem{Pearl} S.~Watson, \emph{Basic problems in general topology},
-in E.~Pearl (ed.), Problems from Topology Proceedings, 2003,
-New Classic Problems, pp.~96--97.
-\href{https://arxiv.org/abs/math/0312456}{arXiv:math/0312456}.
+\bibitem{Pearl}
+S.\ Watson, \emph{Basic problems in general topology}, in: E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, New Classic Problems, 2003, pp.~96--97. \href{https://arxiv.org/abs/math/0312456}{arXiv:math/0312456}.
 \end{thebibliography}
+
 \end{document}

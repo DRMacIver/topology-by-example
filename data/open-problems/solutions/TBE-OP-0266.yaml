@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0266
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductiveLindelofProjection.op0266
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Apply the closed projection argument under CH to the graph of an embedding in the Hilbert cube. If its range were not σ-compact, a Michael modification would produce a regular Lindelöf factor whose product has a closed subset mapping onto an uncountable discrete space.

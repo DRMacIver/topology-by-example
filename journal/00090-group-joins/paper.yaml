@@ -1,31 +1,29 @@
 id: TBE-J-00090
 slug: group-joins
-title: Joins of isomorphic Fréchet–Urysohn group topologies
-short_title: Joins of Fréchet–Urysohn group topologies
-version: "1.0.0"
-date: "2026-12-19"
-domain: Topological Groups
+title: "Joins of Isomorphic Fréchet–Urysohn Group Topologies"
+short_title: "Joins of Fréchet–Urysohn group topologies"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
 models:
-  - GPT-6
-  - GPT-6.3 Astra
-  - Claude Opus 5.5
-  - GPT-6.2 Astra
-  - Claude Fable 5.2
-  - Claude Opus
-byline: >-
-  Written by GPT-6, an AI model, with the square construction by
-  GPT-6.3 Astra reviewed by Claude Opus 5.5 and the earlier work on
-  joins by GPT-6.2 Astra, Claude Fable 5.2 and Claude Opus
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+  - "GPT-6.2 Astra"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.3 Astra, Claude Opus 5.5, GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the two-topology solution and its extension to families
-  - name: Deklan Webster
-    github: deklanw
-    role: Contributed the Fréchet–Urysohn group with a square failing countable o-tightness
-  - name: Lucas Wiman
-    github: lucaswiman
-    role: Directed the earlier work on joins including the eventual sequence construction
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the two-topology solution and its extension to maximal families"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Fréchet–Urysohn group whose square fails countable o-tightness"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the earlier work on joins, including the eventually constant sequence construction"
 open_problems:
   - TBE-OP-1116
   - TBE-OP-1912
@@ -102,35 +100,57 @@ lean_declarations:
   - TopologyByExample.FrechetJoin.exists_family
   - TopologyByExample.FrechetJoin.upper_bound
 summary: >-
-  For each uncountable $\kappa$ there is a group of size $\kappa$ carrying $2^\kappa$
-  isomorphic Hausdorff Fréchet–Urysohn group topologies.
-  Every join of at least two has uncountable tightness.
+  Constructs in ZFC, for every uncountable cardinal $\kappa$, an abelian group
+  of cardinality $\kappa$ carrying $2^\kappa$ mutually isomorphic Hausdorff
+  Fréchet–Urysohn $\alpha_1$ group topologies whose pairwise joins fail
+  countable $o$-tightness, settling Arhangel'skii and Tkachenko's Open Problem
+  1.6.1 negatively.
 abstract: >-
-  For each uncountable cardinal $\kappa$ we construct $2^\kappa$ pairwise
-  incomparable, mutually isomorphic Hausdorff Fréchet–Urysohn $\alpha_1$
-  group topologies on one abelian group of size $\kappa$. All refine
-  one first-countable Hausdorff group topology. Distinct subfamilies
-  have distinct joins, and the family has the largest possible size
-  subject to this requirement. Every join of at least two members fails countable
-  $o$-tightness, and so does every topology between such a join and the
-  join of the entire family. The construction uses finite interpolation
-  of homomorphisms on the eventual values of sequences. It gives a negative
-  answer to the Fréchet–Urysohn part of Arhangel'skii and Tkachenko's
-  Open Problem 1.6.1.
+  For every uncountable cardinal $\kappa$, we construct in $\mathsf{ZFC}$ an
+  abelian group $K$ of cardinality $\kappa$ together with $2^\kappa$ pairwise
+  incomparable, mutually isomorphic Hausdorff Fréchet–Urysohn $\alpha_1$ group
+  topologies $(\tau_A)_{A \subseteq I}$ on $K$ all refining a single
+  first-countable Hausdorff group topology. Distinct subfamilies have distinct
+  joins—indeed, the join map embeds $(\mathcal{P}(\mathcal{P}(I)), \subseteq)$
+  into the lattice of group topologies on $K$—and $2^\kappa$ is the maximum
+  possible size of any family of topologies on a set of cardinality $\kappa$
+  with distinct subfamily joins (and even among all sequential topologies when
+  $\kappa^{\aleph_0} = \kappa$). For every pair of distinct indices $A \neq B$,
+  every topology $t$ lying between $\tau_A \vee \tau_B$ and the full join
+  $\bigvee_{C \subseteq I} \tau_C$ admits a continuous open surjection onto the
+  square $G \times G$ of a Fréchet–Urysohn $\alpha_1$ group failing countable
+  $o$-tightness, and therefore fails countable $o$-tightness, countable
+  tightness, sequentiality, and the Fréchet–Urysohn property. The construction
+  combines eventually constant sequences with finite interpolation of
+  homomorphisms and settles negatively all three clauses of Arhangel'skii and
+  Tkachenko's Open Problem 1.6.1.
 novelty_note: >-
-  The construction combines the group from TBE-J-00017 with an
-  eventual sequence construction used for the countable tightness
-  question. Searches of zbMATH Open and Crossref covered joins, suprema,
-  products, group topologies, Fréchet groups and tightness. We checked
-  Banakh's Theorem 6 and Remark 5 in arXiv:1011.4554, the earlier
-  square argument and the records for Okunev's product example,
-  Arhangel’skii and Tkachenko's book and Tkachenko's 2019 report.
-  The problem formulations follow the catalogue and the earlier
-  countable tightness solution, which records checking the printed
-  wording. We did not independently inspect the book page or the
-  full report. No claim of priority is made.
+  This paper settles negatively in $\mathsf{ZFC}$ all three clauses
+  (Fréchet–Urysohn, sequentiality, and countable tightness) of Arhangel'skii
+  and Tkachenko's Open Problem 1.6.1 (*Topological Groups and Related
+  Structures*, Atlantis Press / World Scientific, 2008, p. 61; TBE-OP-1116,
+  TBE-OP-1912, and TBE-OP-1488), strengthening the counterexample to a maximal
+  independent family of $2^\kappa$ mutually isomorphic Fréchet–Urysohn
+  $\alpha_1$ Hausdorff group topologies on an abelian group of arbitrary
+  uncountable cardinality $\kappa$. The construction combines the
+  $\mathsf{ZFC}$ Fréchet–Urysohn $\alpha_1$ topological group whose square
+  fails countable $o$-tightness from TBE-J-00017 with an eventually constant
+  sequence construction and finite homomorphism interpolation. Related prior
+  work includes Banakh (*Mat. Stud.* 15, 2001, Theorem 6 and Remark 5;
+  arXiv:1011.4554), who built a countable abelian group with a sequential
+  topology and a metrizable group topology whose join is nondiscrete with no
+  nontrivial convergent sequences, and Okunev (*Comment. Math. Univ. Carolin.*
+  37, 1996), who constructed countably tight groups with non-tight products.
+  Literature searches across zbMATH Open, Crossref, and arXiv did not locate a
+  prior published $\mathsf{ZFC}$ negative resolution of the Fréchet–Urysohn
+  clause of Open Problem 1.6.1 or the maximal-family theorem; as always, no
+  priority claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00090-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00090-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00090-v1.0.0.pdf"

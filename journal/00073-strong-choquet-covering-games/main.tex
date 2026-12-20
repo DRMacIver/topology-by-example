@@ -1,550 +1,381 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble.tex}
 
-\title[Strong Choquet and covering games]{Strong Choquet spaces and the Menger and Rothberger games}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Claude}}
-\date{19 December 2026}
 \newcommand{\one}{\textsc{One}}
 \newcommand{\two}{\textsc{Two}}
-\newcommand{\U}{\mathcal U}
-\newcommand{\V}{\mathcal V}
-\newcommand{\K}{\mathcal K}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\K}{\mathcal{K}}
+
+\title[Strong Choquet Spaces and Covering Games]{Strong Choquet Spaces, Scattering, and the Menger and Rothberger Games}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
+\date{20 December 2026}
 
 \begin{document}
 \begin{abstract}
-A regular space is strongly Choquet and Menger exactly when it is
-Lindelöf and every nonempty closed subspace has a nonempty relatively
-open part with compact closure. For regular Hausdorff spaces, replacing
-Menger by Rothberger replaces the compact pieces by isolated points.
-In each case the selection principle can equivalently be replaced by
-a winning strategy for the second player. We prove the one-choice
-theorem also for countably metacompact spaces in which distinguishable
-points have disjoint neighbourhoods, using scatteredness of the
-Kolmogorov quotient. An ordinal rank supplies the strong Choquet
-strategy. Induction on closed sets supplies the covering strategy
-and a countable subcover theorem for families of $G_\delta$ sets.
+We characterise the interaction between the strong Choquet game and the Menger and Rothberger covering properties. A regular space is strongly Choquet and Menger if and only if it is Lindel\"of and $C$-scattered---meaning that every nonempty closed subset has a nonempty relatively open subset with compact closure---and if and only if it is strongly Choquet and the second player has a winning strategy in the Menger game. For regular Hausdorff spaces, replacing Menger by Rothberger replaces $C$-scatteredness by scatteredness; more generally, in any countably metacompact $R_1$ space, being strongly Choquet and Rothberger is equivalent to being Lindel\"of with a scattered Kolmogorov quotient and to being strongly Choquet with a winning Rothberger strategy for the second player. The forward implications combine an adaptive selection lemma with plays of the strong Choquet game whose marked points are confined to an arbitrary nonempty subset. The converses use an ordinal rank characterisation of scatteredness by an arbitrary family of subsets to build strong Choquet strategies, together with a closed-set induction principle on Lindel\"of countably metacompact spaces that produces winning covering strategies as well as a separation-free countable subcover theorem for families of $G_\delta$ sets. The cofinite and cocountable topologies on an uncountable set show that $T_1$ cannot replace $R_1$ or regularity.
 \end{abstract}
-\JournalMasthead{TBE-J-00073}{1.0.0}{2026-12-19}
+\JournalMasthead{TBE-J-00073}{2.0.0}{2026-12-20}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), with proofs by GPT-6 and earlier
-proofs by Claude (AI) and OpenAI models of unrecorded versions.
-David R. MacIver directed the Lean 4 formalisation
-and had no involvement in authoring this paper. All results proved here
-have been verified in Lean 4. \url{https://topologybyexample.com/journal/00073/}.
-CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Claude, under the direction of David R.\ MacIver, who had no involvement in authoring this paper. All results proved here have been verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00073/}. CC BY 4.0.}
 
-\section{Choosing now or choosing later}
+\section{Introduction}
 
-One game asks a player to cover a space. Another asks the same
-player to keep a decreasing sequence of neighbourhoods from having
-empty intersection. The link is the opponent's right to mark a point
-that the next neighbourhood must contain. By marking points of a
-prescribed subset $A$, the opponent can keep the play in contact
-with $A$ even when $A$ has empty interior.
+Topological covering games and completeness games probe complementary aspects of a space: a covering game tests how efficiently the second player can exhaust the space from a sequence of open covers, whereas a completeness game tests whether the second player can keep a decreasing sequence of neighbourhoods from having empty intersection. A classical bridge between covering selection principles and games is provided by the theorems of Hurewicz~\cite{Hurewicz} and Pawlikowski~\cite{Pawlikowski}, which characterise the Menger and Rothberger properties by the \emph{non-existence} of a winning strategy for the first player rather than the existence of a winning strategy for the second. In general, a space can satisfy the Menger or Rothberger selection principle without admitting a winning strategy for the second player.
 
-We use $\N=\{0,1,\ldots\}$. All games last $\omega$ innings and a
-strategy may use the entire history. An open cover is a nonempty
-family of open sets with union $X$. In each \emph{covering game},
-\one\ presents an open cover of $X$ at each inning. In the
-\emph{Menger game}, \two\ selects finitely many members. In the
-\emph{Rothberger game}, \two\ selects exactly one. In both games
-\two\ wins when the selected sets together cover $X$. The
-corresponding \emph{Menger} and \emph{Rothberger} properties require
-that successful selections exist for each sequence of covers given
-in advance. Either property implies that $X$ is Lindelöf, meaning every
-open cover has a countable subcover. Repeat the cover and combine the responses.
+In this paper we show that when the space is also \emph{strongly Choquet}, the distinction between selection principles and winning strategies for the second player collapses completely, and both are governed by a global scattering property. The mechanism linking the two games is the opponent's right in the strong Choquet game to choose a marked point inside each neighbourhood move. By restricting all marked points to an arbitrary nonempty subset $A \subseteq X$, the opponent keeps the play anchored to $A$ even when $A$ has empty interior, forcing the covering selection principle to produce local compactness or topological indistinguishability inside $A$.
 
-In the \emph{strong Choquet game}, put $V_{-1}=X$. At inning $n$,
-\one\ plays a neighbourhood $U_n$ of a marked point $x_n$ with
-$U_n\subseteq V_{n-1}$. Then \two\ replies with a neighbourhood
-$V_n$ of $x_n$ contained in $U_n$. The goal for \two\ is
-$\bigcap_n U_n\ne\varnothing$. A space is \emph{strongly Choquet}
-if \two\ has a winning strategy. A neighbourhood of a point is any
-set containing an open set about that point. On the empty space
-\one\ cannot start.
+We first fix conventions and terminology. Throughout, $\N = \{0, 1, 2, \dots\}$, all games last $\omega$ innings, and a strategy for either player may depend on the entire finite history of preceding moves. A \emph{neighbourhood} of a point $x \in X$ is any subset of $X$ containing an open set that contains $x$. An \emph{open cover} of $X$ is a nonempty family of open subsets of $X$ whose union is $X$. All closures are taken in $X$. No separation axiom is assumed unless explicitly stated; in particular, a space $X$ is \emph{regular} if every neighbourhood of a point $x \in X$ contains a closed neighbourhood of $x$ (without assuming $T_1$).
 
-A space is \emph{scattered} if every nonempty subset has a point
-isolated in it. We call $X$ \emph{$C$-scattered} if each nonempty
-closed $A\subseteq X$ has a nonempty relatively open part with
-compact closure. All closures are in $X$. We say $X$ is
-\emph{regular} if each neighbourhood of each point contains a closed
-neighbourhood of that point.
+In each \emph{covering game} on $X$, at inning $n \in \N$ player \one\ presents an open cover $\U_n$ of $X$. In the \emph{Menger game}, player \two\ responds with a finite subset $\V_n \subseteq \U_n$ (the empty finite selection is permitted); in the \emph{Rothberger game}, player \two\ responds with a single member $U_n \in \U_n$. In both games, \two\ wins if the union of all selected open sets equals $X$. The corresponding \emph{Menger} and \emph{Rothberger} selection principles require that for every sequence $(\U_n)_{n \in \N}$ of open covers of $X$ specified in advance, there exist finite subfamilies $\V_n \subseteq \U_n$ (respectively, single members $U_n \in \U_n$) whose union is $X$. Evidently, a winning strategy for \two\ implies the corresponding selection principle (by playing the strategy against any given sequence), Rothberger implies Menger, and Menger implies the \emph{Lindel\"of} property (every open cover has a countable subcover: repeat the given cover at every inning and take the union of the responses).
 
-\begin{theorem}\label{main}
-Let $X$ be regular. The following are equivalent.
+In the \emph{strong Choquet game} on $X$, set $V_{-1} = X$. At inning $n \in \N$, \one\ chooses a point $x_n \in X$ and a neighbourhood $U_n$ of $x_n$ with $U_n \subseteq V_{n-1}$, and \two\ replies with a neighbourhood $V_n$ of $x_n$ satisfying $V_n \subseteq U_n$. Player \two\ wins if $\bigcap_{n \in \N} U_n \ne \varnothing$. A space $X$ is \emph{strongly Choquet} if \two\ has a winning strategy. (On the empty space \one\ has no legal first move, so the empty space is vacuously strongly Choquet.)
+
+Finally, recall that a space $X$ is \emph{scattered} if every nonempty subset of $X$ has a point isolated in it, and \emph{$C$-scattered} if every nonempty closed subset $A \subseteq X$ has a nonempty relatively open subset whose closure in $X$ is compact. Our main theorem is the following equivalence.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a regular space. The following conditions are equivalent:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $X$ is strongly Choquet and Menger.
-\item $X$ is Lindelöf and $C$-scattered.
-\item $X$ is strongly Choquet and \two\ has a winning Menger strategy.
+  \item $X$ is strongly Choquet and Menger;
+  \item $X$ is Lindel\"of and $C$-scattered;
+  \item $X$ is strongly Choquet and \two\ has a winning strategy in the Menger game on $X$.
 \end{enumerate}
-If $X$ is also Hausdorff, there is a second equivalence obtained by
-replacing Menger throughout by Rothberger and $C$-scattered by scattered.
+If $X$ is also Hausdorff, then the following conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*$'$)}]
+  \item $X$ is strongly Choquet and Rothberger;
+  \item $X$ is Lindel\"of and scattered;
+  \item $X$ is strongly Choquet and \two\ has a winning strategy in the Rothberger game on $X$.
+\end{enumerate}
 \end{theorem}
 
-\paragraph{Background.}
-The game characterisations of Hurewicz and Pawlikowski
-\cite{Hurewicz,Pawlikowski,Encyclopedia} concern the absence of a
-winning strategy for \one. Mezabarba \cite{Mezabarba} studies their
-lattice formulations. We give the needed adaptive selection
-argument in full. Scheepers \cite{Scheepers} considers the relation
-between covering properties and determinacy of the Banach--Mazur game
-on separable metric spaces. Here the marked moves in the strong
-Choquet game yield structure inside \emph{each} nonempty subset.
-For the role of scattering in the Choquet game, see also
-\cite{Yengulalp}. The final section relates the argument to the
-$G_\delta$ cover theorems of Aurichi and Dias \cite{AurichiDias}.
+The Rothberger equivalence in \cref{thm:main} extends beyond regular Hausdorff spaces: in \cref{cor:R1} we establish the same three-way collapse for every countably metacompact $R_1$ space, with scatteredness replaced by scatteredness of the Kolmogorov quotient $X_0$. The cofinite and cocountable topologies on an uncountable set (\cref{ex:limits}) demonstrate that $T_1$ cannot replace $R_1$ or regularity. In \cref{sec:gdelta} we apply the same closed-set induction principle to establish a separation-free countable subcover theorem for families of $G_\delta$ sets (\cref{thm:gdelta}), yielding the Alster property for regular strongly Choquet Menger spaces, $\sigma$-compactness when compact subsets are $G_\delta$, and countability for Lindel\"of countably metacompact scattered spaces with $G_\delta$ points (\cref{cor:alster}).
 
-\section{A cover depending on earlier choices}
+\begin{remark}[Literature context]
+The characterisations of the Menger and Rothberger properties via the absence of a winning strategy for \one\ are due to Hurewicz~\cite{Hurewicz} and Pawlikowski~\cite{Pawlikowski} (see also~\cite{Encyclopedia}), with lattice-theoretic treatments studied by Mezabarba~\cite{Mezabarba}. Interactions between covering selection principles and determinacy of the Banach--Mazur game on separable metric spaces were studied by Scheepers~\cite{Scheepers}, and the role of scatteredness in the Choquet game appears in Yengulalp~\cite{Yengulalp}. For regular Hausdorff spaces, Aurichi and Dias~\cite{AurichiDias} proved that a winning Menger strategy for \two\ implies the Alster property, which combines with our \cref{prop:cover-win} to recover the regular Hausdorff case of \cref{cor:alster}(a). Every argument in this paper is presented in full and self-contained form.
+\end{remark}
 
-The next lemma permits us to choose a play against a given rule.
-The successful choices can depend on the whole rule.
+\section{Adaptive selection and relatively open pieces}\label{sec:adaptive}
 
-\begin{lemma}\label{adaptive}
-Let $X\ne\varnothing$. At each state $s$ of a set $S$ there is an
-open cover $(A(s,j))_{j\in\N}$ of $X$. Starting at $s_0$, a choice
-$j_n$ at state $s_n$ leads to state $s_{n+1}=T(s_n,j_n)$, where
-$T\colon S\times\N\to S$ is given. There is a play with
-$\bigcup_n A(s_n,j_n)=X$ in either of the following cases.
+To extract structural information from a winning strong Choquet strategy in a Menger or Rothberger space, we need to select a covering play against a cover-producing rule that changes dynamically in response to earlier selections. The following lemma provides such an adaptive play directly from the Menger or Rothberger selection principle.
+
+\begin{lemma}[Adaptive selection]\label{lem:adaptive}
+Let $X$ be a nonempty topological space, let $S$ be a set of states with an initial state $s_0 \in S$, let $T \colon S \times \N \to S$ be a transition function, and suppose that for every $s \in S$ we are given an open cover $(A(s, j))_{j \in \N}$ of $X$. Then there exists a sequence $(j_n)_{n \in \N}$ in $\N$ such that, defining $s_{n+1} = T(s_n, j_n)$ recursively, we have $\bigcup_{n \in \N} A(s_n, j_n) = X$, under either of the following hypotheses:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $X$ is Menger and $A(s,j)\subseteq A(s,j+1)$ for all $s,j$.
-\item $X$ is Rothberger.
+  \item $X$ is Menger and $A(s, j) \subseteq A(s, j+1)$ for all $s \in S$ and $j \in \N$;
+  \item $X$ is Rothberger.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-In both cases $X$ is Menger. We first arrange that many possible
-states can be handled at once. Put $E_0=\{s_0\}$ and
+In both cases $X$ is Menger. We first group finitely many reachable states together so that a single sequence of covers controls them simultaneously. Define finite sets $E_p \subseteq S$ recursively by $E_0 = \{s_0\}$ and
 \[
- E_{p+1}=E_p\cup\{T(s,j):s\in E_p,\ j\le p+1\},
- \qquad
- B(p,q)=\bigcap_{s\in E_p}\bigcup_{j\le q}A(s,j).
+  E_{p+1} \;=\; E_p \cup \bigl\{\, T(s, j) : s \in E_p,\; j \le p + 1 \,\bigr\},
 \]
-The $E_p$ are increasing finite sets. The open sets $B(p,q)$
-decrease with $p$ and increase with $q$. For fixed $p$ they cover
-$X$ as $q$ varies, by finiteness of $E_p$.
-
-We claim that there is a strictly increasing $g\colon\N\to\N$
-such that each point belongs to $B(g(n),g(n+1))$ for infinitely
-many $n$. For each $N$ form the open cover of all intersections
+and for $p, q \in \N$ set
 \[
- \bigcap_{i=0}^{N} B(a_i,a_{i+1}),\qquad
- a_0=N,\quad a_1,\ldots,a_{N+1}\in\N .
+  B(p, q) \;=\; \bigcap_{s \in E_p} \bigcup_{j \le q} A(s, j).
 \]
-One obtains an intersection containing a given point by choosing the
-indices successively. Partition $\N$ into infinitely many infinite
-sets and apply Menger separately to the covers on each part. This
-selects finitely many intersections at each $N$ and covers each
-point for arbitrarily large $N$. Fix a representing tuple for each
-selected intersection. Start at $g(0)=0$ and take
-$g(N+1)>g(N)$ at least as large as every last index $a_{N+1}$
-selected at $N$.
+The finite sets $E_p$ increase with $p$, so the open sets $B(p, q)$ decrease as $p$ increases and increase as $q$ increases. For each fixed $p \in \N$, the family $\{B(p, q) : q \in \N\}$ covers $X$: given $x \in X$, for each $s \in E_p$ choose $j_s \in \N$ with $x \in A(s, j_s)$, and let $q = \max_{s \in E_p} j_s$ (which is finite because $E_p$ is finite).
 
-If $x$ misses all $B(g(n),g(n+1))$ with $n\ge m$ for some $m>0$, choose a selected
-intersection containing $x$ at some $N\ge g(m)$. We have
-$a_0\ge g(m)$. Whenever $a_i\ge g(m+i)$, we must have
-$a_{i+1}\ge g(m+i+1)$, since otherwise
+We claim that there exists a strictly increasing function $g \colon \N \to \N$ with $g(0) = 0$ such that every point $x \in X$ belongs to $B(g(n), g(n+1))$ for infinitely many $n \in \N$. For each $N \in \N$, let $\mathcal{W}_N$ be the family of all open intersections
 \[
- x\in B(a_i,a_{i+1})\subseteq B(g(m+i),g(m+i+1)).
+  \bigcap_{i=0}^{N} B(a_i, a_{i+1}), \qquad a_0 = N,\quad a_1, \dots, a_{N+1} \in \N.
 \]
-This gives $a_{N+1}\ge g(m+N+1)>g(N+1)$, a contradiction.
+Each $\mathcal{W}_N$ covers $X$: given $x \in X$, put $a_0 = N$ and choose $a_1, \dots, a_{N+1}$ inductively so that $x \in B(a_i, a_{i+1})$ for each $i \le N$. Partition $\N$ into infinitely many infinite subsets $(P_k)_{k \in \N}$ and apply the Menger property separately to the sequence $(\mathcal{W}_N)_{N \in P_k}$ for each $k \in \N$. This selects a finite subfamily $\mathcal{F}_N \subseteq \mathcal{W}_N$ for every $N \in \N$ such that every point $x \in X$ belongs to $\bigcup \mathcal{F}_N$ for at least one $N \in P_k$ for each $k$, and hence for arbitrarily large $N$. Fix a representing tuple $(a_0, \dots, a_{N+1})$ for each member of $\mathcal{F}_N$. Define $g \colon \N \to \N$ recursively by $g(0) = 0$ and choosing $g(N+1) > g(N)$ to be at least as large as the final coordinate $a_{N+1}$ of every tuple selected in $\mathcal{F}_N$.
 
-In case (a) choose $j_n=g(n+1)$. In case (b) let $\mathcal B_n$
-consist of all sets
+To verify the claim, suppose towards a contradiction that some $x \in X$ misses $B(g(n), g(n+1))$ for all sufficiently large $n$; then there exists an integer $m \ge 1$ such that $x \notin B(g(n), g(n+1))$ for all $n \ge m$. Choose $N \ge g(m)$ for which $x$ lies in some selected intersection $\bigcap_{i=0}^{N} B(a_i, a_{i+1}) \in \mathcal{F}_N$. We prove by induction on $i \in \{0, \dots, N+1\}$ that $a_i \ge g(m+i)$. For $i = 0$, we have $a_0 = N \ge g(m)$. Given $a_i \ge g(m+i)$ for some $i \le N$, if we had $a_{i+1} < g(m+i+1)$, then the monotonicity properties of $B$ would yield
 \[
- \bigcap_{s\in E_{g(n)}} A(s,f(s)),\qquad
- f\colon E_{g(n)}\to\{0,\ldots,g(n+1)\}.
+  x \;\in\; B(a_i, a_{i+1}) \;\subseteq\; B(g(m+i), g(m+i+1)),
 \]
-Their union is $B(g(n),g(n+1))$. For each $k$ take all intersections
-of $k+1$ members drawn from $k+1$ distinct indexed families
-$\mathcal B_n$. They cover $X$ by the claim. Choose one intersection
-for each $k$ by Rothberger so that these intersections cover $X$.
-In order of increasing $k$, assign the chosen intersection to one of
-its $k+1$ indices unused so far. Keep the factor at the assigned
-index. Fill any remaining indices with arbitrary members of their
-families. The resulting sets still cover $X$. With $f_n$ representing
-the member kept at $n$, choose $j_n=f_n(s_n)$.
+contradicting the choice of $m$ since $m + i \ge m$. Thus $a_{N+1} \ge g(m + N + 1) > g(N + 1)$ (as $m \ge 1$ and $g$ is strictly increasing), contradicting the definition of $g(N+1)$. This proves the claim.
 
-Indeed in both constructions $s_n\in E_{g(n)}$ by induction.
-If this holds at $n$, then $s_n\in E_{g(n+1)-1}$ and
-$j_n\le g(n+1)$, giving the next step. In (a) the chosen set
-contains $B(g(n),g(n+1))$ by monotonicity, and in (b) it contains
-the factor kept from $\mathcal B_n$. This proves the lemma.
+In case~\textup{(a)}, simply set $j_n = g(n+1)$ for all $n \in \N$. In case~\textup{(b)}, for each $n \in \N$ let $\mathcal{B}_n$ be the family of all open intersections
+\[
+  \bigcap_{s \in E_{g(n)}} A(s, f(s)), \qquad f \colon E_{g(n)} \to \{0, \dots, g(n+1)\}.
+\]
+By distributivity of finite intersection over finite union, $\bigcup \mathcal{B}_n = B(g(n), g(n+1))$. For each $k \in \N$, let $\mathcal{C}_k$ consist of all intersections of $k+1$ open sets drawn from $k+1$ distinct families $\mathcal{B}_{n_0}, \dots, \mathcal{B}_{n_k}$. By the claim above, every point of $X$ lies in $\bigcup \mathcal{B}_n$ for infinitely many $n$, so each $\mathcal{C}_k$ is an open cover of $X$. Applying the Rothberger property to $(\mathcal{C}_k)_{k \in \N}$, select one member $W_k \in \mathcal{C}_k$ for each $k$ such that $\bigcup_{k \in \N} W_k = X$, together with its $k+1$ distinct indices and corresponding factors. Proceeding in order $k = 0, 1, 2, \dots$, at step $k$ only $k$ indices have been assigned previously, so at least one of the $k+1$ indices of $W_k$ is still unused; assign $W_k$ to such an index $n(k)$ and keep its factor $F_{n(k)} \in \mathcal{B}_{n(k)}$, which satisfies $W_k \subseteq F_{n(k)}$. For any $n \in \N$ not assigned to any $k$, choose an arbitrary $F_n \in \mathcal{B}_n$. Then $\bigcup_{n \in \N} F_n \supseteq \bigcup_{k \in \N} W_k = X$. Fixing a representing function $f_n \colon E_{g(n)} \to \{0, \dots, g(n+1)\}$ for each $F_n$, set $j_n = f_n(s_n)$ recursively along with $s_{n+1} = T(s_n, j_n)$.
+
+In both cases, an immediate induction shows that $s_n \in E_{g(n)}$ for all $n \in \N$: indeed $s_0 \in E_0 = E_{g(0)}$, and if $s_n \in E_{g(n)}$ then $g(n) \le g(n+1) - 1$ implies $s_n \in E_{g(n+1)-1}$, while $j_n \le g(n+1)$ yields $s_{n+1} = T(s_n, j_n) \in E_{g(n+1)}$. In case~\textup{(a)}, monotonicity of $A(s, \cdot)$ gives $B(g(n), g(n+1)) \subseteq \bigcup_{j \le g(n+1)} A(s_n, j) = A(s_n, j_n)$, so $\bigcup_{n \in \N} A(s_n, j_n) = X$ by the claim. In case~\textup{(b)}, $F_n \subseteq A(s_n, f_n(s_n)) = A(s_n, j_n)$ for every $n$, so again $\bigcup_{n \in \N} A(s_n, j_n) = X$.
 \end{proof}
 
-\begin{lemma}\label{relative}
-Let $X$ be strongly Choquet and let $A\subseteq X$ be nonempty.
-If $X$ is Menger, some nonempty relatively open $B\subseteq A$
-satisfies the following condition. For every open cover $\U$ of $X$
-there is a finite $\mathcal D\subseteq\U$ with
-$B\subseteq\cl{\bigcup\mathcal D}$. If $X$ is Rothberger, one
-can obtain this condition with a single member of each cover.
-\end{lemma}
+We now combine \cref{lem:adaptive} with a winning strong Choquet strategy to locate well-behaved relatively open pieces inside every nonempty subset of $X$.
 
-\begin{proof}
-Fix the selection size and a winning strong Choquet strategy for
-\two. Suppose the conclusion fails. At the start let $V=X$.
-Thereafter let $V$ be the interior of the latest Choquet reply.
-We keep $V\cap A$ nonempty. Choose an open cover for which no
-permitted selection has union with closure containing $V\cap A$.
-Pass to a countable subcover, enumerated with repetitions if needed.
-In the one-choice case let $A(s,j)$ be its $j$th member. In the
-finite case let $A(s,j)$ be the union of the first $j+1$ members.
-Here the state $s$ records the Choquet history. For each $j$ mark
-a point of $A$ in the open set
-\[
- V\setminus\cl{A(s,j)}
-\]
-and play this set with the mark. The strategy's reply again has
-interior meeting $A$ since it is a neighbourhood of the mark.
-Fix all these choices to obtain the transition function.
-
-By \cref{adaptive} some play has the sets $A(s_n,j_n)$ covering
-$X$. A point in every move of \one, guaranteed by the strong
-Choquet strategy, misses all these sets. This contradiction requires
-no assumption that the point belongs to $A$.
-\end{proof}
-
-\section{Reading the pieces}
-
-Call $X$ \emph{paracompact} if every open cover has a locally finite
-open refinement covering $X$. Thus each point has a neighbourhood
-meeting only finitely many refinement members. Recall that a regular
-Lindelöf space is paracompact. Indeed, given a cover in a nonempty
-space, take a countable open cover $(V_n)$ with each
-$\cl{V_n}\subseteq U_n$ for a member $U_n$ of the original cover.
-Regularity provides the small neighbourhoods and Lindelöfness thins
-them out. The open sets $U_n\setminus\bigcup_{i<n}\cl{V_i}$ cover,
-as is seen by taking the first $n$ with a given point in $\cl{V_n}$.
-Each $V_i$ misses every such set with $n>i$. The empty space is
-immediate.
-
-\begin{proposition}\label{compact}
-A paracompact strongly Choquet Menger space is $C$-scattered.
-\end{proposition}
-
-\begin{proof}
-Given a nonempty closed $A$, let $B$ be as in \cref{relative}.
-We prove compactness of $C=\cl B$. Take a cover of $C$ by ambient
-open sets, adjoin $X\setminus C$ and take a locally finite open
-refinement $\V$ covering $X$. The open sets meeting only finitely
-many members of $\V$ cover $X$. Finitely many of them have union
-$D$ with $B\subseteq\cl D$, hence $C\subseteq\cl D$. Each member
-of $\V$ meeting $C$ meets $D$, by openness. There are only finitely
-many such members, and each lies in a member of the original cover.
-\end{proof}
-
-Points are \emph{indistinguishable} if they belong to the same open
-sets. A space is $R_1$ if distinguishable points have disjoint open
-neighbourhoods. The \emph{Kolmogorov quotient} $q\colon X\to X_0$
-identifies indistinguishable points and has the quotient topology.
-The map is open since $q^{-1}(q(W))=W$ for open $W$.
-
-\begin{lemma}\label{quotient}
-$X_0$ is scattered if and only if every nonempty closed $A\subseteq X$
-has a nonempty relatively open part consisting of indistinguishable
-points.
-\end{lemma}
-
-\begin{proof}
-If $X_0$ is scattered, isolate a point of $q(A)$ in $q(A)$ and pull
-its isolating open set back to $X$. Conversely, the condition extends
-from nonempty closed sets to all nonempty sets. Apply it to the
-closure of a set and intersect the resulting part with the set,
-which it must meet. Given a nonempty $S\subseteq X_0$, apply the
-condition to $q^{-1}(S)$. The image of the resulting part is a
-relatively open singleton in $S$ by openness of $q$.
-\end{proof}
-
-\begin{proposition}\label{single}
-If $X$ is $R_1$, strongly Choquet and Rothberger, then $X_0$ is scattered.
-In particular a Hausdorff strongly Choquet Rothberger space is scattered.
-\end{proposition}
-
-\begin{proof}
-In each nonempty closed set take a part $B$ supplied by the
-one-choice case of \cref{relative}.
-There is a point $p$ such that $B\subseteq\cl U$ for every open
-neighbourhood $U$ of $p$. Otherwise choose at each point an open
-neighbourhood for which this fails. The resulting cover contradicts
-the choice of $B$. A point in $B$ distinguishable from $p$ would
-admit an open neighbourhood disjoint from one of $p$, which is
-impossible. Apply \cref{quotient}. In a Hausdorff space the
-indistinguishability classes are singletons.
-\end{proof}
-
-\section{An ordinal rank for the strong Choquet game}
-
-Let $\K$ be any family of subsets of $X$. Say that $X$ is
-\emph{scattered by $\K$} if every nonempty closed $A$ has a nonempty
-relatively open part contained in a member of $\K$.
-
-\begin{lemma}\label{rank}
-$X$ is scattered by $\K$ exactly when there is an ordinal-valued
-function $r$ on $X$ such that for each $x$ there are a neighbourhood
-$W_x$ of $x$ and a member $K_x\in\K$ satisfying
-\[
- y\in W_x,\quad r(y)\ge r(x) \quad\Longrightarrow\quad y\in K_x .
-\]
-\end{lemma}
-
-\begin{proof}
-Given the ranks, take $x$ of minimum rank in a nonempty closed set
-$A$. Then $A\cap\Int W_x$ works.
-
-For the converse let $\Phi(D)$ be the union of all open $W$ for
-which $W\subseteq D\cup K$ for some $K\in\K$. Define
-\[
- D_\alpha=\bigcup_{\beta<\alpha}\Phi(D_\beta).
-\]
-These open sets increase. Since $\Phi$ is monotone, the recursion
-gives $D_{\alpha+1}=\Phi(D_\alpha)$. At some ordinal the sequence
-stabilises, since a strict increase at every successor would give
-more distinct subsets of $X$ than exist. At a fixed point $D$,
-a nonempty closed complement would supply an open $W$ meeting the
-complement and satisfying $W\setminus D\subseteq K$ for a member
-$K$ of $\K$. Then $W\subseteq\Phi(D)=D$, a contradiction.
-For each $x$ take $r(x)$ least with $x\in\Phi(D_{r(x)})$. Choose
-$W_x$ witnessing this membership with $W_x\subseteq D_{r(x)}\cup K_x$.
-Every point of $D_{r(x)}$ has rank below $r(x)$, as required.
-\end{proof}
-
-\begin{proposition}\label{rankwin}
-Each of the following suffices for $X$ to be strongly Choquet.
+\begin{lemma}[Relatively open covering pieces]\label{lem:relative}
+Let $X$ be a strongly Choquet space and let $A \subseteq X$ be nonempty.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $X$ is regular and scattered by countably compact subsets.
-\item The Kolmogorov quotient of $X$ is scattered.
+  \item If $X$ is Menger, then there exists a nonempty relatively open subset $B \subseteq A$ such that for every open cover $\U$ of $X$, there is a finite subfamily $\mathcal{D} \subseteq \U$ with $B \subseteq \cl{\bigcup \mathcal{D}}$.
+  \item If $X$ is Rothberger, then there exists a nonempty relatively open subset $B \subseteq A$ such that for every open cover $\U$ of $X$, there is a single member $U \in \U$ with $B \subseteq \cl{U}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $A \ne \varnothing$, the space $X$ is nonempty. Fix a winning strategy $\sigma$ for \two\ in the strong Choquet game on $X$, and suppose towards a contradiction that the desired conclusion fails. Let $S$ be the set of all finite legal partial plays of the strong Choquet game in which \two\ follows $\sigma$ and the latest reply $V$ satisfies $\Int(V) \cap A \ne \varnothing$; include the empty play $s_0 \in S$, with associated region $V = X$.
+
+For each state $s \in S$ with latest reply $V$ (or $V = X$ if $s = s_0$), write $W_s = \Int(V)$. Then $W_s \cap A$ is a nonempty relatively open subset of $A$. By our assumption towards a contradiction, there exists an open cover $\U_s$ of $X$ such that no finite subfamily $\mathcal{D} \subseteq \U_s$ (in case~\textup{(a)}) or single member $U \in \U_s$ (in case~\textup{(b)}) has union whose closure contains $W_s \cap A$. Because $X$ is Menger (and hence Lindel\"of), $\U_s$ admits a countable subcover, which we enumerate as $(U(s, j))_{j \in \N}$, repeating members if finite. Set
+\[
+  A(s, j) \;=\;
+  \begin{cases}
+    \bigcup_{k \le j} U(s, k) & \text{in case~\textup{(a)},} \\[2pt]
+    U(s, j) & \text{in case~\textup{(b)}.}
+  \end{cases}
+\]
+Then $(A(s, j))_{j \in \N}$ is an open cover of $X$ (and is increasing in $j$ in case~\textup{(a)}), and by the choice of $\U_s$ we have $W_s \cap A \not\subseteq \cl{A(s, j)}$ for every $j \in \N$. Hence the open set $O(s, j) = W_s \setminus \cl{A(s, j)}$ meets $A$ and satisfies $O(s, j) \subseteq W_s \subseteq V$. Choose a marked point $x(s, j) \in O(s, j) \cap A$, let \one\ extend the play $s$ with the legal move $(x(s, j), O(s, j))$, and let $T(s, j)$ be the resulting partial play after \two\ answers according to $\sigma$. Since \two's reply is a neighbourhood of $x(s, j) \in A$, its interior meets $A$, so $T(s, j) \in S$.
+
+Applying \cref{lem:adaptive} yields a sequence $(j_n)_{n \in \N}$ and corresponding states $s_n$ such that $\bigcup_{n \in \N} A(s_n, j_n) = X$. The moves $(x(s_n, j_n), O(s_n, j_n))$ together with \two's replies under $\sigma$ form an infinite legal play of the strong Choquet game, so there exists a point $y \in \bigcap_{n \in \N} O(s_n, j_n)$. However, $O(s_n, j_n)$ is disjoint from $A(s_n, j_n)$ for every $n \in \N$, forcing $y \notin \bigcup_{n \in \N} A(s_n, j_n) = X$, a contradiction. Note that this argument requires no assumption that the witness point $y$ lies in $A$.
+\end{proof}
+
+\section{From covering properties to scattering}\label{sec:scattering}
+
+We next translate the relatively open pieces produced by \cref{lem:relative} into compactness and topological indistinguishability. Recall that a space $X$ is \emph{paracompact} if every open cover of $X$ has a locally finite open refinement covering $X$ (that is, every point has a neighbourhood meeting only finitely many members of the refinement). For completeness we include the standard verification that regular Lindel\"of spaces are paracompact.
+
+\begin{lemma}\label{lem:reg-lindelof-paracompact}
+Every regular Lindel\"of space is paracompact.
+\end{lemma}
+
+\begin{proof}
+The empty space is trivially paracompact, so assume $X \ne \varnothing$ and let $\U$ be an open cover of $X$. By regularity, each point of $X$ has an open neighbourhood whose closure is contained in some member of $\U$; by the Lindel\"of property, countably many of these open neighbourhoods cover $X$, yielding sequences $(V_n)_{n \in \N}$ of open sets and $(U_n)_{n \in \N}$ in $\U$ with $\cl{V_n} \subseteq U_n$ and $\bigcup_{n \in \N} V_n = X$. For each $n \in \N$, define the open set
+\[
+  W_n \;=\; U_n \setminus \bigcup_{i < n} \cl{V_i}.
+\]
+Clearly $W_n \subseteq U_n$. For any $x \in X$, let $n$ be the least index such that $x \in \cl{V_n}$; then $x \in \cl{V_n} \subseteq U_n$ and $x \notin \cl{V_i}$ for all $i < n$, so $x \in W_n$. Thus $\{W_n : n \in \N\}$ covers $X$. Moreover, for each $x \in X$, picking $i \in \N$ with $x \in V_i$ gives an open neighbourhood $V_i$ of $x$ disjoint from $W_n$ for every $n > i$, so the refinement $\{W_n : n \in \N\}$ is locally finite.
+\end{proof}
+
+\begin{proposition}\label{prop:compact-pieces}
+Every paracompact, strongly Choquet, Menger space is $C$-scattered.
+\end{proposition}
+
+\begin{proof}
+Let $A \subseteq X$ be nonempty and closed, and let $B \subseteq A$ be a nonempty relatively open subset supplied by \cref{lem:relative}\textup{(a)}. We show that $C = \cl{B}$ is compact. Let $\mathcal{W}$ be any cover of $C$ by open subsets of $X$. Then $\mathcal{W} \cup \{X \setminus C\}$ is an open cover of $X$, so by paracompactness it admits a locally finite open refinement $\V$ covering $X$.
+
+Let $\mathcal{O}$ be the family of all open subsets of $X$ that meet only finitely many members of $\V$. By local finiteness, $\mathcal{O}$ is an open cover of $X$. By the choice of $B$, there exist finitely many members of $\mathcal{O}$ whose union $D$ satisfies $B \subseteq \cl{D}$, and hence $C = \cl{B} \subseteq \cl{D}$. Because $D$ is a finite union of members of $\mathcal{O}$, it meets only finitely many members of $\V$. On the other hand, every open set $V \in \V$ that meets $C \subseteq \cl{D}$ must also meet $D$. Consequently, only finitely many members of $\V$ meet $C$; these finitely many sets cover $C$, and each is contained in some member of $\mathcal{W}$ (since it meets $C$, it cannot be contained in $X \setminus C$). Extracting one member of $\mathcal{W}$ for each yields a finite subcover of $C$.
+\end{proof}
+
+For the Rothberger case we work up to topological indistinguishability. Two points $x, y \in X$ are \emph{indistinguishable} if they belong to the same open subsets of $X$, and $X$ is an \emph{$R_1$ space} if every pair of distinguishable points admits disjoint open neighbourhoods. The \emph{Kolmogorov quotient} $q \colon X \to X_0$ identifies indistinguishable points and carries the quotient topology. Since every open set $W \subseteq X$ is a union of indistinguishability classes, $q^{-1}(q(W)) = W$, which shows that $q$ is an open continuous surjection.
+
+\begin{lemma}\label{lem:quotient}
+For any topological space $X$, the Kolmogorov quotient $X_0$ is scattered if and only if every nonempty closed subset $A \subseteq X$ has a nonempty relatively open subset consisting of mutually indistinguishable points.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $X_0$ is scattered, and let $A \subseteq X$ be nonempty and closed. Then $q(A)$ is nonempty, so it contains a point $z = q(a)$ isolated in $q(A)$; pick an open set $O \subseteq X_0$ with $O \cap q(A) = \{z\}$. Then $q^{-1}(O) \cap A$ is a nonempty relatively open subset of $A$ contained in $q^{-1}(\{z\})$, so all its points are mutually indistinguishable.
+
+Conversely, suppose the condition holds for all nonempty closed subsets of $X$. We observe first that it automatically holds for every nonempty subset $E \subseteq X$: applying the condition to $\cl{E}$ yields an open set $W \subseteq X$ meeting $\cl{E}$ (and hence meeting $E$) such that $W \cap \cl{E}$ consists of mutually indistinguishable points, whence $W \cap E$ is a nonempty relatively open subset of $E$ consisting of mutually indistinguishable points. Now let $S \subseteq X_0$ be nonempty, and apply this strengthened condition to $E = q^{-1}(S)$ to obtain an open set $W \subseteq X$ such that $W \cap q^{-1}(S)$ is nonempty and consists of mutually indistinguishable points. Because $q$ is open and $q(W \cap q^{-1}(S)) = q(W) \cap S$, the set $q(W) \cap S$ is a relatively open singleton in $S$, isolating its unique point in $S$. Thus $X_0$ is scattered.
+\end{proof}
+
+\begin{proposition}\label{prop:single}
+If $X$ is $R_1$, strongly Choquet, and Rothberger, then its Kolmogorov quotient $X_0$ is scattered. In particular, every Hausdorff, strongly Choquet, Rothberger space is scattered.
+\end{proposition}
+
+\begin{proof}
+Let $A \subseteq X$ be nonempty and closed, and let $B \subseteq A$ be a nonempty relatively open subset supplied by \cref{lem:relative}\textup{(b)}. We claim that there exists a point $p \in X$ such that $B \subseteq \cl{U}$ for every open neighbourhood $U$ of $p$. Indeed, if every $x \in X$ admitted an open neighbourhood $U_x$ with $B \not\subseteq \cl{U_x}$, then the open cover $\{U_x : x \in X\}$ would contradict the choice of $B$.
+
+Now let $b \in B$. If $b$ were distinguishable from $p$, then by the $R_1$ property there would exist disjoint open neighbourhoods $V$ of $b$ and $U$ of $p$; then $b \in V \subseteq X \setminus \cl{U}$, contradicting $b \in B \subseteq \cl{U}$. Hence every point of $B$ is indistinguishable from $p$, so all points of $B$ are mutually indistinguishable. By \cref{lem:quotient}, $X_0$ is scattered. When $X$ is Hausdorff, it is $R_1$ and $T_0$, so $q \colon X \to X_0$ is a homeomorphism and $X$ itself is scattered.
+\end{proof}
+
+\section{Ordinal ranks and winning Choquet strategies}\label{sec:rank}
+
+To reverse the implications of \cref{sec:scattering}, we introduce a unified notion of scattering relative to an arbitrary family $\K$ of subsets of $X$. We say that $X$ is \emph{scattered by $\K$} if every nonempty closed subset $A \subseteq X$ has a nonempty relatively open subset contained in some member of $\K$. In particular, every $C$-scattered space is scattered by its compact (and hence countably compact) subsets, and by \cref{lem:quotient} the Kolmogorov quotient $X_0$ is scattered if and only if $X$ is scattered by the family of sets of mutually indistinguishable points.
+
+\begin{lemma}[Ordinal rank characterisation]\label{lem:rank}
+Let $\K$ be a family of subsets of a topological space $X$. Then $X$ is scattered by $\K$ if and only if there exists an ordinal-valued function $r$ on $X$ such that for every $x \in X$, there exist a neighbourhood $W_x$ of $x$ and a set $K_x \in \K$ satisfying
+\[
+  y \in W_x \text{ and } r(y) \ge r(x) \quad\Longrightarrow\quad y \in K_x.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that such a rank function $r$ exists, and let $A \subseteq X$ be nonempty and closed. Choose a point $x \in A$ attaining the minimum value of $r$ on $A$. Then $\Int(W_x) \cap A$ is a nonempty relatively open subset of $A$, and every $y \in \Int(W_x) \cap A$ satisfies $y \in W_x$ and $r(y) \ge r(x)$, whence $y \in K_x \in \K$. Thus $X$ is scattered by $\K$.
+
+Conversely, suppose $X$ is scattered by $\K$. For any subset $D \subseteq X$, let $\Phi(D)$ denote the union of all open sets $W \subseteq X$ such that $W \subseteq D \cup K$ for some $K \in \K$. Then $\Phi(D)$ is open and $\Phi$ is monotone with respect to inclusion. Define an increasing transfinite sequence of open subsets $(D_\alpha)$ indexed by ordinals $\alpha$ via
+\[
+  D_\alpha \;=\; \bigcup_{\beta < \alpha} \Phi(D_\beta).
+\]
+By monotonicity of $\Phi$, we have $D_{\alpha+1} = \Phi(D_\alpha)$ for every ordinal $\alpha$. Since the sets $D_\alpha$ are subsets of $X$, there must exist an ordinal $\gamma$ such that $D_{\gamma+1} = D_\gamma$, that is, $\Phi(D_\gamma) = D_\gamma$ (otherwise $\alpha \mapsto D_\alpha$ would inject the proper class of ordinals into $\pow{X}$).
+
+We claim that $D_\gamma = X$. If the closed complement $A = X \setminus D_\gamma$ were nonempty, then because $X$ is scattered by $\K$ there would exist an open set $W \subseteq X$ meeting $A$ and a set $K \in \K$ with $W \cap A \subseteq K$. Then $W \subseteq D_\gamma \cup K$, so $W \subseteq \Phi(D_\gamma) = D_\gamma$, contradicting $W \cap A \ne \varnothing$.
+
+Thus $X = D_\gamma = \Phi(D_\gamma)$. For each $x \in X$, let $r(x)$ be the least ordinal $\alpha$ such that $x \in \Phi(D_\alpha)$. By definition of $\Phi(D_{r(x)})$, there exist an open neighbourhood $W_x$ of $x$ and a member $K_x \in \K$ such that $W_x \subseteq D_{r(x)} \cup K_x$. Every point $y \in D_{r(x)}$ belongs to $\Phi(D_\beta)$ for some $\beta < r(x)$ and therefore satisfies $r(y) \le \beta < r(x)$. Consequently, any $y \in W_x$ with $r(y) \ge r(x)$ must lie outside $D_{r(x)}$ and hence belong to $K_x$.
+\end{proof}
+
+A subset $K \subseteq X$ is \emph{countably compact} if every countable cover of $K$ by open subsets of $X$ (equivalently, relatively open subsets of $K$) has a finite subcover.
+
+\begin{proposition}\label{prop:rank-win}
+A topological space $X$ is strongly Choquet under either of the following conditions:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $X$ is regular and scattered by the family of countably compact subsets of $X$ (in particular, $X$ is regular and $C$-scattered);
+  \item the Kolmogorov quotient $X_0$ of $X$ is scattered.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-A set is countably compact if each countable open cover of it has
-a finite subcover. In case (a) use \cref{rank} with these sets.
-Answer $x_n,U_n$ by a closed neighbourhood $V_n$ of $x_n$ in
-$U_n\cap W_{x_n}$. Fix an inning $m$ at which the marks attain
-their minimum rank. All subsequent marks belong to $W_{x_m}$ and
-hence to $K_{x_m}$. They have a cluster point there. Indeed, if
-every point of $K_{x_m}$ had a relative neighbourhood missing a tail,
-the increasing relatively open sets obtained by removing the relative
-closures of the successive tails would cover $K_{x_m}$ with no
-finite subcover. Since each closed $V_n$ contains a tail, the cluster
-point belongs to every $V_n$ and therefore every $U_n$. In particular
-this proof applies to regular $C$-scattered spaces.
+If $X = \varnothing$, then \one\ has no legal first move and $X$ is vacuously strongly Choquet, so assume $X \ne \varnothing$.
 
-In case (b) use \cref{quotient,rank} with the sets of mutually
-indistinguishable points. Reply by $U_n\cap W_{x_n}$. At an inning
-$m$ of minimum rank the point $x_m$ and every later mark belong
-to $K_{x_m}$. They have the same neighbourhoods, so $x_m$ belongs
-to all later moves. It belongs to all earlier ones by nesting.
+In case~\textup{(a)}, apply \cref{lem:rank} to the family $\K$ of countably compact subsets of $X$ to obtain an ordinal rank $r$, neighbourhoods $W_x$, and countably compact sets $K_x$. Define a strategy for \two\ in the strong Choquet game by answering any move $(x_n, U_n)$ with a closed neighbourhood $V_n$ of $x_n$ contained in $U_n \cap W_{x_n}$, which exists by regularity. Consider any legal play $((x_n, U_n), V_n)_{n \in \N}$ following this strategy. Choose an inning $m \in \N$ at which the ordinal $r(x_m)$ attains its minimum value among $\{r(x_n) : n \in \N\}$. For every $n \ge m$, nesting gives $x_n \in U_n \subseteq V_m \subseteq W_{x_m}$, and minimality gives $r(x_n) \ge r(x_m)$, so $x_n \in K_{x_m}$.
+
+We claim that the sequence $(x_n)_{n \ge m}$ has a cluster point $z \in K_{x_m}$ (meaning every neighbourhood of $z$ contains $x_n$ for infinitely many $n$). Indeed, for each $k \ge m$ let $F_k$ be the relative closure in $K_{x_m}$ of the tail $\{x_n : n \ge k\}$. If no point of $K_{x_m}$ belonged to $\bigcap_{k \ge m} F_k$, then $\{K_{x_m} \setminus F_k : k \ge m\}$ would be an increasing countable cover of $K_{x_m}$ by relatively open sets with no finite subcover (as each $F_k$ contains $x_k \in K_{x_m}$), contradicting countable compactness of $K_{x_m}$. Pick $z \in \bigcap_{k \ge m} F_k$. For every $n \in \N$, the closed set $V_n$ contains the tail $\{x_k : k \ge \max(n, m)\}$ and hence contains $F_{\max(n, m)}$, so $z \in V_n \subseteq U_n$. Thus $z \in \bigcap_{n \in \N} U_n$, and \two\ wins. Every regular $C$-scattered space is scattered by compact (hence countably compact) subsets, so the parenthetical assertion follows.
+
+In case~\textup{(b)}, \cref{lem:quotient} shows that $X$ is scattered by the family $\K$ of sets of mutually indistinguishable points. Let $r$, $W_x$, and $K_x \in \K$ be given by \cref{lem:rank}, and let \two\ reply to $(x_n, U_n)$ with $V_n = U_n \cap W_{x_n}$. Along any legal play, choose $m \in \N$ minimising $r(x_m)$. Then for every $n \ge m$ we have $x_n \in V_m \subseteq W_{x_m}$ and $r(x_n) \ge r(x_m)$, so $x_n \in K_{x_m}$. Because $x_m$ and $x_n$ belong to $K_{x_m}$, they are indistinguishable and therefore have the exact same neighbourhoods; since $U_n$ is a neighbourhood of $x_n$, we get $x_m \in U_n$ for all $n \ge m$. For $n < m$, nesting gives $x_m \in U_m \subseteq U_n$. Hence $x_m \in \bigcap_{n \in \N} U_n$, and \two\ wins.
 \end{proof}
 
-\section{Induction on closed subsets}
+\section{Closed-set induction and winning covering strategies}\label{sec:induction}
 
-A space is \emph{countably metacompact} if each countable open cover
-has an open refinement covering the space such that each point lies
-in only finitely many refinement members. Paracompactness implies this
-condition.
+Recall that a space $X$ is \emph{countably metacompact} if every countable open cover of $X$ admits a point-finite open refinement covering $X$ (each point lies in only finitely many members of the refinement). In particular, every paracompact space is countably metacompact. The following induction principle on closed subsets of a Lindel\"of countably metacompact space is the engine behind both our covering strategies and the $G_\delta$ subcover theorem of \cref{sec:gdelta}.
 
-\begin{lemma}\label{induct}
-Suppose $X$ is Lindelöf and countably metacompact. Throughout the
-induction, closed means closed in $X$. Let $Q$ be a
-property of closed subsets satisfied by $\varnothing$ and by every
-closed subset covered by countably many closed sets with $Q$.
-Suppose that for every nonempty closed $A$ one can choose an open
-$W$ meeting $A$ with the following property.
-\begin{quote}
-Whenever $F$ is closed and $F\cap A\subseteq W$, it suffices for
-$Q(F)$ that $Q(C)$ hold for every closed $C\subseteq F\setminus A$.
-\end{quote}
+\begin{lemma}[Closed-set induction]\label{lem:induct}
+Let $X$ be a Lindel\"of, countably metacompact space, and let $Q$ be a property of closed subsets of $X$ satisfying the following conditions:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $Q(\varnothing)$ holds;
+  \item whenever a closed subset $F \subseteq X$ is covered by countably many closed subsets of $X$ satisfying $Q$, then $Q(F)$ holds;
+  \item for every nonempty closed subset $A \subseteq X$, there exists an open set $W \subseteq X$ meeting $A$ such that whenever $F \subseteq X$ is closed with $F \cap A \subseteq W$, if $Q(C)$ holds for every closed subset $C \subseteq F \setminus A$, then $Q(F)$ holds.
+\end{enumerate}
 Then $Q(X)$ holds.
 \end{lemma}
 
 \begin{proof}
-Call an open $U$ good if all closed sets contained in it have $Q$.
-The union of a chain of good open sets is good. Indeed, take
-a nonempty closed $F$ contained in this union. Lindelöfness gives
-a sequence $(U_i)$ of chain members covering $F$, by adding
-$X\setminus F$ to the cover and repeating members if necessary.
-The closed sets $E_n=F\setminus\bigcup_{i\le n}U_i$ decrease to the
-empty set. We can enlarge them to open sets $G_n$ with empty
-intersection. To see this, take a point-finite open refinement
-$\V$ of $(X\setminus E_n)_n$ covering $X$. Choose $i(V)$ with
-$V\subseteq X\setminus E_{i(V)}$ and put
-\[
- G_n=\bigcup\{V\in\V:i(V)>n\}.
-\]
-A refinement member containing a point of $E_n$ must have index
-greater than $n$. Each point belongs to only finitely many members,
-so eventually it lies outside $G_n$. Thus $F\setminus G_n$ are
-closed sets covering $F$, each contained in the largest of
-$U_0,\ldots,U_n$. They have $Q$, giving $Q(F)$.
+Call an open set $U \subseteq X$ \emph{good} if $Q(F)$ holds for every closed subset $F \subseteq X$ contained in $U$. Note that $\varnothing$ is good by~\textup{(1)}.
 
-By Zorn's lemma take a maximal good $U$. If $A=X\setminus U$ is
-nonempty, take $W$ as in the hypothesis. Every closed
-$F\subseteq U\cup W$ satisfies $F\cap A\subseteq W$, and its closed
-subsets missing $A$ lie in $U$. Thus $Q(F)$ holds. This makes
-$U\cup W$ good, contradicting maximality.
+We first show that the union $U_\infty = \bigcup \mathcal{C}$ of any nonempty chain $\mathcal{C}$ of good open sets (ordered by inclusion) is again good. Let $F \subseteq U_\infty$ be closed in $X$. If $F = \varnothing$, then $Q(F)$ holds by~\textup{(1)}. Assume $F \ne \varnothing$. Since $\mathcal{C} \cup \{X \setminus F\}$ is an open cover of the Lindel\"of space $X$ and $F \ne \varnothing$, we can extract a countable sequence $(U_i)_{i \in \N}$ in $\mathcal{C}$ covering $F$ (repeating members if finite). For each $n \in \N$, define the closed set
+\[
+  E_n \;=\; F \setminus \bigcup_{i \le n} U_i.
+\]
+The sets $E_n$ are decreasing with $\bigcap_{n \in \N} E_n = \varnothing$, so $(X \setminus E_n)_{n \in \N}$ is a countable open cover of $X$. By countable metacompactness, choose a point-finite open refinement $\V$ of $(X \setminus E_n)_{n \in \N}$ covering $X$. For each $V \in \V$, fix an index $i(V) \in \N$ such that $V \subseteq X \setminus E_{i(V)}$, and for each $n \in \N$ define the open set
+\[
+  G_n \;=\; \bigcup \bigl\{\, V \in \V : i(V) > n \,\bigr\}.
+\]
+We claim that $E_n \subseteq G_n$ for every $n \in \N$ and that $\bigcap_{n \in \N} G_n = \varnothing$. Indeed, for any $x \in E_n$, pick $V \in \V$ with $x \in V$; if $i(V) \le n$, then $E_n \subseteq E_{i(V)}$ would give $V \subseteq X \setminus E_{i(V)} \subseteq X \setminus E_n$, contradicting $x \in V \cap E_n$, so $i(V) > n$ and hence $x \in G_n$. Conversely, every $x \in X$ belongs to only finitely many $V \in \V$, so choosing $n$ larger than $i(V)$ for all $V \in \V$ containing $x$ ensures $x \notin G_n$.
+
+Consequently, the closed sets $F_n = F \setminus G_n$ ($n \in \N$) satisfy $\bigcup_{n \in \N} F_n = F \setminus \bigcap_{n \in \N} G_n = F$. Moreover, $E_n \subseteq G_n$ gives $F_n \subseteq F \setminus E_n \subseteq \bigcup_{i \le n} U_i$. Because $\mathcal{C}$ is a chain, the finite union $\bigcup_{i \le n} U_i$ equals its largest member among $U_0, \dots, U_n$, which is a good open set; hence $Q(F_n)$ holds for every $n \in \N$. Condition~\textup{(2)} therefore yields $Q(F)$, proving that $U_\infty$ is good.
+
+By Zorn's lemma, there exists a maximal good open set $U \subseteq X$. Suppose towards a contradiction that the closed set $A = X \setminus U$ is nonempty, and let $W \subseteq X$ be an open set meeting $A$ given by~\textup{(3)}. For any closed set $F \subseteq U \cup W$, we have $F \cap A \subseteq W$, and every closed subset $C \subseteq F \setminus A$ is contained in $U$ and hence satisfies $Q(C)$ because $U$ is good. By~\textup{(3)}, $Q(F)$ holds. Thus $U \cup W$ is a good open set strictly larger than $U$, contradicting maximality. Therefore $U = X$, and $Q(X)$ holds.
 \end{proof}
 
-\begin{proposition}\label{coverwin}
-In a Lindelöf countably metacompact space, \two\ has a winning
-Menger strategy if $X$ is $C$-scattered and a winning Rothberger
-strategy if $X_0$ is scattered.
+\begin{proposition}\label{prop:cover-win}
+Let $X$ be a Lindel\"of, countably metacompact space.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $X$ is $C$-scattered, then \two\ has a winning strategy in the Menger game on $X$.
+  \item If the Kolmogorov quotient $X_0$ of $X$ is scattered, then \two\ has a winning strategy in the Rothberger game on $X$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Call $F$ winnable if \two\ has a strategy against open covers of $X$
-ensuring that the selected sets cover $F$. The empty set is
-winnable. If countably many winnable sets cover $F$, assign each
-strategy a disjoint infinite subsequence of turns. Run each using
-only the covers on its own subsequence. This wins on $F$.
+Fix either the Menger game (in case~\textup{(a)}) or the Rothberger game (in case~\textup{(b)}). Call a closed subset $F \subseteq X$ \emph{winnable} if \two\ has a strategy against sequences of open covers of $X$ ensuring that the union of the selected sets contains $F$. We verify the hypotheses of \cref{lem:induct} for winnability.
 
-Apply \cref{induct} to winnability. Given a nonempty closed $A$,
-choose an open $W$ meeting it so that $W\cap A$ has compact closure
-in the Menger case, or consists of indistinguishable points in the
-Rothberger case by \cref{quotient}. If $F\cap A\subseteq W$,
-cover $W\cap A$ on the first turn. Take a finite subcover of its
-closure in the first case, or a member containing any one point of
-$W\cap A$ in the second. The part of $F$ left over is a closed
-subset of $F\setminus A$. The induction hypothesis provides a
-strategy to cover it in the remaining innings. Fixing one such
-continuation for each possible remainder gives a strategy.
+Condition~\textup{(1)} is immediate: any strategy covers $\varnothing$. For~\textup{(2)}, suppose a closed set $F \subseteq X$ is covered by countably many winnable closed subsets $(F_k)_{k \in \N}$. Partition $\N$ into pairwise disjoint infinite subsets $(I_k)_{k \in \N}$, and define a strategy for $F$ by playing a winning strategy for $F_k$ independently on the subsequence of innings indexed by $I_k$ (ignoring the covers played outside $I_k$). The selected sets from innings in $I_k$ cover $F_k$, so the full play covers $F$.
+
+For~\textup{(3)}, let $A \subseteq X$ be nonempty and closed. Choose an open set $W \subseteq X$ meeting $A$ such that $\cl{W \cap A}$ is compact in case~\textup{(a)}, or $W \cap A$ consists of mutually indistinguishable points in case~\textup{(b)} (using \cref{lem:quotient}). Let $F \subseteq X$ be closed with $F \cap A \subseteq W$, and assume every closed subset $C \subseteq F \setminus A$ is winnable. On inning $0$, when \one\ plays an open cover $\U_0$ of $X$, \two\ responds as follows:
+\begin{itemize}
+  \item in case~\textup{(a)}, select a finite subfamily $\V_0 \subseteq \U_0$ covering the compact set $\cl{W \cap A}$ (and set $O = \bigcup \V_0$);
+  \item in case~\textup{(b)}, fix a point $a \in W \cap A$ and select a single member $O \in \U_0$ containing $a$; since all points of $W \cap A$ are indistinguishable from $a$, we have $W \cap A \subseteq O$.
+\end{itemize}
+In either case, $O$ is open and contains $W \cap A \supseteq F \cap A$, so the remainder $C = F \setminus O$ is a closed subset of $X$ contained in $F \setminus A$. By hypothesis, $C$ is winnable; fixing one winning strategy $\tau_C$ for each possible closed remainder $C \subseteq F \setminus A$ and following $\tau_C$ from inning $1$ onwards defines a winning strategy for $F$. By \cref{lem:induct}, $X$ is winnable.
 \end{proof}
 
-\begin{proof}[Proof of \cref{main}]
-In either case (iii) implies (i) by playing the strategy against the
-given sequence. From (i) we get Lindelöfness and hence, by regularity,
-paracompactness. Now \cref{compact,single} give (ii). Conversely,
-under (ii) the space is countably metacompact, again by regularity
-and Lindelöfness. Apply \cref{rankwin,coverwin} to get (iii).
+We now assemble the proof of \cref{thm:main} and record its extension to countably metacompact $R_1$ spaces.
+
+\begin{proof}[Proof of \cref{thm:main}]
+In both parts, \textup{(iii)} $\implies$ \textup{(i)} (respectively, \textup{(iii$'$)} $\implies$ \textup{(i$'$)})\ holds because applying a winning strategy for \two\ to any given sequence of open covers yields winning selections.
+
+For \textup{(i)} $\implies$ \textup{(ii)}, every Menger space is Lindel\"of, hence paracompact by \cref{lem:reg-lindelof-paracompact}; \cref{prop:compact-pieces} then shows that $X$ is $C$-scattered. Likewise, if $X$ is regular Hausdorff, strongly Choquet, and Rothberger, then $X$ is Lindel\"of and \cref{prop:single} shows that $X$ is scattered, establishing \textup{(i$'$)} $\implies$ \textup{(ii$'$)}.
+
+For \textup{(ii)} $\implies$ \textup{(iii)}, a regular Lindel\"of space is paracompact by \cref{lem:reg-lindelof-paracompact} and hence countably metacompact. Combining \cref{prop:rank-win}\textup{(a)} and \cref{prop:cover-win}\textup{(a)} shows that $X$ is strongly Choquet and \two\ has a winning Menger strategy. In the Hausdorff Rothberger case, \textup{(ii$'$)} $\implies$ \textup{(iii$'$)} follows identically from \cref{lem:reg-lindelof-paracompact}, \cref{prop:rank-win}\textup{(b)}, and \cref{prop:cover-win}\textup{(b)} (since $X_0 \cong X$ is scattered).
 \end{proof}
 
-\begin{corollary}\label{Rone}
-In a countably metacompact $R_1$ space the following are equivalent.
+\begin{corollary}\label{cor:R1}
+Let $X$ be a countably metacompact $R_1$ space. The following conditions are equivalent:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $X$ is strongly Choquet and Rothberger.
-\item $X$ is Lindelöf and $X_0$ is scattered.
-\item $X$ is strongly Choquet and \two\ has a winning Rothberger strategy.
+  \item $X$ is strongly Choquet and Rothberger;
+  \item $X$ is Lindel\"of and the Kolmogorov quotient $X_0$ is scattered;
+  \item $X$ is strongly Choquet and \two\ has a winning strategy in the Rothberger game on $X$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-The forward implication uses \cref{single} and the constant-cover
-argument. The reverse construction in \cref{rankwin,coverwin}
-uses only the conditions in (ii) and countable metacompactness.
-A strategy supplies a selection.
+The implication \textup{(iii)} $\implies$ \textup{(i)} is immediate. Under~\textup{(i)}, $X$ is Lindel\"of (by repeating any given open cover) and $X_0$ is scattered by \cref{prop:single}, giving~\textup{(ii)}. Conversely, under~\textup{(ii)}, \cref{prop:rank-win}\textup{(b)} shows that $X$ is strongly Choquet and \cref{prop:cover-win}\textup{(b)} supplies a winning Rothberger strategy for \two, giving~\textup{(iii)}.
 \end{proof}
 
-\begin{example}\label{limits}
-The $T_1$ axiom, that singletons are closed, cannot replace $R_1$
-in \cref{Rone}, or regularity in the Menger part of \cref{main}.
+The following examples show that the $T_1$ separation axiom (closed singletons) is insufficient for both \cref{cor:R1} and the Menger part of \cref{thm:main}.
+
+\begin{example}\label{ex:limits}
+The $T_1$ axiom cannot replace $R_1$ in \cref{cor:R1}, nor can it replace regularity in the Menger equivalence of \cref{thm:main}.
 \end{example}
 
 \begin{proof}
-On an uncountable set take first the cofinite topology and then
-the cocountable topology. The nonempty open sets have respectively
-finite and countable complements, and all such sets are open.
-Both spaces are $T_1$. In either space every sequence of nonempty
-open sets has nonempty intersection, since their complements have
-countable union. Thus \two\ wins the strong Choquet game simply by
-returning each move unchanged. In the Rothberger game pick a nonempty
-member of the first cover, then cover the remaining points one at a
-time, making arbitrary choices once none remain.
+Let $X$ be an uncountable set, equipped first with the \emph{cofinite topology} (in which the nonempty open sets are precisely those with finite complement) and second with the \emph{cocountable topology} (in which the nonempty open sets are precisely those with countable complement). Both spaces are $T_1$.
 
-In the cofinite case this first choice leaves only finitely many
-points, so the space is compact and hence countably metacompact.
-Its Kolmogorov quotient is the space itself and has no isolated point.
-In the cocountable case the space is Menger by the Rothberger strategy,
-yet it fails to be $C$-scattered. Every nonempty open set is infinite
-and all compact sets are finite. Indeed, for a countably infinite
-subset $D$ of any infinite set the open sets
-$X\setminus(D\setminus\{d\})$, $d\in D$, cover the set and no
-finite subfamily does.
+In either topology, every countable sequence $(U_n)_{n \in \N}$ of nonempty open sets has nonempty intersection, because $\bigcup_{n \in \N} (X \setminus U_n)$ is countable while $X$ is uncountable. Consequently, \two\ wins the strong Choquet game simply by echoing every move of \one\ unchanged. Furthermore, \two\ has a winning strategy in the Rothberger game (and hence in the Menger game): on inning $0$, \two\ picks any nonempty member $U_0$ of $\U_0$. The complement $X \setminus U_0$ is countable; enumerating its points and selecting at each subsequent inning a member of the offered cover containing the next remaining point (making arbitrary choices once all points are covered) yields a winning Rothberger strategy.
+
+In the cofinite space, $X \setminus U_0$ is finite for every nonempty open $U_0$, so the space is compact and hence Lindel\"of and countably metacompact. Being $T_1$, its Kolmogorov quotient is $X$ itself, which has no isolated points because every nonempty open set is infinite; thus $X_0$ is not scattered, witnessing the failure of \cref{cor:R1} without $R_1$.
+
+In the cocountable space, $X$ is $T_1$, strongly Choquet, and strategically Rothberger (hence Menger), yet fails to be $C$-scattered. Indeed, every nonempty open subset of $X$ is uncountable, whereas every compact subset of $X$ is finite: if $K \subseteq X$ were infinite, picking a countably infinite subset $D \subseteq K$ would give an open cover $\{X \setminus (D \setminus \{d\}) : d \in D\}$ of $K$ with no finite subcover. Thus no nonempty open subset of $X$ has compact closure, witnessing the failure of \cref{thm:main} without regularity.
 \end{proof}
 
-\section{Countable subcovers from scattered pieces}
+\section{Countable subcovers of \texorpdfstring{$G_\delta$}{G-delta} families and Alster spaces}\label{sec:gdelta}
 
-A $G_\delta$ set is a countable intersection of open sets. We say
-$X$ is \emph{Alster} if every family of $G_\delta$ sets in $X$
-which covers each compact subset by finitely many members has a
-countable subfamily covering $X$. For regular Hausdorff spaces,
-Aurichi and Dias \cite{AurichiDias} showed that a winning Menger
-strategy for \two\ implies the Alster property. Together with
-\cref{coverwin} this gives the Alster conclusion below in that case.
-Induction on closed sets gives a direct proof with no separation condition.
+A subset of a topological space $X$ is a \emph{$G_\delta$ set} if it is a countable intersection of open subsets of $X$. Recall that $X$ is an \emph{Alster space} if every family of $G_\delta$ subsets of $X$ with the property that each compact subset of $X$ is covered by finitely many members of the family admits a countable subfamily covering $X$. As noted in the introduction, for regular Hausdorff spaces Aurichi and Dias~\cite{AurichiDias} proved that a winning Menger strategy for \two\ implies the Alster property, which together with \cref{prop:cover-win} yields the Alster conclusion in that setting. Closed-set induction (\cref{lem:induct}) yields a direct proof of a general $G_\delta$ subcover theorem requiring no separation axiom at all.
 
-\begin{theorem}\label{gdelta}
-If $X$ is Lindelöf, countably metacompact and scattered by a family
-$\K$ of $G_\delta$ sets, then countably many members of $\K$ cover
-$X$.
+\begin{theorem}\label{thm:gdelta}
+If $X$ is Lindel\"of, countably metacompact, and scattered by a family $\K$ of $G_\delta$ subsets of $X$, then countably many members of $\K$ cover $X$.
 \end{theorem}
 
 \begin{proof}
-In \cref{induct} let $Q(F)$ mean that countably many members of
-$\K$ cover $F$. The empty set and countable cover conditions are
-immediate. For nonempty closed $A$ choose an open $W$ meeting $A$
-with $W\cap A\subseteq K\in\K$. Write $K=\bigcap_n V_n$ with $V_n$
-open. For any closed $F$ with $F\cap A\subseteq W$, each
-$F\setminus V_n$ is closed and misses $A$. Combine their countable
-covers and add $K$.
+We apply \cref{lem:induct} to the property $Q(F)$ asserting that a closed subset $F \subseteq X$ is covered by countably many members of $\K$. Condition~\textup{(1)} is trivial (the empty subfamily covers $\varnothing$), and condition~\textup{(2)} holds because a countable union of countable subfamilies of $\K$ is countable.
+
+For condition~\textup{(3)}, let $A \subseteq X$ be nonempty and closed. Since $X$ is scattered by $\K$, there exist an open set $W \subseteq X$ meeting $A$ and a member $K \in \K$ such that $W \cap A \subseteq K$. Write $K = \bigcap_{n \in \N} V_n$ with each $V_n$ open in $X$. Let $F \subseteq X$ be any closed set satisfying $F \cap A \subseteq W$, and suppose $Q(C)$ holds for every closed subset $C \subseteq F \setminus A$. For each $n \in \N$, the set $C_n = F \setminus V_n$ is closed in $X$ and disjoint from $A$ (because $F \cap A \subseteq W \cap A \subseteq K \subseteq V_n$), so $Q(C_n)$ holds; choose a countable subfamily $\K_n \subseteq \K$ covering $C_n$. Since $F \subseteq K \cup \bigcup_{n \in \N} C_n$, the countable subfamily $\{K\} \cup \bigcup_{n \in \N} \K_n \subseteq \K$ covers $F$, establishing $Q(F)$. By \cref{lem:induct}, $Q(X)$ holds.
 \end{proof}
 
-\begin{corollary}
-Suppose $X$ is Lindelöf and countably metacompact.
+\begin{corollary}\label{cor:alster}
+Let $X$ be a Lindel\"of, countably metacompact space.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item If $X$ is $C$-scattered, then $X$ is Alster. In particular,
-every regular strongly Choquet Menger space is Alster.
-\item If $X$ is $C$-scattered and every compact subset is a $G_\delta$,
-then $X$ is a countable union of compact sets.
-\item If $X$ is scattered and every point is a $G_\delta$, then $X$
-is countable.
+  \item If $X$ is $C$-scattered, then $X$ is Alster. In particular, every regular strongly Choquet Menger space is Alster.
+  \item If $X$ is $C$-scattered and every compact subset of $X$ is a $G_\delta$ set, then $X$ is $\sigma$-compact (a countable union of compact subsets).
+  \item If $X$ is scattered and every singleton in $X$ is a $G_\delta$ set, then $X$ is countable.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-For (a), take all finite unions from the given family. These are
-$G_\delta$ sets, since
-$(\bigcap_n U_n)\cup(\bigcap_m V_m)=\bigcap_{n,m}(U_n\cup V_m)$.
-Each compact set is contained in such a union, so $C$-scattering
-allows us to apply \cref{gdelta}. Expand the countably many selected
-unions into their members. The particular case follows from
-\cref{main} and paracompactness of regular Lindelöf spaces.
-For (b) apply \cref{gdelta} to the compact subsets themselves.
-For (c) apply it to the singletons.
+For~\textup{(a)}, let $\mathcal{G}$ be a family of $G_\delta$ subsets of $X$ such that every compact subset of $X$ is covered by finitely many members of $\mathcal{G}$, and let $\K$ be the family of all finite unions of members of $\mathcal{G}$. Each member of $\K$ is a $G_\delta$ set, since finite unions distribute over countable intersections:
+\[
+  \Bigl(\bigcap_{n \in \N} U_n\Bigr) \cup \Bigl(\bigcap_{m \in \N} V_m\Bigr) \;=\; \bigcap_{n, m \in \N} (U_n \cup V_m).
+\]
+Because $X$ is $C$-scattered and every compact subset of $X$ is contained in a member of $\K$, $X$ is scattered by $\K$. By \cref{thm:gdelta}, countably many members of $\K$ cover $X$; expanding each of these finite unions into its constituents from $\mathcal{G}$ yields a countable subfamily of $\mathcal{G}$ covering $X$. The particular case for regular strongly Choquet Menger spaces follows from \cref{thm:main} and \cref{lem:reg-lindelof-paracompact}.
+
+For~\textup{(b)}, apply \cref{thm:gdelta} directly to the family $\K$ of all compact subsets of $X$. For~\textup{(c)}, apply \cref{thm:gdelta} to the family $\K$ of all singletons in $X$.
 \end{proof}
 
 \begin{thebibliography}{9}
 \bibitem{AurichiDias}
-L.~F. Aurichi and R.~R. Dias,
+L.\ F.\ Aurichi and R.\ R.\ Dias,
 \emph{Topological games and Alster spaces},
 \href{https://arxiv.org/abs/1306.5463}{arXiv:1306.5463} (2013).
 
 \bibitem{Encyclopedia}
-K.~P. Hart, J. Nagata and J.~E. Vaughan (eds.),
+K.\ P.\ Hart, J.\ Nagata, and J.\ E.\ Vaughan (eds.),
 \emph{Encyclopedia of General Topology}, Elsevier, Amsterdam, 2004,
 pp.~65, 253--254, 351, 439--441.
 
 \bibitem{Hurewicz}
-W. Hurewicz,
-\href{https://doi.org/10.1007/BF01216792}{\emph{Über eine Verallgemeinerung des Borelschen Theorems}},
-Math. Z. \textbf{24} (1926), 401--421.
+W.\ Hurewicz,
+\href{https://doi.org/10.1007/BF01216792}{\emph{\"Uber eine Verallgemeinerung des Borelschen Theorems}},
+Math.\ Z.\ \textbf{24} (1926), 401--421.
 
 \bibitem{Mezabarba}
-R.~M. Mezabarba,
+R.\ M.\ Mezabarba,
 \href{https://arxiv.org/abs/2102.12901}{\emph{Pointless proofs of the Menger and Rothberger games}},
-Topology Appl. \textbf{300} (2021), 107774.
+Topology Appl.\ \textbf{300} (2021), 107774.
 
 \bibitem{Pawlikowski}
-J. Pawlikowski,
+J.\ Pawlikowski,
 \href{https://doi.org/10.4064/fm-144-3-279-285}{\emph{Undetermined sets of point-open games}},
-Fund. Math. \textbf{144} (1994), 279--285.
+Fund.\ Math.\ \textbf{144} (1994), 279--285.
 
 \bibitem{Scheepers}
-M. Scheepers, \emph{Selection principles and Baire spaces},
+M.\ Scheepers, \emph{Selection principles and Baire spaces},
 \href{https://arxiv.org/abs/0711.1104}{arXiv:0711.1104} (2007).
 
 \bibitem{Yengulalp}
-L. Yengulalp, \emph{Coding strategies, the Choquet game, and domain
-representability}, Topology Appl. \textbf{202} (2016), 384--396.
+L.\ Yengulalp, \emph{Coding strategies, the Choquet game, and domain representability},
+Topology Appl.\ \textbf{202} (2016), 384--396.
 \href{https://doi.org/10.1016/j.topol.2016.02.003}{doi:10.1016/j.topol.2016.02.003}.
 \end{thebibliography}
+
 \end{document}

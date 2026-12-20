@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0191
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadRefinement.refinement_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  When the almost disjointness number equals the continuum, enumerate the positive
+  sets and choose for each a fresh member of the maximal almost disjoint family
+  meeting it infinitely. The intersections form the required refinement. CH gives
+  this cardinal equality.

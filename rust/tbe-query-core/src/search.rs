@@ -2013,8 +2013,50 @@ fn extract_universal_role_candidates(
     let mut conjuncts = Vec::new();
     collect_conjuncts(body, &mut conjuncts);
 
-    let mut out = Vec::new();
+    let has_req_bits =
+        req_pos.iter().any(|&w| w != 0) || req_neg.iter().any(|&w| w != 0);
+    let missing_bits = |sp_pos: &[u64], sp_neg: &[u64]| -> Option<u32> {
+        if !bits_match(sp_pos, sp_neg, req_pos, req_neg, false) {
+            return None;
+        }
+        let mut missing = 0u32;
+        for i in 0..req_pos.len() {
+            missing += (req_pos[i] & !sp_pos[i]).count_ones();
+            missing += (req_neg[i] & !sp_neg[i]).count_ones();
+        }
+        Some(missing)
+    };
+    let score_candidate = |expr: &SpaceExpr| -> Option<u32> {
+        if !has_req_bits {
+            return Some(0);
+        }
+        if let SpaceExpr::Named { id } = expr {
+            if let Some(&si) = kb.space_idx.get(id) {
+                let zfc_fit = missing_bits(&kb.space_pos_bits[si], &kb.space_neg_bits[si])?;
+                if zfc_fit == 0 || env.axioms.is_empty() {
+                    return Some(zfc_fit);
+                }
+            }
+        }
+        let mut probe = env.clone();
+        let sid = probe.intern_space(expr, kb);
+        if probe.check_consistency(kb).is_err() {
+            return None;
+        }
+        let (sp_pos, sp_neg) = probe.forced_bitmasks(sid, kb)?;
+        missing_bits(&sp_pos, &sp_neg)
+    };
+
+    let mut scored: Vec<(u32, usize, SpaceExpr)> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
+    let mut consider = |expr: SpaceExpr| {
+        if seen.insert(expr.clone()) {
+            if let Some(missing) = score_candidate(&expr) {
+                let idx = scored.len();
+                scored.push((missing, idx, expr));
+            }
+        }
+    };
 
     for conj in conjuncts {
         let Formula::Quant {
@@ -2108,6 +2150,12 @@ fn extract_universal_role_candidates(
                     continue;
                 }
 
+                let collapses_to_aleph0 = |b: &CardExpr, strict: bool| -> bool {
+                    strict
+                        && (matches!(b, CardExpr::Const { id } if id == "aleph1")
+                            || (is_continuum_expr(b) && env.axioms.contains("ch")))
+                };
+
                 match &law.universal_space {
                     UniversalSpacePattern::Named { id } => {
                         if let Some(&si) = kb.space_idx.get(id) {
@@ -2115,21 +2163,17 @@ fn extract_universal_role_candidates(
                                 .requires
                                 .iter()
                                 .all(|r| env.axioms.contains(r))
-                                || !bits_match(
-                                    &kb.space_pos_bits[si],
-                                    &kb.space_neg_bits[si],
-                                    req_pos,
-                                    req_neg,
-                                    false,
-                                )
                             {
                                 continue;
                             }
                         }
                         if let (Some(ref cf), Some(ref cb)) = (&law.card_func, &law.card_bound) {
                             let bounds = card_bounds.get(cf).map(|v| v.as_slice()).unwrap_or(&[]);
-                            let bound_ok = bounds.iter().any(|(b, _)| match cb.as_str() {
-                                "aleph0" => matches!(b, CardExpr::Const { id } if id == "aleph0"),
+                            let bound_ok = bounds.iter().any(|(b, strict)| match cb.as_str() {
+                                "aleph0" => {
+                                    matches!(b, CardExpr::Const { id } if id == "aleph0")
+                                        || collapses_to_aleph0(b, *strict)
+                                }
                                 "aleph1" => matches!(b, CardExpr::Const { id } if id == "aleph0" || id == "aleph1"),
                                 "c" => {
                                     matches!(b, CardExpr::Const { id } if id == "aleph0" || id == "aleph1")
@@ -2146,20 +2190,14 @@ fn extract_universal_role_candidates(
                                 continue;
                             }
                         }
-                        let expr = SpaceExpr::Named { id: id.clone() };
-                        if seen.insert(expr.clone()) {
-                            out.push(expr);
-                        }
+                        consider(SpaceExpr::Named { id: id.clone() });
                     }
                     UniversalSpacePattern::CountablePower { base } => {
                         if let Some(base_expr) = base_expr_from_spec(base) {
-                            let expr = SpaceExpr::Op {
+                            consider(SpaceExpr::Op {
                                 op: "countable-power".to_string(),
                                 args: vec![base_expr],
-                            };
-                            if seen.insert(expr.clone()) {
-                                out.push(expr);
-                            }
+                            });
                         }
                     }
                     UniversalSpacePattern::Power { base } => {
@@ -2173,26 +2211,20 @@ fn extract_universal_role_candidates(
                             continue;
                         };
                         for (b, strict) in bounds {
-                            // Under CH, a strict bound `< c` / `< 2^aleph_0` collapses to `<= aleph_0`:
-                            // try the tighter exponent `aleph_0` first!
-                            if *strict && is_continuum_expr(b) && env.axioms.contains("ch") {
-                                let tight = SpaceExpr::Power {
+                            // A strict bound `< aleph_1` (or `< c` / `< 2^aleph_0` under CH)
+                            // collapses to `<= aleph_0`: try the tighter exponent `aleph_0` first.
+                            if collapses_to_aleph0(b, *strict) {
+                                consider(SpaceExpr::Power {
                                     base: Box::new(base_expr.clone()),
                                     exp: Box::new(CardExpr::Const {
                                         id: "aleph0".to_string(),
                                     }),
-                                };
-                                if seen.insert(tight.clone()) {
-                                    out.push(tight);
-                                }
+                                });
                             }
-                            let expr = SpaceExpr::Power {
+                            consider(SpaceExpr::Power {
                                 base: Box::new(base_expr.clone()),
                                 exp: Box::new(b.clone()),
-                            };
-                            if seen.insert(expr.clone()) {
-                                out.push(expr);
-                            }
+                            });
                         }
                     }
                     UniversalSpacePattern::DiscreteParam => {
@@ -2202,14 +2234,19 @@ fn extract_universal_role_candidates(
                         let Some(bounds) = card_bounds.get(cf) else {
                             continue;
                         };
-                        for (b, _) in bounds {
-                            let expr = SpaceExpr::Family {
+                        for (b, strict) in bounds {
+                            if collapses_to_aleph0(b, *strict) {
+                                consider(SpaceExpr::Family {
+                                    family: "discrete-spaces".to_string(),
+                                    args: vec![CardExpr::Const {
+                                        id: "aleph0".to_string(),
+                                    }],
+                                });
+                            }
+                            consider(SpaceExpr::Family {
                                 family: "discrete-spaces".to_string(),
                                 args: vec![b.clone()],
-                            };
-                            if seen.insert(expr.clone()) {
-                                out.push(expr);
-                            }
+                            });
                         }
                     }
                 }
@@ -2217,5 +2254,6 @@ fn extract_universal_role_candidates(
         }
     }
 
-    out
+    scored.sort_by_key(|&(missing, idx, _)| (missing, idx));
+    scored.into_iter().map(|(_, _, expr)| expr).collect()
 }

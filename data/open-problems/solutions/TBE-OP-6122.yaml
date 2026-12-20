@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6122
+resolution: disproved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6122
+points: 120
+notes: >-
+  Every first-countable coherent locally compact Scott dcpo is sober.
+  Thin finite chains of arbitrarily high countable rank, and use greatest
+  ultrafilter limits to find upper bounds in each irreducible closed set.
+  This rules out the prescribed nonsobriety irrespective of the Baire property.

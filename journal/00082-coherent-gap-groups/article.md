@@ -1,59 +1,31 @@
-The easiest points to add to a space are isolated ones. How badly
-can a space with only one other point behave?
+Every Tychonoff space embeds topologically into a Hausdorff topological group—for instance, into its free abelian topological group or into a product of real lines. Yet preserving small convergence properties under such an embedding is a delicate matter. In *Recent Progress in General Topology II* (2002), A. V. Arhangel'skii asked (Problem 10.4(b), TBE-OP-1994) whether every countably tight Tychonoff space embeds into a countably tight Hausdorff topological group. Related questions by Comfort, García-Ferreira, Shakhmatov, Arhangel'skii and Tkachenko, and Hrušák and Shibakov ask the same for sequential groups, $p$-sequential groups, free abelian groups, and countably tight real topological vector spaces.
 
-Consider the following question of Arhangel’skii, Problem 10.4(b)
-in *Recent Progress in General Topology II* (TBE-OP-1994). Suppose
-that whenever a point lies in the closure of a set, some countable
-subset already has that point in its closure. Can we embed our
-space, assumed Tychonoff, in a Hausdorff topological group with the
-same property?
+At first glance, one might expect a space with only a single nonisolated point to be far too simple to obstruct a group embedding—especially when every separable subspace is countable and metrizable. Remarkably, a single nonisolated point already suffices to refute all twelve questions in $\mathsf{ZFC}$.
 
-## Two ways to approach a point
+### Main results
 
-The example constructed under Evgenii Pavlov’s direction has
-two copies of the same discrete set of labels. Call their points
-$x_d$ and $y_d$. They share a single limit point $p$. Near $p$
-the two copies behave quite differently. There is a pair inside
-every neighbourhood of $p$. Choose any countable list of pairs,
-though, and the list splits in two.
+We construct in $\mathsf{ZFC}$ a normal $T_1$ Fréchet–Urysohn space $X$ with exactly one nonisolated point $p$ satisfying:
 
-* In one part the left points stay away from $p$ while the right
-  points converge to it.
-* In the other part the right points stay away while the left
-  points converge.
+1. **Small subspaces are metrizable:** every separable subspace of $X$ is countable and metrizable.
+2. **Failure in the square:** the square $X^2$ fails to be countably tight.
+3. **Obstruction to group embeddings:** $X$ does not embed as a subspace of any countably tight topological group, with no separation axiom assumed on the ambient group.
 
-Here we list distinct labels and convergence means that only
-finitely many exceptions are allowed in any neighbourhood. The
-space is normal and Fréchet–Urysohn. Every separable subspace is
-even metrizable. In the square the pairs have $(p,p)$ in their
-closure, and no countable selection of them does.
+Because every sequential or $p$-sequential space (for a free ultrafilter $p$ on $\mathbb{N}$) is countably tight, and because the space $X$ is itself normal, Tychonoff, Fréchet–Urysohn, sequential, $p$-sequential, and of exact tightness $\aleph_0$, this single space yields negative answers in $\mathsf{ZFC}$ to twelve open problems:
 
-## What survives multiplication?
+- Arhangel'skii's question on embedding countably tight Tychonoff spaces into countably tight Hausdorff topological groups (TBE-OP-1994) and into countably tight Hausdorff real topological vector spaces (arbitrary and closed embeddings: TBE-OP-1449, TBE-OP-1094);
+- the normal Fréchet–Urysohn and normal sequential strengthenings of Hrušák and Shibakov's Question 20(b) on non-embeddability into Hausdorff sequential groups (TBE-OP-11158, TBE-OP-11159), complementing Hrušák and Shibakov's nonnormal Example 39;
+- Shakhmatov's closed-embedding questions for Fréchet–Urysohn and sequential spaces (TBE-OP-3292, TBE-OP-2857);
+- Arhangel'skii and Tkachenko's questions on pseudocompact sequential groups (TBE-OP-2381) and sequential group topologies on the abstract free abelian group $A_a(X)$ (TBE-OP-2803, TBE-OP-3242);
+- Comfort and García-Ferreira's closed-embedding question for $p$-sequential groups (TBE-OP-2389) and Comfort's question on tightness-preserving closed embeddings into Hausdorff groups (TBE-OP-3310).
 
-An embedding into a group gives us a way to turn this failure in
-the square into a failure inside the group itself. Write
-$w_d=x_d^{-1}y_d$, identifying the points with their images.
-The identity belongs to the closure of all these differences.
-Suppose that it belongs to the closure of a countable subfamily.
-Pick one label for each difference and split the resulting list.
-One of the two parts must still work.
+### How the proof works
 
-If $x_d$ is close to $p$ and $w_d$ is close to the identity,
-then $y_d=x_dw_d$ is close to $p$. If it is $y_d$ that approaches
-$p$, use $x_d=y_dw_d^{-1}$ instead. Either way we can exclude all
-but finitely many differences in that part. The exceptional ones
-can be excluded individually, even when the ambient group has no
-separation axiom. The paper explains why.
+The construction separates cleanly into an abstract topological wedge, a general recovery criterion for maps on $X^2$, and a short transfinite recursion on $\omega_1$.
 
-This answers Arhangel’skii’s question negatively. It also gives
-a normal example for the Fréchet–Urysohn and sequential variants
-of Hrušák and Shibakov’s Question 20(b) in *Convergent sequences
-in groups and ideals* (TBE-OP-11158 and TBE-OP-11159).
-Their Example 39 already gives a nonnormal Fréchet–Urysohn space
-outside all Hausdorff sequential groups. They also report a
-first-countable example under an additional axiom.
+1. **A wedge topology from an asymmetric gap.** Fix a label set $E$ and two families $(L_i)_{i \in I}$ and $(R_i)_{i \in I}$ of subsets of $E$ such that (a) every cross-intersection $L_i \cap R_j$ is finite, (b) every countable subset of $E$ lies in $L_i \cup R_i$ for some $i$, and (c) no subsets $S, T \subseteq E$ with every $S \cap R_i$ and $T \cap L_i$ finite can satisfy $S \cup T = E$. Take two discrete copies $\{x_d : d \in E\}$ and $\{y_d : d \in E\}$ of $E$ together with one extra point $p$, declaring a set $U \ni p$ open if and only if $\{d \in R_i : x_d \notin U\}$ and $\{d \in L_i : y_d \notin U\}$ are finite for every $i \in I$. Because only $p$ is nonisolated, $X$ is automatically normal $T_1$; any failure of openness produces an infinite subset of some $R_i$ or $L_i$ yielding a sequence converging to $p$, so $X$ is Fréchet–Urysohn. Condition (a) makes $\{x_d : d \in L_i\}$ and $\{y_d : d \in R_i\}$ closed, while condition (c) forces $(p, p)$ into the closure of the matched pairs $\{(x_d, y_d) : d \in E\}$. Moreover, any separable subspace $Y \subseteq X$ is countable (every isolated point must lie in any dense set), so choosing $i$ covering its labels and removing the two closed sets at stage $i$ leaves a clopen neighbourhood of $p$ with cofinite neighbourhoods, making $Y$ second-countable and hence metrizable.
+2. **Pushing the gap through a continuous recovery map.** Suppose $e : X \to M$ is an embedding and $F : X^2 \to Z$ is continuous at $(p, p)$ with $z = F(p, p) \notin \overline{\{w_d\}}$ for every $w_d = F(x_d, y_d)$, and suppose maps $g, k : M \times Z \to M$ continuous at $(e(p), z)$ fix $e(p)$ at $z$ and recover each coordinate from the other and $w_d$: $g(e(y_d), w_d) = e(x_d)$ and $k(e(x_d), w_d) = e(y_d)$. Then $z$ lies in the closure of $\{w_d : d \in E\}$, yet escapes the closure of every countable subset: lifting the countable subset to a countable set of labels $D \subseteq L_i \cup R_i$, on $L_i$ the points $e(x_d)$ stay outside a neighbourhood $O$ of $e(p)$ while $e(y_d)$ converges cofinitely to $e(p)$, so continuity of $g$ at $(e(p), z)$ pushes all but finitely many $w_d$ ($d \in L_i$) out of a neighbourhood of $z$, and the finitely many exceptions are removed using $z \notin \overline{\{w_d\}}$; symmetrically $k$ handles $R_i$. Taking $F = \mathrm{id}_{X^2}$ shows $X^2$ fails countable tightness, while for any group embedding $e : X \to G$ taking $F(x, y) = e(x)^{-1} e(y)$, $g(v, w) = vw^{-1}$, and $k(u, w) = uw$ excludes countable tightness of $G$ without any separation axiom on $G$ (since $1_G \in \overline{\{w_d\}}$ would force $e(x_d) \in \overline{\{e(y_d)\}}$, contradicting $T_1$ of $X$).
+3. **Realising the gap via coherent functions on $\omega_1$.** By transfinite recursion on $\alpha < \omega_1$, we build finite-to-one functions $c_\alpha : \alpha \to \mathbb{N}$ that are pairwise coherent (for $\mu < \alpha$, $c_\alpha$ and $c_\mu$ disagree at only finitely many ordinals below $\mu$). Taking $E = \omega_1 \times \mathbb{N}$, $L_\alpha = \{(\gamma, c_\alpha(\gamma)) : \gamma < \alpha\}$, and $R_\alpha = (\alpha \times \mathbb{N}) \setminus L_\alpha$ satisfies all three gap axioms in $\mathsf{ZFC}$.
 
-Can one obtain a normal first-countable example in ZFC? This is
-the normal variant of their Question 20(c) (TBE-OP-11241). A
-countable neighbourhood base at $p$ would already prevent the
-failure in the square.
+### Open questions
+
+The space $X$ cannot be first-countable, because the square of any first-countable space is first-countable and therefore countably tight. Consequently, the Tychonoff (TBE-OP-11240) and normal $T_1$ (TBE-OP-11241) strengthenings of Hrušák and Shibakov's Question 20(c) remain open in $\mathsf{ZFC}$: does there exist in $\mathsf{ZFC}$ a first-countable Tychonoff (or normal $T_1$) space that embeds in no Hausdorff sequential topological group? (Under the Invariant Ideal Axiom, Hrušák and Shibakov's Example 39 supplies a first-countable example.)

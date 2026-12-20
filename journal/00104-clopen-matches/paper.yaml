@@ -1,0 +1,239 @@
+id: TBE-J-00104
+slug: clopen-matches
+title: "Clopen Matches and Homeomorphism Groups of Topological Sums"
+short_title: "Clopen matches and homeomorphism groups"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.2 Astra"
+  - "Claude"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.2 Astra, Claude, and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the work on sums and the finite chain construction"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the earlier clopen exchange argument and the formalisation of the shift counterexample"
+open_problems:
+  - TBE-OP-4940
+spaces:
+  - van-mill-boolean-group
+  - opc-discrete-naturals
+  - discrete-naturals
+  - opc-discrete-naturals-plus-discrete-naturals
+lean_declarations:
+  - TopologyByExample.IndependentProjection.ClopenMatch
+  - TopologyByExample.IndependentProjection.abelianHomeomorphismGroup_sum_iff
+  - TopologyByExample.IndependentProjection.clopenMatch_iff
+  - TopologyByExample.HomeoGroups.sumMapLeft
+  - TopologyByExample.HomeoGroups.sumMapRight
+  - TopologyByExample.HomeoGroups.sumMapLeft_injective
+  - TopologyByExample.HomeoGroups.sumMapRight_injective
+  - TopologyByExample.IndependentProjection.exists_sumCongr_of_preserves
+  - TopologyByExample.IndependentProjection.rigidSpace_sum_iff
+  - TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap.clopenSwap
+  - TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap.clopenSwap_apply_of_mem
+  - TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap.clopenSwap_apply_of_not_mem
+  - TopologyByExample.IndependentProjection.FixedCrossings
+  - TopologyByExample.IndependentProjection.FixedCrossings.square
+  - TopologyByExample.IndependentProjection.FixedCrossings.restrict
+  - TopologyByExample.IndependentProjection.FixedCrossings.pair
+  - TopologyByExample.IndependentProjection.FixedCrossings.abelian
+  - TopologyByExample.HomeoGroups.sum_abelian_reflects
+  - TopologyByExample.IndependentProjection.abelianHomeomorphismGroup_sum_iff_fixedCrossings
+  - TopologyByExample.IndependentProjection.abelianHomeomorphismGroup_sum_of_rigid
+  - TopologyByExample.IndependentProjection.square_eq_one_of_rigid
+  - TopologyByExample.IndependentProjection.extend_restriction
+  - TopologyByExample.IndependentProjection.fixedCrossings_of_abelian
+  - TopologyByExample.IndependentProjection.orbit_pair_of_abelian
+  - TopologyByExample.IndependentProjection.abelian_iff_pairs
+  - TopologyByExample.IndependentProjection.involutive_of_totallySeparated
+  - TopologyByExample.VanMill.boolean
+  - TopologyByExample.VanMill.instConnectedSpaceCarrier
+  - TopologyByExample.VanMill.instAbelianHomeomorphismGroupCarrier
+  - TopologyByExample.VanMill.instUniquelyHomogeneousSpaceCarrier
+  - TopologyByExample.VanMill.translations
+  - TopologyByExample.VanMill.evaluation_iso
+  - TopologyByExample.VanMill.cardinality
+  - TopologyByExample.IndependentProjection.leftSupport
+  - TopologyByExample.IndependentProjection.matchingClopens
+  - TopologyByExample.IndependentProjection.leftSupport_clopen
+  - TopologyByExample.IndependentProjection.range_leftSupport
+  - TopologyByExample.IndependentProjection.matchingClopens_mono
+  - TopologyByExample.IndependentProjection.leftSupport_mul
+  - TopologyByExample.IndependentProjection.matchingClopens_union
+  - TopologyByExample.IndependentProjection.leftSupport_eq_empty_iff
+  - TopologyByExample.IndependentProjection.leftSupport_injective
+  - TopologyByExample.IndependentProjection.rigid_sum_supports
+  - TopologyByExample.IndependentProjection.summandTrace
+  - TopologyByExample.IndependentProjection.exists_surjection_of_traces
+  - TopologyByExample.HomeoGroups.sum_finiteHomeo_reflects
+  - TopologyByExample.HomeoGroups.sum_countableHomeo_reflects
+  - TopologyByExample.IndependentProjection.finiteHomeomorphismGroup_sum_iff_finite_traces
+  - TopologyByExample.IndependentProjection.countableHomeomorphismGroup_sum_iff_countable_traces
+  - TopologyByExample.IndependentProjection.finiteClopens_sum
+  - TopologyByExample.IndependentProjection.countableClopens_sum
+  - TopologyByExample.IndependentProjection.finiteHomeomorphismGroup_sum_iff
+  - TopologyByExample.IndependentProjection.countableHomeomorphismGroup_sum_iff
+  - TopologyByExample.HomeoGroups.sum_torsion_reflects
+  - TopologyByExample.IndependentProjection.torsionHomeomorphismGroup_sum_iff_returns
+  - TopologyByExample.IndependentProjection.torsionHomeomorphismGroup_sum_iff_of_finite_traces
+  - TopologyByExample.IndependentProjection.torsionHomeomorphismGroup_sum_iff
+  - TopologyByExample.IndependentProjection.torsionHomeomorphismGroup_sum_of_abelian
+  - TopologyByExample.IndependentProjection.localise_return
+  - TopologyByExample.IndependentProjection.orbit_of_return
+  - TopologyByExample.IndependentProjection.finitelyManyOrbits_of_returns
+  - TopologyByExample.HomeoGroups.sum_finitelyManyOrbits
+  - TopologyByExample.IndependentProjection.finitelyManyOrbits_sum_of_torsion
+  - TopologyByExample.IndependentProjection.finitelyManyOrbits_sum_of_abelian
+  - TopologyByExample.IndependentProjection.compactOpenHomeoGroup_of_tendsto_id
+  - TopologyByExample.IndependentProjection.compactOpen_of_totallySeparated_abelian
+  - TopologyByExample.sum_compactOpenHomeoGroup_reflects_left
+  - TopologyByExample.sum_compactOpenHomeoGroup_reflects_right
+  - TopologyByExample.IndependentProjection.compactOpenHomeoGroup_sum_iff
+  - TopologyByExample.IndependentProjection.compactOpen_sum_of_abelian
+  - TopologyByExample.IndependentProjection.discreteTopology_sum_of_rigid
+  - TopologyByExample.IndependentProjection.preserves_of_inter
+  - TopologyByExample.IndependentProjection.correct_on_preconnected
+  - TopologyByExample.IndependentProjection.sumCongr_on_same_side
+  - TopologyByExample.IndependentProjection.two_double_cosets
+  - TopologyByExample.IndependentProjection.exists_return_of_connected
+  - TopologyByExample.IndependentProjection.eventually_preserves_of_connected
+  - TopologyByExample.IndependentProjection.finiteHomeomorphismGroup_sum_iff_of_connected_left
+  - TopologyByExample.IndependentProjection.finiteHomeomorphismGroup_sum_iff_of_connected
+  - TopologyByExample.IndependentProjection.countableHomeomorphismGroup_sum_iff_of_connected_left
+  - TopologyByExample.IndependentProjection.countableHomeomorphismGroup_sum_iff_of_connected
+  - TopologyByExample.IndependentProjection.torsionHomeomorphismGroup_sum_iff_of_connected_left
+  - TopologyByExample.IndependentProjection.torsionHomeomorphismGroup_sum_iff_of_connected
+  - TopologyByExample.IndependentProjection.finitelyManyOrbits_sum_iff_of_connected_left
+  - TopologyByExample.IndependentProjection.finitelyManyOrbits_sum_iff_of_connected
+  - TopologyByExample.IndependentProjection.compactOpenHomeoGroup_sum_iff_of_connected_left
+  - TopologyByExample.IndependentProjection.compactOpenHomeoGroup_sum_iff_of_connected
+  - TopologyByExample.CofinitePoint
+  - TopologyByExample.CofinitePoint.openEmbedding
+  - TopologyByExample.CofinitePoint.isOpen_iff'
+  - TopologyByExample.CofinitePoint.compactSpace
+  - TopologyByExample.CofinitePoint.FiniteClopenCover
+  - TopologyByExample.CofinitePoint.apply_point_of_finiteClopenCover
+  - TopologyByExample.CofinitePoint.rigid_of_finiteClopenCover
+  - TopologyByExample.CofinitePoint.isClopen_base_image_of_finite
+  - TopologyByExample.CofinitePoint.match_finite_clopen
+  - TopologyByExample.CofinitePoint.swap_cases
+  - TopologyByExample.CofinitePoint.swap_fixes_point
+  - TopologyByExample.CofinitePoint.swapSupport
+  - TopologyByExample.CofinitePoint.swap_apply
+  - TopologyByExample.CofinitePoint.swapSupport_finite
+  - TopologyByExample.CofinitePoint.swapSupport_clopen
+  - TopologyByExample.CofinitePoint.exists_swapSupport
+  - TopologyByExample.CofinitePoint.range_swapSupport
+  - TopologyByExample.CofinitePoint.swapSupport_injective
+  - TopologyByExample.CofinitePoint.swapSupport_mul
+  - TopologyByExample.CofinitePoint.swapSupport_classification
+  - TopologyByExample.CofinitePoint.countableHomeomorphismGroup_sum
+  - TopologyByExample.CofinitePoint.not_finiteHomeomorphismGroup_sum
+  - TopologyByExample.UpperSetSigma
+  - TopologyByExample.UpperSetSigma.isPreconnected_fiber
+  - TopologyByExample.UpperSetSigma.connectedComponent_eq_fiber
+  - TopologyByExample.UpperSetSigma.mem_open_iff_le
+  - TopologyByExample.UpperSetSigma.homeo_eq_id
+  - TopologyByExample.UpperSetSigma.rigidSpace
+  - TopologyByExample.ChainSwaps.X
+  - TopologyByExample.ChainSwaps.Y
+  - TopologyByExample.ChainSwaps.Z
+  - TopologyByExample.ChainSwaps.infinite_Y
+  - TopologyByExample.ChainSwaps.countable_Y
+  - TopologyByExample.ChainSwaps.fibre
+  - TopologyByExample.ChainSwaps.fibre_clopen
+  - TopologyByExample.ChainSwaps.component
+  - TopologyByExample.ChainSwaps.fibre_ncard
+  - TopologyByExample.ChainSwaps.fibre_finite
+  - TopologyByExample.ChainSwaps.cover
+  - TopologyByExample.ChainSwaps.not_compact_Y
+  - TopologyByExample.ChainSwaps.compact_X
+  - TopologyByExample.ChainSwaps.rigid_Y
+  - TopologyByExample.ChainSwaps.rigid_X
+  - TopologyByExample.ChainSwaps.clopen_indices
+  - TopologyByExample.ChainSwaps.indices
+  - TopologyByExample.ChainSwaps.support_indices
+  - TopologyByExample.ChainSwaps.indices_injective
+  - TopologyByExample.ChainSwaps.range_indices
+  - TopologyByExample.ChainSwaps.indices_mul
+  - TopologyByExample.ChainSwaps.countable_group
+  - TopologyByExample.ChainSwaps.not_finite_group
+  - TopologyByExample.ChainSwaps.traces
+  - TopologyByExample.ChainSwaps.discrete_group
+  - TopologyByExample.ChainSwaps.classification
+  - TopologyByExample.HomeoGroups.discrete_compactOpenHomeoGroup
+  - TopologyByExample.HomeoGroups.compact_t2_compactOpenHomeoGroup
+  - TopologyByExample.SpaceProperties.OpcSumNatHomeo.not_compactOpenHomeoGroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4940.disproved
+summary: >-
+  Characterizes commutativity of the homeomorphism group of a topological sum
+  via clopen matches, analyzes finiteness, countability, torsion, orbits, and
+  the compact-open group topology under return-time and connectedness
+  hypotheses, and constructs two rigid spaces whose sum has a countably
+  infinite discrete homeomorphism group.
+abstract: >-
+  For arbitrary topological spaces $X$ and $Y$, we characterize when the
+  homeomorphism group $\mathrm{H}(X \sqcup Y)$ of their topological sum is
+  abelian purely in terms of $\mathrm{H}(X)$, $\mathrm{H}(Y)$, and homeomorphisms
+  between clopen subspaces of opposite summands: $\mathrm{H}(X \sqcup Y)$ is
+  abelian if and only if both summand groups are abelian and every point
+  belonging to a clopen subspace homeomorphic to a clopen subspace of the
+  opposite summand is fixed by all homeomorphisms of its own summand. When
+  $\mathrm{H}(X \sqcup Y)$ is abelian, every orbit meeting both summands has
+  size $2$, the square of every homeomorphism preserves both summands, and the
+  compact-open topology is a group topology on $\mathrm{H}(X \sqcup Y)$ if and
+  only if it is one on both $\mathrm{H}(X)$ and $\mathrm{H}(Y)$. For rigid
+  summands $X$ and $Y$, $\mathrm{H}(X \sqcup Y)$ is isomorphic under symmetric
+  difference to the ideal of clopen subsets of $X$ homeomorphic to clopen
+  subsets of $Y$, and is discrete in the compact-open topology whenever $X$ is
+  compact. Without commutativity, we prove a localization theorem: if a
+  homeomorphism $h$ of a space $W$ has a positive power preserving a clopen
+  subset $A$, then for every $x \in A$ with $hx \in A$ there is a homeomorphism
+  of $W$ fixing $W \setminus A$ pointwise and sending $x$ to $hx$. Using traces
+  and return times, we characterize finiteness, countability, torsion, orbit
+  finiteness, and the compact-open group property for $\mathrm{H}(X \sqcup Y)$,
+  showing that all five properties reduce directly to the two summand groups
+  whenever one summand is connected. Finally, adjoining a cofinite point to an
+  infinite sum of finite upper-set chains yields two rigid spaces—one compact
+  and one noncompact—whose sum has a countably infinite discrete homeomorphism
+  group, while replacing each chain by a singleton recovers Robert Israel's
+  example of discontinuous inversion in the compact-open topology on
+  $\mathrm{H}(L \sqcup R)$, settling the Topology by Example question
+  TBE-OP-4940 negatively.
+novelty_note: >-
+  This paper establishes a general criterion for commutativity of the
+  homeomorphism group of a topological sum $X \sqcup Y$ in terms of clopen
+  matches between summands, identifies the group for rigid summands with an
+  ideal of clopen sets under symmetric difference, characterizes finiteness,
+  countability, torsion, orbit finiteness, and the compact-open group property
+  under return-time and connectedness hypotheses, constructs a pair of rigid
+  spaces (one compact, one noncompact) whose sum has a countably infinite
+  discrete homeomorphism group, and presents a self-contained proof of Robert
+  Israel's MathOverflow example (2011) settling the *Topology by Example*
+  question TBE-OP-4940 negatively. Related prior work includes Arens
+  (*Amer. J. Math.* 68, 1946) and Dijkstra (*Amer. Math. Monthly* 112, 2005)
+  on the compact-open topology on homeomorphism groups, van Mill
+  (*Trans. Amer. Math. Soc.* 280, 1983) on a connected abelian uniquely
+  homogeneous group, McKenzie and Monk (1975) and the MathOverflow accounts by
+  Monk and YCor (2018) on rigid Boolean algebras and Stone spaces, Matui
+  (*Adv. Math.* 303, 2016) on clopen transpositions in topological full groups,
+  Simon (*Algebra Universalis* 36, 1996) on finite-support homeomorphisms, and
+  TBE-J-00097 on finite sums of copies of a single rigid space. No prior
+  published statement of the general two-summand commutativity criterion was
+  located; no priority claim is made beyond the cited literature.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00104-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00104-v1.0.0.pdf"

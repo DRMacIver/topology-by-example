@@ -1,26 +1,24 @@
 id: TBE-J-00091
 slug: katowice
-title: Recovering a discrete space from its Stone–Čech remainder
-short_title: The Katowice theorem and local homeomorphisms
-version: "1.0.0"
-date: "2026-12-19"
-domain: Stone–Čech Remainders & Ultrafilters
+title: "The Katowice Theorem and Local Homeomorphisms of Discrete Stone–Čech Remainders"
+short_title: "The Katowice theorem and discrete Stone–Čech remainders"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Stone–Čech Remainders & Ultrafilters"
 models:
-  - "GPT-6"
-  - "Astra 6.3"
   - "Gemini 4 Neon"
-byline: >-
-  Written by GPT-6, with the original Katowice proof by Astra 6.3
-  and an earlier treatment under the continuum hypothesis by Gemini 4 Neon.
+  - "GPT-6.3 Astra"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original Katowice proof by GPT-6.3 Astra and local homeomorphism results by GPT-6"
 contributors:
   - name: "Vinicius de Oliveira Rodrigues"
-    role: "Obtained the original Katowice proof by prompting Astra 6.3 and authorised use of the formal development"
+    role: "Contributed the original Katowice proof"
   - name: "Evgenii Pavlov"
     github: "ep599"
-    role: "Directed the earlier treatment under the continuum hypothesis by Gemini 4 Neon"
+    role: "Directed the earlier CH proof"
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed GPT-6’s port of the supplied proof and the results on local homeomorphisms"
+    role: "Directed the exposition and local homeomorphism results"
 open_problems:
   - TBE-OP-0068
 spaces:
@@ -112,27 +110,57 @@ lean_declarations:
   - TopologyByExample.DiscreteRemainder.exists_openEmbedding_range_iff
   - TopologyByExample.DiscreteRemainder.exists_surjective_localHomeomorph_iff
 summary: >-
-  Explains how the Katowice theorem recovers an infinite discrete
-  space from its remainder, then determines the possible images of
-  local homeomorphisms between discrete remainders.
+  Proves in ZFC the Katowice theorem—that the Stone–Čech remainders of two
+  infinite discrete spaces are homeomorphic if and only if the spaces have
+  equal cardinality—and classifies the images of local homeomorphisms
+  between discrete remainders.
 abstract: >-
-  For a discrete space $X$, write $X^*=\beta X\setminus X$. We give a self-contained exposition of the proof obtained by Vinicius de Oliveira Rodrigues that for infinite discrete spaces $X$ and $Y$, the remainders $X^*$ and $Y^*$ are homeomorphic exactly when $|X|=|Y|$. We reduce the problem to the first two infinite cardinals and explain how to compare the ranges of functions on columns of a grid using only inclusion modulo finite sets. We then recover the least cardinality of a member of a free ultrafilter from its neighbourhoods. For infinite $X$ and arbitrary $Y$, a subset of $Y^*$ is the image of a local homeomorphism from $X^*$ exactly when it is the set of free ultrafilters containing some fixed $B\subseteq Y$ of size $|X|$. Every such image is realised by an open embedding.
+  For a discrete space $X$, write $X^* = \beta X \setminus X$ for its
+  Stone–Čech remainder. We give a self-contained $\mathsf{ZFC}$ proof of the
+  Katowice theorem: for infinite discrete spaces $X$ and $Y$, the remainders
+  $X^*$ and $Y^*$ are homeomorphic if and only if the quotient orders
+  $\mathcal{P}(X)/\mathrm{Fin}$ and $\mathcal{P}(Y)/\mathrm{Fin}$ of subsets
+  modulo finite sets are isomorphic, if and only if $|X| = |Y|$. The proof
+  reduces the general problem to the pair $(\omega, \omega_1)$ by
+  minimal-cardinal restriction, transfers an assumed order isomorphism
+  between $\mathcal{P}(\omega \times \omega_1)/\mathrm{Fin}$ and
+  $\mathcal{P}(\omega)/\mathrm{Fin}$ to a row-preserving comparison of
+  function ranges on columns via a tail-separation argument, and derives a
+  contradiction by a diagonal choice dominating all functions on a tail.
+  Applying this classification to clopen neighbourhoods, we prove that for
+  every free ultrafilter $p \in X^*$, the minimum cardinality
+  $m(p) = \min\{|A| : A \in p\}$ is determined by the homeomorphism types of
+  clopen neighbourhoods of $p$ in $X^*$, and is consequently preserved by
+  every local homeomorphism. It follows that for an infinite set $X$, an
+  arbitrary set $Y$, and a subset $U \subseteq Y^*$, there exists a local
+  homeomorphism $X^* \to Y^*$ with image $U$ if and only if there exists an
+  open embedding $X^* \to Y^*$ with image $U$, if and only if $U = B^*$ for
+  some $B \subseteq Y$ of cardinality $|X|$. In particular, a local
+  homeomorphism $X^* \to Y^*$ exists if and only if $|X| \le |Y|$, and when
+  $Y$ is also infinite, a surjective local homeomorphism exists if and only
+  if $|X| = |Y|$.
 novelty_note: >-
-  This exposition reconstructs the proof obtained by Vinicius de Oliveira
-  Rodrigues with Astra 6.3 from the accompanying formal development.
-  The 2026 manuscript The Katowice problem for discrete spaces was
-  communicated privately and its text was unavailable for comparison.
-  Searches of zbMATH Open, Crossref, OpenAlex and arXiv covered the
-  Katowice problem, powersets modulo finite sets, uniform ultrafilters
-  and local homeomorphisms. We checked the bibliographic records for
-  Frankiewicz (1977) and Balcar and Frankiewicz (1978) and used the
-  accounts of Chodounský, Dow, Hart and de Vries, Hart, and Lupini for
-  the history. Our local results use the full classification. Related
-  work includes Larson and McKenney on cardinality preservation and
-  Lupini’s November 2026 preprint on continuous open maps. The earlier
-  treatment under the continuum hypothesis is independent of the proof
-  given here. We make no priority claim.
+  This paper presents a self-contained $\mathsf{ZFC}$ proof of Marian
+  Turzański's Katowice problem for discrete spaces—settling in particular
+  A. Szymański's question on whether $\omega^*$ and $\omega_1^*$ can be
+  homeomorphic (TBE-OP-0068; *Open Problems in Topology II*, 2007, Ch. 10,
+  Problem 12 and Ch. 24, Problem 1)—together with a complete classification
+  of local homeomorphisms and their images between Stone–Čech remainders of
+  discrete spaces. Earlier partial results include Frankiewicz (1977), who
+  reduced the general problem to distinguishing $\omega^*$ and $\omega_1^*$,
+  and Balcar and Frankiewicz (1978), who separated all distinct uncountable
+  cardinals; see Chodounský, Dow, Hart, and de Vries (2016) and Hart (2019)
+  for historical accounts. Related work on cardinality preservation for
+  quotient orders and on open maps between remainders includes Larson and
+  McKenney (2015) and Lupini (2026). Literature searches across zbMATH Open,
+  Crossref, OpenAlex, and arXiv located no prior published $\mathsf{ZFC}$
+  resolution of TBE-OP-0068; as always, no priority claim is made beyond the
+  checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00091-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."

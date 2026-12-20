@@ -1,0 +1,166 @@
+id: TBE-J-00099
+slug: mixed-powers
+title: "Prescribing the Tightness of Mixed Products of $\\omega$-Bounded Boolean Groups"
+short_title: "Tightness of mixed products"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+  - "GPT-6.2 Astra"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.3 Astra, Claude Opus 5.5, GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the mixed-product results and the earlier finite-power argument"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the pattern matrix and the square construction"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the earlier work on joins and eventually constant sequences"
+open_problems:
+  - TBE-OP-11254
+spaces: []
+lean_declarations:
+  - TopologyByExample.MixedPowers.exists_groups_all_products
+  - TopologyByExample.MixedPowers.exists_groups
+  - TopologyByExample.MixedPowers.exists_antichain
+  - TopologyByExample.MixedPowers.exists_pair
+  - TopologyByExample.MixedPowers.IsOmegaBoundedBoolean
+  - TopologyByExample.MixedPowers.mixed_mono
+  - TopologyByExample.MixedPowers.upper_locus
+  - TopologyByExample.MixedPowers.Detects
+  - TopologyByExample.MixedPowers.Blocks
+  - TopologyByExample.MixedPowers.alphabet
+  - TopologyByExample.MixedPowers.alphabet_nonempty
+  - TopologyByExample.MixedPowers.detects_of_le
+  - TopologyByExample.MixedPowers.kernel_blocks
+  - TopologyByExample.MixedPowers.detects_iff
+  - TopologyByExample.MixedPowers.finite_basis
+  - TopologyByExample.MixedPowers.exists_decode
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.Patterns
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_patterns
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.thin
+  - TopologyByExample.MixedPowers.column
+  - TopologyByExample.MixedPowers.match_points
+  - TopologyByExample.MixedPowers.fields
+  - TopologyByExample.MixedPowers.piece
+  - TopologyByExample.MixedPowers.piece_mono
+  - TopologyByExample.MixedPowers.compact_piece
+  - TopologyByExample.MixedPowers.subgroup
+  - TopologyByExample.MixedPowers.G
+  - TopologyByExample.MixedPowers.omegaBounded
+  - TopologyByExample.MixedPowers.Product
+  - TopologyByExample.MixedPowers.bits
+  - TopologyByExample.MixedPowers.closure_iff
+  - TopologyByExample.MixedPowers.powerBound
+  - TopologyByExample.MixedPowers.mixed_match
+  - TopologyByExample.MixedPowers.small_dense_set
+  - TopologyByExample.MixedPowers.hereditary_density_le
+  - TopologyByExample.MixedPowers.tightness_le
+  - TopologyByExample.MixedPowers.tightness_eq
+  - TopologyByExample.MixedPowers.tightness_eq_iff
+  - TopologyByExample.MixedPowers.padded_tightness
+  - TopologyByExample.OpenProblems.Solutions.PowerPadding.padded_omegaBounded
+  - TopologyByExample.MixedPowers.good_group
+  - TopologyByExample.MixedPowers.detection_value
+  - TopologyByExample.MixedPowers.product_le
+  - TopologyByExample.MixedPowers.finite_product_le
+  - TopologyByExample.MixedPowers.index_le
+  - TopologyByExample.MixedPowers.product_eq
+  - TopologyByExample.MixedPowers.multiplicities
+  - TopologyByExample.MixedPowers.multiplicities_ne_zero
+  - TopologyByExample.MixedPowers.regroup
+  - TopologyByExample.MixedPowers.Hits
+  - TopologyByExample.MixedPowers.product_threshold
+  - TopologyByExample.OpenProblems.Solutions.OkunevProduct.Egrp
+  - TopologyByExample.FrechetJoin.terms
+  - TopologyByExample.FrechetJoin.value
+  - TopologyByExample.FrechetJoin.coarse
+  - TopologyByExample.FrechetJoin.coarse_properties
+  - TopologyByExample.FrechetJoin.tested
+  - TopologyByExample.FrechetJoin.tested_embedding
+  - TopologyByExample.FrechetJoin.tested_continuous
+  - TopologyByExample.FrechetJoin.prescribe
+  - TopologyByExample.MixedPowers.tightness_of_open_quotient
+  - TopologyByExample.MixedPowers.tested_local
+  - TopologyByExample.MixedPowers.tested_open
+  - TopologyByExample.MixedPowers.tested_product
+  - TopologyByExample.MixedPowers.tested_product_all
+  - TopologyByExample.MixedPowers.read
+  - TopologyByExample.MixedPowers.read_onto
+  - TopologyByExample.MixedPowers.joined
+  - TopologyByExample.MixedPowers.joined_le
+  - TopologyByExample.MixedPowers.joined_le_iff
+  - TopologyByExample.MixedPowers.joined_empty
+  - TopologyByExample.MixedPowers.joined_union
+  - TopologyByExample.MixedPowers.joined_properties
+  - TopologyByExample.MixedPowers.label
+  - TopologyByExample.MixedPowers.selected
+  - TopologyByExample.MixedPowers.selected_tightness
+  - TopologyByExample.MixedPowers.joined_tightness
+  - TopologyByExample.MixedPowers.exists_join_spectrum
+  - TopologyByExample.OpenProblems.Solutions.FinitePowerJumps.exists_group
+  - TopologyByExample.OpenProblems.Solutions.FinitePowerJumps.cube_jump
+  - TopologyByExample.countablyCompactSpace_of_omegaBounded
+summary: >-
+  Realizes in ZFC every upward-closed set of nonzero finite-product
+  multiplicities above the tightness threshold $\mathfrak{c}^{++}$ by a finite
+  family of Hausdorff $\omega$-bounded Boolean groups, computes all arbitrary
+  products, and transfers the prescription to products of joins on a single
+  Boolean group.
+abstract: >-
+  For any finite family of nonempty topological spaces, the multiplicity
+  vectors whose corresponding finite products have tightness strictly greater
+  than a fixed infinite cardinal form an upward-closed subset of
+  $\mathbb{N}^I$ omitting $0$. At the threshold $\mu = \mathfrak{c}^{++}$, we
+  realize every such upper set in $\mathsf{ZFC}$ by a finite family of
+  nontrivial Hausdorff $\omega$-bounded Boolean topological groups: every
+  finite product in the upper set has tightness $\lambda = \mathfrak{c}^{+++}$,
+  while every remaining finite product with at least one factor has tightness
+  $\mu$. In particular, there exist two Hausdorff $\omega$-bounded Boolean
+  groups whose positive finite pure powers all have tightness $\mu$, whereas
+  every finite product involving both groups has tightness $\lambda$; taking a
+  single group also settles the higher-power jump problem
+  $t(G) = t(G^2) < t(G^3)$. The construction encodes the minimal elements of
+  the upper set into a finite-group alphabet and shows that tightness is
+  governed by whether separate additive maps into binary spaces distinguish
+  every allowed letter from zero, using a Shelah-style pattern coloring on
+  $\lambda \times \lambda$. We further determine the exact tightness of
+  arbitrary products of these groups and transfer the entire prescription to
+  products of joins of Hausdorff group topologies on a single Boolean group via
+  eventually constant sequences.
+novelty_note: >-
+  This paper realizes arbitrary upward-closed finite-product tightness loci at
+  the threshold $\mathfrak{c}^{++}$ by Hausdorff $\omega$-bounded Boolean
+  topological groups in $\mathsf{ZFC}$, including as a single-group special
+  case the higher-power tightness jump $t(G) = t(G^2) < t(G^3)$ posed in
+  TBE-J-00046 (TBE-OP-11254). The construction extends the Shelah-style pattern
+  coloring of TBE-J-00027 (adapting S. Shelah, *Ann. Pure Appl. Logic* 84
+  (1997), 153–174; arXiv:math/9609218) and the $\omega$-bounded square
+  construction of TBE-J-00046, while the transfer to products of joins on a
+  single Boolean group builds on the eventually constant sequence method of
+  TBE-J-00090. Related literature on tightness in products includes
+  Dissanayake and Willard (*Proc. Amer. Math. Soc.* 96, 1986), Malykhin and
+  Shakhmatov (*Acta Math. Hungar.* 60, 1992), Okunev (*Comment. Math. Univ.
+  Carolin.* 37, 1996; *Topology Proc.* 22, 1997), and D. B. Shakhmatov's
+  Problem L8 in E. Pearl (ed.), *Problems from Topology Proceedings* (2003;
+  arXiv:math/0312456). No prior published $\mathsf{ZFC}$ realization of
+  arbitrary upper sets of mixed-product tightness thresholds for
+  $\omega$-bounded groups was located in our literature checks; as always, no
+  priority claim is made beyond the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00099-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00099-v1.0.0.pdf"

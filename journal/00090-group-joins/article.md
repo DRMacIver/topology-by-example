@@ -1,64 +1,25 @@
-A sequence can approach a point in one topology and miss it completely
-in another. Suppose each topology lets you approach any prescribed point
-of a closure by a sequence. If the point stays in the closure when you
-require **both** sets of neighbourhood conditions at once, can you find a
-sequence that works for both?
+Given two Hausdorff group topologies $\tau_1$ and $\tau_2$ on the same group $K$, their *join* $\tau_1 \vee \tau_2$ is the coarsest topology containing both—which is automatically a Hausdorff group topology. Even if each topology is well-behaved on its own, convergence in the join requires simultaneous convergence in both topologies, raising a natural stability question posed by A. V. Arhangel'skii and M. G. Tkachenko in *Topological Groups and Related Structures* (2008, Open Problem 1.6.1, p. 61): must the join of two Hausdorff group topologies preserve the Fréchet–Urysohn property (TBE-OP-1116), sequentiality (TBE-OP-1912), or countable tightness (TBE-OP-1488)?
 
-This is the Fréchet–Urysohn part of Arhangel’skii and Tkachenko’s
-Open Problem 1.6.1 for Hausdorff group topologies, TBE-OP-1116.
-Even if the two topologies are carried to one another by a group
-automorphism, there need not be a sequence. There need not even be
-a countable subset witnessing the closure.
+Because the diagonal embedding of $(K, \tau_1 \vee \tau_2)$ into $(K, \tau_1) \times (K, \tau_2)$ is a topological group embedding, any positive preservation theorem for products would resolve the join problem affirmatively—yet products of Fréchet–Urysohn or countably tight groups can fail badly. Passing in the reverse direction, from a pathological product $G \times G$ back to a join of two topologies on a *single* group, requires encoding two independent copies of $G$ on one underlying group without destroying the Fréchet–Urysohn property of either topology individually.
 
-## A sequence with two kinds of evidence
+### Main results
 
-Consider a sequence of letters in an abelian group $L$ that eventually
-becomes constant. There are two ways to examine it.
+In this paper we answer all three clauses of Arhangel'skii and Tkachenko's Open Problem 1.6.1 negatively in $\mathsf{ZFC}$ via a single, maximally large family of topologies: **for every uncountable cardinal $\kappa$, there exist an abelian group $K$ of cardinality $\kappa$ and a family $(\tau_A)_{A \subseteq I}$ of $2^\kappa$ mutually isomorphic Hausdorff Fréchet–Urysohn $\alpha_1$ group topologies on $K$ (indexed by subsets of a set $I$ of size $\kappa$) with the following properties:**
 
-* Ask for the exact letters in finitely many positions.
-* Take the eventual letter $\ell$, apply a homomorphism $h:L\to G$,
-  and ask for $h(\ell)$ to lie in an open set of $G$.
+1. **Common first-countable base and full symmetry.** All $2^\kappa$ topologies refine a single first-countable Hausdorff group topology $\sigma$ on $K$, and for any $A, B \subseteq I$, there is a group automorphism of $K$ carrying $\tau_A$ onto $\tau_B$.
+2. **Complete independence of joins.** For any two subfamilies $\mathcal{S}, \mathcal{T} \subseteq \mathcal{P}(I)$, their joins satisfy $\bigvee_{A \in \mathcal{S}} \tau_A \subseteq \bigvee_{A \in \mathcal{T}} \tau_A$ if and only if $\mathcal{S} \subseteq \mathcal{T}$. In particular, $(\tau_A)_{A \subseteq I}$ is an antichain of size $2^\kappa$, and its $2^{2^\kappa}$ joins embed the power set $(\mathcal{P}(\mathcal{P}(I)), \subseteq)$ into the lattice of group topologies on $K$.
+3. **Uniform collapse of tightness across every join of two or more topologies.** Whenever $A \neq B$ and $t$ is *any* topology on $K$ (not necessarily a group topology) lying between $\tau_A \vee \tau_B$ and the full join $\bigvee_{C \subseteq I} \tau_C$, the space $(K, t)$ fails to have countable $o$-tightness—and therefore has uncountable tightness, is not sequential, and is not Fréchet–Urysohn.
+4. **Sharpness of the cardinality.** On any set of cardinality $\kappa$, no family of topologies with distinct subfamily joins can have more than $2^\kappa$ members, and whenever $\kappa^{\aleph_0} = \kappa$ there are at most $2^\kappa$ sequential topologies on $K$ altogether (a bound attained by our family for every uncountable $\kappa$ with $\kappa^{\aleph_0} = \kappa$).
 
-The first kind of question alone gives a first-countable Hausdorff
-topology. All the letters together determine the eventual value.
-Yet after **any finite** inspection, that value is still completely
-free. This is why the second kind of question makes such a difference.
+### How the construction works
 
-Take $G$ from [the paper on Fréchet–Urysohn group squares](https://topologybyexample.com/journal/00017/).
-It is Fréchet–Urysohn and its square fails countable tightness.
-Adding any one test $h$ to the finite inspections preserves the
-Fréchet–Urysohn property. The resulting space sits inside a product
-of $G$ with a first-countable space.
+The construction converts the $\mathsf{ZFC}$ Fréchet–Urysohn $\alpha_1$ topological group $G$ from [TBE-J-00017](https://topologybyexample.com/journal/00017/)—whose square $G \times G$ fails to have countable $o$-tightness—into an independent family of isomorphic topologies on a single group $K = E(L)$:
 
-## Making each pair see a square
+1. **Eventually constant sequences.** Given an abelian group $L$, let $E(L)$ be the group of all pairs $(\ell, s)$ where $s \in L^{\mathbb{N}}$ is a sequence eventually equal to $\ell \in L$. Equipping $L$ with the discrete topology $L_d$, the projection $(\ell, s) \mapsto s$ induces a common first-countable Hausdorff group topology $\sigma$ on $E(L)$: every finite initial segment of $s$ is controlled, yet the eventual value $\ell$ remains completely free after any finite inspection.
+2. **One homomorphic test preserves Fréchet–Urysohn and $\alpha_1$.** For any group homomorphism $h : L \to G$, the topology $\tau(h)$ induced by the embedding $(\ell, s) \mapsto (h(\ell), s)$ into $G \times L_d^{\mathbb{N}}$ refines $\sigma$. Because the product of a Hausdorff Fréchet–Urysohn group with a first-countable space is Fréchet–Urysohn, and because countably based neighbourhood traces pass to finite products and yield the $\alpha_1$ property, every $\tau(h)$ is Hausdorff, Fréchet–Urysohn, and $\alpha_1$.
+3. **Finite interpolation via tag-indexed direct sums.** Take $L = G \times \bigoplus_{(P, N) \in \mathcal{D}} G$, where $\mathcal{D}$ consists of all pairs $(P, N)$ of finite subsets of $I$. A subset $A \subseteq I$ *accepts* $(P, N)$ if $P \subseteq A$ and $N \cap A = \emptyset$, and the test homomorphism $h_A(g, v) = g + r_A(v)$ adds the first coordinate $g$ to the finite sum $r_A(v)$ of the entries of $v$ at all pairs accepted by $A$. Given any finite list of distinct subsets of $I$, each member $A$ can be isolated from all others by a single tag $(P_A, N_A)$, allowing us to prescribe finitely many test values $h_A(\ell)$ and finitely many sequence entries $s_n$ completely independently. Meanwhile, shearing the first coordinate of $L$ by $r_A(v) - r_B(v)$ lifts to a group automorphism of $E(L)$ conjugating $\tau_A$ onto $\tau_B$.
+4. **Open projections onto $G \times G$ and recovery of subfamilies.** For any distinct $A, B \subseteq I$ and any intermediate topology $t$ with $\tau_A \vee \tau_B \subseteq t \subseteq \bigvee_{C \subseteq I} \tau_C$, the pair map $(\ell, s) \mapsto (h_A(\ell), h_B(\ell))$ from $(E(L), t)$ to $G \times G$ is continuous by the lower inclusion and surjective and *open* by the upper inclusion together with finite interpolation: inside any basic neighbourhood of the full join (which constrains only finitely many tests and finitely many sequence coordinates), the values at $A$ and $B$ vary freely over their allowed open sets while all other constrained tests remain fixed. Since countable $o$-tightness passes to continuous open surjections and fails in $G \times G$, it fails in $(E(L), t)$. The same interpolation argument shows that $h_A$ is continuous in a join $\bigvee_{C \in \mathcal{S}} \tau_C$ if and only if $A \in \mathcal{S}$, establishing complete independence.
 
-To get many tests, label them by subsets of a set $I$. A letter has
-a free coordinate in $G$ and finitely many additional contributions.
-Each contribution has a finite list of elements of $I$ required to be
-present and another list required to be absent. The test for $A$
-adds the contributions whose requirements $A$ meets to the free coordinate.
+### Why the family is maximal
 
-In a finite list of distinct tests we can single out any one of them.
-For each rival, choose a point where the two subsets differ and require
-the answer given by the chosen test. A contribution with these
-requirements changes just that one answer on the list.
-
-Now keep two distinct tests. The **join** is the topology generated
-by their two topologies. The pair of answers maps the group continuously
-and openly onto $G\times G$. Even if we keep many more tests, each
-neighbourhood contains a basic one restricting only finitely many
-answers and sequence entries. Within this smaller neighbourhood we
-can vary the chosen pair independently over the two allowed open sets.
-So the map stays open, and the failure of countable tightness in
-the square remains visible.
-
-For each uncountable $\kappa$ this gives a group of size $\kappa$
-carrying $2^\kappa$ isomorphic topologies. Every subfamily can be recovered from its join.
-To tell whether a test was included, ask whether its answer depends
-continuously on the sequence.
-
-There is also a short reason why the family cannot be larger. Removing
-any one topology changes the join, so that topology contributes an open
-set missing from the join of all the others. No two members can use the
-same set. We have used as many topologies as there are subsets of the
-group.
+If a family of topologies on a set $K$ of cardinality $\kappa$ has the property that every distinct subfamily yields a distinct join, then removing any single member $\tau_i$ must strictly weaken the full join, so $\tau_i$ contains an open set $U_i \subseteq K$ missing from the join of all other members. No two members can pick the same set $U_i$, since $U_i$ belongs to the join with any other member omitted. Thus the family injects into $\mathcal{P}(K)$ and has cardinality at most $2^\kappa$—precisely the cardinality achieved by our construction for every uncountable $\kappa$.

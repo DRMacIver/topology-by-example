@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0385
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ShiftNonCH.not_shiftConjugateToInverseInAut_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The formal statement includes failure of CH as a conjunct, so CH alone gives
+  the negative consistency direction. This says nothing about conjugacy of the
+  shift to its inverse in models where CH fails.

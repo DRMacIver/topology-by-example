@@ -411,6 +411,14 @@ class OpenProblemEntry:
         return self.state == "half"
 
     @property
+    def remaining_consistency_target(self) -> str:
+        """The model still needed to complete a split consistency proof."""
+        if not self.is_half_solved:
+            return ""
+        outcome = "fails" if "consistent" in self.known_sides else "holds"
+        return f"a model in which the statement {outcome}"
+
+    @property
     def is_merged(self) -> bool:
         return self.state == "merged"
 
@@ -1816,11 +1824,11 @@ def format_agent_prompt(
             follow_up_line = f"- **Follow-up to**: `{entry.follow_up_to}`\n"
     half_line = ""
     if entry.is_half_solved:
-        known = " and ".join(SIDE_LABELS[a.side].lower() for a in entry.half_awards)
+        known = "The statement" if "consistent" in entry.known_sides else "Its negation"
         half_line = (
-            f"- **Half solved**: already shown {known} ({entry.paid} points paid); a proof of the "
-            "other direction's consistency, or a ZFC proof or refutation, completes it for the "
-            f"remaining {entry.remaining_points} points.\n"
+            f"- **Half solved**. {known} is consistent with ZFC ({entry.paid} points paid). "
+            f"Certify {entry.remaining_consistency_target}, or prove or refute the statement "
+            f"in ZFC, for the remaining {entry.remaining_points} points.\n"
         )
     research = f"## Literature search\n\n{entry.literature_search}\n\n" if entry.literature_search else ""
     model_line = ""
@@ -1872,15 +1880,13 @@ def format_agent_prompt(
         "## Instructions\n\n"
         "1. First inspect the target definition and all referenced predicates in "
         "`lean/TopologyByExample/OpenProblems/Definitions.lean`, `DefinitionsExt.lean`, and "
-        f"`{entry.lean_file}`. Do NOT edit or weaken the target statement (if you find a genuine "
-        "formalization bug or vacuity, report it in an issue/PR instead of silently changing it; "
-        "if the statement faithfully matches the printed source but is trivially settled because "
-        "an apparently intended hypothesis was omitted, a verified resolution of the printed "
-        "statement still earns full credit, and you should note the natural follow-up hypothesis "
-        "in your PR so a follow-up problem can be added if it remains interesting).\n"
+        f"`{entry.lean_file}`. Do NOT edit or weaken the target statement. Verified full and "
+        "half resolutions earn the usual credit even if the catalogue differs from the source. "
+        "Explain any mismatch or vacuous premise in the award notes and identify any corrected "
+        "question that needs a separate follow-up.\n"
         "2. Determine whether the statement is provable (`P`), refutable (`¬ P`), or already "
         "settled in the literature, and construct a complete Lean 4 proof in a new file under "
-        "`lean/TopologyByExample/OpenProblems/Resolved/` proving either:\n"
+        "`lean/TopologyByExample/OpenProblems/Resolved/`. For a ZFC decision use one of these signatures.\n"
         f"   - `theorem proved : {entry.lean_name} := by ...` or\n"
         f"   - `theorem disproved : ¬ {entry.lean_name} := by ...`\n"
         "   Move any reusable mathematics (general theorems, spaces, or operator transfers) into "

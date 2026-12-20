@@ -1,0 +1,174 @@
+id: TBE-J-00103
+slug: marked-graphs
+title: "Fixed Points and Avoiding Walks on Marked Finite Graphs"
+short_title: "Fixed points on marked finite graphs"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "General Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Gemini"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Gemini, and Claude"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the study of marked coarsenings and the formalisation of finite graphs"
+open_problems: []
+spaces:
+  - marked-graph-near
+  - marked-graph-far
+  - marked-graph-central
+lean_declarations:
+  - TopologyByExample.CWComplexes.FinGraph
+  - TopologyByExample.CWComplexes.FinGraph.Space
+  - TopologyByExample.CWComplexes.FinGraph.edge
+  - TopologyByExample.CWComplexes.FinGraph.continuous_iff
+  - TopologyByExample.CWComplexes.FinGraph.continuous_edge
+  - TopologyByExample.CWComplexes.FinGraph.GraphReach
+  - TopologyByExample.CWComplexes.FinGraph.graphReach_symm
+  - TopologyByExample.CWComplexes.FinGraph.deg
+  - TopologyByExample.CWComplexes.FinGraph.openEdge
+  - TopologyByExample.CWComplexes.FinGraph.isOpen_openEdge
+  - TopologyByExample.CWComplexes.FinGraph.isConnected_openEdgeInterval
+  - TopologyByExample.CWComplexes.FinGraph.hasLocalConnectedPuncturedNbhd_vtx_of_deg_eq_one
+  - TopologyByExample.CWComplexes.FinGraph.not_hasLocalConnectedPuncturedNbhd_edgePt
+  - TopologyByExample.CWComplexes.FinGraph.hasThreeWaySplit_vtx_of_three_le_deg
+  - TopologyByExample.CWComplexes.FinGraph.not_hasThreeWaySplit_edgePt
+  - TopologyByExample.UnitInterval.exists_isFixedPt
+  - TopologyByExample.MarkedCoarsening
+  - TopologyByExample.MarkedCoarsening.compact
+  - TopologyByExample.MarkedCoarsening.continuous_of
+  - TopologyByExample.MarkedCoarsening.continuous_between_iff
+  - TopologyByExample.MarkedCoarsening.circles_fixed_iff
+  - TopologyByExample.MarkedCoarsening.isCompact_iff
+  - TopologyByExample.MarkedCoarsening.isGδ_singleton_iff
+  - TopologyByExample.MarkedCoarsening.continuous_of_mapsTo
+  - TopologyByExample.MarkedCoarsening.constant_of_unmarked
+  - TopologyByExample.MarkedCoarsening.coarsen
+  - TopologyByExample.MarkedCoarsening.restore
+  - TopologyByExample.MarkedCoarsening.restore_closure
+  - TopologyByExample.MarkedCoarsening.coveringDimLe_iff
+  - TopologyByExample.MarkedGraph.Incident
+  - TopologyByExample.MarkedGraph.NoIsolates
+  - TopologyByExample.MarkedGraph.vertices
+  - TopologyByExample.MarkedGraph.Realize
+  - TopologyByExample.MarkedGraph.Full
+  - TopologyByExample.MarkedGraph.metrizable
+  - TopologyByExample.MarkedGraph.mem_vertices
+  - TopologyByExample.MarkedGraph.closed_vertices
+  - TopologyByExample.MarkedGraph.coord
+  - TopologyByExample.MarkedGraph.edge_coord
+  - TopologyByExample.MarkedGraph.eq_coord_of_edge
+  - TopologyByExample.MarkedGraph.mem_edge_iff
+  - TopologyByExample.MarkedGraph.countable_preimage_edge
+  - TopologyByExample.MarkedGraph.large_edge
+  - TopologyByExample.MarkedGraph.uncountable
+  - TopologyByExample.MarkedGraph.large
+  - TopologyByExample.MarkedGraph.probes
+  - TopologyByExample.MarkedGraph.dimension
+  - TopologyByExample.MarkedGraph.maps_marks
+  - TopologyByExample.MarkedGraph.reach_of_avoids
+  - TopologyByExample.MarkedGraph.AvoidsEdges
+  - TopologyByExample.MarkedGraph.avoidsEdges_of_map
+  - TopologyByExample.MarkedGraph.extension
+  - TopologyByExample.MarkedGraph.extends_iff
+  - TopologyByExample.MarkedGraph.fixedPointProperty_iff
+  - TopologyByExample.MarkedGraph.TreeModuloLoops
+  - TopologyByExample.MarkedGraph.not_avoidsEdges
+  - TopologyByExample.MarkedGraph.fixedPointProperty_iff_tree
+  - TopologyByExample.MarkedGraph.reach_nonloops
+  - TopologyByExample.MarkedGraph.fixedPointProperty_iff_delete_loops
+  - TopologyByExample.MarkedGraph.simultaneous_extension
+  - TopologyByExample.MarkedGraph.Recognizable
+  - TopologyByExample.MarkedGraph.recognizable_full
+  - TopologyByExample.MarkedGraph.Matches
+  - TopologyByExample.MarkedGraph.Matches.endpoints
+  - TopologyByExample.MarkedGraph.unmark
+  - TopologyByExample.MarkedGraph.unmark_marks
+  - TopologyByExample.MarkedGraph.closed_edge
+  - TopologyByExample.MarkedGraph.induced
+  - TopologyByExample.MarkedGraph.Signed
+  - TopologyByExample.MarkedGraph.Matches.signs
+  - TopologyByExample.MarkedGraph.orient
+  - TopologyByExample.MarkedGraph.linear
+  - TopologyByExample.MarkedGraph.linearEquiv
+  - TopologyByExample.MarkedGraph.linearHomeomorph
+  - TopologyByExample.MarkedGraph.lift
+  - TopologyByExample.MarkedGraph.lift_vertex
+  - TopologyByExample.MarkedGraph.lift_edge
+  - TopologyByExample.MarkedGraph.fixed_of_lift
+  - TopologyByExample.MarkedGraph.homeomorphic_iff
+  - TopologyByExample.MarkedGraph.injective_edge
+  - TopologyByExample.MarkedGraph.fixed_on_nonloop
+  - TopologyByExample.MarkedGraph.homeomorphismFixedPointProperty_iff
+  - TopologyByExample.MarkedGraph.not_fixedPointProperty_of_avoids
+  - TopologyByExample.MarkedGraph.fixedPointProperty_of_bridge
+  - TopologyByExample.MarkedGraph.Double.graph
+  - TopologyByExample.MarkedGraph.Double.Near
+  - TopologyByExample.MarkedGraph.Double.Far
+  - TopologyByExample.MarkedGraph.Double.Central
+  - TopologyByExample.MarkedGraph.Double.noIsolates
+  - TopologyByExample.MarkedGraph.Double.recognizable
+  - TopologyByExample.MarkedGraph.Double.connected
+  - TopologyByExample.MarkedGraph.Double.dimension_pair
+  - TopologyByExample.MarkedGraph.Double.near_fpp
+  - TopologyByExample.MarkedGraph.Double.far_hfpp
+  - TopologyByExample.MarkedGraph.Double.far_not_fpp
+  - TopologyByExample.MarkedGraph.Double.central_not_hfpp
+  - TopologyByExample.MarkedGraph.Double.connected_pair
+  - TopologyByExample.MarkedGraph.Double.trichotomy
+summary: >-
+  Classifies fixed-point-free extensions of vertex maps and the fixed-point
+  property on marked finite multigraphs via a moving-cut obstruction and an
+  avoiding-walk criterion, characterizes homeomorphisms under a degree-based
+  marking rule, and realizes all three combinations of the two fixed-point
+  properties by moving two marks on a single connected graph.
+abstract: >-
+  Given a finite multigraph $G = (V, E)$ and a set of marked vertices
+  $M \subseteq V$, we form the marked realization $|G|[M]$ by coarsening the
+  usual topological realization $|G|$ to retain precisely those open sets that
+  either miss $M$ or have countable complement. When $G$ has no isolated
+  vertices and every vertex is marked, we prove via a moving-cut obstruction
+  that a vertex map $f : V \to V$ extends to a continuous fixed-point-free
+  self-map of $|G|[V]$ if and only if $f$ has no fixed vertex and, for every
+  edge $e \in E$, the images of the endpoints of $e$ lie in the same connected
+  component of $G \smallsetminus e$; whenever these conditions hold, a single
+  finite-fibre extension is simultaneously continuous on $|G|[M]$ for every
+  marking $M$ with $f(M) \subseteq M$. For nonempty $G$ without isolated
+  vertices, it follows that $|G|[V]$ has the fixed-point property if and only
+  if deleting all loops from $G$ leaves a tree. Under the hypothesis that $G$
+  has at least one edge and every vertex of degree $0$ or $2$ is marked, we
+  show that homeomorphisms between marked realizations correspond precisely to
+  isomorphisms of marked multigraphs (with a free choice of orientation on
+  each loop), yielding a finite combinatorial criterion for the homeomorphism
+  fixed-point property. Finally, placing two marks in three different ways on
+  a single connected four-vertex multigraph produces three compact connected
+  spaces of covering dimension $2$ with identical continuous maps from compact
+  Hausdorff spaces that realize all three possible combinations of the
+  fixed-point property and the homeomorphism fixed-point property.
+novelty_note: >-
+  Building on the marked-coarsening framework of TBE-J-00096, this paper
+  characterizes fixed-point-free continuous extensions of vertex maps on fully
+  marked finite multigraphs via an avoiding-walk criterion, reduces the
+  fixed-point property for nonempty graphs without isolated vertices to being
+  a tree modulo loops, classifies homeomorphisms and the homeomorphism
+  fixed-point property under a degree-based marking condition, and realizes
+  all three combinations of the two fixed-point properties by moving two marks
+  on a single connected graph. Related literature includes Chinen
+  (*Topology Appl.* 159, 2012) on colourings of fixed-point-free graph
+  homeomorphisms and Espínola and Kirk (*Topology Appl.* 153, 2006) on fixed
+  points of nonexpansive maps in $\mathbb{R}$-trees. No prior published
+  version of the avoiding-walk criterion or fixed-point classification for
+  marked graph coarsenings was located; no priority claim is made beyond the
+  cited literature.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00103-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00103-v1.0.0.pdf"

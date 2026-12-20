@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [totally-separated]
 conclusion: functionally-hausdorff
 status: lean
-lean: instance
+lean: TopologyByExample.functionallyHausdorffSpace_of_totallySeparatedSpace
 cross_ids:
   pi-base: [T000048]
 ---

@@ -4,7 +4,7 @@ More generally, two Tychonoff spaces $X$ and $Y$ are *$t$-equivalent* if $C_p(X)
 
 ### The main result
 
-In this paper we present a complete $\mathsf{ZFC}$ proof—contributed by Evgenii Pavlov—that **$t$-equivalence preserves covering dimension** for all Tychonoff spaces (TBE-OP-0015), where $\dim X \le n$ means that every finite cover of $X$ by cozero sets admits a finite cozero refinement of order at most $n + 1$ (agreeing with the usual open-cover dimension on normal spaces):
+In this paper we present a complete $\mathsf{ZFC}$ proof that **$t$-equivalence preserves covering dimension** for all Tychonoff spaces (TBE-OP-0015), where $\dim X \le n$ means that every finite cover of $X$ by cozero sets admits a finite cozero refinement of order at most $n + 1$ (agreeing with the usual open-cover dimension on normal spaces):
 
 $$
 C_p(X) \cong C_p(Y) \implies \dim X = \dim Y.

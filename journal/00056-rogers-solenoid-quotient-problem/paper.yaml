@@ -2,8 +2,8 @@ id: TBE-J-00056
 slug: rogers-solenoid-quotient-problem
 title: "A Negative Answer to Rogers's Solenoid-Quotient Problem for Cyclic Indecomposable Homogeneous Curves"
 short_title: "Rogers's solenoid-quotient problem for cyclic indecomposable homogeneous curves"
-version: "1.1.1"
-date: "2026-12-17"
+version: "1.1.2"
+date: "2026-12-20"
 domain: "Continua & Dimension Theory"
 models:
   - "Gemini 4 Neon"
@@ -65,14 +65,17 @@ novelty_note: >-
   Society 113:4, 1991, pp. 1173-1177) established a positive answer for
   finitely cyclic homogeneous curves (inverse limits of graphs of bounded
   genus), complementing Rogers's decomposition theorems (1982, 1990) and
-  Hagopian's characterization of solenoids (1977). The original proof and
-  Lean 4 formalisation were produced by GPT-6.3 Astra and reviewed by Claude
-  Opus 5.5 under the direction of Deklan Webster, building directly on the
-  homogeneous indecomposable metric curve constructed in companion article
-  TBE-J-00009 (which settled TBE-OP-0172 and TBE-OP-0339). Literature searches
-  through 2026 located no prior negative resolution of TBE-OP-0721 or
-  TBE-OP-1225; no priority claim is made beyond the checked references.
+  Hagopian's characterization of solenoids (1977). The obstruction builds
+  directly on the homogeneous indecomposable metric curve constructed in
+  companion article TBE-J-00009 (which settled TBE-OP-0172 and TBE-OP-0339).
+  Literature searches through 2026 located no prior negative resolution of
+  TBE-OP-0721 or TBE-OP-1225; no priority claim is made beyond the checked
+  references.
 versions:
+  - version: "1.1.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove process and contributor-attribution prose from novelty note and align TBE-J-00009 bibliography citation with AI-only author style."
+    pdf: "releases/TBE-J-00056-v1.1.2.pdf"
   - version: "1.1.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

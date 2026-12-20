@@ -664,6 +664,44 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
 }
 
 #[test]
+fn implication_queries_preserve_bound_point_names() {
+    let engine = load_engine();
+    for query in [
+        "~forall(x, gdelta-points(x) -> t1(x))",
+        "~forall(x, empty-space-property(x) -> nontrivial-point-stabilizers(x))",
+    ] {
+        let result = engine.run(query, SearchBudget::default(), false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
+        verify_result_lean(&result, query);
+    }
+}
+
+#[test]
+fn cocountable_weight_uses_the_separation_lower_bound() {
+    let query = "weight(cocountable-reals) >= aleph_1";
+    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("Expected the weight lower bound for {query}");
+    };
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
+fn separation_implications_use_their_instance_module() {
+    let engine = load_engine();
+    for query in [
+        "exists(x, functionally-hausdorff(x) & ~urysohn(x))",
+        "exists(x, totally-separated(x) & ~functionally-hausdorff(x))",
+        "exists(x, completely-regular(x) & t0(x) & ~functionally-hausdorff(x))",
+        "exists(x, regular(x) & ~semiregular(x))",
+    ] {
+        let result = engine.run(query, SearchBudget::default(), false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
+        verify_result_lean(&result, query);
+    }
+}
+
+#[test]
 fn compactness_refutation_imports_the_instance_module() {
     let query = "exists(x, compact(x) & ~locally-relatively-compact(x))";
     let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
@@ -715,4 +753,28 @@ fn strict_weight_bound_and_empty_source_compile() {
     let result = engine.run(surjection, budget, false).unwrap();
     assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
     verify_result_lean(&result, surjection);
+}
+
+#[test]
+fn universal_power_candidates_filtered_and_ranked_compile() {
+    let engine = load_engine();
+    let budget = SearchBudget {
+        max_construction_depth: 1,
+        max_construction_nodes: 32,
+        max_candidates_per_var: 120,
+        max_prover_nodes: 1500,
+        timeout_ms: 5000,
+        ..Default::default()
+    };
+    let queries = [
+        "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) < aleph_1) -> embeds(y, x)))",
+        "exists(x, compact(x) & t2(x) & ~metrizable(x) & forall(y, (tychonoff-space(y) & weight(y) < aleph_1) -> embeds(y, x)))",
+        "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= aleph_1 & weight(y) <= c & weight(y) <= 2^c) -> embeds(y, x)))",
+        "forall(k : card, exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= k & weight(y) <= 2^k) -> embeds(y, x))))",
+    ];
+    for query in queries {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "Query: {query}\nResult: {result:?}");
+        verify_result_lean(&result, query);
+    }
 }

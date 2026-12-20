@@ -1,36 +1,31 @@
 id: TBE-J-00088
 slug: cut-point
-title: Cut points, the real line and ordered pairs in countable dense homogeneous spaces
-short_title: Cut points and ordered pairs
-version: "1.0.0"
-date: "2026-12-19"
-domain: Compacta & Homogeneity
+title: "Cut Points, the Real Line, and Ordered Pairs in Countable Dense Homogeneous Spaces"
+short_title: "Cut points and ordered pairs in CDH spaces"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Compacta & Homogeneity"
 models:
-  - GPT-6
-  - Claude Fable 5.2
-  - Claude Opus
-  - Claude Opus 5.5
-  - Gemini 4 Neon
-  - Gemini
-byline: >-
-  Written by GPT-6, an AI model, with supporting work by Claude Fable 5.2,
-  Claude Opus, Claude Opus 5.5, Gemini 4 Neon and other work by
-  Gemini. The versions for the individual Claude lemmas and for
-  the earlier Gemini work on ordered spaces, cut points and affine
-  maps are unrecorded
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Fable 5.2"
+  - "Claude Opus 5.5"
+  - "Claude Opus"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Fable 5.2, Claude Opus 5.5, Claude Opus, and Gemini"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the cut point, order, open mapping and stabiliser arguments
-  - name: Lucas Wiman
-    github: lucaswiman
-    role: Directed the analytic image, quasi-interior, countable closure and clopen exchange lemmas
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the proof that singletons are closed in separable countable dense homogeneous spaces
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the open orbit theorem used in the original Polish case
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the cut-point, order, open mapping, and stabiliser arguments"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the analytic image, quasi-interior, countable closure, and clopen exchange lemmas"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the proof that separable countable dense homogeneous spaces are T1"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the open orbit theorem used in the Polish case"
 open_problems:
   - TBE-OP-4917
   - TBE-OP-2655
@@ -102,37 +97,51 @@ lean_declarations:
   - TopologyByExample.HomogeneousCut.meagre_images_of_failure
   - TopologyByExample.HomogeneousCut.subsingleton_of_failure
 summary: >-
-  A cut point forces a homogeneous Polish space to be the real line.
-  For regular countable dense homogeneous spaces that are continuous
-  images of Polish spaces we describe the orbits of the homeomorphisms fixing a point.
+  Proves in ZFC that a separable regular T1 homogeneous space with a cut point is
+  homeomorphic to the real line if and only if it contains a nontrivial connected
+  analytic subspace, and characterizes the orbits of ordered pairs of distinct points
+  in regular analytic countable dense homogeneous spaces.
 abstract: >-
-  A homogeneous Polish space with a cut point is homeomorphic to the
-  real line. More generally, in a separable regular Hausdorff homogeneous
-  space with a cut point, a single nontrivial connected continuous image
-  of a Polish space suffices. The proof first constructs a coarser order
-  topology and then uses Baire category to recover the original topology.
-  We apply this to regular countable dense homogeneous spaces that are
-  continuous images of Polish spaces. Two ordered pairs of distinct points
-  are equivalent under a homeomorphism precisely when corresponding
-  entries are in the same orbits and the pairs agree on whether their
-  entries lie in one connected component. In particular, in the connected
-  case every ordered pair of distinct points can be carried to every other.
+  We prove in $\mathsf{ZFC}$ that a separable, regular, $T_1$, homogeneous space $X$
+  with a cut point is homeomorphic to the real line $\mathbb{R}$ if and only if $X$
+  contains a connected analytic subspace (continuous image of a Polish space) with
+  at least two points; in particular, every homogeneous Polish space with a cut point
+  is homeomorphic to $\mathbb{R}$. The proof first extracts a coarser linear order
+  topology homeomorphic to $\mathbb{R}$ that is preserved by every self-homeomorphism
+  of $X$, and then upgrades the resulting continuous bijection to a homeomorphism via
+  an equivariant Baire-category open mapping theorem based on quasi-interiors. We
+  apply this characterization to regular analytic countable dense homogeneous (CDH)
+  spaces, classifying the orbits of point stabilisers and ordered pairs of distinct
+  points: two ordered pairs $(a, b)$ and $(c, d)$ of distinct points are equivalent
+  under a homeomorphism if and only if $a$ and $c$ lie in the same orbit, $b$ and
+  $d$ lie in the same orbit, and $b \in C(a) \iff d \in C(c)$, where $C(x)$ denotes
+  the connected component of $x$. In
+  particular, every connected regular analytic CDH space is strongly $2$-homogeneous,
+  settling TBE-OP-4917 (new) and resolving the analytic case of van Mill's question
+  on strong $2$-homogeneity (TBE-OP-2655). Any connected regular CDH counterexample
+  to strong $2$-homogeneity must admit a continuous bijection to $\mathbb{R}$ sending
+  every analytic subspace to a meagre set.
 novelty_note: >-
-  We checked van Mill's 2011 and 2013 papers on countable dense
-  homogeneity, including the finite stabiliser argument, the weaker
-  order, Corollary 5.5 on local connectedness and Question 6.4 on
-  ordered pairs. We also checked the surveys of Arhangel’skii and
-  van Mill and of Hrušák and van Mill, the thesis of Hevessy on
-  separation and components, Hrušák and Zamora-Avilés on definable
-  spaces and Lipham on cut points. Searches of zbMATH Open,
-  Crossref and arXiv covered homogeneous cut point spaces, analytic
-  images, open mapping and countable dense homogeneity. We checked
-  records or reviews for Ward, Shulikina, Prajs and the original
-  papers of Fitzpatrick with Lauer and with White and Zhou. The
-  quasi-interior argument uses an existing proof following Prajs.
-  OpenAlex was rate limited. We make no claim of priority.
+  Settles in $\mathsf{ZFC}$ the *Topology by Example* problem on bihomogeneity of
+  connected Polish countable dense homogeneous spaces (TBE-OP-4917 (new)), resolves
+  the analytic case of Jan van Mill's question on strong $2$-homogeneity of connected
+  separable metrizable countable dense homogeneous spaces (*Canad. Math. Bull.* 56
+  (2013), Question 6.4; TBE-OP-2655), and resolves the cut-point case of Fitzpatrick
+  and Zhou's local connectedness problem (*Open Problems in Topology*, 1990,
+  Problem 3; TBE-OP-2637). The arguments build on Ward (1936) on linear orders,
+  Fitzpatrick and Lauer (1987) and Fitzpatrick, White, and Zhou (1992) on separation
+  and components of countable dense homogeneous spaces, van Mill (2011, 2013) on
+  finite stabilisers and weaker line orders, Hrušák and Zamora-Avilés (2005) on
+  definable countable dense homogeneous spaces, and Prajs (2016) on the
+  quasi-interior method. Both TBE-OP-2655 in full separable metrizable generality
+  and TBE-OP-2637 without cut points remain open. No priority claim is made beyond
+  the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00088-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00088-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00088-v1.0.0.pdf"

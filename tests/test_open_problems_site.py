@@ -236,7 +236,6 @@ def test_real_catalogue_and_solutions_load():
     )
     solved_ids = {s.problem_id for s in cat.solutions}
     assert solved_ids <= set(cat.by_id)
-    # The five one-sided awards reopened on 2026-12-14 are halves, which leave their problems open.
     # A problem is half solved when its awards all show the same one direction consistent (both
     # directions together settle it as independent) and it is not a model question, which one
     # award on its named side closes in full.
@@ -246,8 +245,15 @@ def test_real_catalogue_and_solutions_load():
     half = {pid for pid, sides in sides_by_problem.items()
             if len(sides) == 1 and sides <= {"consistent", "consistent_not"}
             and not cat.by_id[pid].is_model_question}
-    assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
-        "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
+    assert half == {p.id for p in cat.problems if p.is_half_solved}
+    # Four of the five questions reopened on 2026-12-14 now have ZFC answers.
+    # Their original consistency awards stay on the record.
+    for pid in ("TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269"):
+        assert {"consistent_not", "disproved"} <= sides_by_problem[pid]
+        assert cat.by_id[pid].is_solved
+    assert {"consistent", "proved"} <= sides_by_problem["TBE-OP-0297"]
+    assert cat.by_id["TBE-OP-0297"].is_solved
+    assert "TBE-OP-0555" in half
     assert cat.solved_count == len(solved_ids - half)
     assert cat.open_count == cat.total - cat.solved_count
     assert sum(r.solved for r in cat.contributor_leaderboard()) == cat.solved_count
@@ -486,8 +492,39 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
     assert "lake build --wfail" in prompt_out
 
 
-def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
+def test_bounds_tooltips_keep_every_digit_of_large_counts(tmp_path, monkeypatch):
     import shutil
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example import scoring
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    upper, conditional = 2**62 + 17, 2**60 + 3
+    scope = scoring.ScopeBounds(
+        n_props=64, u_zfc=upper + 5, u_cons=conditional + 7, l_zfc_named=1,
+        u_zfc_reduced=upper, u_cons_reduced=conditional,
+    )
+    snapshot = scoring.BoundsSnapshot(
+        id="large", date="2026-12-20", commit="abc", label="Large", main=scope, all_props=scope,
+    )
+    monkeypatch.setattr(scoring, "load_row_awards", lambda path: [])
+    monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
+    out = tmp_path / "site"
+    build_site(out, content_dir, config=SiteConfig(
+        lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
+    ), with_sources=False)
+    page = (out / "problems" / "bounds.html").read_text()
+    assert f'title="{upper:,} combinations"' in page
+    assert f"U_ZFC = {upper + 5:,} " in page
+    assert f"U_eff = {upper:,} " in page
+    assert f"U_cons,eff = {conditional:,} " in page
+
+
+@pytest.mark.parametrize("shared", [False, True])
+def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch, shared):
+    import shutil
+    from dataclasses import replace
 
     from test_site import FIXTURE, leanify
     from topology_by_example import scoring
@@ -502,13 +539,28 @@ def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
                          base_snapshot="b", head_snapshot="c", delta_bits_mature=0.25,
                          delta_bits_cooldown=0, points=750, model="GPT-5"),
     ]
+    if shared:
+        # Both credits link to the same ledger file.
+        shares = tuple(replace(a, id="shared", prs=(n,)) for n, a in enumerate(awards, 71))
+        awards = [replace(awards[0], id="shared", contributor="Shared", model=None, points=1125,
+                          delta_bits_mature=0.375, head_snapshot="c", shares=shares)]
     monkeypatch.setattr(scoring, "load_row_awards", lambda path: awards)
+    small = scoring.ScopeBounds(2, 4, 4, 1)
+    snapshot = scoring.BoundsSnapshot(
+        id="new", date="2026-12-18", commit="abc", label="Pending", main=small,
+        all_props=scoring.ScopeBounds(3, 8, 8, 1), pending=("alpha",), scored=small,
+    )
+    monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
     out = tmp_path / "site"
     build_site(out, content_dir, config=SiteConfig(
         lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
         source_base_url="https://example.org/source",
     ), with_sources=False)
     page = (out / "problems" / "leaderboard.html").read_text()
+    bounds = (out / "problems" / "bounds.html").read_text()
+    assert "2 properties counted for awards" in bounds and "3 properties" in bounds
+    assert "properties/alpha.html" in bounds
+    assert "cooldown" not in bounds
     contributors, models = page.split('<h2 id="agents-h">')
     assert "Bounds bits" not in page and "Bounties</th>" not in page and "Bonuses</th>" not in page
     assert contributors.index("Grace Hopper") < contributors.index("Ada Lovelace")
@@ -518,8 +570,12 @@ def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
     assert "resolved/index.html?agent=Claude%20Opus" in models
     assert "Claude Opus / GPT-5" in models and "Claude Opus / GPT-5" not in contributors
     for section in (contributors, models):
-        assert section.count('href="https://example.org/source/data/row-awards/curves.yaml"') == 1
-        assert section.count('href="https://example.org/source/data/row-awards/fans.yaml"') == 1
+        if shared:
+            assert section.count('href="https://example.org/source/data/row-awards/shared.yaml"') == 2
+            assert section.count("· #71") == section.count("· #72") == 1
+        else:
+            assert section.count('href="https://example.org/source/data/row-awards/curves.yaml"') == 1
+            assert section.count('href="https://example.org/source/data/row-awards/fans.yaml"') == 1
 
 
 def test_open_problems_site_fixture_build(tmp_path):
@@ -588,6 +644,7 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert 'id="op-pager"' in prob_idx
     faq = (out_dir / "problems" / "faq.html").read_text()
     assert 'id="ratings"' in faq and "fixed bounty" in faq and "Combinatorial bounds" in faq
+    assert 'id="property-admission"' in faq and "cooldown" not in faq
     assert 'id="op-pager-bottom"' in prob_idx
 
     # Leaderboard renders contributor and agent standings, and links out to the resolved log

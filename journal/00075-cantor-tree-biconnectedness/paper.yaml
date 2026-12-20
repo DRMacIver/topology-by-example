@@ -1,29 +1,26 @@
 id: TBE-J-00075
 slug: cantor-tree-biconnectedness
-title: A complete metric biconnected space without a dispersion point in ZFC
-short_title: A complete metric biconnected space in ZFC
-version: "1.0.0"
-date: "2026-12-19"
+title: "A Complete Metric Biconnected Space Without a Dispersion Point in ZFC"
+short_title: "A complete metric biconnected space in ZFC"
+version: "2.0.0"
+date: "2026-12-20"
 domain: "Continua & Dimension Theory"
 models:
+  - "Gemini 4 Neon"
   - "GPT-6"
   - "Claude Opus"
-  - "Gemini 4 Neon"
   - "Claude Opus 5.5"
-byline: >-
-  Written by GPT-6, with earlier work by Claude Opus, Gemini 4 Neon
-  and an OpenAI model of unrecorded version. Claude Opus 5.5 formalised
-  the common-point property for the complete example.
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Opus, and Claude Opus 5.5"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed the ZFC proof, the light map criterion and the earlier complete-metric construction"
+    role: "Directed the ZFC construction, the light-map criterion, and the earlier complete-metric construction"
   - name: "Evgenii Pavlov"
     github: "ep599"
-    role: "Directed the earlier application of the CH construction to Lipham’s complete-metric question"
+    role: "Directed the earlier application of the CH construction to Lipham's complete-metric question"
   - name: "Deklan Webster"
     github: "deklanw"
-    role: "Directed Claude Opus 5.5’s formalisation of the common-point property for the complete example"
+    role: "Directed the formalisation of the common-point property for the complete example (with Claude Opus 5.5)"
 open_problems:
   - TBE-OP-1186
   - TBE-OP-0169
@@ -86,38 +83,47 @@ lean_declarations:
   - TopologyByExample.MetricAmalgam.isTotallyDisconnected_fiber
   - TopologyByExample.MetricAmalgam.isTotallyDisconnected_compl_core
 summary: >-
-  A countable tree of compact sets removes the continuum hypothesis from
-  a construction answering Lipham’s complete-metric question. The space
-  stays connected after any finite deletion, while every separable
-  subspace is totally disconnected.
+  Constructs in ZFC a complete metric biconnected space without a dispersion
+  point, answering Lipham's complete-metric question unconditionally via a
+  countable tree of compact bundles and complete-metric amalgamation.
 abstract: >-
-  We construct in $\mathsf{ZFC}$ a complete metric space with at least two
-  points in which any two nondegenerate connected subsets meet and every
-  finite deletion leaves a connected space. This answers the complete-metric
-  question in Lipham’s dissertation. A countable closed discrete set meets
-  every nondegenerate connected subset, yet every separable subspace is
-  totally disconnected. The construction starts with a separable planar
-  example. To prove connectedness in the planar recursion, we have to meet
-  separating continua. In the key nonvertical case a countable tree of
-  compact sets gives continuum many candidate points on a separating
-  continuum, of which each earlier graph excludes at most one. This replaces
-  the use of the continuum hypothesis.
+  We construct in $\mathsf{ZFC}$ a nondegenerate complete metric space $X$
+  containing a countably infinite closed discrete subset $D_X$ such that
+  $X \setminus F$ is connected for every finite $F \subset X$, every two
+  nondegenerate connected subsets of $X$ meet in $D_X$, and every separable
+  subspace of $X$ is totally disconnected. In particular, $X$ is a
+  nonseparably connected, biconnected complete metric space without a
+  dispersion point, answering unconditionally the complete-metric question
+  from D. S. Lipham's 2016 dissertation. The construction begins by building
+  in $\mathsf{ZFC}$ a separable, widely connected, biconnected planar set $M$
+  inside the Knaster bucket-handle continuum, removing the continuum
+  hypothesis from Miller's 1937 framework by drawing all separating graphs
+  from branches of a single countable tree of compact bundles. Along any
+  nonvertical separating continuum, a Borel selector and Baire-category
+  coding argument produce continuum many candidate points in distinct
+  composants of which each earlier graph excludes at most one. We then
+  amalgamate totally disconnected Polish pieces along $D_X$ using Cantor
+  witnesses in $M$, and deduce total disconnectedness of all separable
+  subspaces from a general light-map criterion into regular $T_1$ punctiform
+  spaces.
 novelty_note: >-
-  Miller’s 1937 planar example assumes the continuum hypothesis. Lipham’s
-  dissertation (§2.2, Question 1, TBE-OP-1186) asks for complete
-  metrizability. His 2018 paper (§7, Question 1) asks whether every
-  separable completely metrizable biconnected space has a dispersion
-  point. TBE-OP-0169 asks for a counterexample. We checked
-  Miller’s paper, Lipham’s article, the earlier source audit of the
-  dissertation, the jump construction of Dijkstra and Lipham, and
-  Banakh, Vovk and Wójcik on nonseparably connected spaces. The proof
-  combines the complete-metric construction of TBE-J-00002 with the
-  Cantor tree argument described in Volume 1, §21.4, and derives the
-  assertion about separable subspaces from a light map criterion.
-  Searches of the literature indices and OpenAlex on biconnected spaces,
-  dispersion points and nonseparably connected metric spaces were limited
-  in scope. We make no priority claim.
+  This paper settles in $\mathsf{ZFC}$ D. S. Lipham's question on the
+  existence of a completely metrizable biconnected space without a dispersion
+  point (2016 dissertation, §2.2, Question 1; TBE-OP-1186), removing the
+  continuum hypothesis from the nonseparable complete-metric construction of
+  TBE-J-00002. It builds on Miller's 1937 planar biconnected construction,
+  the jump-graph method of Dijkstra and Lipham (2021), and the terminology of
+  Banakh, Vovk, and Wójcik (2009) on nonseparably connected complete metric
+  spaces. Lipham's separable (Polish) question (2018, §7, Question 1;
+  TBE-OP-0169) remains open in $\mathsf{ZFC}$. No prior $\mathsf{ZFC}$
+  construction of a completely metrizable biconnected space without a
+  dispersion point was located in our literature checks; no priority claim is
+  made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00075-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."

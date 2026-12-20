@@ -1,19 +1,24 @@
 id: TBE-J-00071
 slug: fortissimo-memory
-title: "How far back must a Menger strategy look?"
-short_title: "Memory in the Menger game"
-version: "1.0.0"
-date: "2026-12-19"
+title: "Limited-Information Strategies in the Menger and Rothberger Games on Powers of the Fortissimo Space"
+short_title: "Limited-information covering games on Fortissimo powers"
+version: "2.0.0"
+date: "2026-12-20"
 domain: "Selection Principles & Games"
-models: ["GPT-6", "Claude"]
-byline: "Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and OpenAI models whose versions were unrecorded"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
     role: "Directed the proofs and formalisation"
     bib_role: "director"
 open_problems: []
-spaces: [fortissimo-aleph-one, fortissimo-square]
+spaces:
+  - fortissimo-aleph-one
+  - fortissimo-square
 lean_declarations:
   - TopologyByExample.FortissimoSquare.not_twoMarkov
   - TopologyByExample.Fortissimo.power_pairSchedule
@@ -71,31 +76,52 @@ lean_declarations:
   - TopologyByExample.CoverGames.compact_of_infinite_power
   - TopologyByExample.Fortissimo.power_not_menger
 summary: >-
-  The square of the Fortissimo space of size $\aleph_1$ answers a question
-  of Clontz and Dow. The last two covers cannot secure a Menger win, yet
-  two covers at prescribed indices suffice for a Rothberger win on every
-  finite power.
+  Shows that the square of the Fortissimo space of cardinality $\aleph_1$
+  answers negatively a question of Clontz and Dow on $2$-Markov Menger
+  strategies, while every positive finite power admits a Rothberger win
+  consulting only the current cover and one cover at a preassigned index.
 abstract: >-
-  Clontz and Dow ask whether a winning strategy for the second player in
-  the Menger game can always be replaced by one using only the inning
-  number and the last two covers. The square of the one-point
-  Lindelöfification of a discrete space of cardinality $\aleph_1$ gives a
-  negative answer. On every positive finite power, one choice per inning
-  suffices using the current cover and one cover at an index prescribed in
-  advance. On the square, even finite choices fail if each individual
-  cover eventually becomes inaccessible under the prescribed schedule.
-  We also show that a prescribed finite bound on each response, together
-  with eventual loss of access to each cover, forces a $T_1$ space admitting
-  such a win to be countable.
+  S. Clontz and A. Dow asked whether a full-information winning strategy for
+  the second player in the Menger game can always be replaced by a $2$-Markov
+  strategy—one consulting only the inning number and the last two covers. We
+  show that the square $L^2$ of the Fortissimo space $L$ of cardinality
+  $\aleph_1$ (the one-point Lindelöfification of a discrete space of size
+  $\aleph_1$) gives a negative answer: whereas the second player has a
+  $2$-Markov winning strategy in the Menger game on $L$, no winning strategy
+  on $L^d$ ($d \ge 2$) exists under any prescribed schedule that eventually
+  forgets each cover. By contrast, on every positive finite power $L^d$, the
+  second player wins even the Rothberger game—as well as the corresponding
+  single-choice games for $\omega$-covers and $k$-covers—while consulting only
+  two covers per inning, namely the current cover and a single earlier cover
+  at an index fixed in advance by a pairing schedule. We also prove that for
+  any $T_1$ space, a winning Menger strategy on an eventually forgetting
+  schedule with response sizes bounded by a preassigned function
+  $m : \mathbb{N} \to \mathbb{N}$ forces the space to be countable; in
+  particular, every $2$-Markov Menger win on $L$ has unbounded response sizes
+  in some inning. Finally, we establish power-transfer theorems showing that
+  even on the single factor $L(A)$ (for any uncountable $A$), neither the
+  $\omega$-cover nor the $k$-cover game admits a finite-choice win under an
+  eventually forgetting schedule, and that no infinite power $L(A)^I$ is
+  Menger.
 novelty_note: >-
-  We checked the authors’ manuscripts of Clontz (2017) and Clontz and Dow
-  (2018), including the question, the reduction for windows of fixed width
-  and the use of almost compatible functions for the one-factor strategy.
-  The attribution to Scheepers (1991) follows those authors. We also
-  checked Clontz’s notes on limited information, the π-Base references
-  and indexed material on topological games. The search was limited to
-  these sources. We make no claim of priority.
+  This article answers a question of S. Clontz (2017) and S. Clontz and
+  A. Dow (2018) asking whether every strategically Menger space is $2$-Markov
+  Menger, showing that the square of the Fortissimo space of cardinality
+  $\aleph_1$ is a counterexample while every finite power admits a Rothberger
+  win consulting two covers on a fixed nonconsecutive schedule. The
+  single-factor $2$-Markov strategy builds on the almost-compatible functions
+  of Scheepers (1991) and Clontz–Dow (2018), and the block-grouping reduction
+  extends Clontz's (2017) reduction for fixed-width windows to arbitrary
+  schedules that eventually forget each cover. No prior published resolution
+  of Clontz and Dow's $2$-Markov question or of the two-cover pairing
+  strategy on finite powers of the Fortissimo space was located in our
+  literature checks; as always, no priority claim is made beyond the checked
+  references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00071-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."

@@ -1,58 +1,24 @@
-If a prime $p$ divides the order of a finite fundamental group,
-where should we look for it in the integral homology of the space?
-For an aspherical space there is an answer in terms of a little
-permutation action. Pick a subgroup $H$ of order $p$ and let it
-act by left multiplication on the left cosets of $H$ in the
-fundamental group. Count the cosets fixed by all of $H$. If there
-are $k$, then homology contains an element of order $p$ in each
-of the degrees
+Suppose a topological space $X$ is **aspherical**—meaning that all higher homotopy groups $\pi_j(X, x)$ vanish for $j \ge 2$ at every base point $x \in X$—and suppose a prime $p$ divides the order of a finite fundamental group $\pi_1(X, x)$. Where in the integral singular homology $H_*(X)$ must elements of order $p$ appear? Remarkably, the answer is governed by a simple coset count: pick a subgroup $H$ of order $p$ and let it act by left multiplication on the left cosets of $H$. If $k$ cosets are fixed by all of $H$ (at least the identity coset itself, so $k \ge 1$), then $H_*(X)$ contains an element of order $p$ in every degree
+
 $$
-                     2k-1,\quad 4k-1,\quad 6k-1,\quad \ldots .
+2k - 1,\quad 4k - 1,\quad 6k - 1,\quad \ldots.
 $$
-The coset $H$ itself ensures that the list starts in positive degree.
 
-In fact the count can be made in a finite quotient of the fundamental
-group. For this to work, the subgroup of order $p$ in the quotient
-must lift by a homomorphism to the fundamental group. The rest of
-the group upstairs may be infinite.
+Even better, the fundamental group $G = \pi_1(X, x)$ need not be finite at all: it suffices to have a finite quotient $\varphi : G \to Q$ and a subgroup $H \le Q$ of prime order $p$ that lifts back to $G$ along a homomorphism $i : H \to G$ with $\varphi \circ i = \mathrm{id}_H$. Computing the fixed-coset count $k$ inside the finite group $Q$ still forces $p$-torsion in $H_{2km-1}(X)$ for every $m \ge 1$.
 
-## Keeping the paths
+### Main results
 
-Asphericity means that the homotopy groups in degrees two and higher
-vanish at every point. The classical connection between this condition
-and group homology goes back to Eilenberg and Mac Lane. One attraction
-of working directly with singular simplices is that we can use this
-connection without imposing any local conditions on the space.
+Working directly on the singular chain complex of an arbitrary aspherical space—without universal covers, local connectivity, CW structures, or separation axioms—we establish four main results:
 
-In the path component of a chosen point $x$, keep a path from $x$ to
-one vertex of each simplex, up to homotopy fixing its endpoints.
-The simplex tells us how to continue that path to any other vertex.
-This makes it possible to take faces without losing the path data.
-Loops at $x$ change the marking, and identifying all the resulting
-translates recovers ordinary singular chains.
+1. **Marked singular resolution.** For any path connected aspherical space $X$ with fundamental group $G = \pi_1(X, x)$, marking each singular simplex by the relative homotopy class of a path from $x$ to one of its vertices produces a free $\mathbb{Z}G$-resolution of $\mathbb{Z}$ equipped with an explicit $\mathbb{Z}$-linear contracting homotopy, whose $G$-coinvariant complex is canonically the singular chain complex $C_*(X; \mathbb{Z})$.
+2. **Prime-order torsion from lifted finite subgroups.** If $X$ is aspherical, $\varphi : \pi_1(X, x) \to Q$ is a surjection onto a finite group, and $H \le Q$ is a subgroup of prime order $p$ that lifts homomorphically to $\pi_1(X, x)$, then $H_{2km-1}(X)$ contains an element of order $p$ for every $m \ge 1$, where $k \ge 1$ is the number of $H$-fixed left cosets in $Q/H$. In particular, for any finite $\pi_1(X, x)$ and every prime $p \mid |\pi_1(X, x)|$, elements of order $p$ recur periodically in odd degrees, so a nontrivial finite fundamental group forces nonvanishing integral homology in arbitrarily high degrees.
+3. **Cyclic retracts.** If a finite cyclic group $H$ of order $b > 1$ (not necessarily prime) is a retract of $\pi_1(X, x)$ in an aspherical space $X$, then $H_{2n+1}(X)$ contains a nonzero element annihilated by $b$ for every $n \ge 0$.
+4. **Abelian fundamental groups.** If every fundamental group of an aspherical space $X$ is torsion-free abelian (with no finite-generation assumption), then every integral homology group $H_j(X)$ is torsion-free. If $X$ is path connected and $\pi_1(X, x)$ is abelian with a surjection onto $\mathbb{Z}^r$ having finite kernel, then $\dim_{\mathbb{Q}} H_j(X; \mathbb{Q}) = \binom{r}{j}$ for all $j \ge 0$, with $\binom{r}{j}$ independent integral classes spanning a uniform multiple $M H_j(X)$ in every positive degree (and forming a $\mathbb{Z}$-basis when the kernel is trivial). Conversely, if a finitely generated abelian fundamental group at some point has nontrivial torsion, then some integer $b > 1$ annihilates a nonzero class in every positive odd degree.
 
-Meanwhile the marked simplices themselves can be coned to a single
-marked vertex. The first step uses the path we kept. The next step
-uses the homotopy between two paths supplied by a marked edge.
-Thereafter every extension we need amounts to filling a sphere of
-dimension at least two. This is where asphericity enters.
+### How the proof works
 
-## Two ways to use the marks
+Because singular simplices and positive-dimensional spheres are path connected, every question reduces immediately to a single path component via the direct-sum decomposition of singular chains.
 
-For abelian fundamental groups, we can identify translates one
-generator at a time. Each new independent generator combines the
-old families of cycles in two consecutive degrees. Pascal’s rule
-then gives the rational ranks $\binom rj$ in degree $j$ for a path
-connected aspherical space with finitely generated abelian fundamental
-group of free rank $r$. With a free abelian group the cycles even
-give integral bases.
-
-For the prime-order test, take a polygon for each coset, with the
-finite quotient permuting and rotating the polygons. The fixed cosets
-give a product of $k$ polygons with a single top cell in degree $2k$.
-An integer count on the whole product detects the contribution of
-this cell modulo $p$. Summing translates in the polygon complex
-then rules out a filling one degree lower in ordinary singular chains.
-Repeating the factors gives the entire list of degrees. The sum takes
-place where the action is finite, which explains why an infinite
-fundamental group presents no difficulty.
+1. **Building the marked resolution.** A marking of a singular simplex $\sigma : \Delta^j \to X$ assigns to each point $t \in \Delta^j$ a relative homotopy class of paths from $x$ to $\sigma(t)$ compatibly with paths inside $\Delta^j$. Convexity of $\Delta^j$ ensures that a mark is uniquely fixed by its value at any single vertex, so face restrictions preserve marks bijectively, while prepending loops in $G = \pi_1(X, x)$ acts freely and transitively on the marks of each simplex. Let $A$ denote the resulting chain complex of marked singular chains. Passing to $G$-coinvariants $A_G$ forgets the marks and recovers $C_*(X; \mathbb{Z})$. To contract $A$ to the base vertex $x$, we cone simplices inductively: marked vertices cone via their marked paths; marked edges fill to triangles because the marking rule makes the perimeter loop null-homotopic; and in higher dimensions $j \ge 2$, the prescribed faces assemble into a map of a $j$-sphere $\partial \Delta^{j+1} \to X$, which extends over $\Delta^{j+1}$ by asphericity.
+2. **Adjoining abelian generators one by one.** When $G$ is abelian and $g \in G$ has infinite order modulo a subgroup $U \le G$, the difference operator $D = g - 1$ fits into a short exact sequence $0 \to A_U \xrightarrow{D} A_U \to A_{\langle U, g \rangle} \to 0$ of coinvariant complexes, and freeness of $A$ yields a chain homotopy $F$ satisfying $\partial F + F \partial = D$. This exact sequence preserves torsion-free homology—extending from finitely generated subgroups to arbitrary torsion-free abelian groups by finite support of chains—and in the finite-kernel quotient setting combines lifted old cycles in degree $j$ with homotopy images under $F$ of old cycles in degree $j-1$, reproducing Pascal's recurrence $\binom{r}{j}$ while squaring the common denominator multiplier $M$ at each step (leaving $M = 1$ when the kernel is trivial).
+3. **Detecting odd-degree torsion with products of polygons.** Both torsion theorems follow from a single comparison criterion against a finite product $T$ of polygonal $2$-cells indexed by a finite ordered set $I$, equipped with Koszul signs and a $G$-action permuting and rotating the polygons that factors through the finite quotient $Q$. The $H$-fixed indices form a nonempty subset $J \subseteq I$ of size $|J|$, and pinning every coordinate outside $J$ to a compatible base vertex yields an $H$-invariant acyclic subcomplex $B \subseteq T$ whose action is free in degrees below $d = 2|J|$ and fixes a unique top cell in degree $d$. Fixing a generator $h$ of the cyclic subgroup $H$ of order $b = |H|$, we use the alternating operators $h - 1$ and $N = \sum_{t \in H} t$ to lift a periodic chain sequence $(z_j)_{j \le d}$ in $A$, and build a $G$-equivariant comparison map $F : A \to T$ showing that the top-degree edge-free cell count $L(F z_d)$ is indivisible by $b$. If the resulting $(d-1)$-cycle $\bar{z}_{d-1}$ were a boundary in $A_G$, lifting a bounding $d$-chain to $v \in A_d$ would give a chain $w = z_d - b v$ whose boundary lies in the $G$-translation relations; summing $F w$ over the finite quotient $Q$ kills all translation differences and produces a cycle in the acyclic complex $T$, forcing $|Q| \cdot L(F w) = 0$ and contradicting $b \nmid L(F z_d)$. Because the averaging takes place in the finite quotient $Q$, an infinite fundamental group $G$ poses no obstacle.

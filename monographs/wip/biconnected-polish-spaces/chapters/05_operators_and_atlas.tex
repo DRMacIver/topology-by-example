@@ -18,21 +18,18 @@ constructions tailored to the category:
     Polish dispersion-point spaces at their dispersion points (with diameters shrinking to $0$ in
     the countable case) preserves complete metrizability, separability, and the dispersion point,
     providing direct control over $\Homeo(X)$ and dimension.
-  \item \emph{Multi-point gluings:} Gluing two copies of a dispersion-point space at the dispersion
-    point together with additional closed discrete points (as in the two-point Erd\H{o}s dispersion
-    double) alters global mapping invariants such as the Bruschlinsky group $[X, S^1]$ while
-    preserving the dispersion point.
+  \item \emph{Multi-point gluings.} The two-point Erd\H{o}s dispersion double
+    admits a circle-valued map with no continuous real lift.
 \end{enumerate}
 
 \section{Seed library of nondegenerate biconnected Polish spaces}
 
-Four nondegenerate biconnected Polish spaces are already formalised in the repository:
+Four examples illustrate these constructions.
 \begin{itemize}
   \item \textbf{Complete Erd\H{o}s dispersion space} ($\Ec \cup \{p\}$): obtained by adjoining a
     point at infinity to the dyadic presentation of complete Erd\H{o}s space inside
     $\ell^2(\mathbb{N}, \mathbb{R}) \times \mathbb{R}$. It has a dispersion point, $\dim \le 1$,
-    $\mathrm{HFPP}$, and an uncountable non-abelian homeomorphism group (realising the first
-    complete 12-bit witness in Appendix~\ref{app:zfc}).
+    $\mathrm{HFPP}$, and an uncountable non-abelian homeomorphism group.
   \item \textbf{Two-point Erd\H{o}s dispersion double}: two closed copies of $\Ec \cup \{p\}$ glued
     at $p$ and a second point $q$, with $\dim \le 1$ and a continuous map to $S^1$ admitting no
     continuous lift to $\mathbb{R}$.
@@ -47,4 +44,54 @@ Notable constructions from the literature targeted for future formalisation incl
 completely metrizable dispersion-point space embeddable in a rational
 curve~\cite{lipham-2020-proc}, Dijkstra and Lipham's rim-discrete explosion-point
 space~\cite{dijkstra-lipham-2021}, and Polish analogues of Gutek's fixed-point-free dispersion-point
-construction~\cite{gutek-1980}.
+construction~\cite{gutek-1988}.
+
+\section{Permutations of sheets over a rigid tree}
+
+For an infinite totally separated Polish space $Z$, take the marked
+railway tree $W=W(Z)$ of \href{https://topologybyexample.com/journal/00097/}
+{TBE-J-00097}, Sections~6--8. Its root is a bounded copy of $Z$.
+The attached pieces have distinct finite markers, forcing rigidity.
+The tree is totally disconnected and every nonempty clopen subset
+is unbounded. For an integer $n\ge 1$, put $n$ copies of $W$ at
+heights $i/n$ for $0\le i<n$ in the product with the real line, using
+the maximum norm. For a point $y$ of the resulting space put
+$t=(1+\lVert y\rVert)^{-1}$ and replace $y$ by $(t^2 y,t)$. Add the
+origin $p$. A sequence of image points tends to $p$ exactly when the
+norms of their tree coordinates tend to infinity. The puncture is
+$W\times\{0,\ldots,n-1\}$ and is totally disconnected. Any nonempty clopen
+set missing $p$ would cut a nonempty bounded clopen set out of some
+sheet. This proves connectedness and makes $p$ a dispersion point.
+
+A homeomorphism between two clopen subsets of a rigid space is the
+identity on its domain. Indeed, if the domain extends outside the range,
+a nonempty clopen piece in the difference can be exchanged with its
+image. Apply this also to the inverse. Once the domain and range agree,
+extend the map by the identity on the complement.
+
+Every homeomorphism fixes the unique dispersion point. Restrict it to
+the part of the $i$th sheet sent into the $j$th sheet. The preceding
+observation shows that its action there preserves the tree coordinate.
+Conversely, a locally constant choice of permutation over $W$ gives a
+homeomorphism. It and its inverse extend over $p$ because the tree
+coordinate is unchanged. Thus the group consists of all locally
+constant functions from $W$ to the symmetric group on $n$ letters,
+with pointwise composition.
+
+The marked tree admits an infinite locally finite family of pairwise
+disjoint nonempty clopen pieces. On any subunion one can interchange
+the first two sheets and fix the rest. This gives uncountably many
+homeomorphisms as soon as $n\ge 2$. For $n=2$ the group is abelian.
+For $n=3$ the constant permutations already fail to commute, and the
+least common period is six.
+
+The dimension of this space is $\max(1,\dim Z)$. Countable
+dimensionality and weak infinite dimensionality each hold exactly
+when they hold for $Z$. The closed root gives one direction, and
+the countable closed decompositions of the trees give the other.
+Take as roots respectively the discrete natural numbers, the
+two-coordinate Rubin--Schori--Walsh--Pol section, the sum of the
+finite sections and the full space. The dimensions are respectively
+one, two, countably infinite-dimensional and strongly
+infinite-dimensional. The first three sheet numbers give the three
+group profiles in each range.

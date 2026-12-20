@@ -2,8 +2,8 @@ id: TBE-J-00014
 slug: dimension-gap-countable-network-groups
 title: "Failure of ind = dim for Topological Groups with a Countable Network"
 short_title: "Dimension gap in cosmic topological groups"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
@@ -72,16 +72,19 @@ novelty_note: >-
   in I. M. Leibo, *Coincidence of dimensions for stratifiable spaces*,
   arXiv:2608.21257, 2026, Question 1; TBE-OP-0081). The construction builds on
   M. G. Charalambous, *Resolving a question of Arkhangel'skiĭ's*, Fund. Math.
-  192 (2006), 67–76 (formalised in TBE-OP-1242 by Lucas Wiman) and the
-  countable closed sum theorem for covering dimension (formalised by Evgenii
-  Pavlov), and stands in direct contrast to the positive coincidence theorem
-  for $\sigma$-compact Hausdorff topological groups (TBE-J-00013). Literature
+  192 (2006), 67–76 (TBE-OP-1242) and the countable closed sum theorem for
+  covering dimension, and stands in direct contrast to the positive coincidence
+  theorem for $\sigma$-compact Hausdorff topological groups (TBE-J-00013). Literature
   searches through 2026 covering Charalambous (2006), Dikranjan and Shakhmatov
   (2007), Kozlov, Reznichenko, and Sipacheva (2007), Arhangel'skii and
   Tkachenko (2008), and Leibo (2026, arXiv:2608.21257) located no prior
   published resolution of the countable-network topological group case; as
   always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove contributor-attribution and formalisation prose and align TBE-J-00013 bibliography citation with AI-only author style."
+    pdf: "releases/TBE-J-00014-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

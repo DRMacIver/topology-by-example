@@ -32,17 +32,22 @@ grows.
 - **Model authorship:** Every paper states explicitly (on both the web page and the PDF)
   that it was written by AI models, naming the text-authoring model alongside the original
   proof model(s) (with no harness names such as `Codex` in `models`, `byline`, or
-  `novelty_note`).
+  `novelty_note`). Keep `byline`, `\author`, and `\JournalFootnote` concise: name the
+  known models cleanly without version-bookkeeping disclaimers (such as *"whose versions
+  were unrecorded"* or *"the audit did not specify..."*).
 - **Contributor credit:** Human contributors are **not** listed as paper authors (neither in
-  `\author` on the PDF, nor in `byline`, nor in the BibTeX `author` field). Where a paper
-  presents the resolution of a named open problem or a construction originally directed or
-  submitted by a human contributor, that person is credited in the PDF's first-page
-  `\JournalFootnote`, in the web page's provenance note (from `contributors` in `paper.yaml`),
-  and in the BibTeX `note` field, explicitly noting that they had no involvement in authoring
-  the paper.
+  `\author` on the PDF, nor in `byline`, nor in the BibTeX `author` field, nor in
+  `\bibitem` entries citing other `TBE-J-*` articles). Where a paper presents the
+  resolution of a named open problem or a construction originally directed or submitted by a
+  human contributor, that person is credited in the PDF's first-page `\JournalFootnote`, in
+  the web page's provenance note (from `contributors` in `paper.yaml`), and in the BibTeX
+  `note` field, explicitly noting that they had no involvement in authoring the paper. Do
+  not scatter `"directed by ..."` or `"contributed by ..."` remarks into the mathematical
+  body of `main.tex` or `article.md`.
 - **Honest novelty statements:** Per [`AGENTS.md`](../AGENTS.md), no paper claims priority
-  beyond what was checked in a literature search; each paper records an honest
-  `novelty_note` describing its literature context and any dependencies on recent preprints.
+  beyond what was checked in a literature search; each paper records a concise, honest
+  `novelty_note` describing its mathematical literature context and any dependencies on
+  published work or public preprints.
 
 ## Preferred citation format & canonical BibTeX
 
@@ -121,13 +126,42 @@ journal/
    "proof outline". Define every non-standard term, symbol, and topology at or before first
    use. Keep abstracts (`paper.yaml` and `main.tex`) in standard mathematical language without
    unexplained internal shorthand (such as construction-specific nicknames).
-4. **Keep formal-verification and repository framing out of the mathematics.** Do not mention
-   Lean declaration names, file paths, or phrases like "in this repository" in `main.tex` or
-   `article.md`, and do not use backticks (`<code>`) in `article.md` or `paper.yaml` prose
-   (the site's reader-page test rejects `<code>` tags outside Lean/query pages). Do not dwell
-   on formal verification in the prose — the site page links the Lean declarations separately,
-   and the first-page footnote suffices on the PDF.
-5. **Follow the `amsart` layout conventions (`preamble.tex`).**
+4. **Keep formal-verification, repository, and process material out of the article.**
+   Write every file (`main.tex`, `article.md`, and `paper.yaml` prose) for a working
+   mathematician reading a finished paper, not an internal audit log:
+   - Do not mention Lean declaration names, file paths, internal repository plumbing, or
+     phrases like *"in this repository"*, *"from the accompanying formal development"*, or
+     *"pinned proof project"* in `main.tex`, `article.md`, or `novelty_note`, and do not use
+     backticks (`<code>`) in `article.md` or `paper.yaml` prose (the site's reader-page test
+     rejects `<code>` tags outside Lean/query pages). Do not dwell on formal verification in
+     the prose — the site page links the Lean declarations separately, and the first-page
+     footnote suffices on the PDF.
+   - Never mention private, unpublished, or AI-generated manuscripts that are unavailable or
+     irrelevant (for example, do not write *"the manuscript ... was communicated privately
+     and its text was unavailable for comparison"*).
+   - Do not include process diaries or defensive excuses about search or source limitations
+     (such as *"the search was limited to these sources"*, *"we did not inspect the full
+     paper"*, *"we could not check the printed wording"*, *"the audit did not specify the
+     model versions"*, or *"whose versions were unrecorded"*).
+   - Cite only genuine mathematical literature (published papers, books, public preprints, or
+     published `TBE-J-*` articles, using AI-model-only authors for `TBE-J-*` entries). Never
+     put raw GitHub commit links, Lean source files, or internal repository URLs into
+     bibliographies or `article.md`.
+   - In `novelty_note` (and any brief literature-context remark in `main.tex`), state
+     concisely which mathematical problem is addressed, what published work it builds on, and
+     whether prior published resolutions were found—without apologising for unread texts or
+     narrating internal workflow steps.
+5. **Write cohesive mathematical prose with clear titles and web essays.**
+   - Use clear, informative, Title Case mathematical titles (avoid rhetorical questions or
+     coy headlines) and standard descriptive section headings (`\section{Introduction}`,
+     `\section{Preliminaries}`, etc.).
+   - Write fluid, connected mathematical prose in full paragraphs with clear signposting and
+     explicit hypotheses—never choppy staccato fragments.
+   - In `article.md` (which renders beneath `<h2>Context and overview</h2>` on the web page),
+     open directly with a framing paragraph (no top-level `##` heading), use `###` for
+     subsections (such as `### The main result` and `### How the proof works`), and do not
+     use relative filesystem links into `content/`.
+6. **Follow the `amsart` layout conventions (`preamble.tex`).**
    - Put `\begin{abstract}...\end{abstract}` *before* `\maketitle` (in `amsart`, placing the
      abstract after `\maketitle` creates excess vertical whitespace).
    - Call `\JournalMasthead{TBE-J-<NNNNN>}{<VER>}{<DATE>}` before `\maketitle` and
@@ -145,7 +179,7 @@ journal/
    - Use only LaTeX packages available in CI TinyTeX (see `preamble.tex` and
      `.github/workflows/pages.yml`), and verify zero LaTeX errors, undefined references, or
      overfull/underfull hbox warnings.
-6. **Include natural open questions and close the loop to the open-problems list.** When a
+7. **Include natural open questions and close the loop to the open-problems list.** When a
    paper's proof or construction naturally raises crisp open questions (for instance, a
    $\mathsf{ZFC}$ completion of a consistency-only half-resolution, sharpness of a cardinal
    bound, or strengthening a counterexample to normal, compact, countable, or Urysohn),
@@ -156,16 +190,17 @@ journal/
    `follow_up_to` pointing at the parent problem) together with a fresh Lean `Prop`
    declaration in `lean/TopologyByExample/OpenProblems/JournalFollowUps.lean`, and link it
    from the paper with `\TbeOp{...}`.
-7. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
+8. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
    (e.g., an independent subagent with no prior context from the drafting session) read
    `paper.yaml`, `article.md`, and `main.tex` end-to-end as a working topologist seeing the
    paper for the first time, checking specifically for:
    - undefined or opaque terms and notation;
    - logical gaps, missing hypotheses, or handwaved proof steps;
    - consistency between the abstract, `article.md`, `paper.yaml`, and `main.tex`;
-   - leaked Lean identifiers or repository-internal framing;
+   - leaked Lean identifiers, repository-internal framing, or irrelevant process/excuse
+     material;
    - consistent author/contributor attribution and clean TeX rendering on the web pages.
-8. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
+9. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
    by default via `work/site-cache/`, taking ~20s after the initial seed; pass `--clean` for
    a full rebuild) and inspect both the HTML pages (including MathJax rendering) and the
    compiled PDFs before committing the release PDF once right before merge.

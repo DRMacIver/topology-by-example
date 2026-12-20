@@ -1493,6 +1493,27 @@ def test_json_kernel_writes_what_json_writes() -> None:
         assert _query.json_dumps(other) is None
 
 
+def test_module_listing_shared_directory_timestamp(tmp_path, monkeypatch) -> None:
+    """Two edits during one clock tick must be visible even after the directory goes quiet."""
+    import os
+    import time
+
+    from topology_by_example import content_lean
+
+    directory = tmp_path / "TopologyByExample" / "Theorems"
+    directory.mkdir(parents=True)
+    first = directory / "First.lean"
+    first.touch()
+    stamp = directory.stat().st_mtime_ns
+    monkeypatch.setattr(time, "time_ns", lambda: stamp)
+    assert content_lean.hand_written_modules(tmp_path) == ["TopologyByExample.Theorems.First"]
+
+    first.rename(directory / "Second.lean")
+    os.utime(directory, ns=(stamp, stamp))
+    monkeypatch.setattr(time, "time_ns", lambda: stamp + 2_000_000_000)
+    assert content_lean.hand_written_modules(tmp_path) == ["TopologyByExample.Theorems.Second"]
+
+
 def test_lean_index_kernel(tmp_path, monkeypatch) -> None:
     """The Rust-held index of a library tabulates what the scan of its files does, keeps each
     file's scan by its time and size, and finds the modules of an expression as the reference

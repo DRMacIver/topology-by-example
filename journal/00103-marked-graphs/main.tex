@@ -1,0 +1,300 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\real}[1]{\lvert#1\rvert}
+\newcommand{\mkgraph}[2]{\real{#1}[#2]}
+\newcommand{\del}[2]{#1\smallsetminus #2}
+
+\title[Fixed Points on Marked Finite Graphs]{Fixed Points and Avoiding Walks on Marked Finite Graphs}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, Gemini, and Claude}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+Given a finite multigraph $G = (V, E)$ and a set of marked vertices $M \subseteq V$, we form the marked realization $\mkgraph{G}{M}$ by coarsening the usual topological realization $\real{G}$ to retain precisely those open sets that either miss $M$ or have countable complement. When $G$ has no isolated vertices and every vertex is marked, we prove via a moving-cut obstruction that a vertex map $f : V \to V$ extends to a continuous fixed-point-free self-map of $\mkgraph{G}{V}$ if and only if $f$ has no fixed vertex and, for every edge $e \in E$, the images of the endpoints of $e$ lie in the same connected component of $\del{G}{e}$; whenever these conditions hold, a single finite-fibre extension is simultaneously continuous on $\mkgraph{G}{M}$ for every marking $M$ with $f(M) \subseteq M$. For nonempty $G$ without isolated vertices, it follows that $\mkgraph{G}{V}$ has the fixed-point property if and only if deleting all loops from $G$ leaves a tree. Under the hypothesis that $G$ has at least one edge and every vertex of degree $0$ or $2$ is marked, we show that homeomorphisms between marked realizations correspond precisely to isomorphisms of marked multigraphs (with a free choice of orientation on each loop), yielding a finite combinatorial criterion for the homeomorphism fixed-point property. Finally, placing two marks in three different ways on a single connected four-vertex multigraph produces three compact connected spaces of covering dimension $2$ with identical continuous maps from compact Hausdorff spaces that realize all three possible combinations of the fixed-point property and the homeomorphism fixed-point property.
+\end{abstract}
+\JournalMasthead{TBE-J-00103}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6, Gemini, and Claude, directed by David R.\ MacIver. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00103/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite multigraph, allowing loops and parallel edges, and let $\real{G}$ denote its usual topological realization as a one-dimensional cell complex. Selecting a subset $M \subseteq V$ of \emph{marked vertices}, we coarsen the topology of $\real{G}$ to obtain the \emph{marked realization} $\mkgraph{G}{M}$ by retaining only those open sets of $\real{G}$ that either miss $M$ or have countable complement in $\real{G}$. This marking construction was introduced in general in~\cite{TBE-J-00096}, where varying the number of marks on a finite disjoint union of circles separated the \emph{fixed-point property} (every continuous self-map has a fixed point) from the \emph{homeomorphism fixed-point property} (every self-homeomorphism has a fixed point) while preserving all continuous maps from compact Hausdorff spaces.
+
+In the present paper we analyze marked coarsenings of arbitrary finite multigraphs. Our first goal is to show that the two fixed-point properties can be separated completely while holding both the underlying connected graph and the number of marks---and hence the covering dimension---fixed. Consider the four-vertex multigraph $G_0$ formed by taking two parallel edges $e_0, e_1$ between vertices $0$ and $1$ and attaching two pendant edges $e_2, e_3$ ending at leaves $2$ and $3$, respectively:
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(214,60)
+  \put(12,30){\line(1,0){58}}
+  \put(144,30){\line(1,0){58}}
+  \qbezier(70,30)(107,79)(144,30)
+  \qbezier(70,30)(107,-19)(144,30)
+  \put(12,30){\circle*{4}}
+  \put(70,30){\circle*{4}}
+  \put(144,30){\circle*{4}}
+  \put(202,30){\circle*{4}}
+  \put(12,18){\makebox(0,0){$2$}}
+  \put(64,18){\makebox(0,0){$0$}}
+  \put(150,18){\makebox(0,0){$1$}}
+  \put(202,18){\makebox(0,0){$3$}}
+  \put(107,40){\makebox(0,0){$e_0$}}
+  \put(107,20){\makebox(0,0){$e_1$}}
+  \put(41,40){\makebox(0,0){$e_2$}}
+  \put(173,40){\makebox(0,0){$e_3$}}
+\end{picture}
+\end{center}
+
+\begin{theorem}[Fixed-point trichotomy]\label{thm:trichotomy}
+For each of the three two-vertex markings $M \in \bigl\{\{0,2\},\, \{0,3\},\, \{0,1\}\bigr\}$ on the graph $G_0$, the space $\mkgraph{G_0}{M}$ is compact, connected, of covering dimension $2$, and admits the exact same continuous maps from every compact Hausdorff space as $\real{G_0}$. Yet the two fixed-point properties vary across all three possible combinations as follows:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Marked vertices $M$ & Fixed-point property & Homeomorphism fixed-point property \\
+\midrule
+$\{0, 2\}$ & Yes & Yes \\
+$\{0, 3\}$ & No  & Yes \\
+$\{0, 1\}$ & No  & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+Because the three spaces share the exact same continuous maps from compact Hausdorff spaces, the same paths are available in all three cases; the difference lies entirely in which paths can be assembled into a globally continuous self-map or self-homeomorphism.
+
+To establish \cref{thm:trichotomy} and develop the general theory of marked finite multigraphs, we prove three structural classifications:
+\begin{itemize}
+  \item \emph{Avoiding walks and continuous extensions} (\cref{thm:walks}). When $G$ has no isolated vertices and every vertex is marked, a vertex map $f : V \to V$ extends to a continuous fixed-point-free self-map of $\mkgraph{G}{V}$ if and only if $f$ moves every vertex and, for each edge $e \in E$, the images of the endpoints of $e$ lie in the same connected component of $\del{G}{e}$. The necessity comes from a \emph{moving-cut lemma} (\cref{lem:cut}) that lets a separating cut travel along an edge simultaneously with the image path, obstructing fixed-point-free maps even when the image traverses the edge back and forth infinitely often. Whenever the avoiding-walk condition holds, a single finite-fibre extension works simultaneously for every marking $M \subseteq V$ satisfying $f(M) \subseteq M$.
+  \item \emph{Trees modulo loops} (\cref{thm:tree}). For any nonempty finite multigraph $G$ without isolated vertices, the fully marked space $\mkgraph{G}{V}$ has the fixed-point property if and only if deleting all loops from $G$ leaves a tree. Furthermore, on any finite multigraph without isolated vertices, marking just the two endpoints of a single bridge suffices to force the fixed-point property (\cref{cor:bridge}).
+  \item \emph{Combinatorial recognition of homeomorphisms} (\cref{thm:recognition,cor:symmetry}). Whenever $G$ has at least one edge and every vertex of degree $0$ or $2$ is marked, homeomorphisms between marked realizations are governed precisely by isomorphisms of marked multigraphs (with a free choice of orientation on each loop). In particular, $\mkgraph{G}{M}$ has the homeomorphism fixed-point property if and only if every automorphism of $(G, M)$ fixes at least one vertex or carries at least one edge to itself.
+\end{itemize}
+
+Related lines of work in the literature include Chinen's study of colourings associated with fixed-point-free homeomorphisms of connected graphs~\cite{Chinen2012} and Esp\'inola and Kirk's fixed-point theorems for nonexpansive maps on $\R$-trees~\cite{EspinolaKirk2006}. In contrast to metric contraction hypotheses, the fixed-point phenomena studied here arise purely from a non-Hausdorff coarsening of the graph topology.
+
+The remainder of the paper is organized as follows. \Cref{sec:topology} sets out the marked-graph topology and its basic invariants. \Cref{sec:cut} proves the moving-cut obstruction and its corollary for bridges. \Cref{sec:walks} establishes the avoiding-walk characterization for prescribed vertex maps, and \Cref{sec:tree} deduces the tree-modulo-loops theorem. \Cref{sec:recognition} classifies homeomorphisms and the homeomorphism fixed-point property, and \Cref{sec:example} completes the proof of \cref{thm:trichotomy}.
+
+\section{Marked finite graphs and basic topological properties}\label{sec:topology}
+
+Let $G = (V, E)$ be a finite multigraph with finite vertex set $V$ and finite edge set $E$, where loops (edges with both endpoints equal) and parallel edges (distinct edges sharing the same endpoints) are permitted. For each edge $e \in E$, fix an arbitrary ordering $(a_e, b_e) \in V \times V$ of its endpoints. The \emph{usual realization} $\real{G}$ is the quotient of the disjoint union $V \sqcup (E \times \I)$ obtained by identifying $(e, 0)$ with $a_e$ and $(e, 1)$ with $b_e$ for every $e \in E$. We write $e : \I \to \real{G}$ for the canonical parametrization sending $t \in \I$ to the class of $(e, t)$, so that $e(0) = a_e$ and $e(1) = b_e$, and we call $e((0,1)) = \{e(t) : 0 < t < 1\}$ the \emph{open edge} associated with $e$. Equipped with the quotient topology from the discrete finite set $V$ and the closed intervals $E \times \I$, the space $\real{G}$ is compact and metrizable, and a map out of $\real{G}$ is continuous if and only if its composition with each edge parametrization $e : \I \to \real{G}$ is continuous.
+
+For a subset $M \subseteq V$ of marked vertices, we define the \emph{marked realization} $X = \mkgraph{G}{M}$ on the same underlying set as $\real{G}$ by declaring a subset $U \subseteq \real{G}$ to be open in $X$ if and only if $U$ is open in $\real{G}$ and satisfies
+\[
+  U \cap M = \varnothing
+  \qquad\text{or}\qquad
+  \real{G} \setminus U \text{ is countable.}
+\]
+Because the condition on $U$ is preserved by arbitrary unions and finite intersections, this defines a topology on $\real{G}$ coarser than the usual topology. We say that a map between graph realizations is \emph{ordinarily continuous} if it is continuous with respect to the usual topologies on both domain and codomain.
+
+Recall that a space is \emph{compactly generated} if a subset is open whenever its preimage under every continuous map from a compact Hausdorff space is open, and that the \emph{covering dimension} of a space is the least integer $n \ge 0$ such that every finite open cover admits a finite open refinement of multiplicity at most $n + 1$.
+
+\begin{proposition}\label{prop:mark}
+Let $G = (V, E)$ be a finite multigraph, let $M \subseteq V$, and put $X = \mkgraph{G}{M}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The compact subsets of $X$ and $\real{G}$ coincide, and a map into $X$ from any compactly generated space is continuous if and only if it is continuous into $\real{G}$. In particular, every continuous map between marked realizations is ordinarily continuous.
+  \item If $E \neq \varnothing$, then $M$ is precisely the set of points of $X$ whose singletons are not $G_\delta$.
+  \item If $G$ has no isolated vertices and $M \neq \varnothing$, then the covering dimension of $X$ equals $\card{M}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\real{G}$ is compact and metrizable, the compact-subset and compactly-generated map characterizations follow immediately from the corresponding results for marked coarsenings of metrizable spaces in~\cite{TBE-J-00096}. Given any continuous map $F : \mkgraph{G}{M} \to \mkgraph{G'}{M'}$, precomposing $F$ with the continuous identity map $\real{G} \to \mkgraph{G}{M}$ yields a continuous map from the compact Hausdorff (hence compactly generated) space $\real{G}$ into $\mkgraph{G'}{M'}$, which is therefore continuous into $\real{G'}$; thus $F$ is ordinarily continuous, proving~(i).
+
+For~(ii), if $E \neq \varnothing$, then any open edge supplies uncountably many points in $\real{G}$. For $m \in M$, every open neighbourhood of $m$ in $X$ has countable complement, so every countable intersection of open neighbourhoods of $m$ also has countable complement and therefore cannot equal $\{m\}$. On the other hand, if $x \in \real{G} \setminus M$, then since $M$ is finite and $\real{G}$ is metrizable, $\{x\}$ is a countable intersection of open balls in $\real{G}$ disjoint from $M$, each of which remains open in $X$.
+
+For~(iii), suppose every vertex of $G$ is incident to at least one edge. Then every nonempty open subset $U$ of $\real{G}$ meets some closed edge, so its preimage under the corresponding edge parametrization $e : \I \to \real{G}$ is a nonempty open subset of $\I$ and therefore contains a nondegenerate open subinterval of $(0, 1)$. Consequently, $U$ contains an uncountable subset of an open edge, so $\real{G}$ has no nonempty countable open subset. As $\real{G}$ is regular and $T_1$ and $M$ is nonempty, the covering-dimension theorem of~\cite{TBE-J-00096} shows that $X$ has covering dimension $\card{M}$.
+\end{proof}
+
+\begin{lemma}\label{lem:maps}
+Let $G = (V, E)$ be a finite multigraph without isolated vertices, and let $M \subseteq V$. Every continuous fixed-point-free self-map of $\mkgraph{G}{M}$ satisfies $F(M) \subseteq M$. Conversely, every ordinarily continuous self-map $F : \real{G} \to \real{G}$ satisfying $F(M) \subseteq M$ and having finite fibres is continuous on $\mkgraph{G}{M}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $F : \mkgraph{G}{M} \to \mkgraph{G}{M}$ is continuous and maps some mark $m \in M$ to an unmarked point $y \in \real{G} \setminus M$. Since $m \in V$ is not isolated, $E \neq \varnothing$, so $\{y\}$ is a $G_\delta$ subset of $\mkgraph{G}{M}$ by \cref{prop:mark}(ii). Pulling back a countable family of open neighbourhoods of $y$ whose intersection is $\{y\}$ expresses $F^{-1}(\{y\})$ as a countable intersection of open neighbourhoods of $m$ in $\mkgraph{G}{M}$. Each such neighbourhood has countable complement, so $\real{G} \setminus F^{-1}(\{y\})$ is countable. On the other hand, $F$ is ordinarily continuous by \cref{prop:mark}(i), so $F^{-1}(\{y\})$ is closed in $\real{G}$, making $\real{G} \setminus F^{-1}(\{y\})$ a countable open subset of $\real{G}$. As shown in the proof of \cref{prop:mark}(iii), $\real{G}$ has no nonempty countable open subset, so $F^{-1}(\{y\}) = \real{G}$. Thus $F$ is constant with value $y$, whence $F(y) = y$.
+
+For the converse, let $F : \real{G} \to \real{G}$ be ordinarily continuous with $F(M) \subseteq M$ and finite fibres, and let $U$ be open in $\mkgraph{G}{M}$. Then $F^{-1}(U)$ is open in $\real{G}$. If $U \cap M = \varnothing$, then $F^{-1}(U) \cap M = \varnothing$ because $F(M) \subseteq M$. If $\real{G} \setminus U$ is countable, then $\real{G} \setminus F^{-1}(U) = F^{-1}(\real{G} \setminus U)$ is a countable union of finite fibres and hence countable. In either case $F^{-1}(U)$ is open in $\mkgraph{G}{M}$.
+\end{proof}
+
+\section{The moving-cut obstruction on an edge}\label{sec:cut}
+
+For an edge $e \in E$, we write $\del{G}{e}$ for the multigraph $(V, E \setminus \{e\})$ obtained by deleting $e$ while retaining all vertices. A \emph{walk} in a multigraph is a finite alternating sequence of vertices and incident edges, allowing traversal of edges in either direction; a walk of length zero joins a vertex to itself. Two vertices lie in the same \emph{component} of a multigraph if they are joined by a walk.
+
+\begin{lemma}[Moving cut]\label{lem:cut}
+Let $G = (V, E)$ be a finite multigraph without isolated vertices, let $e \in E$, and let $\gamma : \I \to \real{G}$ be a continuous path with endpoints $\gamma(0) = u \in V$ and $\gamma(1) = v \in V$. If $\gamma(t) \neq e(t)$ for all $t \in \I$, then $u$ and $v$ lie in the same component of $\del{G}{e}$.
+\end{lemma}
+
+\begin{proof}
+Colour every vertex in the component of $u$ in $\del{G}{e}$ red, and colour all remaining vertices blue. For each $t \in \I$, define two subsets $R_t, B_t \subseteq \real{G}$ (the red and blue sides at time $t$) by assigning the initial segment $d([0, t])$ of each edge $d \in E$ to the side corresponding to the colour of $a_d$, and the terminal segment $d([t, 1])$ to the side corresponding to the colour of $b_d$. Explicitly,
+\begin{align*}
+  R_t &= \bigcup_{\substack{d \in E \\ a_d \text{ red}}} d([0, t]) \;\cup\; \bigcup_{\substack{d \in E \\ b_d \text{ red}}} d([t, 1]), &
+  B_t &= \bigcup_{\substack{d \in E \\ a_d \text{ blue}}} d([0, t]) \;\cup\; \bigcup_{\substack{d \in E \\ b_d \text{ blue}}} d([t, 1]).
+\end{align*}
+Because every vertex is incident to at least one edge and $d([0, t]) \cup d([t, 1]) = d(\I)$ for every $d \in E$, we have $R_t \cup B_t = \real{G}$ for every $t \in \I$. Moreover, for every edge $d \in E \setminus \{e\}$, the endpoints $a_d$ and $b_d$ are adjacent in $\del{G}{e}$ and hence share the same colour. It follows that the two sides can overlap only on the edge $e$, and on $e$ their segments $e([0, t])$ and $e([t, 1])$ meet only at $e(t)$ (including at $t = 0$, where $e([0, 0]) = \{a_e\} = \{e(0)\}$, and at $t = 1$, where $e([1, 1]) = \{b_e\} = \{e(1)\}$). Hence $R_t \cap B_t \subseteq \{e(t)\}$ for every $t \in \I$.
+
+Consider the sets of red and blue times
+\[
+  T_{\mathrm{red}} = \{t \in \I : \gamma(t) \in R_t\},
+  \qquad
+  T_{\mathrm{blue}} = \{t \in \I : \gamma(t) \in B_t\}.
+\]
+We claim that $T_{\mathrm{red}}$ and $T_{\mathrm{blue}}$ are closed in $\I$. Indeed, $T_{\mathrm{red}}$ is the finite union of the projections onto the first coordinate of the sets
+\[
+  \{(t, s) \in \I^2 : s \le t \text{ and } \gamma(t) = d(s)\}
+  \qquad (d \in E,\; a_d \text{ red})
+\]
+and
+\[
+  \{(t, s) \in \I^2 : s \ge t \text{ and } \gamma(t) = d(s)\}
+  \qquad (d \in E,\; b_d \text{ red}).
+\]
+Because $\real{G}$ is Hausdorff and $\gamma$ and $d$ are continuous, each of these subsets of $\I^2$ is closed and therefore compact, so its image under the first-coordinate projection $\I^2 \to \I$ is compact and hence closed. Thus $T_{\mathrm{red}}$ is closed, and by symmetry $T_{\mathrm{blue}}$ is closed as well.
+
+Since $R_t \cup B_t = \real{G}$, we have $T_{\mathrm{red}} \cup T_{\mathrm{blue}} = \I$; since $\gamma(t) \neq e(t)$ for all $t \in \I$ and $R_t \cap B_t \subseteq \{e(t)\}$, the sets $T_{\mathrm{red}}$ and $T_{\mathrm{blue}}$ are disjoint. Because $u$ is red and incident to some edge $d \in E$, we have either $u = a_d \in d([0, 0])$ or $u = b_d \in d([0, 1])$, so $\gamma(0) = u \in R_0$ and $0 \in T_{\mathrm{red}}$. By connectedness of $\I$, it follows that $T_{\mathrm{red}} = \I$ and $T_{\mathrm{blue}} = \varnothing$. If $v$ were blue, choosing an edge $d \in E$ incident to $v$ would similarly place $v = \gamma(1)$ in either $d([0, 1])$ (if $v = a_d$) or $d([1, 1])$ (if $v = b_d$), giving $v \in B_1$ and $1 \in T_{\mathrm{blue}}$, a contradiction. Therefore $v$ is red, so $u$ and $v$ lie in the same component of $\del{G}{e}$.
+\end{proof}
+
+An edge $e \in E$ is called a \emph{bridge} if its endpoints $a_e$ and $b_e$ lie in distinct components of $\del{G}{e}$. In particular, a bridge cannot be a loop, so $a_e \neq b_e$.
+
+\begin{corollary}\label{cor:bridge}
+Let $G = (V, E)$ be a finite multigraph without isolated vertices, and let $e \in E$ be a bridge with endpoints $a_e, b_e$. Then the marked realization $\mkgraph{G}{\{a_e, b_e\}}$ has the fixed-point property.
+\end{corollary}
+
+\begin{proof}
+Suppose towards a contradiction that $F : \mkgraph{G}{\{a_e, b_e\}} \to \mkgraph{G}{\{a_e, b_e\}}$ is a continuous fixed-point-free self-map. By \cref{lem:maps}, $F$ maps $\{a_e, b_e\}$ into itself, and since $F$ has no fixed points it must interchange $a_e$ and $b_e$. By \cref{prop:mark}(i), $F$ is ordinarily continuous, so $\gamma = F \circ e : \I \to \real{G}$ is a continuous path from $\gamma(0) = b_e$ to $\gamma(1) = a_e$ satisfying $\gamma(t) = F(e(t)) \neq e(t)$ for all $t \in \I$. \Cref{lem:cut} then places $b_e$ and $a_e$ in the same component of $\del{G}{e}$, contradicting that $e$ is a bridge.
+\end{proof}
+
+\section{Prescribing the vertex map by avoiding walks}\label{sec:walks}
+
+For a function $f : V \to V$ on the vertex set of a finite multigraph $G = (V, E)$, consider the two combinatorial conditions:
+\begin{align}
+  f(x) &\neq x && \text{for every } x \in V, \label{eq:move} \\
+  f(a_e) &\text{ and } f(b_e) \text{ lie in the same component of } \del{G}{e} && \text{for every } e \in E. \label{eq:avoid}
+\end{align}
+Note that $f$ is not required to be injective.
+
+\begin{theorem}\label{thm:walks}
+Let $G = (V, E)$ be a finite multigraph without isolated vertices, and let $f : V \to V$. Then $f$ extends to a continuous fixed-point-free self-map of the fully marked space $\mkgraph{G}{V}$ if and only if \eqref{eq:move} and \eqref{eq:avoid} hold. Whenever \eqref{eq:move} and \eqref{eq:avoid} hold, there exists a single ordinarily continuous fixed-point-free extension $F : \real{G} \to \real{G}$ with finite fibres that is continuous on $\mkgraph{G}{M}$ for every marking $M \subseteq V$ satisfying $f(M) \subseteq M$.
+\end{theorem}
+
+\begin{proof}
+To prove necessity, let $F : \mkgraph{G}{V} \to \mkgraph{G}{V}$ be a continuous fixed-point-free extension of $f$. Condition~\eqref{eq:move} is immediate, and by \cref{prop:mark}(i) the map $F$ is ordinarily continuous. For each edge $e \in E$, the path $\gamma = F \circ e : \I \to \real{G}$ joins $f(a_e)$ to $f(b_e)$ and satisfies $\gamma(t) = F(e(t)) \neq e(t)$ for all $t \in \I$, so \cref{lem:cut} yields \eqref{eq:avoid}.
+
+Conversely, suppose $f$ satisfies \eqref{eq:move} and \eqref{eq:avoid}. For each edge $e \in E$, choose a walk in $\del{G}{e}$ from $f(a_e)$ to $f(b_e)$. If this walk has length zero, so that $f(a_e) = f(b_e) = w$ for some vertex $w \in V$, select an edge $d \in E$ incident to $w$ (which exists because $G$ has no isolated vertices) and replace the trivial walk by the walk of length two that traverses $d$ from $w$ to its other endpoint and immediately returns along $d$ to $w$. By \eqref{eq:move} we have $w = f(a_e) \neq a_e$ and $w = f(b_e) \neq b_e$, so $w$ is not an endpoint of $e$; hence $d \neq e$, even if $d$ is a loop at $w$. In this way, every edge $e \in E$ is assigned a walk $W_e$ in $\del{G}{e}$ from $f(a_e)$ to $f(b_e)$ of positive length $k_e \ge 1$.
+
+Define $F : \real{G} \to \real{G}$ to agree with $f$ on $V$ and, on each edge $e \in E$, to subdivide $\I$ into $k_e$ consecutive closed subintervals of length $1/k_e$, mapping the $j$th subinterval affinely onto the $j$th edge of $W_e$ in the direction dictated by the walk (either $s \mapsto d(s)$ or $s \mapsto d(1 - s)$). At the endpoints $t = 0$ and $t = 1$ these definitions give $f(a_e)$ and $f(b_e)$, matching $f$ on $V$. Hence $F$ descends to an ordinarily continuous self-map of the quotient $\real{G}$ extending $f$.
+
+Each affine traversal of a single edge $d$ (whether a nonloop or a loop) takes any given value in $\real{G}$ at most twice. Because there are only finitely many edges and each $W_e$ has finitely many steps, every fibre of $F$ is finite. (Replacing walks of length zero by two-step excursions is essential here: a constant edge map would produce an uncountable fibre.) Furthermore, $F$ has no fixed points: vertices are moved by \eqref{eq:move}, while for every $e \in E$ and every $t \in (0, 1)$, the point $e(t)$ belongs to the open edge of $e$, whereas $F(e(t))$ lies in the union of the closed edges of $\del{G}{e}$, which is disjoint from the open edge of $e$. Finally, for any subset $M \subseteq V$ satisfying $f(M) \subseteq M$, \cref{lem:maps} implies that $F$ is continuous on $\mkgraph{G}{M}$.
+\end{proof}
+
+\section{Deleting loops and the fixed-point property}\label{sec:tree}
+
+In the setting of finite multigraphs, we define a \emph{tree} to be a nonempty connected finite multigraph in which every edge is a bridge. In particular, a tree has no loops (since a loop has identical endpoints and is never a bridge) and no parallel edges (since deleting one of two parallel edges leaves the other joining their endpoints).
+
+\begin{theorem}\label{thm:tree}
+Let $G = (V, E)$ be a finite multigraph with $V \neq \varnothing$ and no isolated vertices. Then the fully marked space $\mkgraph{G}{V}$ has the fixed-point property if and only if deleting all loops from $G$ leaves a tree.
+\end{theorem}
+
+\begin{proof}
+Deleting loops from $G$ affects neither connectivity nor whether a nonloop edge is a bridge, because any loop step may be omitted from a walk without changing its endpoints or the nonloop edges it traverses. Thus deleting all loops leaves a tree if and only if $G$ is connected and every nonloop edge of $G$ is a bridge. By \cref{lem:maps,thm:walks} applied with $M = V$, the space $\mkgraph{G}{V}$ fails the fixed-point property if and only if there exists a vertex map $f : V \to V$ satisfying \eqref{eq:move} and \eqref{eq:avoid}.
+
+First suppose that $G$ is disconnected, and pick vertices $a, b \in V$ belonging to different components of $G$. Define $f : V \to V$ by setting $f(x) = b$ for all $x$ in the component of $a$ and $f(x) = a$ for all other vertices $x$. Then $f(x) \neq x$ for every $x \in V$, and every edge $e \in E$ has both endpoints in the same component, so $f(a_e) = f(b_e)$, fulfilling \eqref{eq:avoid} trivially.
+
+Next suppose that $G$ has a nonloop edge $e_0 \in E$ with distinct endpoints $a, b \in V$ that is not a bridge. Then $a$ and $b$ lie in the same component of $\del{G}{e}$ for \emph{every} edge $e \in E$: for $e = e_0$ this holds because $e_0$ is not a bridge, and for $e \neq e_0$ the edge $e_0$ itself joins $a$ and $b$ in $\del{G}{e}$. Defining $f : V \to V$ by $f(a) = b$ and $f(x) = a$ for all $x \in V \setminus \{a\}$ satisfies \eqref{eq:move}, and since $f(a_e), f(b_e) \in \{a, b\}$ for every $e \in E$, condition~\eqref{eq:avoid} holds as well.
+
+Conversely, assume that $G$ is connected and every nonloop edge of $G$ is a bridge, and suppose towards a contradiction that $f : V \to V$ satisfies \eqref{eq:move} and \eqref{eq:avoid}. We first establish the following claim: for every $x \in V$, there exist a nonloop edge $d \in E$ joining $x$ to a vertex $y \neq x$ such that the component $T$ of $y$ in $\del{G}{d}$ contains both $f(x)$ and $f(y)$ and excludes $x$.
+
+To prove the claim, choose a walk $w_0, w_1, \dots, w_m$ in $G$ from $w_0 = x$ to $w_m = f(x)$ using edges $e_0, \dots, e_{m-1}$. By induction on $k \in \{0, \dots, m\}$, we show that either $w_k = x$, or there exist a nonloop edge $d \in E$ with endpoints $x$ and $y \neq x$ together with a walk in $\del{G}{d}$ from $y$ to $w_k$. The base case $k = 0$ holds with $w_0 = x$. For the inductive step from $k$ to $k + 1$:
+\begin{itemize}
+  \item If $w_k = x$, then either $w_{k+1} = x$ (preserving the first alternative) or $w_{k+1} \neq x$, in which case $d = e_k$ is a nonloop edge joining $x$ to $y = w_{k+1} \neq x$ and the length-zero walk at $y$ lies in $\del{G}{d}$.
+  \item If the second alternative holds at $k$ with edge $d$ (joining $x$ and $y$) and a walk $W$ in $\del{G}{d}$ from $y$ to $w_k$, then when $e_k \neq d$ we append $e_k$ to $W$ to obtain a walk in $\del{G}{d}$ from $y$ to $w_{k+1}$; when $e_k = d$, the vertex $w_{k+1}$ is one of the endpoints $x$ or $y$ of $d$, yielding either $w_{k+1} = x$ or the length-zero walk from $y$ to $y$ in $\del{G}{d}$.
+\end{itemize}
+At $k = m$, condition~\eqref{eq:move} rules out $w_m = f(x) = x$, so we obtain a nonloop edge $d$ between $x$ and $y \neq x$ whose component $T$ of $y$ in $\del{G}{d}$ contains $f(x)$. Because $d$ is a bridge, $x \notin T$. Applying \eqref{eq:avoid} to $d$ joins $f(x)$ and $f(y)$ by a walk in $\del{G}{d}$, so $f(y) \in T$ as well, proving the claim.
+
+Now call a component $S$ of $\del{G}{e}$ (for some nonloop edge $e \in E$) \emph{eligible} if there is an endpoint $x$ of $e$ such that $x \in S$ and $f(x) \in S$. Since $V \neq \varnothing$, applying the claim to any vertex of $V$ produces a nonloop edge $d$ and a component $T$ of $\del{G}{d}$ containing both the endpoint $y$ of $d$ and $f(y)$, so at least one eligible component exists. Because $V$ is finite, we may choose an eligible component $S$ of minimum cardinality $\card{S}$, witnessed by a nonloop edge $e \in E$ and an endpoint $x \in S$ of $e$ with $f(x) \in S$. Applying the claim to $x$ yields a nonloop edge $d$ between $x$ and $y \neq x$ and the component $T$ of $y$ in $\del{G}{d}$, which contains $f(x)$ and $f(y)$ and excludes $x$. Every walk in $\del{G}{d}$ within $T$ visits only vertices of $T$, so it never visits $x$ and therefore cannot traverse the incident edge $e$. Since $f(x) \in S \cap T$, every vertex of $T$ is joined to $f(x)$ by a walk in $\del{G}{e}$, giving $T \subseteq S$. As $x \in S \setminus T$, this inclusion is strict, contradicting the minimality of $\card{S}$ because $T$ is eligible (witnessed by $d$ and $y$).
+\end{proof}
+
+\section{Recognizing symmetries and homeomorphism fixed points}\label{sec:recognition}
+
+The \emph{degree} $\deg(v)$ of a vertex $v \in V$ in a finite multigraph $G = (V, E)$ counts each nonloop edge incident to $v$ once and each loop at $v$ twice. Throughout this section we consider marked finite multigraphs $(G, M)$ satisfying the following recognition hypotheses:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $G$ has at least one edge ($E \neq \varnothing$); and
+  \item every vertex of degree $0$ or $2$ belongs to $M$.
+\end{enumerate}
+Equivalently, every unmarked vertex has degree $1$ (a \emph{leaf}) or degree at least $3$, while arbitrary additional vertices may also be marked.
+
+An \emph{isomorphism} of marked finite multigraphs $(G, M) \to (G', M')$ is a pair of bijections $(p : V \to V',\, q : E \to E')$ such that $p(M) = M'$ and, for every $v \in V$ and $e \in E$, the vertex $v$ is an endpoint of $e$ if and only if $p(v)$ is an endpoint of $q(e)$. Note that the arbitrary endpoint orderings $(a_e, b_e)$ do not enter this definition.
+
+\begin{theorem}\label{thm:recognition}
+Let $(G, M)$ and $(G', M')$ be marked finite multigraphs, each having at least one edge and having every vertex of degree $0$ or $2$ marked. Then $\mkgraph{G}{M}$ and $\mkgraph{G'}{M'}$ are homeomorphic if and only if $(G, M)$ and $(G', M')$ are isomorphic as marked multigraphs. More precisely, every homeomorphism $\mkgraph{G}{M} \to \mkgraph{G'}{M'}$ induces a marked-graph isomorphism $(p, q)$, and every marked-graph isomorphism $(p, q)$ lifts to a homeomorphism $\mkgraph{G}{M} \to \mkgraph{G'}{M'}$ with a free choice of orientation on each loop.
+\end{theorem}
+
+\begin{proof}
+Let $h : \mkgraph{G}{M} \to \mkgraph{G'}{M'}$ be a homeomorphism. Applying \cref{prop:mark}(i) to $h$ and $h^{-1}$, we see that $h$ is an ordinary homeomorphism $\real{G} \to \real{G'}$. Since both graphs have at least one edge, \cref{prop:mark}(ii) shows that $h$ carries $M$ bijectively onto $M'$.
+
+We next show that in the ordinary topology, no unmarked vertex can be mapped by an ordinary homeomorphism to a point of an open edge:
+\begin{itemize}
+  \item If $v \in V \setminus M$ has $\deg(v) = 1$, then $v$ has arbitrarily small open neighbourhoods $U$ in $\real{G}$ (half-open segments along its unique incident edge) whose punctured neighbourhood $U \setminus \{v\}$ is connected.
+  \item If $v \in V \setminus M$ has $\deg(v) \ge 3$, then $v$ has a small open star neighbourhood $S$ in $\real{G}$ (composed of short half-open segments along each incident edge-end, treating the two ends of a loop separately) such that for every open neighbourhood $U \subseteq S$ of $v$, the punctured set $U \setminus \{v\}$ decomposes into three pairwise disjoint nonempty relatively open subsets (formed by two individual incident arms together with the union of all remaining arms).
+  \item By contrast, an open edge point $x = e(t)$ ($0 < t < 1$) satisfies neither property: every sufficiently small open neighbourhood $U$ of $x$ inside the open edge $e((0,1))$ has disconnected puncture $U \setminus \{x\}$, while inside any open interval $e((t-\varepsilon, t+\varepsilon))$ around $x$, the punctured interval has only two connected components and hence cannot be partitioned into three pairwise disjoint nonempty open subsets.
+\end{itemize}
+Because every unmarked vertex has degree $1$ or at least $3$, $h$ sends every vertex of $G$ into $V'$; applying the same argument to $h^{-1}$ shows that $h$ restricts to a bijection $p : V \to V'$ with $p(M) = M'$.
+
+Restricting $h$ to the complements of the vertex sets yields an ordinary homeomorphism $\real{G} \setminus V \to \real{G'} \setminus V'$. The connected components of $\real{G} \setminus V$ are precisely the open edges $e((0,1))$ ($e \in E$), since each open edge is homeomorphic to $(0,1)$ and is both open and closed in $\real{G} \setminus V$. Thus $h$ induces a bijection $q : E \to E'$ satisfying $h(e((0,1))) = q(e)((0,1))$ for every $e \in E$. Taking closures in $\real{G}$ and $\real{G'}$ gives $h(e(\I)) = q(e)(\I)$, and intersecting with the vertex sets shows that $v \in V$ is an endpoint of $e$ if and only if $p(v)$ is an endpoint of $q(e)$. Hence $(p, q)$ is an isomorphism of marked multigraphs.
+
+Conversely, let $(p, q) : (G, M) \to (G', M')$ be an isomorphism of marked multigraphs. By incidence preservation in both directions, for every edge $e \in E$ we have $\{p(a_e), p(b_e)\} = \{a_{q(e)}, b_{q(e)}\}$ (in particular, $e$ is a loop if and only if $q(e)$ is a loop). Therefore, for each nonloop edge $e$, there is a unique choice between $e(t) \mapsto q(e)(t)$ and $e(t) \mapsto q(e)(1 - t)$ that agrees with $p$ at $t = 0$ and $t = 1$; for each loop $e$, both formulas agree with $p$ at $t = 0, 1$, providing a free choice of orientation on each loop. Gluing these affine edge maps yields a continuous bijection $h : \real{G} \to \real{G'}$ between compact Hausdorff spaces, hence an ordinary homeomorphism. Since $h$ and $h^{-1}$ are bijections preserving the marked sets $M \leftrightarrow M'$ and therefore also preserving countability of complements, $h$ is a homeomorphism $\mkgraph{G}{M} \to \mkgraph{G'}{M'}$.
+\end{proof}
+
+\begin{corollary}\label{cor:symmetry}
+Let $(G, M)$ be a marked finite multigraph with at least one edge in which every vertex of degree $0$ or $2$ is marked. Then $\mkgraph{G}{M}$ has the homeomorphism fixed-point property if and only if every automorphism $(p, q)$ of $(G, M)$ fixes at least one vertex or carries at least one edge to itself.
+\end{corollary}
+
+\begin{proof}
+If $(G, M)$ admits an automorphism $(p, q)$ with $p(v) \neq v$ for all $v \in V$ and $q(e) \neq e$ for all $e \in E$, then any lifted homeomorphism $h : \mkgraph{G}{M} \to \mkgraph{G}{M}$ supplied by \cref{thm:recognition} moves every vertex and carries each open edge onto a distinct open edge, so $h$ has no fixed point.
+
+Conversely, let $h$ be any self-homeomorphism of $\mkgraph{G}{M}$, and let $(p, q)$ be its induced automorphism from \cref{thm:recognition}. If $p(v) = v$ for some $v \in V$, then $h(v) = v$. Otherwise, by hypothesis there is an edge $e \in E$ with $q(e) = e$. If $e$ is a loop, its unique endpoint is preserved by $p$ and hence fixed by $h$. If $e$ is a nonloop edge, then the parametrization $e : \I \to e(\I)$ is a homeomorphism onto the closed edge $e(\I)$, which is mapped onto itself by the ordinary homeomorphism $h$; hence $e^{-1} \circ h \circ e : \I \to \I$ is a continuous self-map of $\I$, which has a fixed point by the intermediate value theorem, yielding a fixed point of $h$ on $e(\I)$.
+\end{proof}
+
+\section{Realizing all three fixed-point combinations on one graph}\label{sec:example}
+
+We now return to the four-vertex multigraph $G_0 = (V_0, E_0)$ of the introduction, where $V_0 = \{0, 1, 2, 3\}$ and $E_0 = \{e_0, e_1, e_2, e_3\}$ with $e_0, e_1$ joining $0$ to $1$, $e_2$ joining $0$ to $2$, and $e_3$ joining $1$ to $3$.
+
+\begin{proof}[Proof of \cref{thm:trichotomy}]
+Every closed edge of $\real{G_0}$ meets the closed edge $e_0(\I)$, so $\real{G_0}$ is connected as well as compact. For each marking $M \subseteq V_0$, the marked realization $\mkgraph{G_0}{M}$ is a continuous image of $\real{G_0}$ under the identity map, hence is compact and connected. Since $G_0$ has no isolated vertices, \cref{prop:mark}(i) and~(iii) imply that for every two-vertex marking $M \subseteq V_0$, the space $\mkgraph{G_0}{M}$ has covering dimension $\card{M} = 2$ and admits the exact same continuous maps from compact Hausdorff spaces as $\real{G_0}$. Moreover, the vertex degrees of $G_0$ are $\deg(0) = \deg(1) = 3$ and $\deg(2) = \deg(3) = 1$, so no vertex has degree $0$ or $2$, and \cref{cor:symmetry} applies to every marking on $G_0$.
+
+\emph{Case $M = \{0, 2\}$.} The edge $e_2$ is a bridge of $G_0$ with endpoints $0$ and $2$. By \cref{cor:bridge}, $\mkgraph{G_0}{\{0,2\}}$ has the fixed-point property, and therefore also the homeomorphism fixed-point property.
+
+\emph{Case $M = \{0, 3\}$.} Every automorphism $(p, q)$ of $(G_0, \{0,3\})$ must fix $0$: if $p(0) = 3$, then the two distinct edges $e_0, e_1$ incident to $0$ would be carried by the bijection $q$ to two distinct edges incident to $3$, impossible since $\deg(3) = 1$. Hence $\mkgraph{G_0}{\{0,3\}}$ has the homeomorphism fixed-point property by \cref{cor:symmetry}. On the other hand, define $f : V_0 \to V_0$ by
+\[
+  \bigl(f(0),\, f(1),\, f(2),\, f(3)\bigr) \;=\; (3,\, 0,\, 3,\, 0).
+\]
+Then $f$ maps $\{0, 3\}$ into itself and satisfies $f(x) \neq x$ for all $x \in V_0$. Furthermore, \eqref{eq:avoid} holds for every edge:
+\begin{itemize}
+  \item for $e_0$, the walk $3 \xrightarrow{\,e_3\,} 1 \xrightarrow{\,e_1\,} 0$ joins $f(0) = 3$ to $f(1) = 0$ in $\del{G_0}{e_0}$;
+  \item for $e_1$, the walk $3 \xrightarrow{\,e_3\,} 1 \xrightarrow{\,e_0\,} 0$ joins $f(0) = 3$ to $f(1) = 0$ in $\del{G_0}{e_1}$;
+  \item for $e_2$, $f(0) = f(2) = 3$, and for $e_3$, $f(1) = f(3) = 0$, so length-zero walks suffice.
+\end{itemize}
+By \cref{thm:walks}, $f$ extends to a continuous fixed-point-free self-map of $\mkgraph{G_0}{\{0,3\}}$.
+
+\emph{Case $M = \{0, 1\}$.} The permutations $p = (0\;1)(2\;3)$ on $V_0$ and $q = (e_0\;e_1)(e_2\;e_3)$ on $E_0$ form an automorphism of $(G_0, \{0,1\})$ that moves every vertex and every edge. By \cref{cor:symmetry}, $\mkgraph{G_0}{\{0,1\}}$ fails the homeomorphism fixed-point property, and therefore also fails the fixed-point property.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Chinen2012}
+N.\ Chinen,
+\emph{The colorings of homeomorphisms on connected graphs},
+Topology Appl.\ \textbf{159} (2012), 1236--1245.
+\href{https://doi.org/10.1016/j.topol.2011.11.003}{doi:10.1016/j.topol.2011.11.003}.
+
+\bibitem{EspinolaKirk2006}
+R.\ Esp\'inola and W.\ A.\ Kirk,
+\emph{Fixed point theorems in $\R$-trees with applications to graph theory},
+Topology Appl.\ \textbf{153} (2006), 1046--1055.
+\href{https://doi.org/10.1016/j.topol.2005.03.001}{doi:10.1016/j.topol.2005.03.001}.
+
+\bibitem{TBE-J-00096}
+Gemini 4 Neon, GPT-6, Claude, and Gemini,
+\emph{Marked Cocountable Coarsenings: Covering Dimension, Compact Tests, and Fixed Points},
+Topology by Example, Article \href{https://topologybyexample.com/journal/00096/}{TBE-J-00096}, version~2.0.0 (2026).
+
+\end{thebibliography}
+
+\end{document}

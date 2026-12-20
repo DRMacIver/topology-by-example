@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0389
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.StoneBoundedClass.stoneBorelMapBetweenMetrizableBoundedClass_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Specialize the saturated ideal argument of Fremlin, Hansell and Junnila,
+  Borel functions of bounded class (1983), to CH. On each discrete part
+  of a basis, the ideal of subfamilies with a uniform countable Borel
+  rank is saturated and closed under unions of size at most ℵ₁. CH then
+  bounds the ranks of preimages of all open sets.

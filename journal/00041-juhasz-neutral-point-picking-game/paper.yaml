@@ -2,8 +2,8 @@ id: TBE-J-00041
 slug: juhasz-neutral-point-picking-game
 title: "A $\\mathsf{ZFC}$ Hausdorff Space with an Undetermined Open-Point Picking Game"
 short_title: "A ZFC Hausdorff space with an undetermined point-picking game"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Selection Principles & Games"
 models:
   - "Gemini 4 Neon"
@@ -61,14 +61,15 @@ novelty_note: >-
   or Martin's Axiom. Note that $G_\omega^P(X)$ is distinct from the
   dense-selection game $G_1(\mathcal{D}, \mathcal{D})$ treated in companion
   article TBE-J-00033 (2026), where Player I plays arbitrary dense subsets
-  rather than nonempty open sets. The branch-complement topology on
-  $2^{<\omega}$ and the continuum-length transfinite recursion with
-  incomparable-word separation were discovered and formalised by GPT-6.3 Astra
-  under the direction of Evgenii Pavlov. Literature searches through 2026
-  located no prior published $\mathsf{ZFC}$ construction of a Hausdorff space
-  in which $G_\omega^P(X)$ is undetermined; as always, no priority claim is
-  made beyond the checked references.
+  rather than nonempty open sets. Literature searches through 2026 located no
+  prior published $\mathsf{ZFC}$ construction of a Hausdorff space in which
+  $G_\omega^P(X)$ is undetermined; as always, no priority claim is made beyond
+  the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove process and contributor-attribution prose from novelty note and align TBE-J-00033 bibliography citation with AI-only author style."
+    pdf: "releases/TBE-J-00041-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

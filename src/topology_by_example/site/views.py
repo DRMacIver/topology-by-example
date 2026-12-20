@@ -71,6 +71,7 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
         follow_ups=[_problem_link(e) for e in cat.follow_ups(p.id)],
         solution=None if p.solution is None else award(p.solution),
         half_awards=[award(a) for a in p.half_awards],
+        remaining_consistency_target=p.remaining_consistency_target,
         remaining_points=p.remaining_points if p.is_half_solved else None,
         merged_in=[{**_problem_link(m), "negated": m.solution.negated} for m in cat.merged_from(p.id)],
         bonuses=[{"points": b.points, "contributor": b.contributor, "labelled": bool(b.model or b.agent),

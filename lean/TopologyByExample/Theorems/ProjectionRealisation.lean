@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ProjectionCorrection
 public import TopologyByExample.Theorems.ProjectionGenerators
+public import TopologyByExample.Theorems.UnionProfileFamily
 
 /-!
 # Realising a union of prescribed changes
@@ -24,17 +25,6 @@ David R. MacIver.
 public noncomputable section
 
 namespace TopologyByExample
-
-/-- A certificate for a family of profiles closed under finite unions of
-changes. The reference profile fails precisely the properties in `negative`.
-The labels in `fixed` may not be changed by a generator. -/
-@[expose] def UnionProfileFamily (n : ℕ)
-    (P : (X : Type) → [TopologicalSpace X] → Fin n → Prop) (seed : List ℕ → Prop)
-    (negative fixed : List ℕ) : Prop :=
-  ∀ ts : List (List ℕ), (∀ t ∈ ts, seed t) → (∀ j ∈ fixed, ¬ ∃ t ∈ ts, j ∈ t) →
-    ∃ (X : Type) (_ : TopologicalSpace X), ∀ i : Fin n,
-      P X i ↔ if i.val + 1 ∈ negative then (∃ t ∈ ts, i.val + 1 ∈ t)
-        else ¬ ∃ t ∈ ts, i.val + 1 ∈ t
 
 namespace IndependentProjection
 

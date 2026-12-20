@@ -1,81 +1,28 @@
-## Can we bypass every point on the list?
+Delete a single point from the unit circle $S^1$, identify the remainder with the real line, and delete the rational points as well. Only the irrationals survive, so every connected subset of the remaining space is a singleton; in classical terminology, the deleted countable set is a *countable dispersion set* for $S^1$. Yet any two surviving points can still be joined along the circle by a path avoiding whichever single deleted point we name.
 
-Take one point off a circle and identify the remainder with the real
-line. Remove the rational points as well. Only the irrationals remain,
-and no connected subset of the irrationals contains two distinct points.
-Yet any two surviving points can be joined on the original circle by
-a path missing any one of the deleted points we specify.
+What topological hypothesis prevents such bypasses and forces a single point of a countable dispersion set to separate two surviving points? In compact continua, dendrites and one-dimensionality are closely linked to the fixed-point property and contractibility, but without compactness many standard retraction and inverse-limit arguments break down. A natural question (TBE-OP-5473, new) asks whether a locally connected Polish space of covering dimension at most one with the fixed-point property can fail to be contractible, and more broadly how absence of circles, covering dimension at most one, and countable dispersion sets relate in noncompact Polish spaces.
 
-A countable set meeting every connected subset with more than one point
-is called a *countable dispersion set*. For two distinct points outside such
-a set, what could force a single entry of the list to block every path
-between them?
+### Main results
 
-One answer comes from fixed points. In a locally connected completely
-metrizable space where every continuous self-map has a fixed point,
-there is always such an entry. Consequently, if the space has a countable
-dispersion set, it cannot contain a circle.
+We show that for locally connected Polish spaces carrying either contractibility or the fixed-point property, all three tree-like tests coincide and force contractibility:
 
-## A self-map built from a detour
+1. **Equivalence of three tree-like criteria.** Let $X$ be a locally connected Polish space that is either contractible or has the fixed-point property. Then the following conditions are equivalent:
+   - $X$ contains no subspace homeomorphic to $S^1$;
+   - the covering dimension of $X$ satisfies $\dim X \le 1$;
+   - $X$ admits a countable dispersion set.
+   Moreover, each of these conditions implies that $X$ is contractible, answering TBE-OP-5473 (new) in the negative.
+2. **Single-point separation without separability.** If $X$ is a locally connected, completely metrizable space with the fixed-point property and $D \subseteq X$ is a countable dispersion set, then for any two distinct points $a, b \in X \setminus D$ there exists a single point $z \in D$ separating $a$ and $b$ in $X \setminus \{z\}$. Consequently, $X$ is automatically separable, contains no circle, is contractible, and satisfies $\dim X \le 1$.
+3. **Obstructions without local connectedness.** In any Hausdorff space $X$ containing no circle, if $f, g : Y \to X$ are homotopic maps and $F \subseteq X$ is closed, then the set of $y \in Y$ for which $f(y)$ and $g(y)$ can be joined by a path in $F$ is closed in $Y$. In particular, for any contractible Polish space $X$ with a countable dispersion set, the path-joinability relation of every closed subset is closed, every point of some dense $G_\delta$ subset of $X$ admits arbitrarily small closed path-connected neighbourhoods in $X$, and $\dim X \le 1$ holds whenever $X$ is covered by countably many closed subspaces each of which is either compact or connected and locally connected.
 
-Suppose we can join $a$ to $b$ within an open neighbourhood, but every
-such path has to go through $z$. Suppose also that a detour leaving the
-neighbourhood lets us avoid $z$. Choose arcs inside the neighbourhood
-from $z$ to $a$ and from $z$ to $b$. We can take the first arc straight
-to $a$, or take the second to $b$ and return to $a$ by the detour.
+### How the proof works
 
-Here is how to turn the two routes into a self-map. Think of a
-continuous function with values in $[0,1]$ as a clock. Set it to one
-at $z$ and to zero on the detour and outside the neighbourhood.
-On the side of the cut containing $a$, send each point to the place
-on the second route given by its clock reading. Everywhere else use
-the first route. The two rules agree wherever we have to switch
-between them, since both routes start and finish at the same points.
+The arguments split cleanly into four pieces: a local detour construction for the fixed-point property, a completeness lemma for avoiding countably many closed obstacles, an arc-height geometry for circle-free locally path-connected spaces, and a closed-relation analysis without local connectedness.
 
-Each route initially takes us away from the side on which we use it.
-On the route towards $b$, the only way back to the side of $a$ is
-by the detour. There the clock sends us to $z$. Even $z$ moves, to $a$.
-We have constructed a continuous map with no fixed point.
+1. **Building a fixed-point-free self-map from a detour.** Suppose $X$ is normal Hausdorff, locally path-connected, and has the fixed-point property, and suppose two points $a$ and $b$ can be joined by a path in an open set $U$ and also by a path in $X \setminus \{z\}$, yet cannot be joined inside $U \setminus \{z\}$. Extracting arcs $p$ and $q$ in $U$ from $z$ to $a$ and $b$ respectively, let $A$ be the path component of $a$ in $U \setminus \{z\}$, and let $r$ concatenate $q$ with a detour path $j$ from $b$ to $a$ avoiding $z$. By normality, choose a continuous function $u : X \to [0,1]$ equal to $1$ at $z$ and $0$ on $(X \setminus U) \cup j([0,1])$. Defining $T(x) = r(u(x))$ for $x \in A$ and $T(x) = p(u(x))$ for $x \notin A$ produces a continuous self-map (both paths start at $z$ and end at $a$, so the rules agree on $\partial A \subseteq (X \setminus U) \cup \{z\}$). Outside $A$, $T$ takes values in $A \cup \{z\}$ while moving $z$ to $a$; inside $A$, the only points of $r([0,1])$ belonging to $A$ lie on $j$, where $u$ vanishes and $T$ sends them to $z$. Thus $T$ has no fixed point, contradicting the fixed-point property. Hence any global bypass of $z$ can be realised inside every open set $U$ joining $a$ and $b$.
+2. **Avoiding countably many closed obstacles simultaneously.** In any completely metrizable space, if two points $a$ and $b$ joined in an open set $U$ can avoid each closed obstacle $F_n$ inside every smaller open set $V \subseteq U$ still joining them, we inductively shrink $V_0 = U$ to open neighbourhoods $V_{n+1}$ of a path in $V_n \setminus F_n$ whose closure lies inside $V_n \setminus F_n$ and inside a finite cover by balls of radius $1/(n+1)$. Choosing a compact path image $P_n \subseteq V_n$ from $a$ to $b$, the union $\bigcup_n P_n$ is totally bounded, so completeness makes $K_0 = \overline{\bigcup_{k \ge 0} P_k}$ compact. The decreasing intersection of the compact connected tail closures $K_n = \overline{\bigcup_{k \ge n} P_k}$ is a compact connected subset of $U \setminus \bigcup_n F_n$ containing $a$ and $b$. Applied to a countable dispersion set $D$, this forces a single point of $D$ to separate $a$ and $b$, immediately excluding circles.
+3. **Rooted arc heights, dimension, and contraction.** In a connected, locally path-connected, separable metrizable space without circles, any two points are joined by a unique arc $[x, y]$, and every connected subset containing $x$ and $y$ contains $[x, y]$. Fixing a root $r$ and a countable family of Urysohn functions $(g_n)$ separating compact subsets from open neighbourhoods, the weighted series $h(x) = \sum_{n \ge 0} 2^{-n} \max_{v \in [r,x]} g_n(v)$ is continuous, strictly increasing along rooted arcs, and obeys a uniform height-jump bound whenever a point leaves an open neighbourhood of a rooted arc. Consequently, components of sufficiently narrow open height strips form a neighbourhood base; splitting $X$ into points of rational and irrational height yields two zero-dimensional subspaces whose union has covering dimension at most one. Sliding each point $x$ along $[r, x]$ at constant speed in height contracts $X$ continuously to $r$.
+4. **Closed path relations without local connectedness.** Even without local connectedness, the image $K$ of a single path in a Hausdorff circle-free space is locally path-connected as a compact quotient of $[0,1]$. Thus two points of a closed set $F$ joined by a path $K$ are joinable within $F$ if and only if they lie in the same connected component of $K \cap F$. Compact Hausdorff component separation and the tube lemma then show that joinability in $F$ pulls back to a closed set along any homotopy. When $X$ is contractible and has a countable dispersion set, path components of closures of basic open sets yield a countable closed path-connected network, producing arbitrarily small closed path-connected neighbourhoods on a dense $G_\delta$ subset by the Baire category theorem; combining the compact and locally connected cases via the countable closed sum theorem yields $\dim X \le 1$ under the closed-cover hypothesis.
 
-In a space with the fixed-point property this contradiction shows that
-any possible bypass can be made inside every open set where the
-endpoints were joined. If each listed point can be bypassed separately,
-we can now avoid them one at a time, keeping each later path within a small
-neighbourhood of the preceding one. Completeness lets us extract
-a compact connected set containing the two endpoints and missing
-every point on the list. For a dispersion set that is impossible.
+### Open questions
 
-## How high is a branch?
-
-The Polish spaces study of *Topology by Example* asked whether a locally
-connected Polish space with the fixed-point property and dimension at
-most one could fail to be contractible (TBE-OP-5473). The solution
-excluded circles and contracted the space along its unique arcs. The
-argument above brings spaces with countable dispersion into the same
-picture. In fact absence of a circle, dimension at most one and
-countable dispersion are equivalent for locally connected Polish spaces
-with the fixed-point property. The same three tests work if we start
-with contractibility.
-
-To see how dimension enters, fix a root and give each point a height
-that increases along arcs from the root. For contraction, it is enough
-to move each point towards the root at a steady rate in height. For
-dimension, we need to control how much height a branch gains when it
-leaves a neighbourhood of an entire rooted arc.
-
-The paper builds that control into the height function. The components
-of narrow bands of heights then give a neighbourhood base. Split the
-space into points of rational height and points of irrational height.
-In either part, a band with endpoints of the other kind has both open
-and closed trace. The trace of each component of the original band is
-clopen too. This gives two
-zero-dimensional pieces, enough to bound the dimension by one.
-
-We used local connectedness to know that the components of open
-bands are open. Does a contractible Polish space with countable dispersion still
-have dimension at most one? We prove it for a countable closed cover
-by compact or connected locally connected pieces. We also show that
-in every closed subset of such a contractible space, even without the
-cover, the relation of being joined by a path is closed.
-It follows that on a dense $G_\delta$ set of points there are arbitrarily
-small closed path connected neighbourhoods in the whole space.
+Local connectedness enters our dimension proof because the components of open height strips must be open at every point. It remains open whether every contractible Polish space with a countable dispersion set satisfies $\dim X \le 1$ without assuming local connectedness or a countable closed cover of the type above.

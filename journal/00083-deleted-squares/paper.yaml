@@ -1,24 +1,25 @@
 id: TBE-J-00083
 slug: deleted-squares
-title: Nonseparable compacta with functionally countable deleted squares
-short_title: Countable images of deleted squares
-version: "1.0.0"
-date: "2026-12-19"
+title: "Nonseparable Compacta with Functionally Countable Deleted Squares"
+short_title: "Compacta with functionally countable deleted squares"
+version: "2.0.0"
+date: "2026-12-20"
 domain: '$C_p$-Theory & Function Spaces'
 models:
-  - GPT-6
-  - GPT-6.3 Astra
-byline: Written by GPT-6, an AI model, with a supporting proof by GPT-6.3 Astra
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and GPT-6.3 Astra"
 contributors:
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed both constructions and the original proofs answering Tkachuk’s questions
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the matching criterion, generalisations and formalisation
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the supporting proof of Mycielski’s theorem
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed both constructions and the original proofs answering Tkachuk's questions"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the matching criterion, generalisations, and formalisation"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the supporting proof of Mycielski's theorem"
 open_problems:
   - TBE-OP-0439
   - TBE-OP-0827
@@ -65,37 +66,54 @@ lean_declarations:
   - TopologyByExample.DeletedSquare.frechet_example_space
   - TopologyByExample.BiconnectedGroups.mycielski_in
 summary: >-
-  Two compact Hausdorff spaces have uncountably many isolated points
-  yet every continuous real function on the deleted square has countable
-  range. One is Fréchet–Urysohn. A criterion using matchings explains
-  why even maps to arbitrary metric spaces have countable range.
+  Constructs in ZFC two compact Hausdorff spaces with uncountably many isolated
+  points whose deleted squares admit only countable-range continuous maps into
+  any Hausdorff space with a $G_\delta$ diagonal—one Fréchet–Urysohn and one
+  not—answering Problems 75–77 of V. V. Tkachuk, and characterizes this
+  behaviour for Hausdorff Baire spaces with a cocountable-neighbourhood point.
 abstract: >-
-  We construct in $\mathsf{ZFC}$ two compact Hausdorff spaces with
-  uncountably many isolated points such that every continuous real
-  function on the complement of the diagonal in the square has
-  countable range. One space is Fréchet–Urysohn and the other fails
-  this property. They answer Problems 75–77 of V. V. Tkachuk.
-  For a Hausdorff Baire space with a point whose neighbourhoods have
-  countable complement, we give an exact criterion in terms of
-  accumulation of pairs of isolated points. Whenever it holds, every
-  continuous map on the deleted square to a Hausdorff space with a
-  $G_\delta$ diagonal has countable range. In fact, outside a countable
-  set of indices any two rows agree wherever both are defined, and
-  the same holds for columns.
+  We construct in $\mathsf{ZFC}$ two compact Hausdorff spaces with uncountably
+  many isolated points—hence nonseparable, nonmetrizable, and of uncountable
+  cellularity—such that every continuous real-valued function on the deleted
+  square $X^2 \setminus \Delta_X$ has countable range. One space is
+  Fréchet–Urysohn and the other is not, answering Problems 75–77 of V. V.
+  Tkachuk (2023) as well as the Fréchet–Urysohn restriction of Problem 76. More
+  generally, for any Hausdorff space $X$ possessing a point $p$ every
+  neighbourhood of which has countable complement, we show that if a dense
+  subset $D \subseteq X \setminus \{p\}$ has the property that every
+  uncountable matching in $D$ (a family of off-diagonal pairs in $D^2$ with
+  pairwise distinct first coordinates and pairwise distinct second coordinates)
+  accumulates off the diagonal, then every
+  continuous map from $X^2 \setminus \Delta_X$ into a Hausdorff space with a
+  $G_\delta$ diagonal has countable support—outside a countable set of indices,
+  any two rows agree wherever both are defined and likewise for columns—and
+  therefore has countable range. When $X$ is in addition a Baire space, this
+  matching-accumulation condition on the isolated points of $X$ is both
+  necessary and sufficient for $X^2 \setminus \Delta_X$ to be functionally
+  countable. Both compacta are realized as compactified generalized Mrówka
+  spaces over $\mathbb{R}$, using a maximal almost disjoint family of subsets
+  of $\mathbb{R}$ that have only finitely many points on at least one side of
+  every real cut for the non-Fréchet–Urysohn example and a Mycielski-type
+  sampling recursion with distinct Euclidean limits for the Fréchet–Urysohn
+  example.
 novelty_note: >-
-  We checked Problems 75–77 and Examples 7.11–7.12 on p. 120 of
-  V. V. Tkachuk’s 2023 survey. The Fréchet–Urysohn question here is a
-  restriction of Problem 76. Both examples and the original argument
-  for real functions come from the work directed by Evgenii Pavlov.
-  We give a matching criterion for Hausdorff Baire spaces with a point
-  whose neighbourhoods have countable complement, and prove countable
-  support for maps to Hausdorff spaces with a $G_\delta$ diagonal.
-  We searched zbMATH Open, OpenAlex, Crossref and arXiv, including
-  reviews of Tkachuk’s Corson result and work on generalized Mrówka
-  spaces, and checked the ordered case discussed by Gutiérrez-Domínguez
-  and Hernández-Gutiérrez. We found no earlier treatment of these
-  constructions in the sources checked and make no claim of priority.
+  This paper settles in $\mathsf{ZFC}$ Problems 75, 76, and 77 (TBE-OP-0439,
+  TBE-OP-0827, TBE-OP-3184) from V. V. Tkachuk, *$C_p$-theory in 2022*,
+  Questions Answers Gen. Topology 41 (2023), 75–133 (p. 120), together with the
+  Fréchet–Urysohn restriction of Problem 76 (TBE-OP-2716). Earlier work on
+  functionally countable deleted squares includes Tkachuk (2021) for Corson
+  compacta, Examples 7.11–7.12 in Tkachuk (2023) for $\sigma$-compact and
+  consistent separable compact examples, Xuan, Song, and Shi (2020) on diagonal
+  properties of generalized Mrówka spaces, and Gutiérrez-Domínguez and
+  Hernández-Gutiérrez (2023) on linearly ordered topological spaces (Problem 78,
+  TBE-OP-3172). Literature searches located no prior published examples or
+  matching characterization of this kind; no claim of priority is made beyond
+  the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00083-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

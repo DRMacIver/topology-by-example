@@ -1,55 +1,24 @@
-Draw a circle in a space by a continuous injection and mark one point of its image. The next circle may
-cross the first, or share much of it. All we ask is that it miss the
-mark. Mark the second circle too, and insist that each further circle miss all earlier marks. When does each new
-circle contribute a genuinely independent homology class?
+When does the first singular homology group of a low-dimensional space force its entire global topology—including compactness and Hausdorff separation—to be that of a finite graph or a circle? In the classical setting of one-dimensional Peano continua, Katsuya Eda classified the possible integral first homology groups into finite-rank free abelian groups and the homology of the Hawaiian earring, while Adam P. W. Sørensen and Hannes Thiel proved that finite generation of the fundamental group characterizes when the core of a one-dimensional Peano continuum is a finite graph.
 
-There is a reason to be careful about this question. A relation among
-circle classes brings extra points of the space into play. A chain
-filling a combination of loops can go anywhere. The useful restriction
-is that it uses only finitely many simplices.
+Here we drop compactness, metrizability, and even the Hausdorff axiom, replacing them by either of two broad one-dimensionality hypotheses studied in [TBE-J-00076](https://topologybyexample.com/journal/00076/): either $X$ is weak Hausdorff with covering dimension at most one, or $X$ has unique sequential limits and a countable dispersion set (a countable subset whose complement is totally disconnected). In a connected, locally path-connected space with at least two points and no cut points, one can attempt to build $X$ inductively by starting with a simple path and repeatedly attaching new simple paths ("ears") between distinct points already reached. Each attachment creates a new injective circle containing a fresh point missed by all earlier stages, leading to a sharp dichotomy between finite graphs and infinite families of homologically independent circles.
 
-## Fitting a relation into a compact space
+### Main results
 
-We work under either of two assumptions.
+Let $X$ be a connected, locally path-connected space with at least two points and no cut point (so $X \setminus \{x\}$ remains connected for every $x \in X$), satisfying either:
+- **(i)** $X$ is weak Hausdorff and $\dim X \le 1$; or
+- **(ii)** $X$ has unique sequential limits and admits a countable dispersion set.
 
-* The space is weak Hausdorff and has covering dimension at most one.
-* Convergent sequences have unique limits and deleting some countable
-  set leaves a totally disconnected space.
+Then the following hold:
 
-In both cases we can put the finitely many circles and the filling
-chain into one compact Hausdorff space of dimension at most one which
-maps continuously and injectively to the original space. There we can
-measure one winding at a time. Start at the first circle with nonzero
-coefficient, wind once near its mark, and keep the later circles still.
-The resulting map to the circle extends over the compact space. It
-detects the chosen coefficient, contradicting the relation.
+1. **Dichotomy between finite graphs and independent circles.** If $X$ is not homeomorphic to a finite graph (the geometric realization of a finite multigraph), then there exists a single sequence $(e_n)_{n \in \mathbb{N}}$ of continuous injections $S^1 \to X$ whose homology classes $([e_n]_R)_{n \in \mathbb{N}}$ are linearly independent in $H_1(X; R)$ simultaneously for every nonzero commutative unital ring $R$.
+2. **Graph recognition from a single coefficient ring.** If $\operatorname{rank}_R H_1(X; R) < \aleph_0$ for even one nonzero commutative unital ring $R$—in particular, if $H_1(X; R)$ is finitely generated over some such ring, or if $\pi_1(X)$ is finitely generated—then $X$ is compact, Hausdorff, and homeomorphic to a finite graph.
+3. **Circle recognition.** If $\operatorname{rank}_R H_1(X; R) \le 1$ for some nonzero commutative unital ring $R$, or if $\pi_1(X)$ is abelian, then $X$ is homeomorphic to $S^1$.
 
-Any linear order satisfying the mark condition works, since we need it only on a finite list
-at a time. In particular we can run it backwards on the natural numbers.
-Now each circle needs a point missed by its **predecessors**. This is
-just what one gets by building a graph.
+### How the proof works
 
-## Where the topology comes in
+The argument separates cleanly into an algebraic-topological independence test and a geometric graph-building construction:
 
-Assume in addition that the space is connected and locally path connected,
-has at least two points and has no cut point. Begin with an injective
-path. As long as the part already drawn misses a point, we can attach a
-further simple path between two distinct points of the drawing, with
-its interior outside. The new path completes an injective circle map with the required
-mark. The construction makes no reference to coefficients.
-
-Finite rank of first homology over a single nonzero commutative ring
-therefore forces the drawing to fill the space in finitely many steps.
-There is one last difficulty. A continuous bijection from a compact
-graph need not give a homeomorphism without a separation argument.
-
-Make the two points we want to separate vertices, and remove every
-edge midpoint. A path in what remains can visit the half-edges at
-only one vertex. The reason is again compactness, now applied to that
-path and the finitely many edges. Local path connectedness turns the
-different path components into disjoint open neighbourhoods. Thus
-Hausdorff separation itself follows from the construction.
-
-If the rank is at most one the entire space is a circle. The paper
-also gives a second route to this conclusion, using commutation of
-loops and a map to a figure eight.
+1. **Compact one-dimensional factorizations.** Under either (i) or (ii), the space $X$ is $T_1$, and any continuous map $f \colon A \to X$ from a first-countable compact Hausdorff space factors as $A \xrightarrow{q} K \xrightarrow{j} X$, where $K$ is compact Hausdorff with $\dim K \le 1$ and $j$ is continuous and injective. Because $j$ is injective, exact coincidences among paths, circles, and faces of singular simplices are preserved verbatim when lifted into $K$.
+2. **Detecting circles in homology and in $\pi_1$.** In any compact Hausdorff space $K$ with $\dim K \le 1$, every continuous $S^1$-valued map on a closed subset extends to $K$; consequently, for any embedded circle $e \colon S^1 \hookrightarrow K$ and open set $U$ meeting $e(S^1)$, there is a continuous map $h \colon K \to S^1$ equal to $1$ outside $U$ with $h \circ e \simeq \mathrm{id}_{S^1}$. Given any linearly ordered family of continuous injections $e_i \colon S^1 \to X$ with marked points $e_i(z_i)$ missed by all later $e_j$ ($j > i$), any purported homology relation uses only finitely many circles and a finite singular $2$-chain. Factoring all of them through a single compact $K$ with $\dim K \le 1$ and applying $h$ supported near the first nonzero term's mark isolates its coefficient and forces a contradiction, proving linear independence over every nonzero commutative ring $R$. A companion argument maps $K$ into a figure eight $S^1 \vee S^1$ and uses the Nielsen–Schreier theorem on its free fundamental group to show that if two injective circles give commuting nontrivial elements of $\pi_1(X)$ (after path transport), they must have the exact same image.
+3. **Ear attachments and recovering Hausdorff separation.** Call a finite family of simple paths meeting only at common endpoints a drawing of their union $P$. Whenever a path-connected drawing $P$ with at least two points fails to exhaust $X$, the absence of cut points lets us route a simple path out of $P$ and back at a different point, enlarging $P$ to a bigger drawing $P'$ while creating an injective circle meeting $P' \setminus P$. Reversing the order on $\mathbb{N}$ makes an infinite chain of such circles linearly independent over every ring $R$. Conversely, if a drawing covers all of $X$, we recover Hausdorff separation directly from local path connectedness: subdivide so any two given points become vertices, delete the midpoint of every edge to get an open set $W$, and observe by compactness that any path in $W$ stays inside the half-edges incident to a single vertex. The path components of $W$ are therefore disjoint open neighbourhoods separating the two points, turning the continuous bijection from the compact finite graph into a homeomorphism.
+4. **Reducing to the circle.** When $\operatorname{rank}_R H_1(X; R) \le 1$ or $\pi_1(X)$ is abelian, any two continuous injections $S^1 \to X$ must have identical images, which already forces $X$ to be a finite graph (hence Hausdorff). In this Hausdorff space, the no-cut-point hypothesis produces an embedded circle $C \subseteq X$, and if $C \neq X$ a second circle formed inside a path component of $X \setminus C$ and an arc bypassing one of its interior points would differ from $C$, forcing $X = C \cong S^1$.

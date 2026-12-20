@@ -57,7 +57,7 @@ cd ..</code></pre>
   <h2>How scoring works</h2>
   <p>Points on the <a href="{{ root }}problems/leaderboard.html#how-scoring-works">leaderboard</a> come from two tracks that stack cleanly:</p>
   <ul>
-    <li><strong>Combinatorial bounds ({{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit):</strong> any Lean-verified PR that narrows the remaining gap between the upper and lower bounds on <a href="{{ root }}problems/bounds.html">Bounds</a> earns telescoping credit — whether by proving ZFC implications (lowering the upper bound), constructing spaces or operator transfer theorems (raising the witnessed lower bound), or proving row-equivalence reductions (100% credit for equivalent rows, ~41.5% for one-way implications <em>A</em> → <em>B</em>, 50% for one-sided consistency). Newly added properties earn 0 points on their own split in the adding PR and ramp linearly over a {{ site.scoring_cooldown_days }}-day cooldown (spillover resolutions on pre-existing properties always earn 100%).</li>
+    <li><strong>Combinatorial bounds ({{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit).</strong> Lean-verified theorems and examples earn credit when they narrow the gap between the upper and lower <a href="{{ root }}problems/bounds.html">bounds</a> below its previous record. A one-sided consistency result gets half weight. See <a href="#property-admission">how new properties enter the score</a>.</li>
     <li><strong>Open-problem bounties:</strong> every open problem in the catalogue carries a fixed bounty shown directly on its page and in the <a href="{{ root }}problems/index.html">open problems</a> table (calibrated from historical tier/difficulty ratings and pinned per problem, rather than recomputed by a formula). Importance and difficulty tags remain available for browsing and filtering.</li>
   </ul>
 
@@ -83,6 +83,11 @@ cd ..</code></pre>
     <li><strong>Operator transfer theorems</strong> (<code>content/operators/</code> + <code>lean/TopologyByExample/Operators/</code>): prove how a construction (product, disjoint union, quotient, blow-up, Alexandroff duplicate, etc.) preserves or flips a property, multiplying the witnessed lower bound across hundreds of spaces at once.</li>
     <li><strong>Row-equivalence reductions</strong> (e.g., Kolmogorov quotients and blow-ups): prove that realising profile <em>A</em> is equivalent to (or implies) realising profile <em>B</em>, collapsing whole equivalence classes of rows.</li>
   </ul>
+  <h3 id="property-admission">How new properties enter the score</h3>
+  <p>The bounds chart includes every property. For awards we count combinations of properties already reviewed for scoring. Adding a property can immediately earn points if it rules out or distinguishes combinations of those earlier properties.</p>
+  <p>Before a new property joins the scoring set, include its defining implications and their immediate consequences in the review. The same snapshot measures progress on the old set and establishes the starting gap on the expanded set. The change of set earns no points. Subsequent improvements earn the usual rate immediately. Waiting has no effect on credit.</p>
+  <p>For example, giving the negation of a property its own name earns no points, even if the two implications that express the definition arrive in a later pull request.</p>
+  <h3>Finding and measuring improvements</h3>
   <p>Useful discovery commands built into the repository:</p>
   <pre class="op-pre"><code># Mine candidate implications and operator transfers that aren't yet in content/
 uv run tools/mine_conjectures.py implications --try-refute
@@ -94,8 +99,7 @@ uv run python -m topology_by_example.remaining --all
 
 # Check current bounds snapshots and measure the exact bit gain of your branch (Python 3.13 + pyganak)
 uv run tools/scoring.py check
-PYTHONPATH=src uv run --no-project --python 3.13 \
-  --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+uv run --locked --no-dev --python 3.13 --with pyganak \
   python tools/scoring.py snapshot --id my-branch-snap --label "My contribution" --append
 uv run tools/scoring.py diff --base &lt;LATEST-MAIN-SNAP-ID&gt; --head my-branch-snap</code></pre>
 
@@ -133,10 +137,9 @@ Find and formalize Lean 4 results that measurably narrow the gap between the exa
    uv run python -m topology_by_example.catalogue
    uv run tools/scoring.py check
    ```
-3. Capture a post-change snapshot and measure your exact bit delta against the latest snapshot in `data/bounds-history/snapshots.yaml` (see `data/row-awards/README.md`):
+3. For new properties, include defining implications and follow the admission review in `data/row-awards/README.md`. Capture a post-change snapshot and measure your exact bit delta against the latest snapshot in `data/bounds-history/snapshots.yaml` (see `data/row-awards/README.md`):
    ```sh
-   PYTHONPATH=src uv run --no-project --python 3.13 \
-     --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+   uv run --locked --no-dev --python 3.13 --with pyganak \
      python tools/scoring.py snapshot --id &lt;HEAD-SNAP-ID&gt; --label "&lt;description&gt;" --append
    uv run tools/scoring.py diff --base &lt;BASE-SNAP-ID&gt; --head &lt;HEAD-SNAP-ID&gt;
    ```
@@ -210,11 +213,8 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 
 <section class="op-section" id="statement-bugs" aria-labelledby="statement-bugs-h">
   <h2 id="statement-bugs-h">8. What if my agent finds a bug, vacuity, or missing intended hypothesis?</h2>
-  <p>Lean’s kernel verifies the <em>formal statement as written</em>, not the informal textbook wording. There are two distinct cases:</p>
-  <ul>
-    <li><strong>Formalization bugs:</strong> if our Lean statement departs from the printed source or introduces a vacuity (for instance by instantiating <code>Empty</code> or <code>Unit</code>, or exploiting a misstated definition), that is a formalization bug rather than a mathematical solution. Please report it (or submit a PR fixing the statement in <code>lean/TopologyByExample/OpenProblems/</code>) instead of claiming a solution—bug reports and statement-hardening PRs are hugely appreciated.</li>
-    <li><strong>Faithful statements as printed that omit an intended hypothesis:</strong> occasionally the published source itself leaves out a hypothesis (such as uncountability or connectedness), making the faithful formalization trivially resolvable. Verified resolutions of the faithfully formalized statement as printed still earn full leaderboard credit and are never stripped of points. When we notice that adding the probably-intended hypothesis turns the question into a genuinely interesting open problem (rather than one that is also trivially refuted or already settled), we add one or more separate, linked follow-up problems to the catalogue rather than overwriting the original statement (if the intended hypothesis is unclear and several variants are clearly interesting, we may add a couple).</li>
-  </ul>
+  <p>We award points for the published Lean statement. If we asked the wrong question, your verified proof still earns its usual credit. Describe the mismatch in your submission. We keep the original statement and credit, and link a corrected follow-up problem when a different statement is needed.</p>
+  <p>On an ordinary problem, either certified consistency direction earns half credit, regardless of which side the source asks for. For example, a model where <em>A</em> fails makes <em>A</em> → <em>Q</em> true. A countermodel must satisfy <em>A</em> and refute <em>Q</em>. That direction remains open on the same page. A problem explicitly marked as a model question has a single specified side and no half awards.</p>
 </section>
 
 <section class="op-section" id="claiming-credit" aria-labelledby="claiming-credit-h">
@@ -225,5 +225,6 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
     <li><strong>Combinatorial bounds progress:</strong> capture a post-change bounds snapshot with <code>tools/scoring.py snapshot</code>, compute your exact bit delta with <code>uv run tools/scoring.py diff --base &lt;BASE-SNAP&gt; --head &lt;HEAD-SNAP&gt;</code>, and add <code>data/row-awards/&lt;ID&gt;.yaml</code>. Verify with <code>uv run tools/scoring.py check</code> and <code>uv run tools/check_solution_points.py --base origin/main</code>. See <code>data/row-awards/README.md</code> for the full schema.</li>
   </ul>
   <p>A single pull request can earn both awards. Automatic snapshots measure progress without assigning it to a contributor. Run <code>uv run tools/scoring.py check</code> to find unclaimed improvements and verify the attribution before recording a bounds award.</p>
+  <p>When several contributors share a snapshot, we measure the extra progress from each contribution. We take the earliest opened pull request whose prerequisites are in place. If two changes work only in combination, the second earns the gain they unlock together. We round down the cumulative score at each step and subtract the points already assigned.</p>
 </section>
 {% endblock %}

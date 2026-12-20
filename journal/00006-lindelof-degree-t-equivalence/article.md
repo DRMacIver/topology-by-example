@@ -4,7 +4,7 @@ Two Tychonoff spaces $X$ and $Y$ are *$t$-equivalent* if $C_p(X)$ and $C_p(Y)$ a
 
 ### The main result
 
-In this paper we present a complete $\mathsf{ZFC}$ proof—contributed by Evgenii Pavlov—that **$t$-equivalence preserves every infinite bound on the Lindelöf degree** of Tychonoff spaces: for any $t$-equivalent Tychonoff spaces $X$ and $Y$ and any infinite cardinal $\kappa$,
+In this paper we present a complete $\mathsf{ZFC}$ proof that **$t$-equivalence preserves every infinite bound on the Lindelöf degree** of Tychonoff spaces: for any $t$-equivalent Tychonoff spaces $X$ and $Y$ and any infinite cardinal $\kappa$,
 
 $$
 l(X) \le \kappa \implies l(Y) \le \kappa.

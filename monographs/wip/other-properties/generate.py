@@ -74,6 +74,8 @@ PROP_SHORT = {
 
 OP_DISPLAY = {
     "alexandroff-duplicate": "D",
+    "indiscrete-double": r"(-)\times I_2",
+    "pathless-graph": r"P_G",
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
@@ -386,6 +388,8 @@ def generate_operator_table(c, m) -> str:
             walk(parse_expr(w["recipe"]))
 
     notes = {
+        "indiscrete-double": "Replace every point by a two-point indiscrete fibre",
+        "pathless-graph": "Join points of a dense subset by copies of a pathless continuum",
         "alexandroff-duplicate": "Preserves and reflects compactness and countable compactness",
         "product": "Finite Cartesian product $X \\times Y$; adds projection reflection for $\\mathrm{CC}$",
         "sum": "Finite disjoint union $X \\oplus Y$; preserves/reflects all 24 properties other than $\\mathrm{C}$ and $\\mathrm{P}$ (nonempty summands)",
@@ -507,7 +511,7 @@ def generate_conditional_appendix(c, cond_by_pat, space_names) -> str:
         rec_s = format_recipe_tex(rec, space_names)
         rows.append((ax_s, rec_s, pat))
     lines = [
-        "% Auto-generated appendix of the 51 conditional-only witnesses",
+        "% Auto-generated appendix of the conditional-only witnesses",
         f"This appendix lists all {len(rows)} conditional-only 26-property profiles currently witnessed under explicit set-theoretic assumptions beyond $\\ZFC$ (with no $\\ZFC$ witness recorded in this draft).",
         "",
         r"\begingroup\scriptsize",
@@ -696,11 +700,13 @@ def build_all() -> dict[str, str]:
     props = m["properties"]
     space_names = {sid: display_space_name(sid, sp.name) for sid, sp in c.spaces.items()}
 
+    unconditional = {w["pattern"] for w in m["witnesses"]}
     cond_by_pat: dict[str, tuple[str, tuple[str, ...]]] = {}
     for cr in sl.sparse.conditional_recipes:
         word, _ = recipe_pattern(c, props, cr.recipe, cr.axioms)
         pat = row_str(word, len(props))
-        cond_by_pat[pat] = (cr.recipe, cr.axioms)
+        if pat not in unconditional:
+            cond_by_pat[pat] = (cr.recipe, cr.axioms)
 
     outputs = {
         "meta.tex": generate_meta(),

@@ -24,6 +24,34 @@ def _rec(pid: str, **kw):
     return {"problem_id": pid, **kw}
 
 
+def test_shared_award_guards_the_interval_and_all_shares():
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    def snap(name, upper):
+        b = ScopeBounds(8, upper, upper, 1)
+        return BoundsSnapshot(name, "2026-12-19", name, name, b, all_props=b)
+
+    snaps = {"base": snap("base", 128), "head": snap("head", 32)}
+    data = dict(id="split", date="2026-12-19", scope="all", base_snapshot="base", head_snapshot="head",
+                points=6000, delta_bits_mature=2, steps=[
+                    dict(number=1, createdAt="2026-12-19T01:01:00Z", contributor="A", points=3000,
+                         after=dict(commit="abc", n_props=8, u_zfc=64, u_cons=64, l_zfc=1, l_cons=1)),
+                    dict(number=2, createdAt="2026-12-19T01:02:00Z", contributor="B", points=3000),
+                ])
+
+    def errors(records, base=None):
+        return tool.check({}, _catalogue(), {}, _catalogue(), snapshots=snaps, row_awards=records,
+                          base_row_awards=base, points_per_bit=3000)[0]
+
+    old = {"split": data}
+    assert not errors(old)
+    assert errors({}, old)
+    assert errors({"split": dict(data, steps=[dict(data["steps"][0], points=4000), data["steps"][1]])})
+    assert errors({"split": dict(data, steps=[dict(data["steps"][0], contributor="B"), data["steps"][1]])}, old)
+    extra = dict(data, id="duplicate")
+    assert any("overlap" in e for e in errors({"duplicate": extra, **old}))
+
+
 def test_existing_awards_must_not_change():
     base = {"P1": _rec("P1", points=30), "P2": _rec("P2"), "P3": _rec("P3")}
     cat = _catalogue(legacy={"P3": 70})
@@ -291,16 +319,11 @@ def test_row_awards_verified_against_snapshot_deltas():
     assert any("pr-bad-bits" in e and "delta_bits_mature" in e for e in errors)
     assert any("pr-bad-pts" in e and "overlaps that of pr-bad-bits" in e for e in errors)
 
-    # Cooldown-damped award within cap passes; exceeding undamped max fails.
-    cool_ok = {**good, "id": "pr-cool-ok", "delta_bits_mature": 0.5, "delta_bits_cooldown": 0.5, "points": 2000}
-    cool_bad = {**good, "id": "pr-cool-bad", "delta_bits_mature": 0.5, "delta_bits_cooldown": 0.5, "points": 3500}
-    # (Checked separately: two paying awards on one interval would overlap.)
-    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-cool-ok": cool_ok}, snapshots=snaps,
-                           points_per_bit=3000)
-    assert errors == []
-    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-cool-bad": cool_bad}, snapshots=snaps,
-                           points_per_bit=3000)
-    assert any("pr-cool-bad" in e and "exceeding undamped" in e for e in errors)
+    # No alternative scope or discretionary discount can bypass exact recomputation.
+    for change in (dict(delta_bits_cooldown=0.5, points=2000), dict(scope="main"),
+                   dict(delta_bits_mature=float("nan"))):
+        errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-bad": {**good, **change}}, snapshots=snaps)
+        assert any("pr-bad" in e for e in errors)
 
     assert tool.base_points_per_bit("POINTS_PER_BIT: int = 3_000\n") == 3000
     assert tool.base_points_per_bit("POINTS_PER_BIT = 5000\n") == 5000
@@ -350,3 +373,26 @@ def test_row_awards_may_not_overlap_or_rewrite_history():
     assert any("bounds snapshot s0: changed since the base" in e for e in errors)
     errors, _ = tool.check({}, cat, {}, cat, snapshots={k: snaps[k] for k in ("s1", "s2")}, base_snapshots=snaps)
     assert any("removed or reordered" in e for e in errors)
+
+
+def test_scoring_set_is_append_only():
+    old = {"initial": ["a", "b"], "admissions": [{"property": "c"}]}
+    notes = []
+    new = {**old, "admissions": [*old["admissions"], {"property": "d"}]}
+    assert not tool._check_property_history(old, new, notes)
+    assert "NEW SCORING PROPERTY" in notes[0]
+    assert tool._check_property_history(new, old, [])
+    assert tool._check_property_history(old, {**old, "initial": ["a", "x"]}, [])
+
+
+def test_award_verification_uses_previous_projection():
+    from dataclasses import replace
+    snap = replace(_snap("s1", 8, 4), admitted=("new",), before_admission=_snap("old", 4).main)
+    snaps = {"s0": _snap("s0", 8), "s1": snap}
+    cat = _catalogue()
+    good = _award("pr-1", "s0", "s1", 1.0, 3000)
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-1": good}, snapshots=snaps)
+    assert not errors
+    snaps["s1"] = replace(snap, before_admission=None)
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-1": good}, snapshots=snaps)
+    assert any("projection" in e for e in errors)

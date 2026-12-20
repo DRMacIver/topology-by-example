@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0544
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductiveLindelofProjection.op0544
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH, the closed projection argument gives the Menger property for productively Lindelöf spaces. Apply the Menger-to-D theorem to each such space.

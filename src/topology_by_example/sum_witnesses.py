@@ -102,7 +102,8 @@ def extension_product_batches(engine, inputs, named):
                "rationals", "unit-interval")
     rows = {sid: row for sid, zfc, row in named if zfc and sid in factors}
     theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
-    unary = (*EXTENSIONS, "finite-support-extension", "two-pole-extension", "uniform-cone")
+    unary = (*EXTENSIONS, "finite-support-extension", "two-pole-extension", "uniform-cone",
+             "cofinite-point", "cofinite-layer")
     with OperatorEngine(engine.content, theory, only={*unary, "product"}) as ops:
         fixed = {}
 
@@ -119,6 +120,12 @@ def extension_product_batches(engine, inputs, named):
             return list(forced_rows(theory, _outputs(ops, op, source, fixed[key], partner)))
 
         opened, closed = EXTENSIONS
+        # The two extensions vary compactness and the Baire property in
+        # the lift-hull family. Their transfers apply to other inputs too.
+        point = close("cofinite-point", inputs)
+        yield point, set()
+        yield close("cofinite-layer", inputs), set()
+        yield close("cofinite-layer", point), set()
         poles = close("two-pole-extension", inputs)
         yield poles, set()
         yield close("two-pole-extension", poles), set()
@@ -176,12 +183,12 @@ def guarded_batches(engine, space_rows, eligible, partners, theory):
         yield from construction_batches(guarded, rows, partners)
 
 
-def disjoint_under_not_ch(engine, theory, keep, laws):
+def disjoint_under_not_ch(engine, theory, target, keep, laws):
     """Can we add uncountable outputs of size at most c under failure of CH?
 
-    The same complete profile would have to satisfy the implications of
-    both contexts. Test that intersection on the *full* alphabet. Sharing
-    hidden variables of a projected study would give a spurious exclusion.
+    Only the target coordinates must agree across the two contexts. Give
+    hidden properties independent variables so a difference outside the
+    scoring set cannot make the two pools look disjoint.
     """
     if not all(p in keep and laws[p] for p in (COUNTABLE, SMALL)):
         return False
@@ -189,7 +196,15 @@ def disjoint_under_not_ch(engine, theory, keep, laws):
     if other is None:
         return False
     units = [theory.lit(COUNTABLE, False), theory.lit(SMALL, True)]
-    with Solver(name="g4", bootstrap_with=chain(theory.zfc_clauses, other.zfc_clauses)) as solver:
+    hidden = set(theory.all_props).difference(target)
+    right = other.zfc_clauses
+    if hidden:
+        rename = {}
+        for i, p in enumerate(sorted(hidden), theory.nvars + 1):
+            v = theory.var[p]
+            rename[v], rename[-v] = i, -i
+        right = ([rename.get(lit, lit) for lit in clause] for clause in right)
+    with Solver(name="g4", bootstrap_with=chain(theory.zfc_clauses, right)) as solver:
         return not solver.solve(assumptions=units)
 
 

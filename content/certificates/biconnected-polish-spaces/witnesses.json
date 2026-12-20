@@ -36,6 +36,18 @@
     {
       "recipe": "marker-tree-nat-rigid",
       "pattern": "111111111100"
+    },
+    {
+      "recipe": "marker-tree-rsw-triple",
+      "pattern": "100000000100"
+    },
+    {
+      "recipe": "marker-tree-cut-triple",
+      "pattern": "101110000100"
+    },
+    {
+      "recipe": "marker-tree-sum-triple",
+      "pattern": "100110000100"
     }
   ]
 }
