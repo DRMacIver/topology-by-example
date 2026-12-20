@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3086
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.GutevDenseCompactValues.no_dense"
+points: 60
+notes: >-
+  On the first uncountable ordinal, assign to x the continuous real functions
+  on its one-point compactification that vanish at infinity and equal one
+  through x. These closed convex values vary lower semicontinuously. Any
+  continuous selection has compact image, forcing a common value by nestedness,
+  contrary to continuity at infinity. Attaching isolated points with compact
+  convex values preserves collectionwise normality and lower semicontinuity,
+  makes compact values dense, and allows restriction of any selection to the
+  ordinal. This refutes the stated claim without an upper semicontinuity
+  hypothesis. The versions with that additional assumption remain open.
