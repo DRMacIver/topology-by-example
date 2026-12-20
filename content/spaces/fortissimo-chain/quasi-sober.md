@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.FortissimoChain.quasiSober
+lean: TopologyByExample.UpperChain.quasiSober
 ---
 Let $C$ be a nonempty irreducible closed subset of $X$. If $C \subseteq F$,
 then $C$ is a singleton since $F$ is Hausdorff. Indeed, two distinct

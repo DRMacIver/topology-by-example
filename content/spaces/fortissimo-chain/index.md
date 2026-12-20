@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FortissimoChain.Point
-  module: TopologyByExample.Spaces.FortissimoChain.Base
+  module: TopologyByExample.Spaces.FortissimoChain
 forms:
   subject: the Fortissimo space under a Scott chain
 ---

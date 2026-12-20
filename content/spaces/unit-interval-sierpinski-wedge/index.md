@@ -6,6 +6,8 @@ construction:
 lean:
   type: TopologyByExample.ClosedPointWedge unitInterval Prop
   module: TopologyByExample.Operators.Wedge
+forms:
+  subject: the unit interval wedged with Sierpiński space
 ---
 ## Definition
 

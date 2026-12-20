@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.FortissimoChain.coherent
+lean: TopologyByExample.UpperChain.coherent
 ---
 A compact subset of $X$ meets $F$ in a compact set since $F$ is closed,
 hence in a finite set since $F$ is
