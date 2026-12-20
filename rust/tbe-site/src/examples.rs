@@ -35,6 +35,7 @@ struct Item {
     links: Option<Box<[(Box<str>, u32)]>>,
     /// True when `links` is `Some` and every link can be deduplicated per directory.
     dedup_safe: bool,
+    has_math: bool,
 }
 
 pub struct Table {
@@ -107,7 +108,8 @@ impl Table {
             .entry((study, root))
             .or_insert_with(|| vec![None; self.studies[study as usize].len]);
         for (k, item) in items {
-            if !self.any_math.load(Ordering::Relaxed) && has_math(&item) {
+            let item_math = has_math(&item);
+            if item_math && !self.any_math.load(Ordering::Relaxed) {
                 self.any_math.store(true, Ordering::Relaxed);
             }
             let links: Option<Box<[(Box<str>, u32)]>> = tbe_kernels::htmlscan::vouch(&item)
@@ -116,7 +118,7 @@ impl Table {
                 ls.iter()
                     .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
             });
-            held[k as usize] = Some(Item { html: item.into(), links, dedup_safe });
+            held[k as usize] = Some(Item { html: item.into(), links, dedup_safe, has_math: item_math });
         }
     }
 
@@ -144,11 +146,12 @@ impl Table {
         list: &List,
         out: &mut String,
         runs: &mut Vec<Run>,
-    ) -> std::fmt::Result {
+    ) -> Result<bool, std::fmt::Error> {
         self.write_noting_dedup(study, root, list, out, runs, None)
     }
 
     /// Like [`Table::write_noting`], skipping already-seen links per directory when `dedup` is `Some`.
+    /// Returns whether any written item contained a MathJax marker.
     pub fn write_noting_dedup(
         &self,
         study: u32,
@@ -157,16 +160,17 @@ impl Table {
         out: &mut String,
         runs: &mut Vec<Run>,
         mut dedup: Option<&mut DirDedup>,
-    ) -> std::fmt::Result {
+    ) -> Result<bool, std::fmt::Error> {
         let supplied = self.supplied.read().unwrap();
         let examples = self.examples(study, list);
         if examples.is_empty() {
-            return Ok(());
+            return Ok(false);
         }
         let items = supplied.get(&(study, root)).ok_or(std::fmt::Error)?;
         let table_ptr = self as *const Self as usize;
         let study_len = self.studies[study as usize].len;
         let mut open = false;
+        let mut wrote_math = false;
         if let Some(d) = dedup.as_deref_mut() {
             let seen = d
                 .example_items
@@ -175,6 +179,7 @@ impl Table {
             let hrefs = &mut d.hrefs;
             for &k in examples {
                 let item = items[k as usize].as_ref().ok_or(std::fmt::Error)?;
+                wrote_math |= item.has_math;
                 let at = out.len();
                 out.push_str(&item.html);
                 match &item.links {
@@ -206,10 +211,11 @@ impl Table {
                     None => open = false,
                 }
             }
-            return Ok(());
+            return Ok(wrote_math);
         }
         for &k in examples {
             let item = items[k as usize].as_ref().ok_or(std::fmt::Error)?;
+            wrote_math |= item.has_math;
             let at = out.len();
             out.push_str(&item.html);
             match &item.links {
@@ -226,7 +232,7 @@ impl Table {
                 None => open = false,
             }
         }
-        Ok(())
+        Ok(wrote_math)
     }
 }
 

@@ -188,7 +188,7 @@ fn decode_entities_into(seg: &str, out: &mut String) {
 
 struct Finders {
     main: memchr::memmem::Finder<'static>,
-    end_main: memchr::memmem::Finder<'static>,
+    end_main_rev: memchr::memmem::FinderRev<'static>,
     code: memchr::memmem::Finder<'static>,
     end_script: memchr::memmem::Finder<'static>,
     end_noscript: memchr::memmem::Finder<'static>,
@@ -203,7 +203,7 @@ impl Finders {
     fn new() -> Self {
         Self {
             main: memchr::memmem::Finder::new(MAIN.as_bytes()),
-            end_main: memchr::memmem::Finder::new(b"</main>"),
+            end_main_rev: memchr::memmem::FinderRev::new(b"</main>"),
             code: memchr::memmem::Finder::new(b"<code>"),
             end_script: memchr::memmem::Finder::new(b"</script>"),
             end_noscript: memchr::memmem::Finder::new(b"</noscript>"),
@@ -391,7 +391,7 @@ fn findings_bytes_with_buf(
     };
     let after_bytes = &raw[main_pos + MAIN.len()..];
     let after = std::str::from_utf8(after_bytes).map_err(|e| format!("{path}: {e}"))?;
-    let main = match finders.end_main.find(after_bytes) {
+    let main = match finders.end_main_rev.rfind(after_bytes) {
         Some(end) => &after[..end],
         None => after,
     };
@@ -410,7 +410,7 @@ fn findings_with_buf(
 ) -> Option<Findings> {
     let main_pos = finders.main.find(html.as_bytes())?;
     let after = &html[main_pos + MAIN.len()..];
-    let main = match finders.end_main.find(after.as_bytes()) {
+    let main = match finders.end_main_rev.rfind(after.as_bytes()) {
         Some(end) => &after[..end],
         None => after,
     };
@@ -876,6 +876,8 @@ pub fn family_references_of_files(
 
 struct RefFinders {
     refs_open_rev: memchr::memmem::FinderRev<'static>,
+    ul_end_sec: memchr::memmem::Finder<'static>,
+    refs_h: memchr::memmem::Finder<'static>,
     sec_open: memchr::memmem::Finder<'static>,
     end_sec: memchr::memmem::Finder<'static>,
     proof_refs: memchr::memmem::Finder<'static>,
@@ -889,6 +891,8 @@ impl RefFinders {
             refs_open_rev: memchr::memmem::FinderRev::new(
                 b"<section class=\"references\" aria-labelledby=\"refs-h\">",
             ),
+            ul_end_sec: memchr::memmem::Finder::new(b"</ul>\n</section>"),
+            refs_h: memchr::memmem::Finder::new(b"refs-h"),
             sec_open: memchr::memmem::Finder::new(b"<section class=\""),
             end_sec: memchr::memmem::Finder::new(b"</section>"),
             proof_refs: memchr::memmem::Finder::new(b"<div class=\"proof-refs\">"),
@@ -984,6 +988,40 @@ fn references_inspect_bytes(
     Ok((items, counts))
 }
 
+fn read_and_inspect_references(
+    p: &str,
+    openings: &[String],
+    rf: &RefFinders,
+    html_buf: &mut Vec<u8>,
+) -> Result<(Option<Vec<String>>, Vec<Option<usize>>), String> {
+    use std::io::{Read, Seek, SeekFrom};
+    const TAIL_LEN: u64 = 16384;
+    html_buf.clear();
+    let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+    if openings.is_empty() {
+        if let Ok(meta) = f.metadata() {
+            let len = meta.len();
+            if len > TAIL_LEN {
+                f.seek(SeekFrom::End(-(TAIL_LEN as i64)))
+                    .map_err(|e| format!("{p}: {e}"))?;
+                f.read_to_end(html_buf).map_err(|e| format!("{p}: {e}"))?;
+                if rf.refs_open_rev.rfind(html_buf.as_slice()).is_some() {
+                    return references_inspect_bytes(html_buf.as_slice(), p, openings, rf);
+                }
+                if rf.ul_end_sec.find(html_buf.as_slice()).is_none()
+                    && rf.refs_h.find(html_buf.as_slice()).is_none()
+                {
+                    return Ok((None, Vec::new()));
+                }
+                html_buf.clear();
+                f.seek(SeekFrom::Start(0)).map_err(|e| format!("{p}: {e}"))?;
+            }
+        }
+    }
+    f.read_to_end(html_buf).map_err(|e| format!("{p}: {e}"))?;
+    references_inspect_bytes(html_buf, p, openings, rf)
+}
+
 /// Parallel [`references_inspect`] over `(path, section_openings)` pairs with work-stealing.
 pub fn references_of_files(
     jobs: &[(String, Vec<String>)],
@@ -994,10 +1032,7 @@ pub fn references_of_files(
         let mut html_buf = Vec::new();
         let mut out = Vec::with_capacity(jobs.len());
         for (p, openings) in jobs {
-            html_buf.clear();
-            let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
-            std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
-            out.push(references_inspect_bytes(&html_buf, p, openings, &rf)?);
+            out.push(read_and_inspect_references(p, openings, &rf, &mut html_buf)?);
         }
         return Ok(out);
     }
@@ -1019,13 +1054,9 @@ pub fn references_of_files(
                             }
                             let end = (start + batch).min(jobs.len());
                             for (idx, (p, openings)) in jobs[start..end].iter().enumerate() {
-                                html_buf.clear();
-                                let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
-                                std::io::Read::read_to_end(&mut f, &mut html_buf)
-                                    .map_err(|e| format!("{p}: {e}"))?;
                                 local.push((
                                     start + idx,
-                                    references_inspect_bytes(&html_buf, p, openings, rf_ref)?,
+                                    read_and_inspect_references(p, openings, rf_ref, &mut html_buf)?,
                                 ));
                             }
                         }

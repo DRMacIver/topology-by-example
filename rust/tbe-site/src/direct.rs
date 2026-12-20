@@ -46,10 +46,16 @@ fn write_escaped(out: &mut String, s: &str) {
 
 thread_local! {
     static SKIP_MATH: std::cell::RefCell<Vec<(usize, usize)>> = const { std::cell::RefCell::new(Vec::new()) };
+    static DIRECT_HAS_MATH: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 fn clear_skip_math() {
     SKIP_MATH.with_borrow_mut(|v| v.clear());
+    DIRECT_HAS_MATH.set(false);
+}
+
+fn mark_direct_has_math() {
+    DIRECT_HAS_MATH.set(true);
 }
 
 fn push_skip_math(start: usize, end: usize) {
@@ -78,13 +84,15 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
     if let Some(markup) = v.downcast_object_ref::<crate::examples::Markup>() {
         let before = out.len();
         let mut runs = Vec::new();
-        crate::engine::with_active_dedup(|dedup| {
+        let wrote_math = crate::engine::with_active_dedup(|dedup| {
             markup
                 .table
                 .write_noting_dedup(markup.study, markup.root, &markup.list, out, &mut runs, dedup)
         })
         .map_err(|e| RenderError::Site(e.to_string()))?;
-        if !markup.table.has_math() {
+        if wrote_math {
+            mark_direct_has_math();
+        } else {
             push_skip_math(before, out.len());
         }
         regions.extend(runs.into_iter().map(|(start, end, links)| Region {
@@ -100,18 +108,25 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
     if let Some(markup) = v.downcast_object_ref::<crate::cells::Markup>() {
         let before = out.len();
         if matches!(markup.spec, crate::cells::Spec::Proofs { .. }) {
-            markup
+            let wrote_math = markup
                 .table
-                .write(&markup.spec, markup.root, out)
+                .write_returning_math(&markup.spec, markup.root, out)
                 .map_err(|e| RenderError::Site(e.to_string()))?;
+            if wrote_math {
+                mark_direct_has_math();
+            } else {
+                push_skip_math(before, out.len());
+            }
         } else {
-            crate::engine::with_active_dedup(|dedup| {
+            let wrote_math = crate::engine::with_active_dedup(|dedup| {
                 markup
                     .table
                     .write_noting_dedup(&markup.spec, markup.root, out, regions, dedup)
             })
             .map_err(|e| RenderError::Site(e.to_string()))?;
-            if !markup.table.has_math() {
+            if wrote_math {
+                mark_direct_has_math();
+            } else {
                 push_skip_math(before, out.len());
             }
         }
@@ -169,12 +184,14 @@ fn assemble_page(
     let mut title = String::with_capacity(64);
     write_title(&mut title);
     let has = nav.has_math
+        || DIRECT_HAS_MATH.replace(false)
         || crate::engine::has_math(&title)
         || SKIP_MATH.with_borrow_mut(|skip| {
             let h = crate::engine::has_math_skipping(&body, skip);
             skip.clear();
             h
         });
+    SKIP_MATH.with_borrow_mut(|skip| skip.clear());
     let (mj_head, mj_note) = mathjax.head_and_note(root, has);
     let mut out = crate::engine::take_buffer(body.len() + nav.html.len() + mj_head.len() + 1024);
     let mut regions = Vec::with_capacity(body_regions.len() + 3);
@@ -340,6 +357,7 @@ fn write_base_footer(out: &mut String, regions: &mut Vec<Region>, root: &str) {
         });
     }
     out.push_str("\n</div>\n</div>\n</body>\n</html>");
+    push_skip_math(f_start, out.len());
 }
 
 /// Direct renderer for `theorem.html`.
@@ -1191,7 +1209,9 @@ pub fn render_catalogue_problem(
         lean_html_val.downcast_object_ref::<crate::pages::LeanCode>(),
         highlighter,
     ) {
+        let lc_start = out.len();
         write_direct_lean_code(&mut out, &mut regions, lc, hl, chars, host)?;
+        push_skip_math(lc_start, out.len());
     } else {
         write_val(&mut out, &mut regions, &lean_html_val)?;
     }
@@ -1220,9 +1240,11 @@ pub fn render_catalogue_problem(
         write_escaped(&mut out, lean_name);
         out.push_str(" := by\n  sorry");
     }
+    let skel_end = out.len();
+    push_skip_math(skel_start, skel_end);
     regions.push(Region {
         start: skel_start,
-        end: out.len(),
+        end: skel_end,
         links: Vec::new(),
         ids: Vec::new(),
         landmarks: Vec::new(),
@@ -1255,6 +1277,7 @@ pub fn render_catalogue_problem(
     write_escaped(&mut out, as_str(&get(p, "prompt")));
     let prompt_end = out.len();
     out.push_str("</code></pre>\n  </details>\n</section>");
+    push_skip_math(wb_start, out.len());
     if root_clean && is_clean_attr(id) {
         let mut h1 = String::with_capacity(root.len() + 17);
         h1.push_str(root);

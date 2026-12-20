@@ -1,5 +1,6 @@
 //! `Renderer.content_links` for many bodies at once (`tbe_kernels::mdlinks`).
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::path::Path;
 
@@ -21,47 +22,180 @@ fn resolved_parent(path: &str, held: &mut HashMap<String, Option<String>>) -> Op
     resolved
 }
 
+fn extract_one(text: &str, path: &str, base: Option<&str>, root: &str) -> Option<Vec<String>> {
+    if !text.contains("](") && !text.contains("]:") {
+        return Some(Vec::new());
+    }
+    let stripped: Cow<'_, str> = if !text.as_bytes().contains(&b'$') {
+        Cow::Borrowed(text)
+    } else {
+        Cow::Owned(tbe_site::mathtext::extract_math(text, path).ok()?.0)
+    };
+    tbe_kernels::mdlinks::content_links(&stripped, base?, root, tbe_kernels::frontmatter::python_space)
+}
+
+fn dir_to_kind(dir: &str) -> Option<&'static str> {
+    match dir {
+        "properties" => Some("property"),
+        "theorems" => Some("theorem"),
+        "operators" => Some("operator"),
+        "axioms" => Some("axiom"),
+        "slices" => Some("slice"),
+        "problems" => Some("problem"),
+        "families" => Some("family"),
+        "glossary" => Some("glossary"),
+        _ => None,
+    }
+}
+
+fn rel_to_citation_key(rel: &str) -> Option<(&'static str, String)> {
+    let trimmed = rel.strip_suffix(".md").unwrap_or(rel);
+    let mut parts = trimmed.split('/');
+    let p0 = parts.next()?;
+    let p1 = parts.next()?;
+    match parts.next() {
+        None => {
+            let kind = dir_to_kind(p0)?;
+            Some((kind, p1.to_string()))
+        }
+        Some("results") => {
+            let p3 = parts.next()?;
+            if parts.next().is_some() || (p0 != "spaces" && p0 != "families") {
+                return None;
+            }
+            let mut key = String::with_capacity(p1.len() + 1 + p3.len());
+            key.push_str(p1);
+            key.push('/');
+            key.push_str(p3);
+            Some(("result", key))
+        }
+        Some(_) => None,
+    }
+}
+
 /// For each body (its text and its file, an absolute path): the content files it links to,
 /// relative to ``root`` (the content root, absolute and normalised), as
 /// ``Renderer.content_links`` gives them; None for a body that is left to it (its text is
 /// outside what `tbe_kernels::mdlinks` reads, its mathematics is malformed, or its file is a
 /// symbolic link). On ``threads`` threads, which live for the call only.
 #[pyfunction]
+#[pyo3(signature = (texts, paths, root, threads, symlink_free=false))]
 pub fn content_links(
     py: Python<'_>,
     texts: Vec<PyBackedStr>,
     paths: Vec<PyBackedStr>,
     root: &str,
     threads: usize,
+    symlink_free: bool,
 ) -> Vec<Option<Vec<String>>> {
-    let mut held: HashMap<String, Option<String>> = HashMap::new();
-    // (the directories first, each resolved once)
-    let jobs: Vec<(&str, &str, Option<String>)> = texts
-        .iter()
-        .zip(&paths)
-        .map(|(text, path)| {
-            let (text, path): (&str, &str) = (text, path);
-            let linked = text.contains("](") || text.contains("]:");
-            (text, path, if linked { resolved_parent(path, &mut held) } else { None })
-        })
-        .collect();
-    let links = |&(text, path, ref base): &(&str, &str, Option<String>)| -> Option<Vec<String>> {
-        if !text.contains("](") && !text.contains("]:") {
-            return Some(Vec::new());
-        }
-        let (stripped, _) = tbe_site::mathtext::extract_math(text, path).ok()?;
-        tbe_kernels::mdlinks::content_links(&stripped, base.as_deref()?, root, tbe_kernels::frontmatter::python_space)
-    };
-    let threads = threads.clamp(1, jobs.len().max(1));
-    if threads == 1 {
-        return jobs.iter().map(links).collect();
-    }
-    let size = jobs.len().div_ceil(threads);
     py.detach(|| {
+        let mut held: HashMap<String, Option<String>> = HashMap::new();
+        let jobs: Vec<(&str, &str, Option<String>)> = texts
+            .iter()
+            .zip(&paths)
+            .map(|(text, path)| {
+                let (text, path): (&str, &str) = (text, path);
+                let linked = text.contains("](") || text.contains("]:");
+                let base = if !linked {
+                    None
+                } else if symlink_free {
+                    Path::new(path).parent().and_then(|p| p.to_str()).map(str::to_string)
+                } else {
+                    resolved_parent(path, &mut held)
+                };
+                (text, path, base)
+            })
+            .collect();
+        let links = |&(text, path, ref base): &(&str, &str, Option<String>)| -> Option<Vec<String>> {
+            extract_one(text, path, base.as_deref(), root)
+        };
+        let threads = threads.clamp(1, jobs.len().max(1));
+        if threads == 1 {
+            return jobs.iter().map(links).collect();
+        }
+        let size = jobs.len().div_ceil(threads);
         std::thread::scope(|scope| {
-            let handles: Vec<_> =
-                jobs.chunks(size).map(|part| scope.spawn(|| part.iter().map(links).collect::<Vec<_>>())).collect();
-            handles.into_iter().flat_map(|h| h.join().expect("reading a body's links panicked")).collect()
+            let handles: Vec<_> = jobs
+                .chunks(size)
+                .map(|part| scope.spawn(|| part.iter().map(links).collect::<Vec<_>>()))
+                .collect();
+            handles
+                .into_iter()
+                .flat_map(|h| h.join().expect("reading a body's links panicked"))
+                .collect()
+        })
+    })
+}
+
+/// Like [`content_links`], returning parsed `(kind, id)` citation keys directly and omitting
+/// bodies that have no citation links (`Some(empty)`). Entries with `None` need Python fallback.
+#[pyfunction]
+#[pyo3(signature = (texts, paths, root, threads, symlink_free=false))]
+#[allow(clippy::type_complexity)]
+pub fn content_citation_keys(
+    py: Python<'_>,
+    texts: Vec<PyBackedStr>,
+    paths: Vec<PyBackedStr>,
+    root: &str,
+    threads: usize,
+    symlink_free: bool,
+) -> Vec<(usize, Option<Vec<(&'static str, String)>>)> {
+    py.detach(|| {
+        let mut held: HashMap<String, Option<String>> = HashMap::new();
+        let jobs: Vec<(usize, &str, &str, Option<String>)> = texts
+            .iter()
+            .zip(&paths)
+            .enumerate()
+            .filter_map(|(idx, (text, path))| {
+                let (text, path): (&str, &str) = (text, path);
+                if !text.contains("](") && !text.contains("]:") {
+                    return None;
+                }
+                let base = if symlink_free {
+                    Path::new(path).parent().and_then(|p| p.to_str()).map(str::to_string)
+                } else {
+                    resolved_parent(path, &mut held)
+                };
+                Some((idx, text, path, base))
+            })
+            .collect();
+        let process = |&(idx, text, path, ref base): &(usize, &str, &str, Option<String>)| -> Option<(usize, Option<Vec<(&'static str, String)>>)> {
+            match extract_one(text, path, base.as_deref(), root) {
+                None => Some((idx, None)),
+                Some(rels) => {
+                    if rels.is_empty() {
+                        return None;
+                    }
+                    let mut keys: Vec<(&'static str, String)> = Vec::with_capacity(rels.len());
+                    for rel in &rels {
+                        if let Some(k) = rel_to_citation_key(rel) {
+                            if !keys.contains(&k) {
+                                keys.push(k);
+                            }
+                        }
+                    }
+                    if keys.is_empty() {
+                        None
+                    } else {
+                        Some((idx, Some(keys)))
+                    }
+                }
+            }
+        };
+        let threads = threads.clamp(1, jobs.len().max(1));
+        if threads == 1 || jobs.len() < 64 {
+            return jobs.iter().filter_map(process).collect();
+        }
+        let size = jobs.len().div_ceil(threads);
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = jobs
+                .chunks(size)
+                .map(|part| scope.spawn(|| part.iter().filter_map(process).collect::<Vec<_>>()))
+                .collect();
+            handles
+                .into_iter()
+                .flat_map(|h| h.join().expect("reading body citations panicked"))
+                .collect()
         })
     })
 }

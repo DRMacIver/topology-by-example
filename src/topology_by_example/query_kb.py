@@ -1734,7 +1734,8 @@ def compile_kb(
     *,
     lean_only: bool = True,
     include_open_problems: bool = True,
-) -> dict[str, Any]:
+    _return_json: bool = False,
+) -> Any:
     """Compile `content/` into a JSON-serializable Knowledge Base dictionary."""
     if content is None:
         content = load_content(CONTENT_DIR)
@@ -2292,6 +2293,21 @@ def compile_kb(
         "open_problems": open_problems,
         "problem_links": problem_links,
     }
+    if _return_json:
+        if not kb_reference():
+            try:
+                from ._query import json_dumps_fingerprinted
+            except ImportError:
+                pass
+            else:
+                res = json_dumps_fingerprinted(payload, ensure_ascii=True, compact=True)
+                if res is not None:
+                    text, digest = res
+                    payload["fingerprint"] = digest
+                    return text
+        digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
+        payload["fingerprint"] = digest
+        return _json_text(payload, sort_keys=True, ensure_ascii=True)
     digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
     payload["fingerprint"] = digest
     return payload
@@ -2379,14 +2395,11 @@ def compile_kb_json(
         except OSError:
             cache_path = None
 
-    raw = _json_text(
-        compile_kb(
-            content,
-            lean_only=lean_only,
-            include_open_problems=include_open_problems,
-        ),
-        sort_keys=False,
-        ensure_ascii=False,
+    raw = compile_kb(
+        content,
+        lean_only=lean_only,
+        include_open_problems=include_open_problems,
+        _return_json=True,
     )
     if cache_path is not None:
         try:

@@ -407,6 +407,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_sha256, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::json_dumps_fingerprinted, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyPageRenderer>()?;
     m.add_class::<site_cells::PyCellTable>()?;
@@ -414,6 +415,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<site_cells::PyExampleTable>()?;
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
     m.add_function(wrap_pyfunction!(links::content_links, m)?)?;
+    m.add_function(wrap_pyfunction!(links::content_citation_keys, m)?)?;
     m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
     m.add_class::<site::PyNotationText>()?;
     m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;

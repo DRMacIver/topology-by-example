@@ -823,6 +823,7 @@ _COMPUTE_FACTS = getattr(_query, "compute_facts", None)
 #: ``Renderer.content_links`` of many bodies at once (``tbe_kernels::mdlinks``), which leaves to
 #: it the bodies it does not read as that does; None: each body is read by it (the reference)
 _CONTENT_LINKS = getattr(_query, "content_links", None)
+_CONTENT_CITATION_KEYS = getattr(_query, "content_citation_keys", None)
 #: the threads that read the links of the bodies (:meth:`Site._body_links`)
 LINK_THREADS = 4
 
@@ -1427,14 +1428,24 @@ class Site:
                 _bodies = list(self._bodies(c))
                 _texts = [text for text, _ in _bodies]
                 _paths = [str(path) for _, path in _bodies]
+                _sf = getattr(c, "_symlink_free_root", None)
+                _symlink_free = _sf is not None and str(_sf) == _links_root
                 _links_box: list[Any] = []
                 _links_err: list[BaseException] = []
 
                 def _run_native_links() -> None:
                     try:
-                        _links_box.append(
-                            _CONTENT_LINKS(_texts, _paths, _links_root, min(LINK_THREADS, os.process_cpu_count() or 1))
-                        )
+                        n_thr = min(LINK_THREADS, os.process_cpu_count() or 1)
+                        if _CONTENT_CITATION_KEYS is not None:
+                            _links_box.append((
+                                "keys",
+                                _CONTENT_CITATION_KEYS(_texts, _paths, _links_root, n_thr, _symlink_free),
+                            ))
+                        else:
+                            _links_box.append((
+                                "rels",
+                                _CONTENT_LINKS(_texts, _paths, _links_root, n_thr, _symlink_free),
+                            ))
                     except BaseException as exc:  # noqa: BLE001
                         _links_err.append(exc)
 
@@ -2129,7 +2140,7 @@ class Site:
                 for v in holder.values.values():
                     if "](" in v.body or "]:" in v.body:
                         yield v.body, v.path
-        for records in (c.theorems, c.slices, c.open_problems, c.operators, c.axioms, c.properties):
+        for records in (c.theorems, c.slices, c.open_problems, c.operators, c.axioms, c.properties, c.glossary):
             for rec in records.values():
                 if "](" in rec.body or "]:" in rec.body:
                     yield rec.body, rec.path
@@ -2155,11 +2166,17 @@ class Site:
                 t.join()
                 if errs:
                     raise errs[0]
-                found = box[0]
+                mode, found = box[0]
+                if mode == "keys":
+                    # Not expected when called through _body_links directly; fall back to _CONTENT_LINKS
+                    found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
+                                           min(LINK_THREADS, os.process_cpu_count() or 1))
             else:
                 bodies = list(self._bodies(self.c))
+                _sf = getattr(self.c, "_symlink_free_root", None)
+                symlink_free = _sf is not None and str(_sf) == root
                 found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
-                                       min(LINK_THREADS, os.process_cpu_count() or 1))
+                                       min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free)
             # (by the objects themselves: the places hold the bodies and paths the records do)
             by_object = {(id(text), id(path)): x for (text, path), x in zip(bodies, found) if x is not None}
 
@@ -2187,6 +2204,69 @@ class Site:
         dirs = {v: k for k, v in KIND_DIRS.items()}
         self._citations: dict[tuple[str, str], list[Citation]] = {}
         listed: dict[tuple[str, str], set[Citation]] = {}  # the same places, to find one in
+        root = self._native_links_root()
+        if root is not None and _CONTENT_CITATION_KEYS is not None:
+            bg = self.__dict__.pop("_links_thread", None)
+            if bg is not None:
+                t, bodies, box, errs = bg
+                t.join()
+                if errs:
+                    raise errs[0]
+                mode, found = box[0]
+            else:
+                bodies = list(self._bodies(self.c))
+                _sf = getattr(self.c, "_symlink_free_root", None)
+                symlink_free = _sf is not None and str(_sf) == root
+                mode = "keys"
+                found = _CONTENT_CITATION_KEYS(
+                    [text for text, _ in bodies], [str(path) for _, path in bodies], root,
+                    min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free,
+                )
+            if mode == "keys":
+                # Only bodies with non-empty citation keys or fallback (None) are present in found;
+                # all other bodies in `bodies` are known to have zero citation keys.
+                known_bodies = {(id(text), id(path)) for text, path in bodies}
+                keys_by_obj: dict[tuple[int, int], list[tuple[str, str]] | None] = {}
+                for idx, val in found:
+                    text_i, path_i = bodies[idx]
+                    keys_by_obj[(id(text_i), id(path_i))] = val
+                fallback_links = self.renderer.content_links
+                for make, text, path, own in self._citing_places():
+                    oid = (id(text), id(path))
+                    if oid in keys_by_obj:
+                        keys = keys_by_obj[oid]
+                        if keys is not None:
+                            place = None
+                            for key in keys:
+                                if key == own:
+                                    continue
+                                if place is None:
+                                    place = make()
+                                seen = listed.setdefault(key, set())
+                                if place not in seen:
+                                    seen.add(place)
+                                    self._citations.setdefault(key, []).append(place)
+                            continue
+                    elif oid in known_bodies:
+                        continue
+                    place = None
+                    for rel in fallback_links(text, path):
+                        parts = rel.removesuffix(".md").split("/")
+                        if len(parts) == 2 and parts[0] in dirs and parts[0] != "spaces":
+                            key = (dirs[parts[0]], parts[1])
+                        elif len(parts) == 4 and parts[0] in ("spaces", "families") and parts[2] == RESULTS_DIR:
+                            key = ("result", f"{parts[1]}/{parts[3]}")
+                        else:
+                            continue
+                        if key == own:
+                            continue
+                        if place is None:
+                            place = make()
+                        seen = listed.setdefault(key, set())
+                        if place not in seen:
+                            seen.add(place)
+                            self._citations.setdefault(key, []).append(place)
+                return
         content_links = self._body_links()
         for make, text, path, own in self._citing_places():
             place = None
@@ -3903,21 +3983,31 @@ class Site:
                 else:
                     target = self._lean_target(None, ("space", sid), f"space {sid}")
                 add(("space", sid), target, Markup(f"Space: {self.name('space', sid)}"), self.href("space", sid))
+            sp_subj = None
+            sp_prop_prefix = None
             for pid, v in sp.values.items():
                 if v.value == "independent":
                     for k, cs in enumerate(v.cases, start=1):
                         if cs.status == "lean":
+                            if sp_subj is None:
+                                sp_subj = self.space_subject(sid, initial=True)
+                                sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
+                                                  else f"{self.href('space', sid)}#p-")
                             key = f"{sid}/{pid}/{k}"
-                            pred = self.predicate(pid, cs.value, subject=self.space_subject(sid, initial=True))
+                            pred = self.predicate(pid, cs.value, subject=sp_subj)
                             axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
                             add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
                                 Markup(f"{escape(pred)} (assuming {axs})"),
-                                self.href("space", sid, f"p-{pid}"))
+                                f"{sp_prop_prefix}{pid}")
                 elif v.status == "lean":
+                    if sp_subj is None:
+                        sp_subj = self.space_subject(sid, initial=True)
+                        sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
+                                          else f"{self.href('space', sid)}#p-")
                     add(("value", f"{sid}/{pid}"),
                         self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
-                        self.predicate(pid, v.bool_value is not False, subject=self.space_subject(sid, initial=True)),
-                        self.href("space", sid, f"p-{pid}"))
+                        self.predicate(pid, v.bool_value is not False, subject=sp_subj),
+                        f"{sp_prop_prefix}{pid}")
             for r in sp.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
@@ -4029,6 +4119,20 @@ class Site:
     def _predicate_fixed(self, pid, value, subject, root, initial, form) -> Markup:
         return self._predicate(pid, value, subject, root, initial, form)
 
+    @_memo
+    def _predicate_phrase(self, pid: str, value: bool, root: str | None, form: str, has_subject: bool) -> Markup:
+        if form not in ("singular", "plural"):
+            raise ValueError(f"unknown form {form!r}")
+        f = self.forms(pid)
+        if not has_subject and form == "singular" and f.adjective:
+            text = f.adjective if value else f"not {f.adjective}"
+        else:
+            text = f.verb(value, plural=form == "plural")
+        phrase = self.renderer.inline(text, f"property {pid}")
+        if root is not None:
+            phrase = Markup(f'<a href="{escape(root + self.href("property", pid))}">{phrase}</a>')
+        return phrase
+
     def _predicate(self, pid: str, value: bool, subject: Any, root: str | None, initial: bool,
                    form: str) -> Markup:
         """A property as a predicate of a space, from its recorded forms: "is (not) compact",
@@ -4037,17 +4141,9 @@ class Site:
         one ("Compact", "Not regular") and else in full ("Has countable extent"). With ``root``, the
         phrase links to the property's page. ``form`` "plural" gives the predicate for a plural
         subject ("are compact", "have countable extent")."""
-        if form not in ("singular", "plural"):
-            raise ValueError(f"unknown form {form!r}")
-        f = self.forms(pid)
-        if subject is None and form == "singular" and f.adjective:
-            text = f.adjective if value else f"not {f.adjective}"
-        else:
-            text = f.verb(value, plural=form == "plural")
-        phrase = self.renderer.inline(text, f"property {pid}")
-        if root is not None:
-            phrase = Markup(f'<a href="{escape(root + self.href("property", pid))}">{phrase}</a>')
-        if subject is not None and subject != "":
+        has_subject = subject is not None
+        phrase = self._predicate_phrase(pid, value, root, form, has_subject)
+        if has_subject and subject != "":
             return Markup(f"{escape(subject)} {phrase}")
         return _cap_html(phrase) if initial else phrase
 

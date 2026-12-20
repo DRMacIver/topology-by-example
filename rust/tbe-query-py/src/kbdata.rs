@@ -350,6 +350,27 @@ fn push_json_string(out: &mut Vec<u8>, text: &str, style: &JsonStyle) {
     out.push(b'"');
 }
 
+#[inline]
+fn push_i64(out: &mut Vec<u8>, n: i64) {
+    let mut buf = [0u8; 24];
+    let neg = n < 0;
+    let mut v = n.unsigned_abs();
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (v % 10) as u8;
+        v /= 10;
+        if v == 0 {
+            break;
+        }
+    }
+    if neg {
+        i -= 1;
+        buf[i] = b'-';
+    }
+    out.extend_from_slice(&buf[i..]);
+}
+
 fn push_json(out: &mut Vec<u8>, value: &Bound<'_, PyAny>, style: &JsonStyle, depth: usize) -> Result<(), JsonError> {
     if depth > 200 {
         return Err(Unsupported.into()); // (json.dumps says what is wrong with it)
@@ -363,7 +384,7 @@ fn push_json(out: &mut Vec<u8>, value: &Bound<'_, PyAny>, style: &JsonStyle, dep
         out.extend_from_slice(if flag.is_true() { b"true" } else { b"false" });
     } else if value.is_exact_instance_of::<pyo3::types::PyInt>() {
         match value.extract::<i64>() {
-            Ok(n) => out.extend_from_slice(n.to_string().as_bytes()),
+            Ok(n) => push_i64(out, n),
             Err(_) => out.extend_from_slice(value.repr()?.to_str()?.as_bytes()),
         }
     } else if let Ok(number) = value.cast_exact::<pyo3::types::PyFloat>() {
@@ -389,15 +410,26 @@ fn push_json(out: &mut Vec<u8>, value: &Bound<'_, PyAny>, style: &JsonStyle, dep
             out.extend_from_slice(style.key_separator.as_bytes());
             push_json(out, item, style, depth + 1)
         };
-        if style.sort_keys {
+        if style.sort_keys && dict.len() > 1 {
             let pairs: Vec<(Bound<'_, PyAny>, Bound<'_, PyAny>)> = dict.iter().collect();
             let mut keyed: Vec<(&str, &Bound<'_, PyAny>)> = Vec::with_capacity(pairs.len());
+            let mut sorted = true;
+            let mut prev: Option<&str> = None;
             for (key, item) in &pairs {
                 let key = key.cast::<PyString>().map_err(|_| Unsupported)?;
-                keyed.push((key.to_str().map_err(|_| Unsupported)?, item));
+                let ks = key.to_str().map_err(|_| Unsupported)?;
+                if let Some(p) = prev {
+                    if ks < p {
+                        sorted = false;
+                    }
+                }
+                prev = Some(ks);
+                keyed.push((ks, item));
             }
-            // (as Python orders strings: by code point, which is the order of their UTF-8)
-            keyed.sort_by(|a, b| a.0.cmp(b.0));
+            if !sorted {
+                // (as Python orders strings: by code point, which is the order of their UTF-8)
+                keyed.sort_unstable_by(|a, b| a.0.cmp(b.0));
+            }
             for (key, item) in keyed {
                 entry(out, key, item)?;
             }
@@ -493,4 +525,100 @@ pub fn json_sha256(
         Err(JsonError::Python(e)) => return Err(e),
     }
     Ok(Some(tbe_kernels::leanparse::sha256_hex(&out)))
+}
+
+/// Serialize a top-level dict once with `sort_keys=true`, compute the SHA-256 hex digest of those
+/// bytes (truncated to `fp_len`), and splice `fp_key: digest` into the sorted top-level JSON
+/// object. Returns `(json_text, digest)`, or `None` if `value` is not a plain dict or contains
+/// `fp_key` or an unsupported type.
+#[pyfunction]
+#[pyo3(signature = (value, *, ensure_ascii=true, compact=true, fp_key="fingerprint", fp_len=16))]
+pub fn json_dumps_fingerprinted<'py>(
+    py: Python<'py>,
+    value: &Bound<'py, PyAny>,
+    ensure_ascii: bool,
+    compact: bool,
+    fp_key: &str,
+    fp_len: usize,
+) -> PyResult<Option<(Bound<'py, PyString>, String)>> {
+    let Ok(dict) = value.cast_exact::<PyDict>() else {
+        return Ok(None);
+    };
+    let style = JsonStyle {
+        sort_keys: true,
+        item_separator: if compact { "," } else { ", " },
+        key_separator: if compact { ":" } else { ": " },
+        ensure_ascii,
+        script: false,
+    };
+    let pairs: Vec<(Bound<'_, PyAny>, Bound<'_, PyAny>)> = dict.iter().collect();
+    let mut keyed: Vec<(&str, &Bound<'_, PyAny>)> = Vec::with_capacity(pairs.len());
+    for (key, item) in &pairs {
+        let Ok(ks_obj) = key.cast::<PyString>() else {
+            return Ok(None);
+        };
+        let Ok(ks) = ks_obj.to_str() else {
+            return Ok(None);
+        };
+        if ks == fp_key {
+            return Ok(None);
+        }
+        keyed.push((ks, item));
+    }
+    keyed.sort_unstable_by(|a, b| a.0.cmp(b.0));
+
+    let mut out: Vec<u8> = Vec::with_capacity(1 << 18);
+    out.push(b'{');
+    let mut insert_pos: Option<usize> = None;
+    let mut had_before = false;
+    let mut had_after = false;
+    let mut first = true;
+    for (key, item) in keyed {
+        if insert_pos.is_none() && fp_key < key {
+            insert_pos = Some(out.len());
+            had_before = !first;
+            had_after = true;
+        }
+        if !first {
+            out.extend_from_slice(style.item_separator.as_bytes());
+        }
+        first = false;
+        push_json_string(&mut out, key, &style);
+        out.extend_from_slice(style.key_separator.as_bytes());
+        match push_json(&mut out, item, &style, 1) {
+            Ok(()) => {}
+            Err(JsonError::Unsupported) => return Ok(None),
+            Err(JsonError::Python(e)) => return Err(e),
+        }
+    }
+    let pos = match insert_pos {
+        Some(p) => p,
+        None => {
+            had_before = !first;
+            had_after = false;
+            out.len()
+        }
+    };
+    out.push(b'}');
+
+    let full_hex = py.detach(|| tbe_kernels::leanparse::sha256_hex(&out));
+    let digest = full_hex[..fp_len.min(full_hex.len())].to_string();
+
+    let mut snippet = Vec::with_capacity(fp_key.len() + digest.len() + 12);
+    if had_before {
+        snippet.extend_from_slice(style.item_separator.as_bytes());
+    }
+    push_json_string(&mut snippet, fp_key, &style);
+    snippet.extend_from_slice(style.key_separator.as_bytes());
+    push_json_string(&mut snippet, &digest, &style);
+    if !had_before && had_after {
+        snippet.extend_from_slice(style.item_separator.as_bytes());
+    }
+
+    let mut final_out = Vec::with_capacity(out.len() + snippet.len());
+    final_out.extend_from_slice(&out[..pos]);
+    final_out.extend_from_slice(&snippet);
+    final_out.extend_from_slice(&out[pos..]);
+    let text = String::from_utf8(final_out).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    Ok(Some((PyString::new(py, &text), digest)))
 }

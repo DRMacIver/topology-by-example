@@ -97,7 +97,7 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
                 .table
                 .write_noting(markup.study, markup.root, &markup.list, &mut s, &mut runs)
                 .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
-                .and_then(|()| {
+                .and_then(|_| {
                     out.write_str(&s)
                         .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))?;
                     if let Some(before) = before {
@@ -129,7 +129,7 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
                     .table
                     .write_noting(&markup.spec, markup.root, &mut s, &mut regions)
                     .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
-                    .and_then(|()| {
+                    .and_then(|_| {
                         out.write_str(&s)
                             .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))?;
                         if let Some(before) = before {

@@ -169,14 +169,25 @@ fn vouch_slot(slot: Slot, s: &str) -> VouchedLinks {
     }
 }
 
+struct SlotEntry {
+    html: Box<str>,
+    links: VouchedLinks,
+    has_math: bool,
+    all_dedup: bool,
+}
+
+struct HowEntry {
+    html: [Box<str>; 2],
+    links: [VouchedLinks; 2],
+    has_math: [bool; 2],
+}
+
 /// What the builder has supplied so far.
 #[derive(Default)]
 pub struct Supplied {
-    slots: FxHashMap<Slot, Box<str>>,
-    slot_links: FxHashMap<Slot, VouchedLinks>,
+    slots: FxHashMap<Slot, SlotEntry>,
     /// how values are known: the text inside a sentence, and with a capital
-    hows: Vec<[Box<str>; 2]>,
-    how_links: Vec<[VouchedLinks; 2]>,
+    hows: Vec<HowEntry>,
     /// for each cell, the number of how it is known, plus one (0: not asked yet)
     cell_how: Vec<u32>,
     /// the reasons that are the same for every space with the same step: by theorem and premises
@@ -185,6 +196,7 @@ pub struct Supplied {
     fixed_values_links: [VouchedLinks; 4],
     fixed_draft_links: VouchedLinks,
     fixed_witness_links: VouchedLinks,
+    fixed_has_math: bool,
     any_math: bool,
 }
 
@@ -262,6 +274,7 @@ struct Writer<'a, W: Write> {
     supplied: &'a Supplied,
     out: &'a mut W,
     result: std::fmt::Result,
+    wrote_math: bool,
 }
 
 impl<W: Write> Sink for Writer<'_, W> {
@@ -271,14 +284,17 @@ impl<W: Write> Sink for Writer<'_, W> {
         }
     }
     fn slot(&mut self, slot: Slot) {
-        if let Some(s) = self.supplied.slots.get(&slot) {
-            self.text(s);
+        if let Some(entry) = self.supplied.slots.get(&slot) {
+            self.wrote_math |= entry.has_math;
+            self.text(&entry.html);
         }
     }
     fn how(&mut self, cell: u32, capital: bool) {
         let n = self.supplied.cell_how.get(cell as usize).copied().unwrap_or(0);
         if n > 0 {
-            self.text(&self.supplied.hows[n as usize - 1][capital as usize]);
+            let entry = &self.supplied.hows[n as usize - 1];
+            self.wrote_math |= entry.has_math[capital as usize];
+            self.text(&entry.html[capital as usize]);
         }
     }
 }
@@ -328,15 +344,27 @@ impl Table {
     /// when a page shows it).
     pub fn start(&self, hows: Vec<[String; 2]>, cell_how: Vec<u32>) {
         let mut supplied = self.supplied.write().unwrap();
-        supplied.any_math = self.fixed.values.iter().any(|s| has_math(s))
+        let fixed_math = self.fixed.values.iter().any(|s| has_math(s))
             || has_math(&self.fixed.draft)
-            || has_math(&self.fixed.witness_only)
-            || hows.iter().any(|[a, b]| has_math(a) || has_math(b));
-        supplied.how_links = hows
-            .iter()
-            .map(|[a, b]| [vouch_links(a), vouch_links(b)])
+            || has_math(&self.fixed.witness_only);
+        supplied.fixed_has_math = fixed_math;
+        let mut any_math = fixed_math;
+        supplied.hows = hows
+            .into_iter()
+            .map(|[a, b]| {
+                let ma = has_math(&a);
+                let mb = has_math(&b);
+                any_math |= ma || mb;
+                let la = vouch_links(&a);
+                let lb = vouch_links(&b);
+                HowEntry {
+                    html: [a.into(), b.into()],
+                    links: [la, lb],
+                    has_math: [ma, mb],
+                }
+            })
             .collect();
-        supplied.hows = hows.into_iter().map(|[a, b]| [a.into(), b.into()]).collect();
+        supplied.any_math = any_math;
         supplied.cell_how = cell_how.into_iter().map(|n| if n == NONE { 0 } else { n + 1 }).collect();
         supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
         supplied.fixed_draft_links = vouch_links(&self.fixed.draft);
@@ -409,12 +437,24 @@ impl Table {
         let mut supplied = self.supplied.write().unwrap();
         let supplied = &mut *supplied;
         for (slot, s) in slots {
-            if !supplied.any_math && has_math(&s) {
+            let sm = has_math(&s);
+            if sm && !supplied.any_math {
                 supplied.any_math = true;
             }
             let v = vouch_slot(slot, &s);
-            supplied.slot_links.insert(slot, v);
-            supplied.slots.insert(slot, s.into());
+            let all_dedup = v.as_ref().is_some_and(|ls| {
+                ls.iter()
+                    .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+            });
+            supplied.slots.insert(
+                slot,
+                SlotEntry {
+                    html: s.into(),
+                    links: v,
+                    has_math: sm,
+                    all_dedup,
+                },
+            );
         }
         for (cell, reason) in reasons {
             let n = match reason {
@@ -425,12 +465,19 @@ impl Table {
                     let n = match supplied.how_numbers.get(&joined) {
                         Some(&n) => n,
                         None => {
-                            if !supplied.any_math && (has_math(&plain) || has_math(&capital)) {
+                            let mp = has_math(&plain);
+                            let mc = has_math(&capital);
+                            if (mp || mc) && !supplied.any_math {
                                 supplied.any_math = true;
                             }
                             let n = supplied.hows.len() as u32;
-                            supplied.how_links.push([vouch_links(&plain), vouch_links(&capital)]);
-                            supplied.hows.push([plain.into(), capital.into()]);
+                            let lp = vouch_links(&plain);
+                            let lc = vouch_links(&capital);
+                            supplied.hows.push(HowEntry {
+                                html: [plain.into(), capital.into()],
+                                links: [lp, lc],
+                                has_math: [mp, mc],
+                            });
                             supplied.how_numbers.insert(joined, n);
                             n
                         }
@@ -456,10 +503,25 @@ impl Table {
 
     /// The markup of `spec` on a page with this root (everything it needs supplied).
     pub fn write<W: Write>(&self, spec: &Spec, root: u8, out: &mut W) -> std::fmt::Result {
+        self.write_returning_math(spec, root, out).map(|_| ())
+    }
+
+    /// Like [`Table::write`], returning whether any emitted fixed string, slot, reason, or
+    /// custom proof snippet contained a MathJax marker.
+    pub fn write_returning_math<W: Write>(&self, spec: &Spec, root: u8, out: &mut W) -> Result<bool, std::fmt::Error> {
         let supplied = self.supplied.read().unwrap();
-        let mut writer = Writer { supplied: &supplied, out, result: Ok(()) };
+        let mut wrote_math = supplied.fixed_has_math;
+        if let Spec::Proofs { own, .. } = spec {
+            for (_, how, body) in own {
+                if how.as_deref().is_some_and(has_math) || body.as_deref().is_some_and(has_math) {
+                    wrote_math = true;
+                    break;
+                }
+            }
+        }
+        let mut writer = Writer { supplied: &supplied, out, result: Ok(()), wrote_math };
         self.emit(spec, root, &mut writer);
-        writer.result
+        writer.result.map(|()| writer.wrote_math)
     }
 
     /// [`Table::write`] into `out` (which is empty), noting in `regions` each vouched stretch
@@ -470,11 +532,12 @@ impl Table {
         root: u8,
         out: &mut String,
         regions: &mut Vec<Region>,
-    ) -> std::fmt::Result {
+    ) -> Result<bool, std::fmt::Error> {
         self.write_noting_dedup(spec, root, out, regions, None)
     }
 
     /// Like [`Table::write_noting`], skipping already-seen links per directory when `dedup` is `Some`.
+    /// Returns whether any emitted fixed string, slot, or reason contained a MathJax marker.
     pub fn write_noting_dedup(
         &self,
         spec: &Spec,
@@ -482,7 +545,7 @@ impl Table {
         out: &mut String,
         regions: &mut Vec<Region>,
         dedup: Option<&mut DirDedup>,
-    ) -> std::fmt::Result {
+    ) -> Result<bool, std::fmt::Error> {
         let supplied = self.supplied.read().unwrap();
         let mut n = Noter {
             table: self,
@@ -497,6 +560,7 @@ impl Table {
             item_links: Vec::new(),
             item_ids: Vec::new(),
             at_buf: String::with_capacity(64),
+            wrote_math: supplied.fixed_has_math,
         };
         match spec {
             Spec::Rows { space } => n.rows(*space),
@@ -506,7 +570,7 @@ impl Table {
             Spec::FactSpaces { property, value } => n.fact_spaces(*property, *value, root),
             Spec::Derived { theorem } => n.derived_items(*theorem, root),
         }
-        Ok(())
+        Ok(n.wrote_math)
     }
 
     fn draft<S: Sink>(&self, cell: &Cell, sink: &mut S) {
@@ -861,6 +925,7 @@ struct Noter<'a> {
     item_links: Vec<(String, u32)>,
     item_ids: Vec<(String, u32)>,
     at_buf: String,
+    wrote_math: bool,
 }
 
 impl<'a> Noter<'a> {
@@ -926,48 +991,43 @@ impl<'a> Noter<'a> {
 
     fn slot(&mut self, slot: Slot) {
         let base = self.off();
-        if let Some(s) = self.supplied.slots.get(&slot) {
-            self.out.push_str(s);
-            if let Some(v) = self.supplied.slot_links.get(&slot) {
-                if let Some(d) = self.dedup.as_deref_mut() {
-                    if let Some(links) = v {
-                        if links.is_empty() {
-                            return;
+        if let Some(entry) = self.supplied.slots.get(&slot) {
+            self.wrote_math |= entry.has_math;
+            self.out.push_str(&entry.html);
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if let Some(links) = &entry.links {
+                    if links.is_empty() {
+                        return;
+                    }
+                    if d.slots.contains(&(self.table_ptr, slot.0)) {
+                        return;
+                    }
+                    if entry.all_dedup {
+                        d.slots.insert((self.table_ptr, slot.0));
+                    }
+                    for (h, o) in links.iter() {
+                        if d.want_href(h) {
+                            self.item_links.push((String::from(&**h), base + *o));
                         }
-                        if d.slots.contains(&(self.table_ptr, slot.0)) {
-                            return;
-                        }
-                        let all_dedup = links
-                            .iter()
-                            .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'));
-                        if all_dedup {
-                            d.slots.insert((self.table_ptr, slot.0));
-                        }
-                        for (h, o) in links.iter() {
-                            if d.want_href(h) {
-                                self.item_links.push((String::from(&**h), base + *o));
-                            }
-                        }
-                    } else {
-                        self.item_ok = false;
                     }
                 } else {
-                    self.note_vouched(base, v);
+                    self.item_ok = false;
                 }
             } else {
-                self.item_ok = false;
+                self.note_vouched(base, &entry.links);
             }
         }
     }
 
     fn attr_slot(&mut self, slot: Slot) -> Option<&'a str> {
-        if let Some(s) = self.supplied.slots.get(&slot) {
-            self.out.push_str(s);
-            if self.supplied.slot_links.get(&slot).and_then(|v| v.as_ref()).is_none() {
+        if let Some(entry) = self.supplied.slots.get(&slot) {
+            self.wrote_math |= entry.has_math;
+            self.out.push_str(&entry.html);
+            if entry.links.is_none() {
                 self.item_ok = false;
                 return None;
             }
-            Some(s)
+            Some(&entry.html)
         } else {
             Some("")
         }
@@ -977,13 +1037,10 @@ impl<'a> Noter<'a> {
         let n = self.supplied.cell_how.get(cell as usize).copied().unwrap_or(0);
         if n > 0 {
             let base = self.off();
-            let idx = n as usize - 1;
-            self.out.push_str(&self.supplied.hows[idx][capital as usize]);
-            if let Some(v) = self.supplied.how_links.get(idx) {
-                self.note_vouched(base, &v[capital as usize]);
-            } else {
-                self.item_ok = false;
-            }
+            let entry = &self.supplied.hows[n as usize - 1];
+            self.wrote_math |= entry.has_math[capital as usize];
+            self.out.push_str(&entry.html[capital as usize]);
+            self.note_vouched(base, &entry.links[capital as usize]);
         }
     }
 

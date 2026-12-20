@@ -161,11 +161,15 @@ def _key(r: Reference) -> tuple[str, str]:
 def record_references(record: Any, ctx: ReferenceContext | None = None) -> list[RenderedReference]:
     """A record's References section: explicit ``references``, then cross-id references, then
     ``sources``; de-duplicated by (source, locator), joining their distinct notes."""
+    rec_refs = getattr(record, "references", ())
+    rec_sources = getattr(record, "sources", ())
+    if not rec_refs and not rec_sources and not getattr(record, "cross_ids", None):
+        return []
     ctx = ctx or ReferenceContext()
-    entries: list[tuple[Reference, str]] = [(r, "references") for r in getattr(record, "references", ())]
+    entries: list[tuple[Reference, str]] = [(r, "references") for r in rec_refs]
     entries += [(r, "cross-id") for r in implied_references(record, ctx)]
     entries += [(Reference(s["source"], s.get("locator") or "", None), "sources")
-                for s in getattr(record, "sources", ())]
+                for s in rec_sources]
     merged: dict[tuple[str, str], tuple[Reference, str]] = {}
     for r, origin in entries:
         if not isinstance(r.locator, str) or not r.locator.strip():

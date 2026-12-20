@@ -749,23 +749,40 @@ class Order:
         return "?"
 
     def value(self, key: str) -> Value:
+        paths = self.paths
+        get = paths.get
         # Under CH, for instance, either name may denote the same value.
         for k in CONSTANTS:
-            if self.compare(key, k) == "=":
-                return Value(Bound(k, *self.paths[k, key]), Bound(k, *self.paths[key, k]))
+            if (k, key) in paths and (key, k) in paths:
+                return Value(Bound(k, *paths[k, key]), Bound(k, *paths[key, k]))
+
         def best(lower: bool) -> Bound | None:
             # Keep the tightest comparable bound. If several are incomparable
             # the first in display order wins. All remain searchable.
-            def path(k):
-                return (k, key) if lower else (key, k)
-
-            available = [k for k in CONSTANTS if path(k) in self.paths]
-            for k in available:
-                if any(self.compare(k, j) in ({"<", "≤"} if lower else {">", "≥"})
-                       and (not self.paths[path(k)][0] or self.paths[path(j)][0] or
-                            self.compare(k, j) in {"<", ">"}) for j in available):
-                    continue
-                return Bound(k, *self.paths[path(k)])
+            if lower:
+                avail = [(k, paths[k, key]) for k in CONSTANTS if (k, key) in paths]
+                for k, (sk, pk) in avail:
+                    dominated = False
+                    for j, (sj, _) in avail:
+                        kj = get((k, j))
+                        if kj is not None and (j, k) not in paths:
+                            if not sk or sj or kj[0]:
+                                dominated = True
+                                break
+                    if not dominated:
+                        return Bound(k, sk, pk)
+            else:
+                avail = [(k, paths[key, k]) for k in CONSTANTS if (key, k) in paths]
+                for k, (sk, pk) in avail:
+                    dominated = False
+                    for j, (sj, _) in avail:
+                        jk = get((j, k))
+                        if jk is not None and (k, j) not in paths:
+                            if not sk or sj or jk[0]:
+                                dominated = True
+                                break
+                    if not dominated:
+                        return Bound(k, sk, pk)
             return None
 
         lo, hi = best(True), best(False)
