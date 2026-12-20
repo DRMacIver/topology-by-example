@@ -3,29 +3,29 @@
   "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11523,
-  "total_modules": 68,
+  "total_problems": 11525,
+  "total_modules": 69,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 941,
+      "A": 943,
       "B": 5489,
       "C": 4997
     },
     "by_logical_type": {
       "Type C (Consistency)": 880,
-      "Type A (ZFC)": 10530,
+      "Type A (ZFC)": 10532,
       "Type B (Conditional)": 113
     },
     "by_provenance": {
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 318
+      "classification": 320
     },
     "by_wave": {
-      "Core": 7323,
+      "Core": 7325,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2556
+        "count": 2558
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -412,6 +412,11 @@
       "AlphaImplications": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+        "count": 2
+      },
+      "ManifoldImplications": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
         "count": 2
       }
     }
@@ -329828,6 +329833,68 @@
       "difficulty_reason": "Passing to countable spaces controls the carrier but leaves the family of neighbourhoods unrestricted. Cardinal arithmetic in a model alone does not verify the required universal assertion about those families.",
       "literature_search": "The local reference index for the Encyclopedia of General Topology (p. 163) reports a consistency result of Dow and Steprāns for Fréchet α₂ spaces. We checked the index and the local survey, without verifying the original proof or its forcing hypotheses against the source.",
       "bounty": 120
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.ManifoldImplications.withoutBoundary",
+      "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ManifoldImplications.lean",
+      "lean_line": 25,
+      "wave": "Core",
+      "title": "CW structures on topological manifolds without boundary",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 90,
+      "tier": "A",
+      "statement_prose": "Does every Hausdorff second-countable topological manifold without boundary admit a CW structure?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "ZFC, including noncompact manifolds.",
+      "status_notes": "The hypotheses are Hausdorffness, second countability and a single finite chart dimension. A CW structure must give the topology itself. A homotopy equivalence does not suffice. A counterexample here would also refute TBE-OP-11575. The compact four-dimensional case is among the questions recorded in the cited survey.",
+      "rank": 11527,
+      "id": "TBE-OP-11574",
+      "difficulty": "D4",
+      "difficulty_reason": "The compact problem already includes closed four-manifolds. A mapping cylinder with finite lower-dimensional CW base would suffice there, but nontriangulability alone does not obstruct such a cylinder.",
+      "literature_search": "The existing manifold CW problem page cites Friedl, Nagel, Orson and Powell, Theorem 3.13 and Questions 3.14–3.15, p. 22, and records a search for subsequent answers. We checked the local survey and formal library without independently verifying that paper or finding a general answer.",
+      "bounty": 360
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.ManifoldImplications.allowingBoundary",
+      "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ManifoldImplications.lean",
+      "lean_line": 29,
+      "wave": "Core",
+      "title": "CW structures on topological manifolds allowing a boundary",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 90,
+      "tier": "A",
+      "statement_prose": "Does every Hausdorff second-countable topological manifold, possibly with boundary, admit a CW structure?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "ZFC, including noncompact manifolds and empty boundary.",
+      "status_notes": "The hypotheses are Hausdorffness, second countability and a single finite chart dimension. A CW structure must give the topology itself. A homotopy equivalence does not suffice. The boundary need not be a subcomplex. This includes TBE-OP-11574. Even for compact manifolds the survey records a question about nonempty boundary in dimensions at least five.",
+      "rank": 11528,
+      "id": "TBE-OP-11575",
+      "difficulty": "D4",
+      "difficulty_reason": "Doubling gives a manifold without boundary. A CW decomposition of the double need not respect the seam. Capping by balls applies to spherical boundary components but gives no general reduction.",
+      "literature_search": "The existing manifold CW problem page cites Friedl, Nagel, Orson and Powell, Theorem 3.13 and Questions 3.14–3.15, p. 22, and records a search for subsequent answers. We checked the local survey and formal library without independently verifying that paper or finding a general answer.",
+      "bounty": 360
     }
   ],
   "legacy_points": {
