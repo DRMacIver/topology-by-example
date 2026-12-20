@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2251
+resolution: proved
+date: '2026-12-20'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.nyikosProximalShrinking
+points: 60
+notes: >-
+  An auxiliary play detects when a convergent sequence enters an open
+  set. Applying this to all cover members on a locally finite tree of
+  closed sets gives countably many partial shrinkings. Normality combines them.

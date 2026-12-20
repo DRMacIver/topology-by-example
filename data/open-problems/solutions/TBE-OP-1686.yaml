@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1686
+resolution: disproved
+date: "2026-12-20"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredRank.op1686
+points: 60
+notes: >-
+  The counterexample to realcompactness in TBE-OP-0959 has cardinality continuum, so it
+  also refutes the asserted implication for nonmeasurable cardinalities.

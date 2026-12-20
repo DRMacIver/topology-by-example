@@ -81,6 +81,11 @@ theorem not_of_rigid [RigidSpace X] (hne : ¬ IsEmpty X) :
   obtain ⟨e, -, hn⟩ := h x
   exact hn (RigidSpace.out e)
 
+/-- The condition on point stabilizers is vacuous for the empty space. -/
+theorem of_isEmpty [IsEmpty X] :
+    ∀ x : X, ∃ e : X ≃ₜ X, e x = x ∧ e ≠ Homeomorph.refl X :=
+  fun x ↦ isEmptyElim x
+
 /-- A nonidentity homeomorphism fixing a point needs at least three points. -/
 theorem three_of_nontrivial (hne : ¬ IsEmpty X)
     (h : ∀ x : X, ∃ e : X ≃ₜ X, e x = x ∧ e ≠ Homeomorph.refl X) : 3 ≤ #X := by

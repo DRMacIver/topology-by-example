@@ -664,6 +664,44 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
 }
 
 #[test]
+fn implication_queries_preserve_bound_point_names() {
+    let engine = load_engine();
+    for query in [
+        "~forall(x, gdelta-points(x) -> t1(x))",
+        "~forall(x, empty-space-property(x) -> nontrivial-point-stabilizers(x))",
+    ] {
+        let result = engine.run(query, SearchBudget::default(), false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
+        verify_result_lean(&result, query);
+    }
+}
+
+#[test]
+fn cocountable_weight_uses_the_separation_lower_bound() {
+    let query = "weight(cocountable-reals) >= aleph_1";
+    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("Expected the weight lower bound for {query}");
+    };
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
+fn separation_implications_use_their_instance_module() {
+    let engine = load_engine();
+    for query in [
+        "exists(x, functionally-hausdorff(x) & ~urysohn(x))",
+        "exists(x, totally-separated(x) & ~functionally-hausdorff(x))",
+        "exists(x, completely-regular(x) & t0(x) & ~functionally-hausdorff(x))",
+        "exists(x, regular(x) & ~semiregular(x))",
+    ] {
+        let result = engine.run(query, SearchBudget::default(), false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
+        verify_result_lean(&result, query);
+    }
+}
+
+#[test]
 fn compactness_refutation_imports_the_instance_module() {
     let query = "exists(x, compact(x) & ~locally-relatively-compact(x))";
     let result = load_engine().run(query, SearchBudget::default(), false).unwrap();

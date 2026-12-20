@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [functionally-hausdorff]
 conclusion: urysohn
 status: lean
-lean: instance
+lean: TopologyByExample.t25Space_of_functionallyHausdorffSpace
 cross_ids:
   pi-base: [T000086]
 ---

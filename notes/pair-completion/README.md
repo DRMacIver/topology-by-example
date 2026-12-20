@@ -14,6 +14,40 @@ columns to the desired set to study a smaller collection. The calculation
 may use intermediate facts from any property. The other file, `gaps.csv`,
 contains the entries for which the search found no verified evidence.
 
+## Directed implications, 20 December 2026
+
+For $P\Rightarrow Q$, inspect the cell $P\land\neg Q$. A witness
+refutes the implication. An exclusion proves it. Count each orientation
+separately and include the empty space.
+
+The [second audit](batch-2/research.md) covers 312 properties at
+`15e2cb028`. The [complete conditional and open list](batch-2/conditional-and-open.csv)
+includes the assumptions, witnesses, exclusion rules and bounty identifiers.
+The [original 98 directions](batch-2/original.csv) and the
+[28 gaps involving added properties](batch-2/new-properties.csv)
+show how the two groups were settled.
+
+| Outcome | Directions |
+| --- | ---: |
+| Counterexample in ZFC | 89,558 |
+| Implication in ZFC | 7,124 |
+| Opposing answers under additional hypotheses | 341 |
+| Only a conditional counterexample | 3 |
+| Only a conditional implication | 2 |
+| Neither side verified | 4 |
+| **Total** | **97,032** |
+
+Of the 341 with opposing answers, 301 turn on the existence of
+a measurable cardinal. This calculation gives no relative consistency
+proof for the existence of such a cardinal. All nine directions with
+at most one side verified have [catalogue bounties](batch-2/research.md#questions-still-requiring-a-proof-or-model).
+Two equivalent universal implications share a bounty.
+
+Seven of the eleven remaining gaps in the full squares concern spaces
+having *both* properties. These are coexistence questions, including
+whether a Dowker space can have pointed contractions. They do not affect
+the table.
+
 ## Checkpoint on 15 December 2026
 
 The [initial audit](batch-1/research.md) found 3,315 unanswered cells.
@@ -47,7 +81,7 @@ a variant of a published question. Each entry gives its own scope.
   [uniquely homogeneous](../../content/problems/uniquely-homogeneous-dowker.md)
   or [embeddable in a topological W-group](../../content/problems/w-group-embeddings.md).
 * Two ask whether proximal spaces can fail
-  [this embedding property](../../content/problems/w-group-embeddings.md)
+  [this embedding property](../../content/problems/w-group-proximal.md)
   or [shrinking](../../content/problems/proximal-shrinking.md).
 * Two concern [manifolds without CW structures](../../content/problems/manifold-cw-structures.md),
   with or without permission for a boundary.
@@ -91,8 +125,9 @@ award alone. No two such models are combined.
   may serve in the two cases.
 * **Both conditional** gives a positive answer under one hypothesis and a
   negative answer under another. **Conditional witness** and **conditional
-  exclusion** record evidence for just one direction. The requested count
-  accepts each of these. These labels alone make no claim of independence.
+  exclusion** record evidence for just one direction. The original square
+  count accepts each of these. The directed audit keeps one-sided answers
+  separate. These labels alone make no claim of independence.
 * **Open** means that the exact assignment appears in a recorded open
   problem, listed in the `open_problems` column.
 * **Literature only** links an exact assignment to a published answer in
@@ -126,11 +161,11 @@ the rule sets for exclusions. The audit is a calculation over formal results.
 The CSV itself is not a collection of compiled Lean declarations. Content
 entries and open-problem awards require their own checked proofs.
 
-One-sided conditional results also count. For example, the verified
-failure of cozero complementation in [the branch vector space](../../content/spaces/branch-vectors/results/cozero.md)
-under Martin's axiom at $\aleph_1$ supplies a negative sign under that
-hypothesis. The audit checks the declaration and hypothesis against the
-space record before using it.
+For example, the [branch vector space](../../content/spaces/branch-vectors/results/cozero.md)
+has a proof of failure of cozero complementation under Martin's axiom
+at $\aleph_1$. The audit checks the declaration and hypothesis against
+the space record before using it. For the chosen marking there is now
+also a [ZFC proof](../../content/spaces/branch-vectors/cozero-complemented.md).
 
 The two cases for measurable cardinals use
 `BelowMeasurable.iff_no_measurable_subset`. Without a measurable cardinal
@@ -139,4 +174,4 @@ or indiscrete topology on a set of that size. The calculation makes no
 claim that ZFC proves the relative consistency of such a cardinal.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+of David R. MacIver.
