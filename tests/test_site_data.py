@@ -705,7 +705,8 @@ def test_no_lean_identifiers_on_reader_pages(built, content):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
     its Lean instead."""
     site = built.site
-    names = set(site.lean_decl) | set(site.mathlib_decls)
+    lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
+    names = set(lean_names) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
     names |= {o.lean for o in content.operators.values() if o.lean}
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}

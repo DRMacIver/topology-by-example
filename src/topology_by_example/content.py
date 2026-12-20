@@ -1057,7 +1057,7 @@ class Content:
         operators and axioms, and the same recorded values, conditions and arguments for each
         space the two have in common (a view that drops slices, or spaces nothing else is built
         from, qualifies)."""
-        for name in ("_rows", "_combine_cache"):
+        for name in ("_rows", "_combine_cache", "_induced", "_char_by_space"):
             self.__dict__[name] = getattr(other, name)
 
     def scratch_copy(self) -> Content:
@@ -3759,7 +3759,7 @@ def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None
 #: how many grounded theories :func:`_combine` keeps (each is a few megabytes, and grounding one
 #: takes milliseconds): one for each kind of subject, an operator with the roles of its
 #: arguments, of which a content has a few dozen
-_GROUNDINGS_KEPT = 64
+_GROUNDINGS_KEPT = 512
 
 
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:

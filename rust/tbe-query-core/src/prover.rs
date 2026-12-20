@@ -3723,28 +3723,30 @@ pub fn evaluate_query(
                         let handles: Vec<_> = (0..threads)
                             .map(|_| {
                                 scope.spawn(move || {
-                                    let mut local = Vec::new();
-                                    loop {
-                                        let i = next_ref.fetch_add(1, Ordering::Relaxed);
-                                        if i >= n || sweep_deadline.is_expired() {
-                                            break;
-                                        }
-                                        let need_yes = i < by_ref.load(Ordering::Relaxed);
-                                        let need_no = i < bn_ref.load(Ordering::Relaxed);
-                                        if !need_yes && !need_no {
-                                            break;
-                                        }
-                                        let res = eval_ref(&jobs_ref[i], need_yes, need_no);
-                                        if let Some((is_yes, _)) = &res {
-                                            if *is_yes {
-                                                by_ref.fetch_min(i, Ordering::Relaxed);
-                                            } else {
-                                                bn_ref.fetch_min(i, Ordering::Relaxed);
+                                    crate::research::with_parallel_sweep_guard(|| {
+                                        let mut local = Vec::new();
+                                        loop {
+                                            let i = next_ref.fetch_add(1, Ordering::Relaxed);
+                                            if i >= n || sweep_deadline.is_expired() {
+                                                break;
                                             }
+                                            let need_yes = i < by_ref.load(Ordering::Relaxed);
+                                            let need_no = i < bn_ref.load(Ordering::Relaxed);
+                                            if !need_yes && !need_no {
+                                                break;
+                                            }
+                                            let res = eval_ref(&jobs_ref[i], need_yes, need_no);
+                                            if let Some((is_yes, _)) = &res {
+                                                if *is_yes {
+                                                    by_ref.fetch_min(i, Ordering::Relaxed);
+                                                } else {
+                                                    bn_ref.fetch_min(i, Ordering::Relaxed);
+                                                }
+                                            }
+                                            local.push((i, res));
                                         }
-                                        local.push((i, res));
-                                    }
-                                    local
+                                        local
+                                    })
                                 })
                             })
                             .collect();

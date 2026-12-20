@@ -186,6 +186,52 @@ fn decode_entities_into(seg: &str, out: &mut String) {
     out.push_str(rest);
 }
 
+struct Finders {
+    main: memchr::memmem::Finder<'static>,
+    end_main: memchr::memmem::Finder<'static>,
+    code: memchr::memmem::Finder<'static>,
+    end_script: memchr::memmem::Finder<'static>,
+    end_noscript: memchr::memmem::Finder<'static>,
+    end_section: memchr::memmem::Finder<'static>,
+    end_div: memchr::memmem::Finder<'static>,
+    tbe: memchr::memmem::Finder<'static>,
+    ce: memchr::memmem::Finder<'static>,
+    lex: memchr::memmem::Finder<'static>,
+}
+
+impl Finders {
+    fn new() -> Self {
+        Self {
+            main: memchr::memmem::Finder::new(MAIN.as_bytes()),
+            end_main: memchr::memmem::Finder::new(b"</main>"),
+            code: memchr::memmem::Finder::new(b"<code>"),
+            end_script: memchr::memmem::Finder::new(b"</script>"),
+            end_noscript: memchr::memmem::Finder::new(b"</noscript>"),
+            end_section: memchr::memmem::Finder::new(b"</section>"),
+            end_div: memchr::memmem::Finder::new(b"</div>"),
+            tbe: memchr::memmem::Finder::new(b"TopologyByExample."),
+            ce: memchr::memmem::Finder::new(b"Counterexamples."),
+            lex: memchr::memmem::Finder::new("×ₗ".as_bytes()),
+        }
+    }
+}
+
+#[inline]
+fn seg_has_any_trigger_or_non_ascii(tb: &[u8]) -> bool {
+    let mut prev = 0u8;
+    for &b in tb {
+        if b == b'.'
+            || b >= 0x80
+            || (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
+            || (prev.is_ascii_uppercase() && b.is_ascii_digit())
+        {
+            return true;
+        }
+        prev = b;
+    }
+    false
+}
+
 #[inline]
 #[allow(clippy::too_many_arguments)]
 fn scan_segment(
@@ -194,6 +240,7 @@ fn scan_segment(
     all_triggered: bool,
     has_non_ascii_names: bool,
     min_len: usize,
+    finders: &Finders,
     found: &mut Vec<String>,
     rule_hit: &mut bool,
 ) {
@@ -202,21 +249,16 @@ fn scan_segment(
     if names.is_empty() {
         if !*rule_hit
             && len >= 5
-            && (memchr::memmem::find(tb, b"TopologyByExample.").is_some()
-                || memchr::memmem::find(tb, b"Counterexamples.").is_some()
-                || memchr::memmem::find(tb, "×ₗ".as_bytes()).is_some())
+            && (finders.tbe.find(tb).is_some()
+                || finders.ce.find(tb).is_some()
+                || finders.lex.find(tb).is_some())
         {
             *rule_hit = true;
         }
         return;
     }
-    if all_triggered {
-        // Every target name contains `.`, `[a-z][A-Z]`, or `[A-Z][0-9]`; every rule contains `.`,
-        // uppercase ASCII, or non-ASCII (`×ₗ`). Pure lowercase/digit/punctuation segments can
-        // never match anything.
-        if !tb.iter().any(|&b| b == b'.' || b.is_ascii_uppercase() || b >= 0x80) {
-            return;
-        }
+    if all_triggered && !seg_has_any_trigger_or_non_ascii(tb) {
+        return;
     }
     let mut i = 0;
     while i < len {
@@ -274,9 +316,7 @@ fn scan_segment(
         if i > start {
             if has_dot && !*rule_hit && i - start >= 16 {
                 let wb = &tb[start..i];
-                if memchr::memmem::find(wb, b"TopologyByExample.").is_some()
-                    || memchr::memmem::find(wb, b"Counterexamples.").is_some()
-                {
+                if finders.tbe.find(wb).is_some() || finders.ce.find(wb).is_some() {
                     *rule_hit = true;
                 }
             }
@@ -299,6 +339,7 @@ fn scan_segment(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn findings_slow(
     main: &str,
     after: &str,
@@ -306,32 +347,35 @@ fn findings_slow(
     all_triggered: bool,
     has_non_ascii_names: bool,
     min_len: usize,
+    finders: &Finders,
     text: &mut String,
 ) -> Findings {
     reader_text_into(main, text);
     let mut found: Vec<String> = Vec::new();
     let mut _rule_hit = false;
-    scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut _rule_hit);
+    scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut _rule_hit);
     found.sort();
     found.dedup();
     Findings {
-        code: memchr::memmem::find(after.as_bytes(), b"<code>").is_some(),
+        code: finders.code.find(after.as_bytes()).is_some(),
         rule: rule(text),
         names: found,
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn findings_with_buf(
     html: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
     has_non_ascii_names: bool,
     min_len: usize,
+    finders: &Finders,
     text: &mut String,
 ) -> Option<Findings> {
-    let main_pos = memchr::memmem::find(html.as_bytes(), MAIN.as_bytes())?;
+    let main_pos = finders.main.find(html.as_bytes())?;
     let after = &html[main_pos + MAIN.len()..];
-    let main = match memchr::memmem::find(after.as_bytes(), b"</main>") {
+    let main = match finders.end_main.find(after.as_bytes()) {
         Some(end) => &after[..end],
         None => after,
     };
@@ -345,13 +389,12 @@ fn findings_with_buf(
     let seg_min = min_len.min(5);
     while let Some(i) = memchr::memchr(b'<', rest.as_bytes()) {
         let seg = &rest[..i];
-        let ends_word = !seg.is_empty() && seg.chars().next_back().is_some_and(word_char);
         if seg.len() >= seg_min {
             if memchr::memchr(b'&', seg.as_bytes()).is_none() {
-                scan_segment(seg, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+                scan_segment(seg, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
             } else {
                 decode_entities_into(seg, text);
-                scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+                scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
             }
         }
         rest = &rest[i..];
@@ -359,23 +402,23 @@ fn findings_with_buf(
         let skipped = match rb.get(1) {
             Some(b's') => {
                 if rb.starts_with(b"<script") {
-                    memchr::memmem::find(&rb[7..], b"</script>").map(|j| 7 + j + 9)
+                    finders.end_script.find(&rb[7..]).map(|j| 7 + j + 9)
                 } else if rb.starts_with(b"<section class=\"references\"") {
-                    memchr::memmem::find(&rb[27..], b"</section>").map(|j| 27 + j + 10)
+                    finders.end_section.find(&rb[27..]).map(|j| 27 + j + 10)
                 } else {
                     None
                 }
             }
             Some(b'n') => {
                 if rb.starts_with(b"<noscript>") {
-                    memchr::memmem::find(&rb[10..], b"</noscript>").map(|j| 10 + j + 11)
+                    finders.end_noscript.find(&rb[10..]).map(|j| 10 + j + 11)
                 } else {
                     None
                 }
             }
             Some(b'd') => {
                 if rb.starts_with(b"<div class=\"proof-refs\">") {
-                    memchr::memmem::find(&rb[24..], b"</div>").map(|j| 24 + j + 6)
+                    finders.end_div.find(&rb[24..]).map(|j| 24 + j + 6)
                 } else {
                     None
                 }
@@ -383,12 +426,13 @@ fn findings_with_buf(
             _ => None,
         };
         if let Some(skip_len) = skipped {
-            if !has_code && memchr::memmem::find(&rb[..skip_len], b"<code>").is_some() {
+            if !has_code && finders.code.find(&rb[..skip_len]).is_some() {
                 has_code = true;
             }
             rest = &rest[skip_len..];
+            let ends_word = !seg.is_empty() && seg.chars().next_back().is_some_and(word_char);
             if ends_word && rest.chars().next().is_some_and(word_char) {
-                return Some(findings_slow(main, after, names, all_triggered, has_non_ascii_names, min_len, text));
+                return Some(findings_slow(main, after, names, all_triggered, has_non_ascii_names, min_len, finders, text));
             }
             continue;
         }
@@ -406,14 +450,14 @@ fn findings_with_buf(
     }
     if rest.len() >= seg_min {
         if memchr::memchr(b'&', rest.as_bytes()).is_none() {
-            scan_segment(rest, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+            scan_segment(rest, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
         } else {
             decode_entities_into(rest, text);
-            scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+            scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
         }
     }
     if !has_code && after.len() > main.len() {
-        has_code = memchr::memmem::find(&after.as_bytes()[main.len()..], b"<code>").is_some();
+        has_code = finders.code.find(&after.as_bytes()[main.len()..]).is_some();
     }
     let rule_res = if rule_hit {
         reader_text_into(main, text);
@@ -435,8 +479,9 @@ pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
     let has_non_ascii_names = names.iter().any(|n| !n.is_ascii());
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
+    let finders = Finders::new();
     let mut buf = String::new();
-    findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &mut buf)
+    findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &finders, &mut buf)
 }
 
 /// [`findings`] of each file, read in parallel (fork-safe scoped threads with dynamic
@@ -445,6 +490,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
     let has_non_ascii_names = names.iter().any(|n| !n.is_ascii());
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
+    let finders = Finders::new();
     let nthreads = crate::par::thread_count(paths.len(), 0, 16);
     if nthreads <= 1 {
         let mut buf = String::new();
@@ -455,12 +501,13 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
             let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
             std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
             let html = std::str::from_utf8(&html_buf).map_err(|e| format!("{p}: {e}"))?;
-            out.push(findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &mut buf));
+            out.push(findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &finders, &mut buf));
         }
         return Ok(out);
     }
     let next = std::sync::atomic::AtomicUsize::new(0);
     let batch = 32usize;
+    let finders_ref = &finders;
     let per_thread: Vec<Result<Vec<(usize, Option<Findings>)>, String>> = std::thread::scope(|scope| {
         let next_ref = &next;
         let handles: Vec<_> = (0..nthreads)
@@ -484,7 +531,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
                                 .map_err(|e| format!("{p}: {e}"))?;
                             local.push((
                                 start + idx,
-                                findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &mut buf),
+                                findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, finders_ref, &mut buf),
                             ));
                         }
                     }

@@ -179,6 +179,9 @@ class _LazyDeclMap(collections.abc.Mapping):
     def __iter__(self) -> Iterator[str]:
         return iter(self._lib.decl_names())
 
+    def non_tbe_names(self) -> list[str]:
+        return self._lib.non_tbe_decl_names()
+
     def __reduce__(self):
         out: dict[str, tuple[Module, Decl]] = {}
         for m in self._modules:
@@ -3774,14 +3777,22 @@ class Site:
 
         self._index_terms()
 
+        seen_uses: dict[tuple[str, str], set[tuple[Markup, str]]] = {}
+
         def add(key, target, label: Markup, href: str) -> None:
             if target is None:
                 return
             self.lean_links[key] = target
-            uses = self.decl_uses.setdefault(target, [])
-            if (label, href) not in uses:
-                uses.append((label, href))
+            pair = (label, href)
+            seen = seen_uses.get(target)
+            if seen is None:
+                seen = seen_uses[target] = {pair}
+                self.decl_uses[target] = [pair]
+            elif pair not in seen:
+                seen.add(pair)
+                self.decl_uses[target].append(pair)
 
+        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         for tid, t in c.theorems.items():
             if t.status == "lean":
                 add(("theorem", tid), self._lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
@@ -3789,7 +3800,9 @@ class Site:
         for sid, sp in c.spaces.items():
             if sp.lean:
                 typ, mod = sp.lean.get("type"), sp.lean.get("module")
-                if typ in self.lean_decl:
+                if lazy_decl is not None and typ and (hit := lazy_decl.lookup_page_anchor(typ)) is not None:
+                    target = hit
+                elif lazy_decl is None and typ in self.lean_decl:
                     target = (self.lean_decl[typ][0].page, self.lean_decl[typ][1].anchor)
                 elif mod in self.lean_module:
                     target = (self.lean_module[mod].page, "")
@@ -7766,6 +7779,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site._near_spaces
             _ = site._native_highlighter
             _ = site._theorem_impossible_index
+            _ = site._theorem_uses_index
+            _ = site._theorem_witnessed_index
             _ = site._space_examples_index
             _ = site._axiom_derived_values
             _ = views.cell_table(site)

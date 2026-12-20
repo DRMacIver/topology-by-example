@@ -1668,6 +1668,14 @@ impl PyLeanLibrary {
         self.decl_index.keys().map(String::as_str).collect()
     }
 
+    fn non_tbe_decl_names(&self) -> Vec<&str> {
+        self.decl_index
+            .keys()
+            .map(String::as_str)
+            .filter(|n| !n.starts_with("TopologyByExample."))
+            .collect()
+    }
+
     fn check_anchors(&self) -> Vec<(&str, &str, usize, &str)> {
         self.check_anchors
             .iter()

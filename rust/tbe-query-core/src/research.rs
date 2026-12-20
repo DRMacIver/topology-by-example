@@ -899,6 +899,23 @@ fn propagate_operator_clauses(
     !has_contradiction(res_pos, res_neg)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+std::thread_local! {
+    static IN_PARALLEL_SWEEP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Run `f` marked as inside a parallel axiom sweep so nested depth-2 construction search does
+/// not spawn an extra layer of competing OS threads.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn with_parallel_sweep_guard<R>(f: impl FnOnce() -> R) -> R {
+    IN_PARALLEL_SWEEP.with(|flag| {
+        let prev = flag.replace(true);
+        let res = f();
+        flag.set(prev);
+        res
+    })
+}
+
 /// Fast (~15–30 µs) bitset forward evaluator for `op_id(arg_bits...)`.
 /// Runs verified clauses first to fixed point (`verified_pos`, `verified_neg`), then any
 /// hypothetical clauses on top so verified vs hypothetical coverage stay strictly separated.
@@ -947,14 +964,14 @@ pub fn eval_operator_bits(
         false,
         &mut dummy_hyp,
     );
-    let verified_pos = pos.clone();
-    let verified_neg = neg.clone();
 
     // Phase 2: temporary hypothetical transfer laws (if any exist for this operator)
     let has_hyp = clauses.iter().any(|c| c.hypothetical);
     let mut hyp_laws_used = Vec::new();
-    let consistent = if ver_ok && has_hyp {
-        propagate_operator_clauses(
+    let (verified_pos, verified_neg, consistent) = if ver_ok && has_hyp {
+        let vp = pos.clone();
+        let vn = neg.clone();
+        let ok = propagate_operator_clauses(
             kb,
             clauses,
             arg_bits,
@@ -964,9 +981,10 @@ pub fn eval_operator_bits(
             axioms,
             true,
             &mut hyp_laws_used,
-        )
+        );
+        (vp, vn, ok)
     } else {
-        ver_ok
+        (pos.clone(), neg.clone(), ver_ok)
     };
 
     let uses_hypothetical = !hyp_laws_used.is_empty();
@@ -2420,7 +2438,8 @@ fn backward_search_with_avail(
         #[cfg(not(target_arch = "wasm32"))]
         let sub_results: Vec<Result<Vec<SpaceExpr>, String>> = {
             let n = unique_targets.len();
-            let threads = if n >= 2 {
+            let in_sweep = IN_PARALLEL_SWEEP.with(|f| f.get());
+            let threads = if n >= 2 && !in_sweep {
                 std::thread::available_parallelism()
                     .map_or(1, |c| c.get())
                     .min(n)
