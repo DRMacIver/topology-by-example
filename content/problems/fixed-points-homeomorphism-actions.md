@@ -7,10 +7,7 @@ studies: [homeomorphism-groups]
 properties: [t0, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, t2, compact, connected, metrizable]
 combinations:
   - [homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
-  - [homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~metrizable]
-  - [homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, ~connected]
   - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, compact, ~metrizable]
-  - [torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, ~connected]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~connected]
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous]
   - [bihomogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property, t2, ~compact, connected]
@@ -33,24 +30,6 @@ is to make lines in a projective plane closed, allowing countable exceptional se
 description of closed sets. One must recover the projective lines from the topology and rule
 out additional homeomorphisms.
 
-### Failure of dense set matching in a nonmetrizable homogeneous Hausdorff space with fixed points
-
-Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is
-not countable dense homogeneous, is Hausdorff, and is nonmetrizable?
-
-The pseudo-arc has the desired failure of dense set matching but is metrizable. The long
-line has no countable dense subset at all. A change of weight must retain separability and
-control the fixed points of every homeomorphism.
-
-### Disconnected homogeneous spaces with fixed points and different countable dense sets
-
-Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is
-not countable dense homogeneous, and is disconnected?
-
-Failure of dense set matching requires separability. If the components were open,
-homogeneity would identify them and a fixed-point-free permutation of the components would
-lift to the space. With nonopen components such a permutation need not lift continuously.
-
 ### A homeomorphism of infinite order on a nonmetrizable compact homogeneous space with fixed points
 
 Is there a $T_0$ space that has a homeomorphism of infinite order, is homogeneous, has the
@@ -60,15 +39,6 @@ Consider the real projective plane with the points and lines as a closed subbase
 linear map in dimension three has a real eigenvector, and diagonal maps can have infinite
 projective order. It remains to verify compactness and that every homeomorphism comes from
 projective geometry.
-
-### Disconnected homogeneous spaces with periodic maps and fixed points
-
-Is there a $T_0$ space that has only homeomorphisms of finite order, is homogeneous, has the
-homeomorphism fixed-point property, and is disconnected?
-
-If the components are open, one may permute the mutually homeomorphic components without a
-fixed point. When they are not open, infinitely many disjoint clopen exchanges are tempting,
-but their union need not be continuous at accumulation points.
 
 ### Disconnected homogeneous spaces with fixed points and continuous group operations
 

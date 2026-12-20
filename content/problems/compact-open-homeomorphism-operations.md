@@ -13,7 +13,6 @@ combinations:
   - [countable-homeomorphism-group, ~compact-open-homeo-group, metrizable]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, homeomorphism-fixed-point-property, t1, compact, connected]
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, metrizable]
-  - [torsion-homeomorphism-group, ~compact-open-homeo-group, admits-topological-group-structure]
   - [abelian-homeomorphism-group, ~compact-open-homeo-group, finitely-many-orbits, ~open-orbits, ~countable-dense-homogeneous, t1, compact]
   - [abelian-homeomorphism-group, ~compact-open-homeo-group, homeomorphism-fixed-point-property, t1, compact, connected]
   - [abelian-homeomorphism-group, ~compact-open-homeo-group, ~homogeneous, finitely-many-orbits, t1, compact, connected]
@@ -94,17 +93,6 @@ compact-open topology, is homogeneous, is not bihomogeneous, and is metrizable?
 An ordinary topological group has interchanges by inversion and translation. A nonabelian
 simply transitive action would evade that argument if the topology supported only one side
 of the translations. The compact-open operations must fail as well.
-
-### A group topology on the space but discontinuity on its homeomorphisms
-
-Is there a $T_0$ space that has only homeomorphisms of finite order, has a homeomorphism
-group that fails to be topological in the compact-open topology, and admits a compatible
-topological group structure?
-
-In a Boolean group whose only homeomorphisms are translations, evaluation at zero recovers
-the translation parameter and the compact-open group operations are continuous. A candidate
-needs further periodic motions, such as a family of shears with poorly controlled
-composition.
 
 ### Abelian actions with nonopen orbits and discontinuous group operations
 

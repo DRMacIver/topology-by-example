@@ -954,6 +954,10 @@
       "recipe": "cofinal-rows"
     },
     {
+      "pattern": "00000011101101001100000",
+      "recipe": "product(double-arrow, rationals)"
+    },
+    {
       "pattern": "00000011101101001101000",
       "recipe": "reals-continuum-power-times-sphere"
     },
@@ -2558,6 +2562,14 @@
       "recipe": "solution(tbe-op-6582)"
     },
     {
+      "pattern": "00001000001101001100000",
+      "recipe": "solution(tbe-op-6584)"
+    },
+    {
+      "pattern": "00001000001101101100000",
+      "recipe": "solution(tbe-op-6586)"
+    },
+    {
       "pattern": "00001000001110001000000",
       "recipe": "solution(tbe-op-6587)"
     },
@@ -2580,6 +2592,14 @@
     {
       "pattern": "00001000001110101100000",
       "recipe": "solution(tbe-op-6590)"
+    },
+    {
+      "pattern": "00001000001111001100000",
+      "recipe": "solution(tbe-op-6592)"
+    },
+    {
+      "pattern": "00001000001111101100000",
+      "recipe": "solution(tbe-op-6594)"
     },
     {
       "pattern": "00001010001100001000000",
@@ -2652,6 +2672,46 @@
     {
       "pattern": "00001011001100101100000",
       "recipe": "product(finite-discrete, solution(tbe-op-6226))"
+    },
+    {
+      "pattern": "00001011101100001100000",
+      "recipe": "solution(tbe-op-6268)"
+    },
+    {
+      "pattern": "00001011101100101100000",
+      "recipe": "solution(tbe-op-6277)"
+    },
+    {
+      "pattern": "00001011101101001100000",
+      "recipe": "solution(tbe-op-6286)"
+    },
+    {
+      "pattern": "00001011101101011100000",
+      "recipe": "solution(tbe-op-6288)"
+    },
+    {
+      "pattern": "00001011101101101100000",
+      "recipe": "solution(tbe-op-6291)"
+    },
+    {
+      "pattern": "00001011101101111100000",
+      "recipe": "solution(tbe-op-6293)"
+    },
+    {
+      "pattern": "00001011101110001100000",
+      "recipe": "solution(tbe-op-6296)"
+    },
+    {
+      "pattern": "00001011101110101100000",
+      "recipe": "solution(tbe-op-6301)"
+    },
+    {
+      "pattern": "00001011101111001100000",
+      "recipe": "solution(tbe-op-6306)"
+    },
+    {
+      "pattern": "00001011101111101100000",
+      "recipe": "solution(tbe-op-6309)"
     },
     {
       "pattern": "00001100000000000000000",
