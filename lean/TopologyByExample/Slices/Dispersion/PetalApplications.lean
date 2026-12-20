@@ -122,17 +122,21 @@ theorem interval_contractible : ContractibleSpace (Space (0 : I)) := by
   exact (Homeomorph.Set.univ _).contractibleSpace_iff.mp h
 
 /-- Unit intervals based at zero form a noncompact replacement fibre. -/
-theorem filling : Pilot.Filling True True True False True True True := by
+theorem starFibre : Pilot.Fibre (Space (0 : I)) True True True False True True True := by
   have := locallyInjectivelyPathConnectedSpace_unitInterval
   have := unitInterval_embeddableInRealLine
   have := unitInterval_contractible
-  exact ⟨Space (0 : I), inferInstance, inferInstance, inferInstance,
+  exact ⟨inferInstance, inferInstance,
     ⟨root 0, isGδ_root _⟩, interval_contractible,
     fun _ ↦ fixedPointProperty _ unitInterval_fixedPointProperty, iff_true_intro (alphaOne _),
     iff_true_intro (countableDimensionalSpace _ embeddableInRealLine_countableDimensional),
     iff_true_intro (locallyArcConnectedSpace _ inferInstance), iff_false_intro (not_compact _),
     iff_true_intro (subparacompact _), iff_true_intro (weightAtMostContinuum _),
     iff_true_intro (arcConnectedSpace _)⟩
+
+/-- Availability of the noncompact fibre for the marked constructions. -/
+theorem filling : Pilot.Filling True True True False True True True :=
+  ⟨_, _, starFibre⟩
 
 assert_standard_axioms ready
 assert_standard_axioms filling
