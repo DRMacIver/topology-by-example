@@ -1,31 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-18",
+  "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11219,
-  "total_modules": 62,
+  "total_problems": 11223,
+  "total_modules": 63,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 941,
       "B": 5487,
-      "C": 4695
+      "C": 4699
     },
     "by_logical_type": {
       "Type C (Consistency)": 880,
-      "Type A (ZFC)": 10226,
+      "Type A (ZFC)": 10230,
       "Type B (Conditional)": 113
     },
     "by_provenance": {
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 14
+      "classification": 18
     },
     "by_wave": {
-      "Core": 7019,
+      "Core": 7023,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -34,7 +34,7 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1095
+        "count": 1097
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1268
+        "count": 1270
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -383,6 +383,11 @@
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
         "count": 20
+      },
+      "TorontoImplications": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+        "count": 4
       }
     }
   },
@@ -320970,6 +320975,130 @@
       "difficulty": "D4",
       "difficulty_reason": "The compact argument rests on the coincidence of components and quasi-components (Šura-Bura), which fails for countably compact spaces. A countably compact subspace of a first-countable Hausdorff space is closed, so no example lies in a metrizable space, or in a locally compact first-countable one, and recursions that choose a non-closed subset of such an ambient cannot work. No other ambient with a workable recursion has been found.",
       "literature_search": "We have not found this question in the literature on biconnected and widely connected spaces (Corson's diamond construction of a widely connected space, Lipham's large widely connected spaces), though our search was limited to search-result snippets and we have not searched exhaustively. Corson's paper reportedly leaves open whether his widely connected space can also be made countably compact; we could not check how that question relates to this one."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.cozero",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 30,
+      "wave": "Core",
+      "title": "Cozero complementation of Toronto spaces",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "In every Toronto space, does each cozero set have a disjoint cozero set whose union with it is dense?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "GCH implies this statement by the neighbourhood trace argument. Does ZFC suffice?",
+      "status_notes": "TorontoTraces.cozero proves the GCH case. The reductions in the accompanying research note restrict a possible counterexample to a nondiscrete Hausdorff Toronto space with uncountably many isolated points. Compare TBE-OP-0359.",
+      "rank": 11223,
+      "id": "TBE-OP-11270",
+      "difficulty": "D4",
+      "difficulty_reason": "When the dense set of isolated points is cozero, deleting any given cozero set from that set gives a complement. A countable partition witnessing this for one neighbourhood filter need not work for all of them. Counting traces loses force when distinct cardinals have equal power sets in cardinality.",
+      "literature_search": "The local survey, the recorded π-Base implications for Toronto spaces and the study of the classical Hausdorff Toronto problem did not give a ZFC answer to this implication. The search did not include a fresh external literature review.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.strongZero",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 34,
+      "wave": "Core",
+      "title": "Clopen separation of zero sets in Toronto spaces",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "In every Toronto space, can any two disjoint zero sets be separated by a clopen set?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "GCH implies this statement by the neighbourhood trace argument. Does ZFC suffice?",
+      "status_notes": "TorontoTraces.strong proves the GCH case. The research note reduces a possible failure to a nondiscrete Hausdorff Toronto space of size at least continuum. Compare TBE-OP-0359.",
+      "rank": 11224,
+      "id": "TBE-OP-11271",
+      "difficulty": "D4",
+      "difficulty_reason": "Below the continuum a missing real value supplies a cut. At larger sizes the counting argument can fail when the isolate set and the whole space have power sets of the same size.",
+      "literature_search": "The local survey, the recorded π-Base implications for Toronto spaces and the study of the classical Hausdorff Toronto problem did not give a ZFC answer to this implication. The search did not include a fresh external literature review.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.finiteGeneration",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 38,
+      "wave": "Core",
+      "title": "Finite generation of fundamental groups in Toronto spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does every Toronto space have finitely generated fundamental group at every basepoint?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "No separation axiom or cardinality bound.",
+      "status_notes": "The research note gives informal reductions to crowded T₁ spaces where no path has full image. In that case semilocal simple connectivity would give trivial fundamental groups. See TBE-OP-11273.",
+      "rank": 11225,
+      "id": "TBE-OP-11272",
+      "difficulty": "D4",
+      "difficulty_reason": "When a path has full image, compactness of the interval permits simultaneous refinement to construct a path tending to all points. For smaller images the refinements can lose full cardinality, so the Toronto hypothesis no longer supplies connecting paths.",
+      "literature_search": "The search recorded in the problem on fundamental groups in Toronto spaces found separation and cardinality results. A further check of the local survey and π-Base implications found no resolution of this question.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.semilocal",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 42,
+      "wave": "Core",
+      "title": "Small loops in Toronto spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "In every Toronto space, does each point have a neighbourhood in which every loop based at that point contracts in the whole space?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "No separation axiom or cardinality bound.",
+      "status_notes": "The research note handles full path images informally and relates the question to finite generation in TBE-OP-11272. Uncountable cofinite spaces alone cannot give a counterexample because all their positive homotopy groups vanish.",
+      "rank": 11226,
+      "id": "TBE-OP-11273",
+      "difficulty": "D4",
+      "difficulty_reason": "Nonconstant paths would force path connectedness on every full subspace. Convergence of a sequence to all points does not by itself give simultaneous convergence of connecting paths, as required for the contraction by distance to a closed set.",
+      "literature_search": "The search recorded in the problem on fundamental groups in Toronto spaces found separation and cardinality results. A further check of the local survey and π-Base implications found no resolution of this question.",
+      "bounty": 40
     }
   ],
   "legacy_points": {

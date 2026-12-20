@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11270
+resolution: consistent
+side: consistent
+date: '2026-12-20'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.TorontoImplications.cozero_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points_waived: true
+points: 0
+notes: >-
+  The GCH implication was already proved by TorontoTraces.cozero before
+  the question was catalogued. The ZFC question remains open.
