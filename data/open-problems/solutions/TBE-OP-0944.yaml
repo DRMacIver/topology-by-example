@@ -1,16 +1,32 @@
 problem_id: TBE-OP-0944
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryCardinalsCh.realReapingNumberEqualsReapingNumber_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Consistent positive resolution under CH (half award): in ZFC ℵ₁ ≤ 𝔯_ℝ ≤ 𝔠 (an indicator
-  of a splitting set oscillates on every member of a countable family, while
-  Bolzano–Weierstrass witnesses the family of all infinite subsets of ℕ); under CH,
-  𝔯_ℝ = ℵ₁ = 𝔯. Paired with Forcing.chIndependentOfZFC. ZFC status remains open.
+awards:
+  - resolution: literature_resolution
+    resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryCardinalsCh.realReapingNumberEqualsReapingNumber_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Consistent positive resolution under CH (half award): in ZFC ℵ₁ ≤ 𝔯_ℝ ≤ 𝔠 (an indicator
+      of a splitting set oscillates on every member of a countable family, while
+      Bolzano–Weierstrass witnesses the family of all infinite subsets of ℕ); under CH,
+      𝔯_ℝ = ℵ₁ = 𝔯. Paired with Forcing.chIndependentOfZFC. ZFC status remains open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0047
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RealReaping.realReapingNumberEqualsReapingNumber_iff
+    points: 90
+    notes: >-
+      A family of infinite subsets of the natural numbers reaps bounded real
+      sequences exactly when no countable collection of sets splits every
+      member. Both conditions express convergence along a member of the
+      family for every sequence in Cantor space.

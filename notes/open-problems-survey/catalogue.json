@@ -15695,7 +15695,7 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.1.6, p. 650",
-      "axioms_or_forcing_note": "True under Luzin's Axiom (MA + not-CH); ZFC status remains open.",
+      "axioms_or_forcing_note": "True under Luzin's axiom (𝔠 < 2^ℵ₁), in particular under CH; ZFC status remains open.",
       "status_notes": "Published in Tkachenko and Tkachuk (2005). Also listed in qagt-v35n1-p1-tkachuk (Problem 61 (first-countable case), p. 34).",
       "rank": 447,
       "id": "TBE-OP-0447"
@@ -21153,7 +21153,7 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.1.5, p. 650",
-      "axioms_or_forcing_note": "True under Luzin's Axiom (MA + not-CH); ZFC status remains open.",
+      "axioms_or_forcing_note": "True under Luzin's axiom (𝔠 < 2^ℵ₁), in particular under CH; ZFC status remains open.",
       "status_notes": "Published in Tkachenko and Tkachuk (2005). Also listed in qagt-v35n1-p1-tkachuk (Problem 60, p. 34).",
       "rank": 642,
       "id": "TBE-OP-0642"
@@ -34307,7 +34307,7 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.1.9, p. 651",
-      "axioms_or_forcing_note": "True under Luzin's Axiom (MA + not-CH); ZFC status remains open.",
+      "axioms_or_forcing_note": "True under Luzin's axiom (𝔠 < 2^ℵ₁), in particular under CH; ZFC status remains open.",
       "status_notes": "Published in Tkachenko and Tkachuk (2005). Also listed in qagt-v35n1-p1-tkachuk (Problem 62, p. 34).",
       "rank": 1113,
       "id": "TBE-OP-1113"

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1701
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSequenceBounds.not_op1701
+forcing_declaration: TopologyByExample.Forcing.splittingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  An infinite space without nontrivial convergent sequences fails sequential compactness.
+  The tower-number lower bound for compact Hausdorff spaces of this kind forces
+  cardinality at least 2^𝔱, which is at least 2^𝔰 when 𝔰 equals ℵ₁.

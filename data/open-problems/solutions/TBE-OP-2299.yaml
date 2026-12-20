@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2299
+resolution: equivalent
+equivalent_to: TBE-OP-1885
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CpCompactaSeparability.op2299_iff_op1885"
+notes: >-
+  If every compact subset is separable, each compact subset has countable spread.
+  A discrete subset consists of isolated points of its compact closure, hence lies
+  in every dense subset of that closure. Countable tightness of a compact Hausdorff
+  space of countable spread then transfers separability from closures to arbitrary subsets.
+points: 60

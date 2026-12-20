@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0723
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherenceTower.dichotomy_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH the tower number is the continuum. A descending chain of infinite
+  sets modulo finite separates a free ultrafilter from a fixed one under
+  every finite-to-one map. The implication holds because its antecedent fails.
+  This leaves open the consistency of near coherence with failure of the
+  filter dichotomy in the formal library.

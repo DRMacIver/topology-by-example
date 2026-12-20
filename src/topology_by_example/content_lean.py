@@ -51,6 +51,7 @@ def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
 
 def _list_hand_written_modules(lean_dir: Path) -> list[str]:
     import os
+    import time
 
     root = lean_dir.resolve()
     tbe = root / "TopologyByExample"
@@ -66,6 +67,10 @@ def _list_hand_written_modules(lean_dir: Path) -> list[str]:
                 return list(cached[2])
         except OSError:
             pass
+    # A directory can change twice within one filesystem timestamp tick. Only
+    # cache a scan if every directory was already quiet when the scan began.
+    # Otherwise the next scan must reread the names even if the times match.
+    cache_before = time.time_ns() - 1_000_000_000
     dir_mtimes: list[tuple[str, int]] = []
     out = []
     for name, base, there in zip(HAND_WRITTEN_DIRS, bases, present):
@@ -90,7 +95,10 @@ def _list_hand_written_modules(lean_dir: Path) -> list[str]:
             todo.extend(sorted(inner, reverse=True))
         files.sort()
         out.extend(files)
-    _HW_MODULES_CACHE[root] = (present, tuple(dir_mtimes), tuple(out))
+    if all(mtime < cache_before for _, mtime in dir_mtimes):
+        _HW_MODULES_CACHE[root] = (present, tuple(dir_mtimes), tuple(out))
+    else:
+        _HW_MODULES_CACHE.pop(root, None)
     return out
 
 
