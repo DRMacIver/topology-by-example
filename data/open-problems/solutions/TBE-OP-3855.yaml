@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3855
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.discreteCover
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Discrete sets are nowhere dense in a crowded T₁ space. By Baire category a nonempty
+  such Baire space cannot have a countable discrete cover. Under CH this rules out all
+  covers of size below continuum. Consistency of the stated space remains open.

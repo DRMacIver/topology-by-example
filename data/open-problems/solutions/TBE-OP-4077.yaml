@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4077
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.monotonicity
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH there are no uncountable cardinals κ < μ ≤ 𝔠. A countermodel still requires
+  such a pair, with the Euclidean statement holding at μ and failing at κ.
