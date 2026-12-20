@@ -589,8 +589,10 @@ def test_cardinal_rows_match_macro(tmp_path):
     """A row of the table of a space's cardinal functions, as ``views._cardinal_row`` writes it,
     is the row the macro ``value_row`` of ``_cardinal_macros.html`` gives: on stand-ins for the
     functions' values with and without axioms, facts, results, a domain and unfloored values."""
+    from dataclasses import replace
     from types import SimpleNamespace as Stand
 
+    from topology_by_example.cardinals import FUNCTIONS
     from topology_by_example.site import views
 
     site = _conditional_site(tmp_path)
@@ -607,7 +609,7 @@ def test_cardinal_rows_match_macro(tmp_path):
 
     keys = ["weight", "density", "odd<key>"]
     site.cardinals = Stand(
-        functions={"weight": Stand(name="Weight & more"), "density": Stand(name="Density")},
+        functions={"weight": replace(FUNCTIONS["weight"], name="Weight & more"), "density": FUNCTIONS["density"]},
         symbols={"weight": "w", "density": "d", "odd<key>": "<o>"}, ch=set(), witness={(sid, "density")},
         used={(sid, "t1")}, explanations={"Card.a_le_b": "a ≤ b <c>"})
     for root in ("../", ""):
