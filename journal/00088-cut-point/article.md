@@ -1,85 +1,30 @@
-On the real line, fixing $0$ still leaves a surprising amount of freedom.
-If you want to send $2$ to $-7$, multiply by $-7/2$. This works in spite
-of a very visible obstacle. The point you promised to fix cuts the line
-in two, and you want to cross from one side to the other.
+In a homogeneous space $X$, any single point can be moved to any other by a self-homeomorphism. When can we move *ordered pairs* of distinct points to one another—that is, when is $X$ strongly $2$-homogeneous? Equivalently, fixing a point $p \in X$, when does the point stabiliser $G_p$ act transitively on $X \setminus \{p\}$? In a connected space, the natural geometric obstruction is a *cut point*: a point $p$ whose removal disconnects $X$. If $X \setminus \{p\}$ is disconnected, moving a point from one side of $p$ to another requires a homeomorphism fixing $p$ that swaps the components of $X \setminus \{p\}$, just as the reflection $t \mapsto -t$ does on the real line.
 
-How much of this picture can you recover from the existence of a cut
-point alone?
+For countable dense homogeneous (CDH) spaces—separable spaces whose homeomorphism group acts transitively on countable dense subsets—Jan van Mill showed in 2013 that every connected Tychonoff CDH space is transitive on *unordered* $n$-element subsets and is strongly $2$-homogeneous whenever it is locally connected, while also constructing a nonmetrizable counterexample without local connectedness. This led van Mill to ask whether there exists a connected separable metrizable CDH space that fails to be strongly $2$-homogeneous (Question 6.4 of *On countable dense and $n$-homogeneity*, 2013; TBE-OP-2655). In this paper we prove a sharp topological characterization of the real line among homogeneous cut-point spaces and use it to classify the orbits of ordered pairs in all regular *analytic* (continuous image of Polish) CDH spaces.
 
-### Counting where a space branches
+### Main results
 
-Suppose $X$ is connected, Polish and homogeneous, with a cut point. Thus it has a complete
-metric and a countable dense set, and a homeomorphism can move any point
-to any other. Since deleting one point disconnects $X$, deleting any
-point does.
+All results are established in $\mathsf{ZFC}$:
 
-Imagine that at a point $p$ you can divide the rest of $X$ into three
-disjoint nonempty open pieces. Pick one point of the dense set in
-each piece, in order. Those three points determine $p$.
+1. **Recognizing the real line from a cut point.** Let $X$ be a separable, regular, $T_1$, homogeneous space with a cut point. Then $X$ is homeomorphic to $\mathbb{R}$ if and only if $X$ contains a connected analytic subspace with at least two points. In particular, every homogeneous Polish (or regular $T_1$ analytic) space with a cut point is homeomorphic to $\mathbb{R}$.
+2. **Orbits of ordered pairs in regular analytic CDH spaces.** Let $X$ be a regular analytic CDH space, write $C(x)$ for the connected component of $x$, and write $x \sim y$ if some self-homeomorphism maps $x$ to $y$. Then for any $a \ne b$ and $c \ne d$ in $X$, there exists a self-homeomorphism carrying $(a, b)$ to $(c, d)$ if and only if
+   $$
+   a \sim c, \qquad b \sim d, \qquad \text{and} \qquad \bigl(b \in C(a) \iff d \in C(c)\bigr).
+   $$
+   Consequently, any two points in the same orbit can be interchanged (settling *Topology by Example* problem TBE-OP-4917 (new) on bihomogeneity of connected Polish CDH spaces), and $X$ is strongly $2$-homogeneous if and only if $X$ is homogeneous and either connected or totally disconnected. In particular, every connected regular analytic CDH space is strongly $2$-homogeneous.
+3. **Obstruction for general connected regular CDH spaces.** Any connected regular CDH space that fails to be strongly $2$-homogeneous must have a cut point and admit a continuous bijection $f : X \to \mathbb{R}$ sending *every* analytic subspace of $X$ to a meagre subset of $\mathbb{R}$ (so every connected analytic subspace of $X$ has at most one point).
 
-Indeed, suppose a different $q$ gives the same triple. At least one
-of the three positions has a piece at $p$ missing $q$ and a piece at
-$q$ missing $p$. Intersect these two pieces. The intersection is open.
-Adjoining the corresponding cut point to each piece makes both pieces
-closed without changing their intersection. So the intersection is also
-closed. It contains one of the three chosen points and omits $p$, which
-is impossible in a connected space.
+### How the proof works
 
-Only countably many points could branch this way. By homogeneity that
-would have to be all of them, yet a connected metric space with two
-distinct points is uncountable. Every puncture therefore has just two
-connected sides. The paper shows how to label them consistently as left
-and right. The resulting order looks exactly like the real line.
+The argument combines an order-theoretic analysis of cut points with a Baire-category open mapping theorem and finite-stabiliser dynamics in CDH spaces.
 
-### A continuous bijection still leaves a question
+1. **Extracting a coarser real-line order.** In any connected separable space, at most countably many points $p$ admit an open partition of $X \setminus \{p\}$ into three nonempty pieces (picking one point of a countable dense set in each piece uniquely determines $p$). In an uncountable, separable, homogeneous, $T_1$ cut-point space $X$, every puncture $X \setminus \{p\}$ therefore splits into exactly two open connected sides. Counting triples from a countable dense set again shows that any two distinct points are separated by a third, and of any three distinct points one separates the other two. Orienting the sides consistently from an origin yields a complete, dense, endpoint-free linear order whose open rays are the sides at each point; a back-and-forth isomorphism on a countable dense subset produces a continuous bijection $f : X \to \mathbb{R}$ intertwining every self-homeomorphism of $X$ with a self-homeomorphism of $\mathbb{R}$.
+2. **Upgrading to a homeomorphism via quasi-interiors.** Without local connectedness, the continuous bijection $f : X \to \mathbb{R}$ could a priori be strictly coarser than the topology of $X$. However, if $X$ contains a connected analytic subspace $g(P)$ with at least two points, then $f(g(P))$ contains a nonempty open interval in $\mathbb{R}$ and is therefore nonmeagre. By the category form of the Lusin–Sierpiński theorem, images of basic open sets of $P$ under $f \circ g$ have the Baire property. Removing the meagre exceptions over a countable base of $P$ yields a point $x \in X$ at which every open neighbourhood $U$ satisfies $f(x) \in Q(f(U))$, where $Q(A)$ is the *quasi-interior* (the union of open sets on which $A$ is comeagre). Equivariance transports this property to all of $X$. Since disjoint sets in the Baire space $\mathbb{R}$ have disjoint quasi-interiors, shrinking any open neighbourhood $U$ of $x$ to a closed neighbourhood $C \subseteq U$ forces $f(x) \in Q(f(\operatorname{int} C)) \subseteq f(C) \subseteq f(U)$, proving that $f$ is open and hence a homeomorphism.
+3. **Finite stabilisers, components, and ordered pairs in CDH spaces.** Every CDH space is $T_1$, and for every finite set $F \subseteq X$, every subset of $X \setminus F$ invariant under the pointwise stabiliser $G_F$ is clopen in $X \setminus F$; hence any two points in the same connected subset of $X \setminus F$ lie in a single $G_F$-orbit. Using point stabilisers, we show that in any CDH space every nondegenerate connected component is clopen, homogeneous, and CDH, and distinct components can be separated by clopen sets. To classify $G_p$-orbits in a regular analytic CDH space, we treat points outside $C(p)$ via a clopen-exchange homeomorphism (when in different components) or the finite-stabiliser lemma (when in the same component), and points inside $C(p) \setminus \{p\}$ either via the finite-stabiliser lemma (when $C(p) \setminus \{p\}$ is connected) or via the line theorem (when $p$ is a cut point of $C(p)$, so $C(p) \cong \mathbb{R}$ and affine maps provide strong $2$-homogeneity).
 
-Call the coordinate supplied by the order $f$. We know that pulling
-an open interval back along $f$ gives an open set. We need the reverse
-direction. Could $X$ have extra open sets that the coordinate misses?
+### Open questions
 
-The useful fact about $f$ is that every homeomorphism of $X$ still
-acts by a homeomorphism in the real coordinate. Open rays are the
-two sides of punctures, so a homeomorphism has to take rays to rays.
+Two classical problems remain open beyond the hypotheses treated here:
 
-Start with just one connected subset containing two points and
-parametrised continuously by a Polish space. Its real coordinates
-contain an interval. Baire category gives a point where the image
-of every open neighbourhood fills some neighbourhood of the
-coordinate up to a meagre set. The homeomorphisms carry this
-conclusion to every point.
-
-Now shrink an open neighbourhood to a smaller one whose closure
-lies inside it. The near coverage from the smaller neighbourhood
-cannot overlap the near coverage from outside its closure. Two
-disjoint sets cannot both be comeagre on a common open interval.
-This turns near coverage into actual coverage and gives a
-homeomorphism with the real line.
-
-### Moving a second point
-
-A separable space is countable dense homogeneous if a homeomorphism
-can carry any countable dense subset onto any other. For these spaces
-there is a way to keep finitely many points fixed and still move one
-point to any other in a connected set missing the fixed points.
-In a connected countable dense homogeneous space this settles our
-question whenever the puncture stays connected. If the puncture is
-disconnected and the space is Polish, we can
-first use the same result with no points fixed to get homogeneity.
-The line theorem then supplies the missing reflection.
-
-This answers the question of *Topology by Example* TBE-OP-4917 (new)
-about interchanging two points. In fact we can match any two ordered
-pairs of distinct points in a connected Polish countable dense
-homogeneous space. For disconnected Polish countable dense homogeneous
-spaces there is a precise test. Each entry must be movable to its
-proposed destination on its own, and the two entries must agree
-before and after the move
-on whether they belong to one component.
-
-Jan van Mill asked in Question 6.4 of *On countable dense and
-n-homogeneity* whether there is a connected separable metrizable
-countable dense homogeneous space where matching ordered pairs fails
-(TBE-OP-2655). The result here rules out every continuous image of
-a Polish space. A counterexample would have a continuous bijection to
-the line sending **every** continuous image of a Polish space inside
-it to a meagre set of real numbers.
+- **Van Mill's strong $2$-homogeneity problem (TBE-OP-2655).** Question 6.4 of van Mill (2013) asks whether there exists a connected separable metrizable CDH space that is not strongly $2$-homogeneous. Our theorem rules out all analytic spaces and shows that any counterexample admits a continuous bijection onto $\mathbb{R}$ mapping every analytic subspace to a meagre set.
+- **Fitzpatrick and Zhou's local connectedness problem (TBE-OP-2637).** Posed by Fitzpatrick and Zhou (1990) and restated as Problem 3 of Hrušák and van Mill (2018), this asks whether every connected Polish CDH space is locally connected. Our line theorem resolves the cut-point case affirmatively (every regular analytic CDH space with a cut point is homeomorphic to $\mathbb{R}$, hence locally connected), leaving the case without cut points open.

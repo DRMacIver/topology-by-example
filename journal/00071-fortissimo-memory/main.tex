@@ -1,645 +1,416 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble.tex}
 
-\newcommand{\cov}{\mathcal U}
-\newcommand{\res}{\mathcal V}
+\newcommand{\cov}{\mathcal{U}}
+\newcommand{\res}{\mathcal{V}}
 \newcommand{\onep}{\mathrm{ONE}}
 \newcommand{\twop}{\mathrm{TWO}}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
-\newcommand{\fin}{\mathrm{fin}}
-\newcommand{\ultra}{\mathcal D}
+\newcommand{\ultra}{\mathcal{D}}
 
-\title[How far back must a Menger strategy look?]{How far back must a Menger strategy look?}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Claude}}
-\date{19 December 2026}
-\subjclass[2020]{Primary 54D20}
-\keywords{Menger game, Rothberger game, limited information, Fortissimo space, finite powers}
+\title[Limited-Information Covering Games on Fortissimo Powers]{Limited-Information Strategies in the Menger and Rothberger Games on Powers of the Fortissimo Space}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
+\date{20 December 2026}
 
 \begin{document}
 \begin{abstract}
-Clontz and Dow ask whether a winning strategy for the second player in the
-Menger game can always be replaced by one using only the inning number
-and the last two covers. The square of the one-point Lindel\"ofification
-of a discrete space of cardinality $\aleph_1$ gives a negative answer.
-On every positive finite power, one choice per inning suffices using
-the current cover and one cover at an index prescribed in advance.
-On the square, even finite choices fail if each individual cover
-eventually becomes inaccessible under the prescribed schedule. We also show that a prescribed finite
-bound on each response, together with eventual loss of access to each
-cover, forces a $T_1$ space admitting such a win to be countable.
+S.\ Clontz and A.\ Dow asked whether a full-information winning strategy for the second player in the Menger game can always be replaced by a $2$-Markov strategy, which consults only the inning number and the last two covers. We show that the square $L^2$ of the Fortissimo space $L$ of cardinality $\aleph_1$ (the one-point Lindel\"ofification of a discrete space of size $\aleph_1$) provides a negative answer: whereas the second player has a $2$-Markov Menger win on $L$, no winning Menger strategy exists on $L^d$ ($d \ge 2$) under any prescribed schedule that eventually forgets each cover. By contrast, on every positive finite power $L^d$, the second player wins even the Rothberger game---as well as the corresponding single-choice games for $\omega$-covers and $k$-covers---using only two covers per inning, namely the current cover and a single earlier cover at an index fixed in advance by a pairing schedule. We also prove that on any $T_1$ space, a winning Menger strategy under an eventually forgetting schedule with response sizes bounded by a preassigned function $m : \N \to \N$ forces the space to be countable; in particular, every $2$-Markov Menger win on $L$ has unbounded response sizes in some inning. Finally, we establish power-transfer results showing that even on a single uncountable Fortissimo factor $L(A)$, neither the $\omega$-cover nor the $k$-cover game admits a finite-choice win under an eventually forgetting schedule, and that no infinite power $L(A)^I$ is Menger.
 \end{abstract}
-
-\JournalMasthead{TBE-J-00071}{1.0.0}{2026-12-19}
+\JournalMasthead{TBE-J-00071}{2.0.0}{2026-12-20}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), with proofs by GPT-6 and earlier
-proofs by Claude and OpenAI models whose versions were unrecorded.
-David R.\ MacIver directed the proof work and had no involvement in authoring
-this paper. The results are machine-checked in Lean~4.
-\url{https://topologybyexample.com/journal/00071/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisation by GPT-6 and Claude; directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00071/}. CC BY 4.0.}
 
-\section{Two covers}
+\section{Introduction}
 
-In the Menger game on $X$, at each inning $n\in\N=\{0,1,\ldots\}$,
-$\onep$ plays a nonempty open cover $\cov_n$ of $X$ and $\twop$
-selects a finite subfamily $\res_n\subseteq\cov_n$. The aim of $\twop$
-is that $\bigcup_n\res_n$ cover $X$. Requiring exactly one choice
-gives the Rothberger game. A winning strategy responds successfully
-to every sequence of legal moves by $\onep$.
+In the \emph{Menger game} on a topological space $X$, at each inning $n \in \N = \{0, 1, \dots\}$, Player~$\onep$ plays a nonempty open cover $\cov_n$ of $X$, and Player~$\twop$ selects a finite subfamily $\res_n \subseteq \cov_n$ (possibly empty). Player~$\twop$ wins the play if $\bigcup_{n \in \N} \res_n$ covers $X$. Restricting $\twop$ to select exactly one member of $\cov_n$ at each inning defines the \emph{Rothberger game}. A \emph{winning strategy} for $\twop$ is a rule producing responses that succeed against every sequence of legal moves by $\onep$.
 
-A \emph{schedule} assigns to $n$ a set
+To study how much of the play history $\twop$ needs in order to win, we formalize limited memory via prescribed schedules. A \emph{schedule} is a function $S : \N \to \pow{\N}$ fixed before play such that
 \[
-                  n\in S(n)\subseteq\{0,\ldots,n\}.
+  n \in S(n) \subseteq \{0, \dots, n\} \qquad (n \in \N).
 \]
-The response depends only on $n$ and the covers at the indices in $S(n)$.
-The schedule is fixed before play. There is no other record of the
-play available to the strategy. Full information allows all indices
-up to $n$. A Markov strategy has $S(n)=\{n\}$, and a 2-Markov strategy
-has $S(0)=\{0\}$ and $S(n)=\{n-1,n\}$ for $n>0$.
-Say that a schedule \emph{eventually forgets each cover} if
-$\{n:i\in S(n)\}$ is finite for every $i$.
+A strategy \emph{adheres to $S$} if $\twop$'s response at inning $n$ depends only on $n$ and the indexed family of covers $(\cov_i)_{i \in S(n)}$, with no other record of the play available. The standard memory regimes correspond to particular schedules: \emph{full information} takes $S(n) = \{0, \dots, n\}$, a \emph{Markov} strategy takes $S(n) = \{n\}$, and a \emph{$2$-Markov} strategy takes $S(0) = \{0\}$ and $S(n) = \{n-1, n\}$ for $n > 0$. We say that a schedule $S$ \emph{eventually forgets each cover} if the set $\{n \in \N : i \in S(n)\}$ is finite for every $i \in \N$.
 
-Clontz \cite{C} and Clontz and Dow \cite[Question~6 in the authors'
-manuscript]{CD} ask whether $\twop$ can win the Menger game with full
-information but fail to win with a 2-Markov strategy. The formulation
-in \cite{CD} allows $\twop$ to name any subset covered by finitely many
-members of the current cover. This is equivalent for every schedule.
-One direction takes the union of the selected sets. In the other, fix
-a witnessing finite subfamily for each possible pair of current cover
-and named subset. Playing the witnesses preserves every point covered.
+Clontz~\cite{C} and Clontz and Dow~\cite{CD} asked whether $\twop$ can possess a full-information winning strategy in the Menger game without possessing a $2$-Markov winning strategy. Note that the formulation in~\cite{CD} allows $\twop$ to select any subset of $X$ covered by finitely many members of the current cover $\cov_n$. For every schedule $S$, this formulation is equivalent to selecting a finite subfamily of $\cov_n$: in one direction one takes the union of the selected sets, while in the reverse direction one fixes in advance a witnessing finite subfamily of $\cov$ for each pair $(\cov, E)$ consisting of a cover $\cov$ and a subset $E \subseteq X$ covered by finitely many members of $\cov$; playing the witnesses preserves every covered point and uses no additional information.
 
-For a set $A$ let $L(A)=A\cup\{\infty\}$, where the points of $A$ are
-isolated and a set containing $\infty$ is open precisely when its
-complement is countable. Write $L=L(\omega_1)$, where $\omega_1$ is
-the set of countable ordinals. This is the Fortissimo space of
-cardinality $\aleph_1$. Our answer takes the following form.
+For any set $A$, the \emph{Fortissimo space} (or \emph{one-point Lindel\"ofification}) $L(A)$ is the set $A \cup \{\infty\}$ (with $\infty \notin A$) endowed with the topology in which every point of $A$ is isolated and a set $U \ni \infty$ is open if and only if $L(A) \setminus U$ is countable. Let $\omega_1$ denote the set of countable ordinals, and write $L = L(\omega_1)$ for the Fortissimo space of cardinality $\aleph_1$.
+
+To state our main result, fix the canonical pairing bijection $\pair{\cdot}{\cdot} : \N \times \N \to \N$ enumerating pairs in order of increasing $\max(i, j)$, listing $(0, k), \dots, (k-1, k)$ and then $(k, 0), \dots, (k, k)$ at each level $k \in \N$. This bijection satisfies $\pair{i}{j} \ge i$ for all $i, j \in \N$, is strictly increasing in $j$ for each fixed $i$, and therefore assigns to every inning $i$ infinitely many appointments $\pair{i}{j} \ge i$.
 
 \begin{theorem}\label{thm:main}
-In the Menger game on $L$ the last two covers suffice for $\twop$ to win.
-On $L^2$ they do not. Yet on every positive finite power $L^d$,
-$\twop$ wins even the Rothberger game with the same schedule
+In the Menger game on the Fortissimo space $L = L(\omega_1)$, $\twop$ has a $2$-Markov winning strategy, whereas on the square $L^2$ no $2$-Markov winning strategy exists. More generally, on $L^d$ for every $d \ge 2$, $\twop$ has no winning Menger strategy on any schedule that eventually forgets each cover. Nevertheless, on every positive finite power $L^d$ ($1 \le d < \omega$), $\twop$ has a winning strategy even in the Rothberger game under the two-cover schedule
 \[
-                S(\pair{i}{j})=\{i,\pair{i}{j}\},
+  S(\pair{i}{j}) = \{i, \pair{i}{j}\} \qquad (i, j \in \N).
 \]
-where $(i,j)\mapsto\pair{i}{j}$ is the fixed pairing described below.
-On $L^d$ for $d\ge2$ no schedule that eventually forgets each cover
-gives a Menger win.
 \end{theorem}
 
-Enumerate pairs by increasing $\max(i,j)$,
-listing $(0,k),\ldots,(k-1,k)$ and then $(k,0),\ldots,(k,k)$ at
-level $k$. Then $\pair{i}{j}\ge i$ and the pairing increases in $j$
-for fixed $i$. Every $i$ is consulted at infinitely many innings. The
-strategy can make a fresh use of $\cov_i$ at each of them.
+Alongside ordinary open covers, we analyze two classical target variants. Given a topological space $X$, we consider three \emph{target families}:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{singleton targets} (ordinary open covers), where the targets are the singletons $\{x\}$ ($x \in X$) and $X$ itself is allowed as a member of a cover;
+  \item \emph{finite targets} ($\omega$-covers), where the targets are all finite subsets of $X$ and $X$ is forbidden as a member of a cover;
+  \item \emph{compact targets} ($k$-covers), where the targets are all compact subsets of $X$ and $X$ is forbidden as a member of a cover.
+\end{enumerate}
+In all three games, a family $\cov$ of open sets \emph{covers the targets} if every target is contained in a \emph{single} member of $\cov$. A \emph{legal move} for $\onep$ is a nonempty open family covering the targets (and omitting $X$ in cases~(ii) and~(iii)). Player~$\twop$ selects either one member (single-choice) or a finite subfamily (finite-choice) of $\cov_n$ at each inning $n$, and wins if $\bigcup_{n \in \N} \res_n$ covers the targets in the same sense. In particular, for finite or compact targets, covering distinct points of a target across different innings does not by itself cover that target.
 
-We treat two further target families alongside singletons. In all three
-cases a family \emph{covers the targets} when each target lies in
-\emph{one} member of the family. For finite targets the targets are
-all finite subsets of $X$, and for compact targets they are all compact
-subsets of $X$. A legal move is a nonempty family of open sets covering
-the targets. In these two variants we exclude $X$ itself as a member,
-as in the usual definitions of $\omega$-covers and $k$-covers.
-The winning condition is that $\bigcup_n\res_n$ cover the targets.
-In particular, covering the points of one finite target in different
-innings need not suffice.
-
-Here is the full comparison on $L^d$, $1\le d<\omega$. Each entry
-asks whether $\twop$ has a winning strategy with the stated restriction.
-The number $m(n)$ in the third line is a finite bound fixed before play,
-allowed to vary with $n$.
-
-\begin{center}
+\begin{table}[ht]
+\centering
+\caption{Existence of a winning strategy for $\twop$ on $L^d$ ($1 \le d < \omega$) across target families and memory restrictions. In the second row, ``last two covers'' is equivalent to allowing any schedule fixed before play that eventually forgets each cover; in the third row, $m : \N \to \N$ is any preassigned bound on response sizes.}
+\label{tab:comparison}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-&\multicolumn{2}{c}{Singletons}&Finite or compact\\
+& \multicolumn{2}{c}{Singletons} & Finite or compact \\
 \cmidrule(lr){2-3}
-Restriction & $d=1$ & $d\ge2$ & all $d$\\
+Restriction & $d = 1$ & $d \ge 2$ & all $d \ge 1$ \\
 \midrule
-Current cover, finite choices & No & No & No\\
-Last two covers, finite choices & Yes & No & No\\
-Eventual forgetting, at most $m(n)$ choices & No & No & No\\
-Prescribed pair as above, one choice & Yes & Yes & Yes\\
+Current cover (Markov), finite choices & No & No & No \\
+Last two covers ($2$-Markov), finite choices & Yes & No & No \\
+Eventual forgetting, at most $m(n)$ choices & No & No & No \\
+Prescribed pair $S(\pair{i}{j}) = \{i, \pair{i}{j}\}$, one choice & Yes & Yes & Yes \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-In the second line we can equivalently let TWO choose, before play,
-a schedule that eventually forgets each cover.
+\Cref{tab:comparison} summarizes the full picture on finite powers $L^d$ ($1 \le d < \omega$). The remainder of the paper establishes \cref{thm:main} and every entry of \cref{tab:comparison} as follows. In \cref{sec:forgetting}, we show that every finite-choice win under an eventually forgetting schedule reduces to a $2$-Markov win (\cref{prop:blocks}) and prove that a preassigned bound on response sizes under such a schedule forces any $T_1$ space to be countable (\cref{thm:bounded}). In \cref{sec:consecutive}, we construct the $2$-Markov Menger win on $L$ (\cref{prop:one}) via almost-compatible functions and prove the alternating-threshold obstruction ruling out $2$-Markov Menger wins on $L^2$ and on $L(A)^d$ for $d \ge 2$ and uncountable $A$ (\cref{thm:square,cor:higher-powers}). In \cref{sec:pair}, we establish the two-cover pairing Rothberger strategy on $L^d$ for all three target families (\cref{thm:pair}). In \cref{sec:transfers}, we prove general power-transfer and point-reduction lemmas that rule out eventually forgetting finite-choice wins for $\omega$-covers and $k$-covers even on a single factor $L(A)$ (\cref{cor:large}) and confirm the Markov column of \cref{tab:comparison}. Finally, in \cref{sec:infinite}, we show that no infinite power $L(A)^I$ ($A$ infinite) is Menger (\cref{prop:infinite}).
 
-\section{Forgetting and response sizes}
+\section{Eventually forgetting schedules and bounded responses}\label{sec:forgetting}
+
+We begin by showing that among schedules that eventually forget each cover, the $2$-Markov schedule is already as strong as any other for finite-choice games. This extends Clontz's repetition reduction for windows of fixed finite width~\cite{C} to windows of unbounded width whose left endpoints diverge, as well as to schedules with arbitrary gaps.
 
 \begin{proposition}\label{prop:blocks}
-For any of the three target families on any space, $\twop$ wins with
-finite choices on some schedule that eventually forgets each cover
-if and only if $\twop$ has a 2-Markov finite-choice win.
+For any of the three target families on any topological space $X$, $\twop$ has a finite-choice winning strategy on some schedule that eventually forgets each cover if and only if $\twop$ has a $2$-Markov finite-choice winning strategy.
 \end{proposition}
 
 \begin{proof}
-The last-two schedule has the required property. Conversely, take a
-winning schedule $S$ with that property. Put $b_0=0$. Choose
-$b_{j+1}>b_j$ beyond every appearance of any index $i<b_j$.
-This is possible since there are finitely many such indices, each
-appearing only finitely often. For $n$ in block
-$B_j=[b_j,b_{j+1})$, every visible index belongs to $B_j$ or, if
-$j>0$, to $B_{j-1}$. Indeed, for $j>0$ no index below $b_{j-1}$
-appears from $b_j$ onwards.
+The $2$-Markov schedule clearly forgets every cover after two innings. Conversely, suppose $\twop$ has a finite-choice winning strategy on a schedule $S$ that eventually forgets each cover. Define a strictly increasing sequence $(b_j)_{j \in \N}$ recursively by setting $b_0 = 0$ and choosing $b_{j+1} > b_j$ strictly larger than every $n \in \N$ for which some $i < b_j$ satisfies $i \in S(n)$; such a $b_{j+1}$ exists because there are finitely many indices $i < b_j$, each appearing in $S(n)$ for only finitely many $n$. Put $B_j = [b_j, b_{j+1}) \cap \N$. Then for every $n \in B_0$ we have $S(n) \subseteq B_0$, while for every $j > 0$ and $n \in B_j$ no index below $b_{j-1}$ belongs to $S(n)$, so $S(n) \subseteq B_{j-1} \cup B_j$.
 
-Repeat the $j$th incoming cover throughout $B_j$ and select in inning
-$j$ the union of the finitely many response families in $B_j$.
-It is a finite subfamily of the incoming cover determined by $j$ and
-the last two covers, using just the first cover at $j=0$. The total
-family of selected sets is unchanged from the simulated play.
+We now define a $2$-Markov strategy for $\twop$. Given a play $(\cov_0, \cov_1, \dots)$ by $\onep$, simulate the original game by repeating $\cov_j$ at every inning $n \in B_j$. At inning $j$ of the $2$-Markov game, let $\twop$ select the union of the finitely many finite response families produced by the original strategy across all $n \in B_j$. Since each $n \in B_j$ consults only covers in $B_j$ (for $j = 0$) or in $B_{j-1} \cup B_j$ (for $j > 0$), this union is a finite subfamily of $\cov_j$ determined solely by $j$ and $\cov_j$ (when $j = 0$) or by $j$, $\cov_{j-1}$, and $\cov_j$ (when $j > 0$). Because the combined family of selected sets over all $j \in \N$ coincides with the combined family in the simulated play, the $2$-Markov strategy wins.
 \end{proof}
 
-Clontz \cite{C} used repetition for windows of fixed finite width.
-The argument allows windows of unbounded width whose left endpoints
-tend to infinity, and also schedules with gaps.
+When the number of sets $\twop$ may pick in each inning is bounded in advance by a function of the inning number, eventual forgetting becomes dramatically more restrictive on $T_1$ spaces.
 
 \begin{theorem}\label{thm:bounded}
-Let $X$ be a $T_1$ space. If $\twop$ wins the Menger game on a
-schedule that eventually forgets each cover, choosing at most $m(n)$
-members in inning $n$ for some $m:\N\to\N$ fixed before play, then
-$X$ is countable. Conversely, on a countable space a Markov strategy
-with one choice suffices.
+Let $X$ be a $T_1$ space. If $\twop$ wins the Menger game on a schedule that eventually forgets each cover while selecting at most $m(n)$ members in inning $n$, for some function $m : \N \to \N$ fixed before play, then $X$ is countable. Conversely, on every countable space $\twop$ has a Markov winning strategy in the Rothberger game.
 \end{theorem}
 
 \begin{proof}
-Suppose $X$ uncountable. Use the blocks of \cref{prop:blocks},
-keeping the responses within each block separate.
-For a finite set $b\subseteq X$ use the open cover
-\[
-                  \cov(b)=\{X\setminus(b\setminus\{x\}):x\in X\}.
-\]
-Its members are open by $T_1$ and each meets $b$ in at most one point.
-If the current block repeats $\cov(b)$ and its predecessor repeats
-$\cov(a)$, let $R_n(a,b)$ consist of the points of $b$ covered by
-the response at inning $n$ of the original play. In the first block
-$a$ is ignored. The blocks ensure that $R_n(a,b)$ is well defined,
-and $|R_n(a,b)|\le m(n)$.
+Suppose towards a contradiction that $X$ is uncountable and admits such a winning strategy on an eventually forgetting schedule $S$. Partition $\N$ into consecutive nonempty finite blocks $B_j = [b_j, b_{j+1}) \cap \N$ exactly as in the proof of \cref{prop:blocks}, so that $S(n) \subseteq B_0$ for $n \in B_0$ and $S(n) \subseteq B_{j-1} \cup B_j$ for $j > 0$ and $n \in B_j$. Unlike in \cref{prop:blocks}, we retain the individual responses at each $n \in B_j$ separately so as to preserve their cardinality bounds $m(n)$.
 
-On the set of finite subsets of $X$ take an ultrafilter $\ultra$
-containing every tail $\{b:c\subseteq b\}$ for $c$ finite. Such an
-ultrafilter exists since finite intersections of tails are tails.
-Call a condition on $b$ \emph{large} if the set of $b$ satisfying it
-belongs to $\ultra$. Large conditions are closed under finite
-conjunction, and for every condition exactly one of it and its
-negation is large. Define
+For each finite subset $b \subseteq X$, define the family
+\[
+  \cov(b) = \{X \setminus (b \setminus \{x\}) : x \in X\}.
+\]
+Because $X$ is $T_1$ and $b \setminus \{x\}$ is finite, every member of $\cov(b)$ is open; since $x \in X \setminus (b \setminus \{x\})$ and $X$ is nonempty, $\cov(b)$ is a nonempty open cover of $X$. Moreover, each member $X \setminus (b \setminus \{x\})$ intersects $b$ in at most one point (namely $\{x\}$ if $x \in b$, and $\emptyset$ if $x \notin b$).
+
+Fix $j \in \N$ and $n \in B_j$. If $\onep$ plays $\cov(b)$ throughout block $B_j$ and (when $j > 0$) played $\cov(a)$ throughout block $B_{j-1}$, then the strategy's response at inning $n$ depends only on $n$, $a$ (ignored when $j = 0$), and $b$. Let $R_n(a, b) \subseteq b$ denote the set of points of $b$ covered by the response at inning $n$. Since the response contains at most $m(n)$ members of $\cov(b)$ and each member meets $b$ in at most one point, we have $|R_n(a, b)| \le m(n)$.
+
+Let $[X]^{<\omega}$ be the set of finite subsets of $X$. The tails $\{b \in [X]^{<\omega} : c \subseteq b\}$ ($c \in [X]^{<\omega}$) have the finite intersection property, so they extend to an ultrafilter $\ultra$ on $[X]^{<\omega}$. Call a predicate on $[X]^{<\omega}$ \emph{large} if the set of finite subsets satisfying it belongs to $\ultra$. Large predicates are closed under finite conjunctions, and for every predicate either it or its negation is large. For each $n \in \N$ and $a \in [X]^{<\omega}$, define
 \begin{align*}
- E_n(a)&=\{x:x\in R_n(a,b)\text{ for a large set of }b\},\\
- D_n&=\{x:x\in E_n(a)\text{ for a large set of }a\}.
+  E_n(a) &= \{x \in X : x \in R_n(a, b) \text{ for a large set of } b\}, \\
+  D_n    &= \{x \in X : x \in E_n(a) \text{ for a large set of } a\}.
 \end{align*}
-Both sets have size at most $m(n)$. Indeed, $m(n)+1$ distinct points
-in $E_n(a)$ would belong simultaneously to some $R_n(a,b)$.
-The second bound follows by the same argument.
+We claim that $|E_n(a)| \le m(n)$ and $|D_n| \le m(n)$. Indeed, if $x_0, \dots, x_{m(n)}$ were $m(n)+1$ distinct points in $E_n(a)$, then the finite intersection $\bigcap_{k=0}^{m(n)} \{b \in [X]^{<\omega} : x_k \in R_n(a, b)\}$ would belong to $\ultra$ and hence be nonempty, yielding some $b$ with $|R_n(a, b)| \ge m(n)+1$, a contradiction. The same argument shows $|D_n| \le m(n)$.
 
-Fix $x\notin\bigcup_n D_n$. Choose an initial dummy $a$ with
-$x\notin E_n(a)$ for every $n\in B_0$. These are finitely many large
-conditions. Entering $B_j$ with $x\notin E_n(a)$ for $n\in B_j$,
-choose $b$ satisfying
+Since $\bigcup_{n \in \N} D_n$ is countable and $X$ is uncountable, we may fix a point $x \in X \setminus \bigcup_{n \in \N} D_n$. For each $n \in \N$, the condition $x \notin E_n(a)$ is large in $a$. Because $B_0$ is finite, we can choose an initial dummy set $a_{-1} \in [X]^{<\omega}$ such that $x \notin E_n(a_{-1})$ for all $n \in B_0$. Recursively construct a sequence $(a_j)_{j \in \N}$ in $[X]^{<\omega}$ maintaining the invariant that $x \notin E_n(a_{j-1})$ for every $n \in B_j$: given $a_{j-1}$, the conditions
 \[
-     x\in b,\qquad x\notin R_n(a,b)\quad(n\in B_j),\qquad
-     x\notin E_n(b)\quad(n\in B_{j+1}).
+  x \in b, \qquad
+  x \notin R_n(a_{j-1}, b) \;\; (n \in B_j), \qquad
+  x \notin E_n(b) \;\; (n \in B_{j+1})
 \]
-Again these are finitely many large conditions. Play $\cov(b)$
-throughout this block and use $b$ as the predecessor for the next.
-The resulting play misses $x$ in every inning.
+are finitely many large conditions on $b$ (the first is the tail $\{b : \{x\} \subseteq b\}$, the second holds because $x \notin E_n(a_{j-1})$, and the third because $x \notin D_n$), so we may choose $a_j = b \in [X]^{<\omega}$ satisfying all of them. Now let $\onep$ play $\cov(a_j)$ throughout each block $B_j$. At every inning $n \in B_j$, we have $x \in a_j$ and $x \notin R_n(a_{j-1}, a_j)$, so the strategy's response at inning $n$ does not cover $x$. Thus the play misses $x$ in every inning, contradicting that the strategy wins.
 
-Conversely, enumerate a nonempty countable space with repetitions
-if needed, and in inning $n$ cover its $n$th point. On the empty
-space take any member of the nonempty cover.
+Conversely, suppose $X$ is countable. If $X = \emptyset$, selecting any single member of the nonempty cover at each inning wins. If $X$ is nonempty, fix a surjection $n \mapsto x_n$ from $\N$ onto $X$; the Markov Rothberger strategy that selects a member of $\cov_n$ containing $x_n$ at inning $n$ covers $X$.
 \end{proof}
 
-\section{Two consecutive covers}
+\section{Two consecutive covers on the Fortissimo space and its square}\label{sec:consecutive}
 
-We first give the positive half for one factor. We use the
-almost-compatible functions of Scheepers \cite{S}, as in the
-application to the Menger game by Clontz \cite{C,CD}.
-Here is a direct construction of the functions needed.
+We now establish the separation between $L$ and $L^2$ for $2$-Markov Menger strategies.
+
+\subsection{A \texorpdfstring{$2$-Markov}{2-Markov} Menger strategy on \texorpdfstring{$L$}{L}}
+
+Our positive result on $L = L(\omega_1)$ relies on the almost-compatible functions of Scheepers~\cite{S}, following the application to limited-information Menger strategies by Clontz~\cite{C} and Clontz and Dow~\cite{CD}. We include a self-contained recursive construction of the family of rank functions needed.
 
 \begin{lemma}\label{lem:ranks}
-There is a family of maps $f_a:a\to\N$ for $a<\omega_1$ with finite
-sublevel sets such that for $b<a$ the functions $f_a$ and $f_b$
-disagree at only finitely many ordinals below $b$.
+There exists a family of functions $f_a : a \to \N$ ($a < \omega_1$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $a < \omega_1$ and every $N \in \N$, the sublevel set $\{\gamma < a : f_a(\gamma) \le N\}$ is finite;
+  \item for all $b < a < \omega_1$, the set $\{\gamma < b : f_a(\gamma) \neq f_b(\gamma)\}$ is finite.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For $a>0$ fix a sequence $c_a$ enumerating all ordinals below $a$,
-allowing repetitions. Extend each $f_a$ by zero off its domain.
-For $\gamma<a$, let $j$ be least with $\gamma\le c_a(j)$ and put
+We construct $f_a$ by transfinite recursion on $a < \omega_1$, extending each $f_b$ ($b < a$) by $0$ outside its domain $b$ for notational convenience. At $a = 0$, $f_0$ is the empty function. For $0 < a < \omega_1$, fix a surjection $c_a : \N \to a$ enumerating all ordinals below $a$ (allowing repetitions). For each $\gamma < a$, let $j = j_a(\gamma)$ be the least natural number with $\gamma \le c_a(j)$ (which exists since $c_a$ is surjective), and set
 \[
-                f_a(\gamma)=\max\{j,f_{c_a(j)}(\gamma)\}.
+  f_a(\gamma) = \max\{j, f_{c_a(j)}(\gamma)\}.
 \]
-This is a recursion on $a$. Prove the two assertions together by
-induction. They are vacuous at zero. If $f_a(\gamma)\le N$, then
-$j\le N$ and either $\gamma=c_a(j)$ or $\gamma$ belongs to the
-$N$-sublevel set of $f_{c_a(j)}$ on its domain. This gives a finite
-union of finite sets.
 
-Fix $b<a$ and choose $J$ with $c_a(J)=b$. For every $\gamma<b$ we
-have $j\le J$. For each candidate $j$ omit the endpoint $c_a(j)$,
-the $j$-sublevel set of $f_{c_a(j)}$ on its domain, and all
-disagreements between $f_{c_a(j)}$ and $f_b$ on their common domain.
-The last set is finite by induction, comparing the two ordinals in
-whichever order applies. Off these finitely many exceptions the
-maximum returns $f_{c_a(j)}(\gamma)=f_b(\gamma)$.
+We verify~(i) and~(ii) simultaneously by transfinite induction on $a < \omega_1$; both are vacuous at $a = 0$. Suppose~(i) and~(ii) hold below $a$. For~(i), fix $N \in \N$. If $\gamma < a$ satisfies $f_a(\gamma) \le N$, then $j = j_a(\gamma) \le N$ and either $\gamma = c_a(j)$ or $\gamma < c_a(j)$ with $f_{c_a(j)}(\gamma) \le N$. Thus
+\[
+  \{\gamma < a : f_a(\gamma) \le N\} \subseteq \bigcup_{j \le N} \bigl(\{c_a(j)\} \cup \{\gamma < c_a(j) : f_{c_a(j)}(\gamma) \le N\}\bigr),
+\]
+which is a finite union of finite sets by the inductive hypothesis.
+
+For~(ii), fix $b < a$ and choose $J \in \N$ with $c_a(J) = b$. For every $\gamma < b$, we have $\gamma < c_a(J)$ and hence $j_a(\gamma) \le J$. For each $j \le J$, the set
+\[
+  F_j = \{c_a(j)\} \cup \{\gamma < c_a(j) : f_{c_a(j)}(\gamma) \le j\} \cup \{\gamma < \min(c_a(j), b) : f_{c_a(j)}(\gamma) \neq f_b(\gamma)\}
+\]
+is finite: the second term is finite by~(i), and the third is finite by~(ii) applied to the pair $c_a(j), b < a$ (in whichever order they lie, or trivially empty if $c_a(j) = b$). Let $\gamma < b$ lie outside the finite set $\bigcup_{j \le J} F_j$, and put $j = j_a(\gamma) \le J$. Since $\gamma \notin F_j$, we have $\gamma \neq c_a(j)$ (so $\gamma < c_a(j)$, whence $\gamma < \min(c_a(j), b)$), $f_{c_a(j)}(\gamma) > j$, and $f_{c_a(j)}(\gamma) = f_b(\gamma)$. Therefore $f_a(\gamma) = \max\{j, f_{c_a(j)}(\gamma)\} = f_{c_a(j)}(\gamma) = f_b(\gamma)$, completing the induction.
 \end{proof}
 
 \begin{proposition}\label{prop:one}
-On $L$, $\twop$ has a 2-Markov Menger win.
+On $L = L(\omega_1)$, $\twop$ has a $2$-Markov winning strategy in the Menger game.
 \end{proposition}
 
 \begin{proof}
-For each cover $\cov$ fix a member containing $\infty$ and a countable
-ordinal $a(\cov)$ strictly above every point it misses. Here and below
-we use that countably many countable ordinals have a countable strict
-upper bound, by taking the union of their successors.
-In inning $n$ choose this member and cover, by one additional choice
-apiece, all ordinals below $a_n=a(\cov_n)$ having $f_{a_n}$-value
-at most $n$. For $n>0$ also cover all disagreements of $f_{a_n}$ and
-$f_{a_{n-1}}$ on their common domain. These are finite requests by
-\cref{lem:ranks}. Fix all choices as functions of the input data.
+For each open cover $\cov$ of $L$, fix a member $U(\cov) \in \cov$ containing $\infty$. Because $L \setminus U(\cov)$ is a countable subset of $\omega_1$, we may fix a countable ordinal $a(\cov) < \omega_1$ strictly above every ordinal in $L \setminus U(\cov)$ (for instance, the supremum of the successors of the omitted ordinals). Throughout this paper we repeatedly use the fact that every countable subset of $\omega_1$ has a strict upper bound in $\omega_1$.
 
-A point missed forever would be an ordinal $\gamma<a_n$ for every
-$n$. Its successive ranks would agree, since every disagreement was
-covered. In the inning indexed by that constant rank it must be covered.
+Let $(f_a)_{a < \omega_1}$ be the family of functions from \cref{lem:ranks}. At inning $n$, writing $a_n = a(\cov_n)$, $\twop$ selects $U(\cov_n)$ together with one member of $\cov_n$ covering each ordinal in the set
+\[
+  \{\gamma < a_n : f_{a_n}(\gamma) \le n\},
+\]
+and when $n > 0$ also one member of $\cov_n$ covering each ordinal in
+\[
+  \{\gamma < \min(a_{n-1}, a_n) : f_{a_n}(\gamma) \neq f_{a_{n-1}}(\gamma)\}.
+\]
+By \cref{lem:ranks}, both sets are finite, and fixing the witnessing choices as functions of $\cov_n$ and the ordinal yields a valid $2$-Markov strategy.
+
+To see that this strategy wins, suppose towards a contradiction that a point $x \in L$ is missed in every inning of a play $(\cov_n)_{n \in \N}$. Since $\infty \in U(\cov_n)$, we have $x \in \omega_1$, and since $U(\cov_n)$ contains every ordinal $\ge a_n$, we must have $x < a_n$ for all $n \in \N$. Because every disagreement between $f_{a_{n-1}}$ and $f_{a_n}$ on their common domain is covered at inning $n$, the sequence $n \mapsto f_{a_n}(x)$ is constant, say equal to $N \in \N$. Then at inning $N$ we have $f_{a_N}(x) = N$, so $x$ is covered at inning $N$, a contradiction.
 \end{proof}
 
-By \cref{thm:bounded}, in any such winning strategy there must be
-some inning in which the size of the response has no uniform finite
-bound over plays. Indeed $L$ is uncountable and $T_1$, since the
-complement of every singleton is open.
+\begin{remark}\label{rem:unbounded-one}
+Because $L$ is uncountable and $T_1$ (the complement of every singleton is open), \cref{thm:bounded} implies that in every $2$-Markov Menger winning strategy on $L$ there must exist an inning $n \in \N$ for which the number of sets selected at inning $n$ has no uniform finite bound across all plays.
+\end{remark}
 
-\subsection*{Alternating thresholds on the square}
-Write $T_a=\{\infty\}\cup\{\gamma<\omega_1:\gamma\ge a\}$.
-The open partition at threshold $a$ consists of the sets
-\[
-    T_a\times L,\qquad
-    \{i\}\times T_a\quad(i<a),\qquad
-    \{(i,j)\}\quad(i,j<a).
-\]
-For fixed $i<a$, the point $(i,j)$ lies in the tail of its row when
-$j\ge a$ and stands alone when $j<a$. We will force a proposed
-strategy to miss these two kinds of sets in alternate innings.
+\subsection{Obstruction on the square and higher powers}
 
-For a cofinal $P\subseteq\omega_1$ and a family of finite sets
-$H(b)\subseteq\omega_1$ indexed by $b\in P$, put
+To refute $2$-Markov Menger strategies on $L^2$, we restrict $\onep$'s moves to a canonical one-parameter family of open partitions. For each $a < \omega_1$, write
 \[
-   e_P(H)=\{i:\text{for some }c<\omega_1,\,
-                      i\in H(b)\text{ for every }b\in P,\ b>c\}.
+  T_a = \{\infty\} \cup \{\gamma < \omega_1 : \gamma \ge a\},
 \]
-Cofinality means there are members above every countable ordinal.
-Write $e$ when $P=\omega_1$.
+which is an open neighbourhood of $\infty$ in $L$. The \emph{canonical open partition of $L^2$ at threshold $a$} is the open cover
+\[
+  \mathcal{P}(a) = \{T_a \times L\} \cup \bigl\{\{r\} \times T_a : r < a\bigr\} \cup \bigl\{\{(r, s)\} : r, s < a\bigr\}.
+\]
+Its members are pairwise disjoint and open in $L^2$. Notice that for any pair of countable ordinals $i < j$:
+\begin{itemize}
+  \item if $i < a \le j$, the unique member of $\mathcal{P}(a)$ containing $(i, j)$ is the row tail $\{i\} \times T_a$;
+  \item if $i < j < a$, the unique member of $\mathcal{P}(a)$ containing $(i, j)$ is the singleton $\{(i, j)\}$.
+\end{itemize}
+Our strategy for $\onep$ will alternate between low thresholds $\alpha_k$ and high thresholds $\beta_k$ satisfying $i < \alpha_k < j < \beta_k$, forcing any candidate $2$-Markov strategy to miss both $\{(i, j)\}$ at even innings and $\{i\} \times T_{\alpha_k}$ at odd innings.
+
+A subset $P \subseteq \omega_1$ is \emph{cofinal} if for every $c < \omega_1$ there exists $b \in P$ with $b > c$. Given a cofinal set $P \subseteq \omega_1$ and a family of finite subsets $H(b) \subseteq \omega_1$ ($b \in P$), define its set of \emph{eventual members} by
+\[
+  e_P(H) = \{i < \omega_1 : \exists c < \omega_1,\; \forall b \in P,\; b > c \implies i \in H(b)\}.
+\]
+When $P = \omega_1$, we write simply $e(H)$.
 
 \begin{lemma}\label{lem:eventual}
-The set $e_P(H)$ is finite. For countably many such families, even
-on different cofinal sets, one can choose an ordinal as large as
-desired which each family omits at cofinally many indices.
+For every cofinal set $P \subseteq \omega_1$ and every family $(H(b))_{b \in P}$ of finite subsets of $\omega_1$, the set $e_P(H)$ is finite. Moreover, given countably many such families $(H_k(b))_{b \in P_k}$ ($k \in \N$) on possibly distinct cofinal sets $P_k \subseteq \omega_1$, and any bound $\gamma_0 < \omega_1$, there exists an ordinal $i > \gamma_0$ such that $\{b \in P_k : i \notin H_k(b)\}$ is cofinal in $\omega_1$ for every $k \in \N$.
 \end{lemma}
 
 \begin{proof}
-If $e_P(H)$ were infinite, choose countably many distinct members.
-Take $b\in P$ above all their witnessing thresholds. Then $H(b)$
-contains them all, a contradiction. For the second assertion choose
-an ordinal $i$ above the union of the countably many finite sets of
-eventual members. If one of the families included $i$ at every index
-above some bound then $i$ would be an eventual member of that family.
+If $e_P(H)$ were infinite, we could choose countably many distinct ordinals $i_0, i_1, \dots \in e_P(H)$ with witnessing bounds $c_0, c_1, \dots < \omega_1$. Since $P$ is cofinal and $\{c_m : m \in \N\}$ is bounded in $\omega_1$, there exists $b \in P$ strictly above every $c_m$. Then $H(b)$ contains all $i_m$, contradicting finiteness of $H(b)$.
+
+For the second assertion, the union $\bigcup_{k \in \N} e_{P_k}(H_k)$ is a countable union of finite sets, hence countable, so we can choose $i < \omega_1$ strictly above $\gamma_0$ and outside $\bigcup_{k \in \N} e_{P_k}(H_k)$. For each $k \in \N$, since $i \notin e_{P_k}(H_k)$, there is no $c < \omega_1$ above which $i$ belongs to every $H_k(b)$ ($b \in P_k$), meaning precisely that $\{b \in P_k : i \notin H_k(b)\}$ is cofinal in $\omega_1$.
 \end{proof}
 
 \begin{theorem}\label{thm:square}
-There is no 2-Markov Menger win for $\twop$ on $L^2$.
+In the Menger game on $L^2$, $\twop$ has no $2$-Markov winning strategy.
 \end{theorem}
 
 \begin{proof}
-Test any proposed strategy only on these partitions. Let $R_n(a,b)$
-denote the selected family when the preceding threshold is $a$ and
-the current one is $b$. At inning zero the first argument has no
-effect. We seek a play with thresholds
+Suppose towards a contradiction that $\twop$ has a $2$-Markov winning strategy in the Menger game on $L^2$. We test it only against covers of the form $\mathcal{P}(t)$. For each $n \in \N$ and $a, b < \omega_1$, let $R_n(a, b) \subseteq \mathcal{P}(b)$ denote the finite subfamily selected by the strategy at inning $n$ when the preceding cover is $\mathcal{P}(a)$ and the current cover is $\mathcal{P}(b)$ (at $n = 0$, the first argument has no effect). We construct ordinals $i, j < \omega_1$ and sequences $(\alpha_k)_{k \in \N}, (\beta_k)_{k \in \N}$ in $\omega_1$ satisfying
 \[
-             \beta_0,\alpha_0,\beta_1,\alpha_1,\ldots,
-        \qquad i<\alpha_k<j<\beta_k\quad(k\in\N)
+  i < \alpha_k < j < \beta_k \qquad (k \in \N)
 \]
-missing $(i,j)$.
+such that playing $\mathcal{P}(\beta_0), \mathcal{P}(\alpha_0), \mathcal{P}(\beta_1), \mathcal{P}(\alpha_1), \dots$ causes the strategy to miss $(i, j)$ at every inning.
 
-Work first on the odd innings. For each potential low threshold $a$
-define
+Consider first the odd innings $2k + 1$ ($k \in \N$). For each $a, b < \omega_1$, define the finite set
 \[
-   H_k(a,b)=\{r<a:\{r\}\times T_a\in R_{2k+1}(b,a)\},
-   \qquad E_k(a)=e\bigl(b\mapsto H_k(a,b)\bigr).
+  H_k(a, b) = \bigl\{r < a : \{r\} \times T_a \in R_{2k+1}(b, a)\bigr\},
 \]
-Each $H_k(a,b)$ is finite, so each $E_k(a)$ is finite.
-Apply \cref{lem:eventual} to the countably many families
-$a\mapsto E_k(a)$. Obtain a common $i$ and choose $\alpha_k>i$
-with $i\notin E_k(\alpha_k)$. Thus
+and set $E_k(a) = e\bigl(b \mapsto H_k(a, b)\bigr)$. By \cref{lem:eventual}, each $E_k(a)$ is finite. Applying the second part of \cref{lem:eventual} to the countably many families $(a \mapsto E_k(a))_{k \in \N}$ on $\omega_1$, we obtain an ordinal $i < \omega_1$ such that $\{a < \omega_1 : i \notin E_k(a)\}$ is cofinal for every $k \in \N$. For each $k \in \N$, choose $\alpha_k > i$ with $i \notin E_k(\alpha_k)$. By definition of $E_k(\alpha_k)$, the set
 \[
-              P_k=\{b:i\notin H_k(\alpha_k,b)\}
+  P_k = \{b < \omega_1 : i \notin H_k(\alpha_k, b)\}
 \]
-is cofinal for every $k$. Any $\beta_k\in P_k$ already guarantees
-that the following odd inning misses the tail of row $i$.
+is cofinal in $\omega_1$ for every $k \in \N$. Any choice of $\beta_k \in P_k$ ensures that the row tail $\{i\} \times T_{\alpha_k}$ is omitted from $R_{2k+1}(\beta_k, \alpha_k)$.
 
-Now the preceding thresholds for the even innings have been fixed.
-Set $\alpha_{-1}=\alpha_0$ as a dummy and, for $b\in P_k$, put
+With the odd-inning thresholds $(\alpha_k)_{k \in \N}$ now fixed, turn to the even innings $2k$ ($k \in \N$). Put $\alpha_{-1} = \alpha_0$ as a dummy predecessor for $k = 0$, and for each $k \in \N$ and $b \in P_k$ define the finite set
 \[
-      G_k(b)=\{s<b:\{(i,s)\}\in R_{2k}(\alpha_{k-1},b)\}.
+  G_k(b) = \bigl\{s < b : \{(i, s)\} \in R_{2k}(\alpha_{k-1}, b)\bigr\}.
 \]
-Apply \cref{lem:eventual} again, this time to $G_k$ on $P_k$.
-Choose $j$ above every $\alpha_k$ and outside every $e_{P_k}(G_k)$.
-For each $k$ take $\beta_k\in P_k$ above $j$ with
-$j\notin G_k(\beta_k)$. In the even innings the only set containing
-$(i,j)$ is the omitted singleton. In the odd innings it is the
-omitted row tail. This defeats the strategy.
+Let $\gamma_0 < \omega_1$ be a strict upper bound for $\{\alpha_k : k \in \N\}$. Applying the second part of \cref{lem:eventual} to the families $(G_k(b))_{b \in P_k}$ ($k \in \N$), we find $j > \gamma_0$ such that $\{b \in P_k : j \notin G_k(b)\}$ is cofinal in $\omega_1$ for every $k \in \N$. In particular, for each $k \in \N$ we may choose $\beta_k \in P_k$ with $\beta_k > j$ and $j \notin G_k(\beta_k)$.
+
+Now consider the play $\mathcal{P}(\beta_0), \mathcal{P}(\alpha_0), \mathcal{P}(\beta_1), \mathcal{P}(\alpha_1), \dots$. Since $i < \alpha_k < j < \beta_k$ for all $k \in \N$, the unique member of $\mathcal{P}(\beta_k)$ containing $(i, j)$ is $\{(i, j)\}$, which is omitted at inning $2k$ because $j \notin G_k(\beta_k)$, while the unique member of $\mathcal{P}(\alpha_k)$ containing $(i, j)$ is $\{i\} \times T_{\alpha_k}$, which is omitted at inning $2k+1$ because $\beta_k \in P_k$. Hence $(i, j)$ is never covered, contradicting that the strategy wins.
 \end{proof}
 
-A continuous surjection carries Markov and 2-Markov Menger wins to
-the image with the same information. Pull covers back, play the strategy, and
-for each selection return a member with that inverse image. Every
-point of the image has a preimage, so the replies cover the image.
-In particular, projecting a power to two coordinates gives the same
-obstruction. More generally, for uncountable $A$ identify a subset
-of $A$ with $\omega_1$ and send the remaining points and $\infty$
-to $\infty$. This surjects $L(A)$ continuously onto $L$, since
-preimages of open sets away from $\infty$ are open and preimages
-of neighbourhoods of $\infty$ have countable complement.
-Consequently \cref{thm:square,prop:blocks} rule out Menger wins
-eventually forgetting each cover on every power of $L(A)$ with at
-least two factors.
-
-\section{From products to two prescribed covers}
-
-The first step is a product strategy for which the number of covers
-consulted grows with the dimension. We will use this result to
-obtain a countable subfamily from a suitable open refinement.
-
-\begin{proposition}\label{prop:product}
-Suppose $X=\prod_{r<d} X_r$ with $d$ finite. In each $X_r$ let $p_r$
-be a point all of whose open neighbourhoods have countable complement.
-There is a Rothberger win for $\twop$ using at most $d+1$ covers
-per inning, with indices prescribed solely by $d$ and the inning.
-\end{proposition}
-
-\begin{proof}
-More generally, aim to cover a slice with $h$ free coordinates and
-all others fixed. With no free coordinate cover the specified point
-at every inning. Otherwise, in the first inning cover the point of
-the slice having $p_r$ in each free coordinate. Fix a basic open
-box about that point inside the selected member. A point of the
-slice outside this box fails some free coordinate condition.
-For each free coordinate $r$ and each value outside its box factor,
-fixing that coordinate to the value gives a slice with $h-1$ free
-coordinates. Countably many such slices suffice.
-
-List the slices using the first cover alone. Assign the $i$th
-slice the innings $1+\pair{i}{j}$ in increasing order of $j$.
-On them play the inductive strategy in local inning numbers,
-choosing arbitrarily on any unused subsequence. This covers all
-points missed initially. To implement the prescription, consult
-the first cover to recover the slice, then the at most $h$ covers
-prescribed by the inductive schedule translated to this subsequence.
-All choices, including the box and the listing, are fixed functions
-of their inputs. The schedule thus depends only on $h$ and the
-inning number. Take $h=d$.
-\end{proof}
-
-\begin{lemma}\label{lem:tuples}
-If $\twop$ has a full-information Rothberger win on every finite
-power of $X$, then $\twop$ has a full-information single-choice
-win for finite targets on $X$. This holds also for compact targets
-if every compact subset of $X$ is finite.
-\end{lemma}
-
-\begin{proof}
-For each $m$ use innings $\pair{m}{j}$ to play on $X^m$, presenting
-the ordinary cover $\{U^m:U\in\cov_{\pair{m}{j}}\}$. It covers
-because every tuple has finite range. Lift each response to a
-member $U$ of the original cover. Every finite subset is the range
-of some tuple and is therefore contained in one selected $U$.
-The empty tuple can be used for the empty set. Under the additional
-hypothesis the finite and compact target families coincide.
-\end{proof}
-
-Every compact subset of $L(A)$ is finite. Otherwise take countably
-many distinct isolated points in it. Their complement together with
-their singletons gives an open cover with no finite subcover of that
-subset. Every compact subset of a finite product of spaces with this
-property is itself finite, since its coordinate projections are
-finite. Thus \cref{prop:product,lem:tuples} give full-information
-single-choice wins in all three games on every finite power of
-$L(A)$. In particular every legal cover there has a countable
-subfamily covering the targets, by repeating that cover.
-
-\subsection*{A single ordinal for a whole cover}
-Now fix a finite power $X=L^d$ and one of the three target families.
-For $a<\omega_1$ and $y\in X$, let $B_a(y)$ consist of all tuples
-obtained by replacing any of the $\infty$ entries of $y$ by ordinals
-at least $a$. This includes $y$ itself. Increasing $a$ shrinks
-$B_a(y)$.
-
-\begin{lemma}\label{lem:cut}
-For every legal cover $\cov$ one can fix a countable ordinal
-$a(\cov)$ such that for each target $T$ some $U\in\cov$ contains
-$\bigcup_{y\in T}B_{a(\cov)}(y)$.
-\end{lemma}
-
-\begin{proof}
-Let $\mathcal W$ consist of all open $V$ for which some $U\in\cov$
-and some $a<\omega_1$ satisfy $B_a(y)\subseteq U$ for all $y\in V$.
-We show this is a legal cover. Choose $U\in\cov$ containing a given
-target. Around each point of that target take a basic open box
-inside $U$. For each box, bound strictly all ordinals omitted by any
-of its factors containing $\infty$. There are only countably many.
-Replacing $\infty$ entries of any point of the box by ordinals at
-or above this bound leaves it inside the box. All targets are finite,
-so one bound works for all these boxes and their union belongs to
-$\mathcal W$. For the empty target use the empty open set.
-Also, each such $V$ is contained in its witnessing $U$, so the
-whole space is excluded when required.
-
-Choose a countable subfamily of $\mathcal W$ still covering the
-targets, as above. Bound the witnessing ordinals of its members by
-a single countable ordinal $a(\cov)$. The witnessing $U$ of any
-member containing a given target works for that target.
-\end{proof}
-
-\begin{theorem}\label{thm:pair}
-For each finite $d$ and each of the three target families on $L^d$,
-$\twop$ wins with a single choice at inning $\pair{i}{j}$ using
-only that inning number, the current cover and cover $i$.
-\end{theorem}
-
-\begin{proof}
-For each $a<\omega_1$ list all finite subsets of
-$(a\cup\{\infty\})^d$ as $T_{a,j}$, $j\in\N$, allowing repetition.
-This is possible since $a$ is countable. Let $\tau_a$ replace every
-ordinal entry at least $a$ by $\infty$, leaving all other entries
-unchanged.
-
-Put $a_n=a(\cov_n)$. In inning $n=\pair{i}{j}$ consult $\cov_i$
-to read off $T_{a_i,j}$. If it is a target, select a member of
-$\cov_n$ containing
-\[
-                   \bigcup_{y\in T_{a_i,j}} B_{a_n}(y)
-\]
-by \cref{lem:cut}. Otherwise choose any member. Fix these choices
-once for each possible input. Even when $i=n$ this makes sense,
-since the input is a cover and no previous response is needed.
-
-To verify the strategy, fix a target $T$ and consider the sets
-\[
-      P_i=\{(x,r)\in T\times\{0,\ldots,d-1\}: x_r
-                     \text{ is an ordinal below }a_i\}.
-\]
-They are linearly ordered by inclusion and are subsets of a finite
-set. Choose $i$ with $P_i$ largest. There need be no largest $a_i$.
-Every ordinal erased from a tuple of $T$ by $\tau_{a_i}$ is at
-least $a_n$ for \emph{every} $n$, since otherwise its position would
-belong to $P_n$ but not $P_i$. The image $\tau_{a_i}[T]$ is again a
-target, say $T_{a_i,j}$. At $n=\pair{i}{j}$ each $x\in T$ belongs
-to $B_{a_n}(\tau_{a_i}(x))$, hence to the selected member.
-Only the verification uses the complete play to find $i$.
-\end{proof}
-
-This proves the remaining assertion of \cref{thm:main}.
-
-\section{Why larger targets already cost memory on one factor}
-
-We give two general transfers. They account for the remaining entries
-of the table. No separation axiom is needed.
-
-\begin{lemma}\label{lem:tube}
-If $K\subseteq X$ is compact, $d$ is finite and $W$ is open in
-$X^d$ with $K^d\subseteq W$, there is an open $U\supseteq K$ with
-$U^d\subseteq W$.
-\end{lemma}
-
-\begin{proof}
-We use the elementary tube argument. Given compact sets $C,D$ and
-an open neighbourhood of $C\times D$, fix $c\in C$ and take open
-rectangles inside the neighbourhood covering $\{c\}\times D$,
-all containing $c$ in their first factor. Take finitely many by
-compactness of $D$. Intersect their first factors and unite their
-second factors to get a rectangle about $\{c\}\times D$. Finitely
-many of the resulting first factors cover $C$. Their union times
-the intersection of the corresponding second factors is the desired
-rectangle about $C\times D$. The same finite selections show that
-$C\times D$ is compact, by starting with rectangles refining an
-arbitrary open cover and keeping track of their finitely many
-original members.
-
-For the assertion take $U=\varnothing$ if $K=\varnothing$ and
-$U=X$ if $d=0$. Otherwise proceed by induction on $d$, starting with
-$U=W$ when $d=1$ under the natural identification. Apply the
-rectangle argument to $K^{d-1}\times K$. Inside the resulting
-first factor choose $V^{d-1}$ by induction. Intersect $V$ with the
-second factor to obtain $U$.
-\end{proof}
-
-\begin{proposition}\label{prop:lift}
-For finite or compact targets, a winning strategy for $\twop$ on
-$X$ transfers to every finite power $X^d$ with the same schedule
-and the same choice rule, single or finite.
-\end{proposition}
-
-\begin{proof}
-To each cover $\mathcal W$ of the power associate the family
-\[
-          \cov=\{U\subseteq X:U\text{ open and }
-                    U^d\subseteq W\text{ for some }W\in\mathcal W\}.
-\]
-If $K$ is a target in $X$, then $K^d$ is one in $X^d$.
-Some $W\in\mathcal W$ contains it, and \cref{lem:tube} gives a
-member of $\cov$ containing $K$. This includes the empty target.
-Also $X\notin\cov$, since $X^d\notin\mathcal W$.
-Play the given strategy on these associated covers and lift each
-selection to a fixed witnessing $W$. Both transformations are local
-to the current cover. For a target in $X^d$ the union of its
-coordinate projections is a target in $X$, by finiteness of $d$
-and continuity of the projections. When a selected $U$ contains
-this union, the corresponding $W$ contains the original target.
-\end{proof}
-
-\begin{lemma}\label{lem:points}
-A finite-choice win for finite or compact targets implies a Menger
-win with the same Markov, 2-Markov or full-information restriction.
-\end{lemma}
-
-\begin{proof}
-If every ordinary open cover has a finite subcover, take such a
-subcover at each inning. Otherwise fix an ordinary cover with no
-finite subcover. For any such cover its family of finite unions
-is legal in either target game. It omits $X$ and contains a
-neighbourhood of every compact set. Simulate the target strategy
-on these families. At innings whose ordinary cover has a finite
-subcover use the fixed cover's family in the simulation and play
-a finite subcover in the actual game. Elsewhere expand the finitely
-many selected unions into finitely many original members.
-All representations are fixed in advance. The first occurrence of
-a finite subcover guarantees success, and if there is none the
-simulation covers every singleton.
-\end{proof}
-
-\begin{corollary}\label{cor:large}
-For uncountable $A$, even on $L(A)$ alone, neither the finite-target
-nor the compact-target game has a finite-choice win for $\twop$ on
-any schedule eventually forgetting each cover. The same holds on
-every higher power of $L(A)$.
+\begin{corollary}\label{cor:higher-powers}
+For every uncountable set $A$ and every cardinal $d \ge 2$, $\twop$ has no winning strategy in the Menger game on $L(A)^d$ under any schedule that eventually forgets each cover.
 \end{corollary}
 
 \begin{proof}
-By \cref{prop:blocks} it suffices to exclude 2-Markov wins. On
-a power with at least two factors, \cref{lem:points} would contradict
-the square obstruction and its continuous-image consequence.
-A win on one factor would transfer to the square by \cref{prop:lift}.
+Observe first that if $f : X \to Y$ is a continuous surjection, then any Markov or $2$-Markov Menger winning strategy for $\twop$ on $X$ transfers to $Y$ with the same memory restriction: given covers $(\cov_n)$ of $Y$, pull each cover back to $\cov_n^* = \{f^{-1}(U) : U \in \cov_n\}$, run the strategy on $X$, and for each selected $f^{-1}(U)$ return a preassigned member $U' \in \cov_n$ with $f^{-1}(U') = f^{-1}(U)$. Since $f$ is surjective, every $y \in Y$ has a preimage $x \in X$ covered at some inning, so $y = f(x)$ is covered at the same inning.
+
+Now let $A$ be uncountable and $d \ge 2$. Choose an injection $\iota : \omega_1 \hookrightarrow A$ and define $g : L(A) \to L$ by $g(\iota(\gamma)) = \gamma$ for $\gamma < \omega_1$ and $g(x) = \infty$ for all $x \in L(A) \setminus \iota(\omega_1)$. Then $g$ is surjective and continuous: preimages of open subsets of $L$ not containing $\infty$ consist of isolated points of $L(A)$ and are therefore open, while preimages of neighbourhoods of $\infty$ in $L$ omit only countably many points of $\iota(\omega_1)$ and are therefore open neighbourhoods of $\infty$ in $L(A)$. Composing a projection $L(A)^d \to L(A)^2$ onto two distinct coordinates with $g \times g : L(A)^2 \to L^2$ yields a continuous surjection $L(A)^d \to L^2$. By \cref{prop:blocks}, any Menger win on $L(A)^d$ under an eventually forgetting schedule would induce a $2$-Markov Menger win on $L(A)^d$ and hence on $L^2$, contradicting \cref{thm:square}.
 \end{proof}
 
-For completeness, a Markov Menger win is impossible even on $L(A)$
-when $A$ is uncountable. For each $n$ take the set of points covered
-by the $n$th response for \emph{every} current cover. These sets
-cover $L(A)$, since otherwise one could choose covers independently
-to miss one point forever. Each is finite. If one contained infinitely
-many isolated points, the cover consisting of countably many of
-their singletons and the complement of those points would refute
-the guarantee. This contradicts uncountability. Projection and
-\cref{lem:points} extend the conclusion to every positive power
-and all three games. This completes the table.
+\section{A two-cover Rothberger strategy on finite powers}\label{sec:pair}
 
-\section{Infinite powers}
+We now show that keeping the memory allowance at two covers per inning while replacing consecutive access with the preassigned pairing schedule $S(\pair{i}{j}) = \{i, \pair{i}{j}\}$ yields a Rothberger win on every finite power $L^d$, for all three target families.
 
-The finiteness restriction in the winning strategy cannot be dropped
-even if all covers are known before the selections begin.
+\subsection{Product strategies and countable target-covering subfamilies}
 
-\begin{proposition}\label{prop:infinite}
-Let $I$ be infinite. If every sequence of ordinary open covers of
-$X^I$ admits finite selections whose combined family covers $X^I$,
-then $X$ is compact. Thus for infinite $A$ the space $L(A)^I$
-fails this selection property.
+We first build an auxiliary Rothberger strategy on finite products of spaces possessing a point with cocountable neighbourhoods. This strategy consults up to $d + 1$ covers per inning and will be used to extract countable target-covering subfamilies of legal covers on $L^d$.
+
+\begin{proposition}\label{prop:product}
+Let $d \in \N$, and let $X = \prod_{r < d} X_r$ be a finite product of topological spaces such that each factor $X_r$ contains a distinguished point $p_r$ every open neighbourhood of which has countable complement in $X_r$. Then $\twop$ has a winning strategy in the Rothberger game on $X$ consulting at most $d + 1$ covers per inning, at indices prescribed solely by $d$ and the inning number.
 \end{proposition}
 
 \begin{proof}
-Suppose $\cov$ is an open cover of $X$ with no finite subcover.
-Choose distinct coordinates $i_n\in I$. In inning $n$ take the
-cover by inverse images of members of $\cov$ under projection to
-$i_n$. Given any finite selections, choose a value for coordinate
-$i_n$ outside the finitely many corresponding members of $\cov$.
-These prescriptions are compatible, and $X$ is nonempty so we can
-fill any other coordinates arbitrarily. The resulting point escapes
-every selection. For infinite $A$, $L(A)$ is infinite and its
-compact subsets are finite.
+We prove by induction on $h \le d$ that for every \emph{slice} $Z \subseteq X$ defined by fixing $d - h$ coordinates and leaving $h$ coordinates free, there is a schedule $S_h$ with $|S_h(n)| \le h + 1$ (depending only on $h$ and $n$) and a strategy adhering to $S_h$ that wins the Rothberger game aimed at covering $Z$ from open covers of $X$.
+
+When $h = 0$, the slice $Z$ is a singleton $\{z\}$, and the Markov strategy ($S_0(n) = \{n\}$) that selects a member of $\cov_n$ containing $z$ at every inning wins while consulting $1 = 0 + 1$ cover.
+
+Suppose $h \ge 1$ and the claim holds for $h - 1$. Let $z^* \in Z$ be the point having $p_r$ in every free coordinate $r$ of $Z$. At inning $0$, $\twop$ selects a member $U_0 \in \cov_0$ containing $z^*$, and fixes a basic open box $B = \prod_{r < d} B_r \subseteq U_0$ with $z^* \in B$. For each free coordinate $r$ of $Z$, the set $X_r \setminus B_r$ is countable because $B_r$ is an open neighbourhood of $p_r$. Any point $x \in Z \setminus B$ satisfies $x_r \in X_r \setminus B_r$ for some free coordinate $r$, so $Z \setminus B$ is covered by the at most countable family of $(h - 1)$-free slices obtained by fixing one free coordinate $r$ to a value $v \in X_r \setminus B_r$.
+
+Using $\cov_0$ alone (fixing $U_0$, $B$, and the enumeration as functions of $\cov_0$ and $Z$), enumerate these subslices as $(Z_i)_{i \in \N}$ (allowing repetitions, or padding with arbitrary $(h - 1)$-free slices if the family is empty). Assign the $i$th subslice $Z_i$ to the infinite subsequence of innings $n_i(j) = 1 + \pair{i}{j}$ ($j \in \N$), which is strictly increasing in $j$ and pairwise disjoint across $i$. At inning $n = 1 + \pair{i}{j}$, $\twop$ consults $\cov_0$ to identify $Z_i$, and then plays the inductive $(h - 1)$-free strategy for $Z_i$ at local inning $j$ along the subsequence $(n_i(k))_{k \in \N}$, consulting the covers at indices $\{0\} \cup \{1 + \pair{i}{k} : k \in S_{h-1}(j)\}$. This set has size at most $1 + h$, depends only on $h$ and $n$, and covers every $Z_i$, hence all of $Z \setminus B$ and thus all of $Z$. Taking $h = d$ yields the proposition.
+\end{proof}
+
+\begin{lemma}\label{lem:tuples}
+If $\twop$ has a full-information winning strategy in the Rothberger game on every finite power $X^m$ ($m \in \N$), then $\twop$ has a full-information single-choice winning strategy for finite targets on $X$. If in addition every compact subset of $X$ is finite, the same holds for compact targets.
+\end{lemma}
+
+\begin{proof}
+Given a play $(\cov_n)_{n \in \N}$ of legal $\omega$-covers of $X$, partition the innings into the pairwise disjoint subsequences $n_m(j) = \pair{m}{j}$ ($m, j \in \N$). On the $m$th subsequence, simulate the Rothberger game on $X^m$ by presenting the ordinary open cover $\cov^{(m)}_j = \{U^m : U \in \cov_{\pair{m}{j}}\}$ at local inning $j$; this covers $X^m$ because every $m$-tuple has a finite range, which is contained in some $U \in \cov_{\pair{m}{j}}$ (including the empty tuple for $m = 0$). Whenever the Rothberger strategy on $X^m$ selects $W \in \cov^{(m)}_j$, let $\twop$ select a fixed witnessing $U \in \cov_{\pair{m}{j}}$ with $U^m = W$. Every finite subset $F \subseteq X$ is the range of some $m$-tuple ($m = |F|$), which is covered by some selected $U^m$ along the $m$th subsequence, so $F \subseteq U$. If every compact subset of $X$ is finite, the finite and compact target families coincide.
+\end{proof}
+
+Note that every compact subset of $L(A)$ is finite: if a subset $K \subseteq L(A)$ were infinite, it would contain a countably infinite set $C \subseteq A$ of isolated points, and the open cover $\{L(A) \setminus C\} \cup \{\{c\} : c \in C\}$ of $L(A)$ would have no finite subcover of $K$. Consequently, every compact subset of a finite product $L(A)^d$ is finite as well, since each of its coordinate projections is compact in $L(A)$ and hence finite. Applying \cref{prop:product,lem:tuples} (since finite powers of $L(A)^d$ are finite powers of $L(A)$), we obtain full-information single-choice winning strategies on $L(A)^d$ in all three target games. In particular, playing a constant sequence $(\cov, \cov, \dots)$ against such a winning strategy shows that every legal cover of $L(A)^d$ in any of the three target games admits a countable subfamily covering all targets.
+
+\subsection{Uniform thresholds and the pairing strategy}
+
+Fix a finite power $X = L^d$ ($d \in \N$) and one of the three target families (singletons, finite subsets, or compact subsets). For each countable ordinal $a < \omega_1$ and each tuple $y \in L^d$, let $B_a(y) \subseteq L^d$ consist of all tuples $x \in L^d$ obtained from $y$ by replacing some (possibly none) of the $\infty$ coordinates of $y$ with ordinals $\gamma \ge a$, while leaving all ordinal coordinates of $y$ unchanged. Thus $y \in B_a(y)$, and $a \le b$ implies $B_b(y) \subseteq B_a(y)$.
+
+\begin{lemma}\label{lem:cut}
+For every legal cover $\cov$ of $L^d$ in any of the three target games, there exists a countable ordinal $a(\cov) < \omega_1$ such that for every target $T$, some $U \in \cov$ satisfies
+\[
+  \bigcup_{y \in T} B_{a(\cov)}(y) \subseteq U.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{W}$ be the family of all open subsets $V \subseteq L^d$ for which there exist $U \in \cov$ and $a < \omega_1$ such that $B_a(y) \subseteq U$ for every $y \in V$. Note that any such $V$ satisfies $V \subseteq U$ (as $y \in B_a(y)$), so if $L^d \notin \cov$ then $L^d \notin \mathcal{W}$.
+
+We verify that $\mathcal{W}$ is a legal cover for the given target family. For the empty target (when present in the finite- or compact-target games), $\emptyset \in \mathcal{W}$ works using any $U \in \cov$ and $a = 0$ (and $\emptyset \neq L^d$ since $L^d$ is nonempty). Now let $T$ be any nonempty target, and choose $U \in \cov$ with $T \subseteq U$. For each $y \in T$, fix a basic open box $Q_y = \prod_{r < d} Q_{y, r}$ with $y \in Q_y \subseteq U$. For each coordinate $r < d$ such that $\infty \in Q_{y, r}$, the set $L \setminus Q_{y, r}$ is countable; hence we may choose a countable ordinal $a_y < \omega_1$ strictly above every ordinal omitted by $Q_{y, r}$ across all such coordinates $r < d$. Then for every $z \in Q_y$, any coordinate $r < d$ with $z_r = \infty$ satisfies $\infty \in Q_{y, r}$, so replacing $z_r$ by any ordinal $\gamma \ge a_y$ keeps the coordinate in $Q_{y, r}$. Thus $B_{a_y}(z) \subseteq Q_y \subseteq U$ for all $z \in Q_y$. Because every target $T$ is finite (as every compact subset of $L^d$ is finite), $a_T = \max_{y \in T} a_y < \omega_1$ and $V_T = \bigcup_{y \in T} Q_y$ satisfy $T \subseteq V_T$ and $B_{a_T}(z) \subseteq U$ for all $z \in V_T$, so $V_T \in \mathcal{W}$. Hence $\mathcal{W}$ is a legal cover.
+
+By the observation following \cref{lem:tuples}, $\mathcal{W}$ contains a countable subfamily $\mathcal{W}_0 \subseteq \mathcal{W}$ covering all targets. For each $V \in \mathcal{W}_0$, fix a witnessing $U_V \in \cov$ and ordinal $a_V < \omega_1$, and let $a(\cov) < \omega_1$ be a countable upper bound for $\{a_V : V \in \mathcal{W}_0\}$. Then for every target $T$, choosing $V \in \mathcal{W}_0$ with $T \subseteq V$ yields $\bigcup_{y \in T} B_{a(\cov)}(y) \subseteq \bigcup_{y \in T} B_{a_V}(y) \subseteq U_V \in \cov$.
+\end{proof}
+
+\begin{theorem}\label{thm:pair}
+For every $d \in \N$ and each of the three target families on $L^d$, $\twop$ has a single-choice winning strategy adhering to the two-cover schedule $S(\pair{i}{j}) = \{i, \pair{i}{j}\}$.
+\end{theorem}
+
+\begin{proof}
+For each $a < \omega_1$, the set $(a \cup \{\infty\})^d$ is countable, so the collection of all finite subsets of $(a \cup \{\infty\})^d$ is countable and nonempty. Fix an enumeration $(T_{a, j})_{j \in \N}$ of all finite subsets of $(a \cup \{\infty\})^d$ (allowing repetitions). For each $a < \omega_1$, define the truncation map $\tau_a : L^d \to (a \cup \{\infty\})^d$ coordinatewise by setting $(\tau_a(x))_r = \infty$ whenever $x_r$ is an ordinal $\ge a$, and $(\tau_a(x))_r = x_r$ otherwise.
+
+Fix a function $\cov \mapsto a(\cov) < \omega_1$ as in \cref{lem:cut}, and for each legal cover $\cov$ and target $T$, fix a member $W(\cov, T) \in \cov$ containing $\bigcup_{y \in T} B_{a(\cov)}(y)$. We define $\twop$'s strategy at inning $n = \pair{i}{j}$ as follows. Writing $a_i = a(\cov_i)$, $\twop$ reads $T_{a_i, j}$ from $\cov_i$ and $j$. If $T_{a_i, j}$ is a target of the game, $\twop$ selects $W(\cov_n, T_{a_i, j}) \in \cov_n$; otherwise $\twop$ selects an arbitrary fixed member of $\cov_n$. Because this rule depends only on $n$, $\cov_i$, and $\cov_n$ (even when $i = n$, since only the cover $\cov_i$ is consulted and no prior response is needed), it adheres to the schedule $S(\pair{i}{j}) = \{i, \pair{i}{j}\}$.
+
+To verify that this strategy wins against an arbitrary legal play $(\cov_n)_{n \in \N}$, let $a_n = a(\cov_n)$ and fix any target $T$ of $L^d$. Because $T$ is finite, the set $T \times \{0, \dots, d - 1\}$ is finite. For each $i \in \N$, consider the subset
+\[
+  P_i = \{(x, r) \in T \times \{0, \dots, d - 1\} : x_r \in \omega_1 \text{ and } x_r < a_i\}.
+\]
+The family $\{P_i : i \in \N\}$ consists of subsets of a finite set and is linearly ordered by inclusion (since $a_i \le a_k$ implies $P_i \subseteq P_k$). Hence there exists an index $i \in \N$ for which $P_i$ is maximal among all $P_n$ ($n \in \N$)---even if the ordinals $(a_n)_{n \in \N}$ have no maximum.
+
+Consider the truncated image $\tau_{a_i}[T] \subseteq (a_i \cup \{\infty\})^d$. It is again a target of the game (a singleton if $T$ is a singleton, and a finite---hence compact---set if $T$ is finite or compact), so $\tau_{a_i}[T] = T_{a_i, j}$ for some $j \in \N$. Set $n = \pair{i}{j}$. For every $x \in T$ and every coordinate $r < d$ where $\tau_{a_i}(x)$ differs from $x$, the entry $x_r$ is an ordinal with $x_r \ge a_i$, meaning $(x, r) \notin P_i$; by maximality of $P_i$, we also have $(x, r) \notin P_n$, so $x_r \ge a_n$. Therefore $x \in B_{a_n}(\tau_{a_i}(x))$ for every $x \in T$, and hence
+\[
+  T \subseteq \bigcup_{y \in T_{a_i, j}} B_{a_n}(y) \subseteq W(\cov_n, T_{a_i, j}),
+\]
+which is the member of $\cov_n$ selected at inning $n = \pair{i}{j}$. Notice that the complete play is used only in this verification to locate the optimal index $i$; the strategy itself never needs to know $i$.
+\end{proof}
+
+Combining \cref{prop:one,thm:square,cor:higher-powers,thm:pair} completes the proof of \cref{thm:main}.
+
+\section{Transfers for finite and compact targets}\label{sec:transfers}
+
+To complete the remaining entries of \cref{tab:comparison}, we establish two general transfer principles valid for arbitrary topological spaces (with no separation axiom assumed).
+
+\begin{lemma}\label{lem:tube}
+Let $X$ be a topological space, $K \subseteq X$ a compact subset, $d \in \N$, and $W \subseteq X^d$ an open set with $K^d \subseteq W$. Then there exists an open set $U \subseteq X$ such that $K \subseteq U$ and $U^d \subseteq W$.
+\end{lemma}
+
+\begin{proof}
+We recall the standard tube argument for a product of two compact sets $C$ and $D$: if $O \subseteq Y \times Z$ is open and $C \times D \subseteq O$, then for each $c \in C$ compactness of $D$ yields finitely many open rectangles $G_1 \times H_1, \dots, G_m \times H_m \subseteq O$ covering $\{c\} \times D$ with $c \in G_k$ for every $k$; putting $G_c = \bigcap_{k=1}^m G_k$ and $H_c = \bigcup_{k=1}^m H_k$ gives an open rectangle $G_c \times H_c \subseteq O$ containing $\{c\} \times D$. Covering $C$ by finitely many sets $G_{c_1}, \dots, G_{c_\ell}$ then yields open sets $G = \bigcup_{t=1}^\ell G_{c_t} \supseteq C$ and $H = \bigcap_{t=1}^\ell H_{c_t} \supseteq D$ with $G \times H \subseteq O$. The same finite subcover extraction applied to open rectangles refining any open cover shows that $C \times D$ is compact.
+
+If $K = \emptyset$, take $U = \emptyset$; if $d = 0$, take $U = X$ (since $K^0 = X^0$ is the singleton space and $W = X^0$). For $d \ge 1$, proceed by induction on $d$. The base case $d = 1$ holds immediately with $U = W$ under the canonical identification $X^1 \cong X$. For the inductive step from $d - 1$ to $d$, since $K^{d-1}$ and $K$ are compact and $K^{d-1} \times K \subseteq W$ (under $X^d \cong X^{d-1} \times X$), the tube argument produces open sets $G \subseteq X^{d-1}$ and $H \subseteq X$ with $K^{d-1} \subseteq G$, $K \subseteq H$, and $G \times H \subseteq W$. By the inductive hypothesis, there is an open set $V \subseteq X$ with $K \subseteq V$ and $V^{d-1} \subseteq G$. Setting $U = V \cap H$ gives an open neighbourhood of $K$ with $U^d \subseteq V^{d-1} \times H \subseteq G \times H \subseteq W$.
+\end{proof}
+
+\begin{proposition}\label{prop:lift}
+For either finite targets or compact targets, if $\twop$ has a winning strategy on a topological space $X$ under a schedule $S$ (with either single or finite choices), then $\twop$ has a winning strategy on $X^d$ for every $d \in \N$ under the same schedule $S$ and the same choice rule.
+\end{proposition}
+
+\begin{proof}
+If $d = 0$, then $X^0$ is a singleton space, which has no legal $\omega$-cover or $k$-cover (since $X^0$ itself is a target and is forbidden as a cover member), so $\twop$ wins vacuously. Assume $d \ge 1$. To each legal cover $\mathcal{W}$ of $X^d$ associate the open family on $X$ given by
+\[
+  \Phi(\mathcal{W}) = \{U \subseteq X : U \text{ is open and } U^d \subseteq W \text{ for some } W \in \mathcal{W}\}.
+\]
+We check that $\Phi(\mathcal{W})$ is a legal cover of $X$. Since $X^d \notin \mathcal{W}$, we have $X \notin \Phi(\mathcal{W})$. For every target $K$ in $X$ (finite or compact), the product $K^d$ is a target of the same kind in $X^d$, so $K^d \subseteq W$ for some $W \in \mathcal{W}$; by \cref{lem:tube}, there is an open $U \supseteq K$ with $U^d \subseteq W$, so $U \in \Phi(\mathcal{W})$. In particular, $\Phi(\mathcal{W})$ is nonempty (taking $K = \emptyset$ gives $\emptyset \in \Phi(\mathcal{W})$).
+
+For each legal cover $\mathcal{W}$ of $X^d$ and each $U \in \Phi(\mathcal{W})$, fix a witness $W(\mathcal{W}, U) \in \mathcal{W}$ with $U^d \subseteq W(\mathcal{W}, U)$. Given a play $(\mathcal{W}_n)_{n \in \N}$ on $X^d$, run the winning strategy on $X$ against the covers $(\Phi(\mathcal{W}_n))_{n \in \N}$, and at inning $n$ lift each selected $U \in \Phi(\mathcal{W}_n)$ to $W(\mathcal{W}_n, U) \in \mathcal{W}_n$. Because both transformations are local to each inning, the resulting strategy adheres to the same schedule $S$ and preserves single or finite response sizes. To see that it wins, let $T$ be any target in $X^d$. By finiteness of $d$ and continuity of the coordinate projections $\pi_r : X^d \to X$, the union $K = \bigcup_{r < d} \pi_r(T)$ is a target of the same kind in $X$. Hence some selected $U \in \Phi(\mathcal{W}_n)$ contains $K$, and then $T \subseteq K^d \subseteq U^d \subseteq W(\mathcal{W}_n, U)$.
+\end{proof}
+
+\begin{lemma}\label{lem:points}
+On any topological space $X$, if $\twop$ has a finite-choice winning strategy for finite targets or for compact targets under the Markov, $2$-Markov, or full-information restriction, then $\twop$ has a winning strategy in the Menger game on $X$ under the same memory restriction.
+\end{lemma}
+
+\begin{proof}
+If every ordinary open cover of $X$ admits a finite subcover (that is, $X$ is compact), then the Markov strategy selecting a finite subcover of $\cov_n$ at every inning wins the Menger game. Otherwise, fix once and for all an ordinary open cover $\cov^*$ of $X$ with no finite subcover. For any ordinary open cover $\cov$ with no finite subcover, let $\cov^{\mathrm{fin}}$ denote the family of all finite unions of members of $\cov$; then $\cov^{\mathrm{fin}}$ is a nonempty family of open subsets of $X$, omits $X$, and covers every compact (hence every finite) subset of $X$, so $\cov^{\mathrm{fin}}$ is a legal cover in both the $\omega$-cover and $k$-cover games.
+
+For each ordinary open cover $\cov$ of $X$, define $\Psi(\cov) = \cov^{\mathrm{fin}}$ if $\cov$ has no finite subcover, and $\Psi(\cov) = (\cov^*)^{\mathrm{fin}}$ otherwise. Given a play $(\cov_n)_{n \in \N}$ in the Menger game, simulate the given target strategy on $(\Psi(\cov_n))_{n \in \N}$. At inning $n$, if $\cov_n$ admits a finite subcover, let $\twop$ play a preassigned finite subcover of $\cov_n$; otherwise, expand each of the finitely many sets in $\Psi(\cov_n) = \cov_n^{\mathrm{fin}}$ selected by the simulated strategy into a preassigned finite family of members of $\cov_n$ whose union it is, and take their union. This preserves the Markov, $2$-Markov, or full-information restriction. If some $\cov_n$ has a finite subcover, $\twop$ already covers $X$ at that inning; otherwise every inning satisfies $\Psi(\cov_n) = \cov_n^{\mathrm{fin}}$, so the simulated strategy covers every singleton $\{x\}$ ($x \in X$), and hence the expanded selections cover $X$.
+\end{proof}
+
+\begin{corollary}\label{cor:large}
+For every uncountable set $A$ and every integer $d \ge 1$, $\twop$ has no finite-choice winning strategy on $L(A)^d$ for either finite targets or compact targets under any schedule that eventually forgets each cover.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:blocks}, it suffices to rule out $2$-Markov finite-choice winning strategies. For $d \ge 2$, a $2$-Markov finite-choice win for finite or compact targets on $L(A)^d$ would yield a $2$-Markov Menger win on $L(A)^d$ by \cref{lem:points}, contradicting \cref{cor:higher-powers}. For $d = 1$, a $2$-Markov finite-choice win on $L(A)$ would transfer by \cref{prop:lift} to a $2$-Markov finite-choice win on $L(A)^2$, reducing to the case $d = 2$.
+\end{proof}
+
+\begin{proposition}\label{prop:no-markov}
+For every uncountable set $A$ and every integer $d \ge 1$, $\twop$ has no Markov finite-choice winning strategy on $L(A)^d$ in any of the three target games.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $\twop$ has a Markov winning strategy in the Menger game on $L(A)$. For each $n \in \N$, let $E_n \subseteq L(A)$ be the set of points covered by the strategy's response at inning $n$ against \emph{every} open cover of $L(A)$. Then $\bigcup_{n \in \N} E_n = L(A)$: otherwise some $x \in L(A)$ would have for each $n$ an open cover $\cov_n$ whose inning-$n$ response misses $x$, and the play $(\cov_n)_{n \in \N}$ would leave $x$ uncovered. Moreover, each $E_n$ is finite: if $E_n$ contained a countably infinite set $C \subseteq A$ of isolated points, then against the open cover $\{L(A) \setminus C\} \cup \{\{c\} : c \in C\}$, the finite response at inning $n$ would omit infinitely many points of $C$, contradicting the definition of $E_n$. Thus $L(A) = \bigcup_{n \in \N} E_n$ would be countable, contradicting that $A$ is uncountable.
+
+For $d \ge 1$, projecting $L(A)^d \to L(A)$ continuously and surjectively transfers any Markov Menger win on $L(A)^d$ to $L(A)$ (as in the proof of \cref{cor:higher-powers}), so no Markov Menger win exists on $L(A)^d$. By \cref{lem:points}, no Markov finite-choice win exists for finite or compact targets either.
+\end{proof}
+
+This completes the verification of every entry in \cref{tab:comparison}.
+
+\section{Failure on infinite powers}\label{sec:infinite}
+
+Finally, we note that the restriction to finite powers in \cref{thm:pair} cannot be lifted to infinite powers, even for the non-strategic Menger selection principle (where $\twop$ knows the entire sequence of covers in advance).
+
+\begin{proposition}\label{prop:infinite}
+Let $I$ be an infinite index set and $X$ a topological space. If $X^I$ has the Menger property---that is, for every sequence $(\cov_n)_{n \in \N}$ of nonempty open covers of $X^I$ there exist finite subfamilies $\res_n \subseteq \cov_n$ with $\bigcup_{n \in \N} \bigcup \res_n = X^I$---then $X$ is compact. Consequently, for every infinite set $A$ and infinite index set $I$, the space $L(A)^I$ is not Menger.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $X$ is not compact, and let $\cov$ be an open cover of $X$ with no finite subcover (so in particular $X$ is nonempty). Choose a sequence $(i_n)_{n \in \N}$ of pairwise distinct indices in $I$, and for each $n \in \N$ let $\cov_n = \{\pi_{i_n}^{-1}(U) : U \in \cov\}$ be the open cover of $X^I$ obtained by pulling $\cov$ back along the $i_n$th coordinate projection $\pi_{i_n} : X^I \to X$. Given any finite subfamilies $\res_n \subseteq \cov_n$ ($n \in \N$), each $\res_n$ involves only finitely many members of $\cov$, so we may choose a point $x_n \in X$ outside the union of those finitely many members. Defining $z \in X^I$ by $z(i_n) = x_n$ for all $n \in \N$ and choosing $z(i) \in X$ arbitrarily for $i \in I \setminus \{i_n : n \in \N\}$ produces a point $z \in X^I$ belonging to no member of $\bigcup_{n \in \N} \res_n$. Hence $X^I$ fails the Menger property.
+
+For any infinite set $A$, every compact subset of $L(A)$ is finite, so $L(A)$ is non-compact and therefore $L(A)^I$ is not Menger.
 \end{proof}
 
 \begin{thebibliography}{CD}
 
 \bibitem[C]{C}
-S.~Clontz, \emph{Applications of limited information strategies in
-Menger's game}, Comment. Math. Univ. Carolin. \textbf{58} (2017),
-no.~2, 225--239.
+S.~Clontz, \emph{Applications of limited information strategies in Menger's game}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{58} (2017), no.~2, 225--239.
 \href{https://doi.org/10.14712/1213-7243.2015.201}{doi:10.14712/1213-7243.2015.201}.
 
 \bibitem[CD]{CD}
-S.~Clontz and A.~Dow, \emph{Almost compatible functions and infinite
-length games}, Rocky Mountain J. Math. \textbf{48} (2018), no.~2, 463--483.
+S.~Clontz and A.~Dow, \emph{Almost compatible functions and infinite length games}, Rocky Mountain J.\ Math.\ \textbf{48} (2018), no.~2, 463--483.
 \href{https://doi.org/10.1216/RMJ-2018-48-2-463}{doi:10.1216/RMJ-2018-48-2-463}.
 
 \bibitem[S]{S}
-M.~Scheepers, \emph{Concerning $n$-tactics in the countable-finite game},
-J. Symbolic Logic \textbf{56} (1991), no.~3, 786--794.
+M.~Scheepers, \emph{Concerning $n$-tactics in the countable-finite game}, J.\ Symbolic Logic \textbf{56} (1991), no.~3, 786--794.
 \href{https://doi.org/10.2307/2275048}{doi:10.2307/2275048}.
 
 \end{thebibliography}

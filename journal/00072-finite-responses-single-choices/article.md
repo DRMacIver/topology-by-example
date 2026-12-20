@@ -1,49 +1,20 @@
-Suppose that for every sequence of nonempty open covers of a space
-given in advance you can choose one member of each and cover the
-space. This is the **Rothberger property**. Suppose also that when
-covers come one by one, each depending on the choices already made,
-you have a winning strategy if you may take finitely many members
-each turn.
+A topological space $X$ has the **Rothberger property** if, whenever an entire sequence of nonempty open covers of $X$ is given in advance, one can pick a single open set from each cover so that the chosen sets cover $X$. In the corresponding game—where the covers are revealed one inning at a time by Player I, each potentially adapting to Player II's previous moves—having a winning strategy for Player II is strictly stronger in general. Suppose, however, that Player II can already win the interactive game when allowed to select *finitely many* open sets at each turn (the strategically Menger property), and that the space is also Rothberger. Can Player II combine these two ingredients to win interactively while selecting just *one* set per turn?
 
-Can you still win taking just one? Yes. The difficulty is that once
-you have taken the first member of a planned finite response, the
-other members may never be offered again.
+The difficulty is immediate: once Player II picks the first member of a planned finite response, Player I can react to that choice and never offer the remaining members of the response again. In this paper we show that the answer is nevertheless affirmative—not only for ordinary open covers, but for covering games over **arbitrary families of target subsets** $\mathcal{T} \subseteq \mathcal{P}(X)$, including $\omega$-covers (finite targets), $k$-covers (compact targets), and bornology bases, as well as intersection-closed families of filters.
 
-### A cover nobody played
+### Main results
 
-Fix the history seen by the finite-choice strategy. For every possible
-next cover $\mathcal U$ it has an answer $H(\mathcal U)$. It suffices
-to collect the whole of **any one** of these answers. The witness
-$\mathcal U$ can be chosen afterwards.
+- **Exact characterization of single-choice strategies.** For any topological space $X$, any family of target subsets $\mathcal{T} \subseteq \mathcal{P}(X)$, and either convention on whether $X$ itself is permitted as a cover member, Player II has a winning strategy in the single-choice game $G_1(\mathcal{A})$ if and only if the selection principle $S_1(\mathcal{A})$ holds and Player II has a winning strategy in the finite-choice game $G_{\mathrm{fin}}(\mathcal{A})$. In particular, a space is strategically Rothberger if and only if it is Rothberger and strategically Menger, and the analogous equivalences hold for $\omega$-covers and $k$-covers.
+- **Extension to filter games.** The same equivalence holds for any family $(\mathcal{F}_y)_{y \in Y}$ of filters on a set $X$ and any intersection-closed class $D \subseteq \mathcal{P}(X)$, where legal offers are nonempty subfamilies of $D$ meeting every $\mathcal{F}_y$.
+- **Markov characterization and counterexample.** Restricting to Markov strategies (which see only the inning number and the current offer), Player II wins $G_1(\mathcal{A})$ on $\mathcal{T}$-covers if and only if there is a countable subfamily $\mathcal{S} \subseteq \mathcal{T}$ whose neighbourhood kernels dominate every $K \in \mathcal{T}$—which on a $T_1$ space means simply that $\mathcal{T}$ has a countable cofinal subfamily under inclusion. The one-point compactification of an uncountable discrete set (the Fort space) shows that the main equivalence fails when both strategies are required to be Markov, even for ordinary covers of a compact Hausdorff space.
+- **From Rothberger and $k$-Rothberger to $\omega$-Rothberger.** Every space that is both Rothberger and $k$-Rothberger is $\omega$-Rothberger.
 
-Suppose the opponent could keep the collection incomplete forever.
-Pawlikowski’s theorem gives a play against that opponent on which the
-single choices cover the space. Call this cover $\mathcal V$. Now
-$H(\mathcal V)$ is a finite subset of the very choices made in the
-play. At some finite time the collection was complete after all.
+### How the proof works
 
-The paper shows why failure to force completion would give precisely
-such an opponent. Repeating the argument in successive finite blocks
-lets a player making one choice at a time simulate an entire winning
-play of the finite-choice game.
+The proof cleanly separates a purely combinatorial compression argument from a topological adaptive-selection argument.
 
-### Which sets need covering?
+First, in an **abstract labelled game** with an upward-closed winning condition $P$, suppose Player II has a finite-choice winning strategy $M$ and that every adaptive rule for Player I admits a successful single-choice play. Fixing any simulated history of $M$, let $H(C)$ be $M$'s next finite response to an offer $C$. Rather than chasing the finite response to a single fixed cover, Player II aims only to accumulate over finitely many single-choice turns a set of choices containing $H(C)$ for *some* legal offer $C$—an offer that need never have been played. If Player II could not force this in finitely many turns, then the positions from which completion cannot be forced would define an adaptive rule for Player I; running a successful single-choice play against that rule produces a legal offer $C$ equal to the range of the play itself, whose finite subset $H(C)$ is already contained in some finite initial segment of the play, a contradiction. Repeating this finite-block collection step simulates a complete winning play of $M$ while selecting only one label per turn.
 
-For an ordinary cover each point must lie in one member. An
-$\omega$-cover must put each finite set inside one member, and a
-$k$-cover must do so for each compact set. The same theorem holds for
-any prescribed family of targets. Regard the targets themselves as
-points of a space. An open set $U$ on the original space names the
-open set of targets contained in $U$. This change of viewpoint also
-gives an exact test for winning with only the current cover and inning
-number. On a $T_1$ space such a single-choice strategy exists precisely
-when there is a countable subfamily of targets such that every
-target is contained in some member of that subfamily.
+Second, to supply the adaptive-selection hypothesis from $S_1(\mathcal{A})$, we equip the target family $\mathcal{T}$ with the **upper Vietoris topology**, whose basic open sets are the boxes $\Box U = \{K \in \mathcal{T} : K \subseteq U\}$ for open $U \subseteq X$. Covering $\mathcal{T}$ by $\mathcal{T}$-covers translates directly to covering the topological space $\mathcal{T}$ by labelled open sets refining every proper open neighbourhood—which preserves both response sizes and all four standard information regimes (fixed sequence, full history, $2$-Markov, and Markov), and shows that allowing or forbidding $X$ as a cover member never changes the outcome. A self-contained Pawlikowski-style argument via consecutive Menger intervals and Rothberger diagonal thinning then converts $S_1(\mathcal{A})$ into successful single-choice plays against every adaptive rule.
 
-The distinction matters even on a compact Hausdorff space. Adjoin one
-point to an uncountable discrete set and give that point cofinite
-neighbourhoods. In the ordinary game a single choice covering the added
-point leaves only finitely many points to deal with. Remembering those
-points gives a winning strategy. With only the current cover and inning
-number, finite choices still work by compactness, while single choices
-fail the countability test.
+Third, the same labelled-set viewpoint (with all topological hypotheses dropped) characterizes Markov strategies via countable anchor sets, immediately yielding the neighbourhood-kernel criterion for $\mathcal{T}$-covers and the uncountable Fort space obstruction. Finally, an induction on tuple length using the Rothberger property and compactness builds open neighbourhoods of compact sets on which finitely many selected $\omega$-cover members already cover every $r$-tuple, allowing the $k$-Rothberger property to select one such neighbourhood per block and establish the $\omega$-Rothberger property.

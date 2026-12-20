@@ -1,50 +1,20 @@
-Suppose a Hausdorff topological group $G$ contains a loop that cannot
-be contracted. How little of the group can we delete to leave a totally
-disconnected space?
+Two classic questions in the topology of groups meet in this paper. First, when does the quotient map $q : G \to G/H$ onto the left cosets of a subgroup $H \le G$ admit a continuous section—and more strongly, when can a continuous choice of coset representatives prescribed on a closed subset of $G/H$ be extended continuously to all of $G/H$? Whenever a global continuous section exists, the group splits topologically as $G \cong H \times (G/H)$, even if $H$ is not normal.
 
-If a countable set suffices, we can say exactly what $G$ looks like as
-a space. Its path components are circles. Write $H$ for the one through
-the identity. The quotient $G/H$ is a countable Hausdorff group, and
-$$
-                 G\cong S^1\times G/H
-$$
-by a homeomorphism. The underlying space of every countable Hausdorff
-group occurs as the second factor. The topology determines the second factor up to homeomorphism.
+Second, suppose a Hausdorff topological group $G$ contains an *essential loop* (a loop representing a nontrivial element of some fundamental group) and admits a countable *dispersion set*—a countable subset whose removal leaves a totally disconnected space. How rigid does the topology of $G$ become? Removing countably many points can break a circle into a totally disconnected remainder (delete one point and the rational points of the remaining line), so any product $S^1 \times Y$ with a countable Hausdorff topological group $Y$ has both properties. Remarkably, there are no other examples.
 
-## How to move a circle
+### Main results
 
-The loop contains an embedded circle. Pick a point on it and translate
-that point to $x$. If we move $x$ along a path to $y$, we get a free
-homotopy from the circle through $x$ to the one through $y$.
+We establish two main theorems in $\mathsf{ZFC}$:
 
-Now use the [marked-circle argument](https://topologybyexample.com/journal/00078/). Two injective circle
-maps with different images give independent classes in first homology,
-since we can put the circle with an unshared point first. Homotopic
-maps give the same class. So the moving parametrisation sweeps out
-just the original circle. This accounts for the entire path component
-of $x$.
+1. **Continuous coset sections.** Let $G$ be a topological group and let $H \le G$ be a closed, first-countable subgroup of countable index (not necessarily normal, and without assuming that $G$ itself is Hausdorff or first-countable). Every continuous section over a closed subset of the left coset space $G/H$ extends to a continuous section over all of $G/H$. In particular, $G$ is homeomorphic to $H \times (G/H)$.
+2. **Classification of circle-product groups.** A Hausdorff space $X$ admits a compatible topological group structure, has a countable dispersion set, and contains an essential loop if and only if $X$ is homeomorphic to $S^1 \times Y$ for the underlying space $Y$ of some countable Hausdorff topological group. Equivalently, the essential-loop condition may be replaced by requiring an infinite fundamental group at some point. In every such group $G$, connected components coincide with path components and are homeomorphic to $S^1$; writing $H$ for the identity path component, the factor $Y$ is uniquely determined up to homeomorphism as $Y \cong G/H$. When $X$ is also first-countable, the possible factors $Y$ up to homeomorphism are precisely the nonempty finite discrete spaces, discrete $\mathbb{N}$, and $\mathbb{Q}$.
 
-Every one of these circles must meet the countable set we deleted.
-That explains why the quotient is countable. To get the product we
-need a continuous choice of one representative from each coset.
+Along the way we prove a general section-extension theorem for open surjections onto countable, zero-dimensional $T_1$ spaces under a countable relative neighbourhood-base condition, together with a corresponding relative form of Michael's selection theorem for countable regular $T_1$ domains.
 
-## Keeping the choices already made
+### How the proof works
 
-Here the proof works for any closed first-countable subgroup of countable
-index, even when the subgroup is not normal. We can even prescribe a
-continuous choice on a closed set of cosets.
+The classification decomposes cleanly into two independent mechanisms: identifying the path components as circles, and splitting off the identity component via continuous coset sections.
 
-Imagine keeping a list of allowed open sets, one for each coset.
-Nearby cosets have the same entry. At each step we tighten the
-requirement on a clopen neighbourhood of one coset and keep its
-representative fixed from then on. The quotient map is open, so
-neighbouring cosets still have representatives meeting the tighter
-condition. We can exclude all previously visited cosets other than
-the one under consideration.
-
-How can we schedule all the continuity requirements if $G$ has no
-countable local base? Only the directions along the subgroup require
-scheduling. We can impose the remaining restrictions by shrinking
-neighbourhoods in the quotient after the choices have been made.
-The paper proves the section theorem in this form for open surjections
-and explains why the subgroup hypothesis suffices.
+1. **Scheduling relative neighbourhoods.** To construct a continuous section of an open surjection $q : X \to Y$ onto a countable, zero-dimensional $T_1$ space $Y$, we enumerate all pairs $(y, i) \in Y \times \mathbb{N}$ and maintain a current lift $s(z)$ together with a locally constant assignment of open "allowed" sets $A(z) \ni s(z)$ that only shrink. At step $(y, i)$ we tighten the allowed set on a small clopen neighbourhood $C$ of $y$ that avoids all previously visited points other than $y$ and respects any prescribed section on a closed set $E$, keeping $s(y)$ permanently frozen thereafter. Crucially, the ambient space $X$ need not be first-countable: it suffices that each $x \in X$ has countably many neighbourhoods $B_i(x)$ that generate a local base modulo preimages $q^{-1}(V)$ of neighbourhoods of $q(x)$. For a closed first-countable subgroup $H \le G$, this relative base is supplied by pulling back a countable local base of $H$ at the identity via $(a, b) \mapsto a^{-1}b$, while regularity and countability of $G/H$ supply its clopen base.
+2. **Rigid translated circles.** By a dendrite contraction argument, the image of any essential loop in a Hausdorff space $G$ contains an embedded circle $e : S^1 \hookrightarrow G$. Translating $e$ by left multiplication produces an embedded circle $e_x$ passing through each point $x \in G$, and moving $x$ along a path to $y$ defines a free homotopy from $e_x$ to $e_y$. Using the two-circle case of the [marked-circle homology argument](https://topologybyexample.com/journal/00078/), we show that in any space that is either weak Hausdorff of covering dimension at most $1$ or has unique sequential limits and a countable dispersion set, two injective circle maps with the same first homology class over a nonzero commutative ring must have identical images. Consequently $e_x(S^1) = e_y(S^1)$ for every $y$ in the path component of $x$, forcing every path component of $G$ to be a circle.
+3. **Splitting and factor cancellation.** Each circle coset $xH$ is connected and nondegenerate, so it must meet the countable dispersion set; hence $H$ is a compact, closed, first-countable normal subgroup of countable index. The coset section theorem yields $G \cong S^1 \times (G/H)$ with $G/H$ a countable, zero-dimensional Hausdorff group, forcing connected components to coincide with path components. A general cancellation lemma for products of nonempty connected spaces with totally disconnected spaces recovers $Y \cong G/H$ up to homeomorphism, and in the first-countable case metrizability, homogeneity, and Sierpiński's characterization of $\mathbb{Q}$ leave only finite discrete spaces, discrete $\mathbb{N}$, and $\mathbb{Q}$.

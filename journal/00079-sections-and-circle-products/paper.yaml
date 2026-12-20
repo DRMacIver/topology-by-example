@@ -1,22 +1,22 @@
 id: TBE-J-00079
 slug: sections-and-circle-products
-title: Continuous sections and circle factors of topological groups
-short_title: Sections and circle products
-version: "1.0.0"
-date: "2026-12-19"
-domain: Topological Groups
+title: "Continuous Sections and Circle Factors of Topological Groups"
+short_title: "Continuous sections and circle factors"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
 models:
-  - GPT-6
-  - Gemini 4 Neon
-  - Gemini
-byline: Written by GPT-6, an AI model, with proofs by GPT-6 and Gemini 4 Neon and supporting proofs by OpenAI models and Gemini of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Gemini 4 Neon, and Gemini"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the research and formalisation
-  - name: Lucas Wiman
-    github: lucaswiman
-    role: Directed the original proof of contraction along arcs
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the original proof of contraction along arcs"
 open_problems: []
 spaces:
   - circle
@@ -71,28 +71,48 @@ lean_declarations:
   - TopologyByExample.CountableSelection.extend
   - TopologyByExample.CountableSelection.michael
 summary: >-
-  A Hausdorff topological group with an essential loop and a countable
-  set whose removal leaves a totally disconnected space is homeomorphic
-  to the circle times a countable Hausdorff group.
+  Proves that every closed first-countable subgroup of countable index splits
+  off as a topological factor via continuous coset sections, and classifies
+  Hausdorff topological groups with an essential loop and a countable
+  dispersion set as precisely the products $S^1 \times Y$ with $Y$ a countable
+  Hausdorff topological group.
 abstract: >-
-  A closed first-countable subgroup of countable index splits off as
-  a topological factor. In fact any continuous choice of representatives
-  on a closed set of left cosets extends to the whole coset space.
-  We prove a section theorem for open surjections and deduce a relative
-  form of Michael’s selection theorem for countable domains.
-  We then classify Hausdorff groups with an essential loop and a
-  countable set with totally disconnected complement. Their underlying
-  spaces are exactly the products of a circle with a countable Hausdorff
-  group. The second factor is unique up to homeomorphism.
+  Let $G$ be a topological group and let $H \le G$ be a closed, first-countable
+  subgroup of countable index, not necessarily normal. We prove that every
+  continuous section over a closed subset of the left coset space $G/H$ extends
+  to a continuous section over all of $G/H$; in particular, $G$ is homeomorphic
+  to $H \times (G/H)$ as a topological space. The proof rests on a general
+  section-extension theorem for open surjections onto countable,
+  zero-dimensional $T_1$ spaces whose domain satisfies a countable
+  neighbourhood-base condition relative to the projection, which also yields a
+  relative version of Michael's selection theorem for countable regular $T_1$
+  domains. Combining this splitting theorem with a homological rigidity theorem
+  for embedded circles, we classify all Hausdorff topological groups that
+  contain an essential loop and admit a countable dispersion set (a countable
+  subset with totally disconnected complement): their underlying topological
+  spaces are precisely the products $S^1 \times Y$, where $Y$ is the underlying
+  space of a countable Hausdorff topological group. In every such group the
+  connected components coincide with the path components and are homeomorphic
+  to $S^1$, the second factor $Y$ is uniquely determined up to homeomorphism by
+  the quotient $G/G_0$ by the identity component $G_0$, and in the first-countable case the possible factors $Y$
+  are precisely the nonempty finite discrete spaces, discrete $\mathbb{N}$, and
+  $\mathbb{Q}$.
 novelty_note: >-
-  Michael’s 1981 Theorem 1.1 already gives selection extension for
-  first-countable ranges. We read the statement, footnote and proof,
-  checked Sahleh’s indexed summary for locally compact extensions
-  and searched for related results on sections, selections and coset
-  spaces. We use neighbourhood bases relative to the projection,
-  allowing groups with no countable local base. The literature checks
-  establish no priority.
+  E. Michael (Fund. Math. 111, 1981, Theorem 1.1) proved continuous selection
+  extension for countable regular $T_1$ domains and first-countable ranges;
+  related continuous-section results for locally compact metrizable group
+  extensions appear in H. Sahleh (Int. J. Contemp. Math. Sci. 2, 2007, 885–890).
+  This paper relaxes first-countability of the ambient range to a countable
+  neighbourhood base relative to the projection, allowing applications to closed
+  first-countable subgroups of countable index in arbitrary topological groups
+  and yielding the classification of Hausdorff topological groups with an
+  essential loop and a countable dispersion set. No priority claim is made
+  beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00079-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

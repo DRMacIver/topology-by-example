@@ -1,73 +1,22 @@
-Mark the north pole of the ordinary two-sphere. Keep every open set missing the
-pole. Of the open sets containing it, keep just those with countable
-complement. What becomes of the antipodal map?
+How radically can one coarsen the topology of a compact manifold or the Hilbert cube without altering a single convergent sequence, singular simplex, or homotopy group? Take the ordinary two-sphere $S^2$, mark its north pole $p$, keep every open set missing $p$, and retain an open neighbourhood of $p$ only when its complement is countable. The antipodal map immediately loses continuity—the preimage of the open southern hemisphere is the northern hemisphere, which contains $p$ yet omits uncountably many points—and in fact every continuous self-map that moves $p$ must be constant, so the coarsened sphere acquires the fixed-point property. At the same time, its covering dimension drops to at most one.
 
-Take the open southern hemisphere. Its inverse image is the northern
-hemisphere, which contains the pole and misses uncountably many
-points. The antipodal map has lost continuity.
-In fact every continuous self-map moving the pole is constant.
-So the sphere has gained the fixed-point property.
+Yet remarkably, every continuous map into $S^2$ from a metric space, or indeed from any sequential or compactly generated space, remains continuous in both directions: not a single singular simplex, homotopy of based cubes, or compact subset is gained or lost. The underlying mechanism—testing continuity solely against preimages of countable closed sets—reaches far beyond pointed coarsenings. It also resolves both parts of Open Problem 7.1 in Damián Rafael Lattenero's paper on the extended real line with reentry ([arXiv:2603.03228v6](https://arxiv.org/abs/2603.03228v6)), sharpens the boundary of the weak-Hausdorff dimension theorem in [TBE-J-00076](https://topologybyexample.com/journal/00076/), and yields an exact continuity criterion for families of maps into globally coarsened spaces such as the Hilbert cube.
 
-Yet every continuous map *into* the sphere from a metric space is
-still continuous, and the change has admitted no new ones. This
-includes every singular simplex and every homotopy between based
-cubes. It even leaves the compact subsets exactly as they were.
+### Main results
 
-The distinction comes down to countable closed sets. These all
-remain closed. Suppose a sequence converges in the coarser topology
-and fails to converge to the same point in the old one. In the old
-sphere, pass to a subsequence staying away from the proposed limit,
-then to a further subsequence converging to another point. Its range
-together with that other point is a countable closed set. It contains infinitely many terms, yet its
-complement is a neighbourhood of the proposed limit even in the
-coarsening. The paper gives a version of this
-argument that works even without metrizability or compactness.
+For a space $X$ and a point $p \in X$, let $\mathcal{C}_p(X)$ be the pointed cocountable coarsening (retaining open sets missing $p$ and open neighbourhoods of $p$ with countable complement) and let $\mathcal{G}(X)$ be the global cocountable coarsening (retaining only $\emptyset$ and open sets with countable complement).
 
-Now take any finite open cover. One member covers the pole, leaving
-only countably many points. Those can be covered by pairwise disjoint
-open pieces subordinate to the cover and missing the pole. Putting
-back the first member gives multiplicity at most two. The sphere
-has covering dimension at most one and still has its top homology.
-Try the same operation on the real projective plane and both the
-fundamental group and first integral homology keep their order-two
-torsion. Together these examples show why uniqueness of sequential
-limits cannot replace weak Hausdorffness in the dimension theorem
-of [the preceding paper](https://topologybyexample.com/journal/00076/).
+1. **Invariance of singular invariants and dimension drop.** If $X$ is sequential with unique sequential limits, then both $\mathcal{C}_p(X)$ and $\mathcal{G}(X)$ preserve all convergent sequences and their limits, all continuous maps from sequential domains, the entire singular simplicial set, all homotopy groups $\pi_n(-, x)$ ($n \ge 1$), and all singular homology groups $H_n(-; R)$ ($n \ge 0$) over any commutative ring $R$. Independently, if $X$ is regular and $T_1$, then $\dim \mathcal{C}_p(X) \le 1$.
+2. **Lifting from compactly generated domains and $k_2$-Hausdorffness.** If $X$ is sequential with unique sequential limits and every closed countably compact subset of $X$ is compact (for instance, whenever $X$ is Lindelöf or metrizable), then any map $f \colon Y \to X$ from a compactly generated domain for which preimages of countable closed sets are closed is automatically continuous. Consequently, any coarsening of a sequential $k_2$-Hausdorff space satisfying this compactness hypothesis and preserving countable closed sets remains $k_2$-Hausdorff—meaning that any two continuous maps from a common compact Hausdorff space have a closed coincidence set.
+3. **Resolution of Lattenero's Open Problem 7.1.** Both questions of Lattenero are answered affirmatively. First, for any compact Hausdorff sequential space $Z$ without isolated points and any nonempty closed subset $A \subseteq Z$, the density modification of $Z/A$ is $k_2$-Hausdorff; in particular, the extended real line with reentry is $k_2$-Hausdorff. Second, the uniform-height cone over the ordinal interval $[0, \omega_1]$ with doubled endpoint is a compact, contractible, path-connected space with unique sequential limits that is not $k_2$-Hausdorff (also resolving TBE-OP-9391 (new) on contractible US spaces that are not KC).
+4. **Maps, fixed points, and low-dimensional counterexamples.** We classify all continuous maps $\mathcal{C}_p(X) \to \mathcal{C}_q(Y)$ for sequential $X$ and sequential $Y$ with unique sequential limits and $G_\delta$ points, recovering the pointed homeomorphism type when $X$ is uncountable and proving that for a nonempty sequential Baire space $X$, $\mathcal{C}_p(X)$ has the fixed-point property if and only if it is connected, if and only if no point other than $p$ is isolated in $X$. Applying this to $S^d$ ($d \ge 2$) and $\mathbb{R}\mathrm{P}^2$ produces compact, $k_2$-Hausdorff spaces of covering dimension at most one that fail to be weak Hausdorff or sequential yet retain $H_d(-; R) \cong R$, nontrivial higher homotopy, and order-two torsion in $\pi_1$ and $H_1(-; \mathbb{Z})$—showing that neither uniqueness of sequential limits nor the $k_2$-Hausdorff condition can replace weak Hausdorffness in [TBE-J-00076](https://topologybyexample.com/journal/00076/).
+5. **Global coarsening of the Hilbert cube.** We characterize joint continuity of originally continuous families $H \colon T \times \mathcal{G}(X) \to \mathcal{G}(Y)$ (for compact, regular, hereditarily Lindelöf $T$ and $T_1$ target $Y$) by countability of the moving fibres $E_y$. Applying this test to an explicit contraction of the Hilbert cube $Q = [0,1]^{\mathbb{N} \times \mathbb{N}}$ shows that $\mathcal{G}(Q)$ is contractible, locally path connected, and $k_2$-Hausdorff, yet contains no arc, settling TBE-OP-11223, TBE-OP-11224, TBE-OP-11225, and TBE-OP-11226 (new).
 
-How far can we go beyond sequences? Every continuous map from a
-compact Hausdorff space into the altered sphere is continuous into
-the ordinary sphere. To see this, test the image of each
-closed neighbourhood against countable closed sets
-in the sphere. Those images turn out to be closed. A finite
-subcover argument then gives continuity.
+### How the proof works
 
-This also answers a question of Damián Rafael Lattenero
-in [Open Problem 7.1](https://arxiv.org/abs/2603.03228v6).
-Identify the two ends and the zero of the extended real line
-to form one point. At this point keep just the open neighbourhoods
-with dense inverse image. Again the countable closed sets survive.
-The resulting space, called the extended real line with reentry, is
-$k_2$-Hausdorff. Two continuous maps into it from any compact
-Hausdorff space have a closed coincidence set, since they are
-continuous into the ordinary Hausdorff quotient. The same test
-works for the altered sphere and projective plane. Even this
-stronger separation condition allows both homological phenomena.
+The arguments across the paper rest on four clean topological mechanisms:
 
-Lattenero also asks if a compact path connected space with unique
-sequential limits can fail this test. Double the endpoint of the
-ordinal interval $[0,\omega_1]$. The two copies give continuous
-maps agreeing everywhere except at the last point, so their
-coincidence set is not closed. A sequence converging to both
-endpoints would eventually avoid both, leaving only countably many
-smaller ordinals, bounded below $\omega_1$. Taking the cone gives paths
-between any two points and preserves both uniqueness of sequential limits
-and failure of the test. The cone was chosen in the solution of
-TBE-OP-9391 directed by Deklan Webster.
-
-What if we require countable complements at every point? On the
-Hilbert cube every path survives. An arc would have to be an
-embedded interval, and every Hausdorff subspace is now countable.
-Can we still contract the entire space? Here the domain of the
-homotopy has changed too. We give a test for joint continuity
-and use it to explain the contraction in Evgenii Pavlov’s solution
-to TBE-OP-11223, TBE-OP-11224, TBE-OP-11225 and TBE-OP-11226.
+1. **Countable closed sets control sequences and compact images.** Every countable compact space is sequentially compact, so in a sequential space $X$ with unique sequential limits every countable compact subset—in particular the hull $\{z\} \cup \{w_n : n \in \mathbb{N}\}$ of a convergent sequence—is closed. If $f \colon Y \to X$ pulls back every countable closed set to a closed set, a diagonal contradiction against such hulls forces $f$ to be sequentially continuous and forces $f(K)$ to be closed and countably compact for every compact $K \subseteq Y$. When closed countably compact sets in $X$ are compact, a finite-subcover separation argument on closed neighbourhoods of a point in a compact regular domain upgrades sequential continuity to full continuity from every compactly generated space.
+2. **Baire category for the density modification, and a height chart for the cone.** In a compact Hausdorff sequential space $Z$ without isolated points, the quotient $Z/A$ is compact, Hausdorff, and sequential, and any countable closed subset missing the collapsed point lifts to a countable set in $Z$, which has empty interior by the Baire category theorem; its complement therefore has dense preimage and survives Lattenero's density modification, so the lifting theorem immediately yields $k_2$-Hausdorffness. In the opposite direction, a uniform-height cone $C_u(B)$ is $k_2$-Hausdorff if and only if its base $B$ is, and doubling $\omega_1$ in $[0, \omega_1]$ breaks $k_2$-Hausdorffness while preserving compactness and unique sequential limits (because no sequence of countable ordinals can approach $\omega_1$).
+3. **Disjointification of countable remainders.** Given a finite open cover of $\mathcal{C}_p(X)$ where $X$ is regular and $T_1$, one member $U_j$ covers $p$ and leaves only a countable remainder $L$. Enumerating $L$ and inductively enlarging finitely many open sets with pairwise disjoint closures inside $U_i \setminus \{p\}$ covers $L$ by pairwise disjoint open sets missing $p$; restoring $U_j$ gives a refinement of multiplicity at most two, establishing $\dim \mathcal{C}_p(X) \le 1$.
+4. **Moving fibres and a row-shifting contraction of the Hilbert cube.** For $H \colon T \times X \to Y$, joint continuity on $T \times \mathcal{G}(X) \to \mathcal{G}(Y)$ is governed by whether each set $E_y$ of points $x \in X$ mapped to $y$ at some nonconstant slice $H(t, \cdot)$ is countable: hereditary Lindelöfness of $T$ proves necessity, while compactness of closed time neighbourhoods projects closed forbidden sets down to closed subsets of $\bigcup_{y \in K} E_y$. On $Q = [0,1]^{\mathbb{N} \times \mathbb{N}}$, a linear shift-and-scale contraction displays $b(t) = t(1-t)$ in column zero of all sufficiently high rows and is injective on every slice $0 < t < 1$, forcing every $E_y$ to be countable. Meanwhile, every Hausdorff subspace of $\mathcal{G}(X)$ is countable, ruling out any arc in $\mathcal{G}(Q)$.
