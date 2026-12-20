@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2311
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FortFunctionSigmaMetacompact.eberlein
+points: 60
+notes: >-
+  The one-point compactification of an uncountable discrete set is Eberlein and Corson,
+  and fails first countability. Applying Lucas Wiman's CpOrdinal approximation criterion
+  to rational approximations on a finite exceptional set and its complement gives
+  hereditary σ-metacompactness of its function space. Issue 46 suggested nonmetrizable
+  Eberlein examples. This settles the catalogue wording with the σ prefix. No claim
+  is made about the version requiring hereditary metacompactness.
