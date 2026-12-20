@@ -1,0 +1,126 @@
+id: TBE-J-00081
+slug: polish-trees
+title: Fixed points, dispersion and circles in Polish spaces
+version: "1.0.0"
+date: "2026-12-19"
+domain: "Continua & Dimension Theory"
+models:
+  - "GPT-6"
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+byline: >-
+  Written by GPT-6, with earlier work by Gemini 4 Neon and by OpenAI,
+  Gemini and Claude models of unrecorded versions. Claude Opus 5.5 formalised
+  the countable closed sum theorem.
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the fixed-point and closed path arguments, the earlier Polish space equivalence and the generalisation of the contraction theorem"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed Gemini 4 Neon’s solution of TBE-OP-5473 and its contraction along unique arcs"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed Claude Opus 5.5’s formalisation of the countable closed sum theorem"
+open_problems:
+  - TBE-OP-5473
+spaces:
+  - circle
+lean_declarations:
+  - TopologyByExample.DendriteTheory.polish_tree_tests
+  - TopologyByExample.FixedPointProperty.exists_separating_point
+  - TopologyByExample.FixedPointProperty.noSimpleClosedCurve_of_cds
+  - TopologyByExample.FixedPointProperty.contractible_of_cds
+  - TopologyByExample.FixedPointProperty.dimAtMostOne_of_cds
+  - TopologyByExample.FixedPointProperty.cds_of_dimAtMostOne
+  - TopologyByExample.FixedPointProperty.joinedIn_sdiff_singleton
+  - TopologyByExample.exists_continuum_avoiding
+  - TopologyByExample.FixedPointProperty.exists_continuum_avoiding_countable
+  - TopologyByExample.NoSimpleClosedCurve.isClosed_joinedIn_of_homotopic
+  - TopologyByExample.NoSimpleClosedCurve.isClosed_joinedIn
+  - TopologyByExample.NoSimpleClosedCurve.isClosed_pathComponentIn
+  - TopologyByExample.countable_pathComponentIn_interior
+  - TopologyByExample.DendriteTheory.exists_closed_path_network
+  - TopologyByExample.DendriteTheory.exists_dense_isGδ_path_preimages
+  - TopologyByExample.DendriteTheory.exists_dense_isGδ_path_nhds
+  - TopologyByExample.NoSimpleClosedCurve.dimAtMostOne_of_closed_cover
+  - TopologyByExample.DendriteTheory.dimAtMostOne_of_contractible_cds_closed_cover
+  - TopologyByExample.DendriteTheory.dimAtMostOne_of_contractible_cds
+  - TopologyByExample.DendriteTheory.hasCountableDispersionSet_of_contractible_dimAtMostOne
+  - TopologyByExample.DendriteTheory.noSimpleClosedCurve_of_contractible_dimAtMostOne
+  - TopologyByExample.DendriteTheory.noSimpleClosedCurve_of_contractible_cds
+  - TopologyByExample.DendriteTheory.not_nullhomotopic_circle_of_cds
+  - TopologyByExample.DendriteTheory.hasCountableDispersionSet_of_noSimpleClosedCurve
+  - TopologyByExample.DendriteTheory.exists_compact_bumps
+  - TopologyByExample.DendriteTheory.exists_arc_height
+  - TopologyByExample.DendriteTheory.dimAtMostOne_of_level_basis
+  - TopologyByExample.DendriteTheory.dimAtMostOne_of_noSimpleClosedCurve
+  - TopologyByExample.NoSimpleClosedCurve.contractibleSpace
+  - TopologyByExample.NoSimpleClosedCurve.range_eq
+  - TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
+  - TopologyByExample.DendriteTheory.left_mem_arcHull
+  - TopologyByExample.DendriteTheory.right_mem_arcHull
+  - TopologyByExample.DendriteTheory.arcHull_self
+  - TopologyByExample.DendriteTheory.isCompact_arcHull
+  - TopologyByExample.DendriteTheory.arcHull_triangle_subset
+  - TopologyByExample.DendriteTheory.range_eq_arcHull
+  - TopologyByExample.DendriteTheory.arcHull_subset
+  - TopologyByExample.PolishSpaces.no_circle_of_fpp
+  - TopologyByExample.PolishSpaces.circle_extension
+  - TopologyByExample.PolishSpaces.circle_not_contractible
+  - TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
+  - TopologyByExample.PolishSpaces.dimAtMostOne_of_union_two_zeroDimensional
+  - TopologyByExample.PolishSpaces.coveringDimLe_of_iUnion_isClosed
+  - TopologyByExample.PolishSpaces.exists_open_swelling
+  - TopologyByExample.PolishSpaces.exists_shrink_step
+  - TopologyByExample.PolishSpaces.hasCountableDispersionSet_subspace
+  - TopologyByExample.PolishSpaces.nonempty_of_fixedPointProperty
+  - TopologyByExample.PolishSpaces.fixedPointProperty_preconnected
+  - TopologyByExample.DispersionPathDensity.separable_path
+  - TopologyByExample.PathLoopErasure.exists_minimal_domain
+  - TopologyByExample.PathLoopErasure.exists_continuous_gap_extension
+  - TopologyByExample.PathLoopErasure.path_with_interval_fibres
+  - TopologyByExample.PathLoopErasure.path_monotone_parameter
+  - TopologyByExample.PathLoopErasure.path_contains_injective
+  - TopologyByExample.CompactLimits.isPreconnected_iInter
+  - TopologyByExample.Path.locallyPathConnectedSpace_range
+  - TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
+  - TopologyByExample.LocallyConnectedPaths.exists_path_in_closure_complete
+  - TopologyByExample.circle_chart_at_infinity
+  - TopologyByExample.Circle.neg_ne_self
+  - TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
+summary: >-
+  When does one entry of a countable list block every path between
+  two points? A fixed-point argument answers this and leads to three
+  equivalent tests involving circles, dimension and countable dispersion.
+abstract: >-
+  Let $X$ be a locally connected Polish space which is contractible
+  or has the fixed point property. Three conditions are equivalent.
+  The space contains no circle, its covering dimension is at most one,
+  and deleting a countable set leaves a totally disconnected space.
+  Each implies contractibility. In the fixed point case we prove a
+  stronger separation result without assuming separability. If deleting
+  countably many points destroys all nondegenerate connected subsets,
+  then any two distinct surviving points are separated by deleting just
+  one of the listed points. We obtain this from a local construction of
+  a fixed-point-free map and a compactness argument for paths avoiding
+  countably many closed sets. Without local connectedness we prove that
+  the path relation of every closed subset of a contractible Hausdorff
+  space containing no circle is closed.
+novelty_note: >-
+  The Polish spaces study of Topology by Example supplied the contractible
+  case and the question about fixed points and dispersion. The contraction
+  along unique arcs comes from the solution of TBE-OP-5473. We give a local
+  fixed-point argument and a simultaneous avoidance theorem, and obtain
+  restrictions on the remaining question without local connectedness.
+  Searches of zbMATH Open, Crossref, OpenAlex and arXiv covered dispersion
+  sets, uniquely arcwise connected spaces, dendroids, fixed points and
+  real trees. We consulted the records and reviews for Wilder, Nikiel,
+  Mayer and Oversteegen, and Fabel, and Janson’s survey on real trees.
+  The search was selective and we make no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00081-v1.0.0.pdf"

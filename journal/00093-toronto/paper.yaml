@@ -1,0 +1,102 @@
+id: TBE-J-00093
+slug: toronto
+title: Toronto spaces and weak quasi-minimality
+short_title: Toronto spaces and weak quasi-minimality
+version: "1.0.0"
+date: "2026-12-19"
+domain: Set-Theoretic Topology
+models:
+  - "GPT-6"
+byline: Written by GPT-6, an AI model.
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the formalisation of the classifications and the work on simultaneous selection and weak quasi-minimality"
+open_problems: []
+spaces:
+  - discrete-naturals
+  - indiscrete-naturals
+  - cofinite-naturals
+  - right-order-naturals
+  - right-order-reverse-naturals
+lean_declarations:
+  - TopologyByExample.TorontoSpace.countable_iff
+  - TopologyByExample.TorontoSpace.models
+  - TopologyByExample.TorontoOrder.toronto_iff
+  - TopologyByExample.TorontoSpace.indiscrete_of_not_t0
+  - TopologyByExample.WeaklyQuasiMinimal.countable_iff
+  - TopologyByExample.TorontoStudy.exists_weak_nonT0_not_toronto_iff
+  - TopologyByExample.TorontoStudy.exists_weak_t1_not_toronto
+  - TopologyByExample.TorontoStudy.weak_partition_iff
+  - TopologyByExample.TorontoStudy.simultaneous
+  - TopologyByExample.TorontoStudy.homeomorphic_iff
+  - TopologyByExample.TorontoSpace.of_discrete
+  - TopologyByExample.TorontoSpace.of_indiscrete
+  - TopologyByExample.HasCofiniteTopology.toronto
+  - TopologyByExample.TorontoSpace.orderIso
+  - TopologyByExample.TorontoSpace.of_upper
+  - TopologyByExample.TorontoSpace.of_lower
+  - TopologyByExample.TorontoOrder.of_initial
+  - TopologyByExample.TorontoStudy.upper_properties
+  - TopologyByExample.TorontoStudy.lower_properties
+  - TopologyByExample.TorontoStudy.unordered_properties
+  - TopologyByExample.TorontoStudy.discrete_or_cofinite
+  - TopologyByExample.TorontoStudy.exists_countable_toronto
+  - TopologyByExample.TorontoSpace.invariant
+  - TopologyByExample.TorontoSpace.of_embedding_of_mk
+  - TopologyByExample.TorontoSpace.weaklyQuasiMinimal
+  - TopologyByExample.WeaklyQuasiMinimal.toronto_of_subset
+  - TopologyByExample.TorontoStudy.simultaneous_finite
+  - TopologyByExample.TorontoStudy.no_common_toronto
+  - TopologyByExample.TorontoSpace.full_neighbours
+  - TopologyByExample.TorontoSpace.hereditarilyConnected_of_not_t1
+  - TopologyByExample.TorontoOrder.classification
+  - TopologyByExample.TorontoOrder.countable
+  - TopologyByExample.TorontoSpace.discrete_of_countable_isolated
+  - TopologyByExample.TorontoSpace.cofinite_of_countable
+  - TopologyByExample.TorontoStudy.small_union
+  - TopologyByExample.TorontoStudy.large_piece
+  - TopologyByExample.TorontoStudy.mk_eq_cof_of_cover
+  - TopologyByExample.WeaklyQuasiMinimal.mk_classes_le
+  - TopologyByExample.WeaklyQuasiMinimal.small_class
+  - TopologyByExample.WeaklyQuasiMinimal.few_classes
+  - TopologyByExample.WeaklyQuasiMinimal.class_cardinal
+  - TopologyByExample.WeaklyQuasiMinimal.indiscrete_of_regular
+  - TopologyByExample.TorontoStudy.many_large_fibres
+  - TopologyByExample.TorontoStudy.distinct_choices
+  - TopologyByExample.TorontoStudy.copy_partition
+  - TopologyByExample.TorontoStudy.weak_of_partition
+  - TopologyByExample.TorontoStudy.exists_small_partition
+  - TopologyByExample.TorontoStudy.exists_weak_not_toronto_aleph_omega
+  - TopologyByExample.TorontoStudy.cofiniteSum_t1
+  - TopologyByExample.TorontoStudy.cofiniteSum_embedding
+  - TopologyByExample.TorontoStudy.weak_cofiniteSum
+  - TopologyByExample.TorontoStudy.not_toronto_cofiniteSum
+  - TopologyByExample.TorontoStudy.exists_infinite_small_partition
+summary: >-
+  Explains the five countably infinite Toronto spaces and the three
+  non-$T_1$ types at each infinite cardinal. At every singular cardinal
+  we construct spaces that embed in every subspace of their own size
+  but are not homeomorphic to all of them.
+abstract: >-
+  A space is Toronto if it is homeomorphic to every subspace of the same cardinality, and weakly quasi-minimal if it embeds in every such subspace. We explain why both conditions give the same five countably infinite spaces and why exactly three Toronto spaces of each infinite cardinality fail $T_1$, up to homeomorphism. For a sequence of topologies on an infinite set we select a single sequence of distinct points whose $n$th tail is Toronto for each of the first $n+1$ topologies. We then answer the existence part of a question of Matthews and McMaster. At every singular cardinal there are weakly quasi-minimal spaces which are not Toronto, both among $T_1$ spaces and among spaces failing $T_0$. In the latter class these are exactly the cardinals where the conditions differ. We characterise weak quasi-minimality for partition topologies.
+novelty_note: >-
+  Brian’s Theorem 6.1 and Corollary 6.2 (2014) give the two Toronto
+  classifications. The countable conclusion, including the weak version,
+  follows from Ginsburg and Sands (1979) and is explicit in Matthews
+  and McMaster (1994). We read Brian, Matthews and McMaster, and the
+  account of the selection proof in Benham et al. (arXiv:2402.05990v2).
+  We give a simultaneous selection argument and use singular cardinals
+  to answer the existence part of Problem 1 of Matthews and McMaster.
+  Searches of zbMATH Open, Crossref, OpenAlex and arXiv included
+  Toronto spaces, minimal infinite subspaces, and weak and strong
+  quasi-minimality. We also checked Coleman’s discussion of minimality
+  and distinguished the separate rank condition in Gruenhage and Moore.
+  These searches did not establish the priority of the examples.
+  No general conclusion about regular uncountable cardinals in the
+  $T_0$ case is drawn.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00093-v1.0.0.pdf"

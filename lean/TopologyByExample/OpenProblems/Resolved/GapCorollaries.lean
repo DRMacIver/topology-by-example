@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 import TopologyByExample.OpenProblems.Resolved.FrechetGap
+import TopologyByExample.Theorems.FilterTightness
 import Mathlib.GroupTheory.FreeAbelianGroup
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -21,6 +22,7 @@ topology inducing the original topology. The same obstruction applies to
 groups in which closed sets are detected by limits along a free ultrafilter.
 
 Written by OpenAI Codex (GPT-6) under the direction of Evgenii Pavlov.
+Adapted by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 open Set Filter Topology
@@ -71,23 +73,6 @@ public theorem op3242 : ¬ FreeAbelianGroupSequentialSpaceSequentialTopologyClos
 
 open Opit1GeneralContinuaAlgCp
 
-/-- The union of closures of countable subsets is itself closed under p-limits. -/
-private theorem tight_of_p_sequential {p : BetaNatRemainder} {X : Type} [TopologicalSpace X]
-    (h : IsPSequential p X) : CountablyTightSpace X := by
-  constructor
-  intro S x hx
-  let C := {y | ∃ T ⊆ S, T.Countable ∧ y ∈ closure T}
-  have hS : S ⊆ C := fun y hy ↦
-    ⟨{y}, singleton_subset_iff.mpr hy, countable_singleton _, subset_closure rfl⟩
-  suffices IsClosed C from closure_minimal hS this hx
-  apply h C
-  intro f y hf hy
-  change ∀ n, ∃ T ⊆ S, T.Countable ∧ f n ∈ closure T at hf
-  choose T hsub hcount hcl using hf
-  refine ⟨⋃ n, T n, iUnion_subset hsub, countable_iUnion hcount, ?_⟩
-  exact isClosed_closure.mem_of_tendsto hy (Eventually.of_forall fun n ↦
-    closure_mono (subset_iUnion T n) (hcl n))
-
 /-- TBE-OP-2389. A free ultrafilter preserves ordinary sequential limits,
 whereas a p-sequential group necessarily has countable tightness. -/
 public theorem op2389 : ¬ ComfortEveryPSequentialSpaceEmbedsClosedInPSequentialGroup := by
@@ -97,12 +82,9 @@ public theorem op2389 : ¬ ComfortEveryPSequentialSpaceEmbedsClosedInPSequential
   have hp : (p.val : Filter ℕ) ≤ atTop := by
     rw [← Nat.cofinite_eq_atTop]
     exact p.property
-  have hs : IsPSequential p X := by
-    intro S hS
-    apply IsSeqClosed.isClosed
-    exact fun f x hf hx ↦ hS f x hf (hx.mono_left hp)
+  have hs : IsPSequential p X := isClosed_of_filter_limits hp
   obtain ⟨G, g, t, hg, ht, hq, e, he⟩ := h p X inferInstance hs
-  exact hn ⟨G, g, t, e, hg, ht, tight_of_p_sequential hq, he.isEmbedding⟩
+  exact hn ⟨G, g, t, e, hg, ht, countablyTight_of_filter _ hq, he.isEmbedding⟩
 
 assert_standard_axioms op2381
 assert_standard_axioms op3292

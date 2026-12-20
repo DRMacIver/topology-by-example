@@ -1,0 +1,72 @@
+id: TBE-J-00072
+slug: finite-responses-single-choices
+title: When can one choice replace finitely many in a covering game?
+short_title: Finite responses and single choices
+version: "1.0.0"
+date: "2026-12-19"
+domain: Selection Principles & Games
+models:
+  - GPT-6
+byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by OpenAI models whose versions were unrecorded
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research and formalisation
+open_problems: []
+spaces:
+  - fort-uncountable
+lean_declarations:
+  - TopologyByExample.CoverGames.Targets.strategic_iff
+  - TopologyByExample.CoverGames.Targets.kind_iff
+  - TopologyByExample.CoverGames.strategic_one_of_target_selection
+  - TopologyByExample.CoverGames.Selection.compress
+  - TopologyByExample.CoverGames.Selection.single_iff
+  - TopologyByExample.CoverGames.Selection.escapes_of_win
+  - TopologyByExample.CoverGames.Selection.selection_of_escapes
+  - TopologyByExample.CoverGames.adaptive_selection
+  - TopologyByExample.CoverGames.Selection.win_iff_point
+  - TopologyByExample.CoverGames.Selection.escapes_of_selection
+  - TopologyByExample.CoverGames.Selection.strategic_iff
+  - TopologyByExample.CoverGames.Selection.strategic_iff_of_refinement
+  - TopologyByExample.CoverGames.Selection.filter_strategic_iff
+  - TopologyByExample.CoverGames.Targets.winFor_iff_upper
+  - TopologyByExample.CoverGames.Targets.ban_iff
+  - TopologyByExample.CoverGames.Targets.cofinal_iff
+  - TopologyByExample.CoverGames.Targets.escapes
+  - TopologyByExample.CoverGames.Targets.escapes_iff
+  - TopologyByExample.CoverGames.Targets.specializes_iff
+  - TopologyByExample.CoverGames.Selection.markov_iff
+  - TopologyByExample.CoverGames.Selection.markov_single_iff
+  - TopologyByExample.CoverGames.Targets.markov_iff
+  - TopologyByExample.CoverGames.Targets.markov_t1_iff
+  - TopologyByExample.CoverGames.Targets.fort_obstruction
+  - TopologyByExample.CoverGames.select_compact_tuples
+  - TopologyByExample.CoverGames.omegaRothberger_of_rothberger_kRothberger
+summary: >-
+  A winning finite-choice strategy together with single choices covering
+  the targets for every prescribed sequence yields a winning single-choice
+  strategy. The result works for every family of targets.
+abstract: >-
+  Fix any family of subsets of a space. At each turn the first player
+  presents a nonempty family of open sets containing each prescribed subset in
+  some member. The second player selects one member, aiming to cover
+  the prescribed subsets in the same sense. We prove that a winning
+  strategy exists exactly when finite selections suffice strategically
+  and single selections suffice for every sequence given in advance.
+  The proof collects an entire possible finite response over several
+  turns. We extend the argument to families of filters, characterise
+  single-choice Markov strategies, and show that the Rothberger and
+  $k$-Rothberger properties together imply the $\omega$-Rothberger property.
+novelty_note: >-
+  We checked Clontz’s manuscript on dual selection games for its formulation
+  with prescribed subsets, the indexed statement of Pawlikowski’s theorem,
+  and the bibliography and abstract of Caruvana, Clontz and Holshouser on
+  Menger and Rothberger variations. We also consulted abstracts on bornological
+  covers, lattice games and games on convergence spaces. These checks do
+  not establish priority for the finite-block argument or its applications.
+  All proofs are given here independently of the cited preprints.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00072-v1.0.0.pdf

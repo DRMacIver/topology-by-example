@@ -1,0 +1,160 @@
+id: TBE-J-00092
+slug: glasner
+title: A shift for Glasner’s question
+short_title: A shift for Glasner’s question
+version: "1.0.0"
+date: "2026-12-19"
+domain: Topological Groups
+models:
+  - GPT-6
+  - Claude Fable 5.2
+byline: >-
+  Written by GPT-6, an AI model, with the original solution and its
+  finite inputs proved by earlier OpenAI models and a supporting proof
+  by Claude Fable 5.2. The original solution and recurrence projects
+  do not specify the OpenAI model versions
+contributors:
+  - name: Sohail Farhangi
+    github: Sohail-Farhangi
+    role: Maintains the original solution project and supplied the recurrence work
+  - name: Ryan Alweiss
+    role: Coauthored the earlier nil-Bohr recurrence work and supplied the four-colour precursor
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the port, the applications to the two questions and the earlier stabilizer argument
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the closed subgroup argument and the proof of character separation
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the simultaneous approximation, free action and return-time extensions
+open_problems:
+  - TBE-OP-0078
+  - TBE-OP-0079
+  - TBE-OP-0482
+  - TBE-OP-0050
+spaces: [circle, three-sphere]
+lean_declarations:
+  - TopologyByExample.GlasnerStudy.free_polish
+  - TopologyByExample.GlasnerStudy.free_integers
+  - TopologyByExample.GlasnerStudy.syndetic_example
+  - TopologyByExample.GlasnerStudy.exists_minimal
+  - TopologyByExample.GlasnerStudy.Simultaneous
+  - TopologyByExample.GlasnerStudy.Simultaneous.trivial_characters
+  - TopologyByExample.GlasnerStudy.simultaneous_iff
+  - TopologyByExample.GlasnerStudy.dense_return_powers
+  - TopologyByExample.GlasnerStudy.closure_pairs
+  - TopologyByExample.GlasnerStudy.horizontal_section
+  - TopologyByExample.Glasner.graph_lift
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0898.exists_char_of_notMem
+  - TopologyByExample.OpenProblems.Solutions.CompactAbelian.charsSeparate_of_compact
+  - TopologyByExample.GlasnerStudy.Simultaneous.translate
+  - TopologyByExample.GlasnerStudy.Simultaneous.interpolate
+  - TopologyByExample.GlasnerStudy.eventually_dvd_sub
+  - TopologyByExample.GlasnerStudy.Simultaneous.dense_pow
+  - TopologyByExample.GlasnerStudy.Simultaneous.injective
+  - TopologyByExample.GlasnerStudy.integer_topology
+  - TopologyByExample.GlasnerStudy.linear_phases
+  - TopologyByExample.GlasnerStudy.finite_rotation_tests
+  - TopologyByExample.GlasnerStudy.restrict_powers
+  - TopologyByExample.GlasnerStudy.restrict_simultaneous
+  - TopologyByExample.GlasnerStudy.minimal_subsystem
+  - TopologyByExample.GlasnerStudy.dense_orbits
+  - TopologyByExample.GlasnerStudy.free_hull
+  - TopologyByExample.GlasnerStudy.hull_simultaneous
+  - TopologyByExample.GlasnerStudy.syndetic_returns
+  - TopologyByExample.GlasnerStudy.bohr_dense_of_limits
+  - TopologyByExample.GlasnerStudy.integerBohr
+  - TopologyByExample.GlasnerStudy.Syndetic
+  - TopologyByExample.GlasnerStudy.differences
+  - TopologyByExample.OpenProblems.Solutions.GlasnerApplications.op0078
+  - TopologyByExample.OpenProblems.Solutions.GlasnerApplications.op0079
+  - TopologyByExample.OpenProblems.Solutions.GlasnerPestov.op0482
+  - Katznelson.Glasner.glasner
+  - Katznelson.Glasner.Ladder.simultaneous
+  - Katznelson.Glasner.Ladder.no_characters
+  - Katznelson.Glasner.Ladder.act_cont
+  - Katznelson.Sphere.cyclic_sphere
+  - Katznelson.finite_sphere
+  - Katznelson.FiniteRotation.torus_rotations
+  - NilBohr.Alweiss.free_phases
+  - NilBohr.Alweiss.multiple_of_short
+  - Katznelson.FiniteRotation.grid_approx
+  - Katznelson.FiniteRotation.close_grid
+  - Katznelson.Tower.real_word
+  - Katznelson.Tower.hit_simple
+  - Katznelson.Glasner.signal
+  - Katznelson.Spin.rot_join
+  - Katznelson.Spin.rot_add
+  - Katznelson.Glasner.stable_reducer
+  - Katznelson.Glasner.smooth
+  - Katznelson.Glasner.slow_lift
+  - Katznelson.Glasner.clock
+  - Katznelson.Sphere.flatten_cont
+  - Katznelson.Sphere.flatten_onto
+  - Katznelson.Sphere.flatten_fiber
+  - Katznelson.Sphere.flatten_shift
+  - Katznelson.Glasner.glue_cont
+  - Katznelson.Glasner.glue_eq
+  - Katznelson.Glasner.glue
+  - Katznelson.Glasner.bridge
+  - Katznelson.Glasner.sep_pos
+  - Katznelson.Glasner.advance
+  - Katznelson.Glasner.ladder
+  - Katznelson.Glasner.Ladder.long
+  - Katznelson.Glasner.Ladder.apart
+  - Katznelson.Glasner.Ladder.held
+  - Katznelson.Glasner.Ladder.closed
+  - Katznelson.Glasner.Ladder.stable
+  - Katznelson.Glasner.Ladder.inhabited
+  - Katznelson.Glasner.Ladder.compactSpace
+  - Katznelson.Glasner.Ladder.transfer
+  - Katznelson.Glasner.Ladder.gap
+  - Katznelson.Glasner.Ladder.free
+  - Katznelson.Glasner.Ladder.near
+  - Katznelson.Glasner.Ladder.map_limit
+  - Katznelson.Glasner.Ladder.converge
+  - Katznelson.Glasner.graph_emb
+  - Katznelson.Glasner.graph_closed
+  - Katznelson.Glasner.aut_group
+  - Katznelson.Glasner.aut_complete
+  - Katznelson.Glasner.eval_cont
+  - Katznelson.Glasner.powers
+  - Katznelson.Glasner.dense_powers
+  - Katznelson.Glasner.hull_polish
+  - Katznelson.Glasner.hull_comm
+  - Katznelson.System.finite_cover
+abstract: >-
+  We present the solution of Glasner’s problem by a compact shift
+  and take the closure of the powers on a minimal subsystem.
+  This gives a nontrivial monothetic Polish group with no nontrivial
+  continuous circle characters and a free minimal action on a nonempty
+  compact metrizable space. The dense cyclic subgroup also has no
+  nontrivial continuous characters. The key is that powers approaching
+  the generator can simultaneously send any prescribed countable
+  family of circle rotations back towards the identity.
+  For a dense generator in a first countable group we prove this
+  condition equivalent to triviality of all characters. We obtain
+  a syndetic set of integers whose difference set has empty Bohr interior.
+novelty_note: >-
+  This follows up the two Glasner questions in TBE-J-00066.
+  The compact shift and the solution come from A monothetic Polish group
+  answering Glasner’s question (16 December 2026). We checked the pinned
+  project maintained by Sohail Farhangi, its authorship record and
+  the supporting project for his Extensions of Katznelson’s Question.
+  Both credit OpenAI models for the proofs. Our comparison uses the proof sources.
+  We did not read the two manuscript texts. The paper retains simultaneous
+  countable tests, uses the Bohr argument directed by Lucas Wiman to
+  prove the converse, closes the powers after passing to a minimal subsystem
+  and follows Pestov’s return-time argument. We searched zbMATH Open,
+  Crossref and OpenAlex for Glasner’s problem, monothetic groups, free
+  actions and Bohr recurrence, checked the Glasner bibliographic record
+  and read the relevant parts of Pestov’s and Nguyen Van Thé’s preprints.
+  We located only metadata for Ji and Yang’s related preprint on
+  Glasner’s problem and monothetic Polish groups with prescribed dense torsion subgroups
+  (DOI 10.13140/RG.2.2.19091.52009). We make no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00092-v1.0.0.pdf

@@ -1,15 +1,15 @@
 ---
 name: The Gerlits–Nagy theorem on pointwise convergence
 kind: general
-concerns: {properties: [tychonoff-space, frechet-urysohn, omega-lindelof]}
+concerns: {properties: [completely-regular, frechet-urysohn, omega-lindelof]}
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.frechet_iff_gerlitsNagy
 references:
-  - {source: sakai-2003-function-spaces, locator: 'Theorem 2'}
+  - {source: sakai-2003-function-spaces, locator: 'Theorem 2, p. 44 (Tychonoff case)'}
 ---
 ## Statement
 
-Let $X$ be [Tychonoff](../properties/tychonoff-space.md).
+Let $X$ be [completely regular](../properties/completely-regular.md).
 The [space of continuous real functions with pointwise convergence](../operators/pointwise-function-space.md)
 $C_p(X)$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md) if and only if
 $X$ has the [selection property](gamma-cover-diagonal-selection.md)
@@ -17,7 +17,7 @@ $S_1(\Omega,\Gamma)$.
 
 ## Proof
 
-Suppose $C_p(X)$ is Fréchet–Urysohn. Given an open
+*The covering property.* Suppose $C_p(X)$ is Fréchet–Urysohn. Given an open
 [$\omega$-cover](gamma-and-omega-covers.md) $\mathcal U$, let $A$
 consist of all continuous real functions equal to one off some member
 of $\mathcal U$. For every finite set, choose a member containing it.
@@ -31,7 +31,7 @@ off $U_n$. Each point belongs to $U_n$ eventually, so these sets form
 a $\gamma$-cover. The [diagonal selection theorem](gamma-cover-diagonal-selection.md)
 gives the desired selection property.
 
-Conversely take $f\in\overline A$ for $A\subseteq C_p(X)$. For each
+*The Fréchet–Urysohn property.* Take $f\in\overline A$ for $A\subseteq C_p(X)$. For each
 positive integer $n$, the open sets
 $$
 G_{n,g}=\{x:|g(x)-f(x)|<1/n\},\qquad g\in A,
