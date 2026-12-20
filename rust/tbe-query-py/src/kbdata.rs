@@ -466,3 +466,31 @@ pub fn json_dumps<'py>(
     let text = String::from_utf8(out).map_err(|e| PyValueError::new_err(e.to_string()))?;
     Ok(Some(PyString::new(py, &text)))
 }
+
+/// SHA-256 hex digest of ``json_dumps(value, ...).encode("utf-8")`` without allocating a Python
+/// string or bytes buffer for the serialized JSON. Returns None if `value` contains an
+/// unsupported type (caller falls back to Python `json.dumps`).
+#[pyfunction]
+#[pyo3(signature = (value, *, sort_keys=false, ensure_ascii=true, compact=false, script=false))]
+pub fn json_sha256(
+    value: &Bound<'_, PyAny>,
+    sort_keys: bool,
+    ensure_ascii: bool,
+    compact: bool,
+    script: bool,
+) -> PyResult<Option<String>> {
+    let style = JsonStyle {
+        sort_keys,
+        item_separator: if compact { "," } else { ", " },
+        key_separator: if compact { ":" } else { ": " },
+        ensure_ascii,
+        script,
+    };
+    let mut out: Vec<u8> = Vec::with_capacity(1 << 16);
+    match push_json(&mut out, value, &style, 0) {
+        Ok(()) => {}
+        Err(JsonError::Unsupported) => return Ok(None),
+        Err(JsonError::Python(e)) => return Err(e),
+    }
+    Ok(Some(tbe_kernels::leanparse::sha256_hex(&out)))
+}

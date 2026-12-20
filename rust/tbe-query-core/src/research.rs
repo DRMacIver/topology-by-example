@@ -386,8 +386,37 @@ pub fn propagate_single_space_bits(
         return false;
     }
     let np = pos.len();
-    let mut key: Vec<u64> = Vec::with_capacity(3 + np + neg.len());
-    key.push(kb.closure_memo.axiom_slot(axioms));
+    let (axiom_key, active_mask) = if kb.imp_axiom_names.len() <= 64 {
+        let mut m = 0u64;
+        if !axioms.is_empty() {
+            for (bit, name) in kb.imp_axiom_names.iter().enumerate() {
+                if axioms.contains(name) {
+                    m |= 1u64 << bit;
+                }
+            }
+        }
+        (m, Some(m))
+    } else {
+        (kb.closure_memo.axiom_slot(axioms), None)
+    };
+    let key_len = 3 + np + neg.len();
+    if key_len <= 32 {
+        let mut stack_key = [0u64; 32];
+        stack_key[0] = axiom_key;
+        stack_key[1] = np as u64;
+        stack_key[2] = *conds;
+        stack_key[3..3 + np].copy_from_slice(pos);
+        stack_key[3 + np..key_len].copy_from_slice(neg);
+        let key = &stack_key[..key_len];
+        if let Some(ok) = kb.closure_memo.get(key, pos, neg, conds) {
+            return ok;
+        }
+        let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms, active_mask);
+        kb.closure_memo.insert(key, ok, pos, neg, *conds);
+        return ok;
+    }
+    let mut key: Vec<u64> = Vec::with_capacity(key_len);
+    key.push(axiom_key);
     key.push(np as u64);
     key.push(*conds);
     key.extend_from_slice(pos);
@@ -395,8 +424,8 @@ pub fn propagate_single_space_bits(
     if let Some(ok) = kb.closure_memo.get(&key, pos, neg, conds) {
         return ok;
     }
-    let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms);
-    kb.closure_memo.insert(key, ok, pos, neg, *conds);
+    let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms, active_mask);
+    kb.closure_memo.insert(&key, ok, pos, neg, *conds);
     ok
 }
 
@@ -406,6 +435,7 @@ fn propagate_single_space_bits_uncached(
     neg: &mut [u64],
     conds: &mut u64,
     axioms: &HashSet<String>,
+    active_mask: Option<u64>,
 ) -> bool {
     let num_props = kb.kb.properties.len();
     let mut work_lits: Vec<usize> = Vec::with_capacity(64);
@@ -451,8 +481,14 @@ fn propagate_single_space_bits_uncached(
                      work_lits: &mut Vec<usize>|
      -> bool {
         let ci_imp = &kb.compiled_implications[cidx];
-        if !ci_imp.axioms.is_empty() && !ci_imp.axioms.iter().all(|a| axioms.contains(a)) {
-            return true;
+        if !ci_imp.axioms.is_empty() {
+            let active = match active_mask {
+                Some(m) => (m & ci_imp.axiom_mask) == ci_imp.axiom_mask,
+                None => ci_imp.axioms.iter().all(|a| axioms.contains(a)),
+            };
+            if !active {
+                return true;
+            }
         }
         if !ci_imp.has_conditions {
             let mut false_count = 0usize;
@@ -622,6 +658,19 @@ fn propagate_single_space_delta(
     mut work_lits: Vec<usize>,
 ) -> bool {
     let num_props = kb.kb.properties.len();
+    let active_mask = if kb.imp_axiom_names.len() <= 64 {
+        let mut m = 0u64;
+        if !axioms.is_empty() {
+            for (bit, name) in kb.imp_axiom_names.iter().enumerate() {
+                if axioms.contains(name) {
+                    m |= 1u64 << bit;
+                }
+            }
+        }
+        Some(m)
+    } else {
+        None
+    };
     let mut work_conds: Vec<usize> = Vec::new();
     let check_imp = |cidx: usize,
                      pos: &mut [u64],
@@ -630,8 +679,14 @@ fn propagate_single_space_delta(
                      work_lits: &mut Vec<usize>|
      -> bool {
         let ci_imp = &kb.compiled_implications[cidx];
-        if !ci_imp.axioms.is_empty() && !ci_imp.axioms.iter().all(|a| axioms.contains(a)) {
-            return true;
+        if !ci_imp.axioms.is_empty() {
+            let active = match active_mask {
+                Some(m) => (m & ci_imp.axiom_mask) == ci_imp.axiom_mask,
+                None => ci_imp.axioms.iter().all(|a| axioms.contains(a)),
+            };
+            if !active {
+                return true;
+            }
         }
         if !ci_imp.has_conditions {
             let mut false_count = 0usize;

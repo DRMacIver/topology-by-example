@@ -166,7 +166,8 @@ def lean_data(site: Site) -> str:
         "title_plain": title_plain,
         "modules": modules,
     }
-    return json.dumps(data)
+    dumped = _query.json_dumps(data, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    return dumped if dumped is not None else json.dumps(data)
 
 
 def lean_pages(site: Site, proofs: list[list[str | None]] | bool) -> Any:

@@ -828,38 +828,35 @@ def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
     # The selected axioms already include construction requirements and
     # their verified consequences. Keep them separate from binary facts.
     if "@ch" in facts:
-        add("c", "aleph1", Trail(axioms=("ch",)), False)
+        add("c", "aleph1", _TRAIL_CH, False)
     if "~@ch" in facts:
-        add("aleph1", "c", Trail(axioms=("~ch",)), True)
-    add("zero", "size", Trail(), False)
+        add("aleph1", "c", _TRAIL_NCH, True)
+    add("zero", "size", _TRAIL_EMPTY, False)
     unequal = []
-    for pid, bridge in BRIDGES.items():
-        a, op, b = bridge.left, bridge.op, bridge.right
-        if bridge.domain and bridge.domain not in facts:
+    for pid, npid, domain, a, b, is_eq, yes_strict, no_strict, yes_trail, no_trail in _BRIDGE_TABLE:
+        if domain and domain not in facts:
             continue
-        yes = pid in facts
-        if not yes and "~" + pid not in facts:
-            continue
-        link = () if bridge.proof == "Iff.rfl" else (bridge.proof,)
-        proof = Trail(((pid if yes else "~" + pid),) + ((bridge.domain,) if bridge.domain else ()), link)
-        if yes:
-            add(a, b, proof, op == "<")
-            if op == "=":
-                add(b, a, proof, False)
-        elif op == "=":
-            unequal.append((a, b, proof))
-        else:
-            add(b, a, proof, op == "≤")
+        if pid in facts:
+            add(a, b, yes_trail, yes_strict)
+            if is_eq:
+                add(b, a, yes_trail, False)
+        elif npid in facts:
+            if is_eq:
+                unequal.append((a, b, no_trail))
+            else:
+                add(b, a, no_trail, no_strict)
     for a, op, b, name in direct:
         if "pseudocharacter" in (a, b) and "t1" not in facts:
             raise ValueError("a pseudocharacter computation requires verified T₁")
-        add(a, b, Trail(results=(name,)), op == "<")
+        tr = Trail(results=(name,))
+        add(a, b, tr, op == "<")
         if op == "=":
-            add(b, a, Trail(results=(name,)), False)
+            add(b, a, tr, False)
     todo = []
     t1 = "t1" in facts
+    issuperset = facts.issuperset
     for rule, guards, pseudocharacter, proof in _RULE_TABLE:
-        if guards and not facts.issuperset(guards):
+        if guards and not issuperset(guards):
             continue
         if pseudocharacter and not t1:
             continue
@@ -869,6 +866,25 @@ def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
             add(rule.left, rule.right, proof, False)
     return unequal, todo
 
+
+_TRAIL_EMPTY = Trail()
+_TRAIL_CH = Trail(axioms=("ch",))
+_TRAIL_NCH = Trail(axioms=("~ch",))
+_BRIDGE_TABLE = tuple(
+    (
+        pid,
+        "~" + pid,
+        bridge.domain,
+        bridge.left,
+        bridge.right,
+        bridge.op == "=",
+        bridge.op == "<",
+        bridge.op == "≤",
+        Trail((pid,) + ((bridge.domain,) if bridge.domain else ()), () if bridge.proof == "Iff.rfl" else (bridge.proof,)),
+        Trail(("~" + pid,) + ((bridge.domain,) if bridge.domain else ()), () if bridge.proof == "Iff.rfl" else (bridge.proof,)),
+    )
+    for pid, bridge in BRIDGES.items()
+)
 
 #: Each rule with its guards, whether it mentions the pseudocharacter, and its own trail.
 _RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.right),
@@ -1022,34 +1038,107 @@ def _plain_order(paths: dict, before: dict, after: dict) -> Order:
     return new
 
 
+_NATIVE_CH_EDGE = (_INDEX["c"], _INDEX["aleph1"], _packed(_TRAIL_CH), False)
+_NATIVE_NCH_EDGE = (_INDEX["aleph1"], _INDEX["c"], _packed(_TRAIL_NCH), True)
+_NATIVE_ZERO_SIZE_EDGE = (_INDEX["zero"], _INDEX["size"], _packed(_TRAIL_EMPTY), False)
+_NATIVE_BRIDGE_TABLE = tuple(
+    (
+        pid,
+        npid,
+        domain,
+        (_INDEX[a], _INDEX[b], _packed(yes_trail), yes_strict),
+        (_INDEX[b], _INDEX[a], _packed(yes_trail), False) if is_eq else None,
+        (_INDEX[a], _INDEX[b], _packed(no_trail)) if is_eq else None,
+        (_INDEX[b], _INDEX[a], _packed(no_trail), no_strict) if not is_eq else None,
+    )
+    for pid, npid, domain, a, b, is_eq, yes_strict, no_strict, yes_trail, no_trail in _BRIDGE_TABLE
+)
+_NATIVE_RULE_TABLE = tuple(
+    (
+        guards,
+        pseudocharacter,
+        None if rule.needs else (_INDEX[rule.left], _INDEX[rule.right], _packed(proof), False),
+        (_INDEX[rule.left], _INDEX[rule.right], _packed(proof), [(_INDEX[a], _INDEX[b]) for a, b in rule.needs])
+        if rule.needs else None,
+    )
+    for rule, guards, pseudocharacter, proof in _RULE_TABLE
+)
+
+
 def _prepare_native_job(
     facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]
 ) -> tuple[list, list, list] | None:
-    index = _INDEX
     edges: list = []
-
-    def add(a: str, b: str, proof: Trail, strict: bool) -> None:
-        edges.append((index[a], index[b], (proof.facts, proof.results, proof.axioms), strict))
-
-    try:
-        unequal, todo = _premise_edges(facts, direct, add)
-    except ValueError:
-        return None
-    return (
-        edges,
-        [(index[a], index[b], _packed(proof)) for a, b, proof in unequal],
-        [(index[rule.left], index[rule.right], _packed(proof), [(index[a], index[b]) for a, b in rule.needs])
-         for rule, proof in todo],
-    )
+    e_add = edges.append
+    if "@ch" in facts:
+        e_add(_NATIVE_CH_EDGE)
+    if "~@ch" in facts:
+        e_add(_NATIVE_NCH_EDGE)
+    e_add(_NATIVE_ZERO_SIZE_EDGE)
+    unequal: list = []
+    u_add = unequal.append
+    for pid, npid, domain, yes_edge, yes_rev, no_uneq, no_edge in _NATIVE_BRIDGE_TABLE:
+        if domain and domain not in facts:
+            continue
+        if pid in facts:
+            e_add(yes_edge)
+            if yes_rev is not None:
+                e_add(yes_rev)
+        elif npid in facts:
+            if no_uneq is not None:
+                u_add(no_uneq)
+            else:
+                e_add(no_edge)
+    if direct:
+        index = _INDEX
+        t1 = "t1" in facts
+        for a, op, b, name in direct:
+            if (a == "pseudocharacter" or b == "pseudocharacter") and not t1:
+                return None
+            ia, ib = index[a], index[b]
+            packed = ((), (name,), ())
+            e_add((ia, ib, packed, op == "<"))
+            if op == "=":
+                e_add((ib, ia, packed, False))
+    todo: list = []
+    t_add = todo.append
+    t1 = "t1" in facts
+    issuperset = facts.issuperset
+    for guards, pseudocharacter, edge, todo_item in _NATIVE_RULE_TABLE:
+        if guards and not issuperset(guards):
+            continue
+        if pseudocharacter and not t1:
+            continue
+        if todo_item is not None:
+            t_add(todo_item)
+        else:
+            e_add(edge)
+    return edges, unequal, todo
 
 
 def _profile_from_closure(facts: frozenset[str], closure) -> Profile:
     names = _NAMES
+    trails_cache: dict[int, Trail] = {}
+    get_trail = closure.trail
     values = {}
     for key, (lo, hi) in zip(FUNCTIONS, closure.values()):
-        values[key] = Value(
-            Bound(names[lo[0]], lo[1], Trail(*closure.trail(lo[2]))) if lo else None,
-            Bound(names[hi[0]], hi[1], Trail(*closure.trail(hi[2]))) if hi else None)
+        if lo:
+            tid = lo[2]
+            tr = trails_cache.get(tid)
+            if tr is None:
+                tr = trails_cache[tid] = Trail(*get_trail(tid))
+            blo = Bound(names[lo[0]], lo[1], tr)
+        else:
+            blo = None
+        if hi:
+            tid = hi[2]
+            tr = trails_cache.get(tid)
+            if tr is None:
+                tr = trails_cache[tid] = Trail(*get_trail(tid))
+            bhi = Bound(names[hi[0]], hi[1], tr)
+        else:
+            bhi = None
+        values[key] = Value(blo, bhi)
     return Profile(NativeOrder(closure), _domain_values(facts, values))
 
 

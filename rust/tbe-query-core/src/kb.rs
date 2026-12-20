@@ -575,6 +575,8 @@ pub struct CompiledImplication {
     pub concl: Option<(usize, bool)>,
     pub has_conditions: bool,
     pub axioms: Vec<String>,
+    /// Bitmask into `KbIndex::imp_axiom_names` when `imp_axiom_names.len() <= 64` (0 when empty or >64).
+    pub axiom_mask: u64,
 }
 
 /// Pre-compiled integer-indexed transfer clause for fast bitset forward evaluation & backward search.
@@ -592,19 +594,71 @@ pub struct CompiledTransferClause {
     pub hypothetical: bool,
 }
 
-/// What `research::propagate_single_space_bits` returned for the inputs it has seen on one
-/// index: per key (axiom set, the bits it was given) whether the propagation succeeded and the
-/// bits it left. A copy of an index starts with an empty memo.
-#[derive(Default)]
-pub struct ClosureMemo {
-    inner: std::sync::Mutex<ClosureTable>,
+#[derive(Default, Clone, Copy)]
+struct FxHasher(u64);
+
+impl std::hash::Hasher for FxHasher {
+    #[inline]
+    fn finish(&self) -> u64 {
+        self.0
+    }
+    #[inline]
+    fn write(&mut self, bytes: &[u8]) {
+        let mut h = self.0;
+        let mut chunks = bytes.chunks_exact(8);
+        for c in chunks.by_ref() {
+            let v = u64::from_ne_bytes([c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]]);
+            h = (h.rotate_left(5) ^ v).wrapping_mul(0x517cc1b727220a95);
+        }
+        for &b in chunks.remainder() {
+            h = (h.rotate_left(5) ^ (b as u64)).wrapping_mul(0x517cc1b727220a95);
+        }
+        self.0 = h;
+    }
+    #[inline]
+    fn write_u64(&mut self, i: u64) {
+        self.0 = (self.0.rotate_left(5) ^ i).wrapping_mul(0x517cc1b727220a95);
+    }
 }
 
-#[derive(Default)]
-struct ClosureTable {
-    /// Each axiom set met (sorted), in the order met; its position is the key's first word.
-    axiom_sets: Vec<Vec<String>>,
-    results: HashMap<Vec<u64>, (bool, u64, Box<[u64]>)>,
+#[derive(Default, Clone, Copy)]
+struct FxBuildHasher;
+
+impl std::hash::BuildHasher for FxBuildHasher {
+    type Hasher = FxHasher;
+    #[inline]
+    fn build_hasher(&self) -> Self::Hasher {
+        FxHasher(0)
+    }
+}
+
+#[inline]
+fn hash_u64_slice(words: &[u64]) -> u64 {
+    let mut h = 0u64;
+    for &w in words {
+        h = (h.rotate_left(5) ^ w).wrapping_mul(0x517cc1b727220a95);
+    }
+    h
+}
+
+type ClosureShard = HashMap<Box<[u64]>, (bool, u64, Box<[u64]>), FxBuildHasher>;
+
+/// What `research::propagate_single_space_bits` returned for the inputs it has seen on one
+/// index: per key (axiom mask/slot, the bits it was given) whether the propagation succeeded and
+/// the bits it left. Sharded across 32 buckets to avoid lock contention during parallel axiom
+/// sweeps. A copy of an index starts with an empty memo.
+pub struct ClosureMemo {
+    axiom_sets: std::sync::Mutex<Vec<Vec<String>>>,
+    shards: [std::sync::Mutex<ClosureShard>; 32],
+}
+
+impl Default for ClosureMemo {
+    fn default() -> Self {
+        Self {
+            axiom_sets: std::sync::Mutex::new(Vec::new()),
+            shards: std::array::from_fn(|_| std::sync::Mutex::new(HashMap::with_hasher(FxBuildHasher))),
+        }
+    }
 }
 
 impl Clone for ClosureMemo {
@@ -614,35 +668,38 @@ impl Clone for ClosureMemo {
 }
 
 impl ClosureMemo {
-    /// The closures kept before the table starts again (some megabytes).
-    const CAPACITY: usize = 1 << 16;
+    /// Per-shard capacity (32 * 2048 = 65536 total entries before a shard clears).
+    const SHARD_CAPACITY: usize = 1 << 11;
 
-    fn table(&self) -> std::sync::MutexGuard<'_, ClosureTable> {
-        self.inner.lock().unwrap_or_else(|e| e.into_inner())
-    }
-
-    /// The key word of an axiom set (0 for the empty set).
+    /// Fallback key word of an axiom set when `imp_axiom_names.len() > 64` (0 for empty).
     pub(crate) fn axiom_slot(&self, axioms: &std::collections::HashSet<String>) -> u64 {
         if axioms.is_empty() {
             return 0;
         }
         let mut sorted: Vec<String> = axioms.iter().cloned().collect();
         sorted.sort_unstable();
-        let mut table = self.table();
-        let at = match table.axiom_sets.iter().position(|s| *s == sorted) {
+        let mut sets = self.axiom_sets.lock().unwrap_or_else(|e| e.into_inner());
+        let at = match sets.iter().position(|s| *s == sorted) {
             Some(at) => at,
             None => {
-                table.axiom_sets.push(sorted);
-                table.axiom_sets.len() - 1
+                sets.push(sorted);
+                sets.len() - 1
             }
         };
         at as u64 + 1
     }
 
+    #[inline]
+    fn shard_for(&self, key: &[u64]) -> &std::sync::Mutex<ClosureShard> {
+        let h = hash_u64_slice(key);
+        let idx = ((h ^ (h >> 32)) as usize) & 31;
+        &self.shards[idx]
+    }
+
     /// Write a remembered result into the bits; `None` if the key is new.
     pub(crate) fn get(&self, key: &[u64], pos: &mut [u64], neg: &mut [u64], conds: &mut u64) -> Option<bool> {
-        let table = self.table();
-        let (ok, c, bits) = table.results.get(key)?;
+        let table = self.shard_for(key).lock().unwrap_or_else(|e| e.into_inner());
+        let (ok, c, bits) = table.get(key)?;
         let (p, n) = bits.split_at(pos.len());
         pos.copy_from_slice(p);
         neg.copy_from_slice(n);
@@ -650,13 +707,13 @@ impl ClosureMemo {
         Some(*ok)
     }
 
-    pub(crate) fn insert(&self, key: Vec<u64>, ok: bool, pos: &[u64], neg: &[u64], conds: u64) {
-        let mut table = self.table();
-        if table.results.len() >= Self::CAPACITY {
-            table.results.clear();
+    pub(crate) fn insert(&self, key: &[u64], ok: bool, pos: &[u64], neg: &[u64], conds: u64) {
+        let mut table = self.shard_for(key).lock().unwrap_or_else(|e| e.into_inner());
+        if table.len() >= Self::SHARD_CAPACITY {
+            table.clear();
         }
         let bits: Box<[u64]> = pos.iter().chain(neg.iter()).copied().collect();
-        table.results.insert(key, (ok, conds, bits));
+        table.insert(key.into(), (ok, conds, bits));
     }
 }
 
@@ -687,6 +744,10 @@ pub struct KbIndex {
     pub trigger_props: Vec<usize>,
     /// Pre-compiled implications (zero HashMap lookups / zero String clones during space interning!).
     pub compiled_implications: Vec<CompiledImplication>,
+    /// Distinct axiom strings referenced by any `compiled_implications[i].axioms` (sorted).
+    /// When `len() <= 64`, bit `k` represents `imp_axiom_names[k]` in `CompiledImplication::axiom_mask`
+    /// and `ClosureMemo` keys.
+    pub imp_axiom_names: Vec<String>,
     /// Pre-compiled `(cond_idx, prop_idx, positive)` pairs from `conditions[ci].implied_by`.
     pub compiled_cond_implied_by: Vec<(usize, usize, bool)>,
     /// Trigger index: `imp_by_falsified_lit[pi * 2 + usize::from(val)]` lists indices into
@@ -1035,7 +1096,25 @@ impl KbIndex {
                     concl,
                     has_conditions: !imp.conditions.is_empty(),
                     axioms: imp.axioms.clone(),
+                    axiom_mask: 0,
                 });
+            }
+        }
+        let mut imp_axiom_names: Vec<String> = compiled_implications
+            .iter()
+            .flat_map(|cimp| cimp.axioms.iter().cloned())
+            .collect();
+        imp_axiom_names.sort_unstable();
+        imp_axiom_names.dedup();
+        if imp_axiom_names.len() <= 64 {
+            for cimp in &mut compiled_implications {
+                let mut m = 0u64;
+                for a in &cimp.axioms {
+                    if let Ok(bit) = imp_axiom_names.binary_search(a) {
+                        m |= 1u64 << bit;
+                    }
+                }
+                cimp.axiom_mask = m;
             }
         }
         let mut compiled_cond_implied_by = Vec::new();
@@ -1594,6 +1673,7 @@ impl KbIndex {
             prop_words,
             trigger_props,
             compiled_implications,
+            imp_axiom_names,
             compiled_cond_implied_by,
             imp_by_falsified_lit,
             binary_zfc_edges,

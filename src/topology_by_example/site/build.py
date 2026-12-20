@@ -819,6 +819,7 @@ _MethodType = type(_COMPILED.load_bytecode)
 #: the Rust kernel's closure of the facts under the premises of derivations
 #: (:meth:`Site._compute_facts`, whose loop is the reference), if the extension has it
 _FACT_CLOSURE = getattr(_query, "fact_closure", None)
+_COMPUTE_FACTS = getattr(_query, "compute_facts", None)
 #: ``Renderer.content_links`` of many bodies at once (``tbe_kernels::mdlinks``), which leaves to
 #: it the bodies it does not read as that does; None: each body is read by it (the reference)
 _CONTENT_LINKS = getattr(_query, "content_links", None)
@@ -1907,6 +1908,16 @@ class Site:
     def _compute_facts(self) -> None:
         """The facts each space page lists, and the facts it shows a section for: the listed ones
         plus every fact a shown derivation uses as a premise (so that every premise link resolves)."""
+        secondary = {pid for pid, p in self.c.properties.items() if not p.main}
+        if _COMPUTE_FACTS is not None:
+            extra_keys = (
+                [key for key in sorted(self.cardinals.used) if key[1] in secondary]
+                if self.cardinals else []
+            )
+            self.listed_facts, self.shown_facts, self._shown_fact_keys = _COMPUTE_FACTS(
+                self.fact_cells, self.cells, self.cell, list(self.c.spaces), secondary, extra_keys,
+            )
+            return
         self.listed_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
         listed_facts = self.listed_facts
         for x in self.fact_cells:

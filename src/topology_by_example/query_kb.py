@@ -2292,11 +2292,25 @@ def compile_kb(
         "open_problems": open_problems,
         "problem_links": problem_links,
     }
-    digest = hashlib.sha256(
-        _json_text(payload, sort_keys=True, ensure_ascii=True).encode("utf-8")
-    ).hexdigest()[:16]
+    digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
     payload["fingerprint"] = digest
     return payload
+
+
+def _json_sha256(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:
+    """SHA-256 hex digest of ``_json_text(payload, ...).encode('utf-8')`` without Python buffer copies."""
+    if not kb_reference():
+        try:
+            from ._query import json_sha256
+        except ImportError:
+            pass
+        else:
+            digest = json_sha256(payload, sort_keys=sort_keys, ensure_ascii=ensure_ascii, compact=True)
+            if digest is not None:
+                return digest
+    return hashlib.sha256(
+        _json_text(payload, sort_keys=sort_keys, ensure_ascii=ensure_ascii).encode("utf-8")
+    ).hexdigest()
 
 
 def _json_text(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:

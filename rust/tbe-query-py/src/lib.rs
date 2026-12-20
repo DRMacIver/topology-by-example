@@ -311,6 +311,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<theory::PyRowResult>()?;
     m.add_function(wrap_pyfunction!(grid::row_cells, m)?)?;
     m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(grid::compute_facts, m)?)?;
     m.add_function(wrap_pyfunction!(theory::derive_rows, m)?)?;
     m.add_class::<cardinals::PyCardinalCalculus>()?;
     m.add_class::<cardinals::PyCardinalClosure>()?;
@@ -395,6 +396,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kbdata::grid_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::json_sha256, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyPageRenderer>()?;
     m.add_class::<site_cells::PyCellTable>()?;

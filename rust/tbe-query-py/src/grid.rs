@@ -167,3 +167,177 @@ pub fn fact_closure<'py>(
     }
     Ok(())
 }
+
+/// Complete `Site._compute_facts` in Rust: filters `fact_cells` into `listed_facts` by space,
+/// runs premise closure across `cells`, `listed_facts`, and `extra_keys`, and builds
+/// `shown_facts` and `_shown_fact_keys` with exact order parity.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub fn compute_facts<'py>(
+    py: Python<'py>,
+    fact_cells: Bound<'py, PyList>,
+    cells: Bound<'py, PyList>,
+    cell: Bound<'py, PyDict>,
+    spaces: Bound<'py, PyList>,
+    secondary: Bound<'py, pyo3::types::PySet>,
+    extra_keys: Bound<'py, PyList>,
+) -> PyResult<(Bound<'py, PyDict>, Bound<'py, PyDict>, Bound<'py, pyo3::types::PySet>)> {
+    let space_attr = pyo3::intern!(py, "space");
+    let prop_attr = pyo3::intern!(py, "property");
+    let value_attr = pyo3::intern!(py, "value");
+    let rec_unk_attr = pyo3::intern!(py, "recorded_unknown");
+    let problem_attr = pyo3::intern!(py, "problem");
+    let derivation_attr = pyo3::intern!(py, "derivation");
+    let theorem_attr = pyo3::intern!(py, "theorem");
+    let premises_attr = pyo3::intern!(py, "premises");
+
+    let s_true = pyo3::intern!(py, "true");
+    let s_false = pyo3::intern!(py, "false");
+    let s_ind = pyo3::intern!(py, "independent");
+    let s_unk = pyo3::intern!(py, "unknown");
+
+    let listed_facts = PyDict::new(py);
+    let shown = pyo3::types::PySet::empty(py)?;
+    let listed_keys = pyo3::types::PySet::empty(py)?;
+    for sid in spaces.iter() {
+        listed_facts.set_item(&sid, PyList::empty(py))?;
+    }
+
+    let mut todo: Vec<Bound<'py, PyAny>> = Vec::with_capacity(cells.len() + fact_cells.len() / 8);
+    for x in cells.iter() {
+        todo.push(x);
+    }
+
+    for x in fact_cells.iter() {
+        let val = x.getattr(value_attr)?;
+        let is_listed = if val.is(s_true) || val.is(s_ind) {
+            true
+        } else if val.is(s_unk) {
+            x.getattr(rec_unk_attr)?.is_truthy()? && !x.getattr(problem_attr)?.is_none()
+        } else if val.is(s_false) {
+            let d = x.getattr(derivation_attr)?;
+            !d.is_none() && d.getattr(theorem_attr)?.is_none()
+        } else {
+            // Fallback for non-interned string values.
+            let vs = val.cast::<PyString>().ok().and_then(|s| s.to_str().ok());
+            match vs {
+                Some("true" | "independent") => true,
+                Some("unknown") => x.getattr(rec_unk_attr)?.is_truthy()? && !x.getattr(problem_attr)?.is_none(),
+                Some("false") => {
+                    let d = x.getattr(derivation_attr)?;
+                    !d.is_none() && d.getattr(theorem_attr)?.is_none()
+                }
+                _ => false,
+            }
+        };
+        if is_listed {
+            let sid = x.getattr(space_attr)?;
+            let pid = x.getattr(prop_attr)?;
+            if let Some(lst) = listed_facts.get_item(&sid)? {
+                lst.cast_into::<PyList>()?.append(&x)?;
+            }
+            let key = PyTuple::new(py, [&sid, &pid])?;
+            shown.add(&key)?;
+            listed_keys.add(&key)?;
+            todo.push(x);
+        }
+    }
+
+    for key in extra_keys.iter() {
+        if !shown.contains(&key)? {
+            if let Some(found) = cell.get_item(&key)? {
+                shown.add(&key)?;
+                todo.push(found);
+            }
+        }
+    }
+
+    while let Some(x) = todo.pop() {
+        let d = x.getattr(derivation_attr)?;
+        if d.is_none() || d.getattr(theorem_attr)?.is_none() {
+            continue;
+        }
+        for premise in d.getattr(premises_attr)?.try_iter()? {
+            let premise = premise?.cast_into::<PyTuple>()?;
+            if !secondary.contains(premise.get_item(1)?)? {
+                continue;
+            }
+            let key = premise.get_slice(0, 2);
+            if !shown.contains(&key)? {
+                if let Some(found) = cell.get_item(&key)? {
+                    shown.add(&key)?;
+                    todo.push(found);
+                }
+            }
+        }
+    }
+
+    let more = PyDict::new(py);
+    let rest = PyDict::new(py);
+    let mut has_more = false;
+    for key in shown.iter() {
+        if !listed_keys.contains(&key)? {
+            let tup = key.cast_into::<PyTuple>()?;
+            let sid = tup.get_item(0)?;
+            let pid = tup.get_item(1)?;
+            match more.get_item(&sid)? {
+                Some(set) => set.cast_into::<pyo3::types::PySet>()?.add(&pid)?,
+                None => {
+                    let set = pyo3::types::PySet::empty(py)?;
+                    set.add(&pid)?;
+                    more.set_item(&sid, set)?;
+                    rest.set_item(&sid, PyList::empty(py))?;
+                    has_more = true;
+                }
+            }
+        }
+    }
+
+    if has_more {
+        for x in fact_cells.iter() {
+            let sid = x.getattr(space_attr)?;
+            if let Some(pids) = more.get_item(&sid)? {
+                if pids.cast_into::<pyo3::types::PySet>()?.contains(x.getattr(prop_attr)?)? {
+                    if let Some(lst) = rest.get_item(&sid)? {
+                        lst.cast_into::<PyList>()?.append(&x)?;
+                    }
+                }
+            }
+        }
+    }
+
+    let shown_facts = PyDict::new(py);
+    let shown_fact_keys = pyo3::types::PySet::empty(py)?;
+    for sid in spaces.iter() {
+        let listed = listed_facts
+            .get_item(&sid)?
+            .unwrap()
+            .cast_into::<PyList>()?;
+        if let Some(rest_lst) = rest.get_item(&sid)? {
+            let mut ids: rustc_hash::FxHashSet<usize> =
+                rustc_hash::FxHashSet::with_capacity_and_hasher(listed.len(), Default::default());
+            let combined = PyList::empty(py);
+            for x in listed.iter() {
+                ids.insert(x.as_ptr() as usize);
+                combined.append(&x)?;
+                shown_fact_keys.add(PyTuple::new(py, [&sid, &x.getattr(prop_attr)?])?)?;
+            }
+            for x in rest_lst.cast_into::<PyList>()?.iter() {
+                if !ids.contains(&(x.as_ptr() as usize)) {
+                    combined.append(&x)?;
+                    shown_fact_keys.add(PyTuple::new(py, [&sid, &x.getattr(prop_attr)?])?)?;
+                }
+            }
+            shown_facts.set_item(&sid, combined)?;
+        } else {
+            let copied = PyList::empty(py);
+            for x in listed.iter() {
+                copied.append(&x)?;
+                shown_fact_keys.add(PyTuple::new(py, [&sid, &x.getattr(prop_attr)?])?)?;
+            }
+            shown_facts.set_item(&sid, copied)?;
+        }
+    }
+
+    Ok((listed_facts, shown_facts, shown_fact_keys))
+}
