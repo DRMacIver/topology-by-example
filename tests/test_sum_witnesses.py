@@ -104,3 +104,64 @@ def test_restricted_marker_keeps_both_obligations():
     case = inputs.require_uncountable(matrix, keep, True)
     assert case == ({"0010", "0001"}, 2)
     assert sums.count_matrices([case], native=False) == [1]
+
+
+def test_products_before_and_after_extensions_use_only_unconditional_factors():
+    th = theory((sums.EMPTY, "colour", "extended", "before", "after"))
+    opened = inputs.EXTENSIONS[0]
+
+    def transfer(op, *clauses):
+        return SimpleNamespace(kind="transfer", operator=op, status="lean", axioms=(),
+                               conditions=(), rule=None, clauses=clauses)
+
+    nonempty = (("result", sums.EMPTY, False),)
+    content = SimpleNamespace(
+        operators={op: SimpleNamespace(arity=arity, lean="formal", stub=False)
+                   for op, arity in [(opened, 1), ("product", 2)]},
+        theorems={
+            "open": transfer(opened, nonempty, (("result", "extended", True),),
+                             (("arg1", "colour", False), ("result", "before", True))),
+            "product": transfer("product", nonempty,
+                                (("arg2", "colour", False), ("result", "colour", True)),
+                                (("arg1", "extended", False), ("arg2", "colour", False),
+                                 ("result", "after", True))),
+        },
+    )
+    base = {sums.EMPTY: False}
+    factor = base | {"colour": True}
+
+    def signs(partner=factor, zfc=True, seed=base):
+        named = [("indiscrete-pair", zfc, partner), ("rationals", True, base)]
+        with OperatorEngine(content, th) as engine:
+            return [p for batch, _ in inputs.extension_product_batches(engine, [seed], named)
+                    for row in batch for p in ("before", "after") if row.get(p)]
+
+    assert signs() == ["before", "after"]
+    assert not signs(zfc=False)
+    assert not signs({"colour": True})
+    assert not signs(seed={})
+    content.operators["product"].stub = True
+    assert not signs()
+    content.operators["product"].stub = False
+    content.theorems["open"].axioms = ("ch",)
+    assert not signs()
+
+
+def test_iterated_poles_require_nonempty_intermediate():
+    poles = "two-pole-extension"
+    th = theory((sums.EMPTY, "a", "b"))
+    step = SimpleNamespace(kind="transfer", operator=poles, status="lean", axioms=(),
+                           conditions=(), rule=None,
+                           clauses=[(("result", "a", True),),
+                                    (("arg1", "a", False), ("result", "b", True))])
+    content = SimpleNamespace(operators={poles: SimpleNamespace(arity=1, lean="formal", stub=False)},
+                              theorems={"step": step})
+
+    def rows():
+        with OperatorEngine(content, th) as engine:
+            return [row for batch, _ in inputs.extension_product_batches(engine, [{sums.EMPTY: False}], ())
+                    for row in batch]
+
+    assert not rows()
+    step.clauses.append((("result", sums.EMPTY, False),))
+    assert [row.get("b") for row in rows()] == [None, True]

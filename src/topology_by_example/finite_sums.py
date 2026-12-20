@@ -31,6 +31,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from itertools import chain
 import os
 from pathlib import Path
 import shutil
@@ -296,7 +297,7 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
     """Compare the preferred projection with previous winners on the current inputs."""
     from .sum_witnesses import (
         CH_CONTEXT, _context_theory, construction_batches, disjoint_under_not_ch,
-        guarded_batches, require_uncountable,
+        extension_product_batches, guarded_batches, require_uncountable,
     )
 
     laws = sum_laws(engine, target)
@@ -333,7 +334,8 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
             if pair.get(EMPTY) is not False:
                 pair = None
         batches = construction_batches(engine, eligible, partners, named=inputs, indiscrete=pair)
-        for batch, avoid in batches:
+        nested = extension_product_batches(engine, inputs, named)
+        for batch, avoid in chain(batches, nested):
             for keep, (i, use_marker) in keeps.items():
                 additions = _projection_cases(batch, laws, keep, use_marker, extras,
                                               avoids_marker=avoid)

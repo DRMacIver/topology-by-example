@@ -89,6 +89,59 @@ def construction_batches(engine, eligible, partners, *, named=(), indiscrete=Non
                     yield close("product", pair), set()
 
 
+def extension_product_batches(engine, inputs, named):
+    """Use products on both sides of extensions and iterate two-pole extensions.
+
+    Every step starts with a certified nonempty input. For a fixed second
+    factor the common consequences of taking a product can depend on that
+    factor, so compute them afresh for each one.
+    """
+    if not inputs:
+        return
+    factors = ("indiscrete-pair", "indiscrete-reals", "indiscrete-power-set-reals",
+               "rationals", "unit-interval")
+    rows = {sid: row for sid, zfc, row in named if zfc and sid in factors}
+    theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
+    unary = (*EXTENSIONS, "finite-support-extension", "two-pole-extension", "uniform-cone")
+    with OperatorEngine(engine.content, theory, only={*unary, "product"}) as ops:
+        fixed = {}
+
+        def close(op, source, partner=None):
+            if not source or not _available(engine, op, 2 if partner is not None else 1):
+                return []
+            key = op, frozenset((partner or {}).items())
+            if key not in fixed:
+                common = ops.forced_result_literals(op, {EMPTY: False}, partner,
+                                                    full_sat_backbone=True)
+                if common is None:
+                    raise ValueError(f"inconsistent {op} on nonempty spaces")
+                fixed[key] = common
+            return list(forced_rows(theory, _outputs(ops, op, source, fixed[key], partner)))
+
+        opened, closed = EXTENSIONS
+        poles = close("two-pole-extension", inputs)
+        yield poles, set()
+        yield close("two-pole-extension", poles), set()
+        cone = close("uniform-cone", inputs)
+        yield cone, set()
+        yield close(opened, cone), set()
+        supported = close(closed, close("finite-support-extension", inputs))
+        yield supported, set()
+        if not rows or not _available(engine, "product", 2):
+            return
+        extensions = [close(op, inputs) for op in EXTENSIONS]
+        for sid in factors:
+            if sid not in rows:
+                continue
+            partner = next(forced_rows(theory, [rows[sid]]))
+            if partner.get(EMPTY) is not False:
+                continue
+            product = close("product", inputs, partner)
+            yield close(opened, product), set()
+            for prefix in (poles, supported, *extensions):
+                yield close("product", prefix, partner), set()
+
+
 def _context_theory(engine, axioms):
     """Add only implications whose full guard is available in this context."""
     c, th = engine.content, engine.theory
