@@ -1,61 +1,24 @@
-Take an uncountable set of isolated points in a compact space.
-Every pair of distinct points from this set is itself an open
-singleton in the deleted square. What could prevent us from giving
-uncountably many of these pairs different values with a continuous
-real function?
+A topological space is called *functionally countable* if every continuous real-valued function on it has countable range. When a space $X$ is compact Hausdorff and its *deleted square* $P(X) = X^2 \setminus \Delta_X$ is functionally countable, it is natural to expect strong smallness restrictions on $X$ itself: if $X$ contains uncountably many isolated points, then $P(X)$ contains uncountably many isolated pairs, and one might expect a continuous real function to separate uncountably many of them. Indeed, V. V. Tkachuk proved in 2021 that every Corson compactum with a functionally countable deleted square is countable, and in his 2023 survey he recorded only a nonseparable $\sigma$-compact example in $\mathsf{ZFC}$ and a consistent separable nonmetrizable compact example.
 
-In his 2023 survey V. V. Tkachuk asked whether there could be a nonmetrizable
-compact Hausdorff space $X$ in ZFC for which every continuous real
-function on
-$$
-\{(x,y)\in X^2:x\ne y\}
-$$
-has countable range. He also asked whether $X$ would have to be
-separable, and whether at least the countable chain condition
-would follow, even for $\sigma$-compact Tychonoff spaces.
+In Problems 75–77 of that survey (p. 120), Tkachuk asked whether a space $X$ with functionally countable deleted square $P(X)$ can be a nonmetrizable compact Hausdorff space in $\mathsf{ZFC}$ (TBE-OP-0439), whether a compact Hausdorff such space must be separable (TBE-OP-0827), and whether a $\sigma$-compact Tychonoff such space must satisfy the countable chain condition (TBE-OP-3184). The Fréchet–Urysohn restriction of Problem 76 is recorded as TBE-OP-2716.
 
-Both examples here start with the reals as isolated points.
-Every dense set must contain them all, so separability and
-metrizability are out of reach for the compact space. The open
-singletons also violate the countable chain condition. Yet every
-continuous function on the deleted square with values in *any*
-metric space takes only countably many values.
+### Main results
 
-To see how this can happen, imagine a table with the entries
-on its diagonal missing. In our spaces there is a point $p$ whose
-every neighbourhood has countable complement. In row $x\ne p$,
-continuity in column $p$ forces all but countably many entries
-to have the same value as the entry in that column.
+We answer all four questions in $\mathsf{ZFC}$ by constructing two compact Hausdorff spaces $X$—one Fréchet–Urysohn and one failing to be Fréchet–Urysohn—each containing uncountably many isolated points (and therefore nonseparable, nonmetrizable, and of uncountable cellularity), yet satisfying a far stronger rigidity property: **every continuous map from $P(X)$ into any Hausdorff space $Y$ with a $G_\delta$ diagonal (in particular, any metric space) has countable range.**
 
-That still leaves room for uncountably many exceptions. Even a
-single exception per row could do it. Look for exceptional pairs
-$(x_i,y_i)$ in distinct rows and distinct columns. Ask that whenever
-we take two, at least one of the two other corners of their rectangle
-has its ordinary row value. To make sense of these comparisons we
-can fill the diagonal arbitrarily.
+Behind both constructions sits a general topological criterion. Let $X$ be a Hausdorff space possessing a point $p \in X$ every neighbourhood of which has countable complement. Call a family of pairs $(x_i, y_i)$ in $D^2$ with $x_i \neq y_i$, all $x_i$ distinct, and all $y_i$ distinct a *matching* in $D$. We prove:
 
-Now suppose these exceptions differ from their ordinary values by
-at least some fixed positive distance. Can the pairs accumulate at
-$(a,b)$? If $a\ne b$, continuity makes all entries in a sufficiently
-small rectangle about $(a,b)$ closer than that distance to one
-another. Put two of the pairs in this rectangle. In the row containing
-the ordinary corner, the two entries are too far apart. The only
-possible accumulation points are on the missing diagonal.
+1. **Countable support from off-diagonal accumulation.** If a dense subset $D \subseteq X \setminus \{p\}$ has the property that every uncountable matching in $D$ has an accumulation point in $P(X)$, then every continuous map $f : P(X) \to Y$ into a Hausdorff space $Y$ with a $G_\delta$ diagonal has *countable support*: there is a countable set $E \subseteq X$ outside which any two rows agree wherever both are defined, and likewise for any two columns. Consequently, $f$ takes only countably many values.
+2. **Exact characterization for Baire spaces.** When $X$ is in addition a Baire space, the deleted square $P(X)$ is functionally countable if and only if the set of isolated points of $X$ has the matching-accumulation property above; whenever it does, countable support holds for all continuous maps into Hausdorff spaces with a $G_\delta$ diagonal.
 
-The first construction arranges for every uncountable matching of
-isolated points to have an accumulation point **off** the diagonal.
-It uses a maximal almost disjoint family of sets of reals. A single
-rational number between the two coordinates of infinitely many
-matched pairs ensures that the two limit points we get are distinct.
-The paper explains how maximal matchings then confine the exceptions on
-the isolated pairs to countably many columns, and how density
-handles all the added points.
+### How the proof works
 
-There is a price to this choice of family. The point $p$ is in the
-closure of the isolated points, yet no sequence of them converges to
-it. The second construction replaces maximality by a choice of distinct
-real limits. A countable sample from an uncountable matching gives a
-continuum of possible limit pairs in the ordinary plane. That is enough
-choice to keep the limits distinct all the way through the construction.
-Now every closure point is accessible by a sequence, and the same
-argument still controls the functions on the deleted square.
+The paper splits cleanly into the general matching criterion and two constructions of compactified generalized Mrówka spaces over $\mathbb{R}$.
+
+1. **Controlling exceptional entries.** View a continuous map $f : P(X) \to Y$ as a matrix with its diagonal missing, extended arbitrarily on the diagonal to a map $F : X^2 \to Y$. Because every neighbourhood of $p$ has countable complement and every singleton in $Y$ is $G_\delta$, each row $x \neq p$ agrees with its "ordinary" value $h(x) = F(x, p)$ outside a countable set of columns, and similarly for columns. Writing $\Delta_Y = \bigcap_n G_n$ with each $G_n$ open in $Y^2$, we fix $n$ and select by Zorn's lemma a maximal matching $M$ of pairs $(x, y)$ in $D$ whose value $F(x, y)$ is separated from $h(x)$ by $G_n$, subject to the cross condition that for any two matched pairs $(x, y)$ and $(z, w)$, at least one of the other two corners $(x, w)$ or $(z, y)$ takes its ordinary row value. If $M$ were uncountable, continuity at an off-diagonal accumulation point $(a, b) \in P(X)$ would trap two matched pairs inside a small rectangle whose image stays inside a $W \times W \subseteq G_n$, contradicting the cross condition. Thus $M$ is countable, and collecting its columns together with all exceptional columns of its rows covers every exception across all $n$ by a single countable set $T \subseteq D$. Density and Hausdorffness extend the resulting row agreement to all of $X$, and transposing gives countable support.
+2. **A non-Fréchet–Urysohn compactum from monotone cuts.** Given an almost disjoint family $\mathcal{A}$ of countably infinite subsets of $\mathbb{R}$, we form the compactified generalized Mrówka space $X(\mathcal{A}) = \mathbb{R} \cup \{a_A : A \in \mathcal{A}\} \cup \{p\}$, where $\mathbb{R}$ is discrete, each $a_A$ has basic neighbourhoods $(A \cup \{a_A\}) \setminus F$ ($F \subseteq A$ finite), and $p$ has neighbourhoods omitting finitely many whole blocks $A \cup \{a_A\}$ and finitely many points of $\mathbb{R}$. To force every uncountable matching in $\mathbb{R}$ to accumulate off the diagonal, it suffices that every uncountable matching meets $A \times B$ infinitely often for some distinct $A, B \in \mathcal{A}$. Taking $\mathcal{A}$ maximal among almost disjoint families whose members have only finitely many points on at least one side of every real cut achieves this: a single rational separates infinitely many pairs of any uncountable matching, and maximality supplies distinct members $A, B$ catching the left and right coordinates. Maximality simultaneously prevents any sequence in $\mathbb{R}$ from converging to $p$, so $X(\mathcal{A})$ is not Fréchet–Urysohn.
+3. **A Fréchet–Urysohn compactum from distinct real limits.** To restore sequential convergence to $p$, we abandon maximality and instead require each $A \in \mathcal{A}$ to converge in the Euclidean topology to a distinct real label $\ell_A \in \mathbb{R}$. Mapping $\mathbb{R}$ identically, $a_A$ to $\ell_A$, and $p$ to $+\infty$ gives a finite-to-one map into $[-\infty, +\infty]$ that is continuous away from $p$; a general compact lifting lemma then guarantees that $X(\mathcal{A})$ is Fréchet–Urysohn. To ensure every uncountable matching still hits some $A \times B$ infinitely often without exhausting available labels, we prove a Mycielski-type sampling lemma for second countable completely metrizable spaces: every uncountable matching contains a countable subset whose closure in the square contains a matching of cardinality $\mathfrak{c}$. Enumerating all countable sequences in $\mathbb{R}^2$ with this closure property in at most $\mathfrak{c}$ steps lets us pick a fresh limit pair $(u, v)$ at each stage and record convergent sequences of coordinates into $\mathcal{A}$.
+
+### Open questions
+
+Although our first construction uses the standard linear order on $\mathbb{R}$ as an auxiliary combinatorial device, all real points become isolated in $X(\mathcal{A})$, so the space is not linearly ordered. Tkachuk's Problem 78 (TBE-OP-3172)—whether every linearly ordered topological space whose deleted square is functionally countable must be separable—remains open; partial results on the ordered case were obtained by Gutiérrez-Domínguez and Hernández-Gutiérrez in 2023.

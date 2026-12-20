@@ -1,80 +1,20 @@
-## How many points did we remove?
+Given an infinite discrete space $X$, form its Stone–Čech compactification $\beta X$ and delete $X$ to obtain the remainder $X^* = \beta X \setminus X$. Can two infinite discrete spaces of different cardinalities ever leave homeomorphic remainders behind?
 
-Take a discrete space $X$, form its Stone–Čech compactification and
-delete all the original points. Could two infinite sets of different
-sizes leave homeomorphic spaces behind?
+This question is Marian Turzański's *Katowice problem*, a classic problem in set-theoretic topology and Boolean algebras. By Stone duality, a homeomorphism between $X^*$ and $Y^*$ induces an order isomorphism between the quotient Boolean algebras $\mathcal{P}(X)/\mathrm{Fin}$ and $\mathcal{P}(Y)/\mathrm{Fin}$ of subsets modulo finite sets. In the late 1970s, Ryszard Frankiewicz reduced the entire problem to a single pair of cardinals—showing that if any two infinite discrete spaces of different sizes had homeomorphic remainders, then $\omega^*$ and $\omega_1^*$ would be homeomorphic—and Bohuslav Balcar and Frankiewicz proved in $\mathsf{ZFC}$ that $\kappa^*$ and $\lambda^*$ are never homeomorphic for distinct uncountable cardinals $\kappa$ and $\lambda$. What remained open for decades was the crucial pair $(\omega, \omega_1)$, recorded in the formulation associated with A. Szymański in *Open Problems in Topology II* (Chapters 10 and 24, TBE-OP-0068): can $\omega^*$ and $\omega_1^*$ be homeomorphic?
 
-This is Marian Turzański’s Katowice problem. The crucial pair is the
-natural numbers $\omega$ and the first uncountable ordinal $\omega_1$,
-both discrete. Could their remainders be homeomorphic? This is the
-question associated with A. Szymański in *Open Problems in Topology II*
-(Chapters 10 and 24, TBE-OP-0068).
-Vinicius de Oliveira Rodrigues obtained a negative answer in ZFC by
-prompting Astra 6.3. We give a self-contained account of the proof and
-look at what it says about maps that are homeomorphisms only locally.
+### Main results
 
-## Why the first two cardinals?
+In this paper we present a complete, self-contained $\mathsf{ZFC}$ proof of the Katowice theorem and apply it locally to classify all local homeomorphisms between discrete Stone–Čech remainders:
 
-The points of the remainder $X^*$ are free ultrafilters on $X$.
-For $A\subseteq X$, the set $A^*$ of those containing $A$ is clopen,
-and every clopen arises this way. Inclusion among clopens is
-inclusion among sets up to finitely many exceptions. So a homeomorphism
-identifies two orders of subsets modulo finite sets. Moreover the
-interval below the class of $A$ is exactly the corresponding order
-on $A$.
+1. **The Katowice theorem.** For infinite discrete spaces $X$ and $Y$, the following are equivalent: (i) $X^*$ and $Y^*$ are homeomorphic; (ii) the quotient orders $\mathcal{P}(X)/\mathrm{Fin}$ and $\mathcal{P}(Y)/\mathrm{Fin}$ are isomorphic; and (iii) $|X| = |Y|$. In particular, $\omega^*$ and $\omega_1^*$ are not homeomorphic in $\mathsf{ZFC}$, settling TBE-OP-0068.
+2. **Classification of local homeomorphism images.** For an infinite set $X$, an arbitrary set $Y$, and a subset $U \subseteq Y^*$, there exists a local homeomorphism $X^* \to Y^*$ with image $U$ if and only if there exists an open embedding $X^* \to Y^*$ with image $U$, if and only if $U = B^*$ for some subset $B \subseteq Y$ with $|B| = |X|$.
+3. **Existence and surjectivity criteria.** For infinite $X$ and arbitrary $Y$, a local homeomorphism $X^* \to Y^*$ exists if and only if $|X| \le |Y|$, and when $Y$ is also infinite, a surjective local homeomorphism exists if and only if $|X| = |Y|$. In particular, there is no local homeomorphism from $\omega_1^*$ to $\omega^*$ in $\mathsf{ZFC}$—a sharp contrast with continuous open maps, where Martino Lupini constructed an open retraction $\omega_1^* \to \omega^*$ under Jensen's diamond principle $\diamondsuit$.
 
-Suppose such orders could be isomorphic at different infinite cardinals
-$\kappa<\lambda$, and choose $\kappa$ as small as possible. Each proper
-initial segment of $\kappa$ corresponds to a set in $\lambda$ of size
-less than $\kappa$, by restricting to the interval below that segment.
-Even after removing all these sets from $\lambda$, there are still
-$\lambda$ points left. What corresponds to this large set on the other
-side?
+### How the proof works
 
-It must be an infinite subset of $\kappa$ meeting each proper initial
-segment in only finitely many points. Each of its points has a different
-finite number of predecessors in the subset. So it is countable.
-We now have a countable set corresponding to an uncountable one.
-Restrict once more, choosing a subset of size $\aleph_1$ on the larger
-side, and we have reached the crucial pair.
+The proof combines a minimal-cardinal reduction, a grid-based fibre comparison modulo finite sets, a diagonal domination contradiction, and a pointwise local invariant on free ultrafilters.
 
-## Testing one set at a time
-
-The proof arranges the uncountable side as a grid with countably many
-rows and $\omega_1$ columns. A set that meets each row only finitely
-often is countable. All its points therefore occur before some column.
-
-This observation helps with an awkward feature of the order. Each of
-countably many sets can change at finitely many points when we choose
-representatives. We have no guarantee that their union changes at
-only finitely many points. On the grid, however, all these errors
-disappear beyond some column. This allows us to compare the ranges of
-two functions on corresponding sets by asking, for a fixed set $S$ of
-numbers, whether all but finitely many values lie in $S$.
-
-The catch is that the starting column can depend on $S$. To prove that
-one range is almost included in the other, we would like to use the
-other range itself as the test, changing $S$ at every column. The key
-step turns arbitrarily late failures of this comparison into failures
-for a **single** test. Back on the grid, we can make uncountably many
-disjoint pieces by taking the union of the two grid representatives
-in each offending pair and trimming finitely many points from each
-union. Within each piece the test includes just the part from the
-first representative. The resulting comparison is strong enough for
-a diagonal choice of one of the functions to give a contradiction.
-
-## What a neighbourhood knows
-
-For a free ultrafilter $p$, take the smallest size of a set belonging
-to $p$. If $A$ attains that minimum, then every neighbourhood of $p$
-contains a clopen neighbourhood homeomorphic to $A^*$. Indeed we can
-intersect any member of $p$ with $A$ and still have a member of the
-same minimum size. The Katowice theorem makes this size recoverable
-from the homeomorphism types of the clopen neighbourhoods.
-
-A local homeomorphism preserves that minimum at every point. On the
-clopen $B^*$ of an infinite set $B$, the largest minimum is $|B|$,
-attained by a uniform ultrafilter on $B$. Since a local homeomorphism
-from $X^*$ has compact open image, we can identify its possible images
-exactly. For infinite $X$ they are the clopens $B^*$ with $|B|=|X|$.
-A bijection of $X$ with $B$ realises the same image by an open embedding.
+1. **From remainders to quotient orders and minimal-cardinal reduction.** Points of $X^*$ are free ultrafilters on $X$, and every clopen subset of $X^*$ has the form $A^* = \{p \in X^* : A \in p\}$ for some $A \subseteq X$, with inclusion of clopens corresponding precisely to inclusion modulo finite sets ($\subseteq^*$). Moreover, restricting an order isomorphism $\Phi : \mathcal{P}(X)/\mathrm{Fin} \xrightarrow{\sim} \mathcal{P}(Y)/\mathrm{Fin}$ to the principal interval below $[A]$ yields an order isomorphism between $\mathcal{P}(A)/\mathrm{Fin}$ and $\mathcal{P}(B)/\mathrm{Fin}$ whenever $\Phi([A]) = [B]$. If a counterexample existed, choosing one with the smaller cardinal $\kappa < \lambda$ minimal forces every proper initial segment $i < \kappa$ to map to a subset $L_i \subseteq \lambda$ of size strictly less than $\kappa$. Removing $\bigcup_{i < \kappa} L_i$ still leaves a subset $L \subseteq \lambda$ of size $\lambda$; its corresponding set $K \subseteq \kappa$ meets every proper initial segment finitely, so ordering $K$ by predecessor counts shows $|K| = \aleph_0$. Restricting once more to a subset of $L$ of size $\aleph_1$ yields an order isomorphism between $\mathcal{P}(\omega \times \omega_1)/\mathrm{Fin}$ and $\mathcal{P}(\omega)/\mathrm{Fin}$.
+2. **Row-preserving fibre transfer on the grid.** Under an assumed isomorphism $\Phi : \mathcal{P}(\omega \times \omega_1)/\mathrm{Fin} \xrightarrow{\sim} \mathcal{P}(\omega)/\mathrm{Fin}$, the rows $L_n = \{n\} \times \omega_1$, columns $C_\alpha = \omega \times \{\alpha\}$, and initial strips $I_\alpha = \omega \times \alpha$ transfer to subsets $E_n$, $Y_\alpha$, and $B_\alpha$ of $\omega$, where the $E_n$ can be trimmed into a genuine partition of $\omega$. Any subset of $\omega$ meeting each $E_n$ finitely corresponds to a countable subset of the grid and is therefore almost contained in $B_\alpha$ on a tail of $\alpha < \omega_1$. Given any function $q : \omega \times \omega_1 \to \omega$ with $q(n, \alpha) \in E_n \setminus B_\alpha$, transferring the fibres of $q$ row by row produces a row-preserving map $p : \omega \to \omega$ such that, for every fixed test set $S \subseteq \omega$, the implication $q[C_\alpha] \subseteq^* S \implies p[Y_\alpha] \subseteq^* S$ holds on a tail (depending on $S$).
+3. **Tail separation and diagonal domination.** To eliminate the dependence of the tail on $S$ and compare the moving sets $p[Y_\alpha]$ and $q[C_\alpha]$ directly, we pull both ranges back to countable subsets $U_\alpha, V_\alpha \subseteq \omega \times \omega_1$. If $V_\alpha \setminus U_\alpha$ were infinite for cofinally many $\alpha$, a maximal pairwise disjoint family of cofinite trimmings of the bad unions $U_\alpha \cup V_\alpha$ would be uncountable, and combining only their $U_\alpha$-parts produces a single test set $W$ contradicting the tail implication at arbitrarily large indices. Thus $p[Y_\alpha] \subseteq^* q[C_\alpha]$ on a tail. Meanwhile, the minimum functions $u_\alpha(j) = \min(E_j \setminus B_\alpha)$ eventually dominate every fixed function $\omega \to \omega$ modulo finite sets. Choosing $q(n, \alpha) \in E_n \setminus B_\alpha$ strictly larger than $u_\alpha(x)$ for every $x$ in the finite set $Y_\alpha \cap E_n$, and evaluating on a common tail where $p[Y_\alpha] \subseteq^* q[C_\alpha]$ and $p$ is dominated by $u_\alpha$, forces $p[Y_\alpha]$ to be finite—contradicting the fact that the row-preserving map $p$ sends the infinite row-finite set $Y_\alpha$ across infinitely many rows.
+4. **Local homeomorphisms via the minimum-cardinality invariant.** For each free ultrafilter $p \in X^*$, let $m(p) = \min\{|A| : A \in p\}$. Intersecting any member of $p$ with a minimum-size member shows that $m(p) = |D|$ if and only if $p$ has a neighbourhood basis in $X^*$ of clopen sets homeomorphic to $D^*$ (the converse follows from the Katowice theorem). Consequently, every local homeomorphism $f : X^* \to Y^*$ preserves $m$ pointwise. Since $\max\{m(p) : p \in B^*\} = |B|$ for every infinite $B \subseteq Y$ (attained by a uniform ultrafilter on $B$), the compact open image $U = B^*$ of any local homeomorphism $f : X^* \to Y^*$ must satisfy $|B| = |X|$; conversely, any bijection $X \to B$ induces an open embedding $X^* \to Y^*$ with image $B^*$.

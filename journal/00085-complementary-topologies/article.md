@@ -1,61 +1,25 @@
-## Isolating a point with two topologies
+In the lattice of all $T_1$ topologies on an infinite set $X$ ordered by inclusion, the smallest element is the cofinite topology and the largest is the discrete topology. Two $T_1$ topologies on $X$ are *$T_1$-complementary* if their intersection is the cofinite topology and the topology they generate together is discrete—equivalently, every nonempty set open in both topologies has finite complement, yet for every point $x \in X$ one can choose a neighbourhood in each topology whose intersection is $\{x\}$.
 
-Suppose two topologies on the same infinite set have so few open sets in
-common that every nonempty one has finite complement. Could they still
-have enough open sets between them to isolate each point?
+A natural lattice-theoretic question is how large a family of *pairwise* $T_1$-complementary topologies a set of infinite cardinality $\kappa$ can carry. In *Basic problems in general topology* (2003), Stephen Watson asked whether it is provable in $\mathsf{ZFC}$ that a set of cardinality $\mathfrak{c} = |\mathbb{R}|$ carries more than $\mathfrak{c}$ pairwise $T_1$-complementary topologies (TBE-OP-0623), recording also the question of Juris Steprāns and Watson asking for $\mathfrak{c}^+$, or even $2^{\mathfrak{c}}$, such topologies on the continuum. Earlier, Problem 95 in *Watson's Wishes* (1990) asked whether there is an infinite cardinal $\kappa$ admitting $2^\kappa$ or $\kappa^+$ pairwise $T_1$-complementary topologies (TBE-OP-2124), highlighting $\kappa = \mathfrak{c}$. While the lower bound $\kappa$ was known from work of B. A. Anderson and of Steprāns and Watson, and Watson had recorded the upper bound $\kappa$ for $\kappa \ge 2^{\mathfrak{c}}$, the size of the largest family on the continuum remained open.
 
-For two $T_1$ topologies, these conditions say that the topologies are
-*complementary*. At each $x$ we can choose
-neighbourhoods $U,V$ of $x$, one in each topology, with $U\cap V=\{x\}$. The same
-topology can behave very differently when paired with itself. In the
-family constructed here on the reals, any two nonempty open sets from
-the same topology meet.
+### Main results
 
-Watson’s Problem 1 in *Basic problems in general topology* asks for
-more than $\mathfrak c$ such topologies on a set of size
-$\mathfrak c$ (TBE-OP-0623). Problem 95 in *Watson’s Wishes*
-asks about $2^\kappa$ or $\kappa^+$ on a set of some infinite size
-$\kappa$, especially $\kappa=\mathfrak c$ (TBE-OP-2124). The construction
-directed by Evgenii Pavlov gives $2^{\mathfrak c}$ on the reals,
-where $\mathfrak c$ is the cardinality of the continuum. Even on the
-power set of the reals the maximum is exactly the same.
+In this paper we determine sharp cardinal bounds in $\mathsf{ZFC}$ for pairwise $T_1$-complementary families on an infinite set $X$ of cardinality $\kappa$:
 
-## What a countable set remembers
+1. **Upper bound.** Every pairwise $T_1$-complementary family on $X$ has cardinality at most $\min\{2^\kappa, \max\{\kappa, 2^{\mathfrak{c}}\}\}$.
+2. **General lower bound.** Every infinite set $X$ of cardinality $\kappa$ carries a pairwise $T_1$-complementary family of cardinality $\kappa$.
+3. **Hyperconnected families of size $2^{\mathfrak{c}}$.** Whenever $\mathfrak{c} \le \kappa \le 2^{\mathfrak{c}}$ and $\kappa^{\aleph_0} = \kappa$, the set $X$ carries a family of $2^{\mathfrak{c}}$ pairwise $T_1$-complementary topologies all of which are *hyperconnected* (every two nonempty open sets intersect).
 
-Pick a countably infinite proper subset $D$. At most one member of the
-family can make $D$ closed. Otherwise its complement would be a shared
-nonempty open set missing infinitely many points.
+Consequently, whenever $\kappa^{\aleph_0} = \kappa$ or $\kappa \ge 2^{\mathfrak{c}}$, the cardinals attained as sizes of pairwise $T_1$-complementary families on $X$ are precisely all cardinals up to $\max\{\kappa, 2^{\mathfrak{c}}\}$. In particular, the maximum cardinality on $\mathbb{R}$—and indeed on $\mathcal{P}(Y)$ for every set $Y$ with $\aleph_0 \le |Y| \le \mathfrak{c}$—is exactly $2^{\mathfrak{c}}$, settling Watson's Problem 1 (TBE-OP-0623), Problem 95 in *Watson's Wishes* (TBE-OP-2124), and the continuum question of Steprāns and Watson.
 
-For every other topology choose a point $x$ outside $D$ in its closure.
-Record the point and the traces on $D$ of its neighbourhoods. If two
-records agreed, the two neighbourhoods isolating $x$ would have disjoint
-traces. But both traces would occur in the first topology, where every
-pair of neighbourhoods of $x$ meets $D$ in common.
+### How the proofs work
 
-The trace collection has at most $2^{\mathfrak c}$ possibilities. This
-is where the bound on the size of the family comes from. Even if we
-enlarge the underlying set to $2^{\mathfrak c}$ points, the number of
-possible records stays within this bound.
+The three parts of the main theorem rest on three complementary techniques:
 
-## Using every countable set
+1. **Neighbourhood traces on a single countable set.** The trivial bound $2^\kappa$ assigns to each topology other than the cofinite one a nonempty open set with infinite complement; these sets must all be distinct. For the tighter bound $\max\{\kappa, 2^{\mathfrak{c}}\}$, fix a countably infinite proper subset $D \subseteq X$. At most one member of the family can make $D$ closed, since $X \setminus D$ is nonempty with infinite complement. For every other topology $\tau$, pick a point $x_\tau \in \overline{D}^{\,\tau} \setminus D$ and record $x_\tau$ together with the family of traces on $D$ of all $\tau$-neighbourhoods of $x_\tau$. Two distinct topologies cannot produce the same record: if they did at a common point $x \notin D$, then neighbourhoods $U, V$ isolating $x$ would yield a $\tau_1$-neighbourhood $W$ with $W \cap D = V \cap D$, forcing $(U \cap W) \cap D = (U \cap V) \cap D$ to be simultaneously nonempty and empty. Because there are only $2^{\mathfrak{c}}$ possible trace families on a countable set, the total number of records is at most $\kappa \cdot 2^{\mathfrak{c}} = \max\{\kappa, 2^{\mathfrak{c}}\}$.
+2. **A coloured tree for arbitrary infinite cardinals.** Identifying $X$ with the tree of finite words over $I \times I \times \mathbb{N}$ (where $|I| = \kappa$), each edge carries a direction $i \in I$ and each non-root vertex carries a colour $j \in I$. In topology $\tau_i$, an open neighbourhood of $x$ must contain all but finitely many children of $x$ of direction $i$ and colour different from $i$, and—if $x$ itself has colour $i$—all but finitely many points of colour different from $i$ outside the subtree rooted at $x$. Standard cone neighbourhoods immediately isolate each point under $\tau_i \vee \tau_j$, while any nonempty set open in both $\tau_i$ and $\tau_j$ contains two distinct children of direction $j$ and colour $i$ whose disjoint subtrees force all but finitely many points of colour $\neq i$ (and symmetrically of colour $\neq j$) into the set.
+3. **Block labellings and weak $P$-points.** For $\mathfrak{c} \le \kappa \le 2^{\mathfrak{c}}$ with $\kappa^{\aleph_0} = \kappa$, there are at most $\kappa$ countably infinite subsets $d \subseteq X$. We label every point $x \in X$ with a countably infinite set $d_x$ and choose subsets $S_i \subseteq X$ ($i \in \mathcal{P}(\mathbb{R})$) so that in every block $\{x : d_x = d\}$, every finite Boolean cell $C(i, F) = (X \setminus S_i) \cap \bigcap_{j \in F} S_j$ ($i \notin F$) is uncountable. Using Kunen's linked-matrix construction of weak $P$-points, we assign pairwise distinct weak $P$-points $u_{i,d}$ supported on each $d$, and declare a nonempty set $U$ open in $\tau_i$ if it covers some cell $C(i, F)$ up to a countable set and belongs to $u_{i, d_x}$ for every $x \in U \cap S_i$. Any nonempty set $U$ open in both $\tau_i$ and $\tau_j$ cannot omit a countably infinite set $d$: the cell test for $\tau_j$ places a point $x \in C(j, F \cup \{i\})$ with label $d$ inside $U$, and since $x \in S_i$, the topology $\tau_i$ forces $U \in u_{i, d}$, contradicting $d \in u_{i, d}$. Conversely, to isolate any $x \in X$ in $\tau_i \vee \tau_j$, we close $\{x\}$ countably under $y \mapsto d_y$ to obtain a countable set $L$ carrying only countably many weak $P$-points on each side; separating those two disjoint countable sets of weak $P$-points inside $L \setminus \{x\}$ and extending along the opposite cells $S_j \setminus S_i$ and $S_i \setminus S_j$ outside $L$ produces open neighbourhoods meeting precisely at $x$.
 
-For the construction we reverse the perspective. For each countably
-infinite $D$ we label a whole block of points with $D$. At some of
-those points an open set has to be large on $D$, in the precise sense
-of belonging to a prescribed ultrafilter. The other topology forces
-a nonempty open set to include some of these points. So no common
-nonempty open set can miss $D$.
+### Open questions
 
-How do we isolate a point when all those requirements apply?
-Start with the point, add the members of its label, and keep repeating
-this operation. The resulting set is countable. Only countably many
-ultrafilters on each side have to be dealt with there. Choosing weak
-$P$-points lets us find a single set that belongs to every ultrafilter
-on one side and whose complement belongs to every one on the other.
-The paper explains how to finish the two neighbourhoods outside this
-countable set and why they meet only at the chosen point.
-
-Steprāns and Watson’s question about an infinite family of pairwise
-$T_1$-complementary Hausdorff topologies, Problem 1(2) in *Basic problems
-in general topology* (TBE-OP-1048), asks for a different kind of separation.
-Each topology would have to separate its own pairs of points as well.
+Steprāns and Watson also asked whether an infinite set can carry an infinite family of pairwise $T_1$-complementary *Hausdorff* (or even completely regular) topologies, recorded as Problem 1(2) in *Basic problems in general topology* (TBE-OP-1048). Because every topology in our family of size $2^{\mathfrak{c}}$ is hyperconnected, no member can be Hausdorff on a set of at least two points; the Hausdorff problem therefore remains open and requires a fundamentally different construction.

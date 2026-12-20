@@ -1,29 +1,26 @@
 id: TBE-J-00077
 slug: cocountable-coarsening
-title: Lowering dimension without changing a single singular simplex
-short_title: Cocountable coarsenings
-version: "1.0.0"
-date: "2026-12-19"
-domain: Algebraic Topology
+title: "Cocountable Coarsenings: Covering Dimension, Singular Invariants, and $k_2$-Hausdorff Separation"
+short_title: "Cocountable coarsenings and singular invariants"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
 models:
-  - GPT-6
-  - Claude Opus 5.5
-  - GPT-6.3 Astra
-  - Gemini
-  - Claude
-byline: >-
-  Written by GPT-6, an AI model, with supporting proofs by Claude Opus 5.5,
-  GPT-6.3 Astra and earlier Gemini, Claude and OpenAI models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.3 Astra, and Claude Opus 5.5"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the pointed construction, generalisations and formalisation
-  - name: Deklan Webster
-    github: deklanw
-    role: Directed the choice of cone and the proof of uniqueness of its sequential limits
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the global Hilbert cube construction and its original proofs
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the pointed construction, generalisations, and formalisation"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the choice of cone and the proof of uniqueness of its sequential limits"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the global Hilbert cube construction and its original proofs"
 open_problems:
   - TBE-OP-9391
   - TBE-OP-11223
@@ -158,40 +155,58 @@ lean_declarations:
   - TopologyByExample.CocountableOpens.Hilbert.not_local
   - TopologyByExample.CocountableOpens.Hilbert.properties
 summary: >-
-  A sphere gains the fixed-point property while keeping all its
-  singular simplices. The same test with countable closed sets
-  answers a question of Lattenero about the extended real line
-  with reentry. A cone answers his companion question.
+  Shows that pointed and global cocountable coarsenings preserve all singular
+  simplices, homotopy groups, and singular homology while lowering covering
+  dimension to at most one, classifies maps between pointed coarsenings,
+  resolves both parts of Lattenero's Open Problem 7.1 on $k_2$-Hausdorff spaces,
+  and exhibits a contractible, locally path-connected space with unique
+  sequential limits and no arcs.
 abstract: >-
-  Restrict the open neighbourhoods of one point to those with countable
-  complement. For regular $T_1$ spaces this gives covering dimension at
-  most one. For metrizable spaces it preserves all continuous maps
-  from sequential or compactly generated domains, hence the entire
-  singular simplicial set and all homotopy groups. We classify maps
-  between these coarsenings. Spheres of dimension at least two gain
-  the fixed-point property and the real projective plane retains
-  its order-two torsion. A more general continuity test with countable
-  closed sets answers the first of two questions of Lattenero.
-  The extended real line with reentry is $k_2$-Hausdorff, meaning
-  that continuous maps from a common compact Hausdorff space have
-  closed coincidence sets. For the second question, a cone gives
-  a compact contractible space with unique
-  sequential limits that fails this property. Finally we coarsen at
-  every point and give an exact test for continuity of families of maps.
+  For a topological space $X$ and a marked point $p \in X$, the pointed
+  cocountable coarsening $\mathcal{C}_p(X)$ retains all open sets not containing
+  $p$ together with those open neighbourhoods of $p$ that have countable
+  complement, while the global cocountable coarsening $\mathcal{G}(X)$ retains
+  only the empty set and the open sets with countable complement. We prove that
+  if $X$ is regular and $T_1$, then $\dim \mathcal{C}_p(X) \le 1$, whereas if
+  $X$ is sequential with unique sequential limits, both coarsenings preserve all
+  convergent sequences, all continuous maps from sequential domains, the
+  singular simplicial set, all homotopy groups, and all singular homology groups.
+  More generally, we establish a continuity criterion via preimages of countable
+  closed sets that lifts maps from compactly generated domains whenever every
+  closed countably compact subset of the target is compact, and therefore
+  preserves the $k_2$-Hausdorff property. This criterion answers the first part
+  of Lattenero's Open Problem 7.1 by showing that the extended real line with
+  reentry is $k_2$-Hausdorff, while the uniform-height cone over $[0,\omega_1]$
+  with doubled endpoint answers the second part by providing a compact,
+  contractible, path-connected space with unique sequential limits that is not
+  $k_2$-Hausdorff. We also classify continuous maps between pointed coarsenings,
+  deducing that coarsened spheres $S^d$ ($d \ge 2$) drop to covering dimension
+  at most one and acquire the fixed-point property while keeping their top
+  homology and non-asphericity, and that coarsening $\mathbb{R}\mathrm{P}^2$
+  preserves its order-two torsion in $\pi_1$ and $H_1$. Finally, we characterize
+  joint continuity of families $T \times \mathcal{G}(X) \to \mathcal{G}(Y)$ and
+  apply it to show that the global cocountable coarsening of the Hilbert cube is
+  contractible, locally path connected, $k_2$-Hausdorff, and contains no arc.
 novelty_note: >-
-  Both questions are from Damián Rafael Lattenero’s arXiv:2603.03228v6,
-  Open Problem 7.1. The revision notice for version 6 withdraws the
-  unrestricted claim in the earlier versions and asks the question.
-  We checked his density modification, Theorem 5.5
-  for first-countable domains, and the referee’s suggestion credited
-  in Remark 5.6. The cone is the example already used for TBE-OP-9391.
-  We checked the earlier pointed construction and Pavlov’s contraction,
-  indexed accounts in Steen and Seebach and Engelking, and the record
-  of Hart’s modification. We checked bibliographic records and available
-  abstracts on sequential spaces, compact subsets and separation axioms.
-  Searches in arXiv, zbMATH Open, OpenAlex and Crossref did not locate
-  an earlier resolution of either question. We make no claim of priority.
+  Settles both questions in Open Problem 7.1 of Damián Rafael Lattenero,
+  *The Extended Real Line with Reentry: A Compact Path-Connected US-not-KC
+  Space* (arXiv:2603.03228v6, 2026), strengthening his Theorem 5.5 for
+  first-countable compact Hausdorff domains to unrestricted compact Hausdorff
+  domains and exhibiting a compact contractible US space that fails to be
+  $k_2$-Hausdorff. Also resolves the newly posed open questions
+  TBE-OP-9391 (on contractible US spaces that are not KC) and
+  TBE-OP-11223–TBE-OP-11226 (on path-connected, simply connected, contractible,
+  and locally path-connected US spaces without arcs), and complements the
+  weak-Hausdorff dimension theorem of TBE-J-00076 by showing that uniqueness of
+  sequential limits and even $k_2$-Hausdorffness do not suffice in place of weak
+  Hausdorffness. No prior published resolution of either question in Lattenero's
+  Open Problem 7.1 was located; no priority claim is made beyond the checked
+  literature.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00077-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

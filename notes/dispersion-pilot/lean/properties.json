@@ -1,0 +1,18 @@
+{
+  "a": "alpha-1",
+  "b": "baire",
+  "z": "countable-dimensional",
+  "p": "countable-pi-weight",
+  "g": "finitely-generated-homology",
+  "D": "has-countable-dispersion-set",
+  "l": "locally-arc-connected",
+  "m": "semilocally-contractible",
+  "s": "strongly-paracompact",
+  "c": "subparacompact",
+  "t": "torsion-free-fundamental-group",
+  "h": "trivial-first-homology",
+  "w": "weight-at-most-c",
+  "A": "arc-connected",
+  "F": "fixed-point-property",
+  "C": "has-cut-point"
+}

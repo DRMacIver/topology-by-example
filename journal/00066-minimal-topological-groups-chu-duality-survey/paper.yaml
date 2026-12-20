@@ -2,8 +2,8 @@ id: TBE-J-00066
 slug: minimal-topological-groups-chu-duality-survey
 title: "Minimal Topological Groups and Chu Quasi-Duality: Recent Obstructions and Open Problems"
 short_title: "Minimal groups and Chu quasi-duality: obstructions and open problems"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
@@ -64,7 +64,7 @@ abstract: >-
   monothetic groups (TBE-OP-0078 and TBE-OP-0079).
 novelty_note: >-
   This is a thematic survey and open-problems article synthesising five
-  previously published, Lean 4 verified articles in this journal (TBE-J-00028,
+  previously published articles in this journal (TBE-J-00028,
   TBE-J-00029, TBE-J-00045, TBE-J-00057, and TBE-J-00058) and contextualising
   five surviving open problems (TBE-OP-0078, TBE-OP-0079, TBE-OP-1970,
   TBE-OP-2013, and TBE-OP-11244) against the classical literature of Prodanov
@@ -75,6 +75,10 @@ novelty_note: >-
   theorems and counterexamples are proved in the cited anchor articles; this
   survey makes no new priority claims beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: align TBE-J bibliography citations with AI-only author style."
+    pdf: "releases/TBE-J-00066-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

@@ -1,13 +1,14 @@
 id: TBE-J-00093
 slug: toronto
-title: Toronto spaces and weak quasi-minimality
-short_title: Toronto spaces and weak quasi-minimality
-version: "1.0.0"
-date: "2026-12-19"
-domain: Set-Theoretic Topology
+title: "Toronto Spaces, Weak Quasi-Minimality, and Singular Cardinals"
+short_title: "Toronto spaces and weak quasi-minimality"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Set-Theoretic Topology"
 models:
+  - "Gemini 4 Neon"
   - "GPT-6"
-byline: Written by GPT-6, an AI model.
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -74,28 +75,48 @@ lean_declarations:
   - TopologyByExample.TorontoStudy.not_toronto_cofiniteSum
   - TopologyByExample.TorontoStudy.exists_infinite_small_partition
 summary: >-
-  Explains the five countably infinite Toronto spaces and the three
-  non-$T_1$ types at each infinite cardinal. At every singular cardinal
-  we construct spaces that embed in every subspace of their own size
-  but are not homeomorphic to all of them.
+  Classifies the five countably infinite Toronto spaces and the three
+  non-$T_1$ Toronto spaces at every infinite cardinal, proves a simultaneous
+  selection theorem for sequences of topologies, and constructs in ZFC at
+  every singular cardinal both $T_1$ and non-$T_0$ weakly quasi-minimal
+  spaces that are not Toronto.
 abstract: >-
-  A space is Toronto if it is homeomorphic to every subspace of the same cardinality, and weakly quasi-minimal if it embeds in every such subspace. We explain why both conditions give the same five countably infinite spaces and why exactly three Toronto spaces of each infinite cardinality fail $T_1$, up to homeomorphism. For a sequence of topologies on an infinite set we select a single sequence of distinct points whose $n$th tail is Toronto for each of the first $n+1$ topologies. We then answer the existence part of a question of Matthews and McMaster. At every singular cardinal there are weakly quasi-minimal spaces which are not Toronto, both among $T_1$ spaces and among spaces failing $T_0$. In the latter class these are exactly the cardinals where the conditions differ. We characterise weak quasi-minimality for partition topologies.
+  An infinite topological space is called Toronto (or strongly
+  quasi-minimal) if it is homeomorphic to every subspace of the same
+  cardinality, and weakly quasi-minimal if it embeds into every such
+  subspace. We give a self-contained exposition of the classifications of
+  countably infinite Toronto spaces (five models up to homeomorphism,
+  coinciding with the weakly quasi-minimal spaces) and of non-$T_1$ Toronto
+  spaces at every infinite cardinal (three models: the indiscrete, upper,
+  and lower topologies on the initial ordinal), together with a simultaneous
+  selection theorem producing, for any sequence of topologies on an infinite
+  set, a sequence of distinct points whose $n$th tail is Toronto for each of
+  the first $n+1$ topologies. We then answer the existence part of Problem 1
+  of Matthews and McMaster (1994) in $\mathsf{ZFC}$: at every singular
+  cardinal $\kappa$, there exist weakly quasi-minimal spaces of cardinality
+  $\kappa$ that are not Toronto, both among $T_1$ spaces and among spaces
+  failing $T_0$. In the non-$T_0$ class, the singular cardinals are
+  precisely those at which the two notions diverge, and we obtain an exact
+  cardinal characterization of weak quasi-minimality for partition
+  topologies.
 novelty_note: >-
-  Brian’s Theorem 6.1 and Corollary 6.2 (2014) give the two Toronto
-  classifications. The countable conclusion, including the weak version,
-  follows from Ginsburg and Sands (1979) and is explicit in Matthews
-  and McMaster (1994). We read Brian, Matthews and McMaster, and the
-  account of the selection proof in Benham et al. (arXiv:2402.05990v2).
-  We give a simultaneous selection argument and use singular cardinals
-  to answer the existence part of Problem 1 of Matthews and McMaster.
-  Searches of zbMATH Open, Crossref, OpenAlex and arXiv included
-  Toronto spaces, minimal infinite subspaces, and weak and strong
-  quasi-minimality. We also checked Coleman’s discussion of minimality
-  and distinguished the separate rank condition in Gruenhage and Moore.
-  These searches did not establish the priority of the examples.
-  No general conclusion about regular uncountable cardinals in the
-  $T_0$ case is drawn.
+  The classifications of countably infinite Toronto spaces and of non-$T_1$
+  Toronto spaces of arbitrary infinite cardinality are due to Ginsburg and
+  Sands (1979), Matthews and McMaster (1994), and Brian (2014, Theorem 6.1
+  and Corollary 6.2). This paper presents a unified account together with a
+  simultaneous selection theorem for sequences of topologies and
+  $\mathsf{ZFC}$ constructions at every singular cardinal answering the
+  existence part of Problem 1 of Matthews and McMaster (1994) in both the
+  $T_1$ and non-$T_0$ settings, as well as a complete characterization of
+  weak quasi-minimality for partition topologies. Whether weak and strong
+  quasi-minimality coincide for $T_0$ spaces of uncountable regular
+  cardinality is not addressed here. No priority claim is made beyond the
+  cited literature.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00093-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."

@@ -416,6 +416,12 @@ and have a non-Menger square.
 - `../tools/check_catalogue.lean` checks the original terms and declarations in the compiled library.
 - `../tools/study_inputs.lean` reads the decision procedures for comparison in Python.
 - `../tools/check_awards.lean` checks solution declarations against catalogue statements.
+- [`Slices/Dispersion.lean`](TopologyByExample/Slices/Dispersion.lean) registers the
+  dispersion constructions as nine profile families. `Pilot.Expanded.realize_row` gives
+  witnesses for the two main families and `Pilot.Supplement.slice_card` proves a lower bound
+  of 34,959 distinct assignments to sixteen properties. The
+  [construction guide](../notes/dispersion-pilot/lean/README.md) gives the
+  property order, catalogue queries and a recipe for each assignment.
 - `TopologyByExample/Slices/FiniteT0/Profile.lean` defines the 32-coordinate profile
   for finite $T_0$ spaces. `Theorems/FiniteT0.lean` relates the specialization order
   to the topological properties. `Theorems/FinitePosetDimension.lean` gives the
@@ -3018,3 +3024,117 @@ an edge, compact-stage induction and obstructions to finite generation.
 connectivity on subspaces containing arbitrary compact sets.
 `Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
 generation and compute Euler characteristics without a compactness assumption.
+
+## Sequences and selection games
+
+`Spaces/PairAlphaTree` gives a countable space satisfying α₃ and failing α₂.
+Its sets converging to the root are the sets meeting each branch in a finite set.
+`Spaces/OrdinalThreshold` gives an ω-Rothberger space in which every countable
+set is closed and the second player has no winning strategy in the Menger game.
+`Spaces/PairedMoore` combines two copies of Moore’s construction with
+successive oscillation counts to separate Rothberger from ω-Lindelöf.
+`Spaces/FortissimoProduct` gives a winning Rothberger strategy and shows
+that every 2-Markov Menger strategy fails on the product of the fortissimo
+spaces of sizes aleph one and aleph two.
+
+## Cardinal bounds on spaces
+
+`Theorems/AlephOneBases` handles open extensions and the weight bound at
+aleph one. `Theorems/HereditaryCardinality` proves that hereditary
+realcompactness implies cardinality below every measurable cardinal.
+`Theorems/LargeCardinalSpaces` and `Theorems/SizeReflections` give examples
+and size comparisons for constructions. `Theorems/SharpCayley` constructs
+arbitrarily large uniquely homogeneous spaces by encoding a rigid graph
+on the immediate successors of every point.
+`Theorems/BranchMarking` selects aleph one branches of the binary tree
+with a simultaneous local constancy property. The branch indicator space
+in `Spaces/LeafBundle012` uses this choice to fail cozero complementation
+in ZFC.
+
+## Realcompactness and subspaces
+
+`Spaces/FortPlank` proves that removing one corner of a product of two
+one-point compactifications can destroy realcompactness.
+`Spaces/OrdinalBernsteinGraph` constructs a hereditarily realcompact
+space of countable extent that fails to be Lindelöf and hence fails
+to be a D-space.
+
+## Neighbourhood assignments
+
+`Spaces/RankedSupports` constructs a zero-dimensional Lindelöf Hausdorff
+space that fails to be a D-space. It uses finite patterns on trees of
+countable rank to select a countable subcover. The support of a point
+can encode the representatives of an entire closed discrete set.
+
+## Perfect normality and realcompactness
+
+`Spaces/ScatterPrediction` predicts the values of continuous tests on
+the scattered rank space. `Spaces/ScatterRealisation` realises any
+countably many of them simultaneously at arbitrarily high ranks.
+`Spaces/ScatterRealcompact` deduces that this perfectly normal space of
+cardinality continuum fails both realcompactness and Dieudonné completeness.
+
+## Implications in the alpha hierarchy
+
+`Theorems/AlphaFrechet` reduces every universal implication in the five-level
+α hierarchy to countable Hausdorff Fréchet–Urysohn spaces.
+
+`Theorems/PairAlphaCopies` proves that countably many indistinguishable
+copies preserve α₂ and that α₁.₅ on the product gives α₁ on the original
+space. Thus the two universal implications from α₂ to the two stronger
+properties are equivalent.
+
+`Spaces/OscillatingSupports` uses Moore's oscillations to obtain a
+hereditarily Lindelöf zero-dimensional Hausdorff non-D-space.
+
+`Spaces/PairProximalTree` builds a proximal space from branches of
+height ω₁ and proves that it embeds in no topological W-group.
+
+`Theorems/PairProximalShrinking` proves the shrinking property for every
+proximal space. `OpenProblems/ProximalShrinking` compares the formulations
+with and without separation. `OpenProblems/Resolved/ProximalShrinking`
+applies the result to both of Nyikos's questions.
+
+`Theorems/PairAlternativeAlpha` separates α₄ from α₃ given two
+orthogonal families with finite traces. `Spaces/PairAlphaSlice` supplies
+the families in ZFC using two labels of a maximal almost-disjoint family.
+
+`Theorems/PairFanKannan` separates countability of the endomorphism
+monoid from countable fan tightness. `Theorems/PairFanUltrafilter`
+proves the failure of the Pytkeev and Reznichenko properties at
+the point added by an ultrafilter.
+
+`Theorems/PairAlphaGroupable` proves that every ω-cover of a Polish
+space has a groupable ω-subcover by bounding successive hits on Baire
+space.
+
+`Theorems/PairPointed` places pointed contractions between hereditary
+connectedness and local contractibility in the sense of LC. It also
+proves a transfer theorem for local simple connectivity and gives a
+counterexample using the open extension of the descending circles.
+
+`Spaces/RigidBranchLine` gives a rigid locally 1-Euclidean space using
+a branching multiplicity that records the history at each rational.
+
+`Spaces/MadLimit` uses a maximal almost disjoint family to separate
+the Pytkeev property and countable strong fan tightness from the
+$k_1$ property on a countable space.
+
+`Theorems/PairAlphaMiller` groups ω-covers of ω-Rothberger and
+$k$-Rothberger spaces under reaping and grouping in the Miller model.
+
+`Theorems/GapFilterCH` constructs a filter with arbitrarily late
+prescribed gaps and a single selection property under CH.
+`Theorems/GapFilterIntervals` and `Theorems/GapFilterMenger` give
+finite selections when the bounding and dominating numbers agree.
+`Theorems/GapFilterScale` treats strict inequality and deduces the
+finite selection result in ZFC.
+
+`Spaces/RigidSixPointOrder` computes the Euler characteristic of a
+rigid six-point space by counting the vertices and edges of its
+order complex.
+
+`Spaces/PairAlphaGapFilter` puts the countable-deletion topology
+on filter members. It gives an anticompact ω-Rothberger space
+without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
+gives an anticompact ω-Menger example in ZFC.

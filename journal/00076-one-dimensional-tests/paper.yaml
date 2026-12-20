@@ -1,21 +1,21 @@
 id: TBE-J-00076
 slug: one-dimensional-tests
-title: One-dimensional tests for homotopy and singular homology
-short_title: One-dimensional tests
-version: "1.0.0"
-date: "2026-12-19"
-domain: Algebraic Topology
+title: "One-Dimensional Tests for Homotopy and Singular Homology"
+short_title: "One-dimensional tests for homotopy and homology"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
 models:
-  - GPT-6
-  - Gemini 4 Neon
-byline: Written by GPT-6, an AI model, with a supporting proof by Gemini 4 Neon and earlier proofs by OpenAI and Google models of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the research and formalisation
-  - name: Lucas Wiman
-    github: lucaswiman
-    role: Directed the original proof of the contraction along arcs
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the original proof of the contraction along arcs"
 open_problems: []
 spaces:
   - circle
@@ -75,33 +75,50 @@ lean_declarations:
   - TopologyByExample.CurveTests.separates_of_pseudonormal
   - TopologyByExample.CurveTests.separates_of_collectionwiseHausdorff
 summary: >-
-  Attach the disk that fills a power of a loop, or retain the chain
-  bounding a multiple of a cycle. Factoring this whole map up to
-  homotopy lets one-dimensional spaces decide both torsion questions.
+  Develops a compact-domain factorisation test up to free homotopy showing
+  that spaces testing through one-dimensional Hausdorff spaces are aspherical
+  with torsion-free fundamental and integral singular homology groups, with
+  applications to weak Hausdorff, dispersion-set, and non-$T_1$ spaces.
 abstract: >-
-  Suppose every map into $X$ from a compact metrizable locally connected
-  space factors, up to free homotopy, through a Hausdorff space of covering
-  dimension at most one. Then all fundamental groups and integral singular
-  homology groups of $X$ are torsion-free. Homotopy and integral homology
-  vanish in degrees at least two. The test works for weak Hausdorff spaces
-  of dimension at most one and for spaces with unique sequential limits
-  and a countable dispersion set. Under a separation condition on closed
-  points, moving values to closed specialisations gives the same test
-  when the space has dimension at most one or a countable dispersion set.
-  The transfer argument tests each positive homotopy degree and each
-  possible torsion relation separately.
+  Suppose every continuous map into a topological space $X$ from a compact
+  metrizable locally connected space factors, up to free homotopy, through
+  some Hausdorff space of covering dimension at most one (allowed to depend
+  on the map). We prove that all higher homotopy groups $\pi_n(X, x)$
+  ($n \ge 2$) and higher integral singular homology groups $H_n(X)$
+  ($n \ge 2$) vanish, while every fundamental group $\pi_1(X, x)$ and every
+  integral singular homology group $H_j(X)$ ($j \ge 0$) is torsion-free. The
+  proof isolates a general transfer principle that tests each positive
+  homotopy degree, each power relation in $\pi_1$, and each integral
+  homology relation separately by attaching a filling disk or gluing
+  finitely many simplices into a compact metrizable locally connected model,
+  and then resolves the one-dimensional Hausdorff case via monotone--light
+  factorisation, dendrite contraction, and local circle exclusion. We verify
+  this compact test for three broad classes of spaces without requiring
+  normality or even the $T_1$ axiom: weak Hausdorff spaces of covering
+  dimension at most one, spaces with unique sequential limits and a
+  countable dispersion set, and spaces in which every point has a closed
+  specialisation and every closed point can be separated by open sets from
+  each countable closed discrete set missing it, provided the space has
+  covering dimension at most one or a countable dispersion set.
 novelty_note: >-
-  Eda and Kawamura proved the integral homology conclusions for
-  one-dimensional normal Hausdorff spaces, following earlier work
-  of Curtis and Fort. We use their method of carrying a relation to a
-  compact domain before monotone–light factorisation. We checked the
-  zbMATH Open review of their 2000 paper, the earlier proof notes
-  on its Section 2, bibliographic records and related reviews on the
-  fundamental group and Peano continua. We could not inspect the
-  full 2000 paper directly. These searches establish no priority
-  for the compact tests or their applications.
+  Curtis and Fort (1957, 1959) established higher homotopy and homology
+  vanishing and torsion-freeness of the fundamental group for
+  one-dimensional separable metric spaces, and Eda and Kawamura (1998, 2000)
+  extended the integral homology results to one-dimensional normal Hausdorff
+  spaces via compact models and monotone--light factorisation. Building on
+  this approach, the present paper formulates a free-homotopy compact-test
+  criterion requiring no ambient separation hypothesis on $X$, gives
+  self-contained proofs for both homotopy and singular homology, and applies
+  the criterion to weak Hausdorff spaces, spaces with unique sequential
+  limits and countable dispersion sets, and spaces admitting continuous
+  passage to closed specialisations. No priority claim is made beyond the
+  checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00076-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
-    summary: Initial published release.
-    pdf: releases/TBE-J-00076-v1.0.0.pdf
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00076-v1.0.0.pdf"

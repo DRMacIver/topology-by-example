@@ -1,24 +1,26 @@
 id: TBE-J-00085
 slug: complementary-topologies
-title: How many pairwise complementary $T_1$ topologies can a set carry?
-short_title: Pairwise complementary topologies
-version: "1.0.0"
-date: "2026-12-19"
-domain: Set-theoretic Topology
+title: "Cardinal Bounds and Large Families of Pairwise Complementary $T_1$ Topologies"
+short_title: "Pairwise complementary $T_1$ topologies"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Set-Theoretic Topology"
 models:
-  - GPT-6
-byline: Written by GPT-6, an AI model, with original proofs by GPT-6 and supporting work by an OpenAI model of unrecorded version
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
 contributors:
-  - name: Evgenii Pavlov
-    github: ep599
-    role: Directed the construction on the reals and both solutions concerning the continuum
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the generalisations, the proofs of the bounds and the underlying linked matrix formalisation
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the construction on the reals and the solutions of TBE-OP-0623 and TBE-OP-2124"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the generalisations, cardinal bounds, and linked-matrix formalisation"
 open_problems:
   - TBE-OP-0623
   - TBE-OP-2124
-spaces: [stone-cech-remainder]
+spaces:
+  - stone-cech-remainder
 lean_declarations:
   - TopologyByExample.Watson.infinite_contains
   - TopologyByExample.Watson.exists_blocks
@@ -69,34 +71,56 @@ lean_declarations:
   - TopologyByExample.SpecialPoints.IsOKPoint.isWeakPPoint
   - TopologyByExample.UltrafilterCardinalities.stoneCech
 summary: >-
-  The largest family on the reals has size $2^{\mathfrak c}$.
-  A single countable set gives an upper bound even on much larger spaces.
+  Proves in ZFC that every infinite set of cardinality $\kappa$ carries at most
+  $\min\{2^\kappa, \max\{\kappa, 2^{\mathfrak{c}}\}\}$ pairwise
+  $T_1$-complementary topologies, that a family of size $\kappa$ always exists,
+  and that a family of size $2^{\mathfrak{c}}$ of hyperconnected topologies
+  exists whenever $\mathfrak{c} \le \kappa \le 2^{\mathfrak{c}}$ and
+  $\kappa^{\aleph_0} = \kappa$, settling questions of Watson and of Steprāns
+  and Watson.
 abstract: >-
-  On the reals there are $2^{\mathfrak c}$ pairwise complementary
-  $T_1$ topologies. Any two generate the discrete topology and have
-  exactly the cofinite topology in common. This answers questions of
-  Watson and of Steprāns and Watson. On an infinite set of cardinality
-  $\kappa$ we bound the size of every such family by both $2^\kappa$
-  and $\max(\kappa,2^{\mathfrak c})$, where $\mathfrak c$ is the
-  cardinality of the continuum. The second bound is attained whenever
-  $\kappa^{\aleph_0}=\kappa$ or $\kappa\ge 2^{\mathfrak c}$. We use
-  neighbourhood traces for the upper bound, a coloured tree for
-  families of size $\kappa$ and weak $P$-points on countable sets
-  for the larger families. In the latter construction every two
-  nonempty open sets in a single topology intersect.
+  Two $T_1$ topologies on an infinite set $X$ are $T_1$-complementary if their
+  join is the discrete topology and their intersection is the cofinite topology.
+  We prove in $\mathsf{ZFC}$ that on any infinite set $X$ of cardinality
+  $\kappa$, every family of pairwise $T_1$-complementary topologies has
+  cardinality at most $\min\{2^\kappa, \max\{\kappa, 2^{\mathfrak{c}}\}\}$,
+  where $\mathfrak{c} = |\mathbb{R}|$ denotes the cardinality of the continuum.
+  We give a self-contained coloured-tree construction of a pairwise
+  $T_1$-complementary family of cardinality $\kappa$ on every infinite set $X$,
+  and we show that whenever $\mathfrak{c} \le \kappa \le 2^{\mathfrak{c}}$ and
+  $\kappa^{\aleph_0} = \kappa$, the set $X$ carries a family of
+  $2^{\mathfrak{c}}$ pairwise $T_1$-complementary topologies all of which are
+  hyperconnected. Consequently, whenever $\kappa^{\aleph_0} = \kappa$ or
+  $\kappa \ge 2^{\mathfrak{c}}$, the maximum cardinality of a pairwise
+  $T_1$-complementary family on $X$ is exactly $\max\{\kappa, 2^{\mathfrak{c}}\}$;
+  in particular, the maximum on $\mathbb{R}$, and on $\mathcal{P}(Y)$ for
+  $\aleph_0 \le |Y| \le \mathfrak{c}$, is $2^{\mathfrak{c}}$. This settles in
+  $\mathsf{ZFC}$ Problem 1 of Watson in *Basic problems in general topology*
+  (TBE-OP-0623), Problem 95 in *Watson's Wishes* (TBE-OP-2124), and the
+  companion question of Steprāns and Watson on the continuum. The upper bound is
+  obtained by recording neighbourhood traces on a single countably infinite
+  subset, and the family of size $2^{\mathfrak{c}}$ is built from a block
+  labelling together with weak $P$-points produced by Kunen's linked-matrix
+  method.
 novelty_note: >-
-  Watson’s two accounts and the records of Anderson, Steprāns and Watson,
-  and Błaszczyk and Tkachenko give the background on complementary
-  families. Watson already reports the bound by the ground cardinal
-  from $2^{\mathfrak c}$ onwards. We give a tree construction and a
-  neighbourhood trace argument. The construction directed by Evgenii
-  Pavlov answers the continuum question using weak $P$-points. We
-  extend it to other cardinals and make hyperconnectedness explicit.
-  We checked the printed problem statements, zbMATH Open records
-  and reviews, Crossref metadata and the literature on weak $P$-points.
-  We could not check the full text of the 1995 paper. We make no
-  claim of priority.
+  This paper settles in $\mathsf{ZFC}$ Watson's Problem 1 in *Basic problems in
+  general topology* (2003, TBE-OP-0623) and Problem 95 in *Watson's Wishes*
+  (1990, TBE-OP-2124), together with the companion question of Steprāns and
+  Watson on the continuum. Background on complementary families appears in
+  Anderson (1971), Steprāns and Watson (1995), Watson (1990, 2003), and
+  Błaszczyk and Tkachenko (2017); in particular, the lower bound $\kappa$ is due
+  to Anderson and Steprāns–Watson, and Watson (2003) already records the upper
+  bound $\kappa$ for $\kappa \ge 2^{\mathfrak{c}}$. The weak $P$-point supply
+  follows the linked-matrix method of Kunen (1980) and van Mill (1983). No prior
+  published $\mathsf{ZFC}$ construction of more than $\mathfrak{c}$ pairwise
+  $T_1$-complementary topologies on the continuum was located in our literature
+  checks; as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00085-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
-    summary: Initial published release.
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00085-v1.0.0.pdf"

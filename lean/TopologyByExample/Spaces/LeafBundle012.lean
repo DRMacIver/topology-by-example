@@ -19,6 +19,7 @@ public import TopologyByExample.Spaces.SparseTwin040
 public import TopologyByExample.Spaces.SparseTwin056
 import all TopologyByExample.Spaces.SparseTwin056
 public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.BranchMarking
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.K3Pairs
@@ -40,9 +41,9 @@ section _Consolidated_001
 /-!
 # Branch indicators with uniform convergence on selected branches
 
-A real vector topology need not be cozero complemented under Martin's
-axiom at aleph one. The topology controls a branch indicator uniformly
-along a family of aleph one branches of the binary tree.
+A real vector topology need not be cozero complemented. The topology
+controls a branch indicator uniformly along a family of aleph one branches
+of the binary tree. The marking lemma removes the need for Martin's axiom.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -65,10 +66,8 @@ instance : Uncountable Index := by
   rw [← aleph0_lt_mk_iff, show #Index = ℵ₁ from mk_out _]
   exact aleph0_lt_aleph_one
 
-/-- An injection specifying the marked branches. -/
-def label : Index ↪ Branch := Classical.choice (show #Index ≤ #Branch by
-  rw [show #Index = ℵ₁ from mk_out _]
-  simpa [Branch, mk_arrow] using aleph_one_le_continuum)
+/-- Markings chosen for the simultaneous local constancy property. -/
+def label : Index ↪ Branch := BranchMarking.label
 
 section Category
 
@@ -138,8 +137,9 @@ private theorem core (S : Set P) (hs : ¬S.Countable) :
       exact (em (y ∈ U)).elim (fun h ↦ Or.inr ⟨h, hy.2⟩) fun h ↦ Or.inl ⟨hy, h⟩
     exact hx' (mem_iUnion.mpr ⟨⟨V, hv, ci⟩, hx⟩)
 
-private theorem generic [T2Space P] [CompactSpace P]
-    (hMA : SetTheory.MartinsAxiomKappa ℵ₁) (S : Set P) (hs : ¬S.Countable)
+private theorem generic [T2Space P] [CompactSpace P] (label : Index ↪ Branch)
+    (hMA : SetTheory.MartinsAxiomKappa ℵ₁ ∨ label = BranchMarking.label)
+    (S : Set P) (hs : ¬S.Countable)
     (t : P → Branch) (ht : Continuous t) (hit : InjOn t S)
     {m : ℕ} (b : Fin m → P → Branch) (hb : ∀ i, Continuous (b i)) :
     ∃ K : Set P, ∃ p : K, p ∈ closure (Subtype.val ⁻¹' S : Set K) ∧
@@ -179,15 +179,39 @@ private theorem generic [T2Space P] [CompactSpace P]
       Classical.byContradiction fun he ↦ hn ⟨x, h, he⟩
     exact Set.Subsingleton.countable fun x hi y hj ↦ Subtype.ext
       (hit hi.2 hj.2 ((hx x hi.1).trans (hx y hj.1).symm))
-  obtain ⟨p, hp⟩ := meet_dense hMA (fun a ↦ T a ∩ ⋂ i, G a i)
-    (fun a ↦ (to' a).inter (isOpen_iInter_of_finite (go a)))
-    (fun a ↦ by
+  have hex : ∃ p : K, ∀ a, p ∈ T a ∩ ⋂ i, G a i := by
+    rcases hMA with hMA | hl
+    · refine meet_dense hMA _ (fun a ↦ (to' a).inter (isOpen_iInter_of_finite (go a))) ?_
+      intro a
       apply dense_iff_inter_open.mpr
       intro V hv hne
       obtain ⟨x, hx, hx'⟩ := dense_iff_inter_open.mp (td a) V hv hne
       obtain ⟨y, h1, h2⟩ := dense_iff_inter_open.mp (dense_iInter_of_isOpen (go a) (gd a))
         _ (hv.inter (to' a)) ⟨x, hx, hx'⟩
-      exact ⟨y, h1.1, h1.2, h2⟩)
+      exact ⟨y, h1.1, h1.2, h2⟩
+    · let v (n : ℕ) : K → Branch :=
+        if h : n < m then b ⟨n, h⟩ ∘ Subtype.val else t ∘ Subtype.val
+      have cv (n) : Continuous (v n) := by
+        unfold v
+        split
+        · exact (hb _).comp continuous_subtypeVal
+        · exact ht.comp continuous_subtypeVal
+      obtain ⟨p, hp⟩ := BranchMarking.exists_good v cv
+      refine ⟨p, fun a ↦ ⟨?_, mem_iInter.mpr fun i ↦ ?_⟩⟩
+      · intro ht'
+        have he : v m p = BranchMarking.label a := by simpa [v, ← hl] using ht'
+        obtain ⟨q, hq, hqa⟩ := mem_closure_iff_nhds.mp (td a p) _ (hp m ⟨a, he.symm⟩)
+        apply hqa
+        simpa [v, ← hl] using (show v m q = v m p from hq).trans he
+      · by_cases he : b i p.val = label a
+        · right
+          have hv : v i.val p = BranchMarking.label a := by simpa [v, ← hl] using he
+          apply mem_interior_iff_mem_nhds.mpr
+          filter_upwards [hp i.val ⟨a, hv.symm⟩] with q hq
+          change b i q.val = label a
+          simpa [v, ← hl] using hq.trans hv
+        · exact Or.inl he
+  obtain ⟨p, hp⟩ := hex
   refine ⟨K, p, mem_closure_iff.mpr (fun V hv hx ↦ ?_), ?_, ?_⟩
   · exact ne_empty_iff_nonempty.mp fun he ↦ hd V hv ⟨p, hx⟩ (he.symm ▸ countable_empty)
   · rintro ⟨a, he⟩
@@ -465,14 +489,14 @@ private theorem param (t : Branch) (x : Space) :
       (Finset.mem_univ i)).trans hM.le)
   exact ⟨(m, M), (t, (fun i ↦ ⟨_, hb i⟩), b), rfl, hc⟩
 
-private theorem parameters (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
+private theorem parameters (hMA : SetTheory.MartinsAxiomKappa ℵ₁ ∨ label = BranchMarking.label)
     {m M : ℕ} {S : Set (Params m M)} (hs : ¬S.Countable) (hit : InjOn Prod.fst S)
     {F : Set Space} (hf : IsClosed F) (h : ∀ p ∈ S, eval p ∈ F ∧ Good (eval p) p.1) :
     (F ∩ closure obstacle).Nonempty := by
   let b (i : Fin m) (p : Params m M) := p.2.2 i
   have hb (i) : Continuous (b i) := (continuous_apply i).comp continuous_snd.snd
   obtain ⟨K, p, hp, ht, hloc⟩ :=
-    generic hMA S hs Prod.fst continuous_fst hit b hb
+    generic label hMA S hs Prod.fst continuous_fst hit b hb
   have he : ContinuousAt (fun q : K ↦ eval q.val) p := by
     refine tendsto_finsetSum _ (f := fun i (q : K) ↦
       (q.val.2.1 i).val • e (b i q.val)) (a := fun i ↦ (p.val.2.1 i).val • e (b i p.val))
@@ -531,8 +555,7 @@ private theorem choose_params {V : Set Space} (hv : IsCozero V) (hd : Dense (obs
   · exact (subset_iUnion _ k.1).trans he'.symm.le
   · exact forall_mem_range.mpr fun a ↦ (hp a).2
 
-/-- Under Martin's axiom at aleph one the branch space fails cozero complementation. -/
-theorem not_cozero (hMA : SetTheory.MartinsAxiomKappa ℵ₁) :
+private theorem obstruction (hMA : SetTheory.MartinsAxiomKappa ℵ₁ ∨ label = BranchMarking.label) :
     ¬CozeroComplementedSpace Space := by
   intro h
   obtain ⟨V, hv, hd, hden⟩ := h.out _ cozero
@@ -540,6 +563,15 @@ theorem not_cozero (hMA : SetTheory.MartinsAxiomKappa ℵ₁) :
   obtain ⟨x, hx, hc⟩ := parameters hMA hs hi hf h
   obtain ⟨y, hy, hy'⟩ := mem_closure_iff.mp hc V hv.isOpen (hs' hx)
   exact disjoint_left.mp hd hy' hy
+
+/-- Under Martin's axiom the choice of marking need not be used. -/
+theorem not_cozero (hMA : SetTheory.MartinsAxiomKappa ℵ₁) :
+    ¬CozeroComplementedSpace Space :=
+  obstruction (.inl hMA)
+
+/-- With the chosen marking the branch space fails cozero complementation in ZFC. -/
+theorem not_cozero_of_marking : ¬CozeroComplementedSpace Space :=
+  obstruction (.inr rfl)
 
 private theorem nocut {E : Type} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] (f : Bool → E)

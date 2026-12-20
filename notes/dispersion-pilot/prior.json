@@ -1,0 +1,204 @@
+{
+  "ZFC sum": {
+    "unit-interval": [
+      "abzpgDlmscthwAFC",
+      ""
+    ],
+    "countable-star": [
+      "bzpgDlmscthw",
+      "a"
+    ],
+    "meagre metric tree": [
+      "azpgDlmscthw",
+      "b"
+    ],
+    "discrete-naturals": [
+      "abzpDlmscthw",
+      "g"
+    ],
+    "discrete-reals": [
+      "abzDlmscthw",
+      "pg"
+    ],
+    "split-spokes": [
+      "abzpDcthw",
+      "glms"
+    ],
+    "binary-prefix": [
+      "azpgDmscthw",
+      "bl"
+    ],
+    "open-extension(rsw-space)": [
+      "abpgDmscthw",
+      "zl"
+    ],
+    "either-or": [
+      "abzgDmscthw",
+      "pl"
+    ],
+    "circle": [
+      "abzpgDlmsctw",
+      "h"
+    ],
+    "hawaiian-earring": [
+      "abzpDlsctw",
+      "gmh"
+    ],
+    "rational-grid": [
+      "azpDlsctw",
+      "b"
+    ],
+    "line-countably-many-origins": [
+      "abzpDlmctw",
+      "gsh"
+    ],
+    "comb-space": [
+      "abzpgDmscthw",
+      "l"
+    ],
+    "TBE-OP-8819": [
+      "abzDlmscth",
+      "pgw"
+    ],
+    "open-extension(strong-ultrafilter)": [
+      "abzpgDmscth",
+      "lw"
+    ],
+    "line-power-set-many-origins": [
+      "abzpDlmct",
+      "gshw"
+    ]
+  },
+  "CH bridge": {
+    "unit-interval": [
+      "abzpgDlmscthwAFC",
+      ""
+    ],
+    "countable-star": [
+      "bzpgDlmscthwAF",
+      "a"
+    ],
+    "real-line": [
+      "abzpgDlmscthwA",
+      "F"
+    ],
+    "telophase": [
+      "abzpgDlmscthw",
+      "AF"
+    ],
+    "comb-space": [
+      "abzpgDmscthwAF",
+      "l"
+    ],
+    "uniform-cone(rationals)": [
+      "azpgDmscthwAF",
+      "bl"
+    ],
+    "dispersion-tail-nat": [
+      "abzpDcthwF",
+      "lmsA"
+    ],
+    "TBE-OP-6560": [
+      "abzpDscthwF",
+      "glmA"
+    ],
+    "open-extension(rsw-space)": [
+      "abpgDmscthwF",
+      "zlA"
+    ],
+    "open-extension(omega-one)": [
+      "abzgDmscthwF",
+      "plA"
+    ],
+    "circle": [
+      "abzpgDlmsctwA",
+      "hF"
+    ],
+    "countable-bouquet-of-circles": [
+      "bzpDlmsctwA",
+      "aghF"
+    ],
+    "hawaiian-earring": [
+      "abzpDlsctwA",
+      "gmhF"
+    ],
+    "rational-grid": [
+      "azpDlsctwA",
+      "b"
+    ],
+    "line-countably-many-origins": [
+      "abzpDlmctw",
+      "gshAF"
+    ],
+    "rooted-fork": [
+      "abzpgDmscthwF",
+      "lA"
+    ],
+    "open-extension(strong-ultrafilter)": [
+      "abzpgDmscthF",
+      "lwA"
+    ],
+    "line-power-set-many-origins": [
+      "abzpDlmct",
+      "gshwAF"
+    ]
+  },
+  "ZFC direct": {
+    "circle": [
+      "abzpgDlmsctwA",
+      "hFC"
+    ],
+    "empty-space": [
+      "abzpgDlmscthwA",
+      "FC"
+    ],
+    "nat-top-scott": [
+      "abzpgDmscthwF",
+      "lAC"
+    ],
+    "free-ultrafilter-topology": [
+      "azDcthwF",
+      "bpglmsAC"
+    ],
+    "one-point-space": [
+      "abzpgDlmscthwAF",
+      "C"
+    ],
+    "opc-rationals-square": [
+      "zpDscthwF",
+      "abglmAC"
+    ],
+    "open-extension-cofinite-naturals": [
+      "azpgDmscthwF",
+      "blAC"
+    ],
+    "open-extension-many-chains-top-scott": [
+      "bzgDmscthwF",
+      "aplAC"
+    ],
+    "prime-ideal-topology": [
+      "abzpgDmsthwF",
+      "lcAC"
+    ],
+    "open-extension(free-ultrafilter-topology)": [
+      "azgDmscthwF",
+      "bplAC"
+    ],
+    "open-extension(almost-disjoint-noetherian-nat)": [
+      "zgDmscthwF",
+      "abplAC"
+    ],
+    "product(countable-scott-lattice, sierpinski-cube)": [
+      "bzpgDmscthwF",
+      "alAC"
+    ],
+    "product(countable-scott-lattice, open-extension-cofinite-naturals)": [
+      "zpgDmscthwF",
+      "ablAC"
+    ],
+    "product(four-point-chain, particular-point-countable)": [
+      "abzpgDmthwF",
+      "lscAC"
+    ]
+  }
+}

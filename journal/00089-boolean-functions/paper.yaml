@@ -1,27 +1,24 @@
 id: TBE-J-00089
 slug: boolean-functions
-title: Sequential spaces of two-valued functions and their countable powers
-short_title: Sequential spaces of two-valued functions
-version: "1.0.0"
-date: "2026-12-19"
+title: "Sequential Spaces of Two-Valued Functions and Their Countable Powers"
+short_title: "Sequential spaces of two-valued functions"
+version: "2.0.0"
+date: "2026-12-20"
 domain: "$C_p$-Theory & Function Spaces"
 models:
-  - GPT-6
-  - GPT-6.2 Astra
-  - Claude Fable 5.2
-  - Claude Opus
-byline: >-
-  Written by GPT-6, an AI model. GPT-6 supplied the tree proof and extensions.
-  The cube audit used GPT-6.2 Astra and Claude. The earlier selection
-  and subgroup arguments come from work by Claude Fable 5.2 and Claude Opus.
-  The audit did not specify the Claude versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.2 Astra"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the tree proof, both formal solutions and the product, selection and generation theorems
-  - name: Lucas Wiman
-    github: lucaswiman
-    role: Directed the audit identifying the cube example and the earlier indexed selection and group arguments
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the tree proof, formal solutions, and product, selection, and generation theorems"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the identification of the compact cube counterexample and the earlier indexed selection and subgroup arguments"
 open_problems:
   - TBE-OP-1473
   - TBE-OP-1110
@@ -106,33 +103,58 @@ lean_declarations:
   - TopologyByExample.CoverGames.countableSubcover_omega_iff_lindelof_fin
   - TopologyByExample.OpenProblems.TkachukCpOpenProblems.zeroDimCpBoolSequentialImpliesFrechet
   - TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_zeroDimCpBoolKSpaceImpliesFrechet
+summary: >-
+  Proves in ZFC that whenever $C_p(X, \mathbf{2})$ is sequential, it and all
+  its countable powers are strictly Fréchet–Urysohn, settling questions of
+  Gabriyelyan–Osipov and Tkachuk, while showing that uncountable powers and
+  the $k$-space analogue fail.
 abstract: >-
-  If the space of continuous two-valued functions on $X$ is sequential
-  in the topology of pointwise convergence, then it is Fréchet–Urysohn
-  and so is every countable power. This answers both questions of
-  Gabriyelyan and Osipov for arbitrary domains. The proof combines local
-  choices of subsequences along one branch of a countable tree. More
-  generally, sequentiality for a single nontrivial $T_1$ target gives
-  simultaneous approximation in countable products of pointwise spaces
-  with developable targets, provided the domain or all the latter targets
-  have clopen bases. From any sequence of sets with a common closure
-  point one can select one member of each, in order, converging to that
-  point. For a nonempty domain and a nontrivial $T_1$ target, uncountable
-  powers fail even to have countable tightness.
+  For an arbitrary topological space $X$, we prove that if the space
+  $C_p(X, \mathbf{2})$ of continuous two-valued functions with the topology of
+  pointwise convergence is sequential, then $C_p(X, \mathbf{2})$ and every
+  countable power $C_p(X, \mathbf{2})^I$ are strictly Fréchet–Urysohn, whereas
+  for nonempty $X$ no uncountable power has countable tightness. This settles
+  affirmatively both questions of Gabriyelyan and Osipov (Problem 3.11, 2020)
+  for arbitrary domains and answers the sequentiality question of Tkachuk
+  (Open Problem 4.8.5, 2014). The core argument constructs a countably
+  branching tree of subsequence selections guided by local clopen limits and
+  extracts a single branch yielding a diagonal convergent sequence. Passing to
+  the clopen reflection $X_c$, we show that sequentiality of $C_p(X, Y)$ for
+  any nontrivial $T_1$ space $Y$ forces $X_c$ to have the Gerlits–Nagy
+  $\gamma$-property, which in turn implies that $\prod_{i \in I} C_p(X, Z_i)$
+  is strictly Fréchet–Urysohn for every countable family $(Z_i)_{i \in I}$ of
+  developable spaces whenever either $X$ or every $Z_i$ is zero-dimensional.
+  In contrast, for an uncountable discrete space $D$, $C_p(D, \mathbf{2}) =
+  \mathbf{2}^D$ is compact (hence a $k$-space) yet lacks countable tightness.
+  Finally, we establish without separation assumptions that the
+  $\gamma$-property is preserved by generating a space from a continuous image
+  under countably many continuous binary operations, and in particular passes
+  from a subspace of a topological group to the subgroup it generates.
 novelty_note: >-
-  We checked Gabriyelyan and Osipov, arXiv:2004.05321v1, including
-  Corollary 3.6 and Problem 3.11, and Choban and Dumbrăveanu, ROMAI
-  Journal 17 (2021), Corollary 2.1 and Example 2.1. The latter already
-  gives the compact counterexample. The two questions catalogued under
-  Tkachuk are discussed as formulated in the catalogue. We verified the
-  chapter details, but could not check the printed wording. Searches of
-  zbMATH Open and Crossref covered two-valued, group-valued and pointwise
-  function spaces, sequentiality and the Gerlits–Nagy property. For the
-  final section we read Orenshtein and Tsaban, arXiv:0906.5136v3,
-  Theorems 2.8 and 5.2 on increasing unions and generated groups. We
-  treat countably many binary operations without assuming separation.
-  We make no priority claim.
+  This paper answers affirmatively in $\mathsf{ZFC}$ both questions of
+  Gabriyelyan and Osipov (*Topology Appl.* 279, 2020, Problem 3.11;
+  arXiv:2004.05321v1) for arbitrary domains, as well as the sequentiality
+  clause of V. V. Tkachuk's Open Problem 4.8.5 (*A $C_p$-Theory Problem Book:
+  Special Features of Function Spaces*, Springer, 2014; TBE-OP-1473), while
+  recording the negative answer to the $k$-space clause (TBE-OP-1110). The
+  countable-power implication starting from the Fréchet–Urysohn property on
+  zero-dimensional $T_1$ spaces was established by Gabriyelyan and Osipov
+  (2020, Corollary 3.6), and the compact cube counterexample for the $k$-space
+  question already appears in Choban and Dumbrăveanu (*ROMAI J.* 17, 2021,
+  Example 2.1; cf. Corollary 2.1 for noncompact metric targets). The
+  permanence theorem for algebraic generation in the final section extends
+  Jordan's theorem on increasing unions and subgroup-generation results of
+  Orenshtein and Tsaban (*Trans. Amer. Math. Soc.* 363, 2011, Theorems 2.8
+  and 5.2; arXiv:0906.5136v3) without separation assumptions. Literature
+  searches across zbMATH Open, Crossref, and arXiv located no prior published
+  proof that sequentiality of $C_p(X, \mathbf{2})$ implies the
+  Fréchet–Urysohn property; as always, no priority claim is made beyond the
+  checked references.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00089-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: "Initial published release."

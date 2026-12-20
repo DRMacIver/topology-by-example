@@ -1,70 +1,24 @@
-In the Menger game, ONE presents an open cover at each inning. TWO chooses
-finitely many of its members and wins if the choices made over all innings
-cover the space. How far back does TWO have to look to make the next
-choice?
+In the Menger game on a topological space $X$, Player I presents a nonempty open cover $\mathcal{U}_n$ of $X$ at each inning $n \in \mathbb{N}$, and Player II responds by selecting a finite subfamily $\mathcal{V}_n \subseteq \mathcal{U}_n$; Player II wins if $\bigcup_{n \in \mathbb{N}} \mathcal{V}_n$ covers $X$. Restricting Player II to a single open set per inning yields the Rothberger game. A central question in the study of limited-information topological games is how much of the play history Player II actually needs to remember in order to maintain a winning strategy.
 
-Steven Clontz and Alan Dow asked whether every winning strategy can be
-replaced by a [2-Markov strategy](../../content/properties/2-markov-menger.md).
-That strategy sees the inning number, the current cover and the one
-immediately preceding it. On the
-[Fortissimo space of size $\aleph_1$](../../content/spaces/fortissimo-aleph-one/index.md)
-this is enough. On its [square](../../content/spaces/fortissimo-square/index.md) it fails.
+Steven Clontz (2017) and Clontz and Alan Dow (2018) asked whether every winning strategy for Player II in the Menger game can be replaced by a $2$-Markov strategy—one whose move at inning $n$ depends only on $n$, the current cover $\mathcal{U}_n$, and (when $n > 0$) the immediately preceding cover $\mathcal{U}_{n-1}$. On the Fortissimo space $L$ of cardinality $\aleph_1$—formed by adjoining a single point $\infty$ with cocountable neighbourhoods to the discrete space of countable ordinals $\omega_1$—a $2$-Markov winning strategy exists, built from almost-compatible functions on $\omega_1$. On the square $L^2$, however, the situation changes sharply: Player II can still win the stronger Rothberger game with full information, yet no $2$-Markov winning strategy exists even in the Menger game.
 
-The surprise is what happens when we keep the allowance of two covers
-and change which two they are. Before play, assign to every inning $i$
-an infinite sequence of appointments, one for each $j=0,1,\ldots$.
-Make the sequences disjoint, with the $j$th appointment for $i$ falling
-at inning $\langle i,j\rangle\ge i$. At that appointment, TWO may see
-the current cover and the cover from inning $i$. There is no other
-record of the play. With this schedule TWO wins on every finite power
-and can take just **one** open set per inning.
+### Main results
 
-## What can an old cover tell you?
+We resolve Clontz and Dow's question in the negative and map out the exact boundary between memory schedules that succeed and those that fail on finite powers $L^d$ ($1 \le d < \omega$), not only for ordinary open covers (singleton targets) but also for $\omega$-covers (finite targets) and $k$-covers (compact targets):
 
-The space consists of the countable ordinals, all isolated, and a point
-$\infty$ whose neighbourhoods omit at most countably many ordinals.
-In a finite power we can associate to each cover a countable ordinal
-$a$ with a useful property. For each tuple $y$, some member of the cover
-contains every tuple obtained from $y$ by replacing any of its $\infty$
-entries with ordinals at least $a$.
+- **Negative answer on the square and higher powers.** On $L$, Player II has a $2$-Markov winning strategy in the Menger game. On $L^2$—and more generally on $L(A)^d$ for any uncountable discrete set $A$ and any $d \ge 2$—Player II has no winning Menger strategy under any preassigned schedule that *eventually forgets each cover* (meaning each past cover is consulted in only finitely many innings).
+- **Two nonconsecutive covers suffice for Rothberger on every finite power.** Keeping the budget at two covers per inning but changing *which* two covers are visible reverses the outcome completely. Under a fixed pairing schedule that assigns to each inning $i$ infinitely many later appointments $\langle i, j \rangle \ge i$, allowing Player II at inning $\langle i, j \rangle$ to consult only the current cover and the cover from inning $i$, Player II wins even the Rothberger game—and the corresponding single-choice $\omega$-cover and $k$-cover games—on every positive finite power $L^d$.
+- **Bounded response sizes force countability.** On any $T_1$ space $X$, if Player II wins the Menger game under an eventually forgetting schedule while selecting at most $m(n)$ sets in inning $n$ (for a preassigned function $m : \mathbb{N} \to \mathbb{N}$), then $X$ must be countable. In particular, every $2$-Markov Menger win on $L$ necessarily produces arbitrarily large finite responses in some inning.
+- **Larger targets and infinite powers.** For $\omega$-covers and $k$-covers, winning strategies transfer from a space to all of its finite powers with the exact same schedule and choice size. Consequently, even on the single factor $L(A)$ (for uncountable $A$), no finite-choice win exists in the $\omega$-cover or $k$-cover game under an eventually forgetting schedule. Finally, an infinite power $X^I$ can be Menger only when $X$ is compact, so $L(A)^I$ is not Menger for any infinite $A$ and infinite $I$.
 
-The cover from inning $i$ supplies such a threshold $a_i$. It gives us
-a countable list of tuples, allowing repetitions, using only $\infty$ and ordinals below
-$a_i$. At appointment $\langle i,j\rangle$ take the $j$th tuple from
-this list. Use the **current** cover to include all its replacements
-above or at the **current** threshold.
+### How the proof works
 
-Why does this catch a particular tuple $x$? Among the thresholds that
-occur, pick one which reveals as many ordinal entries of $x$ as possible.
-They are revealed when they fall below the threshold. There are only
-finitely many entries, so this maximum is attained even if the thresholds
-themselves have no maximum. Replace all unrevealed entries by $\infty$.
-The resulting tuple is on the list for that inning. At its appointment,
-every erased ordinal is still large enough to be put back. So $x$ is
-covered. Finding the best threshold is part of the proof that the rule
-wins. The player never needs to know which one it was.
+The contrast between consecutive and nonconsecutive two-cover memory rests on four complementary mechanisms.
 
-## When every cover eventually disappears
+First, **grouping innings into finite blocks** collapses any schedule that eventually forgets each cover to a $2$-Markov schedule: once each cover index appears only finitely often, we can partition $\mathbb{N}$ into consecutive finite blocks $B_j$ so that every cover visible during $B_j$ comes from $B_j$ or $B_{j-1}$. Repeating the $j$th incoming cover throughout $B_j$ and taking the union of the responses inside $B_j$ converts any eventually forgetting finite-choice strategy into a $2$-Markov strategy, extending Clontz's fixed-window reduction to arbitrary unbounded windows and gapped schedules.
 
-Suppose instead that a schedule, again fixed before play, eventually
-denies access to each individual cover. It can allow arbitrarily many
-covers at once. By grouping the innings into finite blocks we show that
-any finite-choice win of this kind reduces to a 2-Markov win. On the
-square, alternating two sorts of partitions defeats the resulting
-2-Markov strategy.
+Second, **alternating two kinds of partitions defeats $2$-Markov strategies on $L^2$**. At each countable ordinal threshold $a < \omega_1$, we partition $L^2$ into the vertical tail $T_a \times L$, the row tails $\{r\} \times T_a$ for $r < a$, and the singletons $\{(r, s)\}$ for $r, s < a$. Using an eventual-membership finiteness lemma over cofinal subsets of $\omega_1$, we choose ordinals $i < \alpha_k < j < \beta_k$ so that playing the partitions at $\beta_0, \alpha_0, \beta_1, \alpha_1, \dots$ forces the $2$-Markov strategy to omit the singleton $\{(i, j)\}$ at every even inning and the row tail $\{i\} \times T_{\alpha_k}$ at every odd inning, leaving $(i, j)$ uncovered forever. A parallel double-ultrafilter argument over finite subsets of an arbitrary uncountable $T_1$ space establishes the bounded-response theorem.
 
-Even the single factor has a further restriction. If the number of
-choices in each inning has a finite bound prescribed in advance, a
-winning strategy on a schedule that eventually forgets each cover
-forces **any $T_1$ space to be countable**. So the 2-Markov win on one
-factor must sometimes make arbitrarily large finite selections in a
-fixed inning.
+Third, **a single countable threshold captures an entire cover of $L^d$**. Every compact subset of $L^d$ is finite, and an inductive slice-covering strategy on finite powers shows that every legal cover of $L^d$ admits a countable target-covering subfamily. Applying this to a suitable refinement produces a single countable ordinal $a(\mathcal{U}) < \omega_1$ such that, for every target $T$, some member of $\mathcal{U}$ contains all tuples obtained from points of $T$ by replacing any $\infty$ coordinates with ordinals at least $a(\mathcal{U})$. At appointment $\langle i, j \rangle$, Player II reads the threshold $a_i = a(\mathcal{U}_i)$ from cover $i$, looks up the $j$th finite target built from ordinals below $a_i$ together with $\infty$, and selects one set from the current cover $\mathcal{U}_{\langle i, j \rangle}$ covering its $a_{\langle i, j \rangle}$-replacements. For any fixed target $T$, the finite set of ordinal entries of $T$ falling below $a_i$ attains a maximum at some inning $i$; at the appointment $\langle i, j \rangle$ corresponding to the truncation of $T$ at $a_i$, every erased ordinal is automatically at least $a_{\langle i, j \rangle}$, so $T$ is captured.
 
-In two further games the targets are all finite subsets, or all
-compact subsets. ONE must offer a family of proper open sets putting
-each target inside some member. TWO must achieve that same condition
-with the selected sets. The appointment schedule still works on every
-finite power. In either game, a win on a single factor transfers to
-finite powers with exactly the same permitted information. On the
-square this would give an ordinary Menger win with that same information.
-So the last-two strategy fails in these games even on the single factor.
+Fourth, **tube-lemma power transfers** show that any winning strategy for $\omega$-covers or $k$-covers on $X$ lifts to $X^d$ with the same schedule and choice size by associating to each cover $\mathcal{W}$ of $X^d$ the open sets $U \subseteq X$ whose power $U^d$ refines $\mathcal{W}$. Combined with the passage from finite-choice $\omega$- or $k$-cover wins to ordinary Menger wins, the square obstruction pulls back to rule out eventually forgetting strategies in the $\omega$-cover and $k$-cover games even on a single factor $L(A)$.

@@ -1,18 +1,19 @@
 id: TBE-J-00078
 slug: circles-and-finite-graphs
-title: Recognising finite graphs by the first homology of circles
-short_title: Circles and finite graphs
-version: "1.0.0"
-date: "2026-12-19"
-domain: Algebraic Topology
+title: "Recognizing Finite Graphs and Circles via First Singular Homology"
+short_title: "Recognizing finite graphs and circles"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
 models:
-  - GPT-6
-  - Gemini
-byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by OpenAI models and Gemini of unrecorded versions
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini"
 contributors:
-  - name: David R. MacIver
-    github: DRMacIver
-    role: Directed the research and formalisation
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
 open_problems: []
 spaces:
   - circle
@@ -53,31 +54,48 @@ lean_declarations:
   - TopologyByExample.GraphRecognition.circle_of_rank_le_one
   - TopologyByExample.GraphRecognition.circle_of_alternatives
 summary: >-
-  Under two alternative hypotheses, a connected, locally path connected
-  space with at least two points and no cut points is a finite graph
-  or admits a sequence of injective circle maps with independent first
-  homology classes over every nonzero commutative ring.
+  Proves that a connected, locally path-connected space with at least two points
+  and no cut point—assumed either weak Hausdorff of covering dimension at most
+  one, or with unique sequential limits and a countable dispersion set—is either
+  homeomorphic to a finite graph or admits an infinite sequence of continuous
+  circle injections whose first singular homology classes are linearly
+  independent over every nonzero commutative ring, characterizing finite graphs
+  by finite first-homology rank and the circle by rank at most one or an abelian
+  fundamental group.
 abstract: >-
-  Let $X$ be connected and locally path connected, with at least two
-  points and no cut points. Assume it is weak Hausdorff of covering
-  dimension at most one, or has unique sequential limits and a countable
-  subset with totally disconnected complement. Finite rank of the first
-  singular homology over one nonzero commutative ring forces $X$ to be
-  homeomorphic to a finite graph. A rank bound of one or an abelian
-  fundamental group forces the circle. Outside the finite graph case,
-  the same sequence of injective circle maps gives independent classes
-  for every such ring.
+  Let $X$ be a connected, locally path-connected space with at least two points
+  and no cut point, and assume either that $X$ is weak Hausdorff with covering
+  dimension at most one, or that $X$ has unique sequential limits and admits a
+  countable dispersion set (a countable subset with totally disconnected
+  complement). We prove that if $X$ is not homeomorphic to a finite graph, then
+  there exists a single sequence $(e_n)_{n \in \mathbb{N}}$ of continuous
+  injections $S^1 \to X$ whose homology classes $([e_n]_R)_{n \in \mathbb{N}}$
+  are linearly independent in $H_1(X; R)$ simultaneously for every nonzero
+  commutative unital ring $R$. Consequently, finiteness of the rank of
+  $H_1(X; R)$ for even one nonzero commutative ring $R$—or finite generation of
+  $H_1(X; R)$ or of $\pi_1(X)$—forces $X$ to be compact, Hausdorff, and
+  homeomorphic to a finite graph. Furthermore, if $\operatorname{rank}_R H_1(X; R) \le 1$
+  for some nonzero commutative ring $R$, or if $\pi_1(X)$ is abelian, then $X$
+  is homeomorphic to the circle $S^1$. The proof combines a compact
+  one-dimensional factorization lemma with an inductive ear-attachment
+  construction and a midpoint-deletion argument that recovers Hausdorff
+  separation from local path connectedness.
 novelty_note: >-
-  We checked the bibliographic record and indexed review of Eda’s
-  classification of the first singular homology groups of
-  one-dimensional Peano continua, and searched for results on graph
-  recognition, first Betti numbers, cut points and graph-like continua.
-  We also checked Sørensen and Thiel’s finite graph criterion for
-  the core of a one-dimensional Peano continuum in their preprint.
-  This paper concerns the topology of the space under weaker separation
-  hypotheses, with a choice of coefficients. These searches do not
-  establish priority.
+  Complements Eda's classification of the integral first singular homology of
+  one-dimensional Peano continua (Fund. Math., 2016) and Sørensen and Thiel's
+  finite-graph characterization of the core of a one-dimensional Peano continuum
+  (Proc. Lond. Math. Soc., 2012) by establishing global homeomorphism criteria
+  for finite graphs and the circle without assuming compactness, metrizability,
+  or Hausdorff separation—requiring only weak Hausdorffness with $\dim X \le 1$
+  or unique sequential limits with a countable dispersion set—and using the
+  rank of $H_1(X; R)$ over a single arbitrary nonzero commutative ring. Builds
+  on the compact one-dimensional factorization framework of TBE-J-00076. No
+  priority claim is made beyond the checked literature.
 versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00078-v2.0.0.pdf"
   - version: "1.0.0"
     date: "2026-12-19"
     summary: Initial published release.

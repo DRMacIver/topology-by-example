@@ -2,8 +2,8 @@ id: TBE-J-00012
 slug: symmetric-products-dendroids-fpp
 title: "The Fixed-Point Property for Symmetric Products $F_n(X)$ of Dendroids"
 short_title: "Fixed-point property for symmetric products of dendroids"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Continua & Dimension Theory"
 models:
   - "Gemini 4 Neon"
@@ -64,6 +64,10 @@ novelty_note: >-
   Problem 27 for arbitrary dendroids and all $n \ge 1$. No priority claim is
   made beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: align TBE-J-00011 bibliography citation with AI-only author style."
+    pdf: "releases/TBE-J-00012-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

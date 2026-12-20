@@ -1,44 +1,20 @@
-In the Rothberger game an opponent presents an open cover, you pick
-one member, and the opponent presents the next cover. After countably
-many turns your selections must cover the space. How much easier is
-the task if you get to see the whole sequence of covers in advance?
+In the Menger and Rothberger covering games, Player I presents an open cover of a topological space $X$ at each inning $n \in \mathbb{N}$, and Player II responds by selecting finitely many members (in the Menger game) or a single member (in the Rothberger game), winning if the selected open sets together cover $X$. The corresponding selection principles—the Menger and Rothberger properties—ask only that a winning sequence of selections exist once the entire sequence of open covers is revealed in advance. Classical theorems of Hurewicz and Pawlikowski equate these selection principles with the *absence* of a winning strategy for Player I, leaving a substantial gap in general between a selection principle and the existence of a winning strategy for Player II.
 
-On a regular Hausdorff space where you can win the strong Choquet
-game, seeing the future makes no difference to whether you can win.
-The answer in both cases is yes precisely when the space is Lindelöf
-and scattered. Allow finitely many choices per turn, as in the Menger
-game, and there is a parallel answer. In place of isolated points,
-ask that every nonempty closed set have a nonempty relatively open
-part with compact closure.
+This paper shows that the gap disappears completely in the presence of a completeness game of a different kind: the *strong Choquet game*, in which Player I chooses a point $x_n$ inside a neighbourhood $U_n$ nested within the preceding move, Player II replies with a smaller neighbourhood $V_n$ of $x_n$, and Player II wins if $\bigcap_{n \in \mathbb{N}} U_n$ is nonempty. Because Player I may place the marked points $x_n$ inside any prescribed subset $A \subseteq X$—even one with empty interior—combining a winning strong Choquet strategy with a covering selection principle forces a strong global scattering structure on $X$, which in turn feeds back to produce a winning strategy for Player II in the covering game itself.
 
-The curious step is to play the strong Choquet game with all the
-marked points in an arbitrary nonempty subset $A$. The first player
-marks a point in a neighbourhood contained in the preceding reply,
-starting with the whole space available. The second player replies
-with a neighbourhood of that point contained in the first player’s
-move. A winning strategy for the second player guarantees a common
-point of all the moves. That point could lie
-outside $A$. How can this tell us anything about $A$ itself?
+### Main results
 
-Suppose no nonempty relatively open part of $A$ can be put in the
-closure of one member of each open cover of $X$. At each turn we can
-then offer a cover so that, whichever member is selected, there is
-room in the current neighbourhood to mark a point of $A$ outside
-the closure of the selected member. We play there. The Rothberger property supplies a play
-with selections covering $X$, even as the offered covers change in
-response to the selections. The common point would escape them all.
-In a Hausdorff space the relatively open part forced by this argument
-can contain only one point.
+We establish exact structural characterisations linking the strong Choquet game, the Menger and Rothberger selection principles, and winning strategies for Player II:
 
-The converse uses the same pieces twice. An ordinal rank gives a
-strong Choquet strategy, even for countably compact pieces in regular
-spaces. Induction on closed sets gives strategies for the covering
-games. For single choices the argument also works in countably
-metacompact $R_1$ spaces, where the right place to look for isolated
-points is the quotient identifying points with the same open
-neighbourhoods.
+1. **Regular strongly Choquet Menger spaces.** For any regular space $X$, the following are equivalent: $X$ is strongly Choquet and Menger; $X$ is Lindelöf and $C$-scattered (every nonempty closed subset has a nonempty relatively open subset with compact closure in $X$); and $X$ is strongly Choquet with a winning strategy for Player II in the Menger game.
+2. **Strongly Choquet Rothberger spaces.** For any regular Hausdorff space $X$, the analogous three-way equivalence holds with Menger replaced by Rothberger and $C$-scattered replaced by scattered. More generally, in any countably metacompact $R_1$ space (where topologically distinguishable points have disjoint open neighbourhoods), being strongly Choquet and Rothberger is equivalent to being Lindelöf with a scattered Kolmogorov quotient, and to being strongly Choquet with a winning Rothberger strategy for Player II.
+3. **Sharpness of separation hypotheses.** The cofinite and cocountable topologies on an uncountable set are $T_1$, strongly Choquet, and strategically Rothberger, yet the cofinite space is compact (hence countably metacompact) without a scattered Kolmogorov quotient and the cocountable space is not $C$-scattered. Thus $T_1$ cannot replace $R_1$ or regularity.
+4. **Countable subcovers of $G_\delta$ families.** If $X$ is Lindelöf, countably metacompact, and scattered by a family $\mathcal{K}$ of $G_\delta$ subsets (every nonempty closed set has a nonempty relatively open part contained in some member of $\mathcal{K}$), then countably many members of $\mathcal{K}$ cover $X$. In particular, every Lindelöf countably metacompact $C$-scattered space is Alster (hence every regular strongly Choquet Menger space is Alster); if moreover every compact subset is $G_\delta$, then $X$ is $\sigma$-compact; and every Lindelöf countably metacompact scattered space with $G_\delta$ points is countable.
 
-Finally, the induction can produce countable subcovers from families
-of $G_\delta$ sets. In particular, a countably metacompact Lindelöf
-scattered space with $G_\delta$ points is countable. Apply the
-subcover theorem to its family of singletons.
+### How the proof works
+
+The argument connects the two types of games through three modular ingredients:
+
+1. **Adaptive selections and relatively open pieces.** We first prove a general adaptive selection lemma: given a state machine assigning a countable open cover $(A(s, j))_{j \in \mathbb{N}}$ to each state $s$ and a transition map updating the state according to the chosen index $j$, the Menger property (when $A(s, j)$ is increasing in $j$) or the Rothberger property yields a single play whose chosen sets cover $X$. Applying this to the tree of legal strong Choquet plays with marks confined to an arbitrary nonempty subset $A \subseteq X$ shows that some nonempty relatively open part $B \subseteq A$ is contained in the closure of a finite selection (Menger) or a single member (Rothberger) from every open cover of $X$. Even though the point produced by the strong Choquet strategy need not lie in $A$, it would have to escape every selected open set, giving a contradiction. In a paracompact space (such as any regular Lindelöf space), finite-selection containment implies compactness of $\overline{B}$, yielding $C$-scatteredness; in an $R_1$ space, single-member containment forces all points of $B$ to be mutually indistinguishable, showing that the Kolmogorov quotient is scattered.
+2. **Ordinal ranks for strong Choquet strategies.** A space is scattered by an arbitrary family $\mathcal{K}$ of subsets if and only if it admits an ordinal-valued rank function $r$ such that every point $x$ has a neighbourhood $W_x$ whose points of rank at least $r(x)$ lie in a single member $K_x \in \mathcal{K}$. When $X$ is regular and $\mathcal{K}$ consists of countably compact sets, Player II wins the strong Choquet game by answering $(x_n, U_n)$ with a closed neighbourhood inside $U_n \cap W_{x_n}$: once a mark $x_m$ attains the minimum rank along the play, all subsequent marks lie in $K_{x_m}$ and therefore have a cluster point belonging to every move. When $\mathcal{K}$ consists of sets of mutually indistinguishable points, replying with $U_n \cap W_{x_n}$ directly forces the minimum-rank mark $x_m$ itself into every move of the play.
+3. **Closed-set induction for covering strategies and $G_\delta$ subcovers.** On any Lindelöf countably metacompact space, Zorn's lemma applied to open sets whose closed subsets satisfy a countably additive property $Q$ yields a closed-set induction principle: to verify $Q(X)$, it suffices to cover a nonempty relatively open part of each nonempty closed set $A$ in a way that reduces any closed $F$ meeting $A$ inside that part to closed subsets of $F \setminus A$. Taking $Q(F)$ to be the existence of a winning covering strategy on $F$ immediately builds winning Menger strategies from $C$-scatteredness and winning Rothberger strategies from a scattered Kolmogorov quotient. Taking $Q(F)$ to be coverability by countably many members of a $G_\delta$ family $\mathcal{K}$ yields the countable subcover theorem and its Alster, $\sigma$-compactness, and countability corollaries without any separation hypothesis.
