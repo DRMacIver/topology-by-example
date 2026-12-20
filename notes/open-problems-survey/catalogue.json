@@ -74038,7 +74038,7 @@
       "source_id": "qagt-v40n1-p1-chatyrko",
       "locator": "Question 2.20 (T₁), p. 5",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 40(1) (2022).",
+      "status_notes": "For the T₁ case of Question 2.20 take two infinite layers. Give the lower layer its cofinite topology and make it open. Every open set meeting the upper layer is cofinite in the whole space. A single cofinite member of a cover leaves at most a finite discrete remainder, so Dind is at most one. Every nonempty open subset of the lower layer has the upper layer in its frontier. The frontier admits no clopen separation of two upper points, so Ind exceeds one. This example is not Hausdorff. The regular case is TBE-OP-1669.",
       "rank": 2532,
       "id": "TBE-OP-2532"
     },
@@ -119400,7 +119400,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 1.6.3 (countable product), Sec. 1.6, p. 61",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "This is equivalent to TBE-OP-3918. A projection of a union of Gδ sets onto a finite subproduct is a union of Gδ sets, as one sees by taking sections. Intersecting inverse images of witnesses for the finite subproducts gives a witness for the countable product. Conversely, two factors form a retract of a countable product.",
       "rank": 4153,
       "id": "TBE-OP-4159"
     },
