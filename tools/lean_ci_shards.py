@@ -59,6 +59,8 @@ except Exception:
 
 _NATIVE_SCAN_HEADERS = getattr(_NATIVE_QUERY, "scan_lean_headers", None)
 _NATIVE_PLAN_WAVES = getattr(_NATIVE_QUERY, "plan_ci_waves", None)
+_NATIVE_STAT_FP = getattr(_NATIVE_QUERY, "stat_fingerprint", None)
+_GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = {}
 
 IMPORT_LINE_RE = re.compile(
     rb"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)"
@@ -292,6 +294,57 @@ def _build_graph(
         for v in ds:
             rdeps[v].add(u)
     return reachable, deps, rdeps, {u: lines_map[u] for u in reachable}
+
+
+def _load_graph(
+    lean_dir: Path,
+    known_timings: dict[str, float] | None = None,
+) -> tuple[dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]:
+    """Discover modules and build the import graph, caching unchanged large trees by stat fingerprint."""
+    fp: str | None = None
+    cache_key = os.fspath(lean_dir.resolve())
+    if _NATIVE_STAT_FP is not None:
+        lakefile = lean_dir / "lakefile.toml"
+        if lakefile.is_file():
+            try:
+                libs, _ = _load_lake_libs(lean_dir)
+                roots = [os.fspath(lakefile)]
+                seen: set[str] = set()
+                for lib in libs:
+                    sd = os.fspath((lean_dir / lib.get("srcDir", ".")).resolve())
+                    if sd not in seen and os.path.isdir(sd):
+                        seen.add(sd)
+                        roots.append(sd)
+                fp = _NATIVE_STAT_FP("lean-graph", roots)
+            except OSError:
+                fp = None
+    if fp is not None:
+        hit = _GRAPH_CACHE.get(cache_key)
+        if hit is not None and hit[0] == fp:
+            _, m2p, rglobs, reach, deps, rdeps, lmap = hit
+            return (
+                dict(m2p),
+                set(rglobs),
+                set(reach),
+                {k: set(v) for k, v in deps.items()},
+                {k: set(v) for k, v in rdeps.items()},
+                dict(lmap),
+            )
+    mod_to_path, root_globs = _discover_modules(lean_dir)
+    reachable, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, known_timings)
+    if fp is not None and len(mod_to_path) >= 100:
+        if len(_GRAPH_CACHE) >= 4:
+            _GRAPH_CACHE.clear()
+        _GRAPH_CACHE[cache_key] = (
+            fp,
+            dict(mod_to_path),
+            set(root_globs),
+            set(reachable),
+            {k: set(v) for k, v in deps.items()},
+            {k: set(v) for k, v in rdeps.items()},
+            dict(lines_map),
+        )
+    return mod_to_path, root_globs, reachable, deps, rdeps, lines_map
 
 
 def _load_timings(timings_path: Path | None) -> dict[str, float]:
@@ -629,8 +682,7 @@ def estimate_warm_rebuild(
             "top_fanout": [],
         }
 
-    mod_to_path, root_globs = _discover_modules(lean_dir)
-    reachable, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
+    mod_to_path, root_globs, reachable, deps, rdeps, lines_map = _load_graph(lean_dir)
     path_to_mod = {p.resolve(): m for m, p in mod_to_path.items()}
     timings = _load_timings(timings_path)
 
@@ -1592,9 +1644,8 @@ def compute_plan(
     worker_speeds: list[float] | None = None,
 ) -> dict:
     """Compute a complete, verified persistent multi-wave shard plan."""
-    mod_to_path, root_globs = _discover_modules(lean_dir)
     timings = _load_timings(timings_path)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, timings)
+    mod_to_path, root_globs, all_mods, deps, rdeps, lines_map = _load_graph(lean_dir, timings)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
 
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
@@ -1869,9 +1920,8 @@ def rebalance_plan(
 
     speeds, measured_count = _load_worker_speeds(build_dir, worker_ids, after_wave)
 
-    mod_to_path, root_globs = _discover_modules(lean_dir)
     timings = _load_timings(timings_path)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, timings)
+    mod_to_path, root_globs, all_mods, deps, rdeps, lines_map = _load_graph(lean_dir, timings)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
     old_params = old_plan.get("chosen_params") or {}

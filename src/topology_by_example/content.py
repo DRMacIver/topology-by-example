@@ -3780,7 +3780,7 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
     of them or on a side condition recorded for the member itself, is about the witness. Empty for a
     space that is not a member (its row is about that space)."""
     sp = c.spaces[sid]
-    if sp.family is None:
+    if sp.family is None or (not sp.values and not sp.conditions and sp.operator is None):
         return set()
     row = space_row(c, sid, axioms)
     # (asked of each member for the grid and again for its facts: kept with the row's identity,
@@ -4313,14 +4313,21 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             except (ValueError, yaml.YAMLError) as exc:
                 problems.append(f"cardinals.yaml: {exc}")
     root_prefix = str(c.root) + os.sep
+    root_type = type(c.root)
 
-    def rel(p: Path) -> str:
-        # (asked for every record, and its answer mostly unused: a path under the root, as nearly
-        # all are, is told by its text, which is the root's, a separator and the relative path)
-        text = str(p)
-        if text.startswith(root_prefix) and type(p) is type(c.root):
-            return text[len(root_prefix):]
-        return str(_rel(p, c.root))
+    class _LazyRel:
+        __slots__ = ("p",)
+
+        def __init__(self, p: Path):
+            self.p = p
+
+        def __str__(self) -> str:
+            text = str(self.p)
+            if text.startswith(root_prefix) and type(self.p) is root_type:
+                return text[len(root_prefix):]
+            return str(_rel(self.p, c.root))
+
+    rel = _LazyRel
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),

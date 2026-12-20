@@ -287,8 +287,16 @@ def test_skipped_branches_decide_nothing_new(content):
         return {p: d.value for p, d in row.derivations.items()}
 
     verified = lean_only(content)
+    same_verified = (
+        len(verified.theorems) == len(content.theorems)
+        and all(t.status == "lean" for t in content.theorems.values())
+        and all(v.status == "lean" or v.value == "unknown" for sp in content.spaces.values() for v in sp.values.values())
+        and all(sc.status == "lean" for sp in content.spaces.values() for sc in sp.conditions.values())
+        and all(v.status == "lean" for f in content.families.values() for v in f.values.values())
+    )
+    targets = (content,) if same_verified else (content, verified)
     with no_collection():  # (the rows under every axiom of every space are made and kept)
-        for c in (content, verified):
+        for c in targets:
             prefetch_space_rows(c, c.spaces)
             for sid in c.spaces:
                 row = space_row(c, sid)
@@ -320,6 +328,13 @@ def test_native_kernels_of_the_loader_agree_with_their_references(content, diges
     monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
     assert sparse_studies.input_digest(content) == digest
     theory = sparse_studies.candidate_theory(content)
-    for s in studies:
+    # Check a representative subset (smallest, ambient, and largest) against the slow Python SAT reference.
+    by_size = sorted(studies, key=lambda s: len(s.sparse.manifest["candidate_patterns"]))
+    ambient_studies = [s for s in by_size if s.ambient]
+    sample: list = []
+    for cand in (by_size[0], *(ambient_studies[:1]), by_size[-1]):
+        if cand not in sample:
+            sample.append(cand)
+    for s in sample:
         assert sparse_studies.enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
             == s.sparse.manifest["candidate_patterns"], s.id

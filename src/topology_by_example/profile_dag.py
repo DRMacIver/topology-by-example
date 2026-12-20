@@ -503,7 +503,7 @@ class CompiledOperator:
     arity: int
     n_props: int
     #: Base CNF combining ZFC theory on arg(s) and result plus all ZFC transfer clauses.
-    clauses: tuple[Clause, ...]
+    _clauses: tuple[Clause, ...] | None = None
     arg1_offset: int = 0
     arg2_offset: int | None = None
     result_offset: int = 0
@@ -511,6 +511,13 @@ class CompiledOperator:
     #: the clauses among them that the theory about the arguments and the result does not hold
     #: (the transfer clauses), in order
     own_clauses: tuple[Clause, ...] = ()
+    _theory_clauses: list[Clause] = field(default_factory=list, repr=False)
+
+    @property
+    def clauses(self) -> tuple[Clause, ...]:
+        if self._clauses is None:
+            self._clauses = tuple(sorted(self._theory_clauses + list(self.own_clauses)))
+        return self._clauses
 
     def var_for(self, target: str, prop_var: int) -> int:
         if target == "arg1":
@@ -679,9 +686,9 @@ class OperatorEngine:
                     operator_id=op_id,
                     arity=arity,
                     n_props=n,
-                    # (two sorted runs: the sort merges them)
-                    clauses=tuple(sorted(theory_sorted + sorted(clauses))),
+                    _clauses=None,
                     own_clauses=tuple(sorted(clauses)),
+                    _theory_clauses=theory_sorted,
                     arg1_offset=arg1_off,
                     arg2_offset=arg2_off,
                     result_offset=res_off,
@@ -2755,31 +2762,59 @@ def build_profile_dag(
         edges: dict[tuple[int, int], EdgeProvenance] = {}
         edge_by_op: Counter[str] = Counter()
 
-        for i, bits in enumerate(unresolved_rows):
-            row_vals = {**amb_vals, **decode_profile(bits, t_props)}
-            # 1. Unary operators
+        if not full_sat_backbone:
+            plan = eng.slice_plan(t_props, amb)
+            nvars = eng.theory.nvars
+            unresolved_lits = [
+                eng.arg_literals({**amb_vals, **decode_profile(bits, t_props)})
+                for bits in unresolved_rows
+            ]
+            # 1. Unary operators (batched across all unresolved rows)
             for op_id in unary_ops:
-                img = eng.evaluate_edge_on_slice(
-                    op_id, row_vals, t_props, amb, full_sat_backbone=full_sat_backbone
-                )
-                if img is not None and img in idx_of:
-                    j = idx_of[img]
-                    if j != i and j not in adj[i]:
-                        adj[i].add(j)
-                        edges[(i, j)] = EdgeProvenance(operator=op_id)
-                        edge_by_op[op_id] += 1
-            # 2. Binary operator sections G(-, S)
+                for i, img in enumerate(eng.evaluate_edge_literals_each(op_id, [], unresolved_lits, plan)):
+                    if img is not None and img in idx_of:
+                        j = idx_of[img]
+                        if j != i and j not in adj[i]:
+                            adj[i].add(j)
+                            edges[(i, j)] = EdgeProvenance(operator=op_id)
+                            edge_by_op[op_id] += 1
+            # 2. Binary operator sections G(-, S) (batched per fixed anchor S)
+            section_lits = [(sid, eng.arg_literals(svals, nvars)) for sid, svals in section_spaces]
             for op_id in binary_ops:
-                for sid, svals in section_spaces:
+                for sid, s_lits in section_lits:
+                    for i, img in enumerate(eng.evaluate_edge_literals_each(op_id, s_lits, unresolved_lits, plan)):
+                        if img is not None and img in idx_of:
+                            j = idx_of[img]
+                            if j != i and j not in adj[i]:
+                                adj[i].add(j)
+                                edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
+                                edge_by_op[f"{op_id}(-, S)"] += 1
+        else:
+            for i, bits in enumerate(unresolved_rows):
+                row_vals = {**amb_vals, **decode_profile(bits, t_props)}
+                # 1. Unary operators
+                for op_id in unary_ops:
                     img = eng.evaluate_edge_on_slice(
-                        op_id, row_vals, t_props, amb, arg2_vals=svals, full_sat_backbone=full_sat_backbone
+                        op_id, row_vals, t_props, amb, full_sat_backbone=full_sat_backbone
                     )
                     if img is not None and img in idx_of:
                         j = idx_of[img]
                         if j != i and j not in adj[i]:
                             adj[i].add(j)
-                            edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
-                            edge_by_op[f"{op_id}(-, S)"] += 1
+                            edges[(i, j)] = EdgeProvenance(operator=op_id)
+                            edge_by_op[op_id] += 1
+                # 2. Binary operator sections G(-, S)
+                for op_id in binary_ops:
+                    for sid, svals in section_spaces:
+                        img = eng.evaluate_edge_on_slice(
+                            op_id, row_vals, t_props, amb, arg2_vals=svals, full_sat_backbone=full_sat_backbone
+                        )
+                        if img is not None and img in idx_of:
+                            j = idx_of[img]
+                            if j != i and j not in adj[i]:
+                                adj[i].add(j)
+                                edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
+                                edge_by_op[f"{op_id}(-, S)"] += 1
 
         nodes = list(range(len(unresolved_rows)))
         sccs, _node_to_scc, dag_out, dag_in = condense_dag(nodes, adj)
