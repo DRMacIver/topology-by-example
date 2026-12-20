@@ -3376,3 +3376,15 @@
   pages: 3621–3637
   url: https://arxiv.org/abs/0906.5136v3
   notes: Checked the proofs of Theorems 2.8 and 5.2 in the preprint.
+
+- id: dias-scheepers-2015-selective
+  kind: reference
+  authors: [Rodrigo R. Dias, Marion Scheepers]
+  title: Selective games on binary relations
+  year: 2015
+  journal: Topology and its Applications
+  volume: 192
+  pages: 58–83
+  doi: 10.1016/j.topol.2015.05.071
+  url: https://arxiv.org/abs/1405.4929
+  notes: Checked the product results in sections 4 and 5 of the preprint and the publication data in Crossref.
