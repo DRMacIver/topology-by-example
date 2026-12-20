@@ -235,7 +235,7 @@ class ScopeBounds:
     collapsed_rows: int = 0
     backend: str = "unknown"
     #: Properties kept by the best sum-semilattice lower bound, carried into the next
-    #: snapshot so that recording more values can never lower ``l_zfc_closure``.
+    #: snapshot as an additional projection to try alongside the full one.
     semilattice_keep: tuple[str, ...] | None = None
 
     @property
@@ -479,8 +479,8 @@ def capture_bounds_snapshot(
     """Compute a live, Lean-verified bounds snapshot directly from ``content/``.
 
     ``previous`` (normally the latest recorded snapshot) supplies the property set kept by
-    its sum-semilattice lower bound, which is tried again so the bound cannot fall when
-    values are added.
+    its sum-semilattice lower bound. Retry this projection alongside the full one.
+    Adaptive branching may change as new values become available.
     """
     _parse_iso_date(date, field_name="snapshot.date")
     from .profile_clauses import irredundant_prefix
@@ -561,6 +561,7 @@ def capture_bounds_snapshot(
             all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
             all_l_closure = max(all_l_named, main_bounds.l_zfc_eff, all_rep.l_closure_zfc or 0)
             semi_keep: tuple[str, ...] | None = None
+            semi_cons = 0
             if include_closure and has_pyganak():
                 prev_keep = (
                     previous.all_props.semilattice_keep
@@ -571,11 +572,13 @@ def capture_bounds_snapshot(
                     eng,
                     all_props_list,
                     rows_cache,
-                    zfc_only=True,
+                    zfc_only=True, include_conditional=True,
                     extra_keep_sets=[prev_keep] if prev_keep is not None else (),
                 )
                 all_l_closure = max(all_l_closure, semi_cnt)
                 semi_keep = tuple(semi_info.get("best_keep", ()))
+                semi_cons = semi_info.get("conditional_count", 0)
+            previous_cons = all_rep.closure_lower_cons(all_l_closure)
             all_bounds = ScopeBounds(
                 n_props=all_rep.n_props,
                 u_zfc=all_rep.u_zfc,
@@ -585,7 +588,7 @@ def capture_bounds_snapshot(
                 l_zfc_named=all_l_named,
                 l_zfc_closure=all_l_closure,
                 l_cons_named=all_l_cons_named,
-                l_cons_closure=all_rep.closure_lower_cons(all_l_closure),
+                l_cons_closure=max(previous_cons or 0, semi_cons) if semi_cons else previous_cons,
                 collapsed_rows=all_collapsed,
                 backend=all_rep.backend,
                 semilattice_keep=semi_keep,

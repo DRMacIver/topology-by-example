@@ -10,17 +10,17 @@ Usage (needs Python 3.13 with ``pyganak``; ``rank`` and ``free`` also need ``pyc
     PYTHONPATH=src $R python tools/bounds_gain.py rank --samples 1500 --top 100 [--json OUT]
     PYTHONPATH=src $R python tools/bounds_gain.py free --samples 400 [--top 40]
 
-All scores are on the ``all`` scope that row awards use (every property), in effective bits
-(``remaining_bits`` of :class:`topology_by_example.scoring.ScopeBounds`); multiply by
-``scoring.POINTS_PER_BIT`` for points.
+The commands use the full property alphabet. The values and sum-rule estimates
+report only the ZFC change. An award also depends on the conditional count
+and the previous record low.
 
 * ``implication``: for each proposed Lean-style implication (hypothesis literals, ``~`` for
   negation, joined by ``&``; ``->``; one conclusion literal), whether the theory already implies
   it, the recorded ZFC spaces that refute it (if any: then it is false), and the exact drop of the
   upper bound if it were added (half from ``U_ZFC``, half from ``U_cons``). Allow several minutes per case.
-* ``values``: the exact rise of the sum-semilattice lower bound if the given space values were
+* ``values``: the change in the ZFC finite-sum lower bound if the given space values were
   recorded (``space:property=true|false``, several allowed). Allow several minutes.
-* ``sum-rule``: the exact rise of that bound if a property were proved to transfer through binary
+* ``sum-rule``: the change in that bound if a property were proved to transfer through binary
   disjoint sums as ``AND`` (``p(X ⊕ Y) ↔ p(X) ∧ p(Y)``) or ``OR``. Allow several minutes per case.
 * ``rank``: samples models of the ZFC theory (CMSGen, near-uniform) and lists pairs of literals
   that no recorded ZFC space realises together, by sampled frequency, with the approximate upper
@@ -148,8 +148,7 @@ def cmd_values(args) -> int:
         keeps = keeps + [info.get("best_keep", [])]
         n1, _ = exact_sum_semilattice_count(eng, props, new_rows, extra_keep_sets=keeps)
     g = math.log2(n1) - math.log2(n0)
-    print(f"sum-semilattice lower bound {math.log2(n0):.4f} -> {math.log2(n1):.4f} bits: "
-          f"+{g:.4f} (~{int(g * POINTS_PER_BIT):,} points)")
+    print(f"ZFC finite-sum lower bound {math.log2(n0):.4f} -> {math.log2(n1):.4f} bits ({g:+.4f})")
     return 0
 
 
@@ -162,7 +161,7 @@ def cmd_sum_rule(args) -> int:
     with OperatorEngine(c, th) as eng:
         n0, info = exact_sum_semilattice_count(eng, props, rows, extra_keep_sets=keeps)
         keeps = keeps + [info.get("best_keep", [])]
-        print(f"sum-semilattice lower bound now {math.log2(n0):.4f} bits")
+        print(f"ZFC finite-sum lower bound now {math.log2(n0):.4f} bits")
         for item in args.rules:
             p, _, rule = item.partition(":")
             if p not in c.properties or rule not in ("AND", "OR"):
@@ -171,7 +170,7 @@ def cmd_sum_rule(args) -> int:
                 eng, props, rows, extra_keep_sets=keeps, trial_rules=[(p, rule)]
             )
             g = math.log2(n1) - math.log2(n0)
-            print(f"  {p} {rule}: +{g:.4f} bits (~{int(g * POINTS_PER_BIT):,} points)", flush=True)
+            print(f"  {p} {rule} {g:+.4f} ZFC bits", flush=True)
     return 0
 
 
