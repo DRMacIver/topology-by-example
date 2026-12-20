@@ -604,13 +604,16 @@ class Trail:
 
     def __add__(self, other: Trail) -> Trail:
         # most sums have an empty side (the path from a symbol to itself)
-        if not (other.facts or other.results or other.axioms):
+        of, or_, oa = other.facts, other.results, other.axioms
+        if not (of or or_ or oa):
             return self
-        if not (self.facts or self.results or self.axioms):
+        sf, sr, sa = self.facts, self.results, self.axioms
+        if not (sf or sr or sa):
             return other
-        return Trail(tuple(dict.fromkeys(self.facts + other.facts)),
-                     tuple(dict.fromkeys(self.results + other.results)),
-                     tuple(dict.fromkeys(self.axioms + other.axioms)))
+        f = of if not sf else (sf if not of or sf == of else tuple(dict.fromkeys(sf + of)))
+        r = or_ if not sr else (sr if not or_ or sr == or_ else tuple(dict.fromkeys(sr + or_)))
+        a = oa if not sa else (sa if not oa or sa == oa else tuple(dict.fromkeys(sa + oa)))
+        return Trail(f, r, a)
 
 
 @compact
@@ -690,18 +693,21 @@ class Order:
         return new
 
     def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
-        old = self.paths.get((a, b))
-        if old and old[0] >= strict:
+        paths = self.paths
+        old = paths.get((a, b))
+        if old is not None and old[0] >= strict:
             return
-        if (b, a) in self.paths and (strict or self.paths[b, a][0]):
-            raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {self.paths[b, a]}")
+        rev = paths.get((b, a))
+        if rev is not None and (strict or rev[0]):
+            raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {rev}")
         # (the hot loop of the cardinal tables: the lists are read as they grow)
-        paths, before = self.paths, self.before
+        before = self.before
         get, after_b = paths.get, self.after[b]
         for x in tuple(before[a]):
             sx, px = paths[x, a]
             after_x = self.after[x]
             base = strict or sx
+            px_proof = None
             for y in after_b:
                 sy, py = paths[b, y]
                 stronger = base or sy
@@ -711,15 +717,20 @@ class Order:
                     after_x.append(y)
                 elif old[0] >= stronger:
                     continue
-                paths[x, y] = stronger, px + proof + py
+                if px_proof is None:
+                    px_proof = px + proof
+                paths[x, y] = stronger, px_proof + py
 
     def compare(self, a: str, b: str) -> str:
-        if (a, b) in self.paths:
-            if (b, a) in self.paths:
+        paths = self.paths
+        ab = paths.get((a, b))
+        ba = paths.get((b, a))
+        if ab is not None:
+            if ba is not None:
                 return "="
-            return "<" if self.paths[a, b][0] else "≤"
-        if (b, a) in self.paths:
-            return ">" if self.paths[b, a][0] else "≥"
+            return "<" if ab[0] else "≤"
+        if ba is not None:
+            return ">" if ba[0] else "≥"
         return "?"
 
     def value(self, key: str) -> Value:
@@ -949,6 +960,7 @@ class NativeOrder(Order):
     def __init__(self, closure):
         self._closure = closure
         self._codes = closure.codes()
+        self._live = False
 
     def __getattr__(self, name: str):
         if name not in ("paths", "before", "after"):
@@ -959,19 +971,21 @@ class NativeOrder(Order):
         self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
         self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
         self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
+        self._live = True
         return self.__dict__[name]
 
-    def compare(self, a: str, b: str) -> str:
+    def compare(self, a: str, b: str, _idx=_INDEX, _n=_N, _rel=_RELATIONS) -> str:
         # (once the paths are made they may be added to, so they are what is read)
-        if "paths" in self.__dict__:
+        if self._live:
             return Order.compare(self, a, b)
-        try:
-            return _RELATIONS[self._codes[_INDEX[a] * _N + _INDEX[b]]]
-        except KeyError:
+        ia = _idx.get(a)
+        ib = _idx.get(b)
+        if ia is None or ib is None:
             return "?"
+        return _rel[self._codes[ia * _n + ib]]
 
     def __reduce__(self):
-        if "paths" in self.__dict__:
+        if self._live:
             return _plain_order, (self.paths, self.before, self.after)
         return NativeOrder, (self._closure,)
 

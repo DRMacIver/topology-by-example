@@ -104,8 +104,45 @@ def build_all():
     ]
 
     def projections(patterns, size):
+        n = len(labels)
+        ints = [int(row, 2) for row in patterns]
+        out = set()
+        if size == 2:
+            for i in range(n):
+                si = n - 1 - i
+                for j in range(i + 1, n):
+                    sj = n - 1 - j
+                    seen = 0
+                    for x in ints:
+                        seen |= 1 << ((((x >> si) & 1) << 1) | ((x >> sj) & 1))
+                        if seen == 0xF:
+                            break
+                    for code in range(4):
+                        if seen & (1 << code):
+                            out.add(((i, "1" if code & 2 else "0"), (j, "1" if code & 1 else "0")))
+            return out
+        if size == 3:
+            for i in range(n):
+                si = n - 1 - i
+                for j in range(i + 1, n):
+                    sj = n - 1 - j
+                    for k in range(j + 1, n):
+                        sk = n - 1 - k
+                        seen = 0
+                        for x in ints:
+                            seen |= 1 << ((((x >> si) & 1) << 2) | (((x >> sj) & 1) << 1) | ((x >> sk) & 1))
+                            if seen == 0xFF:
+                                break
+                        for code in range(8):
+                            if seen & (1 << code):
+                                out.add((
+                                    (i, "1" if code & 4 else "0"),
+                                    (j, "1" if code & 2 else "0"),
+                                    (k, "1" if code & 1 else "0"),
+                                ))
+            return out
         return {tuple((i, row[i]) for i in indices)
-                for indices in combinations(range(len(labels)), size) for row in patterns}
+                for indices in combinations(range(n), size) for row in patterns}
 
     pairs = projections(recipes, 2)
     if pairs != projections(rows, 2):

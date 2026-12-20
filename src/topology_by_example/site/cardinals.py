@@ -84,6 +84,11 @@ class CardinalTables:
                 contexts.append((gen_facts, ()))
             space_data.append((sid, items, facts, only, gen_facts))
         cf.prefetch_profiles(contexts)
+        val_cache: dict[int, tuple[cf.Value, str | None, frozenset[str], frozenset[str]]] = {}
+        order_between_cache: dict[int, tuple[cf.Order, set[str]]] = {}
+        ch_cov_cache: dict[tuple[str, ...], bool] = {}
+        le_eq = {"≤", "="}
+        aleph1_c = {"aleph1", "c"}
         for sid, items, facts, only, gen_facts in space_data:
             self.relative[sid] = tuple(item for item in items if not set(item[:3]).intersection(cf.CONSTANTS))
             if "finite" in facts:
@@ -100,21 +105,44 @@ class CardinalTables:
             self.profiles[sid] = p
             names = {item[-1] for item in items} if published.spaces[sid].family else set()
             req = space_requirements(published, sid)
+            req_ch = ch_cov_cache.get(req)
+            if req_ch is None:
+                req_ch = ch_cov_cache[req] = consistency_covered(published, (*req, "ch"))
+            between = None
+            if req_ch:
+                oid = id(p.order)
+                ohit = order_between_cache.get(oid)
+                if ohit is None or ohit[0] is not p.order:
+                    cmp = p.order.compare
+                    bset = {k for k in cf.FUNCTIONS if cmp("aleph1", k) in le_eq and cmp(k, "c") in le_eq}
+                    ohit = order_between_cache[oid] = (p.order, bset)
+                between = ohit[1]
+            has_not_t1 = "~t1" in facts
+            used_add = self.used.add
+            counts = self.counts
             for key, v in p.values.items():
-                if v.exact:
-                    self.counts[key] += 1
-                if (not v.domain and v.exact not in {"aleph1", "c"}
-                        and p.order.compare("aleph1", key) in {"≤", "="}
-                        and p.order.compare(key, "c") in {"≤", "="}
-                        and consistency_covered(published, (*req, "ch"))):
+                vid = id(v)
+                vhit = val_cache.get(vid)
+                if vhit is None or vhit[0] is not v:
+                    proof = v.proof
+                    vhit = val_cache[vid] = (
+                        v,
+                        v.exact,
+                        frozenset(f.removeprefix("~") for f in proof.facts),
+                        frozenset(proof.results),
+                    )
+                _, exact, props, results = vhit
+                if exact:
+                    counts[key] += 1
+                if between is not None and not v.domain and exact not in aleph1_c and key in between:
                     self.ch.add((sid, key))
-                proof = v.proof
-                props = {f.removeprefix("~") for f in proof.facts}
-                if v.domain and "~t1" in facts:
-                    props.add("t1")
-                if props & only or names.intersection(proof.results):
+                if v.domain and has_not_t1:
+                    if "t1" not in props:
+                        props = props | {"t1"}
+                if (only and not props.isdisjoint(only)) or (names and not names.isdisjoint(results)):
                     self.witness.add((sid, key))
-                self.used.update((sid, pid) for pid in props)
+                for pid in props:
+                    used_add((sid, pid))
 
     def comparisons(self, sid: str) -> str:
         """Row-major matrix. Keep incomparable or inapplicable pairs unknown."""

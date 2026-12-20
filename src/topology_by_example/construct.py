@@ -47,18 +47,35 @@ def _defer_sigint():
         signal.pthread_sigmask(signal.SIG_SETMASK, previous)
 
 
+_PRIMITIVE_TYPES = (str, int, float, bool, type(None))
+_DC_FIELDS: dict[type, tuple[str, ...]] = {}
+
+
 def _jsonable(value):
-    if is_dataclass(value):
-        return {f.name: _jsonable(getattr(value, f.name)) for f in fields(value)
-                if not f.name.startswith('_')}
+    cls = type(value)
+    if cls in _PRIMITIVE_TYPES:
+        return value
+    if cls is dict:
+        return {k if type(k) is str else str(k): _jsonable(v) for k, v in value.items()}
+    if cls is tuple or cls is list:
+        return [_jsonable(v) for v in value]
+    if cls is set or cls is frozenset:
+        return sorted((_jsonable(v) for v in value), key=str)
+    dc = _DC_FIELDS.get(cls)
+    if dc is not None:
+        return {name: _jsonable(getattr(value, name)) for name in dc}
+    if is_dataclass(value) and not isinstance(value, type):
+        dc = tuple(f.name for f in fields(cls) if not f.name.startswith('_'))
+        _DC_FIELDS[cls] = dc
+        return {name: _jsonable(getattr(value, name)) for name in dc}
+    if isinstance(value, Path):
+        return str(value)
     if isinstance(value, dict):
         return {str(k): _jsonable(v) for k, v in value.items()}
     if isinstance(value, (tuple, list)):
         return [_jsonable(v) for v in value]
     if isinstance(value, (set, frozenset)):
         return sorted((_jsonable(v) for v in value), key=str)
-    if isinstance(value, Path):
-        return str(value)
     return value
 
 
@@ -79,22 +96,32 @@ def _cached_read_bytes(path: Path) -> bytes:
     return data
 
 
-_PKG_DIR = Path(__file__).parent
-_PKG_PY_CACHE: tuple[tuple[tuple[str, int, int, int], ...], bytes] | None = None
+_PKG_DIR = str(Path(__file__).parent)
+_PKG_PY_DIGEST_CACHE: tuple[tuple[tuple[str, int, int, int], ...], bytes] | None = None
+_CONDITION_TRANSFERS_BYTES = json.dumps(
+    sorted((cid, op, rule) for (cid, op), rule in CONDITION_TRANSFERS.items())
+).encode()
 
 
-def _pkg_py_bytes() -> bytes:
-    global _PKG_PY_CACHE
-    paths = sorted(_PKG_DIR.glob('*.py'))
-    sig = tuple((p.name, st.st_mtime_ns, st.st_size, st.st_ino) for p in paths for st in (p.stat(),))
-    if _PKG_PY_CACHE is not None and _PKG_PY_CACHE[0] == sig:
-        return _PKG_PY_CACHE[1]
-    buf = bytearray()
-    for p in paths:
-        buf.extend(p.name.encode())
-        buf.extend(_cached_read_bytes(p))
-    out = bytes(buf)
-    _PKG_PY_CACHE = (sig, out)
+def _pkg_py_digest() -> bytes:
+    global _PKG_PY_DIGEST_CACHE
+    entries = []
+    with os.scandir(_PKG_DIR) as it:
+        for entry in it:
+            name = entry.name
+            if name.endswith('.py'):
+                st = entry.stat()
+                entries.append((name, st.st_mtime_ns, st.st_size, st.st_ino, entry.path))
+    entries.sort()
+    sig = tuple((name, mtime, size, ino) for name, mtime, size, ino, _ in entries)
+    if _PKG_PY_DIGEST_CACHE is not None and _PKG_PY_DIGEST_CACHE[0] == sig:
+        return _PKG_PY_DIGEST_CACHE[1]
+    h = hashlib.sha256()
+    for name, _, _, _, path in entries:
+        h.update(name.encode())
+        h.update(_cached_read_bytes(Path(path)))
+    out = h.digest()
+    _PKG_PY_DIGEST_CACHE = (sig, out)
     return out
 
 
@@ -104,9 +131,8 @@ def fingerprint(content):
     digest.update(json.dumps({name: list(getattr(content, name))
                               for name in ('properties', 'theorems', 'operators', 'axioms',
                                            'spaces', 'conditions', 'families')}).encode())
-    digest.update(json.dumps(sorted((cid, op, rule) for (cid, op), rule
-                                    in CONDITION_TRANSFERS.items())).encode())
-    digest.update(_pkg_py_bytes())
+    digest.update(_CONDITION_TRANSFERS_BYTES)
+    digest.update(_pkg_py_digest())
     for name in ('lean-toolchain', 'lake-manifest.json'):
         path = content.root.parent / 'lean' / name
         if path.exists():

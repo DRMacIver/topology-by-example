@@ -92,128 +92,134 @@ OP_DISPLAY = {
 }
 
 
+_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_UNICODE_MAP = {
+    "\u2013": "--",
+    "\u2014": "---",
+    "\u2019": "'",
+    "\u2018": "`",
+    "\u201c": "``",
+    "\u201d": "''",
+    "\u00e9": r"\'e",
+    "\u00e8": r"\`e",
+    "\u00e1": r"\'a",
+    "\u00ed": r"\'\i{}",
+    "\u00f3": r"\'o",
+    "\u00fa": r"\'u",
+    "\u00fd": r"\'y",
+    "\u00f6": r'\"o',
+    "\u0151": r"\H{o}",
+    "\u00fc": r'\"u',
+    "\u00e4": r'\"a',
+    "\u010d": r"\v{c}",
+    "\u010c": r"\v{C}",
+    "\u0107": r"\'c",
+    "\u0142": r"\l{}",
+    "\u015b": r"\'s",
+    "\u0144": r"\'n",
+    "\u017c": r"\.z",
+    "\u00e3": r"\~a",
+    "\u0161": r"\v{s}",
+    "\u0160": r"\v{S}",
+    "\u017e": r"\v{z}",
+    "\u017d": r"\v{Z}",
+    "\u0159": r"\v{r}",
+    "\u011b": r"\v{e}",
+    "\u016f": r"\r{u}",
+    "\u00df": r"\ss{}",
+    "\u00f8": r"\o{}",
+    "\u00e5": r"\aa{}",
+    "\u00f1": r"\~n",
+    "\u00e7": r"\c{c}",
+    "\u012d": r"\u{\i}",
+    "\u012c": r"\u{I}",
+    "\u03c0": r"$\pi$",
+    "\u03b2": r"$\beta$",
+    "\u03c9": r"$\omega$",
+    "\u03ba": r"$\kappa$",
+    "\u03b4": r"$\delta$",
+    "\u03b1": r"$\alpha$",
+    "\u03b3": r"$\gamma$",
+    "\u03bb": r"$\lambda$",
+    "\u03a9": r"$\Omega$",
+    "\u03c3": r"$\sigma$",
+    "\u00a7": r"\S",
+    "\u2212": r"$-$",
+    "\u2135": r"$\aleph$",
+    "\u2115": r"$\mathbb{N}$",
+    "\u211d": r"$\mathbb{R}$",
+    "\u211a": r"$\mathbb{Q}$",
+    "\u2124": r"$\mathbb{Z}$",
+    "\u00d7": r"$\times$",
+    "\u2216": r"$\setminus$",
+    "\u2080": r"$_0$",
+    "\u2081": r"$_1$",
+    "\u2082": r"$_2$",
+    "\u2083": r"$_3$",
+    "\u2084": r"$_4$",
+    "\u2085": r"$_5$",
+    "\u2086": r"$_6$",
+    "\u00bd": r"$_{\frac{1}{2}}$",
+    "\u2264": r"$\le$",
+    "\u2265": r"$\ge$",
+    "\u2260": r"$\ne$",
+    "\u2208": r"$\in$",
+    "\u2282": r"$\subset$",
+    "\u2286": r"$\subseteq$",
+    "\u2205": r"$\emptyset$",
+    "\u221e": r"$\infty$",
+    "\u2192": r"$\to$",
+    "\u2194": r"$\leftrightarrow$",
+    "\u21a6": r"$\mapsto$",
+    "\u2295": r"$\oplus$",
+    "\u2227": r"$\land$",
+    "\u2228": r"$\lor$",
+    "\u00ac": r"$\neg$",
+    "\u2200": r"$\forall$",
+    "\u2203": r"$\exists$",
+    "\u2209": r"$\notin$",
+    "\u2229": r"$\cap$",
+    "\u222a": r"$\cup$",
+    "\u02e2": r"$^s$",
+    "\u2070": r"$^0$",
+    "\u00b9": r"$^1$",
+    "\u00b2": r"$^2$",
+    "\u00b3": r"$^3$",
+    "\u1d48": r"$^d$",
+    "\u1d52": r"$^o$",
+    "\u1d9c": r"$^c$",
+    "\u27e8": r"$\langle$",
+    "\u27e9": r"$\rangle$",
+    "\U0001d520": r"$\mathfrak{c}$",
+    "\U0001d51f": r"$\mathfrak{b}$",
+    "\U0001d531": r"$\mathfrak{t}$",
+    "\u25c7": r"$\diamondsuit$",
+    "\u2113": r"$\ell$",
+}
+_TEX_MATH_TRANS = str.maketrans({u: rep.strip("$") for u, rep in _UNICODE_MAP.items()})
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash{}",
+    "&": r"\&",
+    "%": r"\%",
+    "#": r"\#",
+    "_": r"\_",
+    "{": r"\{",
+    "}": r"\}",
+    "^": r"\textasciicircum{}",
+    "~": r"\textasciitilde{}",
+    **_UNICODE_MAP,
+})
+
+
 def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
-        "\u2013": "--",
-        "\u2014": "---",
-        "\u2019": "'",
-        "\u2018": "`",
-        "\u201c": "``",
-        "\u201d": "''",
-        "\u00e9": r"\'e",
-        "\u00e8": r"\`e",
-        "\u00e1": r"\'a",
-        "\u00ed": r"\'\i{}",
-        "\u00f3": r"\'o",
-        "\u00fa": r"\'u",
-        "\u00fd": r"\'y",
-        "\u00f6": r'\"o',
-        "\u0151": r"\H{o}",
-        "\u00fc": r'\"u',
-        "\u00e4": r'\"a',
-        "\u010d": r"\v{c}",
-        "\u010c": r"\v{C}",
-        "\u0107": r"\'c",
-        "\u0142": r"\l{}",
-        "\u015b": r"\'s",
-        "\u0144": r"\'n",
-        "\u017c": r"\.z",
-        "\u00e3": r"\~a",
-        "\u0161": r"\v{s}",
-        "\u0160": r"\v{S}",
-        "\u017e": r"\v{z}",
-        "\u017d": r"\v{Z}",
-        "\u0159": r"\v{r}",
-        "\u011b": r"\v{e}",
-        "\u016f": r"\r{u}",
-        "\u00df": r"\ss{}",
-        "\u00f8": r"\o{}",
-        "\u00e5": r"\aa{}",
-        "\u00f1": r"\~n",
-        "\u00e7": r"\c{c}",
-        "\u012d": r"\u{\i}",
-        "\u012c": r"\u{I}",
-        "\u03c0": r"$\pi$",
-        "\u03b2": r"$\beta$",
-        "\u03c9": r"$\omega$",
-        "\u03ba": r"$\kappa$",
-        "\u03b4": r"$\delta$",
-        "\u03b1": r"$\alpha$",
-        "\u03b3": r"$\gamma$",
-        "\u03bb": r"$\lambda$",
-        "\u03a9": r"$\Omega$",
-        "\u03c3": r"$\sigma$",
-        "\u00a7": r"\S",
-        "\u2212": r"$-$",
-        "\u2135": r"$\aleph$",
-        "\u2115": r"$\mathbb{N}$",
-        "\u211d": r"$\mathbb{R}$",
-        "\u211a": r"$\mathbb{Q}$",
-        "\u2124": r"$\mathbb{Z}$",
-        "\u00d7": r"$\times$",
-        "\u2216": r"$\setminus$",
-        "\u2080": r"$_0$",
-        "\u2081": r"$_1$",
-        "\u2082": r"$_2$",
-        "\u2083": r"$_3$",
-        "\u2084": r"$_4$",
-        "\u2085": r"$_5$",
-        "\u2086": r"$_6$",
-        "\u00bd": r"$_{\frac{1}{2}}$",
-        "\u2264": r"$\le$",
-        "\u2265": r"$\ge$",
-        "\u2260": r"$\ne$",
-        "\u2208": r"$\in$",
-        "\u2282": r"$\subset$",
-        "\u2286": r"$\subseteq$",
-        "\u2205": r"$\emptyset$",
-        "\u221e": r"$\infty$",
-        "\u2192": r"$\to$",
-        "\u2194": r"$\leftrightarrow$",
-        "\u21a6": r"$\mapsto$",
-        "\u2295": r"$\oplus$",
-        "\u2227": r"$\land$",
-        "\u2228": r"$\lor$",
-        "\u00ac": r"$\neg$",
-        "\u2200": r"$\forall$",
-        "\u2203": r"$\exists$",
-        "\u2209": r"$\notin$",
-        "\u2229": r"$\cap$",
-        "\u222a": r"$\cup$",
-        "\u02e2": r"$^s$",
-        "\u2070": r"$^0$",
-        "\u00b9": r"$^1$",
-        "\u00b2": r"$^2$",
-        "\u00b3": r"$^3$",
-        "\u1d48": r"$^d$",
-        "\u1d52": r"$^o$",
-        "\u1d9c": r"$^c$",
-        "\u27e8": r"$\langle$",
-        "\u27e9": r"$\rangle$",
-        "\U0001d520": r"$\mathfrak{c}$",
-        "\U0001d51f": r"$\mathfrak{b}$",
-        "\U0001d531": r"$\mathfrak{t}$",
-        "\u25c7": r"$\diamondsuit$",
-        "\u2113": r"$\ell$",
-    }
-    for i, part in enumerate(parts):
-        if i % 2 == 1:
-            for u, rep in unicode_map.items():
-                if u in part:
-                    part = part.replace(u, rep.strip("$"))
-            out.append(part)
-        else:
-            s = part
-            s = s.replace("\\", r"\textbackslash{}")
-            s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")
-            s = s.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
-            s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
-            for u, rep in unicode_map.items():
-                s = s.replace(u, rep)
-            out.append(s)
-    res = "".join(out)
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+    else:
+        parts = _MATH_SPLIT_RE.split(text)
+        res = "".join(
+            part.translate(_TEX_MATH_TRANS if i & 1 else _TEX_TEXT_TRANS)
+            for i, part in enumerate(parts)
+        )
     assert res.isascii(), f"Non-ASCII remained in tex_escape: {res!r}"
     return res
 
@@ -784,13 +790,22 @@ def generate_questions(study, content, gap: set[str]) -> str:
     page = "homeomorphism-groups-after-punctures"
     records.extend(dict(q, page=page, number=i) for i, q in enumerate(followups, 1))
     pages = set(slice_problems(content, study))
+    gap_bits = [(w, int(w, 2)) for w in gap]
+    nbits = len(study.properties)
     covered = set()
     counts = []
     for q in records:
         pattern = q["pattern"]
         signed = tuple((p, b == "1") for p, b in zip(study.properties, pattern, strict=True) if b != "?")
         pages.remove((q["page"], signed))
-        hits = {w for w in gap if all(b == "?" or a == b for a, b in zip(w, pattern))}
+        mask = req = 0
+        for i, b in enumerate(pattern):
+            if b != "?":
+                bit = 1 << (nbits - 1 - i)
+                mask |= bit
+                if b == "1":
+                    req |= bit
+        hits = [w for w, bits in gap_bits if (bits & mask) == req]
         covered.update(hits)
         if "id" in q:
             label = q["id"]
@@ -829,11 +844,19 @@ def build_all() -> dict[str, str]:
         raise ValueError("witness outside the projected study")
     study = c.slices[STUDY_ID]
     idx = {p: i for i, p in enumerate(study.properties)}
+    nbits = len(study.properties)
+    cand_bits = [(w, int(w, 2)) for w in candidates]
     # A single profile can bear on more than one question.
     opened = set()
     for pid, literals in slice_problems(c, study):
-        words = {w for w in candidates if all((w[idx[p]] == "1") == v for p, v in literals)}
-        if not words or words & witnesses:
+        mask = req = 0
+        for p, v in literals:
+            bit = 1 << (nbits - 1 - idx[p])
+            mask |= bit
+            if v:
+                req |= bit
+        words = [w for w, bits in cand_bits if (bits & mask) == req]
+        if not words or any(w in witnesses for w in words):
             raise ValueError(f"question {pid} is excluded or already witnessed")
         opened.update(words)
     if opened != candidates - witnesses:
