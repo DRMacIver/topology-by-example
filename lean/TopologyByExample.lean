@@ -1550,6 +1550,7 @@ public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetLocal
 public import TopologyByExample.Theorems.BouquetSequences
 public import TopologyByExample.Theorems.BouquetTransfers
+public import TopologyByExample.Theorems.BranchMarking
 public import TopologyByExample.Theorems.BranchP
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles

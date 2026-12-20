@@ -2648,3 +2648,7 @@ realcompactness implies cardinality below every measurable cardinal.
 and size comparisons for constructions. `Theorems/SharpCayley` constructs
 arbitrarily large uniquely homogeneous spaces by encoding a rigid graph
 on the immediate successors of every point.
+`Theorems/BranchMarking` selects aleph one branches of the binary tree
+with a simultaneous local constancy property. The branch indicator space
+in `Spaces/LeafBundle012` uses this choice to fail cozero complementation
+in ZFC.
