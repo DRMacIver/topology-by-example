@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
 
 /-!
@@ -61,5 +62,20 @@ theorem rigid : RigidSpace Space := by
 theorem euler : EulerCharacteristicZeroSpace Space := by
   rw [FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, Code.eulerNumber_space]
   decide +kernel
+
+open Cardinals.Unfloored
+
+/-- The three maximal points are dense. The minimal points give a closed
+antichain, and the pairs of labels summing to five cover the order by chains. -/
+theorem finiteProfile : Profile Space 6 6 3 3 3 3 :=
+  (Table.code code 6 rfl).profile_t0
+    ![(3 : Fin 6), 4, 5]
+    ![(0 : Fin 6), 1, 2]
+    ![(0 : Fin 6), 1, 2]
+    ![(0 : Fin 3), 1, 2, 2, 1, 0]
+    (by decide +kernel)
+
+/-- The six labels are distinct. -/
+theorem size : Cardinal.mk Space = 6 := by simpa using finiteProfile.size
 
 end TopologyByExample.RigidSixPointOrder

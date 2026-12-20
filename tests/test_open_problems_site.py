@@ -236,7 +236,6 @@ def test_real_catalogue_and_solutions_load():
     )
     solved_ids = {s.problem_id for s in cat.solutions}
     assert solved_ids <= set(cat.by_id)
-    # The five one-sided awards reopened on 2026-12-14 are halves, which leave their problems open.
     # A problem is half solved when its awards all show the same one direction consistent (both
     # directions together settle it as independent) and it is not a model question, which one
     # award on its named side closes in full.
@@ -246,8 +245,15 @@ def test_real_catalogue_and_solutions_load():
     half = {pid for pid, sides in sides_by_problem.items()
             if len(sides) == 1 and sides <= {"consistent", "consistent_not"}
             and not cat.by_id[pid].is_model_question}
-    assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
-        "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
+    assert half == {p.id for p in cat.problems if p.is_half_solved}
+    # Four of the five questions reopened on 2026-12-14 now have ZFC answers.
+    # Their original consistency awards stay on the record.
+    for pid in ("TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269"):
+        assert {"consistent_not", "disproved"} <= sides_by_problem[pid]
+        assert cat.by_id[pid].is_solved
+    assert {"consistent", "proved"} <= sides_by_problem["TBE-OP-0297"]
+    assert cat.by_id["TBE-OP-0297"].is_solved
+    assert "TBE-OP-0555" in half
     assert cat.solved_count == len(solved_ids - half)
     assert cat.open_count == cat.total - cat.solved_count
     assert sum(r.solved for r in cat.contributor_leaderboard()) == cat.solved_count
