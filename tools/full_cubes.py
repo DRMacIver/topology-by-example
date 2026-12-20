@@ -32,6 +32,8 @@ def main():
     parser.add_argument("--restarts", type=int, default=16)
     parser.add_argument("--swaps", type=int, default=100)
     parser.add_argument("--nodes", type=int, default=0, help="branch-and-bound node budget")
+    parser.add_argument("--grow", action="store_true",
+                        help="grow witnessed prefixes with conflict pruning (default unlimited nodes)")
     parser.add_argument("--frontier", action="store_true", help="classify all possible additions")
     parser.add_argument("--pairs", action="store_true", help="bound extensions using pair conflicts")
     parser.add_argument("--exact-bound", action="store_true",
@@ -40,7 +42,7 @@ def main():
     parser.add_argument("--defer", type=Path, help="JSON list of property sets to park in the frontier")
     args = parser.parse_args()
     if args.replay and (args.require or args.preserve or args.marked or args.expanded
-                        or args.repeat or args.within or args.group_base):
+                        or args.repeat or args.within or args.group_base or args.grow):
         parser.error("replay takes its coordinates and recipes from the certificate")
     if args.group_base and (args.repeat or args.preserve or args.marked):
         parser.error("group markers use connected suppliers and their own neutral signs")
@@ -81,9 +83,10 @@ def main():
             rows, labels = matrix(engine, laws, marked=args.marked, expanded=args.expanded,
                                   preserve=preserve, repeat=args.repeat, groups=groups)
             pool = Pool(tuple(laws), rows, marked=args.marked)
-            cube, visited, complete = pool.search(required=args.require, seed=args.seed,
-                                                  restarts=args.restarts, swaps=args.swaps,
-                                                  nodes=args.nodes)
+            search = pool.grow if args.grow else pool.search
+            cube, visited, complete = search(required=args.require, seed=args.seed,
+                                             restarts=args.restarts, swaps=args.swaps,
+                                             nodes=None if args.grow and not args.nodes else args.nodes)
             certificate = cube.certificate(labels, marked=args.marked)
             if groups:
                 certificate = dict(group_axes=groups, markers=template["markers"],

@@ -255,8 +255,8 @@ def _close(theory, inputs):
     return {n: v for n, v in zip(names.values(), closed, strict=True) if v.get(EMPTY) is False}
 
 
-def suppliers(engine, expanded):
-    """Short labelled recipes. Preserve the operator order and each fixed factor."""
+def suppliers(engine, expanded, *, exact=False):
+    """Short labelled recipes. Optionally compute the full backbone at every step."""
     original = _named(engine)
     named = _close(engine.theory, original.items())
     for name, row in named.items():
@@ -279,7 +279,7 @@ def suppliers(engine, expanded):
         if fixed is None:
             raise ValueError(f"inconsistent operator {op}")
         for name, left in inputs.items():
-            row = engine.forced_result_literals(op, left, right)
+            row = engine.forced_result_literals(op, left, right, full_sat_backbone=exact)
             if row is None or any(row.get(p, v) != v for p, v in fixed.items()):
                 raise ValueError(f"inconsistent {op} for {name}")
             args = name if partner is None else f"{name},{partner}"
@@ -296,7 +296,46 @@ def suppliers(engine, expanded):
             yield from apply("open-extension", prefix)
 
 
-def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=()):
+def relaxed_matrices(engine):
+    """Upper bounds only. Give each marker construction every neutral marker for free.
+
+    In the ordinary matrix allow the compact-open column even without
+    checking the clopen restrictions, and allow every supplier regardless
+    of marker compatibility. HFPP can contribute at most one more axis.
+    In the group matrix, selecting any group column requires its positive
+    sign on all the connected suppliers. Artificial singleton rows let the
+    marker change each group sign independently. No marker from either
+    relaxation is evidence for the actual existence of a space.
+    """
+    laws = sum_laws(engine, engine.theory.all_props)
+    if HFPP in laws or laws.keys() & GROUP_AXES.keys():
+        raise ValueError("review marker bounds after changes to the sum laws")
+    width = len(laws)
+    ordinary = {"0" * (width + 1)}
+    groups = {"0" * (width + len(GROUP_AXES))}
+    for i in range(len(GROUP_AXES)):
+        groups.add("0" * (width + i) + "1" + "0" * (len(GROUP_AXES) - i - 1))
+
+    def record(row):
+        if row.get(EMPTY) is not False:
+            return
+        bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
+                       for p, v in laws.items())
+        ordinary.add(bits + ("?" if COMPACT_OPEN not in row else "0" if row[COMPACT_OPEN] else "1"))
+        if row.get("connected"):
+            groups.add(bits + "".join("0" if row.get(p) else "?" for p in GROUP_AXES))
+
+    for _, row, _ in suppliers(engine, expanded=True, exact=True):
+        record(row)
+    repeat = "product(discrete-naturals,real-line)"
+    record(_evaluate(engine, _inputs(engine, [repeat]), parse_expr(repeat))[0])
+    return {
+        "ordinary": ((*laws, COMPACT_OPEN), sorted(ordinary)),
+        "groups": ((*laws, *GROUP_AXES), sorted(groups)),
+    }
+
+
+def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=(), sources=None):
     """Keep the first recipe per row with the requested fixed neutral signs."""
     def eligible():
         restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
@@ -308,7 +347,7 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
             if not absorbs_double:
                 raise ValueError("expected a product with an infinite discrete first factor")
             yield repeat, row, moves
-        for name, row, moves in suppliers(engine, expanded):
+        for name, row, moves in (suppliers(engine, expanded) if sources is None else sources):
             if not restricted or _finite_clopens(row):
                 yield name, row, moves
 
