@@ -731,21 +731,41 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
 
 
 def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None,
-                 digest: str | None = None):
+                 digest: str | None = None, catalogue=None):
     """``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
     from .slices import SliceReport, Unresolved, Refuted
     problems = (list(prechecked_problems) if prechecked_problems is not None
                 else proof_problems(c, s, lean_dir, digest))
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
-    catalogue = solution_catalogue(c, witnesses.values())
+    if catalogue is None:
+        catalogue = solution_catalogue(c, witnesses.values())
     # the rows of the examples, thousands that do not depend on one another, are derived
     # together; each is then checked as it would be alone
     checked = prefetch_recipes(c, [(w["recipe"], ()) for w in witnesses.values() if not solution_ids(w["recipe"])]
                                + [(entry.recipe, entry.axioms) for entry in s.sparse.conditional_recipes])
+    carrier_checked = None
+    if isinstance(catalogue, _SolutionBatch) and catalogue.carriers is not None:
+        carrier_checked = prefetch_recipes(
+            catalogue.carriers,
+            [
+                (substitute(c, w["recipe"]), ())
+                for w in witnesses.values()
+                if solution_ids(w["recipe"]) and not solution_id(w["recipe"])
+            ],
+        )
     for row, witness in witnesses.items():
         try:
-            check_witness(c, s, witness, checked, catalogue=catalogue)
+            if (carrier_checked is not None and solution_ids(witness["recipe"])
+                    and not solution_id(witness["recipe"])):
+                sub_recipe = substitute(c, witness["recipe"])
+                if recipe_pattern(
+                    catalogue.carriers, s.properties, sub_recipe,
+                    ambient=s.ambient, checked=carrier_checked,
+                )[0] != word(witness["pattern"]):
+                    raise ValueError("sparse witness pattern does not match its recipe")
+            else:
+                check_witness(c, s, witness, checked, catalogue=catalogue)
         except (ValueError, KeyError) as exc:
             problems.append(f"{witness['pattern']}: {exc}")
     try:

@@ -1545,6 +1545,26 @@ pub fn site_references_inspect(
         .map_err(PyValueError::new_err)
 }
 
+/// Parallel extraction of `<ul class="facts-list">` links for family members grouped by family HTML.
+#[pyfunction]
+pub fn site_family_facts_listed(
+    py: Python<'_>,
+    jobs: Vec<(String, Vec<String>)>,
+) -> PyResult<Vec<Vec<Vec<String>>>> {
+    py.detach(|| tbe_kernels::readertext::family_facts_listed_of_files(&jobs))
+        .map_err(PyValueError::new_err)
+}
+
+/// Parallel reference/proof-refs inspection for family members grouped by family HTML.
+#[pyfunction]
+pub fn site_family_references_inspect(
+    py: Python<'_>,
+    jobs: Vec<(String, Vec<(String, Vec<String>)>)>,
+) -> PyResult<Vec<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>>> {
+    py.detach(|| tbe_kernels::readertext::family_references_of_files(&jobs))
+        .map_err(PyValueError::new_err)
+}
+
 /// Proof-free Knuth-Bendix completion (`tools/finite_t0_group_certificates.py`).
 #[pyfunction]
 pub fn kb_complete(

@@ -1051,7 +1051,13 @@ class Site:
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
                 solutions = solution_catalogue(self.pub, s.sparse.witnesses.values())
-                report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
+                report = check_sparse(
+                    full,
+                    s,
+                    lean_dir=self.lean_dir,
+                    prechecked_problems=bad,
+                    catalogue=solutions if self.pub is full else None,
+                )
                 if s.lean is None and not s.sparse.manifest.get("external_sat"):
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
                 for problem in report.problems:
@@ -7287,6 +7293,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             # once, before the processes start (an invalid content may fail here: validation
             # then says why)
             try:
+                from ..content import prefetch_space_rows
+                prefetch_space_rows(c, c.spaces)
                 for sid in c.spaces:
                     space_row(c, sid)
             except Exception:  # noqa: BLE001

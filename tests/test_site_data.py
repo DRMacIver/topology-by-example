@@ -213,10 +213,11 @@ def test_every_record_has_a_page(built, content):
     for sid in c.slices:
         assert (built.out / built.site.page_path("slice", sid)).is_file(), sid
     # a member of a family has no page of its own: a section of its family's page
+    scans = built.site.scans
     for sid, sp in c.spaces.items():
         if sp.family is not None:
             assert not (built.out / "spaces" / f"{sid}.html").exists(), sid
-            assert f'id="m-{sid}"' in (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
+            assert f"m-{sid}" in scans[f"families/{sp.family}.html"].ids, sid
     assert set(c.main_properties) == set(content.main_properties)
     assert (built.out / "problems" / "index.html").is_file()
 
@@ -277,22 +278,25 @@ def test_implications_page(built, content):
             if p in graph[a]:
                 graph[a].update(graph[p])
     assert all(p not in graph[p] for p in graph)
+    scans = built.site.scans
+    imp_links = {href for href, _ in scans["implications/index.html"].links}
     for d in ov.diagrams:
         svg = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S).group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
         assert sorted(nodes) == sorted(set(d.representative.values()))
+        node_set = set(nodes)
         for pid, rep in d.representative.items():
-            text = (built.out / "properties" / f"{pid}.html").read_text(encoding="utf-8")
-            assert f'href="../implications/index.html#dag-properties-{d.key}-node-{rep}"' in text
+            want_href = f"../implications/index.html#dag-properties-{d.key}-node-{rep}"
+            assert any(href == want_href for href, _ in scans[f"properties/{pid}.html"].links)
         edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
         assert edges == d.theorems
         for tid in d.theorems + d.other + d.outside:
             a, b = (representatives[p] for p in expected[tid])
-            assert f'href="../theorems/{tid}.html"' in page
+            assert f"../theorems/{tid}.html" in imp_links
             if tid in d.outside:
-                assert (a in nodes) != (b in nodes)
+                assert (a in node_set) != (b in node_set)
             else:
-                assert a in nodes and b in nodes
+                assert a in node_set and b in node_set
             if tid in d.theorems:
                 assert a != b and not any(b in graph[mid] for mid in graph[a])
 
@@ -487,16 +491,25 @@ def test_facts_section_follows_the_scope_rule(built):
         if cell.space in by_space:
             by_space[cell.space].append(cell)
     standalone = [sid for sid, sp in c.spaces.items() if sp.family is None]
-    standalone_listed = dict(
+    listed_by_sid = dict(
         zip(
             standalone,
             _query.site_facts_listed([str(built.out / "spaces" / f"{sid}.html") for sid in standalone]),
             strict=True,
         )
     )
-    seen_negative_derived = False
+    by_family: dict[str, list[str]] = {}
     for sid, sp in c.spaces.items():
-        listed = standalone_listed[sid] if sp.family is None else _facts_listed(space_html(built, sid))
+        if sp.family is not None:
+            by_family.setdefault(sp.family, []).append(sid)
+    if by_family:
+        fam_jobs = [(str(built.out / "families" / f"{fid}.html"), sids) for fid, sids in by_family.items()]
+        for (_, sids), res_list in zip(fam_jobs, _query.site_family_facts_listed(fam_jobs), strict=True):
+            for sid, listed in zip(sids, res_list, strict=True):
+                listed_by_sid[sid] = listed
+    seen_negative_derived = False
+    for sid in c.spaces:
+        listed = listed_by_sid[sid]
         want = []
         for cell in by_space[sid]:
             direct = cell.derivation is not None and cell.derivation.asserted
@@ -600,25 +613,43 @@ def test_references_sections_match_record_references(built, content):
             if r.source == "steen-seebach-2e":
                 assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
         checked += 1
-    for rec in family_spaces:
-        html = space_html(built, rec.id)
-        for pid, v in rec.values.items():
-            sec = _section_at(html, f'<section class="cell-detail" id="p-{pid}"')
-            assert sec.count('<div class="proof-refs">') == (1 if record_references(v, ctx) else 0), (rec.id, pid)
-        for rid, r in rec.results.items():
-            sec = _section_at(html, f'<section class="result-detail" id="r-{rid}"')
-            assert sec.count('<div class="proof-refs">') == (1 if record_references(r, ctx) else 0), (rec.id, rid)
-        refs = record_references(rec, ctx)
-        items = _ref_items(html)
-        if not refs:
-            assert items is None, rec.id
-            continue
-        assert items is not None and len(items) == len(refs), rec.id
-        for item, r in zip(items, refs):
-            assert r.locator in item, (rec.id, item)
-            if r.source == "steen-seebach-2e":
-                assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
-        checked += 1
+    if family_spaces:
+        fam_groups: dict[str, list] = {}
+        for rec in family_spaces:
+            fam_groups.setdefault(rec.family, []).append(rec)
+        fam_jobs = [
+            (
+                str(built.out / "families" / f"{fid}.html"),
+                [
+                    (
+                        rec.id,
+                        [f'<section class="cell-detail" id="m-{rec.id}-p-{pid}"' for pid in rec.values]
+                        + [f'<section class="result-detail" id="m-{rec.id}-r-{rid}"' for rid in rec.results],
+                    )
+                    for rec in recs
+                ],
+            )
+            for fid, recs in fam_groups.items()
+        ]
+        for recs, fam_res in zip(fam_groups.values(), _query.site_family_references_inspect(fam_jobs), strict=True):
+            for rec, (items, counts) in zip(recs, fam_res, strict=True):
+                idx = 0
+                for pid, v in rec.values.items():
+                    assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                    idx += 1
+                for rid, r in rec.results.items():
+                    assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                    idx += 1
+                refs = record_references(rec, ctx)
+                if not refs:
+                    assert items is None, rec.id
+                    continue
+                assert items is not None and len(items) == len(refs), rec.id
+                for item, r in zip(items, refs):
+                    assert r.locator in item, (rec.id, item)
+                    if r.source == "steen-seebach-2e":
+                        assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
+                checked += 1
     assert checked > 10
     assert sorted(spaces_seen) == sorted(content.spaces)  # every space's values and results were checked
 

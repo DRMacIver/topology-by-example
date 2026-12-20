@@ -16,23 +16,6 @@ pub struct Findings {
     pub names: Vec<String>,
 }
 
-/// Remove every `open ... close` (the shortest; an `open` without a `close` stays).
-fn cut(text: &str, open: &str, close: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(i) = rest.find(open) {
-        match rest[i + open.len()..].find(close) {
-            Some(j) => {
-                out.push_str(&rest[..i]);
-                rest = &rest[i + open.len() + j + close.len()..];
-            }
-            None => break,
-        }
-    }
-    out.push_str(rest);
-    out
-}
-
 /// A character reference at the start of `s` (which starts with `&`): the character and the
 /// length of the reference. The numeric ones and the few named ones the generator writes.
 fn entity(s: &str) -> Option<(char, usize)> {
@@ -54,20 +37,37 @@ fn entity(s: &str) -> Option<(char, usize)> {
 
 /// The visible text of the page's main content, without its scripts and its References
 /// sections: tags become spaces and character references their characters. None for a page
-/// without the main element.
+/// without the main element. Single-pass scan with zero intermediate full-HTML copies.
 pub fn reader_text(html: &str) -> Option<String> {
     let after = &html[html.find(MAIN)? + MAIN.len()..];
     let main = &after[..after.find("</main>").unwrap_or(after.len())];
-    let main = cut(main, "<script", "</script>");
-    let main = cut(&main, "<noscript>", "</noscript>");
-    let main = cut(&main, "<section class=\"references\"", "</section>");
-    let main = cut(&main, "<div class=\"proof-refs\">", "</div>");
-    let mut out = String::with_capacity(main.len());
-    let mut rest = main.as_str();
+    let mut out = String::with_capacity(main.len() / 2);
+    let mut rest = main;
     while let Some(i) = rest.find(['<', '&']) {
         out.push_str(&rest[..i]);
         rest = &rest[i..];
         if rest.starts_with('<') {
+            if rest.starts_with("<script") {
+                if let Some(j) = rest[7..].find("</script>") {
+                    rest = &rest[7 + j + 9..];
+                    continue;
+                }
+            } else if rest.starts_with("<noscript>") {
+                if let Some(j) = rest[10..].find("</noscript>") {
+                    rest = &rest[10 + j + 11..];
+                    continue;
+                }
+            } else if rest.starts_with("<section class=\"references\"") {
+                if let Some(j) = rest[27..].find("</section>") {
+                    rest = &rest[27 + j + 10..];
+                    continue;
+                }
+            } else if rest.starts_with("<div class=\"proof-refs\">") {
+                if let Some(j) = rest[24..].find("</div>") {
+                    rest = &rest[24 + j + 6..];
+                    continue;
+                }
+            }
             // a tag: `<`, at least one character that is not `>`, then `>`
             match rest[1..].find('>') {
                 Some(j) if j > 0 => {
@@ -125,14 +125,30 @@ fn rule(text: &str) -> Option<String> {
     text.find("×ₗ").map(|i| context(text, i, i + "×ₗ".len()))
 }
 
-/// What the page shows of Lean: None for a page without the main element.
-pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
+#[inline]
+fn has_ident_trigger(w: &str) -> bool {
+    let b = w.as_bytes();
+    if b.contains(&b'.') {
+        return true;
+    }
+    for pair in b.windows(2) {
+        let (x, y) = (pair[0], pair[1]);
+        if (x.is_ascii_lowercase() && y.is_ascii_uppercase())
+            || (x.is_ascii_uppercase() && y.is_ascii_digit())
+        {
+            return true;
+        }
+    }
+    false
+}
+
+fn findings_with_flag(html: &str, names: &FxHashSet<String>, all_triggered: bool) -> Option<Findings> {
     let text = reader_text(html)?;
     let after = &html[html.find(MAIN)? + MAIN.len()..];
     let mut found: Vec<String> = text
         .split(|c| !word_char(c))
         .map(|w| w.trim_matches('.'))
-        .filter(|w| !w.is_empty() && names.contains(*w))
+        .filter(|w| !w.is_empty() && (!all_triggered || has_ident_trigger(w)) && names.contains(*w))
         .map(str::to_string)
         .collect();
     found.sort();
@@ -140,11 +156,18 @@ pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     Some(Findings { code: after.contains("<code>"), rule: rule(&text), names: found })
 }
 
+/// What the page shows of Lean: None for a page without the main element.
+pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
+    let all_triggered = names.iter().all(|n| has_ident_trigger(n));
+    findings_with_flag(html, names, all_triggered)
+}
+
 /// [`findings`] of each file, read in parallel (fork-safe scoped threads); an error names the file that cannot be read.
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
+    let all_triggered = names.iter().all(|n| has_ident_trigger(n));
     crate::par::try_map_indexed(paths, 0, 16, |p| {
         let html = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
-        Ok(findings(&html, names))
+        Ok(findings_with_flag(&html, names, all_triggered))
     })
 }
 
@@ -209,13 +232,13 @@ fn strip_tags_unescape(s: &str) -> String {
 }
 
 /// Reference section items and (optionally) per-section `proof-refs` counts for a built page.
-pub fn references_inspect(
+fn references_inspect_with_open(
     html: &str,
+    refs_open: &str,
     check_sections: &[String],
 ) -> (Option<Vec<String>>, Vec<Option<usize>>) {
-    const REFS_OPEN: &str = "<section class=\"references\" aria-labelledby=\"refs-h\">";
-    let items = if let Some(start) = html.find(REFS_OPEN) {
-        let after = &html[start + REFS_OPEN.len()..];
+    let items = if let Some(start) = html.find(refs_open) {
+        let after = &html[start + refs_open.len()..];
         if let Some(end) = after.find("</section>") {
             let mut body = &after[..end];
             let mut list = Vec::new();
@@ -248,6 +271,96 @@ pub fn references_inspect(
             .collect()
     };
     (items, counts)
+}
+
+pub fn references_inspect(
+    html: &str,
+    check_sections: &[String],
+) -> (Option<Vec<String>>, Vec<Option<usize>>) {
+    references_inspect_with_open(
+        html,
+        "<section class=\"references\" aria-labelledby=\"refs-h\">",
+        check_sections,
+    )
+}
+
+/// Extract a family member's section `<section class="member" id="m-{sid}"...` from a family page.
+fn member_section<'a>(html: &'a str, sid: &str) -> Option<&'a str> {
+    let marker = format!("<section class=\"member\" id=\"m-{sid}\"");
+    let start = html.find(&marker)?;
+    let rest = &html[start + 1..];
+    let mut end = html.len();
+    for pat in [
+        "<section class=\"member\"",
+        "<section class=\"references\" aria-labelledby=\"refs-h\">",
+        "</main>",
+    ] {
+        if let Some(rel) = rest.find(pat) {
+            let pos = start + 1 + rel;
+            if pos < end {
+                end = pos;
+            }
+        }
+    }
+    Some(&html[start..end])
+}
+
+/// Extract `href="#m-{sid}-p-([a-z0-9-]+)"` entries from a family member section's facts-list.
+fn facts_listed_with_prefix(html: &str, href_prefix: &str) -> Vec<String> {
+    const OPEN: &str = "<ul class=\"facts-list\">";
+    const CLOSE: &str = "</ul>";
+    let Some(start) = html.find(OPEN) else { return Vec::new() };
+    let after = &html[start + OPEN.len()..];
+    let Some(end) = after.find(CLOSE) else { return Vec::new() };
+    let mut block = &after[..end];
+    let mut out = Vec::new();
+    while let Some(i) = block.find(href_prefix) {
+        let rest = &block[i + href_prefix.len()..];
+        let len = rest
+            .bytes()
+            .take_while(|&b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            .count();
+        if len > 0 && rest.as_bytes().get(len) == Some(&b'"') {
+            out.push(rest[..len].to_string());
+        }
+        block = &rest[len..];
+    }
+    out
+}
+
+/// Parallel facts-listed extraction for family pages: each job is `(family_html_path, member_sids)`.
+pub fn family_facts_listed_of_files(
+    jobs: &[(String, Vec<String>)],
+) -> Result<Vec<Vec<Vec<String>>>, String> {
+    crate::par::try_map_indexed(jobs, 0, 4, |(path, sids)| {
+        let html = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+        let mut out = Vec::with_capacity(sids.len());
+        for sid in sids {
+            let sec = member_section(&html, sid)
+                .ok_or_else(|| format!("{path}: missing member section m-{sid}"))?;
+            let href = format!("href=\"#m-{sid}-p-");
+            out.push(facts_listed_with_prefix(sec, &href));
+        }
+        Ok(out)
+    })
+}
+
+/// Parallel references inspection for family pages: each job is
+/// `(family_html_path, vec![(sid, section_openings_with_m_prefix)])`.
+pub fn family_references_of_files(
+    jobs: &[(String, Vec<(String, Vec<String>)>)],
+) -> Result<Vec<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>>, String> {
+    crate::par::try_map_indexed(jobs, 0, 4, |(path, members)| {
+        let html = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+        let mut out = Vec::with_capacity(members.len());
+        for (sid, openings) in members {
+            let sec = member_section(&html, sid)
+                .ok_or_else(|| format!("{path}: missing member section m-{sid}"))?;
+            let refs_open = format!("<section class=\"references\" aria-labelledby=\"m-{sid}-refs-h\">");
+            out.push(references_inspect_with_open(sec, &refs_open, openings));
+        }
+        Ok(out)
+    })
 }
 
 /// Parallel [`references_inspect`] over `(path, section_openings)` pairs.

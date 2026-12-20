@@ -249,6 +249,12 @@ pub fn copy_tree(src: &std::path::Path, dst: &std::path::Path) -> Result<(), Str
         std::fs::create_dir_all(d).map_err(|e| format!("{}: {e}", d.display()))?;
     }
     try_map_indexed(&files, 0, 16, |(sp, dp)| {
+        let is_vendor = sp
+            .components()
+            .any(|c| c.as_os_str() == std::ffi::OsStr::new("vendor"));
+        if is_vendor && std::fs::hard_link(sp, dp).is_ok() {
+            return Ok(());
+        }
         std::fs::copy(sp, dp)
             .map(|_| ())
             .map_err(|e| format!("{} -> {}: {e}", sp.display(), dp.display()))
