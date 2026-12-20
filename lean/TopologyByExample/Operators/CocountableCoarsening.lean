@@ -17,12 +17,13 @@ import all TopologyByExample.Theorems.PolishSpacesCompactDim
 # A cocountable coarsening at a chosen point
 
 Retain all open sets missing a chosen point and only the cocountable open sets
-containing it. On a compact metrizable space, the resulting topology has the
+containing it. On a metrizable space, the resulting topology has the
 same convergent sequences and covering dimension at most one. It retains the
 homotopy groups and the whole singular simplicial set.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The extension to noncompact metrizable spaces was written by Codex
+under the direction of Deklan Webster.
 -/
 
 @[expose] public noncomputable section
@@ -79,7 +80,7 @@ theorem compact [CompactSpace X] : CompactSpace (CocountableAt X p) :=
 
 /-- The complement of a cover member containing the chosen point admits a
 pairwise disjoint open refinement in the original space. -/
-theorem dimAtMostOne [CompactSpace X] [T2Space X] : DimAtMostOneSpace (CocountableAt X p) := by
+theorem dimAtMostOne [T4Space X] : DimAtMostOneSpace (CocountableAt X p) := by
   constructor
   intro m U ho hc
   rcases isEmpty_or_nonempty X with h | a
@@ -89,7 +90,6 @@ theorem dimAtMostOne [CompactSpace X] [T2Space X] : DimAtMostOneSpace (Cocountab
   let L := (mk ⁻¹' U j)ᶜ
   have hL : IsClosed L := (ho j).1.isClosed_compl
   have : Countable L := ((ho j).2 a hj).to_subtype
-  have : CompactSpace L := isCompact_iff_compactSpace.mp hL.isCompact
   have : ZeroDimensionalSpace L := PolishSpaces.zeroDimensional_of_completelyRegular_small
     (Cardinal.mk_le_aleph0.trans_lt Cardinal.aleph0_lt_continuum)
   have hcov : L ⊆ ⋃ i, (mk ⁻¹' U i) \ {p a} := by
@@ -129,9 +129,9 @@ theorem dimAtMostOne [CompactSpace X] [T2Space X] : DimAtMostOneSpace (Cocountab
       exact fun _ hi _ hj ↦ by_contra fun h ↦ disjoint_left.mp (hpair h) hi hj
     exact (ncard_le_ncard sub).trans ((ncard_insert_le _ _).trans (Nat.add_le_add_right h1 1))
 
-section CompactMetric
+section Metric
 
-variable [CompactSpace X] [MetrizableSpace X]
+variable [MetrizableSpace X]
 
 /-- A sequence failing to converge in the original topology has a subsequence
 contained in a countable closed set missing the proposed limit. -/
@@ -144,7 +144,21 @@ theorem seqContinuous_val : SeqContinuous (val : CocountableAt X p → X) := by
     (show ∃ᶠ n in atTop, (u n).val ∈ Uᶜ by
       exact not_eventually.mp (show ¬∀ᶠ n in atTop, (u n).val ∈ U from h))
   let v := fun n ↦ (u (φ n)).val
-  obtain ⟨y, hy, ψ, hψ, hlim⟩ := hU.isClosed_compl.isCompact.tendsto_subseq (x := v) hout
+  by_cases hsub : ∃ (y : X) (ψ : ℕ → ℕ), StrictMono ψ ∧ Tendsto (v ∘ ψ) atTop (𝓝 y)
+  case neg =>
+    have hcl : IsClosed (range v) := isClosed_range_of_not_tendsto
+      fun y ψ hψ ht ↦ hsub ⟨y, ψ, hψ, ht⟩
+    have ho : IsOpen (val ⁻¹' (range v)ᶜ : Set (CocountableAt X p)) := by
+      refine ⟨hcl.isOpen_compl, fun _ _ ↦ ?_⟩
+      change (range v)ᶜᶜ.Countable
+      simpa using countable_range v
+    have hm : x ∈ val ⁻¹' (range v)ᶜ := by
+      rintro ⟨n, hn⟩
+      exact hout n (show v n ∈ U from hn.symm ▸ hx)
+    obtain ⟨n, hn⟩ := ((hu.comp hφ.tendsto_atTop).eventually (ho.mem_nhds hm)).exists
+    exact hn (mem_range_self n)
+  obtain ⟨y, ψ, hψ, hlim⟩ := hsub
+  have hy := hU.isClosed_compl.mem_of_tendsto hlim (.of_forall fun n ↦ hout (ψ n))
   let K := insert y (range (v ∘ ψ))
   have hK : IsClosed K := hlim.isCompact_insert_range.isClosed
   have hco : IsOpen (val ⁻¹' Kᶜ : Set (CocountableAt X p)) := by
@@ -250,7 +264,7 @@ def homEquiv (p : Nonempty X → X) (R : Type) [CommRing R] (n : ℕ) :
     (((SSet.chainComplexFunctor (ModuleCat.{u} R)).obj
       (ModuleCat.of R (ULift.{u} R))).mapIso (singularIso p)) n).toLinearEquiv
 
-end CompactMetric
+end Metric
 
 /-- If the chosen point is a countable intersection of open sets, the space is countable. -/
 theorem countable_of_gdelta (hg : ∀ x : CocountableAt X p, IsGδ ({x} : Set _)) :
@@ -293,10 +307,8 @@ private theorem countable_of_continuous (h : Continuous (val : CocountableAt X p
   rw [he]
   exact isClosed_singleton.isGδ.preimage h
 
-variable [CompactSpace X]
-
 /-- Weak Hausdorffness forces the original topology, hence countability. -/
-theorem countable_of_weakHausdorff (h : WeakHausdorffSpace (CocountableAt X p)) :
+theorem countable_of_weakHausdorff [CompactSpace X] (h : WeakHausdorffSpace (CocountableAt X p)) :
     Countable X := by
   let := h
   apply countable_of_continuous (p := p)

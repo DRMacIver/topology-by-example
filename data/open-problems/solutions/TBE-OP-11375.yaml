@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11375
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.twoMarkovCompactFan"
+points: 10
+notes: >-
+  Label isolated points by distinct elements of a Bernstein set. Neighbourhoods of the tip
+  omit only finitely many labels from each compact subset of that set. This gives a Fréchet
+  fan with a two-move strategy, yet every compact subset has countable trace on the
+  isolated points.

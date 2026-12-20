@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11443
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.op11443"
+points: 10
+notes: >-
+  Translations act transitively on the countable Boolean ultrafilter incidence space, whose
+  homeomorphisms have finite order. Its compact sets are finite, so sequentiality would
+  force discreteness. Countable tightness also rules out a well-ordered local base here.
