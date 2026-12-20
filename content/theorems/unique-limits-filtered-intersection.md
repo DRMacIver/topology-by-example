@@ -20,8 +20,8 @@ a closed set meeting them all contains a minimal closed set meeting them all.
 Indeed, the intersection of a nonempty chain of candidates still meets each
 compact set, by the finite intersection property on that set. Apply Zorn's
 lemma. If $F$ is minimal and an open set $V$ meets $F$, some member $K$
-of the family satisfies $F\cap K\subseteq V$, since $F\setminus V$ fails
-to meet every member.
+of the family satisfies $F\cap K\subseteq V$, since $F\setminus V$ misses
+at least one member.
 
 First consider a decreasing sequence of nonempty compact sets $K_n$.
 Take such a minimal $F$ and choose $x_n\in F\cap K_n$. Every open set
