@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0684
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BooleanPuncturedSubgroups.op0684
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH refine the admissible Boolean subgroup bases used in TBE-OP-0005. At each countable stage an idempotent ultrafilter selects a colour for a punctured subgroup meeting every old basic subgroup infinitely. Deciding every subset makes dense sets open by translation. The resulting group is nondiscrete and submaximal. Consistency of nonexistence and the ZFC question remain open.
