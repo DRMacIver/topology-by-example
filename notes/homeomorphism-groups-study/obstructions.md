@@ -129,10 +129,12 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Two deletions use a recipe directly because only the shorter list is
-needed. These recipes have no bearing on the count of complete profiles.
+Four deletions use recipes directly because only the shorter list is
+needed. Two of these use the same solution of TBE-OP-11560, once for
+each fixed-point requirement. These recipes have no bearing on the
+count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 369 deletions, the match with the problem pages, the catalogue
+checks all 375 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
