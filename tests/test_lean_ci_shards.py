@@ -6,7 +6,9 @@ import copy
 import functools
 import importlib.util
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import urllib.request
 
@@ -126,10 +128,33 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
 
     out1 = tmp_path / "rebalanced1.json"
     out2 = tmp_path / "rebalanced2.json"
+    other_seed = "0" if os.environ.get("PYTHONHASHSEED") == "7" else "7"
+    proc = subprocess.Popen(
+        [
+            sys.executable,
+            str(SHARDS_PATH),
+            "rebalance",
+            "--plan",
+            str(plan_path),
+            "--lean-dir",
+            str(lean_dir),
+            "--build-dir",
+            str(build_dir),
+            "--out",
+            str(out2),
+            "--after-wave",
+            "0",
+        ],
+        env={**os.environ, "PYTHONHASHSEED": other_seed},
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
     p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
-    p2 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out2, after_wave=0)
+    _, stderr = proc.communicate()
+    assert proc.returncode == 0, f"rebalance subprocess failed: {stderr}"
 
-    # Bit-for-bit identical across independent invocations (workers + Merge).
+    # Bit-for-bit identical across independent processes (workers + Merge) and hash seeds.
     assert out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8")
     assert p1["rebalanced"] is True
     assert p1["waves"][0] == init_plan["waves"][0]
@@ -984,3 +1009,118 @@ def test_estimate_warm_rebuild_fanout_and_proof_only(tmp_path: Path):
     )
     assert res_nm["interface_modules"] == 1
     assert res_nm["impacted_modules"] == 2  # NonModule + NonModuleUser
+
+
+def _run_with_hash_seeds(script: str, seeds: tuple[str, ...] = ("0", "7")) -> dict[str, str]:
+    """Run ``script`` concurrently in fresh Python processes under distinct PYTHONHASHSEEDs."""
+    procs = [
+        (
+            seed,
+            subprocess.Popen(
+                [sys.executable, "-c", script],
+                env={**os.environ, "PYTHONHASHSEED": seed},
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            ),
+        )
+        for seed in seeds
+    ]
+    outputs: dict[str, str] = {}
+    for seed, proc in procs:
+        stdout, stderr = proc.communicate()
+        assert proc.returncode == 0, f"seed={seed} failed ({proc.returncode}): {stderr}"
+        outputs[seed] = stdout
+    return outputs
+
+
+def test_sim_4cpu_and_synthetic_plan_independent_of_pythonhashseed(tmp_path: Path):
+    """_sim_4cpu, compute_plan, and rebalance_plan must not depend on PYTHONHASHSEED."""
+    lean_dir = tmp_path / "lean"
+    pkg = lean_dir / "Demo"
+    pkg.mkdir(parents=True)
+    (lean_dir / "lakefile.toml").write_text(
+        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
+        encoding="utf-8",
+    )
+
+    # Multi-layer synthetic DAG with >30 modules and non-associative float timings.
+    timings: dict[str, float] = {}
+    for i in range(20):
+        (pkg / f"L0_{i:02d}.lean").write_text("module\n", encoding="utf-8")
+        timings[f"Demo.L0_{i:02d}"] = 2.1 + (i % 7) * 0.3
+    for i in range(20):
+        d1 = f"Demo.L0_{i:02d}"
+        d2 = f"Demo.L0_{(i + 1) % 20:02d}"
+        (pkg / f"L1_{i:02d}.lean").write_text(
+            f"module\npublic import {d1}\npublic import {d2}\n", encoding="utf-8"
+        )
+        timings[f"Demo.L1_{i:02d}"] = 25.1 + (i % 5) * 0.2 if i % 4 == 0 else 4.3 + (i % 6) * 0.1
+    for i in range(20):
+        d1 = f"Demo.L1_{i:02d}"
+        d2 = f"Demo.L1_{(i + 3) % 20:02d}"
+        (pkg / f"L2_{i:02d}.lean").write_text(
+            f"module\npublic import {d1}\npublic import {d2}\n", encoding="utf-8"
+        )
+        timings[f"Demo.L2_{i:02d}"] = 5.7 + (i % 5) * 0.3
+
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(json.dumps(timings), encoding="utf-8")
+
+    script = f"""
+import importlib.util, json, tempfile
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+# 1. Non-associative float sums inside _sim_4cpu must be exact across hash seeds.
+nodes = {{f"M{{i:02d}}" for i in range(30)}}
+deps = {{u: set() for u in nodes}}
+cpu = {{f"M{{i:02d}}": (1e16 if i == 0 else 25.1 if i % 3 == 0 else 0.1 * (i + 1)) for i in range(30)}}
+sim_res = m._sim_4cpu(nodes, deps, cpu)
+
+# 2. Synthetic multi-wave compute_plan and rebalance_plan must be byte-identical.
+lean_dir = Path({str(lean_dir)!r})
+timings_path = Path({str(timings_path)!r})
+plan = m.compute_plan(lean_dir, workers=4, max_waves=6, timings_path=timings_path)
+plan_json = json.dumps(plan, indent=2)
+
+with tempfile.TemporaryDirectory() as td:
+    td_p = Path(td)
+    plan_path = td_p / "plan.json"
+    plan_path.write_text(plan_json, encoding="utf-8")
+    bdir = td_p / "build"
+    sdir = bdir / "_ci_speeds"
+    sdir.mkdir(parents=True)
+    for idx, ratio in enumerate((0.77, 0.93, 1.11, 1.37)):
+        (sdir / f"w0-{{idx:02d}}.json").write_text(
+            json.dumps({{"worker": f"{{idx:02d}}", "wave_index": 0, "speed_ratio": ratio}}),
+            encoding="utf-8",
+        )
+    out_path = td_p / "rebalanced.json"
+    m.rebalance_plan(plan_path, lean_dir, bdir, out_path, after_wave=0, timings_path=timings_path)
+    reb_json = out_path.read_text(encoding="utf-8")
+
+print(json.dumps({{"sim": [repr(x) for x in sim_res], "plan": plan_json, "reb": reb_json}}))
+"""
+    outputs = _run_with_hash_seeds(script, seeds=("0", "7", "42"))
+    assert outputs["0"] == outputs["7"] == outputs["42"]
+
+
+def test_live_plan_independent_of_pythonhashseed():
+    """Live compute_plan (workers=8, issue #1353) must not depend on PYTHONHASHSEED."""
+    script = f"""
+import importlib.util, json
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+plan = m.compute_plan(Path({str(REPO_ROOT / "lean")!r}), workers=8, max_waves=9)
+print(json.dumps(plan, indent=2))
+"""
+    outputs = _run_with_hash_seeds(script, seeds=("0", "7"))
+    assert outputs["0"] == outputs["7"]

@@ -4,6 +4,7 @@ import math
 import runpy
 import subprocess
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -57,6 +58,18 @@ def test_cumulative_rounding_and_conditional_credit():
     _, shares = apportion(history, "base", "head", [first, pr(2, "B")])
     assert shares[0][-1] == math.floor(1500 * math.log2(100 / 61))
     assert shares[1][-1] == 3000 - shares[0][-1]
+
+
+def test_shared_admission_credits_only_progress_on_the_original_set():
+    def expanded(name, upper):
+        old = snap(name, upper)
+        new = replace(old.all_props, n_props=11, u_zfc=2 * upper, u_cons=2 * upper)
+        return replace(old, all_props=new, admitted=("extra",), before_admission=old.all_props)
+
+    history = [snap("base", 128), expanded("head", 32)]
+    first = dict(pr(1, "A"), after=measurement(expanded("middle", 64)))
+    _, shares = apportion(history, "base", "head", [first, pr(2, "B")])
+    assert [s[-1] for s in shares] == [3000, 3000]
 
 
 def test_shared_credit_and_invalid_measurements():

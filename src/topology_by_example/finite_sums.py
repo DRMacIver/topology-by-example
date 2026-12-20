@@ -365,8 +365,8 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
     # all its fine witnesses, which preserve every sign on the path.
     adaptive = cases[:branches]
     if conditional:
-        if trial_rules or set(target) != set(engine.theory.all_props):
-            raise ValueError("conditional counting requires the full verified alphabet")
+        if trial_rules:
+            raise ValueError("conditional counting requires verified sum rules")
         theory = _context_theory(engine, CH_CONTEXT)
         if theory is not None:
             guarded = [rows.copy() for rows, _ in adaptive]
@@ -375,7 +375,7 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
                 for rows, extra in zip(guarded, additions):
                     rows.update(extra)
             adaptive.extend((_compact(rows), i) for i, rows in enumerate(guarded))
-            if disjoint_under_not_ch(engine, theory, full, laws):
+            if disjoint_under_not_ch(engine, theory, target, full, laws):
                 # In the second context only the unconditional inputs are
                 # available. Do not combine suppliers across contexts.
                 adaptive.extend(require_uncountable(rows, full, marker)
