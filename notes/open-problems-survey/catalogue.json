@@ -55060,7 +55060,7 @@
       "source_id": "xu-zhao-2020-well-filtered-sober-problems",
       "locator": "Question 7.17",
       "axioms_or_forcing_note": "ZFC question; known to hold for finite products.",
-      "status_notes": "Open in Xu–Zhao (2020). Formalization corrected on 2026-12-11 (issue #46). The reflection is taken in the category of well-filtered T₀ spaces.",
+      "status_notes": "Yes. Take the product of the reflection maps. The target is well-filtered and T₀. For the factorization, the generic-point argument for TBE-OP-2270 applies to the well-filtered subcategory. The formulation specifies well-filtered T₀ spaces as the target category following the correction on 2026-12-11 (issue #46).",
       "rank": 1853,
       "id": "TBE-OP-1853"
     },
@@ -75567,7 +75567,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Nyikos Survey Note, Problem A (part 2), p. 135",
       "axioms_or_forcing_note": "ZFC (Moore's 2006 ZFC L-space has non-closed countable subsets)",
-      "status_notes": "Open in ZFC as of 2026. Even after Moore's 2006 ZFC L-space, whether a ZFC L-space can have every countable subset closed remains open.",
+      "status_notes": "Under CH there is such a space. A Boolean matrix with ω₁ rows gives a hereditarily Lindelöf subspace of a Cantor cube, with coordinates separating each point from each countable subset that omits it. Open in ZFC as of 2026. Even after Moore's 2006 ZFC L-space, whether a ZFC L-space can have every countable subset closed remains open.",
       "rank": 2585,
       "id": "TBE-OP-2585"
     },
@@ -118841,7 +118841,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 77,
       "tier": "B",
-      "statement_prose": "If A and B are well-filtered determined subsets of T_0 spaces X and Y, must A x B be a well-filtered determined subset of X x Y?",
+      "statement_prose": "Is an arbitrary product of well-filtered determined subsets of T₀ spaces a well-filtered determined subset of the product?",
       "standing_assumptions": [
         "T_0 spaces"
       ],
@@ -118852,7 +118852,7 @@
       "source_id": "xu-zhao-2020-well-filtered-sober-problems",
       "locator": "Question 5.23",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Xu–Zhao (2020). Formalization corrected on 2026-12-11 (issue #46). Xu–Zhao asks about arbitrary products of well-filtered determined subsets.",
+      "status_notes": "Yes. For every continuous map from the product to a well-filtered T₀ space, the image of the product of the subsets has a generic point in its closure by the product argument for TBE-OP-3866. This uses only the specified subsets of the factors. The formalization was corrected to cover arbitrary products on 2026-12-11 (issue #46).",
       "rank": 4133,
       "id": "TBE-OP-4139"
     },
