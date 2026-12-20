@@ -78,6 +78,7 @@ def test_half_award_leaves_the_problem_open_and_pays_half(tmp_path):
     p = cat.by_id["TBE-OP-0001"]
     assert (p.state, p.is_solved, p.is_half_solved, p.paid, p.rating) == ("half", False, True, 30, 60)
     assert p.points == p.remaining_points == 30 and p.solution is None
+    assert p.remaining_consistency_target == "a model in which the statement holds"
     assert (cat.solved_count, cat.half_count, cat.open_count) == (0, 1, 2)
     assert [x.id for x in filter_problems(cat, status="open")] == ["TBE-OP-0001", "TBE-OP-0002"]
     assert [x.id for x in filter_problems(cat, status="half")] == ["TBE-OP-0001"]
@@ -94,6 +95,7 @@ def test_rerating_between_halves_and_the_remainder_lint(tmp_path):
     fx.rate("TBE-OP-0001", "B", "D4")
     p = fx.load().by_id["TBE-OP-0001"]
     assert (p.rating, p.paid, p.points) == (120, 30, 90)
+    assert p.remaining_consistency_target == "a model in which the statement fails"
     fx.awards("TBE-OP-0001", {"side": "consistent", "points": 30},
               {"side": "consistent_not", "points": 90, "contributor": "Bob", "date": "2026-12-20"})
     cat = fx.load()
@@ -255,6 +257,7 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
                                                    open_problems_solutions=sol_path), with_sources=False)
     half = (out / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
     assert "Half solved" in half and "Negation consistent with ZFC" in half
+    assert "certify a model in which the statement holds" in half
     assert "1,080 points remaining (bounty 2,160)" in half and "remaining <strong>1080</strong> points" in half
     assert "Consistency certificate" in half and "Bonus awards" in half
     assert "The other half of an earlier full award." in half

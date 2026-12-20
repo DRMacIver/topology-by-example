@@ -60,7 +60,7 @@
     <li><strong>{{ a.side_label }}</strong>: shown on {{ a.date }} {{ award_credit(a) }} ({{ award_points(a) }}). {{ award_lean(a) }}{% if a.notes %}<br>{{ a.notes|notation }}{% endif %}</li>
   {% endfor %}
   </ul>
-  {% if p.is_half_solved %}<p>The problem stays open. A proof that the other direction is consistent, or a proof or refutation in ZFC, completes it and earns the remaining <strong>{{ p.remaining_points }}</strong> points.</p>{% endif %}
+  {% if p.is_half_solved %}<p>The problem stays open. To earn the remaining <strong>{{ p.remaining_points }}</strong> points, certify {{ p.remaining_consistency_target }} or prove or refute the statement in ZFC.</p>{% endif %}
 </section>
 {% endif %}
 {% set merged_in = p.merged_in %}
@@ -89,7 +89,7 @@
 {% if follow_ups %}
 <section class="op-followup-banner" aria-labelledby="followup-h">
   <h2 id="followup-h">{{ "Follow-up problem" if follow_ups|length == 1 else "Follow-up problems" }}</h2>
-  <p>{{ "A strengthened follow-up formulation adding an intended hypothesis is tracked separately while preserving full credit for resolutions of the original statement:" if follow_ups|length == 1 else "Strengthened follow-up formulations adding intended hypotheses are tracked separately while preserving full credit for resolutions of the original statement:" }}</p>
+  <p>We track revised formulations separately. Awards for the original statement stand.</p>
   <ul>
   {% for fu in follow_ups %}
     <li><a href="{{ root }}{{ fu.page_path }}"><code>{{ fu.id }}</code>: {{ fu.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ fu.status }}">{{ fu.status_label }}</span></li>

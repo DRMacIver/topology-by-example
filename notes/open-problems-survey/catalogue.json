@@ -13947,7 +13947,7 @@
       "logical_type": "Type C (Consistency)",
       "importance_score": 88,
       "tier": "A",
-      "statement_prose": "Is it consistent with not-CH that the shift autohomeomorphism of N* (induced by n -> n + 1) is conjugate to its inverse in Aut(N*)? (Independent of ZFC: true under CH by Brian, false under PFA.)",
+      "statement_prose": "Is it consistent with not-CH that the shift autohomeomorphism of N* (induced by n -> n + 1) is conjugate to its inverse in Aut(N*)?",
       "standing_assumptions": [
         "ZFC; N* = beta N \\ N; shift induced by n -> n + 1."
       ],
@@ -13958,7 +13958,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 2, Problem 11, p. 4",
       "axioms_or_forcing_note": "Brian proved the shift and its inverse are conjugate under CH; under PFA every autohomeomorphism is trivial, so the shift and its inverse cannot be conjugate (they have Fredholm indices +1 and -1). Open what minimal axioms beyond CH decide conjugacy.",
-      "status_notes": "Brian proved conjugacy under CH; under PFA every autohomeomorphism is trivial so the shift and its inverse are not conjugate (Fredholm index). Open what minimal axioms beyond CH decide conjugacy (Hart-van Mill Problem 11).",
+      "status_notes": "The first conjunct requires the failure of CH, so CH alone refutes the conjunction. The remaining consistency direction requires the shift to be conjugate to its inverse in the same model in which CH fails.",
       "rank": 385,
       "id": "TBE-OP-0385"
     },
@@ -23416,7 +23416,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9, Remark after Theorem 9.18, p. 62",
       "axioms_or_forcing_note": "Filter Dichotomy implies NCF (Blass-Laflamme); the converse is explicitly open.",
-      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent no) by H. Mildenberger and S. Shelah, 'The near coherence of filters principle does not imply the filter dichotomy principle', Trans. Amer. Math. Soc. 361 (2009), no. 5, 2305-2317, DOI 10.1090/S0002-9947-08-04806-X; Shelah publication no. 894; full text audited; not yet formalised here.",
+      "status_notes": "The CH proof uses the failure of near coherence of filters. The remaining direction requires a model with near coherence of filters in which the Filter Dichotomy fails. Literature check 2026-12-09: reported independent of ZFC (consistent no) by H. Mildenberger and S. Shelah, 'The near coherence of filters principle does not imply the filter dichotomy principle', Trans. Amer. Math. Soc. 361 (2009), no. 5, 2305-2317, DOI 10.1090/S0002-9947-08-04806-X; Shelah publication no. 894; full text audited; not yet formalised here.",
       "rank": 723,
       "id": "TBE-OP-0723"
     },
@@ -29543,7 +29543,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9, Remark after Theorem 9.18, p. 62",
       "axioms_or_forcing_note": "NCF implies u < d (Blass), and u < g implies NCF (Blass-Shelah); whether NCF implies u < g is open.",
-      "status_notes": "Explicitly flagged open problem in Blass's Handbook chapter.",
+      "status_notes": "The CH proof uses the failure of near coherence of filters. A countermodel must satisfy near coherence of filters and 𝔤 ≤ 𝔲 together. Explicitly flagged open problem in Blass's Handbook chapter.",
       "rank": 942,
       "id": "TBE-OP-0942"
     },
@@ -40122,7 +40122,7 @@
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.2.2, p. 310",
       "axioms_or_forcing_note": "Separates preservation of selective ultrafilters from preservation of general P-points among definable proper forcings.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "The implication holds when CH fails. A countermodel must satisfy CH and rule out every ideal with the stated properties.",
       "rank": 1320,
       "id": "TBE-OP-1320"
     },
@@ -42309,7 +42309,7 @@
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 28, pp. 586-597",
       "axioms_or_forcing_note": "Shelah constructed a model with a unique P-point and c = aleph_2 via countable-support proper iteration; extending to c >= aleph_3 is open.",
-      "status_notes": "Surviving open problem on P-point spectra.",
+      "status_notes": "CH rules out the required size of the continuum. The other direction requires a model with continuum at least ℵ₃ in which a P-point exists and all P-points are isomorphic by permutations.",
       "rank": 1398,
       "id": "TBE-OP-1398"
     },
@@ -49769,7 +49769,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9 & 11, pp. 62, 82",
       "axioms_or_forcing_note": "Known to be consistent with c = aleph_2 (Miller/Blass-Laflamme model); larger continuum remains open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "CH rules out the required size of the continuum. The other direction requires a single model satisfying both the Filter Dichotomy and 𝔠 ≥ ℵ₃.",
       "rank": 1665,
       "id": "TBE-OP-1665"
     },
@@ -78555,7 +78555,7 @@
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 28, pp. 586-597",
       "axioms_or_forcing_note": "Achieved with c = aleph_2 using countable-support proper iterations; c >= aleph_3 remains open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "CH rules out the required size of the continuum. The other direction requires a model with 𝔠 ≥ ℵ₃ and countably infinitely many isomorphism classes of selective ultrafilters.",
       "rank": 2692,
       "id": "TBE-OP-2692"
     },
@@ -122005,7 +122005,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 32, p. 109",
       "axioms_or_forcing_note": "Woodin showed no P_c-point can have this property under MA + not-CH; open for general P-points and selective ultrafilters.",
-      "status_notes": "Open under MA + not-CH.",
+      "status_notes": "The implication holds under CH because its premise fails. A countermodel must satisfy Martin’s axiom and the failure of CH and rule out every gap and ultrafilter pair with the stated properties.",
       "rank": 4246,
       "id": "TBE-OP-4252"
     },
