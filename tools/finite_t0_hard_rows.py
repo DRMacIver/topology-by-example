@@ -302,7 +302,26 @@ def sparse_homology(order: Order, mask: int) -> tuple:
     """
     up = upper_sets(order)
     core = beat_core(mask, order, up)
-    reduced = reduced_homology(order_complex(core, order))[1:]
+    reduced = None
+    if core:
+        try:
+            from topology_by_example import _query
+        except ImportError:
+            _query = None
+        if _query is not None:
+            if len(order) <= 128 and hasattr(_query, "poset_reduced_homology"):
+                res = _query.poset_reduced_homology(list(order), core)
+                if res is not None:
+                    reduced = [(int(r), [int(d) for d in t]) for r, t in res[1:]]
+            elif hasattr(_query, "poset_reduced_homology_adj"):
+                pts = list(bits(core))
+                idx = {x: i for i, x in enumerate(pts)}
+                adj = [[idx[y] for y in bits(order[x] & core & ~(1 << x))] for x in pts]
+                res = _query.poset_reduced_homology_adj(adj)
+                if res is not None:
+                    reduced = [(int(r), [int(d) for d in t]) for r, t in res[1:]]
+    if reduced is None:
+        reduced = reduced_homology(order_complex(core, order))[1:]
     if reduced[0] != (0, []):
         raise ValueError("component is not connected")
     groups = [(1, ())] + [(b, tuple(sorted(q for d in t for q in _primary(d)))) for b, t in reduced[1:]]

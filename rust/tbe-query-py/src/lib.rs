@@ -343,6 +343,9 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::poset_find_first_aut, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::poset_euler, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::boundary_rank_and_torsion, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::simplices_reduced_homology, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_reduced_homology, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_reduced_homology_adj, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::unions_candidates, m)?)?;
     m.add_class::<kernels::PyDistinctSumIndex>()?;
     m.add_function(wrap_pyfunction!(kernels::count_finite_sums, m)?)?;

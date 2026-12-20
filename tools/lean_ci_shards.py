@@ -311,10 +311,14 @@ def _load_graph(
                 roots = [os.fspath(lakefile)]
                 seen: set[str] = set()
                 for lib in libs:
-                    sd = os.fspath((lean_dir / lib.get("srcDir", ".")).resolve())
-                    if sd not in seen and os.path.isdir(sd):
-                        seen.add(sd)
-                        roots.append(sd)
+                    src_root = (lean_dir / lib.get("srcDir", ".")).resolve()
+                    name = lib.get("name", "")
+                    candidates = [src_root / name, src_root / f"{name}.lean"] if name else [src_root]
+                    for cand in candidates:
+                        sc = os.fspath(cand)
+                        if sc not in seen and cand.exists():
+                            seen.add(sc)
+                            roots.append(sc)
                 fp = _NATIVE_STAT_FP("lean-graph", roots)
             except OSError:
                 fp = None

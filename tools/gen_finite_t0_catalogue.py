@@ -128,6 +128,9 @@ def distinct_sum(x: int, y: int) -> int | None:
     return (x & y & (compact.unions.BOTH | (1 << 31))) | ((x | y) & compact.unions.EITHER)
 
 
+_SMALLER_PLAN_CACHE: dict[int, tuple[compact.Plan, tuple[compact.Plan, dict[int, tuple[int, int]]]]] = {}
+
+
 def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, int]]]:
     """Find short derivations with known point and maximum counts.
 
@@ -135,6 +138,10 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     model. Caps and rigid completions use the maximum count, so retain
     it alongside the size. This is a heuristic for choosing witnesses.
     """
+    cached = _SMALLER_PLAN_CACHE.get(id(p))
+    if cached is not None and cached[0] is p:
+        res_plan, res_costs = cached[1]
+        return compact.Plan(**{k: v.copy() for k, v in vars(res_plan).items()}), dict(res_costs)
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     sources = {w: p.direct[w] for w in sorted(roots)}
     codes = compact.unions.codes(sources, projected=True)
@@ -265,6 +272,9 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
                         offer(w, 2 * f * n - 2 * m, f * n, edges, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
+    if len(_SMALLER_PLAN_CACHE) > 4:
+        _SMALLER_PLAN_CACHE.clear()
+    _SMALLER_PLAN_CACHE[id(p)] = (p, (compact.Plan(**{k: v.copy() for k, v in vars(result).items()}), dict(costs)))
     return result, costs
 
 

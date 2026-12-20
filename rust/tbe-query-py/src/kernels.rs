@@ -1748,6 +1748,34 @@ pub fn boundary_rank_and_torsion(
     Ok(py.detach(|| tbe_kernels::poset::boundary_rank_and_torsion(flat, height, width)))
 }
 
+/// Sparse unit-pivot + Euclidean diagonal reduced homology of a simplicial complex (`u128` bitmasks).
+#[pyfunction]
+pub fn simplices_reduced_homology(
+    py: Python<'_>,
+    simplices: Vec<u128>,
+) -> Option<Vec<(usize, Vec<i128>)>> {
+    py.detach(|| tbe_kernels::poset::reduced_homology_simplices(&simplices))
+}
+
+/// Sparse reduced homology of the order complex of the subposet `mask` of `downs` (`n <= 128`).
+#[pyfunction]
+pub fn poset_reduced_homology(
+    py: Python<'_>,
+    downs: Vec<u128>,
+    mask: u128,
+) -> Option<Vec<(usize, Vec<i128>)>> {
+    py.detach(|| tbe_kernels::poset::reduced_homology_poset(&downs, mask))
+}
+
+/// Sparse reduced homology of the order complex of an arbitrary-size poset given by strict-lower adjacency lists.
+#[pyfunction]
+pub fn poset_reduced_homology_adj(
+    py: Python<'_>,
+    strict_down: Vec<Vec<u32>>,
+) -> Option<Vec<(usize, Vec<i128>)>> {
+    py.detach(|| tbe_kernels::poset::reduced_homology_adj(&strict_down))
+}
+
 /// Choose a smallest eligible pair per word (`tools/gen_finite_t0_unions.py::candidates`).
 #[pyfunction]
 pub fn unions_candidates(

@@ -292,7 +292,7 @@ def test_sat_timeout_is_enforced():
 
     start = time.time()
     with pytest.raises(TimeoutError):
-        _in_child(time.sleep, (5,), 0.5)
+        _in_child(time.sleep, (5,), 0.06)
     assert time.time() - start < 3
     assert _in_child(lambda: True, (), 5) is True
     assert _in_child(lambda: False, (), 5) is False
@@ -311,7 +311,7 @@ def test_nested_rule_cpu_budget_preserves_outer_deadline():
 def test_time_limit():
     start = time.time()
     with pytest.raises(R.Timeout):
-        with R.time_limit(0.2):
+        with R.time_limit(0.04):
             while True:
                 pass
     assert time.time() - start < 2

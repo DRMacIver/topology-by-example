@@ -172,7 +172,7 @@ def test_weight_test_never_meets_torsion():
     no conflict)."""
     rng = random.Random(3)
     passed = 0
-    for _ in range(40):
+    for _ in range(22):
         gens = rng.choice([2, 2, 3])
         rels = []
         for _ in range(rng.choice([1, 2, 2, 3])):

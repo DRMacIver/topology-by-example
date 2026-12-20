@@ -577,14 +577,16 @@ pub fn euler_characteristic(n: usize, downs: &[u64]) -> i64 {
 }
 
 /// Diagonalize an integer matrix by unimodular Euclidean operations over ℤ (`finite_poset_search.boundary_rank_and_torsion`).
+/// Nonzero diagonal entries after unimodular Euclidean row and column operations
+/// (exact port of `tools/finite_poset_constructions.py::_diagonal`).
 /// Returns `None` if any arithmetic overflows `i128` (caller falls back to Python bigints).
-pub fn boundary_rank_and_torsion(
+pub fn smith_diagonal(
     mut mat: Vec<i128>,
     height: usize,
     width: usize,
-) -> Option<(usize, bool)> {
+) -> Option<Vec<i128>> {
+    let mut diag = Vec::new();
     let mut rank = 0usize;
-    let mut torsion = false;
     let limit = height.min(width);
     while rank < limit {
         let mut pivot: Option<(usize, usize)> = None;
@@ -618,10 +620,8 @@ pub fn boundary_rank_and_torsion(
                 if entry == 0 {
                     continue;
                 }
-                let q = entry.div_euclid(divisor);
-                // Match Python's floor division `a // b` (which differs from div_euclid when b < 0).
                 let q = if divisor > 0 {
-                    q
+                    entry.div_euclid(divisor)
                 } else {
                     let t = entry / divisor;
                     let r = entry % divisor;
@@ -677,12 +677,330 @@ pub fn boundary_rank_and_torsion(
                 break;
             }
         }
-        if mat[rank * width + rank].unsigned_abs() > 1 {
-            torsion = true;
-        }
+        diag.push(mat[rank * width + rank].checked_abs()?);
         rank += 1;
     }
-    Some((rank, torsion))
+    Some(diag)
+}
+
+/// Returns `None` if any arithmetic overflows `i128` (caller falls back to Python bigints).
+pub fn boundary_rank_and_torsion(
+    mat: Vec<i128>,
+    height: usize,
+    width: usize,
+) -> Option<(usize, bool)> {
+    let diag = smith_diagonal(mat, height, width)?;
+    let torsion = diag.iter().any(|&d| d > 1);
+    Some((diag.len(), torsion))
+}
+
+/// Reduced integral homology of a simplicial complex given by dense per-degree boundary face lists
+/// (size 1..ndeg, where `faces[size][ci]` is the list of `(face_idx, coeff)` in `size - 1`).
+fn reduced_homology_from_boundaries(
+    ndeg: usize,
+    deg_counts: &[usize],
+    mut cols: Vec<Vec<Option<FxHashMap<usize, i128>>>>,
+    mut rows: Vec<Vec<FxHashSet<usize>>>,
+) -> Option<Vec<(usize, Vec<i128>)>> {
+    // Sparse elimination of ±1 unit pivots.
+    let mut alive_cols: Vec<Vec<usize>> = (0..ndeg)
+        .map(|sz| if sz == 0 { Vec::new() } else { (0..deg_counts[sz]).collect() })
+        .collect();
+    let mut next_alive: Vec<usize> = Vec::new();
+    let mut targets: Vec<usize> = Vec::new();
+    for size in 1..ndeg {
+        loop {
+            let mut changed = false;
+            next_alive.clear();
+            for &s in &alive_cols[size] {
+                let pivot = match &cols[size][s] {
+                    Some(col) => col.iter().find(|&(_, &c)| c == 1 || c == -1).map(|(&f, &c)| (f, c)),
+                    None => continue,
+                };
+                let Some((pivot, cp)) = pivot else {
+                    next_alive.push(s);
+                    continue;
+                };
+                let col = cols[size][s].take().unwrap();
+                targets.clear();
+                targets.extend(rows[size][pivot].iter().copied().filter(|&t| t != s));
+                for &t in &targets {
+                    let Some(tcol) = cols[size][t].as_mut() else { continue };
+                    let q = match tcol.get(&pivot).copied() {
+                        Some(v) => v.checked_mul(cp)?,
+                        None => continue,
+                    };
+                    for (&f, &c) in &col {
+                        let delta = q.checked_mul(c)?;
+                        let cur = tcol.get(&f).copied().unwrap_or(0);
+                        let new = cur.checked_sub(delta)?;
+                        if new != 0 {
+                            if cur == 0 {
+                                rows[size][f].insert(t);
+                            }
+                            tcol.insert(f, new);
+                        } else if cur != 0 {
+                            tcol.remove(&f);
+                            rows[size][f].remove(&t);
+                        }
+                    }
+                }
+                for &f in col.keys() {
+                    rows[size][f].remove(&s);
+                }
+                rows[size][pivot].clear();
+                if size >= 2 {
+                    if let Some(pcol) = cols[size - 1][pivot].take() {
+                        for &f in pcol.keys() {
+                            rows[size - 1][f].remove(&pivot);
+                        }
+                    }
+                }
+                if size + 1 < ndeg {
+                    let upper: Vec<usize> = rows[size + 1][s].drain().collect();
+                    for t in upper {
+                        if let Some(tcol) = cols[size + 1][t].as_mut() {
+                            tcol.remove(&s);
+                        }
+                    }
+                }
+                changed = true;
+            }
+            std::mem::swap(&mut alive_cols[size], &mut next_alive);
+            if !changed {
+                break;
+            }
+        }
+    }
+    let mut present: Vec<Vec<usize>> = vec![Vec::new(); ndeg];
+    if ndeg > 1 {
+        for (fi, r) in rows[1].iter().enumerate() {
+            if !r.is_empty() {
+                present[0].push(fi);
+            }
+        }
+    }
+    for size in 1..ndeg {
+        for (ci, col) in cols[size].iter().enumerate() {
+            if col.is_some() {
+                present[size].push(ci);
+            }
+        }
+    }
+    let mut ranks = vec![0usize; ndeg + 1];
+    let mut tors: Vec<Vec<i128>> = vec![Vec::new(); ndeg + 1];
+    for size in 1..ndeg {
+        let low = &present[size - 1];
+        let high = &present[size];
+        if low.is_empty() || high.is_empty() {
+            continue;
+        }
+        let mut row_idx: FxHashMap<usize, usize> =
+            FxHashMap::with_capacity_and_hasher(low.len(), Default::default());
+        for (i, &f) in low.iter().enumerate() {
+            row_idx.insert(f, i);
+        }
+        let h = low.len();
+        let w = high.len();
+        let mut mat = vec![0i128; h * w];
+        for (j, &ci) in high.iter().enumerate() {
+            if let Some(col) = &cols[size][ci] {
+                for (&f, &c) in col {
+                    if let Some(&i) = row_idx.get(&f) {
+                        mat[i * w + j] = c;
+                    }
+                }
+            }
+        }
+        let diag = smith_diagonal(mat, h, w)?;
+        ranks[size] = diag.len();
+        tors[size] = diag.into_iter().filter(|&d| d > 1).collect();
+    }
+    let mut out = Vec::with_capacity(ndeg);
+    for size in 0..ndeg {
+        let dim = present[size].len();
+        let rank_out = ranks[size];
+        let rank_in = ranks[size + 1];
+        out.push((dim - rank_out - rank_in, std::mem::take(&mut tors[size + 1])));
+    }
+    Some(out)
+}
+
+/// Reduced integral homology of a simplicial complex given as `u128` bitmasks
+/// (exact port of `tools/finite_t0_acyclic_rows.py::reduced_homology`).
+///
+/// Returns `out[k] = (rank, torsion_divisors)` for reduced `H_{k-1}` (`out[0]` is `H_{-1}`).
+/// Returns `None` on empty input or `i128` overflow.
+pub fn reduced_homology_simplices(simplices: &[u128]) -> Option<Vec<(usize, Vec<i128>)>> {
+    if simplices.is_empty() {
+        return None;
+    }
+    let mut top = 0usize;
+    for &s in simplices {
+        let c = s.count_ones() as usize;
+        if c == 0 {
+            return None;
+        }
+        if c - 1 > top {
+            top = c - 1;
+        }
+    }
+    let ndeg = top + 2; // sizes 0..=top+1 (size 0 = empty simplex 0)
+    let mut by_deg: Vec<Vec<u128>> = vec![Vec::new(); ndeg];
+    by_deg[0].push(0u128);
+    for &s in simplices {
+        by_deg[s.count_ones() as usize].push(s);
+    }
+    for v in &mut by_deg {
+        v.sort_unstable();
+        v.dedup();
+    }
+    let mut index_of: Vec<FxHashMap<u128, usize>> = Vec::with_capacity(ndeg);
+    for v in &by_deg {
+        let mut m = FxHashMap::with_capacity_and_hasher(v.len(), Default::default());
+        for (i, &s) in v.iter().enumerate() {
+            m.insert(s, i);
+        }
+        index_of.push(m);
+    }
+    let deg_counts: Vec<usize> = by_deg.iter().map(|v| v.len()).collect();
+    let mut cols: Vec<Vec<Option<FxHashMap<usize, i128>>>> = (0..ndeg)
+        .map(|sz| vec![None; deg_counts[sz]])
+        .collect();
+    let mut rows: Vec<Vec<FxHashSet<usize>>> = (0..ndeg)
+        .map(|sz| if sz == 0 { Vec::new() } else { vec![FxHashSet::default(); deg_counts[sz - 1]] })
+        .collect();
+    for size in 1..ndeg {
+        for (ci, &s) in by_deg[size].iter().enumerate() {
+            let mut col: FxHashMap<usize, i128> = FxHashMap::default();
+            if size == 1 {
+                col.insert(0, 1);
+                rows[1][0].insert(ci);
+            } else {
+                let mut rest = s;
+                let mut k = 0usize;
+                while rest != 0 {
+                    let bit = rest & rest.wrapping_neg();
+                    rest ^= bit;
+                    let face = s ^ bit;
+                    if face != 0 {
+                        if let Some(&fi) = index_of[size - 1].get(&face) {
+                            let coeff = if (k & 1) == 1 { -1i128 } else { 1i128 };
+                            col.insert(fi, coeff);
+                            rows[size][fi].insert(ci);
+                        }
+                    }
+                    k += 1;
+                }
+            }
+            cols[size][ci] = Some(col);
+        }
+    }
+    reduced_homology_from_boundaries(ndeg, &deg_counts, cols, rows)
+}
+
+/// Reduced integral homology of the order complex of any finite poset given by its strict lower
+/// adjacency lists `strict_down[x] = [y < x]` (arbitrary number of vertices `n`).
+pub fn reduced_homology_adj(strict_down: &[Vec<u32>]) -> Option<Vec<(usize, Vec<i128>)>> {
+    let n = strict_down.len();
+    if n == 0 {
+        return None;
+    }
+    // Enumerate all nonempty chains as sorted ascending Vec<u32>, grouped by chain length (size).
+    let mut by_deg: Vec<Vec<Vec<u32>>> = vec![vec![Vec::new()]]; // size 0 = empty simplex
+    fn dfs(x: usize, cur: &mut Vec<u32>, strict_down: &[Vec<u32>], by_deg: &mut Vec<Vec<Vec<u32>>>) {
+        let sz = cur.len();
+        if by_deg.len() <= sz {
+            by_deg.resize_with(sz + 1, Vec::new);
+        }
+        let mut chain = cur.clone();
+        chain.sort_unstable();
+        by_deg[sz].push(chain);
+        for &y in &strict_down[x] {
+            cur.push(y);
+            dfs(y as usize, cur, strict_down, by_deg);
+            cur.pop();
+        }
+    }
+    let mut cur = Vec::with_capacity(8);
+    for x in 0..n {
+        cur.push(x as u32);
+        dfs(x, &mut cur, strict_down, &mut by_deg);
+        cur.pop();
+    }
+    let ndeg = by_deg.len();
+    if ndeg <= 1 {
+        return None;
+    }
+    let mut index_of: Vec<FxHashMap<Vec<u32>, usize>> = Vec::with_capacity(ndeg);
+    for v in &by_deg {
+        let mut m = FxHashMap::with_capacity_and_hasher(v.len(), Default::default());
+        for (i, ch) in v.iter().enumerate() {
+            m.insert(ch.clone(), i);
+        }
+        index_of.push(m);
+    }
+    let deg_counts: Vec<usize> = by_deg.iter().map(|v| v.len()).collect();
+    let mut cols: Vec<Vec<Option<FxHashMap<usize, i128>>>> = (0..ndeg)
+        .map(|sz| vec![None; deg_counts[sz]])
+        .collect();
+    let mut rows: Vec<Vec<FxHashSet<usize>>> = (0..ndeg)
+        .map(|sz| if sz == 0 { Vec::new() } else { vec![FxHashSet::default(); deg_counts[sz - 1]] })
+        .collect();
+    let mut face_buf: Vec<u32> = Vec::with_capacity(ndeg);
+    for size in 1..ndeg {
+        for (ci, ch) in by_deg[size].iter().enumerate() {
+            let mut col: FxHashMap<usize, i128> = FxHashMap::default();
+            if size == 1 {
+                col.insert(0, 1);
+                rows[1][0].insert(ci);
+            } else {
+                for k in 0..size {
+                    face_buf.clear();
+                    face_buf.extend_from_slice(&ch[..k]);
+                    face_buf.extend_from_slice(&ch[k + 1..]);
+                    if let Some(&fi) = index_of[size - 1].get(&face_buf) {
+                        let coeff = if (k & 1) == 1 { -1i128 } else { 1i128 };
+                        col.insert(fi, coeff);
+                        rows[size][fi].insert(ci);
+                    }
+                }
+            }
+            cols[size][ci] = Some(col);
+        }
+    }
+    reduced_homology_from_boundaries(ndeg, &deg_counts, cols, rows)
+}
+
+/// Reduced integral homology of the order complex of the subposet `mask` of `downs` (`n <= 128`).
+pub fn reduced_homology_poset(downs: &[u128], mask: u128) -> Option<Vec<(usize, Vec<i128>)>> {
+    let n = downs.len();
+    if n == 0 || n > 128 || mask == 0 {
+        return None;
+    }
+    let mut strict_down = vec![0u128; n];
+    for x in 0..n {
+        if ((mask >> x) & 1) != 0 {
+            strict_down[x] = downs[x] & mask & !(1u128 << x);
+        }
+    }
+    let mut simplices: Vec<u128> = Vec::new();
+    fn dfs(x: usize, cur: u128, strict_down: &[u128], out: &mut Vec<u128>) {
+        out.push(cur);
+        let mut below = strict_down[x];
+        while below != 0 {
+            let y = below.trailing_zeros() as usize;
+            below &= below - 1;
+            dfs(y, cur | (1u128 << y), strict_down, out);
+        }
+    }
+    let mut m = mask;
+    while m != 0 {
+        let x = m.trailing_zeros() as usize;
+        m &= m - 1;
+        dfs(x, 1u128 << x, &strict_down, &mut simplices);
+    }
+    reduced_homology_simplices(&simplices)
 }
 
 /// Choose a smallest eligible pair per word (`tools/gen_finite_t0_unions.py::candidates`).
@@ -937,5 +1255,11 @@ mod tests {
         // Diagonalize [[2, 0], [0, 1]] -> rank 2, torsion true.
         assert_eq!(boundary_rank_and_torsion(vec![2, 0, 0, 1], 2, 2), Some((2, true)));
         assert_eq!(boundary_rank_and_torsion(vec![1, 1, 1, 1], 2, 2), Some((1, false)));
+        // Reduced homology of 4-point circle: H_{-1}=0, H_0=0, H_1=Z.
+        let circle128 = [0b0001u128, 0b0010, 0b0111, 0b1011];
+        assert_eq!(
+            reduced_homology_poset(&circle128, 0b1111),
+            Some(vec![(0, vec![]), (0, vec![]), (1, vec![])])
+        );
     }
 }
