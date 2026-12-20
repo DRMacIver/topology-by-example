@@ -26,7 +26,7 @@ import posixpath
 import re
 import stat
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Any, Callable, Iterable
 from xml.etree import ElementTree as ET
 
 import markdown
@@ -378,10 +378,24 @@ def _resolved_directory(directory: str) -> Path:
     return Path(directory).resolve()
 
 
+@functools.lru_cache(maxsize=4096)
+def _plain_files(directory: str) -> frozenset[str]:
+    """The names in ``directory`` that are not symbolic links (one reading of the directory, for
+    all its files)."""
+    try:
+        with os.scandir(directory) as entries:
+            return frozenset([e.name for e in entries if not e.is_symlink()])
+    except OSError:
+        return frozenset()
+
+
 def _resolved_parent(path: Path) -> Path:
     """``path.resolve().parent``. A build asks it of every body with a link, tens of thousands
     of files in a few hundred directories: where the file is not itself a symbolic link, its
     directory is resolved (once) instead."""
+    directory, name = os.path.split(path)
+    if name in _plain_files(directory):
+        return _resolved_directory(directory)
     try:
         if not stat.S_ISLNK(os.lstat(path).st_mode):
             return _resolved_directory(str(path.parent))
@@ -417,7 +431,7 @@ class Renderer:
             base = bases[where] = _resolved_parent(source_file)
         return base
 
-    def _links(self, source_file: Path, root: str, where: str) -> tuple[dict[str, str], Callable[[str], str | None]]:
+    def _links(self, source_file: Path, root: str, where: str) -> tuple[Any, ...]:
         """For the native conversion of a body (``_query.body_html``): the links already resolved
         for bodies of this file's directory on pages at depth ``root``, each target as written to
         the start of its ``<a>`` tag, and a function that resolves another as :meth:`_resolver`
@@ -426,6 +440,11 @@ class Renderer:
         every body of the directory."""
         base = self._base(source_file, where)
         known = self.__dict__.setdefault("_link_starts", {}).setdefault((base, root), {})
+        # ... and those resolved for any body on pages at this depth, by the content file they
+        # lead to (its path below the content root): the native conversion works out where a
+        # link of another directory leads and finds it here
+        pages = self.__dict__.setdefault("_page_starts", {}).setdefault(root, {})
+        targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
         resolve = self._resolver(source_file, root, where)
 
         def start(href: str) -> str | None:
@@ -435,9 +454,16 @@ class Renderer:
             out = f'<a href="{_escape_attr(target)}">'
             if "@@TBXMATH" not in href:  # (a formula's token means another formula in another body)
                 known[href] = out
+                if "#" not in href:
+                    hit = targets.get(href)
+                    if hit is not None and hit[1] is not None and hit[0] is None:
+                        pages[hit[1]] = out
             return out
 
-        return known, start
+        inside = self.__dict__.get("_inside")
+        if inside is None:
+            inside = self.__dict__["_inside"] = str(self.content_root).rstrip("/") + "/"
+        return known, start, str(base), inside, pages
 
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
         base = self._base(source_file, where)

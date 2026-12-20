@@ -3249,8 +3249,8 @@ def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
              axioms: Iterable[str], induced: bool = True, defer: bool = False) -> Row:
     """The row of ``subject`` from its own facts and the rows of its arguments. With ``defer``,
-    where the row is the kernel's to derive from the kernel's rows of its arguments alone, what
-    it is derived from instead (a tuple, for :func:`prefetch_rows`)."""
+    where the row is the kernel's to derive from its facts and the kernel's rows of its
+    arguments, what it is derived from instead (a tuple, for :func:`_derive_deferred`)."""
     memo = _row_memo(c)
     if axioms:
         given = axioms if type(axioms) is tuple else tuple(axioms)
@@ -3339,7 +3339,16 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                       else a.derivations)
                 for a, tag in zip(args, arg_roles)}.values())
             if defer and not facts and LAZY_ROWS and not any(type(x[1]) is dict for x in arg_rows):
-                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, prop_index, table)
+                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
+                        table, {})
+            if defer and LAZY_ROWS and ROW_FACTS and not any(type(x[1]) is dict for x in arg_rows):
+                lists, derivations = _fact_lists(facts, role_index, prop_index)
+                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
+                        table, derivations)
+        elif defer and not args and LAZY_ROWS and ROW_FACTS:
+            lists, derivations = _fact_lists(facts, role_index, prop_index)
+            return (subject, grounding, [subj_of[r] for r in roles], [], present, lists, prop_index, table,
+                    derivations)
         return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
                                arg_rows=arg_rows, table=table)
     cache_key += ("python",)
@@ -3598,22 +3607,7 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
     result for the row), where ``facts`` leaves them out. With ``table`` (the grounding's, which
     ``prop_index`` numbers the properties of), the row makes its derivations when they are
     first read (:class:`Row`)."""
-    fact_roles: list[int] = []
-    fact_props: list[int] = []
-    fact_vals: list[bool] = []
-    fact_status: list[int] = []
-    derivations: dict[str, Derivation] = {}
-    rank = STATUS_RANK.get
-    for (s, p), d in facts.items():
-        ri = role_index.get(s)
-        pi = prop_index.get(p)
-        if ri is not None and pi is not None:
-            fact_roles.append(ri)
-            fact_props.append(pi)
-            fact_vals.append(d.value)
-            fact_status.append(rank(d.status, -1))
-        if s == "_r":
-            derivations[p] = d
+    (fact_roles, fact_props, fact_vals, fact_status), derivations = _fact_lists(facts, role_index, prop_index)
     subjects = [subj_of[r] for r in roles]
     if table is not None and LAZY_ROWS:
         violations, result = grounding.row_result(
@@ -3630,6 +3624,30 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
                                    STATUS_RANK if arg_rows else None, present)
     row.contradictions = _violation_messages(violations)
     return row
+
+
+def _fact_lists(facts: Mapping[tuple[str, str], Derivation], role_index: Mapping[str, int],
+                prop_index: Mapping[str, int]) -> tuple[tuple[list, list, list, list], dict[str, Derivation]]:
+    """The facts of a row as the kernel takes them (the role and the property of each, its
+    value and the rank of its status, for those it has numbers for), and those about the
+    subject, by property."""
+    fact_roles: list[int] = []
+    fact_props: list[int] = []
+    fact_vals: list[bool] = []
+    fact_status: list[int] = []
+    derivations: dict[str, Derivation] = {}
+    rank = STATUS_RANK.get
+    for (s, p), d in facts.items():
+        ri = role_index.get(s)
+        pi = prop_index.get(p)
+        if ri is not None and pi is not None:
+            fact_roles.append(ri)
+            fact_props.append(pi)
+            fact_vals.append(d.value)
+            fact_status.append(rank(d.status, -1))
+        if s == "_r":
+            derivations[p] = d
+    return (fact_roles, fact_props, fact_vals, fact_status), derivations
 
 
 def _violation_messages(violations: Iterable) -> list[str]:
@@ -3840,8 +3858,10 @@ def expr_spaces(e: Expr) -> list[str]:
     return [s for a in e[1] for s in expr_spaces(a)]
 
 
+@functools.lru_cache(maxsize=1 << 16)
 def parse_expr(text: str) -> Expr:
-    """Parse ``op(a, op(b, c))`` style expressions."""
+    """Parse ``op(a, op(b, c))`` style expressions. (Kept by the text: a build parses the recipe
+    of each example of a study several times, and an expression is not changed.)"""
     tokens = _EXPR_TOKEN_RE.findall(text)
     e, pos = _parse_expr(tokens, 0, text)
     if pos != len(tokens):
@@ -3889,11 +3909,11 @@ def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
     a new or replaced Content starts with a fresh cache."""
     if isinstance(e, str):
         return space_row(c, e, axioms)
-    axioms = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
-    subject = expr_str(e)
-    key = (subject, axioms, "expression")
-    if key in c._rows:
-        return c._rows[key]
+    key = _evaluation_key(c, e, axioms if type(axioms) is tuple else tuple(axioms), _row_memo(c))
+    row = c._rows.get(key)
+    if row is not None:
+        return row
+    subject, axioms, _ = key
     op, args = e
     rows = [evaluate(c, a, axioms) for a in args]
     if any(r.contradictions for r in rows):
@@ -3908,15 +3928,115 @@ def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
     return row
 
 
+def _evaluation_key(c: Content, e: Expr, axioms: tuple[str, ...], memo: dict) -> tuple:
+    """The key of the row of the expression ``e`` (not a space) under ``axioms`` among the
+    content's rows: its text, the closure of the axioms with those its spaces require, and the
+    mark of an expression's row. Kept in ``memo`` (:func:`_row_memo`), as what else the rows
+    are derived with: each example of a study is asked for several times."""
+    asked = ("evaluate", e, axioms)
+    key = memo.get(asked)
+    if key is None:
+        closed = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
+        key = memo[asked] = (expr_str(e), closed, "expression")
+    return key
+
+
 #: Whether :func:`prefetch_rows` derives rows together (``_query.derive_rows``); without it, it
 #: does nothing, and :func:`evaluate` derives each row when it is asked.
 BATCH_ROWS = hasattr(_query, "derive_rows")
+
+#: whether a job of ``_query.derive_rows`` has a place for the facts a row is given
+_ROW_JOB_FACTS = BATCH_ROWS and "facts" in (_query.derive_rows.__doc__ or "")
+
+#: Whether the rows of the spaces are derived together too (:func:`prefetch_space_rows`), each
+#: from its own values and the rows of its arguments; without it, :func:`space_row` derives
+#: each when it is asked (the reference).
+ROW_FACTS = _ROW_JOB_FACTS
 
 #: how many threads derive the rows of a batch (None: one per CPU of the process, eight at most)
 ROW_THREADS: int | None = None
 
 #: the fewest rows that are derived on more than one thread
 _THREADED_ROWS_MIN = 64
+
+
+def _derive_deferred(jobs: Sequence[tuple], threads: int) -> list[Row | None]:
+    """The rows of what :func:`_combine` deferred (``defer``), derived together by the Rust
+    kernel, on several threads where there are many (``_query.derive_rows``): each as
+    :func:`_combine` would have derived it; None for one that cannot be derived (:func:`_combine`
+    says why, when it is asked without ``defer``)."""
+    if not jobs:
+        return []
+    # (an extension that takes no facts is given none: _combine then defers no row with any)
+    results = _query.derive_rows([job[1:6] if _ROW_JOB_FACTS else job[1:5] for job in jobs], len(STATUSES),
+                                 threads if len(jobs) >= _THREADED_ROWS_MIN else 1)
+    rows: list[Row | None] = []
+    for job, result in zip(jobs, results):
+        if result is None:
+            rows.append(None)
+            continue
+        row = Row._of_native(job[0], job[8], result[1], job[6], job[7])
+        row.contradictions = _violation_messages(result[0])
+        rows.append(row)
+    return rows
+
+
+def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
+    """Derive together the rows :func:`space_row` would derive for these spaces (with no axioms
+    but those each requires, and the induced clauses), and keep them as it does:
+    :func:`space_row` then finds them. The spaces that are built from no other are derived at
+    once by the Rust kernel, on several threads, then those built from them, and so on; a row
+    that cannot be derived so is left to :func:`space_row`."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS):
+        return
+    rows = c._rows
+    known = c.spaces
+    # the spaces by depth: a space after those it is built from (one in a cycle, or built
+    # from a space the content lacks a row for, is left out)
+    depth: dict[str, int] = {}
+    for start in spaces:
+        if start in depth or start not in known:
+            continue
+        stack = [(start, iter(known[start].args))]
+        depth[start] = -1  # (being visited)
+        while stack:
+            sid, args = stack[-1]
+            for a in args:
+                if a in known and a not in depth:
+                    depth[a] = -1
+                    stack.append((a, iter(known[a].args)))
+                    break
+            else:
+                stack.pop()
+                below = [depth[a] for a in known[sid].args if a in known]
+                depth[sid] = -2 if any(d < 0 for d in below) else 1 + max(below, default=-1)
+    levels: list[list[str]] = []
+    for sid, d in depth.items():
+        if d >= 0:
+            while len(levels) <= d:
+                levels.append([])
+            levels[d].append(sid)
+    threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    for level in levels:
+        jobs = []
+        for sid in level:
+            try:
+                axioms = tuple(sorted(axiom_closure(c, space_requirements(c, sid))))
+                key = (sid, axioms, True)
+                if key in rows or any("~" + a in axioms for a in axioms if not a.startswith("~")):
+                    continue
+                sp = known[sid]
+                args = [space_row(c, a, axioms) for a in sp.args if a in known]
+                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+            except Exception:  # noqa: BLE001 (space_row raises it where it is asked for the row)
+                continue
+            if type(out) is tuple:
+                jobs.append((key, out))
+            else:
+                rows[key] = out
+        for (key, _), row in zip(jobs, _derive_deferred([job for _, job in jobs], threads)):
+            if row is not None:
+                rows[key] = row
 
 
 def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]]) -> None:
@@ -3928,6 +4048,7 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]])
     if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS):
         return
     rows = c._rows
+    memo = _row_memo(c)
     depth_of: dict[tuple, int] = {}
     order: list[tuple] = []  # the nodes to derive: (key, expression, axioms, keys of the arguments)
     levels: list[list[int]] = []  # per depth: the indices of its nodes in ``order``
@@ -3936,8 +4057,8 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]])
         if isinstance(e, str):
             space_row(c, e, axioms)
             return 0, None
-        axioms = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
-        key = (expr_str(e), axioms, "expression")
+        key = _evaluation_key(c, e, axioms, memo)
+        axioms = key[1]
         depth = depth_of.get(key)
         if depth is None:
             if key in rows:
@@ -3984,13 +4105,9 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]])
                         done[key] = out
             except Exception:  # noqa: BLE001
                 continue
-        if jobs:
-            results = _query.derive_rows([job[1:5] for _, job in jobs], len(STATUSES),
-                                         threads if len(jobs) >= _THREADED_ROWS_MIN else 1)
-            for (key, job), result in zip(jobs, results):
-                if result is not None:
-                    row = done[key] = Row._of_native(job[0], {}, result[1], job[5], job[6])
-                    row.contradictions = _violation_messages(result[0])
+        for key, row in zip([key for key, _ in jobs], _derive_deferred([job for _, job in jobs], threads)):
+            if row is not None:
+                done[key] = row
     # (kept in the order evaluate keeps them: an expression after those it is built from)
     for key, *_ in order:
         row = done.get(key)

@@ -9,6 +9,7 @@ type whose template reads only its view can be rendered natively.
 
 from __future__ import annotations
 
+import operator
 from typing import TYPE_CHECKING, Any
 
 from markupsafe import Markup, escape
@@ -32,6 +33,10 @@ _AWARD_FIELDS = (
 )
 
 
+_entry_fields = operator.attrgetter(*_ENTRY_FIELDS)
+_award_fields = operator.attrgetter(*_AWARD_FIELDS)
+
+
 def _problem_link(e: OpenProblemEntry) -> dict[str, Any]:
     """What a link to another catalogue problem shows."""
     return {"id": e.id, "title": e.title, "page_path": e.page_path, "status": e.status,
@@ -46,12 +51,12 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
     assert cat is not None
 
     def award(a: SolutionRecord) -> dict[str, Any]:
-        out = {k: getattr(a, k) for k in _AWARD_FIELDS}
+        out = dict(zip(_AWARD_FIELDS, _award_fields(a)))
         out["lean_href"] = site.catalogue_solution_lean_href(a, root)
         out["award_points"] = None if a.points_waived else p.award_points(a)
         return out
 
-    view: dict[str, Any] = {k: getattr(p, k) for k in _ENTRY_FIELDS}
+    view: dict[str, Any] = dict(zip(_ENTRY_FIELDS, _entry_fields(p)))
     prev_e, next_e = site.catalogue_neighbours(p)
     parent = cat.follow_up_parent(p)
     view.update(
@@ -140,6 +145,22 @@ _CITED_HEADINGS = {"space": "Cited on space pages", "theorem": "Cited in proofs 
                    "other": "Cited elsewhere"}
 
 
+def _derived_cited(site: Site, cells: Any, rid: str) -> list[str]:
+    """Where the values the theorem gives are, of the places that cite it (for
+    ``Site.citations`` to leave out): a place that cites it from a space's page says which
+    space, so the values on the other spaces' pages are not asked for."""
+    places = site._citations.get(("theorem", rid))
+    if not places:
+        return []
+    on = {x.space for x in places if x.space is not None}
+    if not on:
+        return []
+    spaces, href = site.c.spaces, site.href
+    if all(s in spaces for s in on):
+        return [href("space", s, f"p-{p}") for s, p in cells.derived_places(rid) if s in on]
+    return [href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
+
+
 def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
     """The view of a theorem's page (``theorem.html``)."""
     t = site.c.theorems[rid]
@@ -165,8 +186,7 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         # (the cell table has the values the theorem gives; where they are is for the places
         # that cite the theorem to leave out)
         derived_cells = ()
-        derived_hrefs = ([href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
-                         if site.theorem_cited(rid) else [])
+        derived_hrefs = _derived_cited(site, cells, rid)
     impossible = []
     for sid, xs in site.theorem_impossible(rid):
         study = site.studies[sid]
@@ -218,7 +238,7 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         "title_text": site.plain("theorem", rid),
         "name": site.name("theorem", rid),
         "statement": site.statement_html(t, root) if t.kind != "general" else None,
-        "see_lean": site.see_lean("theorem", rid, root) if site.lean_href("theorem", rid, root) else None,
+        "see_lean": site.see_lean("theorem", rid, root) or None,
         "status": draft(t.status) if t.status != "lean" else None,
         "axioms": [axiom(a, root) for a in t.axioms],
         "construction": link("operator", t.operator, root) if t.kind == "transfer" else None,
@@ -409,9 +429,23 @@ _SLOTS: tuple[Any, ...] = (
     lambda site, s, _, flag, root: site.arg_subject_link(s, root),  # ARG_LINK
     lambda site, t, _, flag, root: _step_head(site, t, root),  # STEP_HEAD
     lambda site, s, p, flag, root: _asked(site, site.cell[(s, p)].problem, root),  # ASKED
-    lambda site, s, p, flag, root: "".join([make() for _, make in  # CONDITIONS
-                                            _conditions(site, site.cell[(s, p)], root, bool(site.drafts))]),
+    lambda site, s, p, flag, root: _conditions_html(site, s, p, root),  # CONDITIONS
 )
+
+
+def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
+    """The side conditions of the last step of a derived value, as items (:func:`_conditions`):
+    an item is the same wherever what it is made from is, so each is made once."""
+    held = site.__dict__.get("_view_conditions")
+    if held is None:
+        held = site.__dict__["_view_conditions"] = {}
+    out = []
+    for key, make in _conditions(site, site.cell[(sid, pid)], root, bool(site.drafts)):
+        item = held.get(key)
+        if item is None:
+            item = held[key] = make()
+        out.append(item)
+    return "".join(out)
 
 
 class _CellHost:
@@ -720,8 +754,9 @@ class _SpaceCells:
             return self._cases(cell, v)
         if d is None or not d.asserted:
             return None
-        lean = (f' {site.see_lean("value", f"{sid}/{p}", root)}' if site.lean_href("value", f"{sid}/{p}", root)
-                else "")
+        lean = site.see_lean("value", f"{sid}/{p}", root)
+        if lean:
+            lean = f" {lean}"
         if d.family:
             fv = site.family_of_value(d.family)
             when = f" when {site.when_html(fv.family, fv.when)}" if fv.when else ""
@@ -752,6 +787,68 @@ class _SpaceCells:
         return out
 
 
+#: Whether the rows of a space's cardinal functions are made here (:func:`_cardinal_row`) and not
+#: by the macro ``value_row`` of ``_cardinal_macros.html``, its reference
+#: (``tests/test_native_site.py`` compares them).
+CARDINAL_ROWS = True
+
+
+def _cardinal_proof(site: Site, root: str, name: str, label: Any) -> str:
+    """The macro ``proof`` of ``_cardinal_macros.html``: a label linked to a Lean declaration."""
+    held = site.__dict__.get("_view_cardinal_proofs")
+    if held is None:
+        held = site.__dict__["_view_cardinal_proofs"] = {}
+    key = (root, name, label)
+    out = held.get(key)
+    if out is None:
+        href = site.lean_resolver(root)(name, "", ()) if site.lean_modules else None
+        out = held[key] = (f'<a href="{escape(href)}" title="{escape(name)}">{escape(label)}</a>' if href
+                           else str(escape(label)))
+    return out
+
+
+def _cardinal_row(site: Site, sid: str, a: str, k: str, v: Any, raw: Any, root: str) -> str:
+    """One row of the table of a space's cardinal functions (the macro ``value_row``)."""
+    ct = site.cardinals
+    e = escape
+    functions, symbols = ct.functions, ct.symbols
+    if k in functions:
+        name = e(functions[k].name)
+        head = f'<a href="{e(root)}cardinals/{e(k)}.html" title="{name}">{name}</a>'
+    else:
+        head = e(symbols[k])
+    witness = (sid, k) in ct.witness
+    out = [(f'      <tr id="{e(a)}cardinal-{e(k)}"><th scope="row">{head} <span class="item-note">{e(symbols[k])}</span>'
+            f'</th>\n      <td>{e(v.label(k))}{" <small>(example only)</small>" if witness else ""}')]
+    if (sid, k) in ct.ch:
+        out.append(f'<br>Under {site.axiom_literal_html("ch", root)} the value is ℵ₁'
+                   f'{" for this example" if witness else ""}.')
+    out.append("</td>\n")
+    if raw:
+        out.append(f"<td>{e(v.label(k) if raw.values[k] is None else raw.values[k])}</td>")
+    out.append("      <td>\n")
+    if v.domain and (sid, "t1") in ct.used:
+        out.append(f'<a href="#{e(a)}p-t1">Fails T₁</a>')
+    trail = v.proof
+    axioms, facts, results = trail.axioms, trail.facts, trail.results
+    for i, x in enumerate(axioms):
+        out.append(str(site.axiom_literal_html(x, root)))
+        if facts or i < len(axioms) - 1:
+            out.append(", ")
+    for i, lit in enumerate(facts):
+        pid = lit.lstrip("~")
+        out.append(f'          <a href="#{e(a)}p-{e(pid)}">{"¬" if lit.startswith("~") else ""}'
+                   f'{e(site.name("property", pid))}</a>{", " if i < len(facts) - 1 else ""}')
+    if results:
+        if facts or axioms:
+            out.append("<br>")
+        explanations = ct.explanations
+        out.append(" · ".join([_cardinal_proof(site, root, name, explanations.get(name, "Direct computation"))
+                               for name in results]))
+    out.append("      </td></tr>\n")
+    return "".join(out)
+
+
 def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> dict[str, Any]:
     """A space's cardinal functions (``_cardinal_values.html``)."""
     ct = site.cardinals
@@ -759,18 +856,29 @@ def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> di
     get, add = table.numbers.get, table.add
     raw = ct.unfloored.get(sid)
     t1 = (sid, "t1") in ct.used
-    module = None
     ids = []
     for k, value in ct.profiles[sid].values.items():
         key = ("cardinal", a, root, k, value, raw is not None, raw.values[k] if raw else None, (sid, k) in ct.ch,
                (sid, k) in ct.witness, bool(value.domain) and t1)
         n = get(key)
         if n is None:
-            module = module or macros(site, "_cardinal_macros.html", root)
-            n = add(key, module.value_row(sid, a, k, value, raw))
+            if CARDINAL_ROWS:
+                n = add(key, _cardinal_row(site, sid, a, k, value, raw, root))
+            else:
+                n = add(key, macros(site, "_cardinal_macros.html", root).value_row(sid, a, k, value, raw))
         ids.append(n)
-    module = module or macros(site, "_cardinal_macros.html", root)
-    return {"raw": bool(raw), "rows": Pieces(table, ids), "tail": Markup(module.values_tail(sid, member, a, raw))}
+    if CARDINAL_ROWS and not (ct.relative[sid] or sid in ct.finite or sid in _CARDINAL_TAILS
+                              or ct.questions.get(sid)):
+        # (nothing follows the table of most spaces: what the macro gives then is made once)
+        tail = _held(site, ("cardinal-tail", root),
+                     lambda: macros(site, "_cardinal_macros.html", root).values_tail(sid, member, a, raw))
+    else:
+        tail = Markup(macros(site, "_cardinal_macros.html", root).values_tail(sid, member, a, raw))
+    return {"raw": bool(raw), "rows": Pieces(table, ids), "tail": tail}
+
+
+#: the spaces whose cardinal functions the macro ``values_tail`` has a note of its own for
+_CARDINAL_TAILS = frozenset({"tight-novak", "double-tight-novak"})
 
 
 def space_view(site: Site, sid: str, root: str) -> dict[str, Any]:
@@ -1364,10 +1472,21 @@ def problems_domain_view(site: Site, domain: str, root: str) -> dict[str, Any]:
     label = cat.domain_labels[domain]
     open_n = sum(1 for p in items if not p.is_solved)
     r = escape(root)
+    # (most of what a row shows is one of a few words: each is escaped once)
+    escaped: dict[Any, str] = {}
+
+    def e(x: Any) -> str:
+        out = escaped.get(x)
+        if out is None:
+            out = escaped[x] = str(escape(x))
+        return out
+
     rows = []
     for p in items:
-        pid, tier, href = escape(p.id), escape(p.tier), escape(p.page_path)
+        pid, tier, href = escape(p.id), e(p.tier), escape(p.page_path)
         authors = p.origin_authors
+        title, difficulty, logical_type, provenance, status = p.title, p.difficulty, p.logical_type, \
+            p.provenance_label, p.status
         merged = ""
         if p.is_merged:
             merged = (f' <a href="{r}{escape(cat.by_id[p.survivor].page_path)}">'
@@ -1376,17 +1495,17 @@ def problems_domain_view(site: Site, domain: str, root: str) -> dict[str, Any]:
         by = (f'<span class="op-authors"> — {escape(", ".join([str(a) for a in authors]))}</span>' if authors
               else "")
         rows.append(
-            f'      <tr data-filter="{pid} | {escape(p.title)} | {escape(notation_text(p.title))} | Tier {tier} | '
-            f'{escape(p.difficulty)} | {escape(p.logical_type)} | {escape(p.provenance_label)} | '
+            f'      <tr data-filter="{pid} | {escape(title)} | {escape(notation_text(title))} | Tier {tier} | '
+            f'{e(difficulty)} | {e(logical_type)} | {e(provenance)} | '
             f'{escape(" ".join([str(a) for a in authors]))} | {escape(p.short_lean_name)}">\n'
             f'        <td class="op-cell-id"><a href="{r}{href}"><code>{pid}</code></a></td>\n'
-            f'        <td><span class="op-pill op-pill-tier op-tier-{escape(str(p.tier).lower())}">{tier}</span></td>\n'
-            f'        <td>{escape(p.difficulty if p.difficulty != "unknown" else "Unrated")}</td>\n'
+            f'        <td><span class="op-pill op-pill-tier op-tier-{e(str(p.tier).lower())}">{tier}</span></td>\n'
+            f'        <td>{e(difficulty if difficulty != "unknown" else "Unrated")}</td>\n'
             f'        <td>{"waived" if p.points_waived else escape(p.points)}{half}</td>\n'
-            f'        <td><a href="{r}{href}">{notation_html(p.title)}</a>{by}</td>\n'
-            f'        <td><span class="op-pill op-pill-type">{escape(p.logical_type)}</span></td>\n'
-            f'        <td>{escape(p.provenance_label)}</td>\n'
-            f'        <td><span class="op-pill op-pill-status op-status-{escape(p.status)}">{escape(p.status_label)}</span>'
+            f'        <td><a href="{r}{href}">{notation_html(title)}</a>{by}</td>\n'
+            f'        <td><span class="op-pill op-pill-type">{e(logical_type)}</span></td>\n'
+            f'        <td>{e(provenance)}</td>\n'
+            f'        <td><span class="op-pill op-pill-status op-status-{e(status)}">{e(p.status_label)}</span>'
             f'{merged}</td>\n'
             f'      </tr>\n')
     return {

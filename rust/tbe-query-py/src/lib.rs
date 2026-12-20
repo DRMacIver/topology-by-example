@@ -2,7 +2,9 @@
 
 mod cardinals;
 mod grid;
+mod kbdata;
 mod kernels;
+mod links;
 mod piprover;
 mod site;
 mod site_cells;
@@ -337,12 +339,17 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
+    m.add_class::<kbdata::PyLeanIndex>()?;
+    m.add_function(wrap_pyfunction!(kbdata::grid_rows, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyPageRenderer>()?;
     m.add_class::<site_cells::PyCellTable>()?;
     m.add_class::<site_cells::PyCellMarkup>()?;
     m.add_class::<site_cells::PyExampleTable>()?;
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
+    m.add_function(wrap_pyfunction!(links::content_links, m)?)?;
     m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
     m.add_class::<site::PyNotationText>()?;
     m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;

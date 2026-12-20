@@ -45,6 +45,7 @@ import os
 import pickle
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -900,33 +901,61 @@ def _load_module(job: tuple[Path, str, str, Collection[str] | None], data: bytes
     return module
 
 
+#: a file changed this recently (ns) is read whatever its time and size were when last read: a
+#: second change within the clock's step would show the same ones
+_STAT_SETTLE_NS = 2_000_000_000
+
+
 def _load_modules_cached(jobs: list[tuple[Path, str, str, Collection[str] | None]], cache: Path) -> list[Module]:
     """``[_load_module(job) for job in jobs]``, taking from the file ``cache`` the modules whose
     source (and name, and place, and endpoints) it has parsed before with this parser, and
-    writing it again if it lacked any. A module is a function of exactly those."""
+    writing it again if it lacked any. A module is a function of exactly those.
+
+    The cache also keeps, by path, the size, modification time and digest of each file when it
+    was read (a stat cache, as the build's fingerprints have: ``tbe_kernels::fingerprint``): a
+    file with the same size and time is taken to have the same bytes, and is not read (175 MB of
+    them, and their digests, otherwise, for a library that has not changed)."""
     parser = hashlib.sha256(Path(__file__).read_bytes() + sys.version.encode()).hexdigest()
-    sources = [job[0].read_bytes() for job in jobs]
-    keys = [(name, repo_rel, hashlib.sha256(data).hexdigest(), None if endpoints is None else tuple(endpoints))
-            for (_, name, repo_rel, endpoints), data in zip(jobs, sources)]
     cached: dict = {}
+    stats: dict[str, tuple[int, int, str]] = {}
     try:
         with cache.open("rb") as f:
             stored = pickle.load(f)
         if stored.get("parser") == parser:
             cached = stored["modules"]
+            stats = stored.get("stats") or {}
     except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ImportError, IndexError, KeyError,
             TypeError, ValueError):
         cached = {}
+        stats = {}
+    sources: list[bytes | None] = []
+    keys = []
+    seen: dict[str, tuple[int, int, str]] = {}
+    settled = time.time_ns() - _STAT_SETTLE_NS
+    for path, name, repo_rel, endpoints in jobs:
+        where = str(path)
+        st = os.stat(path)
+        known = stats.get(where)
+        if known is not None and known[0] == st.st_size and known[1] == st.st_mtime_ns:
+            data, digest = None, known[2]
+        else:
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+        if st.st_mtime_ns < settled:
+            seen[where] = (st.st_size, st.st_mtime_ns, digest)
+        sources.append(data)
+        keys.append((name, repo_rel, digest, None if endpoints is None else tuple(endpoints)))
     out: list[Module | None] = [cached.get(key) for key in keys]
     todo = [i for i, m in enumerate(out) if m is None]
-    if todo:
-        for i in todo:
-            out[i] = _load_module(jobs[i], sources[i])
+    for i in todo:
+        out[i] = _load_module(jobs[i], sources[i])
+    if todo or seen != stats:
         try:
             cache.parent.mkdir(parents=True, exist_ok=True)
             tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
             with tmp.open("wb") as f:  # before the caller changes the modules
-                pickle.dump({"parser": parser, "modules": dict(zip(keys, out))}, f, pickle.HIGHEST_PROTOCOL)
+                pickle.dump({"parser": parser, "modules": dict(zip(keys, out)), "stats": seen}, f,
+                            pickle.HIGHEST_PROTOCOL)
             os.replace(tmp, cache)
         except OSError:
             pass

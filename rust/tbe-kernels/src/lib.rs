@@ -8,11 +8,13 @@ pub mod cosets;
 pub mod fingerprint;
 pub mod frontmatter;
 pub mod htmlscan;
+pub mod kbindex;
 pub mod leanhl;
 #[cfg(test)]
 mod leanhl_ref;
 pub mod leanscan;
 pub mod md;
+pub mod mdlinks;
 pub mod propagate;
 pub mod readertext;
 pub mod rewrite;

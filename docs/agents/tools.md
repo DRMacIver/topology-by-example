@@ -413,7 +413,27 @@ a module flag, and is what the tests compare the kernel with:
   (the kernel's part of the studies, 1.2 s, runs on all CPUs); it saves no CPU time, and little
   when the model's other processes already occupy the CPUs. `tests/test_content.py` compares
   prefetched rows with rows derived alone, on the fixture and (integration) on a sample of the
-  real recipes.
+  real recipes. The rows of the spaces themselves are derived the same way
+  (`content.prefetch_space_rows`, flag `content.ROW_FACTS`; reference: `content.space_row`):
+  a job of `derive_rows` may carry the facts a row is given (a space's own values, as the four
+  lists of `Grounding.row_result`), so the spaces built from no other are one batch, those
+  built from them the next, and `space_row` then finds each row. The site's model does this
+  before it starts its other processes (0.73 s → 0.38 s of wall time for the 1,515 rows in
+  ZFC, measured with their derivations made).
+- **The key of an expression's row** (`content._evaluation_key`) is kept with what else the
+  rows are derived with (`content._row_memo`, emptied with the rows): the closure of its axioms
+  with those its spaces require, and its text, which `evaluate` and `prefetch_rows` asked
+  several times for each example of a study. `content.parse_expr` keeps what it parsed
+  (`functools.lru_cache`).
+- **The links of the content's bodies** (`_query.content_links`, `tbe_kernels::mdlinks`;
+  reference: `Renderer.content_links`, `site/render.py`). The reference's fast path, the inline
+  links of a text with no code, no reference link and no escaped bracket, whose targets are
+  made relative to the content root (`posixpath.normpath`), is done for every body at once, on
+  scoped threads; a body outside that path (or whose file is a symbolic link, or whose
+  mathematics is malformed) is given back as None and read by the reference
+  (`Site._body_links`). The expression of the reference is matched by hand (it has no part
+  with a second way to match but the two the module notes); `cargo test -p tbe-kernels mdlinks`
+  has its cases.
 - **π-Base's deductions** (`PiBase.deduce`, `PiBase.refute`, flag `pibase.NATIVE_PROVER`;
   reference `pibase.Prover`). `_query.PiProver` (`tbe_kernels::piprover`) holds the theorems of a
   snapshot with their formulas numbered (`pibase._NativeProver`, made again when the snapshot's
@@ -506,6 +526,39 @@ a module flag, and is what the tests compare the kernel with:
   not interrupt a kernel call; it ends right after it. Compared in
   `tests/test_finite_t0_group_certificates.py`, `tests/test_finite_t0_reduce.py` and
   `tests/test_finite_t0_rules_groups.py` on random presentations.
+
+- **The query data and the site's data files** (`query_kb.compile_kb`, `Site.write_data`,
+  `Site.grid_client_data`; flag: the environment variable `TBX_KB_REFERENCE=1` selects the
+  references, `content_lean.kb_reference`). Four kernels, each of which declines what it cannot
+  reproduce (the reference then answers):
+  - `_query.LeanIndex` (`tbe_kernels::kbindex`) holds the index of the hand-written Lean
+    library (`content_lean.native_index`: declarations, imports, instance modules, theorem
+    signatures and companion space modules, each module scanned by `leanscan`) and answers
+    `resolve` (the modules a Lean expression needs; reference `query_kb._python_mod_resolver`),
+    `mods` and `sig` without Python tables being made; `content_lean._hand_written_index`
+    builds its tables from it when a tool asks for them (reference `_scan_hand_written`). For
+    the repository's own library each module's scan is kept in `work/site-cache/lean-index.bin`
+    by the file's modification time and size, so a build reads only new and changed files
+    (0.07 s instead of 0.9 s for 2,719 modules; without the cache the files are scanned on up
+    to eight threads of the call's own). `resolve` returns None for a text with a letter or
+    digit outside ASCII directly before a name, where Python's `\b` decides.
+  - `_query.kb_row_props` is the loop over each row's derivations (the true and the false
+    properties of a space); `_query.grid_rows` is the grid's loop over every cell (the letters
+    of each space's row, its independent and its expected columns).
+  - `_query.json_dumps` writes the text of `json.dumps` (key order, separators, escapes;
+    `float.__repr__` for floats) for dicts with string keys, lists, tuples, strings, integers,
+    finite floats, booleans and None, with the escapes of `site.build.json_script` on request,
+    and returns None for anything else.
+  The catalogue's statements are taken apart once (`query_kb._problem_shapes`: what of the
+  profile extraction does not depend on the content; a content then only looks the parts up),
+  and the shapes are kept in `work/query_kb_cache/shapes_<digest>.json`, named by a digest of
+  the catalogue, the Lean files it names and `query_kb.py`. The solution files and the
+  catalogue that `open_problems` has read are not read again when unchanged
+  (`open_problems.solution_closes`, `read_catalogue_json_digest`). `TBX_SITE_CACHE=0` turns
+  both kept files off. Compared in `tests/test_query_engine.py`: the full query data of the real
+  content, bytes equal (`test_query_data_kernels_match_reference`), the index and `resolve` on
+  a small library, the JSON writer against `json.dumps`, and the grid's rows on the fixture
+  content.
 
 The site's other native parts (Markdown, Lean highlighting, the catalogue's notation, the TeX
 lint's acceptor, the page renderers) are described under "Native rendering" in

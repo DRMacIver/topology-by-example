@@ -356,19 +356,27 @@ impl Gathered<'_> {
     }
 }
 
+/// The facts a row is given, as the parallel lists of `Grounding.row_result`: the role and the
+/// property of each, its value and the rank of its status.
+type FactLists = (Vec<u32>, Vec<u32>, Vec<bool>, Vec<i8>);
+
 /// A row to derive (`derive_rows`): its grounding, the subject of each role, the rows of its
-/// arguments as (role, result) and the conditional clauses that apply.
+/// arguments as (role, result), the conditional clauses that apply and the facts it is given,
+/// if any.
 type RowJob<'py> = (
     Bound<'py, PyGrounding>,
     Vec<Bound<'py, PyAny>>,
     Vec<(usize, Bound<'py, PyAny>)>,
     Option<Bound<'py, PyPresent>>,
+    Option<FactLists>,
 );
 
 /// Derive many rows at once, each as ``Grounding.row_result`` derives it from the rows of its
-/// arguments alone (``jobs``: ``(grounding, subjects, arg_rows, present)``, the rows results of
-/// rows of the same table): ``(violations, result)`` for each, in order, or None for a row whose
-/// derivation uses a status outside the ``n_statuses`` known ones.
+/// arguments and the facts it is given (``jobs``: ``(grounding, subjects, arg_rows, present,
+/// facts)``, the rows results of rows of the same table, the facts None or the four lists
+/// ``fact_roles``, ``fact_props``, ``fact_vals`` and ``fact_status``): ``(violations, result)``
+/// for each, in order, or None for a row whose derivation uses a status outside the
+/// ``n_statuses`` known ones.
 ///
 /// The rows are propagated on ``threads`` threads (at most one per row), which live for the
 /// call only, without the interpreter's lock: a build derives thousands of rows that do not
@@ -376,7 +384,7 @@ type RowJob<'py> = (
 #[pyfunction]
 pub fn derive_rows<'py>(
     py: Python<'py>,
-    jobs: Vec<RowJob<'py>>,
+    mut jobs: Vec<RowJob<'py>>,
     n_statuses: usize,
     threads: usize,
 ) -> PyResult<Vec<Option<(Vec<Violation>, PyRowResult)>>> {
@@ -384,16 +392,19 @@ pub fn derive_rows<'py>(
     let mut gathered = Vec::with_capacity(jobs.len());
     let mut subjects = Vec::with_capacity(jobs.len());
     let mut arg_rows = Vec::with_capacity(jobs.len());
-    for (_, names, rows, _) in &jobs {
+    let mut given = Vec::with_capacity(jobs.len());
+    for (_, names, rows, _, facts) in &mut jobs {
         if rows.iter().any(|(_, row)| !row.is_instance_of::<PyRowResult>()) {
             return Err(PyValueError::new_err("the rows of the arguments are to be results"));
         }
         subjects.push(names.clone());
         arg_rows.push(ArgRows { rows: Some(rows.clone()), prop_index: None, status_rank: None, statuses: &[], slots: None });
+        given.push(facts.take().map(|(roles, props, vals, status)| Facts { roles, props, vals, status }));
     }
-    for (i, (grounding, _, _, present)) in jobs.iter().enumerate() {
+    for (i, (grounding, _, _, present, _)) in jobs.iter().enumerate() {
         let present = present.as_ref().map(|p| p.get());
-        gathered.push(grounding.get().gather(py, &subjects[i], &none, &arg_rows[i], present)?);
+        let facts = given[i].as_ref().unwrap_or(&none);
+        gathered.push(grounding.get().gather(py, &subjects[i], facts, &arg_rows[i], present)?);
     }
     let sets: Vec<&tbe_kernels::propagate::ClauseSet> =
         jobs.iter().map(|(grounding, ..)| &grounding.get().inner.clause_set).collect();

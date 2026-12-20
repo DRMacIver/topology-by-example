@@ -224,6 +224,48 @@ pub struct PyViewBatch {
     batch: Mutex<Option<tbe_site::pages::Batch>>,
 }
 
+/// The characters beyond ASCII met in the strings of a batch of views: a bit for each (a view
+/// has long texts, and the same few characters over and over).
+struct CharSet {
+    bits: Vec<u64>,
+    found: Vec<char>,
+}
+
+impl Default for CharSet {
+    fn default() -> Self {
+        CharSet { bits: vec![0; 0x110000 / 64], found: Vec::new() }
+    }
+}
+
+impl CharSet {
+    fn note(&mut self, text: &str) {
+        let bytes = text.as_bytes();
+        let mut i = 0;
+        while i < bytes.len() {
+            // (eight ASCII characters at a time: most of a long text)
+            while let Some(word) = bytes.get(i..i + 8) {
+                if u64::from_ne_bytes(word.try_into().expect("eight bytes")) & 0x8080_8080_8080_8080 != 0 {
+                    break;
+                }
+                i += 8;
+            }
+            let Some(&b) = bytes.get(i) else { break };
+            if b < 0x80 {
+                i += 1;
+                continue;
+            }
+            let n = if b >= 0xF0 { 4 } else if b >= 0xE0 { 3 } else { 2 };
+            let c = text[i..i + n].chars().next().expect("a character starts here");
+            let (word, bit) = (c as usize / 64, 1u64 << (c as usize % 64));
+            if self.bits[word] & bit == 0 {
+                self.bits[word] |= bit;
+                self.found.push(c);
+            }
+            i += n;
+        }
+    }
+}
+
 /// What the conversion of views needs of Python: the classes it tells apart.
 struct ViewTypes<'py> {
     markup: Bound<'py, PyAny>,
@@ -231,32 +273,34 @@ struct ViewTypes<'py> {
     ids: Bound<'py, PyString>,
     strings: tbe_site::pages::Strings,
     /// the characters beyond ASCII in the strings
-    chars: rustc_hash::FxHashSet<char>,
-    /// the keys of the dictionaries, by the address of their string
-    keys: rustc_hash::FxHashMap<usize, Arc<str>>,
+    chars: CharSet,
+    /// the keys of the dictionaries, by the address of their string (which is kept, so that the
+    /// address stays its own for as long as this is used)
+    keys: rustc_hash::FxHashMap<usize, (Arc<str>, Py<PyAny>)>,
 }
 
 impl ViewTypes<'_> {
     fn string<'a>(&mut self, s: &'a Bound<'_, PyString>) -> PyResult<&'a str> {
         let text = s.to_str()?;
-        if !text.is_ascii() {
-            self.chars.extend(text.chars().filter(|c| !c.is_ascii()));
-        }
+        self.chars.note(text);
         Ok(text)
     }
 
     /// A key of a dictionary (the same string object is the key of many: its text is kept once).
     fn key(&mut self, k: &Bound<'_, PyAny>) -> PyResult<Arc<str>> {
         let id = k.as_ptr() as usize;
-        if let Some(known) = self.keys.get(&id) {
+        if let Some((known, _)) = self.keys.get(&id) {
             return Ok(known.clone());
         }
         let text: Arc<str> = match k.cast::<PyString>() {
             Ok(k) => Arc::from(self.string(k)?),
             Err(_) => Arc::from(k.str()?.to_str()?),
         };
-        // (the dictionaries of the views keep their keys alive for as long as this is used)
-        self.keys.insert(id, text.clone());
+        // (the keys of the views are the few names their makers write; a view with keys of its
+        // own, by the thousand, has them converted each time)
+        if self.keys.len() < 4096 {
+            self.keys.insert(id, (text.clone(), k.clone().unbind()));
+        }
         Ok(text)
     }
 
@@ -392,17 +436,16 @@ impl PyPageRenderer {
         let mut out = Vec::with_capacity(pages.len());
         for page in pages.iter() {
             let (path, template, context): (String, String, Bound<'_, PyDict>) = page.extract()?;
-            types.chars.extend(path.chars().filter(|c| !c.is_ascii()));
+            types.chars.note(&path);
             let mut ctx = BTreeMap::new();
             for (k, v) in context.iter() {
                 ctx.insert(k.extract::<String>()?, types.value(&v)?);
             }
-            types.keys.clear(); // (a later page's keys may be new strings at these addresses)
             out.push(tbe_site::pages::Page { path, template, context: ctx });
         }
         let mut chars = rustc_hash::FxHashMap::default();
         let mut buf = [0u8; 4];
-        for c in types.chars {
+        for c in types.chars.found {
             if self.renderer.knows_char(c) {
                 continue;
             }
@@ -569,6 +612,59 @@ pub fn extract_math(
 /// directory at that depth (target as written to the start of its `<a>` tag) and a function
 /// that resolves any other, in the order of the text (it gives the start of the tag, or `None`
 /// for a link to what the build does not list, and raises for one that leads nowhere).
+/// The links of the bodies of a build that lead to content pages, resolved already
+/// (`render.Renderer._links`): the directory the links of this body start from, the content
+/// root with its closing `/`, and the start of the `<a>` tag of each content file that a body
+/// on a page at this depth has linked to, by the file's path below the content root.
+struct Pages<'py> {
+    base: String,
+    inside: String,
+    starts: Bound<'py, PyDict>,
+}
+
+impl<'py> Pages<'py> {
+    /// The start of the tag of the link `href`, if it leads (as `Renderer._resolver` works it
+    /// out) to a content file whose link is resolved already; `None` leaves it to the builder.
+    fn start(&self, href: &str) -> PyResult<Option<Bound<'py, PyAny>>> {
+        let bytes = href.as_bytes();
+        if href.is_empty() || href.contains('#') || href.starts_with('/') || href.contains("@@TBXMATH") {
+            return Ok(None);
+        }
+        // (an absolute URL: `^[a-z][a-z0-9+.-]*:`)
+        if bytes[0].is_ascii_lowercase() {
+            let scheme = bytes
+                .iter()
+                .position(|b| !(b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'+' | b'.' | b'-')));
+            if scheme.is_some_and(|i| bytes[i] == b':') {
+                return Ok(None);
+            }
+        }
+        if !self.base.starts_with('/') || self.base.starts_with("//") {
+            return Ok(None);
+        }
+        // `posixpath.normpath(posixpath.join(base, href))`
+        let mut parts: Vec<&str> = Vec::new();
+        for part in self.base.split('/').chain(href.split('/')) {
+            match part {
+                "" | "." => {}
+                ".." => {
+                    parts.pop();
+                }
+                _ => parts.push(part),
+            }
+        }
+        let mut name = String::with_capacity(self.base.len() + href.len() + 1);
+        for part in &parts {
+            name.push('/');
+            name.push_str(part);
+        }
+        match name.strip_prefix(self.inside.as_str()) {
+            Some(rel) => self.starts.get_item(rel),
+            None => Ok(None),
+        }
+    }
+}
+
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
 pub fn body_html<'py>(
@@ -596,7 +692,7 @@ pub fn body_html<'py>(
     if html.contains(LINK_OPEN) {
         // LINK_OPEN target LINK_SEP text LINK_OPEN LINK_SEP, one after another
         let mut out = String::with_capacity(html.len() + 64);
-        let mut held: Option<(Bound<'py, PyDict>, Bound<'py, PyAny>)> = None;
+        let mut held: Option<(Bound<'py, PyDict>, Bound<'py, PyAny>, Option<Pages<'py>>)> = None;
         let mut rest = html.as_str();
         while let Some(at) = rest.find(LINK_OPEN) {
             out.push_str(&rest[..at]);
@@ -610,12 +706,26 @@ pub fn body_html<'py>(
             let (target, inner) = (&link[..sep], &link[sep + 1..end]);
             if held.is_none() {
                 let pair = links.call1((source, root, place))?;
-                held = Some((pair.get_item(0)?.cast_into()?, pair.get_item(1)?));
+                let pages = match pair.len()? {
+                    5 => Some(Pages {
+                        base: pair.get_item(2)?.extract()?,
+                        inside: pair.get_item(3)?.extract()?,
+                        starts: pair.get_item(4)?.cast_into()?,
+                    }),
+                    _ => None,
+                };
+                held = Some((pair.get_item(0)?.cast_into()?, pair.get_item(1)?, pages));
             }
-            let (known, resolve) = held.as_ref().expect("asked above");
+            let (known, resolve, pages) = held.as_ref().expect("asked above");
             let start = match known.get_item(target)? {
                 Some(start) => start,
-                None => resolve.call1((target,))?,
+                None => match pages.as_ref().map(|p| p.start(target)).transpose()?.flatten() {
+                    Some(start) => {
+                        known.set_item(target, &start)?;
+                        start
+                    }
+                    None => resolve.call1((target,))?,
+                },
             };
             if start.is_none() {
                 out.push_str("<span class=\"excluded-ref\">");

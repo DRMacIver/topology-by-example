@@ -568,6 +568,164 @@ def test_cell_markup_matches_python_builders(tmp_path, drafts):
     assert compared > (60 if drafts else 20)
 
 
+def _conditional_site(tmp_path, drafts=True):
+    """A builder of the fixture with an axiom, a secondary property and an open problem."""
+    import shutil
+    from pathlib import Path
+
+    import study_fixtures
+
+    from topology_by_example.content import load_content
+    from topology_by_example.site import SiteConfig
+    from topology_by_example.site.build import Site, Sources
+
+    content = tmp_path / "conditional-content"
+    shutil.copytree(Path(__file__).parent / "fixtures" / "content", content)
+    study_fixtures.conditional_study(content)
+    return Site(load_content(content), tmp_path / "site", SiteConfig(drafts=drafts), Sources())
+
+
+def test_cardinal_rows_match_macro(tmp_path):
+    """A row of the table of a space's cardinal functions, as ``views._cardinal_row`` writes it,
+    is the row the macro ``value_row`` of ``_cardinal_macros.html`` gives: on stand-ins for the
+    functions' values with and without axioms, facts, results, a domain and unfloored values."""
+    from types import SimpleNamespace as Stand
+
+    from topology_by_example.site import views
+
+    site = _conditional_site(tmp_path)
+    sid = next(iter(site.c.spaces))
+    props = list(site.c.properties)[:2]
+    axiom = next(iter(site.c.axioms))
+    rnd = random.Random(3)
+
+    def value(k):
+        facts = tuple(rnd.choice(["", "~"]) + p for p in rnd.sample(props, rnd.randint(0, len(props))))
+        trail = Stand(axioms=tuple([axiom, "~" + axiom][:rnd.randint(0, 2)]), facts=facts,
+                      results=tuple(rnd.sample(["Card.a_le_b", "Card.<odd>&name", "Other.thing"], rnd.randint(0, 3))))
+        return Stand(label=lambda key, k=k: f"ℵ₀ ≤ {key} < 2^𝔠 & {k}", domain=rnd.choice(["", "t1"]), proof=trail)
+
+    keys = ["weight", "density", "odd<key>"]
+    site.cardinals = Stand(
+        functions={"weight": Stand(name="Weight & more"), "density": Stand(name="Density")},
+        symbols={"weight": "w", "density": "d", "odd<key>": "<o>"}, ch=set(), witness={(sid, "density")},
+        used={(sid, "t1")}, explanations={"Card.a_le_b": "a ≤ b <c>"})
+    for root in ("../", ""):
+        macro = views.macros(site, "_cardinal_macros.html", root)
+        for a in ("", f"m-{sid}-"):
+            for raw in (None, Stand(values={"weight": None, "density": 3, "odd<key>": "x<y"})):
+                for k in keys * 4:
+                    v = value(k)
+                    assert views._cardinal_row(site, sid, a, k, v, raw, root) == str(macro.value_row(sid, a, k, v, raw))
+
+
+def test_axiom_uses_match_the_search_of_the_model(tmp_path):
+    """What names an axiom (``Site.axiom_uses``, of an index of the model made once) is what a
+    search of the model for that axiom finds."""
+    for drafts in (False, True):
+        site = _conditional_site(tmp_path / str(drafts), drafts)
+        c = site.c
+        assert c.axioms
+        for aid in list(c.axioms) + ["no-such-axiom"]:
+            def mentions(lits, aid=aid):
+                return any(a.lstrip("~") == aid for a in lits)
+
+            want = {
+                "theorems": sorted(t.id for t in c.theorems.values() if mentions(t.axioms)),
+                "spaces": site._spaces_requiring.get(aid, []),
+                "values": [(s, p) for s in site.space_order for p, v in c.spaces[s].values.items()
+                           if any(mentions(cs.axioms) for cs in v.cases)] + site._axiom_derived_values.get(aid, []),
+                "results": [c.spaces[s].results[r] for s in site.space_order for r, x in c.spaces[s].results.items()
+                            if mentions(x.axioms)],
+                "problems": sorted(p for p, pr in c.open_problems.items() if mentions(pr.axioms)),
+                "slices": site.study_order([x for x, sl in c.slices.items()
+                                            if any(mentions(cr.axioms) for cr in sl.conditional)]),
+                "relations": sorted(t.id for t in c.theorems.values()
+                                    if t.axiom_implication and mentions(t.axiom_implication)),
+                "consistency": [r for r in c.consistency if mentions(r.axioms)],
+            }
+            got = site.axiom_uses(aid)
+            assert {k: got[k] for k in want} == want
+            if aid in c.axioms and drafts:
+                assert got["theorems"] and got["values"] and got["problems"]
+
+
+def test_cited_theorem_leaves_out_the_values_it_gives(tmp_path):
+    """The places a theorem's page leaves out of those that cite it (``views._derived_cited``:
+    the values the theorem gives, on the pages of the spaces that cite it) leave the list of
+    its citations as leaving out every value it gives does."""
+    from big_fixture import make_big_content
+    from markupsafe import Markup
+
+    from topology_by_example.content import load_content
+    from topology_by_example.site import SiteConfig, views
+    from topology_by_example.site.build import Citation, Site, Sources
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    make_big_content(tmp_path / "content", spaces=24, properties=10, theorems=40)
+    site = Site(load_content(tmp_path / "content"), tmp_path / "site", SiteConfig(drafts=True), Sources())
+    cells = views.cell_table(site)
+    checked = 0
+    for tid in site.c.theorems:
+        places = cells.derived_places(tid)
+        if not places:
+            continue
+        (s, p), other = places[0], next((x for x in site.c.spaces if all(x != y for y, _ in places)), None)
+        cited = [Citation("space", site.href("space", s, f"p-{p}"), Markup("a value it gives"), s, Markup("x")),
+                 Citation("space", site.href("space", s), Markup("the space"), s, Markup("x")),
+                 Citation("theorem", site.href("theorem", tid), Markup("a theorem"))]
+        if other is not None:
+            cited.append(Citation("space", site.href("space", other, f"p-{p}"), Markup("another's"), other, Markup("x")))
+        for citations in (cited, cited[2:], cited[:1] + [Citation("space", "families/f.html", Markup("f"), "f", None)]):
+            site._citations["theorem", tid] = citations
+            every = [site.href("space", x, f"p-{q}") for x, q in places]
+            got = site.citations("theorem", tid, skip=views._derived_cited(site, cells, tid))
+            assert got == site.citations("theorem", tid, skip=every)
+            checked += 1
+        assert all(x.href != cited[0].href for _, xs in site.citations("theorem", tid, skip=every) for x in xs)
+    assert checked > 10
+
+
+def test_links_resolved_for_another_directory():
+    """A link to a content page is resolved once for the bodies of every directory (the native
+    conversion works out where it leads, as ``Renderer._resolver`` does): the pages are those
+    of a renderer that resolves each link itself, and a target the build does not list is still
+    asked of the builder by each body."""
+    from pathlib import Path
+
+    from topology_by_example.site import render
+
+    def renderer(asked):
+        def content_url(rel: str):
+            asked.append(rel)
+            return render.EXCLUDED if "z" in rel else "p/" + rel
+
+        return render.Renderer(Path("/c"), Path("/"), content_url, lambda rel, root: root + "src/" + rel)
+
+    bodies = [("/c/theorems/a.md", "[x](b.md) [y](../spaces/s/index.md) [z](../theorems/z.md) [u](https://e.org/a.md)"),
+              ("/c/spaces/s/values/p.md", "[x](../../../theorems/b.md) [y](../index.md) [w](./../.././s//index.md)"),
+              ("/c/spaces/t/values/q.md", "[x](../../../theorems/b.md) [z](../../../theorems/z.md) [m](mailto:a@b.c)"),
+              ("/c/spaces/t/values/q.md", "[x](../../../theorems/b.md) [out](../../../../c2/x.md)"),
+              ("/c/spaces/t/r.md", "[x](../../theorems/b.md#frag)"),
+              ("/c/spaces/t/r.md", "[x](../../theorems/b.md) [$a$](../../theorems/b.md)")]
+    asked: list[str] = []
+    shared = renderer(asked)
+    for root in ("../", ""):
+        for where, text in bodies:
+            results = []
+            for r in (shared, renderer([])):
+                try:
+                    results.append(str(r.body(text, Path(where), root)))
+                except render.SiteError as e:
+                    results.append(f"error: {e}")
+            assert results[0] == results[1], (where, text)
+    # each page asked of the builder once at each depth; what is not listed, by each body
+    assert asked.count("theorems/b.md") == 2 + 2  # (and by the link with a fragment, an error)
+    assert asked.count("spaces/s/index.md") == 2
+    assert asked.count("theorems/z.md") == 4
+
+
 def test_live_values_are_pythons():
     """A template that reads the builder itself reads Python's objects as Jinja does: attributes
     before items (items first for a dictionary), methods and keyword arguments, markup kept,

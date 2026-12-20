@@ -1789,6 +1789,22 @@ def test_prefetched_rows_agree_on_the_fixture(monkeypatch):
     assert kept == kept_alone and any(not isinstance(row, str) and row.derivations for row in together)
 
 
+@pytest.mark.skipif(not content_mod.ROW_FACTS, reason="the extension's derive_rows takes no facts")
+def test_prefetched_space_rows_agree_on_the_fixture(monkeypatch):
+    """The rows of the spaces derived together (each from its own values and the rows of its
+    arguments) are those ``space_row`` derives one by one."""
+    rows = []
+    for batch in (True, False):
+        monkeypatch.setattr(content_mod, "ROW_FACTS", batch)
+        c = load_content(FIXTURE)
+        before = len(c._rows)
+        content_mod.prefetch_space_rows(c, [*c.spaces, "no-such-space"])
+        assert (len(c._rows) - before >= len(c.spaces)) == batch
+        rows.append([space_row(c, sid) for sid in c.spaces])
+    _same_derived_rows(*rows)
+    assert any(row.derivations for row in rows[0]) and any(c.spaces[sid].args for sid in c.spaces)
+
+
 @pytest.mark.integration
 @pytest.mark.skipif(not content_mod.BATCH_ROWS, reason="the extension has no derive_rows")
 def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):

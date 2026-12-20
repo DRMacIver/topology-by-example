@@ -82,10 +82,18 @@ returns in under a second without loading anything (`BuildResult.site` unpickles
 if asked for); edits to templates, static files or journal articles re-render the affected pages;
 any other change rebuilds. The parsed Lean modules are kept separately
 (`work/site-cache/lean-parse.pkl`, keyed on each source file's hash), so a rebuild after a content
-edit does not parse the library again.
+edit does not parse the library again. The file also keeps each source's size, modification time
+and hash (a stat cache, as the fingerprints have): a file with the same size and time is not read
+or hashed again (175 MB otherwise, 0.3 s), unless it changed in the last two seconds. Loading it
+is one `pickle.load` (0.7 s for 3,295 modules: 370,000 declaration and item objects and 120 MB of
+text, about half each); the model reads every statement and proof, so nothing can be loaded
+later, and a format of its own would make the same objects and strings.
 
 While the workers render, the parent renders the native (Lean module) pages, and the data
-files (`Site.write_data`, 2.5 s of Python) are written by a forked process of their own beside
+files (`Site.write_data`, 1.3 s, measured 2026-12-20; 3.1 s before its loops over the cells, the
+index of the Lean library and the writing of the JSON were Rust kernels: "Rust kernels" in
+`docs/agents/tools.md`; half of it is the query data, `query_kb.compile_kb`) are written by a
+forked process of their own beside
 them (`_data_aside`, where workers are forked; otherwise by the parent); what that appends to the exclusions is kept after what the pages
 append, as in the serial build.
 
@@ -185,7 +193,16 @@ append, as in the serial build.
   are unchanged and call the model as they did, and what they cost is the model's work (the ten
   monographs about a second together: deciding each study, the expressions of the examples),
   not Jinja's; they do not gain the threads the view pages have, since every question holds the
-  interpreter. The macros that the makers of views call (`views.macros`: the legend, the rows
+  interpreter. Where such a template looped over thousands of items, each a dozen questions,
+  the builder makes the finished list instead and the template prints it: the page of a sparse
+  study (`slice.html`) takes the list of the combinations that occur, the lists of the
+  combinations decided otherwise and the rows of its table of spaces from
+  `views_slice.made` (`Site.slice_made`, the argument `made` of the macros `study`,
+  `sparse_study` and `matrix`), whose strings are made of the same builder methods; the
+  macros' own loops are the reference (`views_slice.FAST` off;
+  `tests/test_native_slice.py` renders the page both ways). With that, and `Site.expr_html`
+  and `Site.sparse_decision` remembering what the decide control and the lists both ask, the
+  ten monographs take 0.7 s of CPU where they took 1.4 s (measured 2026-12-20, one process). The macros that the makers of views call (`views.macros`: the legend, the rows
   of the cardinal functions, the references) are the same renderer's (`native.Macros`,
   `PageRenderer.call_macro`). A build therefore loads and compiles no Jinja template;
   `Site.render_html_jinja` and, with `build.NATIVE_LIVE_PAGES` and `NATIVE_VIEW_PAGES` off, the
@@ -208,7 +225,35 @@ append, as in the serial build.
   among 36,000 calls, is memoised), a theorem's statement (0.2 s), the rows of the cardinal
   functions (0.3 s, already one string per distinct row: the cost is the keys), the
   catalogue's Lean statements, prompts and citations (0.6 s), and reading the cells into
-  the table (0.25 s). The derivations of the
+  the table (0.25 s). A later pass (2026-12-20) took out what was asked more often than it
+  changes, and nothing else: against the same build before it, 6.2 s became about 5.3 s
+  (spaces 1.85 to 1.55 s, theorems 1.05 to 0.8 s, the catalogue's problems 0.97 to 0.9 s, the
+  families 0.8 to 0.7 s, the axioms 0.2 to 0.1 s, the bibliography 0.37 to 0.27 s; measured as
+  below in forked repeats of the views alone, the least of each of several runs of both, since
+  a shared machine moves either by a fifth, and with the 0.45 s of linting in both). What it
+  changed: a theorem's page asks where the values it gives are only for the spaces that cite it
+  (`views._derived_cited`: 150,000 addresses before); the statements are formatted as text
+  where every part is markup (`build._mf`); a record's references are read once
+  (`Site.references`, which the bibliography asks of every record first), and the
+  bibliography labels only the places that have a reference; `Site.axiom_uses` reads one
+  index of what names each axiom (`Site._axiom_mentions`); a row of a space's cardinal
+  functions is written by `views._cardinal_row` and not by the macro `value_row`, its
+  reference (`views.CARDINAL_ROWS`; `test_cardinal_rows_match_macro`), and what follows the
+  table of a space that has nothing there is made once; the items of the side conditions of a
+  step are kept by what they are made from (`views._conditions_html`); a link of a body is
+  resolved once for every directory (below). What remains is flat, and it is the model's
+  words and the conversions, not the assembly: of the theorems' 0.8 s, the Markdown bodies
+  are 0.2 s (half of it the native conversion itself, on this thread because a link the
+  build does not list is recorded in page order), the statements 0.2 s, the consequences of
+  the 57 characterisations 0.1 s; of the catalogue's 0.9 s, the highlighted Lean statement is
+  0.1 s, the agent's prompt 0.1 s, the history 0.04 s, and `PageRenderer.prepare` adds
+  0.3 s for them (11,000 views of 60 small values and 8 kB of text each: 0.17 s for the
+  small values, the rest copying the texts). Reading a record's fields natively would spare
+  the dictionaries (about 0.3 s of the catalogue's and 0.15 s of the theorems') but none of
+  that. The next step that would pay is to convert the bodies and highlight the catalogue's
+  Lean on the renderer's threads, which needs the links a build does not list known before
+  the conversion (the citations' `content_links` has them) and the exclusions put in page
+  order afterwards (`parallel.py` does that for processes). The derivations of the
   conditional values on the pages of the spaces need rows under axioms that only the processes
   that found the cases derived: with `aside`, `Site._conditional_proofs_aside` makes them in
   forked processes while the model finishes (`Site.conditional_proof_html` reads them; without
@@ -224,7 +269,13 @@ append, as in the serial build.
   open or close, links), resolves the links and puts the formulas back. Python still decides
   each link: `Renderer._links` gives, for a source directory and a depth, the targets already
   resolved and the resolver for a new one (an excluded target and one with a formula in it are
-  asked every time, since a build records each use of the first). A formula is put back
+  asked every time, since a build records each use of the first). It also gives the directory,
+  the content root and, for the depth, the start of the tag of each content file some body
+  has linked to: the native call works out where a relative link of another directory leads
+  (`Pages::start`, as `posixpath.normpath` of the directory and the link) and finds it there,
+  so that the 1,500 directories of the spaces' proofs do not each ask Python about the same
+  theorem (`test_links_resolved_for_another_directory`). Whether a body's file is a symbolic
+  link is read of its directory's listing, once (`render._plain_files`). A formula is put back
   natively when it is in the set already linted (`_VALID_TEX`) or `plain_tex` accepts it;
   otherwise the call returns the formulas and Python restores and lints as before. The
   converter returns nothing outside its subset (about one body in a thousand: backslash
@@ -290,14 +341,20 @@ the candidates), which was otherwise run twice. A `Site` made without it checks 
 **Forked parts of the model.** In the same builds (`Site(..., aside=True)`) the model computes its
 independent parts in forked processes (`_aside`: fork, pickle the result back; a part whose
 process fails is computed in the parent, which then fails with its error): every study's
-combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets), the links of the
-content's bodies (`_links_aside`), and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
-with `adopt_derived_cases`), while the parent loads the Lean library and computes the cardinal
-tables, whose pickle cost more to move than they cost to compute (the `meanwhile` of
-`_compute`: work the other processes do not read). A `jobs == 1` build writes its data files
+combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets) and the rows under
+each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
+with `adopt_derived_cases`), while the parent loads the open-problems catalogue with its
+bounties and the Lean library (the `meanwhile` of `_compute`: work the other processes do not
+read, nor what the parent does before it starts them; a build in one process does it first)
+and then computes the cardinal tables, whose pickle cost more to move than they cost to
+compute. The links of the content's bodies, which the citations are made from, are read at
+once by `_query.content_links` (`tbe_kernels::mdlinks`, on `LINK_THREADS` scoped threads:
+0.15 s of CPU for the 24,600 bodies, where `Renderer.content_links`, its reference, took
+0.53 s) when the citations are made, and in a process of their own (`_links_aside`) only
+without it (`Site._native_links_root`). A `jobs == 1` build writes its data files
 in a fork during rendering (`_data_aside`). The rows in ZFC of every space are derived
 before any of these processes starts (`build_site`, before it forks the validation; `_compute`
-for a `Site` made otherwise): validation, the studies, the cardinal tables and the cases all read
+for a `Site` made otherwise, together and on the kernel's threads: `content.prefetch_space_rows`): validation, the studies, the cardinal tables and the cases all read
 them, and each process derived them again when the parent derived them meanwhile (four copies of
 about a second each). A part may be moved to a process only if nothing computed before it joins
 reads what it sets; what several parts read is computed before the first is started. A build given `jobs=1`
