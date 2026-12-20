@@ -32,8 +32,8 @@ be reduced to another by changing spaces.
 ## Results for version 0.22.0
 
 The projection retains 2,962 candidates. Its complement has 8,385,646
-words. Compared with version 0.19.0, the new implications exclude 37 more
-and the constructions give 1,041 additional complete ZFC profiles.
+words. Compared with version 0.21.0, the projection is unchanged and the
+constructions give one additional complete ZFC profile.
 Of the 2,066 complete profiles, 1,245 use named spaces and operators
 alone, 213 use an existence theorem directly and 608 use existence
 theorems inside constructions. The 896 remaining candidates all extend
