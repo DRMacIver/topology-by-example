@@ -30,6 +30,29 @@ def _named(engine):
     return {n: r for n, zfc, r in named_rows(engine.content) if zfc}
 
 
+def _inputs(engine, recipes):
+    """Close all leaves in one solver, preserving names with identical rows."""
+    def leaves(expr):
+        if isinstance(expr, str):
+            yield expr
+        else:
+            for arg in expr[1]:
+                yield from leaves(arg)
+
+    named = _named(engine)
+    keys = {}
+    for recipe in recipes:
+        expr = parse_expr(recipe)
+        validate_unconditional_recipe(engine.content, expr)
+        for name in leaves(expr):
+            if name not in named:
+                raise ValueError(f"no unconditional formal carrier for {name}")
+            keys[name] = frozenset(named[name].items())
+    unique = dict.fromkeys(keys.values())
+    closed = dict(zip(unique, forced_rows(engine.theory, map(dict, unique)), strict=True))
+    return {name: closed[key] for name, key in keys.items()}
+
+
 def _operator(engine, name):
     op = engine.content.operators[name]
     if not op.lean or op.stub or name not in engine.operators:
@@ -38,9 +61,7 @@ def _operator(engine, name):
 
 def _evaluate(engine, named, expr):
     if isinstance(expr, str):
-        if expr not in named:
-            raise ValueError(f"no unconditional formal carrier for {expr}")
-        return next(forced_rows(engine.theory, [named[expr]])), False, False
+        return named[expr], False, False
     op, args = expr
     _operator(engine, op)
     operands = [_evaluate(engine, named, a)[0] for a in args]
@@ -53,18 +74,17 @@ def _evaluate(engine, named, expr):
     return row, moves, absorbs_double
 
 
-def _group_markers(engine, named, axes, markers):
+def _group_markers(engine, axes, markers):
     """One connected starting space per assignment on the selected group axes."""
     if (not isinstance(axes, list) or not axes or len(set(axes)) != len(axes)
             or not set(axes) <= GROUP_AXES.keys()):
         raise ValueError("expected distinct homeomorphism group axes")
     if not isinstance(markers, list) or len(markers) != 1 << len(axes):
         raise ValueError("expected one marker per group assignment")
+    named = _inputs(engine, markers)
     rows = {}
     for recipe in markers:
-        expr = parse_expr(recipe)
-        validate_unconditional_recipe(engine.content, expr)
-        row = _evaluate(engine, named, expr)[0]
+        row = _evaluate(engine, named, parse_expr(recipe))[0]
         if (row.get(EMPTY) is not False or not row.get("connected")
                 or any(p not in row for p in axes)):
             raise ValueError(f"missing group marker evidence: {recipe}")
@@ -78,7 +98,7 @@ def _group_markers(engine, named, axes, markers):
 def group_laws(engine, template, properties):
     """Sum coordinates on which all the group markers are neutral."""
     axes = template["group_axes"]
-    rows = _group_markers(engine, _named(engine), axes, template["markers"])
+    rows = _group_markers(engine, axes, template["markers"])
     return {p: b for p, b in sum_laws(engine, properties).items()
             if p not in axes and engine.content.properties[p].lean_invariant
             and all(row.get(p) == b for row in rows)}
@@ -89,8 +109,7 @@ def _replay_groups(engine, certificate):
     if set(certificate) != {"group_axes", "markers", "changes"}:
         raise ValueError("expected group axes, markers and changes")
     axes, changes = certificate["group_axes"], certificate["changes"]
-    named = _named(engine)
-    markers = _group_markers(engine, named, axes, certificate["markers"])
+    markers = _group_markers(engine, axes, certificate["markers"])
     if not isinstance(changes, dict) or set(axes).intersection(changes):
         raise ValueError("group axes must be separate from the changes")
     laws = sum_laws(engine, changes)
@@ -99,10 +118,9 @@ def _replay_groups(engine, certificate):
         raise ValueError("group suppliers require invariant sum coordinates")
     if any(r.get(p) != b for r in markers for p, b in laws.items()):
         raise ValueError("non-neutral group marker")
+    named = _inputs(engine, changes.values())
     for change, recipe in changes.items():
-        expr = parse_expr(recipe)
-        validate_unconditional_recipe(engine.content, expr)
-        row = _evaluate(engine, named, expr)[0]
+        row = _evaluate(engine, named, parse_expr(recipe))[0]
         if (row.get(EMPTY) is not False or not row.get("connected")
                 or not all(row.get(p) for p in axes)):
             raise ValueError(f"missing group supplier evidence: {recipe}")
@@ -146,12 +164,11 @@ def replay(engine, certificate):
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
-    named = _named(engine)
+    named = _inputs(engine, [certificate[base], *certificate["changes"].values()])
 
     repeated = None
     for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
         expr = parse_expr(recipe)
-        validate_unconditional_recipe(engine.content, expr)
         row, moves, absorbs_double = _evaluate(engine, named, expr)
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")
@@ -228,8 +245,7 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
             if not restricted:
                 raise ValueError("a repeated summand needs the compact-open coordinate")
             expr = parse_expr(repeat)
-            validate_unconditional_recipe(engine.content, expr)
-            row, moves, absorbs_double = _evaluate(engine, _named(engine), expr)
+            row, moves, absorbs_double = _evaluate(engine, _inputs(engine, [repeat]), expr)
             if not absorbs_double:
                 raise ValueError("expected a product with an infinite discrete first factor")
             yield repeat, row, moves
