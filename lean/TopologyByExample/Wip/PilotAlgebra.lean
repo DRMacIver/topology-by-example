@@ -60,9 +60,10 @@ def algebraSigns (a b z p g D m s c t h w : Bool) : Signs :=
 
 /-- Extend a connected bridge by a summand with specified algebraic signs. -/
 theorem algebraRows {a b z p g D m s c t h w : Bool} {D' : Prop}
-    (hd : D → m) (hc : c → s) (k : Summand Y g D' t h) (hD : D → D') :
+    (hc : c → s) (k : Summand Y g D' t h) (hD : D → D') :
     ∃ (X : Type) (_ : TopologicalSpace X), (algebraSigns a b z p g D m s c t h w).Matches X := by
-  obtain ⟨X, top, j⟩ := connectedRows (a := a) (b := b) (z := z) (p := p) (w := w) (F := True) hd hc
+  obtain ⟨X, top, j⟩ := flexibleRows (D := D) (m := m)
+    (a := a) (b := b) (z := z) (p := p) (w := w) (F := True) hc
   obtain ⟨ha, hb, hz, hp, hg, hd', hl, hm, hs, hc', ht, hh, hw, _, _, hC⟩ := j
   obtain ⟨x, _⟩ := (hC.mpr trivial).exists_point
   have : Nonempty X := ⟨x⟩

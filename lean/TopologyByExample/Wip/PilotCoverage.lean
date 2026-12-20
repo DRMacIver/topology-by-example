@@ -25,19 +25,19 @@ namespace TopologyByExample.Pilot
 /-- The last two bits now stand for finite generation and *nontrivial* first homology.
 The implication excludes exactly the pair of signs already provided by bridges. -/
 def freeSigns : BridgeIndex → Signs
-  | (a, b, z, p, w, d, k, f) =>
-    algebraSigns a b z p f.val.1 d.val.1 d.val.2 k.val.2 k.val.1 true (!f.val.2) w
+  | (a, b, z, p, w, D, m, k, f) =>
+    algebraSigns a b z p f.val.1 D m k.val.2 k.val.1 true (!f.val.2) w
 
 /-- A circle, discrete naturals, or their sum. -/
 theorem freeWitness (i : BridgeIndex) :
     ∃ (X : Type) (_ : TopologicalSpace X), (freeSigns i).Matches X := by
-  obtain ⟨a, b, z, p, w, ⟨⟨D, m⟩, hd⟩, ⟨⟨c, s⟩, hc⟩, ⟨⟨g, h⟩, hf⟩⟩ := i
+  obtain ⟨a, b, z, p, w, D, m, ⟨⟨c, s⟩, hc⟩, ⟨⟨g, h⟩, hf⟩⟩ := i
   cases g <;> cases h
-  · exact algebraRows (D' := True) hd hc (by simpa using natSummand) fun _ ↦ trivial
-  · exact algebraRows (D' := True) hd hc (by simpa using natSummand.add circleSummand)
+  · exact algebraRows (D' := True) hc (by simpa using natSummand) fun _ ↦ trivial
+  · exact algebraRows (D' := True) hc (by simpa using natSummand.add circleSummand)
       fun _ ↦ trivial
   · exact (Bool.false_ne_true (hf rfl)).elim
-  · exact algebraRows (D' := True) hd hc (by simpa using circleSummand) fun _ ↦ trivial
+  · exact algebraRows (D' := True) hc (by simpa using circleSummand) fun _ ↦ trivial
 
 /-- The extra bit chooses a bridge instead of a sum. -/
 abbrev TorsionIndex := Bool × ProjectiveIndex
@@ -84,7 +84,7 @@ theorem fullWitness (i : FullIndex) :
 local instance : Fintype Index := inferInstanceAs (Fintype (BridgeIndex ⊕ ExtraIndex))
 
 /-- The number of different construction indices. -/
-theorem full_card : Fintype.card FullIndex = 2517 := by
+theorem full_card : Fintype.card FullIndex = 3093 := by
   have ht : Fintype.card OrderedBits = 3 := by decide
   rw [Fintype.card_sum, index_card, Fintype.card_sum, bridge_card]
   simp [TorsionIndex, ProjectiveIndex, Fintype.card_prod, ht]
@@ -95,7 +95,7 @@ theorem fullSigns_injective : Function.Injective fullSigns := by
   have old (i : Index) : (signs i).g = true ∧ (signs i).t = true ∧ (signs i).h = true := by
     cases i <;> exact ⟨rfl, rfl, rfl⟩
   have sep (i : Index) (j : BridgeIndex) : signs i ≠ freeSigns j := by
-    obtain ⟨a, b, z, p, w, d, k, f⟩ := j
+    obtain ⟨a, b, z, p, w, D, m, k, f⟩ := j
     intro he
     have hg : f.val.1 = true := (congrArg Signs.g he.symm).trans (old i).1
     have hh : (!f.val.2) = true := (congrArg Signs.h he.symm).trans (old i).2.2
@@ -109,8 +109,8 @@ theorem fullSigns_injective : Function.Injective fullSigns := by
   · exact (sep i j' he).elim
   · exact (torsion i k' he).elim
   · exact (sep i' j he.symm).elim
-  · obtain ⟨a, b, z, p, w, ⟨⟨D, m⟩, hd⟩, ⟨⟨c, s⟩, hc⟩, ⟨⟨g, h⟩, hf⟩⟩ := j
-    obtain ⟨a', b', z', p', w', ⟨⟨D', m'⟩, hd'⟩, ⟨⟨c', s'⟩, hc'⟩, ⟨⟨g', h'⟩, hf'⟩⟩ := j'
+  · obtain ⟨a, b, z, p, w, D, m, ⟨⟨c, s⟩, hc⟩, ⟨⟨g, h⟩, hf⟩⟩ := j
+    obtain ⟨a', b', z', p', w', D', m', ⟨⟨c', s'⟩, hc'⟩, ⟨⟨g', h'⟩, hf'⟩⟩ := j'
     have eq : h = h' := by
       simpa using congrArg Bool.not (show (!h) = (!h') from congrArg Signs.h he)
     subst h'
@@ -121,9 +121,9 @@ theorem fullSigns_injective : Function.Injective fullSigns := by
   · exact (torsion' j' k he.symm).elim
   · exact congrArg (fun n ↦ Sum.inr (Sum.inr n)) (torsion_injective he)
 
-/-- At least 2517 distinct assignments of all sixteen pilot properties have a witness. -/
+/-- At least 3093 distinct assignments of all sixteen pilot properties have a witness. -/
 theorem coverage :
-    ∃ S : Finset Signs, S.card = 2517 ∧
+    ∃ S : Finset Signs, S.card = 3093 ∧
       ∀ r ∈ S, ∃ (X : Type) (_ : TopologicalSpace X), r.Matches X := by
   let e : FullIndex ↪ Signs := ⟨fullSigns, fullSigns_injective⟩
   refine ⟨Finset.univ.map e, by rw [Finset.card_map, Finset.card_univ, full_card], ?_⟩

@@ -40,9 +40,9 @@ theorem projectiveWitness (i : ProjectiveIndex) :
     ∃ (X : Type) (_ : TopologicalSpace X), (projectiveSigns i).Matches X := by
   obtain ⟨a, b, z, p, w, m, g, ⟨⟨c, s⟩, hc⟩⟩ := i
   cases g
-  · exact algebraRows (D' := False) (by simp) hc (by simpa using projectiveSummand.add natSummand)
+  · exact algebraRows (D' := False) hc (by simpa using projectiveSummand.add natSummand)
       (by simp)
-  · exact algebraRows (D' := False) (by simp) hc (by simpa using projectiveSummand) (by simp)
+  · exact algebraRows (D' := False) hc (by simpa using projectiveSummand) (by simp)
 
 /-- Reuse the projective index, with F in place of g. The cut point and finite
 generation signs are always positive. -/
