@@ -366,8 +366,26 @@ class _CandidateEvaluator:
         self._implication_prefixes: dict[Any, tuple | None] = {}
         self._implications_own = all(role in (None, "result") for t in self.implications
                                      for role, _ in t.conditions)
+        self._implication_conds = frozenset(cid for t in self.implications for _, cid in t.conditions)
+        self._transfers_cache: dict[str, tuple[Theorem, ...]] = {}
+        self._op_needed_conds: dict[str, frozenset[str]] = {}
+        self._compiled_core: dict[tuple, tuple | None] = {}
         self._cond_snap: dict | None = None
         self._op_conds: dict[str, tuple[tuple[str, str], ...] | None] = {}
+
+    def _transfers(self, op: str) -> tuple[Theorem, ...]:
+        hit = self._transfers_cache.get(op)
+        if hit is None:
+            hit = self._transfers_cache[op] = tuple(self.c.transfers(op, self.axioms))
+        return hit
+
+    def _op_needed(self, op: str) -> frozenset[str]:
+        hit = self._op_needed_conds.get(op)
+        if hit is None:
+            hit = self._op_needed_conds[op] = frozenset(
+                cid for t in self._transfers(op) for _, cid in t.conditions
+            )
+        return hit
 
     def _cond_rules(self, op: str) -> tuple[tuple[str, str], ...] | None:
         if self._cond_snap != CONDITION_TRANSFERS:
@@ -415,18 +433,39 @@ class _CandidateEvaluator:
         key = (op, conditions)
         if key in self.programs:
             return self.programs[key]
+        op_need = self._op_needed(op)
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (
+            op,
+            (conditions[0] & (self._implication_conds | op_need),)
+            + tuple(cs & op_need for cs in conditions[1:]),
+        )
+        core = self._compiled_core.get(core_key, _MISSING)
+        if core is not _MISSING:
+            if core is None:
+                self.programs[key] = None
+                return None
+            cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+            if core[0] == "native":
+                prog = ("native", core[1], cond_mask, core[3], core[4])
+            else:
+                prog = (*core[:9], cond_mask, {})
+            self.programs[key] = prog
+            return prog
         roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
         # The implications' clauses are about the constructed space alone, so (where their
         # conditions are too) they are the same for every operator and arguments' conditions.
-        own = conditions[0] if self._implications_own else conditions
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
             clauses = self._implication_bits[own] = self._clause_bits(self.implications, conditions, roles)
-        more = None if clauses is None else self._clause_bits(self.c.transfers(op, self.axioms), conditions, roles)
+        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
         if more is None:
             self.programs[key] = None
+            self._compiled_core[core_key] = None
             return None
-        return self._compile(key, conditions, clauses, more, own)
+        prog = self._compile(key, conditions, clauses, more, own)
+        self._compiled_core[core_key] = prog
+        return prog
 
     def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
         """The clauses of ``theorems`` that apply under ``conditions``, as bitsets of literals;
@@ -509,11 +548,11 @@ class _CandidateEvaluator:
         if _native_fc is None:
             return None
         roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
-        own = conditions[0] if self._implications_own else conditions
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
             clauses = self._implication_bits[own] = self._clause_bits(self.implications, conditions, roles)
-        more = None if clauses is None else self._clause_bits(self.c.transfers(op, self.axioms), conditions, roles)
+        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
         if more is None:
             self.program_raws[key] = None
             return None

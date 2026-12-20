@@ -234,6 +234,19 @@ def catalogue_targets(content):
         str(REPO_ROOT / "lean/TopologyByExample/OpenProblems/FrontierMined"),
         *(str(REPO_ROOT / "lean/TopologyByExample/OpenProblems" / f"{name}.lean") for name in MINED_SUPPLEMENTS),
     ]
+    # Fast per-content memo keyed by root mtimes/sizes so repeated calls across studies on
+    # the same Content object don't re-stat 7,000+ solution files 30 times.
+    fast_stamp = []
+    for r in roots:
+        try:
+            st = os.stat(r)
+            fast_stamp.append((r, st.st_mtime_ns, st.st_size))
+        except OSError:
+            pass
+    fast_key = (tuple(fast_stamp), len(content.properties), len(content.spaces))
+    local_hit = content.__dict__.get("_recon_catalogue_targets")
+    if local_hit is not None and local_hit[0] == fast_key:
+        return local_hit[1]
     fp = None
     if _NATIVE_STAT_FP is not None:
         try:
@@ -246,7 +259,9 @@ def catalogue_targets(content):
         tuple(sorted((sid, repr(sp.lean)) for sid, sp in content.spaces.items() if sp.lean)),
     ) if fp is not None else None
     if key is not None and key in _CATALOGUE_TARGETS_CACHE:
-        return _CATALOGUE_TARGETS_CACHE[key]
+        res = _CATALOGUE_TARGETS_CACHE[key]
+        content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
+        return res
     problems = read_catalogue_json(DEFAULT_CATALOGUE_PATH)['problems']
     rows, cells, skipped = generated_targets(content, problems)
     # Half awards (one direction consistent) leave a problem open.
@@ -256,6 +271,7 @@ def catalogue_targets(content):
         if len(_CATALOGUE_TARGETS_CACHE) >= 8:
             _CATALOGUE_TARGETS_CACHE.clear()
         _CATALOGUE_TARGETS_CACHE[key] = res
+    content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
     return res
 
 

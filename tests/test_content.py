@@ -1734,7 +1734,7 @@ def test_slice_theorems_are_the_implications_over_the_slice(toy):
 
 
 def _cell_tuples(cells):
-    return [dataclasses.astuple(x) for x in cells]
+    return list(cells)
 
 
 def _cells_both_ways(monkeypatch, c, ask):
@@ -1777,7 +1777,7 @@ def test_native_cells_agree_on_real_content(real_content, monkeypatch):
 
     native, reference = _cells_both_ways(monkeypatch, c, ask)
     assert native == reference
-    assert native[3] and any(x[2] == "independent" for x in native[0])
+    assert native[3] and any(x.value == "independent" for x in native[0])
 
 
 @pytest.mark.skipif(not hasattr(_query, "fact_closure"), reason="the extension has no fact_closure")

@@ -62,6 +62,42 @@ def _jsonable(value):
     return value
 
 
+_FILE_BYTES_CACHE: dict[str, tuple[tuple[int, int, int], bytes]] = {}
+
+
+def _cached_read_bytes(path: Path) -> bytes:
+    key = str(path)
+    st = path.stat()
+    stamp = (st.st_mtime_ns, st.st_size, st.st_ino)
+    hit = _FILE_BYTES_CACHE.get(key)
+    if hit is not None and hit[0] == stamp:
+        return hit[1]
+    data = path.read_bytes()
+    if len(_FILE_BYTES_CACHE) >= 512:
+        _FILE_BYTES_CACHE.clear()
+    _FILE_BYTES_CACHE[key] = (stamp, data)
+    return data
+
+
+_PKG_DIR = Path(__file__).parent
+_PKG_PY_CACHE: tuple[tuple[tuple[str, int, int, int], ...], bytes] | None = None
+
+
+def _pkg_py_bytes() -> bytes:
+    global _PKG_PY_CACHE
+    paths = sorted(_PKG_DIR.glob('*.py'))
+    sig = tuple((p.name, st.st_mtime_ns, st.st_size, st.st_ino) for p in paths for st in (p.stat(),))
+    if _PKG_PY_CACHE is not None and _PKG_PY_CACHE[0] == sig:
+        return _PKG_PY_CACHE[1]
+    buf = bytearray()
+    for p in paths:
+        buf.extend(p.name.encode())
+        buf.extend(_cached_read_bytes(p))
+    out = bytes(buf)
+    _PKG_PY_CACHE = (sig, out)
+    return out
+
+
 def fingerprint(content):
     """Conservatively invalidate on content or evaluator/search implementation changes."""
     digest = hashlib.sha256(json.dumps(_jsonable(content), sort_keys=True).encode())
@@ -70,13 +106,11 @@ def fingerprint(content):
                                            'spaces', 'conditions', 'families')}).encode())
     digest.update(json.dumps(sorted((cid, op, rule) for (cid, op), rule
                                     in CONDITION_TRANSFERS.items())).encode())
-    for path in sorted(Path(__file__).parent.glob('*.py')):
-        digest.update(path.name.encode())
-        digest.update(path.read_bytes())
+    digest.update(_pkg_py_bytes())
     for name in ('lean-toolchain', 'lake-manifest.json'):
         path = content.root.parent / 'lean' / name
         if path.exists():
-            digest.update(path.read_bytes())
+            digest.update(_cached_read_bytes(path))
     return digest.hexdigest()
 
 

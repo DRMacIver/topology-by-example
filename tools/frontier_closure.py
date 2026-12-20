@@ -219,6 +219,7 @@ def export_closure_data(content: Content, out_dir: Path, *,
         masks = [mask_to_fset(m) for m in range(n_cond_masks)]
         needed = {cid for thm in content.transfers(o.id, ()) for _, cid in thm.conditions}
         seen = {}
+        raw_buf_cache: dict[int, tuple] = {}
         for args in itertools.product(masks, repeat=o.arity):
             result = frozenset(
                 cid for cid, rule in rules
@@ -231,8 +232,12 @@ def export_closure_data(content: Content, out_dir: Path, *,
                 prog = ev._program(o.id, key)
                 if prog is not None and prog[0] == "native":
                     _, native, _, long_clauses, n_lits = prog
+                    nid = id(native)
+                    raw_bufs = raw_buf_cache.get(nid)
+                    if raw_bufs is None:
+                        raw_bufs = raw_buf_cache[nid] = native.raw_buffers()
                     seen[key] = len(programs)
-                    programs.append((o.id, o.arity, fset_to_mask(result), True, (n_lits, long_clauses, native.raw_buffers())))
+                    programs.append((o.id, o.arity, fset_to_mask(result), True, (n_lits, long_clauses, raw_bufs)))
                 else:
                     raw_prog = ev._program_raw(o.id, key)
                     if raw_prog is not None:
@@ -255,6 +260,7 @@ def export_closure_data(content: Content, out_dir: Path, *,
         for om in op_meta:
             pids = om["prog_ids"] + [0] * (n_cond_masks ** 2 - len(om["prog_ids"]))
             f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
+        long_bytes_cache: dict[tuple[int, int], bytes] = {}
         for _op_id, arity, res_cm, is_raw, prog in programs:
             if is_raw:
                 n_lits, long_clauses, (lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b) = prog
@@ -281,7 +287,11 @@ def export_closure_data(content: Content, out_dir: Path, *,
                     f.write(bc_b)
                     f.write(bytes(clause_bytes * n_lits))
                     f.write(bytes(clause_bytes * n_lits))
-                f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
+                lb_key = (id(long_clauses), lit_bytes)
+                lb = long_bytes_cache.get(lb_key)
+                if lb is None:
+                    lb = long_bytes_cache[lb_key] = b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses])
+                f.write(lb)
             else:
                 (
                     unit_closed, unit_sat, unit_wake,

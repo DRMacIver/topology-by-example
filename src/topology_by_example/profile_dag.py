@@ -409,6 +409,10 @@ class TheoryCNF:
 def extract_theory_cnf(c: Content, *, include_induced: bool = True,
                        include_reuse: bool = True) -> TheoryCNF:
     """Build :class:`TheoryCNF` from all Lean-verified implications in ``c``."""
+    cache_key = ("_theory_cnf", include_induced, include_reuse, len(c.properties), len(c.theorems))
+    cached = c.__dict__.get(cache_key)
+    if cached is not None:
+        return cached
     all_props = tuple(sorted(c.properties.keys()))
     var = {p: i + 1 for i, p in enumerate(all_props)}
 
@@ -468,11 +472,13 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         conditional_clauses={ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())},
     )
     if not include_reuse:
+        c.__dict__[cache_key] = theory
         return theory
     from .content import CONTENT_DIR
     from .profile_clauses import by_cases, checked_clauses, operator_exclusions
 
     if c.root.resolve() != CONTENT_DIR.resolve():
+        c.__dict__[cache_key] = theory
         return theory
     # Both input and output satisfy the independently checked clauses. Keep
     # the operator queries themselves out of the theory used to verify them.
@@ -480,7 +486,9 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
     extra = set(operator_exclusions(c, premises))
     extra.update(by_cases(c, theory, "ch"))
-    return replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+    out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+    c.__dict__[cache_key] = out
+    return out
 
 
 def decode_profile(bits: ProfileBits, props: Sequence[str]) -> dict[str, bool]:
@@ -766,8 +774,8 @@ class OperatorEngine:
             return None
         if _NATIVE_UNIT is not None and op_id not in self._solvers:
             op = self.operators[op_id]
-            propagator, selector = self._propagator(op.arity)
-            return propagator.edge_bits((selector[op_id],), assumps, op.result_offset, *plan)
+            propagator, op_given = self._propagator(op.arity)
+            return propagator.edge_bits(op_given[op_id], assumps, op.result_offset, *plan)
         return self._edge_literals_reference(op_id, assumps, plan)
 
     def evaluate_edge_literals_each(
@@ -784,9 +792,9 @@ class OperatorEngine:
             return [None] * len(each)
         if _NATIVE_UNIT is not None and op_id not in self._solvers:
             op = self.operators[op_id]
-            propagator, selector = self._propagator(op.arity)
+            propagator, op_given = self._propagator(op.arity)
             return propagator.edge_bits_each(
-                (selector[op_id],), shared, each, op.result_offset, *plan
+                op_given[op_id], shared, each, op.result_offset, *plan
             )
         return [self._edge_literals_reference(op_id, shared + lits, plan) for lits in each]
 
@@ -802,9 +810,9 @@ class OperatorEngine:
             return []
         if _NATIVE_UNIT is not None and op_id not in self._solvers:
             op = self.operators[op_id]
-            propagator, selector = self._propagator(op.arity)
+            propagator, op_given = self._propagator(op.arity)
             return propagator.edge_bits_matrix_unique(
-                (selector[op_id],), shared_list, each, op.result_offset, *plan
+                op_given[op_id], shared_list, each, op.result_offset, *plan
             )
         found: set[ProfileBits] = set()
         for shared in shared_list:
@@ -825,25 +833,16 @@ class OperatorEngine:
             return [[None] * len(each) for _ in shared_list]
         if _NATIVE_UNIT is not None and op_id not in self._solvers:
             op = self.operators[op_id]
-            propagator, selector = self._propagator(op.arity)
+            propagator, op_given = self._propagator(op.arity)
             fn = getattr(propagator, "edge_bits_matrix_indexed", None)
             if fn is not None:
-                return fn((selector[op_id],), shared_list, each, op.result_offset, *plan)
+                return fn(op_given[op_id], shared_list, each, op.result_offset, *plan)
         return [self.evaluate_edge_literals_each(op_id, shared, each, plan) for shared in shared_list]
 
-    def _propagator(self, arity: int) -> tuple[Any, dict[str, int]]:
+    def _propagator(self, arity: int) -> tuple[Any, dict[str, tuple[int, ...]]]:
         """The Rust unit propagator (``_query.UnitPropagator``) for the operators of ``arity``,
-        and the variable selecting each of them.
-
-        The clauses of an operator are the theory about its arguments and its result, the same
-        forty thousand or so for every operator of an arity, and a few hundred transfer clauses
-        of its own. One clause set holds the theory once and every operator's own clauses, each
-        with one more literal: the negation of a variable of its operator, beyond the variables
-        of the properties. With that variable *given*, the propagation is that of the operator's
-        clauses alone (the other operators' own clauses can only set their variables false), and
-        the propagator leaves out what it gives, as a solver leaves out what its clauses give on
-        their own. So the memory read is the same from one operator to the next, where a solver
-        for each made every propagation start cold."""
+        and the assumption tuple selecting each of them (turning all other operators' selectors
+        off so their guarded clauses are satisfied at level 1)."""
         held = self._propagators.get(arity)
         if held is None:
             top = (3 if arity == 2 else 2) * self.theory.nvars
@@ -854,7 +853,11 @@ class OperatorEngine:
                     top += 1
                     selector[op_id] = top
                     clauses.extend((*cl, -top) for cl in op.own_clauses)
-            held = self._propagators[arity] = (_NATIVE_UNIT(clauses), selector)
+            op_given = {
+                op_id: (sel, *(-v for k, v in selector.items() if k != op_id))
+                for op_id, sel in selector.items()
+            }
+            held = self._propagators[arity] = (_NATIVE_UNIT(clauses), op_given)
         return held
 
     def _edge_literals_reference(

@@ -26,12 +26,15 @@
 /// A clause set ready for propagations.
 #[derive(Debug, Clone)]
 pub struct UnitPropagator {
-    /// the literals of the clauses of two literals or more, the two watched ones first
+    /// the literals of the clauses of three literals or more, the two watched ones first
     lits: Vec<u32>,
     /// clause `i` is `lits[starts[i]..starts[i + 1]]`
     starts: Vec<u32>,
-    /// for each literal, the clauses watching it, each with another of its literals (when that
-    /// one is true the clause is not read)
+    /// immutable binary clause adjacency: when `lit` is falsified, every literal in
+    /// `bin_watches[lit]` is forced true (shared across parallel clones via `Arc`)
+    bin_watches: std::sync::Arc<Vec<Vec<u32>>>,
+    /// for each literal, the long clauses watching it, each with another of its literals (when
+    /// that one is true the clause is not read)
     watches: Vec<Vec<(u32, u32)>>,
     /// for each variable: 0 without a value, 1 true, -1 false
     assign: Vec<i8>,
@@ -70,9 +73,11 @@ impl UnitPropagator {
                 n_vars = n_vars.max(l.unsigned_abs() as usize);
             }
         }
+        let mut bin_watches = vec![Vec::new(); 2 * n_vars];
         let mut this = UnitPropagator {
             lits: Vec::new(),
             starts: vec![0],
+            bin_watches: std::sync::Arc::new(Vec::new()),
             watches: vec![Vec::new(); 2 * n_vars],
             assign: vec![0; n_vars],
             trail: Vec::new(),
@@ -94,7 +99,14 @@ impl UnitPropagator {
             match buf.len() {
                 0 => this.ok = false,
                 1 => units.push(buf[0]),
+                2 => {
+                    bin_watches[buf[0] as usize].push(buf[1]);
+                    bin_watches[buf[1] as usize].push(buf[0]);
+                }
                 _ => {
+                    // Put the highest-numbered literal first so operator selector literals
+                    // (which sit above property variables) are watched first and act as blockers.
+                    buf.reverse();
                     let index = (this.starts.len() - 1) as u32;
                     this.watches[buf[0] as usize].push((index, buf[1]));
                     this.watches[buf[1] as usize].push((index, buf[0]));
@@ -103,6 +115,7 @@ impl UnitPropagator {
                 }
             }
         }
+        this.bin_watches = std::sync::Arc::new(bin_watches);
         if this.ok {
             let mut head = 0;
             for unit in units {
@@ -151,6 +164,18 @@ impl UnitPropagator {
         while *head < self.trail.len() {
             let falsified = self.trail[*head] ^ 1;
             *head += 1;
+            if let Some(bw) = self.bin_watches.get(falsified as usize) {
+                for &other in bw {
+                    let a = self.assign[(other >> 1) as usize];
+                    let v = if other & 1 == 1 { -a } else { a };
+                    if v == -1 {
+                        return false;
+                    } else if v == 0 {
+                        self.assign[(other >> 1) as usize] = if other & 1 == 1 { -1 } else { 1 };
+                        self.trail.push(other);
+                    }
+                }
+            }
             let mut list = std::mem::take(&mut self.watches[falsified as usize]);
             let (mut i, mut j) = (0, 0);
             let mut conflict = false;

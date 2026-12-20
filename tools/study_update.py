@@ -30,12 +30,26 @@ FORMAT = "topology-by-example.study-update.v2"
 FILES = ("run.json", "candidates.json", "inventory.json", "recipes.json", "search.json", "summary.txt")
 
 
+_SHA_CACHE: dict[str, tuple[tuple[int, int, int], str]] = {}
+
+
 def _sha(path):
+    p = Path(path)
+    key = os.fspath(p)
+    st = os.stat(key)
+    stamp = (st.st_mtime_ns, st.st_size, st.st_ino)
+    hit = _SHA_CACHE.get(key)
+    if hit is not None and hit[0] == stamp:
+        return hit[1]
     digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
+    with p.open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
-    return digest.hexdigest()
+    out = digest.hexdigest()
+    if len(_SHA_CACHE) >= 4096:
+        _SHA_CACHE.clear()
+    _SHA_CACHE[key] = (stamp, out)
+    return out
 
 
 def _atomic(path, value):
