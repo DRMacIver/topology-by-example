@@ -1,7 +1,8 @@
 /-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
 Copyright (c) 2026 Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Deklan Webster
+Authors: David R. MacIver, Deklan Webster
 -/
 module
 
@@ -15,6 +16,7 @@ import all TopologyByExample.Theorems.CompactRemainders
 /-!
 # Pseudoradiality in compactly coherent KC spaces of size ℵ₁
 
+The recursion adapts the argument of `CompactRemainders.compact_of_separated`.
 A cover of a radially closed set with no finite subcover gives an increasing family of
 open sets leaving uncovered remainders. A point where the family cannot be extended
 would be the limit of a transfinite sequence escaping the cover.
