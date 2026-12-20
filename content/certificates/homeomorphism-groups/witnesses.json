@@ -954,6 +954,10 @@
       "recipe": "cofinal-rows"
     },
     {
+      "pattern": "00000011101101001100000",
+      "recipe": "product(double-arrow, rationals)"
+    },
+    {
       "pattern": "00000011101101001101000",
       "recipe": "reals-continuum-power-times-sphere"
     },

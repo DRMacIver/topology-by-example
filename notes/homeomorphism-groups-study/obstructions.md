@@ -29,16 +29,16 @@ This tests minimality by inclusion. There is no claim that the chosen
 family has the least possible cardinality, or that one question cannot
 be reduced to another by changing spaces.
 
-## Results for version 0.21.0
+## Results for version 0.22.0
 
 The projection retains 2,962 candidates. Its complement has 8,385,646
 words. Compared with version 0.19.0, the new implications exclude 37 more
-and the constructions give 1,040 additional complete ZFC profiles.
-Of the 2,065 complete profiles, 1,244 use named spaces and operators
+and the constructions give 1,041 additional complete ZFC profiles.
+Of the 2,066 complete profiles, 1,245 use named spaces and operators
 alone, 213 use an existence theorem directly and 608 use existence
-theorems inside constructions. The 897 remaining candidates all extend
-at least one of 70 questions. The families overlap. Each has at least
-one candidate outside the other 69 families.
+theorems inside constructions. The 896 remaining candidates all extend
+at least one of 69 questions. The families overlap. Each has at least
+one candidate outside the other 68 families.
 
 | Full homeomorphism group | Candidates | Examples | Remaining |
 | --- | ---: | ---: | ---: |
@@ -47,7 +47,12 @@ one candidate outside the other 69 families.
 | Finite nonabelian | 65 | 63 | 2 |
 | Countably infinite | 821 | 674 | 147 |
 | Uncountable, abelian or torsion | 1,221 | 677 | 544 |
-| Other uncountable | 756 | 554 | 202 |
+| Other uncountable | 756 | 555 | 201 |
+
+The product of the double arrow space with the rationals answers
+TBE-OP-11542. Of the 28 candidates that required this question, one
+was covered by no other question. The product realises precisely that
+profile, `00000011101101001100000`.
 
 The largest remaining class illustrates the repeated difficulty.
 For example, a single question asking for a connected space with open
@@ -110,7 +115,7 @@ points to a full example in the [certificate](../../content/certificates/homeomo
 Two deletions use a recipe directly because only the shorter list is
 needed. These recipes have no bearing on the count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks the 356 deletions, the match with the problem pages and the
+checks the 352 deletions, the match with the problem pages and the
 catalogue, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -130,7 +135,7 @@ Two changes of formulation are proved in
   spaces. Each is either totally disconnected or has open components
   which themselves are CDH. Local motions on the pieces suffice.
 
-The other 67 questions have individual Lean statements and 10 points
+The other 66 questions have individual Lean statements and 10 points
 each. These include the earlier question about strong local homogeneity
 and countably infinitely many symmetries, now TBE-OP-11501. Only a
 proof or refutation settles a question in the catalogue. An entry in the
@@ -141,6 +146,7 @@ lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
 * candidates `35ce00a4554e2a2f406f00d18ca85fcdabd061fb319bd1926dc2876ce0d665e7`
-* complete witnesses `441916c69ef4a69f29be5e819aab6d26e2f9efeac0c98e8fe7526b6c1139bd44`
+* complete witnesses `02be94f46adfd2838c9054beb299b0472948cd87d9ad5d31097c6f1ee1e699c8`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The update for version 0.22.0 was written by Codex under the direction of Deklan Webster.
