@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0591
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstCountableCompactificationCH.embed
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH every nonempty first-countable compactum has weight at most ℵ₁ and is an
+  image of ℕ*. The associated compactification of ℕ has Gδ points since the remainder
+  does and its complement is countable. This yields first countability. Consistency of
+  a counterexample remains open.
