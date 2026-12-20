@@ -2675,3 +2675,10 @@ the scattered rank space. `Spaces/ScatterRealisation` realises any
 countably many of them simultaneously at arbitrarily high ranks.
 `Spaces/ScatterRealcompact` deduces that this perfectly normal space of
 cardinality continuum fails both realcompactness and Dieudonné completeness.
+
+## Implications in the alpha hierarchy
+
+`Theorems/PairAlphaCopies` proves that countably many indistinguishable
+copies preserve α₂ and that α₁.₅ on the product gives α₁ on the original
+space. Thus the two universal implications from α₂ to the two stronger
+properties are equivalent.
