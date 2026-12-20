@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3080
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SeparableExtentAndRadiality.op3080"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH the Nyikos–Bella compact example from TBE-OP-4820 has countable cellularity and is radial but not Fréchet–Urysohn. Consistency of nonexistence remains open.
