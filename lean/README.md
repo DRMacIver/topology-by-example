@@ -2667,3 +2667,11 @@ to be a D-space.
 space that fails to be a D-space. It uses finite patterns on trees of
 countable rank to select a countable subcover. The support of a point
 can encode the representatives of an entire closed discrete set.
+
+## Perfect normality and realcompactness
+
+`Spaces/ScatterPrediction` predicts the values of continuous tests on
+the scattered rank space. `Spaces/ScatterRealisation` realises any
+countably many of them simultaneously at arbitrarily high ranks.
+`Spaces/ScatterRealcompact` deduces that this perfectly normal space of
+cardinality continuum fails both realcompactness and Dieudonné completeness.

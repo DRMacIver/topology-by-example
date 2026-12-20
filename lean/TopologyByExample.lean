@@ -1272,6 +1272,7 @@ public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.RudinTree
 public import TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.ScatterQuotients
+public import TopologyByExample.Spaces.ScatterRealcompact
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
