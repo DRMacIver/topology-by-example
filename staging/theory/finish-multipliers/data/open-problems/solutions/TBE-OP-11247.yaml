@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11247
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FinishMultipliers.productClosed"
+notes: >-
+  Apply the second multiplier to the test dcpo, then the first to their product.
+  Reassociation is an order isomorphism and transports Scott sobriety.
+points: 60
