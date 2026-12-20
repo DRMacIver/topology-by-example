@@ -10,7 +10,7 @@ use tbe_kernels::htmlscan::Region;
 
 use crate::engine::{escape_into, format_value, needs_escape};
 use crate::mathtext::TexLint;
-use crate::notation::{notation_html, Tables};
+use crate::notation::{notation_html_into, Tables};
 use crate::pages::Pieces;
 use crate::{Host, RenderError};
 
@@ -68,17 +68,10 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
         return Ok(());
     }
     if let Some(markup) = v.downcast_object_ref::<crate::cells::Markup>() {
-        if !matches!(markup.spec, crate::cells::Spec::Proofs { .. }) {
-            markup
-                .table
-                .write_noting(&markup.spec, markup.root, out, regions)
-                .map_err(|e| RenderError::Site(e.to_string()))?;
-        } else {
-            markup
-                .table
-                .write(&markup.spec, markup.root, out)
-                .map_err(|e| RenderError::Site(e.to_string()))?;
-        }
+        markup
+            .table
+            .write_noting(&markup.spec, markup.root, out, regions)
+            .map_err(|e| RenderError::Site(e.to_string()))?;
         return Ok(());
     }
     let mut tmp = String::new();
@@ -94,9 +87,7 @@ fn write_notation(
     lint: &TexLint,
     host: &dyn Host,
 ) -> Result<(), RenderError> {
-    let html = notation_html(tables, text, "text", lint, host)?;
-    out.push_str(&html);
-    Ok(())
+    notation_html_into(tables, text, "text", lint, host, out)
 }
 
 fn write_base_head(
@@ -845,7 +836,9 @@ pub fn render_catalogue_problem(
     }
     out.push_str("  </p>\n  <pre class=\"lean-code\"><code>");
     write_val(&mut out, &mut regions, &get(p, "lean_html"))?;
-    out.push_str("</code></pre>\n  <details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>import ");
+    out.push_str("</code></pre>\n  <details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>");
+    let skel_start = out.len();
+    out.push_str("import ");
     write_escaped(&mut out, as_str(&get(p, "lean_module")));
     let short_name_val = get(p, "short_lean_name");
     let short_name = as_str(&short_name_val);
@@ -868,6 +861,14 @@ pub fn render_catalogue_problem(
         write_escaped(&mut out, lean_name);
         out.push_str(" := by\n  sorry");
     }
+    regions.push(Region {
+        start: skel_start,
+        end: out.len(),
+        links: Vec::new(),
+        ids: Vec::new(),
+        landmarks: Vec::new(),
+        whole: false,
+    });
     out.push_str("</code></pre>\n  </details>\n</section>\n\n<section class=\"op-section op-work-box\" aria-labelledby=\"work-h\">\n  <h2 id=\"work-h\">");
     out.push_str(if !is_solved {
         "Run an agent or claim credit"
@@ -881,7 +882,18 @@ pub fn render_catalogue_problem(
     out.push_str("problems/faq.html\">Agent FAQ</a>\n    <a class=\"op-btn\" href=\"");
     out.push_str(root);
     out.push_str("problems/leaderboard.html\">Leaderboard &amp; claiming credit</a>\n  </div>\n  <details class=\"op-prompt-details\">\n    <summary>View full agent prompt</summary>\n    <pre class=\"op-pre\" id=\"op-prompt-text\"><code>");
+    let prompt_start = out.len();
     write_escaped(&mut out, as_str(&get(p, "prompt")));
+    if out.len() > prompt_start {
+        regions.push(Region {
+            start: prompt_start,
+            end: out.len(),
+            links: Vec::new(),
+            ids: Vec::new(),
+            landmarks: Vec::new(),
+            whole: false,
+        });
+    }
     out.push_str("</code></pre>\n  </details>\n</section>\n\n<nav class=\"op-pager-nav\" aria-label=\"Adjacent catalogue problems\">\n  <div>");
     let prev_e = get(p, "prev");
     if prev_e.is_true() {

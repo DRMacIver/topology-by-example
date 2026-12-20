@@ -7541,11 +7541,20 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         if jobs != 1 and parallel.start_method() == "fork":
             # Warm read-only caches once before forking so every rendering worker shares them via
             # copy-on-write instead of rebuilding glossary items, Lean decl hrefs, near-space rows,
-            # and the Lean syntax highlighter four separate times.
+            # the Lean syntax highlighter, and the native cell/example tables four separate times.
             _ = site.nav_groups
             _ = site.lean_decl_hrefs
             _ = site._near_spaces
             _ = site._native_highlighter
+            _ = site._theorem_impossible_index
+            _ = site._space_examples_index
+            _ = site._axiom_derived_values
+            _ = views.cell_table(site)
+            et = views.example_table(site)
+            if et is not None:
+                for sid, st in site.studies.items():
+                    if st.occurring:
+                        et.items(sid, "../", list(range(len(st.occurring))))
         try:
             # the model is read, never freed: the collector need not walk it for every page, nor
             # (all of it, at once) before the build is over

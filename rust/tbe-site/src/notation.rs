@@ -23,9 +23,34 @@ pub struct Tables {
     /// grows as the builder hands over pages with characters not seen before
     #[serde(default)]
     pub chars: std::sync::RwLock<FxHashMap<char, u8>>,
+    /// ASCII first-byte mask for `ops`, computed lazily on first use.
+    #[serde(skip)]
+    op_ascii: std::sync::OnceLock<(u128, bool)>,
 }
 
 impl Tables {
+    #[inline]
+    fn may_start_op(&self, ch: char) -> bool {
+        let &(mask, has_non_ascii) = self.op_ascii.get_or_init(|| {
+            let mut m = 0u128;
+            let mut non_ascii = false;
+            for (op, _) in &self.ops {
+                if let Some(c) = op.chars().next() {
+                    if c.is_ascii() {
+                        m |= 1u128 << (c as u8);
+                    } else {
+                        non_ascii = true;
+                    }
+                }
+            }
+            (m, non_ascii)
+        });
+        if ch.is_ascii() {
+            (mask & (1u128 << (ch as u8))) != 0
+        } else {
+            has_non_ascii
+        }
+    }
     fn alnum(&self, c: char) -> bool {
         if c.is_ascii() {
             c.is_ascii_alphanumeric()
@@ -160,16 +185,15 @@ fn protect(t: &Tables, s: &[char], i: usize) -> Option<usize> {
             j
         };
         let mut j = run(i + 1);
-        let mut ends = Vec::new();
+        let mut best: Option<usize> = None;
         while j + 1 < n && s[j] == '_' && s[j + 1].is_ascii_lowercase() {
             j = run(j + 2);
-            ends.push(j);
-        }
-        // the longest match: the last group after which no letter or digit follows
-        for &e in ends.iter().rev() {
-            if !(e < n && t.alnum(s[e])) {
-                return Some(e);
+            if !(j < n && t.alnum(s[j])) {
+                best = Some(j);
             }
+        }
+        if let Some(e) = best {
+            return Some(e);
         }
     }
     None
@@ -226,21 +250,39 @@ fn notation_into(t: &Tables, s: &[char], out: &mut String) {
                 }
             }
         }
-        if let Some((op, sym)) = t.ops.iter().find(|(op, _)| starts_with(s, i, op)) {
-            out.push_str(sym);
-            i += op.chars().count();
-            continue;
+        if t.may_start_op(ch) {
+            if let Some((op, sym)) = t.ops.iter().find(|(op, _)| starts_with(s, i, op)) {
+                out.push_str(sym);
+                i += op.chars().count();
+                continue;
+            }
         }
-        if t.alpha(ch) && !t.alnum(prev) && ch.is_ascii_alphabetic() {
-            let mut end = i;
+        if ch.is_ascii_alphabetic() && !t.alnum(prev) {
+            let mut end = i + 1;
             while end < n && s[end].is_ascii_alphabetic() {
                 end += 1;
             }
-            let word: String = s[i..end].iter().collect();
             let next = if end < n { s[end] } else { ' ' };
-            match t.words.get(&word) {
-                Some(sym) if !t.alnum(next) => out.push_str(sym),
-                _ => esc_into(out, &s[i..end]),
+            let len = end - i;
+            let hit = if !t.alnum(next) {
+                if len <= 64 {
+                    let mut buf = [0u8; 64];
+                    for (k, &c) in s[i..end].iter().enumerate() {
+                        buf[k] = c as u8;
+                    }
+                    // SAFETY: all bytes are ASCII alphabetic
+                    let w = unsafe { std::str::from_utf8_unchecked(&buf[..len]) };
+                    t.words.get(w)
+                } else {
+                    let word: String = s[i..end].iter().collect();
+                    t.words.get(&word)
+                }
+            } else {
+                None
+            };
+            match hit {
+                Some(sym) => out.push_str(sym),
+                None => esc_into(out, &s[i..end]),
             }
             i = end;
             continue;
@@ -365,6 +407,34 @@ pub fn notation_text(t: &Tables, x: &Scripts, text: &str) -> Option<String> {
     Some(crate::mathtext::py_strip(&s).to_string())
 }
 
+/// `notation_html(text, where)`, appending directly into `out`.
+pub fn notation_html_into(
+    t: &Tables,
+    text: &str,
+    place: &str,
+    lint: &TexLint,
+    host: &dyn Host,
+    out: &mut String,
+) -> Result<(), RenderError> {
+    if !text.contains('$') {
+        let chars: Vec<char> = text.chars().collect();
+        notation_into(t, &chars, out);
+        return Ok(());
+    }
+    let (stripped, spans) = extract_math(text, place)?;
+    let chars: Vec<char> = stripped.chars().collect();
+    if spans.is_empty() {
+        notation_into(t, &chars, out);
+        Ok(())
+    } else {
+        let mut html = String::with_capacity(stripped.len() + 16);
+        notation_into(t, &chars, &mut html);
+        let restored = restore_math(&html, &spans, place, lint, host)?;
+        out.push_str(&restored);
+        Ok(())
+    }
+}
+
 /// `notation_html(text, where)`.
 pub fn notation_html(
     t: &Tables,
@@ -373,19 +443,9 @@ pub fn notation_html(
     lint: &TexLint,
     host: &dyn Host,
 ) -> Result<String, RenderError> {
-    let (stripped, spans) = if text.contains('$') {
-        extract_math(text, place)?
-    } else {
-        (text.to_string(), Vec::new())
-    };
-    let chars: Vec<char> = stripped.chars().collect();
-    let mut html = String::with_capacity(stripped.len() + 16);
-    notation_into(t, &chars, &mut html);
-    if spans.is_empty() {
-        Ok(html)
-    } else {
-        restore_math(&html, &spans, place, lint, host)
-    }
+    let mut html = String::with_capacity(text.len() + 16);
+    notation_html_into(t, text, place, lint, host, &mut html)?;
+    Ok(html)
 }
 
 #[cfg(test)]
