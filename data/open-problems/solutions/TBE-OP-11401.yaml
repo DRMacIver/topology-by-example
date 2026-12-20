@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11401
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ProductAndCopyWitnesses.higmanCopies"
+notes: >-
+  Cocountable copies of the Higman order complex retain torsion-free fundamental groups and
+  trivial first homology. The original fundamental group is infinite, ruling out semilocal
+  simple connectivity of the copies.
+points: 10

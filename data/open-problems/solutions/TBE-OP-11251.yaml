@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11251
+resolution: disproved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SeparationAndFilters.not_filter"
+notes: >-
+  The intersection condition forces biconnectedness, which excludes local connectedness in a
+  nondegenerate Hausdorff space.
+points: 60

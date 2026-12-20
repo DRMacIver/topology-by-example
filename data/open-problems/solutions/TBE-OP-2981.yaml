@@ -1,12 +1,24 @@
 problem_id: TBE-OP-2981
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_2981"
-forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `suslin-line`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_2981"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `suslin-line`)."
+    points: 30
+  - resolution: proved
+    date: "2026-12-19"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.ConnectedAndConeWitnesses.locallyConnectedLSpace"
+    notes: >-
+      The Peng–Wu vector space is hereditarily Lindelöf and nonseparable. Local arc connectedness
+      gives local connectedness. This ZFC example completes the earlier consistency award.
+    points: 30

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6111
+resolution: equivalent
+equivalent_to: TBE-OP-6110
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ScottBairePairs.firstCountableScott_iff"
+notes: >-
+  For the first-countable but not second-countable profile the closed extension gives a Baire
+  space. A disjoint sum with the Smyth powerdomain of the rationals forces failure of the
+  Baire property.
+points: 120
