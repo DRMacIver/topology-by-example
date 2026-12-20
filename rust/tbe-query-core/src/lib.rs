@@ -950,4 +950,177 @@ mod tests {
             .unwrap();
         assert!(matches!(res, QueryResult::Independent { .. }), "got {res:?}");
     }
+
+    #[test]
+    fn test_universal_power_candidates_filtered_by_required_props() {
+        let mut kb = sample_kb();
+        kb.spaces.push(SpaceDef {
+            id: "sierpinski-space".to_string(),
+            name: "Sierpinski space".to_string(),
+            aliases: vec![],
+            subject: "the Sierpinski space".to_string(),
+            family: None,
+            family_hypothesis: vec![],
+            construction: None,
+            requires: vec![],
+            lean_type: Some("Sierpinski".to_string()),
+            lean_module: None,
+            lean_modules: vec![],
+            needs_shrink: false,
+            simplicity_rank: 4,
+            conditions: vec![],
+            facts: vec![
+                SpaceFact {
+                    property: "compact".to_string(),
+                    value: true,
+                    lean: Some("inferInstance".to_string()),
+                    lean_proof: None,
+                    lean_expr: Some("inferInstance".to_string()),
+                    lean_modules: vec![],
+                    direct: true,
+                    from_family: None,
+                },
+                SpaceFact {
+                    property: "t2".to_string(),
+                    value: false,
+                    lean: Some("not_t2_sierpinski".to_string()),
+                    lean_proof: None,
+                    lean_expr: Some("not_t2_sierpinski".to_string()),
+                    lean_modules: vec![],
+                    direct: true,
+                    from_family: None,
+                },
+            ],
+            pos_props: vec![],
+            neg_props: vec![],
+            independent_cases: vec![],
+            cardinals: vec![],
+        });
+        kb.relational_transfers.push(RelationalPropTransfer {
+            id: "hereditary-t2".to_string(),
+            relation: "embeds".to_string(),
+            embed_quals: EmbedQuals::BARE,
+            map_quals: MapQuals::CONTINUOUS,
+            premise_prop: "t2".to_string(),
+            conclusion_prop: "t2".to_string(),
+            guards: vec![],
+            lean_term: "hf.t2Space".to_string(),
+            lean_module: "Mathlib.Topology.Separation.Hausdorff".to_string(),
+        });
+        kb.universal_relations.push(UniversalRelationLaw {
+            id: "universal-alexandroff-cube".to_string(),
+            relation: "embeds".to_string(),
+            embed_quals: EmbedQuals::BARE,
+            map_quals: MapQuals::CONTINUOUS,
+            universal_space: UniversalSpacePattern::Power {
+                base: "named:sierpinski-space".to_string(),
+            },
+            required_props: vec![],
+            required_conds: vec![],
+            card_func: Some("weight".to_string()),
+            card_bound: Some("exp".to_string()),
+            lean_term: "alexandroffCube".to_string(),
+            lean_module: String::new(),
+            theorem_id: None,
+            desc: "Alexandroff cube".to_string(),
+        });
+        kb.universal_relations.push(UniversalRelationLaw {
+            id: "universal-tychonoff-cube".to_string(),
+            relation: "embeds".to_string(),
+            embed_quals: EmbedQuals::BARE,
+            map_quals: MapQuals::CONTINUOUS,
+            universal_space: UniversalSpacePattern::Power {
+                base: "named:unit-interval".to_string(),
+            },
+            required_props: vec![],
+            required_conds: vec![],
+            card_func: Some("weight".to_string()),
+            card_bound: Some("exp".to_string()),
+            lean_term: "tychonoffCube".to_string(),
+            lean_module: String::new(),
+            theorem_id: None,
+            desc: "Tychonoff cube".to_string(),
+        });
+
+        let engine = QueryEngine::from_kb(kb);
+        let env = env::DpllEnv::new(&engine.index, Default::default());
+        let budget = SearchBudget {
+            max_candidates_per_var: 3,
+            ..Default::default()
+        };
+
+        // Concrete bounds: non-Hausdorff Sierpinski cubes must be rejected rather than
+        // filling the 3-candidate cap ahead of Tychonoff cubes.
+        let q1 = engine
+            .parse(
+                "exists(x, compact(x) & t2(x) & forall(y, (weight(y) <= aleph_1 & weight(y) <= c & weight(y) <= 2^c) -> embeds(y, x)))",
+            )
+            .unwrap();
+        let ast::Formula::Quant { var, body, .. } = q1.formula else {
+            panic!("expected existential query");
+        };
+        let cands1 = search::generate_space_candidates(
+            &env,
+            &var,
+            &body.to_nnf(),
+            &[],
+            &[],
+            &engine.index,
+            budget,
+            search::Deadline::from_ms(0),
+            None,
+        )
+        .unwrap();
+        assert!(
+            matches!(
+                cands1.first(),
+                Some(ast::SpaceExpr::Power { base, .. })
+                    if matches!(base.as_ref(), ast::SpaceExpr::Named { id } if id == "unit-interval")
+            ),
+            "expected unit-interval power first, got {cands1:?}"
+        );
+        assert!(
+            !cands1.iter().any(|c| matches!(
+                c,
+                ast::SpaceExpr::Power { base, .. }
+                    if matches!(base.as_ref(), ast::SpaceExpr::Named { id } if id == "sierpinski-space")
+            )),
+            "expected non-Hausdorff Sierpinski cubes to be filtered out, got {cands1:?}"
+        );
+
+        // Parametric cardinal variable `k`: `unit-interval^k` proves `compact & t2`
+        // unconditionally, so it must rank ahead of `sierpinski-space^k`.
+        let q2 = engine
+            .parse(
+                "forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (weight(y) <= k & weight(y) <= 2^k) -> embeds(y, x))))",
+            )
+            .unwrap();
+        let ast::Formula::Quant { body: inner, .. } = q2.formula else {
+            panic!("expected forall query");
+        };
+        let ast::Formula::Quant { var, body, .. } = *inner else {
+            panic!("expected inner existential query");
+        };
+        let cands2 = search::generate_space_candidates(
+            &env,
+            &var,
+            &body.to_nnf(),
+            &[],
+            &["k".to_string()],
+            &engine.index,
+            budget,
+            search::Deadline::from_ms(0),
+            None,
+        )
+        .unwrap();
+        assert!(
+            matches!(
+                cands2.first(),
+                Some(ast::SpaceExpr::Power { base, exp })
+                    if matches!(base.as_ref(), ast::SpaceExpr::Named { id } if id == "unit-interval")
+                        && matches!(exp.as_ref(), ast::CardExpr::Var { name } if name == "k")
+            ),
+            "expected unit-interval^k ranked first, got {cands2:?}"
+        );
+    }
 }
