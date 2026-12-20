@@ -15,6 +15,7 @@ mod leanhl_ref;
 pub mod leanscan;
 pub mod md;
 pub mod mdlinks;
+pub mod modelcount;
 pub mod propagate;
 pub mod readertext;
 pub mod rewrite;

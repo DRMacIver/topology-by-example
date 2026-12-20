@@ -1187,3 +1187,58 @@ pub fn mathematical_json<'py>(
         MathematicalJson { out: Vec::with_capacity(1 << 16), fields_of, records: Default::default() };
     Ok(if writer.write(value, 0)? { Some(pyo3::types::PyBytes::new(py, &writer.out)) } else { None })
 }
+
+fn biguint_to_py(py: Python<'_>, n: &tbe_kernels::modelcount::BigUint) -> PyResult<Py<PyAny>> {
+    if let Some(u) = n.to_u64() {
+        return Ok(u.into_pyobject(py)?.into_any().unbind());
+    }
+    let bytes = n.to_le_bytes();
+    let py_int = py.get_type::<pyo3::types::PyInt>();
+    let obj = py_int.call_method1("from_bytes", (pyo3::types::PyBytes::new(py, &bytes), "little"))?;
+    Ok(obj.unbind())
+}
+
+/// Prepared CNF base for repeated exact (projected) `#SAT` queries (`profile_dag.TheoryCNF`).
+#[pyclass(name = "ModelCounter", module = "topology_by_example._query", frozen)]
+pub struct PyModelCounter {
+    inner: tbe_kernels::modelcount::ClauseBase,
+}
+
+#[pymethods]
+impl PyModelCounter {
+    #[new]
+    fn new(nvars: usize, clauses: Vec<Vec<i32>>) -> PyResult<Self> {
+        let inner = tbe_kernels::modelcount::ClauseBase::new(nvars, &clauses)
+            .map_err(PyValueError::new_err)?;
+        Ok(Self { inner })
+    }
+
+    #[pyo3(signature = (extra_clauses=vec![], project=None, nvars=None))]
+    fn count(
+        &self,
+        py: Python<'_>,
+        extra_clauses: Vec<Vec<i32>>,
+        project: Option<Vec<i32>>,
+        nvars: Option<usize>,
+    ) -> PyResult<(Py<PyAny>, usize, usize, usize)> {
+        let (n, st) = py
+            .detach(|| self.inner.count(nvars, &extra_clauses, project.as_deref()))
+            .map_err(PyValueError::new_err)?;
+        Ok((biguint_to_py(py, &n)?, st.nodes, st.cache_hits, st.sat_calls))
+    }
+}
+
+/// Exact (projected) `#SAT` model counter (`modelcount.count_models`).
+#[pyfunction]
+#[pyo3(signature = (clauses, nvars, project=None))]
+pub fn count_models(
+    py: Python<'_>,
+    clauses: Vec<Vec<i32>>,
+    nvars: usize,
+    project: Option<Vec<i32>>,
+) -> PyResult<(Py<PyAny>, usize, usize, usize)> {
+    let (n, st) = py
+        .detach(|| tbe_kernels::modelcount::count_models(nvars, &clauses, project.as_deref()))
+        .map_err(PyValueError::new_err)?;
+    Ok((biguint_to_py(py, &n)?, st.nodes, st.cache_hits, st.sat_calls))
+}

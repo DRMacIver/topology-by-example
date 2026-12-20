@@ -62,6 +62,11 @@ except ImportError:  # no extension, or one built before the kernel
     _NATIVE_UNIT = None
 
 try:
+    from ._query import ModelCounter as _NATIVE_MODEL_COUNTER
+except ImportError:
+    _NATIVE_MODEL_COUNTER = None
+
+try:
     import pyganak as _pyganak
 except ImportError:  # pragma: no cover - optional fast #SAT backend
     _pyganak = None
@@ -181,6 +186,16 @@ class TheoryCNF:
     zfc_clauses: tuple[Clause, ...]
     #: Mapping from each conditional axiom tuple (e.g. ``('ch',)``) to its extra clauses.
     conditional_clauses: Mapping[tuple[str, ...], tuple[Clause, ...]]
+    _native_zfc_counter: Any = field(default=None, init=False, repr=False, compare=False)
+
+    def _get_native_zfc_counter(self):
+        if _NATIVE_MODEL_COUNTER is None:
+            return None
+        cnt = self._native_zfc_counter
+        if cnt is None:
+            cnt = _NATIVE_MODEL_COUNTER(self.nvars, [list(c) for c in self.zfc_clauses])
+            object.__setattr__(self, "_native_zfc_counter", cnt)
+        return cnt
 
     @property
     def nvars(self) -> int:
@@ -205,8 +220,14 @@ class TheoryCNF:
         ambient: Iterable[str] = (),
         extra_clauses: Sequence[Clause] = (),
     ) -> tuple[int, str]:
-        clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         proj = None if target_props is None else [self.var[p] for p in target_props]
+        if _pyganak is None:
+            cnt = self._get_native_zfc_counter()
+            if cnt is not None:
+                extra = [list(c) for c in self.ambient_units(ambient)] + [list(c) for c in extra_clauses]
+                n, _, _, _ = cnt.count(extra, proj, self.nvars)
+                return int(n), "modelcount"
+        clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         return exact_model_count(self.nvars, clauses, proj)
 
     def count_all_conditional_union(
