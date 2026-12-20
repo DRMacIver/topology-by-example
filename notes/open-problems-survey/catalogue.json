@@ -3,29 +3,29 @@
   "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11526,
-  "total_modules": 70,
+  "total_problems": 11527,
+  "total_modules": 71,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 943,
-      "B": 5490,
+      "B": 5491,
       "C": 4997
     },
     "by_logical_type": {
       "Type C (Consistency)": 881,
       "Type A (ZFC)": 10532,
-      "Type B (Conditional)": 113
+      "Type B (Conditional)": 114
     },
     "by_provenance": {
-      "literature": 4835,
+      "literature": 4836,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 321
     },
     "by_wave": {
-      "Core": 7326,
+      "Core": 7327,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -46,7 +46,7 @@
       },
       "beta-nat-ultrafilters": {
         "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
-        "count": 172
+        "count": 173
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
@@ -422,6 +422,11 @@
       "CardinalSequenceModels": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.CardinalSequenceModels",
+        "count": 1
+      },
+      "NowhereMadExtension": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.NowhereMadExtension",
         "count": 1
       }
     }
@@ -42265,14 +42270,14 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/PorterWoodsMonkSetTheory.lean",
       "lean_line": 1234,
       "wave": "Wave 3 (Monographs)",
-      "title": "Equivalence of Ramsey MAD coideals and strongly MAD families",
+      "title": "Positive pseudointersections and strong MADness",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "importance_score": 84,
       "tier": "B",
-      "statement_prose": "For every MAD family A on omega, is the coideal F_A^+ of sets not covered modulo finite by finitely many members of A a Ramsey (happy/selective) coideal if and only if A is strongly MAD?",
+      "statement_prose": "For every MAD family on ℕ, is the existence of a positive pseudointersection for each decreasing sequence of positive sets equivalent to strong MADness?",
       "standing_assumptions": [
         "ZFC",
         "A is a MAD family on omega"
@@ -42285,7 +42290,7 @@
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 11, Related Result 92, p. 310",
       "axioms_or_forcing_note": "Every strongly MAD family generates a Ramsey coideal; the converse is open in ZFC.",
-      "status_notes": "Surviving open problem. Issue #46 reports an argument, checked here, that the stated equivalence fails whenever there is a MAD family whose coideal satisfies the left-hand side (such families exist under CH, by Mathias, recalled): placing copies of such a family on the even and on the odd numbers gives a MAD family whose coideal still satisfies the left-hand side, while the sets of even and of odd numbers are in the coideal and no member meets both infinitely. So the statement is consistently false and is not the source's question; it has not been restated, because Related Result 92 has not been checked here.",
+      "status_notes": "The decreasing-sequence condition here asks for a positive pseudointersection. It holds for every almost disjoint family. Splitting a MAD family gives a ZFC counterexample to the proposed equivalence, strengthening the conditional argument reported in issue #46. This settles the displayed formulation. The precise question in Related Result 92 has not been verified.",
       "rank": 1397,
       "id": "TBE-OP-1397"
     },
@@ -87125,14 +87130,14 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/BetaNatAndUltrafilters.lean",
       "lean_line": 548,
       "wave": "Core",
-      "title": "Does RPC(omega) imply every nowhere MAD family extends to a completely separable MAD family?",
+      "title": "Extension under RPC(ω) for nowhere MAD families including finite families",
       "domain": "beta-nat-ultrafilters",
       "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
       "provenance": "literature",
       "logical_type": "Type C (Consistency)",
       "importance_score": 80,
       "tier": "B",
-      "statement_prose": "Assuming every MAD family A satisfies RPC(omega), can every nowhere MAD family be extended to a completely separable MAD family?",
+      "statement_prose": "Assuming RPC(ω), can every nowhere MAD family, including a finite one, be extended to a completely separable MAD family?",
       "standing_assumptions": [
         "ZFC; almost disjoint families on N."
       ],
@@ -87141,8 +87146,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 19 (Hrusak), Section 2, Problem 4, p. 181",
-      "axioms_or_forcing_note": "Conditional on RPC(omega) (that I+(A) has an almost disjoint refinement for every MAD family A); open in ZFC.",
-      "status_notes": "Open (Hrusak Ch. 19, Problem 4).",
+      "axioms_or_forcing_note": "RPC(ω) is the hypothesis of the implication.",
+      "status_notes": "The family consisting of ℕ alone has no positive sets and cannot extend to an infinite almost disjoint family. The implication is therefore equivalent to the negation of TBE-OP-0191. Hrušák requires the starting family itself to be infinite. TBE-OP-11577 uses that convention.",
       "rank": 2998,
       "id": "TBE-OP-2998"
     },
@@ -329931,6 +329936,36 @@
       "model_question": "consistent",
       "literature_search": "The abstract of Martínez and Soukup, Cardinal sequences of LCS spaces under GCH (arXiv:0712.0584), gives a consistency result for each fixed height below the second successor of a regular uncountable cardinal. That formulation alone does not give one model for all the heights here.",
       "bounty": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.NowhereMadExtension.infiniteFamilyExtension",
+      "lean_module": "TopologyByExample.OpenProblems.NowhereMadExtension",
+      "lean_file": "lean/TopologyByExample/OpenProblems/NowhereMadExtension.lean",
+      "lean_line": 26,
+      "wave": "Core",
+      "title": "Extending infinite nowhere MAD families under RPC(ω)",
+      "domain": "beta-nat-ultrafilters",
+      "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "If every MAD family has an almost disjoint refinement of its positive sets, does every infinite nowhere MAD family extend to a completely separable MAD family?",
+      "standing_assumptions": [
+        "The starting family is infinite and consists of infinite subsets of ℕ with pairwise finite intersections."
+      ],
+      "origin_authors": [
+        "M. Hrusak"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 19 (Hrusak), Section 2, Problem 4, p. 181",
+      "axioms_or_forcing_note": "RPC(ω) is the hypothesis of the implication.",
+      "status_notes": "Hrušák requires an almost disjoint family to be infinite at the beginning of Chapter 19. This excludes the singleton obstruction in TBE-OP-2998.",
+      "rank": 11530,
+      "id": "TBE-OP-11577",
+      "follow_up_to": "TBE-OP-2998",
+      "bounty": 60,
+      "literature_search": "We checked the definition and Problem 4 in Hrušák’s chapter and searched for extensions of nowhere MAD families under RPC(ω). We found no general solution to the infinite-family version in that search."
     }
   ],
   "legacy_points": {
