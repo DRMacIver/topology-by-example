@@ -1124,14 +1124,34 @@ def _overlay_content(src: Path, dst: Path, written_rels: set[Path], copy_conditi
     populate(src, dst, Path("."))
 
 
-def _load_with_staged_theory(content: Path, staging: Path, tmp: Path) -> Content:
+def _load_with_staged_theory(content: Path, staging: Path, tmp: Path, *, base: Content | None = None) -> Content:
     """The content with the staged general theory (``staging/theory/*/``) added, as the staging check
-    sees it: a symlink overlay in ``tmp`` when there is any, else the content itself."""
+    sees it: a symlink overlay in ``tmp`` when there is any, else the content itself.
+
+    When ``base`` is provided (an already-loaded ``Content`` for ``content``), only the staged
+    theory files are loaded and merged onto a fresh copy of ``base`` in memory."""
     from .staging import add_staged_theory, staged_theory
 
     theory = staged_theory(staging, content)
     if not (theory.records or theory.conditions):
-        return load_content(content)
+        return base.scratch_copy() if base is not None else load_content(content)
+    if base is not None:
+        staged_dir = tmp / "staged_only"
+        staged_dir.mkdir(parents=True, exist_ok=True)
+        cond_src = content / "conditions.yaml"
+        if theory.conditions and cond_src.is_file():
+            shutil.copyfile(cond_src, staged_dir / "conditions.yaml")
+        add_staged_theory(staged_dir, theory)
+        print(f"note: staged theory from staging/theory/ ({', '.join(theory.parcels)}) loaded on top of the content",
+              file=sys.stderr)
+        delta = load_content(staged_dir, study_manifests=False)
+        out = base.scratch_copy()
+        out.properties = dict(sorted({**out.properties, **delta.properties}.items()))
+        out.operators = dict(sorted({**out.operators, **delta.operators}.items()))
+        out.theorems = dict(sorted({**out.theorems, **delta.theorems}.items()))
+        if theory.conditions:
+            out.conditions = dict(delta.conditions)
+        return out
     root = tmp / "content"
     _overlay_content(content, root, {Path(rel) for rel in theory.records}, bool(theory.conditions))
     add_staged_theory(root, theory)

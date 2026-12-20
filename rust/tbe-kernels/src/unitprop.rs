@@ -483,6 +483,183 @@ impl UnitPropagator {
     }
 }
 
+/// Result of compiling binary-implication closure + long-clause sat/wake masks for `frontier.py`.
+pub struct FrontierClosure {
+    pub lit_bytes: usize,
+    pub clause_bytes: usize,
+    pub unit_closed: Vec<u8>,
+    pub unit_sat: Vec<u8>,
+    pub unit_wake: Vec<u8>,
+    pub bin_closure: Vec<u8>,
+    pub sat_closure: Vec<u8>,
+    pub wake_closure: Vec<u8>,
+}
+
+fn words_to_le_bytes(words: &[u64]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(words.len() * 8);
+    for &w in words {
+        out.extend_from_slice(&w.to_le_bytes());
+    }
+    out
+}
+
+/// Compute `bin_closure`, `sat_closure`, `wake_closure`, `unit_closed`, `unit_sat`, and `unit_wake`
+/// matching `frontier._CandidateEvaluator._compile` bit-for-bit using native `u64` bitsets.
+pub fn compile_frontier_closure(
+    n_lits: usize,
+    unit_lits: &[u32],
+    bin_edges: &[(u32, u32)],
+    long_starts: &[u32],
+    long_lits: &[u32],
+) -> FrontierClosure {
+    let n_long = long_starts.len().saturating_sub(1);
+    let lw = n_lits.div_ceil(64);
+    let cw = n_long.div_ceil(64);
+
+    // Adjacency bitsets for binary clauses: bin_adj[lit * lw .. (lit + 1) * lw]
+    let mut bin_adj = vec![0u64; n_lits * lw];
+    let mut has_adj = vec![false; n_lits];
+    for &(u, v) in bin_edges {
+        let u = u as usize;
+        let v = v as usize;
+        if u < n_lits && v < n_lits {
+            bin_adj[u * lw + (v >> 6)] |= 1u64 << (v & 63);
+            has_adj[u] = true;
+        }
+    }
+
+    // Long-clause occurrence bitsets: lit_clauses[lit * cw .. (lit + 1) * cw]
+    let mut lit_clauses = vec![0u64; n_lits * cw];
+    if cw > 0 {
+        for j in 0..n_long {
+            let s = long_starts[j] as usize;
+            let e = long_starts[j + 1] as usize;
+            let w_idx = j >> 6;
+            let bit = 1u64 << (j & 63);
+            for &l in &long_lits[s..e] {
+                let l = l as usize;
+                if l < n_lits {
+                    lit_clauses[l * cw + w_idx] |= bit;
+                }
+            }
+        }
+    }
+
+    let mut bin_closure = vec![0u64; n_lits * lw];
+    let mut sat_closure = vec![0u64; n_lits * cw];
+    let mut wake_closure = vec![0u64; n_lits * cw];
+
+    let mut todo = vec![0u64; lw];
+    let mut closed = vec![0u64; lw];
+    let mut s_mask = vec![0u64; cw];
+    let mut w_mask = vec![0u64; cw];
+
+    for lit in 0..n_lits {
+        let opp = lit ^ 1;
+        if cw > 0 {
+            s_mask.copy_from_slice(&lit_clauses[lit * cw..(lit + 1) * cw]);
+            if opp < n_lits {
+                w_mask.copy_from_slice(&lit_clauses[opp * cw..(opp + 1) * cw]);
+            } else {
+                w_mask.fill(0);
+            }
+        }
+        if has_adj[lit] {
+            let adj_slice = &bin_adj[lit * lw..(lit + 1) * lw];
+            closed.copy_from_slice(adj_slice);
+            closed[lit >> 6] |= 1u64 << (lit & 63);
+            todo.copy_from_slice(adj_slice);
+            let mut word_cursor = 0usize;
+            while word_cursor < lw {
+                let wval = todo[word_cursor];
+                if wval == 0 {
+                    word_cursor += 1;
+                    continue;
+                }
+                let tz = wval.trailing_zeros() as usize;
+                let idx = (word_cursor << 6) + tz;
+                if idx < lit {
+                    let done_base = idx * lw;
+                    for k in 0..lw {
+                        let d = bin_closure[done_base + k];
+                        closed[k] |= d;
+                        todo[k] &= !d;
+                    }
+                    if cw > 0 {
+                        let cbase = idx * cw;
+                        for k in 0..cw {
+                            s_mask[k] |= sat_closure[cbase + k];
+                            w_mask[k] |= wake_closure[cbase + k];
+                        }
+                    }
+                    continue;
+                }
+                todo[word_cursor] ^= 1u64 << tz;
+                if cw > 0 {
+                    let lc = &lit_clauses[idx * cw..(idx + 1) * cw];
+                    for k in 0..cw {
+                        s_mask[k] |= lc[k];
+                    }
+                    let idx_opp = idx ^ 1;
+                    if idx_opp < n_lits {
+                        let lco = &lit_clauses[idx_opp * cw..(idx_opp + 1) * cw];
+                        for k in 0..cw {
+                            w_mask[k] |= lco[k];
+                        }
+                    }
+                }
+                if has_adj[idx] {
+                    let nxt_base = idx * lw;
+                    for k in 0..lw {
+                        let nxt = bin_adj[nxt_base + k] & !closed[k];
+                        if nxt != 0 {
+                            closed[k] |= nxt;
+                            todo[k] |= nxt;
+                            if k < word_cursor {
+                                word_cursor = k;
+                            }
+                        }
+                    }
+                }
+            }
+            bin_closure[lit * lw..(lit + 1) * lw].copy_from_slice(&closed);
+        } else if lw > 0 {
+            bin_closure[lit * lw + (lit >> 6)] = 1u64 << (lit & 63);
+        }
+        if cw > 0 {
+            sat_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&s_mask);
+            wake_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&w_mask);
+        }
+    }
+
+    let mut unit_closed = vec![0u64; lw];
+    let mut unit_sat = vec![0u64; cw];
+    let mut unit_wake = vec![0u64; cw];
+    for &u in unit_lits {
+        let idx = u as usize;
+        if idx < n_lits {
+            for k in 0..lw {
+                unit_closed[k] |= bin_closure[idx * lw + k];
+            }
+            for k in 0..cw {
+                unit_sat[k] |= sat_closure[idx * cw + k];
+                unit_wake[k] |= wake_closure[idx * cw + k];
+            }
+        }
+    }
+
+    FrontierClosure {
+        lit_bytes: lw * 8,
+        clause_bytes: cw * 8,
+        unit_closed: words_to_le_bytes(&unit_closed),
+        unit_sat: words_to_le_bytes(&unit_sat),
+        unit_wake: words_to_le_bytes(&unit_wake),
+        bin_closure: words_to_le_bytes(&bin_closure),
+        sat_closure: words_to_le_bytes(&sat_closure),
+        wake_closure: words_to_le_bytes(&wake_closure),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -529,5 +706,19 @@ mod tests {
         assert_eq!(p.propagate(&[], &[]).unwrap(), None);
         let mut q = UnitPropagator::new(&[vec![]]).unwrap();
         assert_eq!(q.propagate(&[], &[3]).unwrap(), None);
+    }
+
+    #[test]
+    fn frontier_closure_transitive_and_long() {
+        // 4 literals (2 vars): 0 -> 2, 2 -> 3 (unit 0 forces 0,2,3); long clause 0 = {1, 2, 3}
+        let fc = compile_frontier_closure(4, &[0], &[(0, 2), (2, 3)], &[0, 3], &[1, 2, 3]);
+        assert_eq!(fc.lit_bytes, 8);
+        assert_eq!(fc.clause_bytes, 8);
+        let uc = u64::from_le_bytes(fc.unit_closed[..8].try_into().unwrap());
+        let us = u64::from_le_bytes(fc.unit_sat[..8].try_into().unwrap());
+        let uw = u64::from_le_bytes(fc.unit_wake[..8].try_into().unwrap());
+        assert_eq!(uc, (1 << 0) | (1 << 2) | (1 << 3));
+        assert_eq!(us, 1); // lit 2 & 3 satisfy clause 0
+        assert_eq!(uw, 1); // lit 0 falsifies lit 1, waking clause 0
     }
 }

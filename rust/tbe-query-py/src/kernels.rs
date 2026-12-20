@@ -1856,3 +1856,43 @@ pub fn scan_reference_index_files(
     })
     .map_err(PyValueError::new_err)
 }
+
+/// Bitset transitive closure + long-clause sat/wake masks (`frontier._CandidateEvaluator._compile`).
+#[pyfunction]
+pub fn compile_frontier_closure<'py>(
+    py: Python<'py>,
+    n_lits: usize,
+    unit_lits: Vec<u32>,
+    bin_edges: Vec<(u32, u32)>,
+    long_starts: Vec<u32>,
+    long_lits: Vec<u32>,
+) -> PyResult<(
+    usize,
+    usize,
+    Bound<'py, pyo3::types::PyBytes>,
+    Bound<'py, pyo3::types::PyBytes>,
+    Bound<'py, pyo3::types::PyBytes>,
+    Bound<'py, pyo3::types::PyBytes>,
+    Bound<'py, pyo3::types::PyBytes>,
+    Bound<'py, pyo3::types::PyBytes>,
+)> {
+    let fc = py.detach(|| {
+        tbe_kernels::unitprop::compile_frontier_closure(
+            n_lits,
+            &unit_lits,
+            &bin_edges,
+            &long_starts,
+            &long_lits,
+        )
+    });
+    Ok((
+        fc.lit_bytes,
+        fc.clause_bytes,
+        pyo3::types::PyBytes::new(py, &fc.unit_closed),
+        pyo3::types::PyBytes::new(py, &fc.unit_sat),
+        pyo3::types::PyBytes::new(py, &fc.unit_wake),
+        pyo3::types::PyBytes::new(py, &fc.bin_closure),
+        pyo3::types::PyBytes::new(py, &fc.sat_closure),
+        pyo3::types::PyBytes::new(py, &fc.wake_closure),
+    ))
+}

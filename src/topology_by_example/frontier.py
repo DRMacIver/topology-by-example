@@ -458,8 +458,12 @@ class _CandidateEvaluator:
         if hit is not _MISSING:
             return hit
         unit_known = 0
+        unit_lits: list[int] = []
+        bin_edges: list[tuple[int, int]] = []
         bin_adj: dict[int, int] = {}
         long_clauses: dict[int, int] = {}  # clause -> its index, in order of first occurrence
+        long_starts: list[int] = [0]
+        long_lits: list[int] = []
         prefix: tuple | None = None
         for clause in clauses:
             if not clause:
@@ -467,30 +471,24 @@ class _CandidateEvaluator:
             rem = clause & (clause - 1)
             if not rem:
                 unit_known |= clause
+                unit_lits.append(clause.bit_length() - 1)
             elif not (rem & (rem - 1)):
                 a = (clause & -clause).bit_length() - 1
                 b = rem.bit_length() - 1
                 bin_adj[a ^ 1] = bin_adj.get(a ^ 1, 0) | 1 << b
                 bin_adj[b ^ 1] = bin_adj.get(b ^ 1, 0) | 1 << a
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
             elif clause not in long_clauses:
                 long_clauses[clause] = len(long_clauses)
-        else:
-            # Collect each literal's clauses as a byte-wise bitset: or-ing one bit at a time into
-            # an integer as wide as the number of clauses copies the whole integer every time.
-            n_bytes = (len(long_clauses) + 7) // 8
-            occurs: dict[int, bytearray] = {}
-            for clause, j in long_clauses.items():
                 todo = clause
                 while todo:
                     bit = todo & -todo
-                    lit = bit.bit_length() - 1
-                    arr = occurs.get(lit)
-                    if arr is None:
-                        arr = occurs[lit] = bytearray(n_bytes)
-                    arr[j >> 3] |= 1 << (j & 7)
+                    long_lits.append(bit.bit_length() - 1)
                     todo ^= bit
-            lit_clauses = {lit: int.from_bytes(arr, "little") for lit, arr in occurs.items()}
-            prefix = (unit_known, bin_adj, long_clauses, lit_clauses)
+                long_starts.append(len(long_lits))
+        else:
+            prefix = (unit_known, bin_adj, long_clauses, unit_lits, bin_edges, long_starts, long_lits)
         self._implication_prefixes[own] = prefix
         return prefix
 
@@ -502,12 +500,13 @@ class _CandidateEvaluator:
         if prefix is None:
             self.programs[key] = None
             return None
-        unit_known, prefix_adj, prefix_long, prefix_lit_clauses = prefix
+        unit_known, prefix_adj, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
         n_lits = len(conditions) * self.width
-        bin_adj: list[int] = [0] * n_lits
-        for lit, adj in prefix_adj.items():
-            bin_adj[lit] = adj
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
         long_clauses_list: list[int] = list(prefix_long)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
         seen_long: set[int] = set()
         for clause in more:
             if not clause:
@@ -516,77 +515,101 @@ class _CandidateEvaluator:
             rem = clause & (clause - 1)
             if not rem:
                 unit_known |= clause
+                unit_lits.append(clause.bit_length() - 1)
             elif not (rem & (rem - 1)):
                 a = (clause & -clause).bit_length() - 1
                 b = rem.bit_length() - 1
-                bin_adj[a ^ 1] |= 1 << b
-                bin_adj[b ^ 1] |= 1 << a
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
             elif clause not in prefix_long and clause not in seen_long:
                 seen_long.add(clause)
                 long_clauses_list.append(clause)
-        long_clauses = tuple(long_clauses_list)
-        # Bitmask of long clauses containing each literal: knowing `lit` satisfies them,
-        # falsifying `lit` (i.e. knowing `lit ^ 1`) wakes them.
-        lit_clauses = [0] * n_lits
-        for lit, mask in prefix_lit_clauses.items():
-            lit_clauses[lit] = mask
-        for j in range(len(prefix_long), len(long_clauses)):
-            cbit = 1 << j
-            todo = long_clauses[j]
-            while todo:
-                bit = todo & -todo
-                lit_clauses[bit.bit_length() - 1] |= cbit
-                todo ^= bit
-        # For each literal: the literals it forces through binary clauses (itself included), and
-        # the long clauses those satisfy and wake. A literal reached whose own closure is already
-        # final contributes that closure whole, and nothing in it needs visiting again.
-        bin_closure = [1 << lit for lit in range(n_lits)]
-        sat_closure = [0] * n_lits
-        wake_closure = [0] * n_lits
-        for lit in range(n_lits):
-            s_mask = lit_clauses[lit]
-            w_mask = lit_clauses[lit ^ 1]
-            adj = bin_adj[lit]
-            if adj:
-                closed = (1 << lit) | adj
-                todo = adj
+                todo = clause
                 while todo:
-                    low = todo & -todo
-                    idx = low.bit_length() - 1
-                    if idx < lit:
-                        done = bin_closure[idx]
-                        closed |= done
-                        todo &= ~done
-                        s_mask |= sat_closure[idx]
-                        w_mask |= wake_closure[idx]
-                        continue
-                    todo ^= low
-                    s_mask |= lit_clauses[idx]
-                    w_mask |= lit_clauses[idx ^ 1]
-                    nxt = bin_adj[idx] & ~closed
-                    if nxt:
-                        closed |= nxt
-                        todo |= nxt
-                bin_closure[lit] = closed
-            sat_closure[lit] = s_mask
-            wake_closure[lit] = w_mask
-        unit_closed = unit_known
-        unit_sat = 0
-        unit_wake = 0
-        todo = unit_known
-        while todo:
-            low = todo & -todo
-            idx = low.bit_length() - 1
-            unit_closed |= bin_closure[idx]
-            unit_sat |= sat_closure[idx]
-            unit_wake |= wake_closure[idx]
-            todo ^= low
+                    bit = todo & -todo
+                    long_lits.append(bit.bit_length() - 1)
+                    todo ^= bit
+                long_starts.append(len(long_lits))
+        long_clauses = tuple(long_clauses_list)
+        try:
+            from . import _query as _q
+            _native_fc = getattr(_q, "compile_frontier_closure", None)
+        except Exception:
+            _native_fc = None
+        if _native_fc is not None:
+            lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b = _native_fc(
+                n_lits, unit_lits, bin_edges, long_starts, long_lits
+            )
+            from_bytes = int.from_bytes
+            unit_closed = from_bytes(uc_b, "little")
+            unit_sat = from_bytes(us_b, "little")
+            unit_wake = from_bytes(uw_b, "little")
+            bin_closure = tuple(from_bytes(bc_b[i * lit_b : (i + 1) * lit_b], "little") for i in range(n_lits))
+            if cl_b:
+                sat_closure = tuple(from_bytes(sc_b[i * cl_b : (i + 1) * cl_b], "little") for i in range(n_lits))
+                wake_closure = tuple(from_bytes(wc_b[i * cl_b : (i + 1) * cl_b], "little") for i in range(n_lits))
+            else:
+                sat_closure = (0,) * n_lits
+                wake_closure = (0,) * n_lits
+        else:
+            bin_adj: list[int] = [0] * n_lits
+            for u, v in bin_edges:
+                bin_adj[u] |= 1 << v
+            lit_clauses = [0] * n_lits
+            for j in range(len(long_clauses)):
+                cbit = 1 << j
+                for idx in range(long_starts[j], long_starts[j + 1]):
+                    lit_clauses[long_lits[idx]] |= cbit
+            bin_closure_l = [1 << lit for lit in range(n_lits)]
+            sat_closure_l = [0] * n_lits
+            wake_closure_l = [0] * n_lits
+            for lit in range(n_lits):
+                s_mask = lit_clauses[lit]
+                w_mask = lit_clauses[lit ^ 1]
+                adj = bin_adj[lit]
+                if adj:
+                    closed = (1 << lit) | adj
+                    todo = adj
+                    while todo:
+                        low = todo & -todo
+                        idx = low.bit_length() - 1
+                        if idx < lit:
+                            done = bin_closure_l[idx]
+                            closed |= done
+                            todo &= ~done
+                            s_mask |= sat_closure_l[idx]
+                            w_mask |= wake_closure_l[idx]
+                            continue
+                        todo ^= low
+                        s_mask |= lit_clauses[idx]
+                        w_mask |= lit_clauses[idx ^ 1]
+                        nxt = bin_adj[idx] & ~closed
+                        if nxt:
+                            closed |= nxt
+                            todo |= nxt
+                    bin_closure_l[lit] = closed
+                sat_closure_l[lit] = s_mask
+                wake_closure_l[lit] = w_mask
+            unit_closed = unit_known
+            unit_sat = 0
+            unit_wake = 0
+            todo = unit_known
+            while todo:
+                low = todo & -todo
+                idx = low.bit_length() - 1
+                unit_closed |= bin_closure_l[idx]
+                unit_sat |= sat_closure_l[idx]
+                unit_wake |= wake_closure_l[idx]
+                todo ^= low
+            bin_closure = tuple(bin_closure_l)
+            sat_closure = tuple(sat_closure_l)
+            wake_closure = tuple(wake_closure_l)
         positives = ((1 << n_lits) - 1) // 3
         pos_shifted = positives << 1
         cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
         prog = (
             unit_closed, unit_sat, unit_wake,
-            tuple(bin_closure), tuple(sat_closure), tuple(wake_closure),
+            bin_closure, sat_closure, wake_closure,
             long_clauses, positives, pos_shifted, cond_mask,
             {},  # (role_idx, arg_bits) -> (closed_known, sat_mask, wake_mask)
         )

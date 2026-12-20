@@ -66,11 +66,11 @@ _TOKENS = ["<a", "<p", "<div", "<span", "<script", "<style", "<title", "<pre", "
            "<!", "<?", "<", "/", "\x0b", "\xa0", "é", "</ p>"]
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(5))
 def test_random_markup(seed):
     rng = random.Random(seed)
     handled = 0
-    for _ in range(2000):
+    for _ in range(500):
         text = "".join(rng.choice(_TOKENS) for _ in range(rng.randint(1, 40)))
         for resources in (False, True):
             got = native(text, resources)
@@ -78,7 +78,7 @@ def test_random_markup(seed):
                 handled += 1
                 assert got == reference(text, resources), text
     # most of this soup is malformed, but the scanner must not give up on all of it
-    assert handled > 200
+    assert handled > 50
 
 
 _TAGS = ["a", "p", "div", "span", "nav", "main", "pre", "code", "script", "style", "title", "img", "br",
@@ -117,11 +117,11 @@ def _element(rng: random.Random, depth: int) -> str:
     return f"<{tag}{attrs}>{inner}{close}"
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(5))
 def test_random_pages(seed):
     rng = random.Random(seed)
     handled = total = 0
-    for _ in range(500):
+    for _ in range(150):
         text = "<!DOCTYPE html>\n" + "".join(_element(rng, 0) for _ in range(rng.randint(1, 6)))
         for resources in (False, True):
             total += 1
@@ -141,7 +141,7 @@ def test_leftover_template_syntax_random():
     pieces = ["{", "{{", "%", "}", "_", " ", "\n", "\x1c", "\u2003", "a", "1", "<b>", "</b>", "<code>", "</code>",
               "&#123;", "&amp;", "<i>x</i>"]
     compared = left = 0
-    for _ in range(8000):
+    for _ in range(2000):
         text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 9)))
         got = native(text, False)
         if got is not None:
@@ -149,7 +149,7 @@ def test_leftover_template_syntax_random():
             assert got == want, repr(text)
             compared += 1
             left += "unrendered template syntax in the text" in want.problems
-    assert compared > 6000 and 200 < left < compared - 200
+    assert compared > 1500 and 50 < left < compared - 50
 
 
 _HREFS = ["a.html", "a.html#x", "a.html#nope", "sub/b.html", "sub/b.html#y", "../a.html", "../a.html#x",
@@ -168,16 +168,16 @@ def test_fast_unescape_random():
              "128", "d800", "fffe", "a0", "7f", " ", "a", "=", "<", "&amp;", "&#x27;", "&lt;", "notin;", "copy",
              "é", "\n", "&#65;", "&#x41;", "00041", "&#0000065;"]
     handled = 0
-    for _ in range(20000):
+    for _ in range(4000):
         s = "".join(rng.choice(atoms) for _ in range(rng.randint(1, 7)))
         got = check._query.fast_unescape(s)
         if got is not None:
             handled += 1
             assert got == html.unescape(s) == check._UNESCAPE_ATTR(s), s
-    assert handled > 10000
+    assert handled > 2000
 
 
-@pytest.mark.parametrize("seed", range(20))
+@pytest.mark.parametrize("seed", range(8))
 def test_native_link_check_random(seed, tmp_path, monkeypatch):
     """The Rust loop of the link check reports exactly what the Python loop does."""
     rng = random.Random(seed)

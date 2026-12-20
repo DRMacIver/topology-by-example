@@ -3890,6 +3890,7 @@ fn collect_matches_for_formula(
     }
 
     let mut extra_evals = 0usize;
+    let mut base_sp_env: Option<Result<DpllEnv, ()>> = None;
 
     for si in space_order {
         if !extra_conjuncts.is_empty() && (soft_deadline.is_expired() || extra_evals >= 120) {
@@ -4048,20 +4049,37 @@ fn collect_matches_for_formula(
                 continue;
             }
             extra_evals += 1;
-            let mut sp_env = DpllEnv::new(kb, sp_axioms.clone());
-            if sp_env.assert_card_assumptions(card_assumptions, kb).is_err() {
-                continue;
-            }
+            let owned_env: DpllEnv;
+            let sp_env: &DpllEnv = if extra_axioms.is_empty() {
+                match base_sp_env.get_or_insert_with(|| {
+                    let mut e = DpllEnv::new(kb, base_closed.clone());
+                    if e.assert_card_assumptions(card_assumptions, kb).is_err() {
+                        Err(())
+                    } else {
+                        Ok(e)
+                    }
+                }) {
+                    Ok(e) => e,
+                    Err(()) => continue,
+                }
+            } else {
+                let mut e = DpllEnv::new(kb, sp_axioms.clone());
+                if e.assert_card_assumptions(card_assumptions, kb).is_err() {
+                    continue;
+                }
+                owned_env = e;
+                &owned_env
+            };
             let sp_expr = SpaceExpr::Named { id: sp.id.clone() };
             let mut p = ProverState::new(kb, check_budget, soft_deadline);
             let mut timed_out = false;
             for (conj, label) in &extra_conjuncts {
                 let sub = subst_space_formula(conj, var, &sp_expr);
-                match p.prove(&sp_env, &sub, &[], &[]) {
+                match p.prove(sp_env, &sub, &[], &[]) {
                     Ok(Some(_)) => {}
                     Ok(None) => {
                         let neg_sub = sub.negate_nnf();
-                        match p.prove(&sp_env, &neg_sub, &[], &[]) {
+                        match p.prove(sp_env, &neg_sub, &[], &[]) {
                             Ok(Some(_)) => {
                                 contradicted = true;
                                 break;

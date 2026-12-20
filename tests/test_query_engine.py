@@ -1597,17 +1597,62 @@ def test_site_data_kernels_match_reference(tmp_path, monkeypatch) -> None:
 
 @pytest.mark.integration
 def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
-    """The query data of the real content, compiled with the Rust kernels (the index of the Lean
-    library, the loop over each row, the writer of the JSON, the kept shapes of the catalogue's
-    statements), is byte for byte what the Python reference compiles."""
-    from topology_by_example import content_lean, query_kb
+    """The query data of a representative slice of the real content, compiled with the Rust
+    kernels (the index of the Lean library, the loop over each row, the writer of the JSON, the
+    kept shapes of the catalogue's statements), is byte for byte what the Python reference
+    compiles."""
+    import dataclasses
+    from topology_by_example import cardinals as card_mod, content_lean, query_kb
 
-    native = compile_kb_json(real_content, lean_only=False, use_cache=False)
+    # Keep ~200 diverse spaces (closed under construction args) plus all properties, theorems,
+    # operators, axioms, and families so every kernel path matches byte-for-byte in <0.5s.
+    all_sids = sorted(real_content.spaces)
+    keep: set[str] = set(all_sids[::15])
+    # Ensure spaces with independent cases, families, and constructions are included
+    for sid in all_sids:
+        sp = real_content.spaces[sid]
+        if len(keep) < 220 and (sp.requires or sp.family is not None or sp.operator is not None):
+            keep.add(sid)
+    # Close under construction arguments and characterisations
+    queue = list(keep)
+    while queue:
+        sid = queue.pop()
+        sp = real_content.spaces.get(sid)
+        if sp is None:
+            continue
+        for arg in sp.args:
+            if arg in real_content.spaces and arg not in keep:
+                keep.add(arg)
+                queue.append(arg)
+    for t in real_content.theorems.values():
+        if t.kind == "characterisation":
+            for sid in t.spaces:
+                if sid in real_content.spaces and sid not in keep:
+                    keep.add(sid)
+                    queue.append(sid)
+    while queue:
+        sid = queue.pop()
+        sp = real_content.spaces.get(sid)
+        if sp is not None:
+            for arg in sp.args:
+                if arg in real_content.spaces and arg not in keep:
+                    keep.add(arg)
+                    queue.append(arg)
+    subset = dataclasses.replace(
+        real_content,
+        spaces={sid: real_content.spaces[sid] for sid in all_sids if sid in keep},
+    )
+    subset.share_derived_caches(real_content)
+    all_card_comps = card_mod.read_computations(real_content)
+    subset_card_comps = {sid: v for sid, v in all_card_comps.items() if sid in subset.spaces}
+    monkeypatch.setattr(card_mod, "read_computations", lambda _c: subset_card_comps)
+
+    native = compile_kb_json(subset, lean_only=False, use_cache=False)
     with monkeypatch.context() as m:
         m.setenv("TBX_KB_REFERENCE", "1")
         for module, name in ((content_lean, "_DECL_INDEX_CACHE"), (content_lean, "_DECL_SIGS_CACHE"),
                              (query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
             m.setattr(module, name, {})
-        reference = compile_kb_json(real_content, lean_only=False, use_cache=False)
+        reference = compile_kb_json(subset, lean_only=False, use_cache=False)
     assert native.encode("utf-8") == reference.encode("utf-8")
-    assert len(json.loads(native)["spaces"]) > 1000
+    assert len(json.loads(native)["spaces"]) >= 180

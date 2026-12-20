@@ -238,7 +238,17 @@ def test_new_space_cli_refuses_bad_ids(content, tmp_path):
 
 
 @pytest.mark.integration
-def test_remaining_on_real_data(capsys):
+def test_remaining_on_real_data(capsys, real_content, monkeypatch):
+    from topology_by_example.content import CONTENT_DIR
+
+    orig_load = R._load_with_staged_theory
+    monkeypatch.setattr(
+        R,
+        "_load_with_staged_theory",
+        lambda content, staging, tmp: orig_load(
+            content, staging, tmp, base=real_content if Path(content) == CONTENT_DIR else None
+        ),
+    )
     assert R.main(["--pibase", "S000025", "--format", "json"]) == 0
     import json
 
