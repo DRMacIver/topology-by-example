@@ -1493,3 +1493,12 @@ pub fn read_yaml_dir<'py>(
     }
     Ok(out)
 }
+
+/// Fast fork-safe parallel directory copy (`site.build.write_data`, test fixtures).
+#[pyfunction]
+pub fn copy_tree(py: Python<'_>, src: &str, dst: &str) -> PyResult<()> {
+    let s = std::path::PathBuf::from(src);
+    let d = std::path::PathBuf::from(dst);
+    py.detach(|| tbe_kernels::par::copy_tree(&s, &d))
+        .map_err(PyValueError::new_err)
+}

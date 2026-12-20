@@ -217,3 +217,41 @@ where
     }
     Ok(slots.into_iter().map(|o| o.unwrap()).collect())
 }
+
+/// Recursively copy directory `src` to `dst` (which must not exist) using fork-safe scoped threads
+/// and `std::fs::copy` (leveraging APFS clonefile on macOS and `copy_file_range` on Linux).
+pub fn copy_tree(src: &std::path::Path, dst: &std::path::Path) -> Result<(), String> {
+    let mut dirs: Vec<std::path::PathBuf> = Vec::new();
+    let mut files: Vec<(std::path::PathBuf, std::path::PathBuf)> = Vec::new();
+    fn walk(
+        s: &std::path::Path,
+        d: &std::path::Path,
+        dirs: &mut Vec<std::path::PathBuf>,
+        files: &mut Vec<(std::path::PathBuf, std::path::PathBuf)>,
+    ) -> Result<(), String> {
+        dirs.push(d.to_path_buf());
+        let entries = std::fs::read_dir(s).map_err(|e| format!("{}: {e}", s.display()))?;
+        for entry in entries {
+            let entry = entry.map_err(|e| format!("{}: {e}", s.display()))?;
+            let ty = entry.file_type().map_err(|e| format!("{}: {e}", entry.path().display()))?;
+            let sp = entry.path();
+            let dp = d.join(entry.file_name());
+            if ty.is_dir() {
+                walk(&sp, &dp, dirs, files)?;
+            } else {
+                files.push((sp, dp));
+            }
+        }
+        Ok(())
+    }
+    walk(src, dst, &mut dirs, &mut files)?;
+    for d in &dirs {
+        std::fs::create_dir_all(d).map_err(|e| format!("{}: {e}", d.display()))?;
+    }
+    try_map_indexed(&files, 0, 16, |(sp, dp)| {
+        std::fs::copy(sp, dp)
+            .map(|_| ())
+            .map_err(|e| format!("{} -> {}: {e}", sp.display(), dp.display()))
+    })?;
+    Ok(())
+}

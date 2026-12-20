@@ -25,14 +25,14 @@ from topology_by_example.slices import (Witness, decide, pretty, row_str)
 SPARSE_STUDY = "connectedness-separation-covering"
 
 
-def _build(real_site_dir):
+def _build(real_site_dir, content=None):
     # The builder turns the cyclic collector off while it makes its model, whose millions of
     # objects are kept; here it stays off to the end of the build, where this process renders its
     # share of the pages and writes the data beside the rendering processes (2.5 s of collections
     # that free next to nothing, measured 2026-12-20).
     with no_collection():
         return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
-                          incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0")
+                          incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0", content=content)
 
 
 class SitePages(NamedTuple):
@@ -82,7 +82,7 @@ def _lock(path: Path, *, wait: bool):
 
 
 @pytest.fixture(scope="module")
-def built(real_site_dir, tmp_path_factory):
+def built(real_site_dir, tmp_path_factory, real_content):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
     scans what its pages load from the same parse of each page. The build is kept between runs
     and made again only when one of its inputs has changed.
@@ -91,12 +91,12 @@ def built(real_site_dir, tmp_path_factory):
     it holds ``lock`` from before ``started`` exists until ``done.json`` does."""
     shared = _shared_dir(tmp_path_factory)
     if shared is None:
-        return _build(real_site_dir)
+        return _build(real_site_dir, real_content)
     held = _lock(shared / "lock", wait=True)
     try:
         (shared / "started").touch()
         try:
-            result = _build(real_site_dir)
+            result = _build(real_site_dir, real_content)
         except BaseException as e:
             _write(shared / "done.json", {"ok": False, "error": f"{type(e).__name__}: {e}"[:2000]})
             raise

@@ -45,8 +45,14 @@ def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
 
 
 def _copy_fixture(tmp_path, name: str = "content") -> Path:
+    from topology_by_example import _query
+
     dest = tmp_path / name
-    shutil.copytree(FIXTURE, dest)
+    copy_tree = getattr(_query, "copy_tree", None)
+    if copy_tree is not None:
+        copy_tree(str(FIXTURE), str(dest))
+    else:
+        shutil.copytree(FIXTURE, dest)
     return dest
 
 

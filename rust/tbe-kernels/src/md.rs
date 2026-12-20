@@ -381,9 +381,8 @@ fn emphasis(segs: Vec<Inline<'_>>) -> Option<Vec<Inline<'_>>> {
             _ => return None,
         }
     }
-    if open.is_some() {
-        return None;
-    }
+    // Any remaining unclosed run of `*` had no following `*` run at all, so Python-Markdown leaves
+    // it literal.
     if pairs.is_empty() {
         return Some(segs);
     }
@@ -428,7 +427,37 @@ fn plain(s: &str, last: bool) -> bool {
     let b = s.as_bytes();
     for (i, &c) in b.iter().enumerate() {
         match c {
-            b'\\' => return false,
+            b'\\' => {
+                // Python-Markdown only escapes its 16 ESCAPED_CHARS; any other following byte
+                // (e.g. space in `βℕ \ ℕ` or `"` in `Erd\"os`) leaves the backslash literal.
+                let ok = match b.get(i + 1) {
+                    None => last,
+                    Some(&next) => !matches!(
+                        next,
+                        b'\\'
+                            | b'`'
+                            | b'*'
+                            | b'_'
+                            | b'{'
+                            | b'}'
+                            | b'['
+                            | b']'
+                            | b'('
+                            | b')'
+                            | b'>'
+                            | b'#'
+                            | b'+'
+                            | b'-'
+                            | b'.'
+                            | b'!'
+                            | b'\n'
+                            | b'\r'
+                    ),
+                };
+                if !ok {
+                    return false;
+                }
+            }
             b'&' => {
                 // Bare `&` followed by space/newline (or end of paragraph) is never an entity.
                 let ok = match b.get(i + 1) {
@@ -875,7 +904,9 @@ mod tests {
         assert!(convert("2. a", 0).is_none());
         assert!(convert("1. a\n- b", 0).is_none());
         assert_eq!(convert("*a*, b*c*d", 0).unwrap(), "<p><em>a</em>, b<em>c</em>d</p>");
-        assert!(convert("a*b", 0).is_none());
+        assert_eq!(convert("a*b", 0).unwrap(), "<p>a*b</p>");
+        assert_eq!(convert("βℕ \\ ℕ and Erd\\\"os", 0).unwrap(), "<p>βℕ \\ ℕ and Erd\\\"os</p>");
+        assert!(convert("a\\*b", 0).is_none());
         assert_eq!(
             super::convert_links("see [the `x` line](../a/b.md), *ok* [0,1]", 0).unwrap(),
             "<p>see \u{2}../a/b.md\u{3}the <code>x</code> line\u{2}\u{3}, <em>ok</em> [0,1]</p>"
