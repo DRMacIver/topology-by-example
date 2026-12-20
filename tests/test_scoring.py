@@ -1,12 +1,14 @@
-"""Unit and integration tests for logarithmic row-resolution scoring, cooldowns, and bounties."""
+"""Unit and integration tests for logarithmic row-resolution scoring, admissions, and bounties."""
 
 from __future__ import annotations
 
 import inspect
 import math
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
+import yaml
 
 from topology_by_example import scoring
 from topology_by_example.content import load_content
@@ -17,7 +19,6 @@ from topology_by_example.scoring import (
     DEFAULT_CATALOGUE_BOUNTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
-    NEW_PROPERTY_COOLDOWN_DAYS,
     POINTS_PER_BIT_MAIN,
     BoundsSnapshot,
     BountyClaim,
@@ -33,7 +34,6 @@ from topology_by_example.scoring import (
     load_row_awards,
     parse_bounty,
     parse_row_award,
-    property_cooldown_weight,
     render_bounds_svg,
     resolve_all_bounties,
     save_bounds_history,
@@ -100,40 +100,83 @@ def test_scc_and_one_way_dag_edge_partial_credit():
     assert math.isclose(d_one.effective_delta_bits + d_two.effective_delta_bits, d_full.effective_delta_bits, rel_tol=1e-9)
 
 
-def test_seven_day_cooldown_and_spillover_rules():
-    """New properties get 0 points in adding PR, linear 7-day ramp, and 100% spillover on old props."""
-    assert NEW_PROPERTY_COOLDOWN_DAYS == 7
-    assert property_cooldown_weight(None, "2026-12-17") == 1.0
-    assert property_cooldown_weight("2026-12-17", "2026-12-17", added_in_this_pr=True) == 0.0
-    assert property_cooldown_weight("2026-12-17", "2026-12-17") == 0.0
-    assert math.isclose(property_cooldown_weight("2026-12-10", "2026-12-13"), 3.0 / 7.0)
-    assert property_cooldown_weight("2026-12-10", "2026-12-17") == 1.0
+def test_admission_and_spillover_end_to_end(tmp_path):
+    """Measure real projected counts, including a definition supplied in a later PR."""
+    props = tmp_path / "properties"
+    props.mkdir()
+    theorems = tmp_path / "theorems"
+    theorems.mkdir()
+    roster = tmp_path / "roster.yaml"
 
-    # Suppose PR adds property P_new (excluded from base_old/head_old), AND there is a young property
-    # P_young added 3 days ago (weight 3/7). Total gain on P_old is 1.0 bit: 0.6 bit on mature props
-    # + 0.4 bit exclusively from P_young -> effective bits = 0.6 + (3/7)*0.4!
-    base_old = ScopeBounds(n_props=69, u_zfc=1_000_000, u_cons=1_000_000, l_zfc_named=1_000)
-    head_old = ScopeBounds(n_props=69, u_zfc=500_000, u_cons=500_000, l_zfc_named=1_000)
-    base_mat = ScopeBounds(n_props=68, u_zfc=1_000_000, u_cons=1_000_000, l_zfc_named=1_000)
-    head_mat = ScopeBounds(n_props=68, u_zfc=int(round(1_000_000 / (2 ** 0.6))), u_cons=int(round(1_000_000 / (2 ** 0.6))), l_zfc_named=1_000)
+    def prop(pid):
+        forms = dict(adjective=pid, predicate=pid, negation=pid, plural=pid, plural_negation=pid)
+        meta = dict(name=pid, lean=f"{pid.upper()} X", forms=forms)
+        (props / f"{pid}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
 
-    rep = score_bounds_delta(
-        base_old,
-        head_old,
-        eval_date="2026-12-17",
-        base_mature=base_mat,
-        head_mature=head_mat,
-        added_properties=["brand-new-prop"],
-        cooling_property_weights={"young-prop": 3.0 / 7.0},
-    )
-    assert rep.added_properties_excluded == ("brand-new-prop",)
-    assert math.isclose(rep.delta_bits_mature, 0.6, abs_tol=1e-4)
-    assert math.isclose(rep.delta_bits_cooldown, 0.4, abs_tol=1e-4)
-    assert math.isclose(rep.effective_delta_bits, 0.6 + (3.0 / 7.0) * 0.4, abs_tol=1e-4)
+    def imply(a, b):
+        meta = dict(name=a+b, kind="implication", hypotheses=[a], conclusion=b, status="lean", lean="test")
+        (theorems / f"{a}{b}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+
+    def capture(name, history, entries=()):
+        roster.write_text(yaml.safe_dump(dict(initial=list("abc"), admissions=list(entries))))
+        c = load_content(tmp_path)
+        assert not c.problems
+        tracked, admit = scoring.scoring_properties(c, history, roster)
+        return scoring.capture_bounds_snapshot(
+            c, snapshot_id=name, date="2026-12-18", commit="x", label=name,
+            previous=history[-1] if history else None, tracked=tracked, admit=admit, include_studies=False,
+        )
+
+    for pid in "abc":
+        prop(pid)
+    start = capture("start", [])
+    prop("d")
+    pending = capture("pending", [start])
+    assert pending.all_props.u_zfc == 16 and pending.scoring_bounds.u_zfc == 8
+    assert pending.pending == ("d",)
+    assert score_award_interval([start, pending], "start", "pending").points == 0
+
+    review = dict(property="d", defined=True, theorems=["ad", "da"], review="Both directions of the definition.")
+    with pytest.raises(ValueError, match="unconditional Lean"):
+        capture("missing", [start], [review])
+    imply("a", "d")
+    with pytest.raises(ValueError, match="do not determine"):
+        capture("one-way", [start], [{**review, "theorems": ["ad"]}])
+    imply("d", "a")
+    with pytest.raises(ValueError, match="review"):
+        capture("missing", [start], [{**review, "review": ""}])
+    defined = capture("defined", [start, pending], [review])
+    assert defined.admitted == ("d",) and defined.before_admission.u_zfc == 8
+    assert defined.scoring_bounds.u_zfc == 8
+    for date in ("2026-12-18", "2027-12-18"):
+        assert score_award_interval([start, pending, defined], "pending", "defined", eval_date=date).points == 0
+
+    # a -> d -> b rules out two combinations on the original coordinates.
+    imply("d", "b")
+    combined = capture("combined", [start], [review])
+    later = capture("later", [start, pending, defined], [review])
+    assert combined.before_admission.u_zfc == 6
+    expected = math.floor(3000 * math.log2(8 / 6))
+    assert score_award_interval([start, combined], "start", "combined").points == expected
+    history = [start, pending, defined, later]
+    assert score_award_interval(history, "defined", "later").points == expected
+    assert score_award_interval(history, "start", "later").points == expected
+    path = tmp_path / "snapshots.yaml"
+    save_bounds_history(history, path)
+    assert load_bounds_history(path) == history
+    assert scoring.scoring_properties(load_content(tmp_path), history, roster) == (tuple("abcd"), ())
+    # A snapshot taken before proving the definition cannot be used for admission.
+    invalid = replace(defined, all_props=pending.all_props)
+    with pytest.raises(ValueError, match="profile count"):
+        scoring.scoring_properties(load_content(tmp_path), [start, invalid], roster)
+    # Other entries must cite a genuine link to previously admitted properties.
+    imply("a", "b")
+    with pytest.raises(ValueError, match="must link"):
+        capture("unrelated", [start], [{**review, "defined": False, "theorems": ["ab"]}])
 
 
 def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path):
-    """Parsing, cooldown enforcement, waived baseline row awards, and leaderboard aggregation."""
+    """Parsing, waived baseline row awards, and leaderboard aggregation."""
     b_raw = {
         "id": "TBE-OP-9999",
         "title": "Test obstruction",
@@ -394,6 +437,11 @@ def test_repository_scoring_data_integrity():
             assert ra.base_snapshot in snap_ids
         if ra.head_snapshot:
             assert ra.head_snapshot in snap_ids
+        if not ra.waived:
+            rep = score_award_interval(snaps, ra.base_snapshot, ra.head_snapshot)
+            assert rep.points == ra.points
+            assert rep.effective_delta_bits == pytest.approx(ra.delta_bits_mature, abs=1e-6)
+    scoring.scoring_properties(c, snaps)
 
 
 @pytest.mark.integration
@@ -438,14 +486,44 @@ def test_award_interval_refuses_a_change_of_property_set():
     hist = [_hist_snap("a", 8), _hist_snap("b", 16, n_props=4), _hist_snap("c", 8, n_props=4)]
     with pytest.raises(ValueError, match="changes the tracked property set"):
         score_award_interval(hist, "a", "c")
-    # The record low is taken only within the run that tracks the same property count.
-    assert score_award_interval(hist, "b", "c").effective_delta_bits == pytest.approx(1.0)
+    with pytest.raises(ValueError, match="changes the tracked property set"):
+        score_award_interval(hist, "b", "c")
+    # Legacy awards wholly after a historical change keep their original baseline.
+    hist[1] = replace(hist[1], legacy_change=True)
+    assert score_award_interval(hist, "b", "c").points == 3000
+
+
+def test_admission_keeps_record_and_credits_immediate_progress():
+    # Old gap 3 -> 2. Admission itself adds a bit, then real progress closes one.
+    entry = replace(_hist_snap("b", 8, 4), admitted=("new",), before_admission=_hist_snap("old", 4).main)
+    hist = [_hist_snap("a", 8), entry, _hist_snap("c", 4, 4)]
+    assert score_award_interval(hist, "a", "b").points == 3000
+    assert score_award_interval(hist, "b", "c").points == 3000
+    report = score_award_interval(hist, "a", "c")
+    assert report.points == 6000 and report.added_properties_excluded == ("new",)
+
+    # An intervening regression should neither reward a split nor pay twice.
+    worse = _hist_snap("worse", 8, 4)
+    steps = [*hist, worse, _hist_snap("restored", 4, 4)]
+    together = score_award_interval(steps, "a", "restored")
+    assert together.points == 6000
+    for mid in ("b", "c", "worse"):
+        parts = [score_award_interval(steps, "a", mid), score_award_interval(steps, mid, "restored")]
+        assert sum(r.points for r in parts) <= together.points
+
+    # Remove content across admission, then restore. Only a further record pays.
+    hist.insert(0, _hist_snap("initial", 2))
+    hist.append(_hist_snap("d", 2, 4))
+    assert score_award_interval(hist, "b", "c").points == 0
+    assert score_award_interval(hist, "b", "d").points == 3000
+    assert score_award_interval(hist, "initial", "d").points == 3000
 
 
 def test_unclaimed_bounds_steps():
     # A merged award spans two steps. A later award must not hide an earlier omission.
     history = [_hist_snap(sid, u) for sid, u in zip("abcdefghi", [128, 64, 32, 16, 8, 4, 8, 4, 2])]
-    history.append(_hist_snap("j", 1, n_props=4))
+    history.append(replace(_hist_snap("j", 2, n_props=4), admitted=("new",),
+                           before_admission=_hist_snap("old", 1).main))
 
     def award(base, head, waived=False, scope="all"):
         return RowAward(id=head, date="2026-12-18", contributor="Ada", scope=scope,
@@ -454,5 +532,5 @@ def test_unclaimed_bounds_steps():
 
     awards = [award("b", "d"), award("d", "e", scope="main"), award("e", "f", waived=True)]
     missing = unclaimed_bounds_steps(history, awards)
-    assert [(a, b, r.points) for a, b, r in missing] == [("d", "e", 3000), ("h", "i", 3000)]
-    assert not unclaimed_bounds_steps(history, awards + [award("d", "e"), award("h", "i")])
+    assert [(a, b, r.points) for a, b, r in missing] == [("d", "e", 3000), ("h", "i", 3000), ("i", "j", 3000)]
+    assert not unclaimed_bounds_steps(history, awards + [award("d", "e"), award("h", "j")])

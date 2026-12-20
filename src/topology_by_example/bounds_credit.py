@@ -64,8 +64,10 @@ def boundary(pr: dict, following: dict) -> bool:
 
 def measurement(snap: BoundsSnapshot) -> dict:
     """Keep integer counts, never the rounded remaining_bits display value."""
-    b = getattr(snap, "scored", None) or snap.all_props
-    if (b is None or not snap.commit or b.backend != "pyganak"
+    # Every checkpoint in one interval is measured on the base's scoring set,
+    # even when this particular PR admits a new property.
+    b = snap.before_admission or snap.scoring_bounds
+    if (snap.all_props is None or not snap.commit or b.backend != "pyganak"
             or b.effective_independent_rows is not None or b.scc_count is not None):
         raise ValueError("expected a full exact bounds measurement with a revision")
     return dict(commit=snap.commit, n_props=b.n_props,
@@ -95,8 +97,8 @@ def apportion(history: Sequence[BoundsSnapshot], base: str, head: str, steps: li
     end = next(i for i, s in enumerate(history) if s.id == head)
     if history[end - 1].id != base:
         raise ValueError("split adjacent snapshots separately")
-    b = getattr(history[end - 1], "scored", None) or history[end - 1].all_props
-    if b is None or not report.points:
+    b = history[end - 1].scoring_bounds
+    if not report.points:
         raise ValueError("expected a paying global interval")
     # An earlier gain can exceed what survived at publication. Never allocate
     # more than the published gain, or pay twice for a dip and recovery.

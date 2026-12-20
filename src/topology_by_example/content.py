@@ -313,8 +313,7 @@ class Property:
     #: ``[t2]`` for a property the book defines for Hausdorff spaces only): the book's mark is
     #: compared with the conjunction, and the crosswalks' records for the book's property with it
     book_bundles: tuple[str, ...] = ()
-    #: Optional ISO date (``YYYY-MM-DD``) when this property was added to the repository, used by
-    #: the row-resolution scoring engine to enforce the 7-day cooldown on newly added properties.
+    #: Optional historical metadata. Scoring uses the reviewed property list.
     added_date: str | None = None
 
     @property

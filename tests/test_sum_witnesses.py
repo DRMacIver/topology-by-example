@@ -2,8 +2,6 @@
 
 from types import SimpleNamespace
 
-import pytest
-
 from topology_by_example import finite_sums as sums
 from topology_by_example import sum_witnesses as inputs
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF
@@ -81,8 +79,9 @@ def test_conditional_counts_require_joint_guards_and_disjoint_profiles(monkeypat
             return sums.count_projections(engine, target, [r for _, z, r in rows if z],
                                           named=rows, conditional=True)
 
-        with pytest.raises(ValueError, match="full verified alphabet"):
-            evaluate(props[:3])
+        # Projecting out colour hides the only distinction between contexts.
+        assert evaluate(props[:3])[1]["conditional_count"] == 3
+        assert evaluate(props[:4])[1]["conditional_count"] == 4
         # Two ZFC outputs. CH has one additional output. The second
         # context contributes just the uncountable ZFC output.
         n, info = evaluate()

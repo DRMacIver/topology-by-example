@@ -97,7 +97,7 @@
 <section class="op-section" id="how-scoring-works" aria-labelledby="scoring-h">
   <h2 id="scoring-h">How scoring works</h2>
   <p>Each problem lists the points for solving it. A partial result can earn a <a href="{{ root }}problems/faq.html#half-resolutions">half award</a>. The contributor who finishes the problem earns the remaining points. {% if site.catalogue.half_count %}<a href="{{ root }}problems/index.html?status=half">Half-solved problems</a> are still open.{% endif %}</p>
-  <p>Examples show which combinations of properties occur. Theorems rule others out. Both can narrow the gap between the lower and upper bounds. For example, doubling the lower bound while the upper bound stays fixed closes one bit of the gap, worth {{ "{:,}".format(site.scoring_points_per_bit) }} points. An improvement that holds only under an additional consistent assumption gets half weight. Each award rounds down to whole points.</p>
+  <p>Examples show which combinations of properties occur. Theorems rule others out. Both can narrow the gap between the lower and upper bounds on the <a href="{{ root }}problems/faq.html#property-admission">reviewed properties</a>. For example, doubling the lower bound while the upper bound stays fixed closes one bit of the gap, worth {{ "{:,}".format(site.scoring_points_per_bit) }} points. An improvement that holds only under an additional consistent assumption gets half weight. Each award rounds down to whole points.</p>
   <p>One contribution can earn both awards. Totals include any bonuses and exclude waived points. See the <a href="{{ root }}problems/faq.html#ratings">full scoring rules</a>.</p>
 </section>
 
