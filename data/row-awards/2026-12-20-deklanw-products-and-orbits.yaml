@@ -5,11 +5,11 @@ github: "deklanw"
 agent: "Codex"
 model: "GPT-6.3 Astra"
 scope: all
-base_snapshot: 2026-12-19-2019-ebde05c0c
+base_snapshot: 2026-12-20-0732-803534c4f
 head_snapshot: 2026-12-20-products-and-orbits-55b707efe
-delta_bits_mature: 1.848609681
+delta_bits_mature: 1.318942
 delta_bits_cooldown: 0.0
-points: 5545
+points: 3956
 commit: 55b707efe
 notes: >-
   Products with a connected factor admitting a fixed-point-free homeomorphism
@@ -17,3 +17,5 @@ notes: >-
   the new orbit, stabilizer and pseudoradiality implications, checked operator
   exclusions and a conditional implication under the absence of measurable
   cardinals. Both snapshots track the same 312 properties.
+  This branch measurement predates the published snapshot for #1349.
+  Credit starts at the lower gap already recorded on main for that work.
