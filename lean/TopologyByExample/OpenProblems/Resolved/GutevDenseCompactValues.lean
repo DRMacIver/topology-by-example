@@ -224,10 +224,8 @@ local notation "W" => OmegaOne
 local notation "K" => _root_.OnePoint W
 local notation "B" => C(K, ℝ)
 
-/-- A selection on the extended first uncountable ordinal would restrict to one
-for a descending family of closed convex sets with empty intersection. -/
-theorem no_dense : ¬ GutevCwnBanachLscDenselyCompactValuedSelection := by
-  intro h
+private theorem obstruction (h : GutevCwnBanachLscDenselyCompactValuedSelection ∨
+    GutevNedevValovCwnBanachDecreasingIntersectionFamilySelection) : False := by
   have hc : IsCollectionwiseNormal W := by
     have : GeneralizedOrderedSpace W := generalizedOrdered_of_orderable
       OmegaOne.exists_linearOrder_orderTopology
@@ -261,7 +259,33 @@ theorem no_dense : ¬ GutevCwnBanachLscDenselyCompactValuedSelection := by
       · simp [hf.1, hg.1]
       · intro y hy
         simp [hf.2 y hy, hg.2 y hy]
-  obtain ⟨f, hf, hs⟩ := transfer hc Φ hl hv (.inl h)
+  have hsel : ∃ f : W → B, Continuous f ∧ ∀ x, f x ∈ Φ x := by
+    rcases h with h | h
+    · exact transfer hc Φ hl hv (.inl h)
+    let L : Set (Set B) := {S | (S.Nonempty ∧ IsClosed S ∧ IsRealConvex S) ∧
+      ((IsCompact S ∨ S = univ) ∨ S ∈ range Φ)}
+    refine h W B inferInstance hc inferInstance L (fun _ h ↦ h.1)
+      (fun _ ha hb hc hd ↦ ⟨⟨ha, hb, hc⟩, .inl hd⟩) ?_ Φ hl
+      (fun x ↦ ⟨hv x, .inr (mem_range_self x)⟩)
+    intro F hF ha
+    by_cases he : ∃ n, IsCompact (F n)
+    · obtain ⟨n, hn⟩ := he
+      obtain ⟨g, hg⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
+        (fun i ↦ F (max n i))
+        (fun i j ↦ ⟨max i j, ha (by omega), ha (by omega)⟩)
+        (fun i ↦ (hF _).1.1) (fun i ↦ hn.of_isClosed_subset (hF _).1.2.1
+          (ha (le_max_left _ _))) (fun i ↦ (hF _).1.2.1)
+      exact ⟨g, mem_iInter.mpr fun i ↦ ha (le_max_right n i) (mem_iInter.mp hg i)⟩
+    have hex (i : ℕ) : ∃ x, Φ x ⊆ F i := by
+      rcases (hF i).2 with (hi | hi) | ⟨x, hx⟩
+      · exact (he ⟨i, hi⟩).elim
+      · exact ⟨Classical.arbitrary W, hi.symm ▸ subset_univ _⟩
+      · exact ⟨x, hx.le⟩
+    choose x hx using hex
+    obtain ⟨y, hy⟩ := OmegaOne.bddAbove_of_countable (countable_range x)
+    obtain ⟨g, hg⟩ := (hv y).1
+    exact ⟨g, mem_iInter.mpr fun i ↦ hx i (hm (hy (mem_range_self i)) hg)⟩
+  obtain ⟨f, hf, hs⟩ := hsel
   have hk : IsCompact (range f) := by
     have : CountablyCompactSpace (range f) := isCountablyCompact_iff_countablyCompactSpace.mp
       (by rw [← image_univ]; exact CountablyCompactSpace.isCountablyCompact_univ.image hf)
@@ -278,6 +302,14 @@ theorem no_dense : ¬ GutevCwnBanachLscDenselyCompactValuedSelection := by
     _root_.OnePoint.denseRange_coe.equalizer g.continuous continuous_const
       (funext fun i ↦ (hh i).2 i le_rfl)
   exact zero_ne_one ((hh (Classical.arbitrary W)).1.symm.trans (congrFun he ∞))
+
+/-- Attaching isolated points refutes the dense compact values assertion. -/
+theorem no_dense : ¬ GutevCwnBanachLscDenselyCompactValuedSelection :=
+  fun h ↦ obstruction (.inl h)
+
+/-- Countable intersections do not suffice on the first uncountable ordinal. -/
+theorem no_cip : ¬ GutevNedevValovCwnBanachDecreasingIntersectionFamilySelection :=
+  fun h ↦ obstruction (.inr h)
 
 end
 

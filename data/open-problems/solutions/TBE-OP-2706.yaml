@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2706
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.GutevDenseCompactValues.no_cip"
+points: 60
+notes: >-
+  On the first uncountable ordinal, assign to x the continuous real functions
+  on its one-point compactification that vanish at infinity and equal one
+  through x. Add the whole Banach space and all nonempty compact convex
+  subsets to the family of these values. A decreasing sequence has a
+  common point by compactness if any term is compact, and otherwise by
+  boundedness of countable sets of countable ordinals. Any selection would
+  have compact image and thus force a common point in the full descending
+  family, which is impossible by continuity at infinity.
