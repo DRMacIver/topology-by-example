@@ -486,6 +486,35 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
     assert "lake build --wfail" in prompt_out
 
 
+def test_bounds_tooltips_keep_every_digit_of_large_counts(tmp_path, monkeypatch):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example import scoring
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    upper, conditional = 2**62 + 17, 2**60 + 3
+    scope = scoring.ScopeBounds(
+        n_props=64, u_zfc=upper + 5, u_cons=conditional + 7, l_zfc_named=1,
+        u_zfc_reduced=upper, u_cons_reduced=conditional,
+    )
+    snapshot = scoring.BoundsSnapshot(
+        id="large", date="2026-12-20", commit="abc", label="Large", main=scope, all_props=scope,
+    )
+    monkeypatch.setattr(scoring, "load_row_awards", lambda path: [])
+    monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
+    out = tmp_path / "site"
+    build_site(out, content_dir, config=SiteConfig(
+        lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
+    ), with_sources=False)
+    page = (out / "problems" / "bounds.html").read_text()
+    assert f'title="{upper:,} combinations"' in page
+    assert f"U_ZFC = {upper + 5:,} " in page
+    assert f"U_eff = {upper:,} " in page
+    assert f"U_cons,eff = {conditional:,} " in page
+
+
 @pytest.mark.parametrize("shared", [False, True])
 def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch, shared):
     import shutil
