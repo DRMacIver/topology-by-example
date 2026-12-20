@@ -101,40 +101,48 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         value = sum(1 << study.properties.index(p) for p, v in literals if v)
         return {r for r in sp.candidates if r & mask == value}
 
+    # Follow-up combinations are study questions without catalogue bounties.
+    # Check their minimality and coverage against the same verified examples.
+    followups = json.loads((ROOT / "notes/homeomorphism-groups-study/refinements.json").read_text())
     covered = set()
-    for q in records:
-        pid, pattern = q["id"], q["pattern"]
-        assert pid in problems and pid not in settled
+
+    def check_combination(q, page):
+        pattern = q["pattern"]
         assert len(pattern) == len(study.properties) and set(pattern) <= set("01?")
         signed = tuple((p, b == "1") for p, b in zip(study.properties, pattern) if b != "?")
-        questions.remove((q["page"], signed))
-        # These two equivalences, explained in the study note, may change the space.
-        if pid == "TBE-OP-5091":
-            assert dict(signed) == {"torsion-homeomorphism-group": True,
-                                    "strongly-locally-homogeneous": True, "finite": False}
-        elif pid == "TBE-OP-5793":
-            assert dict(signed) == {"strongly-locally-homogeneous": False,
-                                    "countable-dense-homogeneous": True,
-                                    "compact": True, "metrizable": True}
-        else:
-            assert set(rows[pid]) == {("t0", True), *signed}
-        if pid not in {"TBE-OP-5091", "TBE-OP-5110", "TBE-OP-5793"}:
-            assert problems[pid]["bounty"] == 10
-
+        questions.remove((page, signed))
         hit = matching(signed)
-        assert hit and hit.isdisjoint(sp.witnesses), pid
+        assert hit and hit.isdisjoint(sp.witnesses), (page, pattern)
         covered.update(hit)
         assert len(signed) == len(q["deletions"])
         for i, example in enumerate(q["deletions"]):
             rest = signed[:i] + signed[i + 1:]
             if isinstance(example, str):
-                assert word(example) in sp.witnesses and word(example) in matching(rest), (pid, i)
+                assert word(example) in sp.witnesses and word(example) in matching(rest), (page, i)
             else:
                 sub = SimpleNamespace(ambient=study.ambient, properties=[p for p, _ in rest])
                 check_witness(sparse_content, sub, {
                     "recipe": example["recipe"],
                     "pattern": "".join("1" if v else "0" for _, v in rest),
                 }, catalogue=batch)
+        return signed
+
+    for q in records:
+        pid = q["id"]
+        assert pid in problems and pid not in settled
+        signed = check_combination(q, q["page"])
+        # This equivalence, explained in the study note, may change the space.
+        if pid == "TBE-OP-5793":
+            assert dict(signed) == {"strongly-locally-homogeneous": False,
+                                    "countable-dense-homogeneous": True,
+                                    "compact": True, "metrizable": True}
+        else:
+            assert set(rows[pid]) == {("t0", True), *signed}
+        if pid not in {"TBE-OP-5110", "TBE-OP-5793"}:
+            assert problems[pid]["bounty"] == 10
+
+    for q in followups:
+        check_combination(q, "homeomorphism-groups-after-punctures")
 
     assert not questions
     assert covered == sp.candidates.keys() - sp.witnesses.keys()

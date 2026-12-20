@@ -1,7 +1,8 @@
 ---
 name: Strong local homogeneity and periodic homeomorphisms
 origin: here
-status: open
+status: solved-here
+settled_by: Adjoining an isolated point to an infinite strongly locally homogeneous Boolean group with periodic homeomorphisms gives an example.
 literature_search: 'We found restrictions in the homeomorphism group catalogue but no resolution in our limited search for results about periodic homeomorphisms and strong local homogeneity.'
 studies: [homeomorphism-groups]
 properties: [t0, strongly-locally-homogeneous, torsion-homeomorphism-group, bihomogeneous, finite]
@@ -16,6 +17,19 @@ lean:
 Is there a [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md)
 $T_0$ space in which [every homeomorphism has finite order](../properties/torsion-homeomorphism-group.md)
 but some two points cannot be interchanged by a homeomorphism?
+
+## Answer
+
+Yes. There is an infinite Hausdorff Boolean topological group $G$ that
+is strongly locally homogeneous and whose homeomorphisms all have finite
+order. Translations act transitively, so an isolated point would make
+$G$ discrete. An infinite discrete space admits a permutation of infinite
+order. Thus $G$ has no isolated points.
+
+Adjoin a single isolated point by a disjoint sum. Every homeomorphism
+fixes that point and restricts to a periodic homeomorphism of $G$.
+The local motions on $G$ extend by the identity, and the new point
+cannot be interchanged with any point of $G$.
 
 ## Restrictions
 

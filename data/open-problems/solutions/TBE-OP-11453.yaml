@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11453
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op11453
+points: 10
+notes: >-
+  In the Boolean group, every countable intersection of neighbourhoods of
+  a nonzero element of the countable dense subgroup meets its complementary
+  summand. The corresponding singleton is closed and fails to be G-delta.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6551
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6551"
+points: 120
+notes: >-
+  The oscillating Polish dispersion space is the union of two zero-dimensional
+  pieces distinguished by the forward height orbits. Wedging it with the complete
+  Erdős dispersion space preserves its dimension bound and its failure of the
+  fixed-point property, and supplies a nonidentity homeomorphism.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6552
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6552"
+points: 120
+notes: >-
+  Use a marked tree over the Rubin–Schori–Walsh–Pol space in the rigidification
+  of the oscillating fan. The entire base survives as a closed subspace, giving
+  strong infinite dimensionality. Projection onto the fan is a retraction.

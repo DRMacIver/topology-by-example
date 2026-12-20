@@ -778,7 +778,11 @@ def generate_bib(bib_entries: list[dict]) -> str:
 
 
 def generate_questions(study, content, gap: set[str]) -> str:
-    records = json.loads((ROOT / "notes/homeomorphism-groups-study/obstructions.json").read_text())
+    directory = ROOT / "notes/homeomorphism-groups-study"
+    records = json.loads((directory / "obstructions.json").read_text())
+    followups = json.loads((directory / "refinements.json").read_text())
+    page = "homeomorphism-groups-after-punctures"
+    records.extend(dict(q, page=page, number=i) for i, q in enumerate(followups, 1))
     pages = set(slice_problems(content, study))
     covered = set()
     counts = []
@@ -788,7 +792,13 @@ def generate_questions(study, content, gap: set[str]) -> str:
         pages.remove((q["page"], signed))
         hits = {w for w in gap if all(b == "?" or a == b for a, b in zip(w, pattern))}
         covered.update(hits)
-        counts.append((q["id"], signed, len(hits)))
+        if "id" in q:
+            label = q["id"]
+            slug = label.lower()
+        else:
+            label = f"Further {q['number']}"
+            slug = page
+        counts.append((label, slug, signed, len(hits)))
     if pages or covered != gap:
         raise ValueError("incomplete question index")
     lines = [
@@ -799,8 +809,8 @@ def generate_questions(study, content, gap: set[str]) -> str:
         r"\midrule\endhead",
         r"\bottomrule\endfoot",
     ]
-    for pid, signed, number in counts:
-        link = rf"\href{{https://topologybyexample.com/problems/{pid.lower()}.html}}{{{pid}}}"
+    for label, slug, signed, number in counts:
+        link = rf"\href{{https://topologybyexample.com/problems/{slug}.html}}{{{label}}}"
         text = ", ".join(PROP_SHORT[p] if v else r"$\neg " + PROP_SHORT[p][1:] for p, v in signed)
         lines.append(rf"{link} & {text} & {number} \\")
     return "\n".join([*lines, r"\end{longtable}", r"\endgroup", ""])

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7099
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op7099"
+points: 30
+notes: >-
+  A cone with Cantor labels records all iterates of a triangular wave on the heights.
+  Removing countably many closed graphs of forbidden heights leaves a connected Polish
+  space with a dispersion point. A finite change of labels over the wave gives a
+  fixed-point-free self-map.

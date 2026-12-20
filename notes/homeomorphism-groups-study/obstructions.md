@@ -29,16 +29,22 @@ This tests minimality by inclusion. There is no claim that the chosen
 family has the least possible cardinality, or that one question cannot
 be reduced to another by changing spaces.
 
-## Results for version 0.22.0
+## Results for version 0.23.0
 
-The projection retains 2,962 candidates. Its complement has 8,385,646
-words. Compared with version 0.21.0, the projection is unchanged and the
-constructions give one additional complete ZFC profile.
-Of the 2,066 complete profiles, 1,245 use named spaces and operators
-alone, 213 use an existence theorem directly and 608 use existence
-theorems inside constructions. The 896 remaining candidates all extend
-at least one of 69 questions. The families overlap. Each has at least
-one candidate outside the other 68 families.
+The projection retains 2,962 candidates. Of the 2,080 complete profiles,
+1,245 use named spaces and operators alone, 227 use an existence theorem
+directly and 608 use existence theorems inside constructions. Each of
+the 882 remaining profiles contains at least one of 72 minimal questions.
+
+Compared with version 0.21.0, the product of the double arrow space with
+the rationals supplies one additional profile. The Boolean groups with
+periodic homeomorphisms supply fourteen more, counting punctures, finer
+topologies and sums with isolated points. These examples settle ten
+of the previous seventy existence questions. The sixty remaining
+questions cover 792 of the 882 profiles. The twelve [further
+questions](../../content/problems/homeomorphism-groups-after-punctures.md)
+cover the other ninety, with overlaps. They are questions for this study
+and do not introduce numbered bounties.
 
 | Full homeomorphism group | Candidates | Examples | Remaining |
 | --- | ---: | ---: | ---: |
@@ -46,13 +52,8 @@ one candidate outside the other 68 families.
 | Nontrivial finite abelian | 65 | 63 | 2 |
 | Finite nonabelian | 65 | 63 | 2 |
 | Countably infinite | 821 | 674 | 147 |
-| Uncountable, abelian or torsion | 1,221 | 677 | 544 |
+| Uncountable, abelian or torsion | 1,221 | 691 | 530 |
 | Other uncountable | 756 | 555 | 201 |
-
-The product of the double arrow space with the rationals answers
-TBE-OP-11542. Of the 18 candidates that required this question, one
-was covered by no other question. The product realises precisely that
-profile, `00000011101101001100000`.
 
 The largest remaining class illustrates the repeated difficulty.
 For example, a single question asking for a connected space with open
@@ -108,45 +109,38 @@ choice of cover.
 ## How to check the index
 
 In [the index](obstructions.json) a question specifies its catalogue
-identifier, the study problem page and a pattern in study order. A
+identifier, the study problem page and a pattern in study order.
+The [further questions](refinements.json) use the same patterns and
+deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
 Two deletions use a recipe directly because only the shorter list is
 needed. These recipes have no bearing on the count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks the 352 deletions, the match with the problem pages and the
-catalogue, and equality of the union with the complement of the witnesses
+checks all 369 deletions, the match with the problem pages, the catalogue
+statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
 
-The index retains three existing questions. TBE-OP-5110 is used directly.
-Two changes of formulation are proved in
-[HomeomorphismQuestions](../../lean/TopologyByExample/Theorems/HomeomorphismQuestions.lean).
+The [reduction for TBE-OP-5091](../../lean/TopologyByExample/Theorems/HomeomorphismQuestions.lean)
+takes an infinite strongly locally homogeneous space with periodic
+homeomorphisms to an example that is not bihomogeneous. In the case
+of the infinite Boolean group, translations act transitively and there
+are no isolated points. Adjoining a single isolated point suffices.
 
-* For TBE-OP-5091, a finite example would be discrete and hence
-  bihomogeneous. Conversely, an infinite example to the shorter question
-  either already fails bihomogeneity or is homogeneous and has no isolated
-  point. In the latter case adjoining one isolated point preserves strong
-  local homogeneity and torsion but destroys transitivity.
-* For TBE-OP-5793 the indexed existence question is the **negation** of
-  the original universal assertion. The latter can be tested on all
-  compact metrizable CDH spaces. Their orbits are clopen homogeneous CDH
-  spaces. Each is either totally disconnected or has open components
-  which themselves are CDH. Local motions on the pieces suffice.
-
-The other 66 questions have individual Lean statements and 10 points
-each. These include the earlier question about strong local homogeneity
-and countably infinitely many symmetries, now TBE-OP-11501. Only a
-proof or refutation settles a question in the catalogue. An entry in the
-index confers no credit for solving it.
+For TBE-OP-5793 the indexed existence question is the **negation** of
+the original universal assertion. The latter can be tested on all
+compact metrizable CDH spaces. Their orbits are clopen homogeneous CDH
+spaces. Each is either totally disconnected or has open components
+which themselves are CDH. Local motions on the pieces suffice.
 
 For reproduction, sort each set of distinct binary strings
 lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
 * candidates `35ce00a4554e2a2f406f00d18ca85fcdabd061fb319bd1926dc2876ce0d665e7`
-* complete witnesses `02be94f46adfd2838c9054beb299b0472948cd87d9ad5d31097c6f1ee1e699c8`
+* complete witnesses `dba46124b421295f82efddb15f6fe8617ffd7817147d3563ded85bbdac4572b6`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
-The update for version 0.22.0 was written by Codex under the direction of Deklan Webster.
+The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.

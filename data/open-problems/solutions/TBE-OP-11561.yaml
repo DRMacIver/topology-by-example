@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11561
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op11561
+points: 10
+notes: >-
+  The example from TBE-OP-6296 suffices. The refined punctured group admits double
+  transitivity without strong local homogeneity.

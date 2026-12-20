@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6586
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op6586
+points: 120
+notes: >-
+  Adjoin two isolated points to a nonseparable Boolean group with periodic
+  homeomorphisms. The sum has no countable dense subset. A translation without
+  fixed points extends by exchanging the two isolated points.
