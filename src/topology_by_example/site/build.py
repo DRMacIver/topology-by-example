@@ -1009,7 +1009,7 @@ class Site:
             sparse_refutations = None
             if s.sparse is not None:
                 from ..sparse_studies import (check_sparse, conditional_refutations, input_digest,
-                                              projection_laws, proof_problems, sparse_status)
+                                              laws_of, proof_problems, sparse_status)
                 if self._validated:
                     # (validate_content makes this check of each sparse study of the content)
                     bad = []
@@ -1017,7 +1017,7 @@ class Site:
                     if all_digest is None:
                         all_digest = input_digest(self.all)
                         try:
-                            all_laws = list(projection_laws(self.all))
+                            all_laws = laws_of(self.all, all_digest)
                         except (ValueError, IndexError, KeyError, TypeError):
                             all_laws = None  # each study then says what is wrong with them
                     bad = proof_problems(self.all, s, self.lean_dir, all_digest, all_laws)

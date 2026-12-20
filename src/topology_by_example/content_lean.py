@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,37 @@ ARG_VARS = ("X", "Y", "Z", "W")
 _HW_MODULES_CACHE: dict[Path, tuple[tuple[tuple[str, int], ...], tuple[str, ...]]] = {}
 
 
+#: inside :func:`one_module_listing`: the listing of each directory asked for so far
+_HW_LISTED: dict[Path, tuple[str, ...]] | None = None
+
+
+@contextmanager
+def one_module_listing():
+    """Within the block, the hand-written modules of a directory are listed once.
+
+    Each call of :func:`hand_written_modules` otherwise walks the library to see whether a file
+    was added or removed, and one compilation of the query data asks several times."""
+    global _HW_LISTED
+    if _HW_LISTED is not None:
+        yield
+        return
+    _HW_LISTED = {}
+    try:
+        yield
+    finally:
+        _HW_LISTED = None
+
+
 def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
+    if _HW_LISTED is None:
+        return _list_hand_written_modules(lean_dir)
+    listed = _HW_LISTED.get(lean_dir)
+    if listed is None:
+        listed = _HW_LISTED[lean_dir] = tuple(_list_hand_written_modules(lean_dir))
+    return list(listed)
+
+
+def _list_hand_written_modules(lean_dir: Path) -> list[str]:
     import os
 
     root = lean_dir.resolve()

@@ -966,10 +966,14 @@ class Content:
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
     #: while :func:`load_content` runs: the files read ahead (:func:`_front_matter`)
     _front: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: ``sparse_studies.laws_of``: the projection laws last made of this content, with the
+    #: digest of the content they were made of
+    _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
 
     def __getstate__(self) -> dict:
         """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
         state = dict(self.__dict__)
+        state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_combine_pool"] = {}
         state["_front"] = {}
@@ -4074,11 +4078,11 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         if s.sparse is not None:
-            from .sparse_studies import input_digest, projection_laws, proof_problems
+            from .sparse_studies import input_digest, laws_of, proof_problems
             if sparse_digest is None:
                 sparse_digest = input_digest(c)
                 try:
-                    sparse_laws = list(projection_laws(c))
+                    sparse_laws = laws_of(c, sparse_digest)
                 except (ValueError, IndexError, KeyError, TypeError):
                     sparse_laws = None  # each study then reports what is wrong with them
             problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest, laws=sparse_laws)]

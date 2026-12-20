@@ -48,10 +48,12 @@ def real_site_dir(tmp_path_factory):
 
 @pytest.fixture(scope="session")
 def real_content():
-    """The real ``content/``, loaded once for the data tests of a process that only read it
-    (``tests/test_content_data.py`` and ``tests/test_sparse_study_data.py``, which ``_group``
-    sends to one worker): what one of them derives from it (the rows of the spaces, the values of
-    the recipes) is kept on the content and not derived again by the next."""
+    """The real ``content/``, loaded once for the tests of a process that only read it: what one
+    of them derives from it (the rows of the spaces, the values of the recipes) is kept on the
+    content and not derived again by the next. ``tests/test_content_data.py`` and
+    ``tests/test_sparse_study_data.py`` are sent to one worker for it (``_group``); the other
+    files that use it share it when they happen to run in the same worker. A test that changes
+    the content, or that has to see its rows being derived, loads its own."""
     from topology_by_example.content import CONTENT_DIR, load_content
 
     return load_content(CONTENT_DIR)
@@ -88,7 +90,9 @@ _SOLO = {
     "test_remaining.py::test_remaining_on_real_data",
 }
 #: files that share a group, hence a worker, with another: they read the same session fixture
-#: (``real_content``), and the second finds on it what the first derived
+#: (``real_content``), and the second finds on it what the first derived. (Sending the other
+#: files that read ``real_content`` to one worker as well made no measurable difference to the
+#: whole suite, 2026-12-20: they are left to the scheduler.)
 _WITH = {
     "test_sparse_study_data.py": "test_content_data.py",
 }

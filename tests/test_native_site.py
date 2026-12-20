@@ -219,24 +219,40 @@ _MD_LINKS = ["a", "b c", " ", "[", "]", "(", ")", "[x](y.md)", "[x](y.md#f)", "[
              "*", "_", "`", "\n", "\n\n", "$x_1$", "<", "&", "é", "[x](#frag)", "[x]()", "[[x](y)](z)"]
 
 
+#: the links the renderer of :func:`_linked` resolved for the body being rendered
+_SEEN: list[str] = []
+_LINK_RENDERER = None
+
+
+def _link_renderer():
+    """One renderer for every body, as a build has (making one sets up three Python-Markdown
+    converters, which took most of the time of the six thousand bodies below)."""
+    global _LINK_RENDERER
+    if _LINK_RENDERER is None:
+        from pathlib import Path
+        from topology_by_example.site import render
+
+        def content_url(rel: str):
+            _SEEN.append(rel)
+            return render.EXCLUDED if "z" in rel else "p/" + rel
+
+        _LINK_RENDERER = render.Renderer(Path("/c"), Path("/"), content_url, lambda rel, root: root + "src/" + rel)
+    return _LINK_RENDERER
+
+
 def _linked(text: str, native: bool, shift: int):
     """The body renderer's HTML for ``text`` and the links it resolved, in order."""
     from pathlib import Path
     from topology_by_example.site import render
 
-    seen: list[str] = []
-
-    def content_url(rel: str):
-        seen.append(rel)
-        return render.EXCLUDED if "z" in rel else "p/" + rel
-
-    renderer = render.Renderer(Path("/c"), Path("/"), content_url, lambda rel, root: root + "src/" + rel)
+    renderer = _link_renderer()
+    _SEEN.clear()
     old = render.NATIVE_MARKDOWN
     render.NATIVE_MARKDOWN = native
     try:
-        return str(renderer.body(text, Path("/c/spaces/s.md"), "../", shift)), seen
+        return str(renderer.body(text, Path("/c/spaces/s.md"), "../", shift)), list(_SEEN)
     except render.SiteError as e:
-        return f"error: {e}", seen
+        return f"error: {e}", list(_SEEN)
     finally:
         render.NATIVE_MARKDOWN = old
 

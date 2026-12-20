@@ -431,12 +431,6 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert [e.id for e in loaded_fu.follow_ups("TBE-OP-0010")] == [fu_id]
 
 
-@pytest.fixture(scope="module")
-def real_content():
-    """The real content, loaded once for the tests below, which only read it."""
-    return load_content(Path("content"))
-
-
 def test_frontier_skips_canonical_partial_profile_witnesses(real_content) -> None:
     """Frontier mining must skip tuples already witnessed by a canonical space with a partial profile."""
     from topology_by_example.expand_open_problems import mine_candidate_batch

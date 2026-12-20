@@ -150,9 +150,13 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
                 assert copied is not original, f.name
     # A new memo or stateful attribute must be added here deliberately, after deciding what
     # scratch_copy should do with it: these are left empty on the copy and recomputed.
-    # (``_front`` holds files read ahead while the content loads, and is empty afterwards)
+    # (``_front`` holds files read ahead while the content loads, and is empty afterwards;
+    # ``_projection_laws`` holds the laws of the sparse studies' check with the digest of the
+    # content they were made of, so a copy that is then edited makes its own)
     assert {f.name for f in fields if not f.init} == {
-        "_induced", "_combine_cache", "_combine_pool", "_char_by_space", "_front"}
+        "_induced", "_combine_cache", "_combine_pool", "_char_by_space", "_front",
+        "_projection_laws"}
+    assert scratch._projection_laws is None
     assert toy._front == {} == scratch._front
     memos = set(vars(toy)) - {f.name for f in fields}
     assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache", "_axiom_cache"}

@@ -197,6 +197,8 @@ def test_toy_rows_agree(shadow):
 @pytest.mark.integration
 def test_real_content_rows_agree(shadow):
     shadow.every = 15  # (before loading, which derives rows too)
+    # (a content of its own, not the session's ``real_content``: on that one the rows may have
+    # been derived already, and the comparison is made as rows are derived)
     c = load_content(CONTENT_DIR)
     validate_content(c)
     # The reference propagation in Python is what takes the time (30 ms a row): one row in fifteen

@@ -75,8 +75,8 @@ def test_normalize_nontrivial_replaces_subsingleton_excluder() -> None:
 
 @pytest.mark.integration
 @pytest.mark.skipif(shutil.which("cc") is None, reason="C compiler not available")
-def test_c_engine_export_compile_and_verify(tmp_path: Path) -> None:
-    content = load_content()
+def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content) -> None:
+    content = real_content
     # A few operators of each arity exercise every code path of the engine; exporting all of
     # them writes several gigabytes.
     ops = sorted(o.id for o in content.operators.values() if not o.stub)

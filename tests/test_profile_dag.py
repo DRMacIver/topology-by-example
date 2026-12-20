@@ -5,7 +5,6 @@ import math
 
 import pytest
 
-from topology_by_example.content import load_content
 from topology_by_example.profile_dag import (
     OperatorEngine,
     ProfileDAGReport,
@@ -201,10 +200,10 @@ def test_count_study_distinct_profiles_includes_incompatible_partials():
 
 
 @pytest.fixture(scope="module")
-def real():
+def real(real_content):
     """The real content, its theory and an operator engine (a cache of compiled operators and
     solvers, which no test changes), made once for the tests below."""
-    c = load_content()
+    c = real_content
     theory = extract_theory_cnf(c)
     with OperatorEngine(c, theory) as engine:
         yield c, theory, engine

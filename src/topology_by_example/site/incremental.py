@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .. import REPO_ROOT, _query
-from ..content import CONTENT_DIR
+from ..content import CONTENT_DIR, no_collection
 from ..journal import discover_journal_papers
 from .check import check_output
 
@@ -203,11 +203,13 @@ def save_cache(
 
 
 def _load_site(cache_dir: Path, out: Path) -> Site:
-    """The site model of the cached build, with its page scans."""
-    with open(cache_dir / "site.pkl", "rb") as f:
-        site: Site = pickle.load(f)
-    with open(cache_dir / "scans.pkl", "rb") as f:
-        site.scans = pickle.load(f)
+    """The site model of the cached build, with its page scans (millions of objects, all kept:
+    read without the cyclic collector, which would walk them again and again meanwhile)."""
+    with no_collection():
+        with open(cache_dir / "site.pkl", "rb") as f:
+            site: Site = pickle.load(f)
+        with open(cache_dir / "scans.pkl", "rb") as f:
+            site.scans = pickle.load(f)
     site.out = out
     return site
 

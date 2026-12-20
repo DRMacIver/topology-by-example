@@ -452,8 +452,14 @@ core). To run with xdist not loaded at all, `-p no:xdist` also needs `-o addopts
 other options without `-n`/`--dist`). `tests/conftest.py`
 supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
 a module-scoped fixture is built once), except that a few single slow tests get groups of
-their own; the heavy groups start first. (`xdist_group` marks have no
-effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
+their own and that `tests/test_sparse_study_data.py` shares the group of
+`tests/test_content_data.py` (`_WITH`); the heavy groups start first. (`xdist_group` marks have no
+effect: xdist 3.8 cannot tag pytest 9.2's node ids.) The two files of that shared group read the
+session fixture `real_content` (the real content, loaded once per worker process), so the
+second finds on it the rows the first derived. Other files whose tests only read the real
+content use the same fixture and share it when they land in the same worker; a test that
+changes the content or must see its rows derived (`tests/test_native_propagation.py`) loads its
+own.
 
 **Tests that already passed are not run again** (`tests/result_cache.py`, local runs only). Each
 passed test is remembered under a content digest of its inputs, and a later run deselects the

@@ -1344,3 +1344,64 @@ def test_real_kb_bugfix_regressions() -> None:
 
 
 
+
+
+def test_catalogue_profiles_follow_edited_files(tmp_path, monkeypatch) -> None:
+    """The profiles extracted from the catalogue are kept between compilations, and made again
+    when the catalogue, a statement or a solution is edited."""
+    import os
+    from pathlib import Path
+
+    from topology_by_example import query_kb
+    from topology_by_example.content import load_content
+
+    content = load_content(Path(__file__).parent / "fixtures" / "content")
+    catalogue = tmp_path / "notes" / "open-problems-survey" / "catalogue.json"
+    statements = tmp_path / "lean" / "Problems.lean"
+    solutions = tmp_path / "data" / "open-problems" / "solutions"
+    for d in (catalogue.parent, statements.parent, solutions):
+        d.mkdir(parents=True)
+    clock = iter(range(1, 100))
+
+    def write(path, text):
+        path.write_text(text, encoding="utf-8")
+        t = 1_000_000_000 + next(clock)  # (a time of its own, whatever the clock's resolution)
+        os.utime(path, (t, t))
+
+    def entry(qid, line):
+        return {"id": qid, "title": qid, "lean_file": "lean/Problems.lean", "lean_line": line}
+
+    exists = "def P{} : Prop := ∃ (X : Type) (_ : TopologicalSpace X), ToyAlpha X ∧ ¬ ToyBeta X\n"
+    write(statements, exists.format(1) + exists.format(2))
+    write(catalogue, json.dumps({"problems": [entry("Q-1", 1), entry("Q-2", 2)]}))
+    monkeypatch.setattr(query_kb, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(query_kb, "_READ", {})
+
+    def profiles():
+        seen: set[str] = set()
+        found = query_kb._extract_catalogue_profiles(content, query_kb._catalogue_meta(catalogue), seen)
+        assert seen == {p["id"] for p in found}
+        return {p["id"]: p["facts"] for p in found}
+
+    both = {"Q-1": [["alpha", True], ["beta", False]], "Q-2": [["alpha", True], ["beta", False]]}
+    assert profiles() == both
+    made = query_kb._READ["profiles"][1]
+    assert profiles() == both and query_kb._READ["profiles"][1] is made and len(made) == 1
+    # what a caller does with its copy is its own business
+    found = query_kb._extract_catalogue_profiles(content, query_kb._catalogue_meta(catalogue), set())
+    found[0]["facts"][0][1] = False
+    found[0]["title"] = "changed"
+    assert profiles() == both
+    # a solution appears, changes to a half award, and goes
+    write(solutions / "Q-1.yaml", "problem: Q-1\n")
+    assert profiles() == {"Q-2": both["Q-2"]}
+    write(solutions / "Q-1.yaml", "problem: Q-1\nside: consistent\n")
+    assert profiles() == both
+    (solutions / "Q-1.yaml").unlink()
+    assert profiles() == both
+    # a statement is edited
+    write(statements, exists.format(1) + "def P2 : Prop := ∃ (X : Type) (_ : TopologicalSpace X), ToyGamma X\n")
+    assert profiles() == {"Q-1": both["Q-1"], "Q-2": [["gamma", True]]}
+    # the catalogue is edited
+    write(catalogue, json.dumps({"problems": [entry("Q-2", 2)]}))
+    assert profiles() == {"Q-2": [["gamma", True]]}

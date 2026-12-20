@@ -414,13 +414,54 @@ def selected_inventory(manifest: dict) -> dict:
                      for w in manifest["witnesses"]]}
 
 
+class Laws(tuple):
+    """The laws of :func:`projection_laws`, fixed (:func:`fixed_laws`)."""
+
+    __slots__ = ()
+
+
+def fixed_laws(laws) -> Laws:
+    """``laws`` (as :func:`projection_laws` gives them) as a value that can be compared and
+    looked up: what a caller that checks several studies against the same laws makes once."""
+    if isinstance(laws, Laws):
+        return laws
+    return Laws((name, (tuple(premises), result)) for name, (premises, result) in laws)
+
+
+#: the projections :func:`check_projection` has found exact, by the laws they were checked
+#: against (those of the last few contents checked)
+_EXACT: dict[Laws, set[tuple]] = {}
+
+
 def check_projection(content, properties, ambient, patterns, laws):
     """Check the exact SAT projection of the same signed laws certified by Lean.
 
     A model of the remaining problem would give a missing projection. Checking each
     listed projection first also rejects spurious rows. Blocking only the study bits
     leaves the auxiliary variables existentially quantified.
+
+    The check is a function of the laws, the order of the content's properties and the study's
+    own properties, ambient hypotheses and patterns. One that has passed is not made again for
+    the same ones: validating a content and then checking its studies asks twice.
     """
+    laws = fixed_laws(laws)
+    try:
+        study = (tuple(content.properties), tuple(properties), tuple(ambient), tuple(patterns))
+        exact = _EXACT.get(laws)
+        if exact is not None and study in exact:
+            return
+    except TypeError:  # something malformed: the check itself says what
+        study = None
+    _check_projection(content, properties, ambient, patterns, laws)
+    if study is not None:
+        if exact is None:
+            while len(_EXACT) >= 4:
+                del _EXACT[next(iter(_EXACT))]
+            exact = _EXACT[laws] = set()
+        exact.add(study)
+
+
+def _check_projection(content, properties, ambient, patterns, laws):
     from pysat.solvers import Solver
 
     # Theory allocates every property in this order before any side conditions.
@@ -464,6 +505,18 @@ def projection_laws(c):
                 yield cond.id, ([literal(p, sign)], v)
 
 
+def laws_of(c, digest: str) -> Laws:
+    """:func:`projection_laws` of ``c``, whose :func:`input_digest` is ``digest``: kept on the
+    content, and made again when its digest is another (the laws are read from records that the
+    digest covers)."""
+    known = c._projection_laws
+    if known is not None and known[0] == digest:
+        return known[1]
+    laws = fixed_laws(projection_laws(c))
+    c._projection_laws = (digest, laws)
+    return laws
+
+
 def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None,
                    laws: list | None = None) -> list[str]:
     """Check freshness and the proof interface, never trusting a manifest status string.
@@ -471,7 +524,9 @@ def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None
     of ``c``, when the caller has them (checking several studies)."""
     data = s.sparse.manifest
     problems = []
-    if (digest if digest is not None else input_digest(c)) != data["input_sha256"]:
+    if digest is None:
+        digest = input_digest(c)
+    if digest != data["input_sha256"]:
         problems.append("sparse certificate has stale canonical mathematical inputs")
     try:
         validate_manifest(data, s.properties, s.ambient)
@@ -480,7 +535,7 @@ def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None
                 data["witnesses"], key=lambda w: w["pattern"]):
             raise ValueError("selections differ from the tracked inventory")
         check_projection(c, s.properties, s.ambient, data["candidate_patterns"],
-                         projection_laws(c) if laws is None else laws)
+                         laws_of(c, digest) if laws is None else laws)
     except (OSError, ValueError, IndexError, KeyError, TypeError) as exc:
         problems.append(f"sparse study verification: {exc}")
     return problems

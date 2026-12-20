@@ -33,6 +33,7 @@ from .content_lean import (
     _DOTTED_REF_RE,
     _TBE_REF_RE,
     _hand_written_index,
+    one_module_listing,
 )
 from .mathlib_crosswalk import CLASS_EXPR_RE
 from .query_relations import CONCRETE_RELATIONS, RELATIONAL_TRANSFERS
@@ -345,8 +346,6 @@ def _extract_catalogue_profiles(
     seen_ids: set[str],
 ) -> list[dict[str, Any]]:
     """Statically extract single-space existence/universal and ground-cell profiles from catalogue.json."""
-    resolved_ids = _resolved_solution_ids(REPO_ROOT / "data" / "open-problems" / "solutions")
-
     valid_props = set(content.properties.keys())
     # Map exact Lean predicate string (on variable X) -> list of (prop_id, bool) literals.
     lean_to_lits: dict[str, list[tuple[str, bool]]] = {}
@@ -422,6 +421,51 @@ def _extract_catalogue_profiles(
             if norm.startswith("TopologyByExample."):
                 space_by_lean[norm.removeprefix("TopologyByExample.")] = sid
 
+    # What the extraction reads: the three tables above, the catalogue, its statements and
+    # which of the catalogue's ids are already taken. A process that compiles the query data of
+    # many small sites (the test suite) meets the same ones again. Each problem is extracted
+    # without regard to the others, so the resolved ones are left out afterwards: when nothing
+    # is extracted (a content that shares no statement with the catalogue), the solutions are
+    # not looked at.
+    bodies = _catalogue_bodies(meta_by_id)
+    taken = frozenset(q for q in seen_ids if q in meta_by_id)
+    sources = (meta_by_id, bodies)
+    key = (
+        tuple((k, tuple(v)) for k, v in lean_to_lits.items()),
+        tuple(head_to_prop.items()),
+        tuple(space_by_lean.items()),
+        taken,
+    )
+    known = _READ.get("profiles")
+    if known is None or any(a is not b for a, b in zip(known[0], sources)) or len(known[1]) >= 64:
+        known = (sources, {})
+        _READ["profiles"] = known
+    extracted = known[1].get(key)
+    if extracted is None:
+        extracted = known[1][key] = _extract_profiles(
+            meta_by_id, bodies, taken, lean_to_lits, head_to_prop, space_by_lean)
+    if not extracted:
+        return []
+    resolved_ids = _resolved_solution_ids(REPO_ROOT / "data" / "open-problems" / "solutions")
+    extracted = [e for e in extracted if e["id"] not in resolved_ids]
+    seen_ids.update(e["id"] for e in extracted)
+    # a caller may change what it is given
+    return [{**e, "facts": [list(f) for f in e["facts"]]} for e in extracted]
+
+
+def _extract_profiles(
+    meta_by_id: dict[str, dict[str, Any]],
+    bodies: dict[str, str],
+    taken: frozenset[str],
+    lean_to_lits: dict[str, list[tuple[str, bool]]],
+    head_to_prop: dict[str, str],
+    space_by_lean: dict[str, str],
+) -> list[dict[str, Any]]:
+    """The profiles of :func:`_extract_catalogue_profiles`, from the tables it makes of a content
+    (``taken``: the catalogue ids that already have a profile; the resolved problems are not
+    left out here)."""
+    seen_ids = set(taken)
+
     def parse_atom(raw: str, var: str) -> list[tuple[str, bool]] | None:
         s = raw.strip("() ")
         sx = re.sub(rf"\b{re.escape(var)}\b", "X", s)
@@ -436,15 +480,11 @@ def _extract_catalogue_profiles(
         return None
 
     extracted: list[dict[str, Any]] = []
-    bodies = _catalogue_bodies(meta_by_id)
-
     for qid, meta in sorted(meta_by_id.items()):
         if qid in seen_ids:
             continue
         b = bodies.get(qid)
         if b is None:
-            continue
-        if qid in resolved_ids:
             continue
         resolved = None
 
@@ -567,9 +607,17 @@ def _extract_catalogue_profiles(
 
 
 def _load_checked_links_from_lean() -> list[dict[str, Any]]:
+    """The links between open problems proved in ``OpenProblems/Links.lean`` (read again only
+    when that file has changed)."""
     links_path = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "Links.lean"
-    if not links_path.exists():
+    try:
+        st = links_path.stat()
+    except OSError:
         return []
+    signature = (str(links_path), st.st_mtime_ns, st.st_size)
+    known = _READ.get("links")
+    if known is not None and known[0] == signature:
+        return [dict(link) for link in known[1]]
     out: list[dict[str, Any]] = []
     link_re = re.compile(r"^\s*(?:public\s+)?theorem\s+(implies|incompatible|exhaustive)([0-9]+)_([0-9]+)\b")
     for line in links_path.read_text(encoding="utf-8").splitlines():
@@ -585,7 +633,8 @@ def _load_checked_links_from_lean() -> list[dict[str, Any]]:
             out.append({"from": "~" + a, "to": b, "proof": proof})
         elif kind == "incompatible":
             out.append({"from": a, "to": "~" + b, "proof": proof})
-    return out
+    _READ["links"] = (signature, out)
+    return [dict(link) for link in out]
 
 
 def _load_open_problems_for_kb(content: Content) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -1488,6 +1537,7 @@ def _universal_relations(content: Content) -> list[dict[str, Any]]:
     return out
 
 
+@one_module_listing()
 def compile_kb(
     content: Content | None = None,
     *,

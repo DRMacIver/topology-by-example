@@ -10,7 +10,6 @@ import random
 import pytest
 
 from topology_by_example import cardinals as cf
-from topology_by_example.content import CONTENT_DIR, load_content
 
 pytestmark = pytest.mark.skipif(not cf.NATIVE_CARDINALS, reason="the extension lacks the cardinal kernel")
 
@@ -109,12 +108,12 @@ def test_base_order_agrees():
 
 
 @pytest.mark.integration
-def test_real_content_profiles_agree(monkeypatch):
+def test_real_content_profiles_agree(monkeypatch, real_content):
     """Every hypothesis context that the content's validation and the site's cardinal tables
     deduce from."""
     from topology_by_example.site.cardinals import CardinalTables
 
-    c = load_content(CONTENT_DIR)
+    c = real_content
     contexts: dict[tuple, None] = {}
     profile = cf.profile
 
