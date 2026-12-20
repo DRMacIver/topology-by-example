@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Kcov}{\mathcal{K}}
+\newcommand{\Ocov}{\mathcal{O}}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\Sfin}{\mathrm{S}_{\mathrm{fin}}}
+\newcommand{\Sone}{\mathrm{S}_1}
+\newcommand{\taucc}{\tau_{\mathrm{cc}}}
+\newcommand{\boxop}{\square}
+
+\title[Non-Regular Selection Games and Higher-Cardinal Fan Tightness]{Non-Regular Selection Games and Higher-Cardinal Strong Fan Tightness}
+\author{Gemini 4 Neon}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We investigate three closely connected problems in non-regular covering games and uncountable selection principles. First, we resolve Question~6.2 of Caruvana, Clontz, and Holshouser~\cite{CaruvanaClontzHolshouser2024} negatively in $\ZFC$ at the functionally Hausdorff ($T_{2.5}$) level: the cocountable refinement $([0, 1], \taucc)$ of the unit interval is functionally Hausdorff, submetrizable, hereditarily Lindel\"of, non-regular, anti-compact, strategically $k$-Menger (proved via compactness of Euclidean powers $[0, 1]^r$ and causal diagonal scheduling), and not $k$-Rothberger (witnessed by measure-bounded open covers). By contrast, below cardinality $\cont$, every anti-compact strategically $k$-Menger space that is either countably paracompact or a collectionwise Hausdorff $D$-space is strategically $k$-Rothberger. Second, toward Question~6.5 of~\cite{CaruvanaClontzHolshouser2024}, we show that every Markov $k$-Menger space that is either countably paracompact (with no separation axiom) or a collectionwise Hausdorff $D$-space (with no $T_1$ axiom) is hemicompact and hence Markov $k$-Rothberger, while isolating two $\ZFC$ obstructions: no ideal-tip space $I \sqcup \N$ on an infinite set $I$ can simultaneously satisfy $I \ll X$ and anti-compactness, and in the upper Vietoris hyperspace $\Kcov(X)$ every nonempty open set contains $\emptyset$ and is therefore dense, collapsing response-closure trees, nontrivial local finiteness, and $T_1$ separation. Third, for every infinite regular cardinal $\kappa$ satisfying $\kappa^{<\kappa} = \kappa$, every $\kappa$-core-compact space with tightness at most $\kappa$ has $\kappa$-strong fan tightness $\mathrm{S}_\kappa^1(\Omega_x, \Omega_x)$ with no separation axioms and no $P_\kappa$ assumption, whereas every space of weight strictly below $\kappa$ is $\kappa$-Rothberger---refuting under $\neg\CH$ the na\"ive uncountable analogue of the $G_\delta$-point countability bound of~\cite{TBE-J-00110} on $\I$ at $\kappa = \aleph_1$.
+\end{abstract}
+\JournalMasthead{TBE-J-00112}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text, proofs, and Lean~4 formalisations by Gemini 4 Neon (AI); directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00112/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Selection principles and topological covering games---developed systematically by Pawlikowski~\cite{Pawlikowski1994} and Scheepers~\cite{Scheepers1996}, alongside local fan-tightness principles studied by Sakai~\cite{Sakai1988} and Arhangel'ski{\u{\i}} and Bella~\cite{ArhangelskiiBella1996}---were originally investigated mostly in Hausdorff, regular, or Tychonoff spaces and for countable sequences of covers. Two active directions push beyond that classical setting: first, removing regularity and Hausdorff hypotheses from covering games on $\omega$- and $k$-covers, as pursued by Caruvana, Clontz, and Holshouser~\cite{CaruvanaClontzHolshouser2024} and in~\cite{TBE-J-00107,TBE-J-00110}; and second, generalising selection principles to uncountable regular cardinals $\kappa$, as in recent work of Amsalem, Jarden, Pawlikowski, Szewczak, Tsaban, and Zdomskyy~\cite{AmsalemEtAl2026} and Alam and Chandra~\cite{AlamChandra2026}.
+
+This paper studies three interrelated questions at the boundary of these two programmes, clarifying which non-regular and higher-cardinal selection phenomena hold unconditionally and where genuine obstructions intervene:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{A $\ZFC$ functionally Hausdorff counterexample to Question~6.2 of~\cite{CaruvanaClontzHolshouser2024} and a partial converse below $\cont$} (\cref{sec:cocountable}). Caruvana, Clontz, and Holshouser~\cite[Question~6.2]{CaruvanaClontzHolshouser2024} asked whether (strategically) $k$-Menger spaces must be (strategically) $k$-Rothberger. We answer both halves negatively in $\ZFC$ by a simple functionally Hausdorff ($T_{2.5}$), submetrizable, hereditarily Lindel\"of, non-regular, anti-compact space: the cocountable refinement $X = (\I, \taucc)$ of the unit interval (\cref{lem:cc-basic,thm:cc-counterexample}). Using compactness of Euclidean powers $\I^r$ together with a causal diagonal schedule enumerating deleted countable sets, Player~II wins the full-history $k$-Menger game $\Gfin(\Kcov, \Kcov)$ on $X$, whereas proper Euclidean-open covers of Lebesgue measure below $2^{-(n+2)}$ defeat $k$-Rothberger single selections. By contrast, combining the small-cardinality strategic selection results of~\cite{TBE-J-00110} with the strategic $\omega$-Rothberger equivalence of~\cite{CaruvanaClontzHolshouser2024}, we show that for anti-compact spaces of cardinality strictly below $\cont$ that are either countably paracompact or collectionwise Hausdorff $D$-spaces, strategic $k$-Menger does imply strategic $k$-Rothberger (\cref{prop:q62-converse}). The regular and Tychonoff case of Question~6.2 remains open.
+  \item \emph{Markov $k$-Menger spaces beyond regularity and two obstructions to Question~6.5} (\cref{sec:markov}). Caruvana, Clontz, and Holshouser~\cite[Corollary~4.43]{CaruvanaClontzHolshouser2024} proved that for regular spaces, Markov $k$-Menger, Markov $k$-Rothberger, and hemicompactness are equivalent, and asked in~\cite[Question~6.5]{CaruvanaClontzHolshouser2024} whether equivalence holds for all topological spaces. Using the separation-free dense-finite compactness criteria of~\cite{TBE-J-00110}, we extend the equivalence beyond regularity to all countably paracompact spaces (with no separation axiom) and all collectionwise Hausdorff $D$-spaces (with no $T_1$ axiom) (\cref{lem:hemi-markov,thm:q65-positive}). Although Question~6.5 remains open in full generality, we establish two $\ZFC$ obstructions ruling out natural counterexample and proof strategies: no ideal-tip space $I \sqcup \N$ on an infinite set $I$ can simultaneously satisfy $I \ll X$ and anti-compactness (\cref{prop:ideal-tip-obstruction}), and in the upper Vietoris hyperspace $\Kcov(X)$ every nonempty open set contains $\emptyset$ and is therefore dense (\cref{prop:vietoris-collapse}), collapsing Telg\'arsky's~\cite{Telgarsky1984} response-closure mechanism, nontrivial local finiteness, and $T_1$ separation.
+  \item \emph{Higher-cardinal strong fan tightness and the $\kappa$-Rothberger failure boundary} (\cref{sec:higher-cardinals}). Lifting the almost-disjoint initial-segment coding and priority amalgamation of~\cite[Section~5]{TBE-J-00107} from $\aleph_0$ to any infinite regular cardinal $\kappa$ satisfying $\kappa^{<\kappa} = \kappa$, we prove that every $\kappa$-core-compact space with tightness at most $\kappa$ has $\kappa$-strong fan tightness $\mathrm{S}_\kappa^1(\Omega_x, \Omega_x)$, with no separation axioms and no $P_\kappa$ assumption (\cref{lem:supports-card,lem:combine-card,thm:kappa-sft}). In sharp contrast, for every infinite regular cardinal $\kappa$, every space of weight strictly less than $\kappa$ is $\kappa$-Rothberger (\cref{prop:weight-kappa-rothberger}); consequently, under $\neg\CH$, the compact unit interval $\I$ has $G_\delta$ points (so every singleton is an intersection of at most $\aleph_1$ open sets) and is $\aleph_1$-Rothberger yet satisfies $\card{\I} > \aleph_1$ (\cref{cor:interval-aleph1}), refuting the na\"ive uncountable analogue of the countability theorem~\cite[Theorem~3.1]{TBE-J-00110} without a $P_\kappa$ hypothesis.
+\end{enumerate}
+
+All proofs are self-contained modulo the explicitly cited theorems from~\cite{CaruvanaClontzHolshouser2024,TBE-J-00110}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this paper, topological spaces carry no separation axioms unless stated explicitly. We write $\N = \{0, 1, 2, \dots\}$ and $\cont = 2^{\aleph_0}$ for the cardinality of the continuum. A subset $K$ of a topological space $X$ is \emph{compact} if every open cover of $K$ in $X$ has a finite subcover.
+
+\subsection*{Topological properties}
+
+Let $X$ be a topological space.
+\begin{itemize}
+  \item $X$ is \emph{submetrizable} if it admits a continuous injection into a metrizable space (equivalently, a coarser metrizable topology); $X$ is \emph{functionally Hausdorff} if every pair of distinct points is separated by a continuous function $X \to \R$; $X$ is \emph{Urysohn} ($T_{2.5}$) if distinct points admit open neighbourhoods with disjoint closures. Every submetrizable space is functionally Hausdorff, hence $T_{2.5}$ and Hausdorff ($T_2$).
+  \item $X$ is \emph{Lindel\"of} if every open cover of $X$ has a countable subcover, and \emph{hereditarily Lindel\"of} if every subspace of $X$ is Lindel\"of.
+  \item $X$ is \emph{anti-compact} if every compact subset of $X$ is finite.
+  \item $X$ is \emph{hemicompact} if there exists a sequence $(K_n)_{n \in \N}$ of compact subsets of $X$ such that every compact subset of $X$ is contained in some $K_n$.
+  \item For subsets $A, U \subseteq X$, we write $A \ll U$ (saying $A$ is \emph{way below} $U$, or \emph{relatively compact in $X$} when $U = X$) if $A \subseteq U$ and every open cover of $U$ in $X$ has a finite subfamily covering $A$.
+  \item $X$ is \emph{paracompact} (respectively, \emph{countably paracompact}) if every open cover (respectively, every countable open cover) of $X$ admits a locally finite open refinement covering $X$, with no Hausdorff assumption required. Every Lindel\"of countably paracompact space is paracompact.
+  \item $X$ is \emph{collectionwise Hausdorff} if for every closed discrete subset $D \subseteq X$, there exists a family $(U_d)_{d \in D}$ of pairwise disjoint open subsets of $X$ with $d \in U_d$ for all $d \in D$. Following van Douwen and Pfeffer~\cite{vanDouwenPfeffer1979}, $X$ is a \emph{$D$-space} if for every open neighbourhood assignment $x \mapsto N(x)$ (with $N(x)$ open and $x \in N(x)$ for all $x \in X$), there exists a closed discrete subset $D \subseteq X$ with $\bigcup_{d \in D} N(d) = X$.
+\end{itemize}
+
+\subsection*{Covers, selection principles, and covering games}
+
+Let $X$ be a topological space. An \emph{open cover} of $X$ is a nonempty family $\U$ of open subsets of $X$ with $\bigcup \U = X$ (where $X \in \U$ is allowed); we write $\Ocov$ for the class of all open covers of $X$. An \emph{$\omega$-cover} of $X$ is a nonempty family $\U$ of proper open subsets of $X$ ($X \notin \U$) such that every finite subset $F \subseteq X$ is contained in some $U \in \U$; a \emph{$k$-cover} of $X$ is a nonempty family $\U$ of proper open subsets of $X$ such that every compact subset $K \subseteq X$ is contained in some $U \in \U$. We write $\Omega$ and $\Kcov$ for the classes of $\omega$-covers and $k$-covers of $X$, respectively.
+
+For a covering class $\mathcal{A} \in \{\Ocov, \Omega, \Kcov\}$:
+\begin{itemize}
+  \item The selection principle $\Sone(\mathcal{A}, \mathcal{A})$ asserts that for every sequence $(\U_n)_{n \in \N}$ in $\mathcal{A}$, there exist $U_n \in \U_n$ ($n \in \N$) such that $\{U_n : n \in \N\}$ covers every target (meaning $\bigcup_{n \in \N} U_n = X$ for $\mathcal{A} = \Ocov$, every finite $F \subseteq X$ lies in some $U_n$ for $\mathcal{A} = \Omega$, and every compact $K \subseteq X$ lies in some $U_n$ for $\mathcal{A} = \Kcov$). The selection principle $\Sfin(\mathcal{A}, \mathcal{A})$ is defined identically with finite subfamilies $\F_n \subseteq \U_n$ in place of singletons $\{U_n\}$.
+  \item In the two-player games $G_1(\mathcal{A}, \mathcal{A})$ and $\Gfin(\mathcal{A}, \mathcal{A})$, at each inning $n \in \N$ Player~I presents $\U_n \in \mathcal{A}$ and Player~II selects a single member $U_n \in \U_n$ (in $G_1$) or a finite subfamily $\F_n \subseteq \U_n$ (in $\Gfin$); Player~II wins if the union of all selected families covers every target. A \emph{winning strategy} (or \emph{full-history winning strategy}) for Player~II chooses the $n$-th move as a function of $(\U_0, \dots, \U_n)$; a \emph{Markov winning strategy} chooses the $n$-th move as a function of $(n, \U_n)$ alone.
+  \item We use the standard names \emph{Rothberger}, \emph{Menger}, \emph{$\omega$-Rothberger}, \emph{$k$-Rothberger}, and \emph{$k$-Menger} for $\Sone(\Ocov, \Ocov)$, $\Sfin(\Ocov, \Ocov)$, $\Sone(\Omega, \Omega)$, $\Sone(\Kcov, \Kcov)$, and $\Sfin(\Kcov, \Kcov)$, respectively, prefixing \emph{strategically} for a full-history winning strategy for Player~II and \emph{Markov} for a Markov winning strategy for Player~II.
+\end{itemize}
+
+\subsection*{Higher-cardinal covering and tightness properties}
+
+Let $\kappa$ be an infinite cardinal and let $X$ be a topological space.
+\begin{itemize}
+  \item $X$ has \emph{tightness at most $\kappa$}, written $t(X) \le \kappa$, if for every $A \subseteq X$ and every $x \in \cl{A}$, there exists $C \subseteq A$ with $\card{C} \le \kappa$ and $x \in \cl{C}$.
+  \item For $V, U \subseteq X$, we write $V \ll_\kappa U$ if $V \subseteq U$ and every open cover $\U$ of $U$ in $X$ has a subfamily $\V \subseteq \U$ of cardinality $\card{\V} < \kappa$ covering $V$. $X$ is \emph{$\kappa$-core-compact} if for every open set $U \subseteq X$ and every $x \in U$, there exists an open neighbourhood $V$ of $x$ with $V \ll_\kappa U$.
+  \item $X$ has \emph{$\kappa$-strong fan tightness}, written $\mathrm{S}_\kappa^1(\Omega_x, \Omega_x)$, if for every $x \in X$ and every $\kappa$-indexed family $(A_\alpha)_{\alpha < \kappa}$ of subsets of $X$ with $x \in \cl{A_\alpha}$ for all $\alpha < \kappa$, there exist points $b_\alpha \in A_\alpha$ ($\alpha < \kappa$) such that $x \in \cl{\{b_\alpha : \alpha < \kappa\}}$.
+  \item $X$ is \emph{$\kappa$-Rothberger} if for every $\kappa$-indexed sequence $(\U_\alpha)_{\alpha < \kappa}$ of nonempty open covers of $X$, there exist $U_\alpha \in \U_\alpha$ ($\alpha < \kappa$) such that $\bigcup_{\alpha < \kappa} U_\alpha = X$.
+  \item $X$ is a \emph{$P_\kappa$-space} if every intersection of fewer than $\kappa$ open subsets of $X$ is open.
+\end{itemize}
+
+\section{The Cocountable Refinement of the Unit Interval and Question 6.2}\label{sec:cocountable}
+
+Let $\I$ carry the usual Euclidean topology $\tau_{\mathrm{Eucl}}$. The \emph{cocountable refinement} $X = (\I, \taucc)$ has the same underlying set $\I$ and the topology generated by sets of the form $U \setminus C$, where $U \subseteq \I$ is Euclidean-open and $C \subseteq \I$ is countable: a subset $W \subseteq \I$ belongs to $\taucc$ if and only if for every $x \in W$ there exist a Euclidean-open $U \subseteq \I$ and a countable $C \subseteq \I$ such that $x \in U \setminus C \subseteq W$.
+
+\begin{lemma}\label{lem:cc-basic}
+Let $X = (\I, \taucc)$ be the cocountable refinement of the unit interval.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item A subset $W \subseteq \I$ is $\taucc$-open if and only if $W = U \setminus C$ for some Euclidean-open $U \subseteq \I$ and some countable $C \subseteq \I$.
+  \item $X$ is submetrizable, functionally Hausdorff, $T_{2.5}$, Hausdorff, hereditarily Lindel\"of, and non-regular.
+  \item $X$ is anti-compact: a subset $K \subseteq X$ is compact in $X$ if and only if $K$ is finite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(i)} Every set of the form $U \setminus C$ with $U$ Euclidean-open and $C$ countable is $\taucc$-open by definition. Conversely, suppose $W \in \taucc$, and let $\U$ be the collection of all Euclidean-open subsets $U \subseteq \I$ for which there exists a countable set $C_U \subseteq \I$ with $U \setminus C_U \subseteq W$. By definition of $\taucc$, we have $W \subseteq U_{\mathrm{all}} := \bigcup \U$. Since $(\I, \tau_{\mathrm{Eucl}})$ is second-countable and hence hereditarily Lindel\"of, there exists a countable subfamily $\V \subseteq \U$ with $\bigcup \V = U_{\mathrm{all}}$. Put $C_{\mathrm{all}} = U_{\mathrm{all}} \setminus W$. For every $x \in C_{\mathrm{all}}$, pick $U \in \V$ with $x \in U$; since $x \notin W$ and $U \setminus C_U \subseteq W$, we must have $x \in C_U$. Hence $C_{\mathrm{all}} \subseteq \bigcup_{U \in \V} C_U$ is countable, and $W = U_{\mathrm{all}} \setminus C_{\mathrm{all}}$ with $U_{\mathrm{all}}$ Euclidean-open.
+
+\textup{(ii)} Because $\taucc \supseteq \tau_{\mathrm{Eucl}}$, the identity map $X \to (\I, \tau_{\mathrm{Eucl}})$ is a continuous bijection onto a metrizable space, so $X$ is submetrizable, and consequently functionally Hausdorff, $T_{2.5}$, and Hausdorff.
+
+To verify that $X$ is hereditarily Lindel\"of, let $S \subseteq X$ and let $\{W_i : i \in I\}$ be a $\taucc$-open cover of $S$. By~\textup{(i)}, write $W_i = U_i \setminus C_i$ with $U_i$ Euclidean-open and $C_i$ countable. Then $S \subseteq \bigcup_{i \in I} U_i$. By hereditary Lindel\"ofness of $(\I, \tau_{\mathrm{Eucl}})$, there is a countable subset $J \subseteq I$ with $S \subseteq \bigcup_{i \in J} U_i$. Every point of the remainder $R = S \setminus \bigcup_{i \in J} W_i$ lies in $U_i \setminus W_i \subseteq C_i$ for some $i \in J$, so $R \subseteq \bigcup_{i \in J} C_i$ is countable. Picking one index $i(x) \in I$ with $x \in W_{i(x)}$ for each $x \in R$, the countable set $J \cup \{i(x) : x \in R\}$ indexes a countable subcover of $S$.
+
+To see that $X$ is not regular, let $D = \Q \cap (0, 1]$. Since $D$ is countable, $X \setminus D = \I \setminus D \in \taucc$, so $D$ is $\taucc$-closed and $0 \notin D$. Let $V_0, V_1 \in \taucc$ be any $\taucc$-open sets with $0 \in V_0$ and $D \subseteq V_1$, and write $V_0 = U_0 \setminus C_0$ and $V_1 = U_1 \setminus C_1$ via~\textup{(i)}. Then $U_0$ is a Euclidean-open neighbourhood of $0$ and $U_1$ is a Euclidean-open set containing the Euclidean-dense set $D$. Hence $U_0 \cap U_1$ is a nonempty Euclidean-open subset of $\I$, and therefore contains a nondegenerate open interval and is uncountable. Removing the countable set $C_0 \cup C_1$ leaves $V_0 \cap V_1 = (U_0 \cap U_1) \setminus (C_0 \cup C_1) \neq \emptyset$. Thus $0$ and $D$ cannot be separated by disjoint $\taucc$-open sets, so $X$ is not regular.
+
+\textup{(iii)} Every finite subset of any space is compact. Conversely, suppose $K \subseteq X$ is infinite, and choose a countably infinite subset $A \subseteq K$. Because every countable subset of $X$ is $\taucc$-closed, the sets $X \setminus A$ and $W_a = X \setminus (A \setminus \{a\})$ ($a \in A$) are all $\taucc$-open and cover $K$. Since $W_a \cap A = \{a\}$ and $(X \setminus A) \cap A = \emptyset$, no finite subfamily can cover $A \subseteq K$. Thus $K$ is not compact.
+\end{proof}
+
+We now answer both halves of~\cite[Question~6.2]{CaruvanaClontzHolshouser2024} negatively in $\ZFC$ at the $T_{2.5}$ level.
+
+\begin{theorem}\label{thm:cc-counterexample}
+The cocountable refinement $X = (\I, \taucc)$ is strategically $k$-Menger \textup{(}hence $k$-Menger\textup{)}, yet is not $k$-Rothberger \textup{(}hence not strategically $k$-Rothberger\textup{)}.
+\end{theorem}
+
+\begin{proof}
+We establish the two halves in turn.
+
+\emph{Part 1: $X$ is strategically $k$-Menger.} Using \cref{lem:cc-basic}\textup{(i)}, assign to every $W \in \taucc$ a Euclidean-open set $U_W \subseteq \I$ and a countable set $C_W \subseteq \I$ such that $W = U_W \setminus C_W$.
+
+We first establish a finite tuple-covering claim: for every finite set $F \subseteq X$, every $r \in \N$, and every $k$-cover $\W$ of $X$, there exists a finite subfamily $\F \subseteq \{W \in \W : F \subseteq W\}$ such that for every $r$-tuple $t = (t_1, \dots, t_r) \in \I^r$, there exists $W \in \F$ with $\{t_1, \dots, t_r\} \subseteq U_W$. Indeed, for each $W \in \W_F := \{W \in \W : F \subseteq W\}$, the box $B_W = U_W^r$ is open in the product topology on $\I^r$. Given any $t = (t_1, \dots, t_r) \in \I^r$, the set $K = F \cup \{t_1, \dots, t_r\}$ is finite and therefore compact in $X$, so some $W \in \W$ contains $K$; then $W \in \W_F$ and $t \in W^r \subseteq U_W^r = B_W$. Because $\I^r$ is compact (by Tychonoff's theorem for finite products of $\I$, including the one-point product $\I^0$), a finite subfamily $\F \subseteq \W_F$ satisfies $\I^r = \bigcup_{W \in \F} U_W^r$, proving the claim.
+
+Next, construct a \emph{causal schedule} $\mathrm{sched} : \N \to \N \times [\N \times \N]^{<\omega}$ such that $\mathrm{sched}$ is surjective and, writing $\mathrm{sched}(n) = (r_n, S_n)$, every pair $(k, j) \in S_n$ satisfies $k < n$. Since $\N \times [\N \times \N]^{<\omega}$ is countable, fix a surjection $e : \N \to \N \times [\N \times \N]^{<\omega}$ with $e(m) = (r^{(m)}, S^{(m)})$. Set $M(m) = 1 + \max(\{0\} \cup \{k : (k, j) \in S^{(m)}\})$ (taking $M(m) = 1$ if $S^{(m)} = \emptyset$), and define a strictly increasing sequence $(n_m)_{m \in \N}$ recursively by $n_0 = M(0)$ and $n_{m+1} = \max(n_m + 1, M(m+1))$. Then $M(m) \le n_m$ for every $m \in \N$. Define $\mathrm{sched}(n) = e(m)$ when $n = n_m$ (unique by strict monotonicity) and $\mathrm{sched}(n) = (0, \emptyset)$ otherwise. Clearly $\mathrm{sched}$ is surjective, and if $(k, j) \in S_n$ then $n = n_m$ for some $m$ with $(k, j) \in S^{(m)}$, whence $k < M(m) \le n_m = n$.
+
+We now define Player~II's full-history winning strategy in $\Gfin(\Kcov, \Kcov)$. Fix for every finite $\F \subseteq \taucc$ a sequence $c_{\F} : \N \to \I$ whose range contains the countable union $\bigcup_{W \in \F} C_W$ (possible since $\I$ is nonempty). Given a legal sequence $(\W_n)_{n \in \N}$ of $k$-covers of $X$, we recursively define Player~II's finite response $\F_n \subseteq \W_n$ and enumeration $c_n = c_{\F_n} : \N \to \I$ depending only on $(\W_0, \dots, \W_n)$: at inning $n$, having already defined $c_k$ for all $k < n$, form the finite set
+\[
+  F_n \;=\; \{c_k(j) : (k, j) \in S_n\} \;\subseteq\; \I,
+\]
+which is well-defined because $k < n$ for every $(k, j) \in S_n$. By the finite tuple-covering claim applied to $(F_n, r_n, \W_n)$, choose a finite subfamily $\F_n \subseteq \{W \in \W_n : F_n \subseteq W\}$ such that every $r_n$-tuple in $\I^{r_n}$ has all its coordinates in $U_W$ for some $W \in \F_n$, and set $c_n = c_{\F_n}$.
+
+To verify that this strategy wins, let $K \subseteq X$ be compact; by \cref{lem:cc-basic}\textup{(iii)}, $K$ is finite. Set $D = \bigcup_{k \in \N} c_k(\N)$, and partition $K$ into $F = K \cap D$ and $G = K \setminus D$. For each $x \in F$, pick a pair $(k_x, j_x) \in \N \times \N$ with $c_{k_x}(j_x) = x$, and put $S = \{(k_x, j_x) : x \in F\} \in [\N \times \N]^{<\omega}$ and $r = \card{G}$. By surjectivity of $\mathrm{sched}$, choose $n \in \N$ with $\mathrm{sched}(n) = (r, S)$. Then $F_n = F$ and $r_n = r$. Listing the elements of $G$ as an $r$-tuple $t \in \I^r$, the defining property of $\F_n$ supplies $W \in \F_n$ such that $F = F_n \subseteq W$ and $G \subseteq U_W$. Moreover, $C_W \subseteq \bigcup_{V \in \F_n} C_V \subseteq c_n(\N) \subseteq D$, which is disjoint from $G$; hence $G \subseteq U_W \setminus C_W = W$. Thus $K = F \cup G \subseteq W \in \F_n$, showing that $X$ is strategically $k$-Menger (and therefore $k$-Menger).
+
+\emph{Part 2: $X$ is not $k$-Rothberger.} Let $\mu$ denote Lebesgue measure on $\R$. For each $n \in \N$, define
+\[
+  \W_n \;=\; \bigl\{U \cap \I : U \subseteq \R \text{ is open in } \R \text{ and } \mu(U) < 2^{-(n+2)}\bigr\}.
+\]
+Every member of $\W_n$ is Euclidean-open in $\I$ and hence $\taucc$-open. No member of $\W_n$ equals $\I$, because $\I \subseteq U$ would force $1 = \mu(\I) \le \mu(U) < 2^{-(n+2)} \le 1$, a contradiction. To see that $\W_n$ is a $k$-cover of $X$, let $K \subseteq X$ be compact; by \cref{lem:cc-basic}\textup{(iii)}, $K$ is finite of some cardinality $k = \card{K}$. Set $\varepsilon = 2^{-(n+3)}/(k + 1) > 0$ and $U = \bigcup_{x \in K} (x - \varepsilon, x + \varepsilon) \subseteq \R$. Then $U$ is open in $\R$, $K \subseteq U \cap \I$, and by finite subadditivity of $\mu$,
+\[
+  \mu(U) \;\le\; k \cdot 2\varepsilon \;=\; \frac{k}{k+1}\, 2^{-(n+2)} \;<\; 2^{-(n+2)}.
+\]
+Thus $U \cap \I \in \W_n$ (in particular, $\W_n$ is nonempty, taking $K = \emptyset$), so $\W_n$ is a $k$-cover of $X$.
+
+Suppose towards a contradiction that there exist $W_n \in \W_n$ ($n \in \N$) such that every compact subset of $X$ is contained in some $W_n$. Pick open sets $U_n \subseteq \R$ with $W_n = U_n \cap \I$ and $\mu(U_n) < 2^{-(n+2)}$. Since every singleton $\{x\}$ ($x \in \I$) is compact in $X$, we have $\I \subseteq \bigcup_{n \in \N} U_n$. By countable subadditivity of $\mu$,
+\[
+  1 \;=\; \mu(\I) \;\le\; \mu\Bigl(\bigcup_{n \in \N} U_n\Bigr) \;\le\; \sum_{n=0}^{\infty} \mu(U_n) \;\le\; \sum_{n=0}^{\infty} 2^{-(n+2)} \;=\; \frac{1}{2},
+\]
+a contradiction. Therefore $X$ is not $k$-Rothberger, and hence not strategically $k$-Rothberger.
+\end{proof}
+
+In contrast to \cref{thm:cc-counterexample}, the cardinality threshold and response-closure results of~\cite{TBE-J-00110} yield a positive partial converse below the continuum $\cont$ for anti-compact spaces.
+
+\begin{proposition}\label{prop:q62-converse}
+Let $X$ be an anti-compact topological space with $\card{X} < \cont$. If $X$ is either countably paracompact or a collectionwise Hausdorff $D$-space, and $X$ is strategically $k$-Menger, then $X$ is strategically $k$-Rothberger.
+\end{proposition}
+
+\begin{proof}
+We first note that every strategically $k$-Menger space $X$ is strategically Menger. Indeed, for any open cover $\U \in \Ocov$, let $\widehat{\U} = \{\bigcup \mathcal{D} : \mathcal{D} \subseteq \U \text{ finite}\}$. If $X \in \widehat{\U}$, a single finite subfamily of $\U$ already covers $X$; otherwise, $\widehat{\U}$ is a $k$-cover of $X$ (every compact subset of $X$ is covered by finitely many members of $\U$, hence contained in their union). If no $k$-cover of $X$ exists, then every $\U \in \Ocov$ satisfies $X \in \widehat{\U}$ (otherwise $\widehat{\U}$, which is nonempty since $\emptyset \in \widehat{\U}$, would be a $k$-cover), so $X$ is compact and Player~II wins $\Gfin(\Ocov, \Ocov)$ immediately at inning~$0$ by choosing a finite cover of $X$ from $\U_0$. Otherwise, fix a dummy $k$-cover $\mathcal{D}_0$; given a winning strategy $\sigma$ for Player~II in $\Gfin(\Kcov, \Kcov)$, whenever Player~I plays $\U_n \in \Ocov$ in $\Gfin(\Ocov, \Ocov)$, feed $\widehat{\U}_n$ to $\sigma$ if $X \notin \widehat{\U}_n$ (and $\mathcal{D}_0$ otherwise), and respond with a finite cover of $X$ from $\U_n$ if $X \in \widehat{\U}_n$, or with the union of the finite witnessing subfamilies in $\U_n$ of the finitely many sets returned by $\sigma$ otherwise. Because every singleton $\{x\}$ is compact, this strategy wins $\Gfin(\Ocov, \Ocov)$.
+
+By~\cite[Corollaries~6.3 and~6.5]{TBE-J-00110}, since $\card{X} < \cont$ and $X$ is strategically Menger and either countably paracompact or a collectionwise Hausdorff $D$-space, $X$ is strategically Rothberger. By~\cite[Theorem~4.5]{CaruvanaClontzHolshouser2024}, every strategically Rothberger space is strategically $\omega$-Rothberger. Because $X$ is anti-compact, its compact subsets are precisely its finite subsets, so its $k$-covers coincide with its $\omega$-covers. Hence $X$ is strategically $k$-Rothberger.
+\end{proof}
+
+\begin{remark}
+Because any compact space $Z$ of cardinality strictly less than $\cont$ is Rothberger by~\cite[Theorem~4.2]{TBE-J-00110}, no $Z$-open covering sequence can even defeat the Rothberger property on $(Z, \taucc)$ when $\card{Z} < \cont$ (and for anti-compact countably paracompact or collectionwise Hausdorff $D$-spaces, \cref{prop:q62-converse} already rules out any counterexample of cardinality strictly below $\cont$). Moreover, $(\I, \taucc)$ is $T_{2.5}$ but not regular; whether Question~6.2 of~\cite{CaruvanaClontzHolshouser2024} admits a \emph{regular} (or Tychonoff) counterexample remains open.
+\end{remark}
+
+\section{Markov \texorpdfstring{$k$}{k}-Menger Spaces Beyond Regularity and Two Obstructions}\label{sec:markov}
+
+Caruvana, Clontz, and Holshouser~\cite[Corollary~4.43]{CaruvanaClontzHolshouser2024} showed that for every regular space, the properties of being Markov $k$-Menger, Markov $k$-Rothberger, and hemicompact are equivalent, and asked in~\cite[Question~6.5]{CaruvanaClontzHolshouser2024} whether the equivalence persists without regularity. In this section we extend the positive equivalence beyond regularity and isolate two $\ZFC$ obstructions to resolving the general non-regular case.
+
+\begin{lemma}\label{lem:hemi-markov}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is hemicompact, then $X$ is Markov $k$-Rothberger.
+  \item If $X$ is Markov $k$-Menger, then there exists a sequence $(A_n)_{n \in \N}$ of subsets of $X$ such that $A_n \ll X$ for every $n \in \N$ and every compact subset of $X$ is contained in some $A_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(i)} Let $(K_n)_{n \in \N}$ be a sequence of compact subsets of $X$ such that every compact $K \subseteq X$ satisfies $K \subseteq K_n$ for some $n \in \N$. At inning $n$, given a $k$-cover $\U_n$ of $X$, Player~II selects a single member $U_n \in \U_n$ with $K_n \subseteq U_n$. This depends only on $(n, \U_n)$, and every compact $K \subseteq X$ lies in $K_n \subseteq U_n$ for some $n$.
+
+\textup{(ii)} Let $\sigma$ be a Markov winning strategy for Player~II in $\Gfin(\Kcov, \Kcov)$, choosing a finite subfamily $\sigma(n, \U) \subseteq \U$ at inning $n$ in response to a $k$-cover $\U$. For each $n \in \N$, define
+\[
+  A_n \;=\; \bigcap_{\U \in \Kcov} \bigcup \sigma(n, \U).
+\]
+We verify first that $A_n \ll X$. Let $\V$ be any open cover of $X$, and let $\widehat{\V} = \{\bigcup \mathcal{D} : \mathcal{D} \subseteq \V \text{ finite}\}$. If $X \in \widehat{\V}$, then a finite subfamily of $\V$ covers $X \supseteq A_n$. Otherwise, $\widehat{\V}$ is a $k$-cover of $X$, so $\sigma(n, \widehat{\V})$ is a finite subfamily of $\widehat{\V}$ whose union contains $A_n$. Replacing each member of $\sigma(n, \widehat{\V})$ by a finite subfamily of $\V$ with the same union yields a finite subfamily of $\V$ covering $A_n$.
+
+Next, let $K \subseteq X$ be compact, and suppose towards a contradiction that $K \not\subseteq A_n$ for every $n \in \N$. Then for each $n \in \N$ there exists a $k$-cover $\U_n$ of $X$ with $K \not\subseteq \bigcup \sigma(n, \U_n)$. Against the legal play $(\U_n)_{n \in \N}$, no member of $\bigcup_{n \in \N} \sigma(n, \U_n)$ can contain $K$, contradicting that $\sigma$ wins $\Gfin(\Kcov, \Kcov)$. Hence $K \subseteq A_n$ for some $n \in \N$.
+\end{proof}
+
+\begin{theorem}\label{thm:q65-positive}
+Let $X$ be a Markov $k$-Menger topological space. If $X$ is either
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item countably paracompact \textup{(}with no separation axiom\textup{)}, or
+  \item a collectionwise Hausdorff $D$-space \textup{(}with no $T_1$ axiom\textup{)},
+\end{enumerate}
+then $X$ is hemicompact and hence Markov $k$-Rothberger.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:hemi-markov}\textup{(ii)}, fix a sequence $(A_n)_{n \in \N}$ of subsets of $X$ with $A_n \ll X$ for every $n \in \N$ such that every compact subset of $X$ is contained in some $A_n$. Set $S_n = \cl{A_n}$ for each $n \in \N$. Then each $S_n$ is closed in $X$, every compact subset of $X$ is contained in $A_n \subseteq S_n$ for some $n$, and for every open cover $\V$ of $X$ there is a finite subfamily $\mathcal{D} \subseteq \V$ with $A_n \subseteq \bigcup \mathcal{D}$, whence $S_n = \cl{A_n} \subseteq \cl{\bigcup \mathcal{D}}$.
+
+In case~\textup{(i)}, just as in the proof of \cref{prop:q62-converse}, the Markov $k$-Menger strategy yields a winning Menger strategy, so $X$ is Menger and therefore Lindel\"of (applying Menger to constant sequences of open covers). Being both Lindel\"of and countably paracompact, $X$ is paracompact. By~\cite[Lemma~6.2]{TBE-J-00110}, each closed set $S_n$ is compact.
+
+In case~\textup{(ii)}, \cite[Lemma~6.4]{TBE-J-00110} directly implies that each closed set $S_n$ is compact.
+
+In both cases $(S_n)_{n \in \N}$ witnesses that $X$ is hemicompact, and \cref{lem:hemi-markov}\textup{(i)} implies that $X$ is Markov $k$-Rothberger.
+\end{proof}
+
+A natural way to seek a negative counterexample to Question~6.5 is to construct an uncountable, anti-compact space $X$ with a countable cover of relatively compact subsets (or a single infinite relatively compact layer $I \ll X$ together with countable accumulation tips $\N$). Our first obstruction shows that no ideal-tip space of the form $I \sqcup \N$ can satisfy both conditions.
+
+\begin{proposition}\label{prop:ideal-tip-obstruction}
+Let $I$ be an infinite set, and let $(\mathcal{I}_n)_{n \in \N}$ be a sequence of families of subsets of $I$ such that for every $n \in \N$, $\emptyset \in \mathcal{I}_n$ and $A \cup B \in \mathcal{I}_n$ whenever $A, B \in \mathcal{I}_n$. Equip $X = I \sqcup \N$ with the topology in which a subset $U \subseteq X$ is open if and only if for every $n \in \N$ with $n \in U$, there exists $B \in \mathcal{I}_n$ such that $I \setminus B \subseteq U$. Then $X$ cannot simultaneously satisfy $I \ll X$ and anti-compactness.
+\end{proposition}
+
+\begin{proof}
+Observe first that the stated condition defines a topology on $X$ (using $\emptyset \in \mathcal{I}_n$ for $X$, closure under binary unions for finite intersections, and arbitrary unions directly), in which every singleton $\{a\}$ ($a \in I$) is open and every set $\{n\} \cup (I \setminus B)$ ($n \in \N$, $B \in \mathcal{I}_n$) is open.
+
+Suppose towards a contradiction that $I \ll X$ and $X$ is anti-compact. We claim that for every infinite subset $A \subseteq I$ and every $n \in \N$, there exists $B \in \mathcal{I}_n$ such that $A \cap B$ is infinite. Indeed, if $A \cap B$ were finite for every $B \in \mathcal{I}_n$, then $S = \{n\} \cup A$ would be compact in $X$: given any open cover $\U$ of $S$, pick $U_0 \in \U$ with $n \in U_0$, choose $B \in \mathcal{I}_n$ with $I \setminus B \subseteq U_0$, and cover the finite remainder $A \cap B$ by finitely many additional members of $\U$. By anti-compactness, $S$ would be finite, contradicting that $A$ is infinite.
+
+Starting from $A_0 = I$, recursively choose for each $n \in \N$ a set $B_n \in \mathcal{I}_n$ such that $A_{n+1} = A_n \cap B_n$ is infinite. By induction, $A_m \subseteq B_n$ whenever $n < m$. Consider the open cover
+\[
+  \U \;=\; \bigl\{\{a\} : a \in I\bigr\} \cup \bigl\{\{n\} \cup (I \setminus B_n) : n \in \N\bigr\}
+\]
+of $X$. Because $I \ll X$, there exists a finite subfamily $\V \subseteq \U$ covering $I$. Let $F_{\mathrm{pt}} = \{a \in I : \{a\} \in \V\}$ and $F_{\mathrm{tip}} = \{n \in \N : \{n\} \cup (I \setminus B_n) \in \V\}$; both sets are finite. Choose $m \in \N$ strictly larger than every element of $F_{\mathrm{tip}}$ (for instance, $m = 1 + \max(\{0\} \cup F_{\mathrm{tip}})$). For every $a \in A_m$ and every $n \in F_{\mathrm{tip}}$, we have $n < m$ and hence $a \in A_m \subseteq B_n$, so $a \notin \{n\} \cup (I \setminus B_n)$. Since $\V$ covers $I \supseteq A_m$, every $a \in A_m$ must be covered by $\{a\} \in \V$, giving $A_m \subseteq F_{\mathrm{pt}}$. This contradicts that $A_m$ is infinite while $F_{\mathrm{pt}}$ is finite.
+\end{proof}
+
+Conversely, on the positive side, one might attempt to prove Markov $k$-Menger $\implies$ hemicompactness by passing to the upper Vietoris hyperspace $\Kcov(X)$ of all compact subsets of $X$ (where $k$-covers correspond to open covers) and applying Telg\'arsky's~\cite{Telgarsky1984} response-closure mechanism or the paracompact / collectionwise Hausdorff compactness criteria of~\cite[Section~6]{TBE-J-00110}. Our second obstruction shows why all such hyperspace tools collapse identically on $\Kcov(X)$.
+
+\begin{proposition}\label{prop:vietoris-collapse}
+Let $X$ be a topological space, and let $\Kcov(X)$ denote the set of all compact subsets of $X$ endowed with the upper Vietoris topology, whose basic open sets are $\boxop U = \{K \in \Kcov(X) : K \subseteq U\}$ for open $U \subseteq X$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every nonempty open subset $G \subseteq \Kcov(X)$ contains the empty compact set $\emptyset$.
+  \item Every nonempty open subset $G \subseteq \Kcov(X)$ is dense in $\Kcov(X)$; in particular, $\cl{G} = \Kcov(X)$.
+  \item Every locally finite family of nonempty open subsets of $\Kcov(X)$ is finite.
+  \item If $X$ is nonempty, then $\Kcov(X)$ is not $T_1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(i)} Pick $K \in G$. By definition of the upper Vietoris topology, there is an open set $U \subseteq X$ with $K \in \boxop U \subseteq G$. Since $\emptyset \subseteq U$, we have $\emptyset \in \boxop U \subseteq G$.
+
+\textup{(ii)} By~\textup{(i)}, any two nonempty open subsets $G, H \subseteq \Kcov(X)$ both contain $\emptyset$, hence intersect. Thus $G$ is dense in $\Kcov(X)$ and $\cl{G} = \Kcov(X)$.
+
+\textup{(iii)} Let $(G_i)_{i \in I}$ be a locally finite family of nonempty open subsets of $\Kcov(X)$. Choose an open neighbourhood $W$ of $\emptyset$ meeting $G_i$ for only finitely many $i \in I$. By~\textup{(i)}, $\emptyset \in G_i \cap W$ for every $i \in I$, so $I$ itself must be finite.
+
+\textup{(iv)} Pick $x \in X$, so $\{x\} \in \Kcov(X)$ is distinct from $\emptyset$. If $\Kcov(X)$ were $T_1$, then $G = \Kcov(X) \setminus \{\emptyset\}$ would be a nonempty open set (containing $\{x\}$) omitting $\emptyset$, contradicting~\textup{(i)}.
+\end{proof}
+
+\begin{remark}
+By \cref{prop:vietoris-collapse}\textup{(ii)}, every nonempty open response $R$ in $\Kcov(X)$ has closure equal to the whole space $\Kcov(X)$, so Telg\'arsky's response-closure intersection $\bigcap_{\V} \cl{R(h, \V)}$ collapses trivially to $\Kcov(X)$. Likewise, \textup{(iii)} and~\textup{(iv)} obstruct nontrivial locally finite refinements and $T_1$ separation in $\Kcov(X)$. Question~6.5 of~\cite{CaruvanaClontzHolshouser2024} remains open in general, even for countable Hausdorff non-regular spaces.
+\end{remark}
+
+\section{Higher-Cardinal Strong Fan Tightness and the \texorpdfstring{$\kappa$}{kappa}-Rothberger Boundary}\label{sec:higher-cardinals}
+
+We now turn to uncountable regular cardinals $\kappa$, motivated by the higher-cardinal selection programmes of Amsalem et al.~\cite{AmsalemEtAl2026} and Alam and Chandra~\cite{AlamChandra2026}. In the countable setting ($\kappa = \aleph_0$), it is proved in~\cite[Section~5]{TBE-J-00107} (extending Sakai~\cite{Sakai1988} and Arhangel'ski{\u{\i}} and Bella~\cite{ArhangelskiiBella1996} beyond compact Hausdorff spaces) that every core-compact space of countable tightness has countable strong fan tightness without any separation axiom. We show that the almost-disjoint initial-segment coding and priority amalgamation mechanism of~\cite[Section~5]{TBE-J-00107} lifts verbatim to every infinite regular cardinal $\kappa$ satisfying $\kappa^{<\kappa} = \kappa$ (such as $\kappa = \aleph_0$ in $\ZFC$, $\kappa = \aleph_1$ under $\CH$, or any strongly inaccessible cardinal $\kappa$), without any separation axiom or $P_\kappa$ hypothesis. Here $\kappa^{<\kappa} = \kappa$ means $\kappa^c \le \kappa$ for every cardinal $c < \kappa$.
+
+\begin{lemma}[Almost-disjoint index supports over $\kappa$]\label{lem:supports-card}
+Let $\kappa$ be an infinite cardinal satisfying $\kappa^{<\kappa} = \kappa$, and let $(B_\alpha)_{\alpha < \kappa}$ be a family of sets with $\card{B_\alpha} \le \kappa$ for every $\alpha < \kappa$. Then there exists a map
+\[
+  I \;:\; \Bigl(\prod_{\alpha < \kappa} B_\alpha\Bigr) \times \kappa \;\longrightarrow\; \kappa
+\]
+such that for any distinct $f, g \in \prod_{\alpha < \kappa} B_\alpha$, there exists $\beta_0 < \kappa$ such that $I(f, \gamma) \neq I(g, \delta)$ for all $\gamma > \beta_0$ and all $\delta < \kappa$.
+\end{lemma}
+
+\begin{proof}
+For each $\alpha < \kappa$, fix an injection $q_\alpha : B_\alpha \hookrightarrow \kappa$. Consider the disjoint union of initial-segment sequences
+\[
+  \Sigma \;=\; \bigsqcup_{\gamma < \kappa} \kappa^\gamma.
+\]
+For each $\gamma < \kappa$, we have $\card{\gamma} < \kappa$ and hence $\card{\kappa^\gamma} = \kappa^{\card{\gamma}} \le \kappa$ by $\kappa^{<\kappa} = \kappa$. Therefore $\card{\Sigma} = \sum_{\gamma < \kappa} \card{\kappa^\gamma} \le \kappa \cdot \kappa = \kappa$, so we may fix an injection $\mathrm{enc} : \Sigma \hookrightarrow \kappa$. Define
+\[
+  I(f, \gamma) \;=\; \mathrm{enc}\bigl(\gamma,\; (q_\beta(f(\beta)))_{\beta < \gamma}\bigr)
+\]
+for $f \in \prod_{\alpha < \kappa} B_\alpha$ and $\gamma < \kappa$.
+
+If $f, g \in \prod_{\alpha < \kappa} B_\alpha$ are distinct, pick $\beta_0 < \kappa$ with $f(\beta_0) \neq g(\beta_0)$. Suppose $I(f, \gamma) = I(g, \delta)$ for some $\gamma > \beta_0$ and $\delta < \kappa$. By injectivity of $\mathrm{enc}$, we obtain $\gamma = \delta$ and $(q_\beta(f(\beta)))_{\beta < \gamma} = (q_\beta(g(\beta)))_{\beta < \gamma}$. Evaluating at $\beta_0 < \gamma$ gives $q_{\beta_0}(f(\beta_0)) = q_{\beta_0}(g(\beta_0))$, whence $f(\beta_0) = g(\beta_0)$ by injectivity of $q_{\beta_0}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Priority amalgamation over $\kappa$]\label{lem:combine-card}
+Let $\kappa$ be an infinite regular cardinal, let $(B_\alpha)_{\alpha < \kappa}$ be a family of sets, let $d \in \prod_{\alpha < \kappa} B_\alpha$, let $C$ be a set with $\card{C} \le \kappa$, let $(f_y)_{y \in C}$ be a family in $\prod_{\alpha < \kappa} B_\alpha$, and let $I : \bigl(\prod_{\alpha < \kappa} B_\alpha\bigr) \times \kappa \to \kappa$ satisfy the conclusion of \cref{lem:supports-card}. Then there exists $g \in \prod_{\alpha < \kappa} B_\alpha$ such that for every $y \in C$, there exists $\gamma_0 < \kappa$ satisfying
+\[
+  g\bigl(I(f_y, \gamma)\bigr) \;=\; f_y\bigl(I(f_y, \gamma)\bigr)
+  \qquad \text{for all } \gamma \ge \gamma_0.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix an injection $e : C \hookrightarrow \kappa$. For each $\alpha < \kappa$, define the set of claimants $D_\alpha = \{y \in C : \exists \gamma < \kappa,\; I(f_y, \gamma) = \alpha\}$. If $D_\alpha \neq \emptyset$, let $z_\alpha \in D_\alpha$ be the unique element minimizing the ordinal $e(z)$ over $z \in D_\alpha$, and set $g(\alpha) = f_{z_\alpha}(\alpha)$; if $D_\alpha = \emptyset$, set $g(\alpha) = d(\alpha)$. Clearly $g \in \prod_{\alpha < \kappa} B_\alpha$.
+
+Fix $y \in C$, and set $E_y = \{z \in C : e(z) \le e(y)\}$. Because $e$ is injective and $\kappa$ is infinite, $\card{E_y} \le \card{[0, e(y)]} = \card{e(y)} + 1 < \kappa$. For each $z \in E_y$ with $f_z \neq f_y$, the property of $I$ provides an ordinal $\beta_z < \kappa$ such that $I(f_y, \gamma) \neq I(f_z, \delta)$ for all $\gamma > \beta_z$ and all $\delta < \kappa$; for $z \in E_y$ with $f_z = f_y$, set $\beta_z = e(y)$. Since $\card{\{\beta_z : z \in E_y\}} \le \card{E_y} < \kappa$ and $\kappa$ is regular, there exists $\gamma_0 < \kappa$ strictly above $\beta_z$ for every $z \in E_y$.
+
+Now let $\gamma \ge \gamma_0$ and put $\alpha = I(f_y, \gamma)$. Then $y \in D_\alpha$, so $D_\alpha$ is nonempty and its priority winner $z_\alpha \in D_\alpha$ satisfies $e(z_\alpha) \le e(y)$, placing $z_\alpha \in E_y$. Moreover, $z_\alpha \in D_\alpha$ supplies $\delta < \kappa$ with $I(f_{z_\alpha}, \delta) = \alpha = I(f_y, \gamma)$. Since $\gamma \ge \gamma_0 > \beta_{z_\alpha}$, this is impossible if $f_{z_\alpha} \neq f_y$. Hence $f_{z_\alpha} = f_y$, and therefore $g(\alpha) = f_{z_\alpha}(\alpha) = f_y(\alpha)$.
+\end{proof}
+
+\begin{theorem}\label{thm:kappa-sft}
+Let $\kappa$ be an infinite regular cardinal satisfying $\kappa^{<\kappa} = \kappa$. Every $\kappa$-core-compact topological space $X$ with tightness $t(X) \le \kappa$ has $\kappa$-strong fan tightness $\mathrm{S}_\kappa^1(\Omega_x, \Omega_x)$, with no separation axioms and no $P_\kappa$ assumption.
+\end{theorem}
+
+\begin{proof}
+Fix $x \in X$ and a family $(A_\alpha)_{\alpha < \kappa}$ of subsets of $X$ such that $x \in \cl{A_\alpha}$ for every $\alpha < \kappa$. Because $t(X) \le \kappa$, for each $\alpha < \kappa$ choose $B_\alpha \subseteq A_\alpha$ with $\card{B_\alpha} \le \kappa$ and $x \in \cl{B_\alpha}$ (in particular $B_\alpha$ is nonempty, so we may pick a default $d \in \prod_{\alpha < \kappa} B_\alpha$). Apply \cref{lem:supports-card} to obtain $I : \bigl(\prod_{\alpha < \kappa} B_\alpha\bigr) \times \kappa \to \kappa$.
+
+For each $f \in \prod_{\alpha < \kappa} B_\alpha$, define $F_f : \kappa \to X$ by $F_f(\gamma) = f(I(f, \gamma))$, and let $S \subseteq X$ be the set of all points $y \in X$ for which there exists $f \in \prod_{\alpha < \kappa} B_\alpha$ such that $y$ is a cofinal cluster point of $F_f$, meaning that for every open neighbourhood $W$ of $y$ and every $\gamma_0 < \kappa$, there exists $\gamma \ge \gamma_0$ with $F_f(\gamma) \in W$.
+
+We claim that $x \in \cl{S}$. Let $U$ be any open neighbourhood of $x$. By $\kappa$-core-compactness, choose an open neighbourhood $V$ of $x$ with $V \ll_\kappa U$. For each $\alpha < \kappa$, since $x \in \cl{B_\alpha}$ and $V$ is an open neighbourhood of $x$, pick $f(\alpha) \in B_\alpha \cap V$. Then $F_f(\gamma) \in V$ for all $\gamma < \kappa$. Suppose towards a contradiction that $U \cap S = \emptyset$. Then no point $y \in U$ is a cofinal cluster point of $F_f$, so for each $y \in U$ there exist an open neighbourhood $W_y$ of $y$ and an ordinal $\gamma_y < \kappa$ such that $F_f(\gamma) \notin W_y$ for all $\gamma \ge \gamma_y$. Because $\{W_y : y \in U\}$ is an open cover of $U$ and $V \ll_\kappa U$, there exists a subset $Y_0 \subseteq U$ with $\card{Y_0} < \kappa$ such that $V \subseteq \bigcup_{y \in Y_0} W_y$. By regularity of $\kappa$, choose $\gamma^* < \kappa$ strictly above $\gamma_y$ for every $y \in Y_0$. Then $F_f(\gamma^*) \in V \subseteq \bigcup_{y \in Y_0} W_y$, contradicting $F_f(\gamma^*) \notin W_y$ for every $y \in Y_0$. Hence $U \cap S \neq \emptyset$, proving $x \in \cl{S}$.
+
+Using $t(X) \le \kappa$ again, choose $C \subseteq S$ with $\card{C} \le \kappa$ and $x \in \cl{C}$. For each $y \in C$, pick $f_y \in \prod_{\alpha < \kappa} B_\alpha$ witnessing $y \in S$. By \cref{lem:combine-card}, there exists $g \in \prod_{\alpha < \kappa} B_\alpha \subseteq \prod_{\alpha < \kappa} A_\alpha$ such that for every $y \in C$ there is $\gamma_0 < \kappa$ with $g(I(f_y, \gamma)) = F_{f_y}(\gamma)$ for all $\gamma \ge \gamma_0$.
+
+We verify that $C \subseteq \cl{\{g(\alpha) : \alpha < \kappa\}}$. Given $y \in C$ and any open neighbourhood $W$ of $y$, because $y$ is a cofinal cluster point of $F_{f_y}$, there exists $\gamma \ge \gamma_0$ with $g(I(f_y, \gamma)) = F_{f_y}(\gamma) \in W$. Hence $y \in \cl{\{g(\alpha) : \alpha < \kappa\}}$ for all $y \in C$. Taking closures yields $x \in \cl{C} \subseteq \cl{\{g(\alpha) : \alpha < \kappa\}}$, proving $\mathrm{S}_\kappa^1(\Omega_x, \Omega_x)$.
+\end{proof}
+
+By contrast with \cref{thm:kappa-sft}---where no $P_\kappa$ assumption is needed---na\"ive uncountable analogues of the $G_\delta$-point countability bound~\cite[Theorem~3.1]{TBE-J-00110} fail without $P_\kappa$, for a simple weight-theoretic reason.
+
+\begin{proposition}\label{prop:weight-kappa-rothberger}
+Let $\kappa$ be an infinite regular cardinal. Every topological space $X$ admitting an open basis $\mathcal{B}$ of cardinality $\card{\mathcal{B}} < \kappa$ is $\kappa$-Rothberger.
+\end{proposition}
+
+\begin{proof}
+Let $(\U_\alpha)_{\alpha < \kappa}$ be a sequence of nonempty open covers of $X$. For each $B \in \mathcal{B}$, set $S_B = \{\alpha < \kappa : \exists U \in \U_\alpha,\; B \subseteq U\}$, and partition $\mathcal{B}$ into
+\[
+  \mathcal{B}_{\mathrm{small}} \;=\; \{B \in \mathcal{B} : \card{S_B} < \kappa\},
+  \qquad
+  \mathcal{B}_{\mathrm{big}} \;=\; \{B \in \mathcal{B} : \card{S_B} = \kappa\}.
+\]
+For every $B \in \mathcal{B}_{\mathrm{small}}$, regularity of $\kappa$ yields an ordinal $\gamma_B < \kappa$ strictly above every element of $S_B$. Since $\card{\mathcal{B}_{\mathrm{small}}} \le \card{\mathcal{B}} < \kappa$, regularity of $\kappa$ again supplies an ordinal $\alpha_0 < \kappa$ strictly above $\gamma_B$ for all $B \in \mathcal{B}_{\mathrm{small}}$.
+
+We claim that $\mathcal{B}_{\mathrm{big}}$ covers $X$. Given $x \in X$, choose $U \in \U_{\alpha_0}$ with $x \in U$; because $\mathcal{B}$ is a basis, there exists $B \in \mathcal{B}$ with $x \in B \subseteq U$. Then $\alpha_0 \in S_B$. If $B$ belonged to $\mathcal{B}_{\mathrm{small}}$, we would have $\alpha_0 < \gamma_B < \alpha_0$, a contradiction; hence $B \in \mathcal{B}_{\mathrm{big}}$.
+
+Put $\mu = \card{\mathcal{B}_{\mathrm{big}}} < \kappa$, and enumerate $\mathcal{B}_{\mathrm{big}} = \{B_\xi : \xi < \mu\}$. By transfinite recursion on $\xi < \mu$, choose an ordinal $\alpha_\xi \in S_{B_\xi} \setminus \{\alpha_\eta : \eta < \xi\}$: this is always possible because $\card{\{\alpha_\eta : \eta < \xi\}} \le \card{\xi} \le \mu < \kappa = \card{S_{B_\xi}}$. Thus the map $\xi \mapsto \alpha_\xi$ is injective. For each $\alpha < \kappa$, if $\alpha = \alpha_\xi$ for the unique $\xi < \mu$, pick $U_\alpha \in \U_\alpha$ with $B_\xi \subseteq U_\alpha$; otherwise pick any $U_\alpha \in \U_\alpha$. Because $\mathcal{B}_{\mathrm{big}}$ covers $X$ and $B_\xi \subseteq U_{\alpha_\xi}$ for every $\xi < \mu$, we have $\bigcup_{\alpha < \kappa} U_\alpha = X$.
+\end{proof}
+
+\begin{corollary}\label{cor:interval-aleph1}
+Assume $\aleph_1 < \cont$ \textup{(}that is, $\neg\CH$\textup{)}. Then the Euclidean unit interval $\I$ is compact, every singleton in $\I$ is an intersection of at most $\aleph_1$ open sets \textup{(}in fact, is a $G_\delta$ set\textup{)}, $\I$ is $\aleph_1$-Rothberger, and $\card{\I} > \aleph_1$.
+\end{corollary}
+
+\begin{proof}
+The Euclidean unit interval $\I$ is compact, and every point $x \in \I$ satisfies $\{x\} = \bigcap_{n \in \N} \{y \in \I : \card{y - x} < (n + 1)^{-1}\}$, an intersection of at most $\aleph_0 \le \aleph_1$ open sets. Because $\I$ is second-countable, it admits a countable open basis $\mathcal{B}$, whose cardinality satisfies $\card{\mathcal{B}} \le \aleph_0 < \aleph_1$; since $\aleph_1$ is regular, \cref{prop:weight-kappa-rothberger} implies that $\I$ is $\aleph_1$-Rothberger. Finally, $\card{\I} = \cont > \aleph_1$.
+\end{proof}
+
+\begin{remark}
+\cref{cor:interval-aleph1} shows that without a $P_\kappa$ hypothesis (that intersections of fewer than $\kappa$ open sets remain open), the countability theorem~\cite[Theorem~3.1]{TBE-J-00110} fails at $\kappa = \aleph_1$ under $\neg\CH$, even for compact metrizable spaces. Natural open questions remaining from this paper include: \textup{(1)} whether a regular (or Tychonoff) space can be (strategically) $k$-Menger without being (strategically) $k$-Rothberger (the regular case of~\cite[Question~6.2]{CaruvanaClontzHolshouser2024}); \textup{(2)} whether every Markov $k$-Menger space is hemicompact without regularity, countable paracompactness, or collectionwise Hausdorff $D$-space hypotheses (\cite[Question~6.5]{CaruvanaClontzHolshouser2024}); and \textup{(3)} whether \cref{thm:kappa-sft} holds without the cardinal-arithmetic hypothesis $\kappa^{<\kappa} = \kappa$, and whether the $G_\delta$-point countability theorem~\cite[Theorem~3.1]{TBE-J-00110} lifts to $P_\kappa$-spaces at uncountable regular cardinals $\kappa$.
+\end{remark}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
