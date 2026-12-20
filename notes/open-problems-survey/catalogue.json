@@ -62512,7 +62512,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.3, p. 199",
       "axioms_or_forcing_note": "Refuted under GCH (Frolik) and under MA + not-CH (Saks); consistency of a threshold strictly below 2^c is open.",
-      "status_notes": "Open consistency question. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "The formulations here and in TBE-OP-1689 have the same underlying assertion. An index set can be replaced by any other of the same cardinality by reindexing the power. Open consistency question. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 2118,
       "id": "TBE-OP-2118"
     },
@@ -106901,8 +106901,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C64, p. 20",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C64, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 reports that the printed definition of RC-regularity, embedding into an R-closed space with no density requirement, which this statement follows, makes the statement trivially true; this has not been checked here.",
+      "axioms_or_forcing_note": "Nonemptiness of both factors suffices for the restriction argument in ZFC.",
+      "status_notes": "As noted in issue #46, the embedding in the definition of RC-regularity in Pearl C61 has no density requirement. For the RC-regular case of C64, restrict an embedding of the product into an R-closed space to each factor by fixing a point in the other factor.",
       "rank": 3707,
       "id": "TBE-OP-3707"
     },
@@ -107154,7 +107154,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems D16, p. 22",
       "axioms_or_forcing_note": "The pointwise Tukey hypothesis is impossible in ZFC.",
-      "status_notes": "For the pointwise order on ω^ω, no Tukey map to ω × ω₂ exists. Among functions mapped to a fixed first coordinate n, the values at n must be bounded, since every countable set of second coordinates is bounded in ω₂. A diagonal function contradicts these bounds. This proves the catalogue implication by ruling out its hypothesis. As recorded in the issue #46 review, the source describes preservation of bounded sets, a condition that constant maps satisfy. Other choices of order are separate questions.",
+      "status_notes": "For the pointwise order on ω^ω, no Tukey map to ω × ω₂ exists. Among functions mapped to a fixed first coordinate n, the values at n must be bounded, since every countable set of second coordinates is bounded in ω₂. A diagonal function contradicts these bounds. This proves the catalogue implication by ruling out its hypothesis. As noted in issue #46, Pearl D16 describes preservation of bounded sets. Constant maps satisfy that requirement in both directions, leaving precisely the box product question TBE-OP-0037. Other choices of order are separate questions.",
       "rank": 3716,
       "id": "TBE-OP-3716"
     },
