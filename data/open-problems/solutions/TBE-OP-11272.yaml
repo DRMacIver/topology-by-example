@@ -1,15 +1,13 @@
 problem_id: TBE-OP-11272
-resolution: consistent
+resolution: proved
 date: "2026-12-19"
 contributor: "Deklan Webster"
 github: "deklanw"
 agent: "Codex"
 model: "GPT-6.3 Astra"
 lean_declaration: "TopologyByExample.OpenProblems.FrontierMined.negative_11272"
-side: consistent
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 5
+points: 10
 notes: >-
-  Adapt Tsaban’s construction under CH using negative cylinders and cofinite deletions.
-  Admissible supports obstruct closed discrete kernels while the approximation argument
-  gives hereditarily Lindelöf finite powers.
+  Use negative cylinders and cofinite deletions with continuum many labels per countable
+  ordinal. Admissible supports obstruct closed discrete kernels while the approximation
+  argument gives hereditarily Lindelöf finite powers.
