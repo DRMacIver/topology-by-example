@@ -80,6 +80,19 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * `Operators.StrategicMenger` gives point-cover selections on countable
   unions of continuous images. The finite-response proof starts one
   strategy per turn, preserving the last-two-cover memory rule.
+* `Theorems.CoherentLimitsExamples` imports the simultaneous-limit criteria,
+  their local compactness and separation consequences, and applications
+  to products and finite lower Vietoris spaces.
+* `Spaces.MarkedCoarseningExamples` imports the marked topology, compact
+  tests, dimension computation and classification on finite unions of
+  circles. `Theorems.MarkedSheetsTransfer` handles dimension for finite
+  families of rigid sheets.
+* `Theorems.TargetSumsCylinder` imports the product theorems for selection
+  games with prescribed information and the transfers to disjoint sums
+  via upper Vietoris spaces.
+* `Theorems.MixedPowersExamples` imports the construction prescribing the
+  tightness spectrum of mixed products of Boolean groups, including a
+  two-factor example and the antichain description.
 
 The Lean codebase spans over **2.07 million lines** across two Lake packages — the canonical
 `TopologyByExample` library (`lean/TopologyByExample/`, 2,291 files, ~1.82M lines) and the

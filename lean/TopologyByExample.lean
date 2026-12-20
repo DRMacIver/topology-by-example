@@ -1248,6 +1248,7 @@ public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Spaces.MarkedLine
 public import TopologyByExample.Spaces.MarkedRationalFan
 public import TopologyByExample.Spaces.MarkedWordSpace
+public import TopologyByExample.Spaces.MarkedCoarseningExamples
 public import TopologyByExample.Spaces.MarkerCut
 public import TopologyByExample.Spaces.MarkerNat
 public import TopologyByExample.Spaces.MarkerRSW
@@ -1399,6 +1400,7 @@ public import TopologyByExample.Theorems.CohenConeNormal
 public import TopologyByExample.Theorems.CoherentGap
 public import TopologyByExample.Theorems.CoherentGapWedge
 public import TopologyByExample.Theorems.CoherentKThree
+public import TopologyByExample.Theorems.CoherentLimitsExamples
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
@@ -1415,6 +1417,7 @@ public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars
+public import TopologyByExample.Theorems.MarkedSheetsTransfer
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
@@ -1648,6 +1651,7 @@ public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteClosedSpecialisations
 public import TopologyByExample.Theorems.FiniteComponentHomology
 public import TopologyByExample.Theorems.FiniteDenseCovers
+public import TopologyByExample.Theorems.FiniteLowerIrreducible
 public import TopologyByExample.Theorems.GDeltaRadial
 public import TopologyByExample.Theorems.GenericCovers
 public import TopologyByExample.Theorems.HSpaceEulerCharacteristic
@@ -1668,6 +1672,7 @@ public import TopologyByExample.Theorems.MarkedChainStudyTransfer
 public import TopologyByExample.Theorems.MarkedSingularChains
 public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
+public import TopologyByExample.Theorems.MixedPowersExamples
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NormalDisjointExtent
 public import TopologyByExample.Theorems.OpenExpansions
@@ -3823,6 +3828,7 @@ public import TopologyByExample.Theorems.T1BiconnectedBingMainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TargetFamilies
 public import TopologyByExample.Theorems.TargetSpaceClosures
+public import TopologyByExample.Theorems.TargetSumsCylinder
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct
 public import TopologyByExample.Theorems.ThinProductSigma
