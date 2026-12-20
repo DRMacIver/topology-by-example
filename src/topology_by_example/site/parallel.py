@@ -230,8 +230,9 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     return out
 
 
-_SINGLETON_TEMPLATES = frozenset({"slice.html", "bibliography.html", "grid.html", "problems.html",
-                                    "implications.html", "list_spaces.html", "list_theorems.html", "cardinals.html"})
+_SINGLETON_TEMPLATES = frozenset({"index.html", "slice.html", "bibliography.html", "grid.html", "problems.html",
+                                    "problems_resolved.html", "implications.html", "list_spaces.html",
+                                    "list_theorems.html", "cardinals.html"})
 _HEAVY_TEMPLATES = frozenset({"family.html", "property.html", "glossary.html", "problems_domain.html"})
 
 

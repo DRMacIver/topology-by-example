@@ -2377,43 +2377,112 @@ fn backward_search_with_avail(
     //    sub-target `(ap, an)` that ALREADY entails `(req_pos, req_neg)` cannot have a depth-1 witness
     //    either — only recurse when `op_id` genuinely introduces/flips at least one target requirement!
     if results.is_empty() && budget.max_construction_depth >= 2 {
-        let mut sub_cache: HashMap<(Vec<u64>, Vec<u64>), Vec<SpaceExpr>> = HashMap::new();
-        let mut subsearches_run = 0usize;
         const MAX_DEPTH2_SUBSEARCHES: usize = 12;
-        'depth2: for (op_id, suff_sets) in saved_unary_suffs {
+        let mut unique_targets: Vec<(Vec<u64>, Vec<u64>)> = Vec::new();
+        let mut target_idx: HashMap<(Vec<u64>, Vec<u64>), usize> = HashMap::new();
+        let mut op_target_pairs: Vec<(&str, usize)> = Vec::new();
+        'collect_d2: for (op_id, suff_sets) in saved_unary_suffs {
             deadline.check()?;
             for suff in suff_sets.into_iter().take(4) {
-                let (ap, an, _) = &suff.args[0];
+                let (ap, an, ac) = &suff.args[0];
                 if bits_entail(ap, an, req_pos, req_neg) {
                     continue;
                 }
-                let key = (ap.clone(), an.clone());
-                let inner_cands = if let Some(cached) = sub_cache.get(&key) {
-                    cached.clone()
+                let mut cp = ap.clone();
+                let mut cn = an.clone();
+                let mut cc = *ac;
+                if !propagate_single_space_bits(kb, &mut cp, &mut cn, &mut cc, axioms) {
+                    continue;
+                }
+                if bits_entail(&cp, &cn, req_pos, req_neg) {
+                    continue;
+                }
+                let key = (cp, cn);
+                let tidx = if let Some(&existing) = target_idx.get(&key) {
+                    existing
                 } else {
-                    if subsearches_run >= MAX_DEPTH2_SUBSEARCHES {
-                        break 'depth2;
+                    if unique_targets.len() >= MAX_DEPTH2_SUBSEARCHES {
+                        break 'collect_d2;
                     }
-                    subsearches_run += 1;
-                    let sub_budget = SearchBudget {
-                        max_construction_depth: 1,
-                        max_construction_nodes: budget.max_construction_nodes / 2,
-                        ..budget
-                    };
-                    let found = backward_search_with_avail(
-                        kb, ap, an, axioms, sub_budget, deadline, avail, true,
-                    )?;
-                    sub_cache.insert(key, found.clone());
-                    found
+                    let id = unique_targets.len();
+                    target_idx.insert(key.clone(), id);
+                    unique_targets.push(key);
+                    id
                 };
-                for inner in inner_cands.into_iter().take(4) {
-                    let cand = SpaceExpr::Op {
-                        op: op_id.to_string(),
-                        args: vec![inner],
-                    };
-                    if push_res(&mut results, &mut seen, cand) {
-                        return Ok(results);
+                op_target_pairs.push((op_id, tidx));
+            }
+        }
+        let sub_budget = SearchBudget {
+            max_construction_depth: 1,
+            max_construction_nodes: budget.max_construction_nodes / 2,
+            ..budget
+        };
+        #[cfg(not(target_arch = "wasm32"))]
+        let sub_results: Vec<Result<Vec<SpaceExpr>, String>> = {
+            let n = unique_targets.len();
+            let threads = if n >= 2 {
+                std::thread::available_parallelism()
+                    .map_or(1, |c| c.get())
+                    .min(n)
+                    .min(8)
+            } else {
+                1
+            };
+            if threads <= 1 {
+                unique_targets
+                    .iter()
+                    .map(|(ap, an)| {
+                        backward_search_with_avail(kb, ap, an, axioms, sub_budget, deadline, avail, true)
+                    })
+                    .collect()
+            } else {
+                use std::sync::atomic::{AtomicUsize, Ordering};
+                let next_idx = AtomicUsize::new(0);
+                let mut slots: Vec<Option<Result<Vec<SpaceExpr>, String>>> =
+                    (0..n).map(|_| None).collect();
+                let slot_ptrs: Vec<std::sync::Mutex<Option<Result<Vec<SpaceExpr>, String>>>> =
+                    slots.drain(..).map(std::sync::Mutex::new).collect();
+                std::thread::scope(|s| {
+                    for _ in 0..threads {
+                        s.spawn(|| loop {
+                            let i = next_idx.fetch_add(1, Ordering::Relaxed);
+                            if i >= n {
+                                break;
+                            }
+                            let (ref ap, ref an) = unique_targets[i];
+                            let r = backward_search_with_avail(
+                                kb, ap, an, axioms, sub_budget, deadline, avail, true,
+                            );
+                            *slot_ptrs[i].lock().unwrap() = Some(r);
+                        });
                     }
+                });
+                slot_ptrs
+                    .into_iter()
+                    .map(|m| m.into_inner().unwrap().unwrap())
+                    .collect()
+            }
+        };
+        #[cfg(target_arch = "wasm32")]
+        let sub_results: Vec<Result<Vec<SpaceExpr>, String>> = unique_targets
+            .iter()
+            .map(|(ap, an)| {
+                backward_search_with_avail(kb, ap, an, axioms, sub_budget, deadline, avail, true)
+            })
+            .collect();
+
+        let mut inner_by_target: Vec<Vec<SpaceExpr>> = Vec::with_capacity(sub_results.len());
+        for r in sub_results {
+            inner_by_target.push(r?);
+        }
+        for (op_id, tidx) in op_target_pairs {
+            for inner in inner_by_target[tidx].iter().take(4) {
+                let cand = SpaceExpr::Op {
+                    op: op_id.to_string(),
+                    args: vec![inner.clone()],
+                };
+                if push_res(&mut results, &mut seen, cand) {
+                    return Ok(results);
                 }
             }
         }

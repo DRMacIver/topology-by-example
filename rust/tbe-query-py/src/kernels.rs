@@ -1104,6 +1104,30 @@ impl PyUnitPropagator {
             .collect()
     }
 
+    /// Parallel evaluation over multiple `given` sets × `each`, returning unique non-None ints.
+    fn edge_bits_multi_given_unique<'py>(
+        &mut self,
+        py: Python<'py>,
+        givens: Vec<Vec<i32>>,
+        each: Vec<Vec<i32>>,
+        offset: i64,
+        ambient: Vec<i64>,
+        targets: Vec<i64>,
+    ) -> PyResult<Vec<Bound<'py, PyAny>>> {
+        let inner = &mut self.inner;
+        let answers = py
+            .detach(|| inner.edge_bits_multi_given_unique(&givens, &each, offset, &ambient, &targets))
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        let int = py.get_type::<pyo3::types::PyInt>();
+        answers
+            .into_iter()
+            .map(|bytes| {
+                let raw = pyo3::types::PyBytes::new(py, &bytes);
+                int.call_method1("from_bytes", (raw, "little"))
+            })
+            .collect()
+    }
+
     /// Parallel matrix evaluation over `shared_list × each`, returning indexed `list[list[int | None]]`.
     fn edge_bits_matrix_indexed<'py>(
         &mut self,

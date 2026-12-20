@@ -498,6 +498,90 @@ impl UnitPropagator {
         Ok(out)
     }
 
+    /// Parallel multi-operator evaluation: for each `given` in `givens` and each `assump` in
+    /// `each`, evaluate `edge_bits(given, assump, ...)` (setting `mark` after `given`), returning
+    /// all distinct non-None results sorted lexicographically.
+    pub fn edge_bits_multi_given_unique(
+        &mut self,
+        givens: &[Vec<i32>],
+        each: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Result<Vec<Vec<u8>>, ()> {
+        if givens.iter().any(|g| !self.grow(g)) || each.iter().any(|a| !self.grow(a)) {
+            return Err(());
+        }
+        if givens.is_empty() || each.is_empty() {
+            return Ok(Vec::new());
+        }
+        let total_work = givens.len() * each.len();
+        let nthreads = if total_work >= 512 && givens.len() >= 2 {
+            crate::par::thread_count(givens.len(), 0, 2)
+        } else {
+            1
+        };
+        let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+        if nthreads <= 1 {
+            for given in givens {
+                if self.assume(given) {
+                    let mark = self.trail.len();
+                    for assumptions in each {
+                        if self.assume(assumptions) {
+                            if let Some(bits) = self.read_edge(mark, offset, ambient, targets) {
+                                found.insert(bits);
+                            }
+                        }
+                        self.undo_to(mark);
+                    }
+                }
+                self.undo();
+            }
+        } else {
+            let base = &*self;
+            let chunk_size = givens.len().div_ceil(nthreads);
+            let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                let handles: Vec<_> = givens
+                    .chunks(chunk_size)
+                    .map(|chunk| {
+                        scope.spawn(move || {
+                            let mut local = base.clone();
+                            let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                rustc_hash::FxHashSet::default();
+                            for given in chunk {
+                                if local.assume(given) {
+                                    let mark = local.trail.len();
+                                    for assumptions in each {
+                                        if local.assume(assumptions) {
+                                            if let Some(bits) =
+                                                local.read_edge(mark, offset, ambient, targets)
+                                            {
+                                                local_found.insert(bits);
+                                            }
+                                        }
+                                        local.undo_to(mark);
+                                    }
+                                }
+                                local.undo();
+                            }
+                            local_found
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                    .collect()
+            });
+            for part in parts {
+                found.extend(part);
+            }
+        }
+        let mut out: Vec<Vec<u8>> = found.into_iter().collect();
+        out.sort();
+        Ok(out)
+    }
+
     /// Parallel matrix evaluation returning indexed `(shared_idx, each_idx) -> Option<Vec<u8>>`
     /// results: evaluates `given + shared + assump` for every `shared` in `shared_list` and
     /// every `assump` in `each`, cloning the propagator at most once per worker thread.

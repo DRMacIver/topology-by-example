@@ -457,10 +457,24 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
             if cp not in var:
                 continue
             lits.append(lit(cp, cval))
-        s = set(lits)
-        if not s or any(-x in s for x in s):
+        nl = len(lits)
+        if nl == 2:
+            a, b = lits
+            if a == -b:
+                continue
+            if a == b:
+                cl: Clause = (a,)
+            else:
+                cl = (a, b) if abs(a) < abs(b) else (b, a)
+        elif nl == 1:
+            cl = (lits[0],)
+        elif nl == 0:
             continue
-        cl = tuple(sorted(s, key=abs))
+        else:
+            s = set(lits)
+            if any(-x in s for x in s):
+                continue
+            cl = tuple(sorted(s, key=abs))
         if t.axioms:
             ctx = tuple(sorted(t.axioms))
             cond_sets[ctx].add(cl)
@@ -614,11 +628,29 @@ class OperatorEngine:
                 if cached is not None and cached[0] is zfc:
                     held = theory_copies[arity] = (cached[1], cached[2])
                 else:
-                    copies = {
-                        tuple((l + offset if l > 0 else l - offset) for l in cl)
-                        for offset in ((0, n, 2 * n) if arity == 2 else (0, n))
-                        for cl in zfc
-                    }
+                    copies: set[Clause] = set()
+                    offsets = (0, n, 2 * n) if arity == 2 else (0, n)
+                    copies_add = copies.add
+                    for offset in offsets:
+                        if offset == 0:
+                            copies.update(zfc)
+                            continue
+                        for cl in zfc:
+                            k = len(cl)
+                            if k == 2:
+                                a, b = cl
+                                copies_add((a + offset if a > 0 else a - offset,
+                                            b + offset if b > 0 else b - offset))
+                            elif k == 3:
+                                a, b, c_ = cl
+                                copies_add((a + offset if a > 0 else a - offset,
+                                            b + offset if b > 0 else b - offset,
+                                            c_ + offset if c_ > 0 else c_ - offset))
+                            elif k == 1:
+                                a = cl[0]
+                                copies_add((a + offset if a > 0 else a - offset,))
+                            else:
+                                copies_add(tuple(l + offset if l > 0 else l - offset for l in cl))
                     fset, s_list = frozenset(copies), sorted(copies)
                     if len(_THEORY_COPIES_CACHE) > 8:
                         _THEORY_COPIES_CACHE.clear()
@@ -822,6 +854,40 @@ class OperatorEngine:
         found: set[ProfileBits] = set()
         for shared in shared_list:
             for img in self.evaluate_edge_literals_each(op_id, shared, each, plan):
+                if img is not None:
+                    found.add(img)
+        return sorted(found)
+
+    def evaluate_edge_literals_ops_unique(
+        self,
+        op_ids: Sequence[str],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[ProfileBits]:
+        """Parallel evaluation across multiple same-arity operators × ``each``, returning unique hits."""
+        if plan is None or not op_ids or not each:
+            return []
+        if _NATIVE_UNIT is not None:
+            native_ops = [op_id for op_id in op_ids if op_id not in self._solvers]
+            fallback_ops = [op_id for op_id in op_ids if op_id in self._solvers]
+            if native_ops:
+                arity = self.operators[native_ops[0]].arity
+                offset = self.operators[native_ops[0]].result_offset
+                propagator, op_given = self._propagator(arity)
+                if hasattr(propagator, "edge_bits_multi_given_unique"):
+                    givens = [op_given[op_id] for op_id in native_ops]
+                    found_list = propagator.edge_bits_multi_given_unique(givens, each, offset, *plan)
+                    if not fallback_ops:
+                        return found_list
+                    found = set(found_list)
+                    for op_id in fallback_ops:
+                        for img in self.evaluate_edge_literals_each(op_id, [], each, plan):
+                            if img is not None:
+                                found.add(img)
+                    return sorted(found)
+        found = set()
+        for op_id in op_ids:
+            for img in self.evaluate_edge_literals_each(op_id, [], each, plan):
                 if img is not None:
                     found.add(img)
         return sorted(found)
@@ -2611,10 +2677,7 @@ def _close_witnesses_on_slice(
     plan = engine.slice_plan(target_props, ambient)
     n = engine.theory.nvars
     dedup_lits = [engine.arg_literals(vals) for _sid, vals in dedup_full]
-    for op_id in unary_ops:
-        for img in engine.evaluate_edge_literals_each(op_id, [], dedup_lits, plan):
-            if img is not None:
-                witnessed.add(img)
+    witnessed.update(engine.evaluate_edge_literals_ops_unique(unary_ops, dedup_lits, plan))
 
     # Now iteratively close within the ambient slice
     frontier = set(witnessed)
@@ -2626,10 +2689,9 @@ def _close_witnesses_on_slice(
             engine.arg_literals({**amb_vals, **decode_profile(bits, target_props)})
             for bits in frontier_list
         ]
-        for op_id in unary_ops:
-            for img in engine.evaluate_edge_literals_each(op_id, [], frontier_lits, plan):
-                if img is not None and img not in witnessed:
-                    new_found.add(img)
+        for img in engine.evaluate_edge_literals_ops_unique(unary_ops, frontier_lits, plan):
+            if img not in witnessed:
+                new_found.add(img)
         # Binary operators: frontier x (capped witnessed pool merged with anchor seeds)
         bin_rows: list[dict[str, bool]] = [
             {**amb_vals, **decode_profile(b2, target_props)}

@@ -4999,7 +4999,11 @@ class Site:
                 elif kind == "slice":
                     count = len(self.monographs) if self.monographs else len(self.c.slices)
                 elif kind == "glossary":
-                    count = len(self.glossary_items)
+                    c = self.c
+                    count = (len(c.glossary) + len(c.properties) + len(c.families)
+                             + len(self.space_order) + len(c.operators)
+                             + (len(self.cardinals.functions) if self.cardinals is not None else 0)
+                             + len(c.axioms))
                 elif kind == "problem":
                     count = self.catalogue.open_count if self.catalogue is not None else len(self._table(kind))
                 elif kind == "resolved":
@@ -7617,9 +7621,10 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         site.prepare_output(scan_resources)
         if jobs != 1 and parallel.start_method() == "fork":
             # Warm read-only caches once before forking so every rendering worker shares them via
-            # copy-on-write instead of rebuilding glossary items, Lean decl hrefs, near-space rows,
+            # copy-on-write instead of rebuilding Lean decl hrefs, near-space rows, implications,
             # the Lean syntax highlighter, and the native cell/example tables four separate times.
             _ = site.nav_groups
+            _ = site.implications
             _ = site.lean_decl_hrefs
             _ = site._near_spaces
             _ = site._native_highlighter

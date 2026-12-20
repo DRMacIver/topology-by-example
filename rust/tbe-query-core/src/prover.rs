@@ -3357,6 +3357,145 @@ pub fn evaluate_query(
         let pos_has_exists = has_quantifier(&pos_nnf, Quantifier::Exists);
         let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
+        /// Analyze an NNF formula to prune axiom-gated spaces that cannot witness it when no
+        /// new implications/theorems are unlocked beyond the base theory.
+        /// Returns `(has_space_exists, has_family_exists, space_var_reqs)`:
+        /// - If `!has_space_exists`, only spaces belonging to a family can matter.
+        /// - If `has_space_exists && !has_family_exists && !space_var_reqs.is_empty()`, every
+        ///   existential space quantifier is a top-level conjunction with required ZFC bits, so
+        ///   a space contradicting all of them in ZFC can never witness the formula.
+        fn sweep_space_filter(
+            kb: &KbIndex,
+            f: &Formula,
+        ) -> (bool, bool, Vec<(Vec<u64>, Vec<u64>)>) {
+            fn scan_quants(f: &Formula, sp: &mut bool, fam: &mut bool) {
+                match f {
+                    Formula::Quant { quant, sort, body, .. } => {
+                        if *quant == Quantifier::Exists {
+                            match sort {
+                                Sort::Space => *sp = true,
+                                Sort::Family => *fam = true,
+                                _ => {}
+                            }
+                        }
+                        scan_quants(body, sp, fam);
+                    }
+                    Formula::MemberQuant { quant, body, .. } => {
+                        if *quant == Quantifier::Exists {
+                            *fam = true;
+                        }
+                        scan_quants(body, sp, fam);
+                    }
+                    Formula::Not(inner) => scan_quants(inner, sp, fam),
+                    Formula::And(items) | Formula::Or(items) => {
+                        for it in items {
+                            scan_quants(it, sp, fam);
+                        }
+                    }
+                    Formula::Implies(a, b) | Formula::Iff(a, b) => {
+                        scan_quants(a, sp, fam);
+                        scan_quants(b, sp, fam);
+                    }
+                    Formula::True | Formula::False | Formula::Atom(_) => {}
+                }
+            }
+            let (mut has_sp, mut has_fam) = (false, false);
+            scan_quants(f, &mut has_sp, &mut has_fam);
+            if !has_sp || has_fam {
+                return (has_sp, has_fam, Vec::new());
+            }
+            // Extract top-level chain of `exists(x: space, ...)` and collect direct conjunct
+            // property constraints on each bound space variable (only if no nested `Exists` remains).
+            let mut vars: Vec<String> = Vec::new();
+            let mut cur = f;
+            while let Formula::Quant {
+                quant: Quantifier::Exists,
+                sort: Sort::Space,
+                var,
+                body,
+            } = cur
+            {
+                vars.push(var.clone());
+                cur = body;
+            }
+            if vars.is_empty() || has_quantifier(cur, Quantifier::Exists) {
+                return (has_sp, has_fam, Vec::new());
+            }
+            let mut reqs: Vec<(Vec<u64>, Vec<u64>)> = vars
+                .iter()
+                .map(|_| (vec![0u64; kb.prop_words], vec![0u64; kb.prop_words]))
+                .collect();
+            fn collect_conjuncts(
+                kb: &KbIndex,
+                f: &Formula,
+                vars: &[String],
+                reqs: &mut [(Vec<u64>, Vec<u64>)],
+            ) {
+                match f {
+                    Formula::And(items) => {
+                        for it in items {
+                            collect_conjuncts(kb, it, vars, reqs);
+                        }
+                    }
+                    Formula::Atom(Atom::Prop { prop, space: SpaceExpr::Var { name } }) => {
+                        if let (Some(vi), Some(&pi)) = (
+                            vars.iter().position(|v| v == name),
+                            kb.prop_idx.get(prop),
+                        ) {
+                            reqs[vi].0[pi / 64] |= 1u64 << (pi % 64);
+                        }
+                    }
+                    Formula::Not(inner) => {
+                        if let Formula::Atom(Atom::Prop {
+                            prop,
+                            space: SpaceExpr::Var { name },
+                        }) = inner.as_ref()
+                        {
+                            if let (Some(vi), Some(&pi)) = (
+                                vars.iter().position(|v| v == name),
+                                kb.prop_idx.get(prop),
+                            ) {
+                                reqs[vi].1[pi / 64] |= 1u64 << (pi % 64);
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            collect_conjuncts(kb, cur, &vars, &mut reqs);
+            // If any existential variable has zero property constraints, any space matches it,
+            // so we cannot filter out spaces by property bits.
+            if reqs
+                .iter()
+                .any(|(rp, rn)| rp.iter().all(|&w| w == 0) && rn.iter().all(|&w| w == 0))
+            {
+                return (has_sp, has_fam, Vec::new());
+            }
+            (has_sp, has_fam, reqs)
+        }
+
+        fn space_passes_filter(
+            kb: &KbIndex,
+            si: usize,
+            has_sp: bool,
+            var_reqs: &[(Vec<u64>, Vec<u64>)],
+        ) -> bool {
+            if !has_sp {
+                return kb.kb.spaces[si].family.is_some();
+            }
+            if var_reqs.is_empty() {
+                return true;
+            }
+            let sp = &kb.space_pos_bits[si];
+            let sn = &kb.space_neg_bits[si];
+            var_reqs.iter().any(|(rp, rn)| {
+                (0..kb.prop_words).all(|w| (sp[w] & rn[w]) == 0 && (sn[w] & rp[w]) == 0)
+            })
+        }
+
+        let (pos_has_sp, _pos_has_fam, pos_var_reqs) = sweep_space_filter(kb, &pos_nnf);
+        let (neg_has_sp, _neg_has_fam, neg_var_reqs) = sweep_space_filter(kb, &neg_nnf);
+
         let include_card_ax =
             !query.card_assumptions.is_empty() || formula_has_card_or_bridge(&query.formula, kb);
         let mut query_ops = HashSet::new();
@@ -3439,12 +3578,18 @@ pub fn evaluate_query(
             }
             let unseen_pos_keys: Vec<(usize, Vec<usize>)> = new_space_keys
                 .iter()
-                .filter(|k| !seen_pos_sp.contains(*k))
+                .filter(|k| {
+                    !seen_pos_sp.contains(*k)
+                        && space_passes_filter(kb, k.0, pos_has_sp, &pos_var_reqs)
+                })
                 .cloned()
                 .collect();
             let unseen_neg_keys: Vec<(usize, Vec<usize>)> = new_space_keys
                 .iter()
-                .filter(|k| !seen_neg_sp.contains(*k))
+                .filter(|k| {
+                    !seen_neg_sp.contains(*k)
+                        && space_passes_filter(kb, k.0, neg_has_sp, &neg_var_reqs)
+                })
                 .cloned()
                 .collect();
             let unseen_pos_sp: HashSet<String> = unseen_pos_keys

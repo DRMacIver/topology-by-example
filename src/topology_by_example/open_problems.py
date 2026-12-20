@@ -1258,7 +1258,7 @@ def read_catalogue_json(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> Any:
     """The parsed JSON of a catalogue file, **to be read only**: the object is shared with every
     other reader of a file with the same bytes in this process. A caller that edits the
     catalogue parses the file itself."""
-    return _parsed_catalogue(catalogue_path.read_bytes())
+    return read_catalogue_json_digest(catalogue_path)[0]
 
 
 #: By path, for a catalogue file this process has read: the file's name, time, size and inode
@@ -1271,7 +1271,7 @@ def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) ->
     that this process has read and that is as it was (the same time, size and inode) is not read
     again: the query data is compiled after the catalogue has been loaded from the same 17 MB."""
     stat = _stat_key(catalogue_path)
-    known = _CATALOGUE_FILES.get(str(catalogue_path))
+    known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
     if stat is not None and known is not None and known[0] == stat:
         data = _PARSED_CATALOGUES.get(known[1])
         if data is not None:
