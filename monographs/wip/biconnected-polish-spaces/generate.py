@@ -372,7 +372,7 @@ def generate_hasse_diagram() -> str:
         r"  \draw[arr] (rig) to[bend right=20] (abh);",
         r"  \draw[arr] (rig) -- (hfpp);",
         r"\end{tikzpicture}",
-        r"\caption{Principal positive implications among the twelve properties under the ambient nondegenerate biconnected Polish hypothesis. Negative exclusions---notably $\mathrm{Disp} \Rightarrow \neg\mathrm{Hom}$, $\mathrm{Hom} \Rightarrow \neg\mathrm{HFPP}$, and $\mathrm{Hom} \Rightarrow \neg\mathrm{CntH}$ (via Effros/Baire)---are discussed in \Cref{chap:exclusions}.}",
+        r"\caption{Principal positive implications among the twelve properties under the ambient nondegenerate biconnected Polish hypothesis. Negative exclusions---notably $\mathrm{Disp} \Rightarrow \neg\mathrm{Hom}$, $\mathrm{Hom}\land\mathrm{AbH} \Rightarrow \neg\mathrm{HFPP}$, and $\mathrm{Hom} \Rightarrow \neg\mathrm{CntH}$---are discussed in \Cref{chap:exclusions}.}",
         r"\label{fig:bp-hasse}",
         r"\end{figure}",
         "",
@@ -467,17 +467,17 @@ def generate_frontier_triage(m) -> str:
     buckets = [
         (
             r"Dispersion point, $\dim \le 1$",
-            r"Rigid, finite, countable, and abelian $\Homeo$ over $\dim=1$ punctures ($\Ec \cup \{p\}$ variants)",
+            r"Finite nontrivial and countably infinite groups in dimension one",
             lambda p: p[idx["has-dispersion-point"]] == "1" and p[idx["dim-at-most-one"]] == "1",
         ),
         (
             r"Dispersion point, $1 < \dim < \infty$",
-            r"Quotient functor $Y/T$ over finite-dimensional totally disconnected Polish spaces",
+            r"Finite nontrivial and countably infinite groups in higher finite dimension",
             lambda p: p[idx["has-dispersion-point"]] == "1" and p[idx["finite-dimensional"]] == "1",
         ),
         (
             r"Dispersion point, $\dim = \infty$",
-            r"Countable-dim, weakly inf-dim, and strongly inf-dim dispersion spaces (extending RSW quotients)",
+            r"Missing group types and weakly infinite-dimensional spaces beyond countable dimension",
             lambda p: p[idx["has-dispersion-point"]] == "1",
         ),
         (
@@ -534,7 +534,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified nondegenerate biconnected Polish space profiles currently certified in {lean_code_tex('TopologyByExample.Slices.BiconnectedPolishSpaces.AllWitnessRows')}. Each 12-bit string records truth values in the canonical property order of Table~\\ref{{tab:bp-property-coverage}}, grouped into the three thematic blocks ($1 + 4 + 7$).",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified nondegenerate biconnected Polish space profiles obtained by replaying the constructions below from verified facts. Each 12-bit string records truth values in the canonical property order of Table~\\ref{{tab:bp-property-coverage}}, grouped into the three thematic blocks ($1 + 4 + 7$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.8cm}@{}}",
@@ -624,7 +624,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient nondegenerate biconnected Polish hypothesis, the canonical Lean~4 implication library restricts all spaces to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.BiconnectedPolishSpaces.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 12 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, Baireness, and connectedness).",
+        f"Under the ambient nondegenerate biconnected Polish hypothesis, the canonical Lean~4 implication library restricts all spaces to {len(m['candidate_patterns']):,} candidate combinations after projection to the study properties. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 12 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, Baireness, and connectedness).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",

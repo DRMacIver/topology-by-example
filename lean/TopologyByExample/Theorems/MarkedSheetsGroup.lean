@@ -188,25 +188,32 @@ private theorem perm_not_comm (hn : 2 < n) : ∃ σ τ : Equiv.Perm (Fin n), σ 
   rwa [Equiv.swap_apply_of_ne_of_ne hij hik, Equiv.swap_apply_left,
     Equiv.swap_apply_left] at h
 
+/-- Locally constant permutations on a nonempty base commute exactly in degrees at most two. -/
+theorem locallyConstant_abelian_iff [Nonempty X] :
+    (∀ f g : LocallyConstant X (Equiv.Perm (Fin n)), f * g = g * f) ↔ n ≤ 2 := by
+  constructor
+  · intro h
+    by_contra! hn
+    obtain ⟨σ, τ, hστ⟩ := perm_not_comm hn
+    exact hστ (congrArg (fun f : LocallyConstant X (Equiv.Perm (Fin n)) ↦
+      f (Classical.arbitrary X)) (h (LocallyConstant.const X σ) (LocallyConstant.const X τ)))
+  · intro hn f g
+    exact LocallyConstant.ext fun x ↦ perm_comm_le_two hn (f x) (g x)
+
 /-- For a nonempty parameter space the full group is abelian exactly in degrees at most two. -/
 theorem abelian_iff [Nonempty X]
     (e : (Y ≃ₜ Y) ≃* LocallyConstant X (Equiv.Perm (Fin n))) :
     AbelianHomeomorphismGroup Y ↔ n ≤ 2 := by
+  rw [← locallyConstant_abelian_iff (X := X)]
   constructor
-  · intro ha
-    by_contra! hn
-    obtain ⟨σ, τ, hστ⟩ := perm_not_comm hn
-    let a := LocallyConstant.const X σ
-    let b := LocallyConstant.const X τ
-    have hh : e.symm (a * b) = e.symm (b * a) := by
-      rw [map_mul, map_mul]
-      exact ha.out _ _
-    exact hστ (congrArg (fun f : LocallyConstant X (Equiv.Perm (Fin n)) ↦
-      f (Classical.arbitrary X)) (e.symm.injective hh))
+  · intro ha a b
+    apply e.symm.injective
+    rw [map_mul, map_mul]
+    exact ha.out _ _
   · intro hn
     refine ⟨fun f g ↦ e.injective ?_⟩
     change e (g * f) = e (f * g)
     rw [map_mul, map_mul]
-    exact LocallyConstant.ext fun x ↦ perm_comm_le_two hn (e g x) (e f x)
+    exact hn (e g) (e f)
 
 end TopologyByExample.MarkedSheets
