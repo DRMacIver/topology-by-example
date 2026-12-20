@@ -883,6 +883,33 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     return resolve
 
 
+class _LazyDeclModules:
+    """Lazy wrapper around `_DeclModules` / `decl_to_mods` so synthetic KBs with no Lean
+    declarations never walk `lean/` to build the hand-written index."""
+
+    __slots__ = ("_init", "_target")
+
+    def __init__(self, init) -> None:
+        self._init = init
+        self._target = None
+
+    def _ensure(self):
+        t = self._target
+        if t is None:
+            _, t = self._init()
+            self._target = t
+        return t
+
+    def get(self, name: str, default=None):
+        return self._ensure().get(name, default)
+
+    def __contains__(self, name: str) -> bool:
+        return name in self._ensure()
+
+    def __getitem__(self, name: str):
+        return self._ensure()[name]
+
+
 def _make_mod_resolver():
     """``(resolve, decl_to_mods)``: the function giving the modules a Lean expression needs, and
     the modules of each declaration (asked by ``get``).
@@ -890,32 +917,47 @@ def _make_mod_resolver():
     Both read the index the Rust kernel holds (:func:`.content_lean.native_index`), which
     answers without the Python tables being made; where it is not available, or for a text it
     leaves to Python (a letter of another script directly before a name), the tables of
-    ``_hand_written_index`` are read by the reference above."""
-    from .content_lean import native_index
+    ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
+    state: list[Any] = []
 
-    index = native_index(LEAN_DIR)
-    if index is None:
-        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
-        return _python_mod_resolver(decl_to_mods, space_ext), decl_to_mods
-    reference: list[Any] = []
-    native = index.resolve
-    memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+    def _init():
+        if state:
+            return state[0]
+        from .content_lean import native_index
+
+        index = native_index(LEAN_DIR)
+        if index is None:
+            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+            pair = (_python_mod_resolver(decl_to_mods, space_ext), decl_to_mods)
+        else:
+            reference: list[Any] = []
+            native = index.resolve
+            memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+
+            def _resolve_native(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+                key = (text, extra)
+                hit = memo.get(key)
+                if hit is not None:
+                    return hit
+                found = native(text, extra)
+                if found is None:
+                    if not reference:
+                        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                        reference.append(_python_mod_resolver(decl_to_mods, space_ext))
+                    found = reference[0](text, extra)
+                memo[key] = found
+                return found
+
+            pair = (_resolve_native, _DeclModules(index))
+        state.append(pair)
+        return pair
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
-        key = (text, extra)
-        hit = memo.get(key)
-        if hit is not None:
-            return hit
-        found = native(text, extra)
-        if found is None:
-            if not reference:
-                decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
-                reference.append(_python_mod_resolver(decl_to_mods, space_ext))
-            found = reference[0](text, extra)
-        memo[key] = found
-        return found
+        if not text and not extra:
+            return []
+        return _init()[0](text, extra)
 
-    return resolve, _DeclModules(index)
+    return resolve, _LazyDeclModules(_init)
 
 
 _LEAN_DECL_START_RE = re.compile(

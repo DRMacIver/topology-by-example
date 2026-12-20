@@ -325,9 +325,9 @@ impl Renderer {
         crate::engine::with_dir_dedup(dedup_dir, || {
             let root = "../".repeat(page.path.matches('/').count());
             let (nav, nav_val) = self.nav_cache.get_or_render_arc(&self.env, &self.site, &root, &page.path)?;
-            let (html, mut regions, mathjax_done) = if page.template == "theorem.html" {
+            let (html, html_start, mut regions, mathjax_done) = if page.template == "theorem.html" {
                 if let Some(view) = page.context.get("view") {
-                    let (h, r) = crate::direct::render_theorem(
+                    let (h, s, r) = crate::direct::render_theorem(
                         view,
                         &self.site_title,
                         self.drafts,
@@ -335,14 +335,14 @@ impl Renderer {
                         &nav,
                         &self.mathjax,
                     )?;
-                    (h, r, true)
+                    (h, s, r, true)
                 } else {
                     let (h, r) = self.render_minijinja(page, &root, nav_val)?;
-                    (h, r, false)
+                    (h, 0, r, false)
                 }
             } else if page.template == "catalogue_problem.html" {
                 if let Some(view) = page.context.get("view") {
-                    let (h, r) = crate::direct::render_catalogue_problem(
+                    let (h, s, r) = crate::direct::render_catalogue_problem(
                         view,
                         &self.site_title,
                         self.drafts,
@@ -354,14 +354,14 @@ impl Renderer {
                         &*self.shared.host,
                         self.shared.highlighter.as_ref(),
                     )?;
-                    (h, r, true)
+                    (h, s, r, true)
                 } else {
                     let (h, r) = self.render_minijinja(page, &root, nav_val)?;
-                    (h, r, false)
+                    (h, 0, r, false)
                 }
             } else if page.template == "space.html" {
                 if let Some(v) = page.context.get("v") {
-                    let (h, r) = crate::direct::render_space(
+                    let (h, s, r) = crate::direct::render_space(
                         v,
                         &self.site_title,
                         self.drafts,
@@ -369,14 +369,14 @@ impl Renderer {
                         &nav,
                         &self.mathjax,
                     )?;
-                    (h, r, true)
+                    (h, s, r, true)
                 } else {
                     let (h, r) = self.render_minijinja(page, &root, nav_val)?;
-                    (h, r, false)
+                    (h, 0, r, false)
                 }
             } else if page.template == "family.html" {
                 if let Some(view) = page.context.get("view") {
-                    let (h, r) = crate::direct::render_family(
+                    let (h, s, r) = crate::direct::render_family(
                         view,
                         &self.site_title,
                         self.drafts,
@@ -384,14 +384,14 @@ impl Renderer {
                         &nav,
                         &self.mathjax,
                     )?;
-                    (h, r, true)
+                    (h, s, r, true)
                 } else {
                     let (h, r) = self.render_minijinja(page, &root, nav_val)?;
-                    (h, r, false)
+                    (h, 0, r, false)
                 }
             } else if page.template == "property.html" {
                 if let Some(view) = page.context.get("view") {
-                    let (h, r) = crate::direct::render_property(
+                    let (h, s, r) = crate::direct::render_property(
                         view,
                         &self.site_title,
                         self.drafts,
@@ -399,24 +399,24 @@ impl Renderer {
                         &nav,
                         &self.mathjax,
                     )?;
-                    (h, r, true)
+                    (h, s, r, true)
                 } else {
                     let (h, r) = self.render_minijinja(page, &root, nav_val)?;
-                    (h, r, false)
+                    (h, 0, r, false)
                 }
             } else {
                 let (h, r) = self.render_minijinja(page, &root, nav_val)?;
-                (h, r, false)
+                (h, 0, r, false)
             };
-            let html = if mathjax_done {
-                html
+            let (html, html_start) = if mathjax_done {
+                (html, html_start)
             } else {
-                self.mathjax.apply_to(html, &root, false, &mut regions)?
+                (self.mathjax.apply_to(html, &root, false, &mut regions)?, 0)
             };
             let written = write_and_scan_in_dir(
                 out,
                 &page.path,
-                &html,
+                &html[html_start..],
                 resources,
                 &*self.shared.host,
                 &mut regions,

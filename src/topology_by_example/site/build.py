@@ -7341,7 +7341,7 @@ class Site:
                             if name != "links" or x not in current:
                                 current.append(x)
                 else:
-                    self.scans[path] = self.write_page(path, self.render_html(path, template, **args()))
+                    self.scans[path] = self.render_and_write(path, template, args())
             return
         # the native renderer's threads render the Lean library's pages while this one renders
         # the rest (each page under the lock the native renderer's questions wait for)

@@ -120,6 +120,18 @@ impl PyTheoryTable {
         Ok(table)
     }
 
+    /// Clone this table's base theorems (with empty `induced`), sharing the interned `Names`.
+    fn clone_base(&self) -> Self {
+        let mut inner = self.inner.clone();
+        inner.induced.clear();
+        inner.generation = 0;
+        Self {
+            inner,
+            tid_index: self.tid_index.clone(),
+            names: self.names.clone(),
+        }
+    }
+
     /// Set the implications the characterisations induce: ``(id, axioms, status rank,
     /// conditions, literals, listed spaces)``, each id that of a characterisation.
     fn set_induced(&mut self, py: Python<'_>, induced: Vec<InducedArgs>) -> PyResult<()> {

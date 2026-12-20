@@ -170,9 +170,23 @@ fn write_notation(
     notation_html_into(tables, text, "text", lint, host, out)
 }
 
+fn take_body_buffer(min_body: usize, nav: &crate::engine::VouchedNav, site_title: &str) -> (String, usize) {
+    let body_start = nav.html.len() + site_title.len() * 2 + 2048;
+    let mut out = crate::engine::take_buffer(body_start + min_body);
+    // Reserve leading ASCII spaces so `assemble_page` can write the prefix right before `body_start`
+    // without allocating a second buffer or copying the body.
+    // Safety: 0x20 is valid single-byte UTF-8.
+    unsafe {
+        out.as_mut_vec().resize(body_start, b' ');
+    }
+    push_skip_math(0, body_start);
+    (out, body_start)
+}
+
 #[allow(clippy::too_many_arguments)]
 fn assemble_page(
-    body: String,
+    mut body: String,
+    body_start: usize,
     mut body_regions: Vec<Region>,
     site_title: &str,
     drafts: bool,
@@ -180,7 +194,7 @@ fn assemble_page(
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
     write_title: impl FnOnce(&mut String),
-) -> (String, Vec<Region>) {
+) -> (String, usize, Vec<Region>) {
     let mut title = String::with_capacity(64);
     write_title(&mut title);
     let has = nav.has_math
@@ -193,72 +207,97 @@ fn assemble_page(
         });
     SKIP_MATH.with_borrow_mut(|skip| skip.clear());
     let (mj_head, mj_note) = mathjax.head_and_note(root, has);
-    let mut out = crate::engine::take_buffer(body.len() + nav.html.len() + mj_head.len() + 1024);
-    let mut regions = Vec::with_capacity(body_regions.len() + 3);
-    out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
-    out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
-    out.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
-    out.push_str(&title);
-    out.push_str(" · ");
-    write_escaped(&mut out, site_title);
-    out.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
-    out.push_str("<link rel=\"stylesheet\" href=\"");
-    out.push_str(root);
-    out.push_str("static/style.css\">\n<script src=\"");
-    out.push_str(root);
-    out.push_str("static/site.js\" defer></script>\n");
-    out.push_str(&mj_head);
-    out.push_str("\n</head>\n");
-    out.push_str("<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
-    let hdr_start = out.len();
-    out.push_str("<header class=\"site-header\">\n  ");
-    let brand_off = (out.len() - hdr_start) as u32;
-    out.push_str("<a class=\"brand\" href=\"");
-    out.push_str(root);
-    out.push_str("index.html\">");
-    let title_start = out.len();
-    write_escaped(&mut out, site_title);
-    let title_clean = !out[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
-    out.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
-    let menu_off = (out.len() - hdr_start) as u32;
-    out.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
-    let hdr_end = out.len();
-    if title_clean && !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%')) {
-        let mut links = Vec::with_capacity(2);
-        let mut brand_href = String::with_capacity(root.len() + 10);
-        brand_href.push_str(root);
-        brand_href.push_str("index.html");
-        if crate::engine::dedup_want_href(&brand_href) {
-            links.push((brand_href, brand_off));
+
+    thread_local! {
+        static PREFIX_BUF: std::cell::RefCell<String> = std::cell::RefCell::new(String::with_capacity(4096));
+    }
+
+    PREFIX_BUF.with_borrow_mut(|prefix| {
+        prefix.clear();
+        let mut regions = Vec::with_capacity(body_regions.len() + 3);
+        prefix.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+        prefix.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+        prefix.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
+        prefix.push_str(&title);
+        prefix.push_str(" · ");
+        write_escaped(prefix, site_title);
+        prefix.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
+        prefix.push_str("<link rel=\"stylesheet\" href=\"");
+        prefix.push_str(root);
+        prefix.push_str("static/style.css\">\n<script src=\"");
+        prefix.push_str(root);
+        prefix.push_str("static/site.js\" defer></script>\n");
+        prefix.push_str(&mj_head);
+        prefix.push_str("\n</head>\n");
+        prefix.push_str("<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
+        let hdr_start = prefix.len();
+        prefix.push_str("<header class=\"site-header\">\n  ");
+        let brand_off = (prefix.len() - hdr_start) as u32;
+        prefix.push_str("<a class=\"brand\" href=\"");
+        prefix.push_str(root);
+        prefix.push_str("index.html\">");
+        let title_start = prefix.len();
+        write_escaped(prefix, site_title);
+        let title_clean = !prefix[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+        prefix.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
+        let menu_off = (prefix.len() - hdr_start) as u32;
+        prefix.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
+        let hdr_end = prefix.len();
+        if title_clean && !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%')) {
+            let mut links = Vec::with_capacity(2);
+            let mut brand_href = String::with_capacity(root.len() + 10);
+            brand_href.push_str(root);
+            brand_href.push_str("index.html");
+            if crate::engine::dedup_want_href(&brand_href) {
+                links.push((brand_href, brand_off));
+            }
+            links.push(("#site-nav".to_string(), menu_off));
+            regions.push(Region {
+                start: hdr_start,
+                end: hdr_end,
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
         }
-        links.push(("#site-nav".to_string(), menu_off));
-        regions.push(Region {
-            start: hdr_start,
-            end: hdr_end,
-            links,
-            ids: Vec::new(),
-            landmarks: Vec::new(),
-            whole: true,
-        });
-    }
-    out.push('\n');
-    if drafts {
-        out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
-    }
-    out.push_str("<div class=\"layout\">\n");
-    crate::engine::with_active_dedup(|dedup| nav.write_into_dedup(&mut out, &mut regions, dedup));
-    out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
-    out.push_str(mj_note);
-    out.push('\n');
-    let prefix_len = out.len();
-    out.push_str(&body);
-    for r in &mut body_regions {
-        r.start += prefix_len;
-        r.end += prefix_len;
-    }
-    regions.extend(body_regions);
-    crate::engine::recycle(body);
-    (out, regions)
+        prefix.push('\n');
+        if drafts {
+            prefix.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
+        }
+        prefix.push_str("<div class=\"layout\">\n");
+        crate::engine::with_active_dedup(|dedup| nav.write_into_dedup(prefix, &mut regions, dedup));
+        prefix.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
+        prefix.push_str(mj_note);
+        prefix.push('\n');
+
+        let prefix_len = prefix.len();
+        if prefix_len <= body_start {
+            let start = body_start - prefix_len;
+            // Safety: `prefix` is valid UTF-8 and `[0..body_start]` consists of ASCII spaces.
+            unsafe {
+                body.as_mut_vec()[start..body_start].copy_from_slice(prefix.as_bytes());
+            }
+            for r in &mut body_regions {
+                r.start -= start;
+                r.end -= start;
+            }
+            regions.extend(body_regions);
+            (body, start, regions)
+        } else {
+            let body_len = body.len() - body_start;
+            let mut out = crate::engine::take_buffer(prefix_len + body_len);
+            out.push_str(prefix);
+            out.push_str(&body[body_start..]);
+            for r in &mut body_regions {
+                r.start = r.start - body_start + prefix_len;
+                r.end = r.end - body_start + prefix_len;
+            }
+            regions.extend(body_regions);
+            crate::engine::recycle(body);
+            (out, 0, regions)
+        }
+    })
 }
 
 fn write_direct_lean_code(
@@ -368,9 +407,9 @@ pub fn render_theorem(
     root: &str,
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
-) -> Result<(String, Vec<Region>), RenderError> {
+) -> Result<(String, usize, Vec<Region>), RenderError> {
     clear_skip_math();
-    let mut out = crate::engine::take_buffer(4096);
+    let (mut out, body_start) = take_body_buffer(4096, nav, site_title);
     let mut regions = Vec::new();
     let title_text = get(view, "title_text");
 
@@ -550,7 +589,7 @@ pub fn render_theorem(
     }
     out.push('\n');
     write_base_footer(&mut out, &mut regions, root);
-    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+    Ok(assemble_page(out, body_start, regions, site_title, drafts, root, nav, mathjax, |o| {
         let _ = write_val(o, &mut Vec::new(), &title_text);
     }))
 }
@@ -631,9 +670,9 @@ pub fn render_catalogue_problem(
     lint: &TexLint,
     host: &dyn Host,
     highlighter: Option<&crate::pages::SharedHighlighter>,
-) -> Result<(String, Vec<Region>), RenderError> {
+) -> Result<(String, usize, Vec<Region>), RenderError> {
     clear_skip_math();
-    let mut out = crate::engine::take_buffer(8192);
+    let (mut out, body_start) = take_body_buffer(8192, nav, site_title);
     let mut regions = Vec::new();
     let id_val = get(p, "id");
     let id = as_str(&id_val);
@@ -1379,7 +1418,7 @@ pub fn render_catalogue_problem(
     out.push('\n');
 
     write_base_footer(&mut out, &mut regions, root);
-    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+    Ok(assemble_page(out, body_start, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, id);
         o.push_str(" · ");
         write_escaped(o, title_text);
@@ -1781,9 +1820,9 @@ pub fn render_space(
     root: &str,
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
-) -> Result<(String, Vec<Region>), RenderError> {
+) -> Result<(String, usize, Vec<Region>), RenderError> {
     clear_skip_math();
-    let mut out = crate::engine::take_buffer(32768);
+    let (mut out, body_start) = take_body_buffer(32768, nav, site_title);
     let mut regions = Vec::new();
     let title_text_val = get(v, "title_text");
     let title_text = as_str(&title_text_val);
@@ -1797,7 +1836,7 @@ pub fn render_space(
     out.push_str("</h1>\n");
     write_space_body(&mut out, &mut regions, v, root)?;
     write_base_footer(&mut out, &mut regions, root);
-    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+    Ok(assemble_page(out, body_start, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))
 }
@@ -1810,9 +1849,9 @@ pub fn render_family(
     root: &str,
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
-) -> Result<(String, Vec<Region>), RenderError> {
+) -> Result<(String, usize, Vec<Region>), RenderError> {
     clear_skip_math();
-    let mut out = crate::engine::take_buffer(65536);
+    let (mut out, body_start) = take_body_buffer(65536, nav, site_title);
     let mut regions = Vec::new();
     let title_text_val = get(view, "title_text");
     let title_text = as_str(&title_text_val);
@@ -2067,7 +2106,7 @@ pub fn render_family(
     write_val(&mut out, &mut regions, &get(view, "references"))?;
     out.push('\n');
     write_base_footer(&mut out, &mut regions, root);
-    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+    Ok(assemble_page(out, body_start, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))
 }
@@ -2080,9 +2119,9 @@ pub fn render_property(
     root: &str,
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
-) -> Result<(String, Vec<Region>), RenderError> {
+) -> Result<(String, usize, Vec<Region>), RenderError> {
     clear_skip_math();
-    let mut out = crate::engine::take_buffer(32768);
+    let (mut out, body_start) = take_body_buffer(32768, nav, site_title);
     let mut regions = Vec::new();
     let title_text_val = get(view, "title_text");
     let title_text = as_str(&title_text_val);
@@ -2245,7 +2284,7 @@ pub fn render_property(
     write_val(&mut out, &mut regions, &get(view, "references"))?;
     out.push('\n');
     write_base_footer(&mut out, &mut regions, root);
-    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+    Ok(assemble_page(out, body_start, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))
 }

@@ -3017,8 +3017,15 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
         if phase_blocked is not None:
             blocked = list(phase_blocked[(level, phase)])
             if restated_ov:
-                for j, clause in restated_ov.items():
-                    blocked[j] = _phase_blocks(clause, threshold, phase, deferred)
+                ranks = STATUS_RANK
+                if phase:
+                    for j, clause in restated_ov.items():
+                        st = clause[1]
+                        blocked[j] = not (st in ranks and ranks[st] >= threshold)
+                else:
+                    for j, clause in restated_ov.items():
+                        st = clause[1]
+                        blocked[j] = not (st in ranks and ranks[st] >= threshold and clause[0] not in deferred)
             if absent_ov:
                 for j in absent_ov:
                     blocked[j] = True
@@ -3578,6 +3585,18 @@ def _implication_ground_with_est(theorems: Iterable[Theorem], subject: str,
     for t in theorems:
         conds = t.conditions
         if not conds:
+            if subject == "_r":
+                td = t.__dict__
+                g = td.get("_imp_ground_r")
+                if g is None:
+                    st = t.status
+                    status = st if st in ranks else weakest([st, weakest([])])
+                    lits = td.get("_imp_clause_r")
+                    if lits is None:
+                        lits = td["_imp_clause_r"] = tuple(("_r", p, v) for p, v in t.implication_clause())
+                    g = td["_imp_ground_r"] = (t.id, status, lits)
+                append(g)
+                continue
             st = t.status
             status = st if st in ranks else weakest([st, weakest([])])
         else:
@@ -3950,8 +3969,15 @@ class _LazyPhaseBlocked:
         blocked = list(self._base[key])
         if self._restated:
             deferred = self._deferred
-            for j, clause in self._restated.items():
-                blocked[j] = _phase_blocks(clause, threshold, phase, deferred)
+            ranks = STATUS_RANK
+            if phase:
+                for j, clause in self._restated.items():
+                    st = clause[1]
+                    blocked[j] = not (st in ranks and ranks[st] >= threshold)
+            else:
+                for j, clause in self._restated.items():
+                    st = clause[1]
+                    blocked[j] = not (st in ranks and ranks[st] >= threshold and clause[0] not in deferred)
         if self._absent:
             for j in self._absent:
                 blocked[j] = True
@@ -4022,6 +4048,12 @@ def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None
 _GROUNDINGS_KEPT = 512
 
 
+#: Process-wide base `TheoryTable` cache keyed by `(id(theorems), len(theorems), id(properties),
+#: len(properties), id(property_order), len(property_order))` so `dataclasses.replace(content)`
+#: clones the compiled Rust base table in ~0.3ms instead of rebuilding from 10k theorems.
+_THEORY_TABLE_BASE_CACHE: dict[tuple, tuple] = {}
+
+
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
     """``(table, property index)``: the theorems of the content numbered for the Rust kernel
     (``_query.TheoryTable``), kept in ``c._combine_cache``; with ``induced``, the table also has
@@ -4031,32 +4063,49 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
     key = ("table", len(c.theorems), len(c.properties))
     entry = c._combine_cache.get(key)
     if entry is None:
-        prop_index = {p: i for i, p in enumerate(c.properties)}
-        index = prop_index.setdefault  # a theorem of an invalid content may name an unknown property
-
-        def lits(clause: Iterable[Literal]) -> list[tuple[int, bool]]:
-            return [(index(p, len(prop_index)), v) for p, v in clause]
-
-        implications, transfers = [], []
-        for t in c.theorems.values():
-            if t.kind == "implication":
-                implications.append((t.id, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
-                                     lits(t.implication_clause())))
-            elif t.kind == "transfer":
-                transfers.append((
-                    t.id, t.operator, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
-                    [(bool(t.clause_conditions(cl)),
-                      [(0 if role == "result" else int(role[3:]), index(p, len(prop_index)), v)
-                       for role, p, v in cl])
-                     for cl in t.clauses],
-                ))
-        secondary = c.secondary_properties
-        position = {p: i for i, p in enumerate(c.property_order)}
-        table = _query.TheoryTable(
-            list(prop_index), [p in secondary for p in prop_index],
-            [position.get(p, len(position)) for p in prop_index], implications, transfers,
-            [t.id for t in c.theorems.values() if t.kind == "characterisation"],
+        base_key = (
+            id(c.theorems), len(c.theorems),
+            id(c.properties), len(c.properties),
+            id(c.property_order), len(c.property_order),
         )
+        hit = _THEORY_TABLE_BASE_CACHE.get(base_key)
+        if (hit is not None and hit[0] is c.theorems and hit[1] is c.properties
+                and hit[2] is c.property_order and hasattr(hit[3], "clone_base")):
+            table = hit[3].clone_base()
+            prop_index = hit[4]
+        else:
+            prop_index = {p: i for i, p in enumerate(c.properties)}
+            index = prop_index.setdefault  # a theorem of an invalid content may name an unknown property
+
+            def lits(clause: Iterable[Literal]) -> list[tuple[int, bool]]:
+                return [(index(p, len(prop_index)), v) for p, v in clause]
+
+            implications, transfers = [], []
+            for t in c.theorems.values():
+                if t.kind == "implication":
+                    implications.append((t.id, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
+                                         lits(t.implication_clause())))
+                elif t.kind == "transfer":
+                    transfers.append((
+                        t.id, t.operator, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
+                        [(bool(t.clause_conditions(cl)),
+                          [(0 if role == "result" else int(role[3:]), index(p, len(prop_index)), v)
+                           for role, p, v in cl])
+                         for cl in t.clauses],
+                    ))
+            secondary = c.secondary_properties
+            position = {p: i for i, p in enumerate(c.property_order)}
+            table = _query.TheoryTable(
+                list(prop_index), [p in secondary for p in prop_index],
+                [position.get(p, len(position)) for p in prop_index], implications, transfers,
+                [t.id for t in c.theorems.values() if t.kind == "characterisation"],
+            )
+            if len(c.theorems) >= 100 and hasattr(table, "clone_base"):
+                if len(_THEORY_TABLE_BASE_CACHE) >= 8:
+                    _THEORY_TABLE_BASE_CACHE.clear()
+                _THEORY_TABLE_BASE_CACHE[base_key] = (
+                    c.theorems, c.properties, c.property_order, table.clone_base(), prop_index
+                )
         entry = c._combine_cache[key] = [table, prop_index, None]
     table, prop_index, has_induced = entry
     if induced:
