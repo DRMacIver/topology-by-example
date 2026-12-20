@@ -46,6 +46,25 @@ def real_site_dir(tmp_path_factory):
     return directory
 
 
+@pytest.fixture(scope="session")
+def real_content():
+    """The real ``content/``, loaded once for the data tests of a process that only read it
+    (``tests/test_content_data.py`` and ``tests/test_sparse_study_data.py``, which ``_group``
+    sends to one worker): what one of them derives from it (the rows of the spaces, the values of
+    the recipes) is kept on the content and not derived again by the next."""
+    from topology_by_example.content import CONTENT_DIR, load_content
+
+    return load_content(CONTENT_DIR)
+
+
+@pytest.fixture(scope="session")
+def real_candidate_theory(real_content):
+    """``candidate_theory`` of the real content: the same for every study, so made once."""
+    from topology_by_example.sparse_studies import candidate_theory
+
+    return candidate_theory(real_content)
+
+
 @pytest.fixture
 def toy(tmp_path) -> Path:
     """A writable copy of the valid synthetic toy source (plus its bibliography)."""
@@ -68,10 +87,14 @@ def toy(tmp_path) -> Path:
 _SOLO = {
     "test_remaining.py::test_remaining_on_real_data",
 }
+#: files that share a group, hence a worker, with another: they read the same session fixture
+#: (``real_content``), and the second finds on it what the first derived
+_WITH = {
+    "test_sparse_study_data.py": "test_content_data.py",
+}
 #: groups started first, longest first, so that they do not end up queued behind short ones
 _HEAVY = (
     "test_site_data.py",
-    "test_sparse_study_data.py",
     "test_content_data.py",
     "test_remaining.py::test_remaining_on_real_data",
     "test_monograph_data.py",
@@ -84,7 +107,7 @@ def _group(nodeid: str) -> str:
     file = path.rsplit("/", 1)[-1]
     name = rest.split("[", 1)[0]
     local = f"{file}::{name}"
-    return local if local in _SOLO else file
+    return local if local in _SOLO else _WITH.get(file, file)
 
 
 def pytest_collection_modifyitems(config, items):

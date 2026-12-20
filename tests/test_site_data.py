@@ -2,6 +2,7 @@
 record has a page, the front page presents the studies and content/home.md, and each study's
 page agrees with the slice algorithm."""
 
+import functools
 import html as html_lib
 import json
 import os
@@ -11,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from topology_by_example import _query
-from topology_by_example.content import facts, iter_records, parse_expr
+from topology_by_example.content import facts, iter_records, no_collection, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
@@ -27,14 +28,25 @@ def built(real_site_dir):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
     scans what its pages load from the same parse of each page. The build is kept between runs
     and made again only when one of its inputs has changed."""
-    return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
-                      incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0")
+    # The builder turns the cyclic collector off while it makes its model, whose millions of
+    # objects are kept; here it stays off to the end of the build, where this process renders its
+    # share of the pages and writes the data beside the rendering processes (2.5 s of collections
+    # that free next to nothing, measured 2026-12-20).
+    with no_collection():
+        return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
+                          incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0")
 
 
 @pytest.fixture(scope="module")
 def content(built):
     """Everything in content/, as the builder loaded it (not a second load)."""
     return built.site.all
+
+
+@functools.cache
+def _family_page(path: Path) -> str:
+    """A family's page, read once for all its members (and for every test that reads them)."""
+    return path.read_text(encoding="utf-8")
 
 
 def space_html(built, sid: str) -> str:
@@ -44,7 +56,7 @@ def space_html(built, sid: str) -> str:
     sp = built.site.c.spaces[sid]
     if sp.family is None:
         return (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
-    html = (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
+    html = _family_page(built.out / "families" / f"{sp.family}.html")
     start = html.index(f'<section class="member" id="m-{sid}"')
     ends = [i for i in (html.find('<section class="member"', start + 1),
                         html.find('<section class="references" aria-labelledby="refs-h">', start),
@@ -407,12 +419,20 @@ def _ref_items(html: str) -> list[str] | None:
     return [html_lib.unescape(re.sub(r"<[^>]+>", "", li)) for li in re.findall(r"<li>(.*?)</li>", sec.group(1), re.S)]
 
 
+def _section_at(html: str, opening: str) -> str:
+    """The first section of ``html`` whose tag starts with ``opening``, to the first ``</section>``
+    after it (as ``re.search(opening + ".*?</section>", html, re.S)`` finds it)."""
+    start = html.index(opening)
+    return html[start:html.index("</section>", start + len(opening)) + len("</section>")]
+
+
 @pytest.mark.integration
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
              "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families"}
     checked = 0
+    spaces_seen = []
     content = built.site.c
     for rec in iter_records(content):
         kind = type(rec).__name__
@@ -421,6 +441,14 @@ def test_references_sections_match_record_references(built, content):
             continue  # shown with the proof or the result (below)
         if kind == "Space":
             html = space_html(built, rec.id)
+            # a value's references are shown with its proof (checked here, with the page in hand)
+            for pid, v in rec.values.items():
+                sec = _section_at(html, f'<section class="cell-detail" id="p-{pid}"')
+                assert sec.count('<div class="proof-refs">') == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+            for rid, r in rec.results.items():
+                sec = _section_at(html, f'<section class="result-detail" id="r-{rid}"')
+                assert sec.count('<div class="proof-refs">') == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+            spaces_seen.append(rec.id)
         elif kind == "Slice":
             html = (built.out / built.site.page_path("slice", rec.id)).read_text(encoding="utf-8")
         else:
@@ -436,17 +464,7 @@ def test_references_sections_match_record_references(built, content):
                 assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
         checked += 1
     assert checked > 10
-    # a value's references are shown with its proof
-    for sid, sp in content.spaces.items():
-        html = space_html(built, sid)
-        for pid, v in sp.values.items():
-            refs = record_references(v, ctx)
-            sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', html, re.S).group(0)
-            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, pid)
-        for rid, r in sp.results.items():
-            refs = record_references(r, ctx)
-            sec = re.search(rf'<section class="result-detail" id="r-{rid}".*?</section>', html, re.S).group(0)
-            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, rid)
+    assert sorted(spaces_seen) == sorted(content.spaces)  # every space's values and results were checked
 
 
 #: pages where Lean and the sources may be discussed: About, Bibliography, Errata, the Lean library,

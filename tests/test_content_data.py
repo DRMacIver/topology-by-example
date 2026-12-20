@@ -10,7 +10,6 @@ from topology_by_example.content import (
     book_claims,
     grid,
     grid_problems,
-    load_content,
     load_references,
     validate_content,
 )
@@ -27,8 +26,8 @@ pytestmark = pytest.mark.integration
 
 
 @pytest.fixture(scope="module")
-def content():
-    return load_content(CONTENT_DIR)
+def content(real_content):
+    return real_content
 
 
 @pytest.fixture(scope="module")
@@ -105,7 +104,7 @@ def test_grid_complete(cells):
 @pytest.mark.parametrize("slice_id", sorted(
     p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
 ))
-def test_slice_check(content, digest, slice_id):
+def test_slice_check(content, digest, real_candidate_theory, slice_id):
     s = content.slices[slice_id]
     rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
@@ -113,7 +112,8 @@ def test_slice_check(content, digest, slice_id):
         from topology_by_example.sparse_studies import enumerate_candidates
         # Independently of the cached manifest, compare the complete SAT projection
         # with the table whose signed recipes check_slice just replayed.
-        assert enumerate_candidates(content, s.properties, ambient=s.ambient) == s.sparse.manifest["candidate_patterns"]
+        assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=real_candidate_theory) \
+            == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)

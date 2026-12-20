@@ -4,9 +4,8 @@ import re
 from pathlib import Path
 import pytest
 import yaml
-from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
-from topology_by_example.sparse_studies import candidate_theory, selected_inventory, word
+from topology_by_example.sparse_studies import selected_inventory, word
 from topology_by_example.study_replay import no_collection, replay
 
 
@@ -16,12 +15,12 @@ STUDY = "connectedness-separation-covering"
 
 
 @pytest.fixture(scope="module")
-def sparse_content():
-    return load_content(CONTENT_DIR)
+def sparse_content(real_content):
+    return real_content
 
 
-def test_selected_witnesses_match_exact_candidate_projection(sparse_content):
-    theory = candidate_theory(sparse_content)  # the same for every study: made once
+def test_selected_witnesses_match_exact_candidate_projection(sparse_content, real_candidate_theory):
+    theory = real_candidate_theory  # the same for every study: made once
     with no_collection():  # (the replays keep millions of objects: see its docstring)
         for study in sparse_content.slices.values():
             if not study.sparse:
