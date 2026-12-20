@@ -120322,7 +120322,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 19 (Tkachenko), Unknown after Theorem 4.28(b), p. 538",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Tkachenko Problem 4.23(e) and Theorem 4.28.",
+      "status_notes": "Take the trivial Lindelöf P-group as the first factor. The separable Hausdorff group used for TBE-OP-0894 is pseudo-ℵ₁-compact since every member of a locally finite family of nonempty open sets meets a countable dense set, and only finitely many meet each point. The product is isomorphic to this second factor, which fails ℝ-factorizability.",
       "rank": 4186,
       "id": "TBE-OP-4192"
     },
