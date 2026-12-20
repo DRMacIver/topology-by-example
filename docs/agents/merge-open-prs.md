@@ -115,6 +115,14 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
    - **Monograph / journal metadata (`monograph.yaml`, `generated/meta.tex`, `paper.yaml`)**: keep the newer
      version and date from `main` (bump at most once for a merge to `main`; never alter existing release PDFs).
    - **Open-problem solution YAMLs**: apply the priority rules from Section 3.
+   - **Independent proofs with the same module name**: check that a new path is unused on
+     both branches and in the index before writing to it. Check the root for duplicate imports,
+     other callers for declaration collisions, and theorem pages for identical signed implications.
+   - **Concurrent bounds snapshots**: keep the complete published history as an unchanged prefix.
+     Append the incoming measurements in their original order even if captured earlier. Recompute
+     proposed credit from the new record low with `tools/scoring.py diff`, checking the intervening
+     commits for attribution. Preserve all awards already on main and explain any change to proposed
+     points in the PR.
 4. Commit any post-merge mechanical fixes as a separate, clearly described commit on the integration branch.
 
 ## 5. Push, open the unified PR, and cancel superseded CI runs

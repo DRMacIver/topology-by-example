@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6277
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op6277
+points: 120
+notes: >-
+  Delete two points from the nonseparable Boolean group. Then refine
+  its topology by allowing deletion of sets with finite projection to the
+  dense core. This preserves all homeomorphisms and destroys regularity.
+  Countable dense homogeneity holds vacuously.

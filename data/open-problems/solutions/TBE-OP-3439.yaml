@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3439
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.invariant"
+forcing_declaration: "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
+points: 30
+notes: >-
+  In the Miller model every metrizable homomorphic image of a free group on a
+  Menger space is Menger. Encode open covers of the Lindelöf Tychonoff space
+  of the other generators in a metrizable group. This excludes the proposed
+  pair in that model.

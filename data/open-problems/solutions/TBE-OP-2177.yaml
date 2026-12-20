@@ -1,16 +1,31 @@
 problem_id: TBE-OP-2177
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.GammaPair.not_additive_of_ch"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 30
-notes: >-
-  Under CH use the pair adapted from Miller, Tsaban and Zdomskyy, Theorems 3.2
-  and 4.2. The two γ-sets satisfy the finite selection principle for ω-covers.
-  Their union fails it because the square of the union contains their non-Menger
-  product as a closed subspace.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.GammaPair.not_additive_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH use the pair adapted from Miller, Tsaban and Zdomskyy, Theorems 3.2
+      and 4.2. The two γ-sets satisfy the finite selection principle for ω-covers.
+      Their union fails it because the square of the union contains their non-Menger
+      product as a closed subspace.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.additive"
+    forcing_declaration: "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
+    points: 30
+    notes: >-
+      In the Miller model finite products of metrizable Menger spaces are Menger.
+      Each finite power of a binary union is a finite union of mixed products.
+      Apply the finite-power characterization of finite ω-selection.

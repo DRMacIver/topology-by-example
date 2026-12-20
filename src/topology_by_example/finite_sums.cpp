@@ -1,6 +1,8 @@
-// Exact partial finite-sum counter. See finite_sums.py for the input and proof.
-// A term (requires, supplies) means a seed can be used when all its
-// requirements are selected. It then supplies the indicated coordinates.
+// Count certified finite sums. See finite_sums.py for the input and proof.
+// A term can supply its 1s if none of its requirements (1 or ?) are set to 0.
+// By default count exactly the outputs certified on all columns. With
+// --adaptive count leaves of a decision tree. Each path may forget different
+// columns, but two leaves certify opposite signs at their first divergence.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -111,21 +113,38 @@ void simplify(Terms& terms) {
     terms.resize(k);
 }
 
-int pivot(const Terms& terms, Set free) {
-    std::array<int, width> score{};
+template<bool adaptive>
+int pivot(const Terms& terms, const Set& free, const Set& needed) {
+    std::array<Count, width> score{}, supply{};
     for (auto& t : terms) {
         int weight = std::max(1, 100 / (t.requires_bits.size() + 1));
         t.requires_bits.each([&](int i) { score[i] += weight; });
-        t.supplies.each([&](int i) { score[i] += weight / 4; });
+        t.supplies.each([&](int i) {
+            if constexpr (adaptive) supply[i] += weight;
+            else score[i] += weight / 4;
+        });
     }
     int best = -1;
     free.each([&](int i) {
+        // The adaptive count depends on the tree. Near the leaves, favour
+        // actual suppliers over uncertain requirements. Every free bit
+        // occurs in some requirement, so the denominator is positive.
+        // Preserve column order on ties for reproducible counts.
+        if constexpr (adaptive) {
+            if (terms.size() >= 24)
+                score[i] += supply[i] / 4;
+            else if (needed.has(i))
+                score[i] = 1000 * supply[i] * supply[i] / score[i];
+            else
+                score[i] *= 1000;
+        }
         if (best < 0 || score[i] > score[best]) best = i;
     });
     if (best < 0) throw std::logic_error("no branch left");
     return best;
 }
 
+template<bool adaptive>
 struct Counter {
     std::unordered_map<State, Count, Hash> cache;
     std::size_t storage = 0;
@@ -156,18 +175,25 @@ struct Counter {
             }
             terms.resize(k);
             needed = needed - satisfied;
-            forbidden = needed - available;
-            if (!(forbidden - free).empty()) return 0;
+            Set missing = needed - available;
+            // A mandatory or previously selected bit cannot be forgotten.
+            if (!(missing - free).empty()) return 0;
+            // Every fully certified output has 0 on the missing free bits.
+            // In adaptive mode forget them instead of excluding terms that
+            // require them. The next pass projects requirements onto free.
+            forbidden = adaptive ? Set{} : missing;
             Set unused = free - (occurs | needed);
             spare += unused.size();
-            free = free - (forbidden | unused);
-            needed = needed - forbidden;
-            if (forbidden.empty() && satisfied.empty()) break;
+            free = free - (missing | unused);
+            needed = needed - missing;
+            if (missing.empty() && satisfied.empty()) break;
         }
         if (terms.empty()) return times(1, 1, spare);
         simplify(terms);
 
-        // Multiply disjoint components of the incidence graph.
+        // Multiply disjoint components of the incidence graph. The suppliers
+        // for either path cannot require a bit decided in the other component,
+        // so their union witnesses each pair of paths.
         Set group = terms.front().requires_bits | terms.front().supplies;
         Set previous;
         do {
@@ -194,8 +220,13 @@ struct Counter {
                 if (t.supplies.has(i)) common = common & t.requires_bits;
             forced = forced | common;
         });
-        if (!forced.empty())
+        if (!forced.empty()) {
+            // Fully certified outputs agree on 1 here. Forgetting these free
+            // bits preserves all their distinctions while removing the need
+            // for additional suppliers. The selected bits remain required.
+            if constexpr (adaptive) needed = needed - forced;
             return times(count(std::move(terms), needed, free - forced), 1, spare);
+        }
 
         // After pruning, the remaining free set is determined by the terms.
         Set occurs;
@@ -205,7 +236,7 @@ struct Counter {
         State key{needed, std::move(terms)};
         if (auto it = cache.find(key); it != cache.end()) return times(it->second, 1, spare);
         Set bit;
-        bit.add(pivot(key.terms, free));
+        bit.add(pivot<adaptive>(key.terms, free, needed));
         Count a = count(key.terms, needed - bit, free - bit, bit);
         Count b = count(key.terms, needed, free - bit);
         if (a + b < a) throw std::overflow_error("count too large");
@@ -221,19 +252,25 @@ struct Counter {
     }
 };
 
-// Read one or more matrices. The last column is a required marker if flagged.
-int main() {
-    int n, m, marker;
-    while (std::cin >> n >> m >> marker) {
-        if (n < 1 || n > width || m < 0 || (marker != 0 && marker != 1))
+// Read one or more matrices. Each of the final mandatory columns must be
+// supplied, possibly by different terms. They start selected in both modes.
+int main(int argc, char** argv) {
+    bool adaptive = argc == 2 && std::string(argv[1]) == "--adaptive";
+    if (argc != 1 && !adaptive) {
+        std::cerr << "usage: " << argv[0] << " [--adaptive]\n";
+        return 2;
+    }
+    int n, m, mandatory;
+    while (std::cin >> n >> m >> mandatory) {
+        if (n < 1 || n > width || m < 0 || mandatory < 0 || mandatory > 2 || mandatory > n)
             throw std::invalid_argument("bad dimensions");
         Set all, free;
         for (int i = 0; i < n; ++i) {
             all.add(i);
-            if (i < n - marker) free.add(i);
+            if (i < n - mandatory) free.add(i);
         }
         Terms terms;
-        bool omit_empty = !marker;
+        bool omit_empty = mandatory == 0;
         for (int k = 0; k < m; ++k) {
             std::string s;
             if (!(std::cin >> s) || int(s.size()) != n || s.find_first_not_of("01?") != s.npos)
@@ -247,7 +284,13 @@ int main() {
             terms.push_back(t);
         }
         try {
-            Count result = Counter{}.count(std::move(terms), all, free);
+            Count result = adaptive ? Counter<true>{}.count(std::move(terms), all, free)
+                                    : Counter<false>{}.count(std::move(terms), all, free);
+            // A positive decision (including a mandatory bit) guarantees a
+            // nonempty sum. Otherwise there is just one all-zero path. Unless
+            // the zero row witnesses it, discount it even if forgotten bits
+            // would allow a witness. Only unsupplied bits can be forgotten
+            // on that path, so this never loses a fully certified output.
             std::cout << result - omit_empty << std::endl;
         } catch (const std::overflow_error&) {
             // Request an arbitrary-precision recount of just this matrix.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11461
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.markovNormal"
+points: 10
+notes: >-
+  The upper Vietoris space of nonempty finite subsets of the indiscrete irrational
+  extension is ultraconnected, hence normal. It retains σ-relative compactness and failure
+  of σ-compactness.

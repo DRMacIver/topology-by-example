@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11393
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ConnectedAndConeWitnesses.upperRay"
+notes: >-
+  The upper rational ray is strongly locally homogeneous and Baire by the strong Choquet
+  property. It is T₀ but fails T₁, hence fails R₀.
+points: 10

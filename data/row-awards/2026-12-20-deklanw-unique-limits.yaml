@@ -1,0 +1,20 @@
+id: 2026-12-20-deklanw-unique-limits
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+scope: all
+base_snapshot: 2026-12-20-nested-sums-0d8be4f13
+head_snapshot: 2026-12-20-unique-limits-0fc013d3e
+delta_bits_mature: 0.035896518
+delta_bits_cooldown: 0.0
+points: 107
+commit: 0fc013d3e
+notes: >-
+  Three criteria for well-filteredness in spaces with unique sequential limits
+  use countable dimension, G-delta points or subparacompactness. Together
+  they exclude 166,025,861,159,291,758 ZFC profiles and 52,850,268,126,857,002
+  profiles from the consistency upper bound across the same 312 properties.
+  Recomputing the constructive bounds yields 7,434 more ZFC profiles and
+  1,536 fewer profiles for the consistency bound.

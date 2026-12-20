@@ -16,7 +16,6 @@ combinations:
   - [torsion-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~compact, connected]
   - [torsion-homeomorphism-group, finitely-many-orbits, ~open-orbits, metrizable]
   - [~abelian-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, ~uniquely-homogeneous, finitely-many-orbits, countable-dense-homogeneous, t1, ~compact, connected]
-  - [torsion-homeomorphism-group, countable-dense-homogeneous, admits-topological-group-structure, ~metrizable]
   - [torsion-homeomorphism-group, ~finitely-many-orbits, open-orbits, metrizable]
   - [~abelian-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, uniquely-homogeneous, countable-dense-homogeneous, t2]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
@@ -126,16 +125,6 @@ Adding a finite group to a Boolean translation action is one possible source of 
 Taking an ordinary product with a finite discrete space would disconnect the example. The
 extra group needs to act within the connected space and the compact-open operations must
 remain continuous.
-
-### A nonmetrizable periodic group example with dense set matching
-
-Is there a $T_0$ space that has only homeomorphisms of finite order, is countable dense
-homogeneous, admits a compatible topological group structure, and is nonmetrizable?
-
-Any compatible group structure gives left and right translations, so the underlying group
-must itself be periodic. Taking a large product of finite groups introduces infinite-order
-coordinate permutations. It is necessary to constrain the full homeomorphism group, even
-when the space is nonseparable.
 
 ### Infinitely many open orbits in a periodic metric action
 

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11442
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FanCorollaries.injectiveStar"
+points: 10
+notes: >-
+  The exceptional star has embedded arcs, hence injective paths. It admits a winning
+  strategy in the single-choice compact-cover game and no Markov strategy in the
+  finite-choice game.

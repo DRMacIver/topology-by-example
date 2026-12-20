@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3032
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.tau_of_miller"
+forcing_declaration: "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
+points: 30
+notes: >-
+  The actual implication asks for selection from τ-covers assuming selection
+  from γ-covers. Under Menger productivity the hypothesis gives Menger and
+  then finite ω-selection. Every open τ-cover is an ω-cover. This gives one
+  consistency direction.

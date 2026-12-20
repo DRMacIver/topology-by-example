@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11475
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DoubleDescending.op11475"
+points: 10
+notes: >-
+  Multiply the descending circles by an indiscrete pair. The product has no nonempty closed
+  discrete subset. It retains the local contractions, while a simply connected
+  neighbourhood would project to one in the original space.

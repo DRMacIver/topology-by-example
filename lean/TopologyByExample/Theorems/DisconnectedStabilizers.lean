@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Deklan Webster
 -/
 module
 
@@ -18,7 +18,8 @@ each orbit at most once. If the orbit of the point crosses a clopen partition,
 the whole homeomorphism group has at most two elements.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. Codex factored out the bound on the group order under the direction
+of Deklan Webster.
 -/
 
 public section
@@ -157,6 +158,25 @@ private theorem finite_of_two {g : X ≃ₜ X} (h : ∀ e : X ≃ₜ X, e = Home
   have hs : (univ : Set (X ≃ₜ X)) ⊆ {Homeomorph.refl X, g} := fun e _ ↦ h e
   exact ⟨finite_univ_iff.mp (((finite_singleton g).insert _).subset hs)⟩
 
+/-- A trivial stabilizer and a fixed-point-free map on a disconnected space
+leave at most two possible homeomorphisms. -/
+theorem atMostTwo_of_not_hfpp (hd : ¬ PreconnectedSpace X)
+    (hf : ¬ HomeomorphismFixedPointProperty X)
+    (hn : ¬ ∃ e : X ≃ₜ X, e x = x ∧ e ≠ Homeomorph.refl X) :
+    ∃ g : X ≃ₜ X, ∀ e : X ≃ₜ X, e = Homeomorph.refl X ∨ e = g := by
+  have hx := injective_of_trivial hn
+  obtain ⟨U, hu, hxu, y, hy⟩ := away hd x
+  by_cases hm : ∃ g : X ≃ₜ X, g x ∈ U
+  · obtain ⟨g, hg⟩ := hm
+    exact ⟨g, two_of_crossing hx hu hxu hg⟩
+  exfalso
+  apply hf
+  constructor
+  intro e
+  have h (f : X ≃ₜ X) : ∀ z ∈ U, f z ∈ U :=
+    (crossing hx hu hxu f).resolve_right fun hf ↦ hm ⟨f.symm, hf.1⟩
+  exact ⟨y, restricted hx hu hxu e (h e) (h e.symm) y hy⟩
+
 /-- If a disconnected space admits a fixed-point-free homeomorphism and has
 an infinite homeomorphism group, every point stabilizer is nontrivial. -/
 theorem of_not_hfpp (hd : ¬ PreconnectedSpace X)
@@ -164,17 +184,8 @@ theorem of_not_hfpp (hd : ¬ PreconnectedSpace X)
     ∀ x : X, ∃ e : X ≃ₜ X, e x = x ∧ e ≠ Homeomorph.refl X := by
   intro x
   by_contra hn
-  have hx := injective_of_trivial hn
-  obtain ⟨U, hu, hxu, y, hy⟩ := away hd x
-  by_cases hm : ∃ g : X ≃ₜ X, g x ∈ U
-  · obtain ⟨g, hg⟩ := hm
-    exact hi (finite_of_two (two_of_crossing hx hu hxu hg))
-  apply hf
-  constructor
-  intro e
-  have h (f : X ≃ₜ X) : ∀ z ∈ U, f z ∈ U :=
-    (crossing hx hu hxu f).resolve_right fun hf ↦ hm ⟨f.symm, hf.1⟩
-  exact ⟨y, restricted hx hu hxu e (h e) (h e.symm) y hy⟩
+  obtain ⟨_, hg⟩ := atMostTwo_of_not_hfpp hd hf hn
+  exact hi (finite_of_two hg)
 
 /-- An infinite homeomorphism group on a totally separated space has a
 nontrivial stabilizer at every point. -/

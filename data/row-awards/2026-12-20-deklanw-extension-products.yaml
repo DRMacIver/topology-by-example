@@ -1,0 +1,19 @@
+id: 2026-12-20-deklanw-extension-products
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+scope: all
+base_snapshot: 2026-12-20-fan-selection-7bf03eb1a
+head_snapshot: 2026-12-20-extension-products-1c0d31a10
+delta_bits_mature: 0.132921883
+delta_bits_cooldown: 0.0
+points: 398
+commit: 1c0d31a10
+notes: >-
+  This computational improvement uses existing verified transfer rules
+  for products and extensions of named spaces. It adds
+  12,316,963,219 distinct profiles to the ZFC lower bound and
+  15,561,900,751 to the consistency lower bound. Both upper bounds
+  are unchanged.

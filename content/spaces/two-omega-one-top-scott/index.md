@@ -12,7 +12,7 @@ forms:
 ## Definition
 
 The poset consisting of two incomparable copies of the first uncountable ordinal $\omega_1$
-below a single maximum element $\top$, equipped with its Scott topology.
+below a single maximum element $\top$, equipped with its [Scott topology](../../glossary/scott-topology.md).
 
 ## Description
 

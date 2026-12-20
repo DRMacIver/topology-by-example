@@ -54,3 +54,23 @@ def test_auxiliary_purity_is_recomputed_under_each_guard():
     th = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)},
                    ((37, -38), (38, 1)), {("a",): ((-37,), (38, 2))})
     assert th.count_all_conditional_union(proj)[0] == 2**34
+
+
+def test_operator_can_use_checked_output_constraint(monkeypatch):
+    from topology_by_example.profile_dag import extract_theory_cnf
+
+    # If p holds at the input, q holds at the output. Exclude p only when
+    # the independently checked clause rules out q.
+    monkeypatch.setattr(clauses, "_INPUTS", "op p\nop ~p")
+    op = SimpleNamespace(lean="F X", arity=1, stub=False)
+    transfer = SimpleNamespace(kind="transfer", status="lean", axioms=(), operator="op",
+                               rule=None, conditions=(),
+                               clauses=((("arg1", "p", False), ("result", "q", True)),))
+    c = SimpleNamespace(root=clauses.CONTENT_DIR, properties={"p": None, "q": None},
+                        operators={"op": op}, theorems={"transfer": transfer})
+    monkeypatch.setattr(clauses, "by_cases", lambda *_: ())
+    monkeypatch.setattr(clauses, "checked_clauses", lambda *_: ())
+    assert not extract_theory_cnf(c, include_induced=False).zfc_clauses
+    monkeypatch.setattr(clauses, "checked_clauses", lambda *_: ((-2,),))
+    assert set(extract_theory_cnf(c, include_induced=False).zfc_clauses) == {(-2,), (-1,)}
+    assert not extract_theory_cnf(c, include_induced=False, include_reuse=False).zfc_clauses

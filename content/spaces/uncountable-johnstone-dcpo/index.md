@@ -12,7 +12,7 @@ forms:
 ---
 ## Definition
 
-An $\omega_1$-indexed variant of Johnstone's directed-complete partial order consisting of pairs $(\alpha, \beta)$ and top elements $(\alpha, \infty)$ for $\alpha, \beta < \omega_1$, endowed with its Scott topology.
+An $\omega_1$-indexed variant of Johnstone's [directed-complete partial order](../../glossary/dcpo.md) consisting of pairs $(\alpha, \beta)$ and top elements $(\alpha, \infty)$ for $\alpha, \beta < \omega_1$, endowed with its [Scott topology](../../glossary/scott-topology.md).
 
 ## Description
 

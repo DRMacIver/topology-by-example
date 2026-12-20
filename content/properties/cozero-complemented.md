@@ -15,7 +15,7 @@ forms:
 ---
 ## Definition
 
-A *cozero set* in $X$ is a set $\{x \in X : f(x) \ne 0\}$ for some
+A *[cozero set](../glossary/zero-and-cozero-sets.md)* in $X$ is a set $\{x \in X : f(x) \ne 0\}$ for some
 continuous $f : X \to \mathbb{R}$. A space $X$ is **cozero complemented**
 if for every cozero set $U$ there is a cozero set $V$ disjoint from $U$
 such that $U \cup V$ is dense in $X$.

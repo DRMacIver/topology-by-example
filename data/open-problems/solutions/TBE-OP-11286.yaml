@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11286
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.separableStrategic"
+points: 10
+notes: >-
+  Adjoin a point with cocountable neighbourhoods to a Bernstein set. The strategy covers
+  the countable remainder. An uncountable trace contains a sequence converging in the line
+  to a point outside the Bernstein set, preventing relative compactness.

@@ -173,10 +173,28 @@ PROBLEM_LEAN_KEYS = frozenset({"declaration", "statement"})
 HOME_FILE = "home.md"
 HOME_KEYS = frozenset({"featured"})
 FEATURED_KEYS = frozenset({"link", "title", "blurb"})
+#: Standalone glossary concepts (``content/glossary/<id>.md``): mathematical definitions that are
+#: not properties, spaces, families, constructions, cardinal functions or axioms.
+GLOSSARY_DIR = "glossary"
+GLOSSARY_KEYS = frozenset({"name", "aliases", "topics", "summary", "references"})
+#: Canonical topic facets for the glossary (slug -> reader-facing label, in display order).
+GLOSSARY_TOPICS: tuple[tuple[str, str], ...] = (
+    ("basics", "Foundations & general topology"),
+    ("separation", "Separation & normality"),
+    ("compactness", "Compactness & covering"),
+    ("countability", "Countability & convergence"),
+    ("connectedness", "Connectedness & continua"),
+    ("metric-and-polish", "Metric, Polish & completeness"),
+    ("order-and-domain", "Order & domain theory"),
+    ("algebraic-and-finite", "Algebraic topology & finite spaces"),
+    ("symmetry-and-groups", "Symmetry, homeomorphisms & groups"),
+    ("set-theory-and-cardinals", "Set theory & cardinal functions"),
+)
+GLOSSARY_TOPIC_IDS = frozenset(slug for slug, _ in GLOSSARY_TOPICS)
 #: what a featured item may link to, as a path relative to content/ (as in a body link): a page
 #: of a record, a value of a space, or a result about a space
 FEATURED_LINK_RE = re.compile(
-    r"^(?:(?:properties|theorems|operators|axioms|slices|problems)/[a-z0-9-]+\.md"
+    r"^(?:(?:properties|theorems|operators|axioms|slices|problems|glossary)/[a-z0-9-]+\.md"
     r"|spaces/[a-z0-9-]+/(?:index|[a-z0-9-]+|results/[a-z0-9-]+)\.md)$")
 #: Where an open problem comes from: the literature (cited in ``references``) or this project.
 PROBLEM_ORIGINS = ("literature", "here")
@@ -837,6 +855,22 @@ class Problem:
 
 
 @dataclass
+class GlossaryEntry:
+    """A standalone glossary concept (``content/glossary/<id>.md``): a mathematical concept defined
+    on its own page because it is not already a property, space, family, construction, cardinal
+    function or axiom."""
+
+    id: str
+    name: str
+    aliases: tuple[str, ...]
+    topics: tuple[str, ...]
+    summary: str
+    body: str
+    path: Path
+    references: tuple[Reference, ...] = ()
+
+
+@dataclass
 class Featured:
     """An item the front page features: a link to a page (``link``, relative to content/, as in a
     body link), its link text (``title``) and a sentence about it (``blurb``); both may carry TeX."""
@@ -952,6 +986,8 @@ class Content:
     families: dict[str, Family] = field(default_factory=dict)
     #: Existential constructions used by the external profile counters.
     profile_families: dict[str, ProfileFamily] = field(default_factory=dict)
+    #: standalone glossary concepts (``content/glossary/``)
+    glossary: dict[str, GlossaryEntry] = field(default_factory=dict)
     #: cache of :func:`induced_clauses`
     _induced: list | None = field(default=None, init=False, repr=False, compare=False)
     #: cache of grounded clause graphs & occurrence tables for :func:`_combine`
@@ -1536,6 +1572,18 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
             _str(meta, "realise"), body, path,
         )
 
+    def gloss(gid, meta, body, path):
+        _check_keys(meta, GLOSSARY_KEYS)
+        topics = _str_list(meta, "topics")
+        if not topics:
+            raise _Bad("'topics' must be a non-empty list of glossary topic slugs")
+        if len(set(topics)) != len(topics):
+            raise _Bad("'topics' lists a topic twice")
+        c.glossary[gid] = GlossaryEntry(
+            gid, _str(meta, "name"), _str_list(meta, "aliases"), topics,
+            _str(meta, "summary"), body, path, _references(meta),
+        )
+
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
     _load_dir(root, "axioms", c, ax)
@@ -1543,6 +1591,7 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     _load_dir(root, "theorems", c, thm)
     _load_dir(root, "slices", c, sl)
     _load_dir(root, "problems", c, prob)
+    _load_dir(root, GLOSSARY_DIR, c, gloss)
     _load_conditions(c)
     _load_consistency(c)
     _load_property_order(c)
@@ -3594,14 +3643,14 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),
-                        ("problem", c.open_problems), ("family", c.families)):
+                        ("problem", c.open_problems), ("family", c.families), ("glossary", c.glossary)):
         for i in table:
             if not ID_RE.match(i):
                 problems.append(f"{kind} id {i!r} is not a kebab-case slug")
     all_ids: dict[str, str] = {}
     for kind, table in (("property", c.properties), ("space", c.spaces), ("theorem", c.theorems),
                         ("operator", c.operators), ("axiom", c.axioms), ("slice", c.slices),
-                        ("problem", c.open_problems), ("family", c.families)):
+                        ("problem", c.open_problems), ("family", c.families), ("glossary", c.glossary)):
         for i in table:
             if i in all_ids:
                 problems.append(f"id {i!r} is used by both a {all_ids[i]} and a {kind}")
@@ -4095,6 +4144,20 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             if "\n" in x.statement:
                 problems.append(f"{where}: the statement of {x.declaration} is one sentence on one line")
 
+    # glossary concepts
+    for gid, g in c.glossary.items():
+        where = rel(g.path)
+        for topic in g.topics:
+            if topic not in GLOSSARY_TOPIC_IDS:
+                problems.append(f"{where}: unknown glossary topic {topic!r} "
+                                f"(expected one of {', '.join(sorted(GLOSSARY_TOPIC_IDS))})")
+        if not g.summary.strip():
+            problems.append(f"{where}: glossary 'summary' must be non-empty")
+        if "\n" in g.summary.strip():
+            problems.append(f"{where}: glossary 'summary' must be a single line")
+        if not g.body.strip():
+            problems.append(f"{where}: glossary entry must have a non-empty body")
+
     # the front page's featured items: each links to a page of the content, once
     if c.home is not None:
         seen: set[str] = set()
@@ -4434,9 +4497,10 @@ def axiom_uses(c: Content, aid: str) -> dict[str, list]:
 
 
 def iter_records(c: Content) -> Iterable[Any]:
-    """Every record of the content: properties, operators, axioms, theorems, slices, spaces, their
-    value files and their results (each has ``body``, ``path`` and ``references``)."""
-    for table in (c.properties, c.operators, c.axioms, c.theorems, c.slices, c.open_problems):
+    """Every record of the content: properties, operators, axioms, theorems, slices, open problems,
+    glossary entries, spaces (their value files and results) and families (their values and results);
+    each has ``body``, ``path`` and ``references``."""
+    for table in (c.properties, c.operators, c.axioms, c.theorems, c.slices, c.open_problems, c.glossary):
         yield from table.values()
     for sp in c.spaces.values():
         yield sp

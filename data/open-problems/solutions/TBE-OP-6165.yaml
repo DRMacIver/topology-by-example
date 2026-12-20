@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6165
+resolution: equivalent
+equivalent_to: TBE-OP-6164
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CofiniteBaireProfiles.op6165_iff_op6164"
+notes: >-
+  Adjoin a countably infinite or uncountable set meeting each nonempty open set
+  in a cofinite subset. Its size determines the Baire property. Compactness of
+  a subset is equivalent to compactness of its trace on the original closed
+  subspace, so the extension remains compact.
+points: 120

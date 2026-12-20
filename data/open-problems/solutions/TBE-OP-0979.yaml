@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0979
+resolution: equivalent
+equivalent_to: TBE-OP-0733
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparationEquivalences.countablyTightCClosed_iff
+points: 60
+notes: >-
+  Regularity and T₁ together give T₃. Both formulations ask whether it is
+  consistent that every countably compact subspace of a countably tight
+  T₃ space is closed.

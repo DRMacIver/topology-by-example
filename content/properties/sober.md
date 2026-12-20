@@ -15,7 +15,7 @@ forms:
 ---
 ## Definition
 
-A nonempty closed subset $F$ of a topological space $X$ is *irreducible* if it cannot be written as the union of two proper closed subsets of $F$. A point $x \in F$ is a *generic point* of $F$ if $F = \overline{\{x\}}$.
+A nonempty closed subset $F$ of a topological space $X$ is *[irreducible](../glossary/irreducible-closed-set.md)* if it cannot be written as the union of two proper closed subsets of $F$. A point $x \in F$ is a *[generic point](../glossary/irreducible-closed-set.md)* of $F$ if $F = \overline{\{x\}}$.
 
 A space $X$ is **sober** if every nonempty irreducible closed subset of $X$ has a unique generic point.
 

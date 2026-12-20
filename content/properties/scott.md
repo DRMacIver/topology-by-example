@@ -13,10 +13,10 @@ forms:
 ---
 ## Definition
 
-In a topological space $X$ with specialisation preorder $x \le_\tau y \iff x \in \overline{\{y\}}$, a subset $U \subseteq X$ is *Scott-open* if it is upward-closed under $\le_\tau$ and meets every nonempty directed subset $D \subseteq X$ that has a least upper bound $s$ in $(X, \le_\tau)$ with $s \in U$.
+In a topological space $X$ with [specialisation preorder](../glossary/specialisation-preorder.md) $x \le_\tau y \iff x \in \overline{\{y\}}$, a subset $U \subseteq X$ is *[Scott-open](../glossary/scott-topology.md)* if it is upward-closed under $\le_\tau$ and meets every nonempty directed subset $D \subseteq X$ that has a least upper bound $s$ in $(X, \le_\tau)$ with $s \in U$.
 
 A space $X$ **has the Scott topology** if its open subsets are precisely the Scott-open subsets of $(X, \le_\tau)$.
 
 ## Conventions
 
-Some authors reserve the phrase "Scott space" for a directed-complete partial order equipped with its Scott topology, which corresponds here to having the Scott topology and being a [$d$-space](d-space.md).
+Some authors reserve the phrase "Scott space" for a [directed-complete partial order](../glossary/dcpo.md) equipped with its [Scott topology](../glossary/scott-topology.md), which corresponds here to having the Scott topology and being a [$d$-space](d-space.md).

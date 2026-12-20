@@ -13,6 +13,8 @@ import TopologyByExample.Theorems.NoetherianDispersion
 import TopologyByExample.Theorems.ForcingBaseTwin092
 import Mathlib.Topology.Sets.VietorisTopology
 import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Light factorization under a countability condition
@@ -37,16 +39,35 @@ universe u v
 
 variable {X : Type v} [TopologicalSpace X]
 
-/-- Compact sets whose points cannot be separated by disjoint ambient opens
-are countable. -/
-def CountableContacts (X : Type*) [TopologicalSpace X] : Prop :=
+/-- A compact set is countable whenever each nonempty finite family of ambient
+opens meeting the set has a common point. -/
+@[expose] def CountableContacts (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ B : Set X, IsCompact B →
-    (∀ U V : Set X, IsOpen U → IsOpen V → (B ∩ U).Nonempty → (B ∩ V).Nonempty →
-      (U ∩ V).Nonempty) → B.Countable
+    (∀ n : ℕ, ∀ U : Fin (n + 1) → Set X, (∀ i, IsOpen (U i)) →
+      (∀ i, (B ∩ U i).Nonempty) → ∃ z, ∀ i, z ∈ U i) → B.Countable
+
+private theorem contacts_of_pairs
+    (h : ∀ B : Set X, IsCompact B →
+      (∀ U V : Set X, IsOpen U → IsOpen V → (B ∩ U).Nonempty → (B ∩ V).Nonempty →
+        (U ∩ V).Nonempty) → B.Countable) : CountableContacts X := by
+  intro B hb he
+  apply h B hb
+  intro U V hu hv hm hn
+  have ho (i : Fin 2) : IsOpen (![U, V] i) := by
+    fin_cases i
+    · exact hu
+    · exact hv
+  have hh (i : Fin 2) : (B ∩ ![U, V] i).Nonempty := by
+    fin_cases i
+    · exact hm
+    · exact hn
+  obtain ⟨z, hz⟩ := he 1 _ ho hh
+  exact ⟨z, hz 0, hz 1⟩
 
 /-- Each Hausdorff chart contains at most one point of the compact set. -/
 theorem contacts_of_locallyHausdorff [LocallyHausdorffSpace X] : CountableContacts X := by
   classical
+  apply contacts_of_pairs
   intro B hb he
   choose U hu ht using LocallyHausdorffSpace.out (X := X)
   let V (x : X) := interior (U x)
@@ -137,7 +158,7 @@ theorem countable_of_contact {B : Set X}
 /-- Under hereditary paracompactness and countable dispersion even the unrestricted
 sets of pairwise nonseparable points are countable. -/
 theorem contacts_of_dispersion : CountableContacts X :=
-  fun _ _ h ↦ countable_of_contact h
+  contacts_of_pairs fun _ _ h ↦ countable_of_contact h
 
 end HereditarilyParacompact
 
@@ -183,15 +204,21 @@ private theorem closed_pieces (h : CountableContacts X) (f : C(A, X)) :
     (f '' (H : Set A)).Subsingleton}) (fun _ h ↦ h.1) hk
   refine ⟨hc, ?_⟩
   have hct : (f '' (K : Set A)).Countable := by
-    refine h _ (K.isCompact.image f.continuous) fun U V ho hp hu hv ↦ ?_
-    obtain ⟨_, ⟨x, hx, rfl⟩, hfx⟩ := hu
-    obtain ⟨_, ⟨y, hy, rfl⟩, hfy⟩ := hv
-    obtain ⟨H, ⟨⟨a, ha, ha'⟩, ⟨b, hb, hb'⟩⟩, -, hH⟩ := mem_closure_iff.mp hk _
-      ((Compacts.isOpen_inter_nonempty_of_isOpen (ho.preimage f.continuous)).inter
-        (Compacts.isOpen_inter_nonempty_of_isOpen (hp.preimage f.continuous)))
-      ⟨⟨x, hx, hfx⟩, ⟨y, hy, hfy⟩⟩
-    have e : f a = f b := hH (mem_image_of_mem f ha) (mem_image_of_mem f hb)
-    exact ⟨f b, e ▸ (show f a ∈ U from ha'), hb'⟩
+    refine h _ (K.isCompact.image f.continuous) fun n U ho hu ↦ ?_
+    let V (i : Fin (n + 1)) := {H : Compacts A | ((H : Set A) ∩ f ⁻¹' U i).Nonempty}
+    have hv (i) : IsOpen (V i) :=
+      Compacts.isOpen_inter_nonempty_of_isOpen ((ho i).preimage f.continuous)
+    have hm : K ∈ ⋂ i, V i := by
+      apply mem_iInter.mpr
+      intro i
+      obtain ⟨_, ⟨x, hx, rfl⟩, hfx⟩ := hu i
+      exact ⟨x, hx, hfx⟩
+    obtain ⟨H, hH, -, hf⟩ := mem_closure_iff.mp hk _ (isOpen_iInter_of_finite hv) hm
+    obtain ⟨a, ha, -⟩ := mem_iInter.mp hH 0
+    refine ⟨f a, fun i ↦ ?_⟩
+    obtain ⟨b, hb, hbi⟩ := mem_iInter.mp hH i
+    rw [hf (mem_image_of_mem f ha) (mem_image_of_mem f hb)]
+    exact hbi
   let B := f '' (K : Set A)
   have : Countable B := hct.to_subtype
   let F (y : B) := f ⁻¹' {y.val}

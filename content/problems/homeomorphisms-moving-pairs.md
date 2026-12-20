@@ -6,17 +6,13 @@ literature_search: "The monograph identifies a published example for homogeneity
 studies: [homeomorphism-groups]
 properties: [t0, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, strongly-2-homogeneous, uniquely-homogeneous, open-orbits, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, admits-topological-group-structure, t2, compact, connected, metrizable]
 combinations:
-  - [~countable-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous]
-  - [torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, t2]
   - [strongly-2-homogeneous, ~homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, connected]
   - [homogeneous, ~bihomogeneous, t2, compact]
   - [compact-open-homeo-group, ~strongly-2-homogeneous, ~uniquely-homogeneous, open-orbits, ~compact, connected, metrizable]
-  - [strongly-2-homogeneous, ~countable-dense-homogeneous, ~admits-topological-group-structure, ~connected]
   - [~torsion-homeomorphism-group, compact-open-homeo-group, strongly-2-homogeneous, ~t2, ~compact]
   - [countable-homeomorphism-group, ~torsion-homeomorphism-group, strongly-2-homogeneous, ~compact]
   - [strongly-2-homogeneous, ~admits-topological-group-structure, ~connected, metrizable]
   - [countable-homeomorphism-group, ~bihomogeneous, ~uniquely-homogeneous, open-orbits, compact, connected]
-  - [strongly-2-homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, ~connected]
   - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-2-homogeneous, admits-topological-group-structure, ~compact, connected]
   - [strongly-2-homogeneous, ~countable-dense-homogeneous, compact, ~connected]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
@@ -27,26 +23,6 @@ references:
 ## Statement
 
 Each question asks for a single space satisfying all the conditions given.
-
-### Uncountably many maps and double transitivity without either local motions or dense set matching
-
-Is there a $T_0$ space that has uncountably many homeomorphisms, is strongly
-$2$-homogeneous, is not strongly locally homogeneous, and is not countable dense
-homogeneous?
-
-The real affine plane with lines declared closed suggests a doubly transitive group. If the
-topology determines those lines, a homeomorphism fixing a frame must be trivial. Failure of
-dense set matching would require countable dense sets whose incidence patterns cannot be
-matched.
-
-### Periodic doubly transitive Hausdorff spaces without local motions
-
-Is there a $T_0$ space that has only homeomorphisms of finite order, is strongly
-$2$-homogeneous, is not strongly locally homogeneous, and is Hausdorff?
-
-A sharply transitive Boolean action cannot move a second point after fixing the first.
-Enlarging it by all linear automorphisms introduces elements of infinite order. One needs
-periodic point stabilisers that are still transitive on the complement.
 
 ### Connected double transitivity with a derangement and dense set matching but no local motions
 
@@ -77,15 +53,6 @@ homeomorphism orbits open, is noncompact, is connected, and is metrizable?
 An incidence structure preserved by every homeomorphism could distinguish pairs. Taking
 lines as closed sets in an affine plane usually gives a non-Hausdorff topology. Supported
 motions would give double transitivity if every puncture were connected.
-
-### Double transitivity without dense set matching or a group law in a disconnected space
-
-Is there a $T_0$ space that is strongly $2$-homogeneous, is not countable dense homogeneous,
-admits no compatible topological group structure, and is disconnected?
-
-The rationals admit a group law. The long rational ray avoids a compatible group law but
-lacks a countable dense subset. One must distinguish two countable dense sets while
-retaining enough symmetry to carry any ordered pair of distinct points to any other.
 
 ### Infinite order and a topological homeomorphism group in a noncompact doubly transitive space
 
@@ -125,15 +92,6 @@ Connectedness and open orbits force homogeneity. A countably infinite compact Ha
 space would have an isolated point by the Baire theorem and homogeneity would force
 discreteness. Coarser incidence topologies can constrain permutations but may allow every
 interchange.
-
-### Double transitivity with fixed points but without supported local motions
-
-Is there a $T_0$ space that is strongly $2$-homogeneous, has the homeomorphism fixed-point
-property, is not strongly locally homogeneous, and is disconnected?
-
-Pairwise clopen separation follows from disconnectedness. A clopen base would permit
-supported exchanges. The long rational ray has the fixed-point behaviour, but its clopen
-base makes it too locally homogeneous.
 
 ### A connected noncompact group without double transitivity and with continuous compact-open operations
 

@@ -1,0 +1,17 @@
+id: 2026-12-20-drmaciver-covering-and-orbit-bounds
+date: "2026-12-20"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-2019-ebde05c0c
+head_snapshot: 2026-12-20-0732-803534c4f
+delta_bits_mature: 0.529668
+delta_bits_cooldown: 0.0
+points: 1589
+commit: 803534c4f
+pr: 1349
+notes: >-
+  The interval covers the covering examples, point stabilizer and orbit
+  bounds, compact probes and selection results in #1349. David R. MacIver
+  directed all changes to the mathematical inputs over these 312 properties.
