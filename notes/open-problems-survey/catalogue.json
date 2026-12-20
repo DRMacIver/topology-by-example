@@ -3,29 +3,29 @@
   "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11521,
-  "total_modules": 67,
+  "total_problems": 11523,
+  "total_modules": 68,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 941,
-      "B": 5487,
+      "B": 5489,
       "C": 4997
     },
     "by_logical_type": {
       "Type C (Consistency)": 880,
-      "Type A (ZFC)": 10528,
+      "Type A (ZFC)": 10530,
       "Type B (Conditional)": 113
     },
     "by_provenance": {
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 316
+      "classification": 318
     },
     "by_wave": {
-      "Core": 7321,
+      "Core": 7323,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1298
+        "count": 1300
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -408,6 +408,11 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
         "count": 4
+      },
+      "AlphaImplications": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+        "count": 2
       }
     }
   },
@@ -329761,6 +329766,68 @@
       "difficulty_reason": "Nonconstant paths would force path connectedness on every full subspace. Convergence of a sequence to all points does not by itself give simultaneous convergence of connecting paths, as required for the contraction by distance to a closed set.",
       "literature_search": "The search recorded in the problem on fundamental groups in Toronto spaces found separation and cardinality results. A further check of the local survey and π-Base implications found no resolution of this question.",
       "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.AlphaImplications.halfOne",
+      "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/AlphaImplications.lean",
+      "lean_line": 25,
+      "wave": "Core",
+      "title": "From α₁.₅ to α₁",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does every α₁.₅ space satisfy α₁? In α₁.₅ the input converging sets must be pairwise disjoint.",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "CH implies the negation, with a certificate for CH. The consistency of the implication would establish independence.",
+      "status_notes": "The CH matrix refutes the implication. The remaining task includes formalising the positive consistency direction. The index reports consistency of every Fréchet α₂ space being α₁. Alpha.frechet_test_iff reduces the universal assertion to countable Hausdorff Fréchet–Urysohn spaces. Since α₁.₅ implies α₂, a positive model for TBE-OP-11573 would also work here.",
+      "rank": 11525,
+      "id": "TBE-OP-11572",
+      "difficulty": "D4",
+      "difficulty_reason": "The known negative example uses countable initial segments of a CH enumeration. The positive consistency route through α₂ requires transferring a statement about all convergent families in a forcing extension.",
+      "literature_search": "The local reference index for the Encyclopedia of General Topology (p. 163) reports a consistency result of Dow and Steprāns for Fréchet α₂ spaces. We checked the index and the local survey, without verifying the original proof or its forcing hypotheses against the source.",
+      "bounty": 120
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.AlphaImplications.twoOne",
+      "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/AlphaImplications.lean",
+      "lean_line": 29,
+      "wave": "Core",
+      "title": "From α₂ to α₁ or α₁.₅",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does every α₂ space satisfy α₁? Equivalently, does every α₂ space satisfy α₁.₅?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "CH implies the negation, with a certificate for CH. The consistency of the implication would establish independence.",
+      "status_notes": "The CH matrix refutes the implication. The remaining task includes formalising the positive consistency direction. The index reports consistency of every Fréchet α₂ space being α₁. Alpha.frechet_test_iff reduces the universal assertion to countable Hausdorff Fréchet–Urysohn spaces. The equivalence with the implication to α₁.₅ is Alpha.two_one_iff_two_half. A positive model would also give the positive side of TBE-OP-11572.",
+      "rank": 11526,
+      "id": "TBE-OP-11573",
+      "difficulty": "D4",
+      "difficulty_reason": "Passing to countable spaces controls the carrier but leaves the family of neighbourhoods unrestricted. Cardinal arithmetic in a model alone does not verify the required universal assertion about those families.",
+      "literature_search": "The local reference index for the Encyclopedia of General Topology (p. 163) reports a consistency result of Dow and Steprāns for Fréchet α₂ spaces. We checked the index and the local survey, without verifying the original proof or its forcing hypotheses against the source.",
+      "bounty": 120
     }
   ],
   "legacy_points": {

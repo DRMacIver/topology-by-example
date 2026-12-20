@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11572
+resolution: consistent
+side: consistent_not
+date: '2026-12-20'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.AlphaImplications.not_halfOne
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0798.chConsistent
+points_waived: true
+points: 0
+notes: >-
+  The matrix with both ultrafilter tests already witnesses failure under
+  CH. The full bounty remains for completing the resolution.
