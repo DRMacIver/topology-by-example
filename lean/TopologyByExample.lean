@@ -676,6 +676,7 @@ public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
+public import TopologyByExample.Spaces.FortPlank
 public import TopologyByExample.Spaces.FortissimoProduct
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FragaRodriguesWallace
@@ -1142,6 +1143,7 @@ public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.OrderedTree
+public import TopologyByExample.Spaces.OrdinalBernsteinGraph
 public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins

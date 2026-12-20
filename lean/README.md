@@ -2652,3 +2652,11 @@ on the immediate successors of every point.
 with a simultaneous local constancy property. The branch indicator space
 in `Spaces/LeafBundle012` uses this choice to fail cozero complementation
 in ZFC.
+
+## Realcompactness and subspaces
+
+`Spaces/FortPlank` proves that removing one corner of a product of two
+one-point compactifications can destroy realcompactness.
+`Spaces/OrdinalBernsteinGraph` constructs a hereditarily realcompact
+space of countable extent that fails to be Lindelöf and hence fails
+to be a D-space.
