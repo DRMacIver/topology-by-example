@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11478
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FiniteHistoryRay.dimension"
+points: 10
+notes: >-
+  The countable tree from TBE-OP-11560 is countable-dimensional by the singleton
+  cover. Its T₀ topology fails T₁, so it also fails R₀. The local motions can be
+  supported in strict upper cones.
