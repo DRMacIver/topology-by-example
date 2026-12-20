@@ -7,7 +7,8 @@ lean: TopologyByExample.OrdinalLayerChain.generated
 
 Let $U$ have open inverse image under every continuous map from a compact
 Hausdorff space. Its trace on $K$ is open there by
-[compact generation of $K$](../ordinal-layers/k2-space.md). Its trace
+[compact generation of the ordinal layers](../ordinal-layers/k2-space.md)
+and [inheritance by open subspaces](../../theorems/open-subspace-k2.md). Its trace
 on $T$ is open too. Indeed each point has a decreasing countable
 neighbourhood base of rays. If openness failed at a point of the trace,
 we could choose a sequence outside the trace converging to that point.
