@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SparseTwin062
 
 /-!
@@ -350,6 +351,10 @@ theorem lindelof : LindelofSpace Space := by
 
 /-- Complete regularity is inherited from the Cantor cube. -/
 theorem completelyRegular : CompletelyRegularSpace Space := inferInstance
+
+/-- Subspaces of the Cantor cube are zero-dimensional. -/
+theorem zeroDimensional : ZeroDimensionalSpace Space :=
+  zeroDimensionalSpace_of_isInducing Topology.IsInducing.subtypeVal
 
 /-! ### The diagonal neighbourhood assignment -/
 

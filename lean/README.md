@@ -2682,3 +2682,6 @@ cardinality continuum fails both realcompactness and Dieudonné completeness.
 copies preserve α₂ and that α₁.₅ on the product gives α₁ on the original
 space. Thus the two universal implications from α₂ to the two stronger
 properties are equivalent.
+
+`Spaces/OscillatingSupports` uses Moore's oscillations to obtain a
+hereditarily Lindelöf zero-dimensional Hausdorff non-D-space.

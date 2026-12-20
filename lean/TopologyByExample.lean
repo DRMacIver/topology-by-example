@@ -1147,6 +1147,7 @@ public import TopologyByExample.Spaces.OrdinalBernsteinGraph
 public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins
+public import TopologyByExample.Spaces.OscillatingSupports
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.PairAlphaTree
 public import TopologyByExample.Spaces.PairedMoore
