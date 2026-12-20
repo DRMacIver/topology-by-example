@@ -1,15 +1,14 @@
 problem_id: TBE-OP-11270
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.TorontoImplications.cozero_of_gch
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-points_waived: true
-points: 0
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.FrontierMined.tower_11270"
+points: 10
 notes: >-
-  The GCH implication was already proved by TorontoTraces.cozero before
-  the question was catalogued. The ZFC question remains open.
+  Use the tower of free ultrafilters of Juhász as in Aurichi and Bella, arXiv:1711.03217,
+  Example 7. Deleting the bottom level exposes a large discrete open subspace. Each
+  remaining level is relatively compact, all compact sets are finite and every point is a
+  Gδ.

@@ -24,7 +24,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from .ambient_survey import Literal, content_rows, has_all, literal_str
+from .ambient_survey import Literal, content_rows, literal_str
 
 #: problem states the tool reports (``open_problems.derive_state``)
 REPORTED_STATES = ("open", "half")
@@ -56,12 +56,33 @@ def match_rows(rows: Mapping[str, Sequence[Literal]], states: Mapping[str, str],
     ``candidates`` are ``(name, values, requires)``; a name may occur several times (e.g. its ZFC
     row and its row under assumed axioms, with larger ``requires``): only the first match of a name
     for a problem is kept, so give the weaker requirements first."""
+    # Every candidate is tried against every row, so the rows' literals and each candidate's values
+    # are compared as bitsets over the rows' properties: `ambient_survey.has_all`, a row at a time.
+    bit: dict[str, int] = {}
+    masks: list[tuple[str, int, int]] = []
+    for pid, lits in rows.items():
+        true = false = 0
+        for p, v in lits:
+            b = bit.setdefault(p, 1 << len(bit))
+            if v:
+                true |= b
+            else:
+                false |= b
+        masks.append((pid, true, false))
     out: dict[tuple[str, str], Witness] = {}
     for name, values, requires in candidates:
-        for pid, lits in rows.items():
-            if (pid, name) not in out and has_all(values, lits):
+        true = false = 0
+        for p, v in values.items():
+            b = bit.get(p)
+            if b is not None:
+                if v == 1:  # (as `has_all` compares: equal to True, or to False)
+                    true |= b
+                elif v == 0:
+                    false |= b
+        for pid, need_true, need_false in masks:
+            if need_true & true == need_true and need_false & false == need_false and (pid, name) not in out:
                 out[pid, name] = Witness(pid, states.get(pid, "open"), name, tuple(sorted(requires)),
-                                         tuple(literal_str(x) for x in lits))
+                                         tuple(literal_str(x) for x in rows[pid]))
     return sorted(out.values(), key=lambda w: (w.problem, not w.zfc, w.witness))
 
 

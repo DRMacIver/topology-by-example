@@ -1,0 +1,345 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\title[Fixed points, dispersion and circles]{Fixed points, dispersion and circles in Polish spaces}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier work by Gemini 4 Neon and Claude Opus 5.5}}
+\date{19 December 2026}
+\newcommand{\arc}[2]{[#1,#2]}
+\newcommand{\unitcircle}{S^1}
+\begin{document}
+\begin{abstract}
+Let $X$ be a locally connected Polish space which is contractible or has the fixed point property. Three conditions are equivalent. The space contains no circle, its covering dimension is at most one, and deleting a countable set leaves a totally disconnected space. Each implies contractibility. In the fixed point case we prove a stronger separation result without assuming separability. If deleting countably many points destroys all nondegenerate connected subsets, then any two distinct surviving points are separated by deleting just one of the listed points. We obtain this from a local construction of a fixed-point-free map and a compactness argument for paths avoiding countably many closed sets. Without local connectedness we prove that the path relation of every closed subset of a contractible Hausdorff space containing no circle is closed.
+\end{abstract}
+\JournalMasthead{TBE-J-00081}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{AI authorship. GPT-6 wrote this paper. David R.\ MacIver directed this work and earlier proofs by OpenAI, Gemini and Claude models of unrecorded versions. Lucas Wiman directed Gemini 4 Neon's contraction proof. Deklan Webster directed Claude Opus 5.5's formalisation of the countable closed sum theorem. The human contributors did not write the paper. Proofs verified in Lean~4. \url{https://topologybyexample.com/journal/00081/}. CC BY 4.0.}
+
+\section{Deleting one point from a countable list}
+
+Suppose that a countable set $D$ in a space $X$ meets every connected subset containing at least two points. Take distinct $a,b$ outside $D$. Every path between them must meet the list, but is there a single entry of the list that every path must meet? A circle suggests the difficulty. Two points on a circle remain joined after any third point is removed. We show how the fixed point property precludes such bypasses, even when the space is far from compact.
+
+A \emph{dispersion set} is a subset $D$ such that $X\setminus D$ is totally disconnected, meaning that every connected subset has at most one point. We allow finite or empty $D$. A space has the \emph{fixed point property} if every continuous self-map has a fixed point. A \emph{circle} in a space is a subspace homeomorphic to $\unitcircle$, the unit circle in the plane. A \emph{Polish} space is a separable completely metrizable space. All dimensions here are covering dimensions. We say $\dim X\le1$ if each finite open cover has an open refinement covering $X$ in which each point belongs to at most two members. We can take one open subset of each original member by grouping members of the refinement.
+
+\begin{theorem}\label{main}
+Suppose that $X$ is locally connected and Polish, and either $X$ is contractible or $X$ has the fixed point property. The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X$ contains no circle.
+\item $\dim X\le1$.
+\item $X$ has a countable dispersion set.
+\end{enumerate}
+Each of them implies that $X$ is contractible.
+\end{theorem}
+
+\begin{theorem}\label{cut}
+Let $X$ be locally connected and completely metrizable, with the fixed point property. Suppose $D$ is a countable dispersion set. For any two distinct points $a,b\in X\setminus D$ there is a point $z\in D$ such that $a,b$ lie in different components of $X\setminus\{z\}$. Moreover $X$ is separable, contains no circle, is contractible and has dimension at most one.
+\end{theorem}
+
+The \emph{Topology by Example} Polish spaces study asked in \TbeOp{5473} whether a locally connected Polish space of dimension at most one with the fixed point property can fail to be contractible. The negative answer is part of \cref{main}. The contraction argument comes from the solution by Gemini 4 Neon under the direction of Lucas Wiman. The study also asked whether countable dispersion forces this dimension bound in locally connected Polish spaces with the fixed point property. \Cref{cut} gives a positive answer.
+
+For background on dispersion sets see Wilder \cite{Wilder}. For the arc structure compare Nikiel \cite{Nikiel} and the characterisation by Mayer and Oversteegen \cite{Mayer}. A metrizable space which is uniquely arcwise connected and locally arcwise connected admits a compatible real-tree metric, in which the unique arcs are isometric to real intervals. Janson \cite{Janson} discusses the metric theory. For a \emph{complete} real-tree metric, Fabel's characterisation requires local interval compactness \cite{Fabel}. Each point must have an open neighbourhood whose closure meets each closed copy of $[0,1)$ in a compact set. We work directly with the topology of arcs. This lets us use any compatible complete metric in both metric constructions below.
+
+\section{Paths and local cuts}
+
+An arc joining distinct points is the image of an injective path between them, with paths parametrised by $\I$. We will use the first of the following facts even in spaces with no completeness hypothesis.
+
+\begin{lemma}\label{paths}
+In a Hausdorff space every path between distinct points contains an arc between them. In a locally connected completely metrizable space the components of every open set are open and path connected.
+\end{lemma}
+
+\begin{proof}
+Given $p\colon\I\to X$, consider the closed sets $E\subseteq\I$ containing $0,1$ such that the ends of each complementary interval have the same image. A decreasing chain has an intersection with this property. Indeed, if $(s,t)$ is a gap of the intersection, every compact subinterval of the gap is missed by some member of the chain, by compactness. Taking subintervals increasing to $(s,t)$ gives gaps whose endpoints converge to $s,t$, and the assertion follows by continuity. Choose a minimal $E$ by Zorn's lemma. If $s<t$ in $E$ have the same image, deleting $(s,t)$ leaves an admissible set, so no point of $E$ lies strictly between them.
+
+Fill each gap by the common value at its ends. The resulting function is continuous. At a point of $E$ any nearby value in a gap equals the value at the nearer intervening endpoint. Its fibres are closed intervals, possibly singletons. Call this path $q$ and let $K=q(\I)$. The compact Hausdorff space $K$ is second countable, since the complements of the images of complements of finite unions of basic intervals form a countable base. Choose a uniformly dense sequence of continuous functions $f_n\colon K\to\I$, possible by compact metrizability. The running maxima
+\[
+ m_n(t)=\max_{0\le u\le t} f_n(q(u))
+\]
+are continuous by uniform continuity. They are nondecreasing and constant on fibres. If $s<t$ and $q(s)\ne q(t)$ then $q(t)\notin q([0,s])$. Approximate a continuous function equal to one at $q(t)$ and zero on $q([0,s])$ within $1/3$. For the corresponding $n$ we have $m_n(t)>m_n(s)$. Thus the continuous function $\sum_{n\ge0}2^{-n-1}m_n$ has exactly the fibres of $q$. Rescale its nondegenerate range to $\I$. The resulting continuous surjection is a quotient map by compactness, so $q$ factors through it by a continuous injection, giving the arc.
+
+For the second assertion fix a compatible complete metric and a connected open set $W$. Given any $\eta>0$, two points of $W$ can be linked by a finite chain of connected open subsets of $W$ of diameter less than $\eta$. The sets cover $W$ by local connectedness and the union reachable from either endpoint by such chains is relatively clopen. Choose a vertex in each overlap.
+
+For clarity, embed the metric space isometrically as a closed subset of a Banach space, using $x\mapsto(d(x,w)-d(o,w))_{w\in X}$ in the supremum norm on bounded continuous functions for a fixed $o\in X$. Make a polygonal path through the vertices and endpoints. Refine it repeatedly, replacing each edge by a polygonal chain using the same two endpoints and smaller connected open sets inside its assigned set. Give each replacement the time interval of its edge. With diameter bounds $2^{-n}$ at step $n$, both polygonal pieces lie in the closed ball of radius $2^{-n}$ about the first endpoint of the edge, by convexity. The pointwise distance is therefore at most $2\cdot 2^{-n}$, a summable bound. Their uniform limit joins the endpoints in $\cl W$, as all vertices lie in $W$ and the distances to the vertices tend uniformly to zero. At every point choose such a $W$ with closure inside any prescribed open neighbourhood. Thus the path components of each open set are open and so coincide with its components.
+\end{proof}
+
+\begin{lemma}\label{local}
+Let $X$ be normal Hausdorff and locally path connected, with the fixed point property. Suppose $a,b$ can be joined by a path in an open set $U$, and also by a path in $X\setminus\{z\}$. Then they can be joined in $U\setminus\{z\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. A path in $U$ from $a$ to $b$ must hit $z$. Hence there are arcs $p,q$ in $U$ from $z$ to $a,b$ respectively. Write $A$ for the path component of $a$ in $U\setminus\{z\}$. Every point of $p$ after its start is in $A$ and no point of $q$ is in $A$. By local path connectedness, $A$ and its relative complement are open there. Thus
+\[
+   \bd A\subseteq (X\setminus U)\cup\{z\}.
+\]
+Choose a path $j$ from $b$ to $a$ missing $z$ and let $r$ follow $q$ and then $j$. By normality there is a continuous $u\colon X\to\I$ taking value $1$ at $z$ and $0$ on the closed set $(X\setminus U)\cup j(\I)$. Define
+\[
+ T(x)=\begin{cases}
+    r(u(x)) & x\in A,\\
+    p(u(x)) & x\notin A.
+ \end{cases}
+\]
+On $\bd A$ the two formulae agree, since both paths start at $z$ and end at $a$. Hence $T$ is continuous.
+
+Now $T(z)=a\ne z$. Outside $A$ all values lie in $A\cup\{z\}$, so there is no fixed point there. A fixed point in $A$ would have to lie on $j$, since $q$ misses $A$. But then $u(x)=0$ and $T(x)=z$. This contradiction proves the lemma.
+\end{proof}
+
+\section{Avoiding a sequence of obstacles}
+
+Passing from one deletion to countably many requires care. At each stage we retain just enough room to reroute a path. The construction requires no convergence of parametrised paths.
+
+\begin{theorem}\label{avoid}
+Let $X$ be completely metrizable, $U$ open, and $a,b$ joinable by a path in $U$. Let $F_0,F_1,\ldots$ be closed sets. Suppose that for every $n$ and every open $V\subseteq U$ in which $a,b$ can be joined by a path, they can also be joined by a path in $V\setminus F_n$. Then a compact connected subset of $U\setminus\bigcup_n F_n$ contains both $a$ and $b$.
+\end{theorem}
+
+\begin{proof}
+Fix a compatible complete metric. Start with $V_0=U$. Choose a path from $a$ to $b$ in $V_n\setminus F_n$. Cover its compact image by finitely many balls of radius $1/(n+1)$. By normality choose an open neighbourhood $V_{n+1}$ of that image with
+\[
+   \cl{V_{n+1}}\subseteq (V_n\setminus F_n)\cap
+       \bigcup\{\text{the chosen balls}\}.
+\]
+In particular the induction can continue.
+
+For each $n$ choose a compact path image $P_n\subseteq V_n$ joining the endpoints. The union of the $P_n$ is totally bounded. For a prescribed radius choose $n$ with $1/(n+1)$ smaller than that radius. All $P_k$ with $k>n$ are contained in $V_{n+1}$, which already has a finite cover by balls of the required size. The earlier images form a finite union of compact sets. Completeness now makes the closure of the entire union compact.
+
+Set $K_n=\cl{\bigcup_{k\ge n}P_k}$. These sets are compact and connected, since all the $P_k$ meet at $a$. The intersection of this decreasing sequence contains both endpoints and is connected. Indeed, a separation of the intersection would give disjoint open neighbourhoods of its two parts. By compactness of $K_0$ some $K_n$ would lie in their union, although it meets both. Finally $K_{n+1}\subseteq\cl{V_{n+1}}\subseteq U\setminus F_n$ for every $n$.
+\end{proof}
+
+\begin{corollary}\label{count}
+In a locally path connected completely metrizable space with the fixed point property suppose $a,b$ can be joined in an open $U$ by a path. Let $D$ be countable. If for each $z\in D$ a path in $X$ joins $a,b$ while missing $z$, then a compact connected subset of $U\setminus D$ contains $a,b$.
+\end{corollary}
+
+\begin{proof}
+For $D=\varnothing$ use the given path image. Otherwise list $D$ as a sequence, allowing repetitions. Apply \cref{local} in every open $V\subseteq U$ and then \cref{avoid} with the listed singletons.
+\end{proof}
+
+\begin{proof}[Proof of the separation and circle assertions of \cref{cut}]
+The fixed point property implies nonemptiness by the identity map. It also implies connectedness, since a separation would let us send each side to a constant on the opposite side. By \cref{paths}, $X$ is path connected and locally path connected. If $a,b$ were in the same component of every $X\setminus\{z\}$ with $z\in D$, they would be joinable by a path there. \Cref{count} with $U=X$ would give a nondegenerate connected subset of $X\setminus D$.
+
+A circle contains two distinct points outside the countable set $D$. They remain joinable on the circle after deletion of any one point of $D$, since a punctured circle is homeomorphic to the real line. This contradicts the separation just proved. Finally, if $X$ has more than one point, every nonempty open set contains a nonempty connected open set. Such a set cannot be a singleton, since $X$ is connected and Hausdorff. Thus it meets $D$ and $D$ is dense. A singleton is itself separable.
+\end{proof}
+
+\section{The geometry of arcs}
+
+In this section $X$ is a nonempty connected locally path connected separable metric space without a circle. We derive all three positive conclusions about dispersion, dimension and contraction using only these hypotheses.
+
+\begin{lemma}\label{arcs}
+Any two distinct points have a unique joining arc. With $\arc{x}{y}$ denoting its image and $\arc{x}{x}=\{x\}$, every connected set containing $x,y$ contains $\arc{x}{y}$. In particular,
+\[
+ \arc{x}{y}\subseteq\arc{x}{r}\cup\arc{r}{y}
+ \qquad(r,x,y\in X).
+\]
+\end{lemma}
+
+\begin{proof}
+Connectivity and local path connectedness give a path and hence an arc. If two arcs between the same endpoints differ, choose one which has a point outside the other. The component of that point in the difference is an open interval in the arc parameter. The endpoints belong to the other arc. Together with the subarc between them in that other arc, the closed interval gives a circle. This uniqueness argument needs just the Hausdorff property. If a connected set containing $x,y$ omitted a point $z$ of their arc, it would lie in a single component of $X\setminus\{z\}$. That open component is path connected and would give an arc avoiding $z$. The inclusion follows by taking the connected set on the right.
+\end{proof}
+
+\begin{proposition}\label{disp}
+$X$ has a countable dispersion set.
+\end{proposition}
+
+\begin{proof}
+Fix a countable base. For each pair of basic sets for which there exists a point common to all connected sets meeting both, choose one such point. Given a connected set $S$ with distinct $x,y\in S$, choose disjoint connected open neighbourhoods $U,V$ of $x,y$. The arc $\arc{x}{y}$ has a point $z$ outside $U\cup V$. Every connected set meeting both $U$ and $V$ contains $z$, since its union with $U\cup V$ is connected and contains the arc. Choose basic neighbourhoods of $x,y$ inside $U,V$, respectively. The point chosen for this pair lies in $S$. Thus the countable set of choices suffices.
+\end{proof}
+
+Fix a root $r\in X$. For a continuous $g\colon X\to\I$ write
+\[
+ M_g(x)=\max\{g(v)\mid v\in\arc{r}{x}\}.
+\]
+This function is continuous. In a connected open neighbourhood of $x$ on which $g$ has oscillation less than $\varepsilon$, the arc $\arc{x}{y}$ stays in that neighbourhood for every $y$ there, so
+\[
+ M_g(y)\le\max\bigl(M_g(x),\,g(x)+\varepsilon\bigr)
+ \le M_g(x)+\varepsilon.
+\]
+Interchanging $x,y$ gives the other bound. Also $M_g$ is nondecreasing along each arc from the root, by inclusion of initial arcs.
+
+\begin{lemma}\label{height}
+There is a continuous $h\colon X\to\R$ strictly increasing along arcs from $r$ with the following uniform estimate. For each $x$ and each open $V$ containing $\arc{r}{x}$ there is a $\delta>0$ such that
+\[
+ h(y)-h(w)\ge\delta
+ \quad\text{for }y\notin V,\quad w\in\arc{r}{x}\cap\arc{r}{y}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose countably many continuous $g_n\colon X\to\I$ so that whenever a compact $K$ lies in an open set $V$, some $g_n$ vanishes on $K$ and is one off $V$. Indeed, by regularity and compactness we can choose finite unions $A,B$ of basic open sets with
+\[
+ K\subseteq A\subseteq\cl A\subseteq B\subseteq V.
+\]
+Choose Urysohn functions for the countably many pairs $(\cl A,X\setminus B)$ of this form, repeating if necessary. Set
+\[
+ h(x)=\sum_{n\ge0}2^{-n}M_{g_n}(x).
+\]
+The series converges uniformly. For the function separating $\arc{r}{x}$ from $X\setminus V$, the corresponding maximum rises from zero at $w$ to one at $y$, while none decreases. This proves the estimate with $\delta=2^{-n}$. Applying it to an initial arc $\arc{r}{w}$ and the open set omitting a later point gives strict increase.
+\end{proof}
+
+\begin{proposition}\label{dim}
+$\dim X\le1$.
+\end{proposition}
+
+\begin{proof}
+Fix $x$ and an open neighbourhood $U$ of $x$. Choose $t<h(x)$ so that
+\[
+ \arc{r}{x}\subseteq V=U\cup\{h<t\}.
+\]
+This is possible since the compact part of the arc outside $U$, if nonempty, has maximum height strictly less than $h(x)$. Obtain $\delta$ from \cref{height} for $V$ and take $\varepsilon>0$ with $2\varepsilon<\delta$ and $h(x)-\varepsilon>t$.
+
+The component of $x$ in the strip $|h-h(x)|<\varepsilon$ lies in $U$. Indeed, if it contains $y$, then it contains $\arc{x}{y}$. This arc meets $\arc{r}{x}\cap\arc{r}{y}$, since these two rooted arcs are closed and cover $\arc{x}{y}$ with its endpoints in the respective arcs. At a point $w$ of the intersection on $\arc{x}{y}$ we have $h(y)-h(w)<\delta$. Thus $y\in V$, and $h(y)>t$ puts $y$ in $U$.
+
+Divide $X$ into the points of rational height and those of irrational height. In either part take an open interval around $h(x)$ inside the preceding strip of heights, with endpoints of the opposite kind. Its inverse image has clopen trace in the part under consideration. The component containing $x$ is open in $X$ by local connectedness and closed in that inverse image. Its trace is therefore a clopen neighbourhood contained in $U$. Each part has a clopen base.
+
+Here is the dimension argument for two such parts. For a finite open cover $(U_i)$ and either part $S$, take a countable clopen cover of $S$ refining the given cover, using second countability. Subtract earlier terms successively to get a disjoint clopen cover. Group by the corresponding $U_i$ to obtain a finite partition $(C_i)$ of $S$ into relatively clopen sets with $C_i\subseteq U_i$. Each nonempty $C_i$ has an open neighbourhood inside $U_i$, disjoint from the others, by taking the points strictly closer to $C_i$ than to every other nonempty $C_j$ and intersecting with $U_i$. The inequalities hold on $C_i$ by relative closedness of the other pieces. Do this for each part. Together the two families cover $X$ with multiplicity at most two.
+\end{proof}
+
+\begin{proposition}\label{contract}
+$X$ is contractible.
+\end{proposition}
+
+\begin{proof}
+For contraction we need only strict increase and continuity. One can also obtain these using a dense sequence $(q_n)$ and the height
+\[
+ k(x)=\sum_{n\ge0}2^{-n}M_{g_n}(x),\qquad
+ g_n(v)=\frac{1}{1+d(v,q_n)}.
+\]
+Indeed, if $w$ precedes $x$ strictly, the distance of $x$ to $\arc{r}{w}$ is positive. Take $q_n$ within one third of this distance of $x$. Then $g_n(x)$ exceeds the maximum on $\arc{r}{w}$, and no other term decreases.
+
+Let $H(s,x)$ be the unique point of $\arc{r}{x}$ with height $(1-s)k(x)+sk(r)$, for $0\le s\le1$. This is well defined by continuity and strict increase, including when $x=r$. To verify continuity take $(s_j,x_j)\to(s,x)$. For each neighbourhood of $x$ the arcs $\arc{x}{x_j}$ eventually lie in it, by choosing a smaller connected open neighbourhood. Thus $H(s_j,x_j)$ belongs either to the fixed compact arc $\arc{r}{x}$ or to $\arc{x}{x_j}$. Every subsequence has a further subsequence converging to a point of $\arc{r}{x}$. Its height must be $(1-s)k(x)+sk(r)$, which specifies $H(s,x)$ uniquely. Hence the original sequence converges to this point. This contracts $X$ to $r$.
+\end{proof}
+
+\section{Two ways to exclude a circle}
+
+We give the dimension arguments to pinpoint the difference between the two assumptions in \cref{main}. For any compact Hausdorff space the component of a point is the intersection of its clopen neighbourhoods. To see this, suppose that intersection split into two nonempty closed parts. Separate them by disjoint open sets. Compactness puts a finite intersection of the clopen neighbourhoods inside the union of these open sets. Cutting it by the two open sets gives a clopen neighbourhood omitting one of the parts, a contradiction. In particular a compact totally disconnected Hausdorff space has a clopen base, again by compactness.
+
+\begin{lemma}\label{compact}
+A compact Hausdorff space with a countable dispersion set has dimension at most one.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be such a set and $(U_i)$ a finite open cover. Shrink it to a closed cover $(B_i)$ with $B_i\subseteq U_i$. Here and below finite shrinking follows by taking one member at a time, enclosing the closed set missed by the other members in an open set with closure inside that member. Take continuous functions $f_i$ into $\I$ equal to zero on $B_i$ and one off $U_i$. Choose $0<t_i<1$ outside $f_i(D)$, and put
+\[
+ W_i=\{f_i<t_i\},\qquad L_i=\{f_i=t_i\},\qquad L=\bigcup_i L_i.
+\]
+The compact set $L$ misses $D$, hence is totally disconnected. Partition it into finitely many clopen pieces subordinate to $(U_i)$, by taking a finite clopen subcover and subtracting earlier members. Group pieces belonging to the same $U_i$. By normality thicken these disjoint closed sets to pairwise disjoint open sets inside the respective $U_i$, separating each pair and intersecting the finitely many neighbourhoods required for each set. This covers $L$. The open sets
+\[
+ W_i\setminus\bigcup_{j<i}(W_j\cup L_j)
+\]
+are also pairwise disjoint and cover the complement of $L$, by taking the first $W_i$ containing each remaining point. The two families give the required refinement.
+\end{proof}
+
+\begin{lemma}\label{extension}
+If $X$ is normal Hausdorff and $\dim X\le1$, a continuous map from a closed subset $A$ to $\unitcircle$ extends over $X$.
+\end{lemma}
+
+\begin{proof}
+By Tietze's theorem extend its two coordinates to a map $f\colon X\to[-1,1]^2$. We first obtain a continuous $g\colon X\to\R^2\setminus\{0\}$ whose $i$th coordinate has the sign of $f_i$ wherever $|f_i|\ge1/2$. Take a finite cover of the square by open boxes of sup-norm diameter less than $1/2$, and a finite open refinement of its inverse image of multiplicity at most two. Take a partition of unity subordinate to the refinement. For this, shrink to a closed cover and use Urysohn functions equal to one on the closed members and zero outside the corresponding open ones, dividing by their sum.
+
+Assign to each member a point of its corresponding box so that none is zero and no two lie on a line through the origin. At each step finitely many lines can be avoided. Their average with the partition weights gives $g$. At most two points contribute at any given $x$, so their convex combination misses zero. The box diameters give the sign requirement.
+
+The closed set $B$ on which both $|f_i|\le1/2$ misses $A$. Take $u\colon X\to\I$ equal to one on $A$ and zero on $B$. The map $uf+(1-u)g$ never vanishes. On $B$ it equals $g$ and elsewhere at least one coordinate has matching strict signs. Normalising to unit length gives the extension.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main} and completion of \cref{cut}]
+Contractibility gives a nonempty path connected space. With the fixed point property we already have nonemptiness and connectedness. Hence in either case \cref{paths} applies, and the absence of a circle gives all the positive conclusions by \cref{disp,dim,contract}. This finishes \cref{cut}.
+
+If $\dim X\le1$, an embedding $e\colon\unitcircle\to X$ would give a retraction, in the form of a map $r\colon X\to\unitcircle$ with $re$ the identity, by \cref{extension} applied to the inverse parametrisation. In the contractible case this would contract the circle, contradicting its fundamental group $\Z$. In the fixed point case $x\mapsto e(-r(x))$ has no fixed point.
+
+Finally suppose $D$ is a countable dispersion set. The fixed point case follows from \cref{cut}. In the contractible case a circle would contract in the compact image of the homotopy restricted to the circle. Every subspace inherits a countable dispersion set by intersection with $D$, so the image has dimension at most one by \cref{compact}. Retracting that image onto the circle by \cref{extension} again gives a contradiction.
+\end{proof}
+
+The last argument excludes a circle in any contractible Hausdorff space with countable dispersion. For a fixed point space a retraction defined only on a compact subspace would not supply a self-map of the entire space. This is why \cref{local} constructs one directly.
+
+\section{What survives without local connectedness?}
+
+The following question from the \emph{Topology by Example} Polish spaces study remains unresolved here.
+
+\begin{openproblem}
+Does every contractible Polish space with a countable dispersion set have dimension at most one?
+\end{openproblem}
+
+We derive restrictions on a counterexample. The first concerns the behaviour of paths as their endpoints move. It uses local path connectedness only in the image of a single path.
+
+\begin{theorem}\label{closed}
+Suppose $X$ is Hausdorff and contains no circle. For homotopic maps $f,g\colon Y\to X$ and a closed subset $F$ of $X$, the set
+\[
+ \{y\in Y\mid f(y),g(y)\text{ can be joined by a path in }F\}
+\]
+is closed in $Y$.
+\end{theorem}
+
+\begin{proof}
+Take a homotopy $H$ and fix $y\in Y$. Write $a=f(y)$, $b=g(y)$ and $K=H(\I\times\{y\})$. When $a,b\in F$, we claim they can be joined in $F$ if and only if they lie in the same component of $K\cap F$. For distinct endpoints a path in $F$ contains an arc, which must coincide with the arc extracted from the path in $K$ by uniqueness. This gives the forward direction.
+
+For the converse $K$ is locally path connected. Indeed the interval maps onto it by a quotient map, being compact with Hausdorff image. The inverse image of a path component of an open subset of $K$ is a union of path components of the open inverse image, hence is open. Since $K$ contains no circle, the connected-set argument of \cref{arcs} inside $K$ gives an arc in $K\cap F$ whenever distinct $a,b$ lie in the same component there. Equal endpoints require only a constant path.
+
+Now suppose the pair cannot be joined in $F$. Having one endpoint outside $F$ is an open condition. Otherwise $K\cap F$ splits into two disjoint compact parts containing $a,b$ respectively, by the clopen separation of components of a compact Hausdorff space. Put these parts into disjoint open sets $U,V$ of $X$. By compactness of the interval, for $z$ in a neighbourhood of $y$ we have
+\[
+ f(z)\in U,\quad g(z)\in V,\quad
+ H(\I\times\{z\})\subseteq U\cup V\cup(X\setminus F).
+\]
+Indeed the inverse image of the union contains $\I\times\{y\}$ and so contains $\I\times W$ for some neighbourhood $W$ of $y$. The two endpoints cannot be in one component of the intersection of the new path image with $F$. This proves the claim of closedness.
+\end{proof}
+
+\begin{corollary}\label{classes}
+Let $X$ be a contractible Hausdorff space with a countable dispersion set. For every closed $F\subseteq X$ the relation
+\[
+ R_F=\{(x,y)\in X^2\mid x,y\text{ can be joined by a path in } F\}
+\]
+is closed. Each path component of $F$ is closed and at most countably many meet the interior of $F$.
+\end{corollary}
+
+\begin{proof}
+There is no circle by \cref{compact,extension} and the compact homotopy argument. The projections of $X^2$ onto $X$ are homotopic since both contract to the same constant. Apply \cref{closed}, then fix one coordinate.
+
+For the count, a singleton space is immediate. Otherwise choose $x\in\Int F$ and a path $p$ from $x$ to a different point of $X$. If the path component of $x$ in $F$ were a singleton, $p^{-1}\{x\}$ would be open, since every time at which $p=x$ has an interval neighbourhood mapping into $F$. It is closed and nonempty, contradicting the choice of the other endpoint. Thus every component under consideration meets the given countable dispersion set.
+\end{proof}
+
+\begin{proposition}\label{network}
+Let $X$ be regular Hausdorff, second countable and contractible, with a countable dispersion set. Then $X$ has a countable network of closed path connected sets. In other words, there is a countable family of such sets so that for $x\in U$ with $U$ open, some member $C$ satisfies $x\in C\subseteq U$.
+
+If $f\colon Y\to X$ is continuous and $Y$ is a Baire space, there is a dense $G_\delta$ set of $y\in Y$ for which every neighbourhood of $f(y)$ contains a closed path connected set $C$ with $f^{-1}(C)$ a neighbourhood of $y$. In particular, if $X$ is Polish, each point of some dense $G_\delta$ subset has arbitrarily small closed path connected neighbourhoods in $X$.
+\end{proposition}
+
+\begin{proof}
+Choose a countable open base. For each basic $V$ take the path components of $\cl V$ meeting $V$. By \cref{classes} these sets are closed and there are at most countably many of them. For any $x\in U$ with $U$ open, regularity gives a basic $V$ with $x\in V$ and $\cl V\subseteq U$. The path component of $x$ in $\cl V$ serves as $C$.
+
+In $Y$ discard the boundaries of the inverse images of these network members. Each inverse image is closed, so its boundary is closed with empty interior. What remains is a countable intersection of dense open sets, hence dense by the Baire property. If $y$ remains and $f(y)\in C$ for a network member $C$, then $y$ is interior to $f^{-1}(C)$. This proves the assertion by choosing $C$ inside the given neighbourhood. For $X$ Polish apply it to the identity map, using the Baire category theorem.
+\end{proof}
+
+\begin{proposition}\label{cover}
+Let $X$ be a Polish space with a countable dispersion set and no circle. Suppose it is covered by countably many closed subspaces each of which is either compact or connected and locally connected. Then $\dim X\le1$. In particular this holds for a contractible Polish space with countable dispersion and such a cover.
+\end{proposition}
+
+\begin{proof}
+Each compact piece has dimension at most one by \cref{compact}. A nonempty connected locally connected piece is Polish because it is closed. It inherits the absence of circles, so \cref{paths,dim} give the same bound.
+
+For completeness, let $(F_n)$ be this closed cover and start with any finite open cover $(U_i^0)$ of $X$. Given $(U_i^n)$, shrink it to an open cover $(V_i)$ with $\cl{V_i}\subseteq U_i^n$. This is possible by normality, shrinking one set at a time around the closed part left uncovered by the others. Refine its restriction to $F_n$ by a relative open cover $(G_i)$ of multiplicity at most two, grouped so that $G_i\subseteq V_i\cap F_n$. Write $G_i=O_i\cap F_n$ with $O_i$ open in $X$. Put
+\[
+ U_i^{n+1}=(V_i\cap O_i)\cup(V_i\setminus F_n).
+\]
+These sets cover $X$, have traces $G_i$ on $F_n$ and satisfy $\cl{U_i^{n+1}}\subseteq U_i^n$.
+
+The sets $B_i=\bigcap_n U_i^n=\bigcap_n\cl{U_i^{n+1}}$ are closed and cover $X$, since each point occurs infinitely often at some fixed index and the families decrease there. On every $F_n$ they have multiplicity at most two. Enlarge the $B_i$ one at a time to closed neighbourhoods preserving empty intersections, then take interiors and intersect with the original $U_i^0$. Indeed, normality lets us keep each enlargement disjoint from every intersection of other current members that misses the set being enlarged, since there are only finitely many such intersections. This gives the desired open refinement.
+\end{proof}
+
+Thus a counterexample to the question cannot have the closed cover of \cref{cover}. The neighbourhoods obtained in \cref{network} are guaranteed only at a dense $G_\delta$ set of points. In \cref{dim} we needed the components of open strips to be open at every point.
+
+\begin{thebibliography}{9}
+
+\bibitem{Fabel}
+P.~Fabel, \emph{A topological characterization of the underlying spaces of complete $\R$-trees}, Michigan Math.\ J.\ \textbf{64} (2015), 881--887.
+\href{https://doi.org/10.1307/mmj/1447878035}{doi:10.1307/mmj/1447878035}.
+
+\bibitem{Janson}
+S.~Janson, \emph{Real trees}, 2023.
+\href{https://arxiv.org/abs/2303.07920}{arXiv:2303.07920}.
+
+\bibitem{Mayer}
+J.~C.~Mayer and L.~G.~Oversteegen, \emph{A topological characterization of $\R$-trees}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{320} (1990), 395--415.
+\href{https://doi.org/10.2307/2001765}{doi:10.2307/2001765}.
+
+\bibitem{Nikiel}
+J.~Nikiel, \emph{Dendrons, dendritic spaces, and uniquely arcwise connected spaces}, Ann.\ New York Acad.\ Sci.\ \textbf{788} (1996), 170--174.
+
+\bibitem{Wilder}
+R.~L.~Wilder, \emph{On the dispersion sets of connected point-sets}, Fund.\ Math.\ \textbf{6} (1924), 214--228.
+\href{https://doi.org/10.4064/fm-6-1-214-228}{doi:10.4064/fm-6-1-214-228}.
+
+\end{thebibliography}
+\end{document}

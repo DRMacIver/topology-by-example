@@ -5,6 +5,8 @@ import random
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import finite_t0_reduce as red  # noqa: E402
@@ -187,3 +189,25 @@ def test_higman_not_misjudged():
     f = rg.settle({"tietze": (4, [W(r) for r in rels])}, deep=False, tc_limit=5000, seconds=3)
     assert f.get(SC, (None,))[0] is not True
     assert f.get(FIN, (None,))[0] is not True
+
+
+def test_native_coset_enumeration_is_the_reference():
+    """The Rust coset enumeration (``_query.todd_coxeter`` with subgroup generators) against the
+    Python procedure (``coset_enumerate_reference``): the same table, or ``None`` alike, on random
+    presentations and subgroups."""
+    import random
+
+    if rg._NATIVE_COSETS is None:
+        pytest.skip("the extension lacks the coset enumeration kernel")
+    rng = random.Random(6)
+    finite = 0
+    for _ in range(300):
+        gens = rng.choice([1, 2, 2, 2, 3])
+        word = lambda top: red.free_reduce(rng.randrange(2 * gens) for _ in range(rng.randint(0, top)))  # noqa: E731
+        rels = [word(8) for _ in range(rng.choice([1, 2, 2, 3, 4]))]
+        subgens = [word(4) for _ in range(rng.choice([0, 1, 1, 2]))]
+        limit = rng.choice([5, 60, 400, 1500])
+        expected = rg.coset_enumerate_reference(gens, rels, subgens, limit)
+        assert rg.coset_enumerate(gens, rels, subgens, limit) == expected, (gens, rels, subgens, limit)
+        finite += expected is not None and len(expected) > 1
+    assert 30 < finite < 270

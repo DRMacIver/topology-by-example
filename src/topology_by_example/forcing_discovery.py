@@ -1,6 +1,6 @@
 """Forcing × Open-Problems Discovery Engine.
 
-Cross-joins the machine-checked 15-model × 23-axiom CTM forcing library
+Cross-joins the machine-checked CTM forcing library
 (``lean/TopologyByExample/Forcing/`` and ``Axioms/Independence/``) against the
 formalized open-problems catalogue (``notes/open-problems-survey/catalogue.json``,
 ``lean/TopologyByExample/OpenProblems/``, and ``data/open-problems/solutions/``).
@@ -11,7 +11,7 @@ Provides:
 - Live detection of Lean-level conditional certificates
   (``SplitByConsistentHypotheses``, ``IndependentOfZFC``, ``ConsistentWithZFC``)
   across ``OpenProblems/Conditional/`` and ``OpenProblems/Solutions/``.
-- Joint-consistency queries against the 15 machine-checked countable transitive
+- Joint-consistency queries against the machine-checked countable transitive
   models of ZFC.
 - Ranked discovery queues:
     * ``unregistered``: Lean-verified certificates or solutions without YAML entries.
@@ -22,22 +22,26 @@ Provides:
     * ``single-side``: unsolved problems where one set-theoretic direction is
       known/noted, paired with compatible models for the opposite side.
     * ``missing-models``: demand ranking of forcing notions / large-cardinal
-      models not yet in the 15-model library.
+      models not yet in the library.
 """
 
 from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import json
 import re
 import sys
+from contextlib import closing
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 from . import REPO_ROOT
-from .content import Content, derived_cases, evaluate, load_content
+from .ambient_survey import row_values
+from .content import consistency_covered, derived_cases, evaluate, load_content, space_requirements
+from .frontier_queries import FrontierParser, parse_frontier_literals as parse_frontier_literals
 from .open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
@@ -52,7 +56,7 @@ TIER_WEIGHTS: dict[str, float] = {"S": 10.0, "A": 5.0, "B": 2.0, "C": 1.0}
 
 
 # ---------------------------------------------------------------------------
-# 15-Model × 23-Axiom Forcing Matrix
+# Forcing matrix
 # ---------------------------------------------------------------------------
 
 
@@ -403,6 +407,32 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         zfc_independent_in_forcing=False,
         patterns=(r"CompactHausdorff\.Cohen\.Hypothesis", r"two-column principle with coded initial families"),
     ),
+    ForcingAxiomSpec(
+        id="borel-conjecture",
+        symbol="BC",
+        name="Borel’s conjecture on strong measure zero",
+        group="D: Combinatorial principles",
+        forcing_sentence="borelConjectureSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.BorelConjecture",
+        lean_prop="TopologyByExample.SelectionPrinciples.BorelConjecture",
+        zfc_independent_in_forcing=False,
+        patterns=(
+            r"\bBorelConjecture\b",
+            r"\bBorel['’]s conjecture\b"
+            r"(?!\s+(?:for|on)\s+(?:aspherical|closed|manifolds|[$\x60\\(]*S[_₁(]))",
+        ),
+    ),
+    ForcingAxiomSpec(
+        id="miller-principles",
+        symbol="Miller",
+        name="Reaping, grouping and simultaneous approximation",
+        group="D: Combinatorial principles",
+        forcing_sentence="millerPrinciplesSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.MillerPrinciples",
+        lean_prop="TopologyByExample.SelectionPrinciples.MillerPrinciples",
+        zfc_independent_in_forcing=True,
+        patterns=(r"\bMillerPrinciples\b", r"\bMiller(?:['’]s)?\s+model\b"),
+    ),
 )
 
 AXIOM_BY_ID: dict[str, ForcingAxiomSpec] = {a.id: a for a in FORCING_AXIOMS}
@@ -416,7 +446,10 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 
 # Columns follow AXIOM_ORDER:
 # [ch, c=ℵ₂, ℵ₂<c, ℵ_ω≤c, ℵ_ω≤2^c, 2^{ℵ₁}=c, b=ℵ₁, t=ℵ₁, t=c, s=ℵ₁, p=c, d=ℵ₁,
-#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding]
+#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller]
+# In each model MillerReapingIn implies b=ℵ₁ and rules out MA(ℵ₁).
+# MillerApproximationIn rules out CH and d=ℵ₁. For the negative entries
+# see Forcing.Miller.CardinalsReaping and Forcing.Miller.Cardinals.
 FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
     ForcingModelSpec(
         id="model1-L",
@@ -428,7 +461,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "T", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T",
-            "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?",
+            "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -442,7 +475,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -455,7 +488,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -468,7 +501,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?",
+            "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -481,7 +514,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "T", "F", "F", "F", "T", "F", "T", "T", "T", "T", "T", "T",
-            "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?",
+            "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -494,7 +527,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?",
+            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -507,7 +540,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?",
+            "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -520,7 +553,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "?", "T", "?", "F", "T", "F", "T", "F",
-            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?",
+            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -533,7 +566,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?",
+            "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -546,7 +579,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "F", "?", "?", "F", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -559,7 +592,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?",
+            "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -572,7 +605,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
-            "F", "F", "?", "F", "F", "?", "?", "?", "?", "?", "?",
+            "F", "F", "?", "F", "F", "?", "?", "?", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -585,10 +618,11 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "?", "F", "F", "?", "F", "?", "F",
-            "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?",
+            "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
+        # borelIn_laver applies to every generic in this construction.
         id="model11-laver",
         number="11",
         name="Laver model L[Laver_{ω₂}]",
@@ -598,7 +632,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
-            "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?",
+            "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -611,12 +645,25 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="supercompact cardinal (+ GCH at κ for ¬(ℵ_ω ≤ 2^c))",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
-            "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?",
+            "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?", "?", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model13-miller",
+        number="13",
+        name="Miller model over CH",
+        short_name="Miller",
+        lean_module="TopologyByExample.Forcing.Miller.Model",
+        lean_theorem="exists_ctm_model13_miller",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "?", "?", "?", "?", "?", "T", "?", "?", "?", "?", "F",
+            "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "T",
         ]),
     ),
 )
 
-# Forcing / large-cardinal extensions NOT yet in the 15-model library
+# Forcing / large-cardinal extensions NOT yet in the library
 MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
         "sacks-model",
@@ -624,9 +671,9 @@ MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         (r"\bSacks\b",),
     ),
     (
-        "miller-model",
-        "Miller rational perfect set model (no Q-points, cov(M) < d, u < g)",
-        (r"\bMiller\s+(?:forcing|model|real|extension)\b", r"no Q-points"),
+        "no-q-points",
+        "A model with no Q-points",
+        (r"no Q-?points",),
     ),
     (
         "mathias-model",
@@ -855,7 +902,7 @@ def parse_literal(token: str) -> tuple[str, bool]:
 
 @dataclass(frozen=True)
 class ConsistencyQueryResult:
-    """Result of querying joint consistency of axiom literals across the 15 CTMs."""
+    """Result of querying joint consistency of axiom literals across the registered CTMs."""
 
     literals: tuple[tuple[str, bool], ...]
     witnessing_models: tuple[ForcingModelSpec, ...]
@@ -878,7 +925,7 @@ def query_joint_consistency(
     bridges: Mapping[str, BridgeInfo] | None = None,
     repo_root: Path = REPO_ROOT,
 ) -> ConsistencyQueryResult:
-    """Check which of the 15 CTMs satisfy all given axiom literals."""
+    """Check which of the registered CTMs satisfy all given axiom literals."""
     if bridges is None:
         bridges = scan_axiom_bridges(repo_root)
     parsed: list[tuple[str, bool]] = []
@@ -972,8 +1019,12 @@ class ProblemForcingProfile:
     rationale: str
 
 
+@functools.lru_cache(maxsize=16384)
 def detect_axioms_in_text(text: str) -> tuple[str, ...]:
-    """Return sorted axiom IDs mentioned in ``text``."""
+    """Return sorted axiom IDs mentioned in ``text``.
+
+    (Some hundred patterns are searched for in each text, and a process that runs the discovery
+    more than once sees the same texts again: the answers for the latest texts are kept.)"""
     matched: list[str] = []
     for a in FORCING_AXIOMS:
         if any(rx.search(text) for rx in _COMPILED_AXIOM_RES[a.id]):
@@ -981,8 +1032,9 @@ def detect_axioms_in_text(text: str) -> tuple[str, ...]:
     return tuple(matched)
 
 
+@functools.lru_cache(maxsize=16384)
 def detect_missing_models_in_text(text: str) -> tuple[str, ...]:
-    """Return missing-model IDs referenced in ``text``."""
+    """Return missing-model IDs referenced in ``text`` (the latest answers are kept, as above)."""
     return tuple(
         mid
         for mid, _desc, rxs in _COMPILED_MISSING_MODEL_RES
@@ -995,7 +1047,7 @@ def analyze_problem(
     bridges: Mapping[str, BridgeInfo],
     lean_certs: Mapping[str, list[LeanCertificateHit]],
 ) -> ProblemForcingProfile:
-    """Classify one open problem against the 15-model forcing library."""
+    """Classify one open problem against the forcing library."""
     corpus = " \n ".join(
         [
             entry.title,
@@ -1103,7 +1155,7 @@ class MissingModelDemand:
 
 @dataclass(frozen=True)
 class DiscoveryReport:
-    """Complete cross-join of the 15-model forcing library against the catalogue."""
+    """Complete cross-join of the forcing library against the catalogue."""
 
     total_problems: int
     solved_yaml_count: int
@@ -1279,43 +1331,6 @@ def build_problem_dossier(
 # Frontier-Mined × Content × Forcing Cross-Join
 # ---------------------------------------------------------------------------
 
-_LEAN_PRED_TO_PROP: tuple[tuple[str, str], ...] = (
-    ("CompactSpace X", "compact"),
-    ("T2Space X", "t2"),
-    ("T25Space X", "urysohn"),
-    ("RegularSpace X", "regular"),
-    ("CompletelyRegularSpace X", "completely-regular"),
-    ("NormalSpace X", "normal"),
-    ("CompletelyNormalSpace X", "completely-normal"),
-    ("PerfectlyNormalSpace X", "perfectly-normal"),
-    ("HereditarilyParacompactSpace X", "hereditarily-paracompact"),
-    ("HereditarilySeparableSpace X", "hereditarily-separable"),
-    ("SeparableSpace X", "separable"),
-    ("LindelofSpace X", "lindelof"),
-    ("SigmaCompactSpace X", "sigma-compact"),
-    ("CountablyCompactSpace X", "countably-compact"),
-    ("SeqCompactSpace X", "sequentially-compact"),
-    ("WeaklyLocallyCompactSpace X", "weakly-locally-compact"),
-    ("LocallyConnectedSpace X", "locally-connected"),
-    ("FirstCountableTopology X", "first-countable"),
-    ("FrechetUrysohnSpace X", "frechet-urysohn"),
-    ("SequentialSpace X", "sequential"),
-    ("CountablyTightSpace X", "countable-tightness"),
-    ("RadialSpace X", "radial"),
-    ("MetrizableSpace X", "metrizable"),
-    ("ScatteredSpace X", "scattered"),
-    ("ZeroDimensionalSpace X", "zero-dimensional"),
-    ("TotallySeparatedSpace X", "totally-separated"),
-    ("ContainsBetaNat X", "contains-beta-nat"),
-    ("HasNontrivialConvergentSequence X", "has-nontrivial-convergent-sequence"),
-    ("CardinalityAtMostContinuum X", "cardinality-at-most-c"),
-    ("CorsonCompactSpace X", "corson-compact"),
-    ("EberleinCompactSpace X", "eberlein-compact"),
-)
-
-_LEAN_PRED_MAP: dict[str, str] = dict(_LEAN_PRED_TO_PROP)
-
-
 @dataclass(frozen=True)
 class FrontierWitnessHit:
     """One space in ``content/`` witnessing a FrontierMined problem (in ZFC or conditionally)."""
@@ -1329,7 +1344,7 @@ class FrontierWitnessHit:
 
 @dataclass(frozen=True)
 class FrontierObstructionHit:
-    """One conditional theorem in ``content/`` refuting a FrontierMined problem."""
+    """A conditional chain of implications in ``content/`` refuting a FrontierMined problem."""
 
     theorem_id: str
     lean_declaration: str
@@ -1337,6 +1352,7 @@ class FrontierObstructionHit:
     certified_zfc: bool
     all_bridged: bool
     witnessing_models: tuple[str, ...]
+    rules: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -1351,67 +1367,10 @@ class FrontierCrossJoinEntry:
     conditional_witnesses: tuple[FrontierWitnessHit, ...]
     conditional_obstructions: tuple[FrontierObstructionHit, ...]
     existing_lean_certs: tuple[LeanCertificateHit, ...]
-    status: str  # "zfc-witnessed" | "certified" | "ready-two-sided-split" | "one-sided-witness" | "one-sided-obstruction" | "open"
-
-
-def _split_top_level_conjuncts(expr: str) -> list[str]:
-    """Split a Lean conjunction expression on top-level ``∧`` (ignoring ``∧`` inside parens)."""
-    parts: list[str] = []
-    depth = 0
-    buf: list[str] = []
-    for ch in expr:
-        if ch in "([{":
-            depth += 1
-            buf.append(ch)
-        elif ch in ")]}":
-            depth = max(0, depth - 1)
-            buf.append(ch)
-        elif ch == "∧" and depth == 0:
-            parts.append("".join(buf).strip())
-            buf = []
-        else:
-            buf.append(ch)
-    tail = "".join(buf).strip()
-    if tail:
-        parts.append(tail)
-    return parts
-
-
-def parse_frontier_literals(lean_source: str) -> tuple[tuple[str, bool], ...]:
-    """Extract required ``(property_id, sign)`` literals from an existential FrontierMined def.
-
-    Returns ``()`` unless *every* top-level conjunct of the existential body maps cleanly to a
-    known ``content/`` property (avoiding false-positive witnesses on statements with extra
-    non-property predicates).
-    """
-    m = re.search(r"∃\s*\(X\s*:\s*Type\)\s*\(_\s*:\s*TopologicalSpace\s+X\)\s*,", lean_source)
-    if not m:
-        return ()
-    body = lean_source[m.end() :]
-    conjuncts = _split_top_level_conjuncts(body)
-    if not conjuncts:
-        return ()
-
-    lits: list[tuple[str, bool]] = []
-    seen: set[str] = set()
-    for raw in conjuncts:
-        norm = " ".join(raw.split())
-        if "PairwiseDisjoint id → S.Countable" in norm:
-            pid, sign = "countable-chain-condition", True
-        else:
-            sign = True
-            inner = norm
-            if inner.startswith("¬"):
-                sign = False
-                inner = inner[1:].strip()
-            pid = _LEAN_PRED_MAP.get(inner, "")
-            if not pid:
-                # Unknown conjunct — refuse partial match to stay sound!
-                return ()
-        if pid not in seen:
-            lits.append((pid, sign))
-            seen.add(pid)
-    return tuple(lits)
+    status: str
+    form: str = "existential"
+    known_sides: tuple[str, ...] = ()
+    zfc_rules: tuple[str, ...] = ()
 
 
 def _check_axioms_against_models(
@@ -1430,198 +1389,174 @@ def _check_axioms_against_models(
     return res.certified_zfc, all_br, models
 
 
-def _theorem_refutes_literals(
-    theorem_id: str,
-    lean_decl: str,
-    req_map: Mapping[str, bool],
-) -> bool:
-    """Conservatively detect whether a conditional theorem in ``content/`` refutes ``req_map``."""
-    # Pattern-match known conditional implication theorem IDs in content/theorems/
-    tid = theorem_id
-    checks: tuple[tuple[str, dict[str, bool]], ...] = (
-        (
-            "ch-compact-t2-card-at-most-c-implies-sequentially-compact",
-            {"compact": True, "t2": True, "cardinality-at-most-c": True, "sequentially-compact": False},
-        ),
-        (
-            "tower-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact",
-            {"compact": True, "t2": True, "cardinality-at-most-c": True, "sequentially-compact": False},
-        ),
-        (
-            "pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact",
-            {"compact": True, "t2": True, "cardinality-at-most-c": True, "sequentially-compact": False},
-        ),
-        (
-            "not-two-pow-aleph-one-eq-c-compact-t2-card-at-most-c-implies-sequentially-compact",
-            {"compact": True, "t2": True, "cardinality-at-most-c": True, "sequentially-compact": False},
-        ),
-        (
-            "not-two-pow-aleph-one-eq-c-compact-t2-ccc-completely-normal-implies-countably-tight",
-            {"compact": True, "t2": True, "countable-chain-condition": True, "completely-normal": True, "countable-tightness": False},
-        ),
-        (
-            "ch-compact-t2-separable-completely-normal-implies-countably-tight",
-            {"compact": True, "t2": True, "separable": True, "completely-normal": True, "countable-tightness": False},
-        ),
-        (
-            "oca-compact-t2-separable-completely-normal-countably-tight",
-            {"compact": True, "t2": True, "separable": True, "completely-normal": True, "countable-tightness": False},
-        ),
-        (
-            "diamond-stat-corson-completely-normal-hereditarily-paracompact",
-            {"compact": True, "t2": True, "corson-compact": True, "completely-normal": True, "hereditarily-paracompact": False},
-        ),
-        (
-            "diamond-stat-eberlein-completely-normal-hereditarily-paracompact",
-            {"compact": True, "t2": True, "eberlein-compact": True, "completely-normal": True, "hereditarily-paracompact": False},
-        ),
-        (
-            "ma-aleph-one-compact-t2-hereditarily-separable-implies-perfectly-normal",
-            {"compact": True, "t2": True, "hereditarily-separable": True, "sequentially-compact": False},
-        ),
-        (
-            "ma-aleph-one-compact-t2-hereditarily-separable-implies-perfectly-normal",
-            {"compact": True, "t2": True, "hereditarily-separable": True, "cardinality-at-most-c": False},
-        ),
-        (
-            "ma-aleph-one-compact-t2-perfectly-normal-implies-hereditarily-separable",
-            {"compact": True, "t2": True, "perfectly-normal": True, "separable": False},
-        ),
-    )
-    for target_tid, forbidden in checks:
-        if tid == target_tid and all(req_map.get(k) is v for k, v in forbidden.items()):
-            return True
-    return False
+def _obstructions(content, assignments):
+    """Share one labelled SAT solver across all queries in an axiom context.
+
+    Keep the actual theorem dependencies. A missing space hypothesis cannot
+    be supplied by a rule that only applies to spaces satisfying it.
+    """
+    from .construct import Refutations
+
+    contexts = {tuple(sorted(t.axioms)) for t in content.theorems.values()
+                if t.kind == "implication" and t.status == "lean" and t.axioms}
+    pending = dict(assignments)
+    for axioms in [(), *sorted(contexts, key=lambda a: (len(a), a))]:
+        with closing(Refutations(content, axioms)) as ref:
+            for pid, lits in list(pending.items()):
+                core = ref.refute(lits)
+                if not core:
+                    continue
+                rules = core["rules"]
+                used = tuple(sorted({a for r in rules for a in r.get("assumptions", ())}))
+                names = tuple(r["theorem"] for r in rules if "theorem" in r)
+                yield pid, used, names
+                if not used:
+                    del pending[pid]
+
+
+def _witnesses(content, literals, profiles):
+    """Require a compatible, Lean-backed row, including assumptions of its arguments."""
+    for sid, values, requirements in profiles:
+        if any(p in values and values[p] != want for p, want in literals):
+            continue
+        needed = set(requirements)
+        for p, want in literals:
+            if p in values:
+                continue
+            hit = next((case for case in derived_cases(content, sid, p)
+                        if case.status == "lean" and case.value == want), None)
+            if hit is None:
+                break
+            needed.update(hit.axioms)
+        else:
+            if needed and not consistency_covered(content, needed):
+                continue
+            yield sid, tuple(sorted(needed))
+
+
+def _construction_witnesses(content, assignments, constructions):
+    """Test a family of unconditional recipes against complete signed profiles."""
+    from .construction_queries import parse_recipe
+    from .content import expr_spaces, expr_str
+    from .recipe_validation import validate_unconditional_recipe
+
+    def substitute(expr, sid):
+        if isinstance(expr, str):
+            return sid if expr == "X" else expr
+        op, args = expr
+        return op, tuple(substitute(arg, sid) for arg in args)
+
+    for template in dict.fromkeys(map(parse_recipe, constructions)):
+        if isinstance(template, str) or "X" not in expr_spaces(template):
+            raise ValueError(f"expected a construction with variable X: {expr_str(template)}")
+        for sid in content.spaces:
+            if space_requirements(content, sid):
+                continue
+            expr = substitute(template, sid)
+            validate_unconditional_recipe(content, expr)
+            values = row_values(evaluate(content, expr))
+            if values is None:
+                continue
+            for pid, literals in assignments.items():
+                if all(values.get(p) == want for p, want in literals):
+                    yield pid, expr_str(expr)
+
+
+def _new_side(entry, side):
+    return side not in entry.known_sides and entry.model_question in ("", side)
 
 
 def run_frontier_crossjoin(
     catalogue_path: Path = DEFAULT_CATALOGUE_PATH,
     solutions_path: Path = DEFAULT_SOLUTIONS_PATH,
     repo_root: Path = REPO_ROOT,
+    *, constructions: Sequence[str] = (),
 ) -> list[FrontierCrossJoinEntry]:
-    """Cross-join all unsolved existential ``FrontierMined`` problems against ``content/`` and ``Forcing/``."""
+    """Look for unrecorded implications and witnesses. Hits still require Lean proofs."""
     catalogue = load_open_problems_catalogue(
-        catalogue_path=catalogue_path,
-        solutions_path=solutions_path,
-        repo_root=repo_root,
+        catalogue_path=catalogue_path, solutions_path=solutions_path, repo_root=repo_root,
     )
+    content = load_content(repo_root / "content", study_manifests=False)
+    if content.problems:
+        raise ValueError(content.problems[0])
+    parser = FrontierParser.from_content(content)
+    questions = {}
+    for entry in catalogue.problems:
+        if entry.is_solved or not (entry.provenance == "frontier-mined" or is_frontier_module(entry.lean_module)):
+            continue
+        source = extract_lean_declaration_source(entry, repo_root=repo_root)
+        query = parser.parse(source)
+        if query:
+            questions[entry.id] = entry, query
+
     bridges = scan_axiom_bridges(repo_root)
     lean_certs = scan_existing_lean_certificates(repo_root)
-    content: Content = load_content()
-    evals = {sid: evaluate(content, sid) for sid in content.spaces}
-    cond_thms = [t for t in content.theorems.values() if t.axioms]
-
-    results: list[FrontierCrossJoinEntry] = []
-    for entry in catalogue.problems:
-        if entry.is_solved or not is_frontier_module(entry.lean_module):
+    profiles = [(sid, values, space_requirements(content, sid))
+                for sid in content.spaces
+                if (values := row_values(evaluate(content, sid))) is not None]
+    assignments = {pid: q.literals for pid, (_, q) in questions.items() if q.form != "named"}
+    zfc_rules = {}
+    exclusions = collections.defaultdict(list)
+    for pid, axioms, names in _obstructions(content, assignments):
+        entry, query = questions[pid]
+        if not axioms:
+            zfc_rules[pid] = names
             continue
-        src = extract_lean_declaration_source(entry, repo_root=repo_root)
-        lits = parse_frontier_literals(src)
-        if not lits:
+        side = "consistent" if query.form == "universal" else "consistent_not"
+        if not _new_side(entry, side):
             continue
-        req_map = dict(lits)
+        if any(set(hit.axioms) <= set(axioms) for hit in exclusions[pid]):
+            continue
+        reason = next((content.theorems[t] for t in names if t in content.theorems
+                       and content.theorems[t].axioms), None)
+        czfc, bridged, models = _check_axioms_against_models(axioms, bridges)
+        exclusions[pid].append(FrontierObstructionHit(
+            reason.id if reason else names[0], (reason.lean or "") if reason else "",
+            axioms, czfc, bridged, models, names,
+        ))
 
-        zfc_wits: list[str] = []
-        cond_wits: list[FrontierWitnessHit] = []
-        for sid, ev in evals.items():
-            sp = content.spaces[sid]
-            needed = list(sp.requires)
-            ok = True
-            for pid, want in lits:
-                if ev.get(pid) is want:
-                    continue
-                cases = derived_cases(content, sid, pid)
-                want_s = "true" if want else "false"
-                hit = next((ca for ca in cases if ca.value == want_s), None)
-                if hit is not None:
-                    needed.extend(hit.axioms)
-                    continue
-                ok = False
-                break
-            if not ok:
-                continue
-            if not needed:
-                zfc_wits.append(sid)
-            else:
-                ax_tuple = tuple(sorted(set(needed)))
-                czfc, all_br, models = _check_axioms_against_models(ax_tuple, bridges)
-                cond_wits.append(
-                    FrontierWitnessHit(
-                        space_id=sid,
-                        axioms=ax_tuple,
-                        certified_zfc=czfc,
-                        all_bridged=all_br,
-                        witnessing_models=models,
-                    )
-                )
+    constructed = collections.defaultdict(list)
+    candidates = {pid: lits for pid, lits in assignments.items() if pid not in zfc_rules}
+    for pid, recipe in _construction_witnesses(content, candidates, constructions):
+        constructed[pid].append(recipe)
 
-        # Deduplicate conditional witnesses by axiom tuple (keep first space per regime)
-        seen_regimes: set[tuple[str, ...]] = set()
-        dedup_wits: list[FrontierWitnessHit] = []
-        for w in sorted(cond_wits, key=lambda x: (not x.all_bridged, not x.certified_zfc, len(x.axioms), x.space_id)):
-            if w.axioms not in seen_regimes:
-                seen_regimes.add(w.axioms)
-                dedup_wits.append(w)
-
-        obs_hits: list[FrontierObstructionHit] = []
-        for th in cond_thms:
-            if _theorem_refutes_literals(th.id, th.lean or "", req_map):
-                ax_tuple = tuple(sorted(set(th.axioms)))
-                czfc, all_br, models = _check_axioms_against_models(ax_tuple, bridges)
-                obs_hits.append(
-                    FrontierObstructionHit(
-                        theorem_id=th.id,
-                        lean_declaration=th.lean or "",
-                        axioms=ax_tuple,
-                        certified_zfc=czfc,
-                        all_bridged=all_br,
-                        witnessing_models=models,
-                    )
-                )
-
-        certs = tuple(lean_certs.get(entry.id, ()))
-        if zfc_wits:
-            status = "zfc-witnessed"
-        elif certs:
-            status = "certified"
-        elif dedup_wits and obs_hits:
-            status = "ready-two-sided-split"
-        elif dedup_wits:
-            status = "one-sided-witness"
-        elif obs_hits:
-            status = "one-sided-obstruction"
+    results = []
+    for pid, (entry, query) in questions.items():
+        positive = "consistent_not" if query.form == "universal" else "consistent"
+        zfc_wits = constructed[pid]
+        conditional = {}
+        status = "open"
+        if query.space:
+            row = row_values(evaluate(content, query.space))
+            key, sign = query.literals[0]
+            if row and key in row and not space_requirements(content, query.space):
+                status = "named-true" if row[key] == sign else "named-false"
+        elif pid in zfc_rules:
+            status = "zfc-implication" if query.form == "universal" else "zfc-excluded"
         else:
-            status = "open"
-
-        results.append(
-            FrontierCrossJoinEntry(
-                problem_id=entry.id,
-                title=entry.title,
-                lean_name=entry.lean_name,
-                required_literals=lits,
-                zfc_witnesses=tuple(sorted(zfc_wits)),
-                conditional_witnesses=tuple(dedup_wits),
-                conditional_obstructions=tuple(obs_hits),
-                existing_lean_certs=certs,
-                status=status,
-            )
-        )
-
-    order = {
-        "zfc-witnessed": 0,
-        "ready-two-sided-split": 1,
-        "certified": 2,
-        "one-sided-witness": 3,
-        "one-sided-obstruction": 4,
-        "open": 5,
-    }
-    results.sort(key=lambda r: (order.get(r.status, 9), r.problem_id))
-    return results
-
-
-# ---------------------------------------------------------------------------
-# Formatting & CLI
-# ---------------------------------------------------------------------------
+            for sid, axioms in _witnesses(content, query.literals, profiles):
+                if not axioms:
+                    zfc_wits.append(sid)
+                elif _new_side(entry, positive) and axioms not in conditional:
+                    czfc, bridged, models = _check_axioms_against_models(axioms, bridges)
+                    conditional[axioms] = FrontierWitnessHit(sid, axioms, czfc, bridged, models)
+            if zfc_wits:
+                status = "zfc-counterexample" if query.form == "universal" else "zfc-witnessed"
+            elif conditional and exclusions[pid]:
+                status = "two-sided-lead"
+            elif conditional:
+                status = "one-sided-witness"
+            elif exclusions[pid]:
+                status = "one-sided-obstruction"
+        results.append(FrontierCrossJoinEntry(
+            problem_id=pid, title=entry.title, lean_name=entry.lean_name,
+            required_literals=query.literals, zfc_witnesses=tuple(sorted(zfc_wits)),
+            conditional_witnesses=tuple(conditional.values()),
+            conditional_obstructions=tuple(exclusions[pid]),
+            existing_lean_certs=tuple(lean_certs.get(pid, ())), status=status,
+            form=query.form, known_sides=entry.known_sides, zfc_rules=zfc_rules.get(pid, ()),
+        ))
+    return sorted(results, key=lambda r: (r.status == "open", r.problem_id))
 
 
 def _format_matrix_text(report: DiscoveryReport) -> str:
@@ -1692,7 +1627,7 @@ def _format_targets_text(
 
 def _format_missing_models_text(report: DiscoveryReport) -> str:
     lines = [
-        "Demand for Forcing Models / Large Cardinals Not Yet in the 15-Model Library:",
+        "Demand for additional forcing models and large cardinals",
         f"{'Model / Family':38s} {'Hits':>5s} {'B/C':>4s} {'S':>3s} {'A':>4s} {'Score':>7s}  Samples",
     ]
     for d in report.missing_model_demands:
@@ -1706,14 +1641,14 @@ def _format_missing_models_text(report: DiscoveryReport) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="forcing_discovery",
-        description="Cross-join the 15-model CTM forcing library with the 4,830-problem topology catalogue.",
+        description="Cross-join the CTM forcing library with the topology catalogue.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_mat = sub.add_parser("matrix", help="Show the forcing matrix and live Lean bridge coverage.")
     p_mat.add_argument("--format", choices=("text", "json"), default="text")
 
-    p_con = sub.add_parser("consistent", help="Query joint consistency of axiom literals across the 15 CTMs.")
+    p_con = sub.add_parser("consistent", help="Query joint consistency of axiom literals across the registered CTMs.")
     p_con.add_argument("literals", nargs="+", help="Axiom literals, e.g. ~ch bounding-number-aleph-one ~dominating-number-aleph-one")
     p_con.add_argument("--format", choices=("text", "json"), default="text")
 
@@ -1732,7 +1667,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_tgt.add_argument("--limit", type=int, default=25)
     p_tgt.add_argument("--format", choices=("text", "json"), default="text")
 
-    p_mm = sub.add_parser("missing-models", help="Rank forcing models not yet in the 15-model library by catalogue demand.")
+    p_mm = sub.add_parser("missing-models", help="Rank forcing models not yet in the library by catalogue demand.")
     p_mm.add_argument("--format", choices=("text", "json"), default="text")
 
     p_pr = sub.add_parser("problem", help="Show a deep forcing dossier for one TBE-OP-XXXX problem.")
@@ -1741,14 +1676,23 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     p_fc = sub.add_parser(
         "frontier-crossjoin",
-        help="Cross-join unsolved FrontierMined problems against content/ spaces, conditional theorems, and the 15 forcing models.",
+        help="Cross-join unsolved FrontierMined problems against content/ spaces, conditional theorems, and the registered forcing models.",
     )
+    p_fc.add_argument("--construct", action="append", default=[], metavar="RECIPE",
+                      help="Also test a construction over each unconditional named space X, "
+                           "e.g. 'product(X, X)'. Repeat for multiple recipes.")
+    p_fc.add_argument("--leads-only", action="store_true", help="Omit queries with no new leads.")
     p_fc.add_argument("--format", choices=("text", "json"), default="text")
 
     args = parser.parse_args(argv)
 
     if args.cmd == "frontier-crossjoin":
-        rows = run_frontier_crossjoin()
+        try:
+            rows = run_frontier_crossjoin(constructions=args.construct)
+        except ValueError as exc:
+            p_fc.error(str(exc))
+        if args.leads_only:
+            rows = [r for r in rows if r.status != "open"]
         if args.format == "json":
             print(
                 json.dumps(
@@ -1757,6 +1701,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "problem_id": r.problem_id,
                             "title": r.title,
                             "status": r.status,
+                            "form": r.form,
+                            "required_literals": r.required_literals,
+                            "known_sides": r.known_sides,
+                            "zfc_rules": r.zfc_rules,
                             "zfc_witnesses": list(r.zfc_witnesses),
                             "conditional_witnesses": [
                                 {
@@ -1771,6 +1719,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "conditional_obstructions": [
                                 {
                                     "theorem_id": o.theorem_id,
+                                    "rules": o.rules,
                                     "lean": o.lean_declaration,
                                     "axioms": list(o.axioms),
                                     "certified_zfc": o.certified_zfc,
@@ -1792,12 +1741,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             counts = collections.Counter(r.status for r in rows)
             print(
-                f"FrontierMined × Content × Forcing Cross-Join ({len(rows)} existential problems): "
+                f"FrontierMined × Content × Forcing Cross-Join ({len(rows)} parsed questions): "
                 + ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
             )
             print()
             for r in rows:
                 print(f"  {r.problem_id} [{r.status}] {r.title}")
+                if r.zfc_rules:
+                    print(f"    Inconsistent requirements via {', '.join(r.zfc_rules)}")
                 if r.zfc_witnesses:
                     print(f"    ZFC witnesses: {', '.join(r.zfc_witnesses[:4])}")
                 for w in r.conditional_witnesses[:3]:
@@ -1809,7 +1760,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 for o in r.conditional_obstructions[:2]:
                     br = "bridged" if o.all_bridged else "unbridged"
                     print(
-                        f"    - refutes: {o.theorem_id} under [{', '.join(o.axioms)}] "
+                        f"    - excludes profile via {', '.join(o.rules)} under [{', '.join(o.axioms)}] "
                         f"({br}, models={', '.join(o.witnessing_models) or 'none'})"
                     )
                 for c in r.existing_lean_certs:

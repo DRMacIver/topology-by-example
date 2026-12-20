@@ -1,0 +1,30 @@
+problem_id: TBE-OP-1061
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.GammaPair.metrizable_gamma_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH use the pair adapted from Miller, Tsaban and Zdomskyy, Theorems 3.2
+      and 4.2. At least one of the two γ-subspaces of Cantor space has to be
+      uncountable since their sum fails the γ-property. Under CH this gives
+      cardinality 𝔭.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op1061_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model every metrizable γ-space is countable, hence has
+      cardinality strictly below the pseudointersection number.

@@ -13,7 +13,7 @@ forms:
 ---
 ## Definition
 
-For open subsets $V, U$ of a topological space $X$, write $V \ll U$ ($V$ is *way below* $U$) if $V \subseteq U$ and every open cover of $U$ has a finite subcover of $V$.
+For open subsets $V, U$ of a topological space $X$, write $V \ll U$ ($V$ is *[way below](../glossary/way-below-relation.md)* $U$) if $V \subseteq U$ and every open cover of $U$ has a finite subcover of $V$.
 
 A space $X$ is **core-compact** if for every open set $U \subseteq X$ and every point $x \in U$, there exists an open set $V \subseteq X$ with $x \in V$ and $V \ll U$.
 

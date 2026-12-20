@@ -15,4 +15,15 @@ The countable set $\{0, 1\}^{<\omega}$ of finite binary strings equipped with th
 
 ## Description
 
-Any two distinct branches of the full binary tree have finite intersection, so every descending chain of closed sets terminates in finitely many steps and the space is [T₁](t1.md) and [Noetherian](noetherian.md) — hence compact, coherent, and a d-space — on a [countable](countable.md), [infinite](finite.md) set. Every open set has finite intersection with every branch not omitted by it, and the complement of any finite union of branches is compact open, giving a [base of compact open sets](compact-open-basis.md) and local compactness. Yet the whole space is irreducible with no generic point, so it is [not well-filtered](well-filtered.md) and not sober. Because there are uncountably many branches, the space is [not first countable](first-countable.md) and [not Baire](baire.md).
+Two distinct branches have only finitely many words in common. Thus each
+nonempty open set misses only finitely many branches and contains all but
+finitely many words of every other branch.
+
+This [countably](countable.md) [infinite](finite.md) [T₁](t1.md) space is
+[Noetherian](noetherian.md) and has a [base of compact open sets](compact-open-basis.md).
+It is [not well-filtered](well-filtered.md). No point is isolated, so the
+complements of the singletons form a countable family of dense open sets
+with empty intersection. Hence the space is [not Baire](baire.md).
+
+The space is [not first countable](first-countable.md). It satisfies
+[$\alpha_3$](alpha-3.md) but [fails $\alpha_1$](alpha-1.md).

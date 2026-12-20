@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11334
+resolution: disproved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.not_op11334"
+points: 10
+notes: >-
+  In a space with unique sequential limits a decreasing sequence of nonempty compact
+  subsets has nonempty intersection. A minimal closed set meeting a filtered family
+  therefore has the countable intersection property for nonempty relative open sets.
+  Countable dimension forces this closed set to be a singleton.

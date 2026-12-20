@@ -493,7 +493,9 @@ def test_real_content_kb_queries() -> None:
     assert engine.run("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))")["status"] == "yes"
     assert engine.run("forall(x, exists(y, contractible(y) & embeds(closed, x, y)))")["status"] == "yes"
     assert engine.run("forall(x, compact(x) & metrizable(x) & ~empty-space-property(x) -> surjects(cantor-set, x))")["status"] == "yes"
-    assert engine.run("exists(x, polish(x) & menger(x) & ~sigma-compact(x))")["status"] == "unknown"
+    # Polish spaces are strongly Choquet and paracompact, so Menger gives a winning
+    # strategy. In metrizable spaces this implies σ-compactness.
+    assert engine.run("exists(x, polish(x) & menger(x) & ~sigma-compact(x))")["status"] == "no"
     assert engine.run("|omega_1| < |I|")["status"] == "independent"
 
     # Regression: axiom sweep must NEVER combine incompatible base+extra axioms (e.g. ch + pfa)!
@@ -1344,3 +1346,268 @@ def test_real_kb_bugfix_regressions() -> None:
 
 
 
+
+
+def test_catalogue_profiles_follow_edited_files(tmp_path, monkeypatch) -> None:
+    """The profiles extracted from the catalogue are kept between compilations, and made again
+    when the catalogue, a statement or a solution is edited."""
+    import os
+    from pathlib import Path
+
+    from topology_by_example import query_kb
+    from topology_by_example.content import load_content
+
+    monkeypatch.setenv("TBX_SITE_CACHE", "1")  # (the test is of what is kept)
+    content = load_content(Path(__file__).parent / "fixtures" / "content")
+    catalogue = tmp_path / "notes" / "open-problems-survey" / "catalogue.json"
+    statements = tmp_path / "lean" / "Problems.lean"
+    solutions = tmp_path / "data" / "open-problems" / "solutions"
+    for d in (catalogue.parent, statements.parent, solutions):
+        d.mkdir(parents=True)
+    clock = iter(range(1, 100))
+
+    def write(path, text):
+        path.write_text(text, encoding="utf-8")
+        t = 1_000_000_000 + next(clock)  # (a time of its own, whatever the clock's resolution)
+        os.utime(path, (t, t))
+
+    def entry(qid, line):
+        return {"id": qid, "title": qid, "lean_file": "lean/Problems.lean", "lean_line": line}
+
+    exists = "def P{} : Prop := ∃ (X : Type) (_ : TopologicalSpace X), ToyAlpha X ∧ ¬ ToyBeta X\n"
+    write(statements, exists.format(1) + exists.format(2))
+    write(catalogue, json.dumps({"problems": [entry("Q-1", 1), entry("Q-2", 2)]}))
+    monkeypatch.setattr(query_kb, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(query_kb, "_READ", {})
+
+    def profiles():
+        seen: set[str] = set()
+        found = query_kb._extract_catalogue_profiles(content, query_kb._catalogue_meta(catalogue), seen)
+        assert seen == {p["id"] for p in found}
+        return {p["id"]: p["facts"] for p in found}
+
+    both = {"Q-1": [["alpha", True], ["beta", False]], "Q-2": [["alpha", True], ["beta", False]]}
+    assert profiles() == both
+    # the statements are taken apart once for the files as they are ...
+    made = query_kb._READ["shapes"][1]
+    assert profiles() == both and query_kb._READ["shapes"][1] is made and len(made) == 2
+    # ... and kept for the next process, by a digest of the bytes they are made from
+    kept = list((tmp_path / "work" / "query_kb_cache").glob("shapes_*.json"))
+    assert len(kept) == 1
+    with monkeypatch.context() as m:
+        m.setattr(query_kb, "_READ", {})
+        m.setattr(query_kb, "_problem_shapes", None)  # (not called: the kept shapes are read)
+        assert profiles() == both
+        m.setenv("TBX_SITE_CACHE", "0")  # (asked to keep nothing: the statements are read)
+        m.setattr(query_kb, "_READ", {})
+        with pytest.raises(TypeError):
+            profiles()
+    # what a caller does with its copy is its own business
+    found = query_kb._extract_catalogue_profiles(content, query_kb._catalogue_meta(catalogue), set())
+    found[0]["facts"][0][1] = False
+    found[0]["title"] = "changed"
+    assert profiles() == both
+    # a solution appears, changes to a half award, and goes
+    write(solutions / "Q-1.yaml", "problem: Q-1\n")
+    assert profiles() == {"Q-2": both["Q-2"]}
+    write(solutions / "Q-1.yaml", "problem: Q-1\nside: consistent\n")
+    assert profiles() == both
+    (solutions / "Q-1.yaml").unlink()
+    assert profiles() == both
+    # a statement is edited
+    write(statements, exists.format(1) + "def P2 : Prop := ∃ (X : Type) (_ : TopologicalSpace X), ToyGamma X\n")
+    assert profiles() == {"Q-1": both["Q-1"], "Q-2": [["gamma", True]]}
+    # the catalogue is edited
+    write(catalogue, json.dumps({"problems": [entry("Q-2", 2)]}))
+    assert profiles() == {"Q-2": [["gamma", True]]}
+    # (one file of shapes is kept: that of the files as they are)
+    assert len(list((tmp_path / "work" / "query_kb_cache").glob("shapes_*.json"))) == 1 and kept[0] not in (
+        tmp_path / "work" / "query_kb_cache").iterdir()
+
+
+def test_catalogue_statement_shapes() -> None:
+    """The three shapes of statement a profile is read from, and what is looked up for each."""
+    from topology_by_example import query_kb
+
+    def meta(i):
+        return {"id": f"Q-{i}", "title": f"Problem {i}", "domain": "d", "tier": "B"}
+
+    bodies = {
+        "Q-1": "∃ (Y : Type) (_ : TopologicalSpace Y), (CompactSpace Y) ∧ ¬ T2Space Y",
+        "Q-2": "∀ (X : Type) [TopologicalSpace X] [CompactSpace X], T2Space X → Foo X ∧ Bar X → (Baz X ∨ ¬ Qux X)",
+        "Q-3": "¬ (CompactSpace SomeSpace)",
+        "Q-4": "∃ (X : Type) (_ : TopologicalSpace X), ∀ x : X, P x",  # (a quantifier: not read)
+        "Q-5": "∀ (X : Type) [TopologicalSpace X], Foo X ∨ Bar X → Baz X",  # (a disjunction assumed)
+        "Q-6": "∀ (X : Type) [TopologicalSpace X], Foo X",  # (nothing concluded from anything)
+        "Q-7": "let n := 3; Foo n",
+    }
+    shapes = query_kb._problem_shapes({f"Q-{i}": meta(i) for i in range(1, 9)}, bodies)
+    assert [(s[0], s[2]) for s in shapes] == [("Q-1", "exists"), ("Q-2", "forall"), ("Q-3", "cell")]
+    assert shapes[0][3] == [("CompactSpace X", None), ("¬ T2Space X", "T2Space X")]
+    assert shapes[1][3] == [("CompactSpace X", None), ("T2Space X", None), ("Foo X", None), ("Bar X", None)]
+    assert shapes[1][4] == [("Baz X", None), ("¬ Qux X", "Qux X")]
+    assert shapes[2][3:] == (True, "CompactSpace", "SomeSpace")
+    lits = {"CompactSpace X": [("compact", True)], "T2Space X": [("t2", True)], "Foo X": [("foo", True)],
+            "Bar X": [("a", True), ("b", False)], "Baz X": [("baz", True)], "Qux X": [("qux", True)],
+            "¬ Qux X": [("unqux", True)]}
+    found = query_kb._extract_profiles(shapes, set(), lits, {"CompactSpace": "compact"}, {"SomeSpace": "some"})
+    assert [(p["id"], p["kind"], p["facts"], p["carrier"], p["counterexample"]) for p in found] == [
+        ("Q-1", "existence", [["compact", True], ["t2", False]], None, False),
+        # the hypotheses, and the negation of each part of the conclusion (an exact entry first)
+        ("Q-2", "existence", [["compact", True], ["t2", True], ["foo", True], ["a", True], ["b", False],
+                              ["baz", False], ["unqux", False]], None, True),
+        ("Q-3", "cell", [["compact", False]], "some", False),
+    ]
+    assert found[0]["title"] == "Problem 1" and found[0]["domain"] == "d" and found[0]["tier"] == "B"
+    # a problem that has a profile already; a part that is not known; one that negates two facts
+    assert [p["id"] for p in query_kb._extract_profiles(shapes, {"Q-1"}, lits, {}, {})] == ["Q-2"]
+    del lits["Foo X"]
+    lits["T2Space X"] = [("t2", True), ("t1", True)]
+    assert query_kb._extract_profiles(shapes, set(), lits, {}, {}) == []
+
+
+def test_json_kernel_writes_what_json_writes() -> None:
+    """``_query.json_dumps`` gives the text of ``json.dumps``, or declines."""
+    from topology_by_example import _query
+    from topology_by_example.site.build import json_script
+
+    value = {
+        "b": [1, -2, 0, 2**70, -(2**63), True, False, None, 1.5, -0.0, 1e22, 1e-7, 123456789.125, 0.1],
+        "a": ("tuple", ["nested", {"z": {}, "y": [], "x": ()}]),
+        "é": "caf\u00e9 \u2203 \U0001d520 \x7f \x00\x01\x1f \b\f\n\r\t \" \\ </script> <!-- & > é",
+        "": "",
+        "\u2203": {"k\n": "\u2028\u2029"},
+    }
+    for sort_keys in (False, True):
+        for ensure_ascii in (False, True):
+            for compact in (False, True):
+                want = json.dumps(value, sort_keys=sort_keys, ensure_ascii=ensure_ascii,
+                                  separators=(",", ":") if compact else None)
+                assert _query.json_dumps(value, sort_keys=sort_keys, ensure_ascii=ensure_ascii,
+                                         compact=compact) == want
+    assert _query.json_dumps(value, sort_keys=True, ensure_ascii=False, script=True) == str(json_script(value))
+    assert _query.json_dumps([]) == "[]" and _query.json_dumps("x") == '"x"' and _query.json_dumps(None) == "null"
+    # what it leaves to json.dumps: keys that are not strings, numbers that are not finite,
+    # strings that are not text, other types
+    for other in ({1: 2}, [float("inf")], [float("nan")], ["\ud800"], [{1, 2}], [b"x"], [object()]):
+        assert _query.json_dumps(other) is None
+
+
+def test_lean_index_kernel(tmp_path, monkeypatch) -> None:
+    """The Rust-held index of a library tabulates what the scan of its files does, keeps each
+    file's scan by its time and size, and finds the modules of an expression as the reference
+    does."""
+    import os
+
+    from topology_by_example import _query, content_lean, query_kb
+
+    lib = tmp_path / "lean"
+    files = {
+        "Spaces/Carrier.lean": "namespace TopologyByExample\n\ndef Carrier : Type := Nat\n"
+                               "instance : TopologicalSpace Carrier := ⊥\n"
+                               "theorem Carrier.compact (n : Nat)\n    (h : n = n) : True := trivial\nend TopologyByExample\n",
+        "Spaces/CarrierExtra.lean": "import TopologyByExample.Spaces.Carrier\nnamespace TopologyByExample\n"
+                                    "instance carrier_t2 [TopologicalSpace X] : T2Space Carrier := sorry\nend TopologyByExample\n",
+        "Theorems/Sub/Deep.lean": "import TopologyByExample.Spaces.CarrierExtra\nnamespace Foo\n"
+                                  "lemma bar' : 1 = 1 := rfl\ntheorem _root_.Top.level : True where\nend Foo\n",
+    }
+    for rel, text in files.items():
+        path = lib / "TopologyByExample" / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        os.utime(path, (1_000_000_000, 1_000_000_000))
+    modules = content_lean.hand_written_modules(lib)
+    assert modules == ["TopologyByExample.Spaces.Carrier", "TopologyByExample.Spaces.CarrierExtra",
+                       "TopologyByExample.Theorems.Sub.Deep"]
+    # the tables, from the kernel's index and from the reference's scan
+    native = content_lean._hand_written_index(lib)
+    native_sigs = dict(content_lean._hand_written_decl_sigs(lib))
+    with monkeypatch.context() as m:
+        m.setenv("TBX_KB_REFERENCE", "1")
+        m.setattr(content_lean, "_DECL_INDEX_CACHE", {})
+        m.setattr(content_lean, "_DECL_SIGS_CACHE", {})
+        assert content_lean.native_index(lib) is None
+        reference = content_lean._hand_written_index(lib)
+        assert content_lean._hand_written_decl_sigs(lib) == native_sigs
+    assert native == reference
+    decl_to_mods, _core, _imports, space_ext = reference
+    assert space_ext == {"TopologyByExample.Spaces.Carrier": {"TopologyByExample.Spaces.CarrierExtra"}}
+    assert native_sigs[("TopologyByExample.Theorems.Sub.Deep", "Top.level")] == ": True"
+    assert native_sigs[("TopologyByExample.Spaces.Carrier", "TopologyByExample.Carrier.compact")] == "(n : Nat) (h : n = n) : True"
+    # the modules of an expression
+    index = content_lean.native_index(lib)
+    resolve = query_kb._python_mod_resolver(decl_to_mods, space_ext)
+    texts = ["", "TopologyByExample.Carrier.compact.trans x", "(Foo.bar' 1) ⟨Top.level, Foo.bar'⟩", "xFoo.bar'",
+             "a.b Top.level.more TopologyByExample TopologyByExample.Nothing.here", "Foo.bar'x Foo.bar''",
+             "TopologyByExample.carrier_t2", "x'Top.level", "Foo.bar'.Top.level", "_Top.level Top.levelx", "ℝTop.level",
+             "²Top.level", "⁀Top.level", "αTop.level"]
+    extras = [(), ("",), ("Mathlib.X", "TopologyByExample.Spaces.Carrier"), ("TopologyByExample.Theorems.Sub.Deep", "")]
+    declined = 0
+    for text in texts:
+        for extra in extras:
+            found = index.resolve(text, extra)
+            declined += found is None
+            assert found is None or found == resolve(text, extra), (text, extra)
+    assert declined == 3 * len(extras)  # (a letter or digit of another script before a name)
+    assert index.mods("Foo.bar'") == ["TopologyByExample.Theorems.Sub.Deep"] and index.mods("Foo") is None
+    # the scans are kept by each file's time and size
+    cache = tmp_path / "index.bin"
+    names = list(modules)
+    assert _query.LeanIndex(str(lib), names, str(cache)).scanned == 3
+    assert _query.LeanIndex(str(lib), names, str(cache)).scanned == 0
+    changed = lib / "TopologyByExample" / "Theorems" / "Sub" / "Deep.lean"
+    changed.write_text("theorem New.one : True := trivial\n", encoding="utf-8")
+    again = _query.LeanIndex(str(lib), names, str(cache))
+    assert again.scanned == 1 and again.mods("New.one") == [names[2]] and again.mods("Foo.bar'") is None
+    assert again.tables() == _query.LeanIndex(str(lib), names, None).tables()
+    cache.write_bytes(cache.read_bytes()[:-3])  # (a file cut short is not read)
+    assert _query.LeanIndex(str(lib), names, str(cache)).scanned == 3
+    # the list of modules follows the directories
+    (lib / "TopologyByExample" / "Theorems" / "Sub" / "More.lean").write_text("", encoding="utf-8")
+    assert content_lean.hand_written_modules(lib)[-1] == "TopologyByExample.Theorems.Sub.More"
+    (lib / "TopologyByExample" / "Axioms").mkdir()
+    (lib / "TopologyByExample" / "Axioms" / "A.lean").write_text("", encoding="utf-8")
+    assert content_lean.hand_written_modules(lib)[0] == "TopologyByExample.Axioms.A"
+    changed.unlink()
+    assert "TopologyByExample.Theorems.Sub.Deep" not in content_lean.hand_written_modules(lib)
+
+
+def test_site_data_kernels_match_reference(tmp_path, monkeypatch) -> None:
+    """The dynamic grid's data from the kernel's loop over the cells is the reference's, and its
+    file's text is the reference's."""
+    from topology_by_example import _query
+    from topology_by_example.content import load_content
+    from topology_by_example.site.build import Site, SiteConfig, Sources, json_script
+
+    from pathlib import Path
+
+    content = load_content(Path(__file__).parent / "fixtures" / "content")
+    for drafts in (False, True):
+        site = Site(content, tmp_path / f"out{drafts}", SiteConfig(drafts=drafts), Sources())
+        native = site.grid_client_data()
+        with monkeypatch.context() as m:
+            m.setenv("TBX_KB_REFERENCE", "1")
+            reference = site.grid_client_data()
+        assert native == reference and all(s["c"] for s in native["spaces"])
+        assert native["spaces"] or not drafts
+        assert not drafts or any("e" in s for s in native["spaces"])  # (values not verified in Lean)
+        for data in (native, site.search_index()):
+            assert _query.json_dumps(data, sort_keys=True, ensure_ascii=False, script=True) == str(json_script(data))
+
+
+@pytest.mark.integration
+def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
+    """The query data of the real content, compiled with the Rust kernels (the index of the Lean
+    library, the loop over each row, the writer of the JSON, the kept shapes of the catalogue's
+    statements), is byte for byte what the Python reference compiles."""
+    from topology_by_example import content_lean, query_kb
+
+    native = compile_kb_json(real_content, lean_only=False, use_cache=False)
+    with monkeypatch.context() as m:
+        m.setenv("TBX_KB_REFERENCE", "1")
+        for module, name in ((content_lean, "_DECL_INDEX_CACHE"), (content_lean, "_DECL_SIGS_CACHE"),
+                             (query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
+            m.setattr(module, name, {})
+        reference = compile_kb_json(real_content, lean_only=False, use_cache=False)
+    assert native.encode("utf-8") == reference.encode("utf-8")
+    assert len(json.loads(native)["spaces"]) > 1000

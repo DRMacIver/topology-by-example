@@ -47,7 +47,20 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
   - Valid schema, pinned `points`, `forcing_declaration` present for non-ZFC consistency/independence claims.
   - `model` lists only AI model names (alphabetical, separated by ` / `), with no harness name, effort setting,
     or role parentheticals.
+  - Compare new solution IDs with the catalogue on `origin/main` at the batch cutoff. If the owner
+    both introduces a bounty and resolves it in the same batch, even in separate PRs, keep the
+    catalogue entry and checked solution. Set `points_waived: true` and `points: 0` on that award.
+    This includes partial resolutions. Preserve the bounty and the resolution side, and list the
+    waivers in the integration PR. Splitting a batch does not change this decision.
+  - A new paid award needs a bounty already on `main`. For an independent contributor solving a
+    newly listed problem, land the checked catalogue first and recheck the solution against the
+    updated base. Keep the original opening order for award priority.
 - **Content, monographs, and journal**:
+  - Every finite space needs an exact size and a Lean-verified finite cardinal profile. Check
+    `content/cardinals.yaml` and `content/finite-cardinals.yaml` when a PR adds a finite space or
+    establishes finiteness for an existing one. Include any new exact size in the ordered
+    `SMALL` constants in `src/topology_by_example/cardinals.py`. After building, run
+    `uv run python -m topology_by_example.catalogue cardinals --only <space-id>` for the new claims.
   - No hand-edited generated files, no files under `work/` or `references/`.
   - No modified or deleted existing journal release PDFs (`journal/build.py --check-releases`).
 - **Scope of fixes**:
@@ -89,8 +102,13 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
    git checkout -B <integration-branch> origin/main
    uv run tools/lean_cache.py seed
    ```
-2. Merge each valid PR in `createdAt` order with `--no-ff` so every PR's commit history and authorship are
-   preserved:
+2. Take the earliest opened valid PR whose prerequisites are already present, breaking ties by PR
+   number. For mixed bounds work, save the reviewed PR metadata and run
+   `uv run tools/attribute_bounds.py work/prs.json --plan` before integration. Include dependencies
+   beyond Git ancestry. Keep each marked cumulative revision and run the
+   [intermediate counts](../../data/row-awards/README.md#sharing-one-interval-between-contributors)
+   on it. They can run in parallel while the remaining work proceeds.
+   Use `--no-ff` so every PR's commit history and authorship are preserved.
    ```sh
    git merge --no-ff pr-<N> -m "Merge PR #<N>: <title>"
    ```
@@ -102,6 +120,14 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
    - **Monograph / journal metadata (`monograph.yaml`, `generated/meta.tex`, `paper.yaml`)**: keep the newer
      version and date from `main` (bump at most once for a merge to `main`; never alter existing release PDFs).
    - **Open-problem solution YAMLs**: apply the priority rules from Section 3.
+   - **Independent proofs with the same module name**: check that a new path is unused on
+     both branches and in the index before writing to it. Check the root for duplicate imports,
+     other callers for declaration collisions, and theorem pages for identical signed implications.
+   - **Concurrent bounds snapshots**: keep the complete published history as an unchanged prefix.
+     Append the incoming measurements in their original order even if captured earlier. Recompute
+     proposed credit from the new record low with `tools/scoring.py diff`, checking the intervening
+     commits for attribution. Preserve all awards already on main and explain any change to proposed
+     points in the PR.
 4. Commit any post-merge mechanical fixes as a separate, clearly described commit on the integration branch.
 
 ## 5. Push, open the unified PR, and cancel superseded CI runs
@@ -109,8 +135,10 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
 Open the unified PR **before** waiting on the full local Lean build and pytest suite so CI and local
 verification run in parallel:
 
-1. Commit all conflict resolutions and mechanical fixes, push the integration branch, and open a pull request
-   against `main` with `gh pr create`.
+1. Commit all conflict resolutions and mechanical fixes. When the batch adds awards, run
+   `uv run tools/check_solution_points.py --base origin/main` before pushing to catch catalogue dependencies
+   early. Reuse that result in Section 6 if the base and award inputs are unchanged. Push the integration
+   branch and open a pull request against `main` with `gh pr create`.
 2. Structure the PR description with:
    - A table of all included PRs (`#N`, content summary, conflicts/fixes applied, and any priority
      adjudications).
@@ -151,10 +179,12 @@ uv run tools/check_no_wip_imports.py
 uv run python -m topology_by_example.query --compile-kb work/query_kb.json
 cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
 
-# 4. Journal and monograph validation (when journal/ or monographs/ files changed)
+# 4. Check the journal and monographs when their files or data/sources/index.yaml change.
+# A newly indexed source may replace a local extra_refs.bib entry in a cited work.
 uv run python journal/build.py --check
 uv run python journal/build.py --check-releases --base origin/main
 uv run python monographs/build.py --check-versions-against origin/main
+uv run python monographs/build.py --all --check
 
 # 5. Full Python test suite (includes content validation, slice replay, strict/draft site builds)
 TBX_SITE_JOBS=1 uv run pytest
@@ -166,6 +196,9 @@ If any local or CI check fails, fix the issue, commit, and push so CI restarts p
 
 1. Monitor the unified PR's CI checks until every required check is green (use `schedule` timers or periodic
    checks rather than tight polling loops; if a check fails, investigate, push a fix, and keep monitoring).
+   If cold Lean workers time out waiting for a wave, check whether sibling workers are still queued.
+   Once runners are available, rerun the full Checks workflow for that commit. The workers calibrate
+   and redistribute modules together, so retrying individual failed workers can mix assignments.
 2. Once all CI checks and local verification pass, merge the unified PR manually with `--merge` so commit
    ancestry is preserved (and GitHub automatically marks superseded PRs as merged):
    ```sh
@@ -178,6 +211,8 @@ If any local or CI check fails, fix the issue, commit, and push so CI restarts p
    ```
 4. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).
 5. When the bounds snapshot lands, check `uv run tools/scoring.py check` on the updated
-   checkout for unclaimed gains. Review the underlying content changes and record
-   [bounds credit](../../data/row-awards/README.md) where the attribution is clear.
-   Report any unresolved attribution at handoff.
+   checkout for unclaimed gains. Review the actual inputs against the preceding snapshot, including
+   any intervening branch measurements. Record [bounds credit](../../data/row-awards/README.md)
+   for each paying step. For multiple contributors, supply the cumulative counts to
+   `tools/attribute_bounds.py` and check the resulting shared award. If a checkpoint is missing or
+   the base changed, reconstruct the cumulative inputs in the same dependency and opening order.

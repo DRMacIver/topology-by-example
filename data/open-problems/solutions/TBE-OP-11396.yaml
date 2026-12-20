@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11396
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FibreSelection.fibreSelection"
+points: 10
+notes: >-
+  Take the closed extension of the cocountable real line times an indiscrete continuum.
+  Each compact set meets only finitely many fibres, while a neighbourhood of an original
+  fibre contains all but countably many fibres. This gives the selection strategy.

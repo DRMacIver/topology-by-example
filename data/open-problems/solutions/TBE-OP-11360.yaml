@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11360
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OrdinalPlane.ordinalPlane_11360"
+points: 10
+notes: >-
+  Join a cofinite real line to the cofinite left ray on the countable ordinals, requiring
+  every nonempty open set to contain almost all the line. Taking the product with the plane
+  gives local arcs while preserving hereditary separability and a non-Lindelöf subspace.

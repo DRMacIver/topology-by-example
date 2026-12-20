@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import random
 import sys
@@ -212,8 +213,7 @@ def prime_implicates(words: list[int], max_length: int,
     clause would not be prime)."""
     full = (1 << len(words)) - 1
     false_of: dict[Literal, int] = {}
-    for i in range(N):
-        m = sum(1 << j for j, w in enumerate(words) if w >> i & 1)
+    for i, m in enumerate(column_masks(words)):
         false_of[(i, True)] = full ^ m
         false_of[(i, False)] = m
     found: list[Clause] = []
@@ -269,6 +269,14 @@ def outside_models(clauses: list[Clause], target: set[int], limit: int) -> list[
         return found
 
 
+def column_masks(rows: list[int]) -> list[int]:
+    """For each coordinate, the set of the rows where it holds: bit j for ``rows[j]``. (Each is
+    read from its binary digits, in time linear in the rows; adding the bits up one at a time
+    is quadratic.)"""
+    return [int("".join("1" if w >> i & 1 else "0" for w in reversed(rows)) or "0", 2)
+            for i in range(N)]
+
+
 def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int = 0,
                batch: int = 4000, log=print) -> list[Clause]:
     """A weighted greedy cover with reverse delete whose models are exactly `target`."""
@@ -278,13 +286,17 @@ def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int =
     sample |= {rng.getrandbits(N) for _ in range(20_000)} - tset
     chosen: list[Clause] = []
     rounds = 0
+    # The sampled rows, each with its bit in the masks below. The cover depends only on how many
+    # rows a clause excludes, not on their order, so the rows of a later round take the next bits
+    # and the masks are extended, not rebuilt.
+    rows = sorted(sample)
+    masks = column_masks(rows)
+    costs = [cost(c) for c in candidates]
     while True:
         rounds += 1
-        rows = sorted(sample)
         full = (1 << len(rows)) - 1
         false_of = {}
-        for i in range(N):
-            m = sum(1 << j for j, w in enumerate(rows) if w >> i & 1)
+        for i, m in enumerate(masks):
             false_of[(i, True)] = full ^ m
             false_of[(i, False)] = m
 
@@ -297,18 +309,31 @@ def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int =
         ex = [excl(c) for c in candidates]
         rem = full
         picked: list[int] = []
+        # Each step picks the clause with the greatest gain / cost over the rows still to exclude,
+        # the earliest among equals. A clause's gain only falls as rows are excluded, so the heap
+        # holds for each clause its score when last computed, an upper bound: when the top entry's
+        # score is still exact it is the greatest, and the earliest such (entries are ordered by
+        # score, then index), without computing the scores of the others.
+        heap = [(-(m.bit_count() / costs[j]), j) for j, m in enumerate(ex) if m]
+        heap = [entry for entry in heap if entry[0] < 0]
+        heapq.heapify(heap)
         while rem:
-            best, score = -1, 0.0
-            for j, m in enumerate(ex):
-                gain = (m & rem).bit_count()
-                if gain and gain / cost(candidates[j]) > score:
-                    best, score = j, gain / cost(candidates[j])
-            if best < 0:
+            while heap:
+                stale, best = heap[0]
+                gain = (ex[best] & rem).bit_count()
+                if not gain:
+                    heapq.heappop(heap)
+                elif -(gain / costs[best]) == stale:
+                    break
+                else:
+                    heapq.heapreplace(heap, (-(gain / costs[best]), best))
+            else:
                 raise ValueError("a sampled row is excluded by no candidate clause; "
                                  "raise --max-length")
+            heapq.heappop(heap)
             picked.append(best)
             rem &= ~ex[best]
-        for j in sorted(picked, key=lambda j: -cost(candidates[j])):
+        for j in sorted(picked, key=lambda j: -costs[j]):
             others = [k for k in picked if k != j]
             m = 0
             for k in others:
@@ -321,7 +346,11 @@ def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int =
             f"new counterexamples {len(extra)}")
         if not extra:
             break
-        sample |= set(extra)
+        new = sorted(set(extra) - sample)
+        sample.update(new)
+        for i, m in enumerate(column_masks(new)):
+            masks[i] |= m << len(rows)
+        rows += new
     # Reverse delete against every row, by SAT.
     for clause in sorted(chosen, key=lambda c: -cost(c)):
         others = [c for c in chosen if c != clause]

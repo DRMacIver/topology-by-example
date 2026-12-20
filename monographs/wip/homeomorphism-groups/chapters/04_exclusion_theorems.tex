@@ -86,12 +86,15 @@ If $X$ is disconnected, choose a nontrivial clopen set $U$ and points $x \in U$,
 For any distinct $a, b \in X$, $\mathrm{2Hom}$ sends $(x, y) \mapsto (a, b)$, producing a clopen
 set separating $a$ from $b$. The same argument applied to path components proves~(2): if there is
 a pair of distinct points joined by a path and another pair not joined by a path, no
-autohomeomorphism can send one pair to the other. For~(3), if $X$ is $\mathrm{SLH}$ and contains
-a nontrivial path, moving endpoints inside small $\mathrm{SLH}$ neighbourhoods shows that every
-path component is open, hence clopen, so connectivity forces path connectedness.
+autohomeomorphism can send one pair to the other. For~(3), take distinct endpoints $x,y$
+of a path. Choose an $\mathrm{SLH}$ neighbourhood of $x$ missing $y$, using $\Tone$.
+Each point in it is joined to $y$ by the image of the path under a homeomorphism
+fixing $y$. Thus the path component of $x$ contains a neighbourhood of $x$.
+By Ford's theorem, homogeneity transports such a neighbourhood to every point.
+All path components are therefore open, hence clopen, and connectedness gives the result.
 \end{proof}
 
-Part~(3) of \Cref{thm:twohom-path} immediately explains why the dyadic solenoid---which is a
+Parts~(2) and~(3) of \Cref{thm:twohom-path} immediately explain why the dyadic solenoid---which is a
 compact connected metrizable topological group with dense proper arc components---fails both
 $\mathrm{2Hom}$ and $\mathrm{SLH}$.
 

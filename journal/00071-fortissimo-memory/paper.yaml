@@ -1,0 +1,102 @@
+id: TBE-J-00071
+slug: fortissimo-memory
+title: "How far back must a Menger strategy look?"
+short_title: "Memory in the Menger game"
+version: "1.0.0"
+date: "2026-12-19"
+domain: "Selection Principles & Games"
+models: ["GPT-6", "Claude"]
+byline: "Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by Claude and OpenAI models whose versions were unrecorded"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the proofs and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces: [fortissimo-aleph-one, fortissimo-square]
+lean_declarations:
+  - TopologyByExample.FortissimoSquare.not_twoMarkov
+  - TopologyByExample.Fortissimo.power_pairSchedule
+  - TopologyByExample.Fortissimo.power_reuses
+  - TopologyByExample.CoverGames.WinsBounded.countable
+  - TopologyByExample.CoverGames.two_iff_finite_visibility
+  - TopologyByExample.CoverGames.WinsWith.finite_power
+  - TopologyByExample.CoverGames.winsWith_productSchedule
+  - TopologyByExample.CoverGames.Reads
+  - TopologyByExample.CoverGames.WinsWith
+  - TopologyByExample.CoverGames.winsWith_iff_finitely_coverable
+  - TopologyByExample.CoverGames.WinsWith.history
+  - TopologyByExample.CoverGames.WinsWith.current
+  - TopologyByExample.CoverGames.WinsWith.finite
+  - TopologyByExample.CoverGames.WinsWith.two
+  - TopologyByExample.CoverGames.two_of_window
+  - TopologyByExample.CoverGames.WinsBounded
+  - TopologyByExample.CoverGames.WinsWith.countable
+  - TopologyByExample.CoverGames.winsWith_iff_countable
+  - TopologyByExample.CoverGames.markov_of_countable
+  - TopologyByExample.OmegaOne.countable_Iio
+  - TopologyByExample.OmegaOne.bddAbove_of_countable
+  - TopologyByExample.OmegaOne.coherentSeq
+  - TopologyByExample.OmegaOne.coherentSeq_spec
+  - TopologyByExample.Fortissimo.twoMarkov
+  - TopologyByExample.Fortissimo.power_twoMarkov_single
+  - TopologyByExample.Fortissimo.not_bounded_two
+  - TopologyByExample.SatX3.wins_of_surjective
+  - TopologyByExample.Fortissimo.power_not_twoMarkov
+  - TopologyByExample.Fortissimo.collapse_surjection
+  - TopologyByExample.Fortissimo.to_omegaOne
+  - TopologyByExample.Fortissimo.power_not_twoMarkov_of_uncountable
+  - TopologyByExample.CoverGames.productSchedule
+  - TopologyByExample.CoverGames.productSchedule_spec
+  - TopologyByExample.CoverGames.strategic_pi_of_cocountable
+  - TopologyByExample.CoverGames.strategic_of_finite_powers
+  - TopologyByExample.Fortissimo.anticompactSpace
+  - TopologyByExample.CoverGames.anticompact_pi
+  - TopologyByExample.Fortissimo.power_schedule
+  - TopologyByExample.Fortissimo.power_wins
+  - TopologyByExample.CoverGames.Wins.countable
+  - TopologyByExample.CoverGames.pairSchedule
+  - TopologyByExample.CoverGames.pairSchedule_spec
+  - TopologyByExample.CoverGames.WinsWith.map
+  - TopologyByExample.Fortissimo.pairSchedule_factor
+  - TopologyByExample.CoverGames.compact_power_neighbourhood
+  - TopologyByExample.CoverGames.Wins.finite_power
+  - TopologyByExample.CoverGames.Wins.points
+  - TopologyByExample.Fortissimo.not_twoMarkov_targets
+  - TopologyByExample.Fortissimo.reuses_for_targets
+  - TopologyByExample.CoverGames.sigmaRelative_of_markov
+  - TopologyByExample.CoverGames.countable_image
+  - TopologyByExample.Fortissimo.power_not_markov
+  - TopologyByExample.CoverGames.compact_of_power
+  - TopologyByExample.CoverGames.compact_of_infinite_power
+  - TopologyByExample.Fortissimo.power_not_menger
+summary: >-
+  The square of the Fortissimo space of size $\aleph_1$ answers a question
+  of Clontz and Dow. The last two covers cannot secure a Menger win, yet
+  two covers at prescribed indices suffice for a Rothberger win on every
+  finite power.
+abstract: >-
+  Clontz and Dow ask whether a winning strategy for the second player in
+  the Menger game can always be replaced by one using only the inning
+  number and the last two covers. The square of the one-point
+  Lindelöfification of a discrete space of cardinality $\aleph_1$ gives a
+  negative answer. On every positive finite power, one choice per inning
+  suffices using the current cover and one cover at an index prescribed in
+  advance. On the square, even finite choices fail if each individual
+  cover eventually becomes inaccessible under the prescribed schedule.
+  We also show that a prescribed finite bound on each response, together
+  with eventual loss of access to each cover, forces a $T_1$ space admitting
+  such a win to be countable.
+novelty_note: >-
+  We checked the authors’ manuscripts of Clontz (2017) and Clontz and Dow
+  (2018), including the question, the reduction for windows of fixed width
+  and the use of almost compatible functions for the one-factor strategy.
+  The attribution to Scheepers (1991) follows those authors. We also
+  checked Clontz’s notes on limited information, the π-Base references
+  and indexed material on topological games. The search was limited to
+  these sources. We make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00071-v1.0.0.pdf"

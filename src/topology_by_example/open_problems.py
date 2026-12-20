@@ -9,9 +9,12 @@ bibliographic metadata so both the static site generator and CLI tools (such as
 from __future__ import annotations
 
 import collections
+import copy
 import functools
+import hashlib
 import json
 import math
+import os
 import random
 import re
 from dataclasses import dataclass, field, replace
@@ -659,7 +662,46 @@ class OpenProblemsCatalogue:
         return half
 
 
+def _stat_key(path: Path) -> tuple[str, int, int, int] | None:
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (str(path), st.st_mtime_ns, st.st_size, st.st_ino)
+
+
+#: The citations of a repository root, by the name, time, size and inode of every file they are
+#: read from (``_citation_inputs``): the catalogue is loaded many times by one process, and these
+#: bibliographic files do not change under it.
+_CITATIONS: dict[str, tuple[tuple, dict[str, SourceCitation]]] = {}
+
+
+def _citation_inputs(repo_root: Path) -> tuple:
+    ref_dir = repo_root / "notes" / "reference-index" / "sources"
+    listed: list = []
+    if ref_dir.is_dir():
+        listed = [_stat_key(f) for f in sorted(ref_dir.glob("*.json"))]
+    survey_dir = repo_root / "notes" / "open-problems-survey"
+    return (
+        tuple(listed),
+        _stat_key(survey_dir / "acquired-books.json"),
+        _stat_key(survey_dir / "tier3-acquired-references.json"),
+        _stat_key(repo_root / "data" / "sources" / "index.yaml"),
+    )
+
+
 def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
+    """The citation of every source (a new dict each call; the citations are immutable)."""
+    inputs = _citation_inputs(repo_root)
+    kept = _CITATIONS.get(str(repo_root))
+    if kept is None or kept[0] != inputs:
+        if len(_CITATIONS) >= 64:
+            _CITATIONS.clear()
+        kept = _CITATIONS[str(repo_root)] = (inputs, _read_source_citations(repo_root))
+    return dict(kept[1])
+
+
+def _read_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
     citations: dict[str, SourceCitation] = {}
 
     # 1. notes/reference-index/sources/*.json (fallback)
@@ -881,6 +923,31 @@ def _resolve_contributor_names(records: list[Any]) -> list[Any]:
     return records
 
 
+#: The awards of a solution file, by its directory, name and text: a process that loads the
+#: ledger again (the tools and the tests do, several times) parses only the files whose text is
+#: new. The key is the whole text, not the file's times, so a file rewritten at once is read
+#: afresh; the records are immutable, and a file that does not parse is not kept.
+_SOLUTION_FILES: dict[tuple[str, str, str], tuple[SolutionRecord, ...]] = {}
+
+
+#: By directory and file name, for each solution file :func:`load_solutions` has read: its time
+#: and size when read, and whether its text fully resolves the problem (:func:`solution_closes`).
+#: The query data asks that of every file (``query_kb._resolved_solution_ids``) after the
+#: catalogue has been loaded, and need not read again a file that is as it was.
+_SOLUTION_TEXTS: dict[str, dict[str, tuple[int, int, bool]]] = {}
+
+
+def solution_closes(directory: str, name: str, mtime_ns: int, size: int) -> bool | None:
+    """Whether the solution file ``name`` of ``directory`` fully resolves its problem (a file
+    with one award for one consistent direction does not), if :func:`load_solutions` read the
+    file as it is now (the same time and size); None otherwise."""
+    seen = _SOLUTION_TEXTS.get(directory)
+    known = seen.get(name) if seen is not None else None
+    if known is None or known[0] != mtime_ns or known[1] != size:
+        return None
+    return known[2]
+
+
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
     """Parse and validate verified awards from a per-problem directory
     (``data/open-problems/solutions/*.yaml``).
@@ -891,11 +958,29 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     if not path.is_dir():
         raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
-    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
-        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
-        if raw is None:
-            raise ValueError(f"{f}: empty solution file")
-        out.extend(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+    # (thousands of files: one directory scan says which are files, and names sort as paths do)
+    with os.scandir(path) as entries:
+        names = sorted(e.name for e in entries
+                       if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    directory = str(path)
+    seen = _SOLUTION_TEXTS.setdefault(directory, {})
+    for name in names:
+        with open(os.path.join(directory, name), encoding="utf-8") as handle:
+            text = handle.read()
+            st = os.fstat(handle.fileno())
+        seen[name] = (st.st_mtime_ns, st.st_size,
+                      not ("side: consistent" in text and "awards:" not in text))
+        records = _SOLUTION_FILES.get((directory, name, text))
+        if records is None:
+            f = path / name
+            raw = safe_load_yaml(text)
+            if raw is None:
+                raise ValueError(f"{f}: empty solution file")
+            records = tuple(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+            if len(_SOLUTION_FILES) >= 50_000:
+                _SOLUTION_FILES.clear()
+            _SOLUTION_FILES[directory, name, text] = records
+        out.extend(records)
     return _resolve_contributor_names(out)
 
 
@@ -945,7 +1030,12 @@ def load_bonuses(path: Path | None) -> list[BonusEvent]:
     if path is None or not path.is_dir():
         return []
     out = []
-    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+    # (thousands of files: one directory scan says which are files, and names sort as paths do)
+    with os.scandir(path) as entries:
+        names = sorted(e.name for e in entries
+                       if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    for name in names:
+        f = path / name
         raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         out.append(parse_bonus(raw, source=str(f), expected_id=f.stem))
     return out
@@ -1002,21 +1092,114 @@ def load_open_problems_catalogue(
 ) -> OpenProblemsCatalogue:
     """Load the open-problems catalogue JSON, verified awards, and the bonus ledger
     (``bonuses_path="auto"``: the ``bonuses`` directory beside ``solutions_path``)."""
-    data = json.loads(catalogue_path.read_text(encoding="utf-8"))
-    legacy = data.get("legacy_points", {})
-    if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
-        raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
+    stat = _stat_key(catalogue_path)
+    content = catalogue_path.read_bytes()
     solutions_list = load_solutions(solutions_path)
     if bonuses_path == "auto":
         bonuses_path = default_bonuses_path(solutions_path)
     bonuses = load_bonuses(Path(bonuses_path) if bonuses_path else None)
+    sources = _load_source_citations(repo_root)
+    digest = hashlib.blake2b(content, digest_size=20).digest()
+    if stat is not None:
+        _CATALOGUE_FILES[stat[0]] = (stat, digest)
+    key = (digest, tuple(solutions_list), tuple(bonuses), tuple(sources.items()))
+    kept = _CATALOGUES.get(key)
+    if kept is None:
+        kept = _build_catalogue(_parsed_catalogue(content, digest), solutions_list, bonuses, sources)
+        if len(_CATALOGUES) >= 4:
+            del _CATALOGUES[next(iter(_CATALOGUES))]
+        _CATALOGUES[key] = kept
+    return _own_copy(kept)
+
+
+#: The last few catalogues built, by everything they are built from (a digest of the catalogue's
+#: bytes, the awards, the bonuses and the citations, all immutable): one process loads the same
+#: catalogue many times. A failed load is not kept, and each caller gets containers of its own
+#: (:func:`_own_copy`).
+_CATALOGUES: dict[tuple, OpenProblemsCatalogue] = {}
+
+
+def _own_copy(catalogue: OpenProblemsCatalogue) -> OpenProblemsCatalogue:
+    """``catalogue`` with its dicts copied (their values are immutable) and its ledger copied
+    deeply, so that a caller changing what it was given leaves the kept catalogue alone."""
+    return replace(
+        catalogue,
+        by_id=dict(catalogue.by_id),
+        index_by_id=dict(catalogue.index_by_id),
+        by_slug=dict(catalogue.by_slug),
+        by_domain=dict(catalogue.by_domain),
+        domain_labels=dict(catalogue.domain_labels),
+        sources=dict(catalogue.sources),
+        coverage_ledger=copy.deepcopy(catalogue.coverage_ledger),
+        follow_ups_by_id=dict(catalogue.follow_ups_by_id),
+        lean_snippet_lengths=dict(catalogue.lean_snippet_lengths),
+    )
+
+
+#: The parsed JSON of the last few catalogue files read, by a digest of their bytes (the real
+#: one is 17 MB, and one process reads it many times).
+_PARSED_CATALOGUES: dict[bytes, Any] = {}
+
+
+def _parsed_catalogue(content: bytes, digest: bytes | None = None) -> Any:
+    if digest is None:
+        digest = hashlib.blake2b(content, digest_size=20).digest()
+    data = _PARSED_CATALOGUES.get(digest)
+    if data is None:
+        data = json.loads(content.decode("utf-8"))
+        if len(_PARSED_CATALOGUES) >= 4:
+            del _PARSED_CATALOGUES[next(iter(_PARSED_CATALOGUES))]
+        _PARSED_CATALOGUES[digest] = data
+    return data
+
+
+def read_catalogue_json(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> Any:
+    """The parsed JSON of a catalogue file, **to be read only**: the object is shared with every
+    other reader of a file with the same bytes in this process. A caller that edits the
+    catalogue parses the file itself."""
+    return _parsed_catalogue(catalogue_path.read_bytes())
+
+
+#: By path, for a catalogue file this process has read: the file's name, time, size and inode
+#: when it was read, and the digest of its bytes.
+_CATALOGUE_FILES: dict[str, tuple[tuple[str, int, int, int], bytes]] = {}
+
+
+def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[Any, bytes]:
+    """:func:`read_catalogue_json` of a catalogue file with the digest of its bytes. A file
+    that this process has read and that is as it was (the same time, size and inode) is not read
+    again: the query data is compiled after the catalogue has been loaded from the same 17 MB."""
+    stat = _stat_key(catalogue_path)
+    known = _CATALOGUE_FILES.get(str(catalogue_path))
+    if stat is not None and known is not None and known[0] == stat:
+        data = _PARSED_CATALOGUES.get(known[1])
+        if data is not None:
+            return data, known[1]
+    content = catalogue_path.read_bytes()
+    digest = hashlib.blake2b(content, digest_size=20).digest()
+    if stat is not None:
+        if len(_CATALOGUE_FILES) >= 64:
+            _CATALOGUE_FILES.clear()
+        _CATALOGUE_FILES[stat[0]] = (stat, digest)
+    return _parsed_catalogue(content, digest), digest
+
+
+def _build_catalogue(
+    data: Any,
+    solutions_list: list[SolutionRecord],
+    bonuses: list[BonusEvent],
+    sources: dict[str, SourceCitation],
+) -> OpenProblemsCatalogue:
+    """The catalogue of the parsed JSON ``data``, which it only reads."""
+    legacy = data.get("legacy_points", {})
+    if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
+        raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
     # Handle-only bonus credits resolve against the names used on awards too.
     resolved = _resolve_contributor_names([*solutions_list, *bonuses])
     bonuses = resolved[len(solutions_list):]
     awards_by_id: dict[str, list[SolutionRecord]] = collections.defaultdict(list)
     for sol in solutions_list:
         awards_by_id[sol.problem_id].append(sol)
-    sources = _load_source_citations(repo_root)
     raw_by_id = {str(raw["id"]).strip(): raw for raw in data.get("problems", [])}
 
     errors: list[str] = []

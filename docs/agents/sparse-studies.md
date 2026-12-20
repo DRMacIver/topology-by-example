@@ -17,6 +17,16 @@ The file is relative to `content/`. Its `format` is
 has a `pattern` of zeros and ones and a `recipe`. Bit zero is the first
 property. An entry can name a canonical space, a composition of constructors,
 or a catalogue problem with a proved existential statement matching the row.
+A proof can also supply an operand. For example,
+`product(finite-discrete, solution(tbe-op-6213))` uses two copies of a
+space satisfying the proved statement. Each distinct problem supplies
+a separate carrier with only the stated signs. The checker applies the
+ordinary implication and operator laws, including any side conditions
+proved from those signs by the implications in `content/conditions.yaml`.
+It checks the ambient class and every target sign on the result. A
+half award or a refutation cannot supply a carrier. The temporary names
+exist only during replay and never enter the space catalogue.
+
 Assumptions for conditional constructions stay in the study record.
 
 ## Checking the installed studies
@@ -42,8 +52,13 @@ these visible without declaring new research problems.
 
 Use `uv run tools/select_study_witnesses.py --reselect-witnesses STUDY` to
 consider named alternatives. Use `--add-solution STUDY:TBE-OP-NNNN:BITS`
-to add an exact, proved catalogue witness. Both operations check each selected
-recipe before writing the small JSON file. No derived profiles, manifests or
+to add an exact, proved catalogue witness. To fill gaps, run
+`uv run tools/select_study_witnesses.py --share STUDY [STUDY ...]`.
+It tries named spaces first, then replays the unconditional compound examples
+from every sparse study. Each selection must meet the destination's ambient
+hypotheses and determine every requested property. An existential solution
+cannot serve as a named operand. Conditional recipes stay in their own contexts.
+All three operations check the selected recipes before writing the JSON file. No derived profiles, manifests or
 proof modules need refreshing. See [study updates](../study-update.md) for
 the research workflow.
 

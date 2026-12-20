@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11272
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.FrontierMined.negative_11272"
+points: 10
+notes: >-
+  Use negative cylinders and cofinite deletions with continuum many labels per countable
+  ordinal. Admissible supports obstruct closed discrete kernels while the approximation
+  argument gives hereditarily Lindelöf finite powers.

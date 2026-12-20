@@ -22,9 +22,11 @@ import gc
 import os
 import pickle
 import threading
+import warnings
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from .check import PageScan
@@ -41,6 +43,21 @@ MAX_DEFAULT_JOBS = 12
 PARALLEL_MIN_PAGES = 200
 
 
+def die_with_parent() -> None:
+    """Have the kernel kill this process when its parent dies (Linux; elsewhere nothing).
+
+    A build's child that outlives a killed parent keeps the parent's pipes open, so whatever
+    waits for the parent (a test runner, say) would wait for ever.
+    """
+    try:
+        import ctypes
+        import signal
+
+        ctypes.CDLL(None, use_errno=True).prctl(1, int(signal.SIGKILL))  # PR_SET_PDEATHSIG
+    except (OSError, AttributeError):
+        pass
+
+
 def default_jobs() -> int:
     """The number of processes a build uses unless told: ``$TBX_SITE_JOBS`` if set, else the CPUs
     this process may use, at most :data:`MAX_DEFAULT_JOBS`."""
@@ -55,12 +72,35 @@ def default_jobs() -> int:
     return max(1, min(cpus or 1, MAX_DEFAULT_JOBS))
 
 
+#: how long the workers of a build may take over all its pages when they were forked from a
+#: process with other threads (seconds): see :func:`start_method`
+FORCED_FORK_TIMEOUT = 1800.0
+
+
+def forced_fork() -> bool:
+    """Whether ``TBX_SITE_FORK=1`` asks for forked processes even while other threads run."""
+    return os.environ.get("TBX_SITE_FORK") == "1"
+
+
 def start_method() -> str:
-    """``fork`` if it is available and this process runs no other thread, else ``spawn``."""
+    """``fork`` if it is available and this process runs no other thread, else ``spawn``; with
+    ``TBX_SITE_FORK=1``, ``fork`` wherever it is available.
+
+    A forked process has only the thread that forked it, so it must not wait for anything
+    another thread held. The processes of a build do not: the parts of the model
+    (``build._aside``) derive rows and return them through a pipe; a rendering worker renders its
+    pages one by one without the extension's thread pool (``_render_chunk``), and all the workers
+    are forked before this process starts its own rendering threads. The interpreter and the
+    allocator see to their own locks. So the test suite, whose pytest-xdist workers always have
+    other threads, sets ``TBX_SITE_FORK=1`` (``tests/conftest.py``). In case one should get stuck
+    all the same, a part of the model is given up after ``build.ASIDE_TIMEOUT`` and computed by
+    the parent, and rendering fails after :data:`FORCED_FORK_TIMEOUT`."""
     import multiprocessing
 
     if "fork" not in multiprocessing.get_all_start_methods():
         return "spawn"
+    if forced_fork():
+        return "fork"
     try:
         import _thread
 
@@ -76,7 +116,7 @@ class RenderedPage:
     what rendering appended to the exclusions (field -> items)."""
 
     path: str
-    scan: PageScan
+    scan: PageScan | None
     exclusions: dict[str, list]
 
 
@@ -85,6 +125,7 @@ _WORKER: dict[str, Any] = {}
 
 
 def _init_worker(site: Site | bytes) -> None:
+    die_with_parent()
     if isinstance(site, bytes):
         # millions of new objects, none garbage: collecting while they are made only costs time
         gc.disable()
@@ -102,14 +143,20 @@ def _init_worker(site: Site | bytes) -> None:
 def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     site, specs, base = _WORKER["site"], _WORKER["specs"], _WORKER["base"]
     ex = site.exclusions
-    out = []
+    out: list[RenderedPage] = []
+    views: list[tuple[int, tuple[str, str, dict]]] = []  # (place in out, page rendered from its view)
     for i in indices:
         path, template, args = specs[i]
         # every page starts from the state the parent had before rendering, so that what a page
         # records does not depend on which pages this worker rendered before it
         for name, items in base.items():
             setattr(ex, name, list(items))
-        scan = site.write_page(path, site.render_html(path, template, **args()))
+        if site.is_view_page(template):
+            # what the page records, it records while its view is made
+            views.append((len(out), (path, template, args())))
+            scan = None
+        else:
+            scan = site.write_page(path, site.render_html(path, template, **args()))
         added = {}
         for name, items in base.items():
             now = getattr(ex, name)
@@ -118,6 +165,10 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
             if len(now) > len(items):
                 added[name] = now[len(items):]
         out.append(RenderedPage(path, scan, added))
+    if views:
+        # a forked process has no thread pool: the worker's pages are rendered one by one
+        for (k, _), scan in zip(views, site.write_view_pages([v for _, v in views], parallel=False)):
+            out[k].scan = scan
     return out
 
 
@@ -127,10 +178,15 @@ def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
     return [indices[i:i + size] for i in range(0, len(indices), size)]
 
 
-def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
+def render_pages(site: Site, jobs: int, method: str | None = None,
+                 meanwhile: Callable[[], object] | None = None) -> None:
     """Render and write every page of ``site`` (as :meth:`.Site.build_pages` does) with ``jobs``
     worker processes, recording each page's scan for the site check in ``site.scans``. Raises
-    what the serial build would raise first. ``method`` overrides :func:`start_method`."""
+    what the serial build would raise first. ``method`` overrides :func:`start_method`.
+
+    ``meanwhile`` is called in this process once the workers have their work (the rest of the
+    build that does not need their pages). What it appends to the exclusions is kept after what
+    the pages append, as if it had run after them."""
     specs = site.python_page_specs()
     seen: set[str] = set()
     stop = len(specs)  # the serial build stops at a second page with the same path
@@ -152,8 +208,24 @@ def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state,))
     try:
-        for chunk in pool.map(_render_chunk, _chunks(list(range(stop)), jobs)):
+        with warnings.catch_warnings():
+            # (CPython warns of a fork while other threads run: see start_method)
+            warnings.simplefilter("ignore", DeprecationWarning)
+            results = pool.map(_render_chunk, _chunks(list(range(stop)), jobs),
+                               timeout=FORCED_FORK_TIMEOUT if method == "fork" and forced_fork() else None)
+        later: dict[str, list] = {}
+        if meanwhile is not None:
+            before = {f.name: len(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
+            meanwhile()
+            for name, n in before.items():
+                current = getattr(ex, name)
+                if len(current) > n:
+                    later[name] = current[n:]
+                    del current[n:]
+        for chunk in results:
             for page in chunk:
+                if page.path in scans:
+                    raise SiteError(f"two pages at {page.path}")
                 scans[page.path] = page.scan
                 for name, items in page.exclusions.items():
                     current = getattr(ex, name)
@@ -163,8 +235,15 @@ def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
                                 current.append(x)
                     else:
                         current.extend(items)
+        for name, items in later.items():
+            current = getattr(ex, name)
+            current.extend(x for x in items if name != "links" or x not in current)
     except BrokenProcessPool as exc:
         raise SiteError(f"a process rendering pages stopped unexpectedly ({exc})") from exc
+    except TimeoutError as exc:
+        for process in list(getattr(pool, "_processes", {}).values()):
+            process.kill()  # (stuck: shutting the pool down would wait for them for ever)
+        raise SiteError(f"the processes rendering pages took over {FORCED_FORK_TIMEOUT:.0f} s") from exc
     finally:
         pool.shutdown(wait=True, cancel_futures=True)
     if stop < len(specs):

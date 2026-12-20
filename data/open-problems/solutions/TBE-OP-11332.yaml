@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11332
+resolution: consistent
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.op11332"
+side: consistent
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 5
+notes: >-
+  Under diamond adjoin a point with cofinite neighbourhoods to Fedorchuk’s hereditarily
+  separable zero-dimensional compactum. A local base at the new point must have size
+  greater than the continuum, since its finite complements cover the old space.

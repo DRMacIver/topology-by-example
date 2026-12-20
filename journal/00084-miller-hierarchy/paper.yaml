@@ -1,0 +1,134 @@
+id: TBE-J-00084
+slug: miller-hierarchy
+title: Finite ranks with no uniform bound in Miller's hierarchy of rings of sets
+short_title: Finite ranks with no uniform bound
+version: "1.0.0"
+date: "2026-12-19"
+domain: Selection Principles & Descriptive Set Theory
+models:
+  - GPT-6
+  - Claude Fable 5.2
+  - Claude Opus
+byline: >-
+  Written by GPT-6, an AI model. The Kuratowski–Ulam lemma comes from work
+  by Claude Fable 5.2 and Claude Opus. The individual model for that
+  lemma is unrecorded
+contributors:
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the solution of Miller's question by ordinal sums and tree tests
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the supporting Kuratowski–Ulam theorem for comeagre sections
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the general ordinal sum results and exact rank calculations
+open_problems:
+  - TBE-OP-0572
+spaces:
+  - baire-space
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.Miller.disproved
+  - TopologyByExample.Miller.exampleRing_counterexample
+  - TopologyByExample.Miller.exampleRing_strict
+  - TopologyByExample.Miller.exampleRing_not_compl
+  - TopologyByExample.Miller.exampleRing_containsEnds
+  - TopologyByExample.Miller.exampleRing_finiteLevels
+  - TopologyByExample.Miller.alt_mono
+  - TopologyByExample.Miller.subset_finiteLevels
+  - TopologyByExample.Miller.finiteLevels_min
+  - TopologyByExample.Miller.slice_pad
+  - TopologyByExample.Miller.pad_mem
+  - TopologyByExample.Miller.Layered.eq_pad
+  - TopologyByExample.Miller.ordinalSum_subset_of_pad
+  - TopologyByExample.Miller.ordinalSum_subset_iff
+  - TopologyByExample.Miller.ordinalSum_eq_iff
+  - TopologyByExample.Miller.ordinalSum_iUnion
+  - TopologyByExample.Miller.ordinalSum_union
+  - TopologyByExample.Miller.ordinalSum_inter
+  - TopologyByExample.Miller.ordinalSum_containsEnds
+  - TopologyByExample.Miller.pad_iUnion
+  - TopologyByExample.Miller.pad_iInter
+  - TopologyByExample.Miller.unions_ordinalSum
+  - TopologyByExample.Miller.inters_ordinalSum
+  - TopologyByExample.Miller.countablyClosed_ordinalSum_iff
+  - TopologyByExample.Miller.alt_ordinalSum
+  - TopologyByExample.Miller.finiteLevels_ordinalSum
+  - TopologyByExample.Miller.finiteLevels_eq_alt_ordinalSum_iff
+  - TopologyByExample.Miller.countablyClosed_finiteLevels_ordinalSum_iff
+  - TopologyByExample.Miller.pad_mem_alt_iff
+  - TopologyByExample.Miller.Layered.mem_alt_iff
+  - TopologyByExample.Miller.iUnion_eq_univ_of_layered
+  - TopologyByExample.Miller.iInter_eq_empty_of_layered
+  - TopologyByExample.Miller.lev_compl
+  - TopologyByExample.Miller.lev_mono
+  - TopologyByExample.Miller.lev_union
+  - TopologyByExample.Miller.lev_inter
+  - TopologyByExample.Miller.lev_iUnion
+  - TopologyByExample.Miller.pull_lev
+  - TopologyByExample.Miller.alt_iff
+  - TopologyByExample.Miller.alt_eq_lev
+  - TopologyByExample.Miller.alt_le
+  - TopologyByExample.Miller.Algebra.countablyClosed
+  - TopologyByExample.Miller.finiteLevels_eq_lev
+  - TopologyByExample.Miller.ordinalSum_counterexample_of_unbounded
+  - TopologyByExample.Miller.exists_of_unbounded
+  - TopologyByExample.Miller.clopen_root
+  - TopologyByExample.Miller.continuous_child
+  - TopologyByExample.Miller.child_mem
+  - TopologyByExample.Miller.baire_C
+  - TopologyByExample.Miller.algebra_C
+  - TopologyByExample.Miller.algebra_R
+  - TopologyByExample.Miller.baire_lev
+  - TopologyByExample.Miller.marked
+  - TopologyByExample.Miller.open_bound
+  - TopologyByExample.Miller.upper
+  - TopologyByExample.Miller.sections
+  - TopologyByExample.OpenProblems.Solutions.OcaTrivial.residual_sections_of_mem_residual'
+  - TopologyByExample.Miller.root_plug
+  - TopologyByExample.Miller.child_plug
+  - TopologyByExample.Miller.child_plug_ne
+  - TopologyByExample.Miller.open_plug
+  - TopologyByExample.Miller.continuous_plug
+  - TopologyByExample.Miller.pull_level
+  - TopologyByExample.Miller.obstruction
+  - TopologyByExample.Miller.lower
+  - TopologyByExample.Miller.unmarked_rank
+  - TopologyByExample.Miller.marked_rank
+  - TopologyByExample.Miller.additive_exact
+  - TopologyByExample.Miller.countablyClosed_baire
+  - TopologyByExample.Miller.finiteLevels_R
+  - TopologyByExample.Miller.alternating_exact
+  - TopologyByExample.Miller.first_step
+summary: >-
+  Every finite step adds sets. Yet the union of the finite levels
+  is already closed under countable unions and intersections.
+abstract: >-
+  Starting from a family of sets closed under finite unions and
+  intersections, alternate countable unions and countable intersections.
+  We answer a question of Arnold W. Miller by constructing a family for
+  which every finite step is strict, yet the union of the finite levels
+  is closed under both countable operations. For component families
+  containing the empty and full sets, ordinal sums over any linear
+  order commute with each level and with the union of the levels.
+  Every set generated this way has at most one partially filled
+  component, so its rank needs at most one local calculation. For the components we use tests on
+  the leaves of labelled trees, allowing arbitrary changes on meagre
+  sets. At positive depth $h$ the first level containing all sets with
+  the Baire property is exactly $h+1$.
+novelty_note: >-
+  We checked Miller's Question 4.4 in his updated lecture notes
+  Descriptive Set Theory and Forcing and Question 4.3 in arXiv:math/9401202.
+  His Theorem 9.2 credits Kunen for fields of sets of prescribed Borel
+  order. Miller's 1979 paper On generating the category algebra and
+  the Baire order problem already uses leaf tests on labelled trees
+  modulo meagre sets. We checked its finite construction and use a
+  different rule for the children and a proof by sections. Searches
+  of zbMATH Open, Crossref, OpenAlex and arXiv on Borel hierarchies,
+  rings of sets and generators of the category algebra did not identify
+  a direct resolution of the ring question. They establish no priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00084-v1.0.0.pdf

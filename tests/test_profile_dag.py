@@ -5,7 +5,6 @@ import math
 
 import pytest
 
-from topology_by_example.content import load_content
 from topology_by_example.profile_dag import (
     OperatorEngine,
     ProfileDAGReport,
@@ -200,21 +199,29 @@ def test_count_study_distinct_profiles_includes_incompatible_partials():
     assert lct >= 3
 
 
-@pytest.mark.integration
-def test_profile_dag_on_real_weak_separation_slice():
-    c = load_content()
+@pytest.fixture(scope="module")
+def real(real_content):
+    """The real content, its theory and an operator engine (a cache of compiled operators and
+    solvers, which no test changes), made once for the tests below."""
+    c = real_content
     theory = extract_theory_cnf(c)
-    s = c.slices["weak-separation"]
     with OperatorEngine(c, theory) as engine:
-        rep = build_profile_dag(
-            c,
-            s.properties,
-            s.ambient,
-            label="slice:weak-separation",
-            theory=theory,
-            engine=engine,
-        )
-        reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
+        yield c, theory, engine
+
+
+@pytest.mark.integration
+def test_profile_dag_on_real_weak_separation_slice(real):
+    c, theory, engine = real
+    s = c.slices["weak-separation"]
+    rep = build_profile_dag(
+        c,
+        s.properties,
+        s.ambient,
+        label="slice:weak-separation",
+        theory=theory,
+        engine=engine,
+    )
+    reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
     assert not rep.truncated
     assert rep.u_zfc == 249
     assert rep.witnessed_zfc_closure >= 200
@@ -227,26 +234,139 @@ def test_profile_dag_on_real_weak_separation_slice():
 
 
 @pytest.mark.integration
-def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68():
-    c = load_content()
-    theory = extract_theory_cnf(c)
+def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real):
+    c, theory, engine = real
     main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
-    with OperatorEngine(c, theory) as engine:
-        compiled = compile_bitwise_sum(engine, main_props)
-        assert compiled is not None
-        assert compiled.is_complete
-        # Spot-check bitwise sum matches exact SAT engine on two concrete spaces
-        from topology_by_example.content import space_row
+    compiled = compile_bitwise_sum(engine, main_props)
+    assert compiled is not None
+    assert compiled.is_complete
+    # Spot-check bitwise sum matches exact SAT engine on two concrete spaces
+    from topology_by_example.content import space_row
 
-        ra = dict(space_row(c, "real-line").values)
-        rb = dict(space_row(c, "two-point-indiscrete").values)
-        sat_bits = engine.evaluate_edge_on_slice("sum", ra, main_props, arg2_vals=rb)
-        assert sat_bits is not None
-        bit_bits = compiled.apply(encode_profile(ra, main_props), encode_profile(rb, main_props))
-        assert bit_bits == sat_bits
+    ra = dict(space_row(c, "real-line").values)
+    rb = dict(space_row(c, "two-point-indiscrete").values)
+    sat_bits = engine.evaluate_edge_on_slice("sum", ra, main_props, arg2_vals=rb)
+    assert sat_bits is not None
+    bit_bits = compiled.apply(encode_profile(ra, main_props), encode_profile(rb, main_props))
+    assert bit_bits == sat_bits
 
-        reds = discover_symbolic_reductions(engine, main_props, count_collapsed=False)
-        assert any(
-            r.verified and r.canonical_op == "kolmogorov-quotient" and r.inverse_op == "single-point-blowup"
-            for r in reds
-        )
+    reds = discover_symbolic_reductions(engine, main_props, count_collapsed=False)
+    assert any(
+        r.verified and r.canonical_op == "kolmogorov-quotient" and r.inverse_op == "single-point-blowup"
+        for r in reds
+    )
+
+
+def _solver_propagation(clauses, assumptions):
+    """PySAT's propagation on a solver that was only given the clauses: whether it went without
+    a conflict and, if so, the set of the literals it set."""
+    from pysat.solvers import Solver
+
+    with Solver(name="g4", bootstrap_with=clauses) as solver:
+        ok, lits = solver.propagate(assumptions=assumptions)
+    return ok, (set(lits) if ok else None)
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_native_unit_propagation_is_the_sat_solvers(seed):
+    """The Rust unit propagator (``_query.UnitPropagator``) against Glucose's ``propagate``, on
+    random clause sets with unit clauses, contradictions, repeated literals and tautologies."""
+    import random
+
+    from topology_by_example import profile_dag
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("the extension lacks the unit propagation kernel")
+    rng = random.Random(seed)
+    failed = 0
+    for _ in range(150):
+        n = rng.randrange(2, 14)
+        lit = lambda: rng.choice((1, -1)) * rng.randrange(1, n + 1)  # noqa: E731
+        clauses = [
+            [lit() for _ in range(rng.choice((1, 2, 2, 2, 3, 3, 4)))]
+            for _ in range(rng.randrange(0, 3 * n))
+        ]
+        native = profile_dag._NATIVE_UNIT(clauses)
+        for _ in range(4):
+            assumptions = [lit() for _ in range(rng.randrange(0, 5))]
+            ok, lits = _solver_propagation(clauses, assumptions)
+            got_ok, got = native.propagate(assumptions)
+            assert got_ok == ok
+            assert not ok or set(got) == lits and len(got) == len(lits)
+            failed += not ok
+            # with literals given: as if they were unit clauses
+            given = [lit() for _ in range(rng.randrange(0, 3))]
+            ok, lits = _solver_propagation(clauses + [[g] for g in given], assumptions)
+            got_ok, got = native.propagate(assumptions, given)
+            assert got_ok == ok
+            assert not ok or set(got) == lits
+    assert 100 < failed < 1100
+
+
+def _without_solvers(engine: OperatorEngine) -> OperatorEngine:
+    """An engine with the compiled operators of ``engine`` and no solver or propagator yet."""
+    import copy
+
+    fresh = copy.copy(engine)
+    fresh._solvers, fresh._propagators, fresh._reduction_solvers = {}, {}, {}
+    return fresh
+
+
+@pytest.mark.integration
+def test_native_edge_evaluation_is_the_reference(real, monkeypatch):
+    """``OperatorEngine.evaluate_edge_literals`` with the shared Rust propagator against the
+    reference (a solver of the operator's own clauses, which has solved nothing yet), for a
+    sample of operators and rows; and ``evaluate_edge_literals_each`` against the single calls."""
+    import random
+
+    from topology_by_example import profile_dag
+    from topology_by_example.content import space_row
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("the extension lacks the unit propagation kernel")
+    c, theory, engine = real
+    rng = random.Random(5)
+    s = c.slices["weak-separation"]
+    plans = [engine.slice_plan(s.properties, s.ambient), engine.slice_plan(s.properties, ())]
+    full = [dict(space_row(c, sid).values) for sid in rng.sample(sorted(c.spaces), 8)]
+    amb = {(a[1:] if a.startswith("~") else a): not a.startswith("~") for a in s.ambient}
+    partial = [{**amb, **decode_profile(rng.randrange(1 << len(s.properties)), s.properties)}
+               for _ in range(8)]
+    rows = full + partial
+    unary = [o for o, op in engine.operators.items() if op.arity == 1]
+    binary = [o for o, op in engine.operators.items() if op.arity == 2]
+    answers = 0
+    # (an engine asks an operator's solver once it has one, so both sides start without any: the
+    # solvers of ``reference`` are made here, and only propagate)
+    with _without_solvers(engine) as reference, _without_solvers(engine) as native:
+        for op_id in rng.sample(unary, 4) + binary:
+            op = engine.operators[op_id]
+            for plan in plans:
+                for row in rows:
+                    lits = engine.arg_literals(row)
+                    if op.arity == 2:
+                        seconds = [engine.arg_literals(r, theory.nvars) for r in rng.sample(rows, 3)]
+                        expected = [reference._edge_literals_reference(op_id, lits + l2, plan)
+                                    for l2 in seconds]
+                        assert [native.evaluate_edge_literals(op_id, lits + l2, plan)
+                                for l2 in seconds] == expected
+                        assert native.evaluate_edge_literals_each(op_id, lits, seconds, plan) == expected
+                    else:
+                        expected = [reference._edge_literals_reference(op_id, lits, plan)]
+                        assert [native.evaluate_edge_literals(op_id, lits, plan)] == expected
+                    answers += sum(e is not None for e in expected)
+        assert answers > 20
+        assert not native._solvers and not reference._propagators
+        # an operator that has a solver is answered by it
+        lits = engine.arg_literals(rows[0])
+        answer = native.evaluate_edge_literals(unary[0], lits, plans[1])
+        solver = native._solver(unary[0])
+        monkeypatch.setattr(solver, "propagate", lambda assumptions: (False, []))
+        assert native.evaluate_edge_literals(unary[0], lits, plans[1]) is None
+        assert native.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [None]
+    # and so is every operator when the extension lacks the kernel
+    monkeypatch.setattr(profile_dag, "_NATIVE_UNIT", None)
+    with _without_solvers(engine) as plain:
+        assert plain.evaluate_edge_literals(unary[0], lits, plans[1]) == answer
+        assert plain.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [answer]
+        assert not plain._propagators and unary[0] in plain._solvers

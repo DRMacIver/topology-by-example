@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
+import heapq
 from itertools import combinations, product
 import json
 from math import gcd
@@ -207,21 +208,26 @@ def automorphisms(down: Order, up: Order, *, fixed_point_free: bool = False,
         if not pending:
             yield tuple(image)
             return
-        point = min(bits(pending), key=lambda i: choices[i].bit_count())
+        # the first pending point with the fewest choices
+        point, fewest, left = -1, n + 1, pending
+        while left:
+            bit = left & -left
+            left ^= bit
+            i = bit.bit_length() - 1
+            count = choices[i].bit_count()
+            if count < fewest:
+                point, fewest = i, count
         rest = pending ^ (1 << point)
+        # the pending points below the point, above it and unrelated to it
+        below, above = down[point] & rest, up[point] & rest
+        others = [(i, 0 if below >> i & 1 else 1 if above >> i & 1 else 2) for i in bits(rest)]
         for target in bits(choices[point]):
             image[point] = target
             available = ~(1 << target)
+            allowed = (down[target] & available, up[target] & available, unrelated[target] & available)
             restricted = choices.copy()
-            for other in bits(rest):
-                other_bit = 1 << other
-                if down[point] & other_bit:
-                    allowed = down[target]
-                elif up[point] & other_bit:
-                    allowed = up[target]
-                else:
-                    allowed = unrelated[target]
-                restricted[other] &= allowed & available
+            for other, relation in others:
+                restricted[other] &= allowed[relation]
             yield from extend(restricted, rest)
 
     yield from extend(domains, whole)
@@ -592,22 +598,53 @@ def order_complex(points: int, down: Order) -> set[int]:
 
 
 def simplicial_core(simplices: set[int]) -> set[int]:
-    """Use elementary collapses to keep the algebraic computations small."""
+    """Use elementary collapses to keep the algebraic computations small.
+
+    Each step collapses a free face (a face of exactly one remaining simplex) into that simplex:
+    of the simplices with a free face the least, and of its free faces the one missing its least
+    point. The cofaces of each face are kept up to date, and the free faces wait in a heap in
+    that order (an entry that is no longer free is skipped when it comes up)."""
     remaining = set(simplices)
-    while True:
-        cofaces: dict[int, list[int]] = {}
-        for simplex in sorted(remaining):
-            for point in bits(simplex):
-                face = simplex ^ (1 << point)
-                if face:
-                    cofaces.setdefault(face, []).append(simplex)
-        for face, extensions in cofaces.items():
-            if len(extensions) == 1:
-                remaining.remove(face)
-                remaining.remove(extensions[0])
-                break
-        else:
-            return remaining
+    cofaces: dict[int, set[int]] = {}
+    for simplex in remaining:
+        rest = simplex
+        while rest:
+            bit = rest & -rest
+            rest ^= bit
+            face = simplex ^ bit
+            if face:
+                found = cofaces.get(face)
+                if found is None:
+                    cofaces[face] = {simplex}
+                else:
+                    found.add(simplex)
+    free = []
+    for face, extensions in cofaces.items():
+        if len(extensions) == 1:
+            (simplex,) = extensions
+            free.append((simplex, (simplex ^ face).bit_length() - 1))
+    heapq.heapify(free)
+    while free:
+        simplex, point = heapq.heappop(free)
+        face = simplex ^ (1 << point)
+        extensions = cofaces[face]
+        if len(extensions) != 1 or simplex not in extensions:
+            continue
+        remaining.remove(face)
+        remaining.remove(simplex)
+        for removed in (face, simplex):
+            rest = removed
+            while rest:
+                bit = rest & -rest
+                rest ^= bit
+                below = removed ^ bit
+                if below:
+                    extensions = cofaces[below]
+                    extensions.discard(removed)
+                    if len(extensions) == 1:
+                        (other,) = extensions
+                        heapq.heappush(free, (other, (other ^ below).bit_length() - 1))
+    return remaining
 
 
 def boundary_rank_and_torsion(matrix: list[list[int]], width: int) -> tuple[int, bool]:
@@ -729,10 +766,17 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
         if word:
             relators.append(word)
 
+    # (which letter a relator gives depends on the relator alone, so it is found once per
+    # relator, and a substitution rewrites only the relators that have the letter)
+    eliminable: dict[Word, int | None] = {}
     while True:
         for index, word in enumerate(relators):
-            multiplicity = Counter(abs(symbol) for symbol in word)
-            symbol = next((symbol for symbol in word if multiplicity[abs(symbol)] == 1), None)
+            if word in eliminable:
+                symbol = eliminable[word]
+            else:
+                multiplicity = Counter(abs(symbol) for symbol in word)
+                symbol = eliminable[word] = next(
+                    (symbol for symbol in word if multiplicity[abs(symbol)] == 1), None)
             if symbol is not None:
                 break
         else:
@@ -746,7 +790,7 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
         relators.pop(index)
         relators = [
             reduced for word in relators
-            if (reduced := reduce_word(
+            if (reduced := word if symbol not in word and -symbol not in word else reduce_word(
                 replacement for letter in word
                 for replacement in substitutions.get(letter, (letter,))
             ))

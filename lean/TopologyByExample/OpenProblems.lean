@@ -14,6 +14,9 @@ public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.FrontierMined.Admissions
+public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples01
+public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples02
+public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -26,6 +29,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
 public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9504
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op9504"
+points: 10
+notes: >-
+  In the punctured oscillating fan, unique finite counts of isolated points in
+  quasicomponents distinguish the markers of a thinned product. After adding a
+  common apex, the fan is a retract of this rigid space with a dispersion point,
+  so the fixed-point property fails.

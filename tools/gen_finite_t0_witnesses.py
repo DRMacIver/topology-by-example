@@ -455,16 +455,29 @@ def dismantle(downs: Order) -> tuple[list[tuple[int, int]], int]:
     s = (1 << len(downs)) - 1
     steps = []
     while True:
-        for x in bits(s):
-            lower = downs[x] & s & ~(1 << x)
-            upper = ups[x] & s & ~(1 << x)
-            y = next((i for i in bits(lower) if lower & downs[i] == lower), None)
-            if y is None:
-                y = next((i for i in bits(upper) if upper & ups[i] == upper), None)
-            if y is not None:
-                steps.append((x, y))
-                s ^= 1 << x
+        left = s
+        while left:
+            bit = left & -left
+            left ^= bit
+            x = bit.bit_length() - 1
+            others = s ^ bit
+            # the first point of each side that is related to all of that side, the lower first
+            for rows, side in ((downs, downs[x] & others), (ups, ups[x] & others)):
+                rest = side
+                while rest:
+                    low = rest & -rest
+                    rest ^= low
+                    y = low.bit_length() - 1
+                    if side & rows[y] == side:
+                        break
+                else:
+                    continue
                 break
+            else:
+                continue
+            steps.append((x, y))
+            s = others
+            break
         else:
             return steps, s
 
@@ -572,9 +585,10 @@ def euler(downs: Order) -> int:
     total = 0
     counts = [1] * n
     sign = 1
+    below = [bits(downs[x] & ~(1 << x)) for x in range(n)]
     while any(counts):
         total += sign * sum(counts)
-        counts = [sum(counts[y] for y in bits(downs[x] & ~(1 << x))) for x in range(n)]
+        counts = [sum(counts[y] for y in ys) for ys in below]
         sign = -sign
     return total
 

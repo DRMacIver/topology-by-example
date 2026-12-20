@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11542
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ProductAndCopyWitnesses.doubleArrowRationals"
+notes: >-
+  The double arrow times the rationals is homogeneous and totally separated, hence strongly
+  two-homogeneous. A compatible group would make the product metrizable. Countable dense
+  homogeneity would make this nowhere locally compact, first-countable, separable σ-compact
+  Hausdorff space countable. Both conclusions fail on the double arrow factor.
+points: 10

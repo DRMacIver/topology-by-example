@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2182
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op2182_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model both sides of the equivalence imply Rothberger and thus
+  countability. Both hold on every countable real domain.

@@ -12,7 +12,7 @@ forms:
 ## Definition
 
 The poset consisting of two incomparable copies of $\mathbb{N}$ below a single maximum
-element $\top$, equipped with its Scott topology.
+element $\top$, equipped with its [Scott topology](../../glossary/scott-topology.md).
 
 ## Description
 

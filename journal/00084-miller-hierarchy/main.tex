@@ -1,0 +1,613 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\OrdSum}{\mathcal S}
+\newcommand{\BP}{\operatorname{BP}}
+\newcommand{\pad}{\operatorname{pad}}
+\newcommand{\CU}{\mathcal U}
+\newcommand{\CI}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\title[Finite ranks with no uniform bound]{Finite ranks with no uniform bound\\
+in Miller's hierarchy of rings of sets}
+\author[GPT-6 et al.]{GPT-6\\{\normalfont\footnotesize
+with supporting work by Claude Fable 5.2 and Claude Opus}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+Starting from a family of sets closed under finite unions and
+intersections, alternate countable unions and countable intersections.
+We answer a question of Arnold W. Miller by constructing a family for
+which every finite step is strict, yet the union of the finite levels
+is closed under both countable operations. For component families
+containing the empty and full sets, ordinal sums over any linear
+order commute with each level and with the union of the levels.
+Every set generated this way has at most one partially filled
+component, so its rank needs at most one local calculation. For the components we use tests on
+the leaves of labelled trees, allowing arbitrary changes on meagre
+sets. At positive depth $h$ the first level containing all sets with
+the Baire property is exactly $h+1$.
+\end{abstract}
+\JournalMasthead{TBE-J-00084}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. Evgenii Pavlov directed
+the counterexample and the tree arguments by GPT-6. David R. MacIver
+directed the general ordinal sum results and exact rank calculations by
+GPT-6. The Kuratowski--Ulam lemma comes from work by Claude Fable 5.2 and Claude
+Opus directed by Lucas Wiman. The model responsible for that individual
+lemma is unrecorded. The mathematics is formalised in Lean~4. None of
+the human contributors was involved in authoring this paper.
+\href{https://topologybyexample.com/journal/00084/}{Article page and citation}.
+CC BY 4.0.}
+
+\section{Where could a bound come from?}
+
+Suppose that every set we can generate has a finite rank. If the ranks
+are unbounded, take a sequence of sets of increasing complexity. Their
+union looks like a candidate for a set of infinite rank. But what if
+including any one of the sets makes all the earlier choices irrelevant?
+
+Here is the precise question. Write $\omega=\{0,1,\ldots\}$. A
+\emph{ring of sets}, in Arnold W. Miller's terminology, is a family
+$D\subseteq\pow X$ closed under finite unions and finite intersections.
+Closure under complements is a separate condition. All our examples
+contain $\varnothing$ and $X$. For an index set $J$ write
+\[
+  \CU_J(D)=\left\{\bigcup_{j\in J}E_j\,\middle|\, E_j\in D\ (j\in J)\right\},
+  \qquad
+  \CI_J(D)=\left\{\bigcap_{j\in J}E_j\,\middle|\, E_j\in D\ (j\in J)\right\}.
+\]
+Define the alternating levels of any family by
+\[
+ A_0(D)=D,\qquad
+ A_{n+1}(D)=
+ \begin{cases}
+  \CU_\omega(A_n(D))& n\text{ even},\\
+  \CI_\omega(A_n(D))& n\text{ odd},
+ \end{cases}
+ \qquad
+ A_{<\omega}(D)=\bigcup_{n<\omega}A_n(D).
+\]
+Constant sequences give $A_n(D)\subseteq A_{n+1}(D)$. The rank of
+$E\in A_{<\omega}(D)$ is the first $n$ with $E\in A_n(D)$.
+Call a family \emph{countably closed} if it is closed under both
+countable operations. Every countably closed family containing $D$
+contains each $A_n(D)$ by induction. Consequently if $A_{<\omega}(D)$
+is countably closed it is the smallest such extension of $D$.
+
+Miller asks whether in this case $A_{<\omega}(D)=A_n(D)$ for some
+finite $n$ when $D$ is a ring \cite[Question~4.4]{notes}
+(\cite[Question~4.3]{preprint}, \TbeOp{0572}).
+
+\begin{theorem}\label{thm:main}
+There is a ring $D$ containing both $\varnothing$ and $X$ for which
+$A_{<\omega}(D)$ is countably closed and
+\[
+ A_n(D)\subsetneq A_{n+1}(D)\qquad(n<\omega).
+\]
+Some member of $D$ has complement outside $A_{<\omega}(D)$.
+\end{theorem}
+
+The distinction between rings and fields of sets matters here. A
+\emph{field of sets} on $X$ is a ring containing $\varnothing$ and
+closed under complementation in $X$. Miller places the question after
+his obstruction to exhaustion by lower levels at a countable limit
+in the Borel hierarchy of a field \cite[Theorem~4.2]{notes}, a result
+from \cite{length}. Our construction retains fields within components
+and drops complementation between them.
+
+There are classical sources of fields with prescribed finite orders.
+Miller attributes the field realisation theorem
+\cite[Theorem~9.2]{notes} to Kunen. Closer still to our method is
+Miller's theorem on generators of the category algebra of Borel
+sets modulo meagre sets in Cantor space
+\cite[Theorem~1]{category}. His finite construction already uses leaf
+tests on labelled trees modulo meagre sets. Here we specify exactly one
+exceptional child at a marked vertex. This allows us to prove the lower
+bound by varying a single child and passing to sections. We give the
+whole construction on actual sets, including the rank computation.
+\section{Ordinal sums}\label{sec:sum}
+
+Let $I$ be a linearly ordered set. For each $i\in I$ take a set $X_i$
+and a family $F_i\subseteq\pow{X_i}$ containing $\varnothing$ and
+$X_i$. Write $\F=(F_i)_{i\in I}$, let $X=\coprod_{i\in I}X_i$ be
+the disjoint union, and put $E_i=\{x\in X_i:(i,x)\in E\}$ for
+$E\subseteq X$. Call $E$ \emph{layered} if
+\[
+ i<j\ \text{ and }\ E_j\ne\varnothing \quad\Longrightarrow\quad E_i=X_i.
+\]
+Define the \emph{ordinal sum} by
+\[
+ \OrdSum(\F)=\{E\subseteq X:E\text{ is layered and } E_i\in F_i
+                                      \text{ for every }i\}.
+\]
+We allow all cuts, including those with no last full or first empty
+component. In particular $I$ need not be well ordered.
+
+For $B\subseteq X_i$ put
+\[
+ \pad_i(B)=\{(j,x)\in X:j<i\}\ \cup\ (\{i\}\times B).
+\]
+This belongs to $\OrdSum(\F)$ whenever $B\in F_i$. Its $i$th slice
+recovers $B$. A layered set with a \emph{partial} slice
+$\varnothing\ne E_i\ne X_i$ has the form $\pad_i(E_i)$. Indeed every
+earlier slice is full since $E_i$ is nonempty, and a nonempty later
+slice would force $E_i=X_i$. In particular only one slice can be
+partial. A layered set with no partial slice belongs to every sum
+on these carriers.
+
+\begin{theorem}\label{thm:commute}
+For systems containing the two extreme sets in each component,
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\OrdSum(\F)\subseteq\OrdSum(\mathcal G)$ if and only if
+      $F_i\subseteq G_i$ for every $i$.
+\item For a nonempty collection of systems $\F^k=(F_i^k)_{i\in I}$
+      on the same carriers,
+      \[
+       \OrdSum\left(\left(\bigcup_k F_i^k\right)_{i\in I}\right)
+         =\bigcup_k\OrdSum(\F^k).
+      \]
+\item For every nonempty $J$ and $\mathcal O=\CU_J$ or $\CI_J$,
+      \[
+       \mathcal O(\OrdSum(\F))
+          =\OrdSum\big((\mathcal O(F_i))_{i\in I}\big).
+      \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Componentwise inclusion suffices by definition. For necessity test
+the inclusion on each $\pad_i(B)$ with $B\in F_i$ and take its
+$i$th slice.
+
+For (ii) the right side is contained in the left by (i). In the
+opposite direction, if $E$ has a partial slice $E_i$, choose $k$
+with $E_i\in F_i^k$. Then $E=\pad_i(E_i)$ belongs to $\OrdSum(\F^k)$.
+If all slices are full or empty, any $k$ works.
+
+For (iii) a union that meets a later component has a term meeting
+it, so every earlier component is full. An intersection meeting a
+later component has this property in every term. Slicing commutes
+with both operations, proving inclusion from left to right.
+Conversely a layered set without a partial slice can be obtained by
+a constant family. Otherwise apply $\pad_i$ to every term of a
+presentation of the partial slice. The resulting union or intersection
+agrees with the desired set at $i$, is full below $i$, and is empty
+above $i$, since $J$ is nonempty.
+\end{proof}
+
+\begin{corollary}\label{cor:levels}
+The sum of rings containing both extreme sets is such a ring.
+For $r$ a finite index or the symbol $<\!\omega$,
+\[
+ A_r(\OrdSum(\F))=\OrdSum\big((A_r(F_i))_{i\in I}\big).
+\]
+The family $A_{<\omega}(\OrdSum(\F))$ is countably closed if and only
+if each $A_{<\omega}(F_i)$ is countably closed. It equals
+$A_n(\OrdSum(\F))$ if and only if $A_{<\omega}(F_i)=A_n(F_i)$
+for every $i$.
+\end{corollary}
+
+\begin{proof}
+The extreme cuts are present by definition. Apply
+\cref{thm:commute}(iii) to binary operations for the ring assertion.
+Each finite level still contains both extreme sets, so induction using
+(iii) proves the formula at finite indices. Part (ii) gives it for
+the union of the finite levels. Countable closure is the pair of
+inclusions of the families of countable unions and intersections in
+the original family. Apply (iii) with $J=\omega$ and then (i).
+The equality criterion follows by applying (i) in both directions.
+\end{proof}
+
+For a layered set in the generated family, a partial slice therefore
+has exactly the rank of the set. If there is no partial slice the
+rank is zero. In particular, suppose that for every $i$ some term
+of a union of layered sets meets a component $j>i$. That term fills
+component $i$, so the union is full. Dually, if for every $i$ some
+term of an intersection misses a point in a component $j<i$, that
+term misses the whole of component $i$ and the intersection is empty.
+Thus complicated terms can give a result of rank zero. The remaining
+task is to build components whose ranks are finite but admit no
+common bound.
+
+\section{Two ways of counting the steps}\label{sec:levels}
+
+For a field $D$ write $E^c$ for the complement in its carrier and set
+\[
+ L_0(D)=D,\qquad
+ L_{n+1}(D)=\left\{\bigcup_{k<\omega} E_k^c\ \middle|\
+                                  E_k\in L_n(D)\ (k<\omega)\right\}.
+\]
+Call these the \emph{additive levels}.
+
+\begin{lemma}\label{lem:calculus}
+The additive levels increase. Each is closed under finite unions and
+finite intersections, and every positive level is closed under
+countable unions. If $E\in L_n(D)$ then $E^c\in L_{n+1}(D)$. Moreover
+\[
+ A_n(D)=
+ \begin{cases}
+ \{E:E^c\in L_n(D)\}& n\text{ even},\\
+ L_n(D)& n\text{ odd}.
+ \end{cases}
+\]
+If $f$ pulls back every member of $D$ into a field $D'$, it pulls
+back $L_n(D)$ into $L_n(D')$ for every $n$.
+\end{lemma}
+
+\begin{proof}
+A constant sequence gives the complement assertion. At level zero
+we may first take the complement in $D$, so $D\subseteq L_1(D)$.
+Replacing every term of a presentation by the same set considered
+one level higher proves monotonicity inductively. The extreme sets
+therefore belong to every level. For the finite lattice operations,
+suppose the assertions hold at level $n$. At the next level,
+\begin{align*}
+ \left(\bigcup_i E_i^c\right)\cup\left(\bigcup_i F_i^c\right)
+      &=\bigcup_i(E_i\cap F_i)^c,\\
+ \left(\bigcup_i E_i^c\right)\cap\left(\bigcup_j F_j^c\right)
+      &=\bigcup_{i,j}(E_i\cup F_j)^c .
+\end{align*}
+Enumerate $\omega^2$ by $\omega$ in the second identity. The same
+enumeration flattens a countable union of countable unions.
+
+The parity formula starts with complementation in $D$. From an even
+level the next countable union is exactly a union of complements of
+additive sets. From an odd level take the complement of the prescribed
+intersection and use De Morgan's law in both directions. Finally
+inverse images commute with unions and complementation, giving the
+last assertion by induction.
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+Suppose that for each $n<\omega$ a field $D_n$ has an additive level
+$L_{m_n}(D_n)$ which is a field closed under countable unions and
+contains a set outside $L_n(D_n)$. The sum of the $D_n$ in order
+of increasing $n$ has countably closed union of finite levels and no
+finite level exhausts it.
+\end{proposition}
+
+\begin{proof}
+Fix $n$ and let $H=L_{m_n}(D_n)$. De Morgan's law gives countable
+intersections in $H$. We have $A_{m_n}(D_n)=H$ by the parity formula
+and closure of $H$ under complements. As $D_n\subseteq H$, minimality
+gives $A_{<\omega}(D_n)=H$. Countable closure in the sum follows from
+\cref{cor:levels}. If stage $k$ exhausted the sum, it would exhaust
+component $k+1$. But $A_k(D_{k+1})\subseteq L_{k+1}(D_{k+1})$
+by \cref{lem:calculus}, contradicting the omitted set there.
+\end{proof}
+
+This explains how results about fields enter a problem about rings.
+We next build the fields directly and locate the exact stage of
+exhaustion in each. This will also give strict increase at every step
+in \cref{thm:main}.
+\section{Reading a tree from its leaves}\label{sec:trees}
+
+Put $P=\omega^\omega$ and $T=\{0,1\}\times P$, with products of
+discrete topologies. A point $(b,t)$ of $T$ represents a tree.
+Its root has mark $b$, and the sequence $t$ determines the rest of
+the tree. Write $M=\{1\}\times P$ and $U=\{0\}\times P$ for the
+marked and unmarked root sets. Both are nonempty and clopen.
+
+Use the bijection $\pi:\omega^2\to\omega$ given by $\pi(i,j)=j^2+i$
+if $i<j$ and $\pi(i,j)=i^2+i+j$ otherwise. The pairs of maximum
+$m$ occupy exactly the integers from $m^2$ to $(m+1)^2-1$.
+Thus $s_i(t)(j)=t(\pi(i,j))$ identifies a sequence $t\in P$ with
+a sequence $s(t)=(s_i(t))_{i<\omega}$ of elements of $P$. This is a
+homeomorphism, since it just rearranges coordinates. Write
+$k^\frown t$ for the sequence with first entry $k$ and tail $t$.
+Define the $i$th child $c_i:T\to T$ by
+\[
+ c_i(0,t)=(1,s_i(t)),\qquad
+ c_i(1,k^\frown t)=
+ \begin{cases}
+ (0,s_i(t)) & i=k,\\
+ (1,s_i(t)) & i\ne k .
+ \end{cases}
+\]
+Thus an unmarked vertex has all children marked. A marked vertex
+has a unique unmarked child, at the index specified by its first
+entry. Each child map is continuous, by the formulas on these
+clopen pieces. Iterating the rule defines the observations at any
+fixed finite depth.
+
+At depth zero allow all clopen tests on $T$, forming a field $C_0$.
+At depth $h+1$ take $C_{h+1}$ to consist of all finite Boolean
+combinations of
+\[
+ c_i^{-1}(E),\qquad i<\omega,\quad E\in C_h.
+\]
+These tests are clopen by induction. They observe the leaves at
+depth $h+1$, with each particular combination using only finitely
+many children at the first step.
+
+\subsection*{Allowing meagre errors}
+A set is \emph{nowhere dense} if its closure has empty interior,
+\emph{meagre} if it is a countable union of nowhere dense sets, and
+\emph{comeagre} if its complement is meagre. A property holds
+\emph{generically} if it holds on a comeagre set. Write $E\equiv F$
+if their symmetric difference is meagre. The family $\BP(T)$ of
+sets with the \emph{Baire property} consists of those equivalent
+to an open set.
+
+Subsets of meagre sets are meagre, and so are their countable
+unions, by pairing indices. Thus $\equiv$ respects countable unions
+and complements. The complement of an open set differs from its
+interior by a nowhere dense set, since the boundary of an open set
+is closed with empty interior. Hence $\BP(T)$ is a field closed
+under both countable operations. Our component at depth $h$ starts
+from
+\[
+ R_h=\{E\subseteq T:E\equiv F\text{ for some }F\in C_h\}.
+\]
+This is a field containing all meagre sets. Every additive level
+over $R_h$ lies in $\BP(T)$.
+
+\begin{theorem}\label{thm:upper}
+For each $h<\omega$,
+\[
+ M\in L_h(C_h),\qquad
+ \{G\subseteq T:G\text{ open}\}\subseteq L_{h+1}(C_h),\qquad
+ L_{h+1}(R_h)=\BP(T).
+\]
+\end{theorem}
+
+\begin{proof}
+At depth zero $M$ is clopen. Inductively,
+\[
+ M=\bigcup_i c_i^{-1}(U)=\bigcup_i \big(c_i^{-1}(M)\big)^c .
+\]
+Each $c_i$ pulls $C_h$ back into $C_{h+1}$. By \cref{lem:calculus}
+the last union puts $M$ at level $h+1$ over $C_{h+1}$ if it was at
+level $h$ over $C_h$. In particular $U\in L_{h+1}(C_h)$ for all $h$.
+
+For the open sets, $T$ has a countable clopen base given by fixing
+finitely many entries. This proves the assertion at depth zero.
+Suppose all open sets belong to $L_{h+1}(C_h)$. Partition $T$ into
+the clopen sets
+\[
+ U,\qquad B_k=c_k^{-1}(U)\quad(k<\omega).
+\]
+At depth $h+1$, the piece $U$ belongs to $L_{h+2}(C_{h+1})$ by
+the first part, and $B_k$ belongs to $L_{h+1}(C_{h+1})$ by pullback.
+
+On each piece the parent can be recovered continuously from the
+sequence $v\in P^\omega$ of its children's $P$-coordinates. The
+reconstruction map takes value $(0,s^{-1}(v))$ on $U$ and
+$(1,k^\frown s^{-1}(v))$ on $B_k$. Thus in any open set $G$,
+each point has an open neighbourhood contained in $G$ of the form
+\[
+ B\ \cap\ \bigcap_{i\in H}c_i^{-1}(\{0,1\}\times V_i),
+\]
+where $B$ is its piece, $H\subseteq\omega$ is finite, and the
+$V_i$ are open in $P$. Each child restriction is at level $h+1$
+over $C_{h+1}$ by the induction hypothesis and pullback. The whole
+neighbourhood is at level $h+2$ by finite intersection. Countably
+many such neighbourhoods suffice to cover $G$. Indeed, for each
+basic open set contained in one of them choose one containing it.
+The positive level $h+2$ is closed under countable unions, and
+also contains the empty set. This proves the induction step.
+
+Finally $C_h\subseteq R_h$, so the same upper bound holds for open
+sets over $R_h$ by pullback along the identity. If $E\equiv G$
+with $G$ open, then $E\setminus G$ and $G\setminus E$ are meagre
+and belong to $R_h$. The identity
+\[
+ E=(E\setminus G)\cup\big(G\cap(G\setminus E)^c\big)
+\]
+uses only finite lattice operations on sets already at level $h+1$.
+This proves the reverse inclusion needed for the last equality.
+\end{proof}
+
+\section{Varying a single child}\label{sec:sections}
+
+To see why an extra level is necessary, we want to keep all but
+one child fixed and let the remaining child run through $T$.
+There is a difficulty with this plan. A formula may have been
+changed on a meagre set, and the change could affect an entire
+prescribed section. We will choose the fixed children generically.
+
+We use two elementary facts about category. First, a comeagre set
+in $T$ or in a countable product of copies of $P$ meets every
+nonempty open set. Indeed a comeagre set contains a countable
+intersection of dense open sets, obtained by avoiding the closures
+of nowhere dense sets. Starting inside any given nonempty open
+set, take a nonempty basic cylinder and successively refine it to
+a nonempty cylinder inside each dense open set. The finite coordinate
+assignments extend each other, and any completion of their union
+gives the required point. Second, a continuous open map pulls
+comeagre sets back to comeagre sets. The inverse image of a dense
+open set is open and meets every nonempty open set, since the image
+of the latter is nonempty and open.
+
+\begin{lemma}[Kuratowski--Ulam, one direction]\label{lem:ku}
+If $Y$ is second countable, $Z$ is any space and $Q$ is comeagre in
+$Y\times Z$, then for generic $z\in Z$ the section
+$\{y:(y,z)\in Q\}$ is comeagre in $Y$.
+\end{lemma}
+
+\begin{proof}
+First let $Q$ be dense open. For every nonempty member $V$ of a
+countable base of $Y$, project $Q\cap(V\times Z)$ to $Z$. Its
+projection is open and meets every nonempty open $W\subseteq Z$
+by density of $Q$ in the rectangle $V\times W$. Intersecting these
+dense open projections gives a comeagre set of parameters with
+dense open sections. In general take countably many dense open
+sets whose intersection is contained in $Q$ and intersect the
+comeagre sets of parameters just obtained for them.
+\end{proof}
+
+For $k<\omega$ put $Z_k=P^{\omega\setminus\{k\}}$. Write $v(u,z)$
+for the sequence of elements of $P$ with value $u$ at $k$ and
+entries $z$ elsewhere. Define $p_k:T\times Z_k\to T$ by
+\begin{align*}
+ p_k((1,u),z)&=(0,s^{-1}(v(u,z))),\\
+ p_k((0,u),z)&=(1,k^\frown s^{-1}(v(u,z))).
+\end{align*}
+The $k$th child of $p_k(x,z)$ is $x$. Every other child is
+$(1,z_i)$, independent of $x$. The parent is unmarked exactly
+when $x$ is marked. The two clopen pieces of the domain are taken
+to $U$ and $B_k$, respectively, by coordinate rearrangement and
+prefixing fixed discrete entries. Both operations are continuous and
+open, so $p_k$ is continuous and open.
+By \cref{lem:ku}, for any comeagre $Q\subseteq T$,
+\begin{equation}\label{eq:generic}
+ \text{for generic }z\in Z_k,\quad p_k(x,z)\in Q
+                 \quad\text{for generic }x\in T .
+\end{equation}
+
+For $E\subseteq T$ put $E[k,z]=\{x:p_k(x,z)\in E\}$.
+
+\begin{lemma}\label{lem:section}
+If $E\in C_{h+1}$, then $E[k,z]\in C_h$ for all $k,z$.
+For all sufficiently large $k$, each such section is either empty
+or full. If $E\in L_r(R_{h+1})$ and $k$ is fixed, then
+\[
+ E[k,z]\in L_r(R_h)\quad\text{for generic }z\in Z_k.
+\]
+\end{lemma}
+
+\begin{proof}
+In a finite combination of child tests the terms at $k$ become
+their underlying depth-$h$ tests and the other terms become
+constants. If $k$ exceeds all the indices occurring, every term
+becomes constant. For $r=0$, choose a representative from $C_{h+1}$
+and apply \eqref{eq:generic} to the set where it agrees with $E$.
+The section belongs to $R_h$ for generic $z$. For $r+1$, apply
+the induction hypothesis simultaneously to the countably many
+terms of a presentation. Taking a section commutes with the
+complements and the union.
+\end{proof}
+
+We will also need to choose $k$ after an open set has been specified.
+If $G$ is open and meets $U$, then for arbitrarily large $k$ there
+is a nonempty open set $V\subseteq Z_k$ such that
+\begin{equation}\label{eq:cylinder}
+ z\in V,\ x\in M\quad\Longrightarrow\quad p_k(x,z)\in G .
+\end{equation}
+Indeed, pull $G\cap U$ back to $P^\omega$ by the reconstruction map
+in the proof of \cref{thm:upper}. A nonempty basic open box inside
+it restricts only finitely many child coordinates. Choose $k$ outside
+this finite set and take the same restrictions on the remaining
+coordinates to define $V$.
+\section{The exact ranks}\label{sec:lower}
+
+\begin{theorem}\label{thm:lower}
+For $h\geq 1$ no member of $L_h(R_h)$ agrees with $U$ modulo a
+meagre set.
+\end{theorem}
+
+\begin{proof}
+We argue by induction on $h$, giving the common step first.
+Suppose
+\[
+       U\equiv\bigcup_i E_i^c,\qquad E_i\in L_{h-1}(R_h).
+\]
+Choose open $G_i\equiv E_i^c$, possible since all the terms have
+the Baire property. At $h=1$ we make the specific choice $G_i=F_i^c$
+with $F_i\in C_1$ and $F_i\equiv E_i$. Let $Q$ be the comeagre set
+on which membership in $U$ agrees with membership in the union and
+all the equivalences $G_i\equiv E_i^c$ hold pointwise.
+
+Choose a point of $Q\cap U$. It belongs to some $E_i^c$, hence
+to $G_i$. For this $i$ choose $k$ and $V$ as in \eqref{eq:cylinder}
+for $G_i$. At height one choose $k$ also large enough that
+$F_i[k,z]$ is constant for every $z$, using \cref{lem:section}.
+For generic $z$ we have both
+\[
+ E_i[k,z]\in L_{h-1}(R_{h-1})
+ \quad\text{and}\quad
+ p_k(x,z)\in Q\ \text{for generic }x\in T,
+\]
+by \cref{lem:section} and \eqref{eq:generic}. Since $V$ is nonempty
+open, fix such a $z$ in $V$.
+
+Now take any $x$ with $p_k(x,z)\in Q$. If $x\in M$ then
+$p_k(x,z)\in G_i$ by \eqref{eq:cylinder}, so $x\notin E_i[k,z]$.
+If $x\in U$ then $p_k(x,z)$ is marked, hence lies outside the
+\emph{whole} union of the $E_j^c$. In particular $x\in E_i[k,z]$.
+We have proved
+\[
+                    E_i[k,z]\equiv U .
+\]
+For $h>1$ this contradicts the induction hypothesis. For $h=1$
+the same section agrees generically with $F_i[k,z]$, because $Q$
+also records $E_i^c\equiv F_i^c$. The latter test is constant in
+$x$. A constant test cannot agree generically with $U$, since
+a comeagre set meets both nonempty clopen root sets. This proves
+the base and the induction step.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+At every positive depth $h$ the first additive levels over $R_h$
+containing $M$ and $U$ are $h$ and $h+1$, respectively. For every
+$k<\omega$,
+\[
+ L_k(R_h)=\BP(T)\quad\Longleftrightarrow\quad k\geq h+1
+ \quad\Longleftrightarrow\quad A_k(R_h)=\BP(T).
+\]
+Moreover $A_{<\omega}(R_h)=\BP(T)$.
+\end{corollary}
+
+\begin{proof}
+The upper bounds follow from \cref{thm:upper}, since the identity
+pulls $C_h$ into $R_h$. The lower bound for $U$ is
+\cref{thm:lower}. If $M$ occurred before level $h$, its complement
+would occur by level $h$, again impossible. As every additive level
+lies in $\BP(T)$, this proves the additive assertion.
+
+For $k\geq h+1$ the parity formula gives the same family at
+alternating level $k$, since $\BP(T)$ is closed under complements.
+For $k\leq h$, the alternating level misses $U$ if $k$ is odd and
+$M$ if $k$ is even, in either case because $U\notin L_k(R_h)$.
+The union assertion follows from countable closure of $\BP(T)$
+and inclusion of $R_h$ in it.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Take $X=\omega\times T$ and
+\[
+                 D=\OrdSum\big((R_{i+1})_{i<\omega}\big).
+\]
+By \cref{cor:levels,cor:sharp} this is a ring containing the two
+extreme sets. Its generated family $A_{<\omega}(D)$ consists exactly
+of the layered sets whose every slice has the Baire property, and
+is countably closed. The first component alone is in $D$. Its
+complement meets the second component and misses the first, so
+it is outside this generated family.
+
+For $n\geq1$, component $n-1$ has depth $n$. Its alternating
+level $n+1$ is all of $\BP(T)$ and its level $n$ is smaller.
+Thus the two levels of the sum differ by \cref{thm:commute,cor:levels}.
+For the first step, $M$ belongs to $A_1(R_1)=L_1(R_1)$ and lies
+outside $R_1$ by \cref{cor:sharp}. Inserting it in the first
+component separates levels zero and one. Since the levels increase,
+every inclusion is strict.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{length}
+A.~W. Miller,
+\emph{On the length of Borel hierarchies},
+Ann. Math. Logic \textbf{16} (1979), 233--267.
+\href{https://doi.org/10.1016/0003-4843(79)90003-2}{doi:10.1016/0003-4843(79)90003-2}.
+
+\bibitem{category}
+A.~W. Miller,
+\href{https://people.math.wisc.edu/~awmille1/res/gen.pdf}
+{\emph{On generating the category algebra and the Baire order problem}},
+Bull. Acad. Polon. Sci. S\'er. Sci. Math. \textbf{27} (1979), no.~10, 751--755.
+
+\bibitem{preprint}
+A.~W. Miller,
+\emph{Descriptive set theory and forcing: How to prove theorems about
+Borel sets the hard way},
+\href{https://arxiv.org/abs/math/9401202}{arXiv:math/9401202} (1994).
+
+\bibitem{notes}
+A.~W. Miller,
+\emph{Descriptive Set Theory and Forcing: How to Prove Theorems about
+Borel Sets the Hard Way}, Lecture Notes in Logic, vol.~4, Springer, 1995.
+\href{https://people.math.wisc.edu/~awmille1/res/dstfor.pdf}
+{Author's updated text}, especially \S\S4, 8--9.
+\end{thebibliography}
+\end{document}

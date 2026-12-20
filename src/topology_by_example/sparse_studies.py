@@ -8,22 +8,14 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 import hashlib
 import json
-import re
 from pathlib import Path
 from typing import Any
+
+from .catalogue_recipes import solution_id, solution_ids, substitute, with_carriers
 
 
 FORMAT = "topology-by-example.sparse-study.v1"
 WITNESSES_FORMAT = "topology-by-example.sparse-witnesses.v1"
-
-def solution_id(recipe: str) -> str | None:
-    """A solution is a whole existential witness, never an operator on spaces."""
-    match = re.fullmatch(r"solution\((tbe-op-[0-9]{4,})\)", recipe)
-    if match:
-        return match[1].upper()
-    if recipe.startswith("solution("):
-        raise ValueError(f"invalid solution recipe: {recipe}")
-    return None
 
 
 def solution_literals(properties, pattern, ambient=()):
@@ -32,9 +24,30 @@ def solution_literals(properties, pattern, ambient=()):
     return [(p, True) for p in ambient] + [(p, b == "1") for p, b in zip(properties, pattern)]
 
 
-def check_solution(content, problem_id, properties, pattern, ambient=()):
+@dataclass
+class _SolutionBatch:
+    catalogue: tuple
+    carriers: Any
+
+
+def solution_catalogue(content, witnesses):
+    """Read the statement and award files once per batch, never across checks."""
+    from .reconstruction import catalogue_rows
+
+    recipes = [w["recipe"] for w in witnesses if solution_ids(w["recipe"])]
+    if not recipes:
+        return None
+    catalogue = catalogue_rows(content)
+    ids = {pid for r in recipes if not solution_id(r) for pid in solution_ids(r)}
+    return _SolutionBatch(catalogue, with_carriers(content, catalogue, ids) if ids else None)
+
+
+def check_solution(content, problem_id, properties, pattern, ambient=(), *, catalogue=None):
     from .reconstruction import can_reconstruct
-    if not can_reconstruct(content, problem_id, solution_literals(properties, pattern, ambient)):
+    wanted = solution_literals(properties, pattern, ambient)
+    if isinstance(catalogue, _SolutionBatch):
+        catalogue = catalogue.catalogue
+    if not can_reconstruct(content, problem_id, wanted, catalogue=catalogue):
         raise ValueError(f"{problem_id} does not establish the full study pattern and ambient hypotheses")
 
 
@@ -44,10 +57,29 @@ _PRESENTATION = frozenset({"body", "path", "name", "aliases", "references", "cro
                           "literature_search", "abbreviation", "negation", "consistency"})
 
 
+#: the values that are their own mathematical content
+_PLAIN = frozenset({str, int, bool, float, type(None)})
+#: for each class of record met: the names of its mathematical fields
+_MATHEMATICAL_FIELDS: dict[type, tuple[str, ...]] = {}
+
+
 def _mathematical(value: Any) -> Any:
+    # (asked of every value of every record, some hundreds of thousands of times for a content:
+    # the commonest kinds are told by their exact type first; the general tests follow)
+    kind = type(value)
+    if kind in _PLAIN:
+        return value
+    if kind is tuple or kind is list:
+        return [v if type(v) in _PLAIN else _mathematical(v) for v in value]
+    names = _MATHEMATICAL_FIELDS.get(kind)
+    if names is not None:
+        return {name: _mathematical(getattr(value, name)) for name in names}
     if is_dataclass(value):
-        return {f.name: _mathematical(getattr(value, f.name)) for f in fields(value)
-                if not f.name.startswith("_") and f.name not in _PRESENTATION}
+        names = tuple(f.name for f in fields(value)
+                      if not f.name.startswith("_") and f.name not in _PRESENTATION)
+        if not isinstance(value, type):
+            _MATHEMATICAL_FIELDS[kind] = names
+        return {name: _mathematical(getattr(value, name)) for name in names}
     if isinstance(value, dict):
         return {str(k): _mathematical(v) for k, v in sorted(value.items())}
     if isinstance(value, (tuple, list)):
@@ -59,16 +91,49 @@ def _mathematical(value: Any) -> Any:
     return value
 
 
+try:
+    from ._query import mathematical_json as _NATIVE_JSON
+except ImportError:  # the extension is not built, or is an older one
+    _NATIVE_JSON = None
+
+
+def _record_fields(value: Any) -> tuple[str, ...] | None:
+    """For ``_query.mathematical_json``: the names of the mathematical fields of a record, as
+    :func:`_mathematical` takes them (``None`` for a value that is not a record)."""
+    kind = type(value)
+    names = _MATHEMATICAL_FIELDS.get(kind)
+    if names is None and is_dataclass(value) and not isinstance(value, type):
+        names = _MATHEMATICAL_FIELDS[kind] = tuple(
+            f.name for f in fields(value) if not f.name.startswith("_") and f.name not in _PRESENTATION)
+    return names
+
+
+#: the collections of a content whose mathematical records :func:`input_digest` hashes
+_DIGESTED = ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
+             "families", "property_order", "consistency")
+
+
 def input_digest(content) -> str:
     """Hash mathematical records, excluding prose, studies and generated artifacts.
 
     Including property order preserves deterministic derivation preferences. Study order and
     witness recipes are separately bound by the manifest's own digest/source generation.
+
+    The digest is of the JSON text of :func:`_mathematical` of the records. The Rust kernel
+    (``_query.mathematical_json``) writes that text in one pass over them when they hold only
+    the usual kinds of values, and declines otherwise.
     """
-    payload = {k: _mathematical(getattr(content, k)) for k in
-               ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
-                "families", "property_order", "consistency")}
-    return json_digest(payload)
+    from .profile_clauses import checked_clauses
+    from .reuse_evidence import named_facts
+
+    numbers = {p: i for i, p in enumerate(sorted(content.properties), 1)}
+    extra = {"profile_clauses": list(checked_clauses(content, numbers)),
+             "named_evidence": list(named_facts(content))}
+    if _NATIVE_JSON is not None:
+        text = _NATIVE_JSON({**{k: getattr(content, k) for k in _DIGESTED}, **extra}, _record_fields)
+        if text is not None:
+            return hashlib.sha256(text).hexdigest()
+    return json_digest({**{k: _mathematical(getattr(content, k)) for k in _DIGESTED}, **extra})
 
 
 def json_digest(value) -> str:
@@ -136,7 +201,7 @@ def load_witnesses_config(path: Path, properties) -> dict:
                 or set(w["pattern"]) - {"0", "1"}
                 or not isinstance(w["recipe"], str) or not w["recipe"].strip()):
             raise ValueError(f"invalid witness entry in {path}")
-        solution_id(w["recipe"])
+        solution_ids(w["recipe"])
         if w["pattern"] in seen:
             raise ValueError(f"duplicate witness pattern in {path}: {w['pattern']}")
         seen.add(w["pattern"])
@@ -149,34 +214,90 @@ def write_witnesses_config(path: Path, config: dict) -> None:
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
-def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000) -> list[str]:
-    """Enumerate canonical SAT-projected candidate patterns for a sparse study."""
-    from pysat.solvers import Solver
+def candidate_theory(content) -> tuple[dict[str, int], list[list[int]]]:
+    """The variables and clauses every study's candidates are enumerated from: the Lean-verified
+    implications of ZFC, with their side conditions. The same for every study of a content, so
+    :func:`ensure_sparse_manifests` makes them once."""
     from .content import induced_implications
-    from .frontier import Theory
 
-    theory = Theory(content)
+    var: dict[str, int] = {}
+
+    def v(name: str) -> int:
+        if name not in var:
+            var[name] = len(var) + 1
+        return var[name]
+
+    for p in content.properties:
+        v(p)
+    clauses = []
+    for th in list(content.theorems.values()) + induced_implications(content, ()):
+        if th.kind != "implication" or th.status != "lean" or th.axioms:
+            continue
+        clauses.append([v(p) if val else -v(p) for p, val in th.implication_clause()]
+                       + [-v("?" + cid) for _, cid in th.conditions])
+    for cond in content.conditions.values():
+        for p, val in cond.implied_by:
+            if p in content.properties:
+                clauses.append([-v(p) if val else v(p), v("?" + cond.id)])
+    from .profile_clauses import checked_clauses
+    clauses.extend(list(clause) for clause in checked_clauses(content, var))
+    return var, clauses
+
+
+try:
+    from ._query import Projector as _NATIVE_PROJECTOR
+except ImportError:  # the extension is not built: the SAT solver enumerates
+    _NATIVE_PROJECTOR = None
+
+#: how many decisions and conflicts the native search of :func:`enumerate_candidates` may take
+#: before the SAT solver is asked instead (the content's studies take a few per candidate)
+_PROJECTION_BUDGET = 2_000_000
+
+
+def candidate_projector(theory):
+    """``theory`` (:func:`candidate_theory`) prepared for :func:`enumerate_candidates`, for a
+    caller that enumerates several studies; ``None`` when the native search cannot be used."""
+    if _NATIVE_PROJECTOR is None:
+        return None
+    var, clauses = theory
     try:
-        clauses = []
-        for th in list(content.theorems.values()) + induced_implications(content, ()):
-            if th.kind != "implication" or th.status != "lean" or th.axioms:
-                continue
-            clauses.append(
-                [theory._lit(p, v) for p, v in th.implication_clause()]
-                + [-theory._v("?" + cid) for _, cid in th.conditions]
-            )
-        for cond in content.conditions.values():
-            for p, v in cond.implied_by:
-                if p in content.properties:
-                    clauses.append([-theory._lit(p, v), theory._v("?" + cond.id)])
-        for p in properties:
-            theory._v(p)
-        for p in ambient:
-            clauses.append([theory._lit(p, True)])
-        coords = [theory.var[p] for p in properties]
-    finally:
-        theory.close()
+        return _NATIVE_PROJECTOR(len(var), clauses)
+    except (TypeError, ValueError, OverflowError):
+        return None
 
+
+def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None,
+                         projector=None) -> list[str]:
+    """Enumerate canonical SAT-projected candidate patterns for a sparse study (``theory``:
+    :func:`candidate_theory` of the content, if the caller has it; ``projector``:
+    :func:`candidate_projector` of that theory).
+
+    The patterns are the projections onto the study's properties of the models of the theory,
+    in order: a set fixed by the clauses. The native search (``_query.Projector``,
+    ``tbe_kernels::satproject``) finds it when it can; the reference asks a SAT solver for one
+    model after another."""
+    var, clauses = theory if theory is not None else candidate_theory(content)
+    if projector is None:
+        projector = candidate_projector((var, clauses))
+    var, clauses = dict(var), list(clauses)
+    for p in (*properties, *ambient):
+        var.setdefault(p, len(var) + 1)
+    coords = [var[p] for p in properties]
+
+    if projector is not None and type(candidate_limit) is int and 0 <= candidate_limit < 2**62:
+        try:
+            found = projector.project(coords, [var[p] for p in ambient], candidate_limit, _PROJECTION_BUDGET)
+        except (TypeError, ValueError, OverflowError):
+            found = None
+        if found == "limit":
+            raise ValueError("candidate limit exceeded; projection is not sparse enough")
+        if isinstance(found, list):
+            found.sort()
+            return found
+
+    from pysat.solvers import Solver
+
+    clauses += [[var[p]] for p in ambient]
     patterns = []
     with Solver(bootstrap_with=clauses) as solver:
         for v in coords:
@@ -192,11 +313,12 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
 
 
 def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: Path | None = None,
-                   digest: str | None = None) -> dict:
+                   digest: str | None = None, theory=None, projector=None) -> dict:
     """Build a complete sparse study manifest on demand from witnesses.json and current content."""
     properties_list = list(properties)
     ambient_list = list(ambient)
-    patterns = enumerate_candidates(content, properties_list, ambient=ambient_list)
+    patterns = enumerate_candidates(content, properties_list, ambient=ambient_list, theory=theory,
+                                    projector=projector)
     candidate_set = set(patterns)
     ordered_witnesses = sorted(config["witnesses"], key=lambda w: word(w["pattern"]))
     if any(w["pattern"] not in candidate_set for w in ordered_witnesses):
@@ -217,10 +339,12 @@ def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
     if not studies:
         return []
     digest = input_digest(content)
+    theory = candidate_theory(content)
+    projector = candidate_projector(theory)
     for study in studies:
         config = load_witnesses_config(study.sparse.path, study.properties)
-        study.sparse.manifest = build_manifest(content, study.properties, config,
-                                               ambient=study.ambient, digest=digest)
+        study.sparse.manifest = build_manifest(content, study.properties, config, ambient=study.ambient,
+                                               digest=digest, theory=theory, projector=projector)
     return [study.id for study in studies]
 
 
@@ -283,7 +407,7 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
                 or not pattern(w["pattern"]) or w["pattern"] not in candidates
                 or not isinstance(w["recipe"], str) or not w["recipe"].strip()):
             raise ValueError("invalid sparse witness entry")
-        solution_id(w["recipe"])
+        solution_ids(w["recipe"])
         if w["pattern"] in seen:
             raise ValueError("duplicate witness pattern")
         seen.add(w["pattern"])
@@ -311,13 +435,54 @@ def selected_inventory(manifest: dict) -> dict:
                      for w in manifest["witnesses"]]}
 
 
+class Laws(tuple):
+    """The laws of :func:`projection_laws`, fixed (:func:`fixed_laws`)."""
+
+    __slots__ = ()
+
+
+def fixed_laws(laws) -> Laws:
+    """``laws`` (as :func:`projection_laws` gives them) as a value that can be compared and
+    looked up: what a caller that checks several studies against the same laws makes once."""
+    if isinstance(laws, Laws):
+        return laws
+    return Laws((name, (tuple(premises), result)) for name, (premises, result) in laws)
+
+
+#: the projections :func:`check_projection` has found exact, by the laws they were checked
+#: against (those of the last few contents checked)
+_EXACT: dict[Laws, set[tuple]] = {}
+
+
 def check_projection(content, properties, ambient, patterns, laws):
     """Check the exact SAT projection of the same signed laws certified by Lean.
 
     A model of the remaining problem would give a missing projection. Checking each
     listed projection first also rejects spurious rows. Blocking only the study bits
     leaves the auxiliary variables existentially quantified.
+
+    The check is a function of the laws, the order of the content's properties and the study's
+    own properties, ambient hypotheses and patterns. One that has passed is not made again for
+    the same ones: validating a content and then checking its studies asks twice.
     """
+    laws = fixed_laws(laws)
+    try:
+        study = (tuple(content.properties), tuple(properties), tuple(ambient), tuple(patterns))
+        exact = _EXACT.get(laws)
+        if exact is not None and study in exact:
+            return
+    except TypeError:  # something malformed: the check itself says what
+        study = None
+    _check_projection(content, properties, ambient, patterns, laws)
+    if study is not None:
+        if exact is None:
+            while len(_EXACT) >= 4:
+                del _EXACT[next(iter(_EXACT))]
+            exact = _EXACT[laws] = set()
+        exact.add(study)
+
+
+def _check_projection(content, properties, ambient, patterns, laws):
     from pysat.solvers import Solver
 
     # Theory allocates every property in this order before any side conditions.
@@ -354,6 +519,9 @@ def projection_laws(c):
         for _, cid in t.conditions:
             premises.append(numbers.setdefault("?" + cid, len(numbers) + 1))
         yield t.id, (premises, literal(*t.conclusion) if t.conclusion else 0)
+    from .profile_clauses import checked_clauses
+    for index, clause in enumerate(checked_clauses(c, numbers)):
+        yield f"profile-clause-{index}", ([-lit for lit in clause], 0)
     for cond in c.conditions.values():
         v = numbers.setdefault("?" + cond.id, len(numbers) + 1)
         for p, sign in cond.implied_by:
@@ -361,12 +529,28 @@ def projection_laws(c):
                 yield cond.id, ([literal(p, sign)], v)
 
 
-def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None) -> list[str]:
+def laws_of(c, digest: str) -> Laws:
+    """:func:`projection_laws` of ``c``, whose :func:`input_digest` is ``digest``: kept on the
+    content, and made again when its digest is another (the laws are read from records that the
+    digest covers)."""
+    known = c._projection_laws
+    if known is not None and known[0] == digest:
+        return known[1]
+    laws = fixed_laws(projection_laws(c))
+    c._projection_laws = (digest, laws)
+    return laws
+
+
+def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None,
+                   laws: list | None = None) -> list[str]:
     """Check freshness and the proof interface, never trusting a manifest status string.
-    ``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
+    ``digest``: :func:`input_digest` of ``c``, and ``laws``: the list of :func:`projection_laws`
+    of ``c``, when the caller has them (checking several studies)."""
     data = s.sparse.manifest
     problems = []
-    if (digest if digest is not None else input_digest(c)) != data["input_sha256"]:
+    if digest is None:
+        digest = input_digest(c)
+    if digest != data["input_sha256"]:
         problems.append("sparse certificate has stale canonical mathematical inputs")
     try:
         validate_manifest(data, s.properties, s.ambient)
@@ -374,14 +558,17 @@ def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None
         if sorted(config["witnesses"], key=lambda w: w["pattern"]) != sorted(
                 data["witnesses"], key=lambda w: w["pattern"]):
             raise ValueError("selections differ from the tracked inventory")
-        check_projection(c, s.properties, s.ambient, data["candidate_patterns"], projection_laws(c))
+        check_projection(c, s.properties, s.ambient, data["candidate_patterns"],
+                         laws_of(c, digest) if laws is None else laws)
     except (OSError, ValueError, IndexError, KeyError, TypeError) as exc:
         problems.append(f"sparse study verification: {exc}")
     return problems
 
 
-def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[int, Any]:
-    from .content import parse_expr, evaluate, consistency_covered
+def recipe_expression(c, recipe: str, axioms=()):
+    """The expression of a recipe that may be evaluated under ``axioms``: what
+    :func:`recipe_pattern` checks before it derives the row."""
+    from .content import parse_expr, consistency_covered
     from .recipe_validation import validate_recipe
     expression = parse_expr(recipe)
     for literal in axioms:
@@ -391,34 +578,67 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     validate_recipe(c, expression, axioms)
     if not consistency_covered(c, axioms):
         raise ValueError("recipe axioms have no recorded joint consistency")
+    return expression
+
+
+def prefetch_recipes(c, recipes) -> dict:
+    """Derive together the rows of these recipes, each ``(recipe, axioms)``, that pass
+    :func:`recipe_expression` (``content.prefetch_rows``): :func:`recipe_pattern` then finds
+    them. Returns the expressions of those, by ``(recipe, axioms)``, for its ``checked``."""
+    from .content import prefetch_rows
+    checked = {}
+    for recipe, axioms in recipes:
+        key = (recipe, tuple(axioms))
+        if key not in checked:
+            try:
+                checked[key] = recipe_expression(c, recipe, key[1])
+            except (ValueError, KeyError):
+                pass  # (recipe_pattern says what is wrong with it)
+    prefetch_rows(c, [(expression, key[1]) for key, expression in checked.items()])
+    return checked
+
+
+def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=(), checked=None) -> tuple[int, Any]:
+    """``checked``: what :func:`prefetch_recipes` returned for this content as it is, if the
+    recipe may be among those it checked."""
+    from .content import evaluate
+    expression = None if checked is None else checked.get((recipe, tuple(axioms)))
+    if expression is None:
+        expression = recipe_expression(c, recipe, axioms)
     row = evaluate(c, expression, tuple(axioms))
-    if row.contradictions:
-        raise ValueError("contradictory sparse witness recipe")
+    from .profile_seeds import witness_values
+    values = witness_values(c, expression, row, (*properties, *ambient))
     for ap in ambient:
-        ad = row.derivations.get(ap)
-        if ad is None or ad.status != "lean" or not ad.value:
+        if not values.get(ap):
             raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
-    values = [row.derivations.get(p) for p in properties]
-    if any(d is None or d.status != "lean" for d in values):
+    if not values.keys() >= set(properties):
         raise ValueError("sparse witness recipe has an unverified or unknown property")
-    return sum(bool(d.value) << i for i, d in enumerate(values)), expression
+    return sum(values[p] << i for i, p in enumerate(properties)), expression
 
 
-def conditional_witnesses(c, s) -> dict[int, list]:
+def conditional_witnesses(c, s, checked=None) -> dict[int, list]:
     from .slices import Witness
     out = {}
     for entry in s.sparse.conditional_recipes:
-        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
+        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient, checked)
         out.setdefault(row, []).append(Witness(expression, entry.axioms))
     return out
 
 
-def check_witness(c, s, witness):
+def check_witness(c, s, witness, checked=None, *, catalogue=None):
     """Revalidate an unconditional manifest witness against its exact signed row."""
     recipe, pattern = witness["recipe"], witness["pattern"]
     if problem_id := solution_id(recipe):
-        check_solution(c, problem_id, s.properties, pattern, s.ambient)
-    elif recipe_pattern(c, s.properties, recipe, ambient=s.ambient)[0] != word(pattern):
+        check_solution(c, problem_id, s.properties, pattern, s.ambient, catalogue=catalogue)
+        return
+    if ids := solution_ids(recipe):
+        if catalogue is None:
+            catalogue = solution_catalogue(c, [witness])
+        recipe = substitute(c, recipe)
+        c = (catalogue.carriers if isinstance(catalogue, _SolutionBatch)
+             else with_carriers(c, catalogue, ids))
+        checked = None  # (what was prefetched is of the content without the carriers)
+    if recipe_pattern(c, s.properties, recipe, ambient=s.ambient, checked=checked)[0] != word(pattern):
         raise ValueError("sparse witness pattern does not match its recipe")
 
 
@@ -441,9 +661,9 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
         from .content import parse_expr
         if not checked:
             check_witness(c, s, witness)
-        if problem_id := solution_id(witness["recipe"]):
+        if solution_ids(witness["recipe"]):
             from .slices import SolutionExpression
-            return Witness(SolutionExpression(s.id, problem_id))
+            return Witness(SolutionExpression(s.id, witness["recipe"]))
         return Witness(parse_expr(witness["recipe"]))
     conditional = (conditional_witnesses(c, s) if conditional is None else conditional).get(row, [])
     refutations = (conditional_refutations(c, s) if refutations is None else refutations).get(row, [])
@@ -456,18 +676,26 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
     return Open(questions[0][0]) if questions else Unresolved("candidate has no recorded unconditional witness or researched question")
 
 
-def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None):
+def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None,
+                 digest: str | None = None):
+    """``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
     from .slices import SliceReport, Unresolved, Refuted
-    problems = list(prechecked_problems) if prechecked_problems is not None else proof_problems(c, s, lean_dir)
+    problems = (list(prechecked_problems) if prechecked_problems is not None
+                else proof_problems(c, s, lean_dir, digest))
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
+    catalogue = solution_catalogue(c, witnesses.values())
+    # the rows of the examples, thousands that do not depend on one another, are derived
+    # together; each is then checked as it would be alone
+    checked = prefetch_recipes(c, [(w["recipe"], ()) for w in witnesses.values() if not solution_ids(w["recipe"])]
+                               + [(entry.recipe, entry.axioms) for entry in s.sparse.conditional_recipes])
     for row, witness in witnesses.items():
         try:
-            check_witness(c, s, witness)
+            check_witness(c, s, witness, checked, catalogue=catalogue)
         except (ValueError, KeyError) as exc:
             problems.append(f"{witness['pattern']}: {exc}")
     try:
-        conditional = conditional_witnesses(c, s)
+        conditional = conditional_witnesses(c, s, checked)
         if set(conditional) - set(candidates):
             problems.append("conditional witness lies outside the candidate cover")
     except (ValueError, KeyError) as exc:
@@ -496,9 +724,10 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
 
 def sparse_spaces(c, s) -> list[str]:
     from .content import parse_expr, expr_spaces
-    recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_id(w["recipe"])]
+    recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]]
     recipes += [w.recipe for w in s.sparse.conditional_recipes]
-    return list(dict.fromkeys(x for recipe in recipes for x in sorted(expr_spaces(parse_expr(recipe)))))
+    return list(dict.fromkeys(x for recipe in recipes for x in sorted(expr_spaces(parse_expr(recipe)))
+                              if x in c.spaces))
 
 
 def conditional_refutations(c, s) -> dict[int, list]:
@@ -612,14 +841,18 @@ def source_crosscheck(c, s, refs, *, limit=100000) -> list[dict]:
         coords = [theory.lit(Atom(p, v)) for p, v in literals]
         for v in coords:
             theory.solver.add_clause([v, -v])
+        # (every theorem is used in every model asked for, so each is asserted once, not assumed
+        # again at every call: no core is wanted here)
+        for selector in theory.selectors:
+            theory.solver.add_clause([selector])
         theirs = set()
-        while theory.solver.solve(assumptions=theory.selectors):
-            model = set(theory.solver.get_model())
-            row = sum((v in model) << i for i, v in enumerate(coords))
-            theirs.add(row)
+        while theory.solver.solve():
+            model = theory.solver.get_model()  # (the literal of variable v is at v - 1)
+            holds = [model[abs(v) - 1] == v for v in coords]
+            theirs.add(sum(1 << i for i, h in enumerate(holds) if h))
             if len(theirs) > limit:
                 raise ValueError("sparse pi-Base projection limit exceeded; comparison is incomplete")
-            theory.solver.add_clause([-v if v in model else v for v in coords])
+            theory.solver.add_clause([-v if h else v for v, h in zip(coords, holds)])
         ours = set(s.sparse.candidates)
         if ours == theirs:
             return []

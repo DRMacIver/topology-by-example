@@ -14,7 +14,7 @@ from .expand_open_problems import (
 from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
-                         if module.endswith("Profiles")) + ("Curated100Frontier",)
+                         if module.endswith("Profiles")) + ("Curated100Frontier", "RankedTriple")
 CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
 EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
 
@@ -23,10 +23,8 @@ def compact(text):
     return " ".join(text.split())
 
 
-def targets(content, problems, source):
-    """Match whole generated propositions, including ambient study hypotheses."""
-    bodies = {name: compact(body) for name, body in re.findall(
-        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
+def _literal_tokens(content):
+    """Each property literal's generated text, and the pattern consuming one of them."""
     literals = {}
     for pid, prop in content.properties.items():
         if prop.lean:
@@ -37,6 +35,16 @@ def targets(content, problems, source):
     # literals instead of splitting those predicates at their internal connective.
     token = re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True)))
                        + r")(?= ∧ |$)")
+    return literals, token
+
+
+def targets(content, problems, source, tokens=None):
+    """Match whole generated propositions, including ambient study hypotheses.
+
+    ``tokens`` is ``_literal_tokens(content)``, for a caller that reads several sources."""
+    bodies = {name: compact(body) for name, body in re.findall(
+        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
+    literals, token = tokens or _literal_tokens(content)
     rows, cells, skipped = {}, {}, []
     for item in problems:
         name = item["lean_name"].split(".")[-1]
@@ -187,11 +195,13 @@ def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByE
     rows, cells, skipped = {}, {}, []
     paths = sorted((directory / "FrontierMined").glob("*.lean"))
     paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
+    tokens = None
     for path in paths:
         module = ".".join(path.relative_to(directory).with_suffix("").parts)
         subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
         if subset:
-            found, named, rest = targets(content, subset, path.read_text())
+            tokens = tokens or _literal_tokens(content)
+            found, named, rest = targets(content, subset, path.read_text(), tokens)
             rows.update(found)
             cells.update(named)
             skipped.extend(rest)
@@ -223,8 +233,8 @@ def existence_profile(content: Content, problem_id: str) -> list[Literal]:
     return _solution(content, problem_id)[0]
 
 
-def can_reconstruct(content, problem_id, wanted):
-    seed = existence_profile(content, problem_id)
+def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
+    seed, _ = _solution(content, problem_id, catalogue)
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
 
 

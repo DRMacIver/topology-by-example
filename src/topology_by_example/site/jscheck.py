@@ -90,6 +90,17 @@ const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
 process.stdout.write(JSON.stringify(input.cases.map(c => suggestGridProperties(input.data, c.state, c.limit))));
 """
 
+_GLOSSARY_HARNESS = r"""
+const { filterGlossaryEntries, glossaryFacetCounts } = require(process.argv[1]);
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const entries = input.entries;
+const out = input.queries.map(opts => ({
+  names: filterGlossaryEntries(entries, opts).map(e => e.n),
+  counts: glossaryFacetCounts(entries, opts),
+}));
+process.stdout.write(JSON.stringify(out));
+"""
+
 
 def grid_rows_in_node(cases: list[dict]) -> list[bool]:
     """The grid page's row filter (``gridRowMatches``) on each case ``{text, codes, query, conds}``."""
@@ -148,6 +159,20 @@ def grid_suggestions_in_node(data: dict, cases: list[dict]) -> list[list[dict]]:
         raise RuntimeError("node is not available")
     proc = subprocess.run([exe, "-e", _GRID_SUGGEST_HARNESS, str(SITE_JS)],
                           input=json.dumps({"data": data, "cases": cases}),
+                          capture_output=True, text=True, check=False, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(f"node failed: {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
+def glossary_filter_in_node(entries: list[dict], queries: list[dict]) -> list[dict]:
+    """The glossary page's faceted search helpers (``filterGlossaryEntries`` and
+    ``glossaryFacetCounts``) run in Node on ``entries`` for each query dict."""
+    exe = node()
+    if exe is None:
+        raise RuntimeError("node is not available")
+    proc = subprocess.run([exe, "-e", _GLOSSARY_HARNESS, str(SITE_JS)],
+                          input=json.dumps({"entries": entries, "queries": queries}),
                           capture_output=True, text=True, check=False, timeout=60)
     if proc.returncode != 0:
         raise RuntimeError(f"node failed: {proc.stderr}")

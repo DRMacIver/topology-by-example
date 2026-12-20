@@ -29,7 +29,6 @@ properties:
 order: 12
 sparse:
   witnesses: certificates/homeomorphism-groups/witnesses.json
-  allow_unresolved: true
 ---
 This work-in-progress collection investigates twenty-three properties centred on
 the autohomeomorphism group $\operatorname{Homeo}(X)$ of a [$T_0$](../properties/t0.md)
@@ -110,3 +109,19 @@ Removing a point leaves a [rigid space](../spaces/punctured-van-mill-group/rigid
 
 The classification is partial. A combination left unresolved may still
 have a known example or obstruction in the literature.
+
+Each unanswered combination entails a shorter existence question.
+For instance, if the group is countably infinite and the space is
+[strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
+then one already has to decide whether
+[these two requirements can hold together](../problems/countably-many-symmetries-local-homogeneity.md).
+Finiteness, countability and local homogeneity give three separate tests.
+Dropping infinitude allows a singleton. Dropping countability allows
+an infinite discrete space. Dropping local homogeneity allows the
+[affine order](../spaces/affine-order/index.md), where the homeomorphisms
+are precisely the left translations of a countably infinite group.
+
+For every question used here, every proper subcollection of its signed
+conditions has an example, keeping $T_0$ throughout. An example for the
+question itself may realise only one of many possible combinations.
+A proof of impossibility rules out all of them.

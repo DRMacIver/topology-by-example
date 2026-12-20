@@ -592,9 +592,79 @@ pub struct CompiledTransferClause {
     pub hypothetical: bool,
 }
 
+/// What `research::propagate_single_space_bits` returned for the inputs it has seen on one
+/// index: per key (axiom set, the bits it was given) whether the propagation succeeded and the
+/// bits it left. A copy of an index starts with an empty memo.
+#[derive(Default)]
+pub struct ClosureMemo {
+    inner: std::sync::Mutex<ClosureTable>,
+}
+
+#[derive(Default)]
+struct ClosureTable {
+    /// Each axiom set met (sorted), in the order met; its position is the key's first word.
+    axiom_sets: Vec<Vec<String>>,
+    results: HashMap<Vec<u64>, (bool, u64, Box<[u64]>)>,
+}
+
+impl Clone for ClosureMemo {
+    fn clone(&self) -> Self {
+        Self::default()
+    }
+}
+
+impl ClosureMemo {
+    /// The closures kept before the table starts again (some megabytes).
+    const CAPACITY: usize = 1 << 16;
+
+    fn table(&self) -> std::sync::MutexGuard<'_, ClosureTable> {
+        self.inner.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// The key word of an axiom set (0 for the empty set).
+    pub(crate) fn axiom_slot(&self, axioms: &std::collections::HashSet<String>) -> u64 {
+        if axioms.is_empty() {
+            return 0;
+        }
+        let mut sorted: Vec<String> = axioms.iter().cloned().collect();
+        sorted.sort_unstable();
+        let mut table = self.table();
+        let at = match table.axiom_sets.iter().position(|s| *s == sorted) {
+            Some(at) => at,
+            None => {
+                table.axiom_sets.push(sorted);
+                table.axiom_sets.len() - 1
+            }
+        };
+        at as u64 + 1
+    }
+
+    /// Write a remembered result into the bits; `None` if the key is new.
+    pub(crate) fn get(&self, key: &[u64], pos: &mut [u64], neg: &mut [u64], conds: &mut u64) -> Option<bool> {
+        let table = self.table();
+        let (ok, c, bits) = table.results.get(key)?;
+        let (p, n) = bits.split_at(pos.len());
+        pos.copy_from_slice(p);
+        neg.copy_from_slice(n);
+        *conds = *c;
+        Some(*ok)
+    }
+
+    pub(crate) fn insert(&self, key: Vec<u64>, ok: bool, pos: &[u64], neg: &[u64], conds: u64) {
+        let mut table = self.table();
+        if table.results.len() >= Self::CAPACITY {
+            table.results.clear();
+        }
+        let bits: Box<[u64]> = pos.iter().chain(neg.iter()).copied().collect();
+        table.results.insert(key, (ok, conds, bits));
+    }
+}
+
 /// Fast indexed view over a `KnowledgeBase`.
 #[derive(Clone)]
 pub struct KbIndex {
+    /// Memo of `research::propagate_single_space_bits` on this index.
+    pub closure_memo: ClosureMemo,
     pub kb: KnowledgeBase,
     pub prop_idx: HashMap<String, usize>,
     pub prop_aliases: HashMap<String, (String, bool)>,
@@ -1394,6 +1464,7 @@ impl KbIndex {
         }
 
         let mut idx = Self {
+            closure_memo: ClosureMemo::default(),
             kb,
             prop_idx,
             prop_aliases,

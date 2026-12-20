@@ -1,0 +1,136 @@
+id: TBE-J-00090
+slug: group-joins
+title: Joins of isomorphic Fréchet–Urysohn group topologies
+short_title: Joins of Fréchet–Urysohn group topologies
+version: "1.0.0"
+date: "2026-12-19"
+domain: Topological Groups
+models:
+  - GPT-6
+  - GPT-6.3 Astra
+  - Claude Opus 5.5
+  - GPT-6.2 Astra
+  - Claude Fable 5.2
+  - Claude Opus
+byline: >-
+  Written by GPT-6, an AI model, with the square construction by
+  GPT-6.3 Astra reviewed by Claude Opus 5.5 and the earlier work on
+  joins by GPT-6.2 Astra, Claude Fable 5.2 and Claude Opus
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the two-topology solution and its extension to families
+  - name: Deklan Webster
+    github: deklanw
+    role: Contributed the Fréchet–Urysohn group with a square failing countable o-tightness
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the earlier work on joins including the eventual sequence construction
+open_problems:
+  - TBE-OP-1116
+  - TBE-OP-1912
+  - TBE-OP-1488
+spaces: []
+lean_declarations:
+  - TopologyByExample.FrechetJoin.product_first_countable
+  - TopologyByExample.CompactHausdorff.sequential_countablyTight
+  - TopologyByExample.Alpha.of_embedding
+  - TopologyByExample.FrechetJoin.alpha_of_traces
+  - TopologyByExample.FrechetJoin.traces_prod
+  - TopologyByExample.OpenProblems.Solutions.TbeOp1116.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.exists_coloring
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.kernelBasis
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.kernelBasis_t2
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.countablyTight_kernel
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.countable_neighborhoods
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.frechet_kernel
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.rectangle
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.rectangle_open
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.not_countablyOTight_square
+  - TopologyByExample.FrechetJoin.CountablyOTight
+  - TopologyByExample.FrechetJoin.oTight_of_tight
+  - TopologyByExample.FrechetJoin.CountablyOTight.image
+  - TopologyByExample.FrechetJoin.failures
+  - TopologyByExample.FrechetJoin.terms
+  - TopologyByExample.FrechetJoin.value
+  - TopologyByExample.FrechetJoin.coarse
+  - TopologyByExample.FrechetJoin.coarse_properties
+  - TopologyByExample.FrechetJoin.tested
+  - TopologyByExample.FrechetJoin.tested_embedding
+  - TopologyByExample.FrechetJoin.tested_continuous
+  - TopologyByExample.FrechetJoin.tested_frechet
+  - TopologyByExample.FrechetJoin.tested_alpha
+  - TopologyByExample.FrechetJoin.prescribe
+  - TopologyByExample.FrechetJoin.Tag
+  - TopologyByExample.FrechetJoin.Accepts
+  - TopologyByExample.FrechetJoin.isolate
+  - TopologyByExample.FrechetJoin.Letters
+  - TopologyByExample.FrechetJoin.subtotal
+  - TopologyByExample.FrechetJoin.test
+  - TopologyByExample.FrechetJoin.interpolate
+  - TopologyByExample.FrechetJoin.shear
+  - TopologyByExample.FrechetJoin.test_shear
+  - TopologyByExample.FrechetJoin.mapSeq
+  - TopologyByExample.FrechetJoin.mapSeq_inverse
+  - TopologyByExample.FrechetJoin.liftEquiv
+  - TopologyByExample.FrechetJoin.mapSeq_continuous
+  - TopologyByExample.FrechetJoin.conjugate
+  - TopologyByExample.FrechetJoin.family
+  - TopologyByExample.FrechetJoin.joinOn
+  - TopologyByExample.FrechetJoin.joined_group
+  - TopologyByExample.FrechetJoin.joined_continuous
+  - TopologyByExample.FrechetJoin.joined_box
+  - TopologyByExample.FrechetJoin.joined_iff
+  - TopologyByExample.FrechetJoin.readPair
+  - TopologyByExample.FrechetJoin.pair_onto
+  - TopologyByExample.FrechetJoin.pair_open
+  - TopologyByExample.FrechetJoin.pair_quotient
+  - TopologyByExample.FrechetJoin.interval_failure
+  - TopologyByExample.FrechetJoin.joined_failure
+  - TopologyByExample.FrechetJoin.mk_sequences
+  - TopologyByExample.FrechetJoin.mk_carrier
+  - TopologyByExample.FrechetJoin.mk_rows
+  - TopologyByExample.FrechetJoin.convergenceData
+  - TopologyByExample.FrechetJoin.data_injective
+  - TopologyByExample.FrechetJoin.sequential_bound
+  - TopologyByExample.FrechetJoin.joinOn_singleton
+  - TopologyByExample.FrechetJoin.antichain
+  - TopologyByExample.FrechetJoin.join_sizes
+  - TopologyByExample.FrechetJoin.topology_bound
+  - TopologyByExample.FrechetJoin.distinguishing_opens
+  - TopologyByExample.FrechetJoin.independent_bound
+  - TopologyByExample.FrechetJoin.exists_family
+  - TopologyByExample.FrechetJoin.upper_bound
+summary: >-
+  For each uncountable $\kappa$ there is a group of size $\kappa$ carrying $2^\kappa$
+  isomorphic Hausdorff Fréchet–Urysohn group topologies.
+  Every join of at least two has uncountable tightness.
+abstract: >-
+  For each uncountable cardinal $\kappa$ we construct $2^\kappa$ pairwise
+  incomparable, mutually isomorphic Hausdorff Fréchet–Urysohn $\alpha_1$
+  group topologies on one abelian group of size $\kappa$. All refine
+  one first-countable Hausdorff group topology. Distinct subfamilies
+  have distinct joins, and the family has the largest possible size
+  subject to this requirement. Every join of at least two members fails countable
+  $o$-tightness, and so does every topology between such a join and the
+  join of the entire family. The construction uses finite interpolation
+  of homomorphisms on the eventual values of sequences. It gives a negative
+  answer to the Fréchet–Urysohn part of Arhangel'skii and Tkachenko's
+  Open Problem 1.6.1.
+novelty_note: >-
+  The construction combines the group from TBE-J-00017 with an
+  eventual sequence construction used for the countable tightness
+  question. Searches of zbMATH Open and Crossref covered joins, suprema,
+  products, group topologies, Fréchet groups and tightness. We checked
+  Banakh's Theorem 6 and Remark 5 in arXiv:1011.4554, the earlier
+  square argument and the records for Okunev's product example,
+  Arhangel’skii and Tkachenko's book and Tkachenko's 2019 report.
+  The problem formulations follow the catalogue and the earlier
+  countable tightness solution, which records checking the printed
+  wording. We did not independently inspect the book page or the
+  full report. No claim of priority is made.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00090-v1.0.0.pdf

@@ -23,9 +23,14 @@ from __future__ import annotations
 
 import heapq
 import itertools
-from collections import defaultdict, deque
+from collections import OrderedDict, defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
+
+try:  # the Rust kernel of `KnuthBendix.normal_form` (the script also runs without the package)
+    from topology_by_example._query import RewriteTrie as _NATIVE_TRIE
+except ImportError:
+    _NATIVE_TRIE = None
 
 CHUNK = 16
 
@@ -200,41 +205,123 @@ def shortlex_key(w: Word):
 class KnuthBendix:
     """Rules lhs -> rhs, each with factors whose product freely equals lhs * rhs^-1."""
 
-    def __init__(self, pres: Pres, deriv: Derivation | None = None, max_rules: int = 5000):
+    def __init__(self, pres: Pres, deriv: Derivation | None = None, max_rules: int = 5000,
+                 proofs: bool = True):
         self.pres = pres
+        #: without proofs, completion runs the same rewriting and ends with the same rules (the
+        #: proofs never steer it), but every proof is empty and no lemma is recorded: for a caller
+        #: that only wants normal forms (`normal_form`, `normal_forms`), not `reduce`'s factors,
+        #: `membership` or `deriv`
+        self.proofs = proofs
         self.deriv = deriv if deriv is not None else Derivation(pres)
         self.rules: dict[Word, tuple[Word, list[Factor]]] = {}
         self.max_rules = max_rules
+        #: the most rules `complete` has had when it checked the number against ``max_rules``
+        self.peak_rules = 0
         self.lengths: set[int] = set()
+        #: the left-hand sides read backwards, as a trie: a node is a list indexed by the letter,
+        #: holding None, the next node or, where a whole left-hand side has been read, that
+        #: left-hand side itself (a tuple). No left-hand side lies inside another (`complete`
+        #: keeps them so), so a whole one is never a proper suffix of another: it ends its branch.
+        #: Kept by add_rule and remove_rule, which leave no empty node below the root.
+        self.suffixes: list = [None] * (2 * pres.gens)
+        #: a word as a string in which "is a subword of" is `in` (one character for each letter)
+        self._text = bytes if 2 * pres.gens <= 256 else lambda w: "".join(map(chr, w))
+        #: for each left-hand side: its text, its proper nonempty prefixes and its proper nonempty
+        #: suffixes (kept by add_rule and remove_rule; they find the overlaps of two rules)
+        self._affixes: dict[Word, tuple[object, frozenset[Word], frozenset[Word]]] = {}
+        #: the rules once more, in the Rust kernel that computes `normal_form` (None without it:
+        #: `normal_form_reference` then does); kept by add_rule, remove_rule and `complete`'s
+        #: interreduction, each right after the change to `rules`. (A time limit that interrupts
+        #: `complete` between the two leaves the kernel one change behind: its rules are still
+        #: consequences of the relators, so its normal forms are still words equal in the group.)
+        self._native = _NATIVE_TRIE(2 * pres.gens) if _NATIVE_TRIE is not None else None
 
     # rewriting ---------------------------------------------------------------
     def rule_factor(self, lhs: Word, conj: Word) -> list[Factor]:
         rhs, proof = self.rules[lhs]
         return [(conj + c, s, neg) for (c, s, neg) in proof] if proof else []
 
-    def reduce(self, w) -> tuple[Word, list[Factor]]:
-        """Return (nf, factors) with w = prod(factors) * nf freely."""
-        out: list[int] = []
+    def reduce(self, w, after: Word = ()) -> tuple[Word, list[Factor]]:
+        """Return (nf, factors) with w = prod(factors) * nf freely. Each letter is appended in
+        turn, and the shortest left-hand side the word then ends with is rewritten.
+
+        With ``after``, a word with no left-hand side in it, the same for ``after + w``: reading
+        ``after`` rewrites nothing, so the rewriting starts from it (as in :meth:`normal_form`)."""
+        if not self.proofs:
+            return self.normal_form(w, after), []
+        out: list[int] = list(after)
         todo = list(reversed(w))
         factors: list[Factor] = []
-        lengths = sorted(self.lengths)
+        suffixes, rules = self.suffixes, self.rules
         while todo:
-            out.append(todo.pop())
-            for L in lengths:
-                if L > len(out):
-                    break
-                key = tuple(out[-L:])
-                if key in self.rules:
-                    rhs, _ = self.rules[key]
-                    prefix = tuple(out[:-L])
-                    factors.extend(self.rule_factor(key, prefix))
-                    del out[-L:]
+            x = todo.pop()
+            out.append(x)
+            node = suffixes[x]
+            if node is None:
+                continue
+            i = len(out) - 1
+            while True:
+                if node.__class__ is tuple:
+                    rhs, proof = rules[node]
+                    if proof:
+                        prefix = tuple(out[:i])
+                        factors.extend([(prefix + c, s, neg) for (c, s, neg) in proof])
+                    del out[i:]
                     todo.extend(reversed(rhs))
+                    break
+                if not i:
+                    break
+                i -= 1
+                node = node[out[i]]
+                if node is None:
                     break
         return tuple(out), factors
 
+    def normal_form(self, w, after: Word = ()) -> Word:
+        """The normal form :meth:`reduce` gives, without the factors: the same rewriting, and none
+        of the bookkeeping of the proof (which copies the word so far at every step).
+
+        With ``after``, a normal form of this system, the normal form of ``after + w``: what the
+        rewriting has once it has read a word with normal form ``after`` is ``after`` itself (the
+        word it keeps has no left-hand side in it), so the normal form of a power wⁿ is
+        ``normal_form(w, after)`` with ``after`` that of wⁿ⁻¹, without rewriting it again.
+
+        Computed by the Rust kernel (``_query.RewriteTrie``) where the extension is there, and by
+        :meth:`normal_form_reference`, the same loop in Python, where it is not."""
+        if self._native is not None:
+            return self._native.normal_form(w, after)
+        return self.normal_form_reference(w, after)
+
+    def normal_form_reference(self, w, after: Word = ()) -> Word:
+        """:meth:`normal_form` in Python: the reference for the kernel."""
+        out: list[int] = list(after)
+        todo = list(reversed(w))
+        suffixes, rules = self.suffixes, self.rules
+        while todo:
+            x = todo.pop()
+            out.append(x)
+            node = suffixes[x]
+            if node is None:
+                continue
+            i = len(out) - 1
+            while True:
+                if node.__class__ is tuple:
+                    del out[i:]
+                    todo.extend(reversed(rules[node][0]))
+                    break
+                if not i:
+                    break
+                i -= 1
+                node = node[out[i]]
+                if node is None:
+                    break
+        return tuple(out)
+
     # completion ---------------------------------------------------------------
     def materialize(self, lhs: Word, rhs: Word, proof: list[Factor]) -> list[Factor]:
+        if not self.proofs:
+            return []
         target = lhs + inv_word(rhs)
         if free_reduce(target) == () and not proof:
             return []
@@ -247,10 +334,34 @@ class KnuthBendix:
     def add_rule(self, lhs: Word, rhs: Word, proof: list[Factor]) -> None:
         self.rules[lhs] = (rhs, proof)
         self.lengths.add(len(lhs))
+        cuts = range(1, len(lhs))
+        self._affixes[lhs] = (self._text(lhs), frozenset(lhs[:i] for i in cuts),
+                              frozenset(lhs[i:] for i in cuts))
+        node = self.suffixes
+        for letter in lhs[:0:-1]:
+            if node[letter] is None:
+                node[letter] = [None] * len(node)
+            node = node[letter]
+            assert node.__class__ is list, "a left-hand side inside another"
+        assert node[lhs[0]].__class__ is not list, "a left-hand side inside another"
+        node[lhs[0]] = lhs
+        if self._native is not None:
+            self._native.set(lhs, rhs)
 
     def remove_rule(self, lhs: Word) -> None:
+        # (the trie first: whatever interrupts this, a left-hand side in the trie is a rule)
+        path = [self.suffixes]
+        for letter in lhs[:0:-1]:
+            path.append(path[-1][letter])
+        for node, letter in zip(reversed(path), lhs):
+            node[letter] = None
+            if any(child is not None for child in node):
+                break
         del self.rules[lhs]
+        del self._affixes[lhs]
         self.lengths = {len(k) for k in self.rules}
+        if self._native is not None:
+            self._native.remove(lhs)
 
     def complete(self, *, until: tuple[Word, ...] = ()) -> None:
         """Optionally stop once the requested words have proofs, even for infinite groups."""
@@ -268,6 +379,8 @@ class KnuthBendix:
         while pending:
             if until and all(self.membership(w) is not None for w in until):
                 return
+            if len(self.rules) > self.peak_rules:
+                self.peak_rules = len(self.rules)
             if len(self.rules) > self.max_rules:
                 raise RuntimeError("Knuth-Bendix: too many rules")
             _, _, u, v, proof = heapq.heappop(pending)
@@ -283,37 +396,43 @@ class KnuthBendix:
                 lhs, rhs, pr = v2, u2, inverse_factors(p)
             pr = self.materialize(lhs, rhs, pr)
             # interreduce
-            for other in list(self.rules):
-                if other == lhs:
-                    continue
+            text, affixes = self._text, self._affixes
+            lhs_text, n = text(lhs), len(lhs)
+            for other in [o for o, a in affixes.items() if len(o) > n and lhs_text in a[0]]:
                 orhs, oproof = self.rules[other]
-                if any(other[i:i + len(lhs)] == lhs for i in range(len(other) - len(lhs) + 1)):
-                    self.remove_rule(other)
-                    push_eq(other, orhs, oproof)
+                self.remove_rule(other)
+                push_eq(other, orhs, oproof)
             self.add_rule(lhs, rhs, pr)
-            for other in list(self.rules):
-                orhs, oproof = self.rules[other]
-                if any(orhs[i:i + len(lhs)] == lhs for i in range(len(orhs) - len(lhs) + 1)):
+            for other, (orhs, oproof) in list(self.rules.items()):
+                if len(orhs) >= n and lhs_text in text(orhs):
                     nf, f = self.reduce(orhs)
                     newp = self.materialize(other, nf, oproof + f)
                     self.rules[other] = (nf, newp)
-            # critical pairs with every rule (both orders)
-            for other in list(self.rules):
-                for (l1, l2) in ((lhs, other), (other, lhs)):
-                    if l1 not in self.rules or l2 not in self.rules:
-                        continue
-                    for ov in range(1, min(len(l1), len(l2))):
-                        if l1[-ov:] == l2[:ov]:
-                            self.critical(l1, l2, ov, push_eq)
+                    if self._native is not None:
+                        self._native.set(other, nf)
+            # critical pairs with every rule (both orders), the shortest overlap first: an overlap
+            # of l1 then l2 is a proper suffix of l1 that is a proper prefix of l2
+            _, lhs_prefixes, lhs_suffixes = affixes[lhs]
+            for other, (_, prefixes, suffixes) in list(affixes.items()):
+                common = lhs_suffixes & prefixes
+                if common:
+                    for ov in sorted(map(len, common)):
+                        self.critical(lhs, other, ov, push_eq)
+                common = suffixes & lhs_prefixes
+                if common:
+                    for ov in sorted(map(len, common)):
+                        self.critical(other, lhs, ov, push_eq)
 
     def critical(self, l1: Word, l2: Word, ov: int, push_eq) -> None:
         r1, _ = self.rules[l1]
         r2, _ = self.rules[l2]
         x = l1[:len(l1) - ov]
         z = l2[ov:]
-        n1, f1 = self.reduce(r1 + z)
+        # r1 is a normal form, and so is x: no left-hand side lies inside another (`complete`
+        # removes those), so none lies in a proper prefix of l1. Neither is read again.
+        n1, f1 = self.reduce(z, r1)
         p1 = self.rule_factor(l1, ()) + f1
-        n2, f2 = self.reduce(x + r2)
+        n2, f2 = self.reduce(r2, x)
         p2 = self.rule_factor(l2, x) + f2
         if n1 != n2:
             push_eq(n1, n2, inverse_factors(p1) + p2)
@@ -332,7 +451,7 @@ class KnuthBendix:
             i += 1
             for l in range(2 * self.pres.gens):
                 x = w + (l,)
-                nf, _ = self.reduce(x)
+                nf = self.normal_form(x)
                 if nf == x and x not in seen:
                     seen.add(x)
                     nfs.append(x)
@@ -345,6 +464,40 @@ def complete(pres: Pres) -> KnuthBendix:
     kb = KnuthBendix(pres)
     kb.complete()
     return kb
+
+
+#: the latest systems of `normal_form_system`, by (generators, relators): (system, confluent)
+_NORMAL_FORM_SYSTEMS: OrderedDict[tuple, tuple[KnuthBendix, bool]] = OrderedDict()
+
+
+def normal_form_system(gens: int, rels, max_rules: int) -> tuple[KnuthBendix, bool]:
+    """A Knuth–Bendix system without proofs for ⟨gens | rels⟩, completed with at most
+    ``max_rules`` rules, and whether completion finished (the system is confluent); when it did
+    not, the rules it had when it stopped (consequences of the relators all the same). The
+    system is for `normal_form` and `normal_forms` only, and is shared: do not change it.
+
+    Completion is deterministic, so the latest results are kept and a presentation that several
+    rules ask about in turn is completed once: a system is used again for a bound under which the
+    same run would have gone the same way (a finished run for any bound it never exceeded, an
+    unfinished one for the same bound). A run that an exception interrupts is not kept."""
+    key = (gens, tuple(tuple(r) for r in rels))
+    hit = _NORMAL_FORM_SYSTEMS.get(key)
+    if hit is not None:
+        kb, confluent = hit
+        if kb.peak_rules <= max_rules if confluent else kb.max_rules == max_rules:
+            _NORMAL_FORM_SYSTEMS.move_to_end(key)
+            return hit
+    kb = KnuthBendix(Pres(gens, list(key[1])), max_rules=max_rules, proofs=False)
+    confluent = True
+    try:
+        kb.complete()
+    except RuntimeError:
+        confluent = False
+    _NORMAL_FORM_SYSTEMS[key] = (kb, confluent)
+    _NORMAL_FORM_SYSTEMS.move_to_end(key)
+    while len(_NORMAL_FORM_SYSTEMS) > 16:
+        _NORMAL_FORM_SYSTEMS.popitem(last=False)
+    return kb, confluent
 
 
 # ---------------------------------------------------------------------------

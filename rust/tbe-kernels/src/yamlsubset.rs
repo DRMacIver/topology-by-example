@@ -1,0 +1,513 @@
+//! A parser for the plain part of YAML that the content's front matter is written in.
+//!
+//! It reads a document only when every construct in it is one of a short list whose meaning
+//! is beyond doubt, and gives exactly what `yaml.safe_load` gives for it; anything else (a
+//! comment, a scalar over several lines, a tag, an anchor, a tab, a number that is not a plain
+//! decimal integer, ...) makes it decline, and the caller parses the text with PyYAML. So it can
+//! only ever be a faster way to the same value. `tests/test_yaml_load.py` compares the two on
+//! every front matter of the content and on mutations of them.
+//!
+//! What it reads:
+//!
+//! * block mappings whose keys are plain words, and block sequences (also at the indentation of
+//!   the key they belong to, and of mappings begun on the line of their dash);
+//! * scalars on one line: plain, single-quoted, double-quoted (with the common escapes);
+//! * flow sequences and flow mappings on one line, of such scalars and of each other;
+//! * literal and folded block scalars (`|`, `|-`, `>`, `>-`) of evenly indented lines.
+//!
+//! Plain scalars resolve as in YAML 1.1 as PyYAML implements it: the words for booleans and
+//! null, decimal integers, and strings; one that might be a float, a timestamp, an integer in
+//! another form, a merge key or `=` is declined.
+
+/// A parsed value.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Node {
+    Null,
+    Bool(bool),
+    Int(i64),
+    Str(String),
+    Seq(Vec<Node>),
+    /// The entries in order, as written (the caller decides what a repeated key means: in a
+    /// Python ``dict``, the later value at the earlier key's place).
+    Map(Vec<(Node, Node)>),
+}
+
+/// Why the parser declined (for tests and diagnosis only; the caller just parses otherwise).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Declined(pub &'static str);
+
+type R<T> = Result<T, Declined>;
+
+fn no<T>(why: &'static str) -> R<T> {
+    Err(Declined(why))
+}
+
+struct Line<'a> {
+    indent: usize,
+    /// The line without its indentation (empty for a blank line).
+    text: &'a str,
+    /// Whether a line break follows the line in the input.
+    broken: bool,
+}
+
+/// Parse `text`; `Ok(Node::Null)` for a text of blank lines only.
+pub fn parse(text: &str) -> R<Node> {
+    for c in text.chars() {
+        let ok = c == '\n'
+            || (' '..='~').contains(&c)
+            || ('\u{a0}'..='\u{d7ff}').contains(&c) && c != '\u{2028}' && c != '\u{2029}'
+            || ('\u{e000}'..='\u{fffd}').contains(&c) && c != '\u{feff}'
+            || c >= '\u{10000}';
+        if !ok {
+            return no("character");
+        }
+    }
+    let mut lines = Vec::new();
+    let mut rest = text;
+    loop {
+        let (line, broken, next) = match rest.find('\n') {
+            Some(i) => (&rest[..i], true, &rest[i + 1..]),
+            None => (rest, false, ""),
+        };
+        if line.ends_with(' ') {
+            return no("trailing space");
+        }
+        if line.starts_with("---") || line.starts_with("...") {
+            return no("document marker");
+        }
+        let indent = line.len() - line.trim_start_matches(' ').len();
+        lines.push(Line { indent, text: &line[indent..], broken });
+        if !broken {
+            break;
+        }
+        rest = next;
+    }
+    let mut p = Parser { lines, i: 0 };
+    p.skip_blank();
+    if p.i == p.lines.len() {
+        return Ok(Node::Null);
+    }
+    if p.lines[p.i].indent != 0 {
+        return no("indented document");
+    }
+    let node = p.block(0)?;
+    p.skip_blank();
+    if p.i != p.lines.len() {
+        return no("text after the document");
+    }
+    Ok(node)
+}
+
+struct Parser<'a> {
+    lines: Vec<Line<'a>>,
+    i: usize,
+}
+
+fn key_char(c: u8) -> bool {
+    c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-' | b'.' | b'/')
+}
+
+/// The length of the key that starts `s`, if `s` is `key:` or begins `key: `.
+fn key_of(s: &str) -> Option<usize> {
+    let b = s.as_bytes();
+    let n = b.iter().take_while(|&&c| key_char(c)).count();
+    if n == 0 || !(b[0].is_ascii_alphanumeric() || b[0] == b'_') || b.get(n) != Some(&b':') {
+        return None;
+    }
+    match b.get(n + 1) {
+        None | Some(b' ') => Some(n),
+        _ => None,
+    }
+}
+
+impl<'a> Parser<'a> {
+    fn skip_blank(&mut self) {
+        while self.i < self.lines.len() && self.lines[self.i].text.is_empty() {
+            self.i += 1;
+        }
+    }
+
+    /// After a value that ends its line: nothing more indented than the collection may follow
+    /// (it would continue the scalar, or be an error).
+    fn no_continuation(&mut self, indent: usize) -> R<()> {
+        self.skip_blank();
+        if self.i < self.lines.len() && self.lines[self.i].indent > indent {
+            return no("continuation line");
+        }
+        Ok(())
+    }
+
+    /// The collection that starts at the current line, which is at `indent`.
+    fn block(&mut self, indent: usize) -> R<Node> {
+        let t = self.lines[self.i].text;
+        if t == "-" || t.starts_with("- ") {
+            self.seq(indent)
+        } else {
+            self.map(indent)
+        }
+    }
+
+    fn map(&mut self, indent: usize) -> R<Node> {
+        let mut entries: Vec<(Node, Node)> = Vec::new();
+        loop {
+            self.skip_blank();
+            if self.i == self.lines.len() || self.lines[self.i].indent < indent {
+                break;
+            }
+            let (line_indent, t) = (self.lines[self.i].indent, self.lines[self.i].text);
+            if line_indent > indent {
+                return no("unexpected indentation");
+            }
+            if t.starts_with('#') {
+                return no("comment");
+            }
+            let Some(n) = key_of(t) else { return no("not a plain key") };
+            let key = plain(&t[..n], false)?;
+            let value = t[n + 1..].trim_start_matches(' ');
+            self.i += 1;
+            let value = if value.is_empty() {
+                self.skip_blank();
+                match self.lines.get(self.i) {
+                    Some(l) if l.indent > indent => {
+                        if l.text.starts_with('#') {
+                            return no("comment");
+                        }
+                        let at = l.indent;
+                        self.block(at)?
+                    }
+                    Some(l) if l.indent == indent && (l.text == "-" || l.text.starts_with("- ")) => {
+                        self.seq(indent)?
+                    }
+                    _ => Node::Null,
+                }
+            } else if matches!(value, "|" | "|-" | ">" | ">-") {
+                self.block_scalar(indent, value)?
+            } else {
+                let v = inline(value)?;
+                self.no_continuation(indent)?;
+                v
+            };
+            entries.push((key, value));
+        }
+        Ok(Node::Map(entries))
+    }
+
+    fn seq(&mut self, indent: usize) -> R<Node> {
+        let mut items = Vec::new();
+        loop {
+            self.skip_blank();
+            if self.i == self.lines.len() || self.lines[self.i].indent < indent {
+                break;
+            }
+            let (line_indent, t) = (self.lines[self.i].indent, self.lines[self.i].text);
+            if line_indent > indent {
+                return no("unexpected indentation");
+            }
+            if !t.starts_with("- ") {
+                if t == "-" {
+                    return no("empty item");
+                }
+                break; // the mapping the sequence belongs to goes on
+            }
+            let rest = &t[2..];
+            if rest.starts_with(' ') || rest.starts_with("- ") || rest == "-" {
+                return no("item layout");
+            }
+            if key_of(rest).is_some() {
+                // a mapping begun on the line of the dash: its keys stand two columns further in
+                let line = &mut self.lines[self.i];
+                line.indent = indent + 2;
+                line.text = rest;
+                items.push(self.map(indent + 2)?);
+            } else {
+                if matches!(rest.as_bytes()[0], b'|' | b'>') {
+                    return no("block scalar item");
+                }
+                self.i += 1;
+                items.push(inline(rest)?);
+                self.no_continuation(indent)?;
+            }
+        }
+        Ok(Node::Seq(items))
+    }
+
+    /// The block scalar whose header (`|`, `|-`, `>` or `>-`) ends the line before the current
+    /// one, as the value of a key at `indent`.
+    fn block_scalar(&mut self, indent: usize, header: &str) -> R<Node> {
+        let start = self.i;
+        let mut end = start; // one past the last line with text
+        let mut j = start;
+        while j < self.lines.len() && (self.lines[j].text.is_empty() || self.lines[j].indent > indent) {
+            if !self.lines[j].text.is_empty() {
+                end = j + 1;
+            }
+            j += 1;
+        }
+        if end == start {
+            return no("empty block scalar");
+        }
+        if self.lines[start].text.is_empty() {
+            return no("block scalar starting with a blank line");
+        }
+        let at = self.lines[start].indent;
+        let folded = header.starts_with('>');
+        let mut out = String::new();
+        let mut blank = 0usize;
+        for (n, line) in self.lines[start..end].iter().enumerate() {
+            if line.text.is_empty() {
+                blank += 1;
+                continue;
+            }
+            if line.indent < at {
+                return no("block scalar indentation");
+            }
+            if folded && line.indent > at {
+                return no("more indented line of a folded scalar");
+            }
+            if n > 0 {
+                if folded && blank == 0 {
+                    out.push(' ');
+                } else {
+                    for _ in 0..(if folded { blank } else { blank + 1 }) {
+                        out.push('\n');
+                    }
+                }
+            }
+            for _ in at..line.indent {
+                out.push(' ');
+            }
+            out.push_str(line.text);
+            blank = 0;
+        }
+        if !header.ends_with('-') && self.lines[end - 1].broken {
+            out.push('\n');
+        }
+        self.i = j;
+        Ok(Node::Str(out))
+    }
+}
+
+/// A value that takes the rest of its line, in a block collection.
+fn inline(s: &str) -> R<Node> {
+    let b = s.as_bytes();
+    match b[0] {
+        b'"' | b'\'' | b'[' | b'{' => {
+            let (node, n) = flow_value(s)?;
+            if n != s.len() {
+                return no("text after a value");
+            }
+            Ok(node)
+        }
+        _ => {
+            if s.ends_with(':') || s.contains(": ") || s.contains(" #") {
+                return no("plain scalar with an indicator");
+            }
+            plain(s, false)
+        }
+    }
+}
+
+/// A quoted scalar or flow collection at the start of `s`, and its length.
+fn flow_value(s: &str) -> R<(Node, usize)> {
+    let b = s.as_bytes();
+    match b.first() {
+        Some(b'"') => double_quoted(s),
+        Some(b'\'') => single_quoted(s),
+        Some(b'[') => {
+            let mut items = Vec::new();
+            let mut i = skip_spaces(b, 1);
+            if b.get(i) == Some(&b']') {
+                return Ok((Node::Seq(items), i + 1));
+            }
+            loop {
+                let (item, n) = flow_item(&s[i..], false)?;
+                items.push(item);
+                i = skip_spaces(b, i + n);
+                match b.get(i) {
+                    Some(b',') => i = skip_spaces(b, i + 1),
+                    Some(b']') => return Ok((Node::Seq(items), i + 1)),
+                    _ => return no("flow sequence"),
+                }
+            }
+        }
+        Some(b'{') => {
+            let mut entries: Vec<(Node, Node)> = Vec::new();
+            let mut i = skip_spaces(b, 1);
+            if b.get(i) == Some(&b'}') {
+                return Ok((Node::Map(entries), i + 1));
+            }
+            loop {
+                let (key, n) = flow_item(&s[i..], true)?;
+                i += n;
+                if b.get(i) != Some(&b':') || b.get(i + 1) != Some(&b' ') {
+                    return no("flow mapping key");
+                }
+                i = skip_spaces(b, i + 1);
+                let (value, n) = flow_item(&s[i..], false)?;
+                entries.push((key, value));
+                i = skip_spaces(b, i + n);
+                match b.get(i) {
+                    Some(b',') => i = skip_spaces(b, i + 1),
+                    Some(b'}') => return Ok((Node::Map(entries), i + 1)),
+                    _ => return no("flow mapping"),
+                }
+            }
+        }
+        _ => no("flow value"),
+    }
+}
+
+fn skip_spaces(b: &[u8], mut i: usize) -> usize {
+    while b.get(i) == Some(&b' ') {
+        i += 1;
+    }
+    i
+}
+
+/// An item of a flow collection at the start of `s`, and its length (a key stops before its
+/// colon; trailing spaces of a plain scalar are not part of it but are counted).
+fn flow_item(s: &str, key: bool) -> R<(Node, usize)> {
+    let b = s.as_bytes();
+    match b.first() {
+        None => no("flow item"),
+        Some(b'"' | b'\'' | b'[' | b'{') => {
+            if key {
+                return no("flow mapping key");
+            }
+            flow_value(s)
+        }
+        _ => {
+            let n = b.iter().take_while(|&&c| !matches!(c, b',' | b'[' | b']' | b'{' | b'}' | b':')).count();
+            if b.get(n) == Some(&b':') && !key {
+                return no("colon in a flow scalar");
+            }
+            let text = s[..n].trim_end_matches(' ');
+            if key && text.len() != n {
+                return no("flow mapping key");
+            }
+            if text.is_empty() || text.contains(['?', '#', '"', '\'']) {
+                return no("flow scalar");
+            }
+            Ok((plain(text, true)?, n))
+        }
+    }
+}
+
+fn double_quoted(s: &str) -> R<(Node, usize)> {
+    let mut out = String::new();
+    let mut chars = s.char_indices().skip(1);
+    while let Some((i, c)) = chars.next() {
+        match c {
+            '"' => return Ok((Node::Str(out), i + 1)),
+            '\\' => match chars.next() {
+                Some((_, '\\')) => out.push('\\'),
+                Some((_, '"')) => out.push('"'),
+                Some((_, '/')) => out.push('/'),
+                Some((_, 'n')) => out.push('\n'),
+                Some((_, 't')) => out.push('\t'),
+                Some((_, ' ')) => out.push(' '),
+                _ => return no("escape"),
+            },
+            _ => out.push(c),
+        }
+    }
+    no("unclosed quote")
+}
+
+fn single_quoted(s: &str) -> R<(Node, usize)> {
+    let mut out = String::new();
+    let mut chars = s.char_indices().skip(1).peekable();
+    while let Some((i, c)) = chars.next() {
+        if c == '\'' {
+            if matches!(chars.peek(), Some((_, '\''))) {
+                chars.next();
+                out.push('\'');
+            } else {
+                return Ok((Node::Str(out), i + 1));
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    no("unclosed quote")
+}
+
+/// The value of the plain scalar `s` (not empty, no space at either end).
+fn plain(s: &str, flow: bool) -> R<Node> {
+    let b = s.as_bytes();
+    let first = b[0];
+    if matches!(first, b'?' | b':' | b',' | b'[' | b']' | b'{' | b'}' | b'#' | b'&' | b'*' | b'!' | b'|' | b'>'
+        | b'\'' | b'"' | b'%' | b'@' | b'`')
+    {
+        return no("indicator");
+    }
+    if first == b'-' && (b.len() == 1 || b[1] == b' ') {
+        return no("dash");
+    }
+    if flow && s.contains(':') {
+        return no("colon in a flow scalar");
+    }
+    match s {
+        "yes" | "Yes" | "YES" | "true" | "True" | "TRUE" | "on" | "On" | "ON" => return Ok(Node::Bool(true)),
+        "no" | "No" | "NO" | "false" | "False" | "FALSE" | "off" | "Off" | "OFF" => return Ok(Node::Bool(false)),
+        "~" | "null" | "Null" | "NULL" => return Ok(Node::Null),
+        "<<" | "=" => return no("merge or value"),
+        _ => {}
+    }
+    if matches!(first, b'0'..=b'9' | b'+' | b'-' | b'.') {
+        let digits = s.strip_prefix(['+', '-']).unwrap_or(s);
+        let d = digits.as_bytes();
+        if !d.is_empty() && d.len() <= 18 && d.iter().all(u8::is_ascii_digit) && (d[0] != b'0' || d.len() == 1) {
+            let n: i64 = digits.parse().map_err(|_| Declined("integer"))?;
+            return Ok(Node::Int(if first == b'-' { -n } else { n }));
+        }
+        // a float, a timestamp and the other forms of integer use these characters only
+        if s.chars().all(|c| c.is_ascii_digit() || "_+-.:eExXobabcdefABCDEFinfINFaNTtZ ".contains(c)) {
+            return no("number");
+        }
+    }
+    Ok(Node::Str(s.to_string()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn s(x: &str) -> Node {
+        Node::Str(x.to_string())
+    }
+
+    #[test]
+    fn reads_the_usual_front_matter() {
+        let text = "name: \"A: b\"\nprops: [t0, t1]\nrefs:\n  - {source: w, locator: \"19.2\"}\n  - link: a/b.md\n    n: 3\nnote: >-\n  one\n  two\n\n  three\nflag: yes\nnone:\nlast: 'it''s'";
+        let Node::Map(m) = parse(text).unwrap() else { panic!() };
+        assert_eq!(m[0], (s("name"), s("A: b")));
+        assert_eq!(m[1].1, Node::Seq(vec![s("t0"), s("t1")]));
+        assert_eq!(
+            m[2].1,
+            Node::Seq(vec![
+                Node::Map(vec![(s("source"), s("w")), (s("locator"), s("19.2"))]),
+                Node::Map(vec![(s("link"), s("a/b.md")), (s("n"), Node::Int(3))]),
+            ])
+        );
+        assert_eq!(m[3].1, s("one two\nthree"));
+        assert_eq!(m[4].1, Node::Bool(true));
+        assert_eq!(m[5].1, Node::Null);
+        assert_eq!(m[6].1, s("it's"));
+    }
+
+    #[test]
+    fn declines_what_it_does_not_know() {
+        for text in ["a: 1.5", "a: b\n  c", "a: b # c", "# c\na: b", "a: &x b", "a:\tb", "a: 2001-01-01", "a: [b,\n  c]",
+                     "a: 0x10", "a b: c", "a: |+\n  x", "a: \"\\u00e9\"", "- - a", "a: {b: c: d}", "a: [b?]"] {
+            assert!(parse(text).is_err(), "{text}");
+        }
+    }
+
+    #[test]
+    fn literal_scalar_keeps_lines_and_the_last_break() {
+        assert_eq!(parse("a: |\n  x\n   y\n\n  z\nb: 1").unwrap(),
+                   Node::Map(vec![(s("a"), s("x\n y\n\nz\n")), (s("b"), Node::Int(1))]));
+        assert_eq!(parse("a: |\n  x").unwrap(), Node::Map(vec![(s("a"), s("x"))]));
+    }
+}

@@ -4,10 +4,9 @@ import re
 from pathlib import Path
 import pytest
 import yaml
-from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.sparse_studies import selected_inventory, word
-from topology_by_example.study_replay import replay
+from topology_by_example.study_replay import no_collection, replay
 
 
 pytestmark = pytest.mark.integration
@@ -16,30 +15,33 @@ STUDY = "connectedness-separation-covering"
 
 
 @pytest.fixture(scope="module")
-def sparse_content():
-    return load_content(CONTENT_DIR)
+def sparse_content(real_content):
+    return real_content
 
 
-def test_selected_witnesses_match_exact_candidate_projection(sparse_content):
-    for study in sparse_content.slices.values():
-        if not study.sparse:
-            continue
-        table = study.sparse.manifest
-        assert not study.lean and table["external_sat"]
-        report = replay(sparse_content, study)
-        assert report.candidates == set(study.sparse.candidates)
-        assert report.unconditional == set(study.sparse.witnesses)
-        assert report.conditional.isdisjoint(report.unconditional)
-        assert len(report.missing | report.conditional) == table["unresolved_candidate_count"]
-        inventory = selected_inventory(table)
-        assert [word(row["pattern"]) for row in inventory["rows"]] == sorted(report.unconditional)
+def test_selected_witnesses_match_exact_candidate_projection(sparse_content, real_candidate_theory):
+    theory = real_candidate_theory  # the same for every study: made once
+    with no_collection():  # (the replays keep millions of objects: see its docstring)
+        for study in sparse_content.slices.values():
+            if not study.sparse:
+                continue
+            table = study.sparse.manifest
+            assert not study.lean and table["external_sat"]
+            report = replay(sparse_content, study, theory=theory)
+            assert report.candidates == set(study.sparse.candidates)
+            assert report.unconditional == set(study.sparse.witnesses)
+            assert report.conditional.isdisjoint(report.unconditional)
+            assert len(report.missing | report.conditional) == table["unresolved_candidate_count"]
+            inventory = selected_inventory(table)
+            assert [word(row["pattern"]) for row in inventory["rows"]] == sorted(report.unconditional)
     spec = yaml.safe_load((ROOT / "notes/connectedness-separation-study/study.yaml").read_text())
     assert spec["properties"] == list(sparse_content.slices[STUDY].properties)
 
 
 def test_compact_construction_premises(sparse_content):
     """Check the hypotheses of the four hand-written compact Hausdorff arguments."""
-    from pysat.solvers import Solver
+    from topology_by_example.compact_profiles import construction_words
+    from topology_by_example.profile_dag import _collect_study_witness_bits
 
     study = sparse_content.slices["compact-hausdorff"]
     directory = LEAN_DIR / "TopologyByExample/StudyCertificates"
@@ -55,25 +57,10 @@ def test_compact_construction_premises(sparse_content):
     assert len(partners) == 12
     assert set(map(int, partners)) <= set(study.sparse.witnesses)
 
-    # Compatible is an existential conjunction of implications over the study
-    # flags r and auxiliary flags a. Check extendability for every projected row.
-    body = source.split("∃ a : Fin 24 → Prop,", 1)[1].split("/--", 1)[0]
-    body = re.sub(r"--[^\n]*", "", body).strip()
-
-    def literal(term):
-        match = re.fullmatch(r"([ar]) (\d+)(?: = (true|false))?", term)
-        assert match, term
-        kind, index, sign = match.groups()
-        i = int(index)
-        assert 0 <= i < (28 if kind == "r" else 24)
-        return (-1 if sign == "false" else 1) * (i + (1 if kind == "r" else 29))
-
-    with Solver() as solver:
-        for clause in body.split("∧"):
-            parts = [literal(term) for term in clause.strip().removeprefix("(").removesuffix(")").split(" → ")]
-            solver.add_clause([-i for i in parts[:-1]] + [parts[-1]])
-        for pattern in study.sparse.candidates.values():
-            assert solver.solve(assumptions=[i if b == "1" else -i for i, b in enumerate(pattern, 1)]), pattern
+    with pytest.raises(ValueError, match="partners"):
+        construction_words(study.sparse.candidates, set())
+    with pytest.raises(ValueError, match="violates Compatible"):
+        construction_words({1: "1" + "0" * 27}, set(study.sparse.witnesses))
 
     # The four construction theorems provide ten more profiles. Count them
     # against the current witnesses, independently of inventory order.
@@ -82,4 +69,81 @@ def test_compact_construction_premises(sparse_content):
                   for name in ("ray_profiles", "cone_profiles", "tree_profiles", "product_profile")]
     words = {int(n) for s in statements for n in re.findall(r"bits (\d+) ∈ realisedRows", s)}
     assert len(words) == 10 and words <= set(study.sparse.candidates)
-    assert len(words | set(study.sparse.witnesses)) >= 189
+    assert construction_words(study.sparse.candidates, set(study.sparse.witnesses)) == words
+    zfc, guarded = _collect_study_witness_bits(sparse_content, study.properties, study.ambient)
+    assert zfc == words | set(study.sparse.witnesses)
+    assert len(zfc) >= 189 and zfc.isdisjoint(guarded)
+
+
+def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
+    """Every unanswered profile has a necessary subproblem with all deletions witnessed."""
+    import json
+    from types import SimpleNamespace
+
+    from topology_by_example.reconstruction import catalogue_rows
+    from topology_by_example.slices import slice_problems
+    from topology_by_example.sparse_studies import check_witness, solution_catalogue
+
+    study = sparse_content.slices["homeomorphism-groups"]
+    sp = study.sparse
+    assert tuple(study.ambient) == ("t0",)
+    assert not (sp.allow_unresolved or study.in_progress)
+    records = json.loads((ROOT / "notes/homeomorphism-groups-study/obstructions.json").read_text())
+    questions = set(slice_problems(sparse_content, study))
+    catalogue = json.loads((ROOT / "notes/open-problems-survey/catalogue.json").read_text())
+    problems = {p["id"]: p for p in catalogue["problems"]}
+    assert len({q["id"] for q in records}) == len(records)
+    smaller = [d for q in records for d in q["deletions"] if isinstance(d, dict)]
+    batch = solution_catalogue(sparse_content, smaller)
+    rows, settled = batch.catalogue if batch else catalogue_rows(sparse_content)
+
+    def matching(literals):
+        mask = sum(1 << study.properties.index(p) for p, _ in literals)
+        value = sum(1 << study.properties.index(p) for p, v in literals if v)
+        return {r for r in sp.candidates if r & mask == value}
+
+    # Follow-up combinations are study questions without catalogue bounties.
+    # Check their minimality and coverage against the same verified examples.
+    followups = json.loads((ROOT / "notes/homeomorphism-groups-study/refinements.json").read_text())
+    covered = set()
+
+    def check_combination(q, page):
+        pattern = q["pattern"]
+        assert len(pattern) == len(study.properties) and set(pattern) <= set("01?")
+        signed = tuple((p, b == "1") for p, b in zip(study.properties, pattern) if b != "?")
+        questions.remove((page, signed))
+        hit = matching(signed)
+        assert hit and hit.isdisjoint(sp.witnesses), (page, pattern)
+        covered.update(hit)
+        assert len(signed) == len(q["deletions"])
+        for i, example in enumerate(q["deletions"]):
+            rest = signed[:i] + signed[i + 1:]
+            if isinstance(example, str):
+                assert word(example) in sp.witnesses and word(example) in matching(rest), (page, i)
+            else:
+                sub = SimpleNamespace(ambient=study.ambient, properties=[p for p, _ in rest])
+                check_witness(sparse_content, sub, {
+                    "recipe": example["recipe"],
+                    "pattern": "".join("1" if v else "0" for _, v in rest),
+                }, catalogue=batch)
+        return signed
+
+    for q in records:
+        pid = q["id"]
+        assert pid in problems and pid not in settled
+        signed = check_combination(q, q["page"])
+        # This equivalence, explained in the study note, may change the space.
+        if pid == "TBE-OP-5793":
+            assert dict(signed) == {"strongly-locally-homogeneous": False,
+                                    "countable-dense-homogeneous": True,
+                                    "compact": True, "metrizable": True}
+        else:
+            assert set(rows[pid]) == {("t0", True), *signed}
+        if pid not in {"TBE-OP-5110", "TBE-OP-5793"}:
+            assert problems[pid]["bounty"] == 10
+
+    for q in followups:
+        check_combination(q, "homeomorphism-groups-after-punctures")
+
+    assert not questions
+    assert covered == sp.candidates.keys() - sp.witnesses.keys()

@@ -1,12 +1,27 @@
 problem_id: TBE-OP-1775
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCardinalAndEfimov.tbe_op_1775"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced by the topological space query engine; witnessed by Ivanov's zero-dimensional compactum under diamond."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCardinalAndEfimov.tbe_op_1775"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced by the topological space query engine; witnessed by Ivanov's zero-dimensional compactum under diamond."
+    points: 30
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0001
+    negated: true
+    date: "2026-12-19"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.SeparableEfimovReduction.op1775_iff_not_op0001"
+    notes: >-
+      In any counterexample to Efimov's problem, the closure of a countably infinite
+      subset is a separable counterexample. A nontrivial convergent sequence or an
+      embedded copy of βℕ in the closure would also occur in the ambient space.
+    points: 30

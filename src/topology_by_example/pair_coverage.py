@@ -314,13 +314,13 @@ def supplemental_rules(variables, profiles, directory):
 
 def recipes(content):
     """Unconditional and conditional study witnesses, deduplicated by hypothesis."""
-    from .sparse_studies import solution_id
+    from .sparse_studies import solution_ids
     result = defaultdict(set)
     for study in content.slices.values():
         if study.sparse:
             for row in study.sparse.manifest['witnesses']:
                 key = row['recipe']
-                if key not in content.spaces and not solution_id(key):
+                if key not in content.spaces and not solution_ids(key):
                     result[()].add(key)
             for row in study.sparse.conditional_recipes:
                 result[tuple(sorted(row.axioms))].add(row.recipe)

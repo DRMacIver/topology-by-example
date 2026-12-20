@@ -1,15 +1,26 @@
 problem_id: TBE-OP-11271
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.TorontoImplications.strongZero_of_gch
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-points_waived: true
-points: 0
-notes: >-
-  The GCH implication was already proved by TorontoTraces.strong before
-  the question was catalogued. The ZFC question remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottLadder.triple30
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 5
+    notes: >-
+      Under diamond the Scott space of the ladder system is ω-Rothberger.
+      Every compact family has bounded union, ruling out hemicompactness.
+  - resolution: proved
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottTower.triple30
+    points: 5
+    notes: >-
+      The Scott tower of Cantor codes is σ-relatively compact in ZFC.
+      Its compact subsets are countable and the tower is uncountable.

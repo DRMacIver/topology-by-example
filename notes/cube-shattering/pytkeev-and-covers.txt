@@ -1,0 +1,8 @@
+meta-lindelof-semi-hausdorff-tight-gdelta-density-cardinality
+gdelta-meta-lindelof-density-below-measurable
+gdelta-meta-lindelof-extent-below-measurable
+gdelta-submetacompact-extent-below-measurable
+gdelta-van-douwen-extent-below-measurable
+pytkeev-countable-fan-tightness-strong
+hereditarily-paracompact-countable-dimension-weight
+hereditarily-paracompact-gdelta-weight

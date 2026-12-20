@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6554
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6554"
+points: 120
+notes: >-
+  Rigidify the oscillating dispersion space using the marked tree over the sum
+  of all finite sections of the Rubin–Schori–Walsh–Pol space. The base embeds as
+  a closed subspace and has no finite dimension bound. A countable cover by
+  zero-dimensional sets comes from the product cover and the apex.

@@ -14,4 +14,4 @@ references:
 ---
 ## Statement
 
-The **Open Coloring Axiom** ($\mathsf{OCA}$) states that for every separable metric space $X$ and every symmetric open subset $K_0 \subseteq X \times X$, either there exists an uncountable subset $H \subseteq X$ such that $(x, y) \in K_0$ for all distinct $x, y \in H$, or $X$ can be covered by countably many subsets $C_n$ ($n \in \mathbb{N}$) such that $(x, y) \notin K_0$ for all $x, y \in C_n$.
+The **Open Coloring Axiom** ($\mathsf{OCA}$) states that for every separable metric space $X$ and every symmetric open subset $K_0 \subseteq X \times X$, either there exists an uncountable subset $H \subseteq X$ such that $(x, y) \in K_0$ for all distinct $x, y \in H$, or $X$ can be covered by countably many subsets $C_n$ ($n \in \mathbb{N}$) such that $(x, y) \notin K_0$ for all distinct $x, y \in C_n$.

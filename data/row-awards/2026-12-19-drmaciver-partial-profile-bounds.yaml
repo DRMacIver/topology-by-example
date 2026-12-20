@@ -1,0 +1,18 @@
+id: 2026-12-19-drmaciver-partial-profile-bounds
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-1708-ca814bf77
+head_snapshot: 2026-12-19-1747-794a02bb8
+delta_bits_mature: 3.158484
+delta_bits_cooldown: 0.0
+points: 9475
+commit: 794a02bb8
+notes: >-
+  The interval covers #1214, including the reuse of partial space profiles
+  in disjoint sums, shared study witnesses and checked exclusions for
+  finite T₀ spaces. All four commits changing the content, tools or Python
+  package were directed by David R. MacIver. The intervening automated
+  snapshot changed no mathematical inputs.

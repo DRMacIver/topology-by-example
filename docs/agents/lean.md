@@ -270,7 +270,9 @@ to avoid accidentally regressing either number.
      DAG plan (up to 9 waves) for persistent workers: `17` workers on `main`/`clean`, `18` on PRs
      when Monographs skip, and `19` on weekly `schedule` (plus 1 Merge runner = 18–20 runners total).
      `lean-plan` uploads `/tmp/lean-shard-plan.json` and a minimal `lean-src.tar.zst` bundle
-     (excluding `.lake`, `Textbooks`, and `Wip`).
+     (excluding `.lake`, `Textbooks`, and `Wip`). The plan, worker outputs and download
+     patterns share the planning job's attempt prefix. A full rerun can assign different
+     modules to a worker, so the REST client also filters artifacts by this prefix.
    - **Wave 0 speed calibration & adaptive rebalancing**: workers boot once, mount the SquashFS
      deps image, and build Wave 0 (`20s` budget, zero duplication) to measure live per-VM speed
      ratios (GitHub runners vary ~0.72x–1.38x). After syncing Waves 0, 1, and 2, every worker and

@@ -1,0 +1,20 @@
+id: 2026-12-20-deklanw-nested-sums
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+scope: all
+base_snapshot: 2026-12-20-products-and-orbits-55b707efe
+head_snapshot: 2026-12-20-nested-sums-0d8be4f13
+delta_bits_mature: 1.926511430
+delta_bits_cooldown: 0.0
+points: 5779
+commit: 0d8be4f13
+pr: 1350
+notes: >-
+  This computational improvement uses existing verified transfers for nested
+  extensions, countable powers and products. Adaptive projections distinguish
+  additional finite sums. For the consistency bound, the two counts under CH
+  and its negation are combined after checking disjointness of the selected
+  profiles on the same 312 properties. The upper bounds are unchanged.

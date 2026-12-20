@@ -10,7 +10,6 @@ from topology_by_example.content import (
     book_claims,
     grid,
     grid_problems,
-    load_content,
     load_references,
     validate_content,
 )
@@ -27,13 +26,22 @@ pytestmark = pytest.mark.integration
 
 
 @pytest.fixture(scope="module")
-def content():
-    return load_content(CONTENT_DIR)
+def content(real_content):
+    return real_content
 
 
 @pytest.fixture(scope="module")
 def refs():
     return load_references()
+
+
+@pytest.fixture(scope="module")
+def digest(content):
+    """The hash of the content's mathematical records, which every sparse study's projection is
+    checked to have been made from: the tests of this module do not change the content."""
+    from topology_by_example.sparse_studies import input_digest
+
+    return input_digest(content)
 
 
 def test_explicit_pibase_coverage(content, refs):
@@ -96,15 +104,16 @@ def test_grid_complete(cells):
 @pytest.mark.parametrize("slice_id", sorted(
     p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
 ))
-def test_slice_check(content, slice_id):
+def test_slice_check(content, digest, real_candidate_theory, slice_id):
     s = content.slices[slice_id]
-    rep = check_slice(content, s)
+    rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
         from topology_by_example.sparse_studies import enumerate_candidates
         # Independently of the cached manifest, compare the complete SAT projection
         # with the table whose signed recipes check_slice just replayed.
-        assert enumerate_candidates(content, s.properties, ambient=s.ambient) == s.sparse.manifest["candidate_patterns"]
+        assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=real_candidate_theory) \
+            == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)
@@ -249,3 +258,46 @@ def test_pibase_theory(content, refs):
         unproved.clause("X")
     facts, conflicts = deduce([unproved], {"compact": True})
     assert not conflicts and "finite" not in facts
+
+
+def test_skipped_branches_decide_nothing_new(content):
+    """``derived_cases`` does not derive a space's row under an axiom literal when it is plain that
+    the literal decides nothing new for the space (``_branch_adds_nothing``): for every branch it
+    skipped on the real content, and on the content without its unverified results (where more is
+    undecided), the row under the literal has exactly the values of the row in ZFC."""
+    from topology_by_example.content import _axiom_cache, derived_cases, space_row
+    from topology_by_example.site.publish import lean_only
+
+    from topology_by_example.content import no_collection
+
+    verified = lean_only(content)
+    with no_collection():  # (the rows under every axiom of every space are made and kept)
+        for c in (content, verified):
+            for sid in c.spaces:
+                for pid in c.property_order:
+                    derived_cases(c, sid, pid)
+            skipped = [k for k, (_, plain) in _axiom_cache(c).get("adds_nothing", {}).items() if plain]
+            assert skipped
+            for sid, literal in skipped:
+                base, branch = space_row(c, sid), space_row(c, sid, (literal,))
+                assert not branch.contradictions, (sid, literal)
+                assert ({p: d.value for p, d in branch.derivations.items()}
+                        == {p: d.value for p, d in base.derivations.items()}), (sid, literal)
+
+
+def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, monkeypatch):
+    """The candidates of every sparse study and the digest of the mathematical records, by the
+    Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+    studies = [s for s in content.slices.values() if s.sparse is not None]
+    assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
+    monkeypatch.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+    monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
+    assert sparse_studies.input_digest(content) == digest
+    theory = sparse_studies.candidate_theory(content)
+    for s in studies:
+        assert sparse_studies.enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
+            == s.sparse.manifest["candidate_patterns"], s.id

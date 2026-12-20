@@ -91,9 +91,9 @@ jobs:
         run: uv run pytest -n 0 tests/test_query_engine.py --durations=10
 
       - name: Tests
-        run: uv run pytest -n 3 --ignore=tests/test_query_engine.py --durations=20
-        # Each worker can retain a complete catalogue. Leave room for native
-        # solvers and use one render process for each site build.
+        run: uv run pytest -n 2 --ignore=tests/test_query_engine.py --durations=20
+        # Each worker can retain a complete catalogue. Limit concurrent copies
+        # while the site renderer and native solvers are also using memory.
         env:
           TBX_SITE_JOBS: "1"
 
@@ -136,8 +136,10 @@ jobs:
       contents: read
       actions: read
     env:
+      LEAN_ARTIFACT_PREFIX: attempt-${{ github.run_attempt }}-
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
     outputs:
+      artifact_prefix: ${{ steps.plan.outputs.artifact_prefix }}
       build: ${{ steps.scope.outputs.build }}
       library: ${{ steps.scope.outputs.library }}
       base: ${{ steps.scope.outputs.base }}
@@ -274,6 +276,7 @@ jobs:
         env:
           BASE: ${{ steps.scope.outputs.base }}
         run: |
+          echo "artifact_prefix=$LEAN_ARTIFACT_PREFIX" >> "$GITHUB_OUTPUT"
           workers=17
           if [ "${{ github.event_name }}" = "schedule" ]; then
             workers=19
@@ -300,7 +303,7 @@ jobs:
         if: steps.mode.outputs.cold == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-shard-plan
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-shard-plan
           path: |
             /tmp/lean-shard-plan.json
             /tmp/lean-src.tar.zst
@@ -317,6 +320,8 @@ jobs:
     permissions:
       contents: read
       actions: read
+    env:
+      LEAN_ARTIFACT_PREFIX: ${{ needs.lean-plan.outputs.artifact_prefix }}
     strategy:
       fail-fast: false
       matrix:
@@ -325,7 +330,7 @@ jobs:
       - name: Download shard plan & source bundle
         uses: actions/download-artifact@v4
         with:
-          name: lean-shard-plan
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-shard-plan
           path: /tmp
       - name: Unpack worker source bundle
         run: |
@@ -366,7 +371,7 @@ jobs:
         if: steps.w0.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w0-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w0-${{ matrix.worker }}
           path: /tmp/out/w0-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -380,7 +385,7 @@ jobs:
       - name: Download wave 0
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w0-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w0-*
           path: /tmp/wave-0
 
       - name: Unpack wave 0 & rebalance (after w0)
@@ -433,7 +438,7 @@ jobs:
         if: steps.r0.outputs.is_silo == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-${{ steps.silo.outputs.shard }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-${{ steps.silo.outputs.shard }}
           path: /tmp/out/${{ steps.silo.outputs.shard }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -524,7 +529,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w1-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w1-${{ matrix.worker }}
           path: /tmp/out/w1-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -540,7 +545,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w1-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w1-*
           path: /tmp/wave-1
 
       - name: Wave 2 unpack, rebalance, build & pack
@@ -594,7 +599,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w2-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w2-${{ matrix.worker }}
           path: /tmp/out/w2-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -610,7 +615,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w2-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w2-*
           path: /tmp/wave-2
 
       - name: Wave 3 unpack, rebalance, build & pack
@@ -656,7 +661,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w3-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w3-${{ matrix.worker }}
           path: /tmp/out/w3-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -672,7 +677,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w3-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w3-*
           path: /tmp/wave-3
 
       - name: Wave 4 unpack, build & pack
@@ -712,7 +717,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w4-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w4-${{ matrix.worker }}
           path: /tmp/out/w4-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -728,7 +733,7 @@ jobs:
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w4-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w4-*
           path: /tmp/wave-4
 
       - name: Wave 5 unpack, build & pack
@@ -770,7 +775,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.start_w5 == 'true') && steps.w5.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w5-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w5-${{ matrix.worker }}
           path: /tmp/out/w5-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -786,7 +791,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.after_w5 == 'true') && steps.w5.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w5-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w5-*
           path: /tmp/wave-5
 
       - name: Wave 6 unpack, build & pack
@@ -828,7 +833,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.after_w6 == 'true') && steps.w6.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w6-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w6-${{ matrix.worker }}
           path: /tmp/out/w6-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -844,7 +849,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.after_w6 == 'true') && steps.w6.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w6-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w6-*
           path: /tmp/wave-6
 
       - name: Wave 7 unpack, build & pack
@@ -884,7 +889,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.after_w6 == 'true') && steps.w7.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w7-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w7-${{ matrix.worker }}
           path: /tmp/out/w7-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -900,7 +905,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.after_w6 == 'true') && steps.w7.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w7-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w7-*
           path: /tmp/wave-7
 
       - name: Wave 8 unpack, build & pack
@@ -936,7 +941,7 @@ jobs:
         if: (steps.r0.outputs.is_silo != 'true' || steps.silo_rejoin.outputs.after_w6 == 'true') && steps.w8.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: lean-out-w8-${{ matrix.worker }}
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w8-${{ matrix.worker }}
           path: /tmp/out/w8-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
@@ -954,6 +959,7 @@ jobs:
       contents: read
       actions: read
     env:
+      LEAN_ARTIFACT_PREFIX: ${{ needs.lean-plan.outputs.artifact_prefix }}
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
       BUILD: ${{ needs.lean-plan.outputs.build }}
       LIBRARY: ${{ needs.lean-plan.outputs.library }}
@@ -1064,7 +1070,7 @@ jobs:
         if: env.COLD == 'true'
         uses: actions/download-artifact@v4
         with:
-          name: lean-shard-plan
+          name: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-shard-plan
           path: /tmp
 
       - name: Wait for wave 0
@@ -1077,7 +1083,7 @@ jobs:
         if: env.COLD == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w0-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w0-*
           path: /tmp/wave-0
 
       - name: Unpack & rebalance & lint wave 0
@@ -1126,7 +1132,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w0.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w1-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w1-*
           path: /tmp/wave-1
 
       - name: Unpack & rebalance & lint wave 1
@@ -1191,7 +1197,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w1.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w2-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w2-*
           path: /tmp/wave-2
 
       - name: Unpack & rebalance & lint wave 2
@@ -1240,7 +1246,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w3-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w3-*
           path: /tmp/wave-3
 
       - name: Unpack & lint wave 3
@@ -1288,7 +1294,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w4-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w4-*
           path: /tmp/wave-4
 
       - name: Unpack & lint wave 4
@@ -1343,7 +1349,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w4.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w5-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w5-*
           path: /tmp/wave-5
 
       - name: Unpack & lint wave 5
@@ -1399,7 +1405,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w5.outputs.silos_ready == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-silo-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-silo-*
           path: /tmp/wave-silo
 
       - name: Unpack barrier-free silo (early-w5)
@@ -1454,7 +1460,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-silo-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-silo-*
           path: /tmp/wave-silo
 
       - name: Unpack barrier-free silo (early)
@@ -1512,7 +1518,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w7.outputs.has_next == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-w8-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-w8-*
           path: /tmp/wave-8
 
       - name: Unpack & lint wave 8
@@ -1544,7 +1550,7 @@ jobs:
         if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early_w5.outputs.done != 'true' && steps.m_silo_early.outputs.done != 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
-          pattern: lean-out-silo-*
+          pattern: ${{ env.LEAN_ARTIFACT_PREFIX }}lean-out-silo-*
           path: /tmp/wave-silo
 
       - name: Unpack barrier-free silo & verify workers

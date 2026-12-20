@@ -1,0 +1,143 @@
+id: TBE-J-00086
+slug: scattered-quotients
+title: Clopen separation and prescribed quasicomponents in scattered spaces
+short_title: Quasicomponents in scattered spaces
+version: "1.0.0"
+date: "2026-12-19"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+  - "Gemini"
+byline: >-
+  Written by GPT-6. Gemini supplied earlier quotient proofs and the
+  refinement construction. An OpenAI model adapted it to the plane
+  and proved inseparability there. Both earlier versions are unrecorded.
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the scattered space construction and ZFC solutions of TBE-OP-1371, TBE-OP-4504 and TBE-OP-4505, the earlier conditional examples and the extension to prescribed quasicomponents"
+open_problems:
+  - TBE-OP-1371
+  - TBE-OP-4504
+  - TBE-OP-4505
+spaces:
+  - scattered-rank-single-quotient
+  - scattered-rank-double-quotient
+  - scattered-plane-line-quotient
+  - scattered-plane-two-line-quotient
+lean_declarations:
+  - TopologyByExample.exists_prescribed_quasicomponent
+  - TopologyByExample.Scatter.exists_section_open
+  - TopologyByExample.Scatter.exists_section_continuous
+  - TopologyByExample.Scatter.exists_section_clopen
+  - TopologyByExample.Scatter.no_clopen_between_fibres
+  - TopologyByExample.Scatter.isZeroSet_fibre
+  - TopologyByExample.Scatter.not_stronglyZeroDimensionalSpace
+  - TopologyByExample.Scatter.Single.not_zeroDimensionalSpace
+  - TopologyByExample.Scatter.Double.not_totallySeparatedSpace
+  - TopologyByExample.OpenProblems.Resolved.ScatterSolutions.op1371
+  - TopologyByExample.OpenProblems.Resolved.ScatterSolutions.op4504
+  - TopologyByExample.OpenProblems.Resolved.ScatterSolutions.op4505
+  - TopologyByExample.CHScattered.sequenceEquiv
+  - TopologyByExample.CHScattered.continuous_toPlane
+  - TopologyByExample.CHScattered.toPlane_bijective
+  - TopologyByExample.CHScattered.instT2SpaceSpaceOf
+  - TopologyByExample.CHScattered.instScatteredSpaceSpaceOf
+  - TopologyByExample.CHScattered.instZeroDimensionalSpaceSpaceOf
+  - TopologyByExample.CHScattered.nhds_hasBasis_nhdSet
+  - TopologyByExample.CHScattered.isCompact_nhdSet
+  - TopologyByExample.CHScattered.instPerfectlyNormalSpace
+  - TopologyByExample.CHScattered.countable_closure_sdiff_image
+  - TopologyByExample.CHScattered.no_clopen_between_lines
+  - TopologyByExample.CHScattered.no_separator
+  - TopologyByExample.Scatter.mk_X_le
+  - TopologyByExample.Scatter.decode_exists
+  - TopologyByExample.Scatter.continuous_h
+  - TopologyByExample.Scatter.continuous_test
+  - TopologyByExample.Scatter.finalOpen_sUnion
+  - TopologyByExample.Scatter.instZeroDimensionalSpaceSpace
+  - TopologyByExample.Scatter.instPerfectlyNormalSpaceSpace
+  - TopologyByExample.Scatter.instScatteredSpaceSpace
+  - TopologyByExample.Scatter.distFn_ne_zero
+  - TopologyByExample.Scatter.Cond.trace_open
+  - TopologyByExample.Scatter.Cond.trace_tail
+  - TopologyByExample.Scatter.Cond.ExtAt.trace_mono
+  - TopologyByExample.Scatter.Cond.Legal.root_iff
+  - TopologyByExample.Scatter.Cond.Legal.decide
+  - TopologyByExample.Scatter.Cond.Legal.add_tags
+  - TopologyByExample.Scatter.strengthen_rows
+  - TopologyByExample.Scatter.build_chain
+  - TopologyByExample.Scatter.slice_exists
+  - TopologyByExample.Scatter.petal
+  - TopologyByExample.Scatter.reflect_root
+  - TopologyByExample.Scatter.nonempty_fibre
+  - TopologyByExample.Scatter.isClosed_fibre
+  - TopologyByExample.Scatter.disjoint_fibres
+  - TopologyByExample.Scatter.no_clopen
+  - TopologyByExample.Conj3ScatteredNormalZD.t2Space_collapseOne
+  - TopologyByExample.Conj3ScatteredNormalZD.perfectlyNormalSpace_collapseOne
+  - TopologyByExample.Conj3ScatteredNormalZD.scatteredSpace_collapseOne
+  - TopologyByExample.Conj3ScatteredNormalZD.totallySeparatedSpace_collapseOne
+  - TopologyByExample.Conj3ScatteredNormalZD.clopen_off_collapseOne
+  - TopologyByExample.Conj3ScatteredNormalZD.no_clopen_at_collapseOne
+  - TopologyByExample.Conj3ScatteredNormalZD.t2Space_collapseTwo
+  - TopologyByExample.Conj3ScatteredNormalZD.perfectlyNormalSpace_collapseTwo
+  - TopologyByExample.Conj3ScatteredNormalZD.scatteredSpace_collapseTwo
+  - TopologyByExample.Conj3ScatteredNormalZD.clopen_off_collapseTwo
+  - TopologyByExample.Conj3ScatteredNormalZD.quasicomponent_collapseTwo
+  - TopologyByExample.Conj3ScatteredNormalZD.singleton_quasicomponent_collapseTwo
+  - TopologyByExample.Scatter.Single.instPerfectlyNormalSpace
+  - TopologyByExample.Scatter.Single.instT2Space
+  - TopologyByExample.Scatter.Single.instScatteredSpace
+  - TopologyByExample.Scatter.Single.instTotallySeparatedSpace
+  - TopologyByExample.Scatter.Double.instPerfectlyNormalSpace
+  - TopologyByExample.Scatter.Double.instT2Space
+  - TopologyByExample.Scatter.Double.instScatteredSpace
+  - TopologyByExample.exists_zero_set_with_two_values
+  - TopologyByExample.Scatter.Extension.isOpen_iff
+  - TopologyByExample.Scatter.Extension.isClosed_iff
+  - TopologyByExample.Scatter.Extension.continuous_core
+  - TopologyByExample.Scatter.Extension.continuous_attach
+  - TopologyByExample.Scatter.Extension.isClosedEmbedding_core
+  - TopologyByExample.Scatter.Extension.instT1Space
+  - TopologyByExample.Scatter.Extension.isOpen_attach_image
+  - TopologyByExample.Scatter.Extension.isClosed_attach_image
+  - TopologyByExample.Scatter.Extension.exists_clopen_off_core
+  - TopologyByExample.Scatter.Extension.perfectlyNormalSpace
+  - TopologyByExample.Scatter.Extension.quasicomponent_core
+  - TopologyByExample.Scatter.Extension.quasicomponent_off_core
+  - TopologyByExample.Scatter.Extension.exists_isolated_outside
+  - TopologyByExample.Scatter.Extension.scatteredSpace
+summary: >-
+  In a perfectly normal scattered Hausdorff space, how complicated
+  can a single quasicomponent be? The construction lets us specify
+  its whole topology and keep all other quasicomponents singletons.
+abstract: >-
+  Every nonempty perfectly normal Hausdorff space occurs as a closed
+  quasicomponent of a perfectly normal Hausdorff space whose other
+  quasicomponents are singletons. If the given space is scattered, so is
+  the ambient space. The construction uses a scattered perfectly normal
+  Hausdorff space with a clopen base and a continuous surjection onto
+  the real line. For each countable family of open sets there is a
+  set-theoretic section along which they all have open inverse images. Consequently
+  no clopen set separates two whole fibres. Collapsing one fibre
+  produces a totally separated space with exactly one point lacking a
+  clopen neighbourhood base. Collapsing two fibres separately produces
+  exactly one nonsingleton quasicomponent, a pair. Both quotients
+  remain perfectly normal, Hausdorff and scattered. The space, its quotients
+  and the embedding require only ZFC.
+novelty_note: >-
+  Volume 1 of Topology by Example gives the ZFC construction and its
+  one- and two-fibre quotients. We obtain simultaneous open traces and
+  an embedding that prescribes a quasicomponent. Searches of zbMATH
+  Open and Crossref covered scattered spaces, perfect
+  normality, strong zero-dimensionality and quasicomponents. We checked
+  OpenAlex records, an arXiv preprint, bibliographic records for Solomon and Ostaszewski, the CH refinement
+  of Juhász, Kunen and Rudin, Soukup’s treatment of Balogh’s coding
+  method and Dow and Tall’s consistency result on local compactness.
+  We make no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00086-v1.0.0.pdf"

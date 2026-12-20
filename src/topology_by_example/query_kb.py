@@ -33,6 +33,8 @@ from .content_lean import (
     _DOTTED_REF_RE,
     _TBE_REF_RE,
     _hand_written_index,
+    kb_reference,
+    one_module_listing,
 )
 from .mathlib_crosswalk import CLASS_EXPR_RE
 from .query_relations import CONCRETE_RELATIONS, RELATIONAL_TRANSFERS
@@ -239,25 +241,194 @@ def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
     return f"(by {joined}; exact {body_proof})"
 
 
+#: what the two readers below last read, with the signature of the files it was read from: a
+#: process that compiles the query data for many sites (the test suite) reads the repository's
+#: catalogue and its solutions once, and again only when one of those files has changed
+_READ: dict[str, tuple[Any, Any]] = {}
+
+
+def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
+    """The problems with a solution file that fully resolves them (a half award leaves one open)."""
+    import os
+
+    try:
+        with os.scandir(sol_dir) as entries:
+            files = sorted((e.name, (st := e.stat()).st_mtime_ns, st.st_size) for e in entries
+                           if e.name.endswith(".yaml"))
+    except OSError:
+        return frozenset()
+    signature = (str(sol_dir), tuple(files))
+    known = _READ.get("solutions")
+    if known is not None and known[0] == signature:
+        return known[1]
+    from .open_problems import solution_closes
+
+    resolved: set[str] = set()
+    directory = str(sol_dir)
+    for name, mtime_ns, size in files:
+        stem = name[:-len(".yaml")]
+        # (what the catalogue's loader read of the file, if it read it as it is now)
+        closes = solution_closes(directory, name, mtime_ns, size)
+        if closes is not None:
+            if closes:
+                resolved.add(stem)
+            continue
+        try:
+            txt = (sol_dir / name).read_text(encoding="utf-8")
+            # Only count full resolutions as resolved; half-solved remain open.
+            if "side: consistent" in txt and "awards:" not in txt:
+                continue
+            resolved.add(stem)
+        except Exception:
+            resolved.add(stem)
+    result = frozenset(resolved)
+    _READ["solutions"] = (signature, result)
+    return result
+
+
+def _catalogue_meta(catalogue_path: Path) -> dict[str, dict[str, Any]]:
+    """The catalogue's entries by id (read only: the same mapping is handed to every caller)."""
+    try:
+        st = catalogue_path.stat()
+    except OSError:
+        return {}
+    signature = (str(catalogue_path), st.st_mtime_ns, st.st_size)
+    known = _READ.get("catalogue")
+    if known is not None and known[0] == signature:
+        return known[1]
+    meta_by_id: dict[str, dict[str, Any]] = {}
+    try:
+        # (the parse the site's own catalogue was built from, where this process made it)
+        from .open_problems import read_catalogue_json_digest
+
+        cat, digest = read_catalogue_json_digest(catalogue_path)
+        for item in cat.get("problems", ()):
+            meta_by_id[item["id"]] = item
+        _READ["catalogue-digest"] = (meta_by_id, digest)
+    except Exception:
+        pass
+    _READ["catalogue"] = (signature, meta_by_id)
+    return meta_by_id
+
+
+def _statement_files(meta_by_id: dict[str, dict[str, Any]]) -> list[str]:
+    """The Lean files the catalogue's statements are in (repository-relative, sorted)."""
+    known = _READ.get("statement-files")
+    if known is None or known[0] is not meta_by_id:
+        known = (meta_by_id, sorted({lf for meta in meta_by_id.values() if (lf := meta.get("lean_file"))}))
+        _READ["statement-files"] = known
+    return known[1]
+
+
+def _catalogue_bodies(meta_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """The right-hand side of each catalogue problem's Lean statement, on one line, by problem id
+    (the problems whose statement is not found are left out)."""
+    file_cache: dict[str, list[str]] = {}
+    bodies: dict[str, str] = {}
+    for qid, meta in meta_by_id.items():
+        lf = meta.get("lean_file")
+        if not lf:
+            continue
+        if lf not in file_cache:
+            path = REPO_ROOT / lf
+            file_cache[lf] = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        lines = file_cache[lf]
+        if not lines:
+            continue
+        ln = max(0, int(meta.get("lean_line", 1)) - 1)
+        out_lines = []
+        for i in range(ln, min(len(lines), ln + 25)):
+            line = lines[i]
+            if i > ln and line.startswith(("def ", "theorem ", "/--", "end ", "section ", "noncomputable def ")):
+                break
+            out_lines.append(line)
+        m_body = re.search(r":=\s*(.*)", "\n".join(out_lines), re.S)
+        if m_body:
+            bodies[qid] = " ".join(m_body.group(1).split())
+    return bodies
+
+
+def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
+    """:func:`_problem_shapes` of the catalogue's statements as its Lean files have them.
+
+    The shapes are a function of the catalogue and of those files (and of this module). A
+    process takes them apart once for the files as they are (their times and sizes): one that
+    compiles the query data of many small sites (the test suite) meets the same ones again. And
+    they are kept from one process to the next in ``work/query_kb_cache/``, in a file named by
+    a digest of the bytes they are made from (unless ``TBX_SITE_CACHE=0``)."""
+    import os
+
+    names = _statement_files(meta_by_id)
+    stats = []
+    for lf in names:
+        try:
+            st = os.stat(REPO_ROOT / lf)
+            stats.append((lf, st.st_mtime_ns, st.st_size))
+        except OSError:
+            stats.append((lf, None, None))
+    known = _READ.get("shapes")
+    if known is not None and known[0][0] is meta_by_id and known[0][1] == stats:
+        return known[1]
+    shapes = None
+    kept = _READ.get("catalogue-digest")
+    store: Path | None = None
+    if (os.environ.get("TBX_SITE_CACHE", "1") != "0" and not kb_reference()
+            and kept is not None and kept[0] is meta_by_id):
+        key = _shapes_key(kept[1], names)
+        store = REPO_ROOT / "work" / "query_kb_cache" / f"shapes_{key}.json"
+        try:
+            stored = json.loads(store.read_text(encoding="utf-8"))
+            shapes = [(qid, meta_by_id[qid], *rest) for qid, *rest in stored]
+            store = None
+        except (OSError, ValueError, KeyError, TypeError):
+            shapes = None
+    if shapes is None:
+        shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
+        # (kept under the digest only if the files read were those the digest is of)
+        if store is not None and kept is not None and store.name == f"shapes_{_shapes_key(kept[1], names)}.json":
+            try:
+                store.parent.mkdir(parents=True, exist_ok=True)
+                for old in store.parent.glob("shapes_*.json"):
+                    old.unlink(missing_ok=True)
+                tmp = store.with_name(f"{store.name}.{os.getpid()}.tmp")
+                tmp.write_text(json.dumps([[qid, *rest] for qid, _meta, *rest in shapes], ensure_ascii=False),
+                               encoding="utf-8")
+                tmp.replace(store)
+            except OSError:
+                pass
+    _READ["shapes"] = ((meta_by_id, stats), shapes)
+    return shapes
+
+
+def _shapes_key(catalogue_digest: bytes, names: list[str]) -> str:
+    """A digest of everything the shapes of the catalogue's statements are made from: the
+    catalogue's bytes (by their digest), each Lean file named and its bytes, and this module."""
+    global _OWN_SOURCE_DIGEST
+    if _OWN_SOURCE_DIGEST is None:
+        _OWN_SOURCE_DIGEST = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20).digest()
+    h = hashlib.blake2b(digest_size=20)
+    h.update(_OWN_SOURCE_DIGEST)
+    h.update(catalogue_digest)
+    for lf in names:
+        try:
+            data = (REPO_ROOT / lf).read_bytes()
+        except OSError:
+            data = None
+        h.update(f"{lf}\0{-1 if data is None else len(data)}\0".encode())
+        if data is not None:
+            h.update(data)
+    return h.hexdigest()
+
+
+_OWN_SOURCE_DIGEST: bytes | None = None
+
+
 def _extract_catalogue_profiles(
     content: Content,
     meta_by_id: dict[str, dict[str, Any]],
     seen_ids: set[str],
 ) -> list[dict[str, Any]]:
     """Statically extract single-space existence/universal and ground-cell profiles from catalogue.json."""
-    sol_dir = REPO_ROOT / "data" / "open-problems" / "solutions"
-    resolved_ids: set[str] = set()
-    if sol_dir.exists():
-        for p in sol_dir.glob("*.yaml"):
-            # Only count full resolutions as resolved; half-solved remain open.
-            try:
-                txt = p.read_text(encoding="utf-8")
-                if "side: consistent" in txt and "awards:" not in txt:
-                    continue
-                resolved_ids.add(p.stem)
-            except Exception:
-                resolved_ids.add(p.stem)
-
     valid_props = set(content.properties.keys())
     # Map exact Lean predicate string (on variable X) -> list of (prop_id, bool) literals.
     lean_to_lits: dict[str, list[tuple[str, bool]]] = {}
@@ -333,138 +504,72 @@ def _extract_catalogue_profiles(
             if norm.startswith("TopologyByExample."):
                 space_by_lean[norm.removeprefix("TopologyByExample.")] = sid
 
-    def parse_atom(raw: str, var: str) -> list[tuple[str, bool]] | None:
-        s = raw.strip("() ")
-        sx = re.sub(rf"\b{re.escape(var)}\b", "X", s)
-        # Check exact match FIRST (important for properties like `dispersion-free` whose Lean is `¬ HasDispersionPoint X`!).
-        if sx in lean_to_lits:
-            return lean_to_lits[sx]
-        if sx.startswith("¬"):
-            inner = sx[1:].strip("() ")
-            if inner in lean_to_lits and len(lean_to_lits[inner]) == 1:
-                p, v = lean_to_lits[inner][0]
-                return [(p, not v)]
-        return None
+    # The catalogue's statements are read, and taken apart, once for the catalogue's files as
+    # they are (:func:`_catalogue_shapes`): what is left for a content is to look the parts up
+    # in its three tables above. The resolved problems are left out afterwards: when nothing is
+    # extracted (a content that shares no statement with the catalogue), the solutions are not
+    # looked at.
+    extracted = _extract_profiles(_catalogue_shapes(meta_by_id), seen_ids, lean_to_lits, head_to_prop,
+                                  space_by_lean)
+    if not extracted:
+        return []
+    resolved_ids = _resolved_solution_ids(REPO_ROOT / "data" / "open-problems" / "solutions")
+    extracted = [e for e in extracted if e["id"] not in resolved_ids]
+    seen_ids.update(e["id"] for e in extracted)
+    return extracted
 
-    file_cache: dict[str, list[str]] = {}
-    extracted: list[dict[str, Any]] = []
 
+_EXISTS_SHAPE_RE = re.compile(
+    r"^∃\s*\((\w+)\s*:\s*Type(?:\s*0|\.\{0\})?\)\s*\(_\s*:\s*TopologicalSpace\s+\1\)\s*,\s*(.*)$")
+_FORALL_SHAPE_RE = re.compile(
+    r"^∀\s*\((\w+)\s*:\s*Type(?:\s*0|\.\{0\})?\)\s*[\[\(](?:_\s*:\s*)?TopologicalSpace\s+\1[\]\)]\s*((?:\[[^\]]+\]\s*)*),\s*(.*)$")
+_INSTANCE_BINDER_RE = re.compile(r"\[([^\]]+)\]")
+
+#: an atom of a statement as it is looked up: the atom on the variable X, and (for a negation)
+#: what it negates
+_Atom = tuple[str, str | None]
+
+
+def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str]) -> list[tuple]:
+    """Each catalogue problem whose statement has one of the three shapes the extraction reads,
+    in the order of the ids, as ``(id, entry, kind, ...)``: what of
+    :func:`_extract_catalogue_profiles` does not depend on the content.
+
+    * ``"exists"``, atoms: ``∃ (X : Type) (_ : TopologicalSpace X), P1 ∧ P2 ∧ ...``
+    * ``"forall"``, atoms of the hypotheses, atoms of the conclusion:
+      ``∀ (X : Type) [TopologicalSpace X] ..., H1 → ... → (C1 ∨ C2)``
+    * ``"cell"``, negated, the property's head, the space's type: ``[¬] PropHead SpaceType``
+    """
+    def atom(raw: str, var_re: re.Pattern[str]) -> _Atom:
+        sx = var_re.sub("X", raw.strip("() "))
+        return sx, sx[1:].strip("() ") if sx.startswith("¬") else None
+
+    shapes: list[tuple] = []
     for qid, meta in sorted(meta_by_id.items()):
-        if qid in seen_ids:
+        b = bodies.get(qid)
+        if b is None:
             continue
-        lf = meta.get("lean_file")
-        if not lf:
-            continue
-        if lf not in file_cache:
-            path = REPO_ROOT / lf
-            file_cache[lf] = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-        lines = file_cache[lf]
-        if not lines:
-            continue
-        ln = max(0, int(meta.get("lean_line", 1)) - 1)
-        out_lines = []
-        for i in range(ln, min(len(lines), ln + 25)):
-            line = lines[i]
-            if i > ln and line.startswith(("def ", "theorem ", "/--", "end ", "section ", "noncomputable def ")):
-                break
-            out_lines.append(line)
-        m_body = re.search(r":=\s*(.*)", "\n".join(out_lines), re.S)
-        if not m_body:
-            continue
-        b = " ".join(m_body.group(1).split())
-        if qid in resolved_ids:
-            continue
-        resolved = None
-
-        # 1. Single-space existential: `∃ (X : Type) (_ : TopologicalSpace X), P1 ∧ P2 ∧ ...`
-        m_ex = re.match(
-            r"^∃\s*\((\w+)\s*:\s*Type(?:\s*0|\.\{0\})?\)\s*\(_\s*:\s*TopologicalSpace\s+\1\)\s*,\s*(.*)$",
-            b,
-        )
+        # (a statement has at most one of the shapes: they begin differently)
+        m_ex = _EXISTS_SHAPE_RE.match(b)
         if m_ex:
             var, rest = m_ex.group(1), m_ex.group(2)
             if not any(tok in rest for tok in ("∀", "∃", "∨", "→")):
-                lits: list[tuple[str, bool]] = []
-                ok = True
-                for part in rest.split("∧"):
-                    parsed = parse_atom(part, var)
-                    if parsed is None:
-                        ok = False
-                        break
-                    lits.extend(parsed)
-                if ok and lits:
-                    seen_ids.add(qid)
-                    extracted.append({
-                        "id": qid,
-                        "title": meta.get("title", qid),
-                        "kind": "existence",
-                        "facts": [[p, v] for p, v in lits],
-                        "carrier": None,
-                        "counterexample": False,
-                        "necessary_only": False,
-                        "resolved": resolved,
-                        "domain": meta.get("domain", ""),
-                        "tier": meta.get("tier", ""),
-                    })
-                    continue
-
-        # 2. Single-space universal: `∀ (X : Type) [TopologicalSpace X] ..., H1 → ... → (C1 ∨ C2)`
-        m_all = re.match(
-            r"^∀\s*\((\w+)\s*:\s*Type(?:\s*0|\.\{0\})?\)\s*[\[\(](?:_\s*:\s*)?TopologicalSpace\s+\1[\]\)]\s*((?:\[[^\]]+\]\s*)*),\s*(.*)$",
-            b,
-        )
+                var_re = re.compile(rf"\b{re.escape(var)}\b")
+                shapes.append((qid, meta, "exists", [atom(part, var_re) for part in rest.split("∧")]))
+            continue
+        m_all = _FORALL_SHAPE_RE.match(b)
         if m_all:
             var, inst_binders, rest = m_all.group(1), m_all.group(2), m_all.group(3)
             if not any(tok in rest for tok in ("∀", "∃")):
                 arrows = [seg.strip() for seg in rest.split("→")]
-                if len(arrows) >= 2:
-                    ce_lits: list[tuple[str, bool]] = []
-                    ok = True
-                    for ib in re.findall(r"\[([^\]]+)\]", inst_binders):
-                        parsed = parse_atom(ib, var)
-                        if parsed is None:
-                            ok = False
-                            break
-                        ce_lits.extend(parsed)
-                    if ok:
-                        for seg in arrows[:-1]:
-                            if "∨" in seg:
-                                ok = False
-                                break
-                            for sub in seg.split("∧"):
-                                parsed = parse_atom(sub, var)
-                                if parsed is None:
-                                    ok = False
-                                    break
-                                ce_lits.extend(parsed)
-                            if not ok:
-                                break
-                    if ok:
-                        # Conclusion may be a disjunction `C1 ∨ C2`: counterexample needs `¬C1 ∧ ¬C2`.
-                        for disj in arrows[-1].split("∨"):
-                            parsed = parse_atom(disj, var)
-                            if parsed is None or len(parsed) != 1:
-                                ok = False
-                                break
-                            p, v = parsed[0]
-                            ce_lits.append((p, not v))
-                    if ok and ce_lits:
-                        seen_ids.add(qid)
-                        extracted.append({
-                            "id": qid,
-                            "title": meta.get("title", qid),
-                            "kind": "existence",
-                            "facts": [[p, v] for p, v in ce_lits],
-                            "carrier": None,
-                            "counterexample": True,
-                            "necessary_only": False,
-                            "resolved": resolved,
-                            "domain": meta.get("domain", ""),
-                            "tier": meta.get("tier", ""),
-                        })
-                        continue
-
-        # 3. Ground cell: `[¬] PropHead SpaceType`
+                # (a disjunction among the hypotheses is not read)
+                if len(arrows) >= 2 and not any("∨" in seg for seg in arrows[:-1]):
+                    var_re = re.compile(rf"\b{re.escape(var)}\b")
+                    hyps = [atom(ib, var_re) for ib in _INSTANCE_BINDER_RE.findall(inst_binders)]
+                    hyps += [atom(sub, var_re) for seg in arrows[:-1] for sub in seg.split("∧")]
+                    shapes.append((qid, meta, "forall", hyps,
+                                   [atom(disj, var_re) for disj in arrows[-1].split("∨")]))
+            continue
         if not b.startswith(("∀", "∃", "let")):
             neg = False
             s = b.strip("() ")
@@ -473,31 +578,101 @@ def _extract_catalogue_profiles(
                 s = s[1:].strip("() ")
             parts = s.split(None, 1)
             if len(parts) == 2:
-                phead, sexp = parts[0], parts[1].strip("() ")
-                prop_id = head_to_prop.get(phead)
-                space_id = space_by_lean.get(sexp)
-                if prop_id and space_id:
-                    seen_ids.add(qid)
-                    extracted.append({
-                        "id": qid,
-                        "title": meta.get("title", qid),
-                        "kind": "cell",
-                        "facts": [[prop_id, not neg]],
-                        "carrier": space_id,
-                        "counterexample": False,
-                        "necessary_only": False,
-                        "resolved": resolved,
-                        "domain": meta.get("domain", ""),
-                        "tier": meta.get("tier", ""),
-                    })
+                shapes.append((qid, meta, "cell", neg, parts[0], parts[1].strip("() ")))
+    return shapes
 
+
+def _extract_profiles(
+    shapes: list[tuple],
+    taken: set[str],
+    lean_to_lits: dict[str, list[tuple[str, bool]]],
+    head_to_prop: dict[str, str],
+    space_by_lean: dict[str, str],
+) -> list[dict[str, Any]]:
+    """The profiles of :func:`_extract_catalogue_profiles`, from the shapes of the catalogue's
+    statements and the tables it makes of a content (``taken``: the ids that already have a
+    profile; the resolved problems are not left out here)."""
+
+    def literals(atoms: list[_Atom]) -> list[tuple[str, bool]] | None:
+        lits: list[tuple[str, bool]] = []
+        for sx, inner in atoms:
+            # Check exact match FIRST (important for properties like `dispersion-free` whose
+            # Lean is `¬ HasDispersionPoint X`!).
+            parsed = lean_to_lits.get(sx)
+            if parsed is None:
+                if inner is None:
+                    return None
+                negated = lean_to_lits.get(inner)
+                if negated is None or len(negated) != 1:
+                    return None
+                parsed = [(negated[0][0], not negated[0][1])]
+            lits.extend(parsed)
+        return lits
+
+    extracted: list[dict[str, Any]] = []
+    for shape in shapes:
+        qid, meta, kind = shape[0], shape[1], shape[2]
+        if qid in taken:
+            continue
+        carrier = None
+        counterexample = False
+        if kind == "exists":
+            # 1. Single-space existential
+            lits = literals(shape[3])
+            if not lits:
+                continue
+            facts = [[p, v] for p, v in lits]
+        elif kind == "forall":
+            # 2. Single-space universal: a counterexample has the hypotheses and, of a
+            # conclusion `C1 ∨ C2`, `¬C1 ∧ ¬C2`.
+            lits = literals(shape[3])
+            if lits is None:
+                continue
+            facts = [[p, v] for p, v in lits]
+            ok = True
+            for one in shape[4]:
+                parsed = literals([one])
+                if parsed is None or len(parsed) != 1:
+                    ok = False
+                    break
+                facts.append([parsed[0][0], not parsed[0][1]])
+            if not ok or not facts:
+                continue
+            counterexample = True
+        else:
+            # 3. Ground cell
+            prop_id = head_to_prop.get(shape[4])
+            carrier = space_by_lean.get(shape[5])
+            if not prop_id or not carrier:
+                continue
+            facts = [[prop_id, not shape[3]]]
+        extracted.append({
+            "id": qid,
+            "title": meta.get("title", qid),
+            "kind": "cell" if kind == "cell" else "existence",
+            "facts": facts,
+            "carrier": carrier,
+            "counterexample": counterexample,
+            "necessary_only": False,
+            "resolved": None,
+            "domain": meta.get("domain", ""),
+            "tier": meta.get("tier", ""),
+        })
     return extracted
 
 
 def _load_checked_links_from_lean() -> list[dict[str, Any]]:
+    """The links between open problems proved in ``OpenProblems/Links.lean`` (read again only
+    when that file has changed)."""
     links_path = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "Links.lean"
-    if not links_path.exists():
+    try:
+        st = links_path.stat()
+    except OSError:
         return []
+    signature = (str(links_path), st.st_mtime_ns, st.st_size)
+    known = _READ.get("links")
+    if known is not None and known[0] == signature:
+        return [dict(link) for link in known[1]]
     out: list[dict[str, Any]] = []
     link_re = re.compile(r"^\s*(?:public\s+)?theorem\s+(implies|incompatible|exhaustive)([0-9]+)_([0-9]+)\b")
     for line in links_path.read_text(encoding="utf-8").splitlines():
@@ -513,7 +688,8 @@ def _load_checked_links_from_lean() -> list[dict[str, Any]]:
             out.append({"from": "~" + a, "to": b, "proof": proof})
         elif kind == "incompatible":
             out.append({"from": a, "to": "~" + b, "proof": proof})
-    return out
+    _READ["links"] = (signature, out)
+    return [dict(link) for link in out]
 
 
 def _load_open_problems_for_kb(content: Content) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -556,14 +732,7 @@ def _load_open_problems_for_kb(content: Content) -> tuple[list[dict[str, Any]], 
 
     snapshot_path = REPO_ROOT / "work" / "theory" / "snapshot.json"
     catalogue_path = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
-    meta_by_id: dict[str, dict[str, Any]] = {}
-    if catalogue_path.exists():
-        try:
-            cat = json.loads(catalogue_path.read_text(encoding="utf-8"))
-            for item in cat.get("problems", ()):
-                meta_by_id[item["id"]] = item
-        except Exception:
-            pass
+    meta_by_id = _catalogue_meta(catalogue_path)
 
     if snapshot_path.exists():
         try:
@@ -615,8 +784,38 @@ def _load_open_problems_for_kb(content: Content) -> tuple[list[dict[str, Any]], 
     return problems, links
 
 
-def _make_mod_resolver():
-    decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+class _DeclModules:
+    """The modules of each declaration, read from the Rust-held index (as much of the mapping
+    of ``_hand_written_index`` as the compilation asks: ``get``)."""
+
+    __slots__ = ("_index",)
+
+    def __init__(self, index: Any) -> None:
+        self._index = index
+
+    def get(self, decl: str, default: Any = None) -> Any:
+        mods = self._index.mods(decl)
+        return default if mods is None else mods
+
+
+class _DeclSignatures:
+    """The signatures of the theorems of the Rust-held index, by ``(module, declaration)``."""
+
+    __slots__ = ("_index",)
+
+    def __init__(self, index: Any) -> None:
+        self._index = index
+
+    def __bool__(self) -> bool:
+        return True
+
+    def get(self, key: tuple[str, str], default: Any = None) -> Any:
+        sig = self._index.sig(*key)
+        return default if sig is None else sig
+
+
+def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
+    """The reference for ``LeanIndex.resolve``: the modules a Lean expression needs."""
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
         selected: set[str] = {m for m in extra if m}
@@ -636,33 +835,97 @@ def _make_mod_resolver():
                 selected.update(space_ext[mod])
         return sorted(selected)
 
-    return resolve, decl_to_mods
+    return resolve
+
+
+def _make_mod_resolver():
+    """``(resolve, decl_to_mods)``: the function giving the modules a Lean expression needs, and
+    the modules of each declaration (asked by ``get``).
+
+    Both read the index the Rust kernel holds (:func:`.content_lean.native_index`), which
+    answers without the Python tables being made; where it is not available, or for a text it
+    leaves to Python (a letter of another script directly before a name), the tables of
+    ``_hand_written_index`` are read by the reference above."""
+    from .content_lean import native_index
+
+    index = native_index(LEAN_DIR)
+    if index is None:
+        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+        return _python_mod_resolver(decl_to_mods, space_ext), decl_to_mods
+    reference: list[Any] = []
+    native = index.resolve
+
+    def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+        found = native(text, extra)
+        if found is None:
+            if not reference:
+                decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                reference.append(_python_mod_resolver(decl_to_mods, space_ext))
+            found = reference[0](text, extra)
+        return found
+
+    return resolve, _DeclModules(index)
 
 
 _LEAN_DECL_START_RE = re.compile(
     r"^(?:@\[.*?\]\s*)*(?:(?:public|private|protected|noncomputable|scoped|local)\s+)*"
     r"(?:theorem|lemma)\s+([A-Za-z0-9_.']+)(.*)$"
 )
-_FILE_TEXT_CACHE: dict[Path, list[str]] = {}
 
 
-def _extract_exact_decl_sig(mod: str, full_decl: str) -> str | None:
+def _decl_sigs() -> Any:
+    """The pre-indexed signatures of the hand-written library (checking that the index is
+    current walks the library, so a loop over declarations takes them once)."""
+    from .content_lean import _hand_written_decl_sigs, native_index
+
+    index = native_index(LEAN_DIR)
+    if index is not None:
+        return _DeclSignatures(index)
+    return _hand_written_decl_sigs(LEAN_DIR)
+
+
+def _extract_exact_decl_sig(mod: str, full_decl: str,
+                            sigs: Any = None) -> str | None:
     """Return the normalized signature text (between declaration name and `:=`/`where`)
-    for the exact namespace-qualified Lean theorem `full_decl` in module `mod`."""
-    from .content_lean import _hand_written_decl_sigs
-
-    sigs = _hand_written_decl_sigs(LEAN_DIR)
+    for the exact namespace-qualified Lean theorem `full_decl` in module `mod` (``sigs``:
+    :func:`_decl_sigs`, when the caller has them)."""
+    if sigs is None:
+        sigs = _decl_sigs()
     if sigs:
         hit = sigs.get((mod, full_decl))
         if hit is not None:
             return hit
     path = LEAN_DIR.joinpath(*mod.split(".")).with_suffix(".lean")
-    if not path.exists():
+    try:
+        st = path.stat()
+    except OSError:
         return None
-    lines = _FILE_TEXT_CACHE.get(path)
-    if lines is None:
-        lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
-        _FILE_TEXT_CACHE[path] = lines
+    # (a declaration that is not indexed is looked for by the patterns below, once for a file
+    # as it is: the two discoveries ask for the same declarations, and so does every compilation)
+    stamp = (st.st_mtime_ns, st.st_size)
+    known = _SIG_SCANS.get((mod, full_decl))
+    if known is not None and known[0] == stamp:
+        return known[1]
+    found = _scan_exact_decl_sig(path, full_decl)
+    if len(_SIG_SCANS) >= 4096:
+        _SIG_SCANS.clear()
+    _SIG_SCANS[mod, full_decl] = (stamp, found)
+    return found
+
+
+#: what :func:`_scan_exact_decl_sig` found for (module, declaration), with the file's time and size
+_SIG_SCANS: dict[tuple[str, str], tuple[tuple[int, int], str | None]] = {}
+
+
+def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
+    """The signature of the theorem ``full_decl`` as the lines of the file ``path`` declare it."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    # (a declaration found below is a line "theorem <name>" whose name ends with the last part
+    # of ``full_decl``: most files asked about have no such line)
+    last = re.escape(full_decl.rsplit(".", 1)[-1])
+    if not re.search(rf"(?:theorem|lemma)\s+(?:[A-Za-z0-9_.']*\.)?{last}(?![A-Za-z0-9_.'])", text):
+        return None
+    lines = text.splitlines()
 
     stack: list[tuple[str, str | None]] = []
     n = len(lines)
@@ -792,6 +1055,7 @@ def _merge_discovered_relational_transfers(
     out = list(base_transfers)
     seen = {sig_key(tr) for tr in out}
 
+    decl_sigs = _decl_sigs()
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -800,7 +1064,7 @@ def _merge_discovered_relational_transfers(
         if not mods:
             continue
         mod = sorted(mods)[0]
-        sig = _extract_exact_decl_sig(mod, decl)
+        sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
             continue
         split = _split_top_level_colon(sig)
@@ -1126,6 +1390,7 @@ def _discover_operator_relations(
                 op_by_head[full_h] = (oid, full_h)
                 op_by_head[full_h.split(".")[-1]] = (oid, full_h)
 
+    decl_sigs = _decl_sigs()
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -1134,7 +1399,7 @@ def _discover_operator_relations(
         if not mods:
             continue
         mod = sorted(mods)[0]
-        sig = _extract_exact_decl_sig(mod, decl)
+        sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
             continue
         split = _split_top_level_colon(sig)
@@ -1412,6 +1677,7 @@ def _universal_relations(content: Content) -> list[dict[str, Any]]:
     return out
 
 
+@one_module_listing()
 def compile_kb(
     content: Content | None = None,
     *,
@@ -1582,6 +1848,13 @@ def compile_kb(
 
     prop_index = {p["id"]: i for i, p in enumerate(properties)}
     cardinal_computations = card_mod.read_computations(content)
+    # the loop over each row's derivations, in the kernel (the reference is below)
+    row_props = None
+    if not kb_reference():
+        try:
+            from ._query import kb_row_props as row_props
+        except ImportError:
+            pass
 
     spaces = []
     for sid, sp in content.spaces.items():
@@ -1600,11 +1873,14 @@ def compile_kb(
         sp_lean_text_parts = [sp.lean.get("type", "") if sp.lean else ""]
 
         if row is not None:
-            for pid, deriv in row.derivations.items():
-                if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
-                    pi = prop_index.get(pid)
-                    if pi is not None:
-                        (pos_props if deriv.value else neg_props).append(pi)
+            if row_props is not None:
+                pos_props, neg_props = row_props(row.derivations, prop_index, allowed_statuses)
+            else:
+                for pid, deriv in row.derivations.items():
+                    if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
+                        pi = prop_index.get(pid)
+                        if pi is not None:
+                            (pos_props if deriv.value else neg_props).append(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
         for pid, val_rec in sp.values.items():
@@ -1930,10 +2206,25 @@ def compile_kb(
         "problem_links": problem_links,
     }
     digest = hashlib.sha256(
-        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        _json_text(payload, sort_keys=True, ensure_ascii=True).encode("utf-8")
     ).hexdigest()[:16]
     payload["fingerprint"] = digest
     return payload
+
+
+def _json_text(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:
+    """``json.dumps(payload, separators=(",", ":"), ...)``: the same text, written by the Rust
+    kernel where it is there (it declines a value of a kind it does not write as ``json`` does)."""
+    if not kb_reference():
+        try:
+            from ._query import json_dumps
+        except ImportError:
+            pass
+        else:
+            text = json_dumps(payload, sort_keys=sort_keys, ensure_ascii=ensure_ascii, compact=True)
+            if text is not None:
+                return text
+    return json.dumps(payload, sort_keys=sort_keys, separators=(",", ":"), ensure_ascii=ensure_ascii)
 
 
 def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
@@ -1987,13 +2278,13 @@ def compile_kb_json(
         except OSError:
             cache_path = None
 
-    raw = json.dumps(
+    raw = _json_text(
         compile_kb(
             content,
             lean_only=lean_only,
             include_open_problems=include_open_problems,
         ),
-        separators=(",", ":"),
+        sort_keys=False,
         ensure_ascii=False,
     )
     if cache_path is not None:

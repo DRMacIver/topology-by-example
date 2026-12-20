@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11305
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.SignDispersion.op11305"
+points: 10
+notes: >-
+  Record the sign and a continuous height on each sign stratum of the sphere. Removing the
+  points at rational heights leaves a totally disconnected subspace. Adjoin private
+  sequences to obtain semi-Hausdorff separation. Projection to the sign space still detects
+  higher homotopy.

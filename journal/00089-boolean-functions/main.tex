@@ -1,0 +1,672 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\B}{\mathbf{2}}
+\newcommand{\CX}{C_p(X,\B)}
+\newcommand{\FU}{Fr\'echet--Urysohn}
+\newcommand{\VC}{\mathcal V}
+\newcommand{\UC}{\mathcal U}
+\title[Sequential spaces of two-valued functions]{Sequential spaces of two-valued functions\\
+and their countable powers}
+\author[GPT-6 et al.]{GPT-6\\{\normalfont\footnotesize
+with supporting work by GPT-6.2 Astra, Claude Fable 5.2 and Claude Opus}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+If the space of continuous two-valued functions on $X$ is sequential
+in the topology of pointwise convergence, then it is Fr\'echet--Urysohn
+and so is every countable power. This answers both questions of
+Gabriyelyan and Osipov for arbitrary domains. The proof combines local
+choices of subsequences along one branch of a countable tree. More
+generally, sequentiality for a single nontrivial $T_1$ target gives
+simultaneous approximation in countable products of pointwise spaces
+with developable targets, provided the domain or all the latter targets
+have clopen bases. From any sequence of sets with a common closure
+point one can select one member of each, in order, converging to that
+point. For a nonempty domain and a nontrivial $T_1$ target, uncountable
+powers fail even to have countable tightness.
+\end{abstract}
+\JournalMasthead{TBE-J-00089}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. David R. MacIver directed
+the tree proof, formal solutions and extensions by GPT-6. Lucas Wiman
+directed the audit by GPT-6.2 Astra and Claude that identified the cube
+example, and the earlier selection and group arguments by Claude Fable 5.2 and
+Claude Opus. The audit did not specify the Claude versions.
+The mathematics is formalised in Lean~4. Neither human contributor was
+involved in authoring this paper.
+\href{https://topologybyexample.com/journal/00089/}{Article page and citation}.
+CC BY 4.0.}
+
+\section{Which limit does sequentiality give?}
+
+Write $C_p(X,Y)$ for the continuous maps from $X$ to $Y$ with the subspace
+topology from $Y^X$. We use $\B=\{0,1\}$ with the discrete topology.
+Convergence in $\CX$ means eventual agreement at each point. Basic
+neighbourhoods prescribe agreement on finitely many points.
+
+In a \emph{sequential} space every nonclosed set contains a sequence
+converging to some point outside it. In a \emph{\FU} space one can
+prescribe the limit to be any point in the closure. We call the space
+\emph{strictly \FU} if, given $f\in\bigcap_{n\in\N}\cl{A_n}$, we can
+choose $f_n\in A_n$ with $f_n\to f$. Here $\N$ starts at zero. Taking
+$A_n=A$ shows that strict selection implies the ordinary property, which
+in turn implies sequentiality.
+
+\begin{theorem}\label{main}
+For any space $X$, if $\CX$ is sequential, then $\CX$ and all its
+countable powers are strictly \FU. If $X$ is nonempty, no uncountable
+power is sequential.
+\end{theorem}
+
+Gabriyelyan and Osipov \cite[Problem~3.11]{GO} ask whether sequentiality
+of $\CX$ implies the \FU{} property, and whether it implies sequentiality
+of $(\CX)^{\N}$. They consider zero-dimensional $T_1$ spaces, including
+the metric case, and conjecture negative answers. Both answers are
+affirmative. Their Corollary~3.6 already gives the countable power
+implication starting from the \FU{} property on such domains. The point
+here is how to reach a \emph{specified} limit. We first obtain limits
+with no control over their values except on a prescribed finite set.
+The clopen sets on which those limits take the right value then guide
+a single choice of subsequences.
+
+We use \emph{zero-dimensional} to mean having a clopen base. We impose
+no separation convention. A \emph{development} of $Z$ is a sequence of
+open covers such that, at each $z\in Z$, the stars of $z$ form a
+neighbourhood base. The star is the union of the members containing $z$.
+A space with a development is \emph{developable}. For a metric space
+take covers by balls of radius $1/(n+1)$. The star at a point lies in
+the ball of twice that radius about the point.
+
+\begin{theorem}\label{transfer}
+Suppose $C_p(X,Y)$ is sequential for some $T_1$ space $Y$ with at least
+two points. Let $(Z_i)_{i\in I}$ be a countable family of developable
+spaces. If $X$ is zero-dimensional or every $Z_i$ is zero-dimensional,
+then $\prod_{i\in I} C_p(X,Z_i)$ is strictly \FU.
+\end{theorem}
+
+Our starting question also occurs as \TbeOp{1473}, catalogued under
+V.~V. Tkachuk \cite[Open Problems]{Tkachuk}, 4.8.5. Its companion
+\TbeOp{1110} asks for the same conclusion from the $k$-space property.
+We use the catalogue formulations on zero-dimensional Tychonoff spaces.
+We have not verified the wording of the printed questions.
+Section~\ref{powers} explains why the $k$-space version fails.
+
+\section{Countable choices on a clopen base}\label{countable}
+
+Throughout Sections~\ref{countable}--\ref{tree} suppose $X$ has a clopen
+base and $\CX$ is sequential. Say that a family of subsets of $X$
+\emph{covers the finite sets} if each finite subset of $X$ is contained
+in one member. We include the empty set among the finite sets.
+An open $\omega$-cover is such a family of open sets with $X$ excluded.
+
+\begin{lemma}\label{thin}
+Every family of open sets covering the finite sets has a countable
+subfamily doing so. In particular $X$ is Lindel\"of.
+\end{lemma}
+
+\begin{proof}
+Recall that countable tightness means that every point of the closure
+of a set $A$ lies in the closure of some countable subset of $A$.
+Sequentiality implies this. The union of the closures of countable
+subsets of $A$ is sequentially closed, since for a sequence in the
+union we can unite the countably many witnessing sets. Hence this
+union is closed and contains $\cl A$.
+
+If the family contains $X$, keep that member. Otherwise let $\UC$ be
+the given open $\omega$-cover. Consider continuous functions equal to
+zero outside some $U\in\UC$. The constant one lies in their closure.
+Indeed for a finite $F\subseteq U$ take a finite union of clopens
+containing $F$ and contained in $U$, and use its characteristic function.
+Keep countably many functions still having one in their closure, and
+a witnessing $U$ for each. For each finite $F$ one of the retained
+functions is one throughout $F$, so its witness contains $F$.
+Apply this result to finite unions from any open cover and collect
+the sets used to form the retained unions.
+\end{proof}
+
+\begin{lemma}\label{easy}
+If every decreasing sequence of clopens has open intersection, then
+$\CX$ is \FU.
+\end{lemma}
+
+\begin{proof}
+For $f\in\cl A$ take a countable $B\subseteq A$ with $f\in\cl B$.
+Partition $X$ by agreement of the values of all functions in
+$B\cup\{f\}$. Each class is an intersection of a decreasing sequence
+of clopen sets, by testing successively longer finite lists of values.
+It is open. By \cref{thin} the partition is countable. Choose one
+representative per class. In the countable product of copies of $\B$
+on these representatives, the restriction of $f$ lies in the closure
+of the restrictions of $B$. First countability gives a sequence from
+$B$ converging there to $f$. It converges on all of $X$ since all these
+functions are constant on each class.
+\end{proof}
+
+For the rest of the argument on $X$ through Section~\ref{tree} fix
+decreasing clopens $U_n$ with nonopen intersection $P$, and fix
+$p\in P\setminus\Int P$. Put
+\[
+                         E_n=U_n\setminus P .
+\]
+Every neighbourhood of $p$ meets each $E_n$, since its intersection
+with $U_n$ is still a neighbourhood of $p$. Each point belongs to only
+finitely many $E_n$. We use both facts twice.
+
+\section{Two uses of a limit outside a set}\label{local}
+
+\begin{lemma}\label{near}
+Let $W_{n,m}$ be clopen sets such that each row covers the finite sets.
+For each $x\in X$ there are a clopen neighbourhood $H$ of $x$ and
+indices $a_k\ge k$, $b_k$ such that every $y\in H$ belongs to
+$W_{a_k,b_k}$ for all sufficiently large $k$.
+\end{lemma}
+
+\begin{proof}
+Replace each entry missing $p$ or $x$ by an entry in its row containing
+both. Write $W'_{n,m}$ for the resulting array. Each row still covers
+the finite sets, since we can add $p,x$ to the finite set first.
+Choose $r_n$ with $U_n\setminus U_{r_n}$ nonempty, possible since $E_n$
+is nonempty. Let $v_{n,m}$ be the characteristic function of
+\[
+                  W'_{n,m}\setminus (U_n\setminus U_{r_n+m}).
+\]
+Each function is continuous, equals one at $p$ and vanishes somewhere.
+Once $n$ is large enough that $x\notin E_n$, the functions in that row
+are also one at $x$. Use only this tail of rows.
+
+Each row is closed in $\CX$. A point $g$ of its closure is one at $p$.
+By continuity it is one at some $y\in E_n$. For all sufficiently large
+$m$ we have $y\in U_n\setminus U_{r_n+m}$. The neighbourhood prescribing
+one at $y$ thus meets the row in a finite set. That finite set is closed
+and has $g$ in its closure.
+
+The union of the retained rows has the constant one in its closure.
+Given a finite set, choose a retained $n$ so large that $E_n$ misses
+it, then $m$ so that $W'_{n,m}$ contains it. The change occurs only in
+$E_n$. But one is outside the union. By sequentiality some sequence
+in the union converges to a function $g$ outside it. Its row indices
+tend to infinity, since every finite union of rows is closed. Pass to a
+subsequence with the $k$th row index at least $k$. Now $H=g^{-1}(1)$
+is a clopen neighbourhood of $x$. At every point of $H$ the selected
+functions are eventually one. Reading the selected sets in the original
+rows gives the conclusion.
+\end{proof}
+
+\begin{lemma}\label{rules}
+Let $(V_{i,m})_{i,m\in\N}$ be clopen sets with each row covering the
+finite sets. There are functions $a_d:\N^2\to\N$, $d\in\N$, such that
+for each $x$ some $d$ satisfies
+\[
+             x\in\bigcap_{i\le k}V_{i,a_d(k,i)}
+             \qquad\text{for all sufficiently large } k.
+\]
+\end{lemma}
+
+\begin{proof}
+For row $n$ list all intersections $\bigcap_{i\le n}V_{i,m_i}$ as the
+tuple of indices varies. These clopen sets cover the finite sets,
+by choosing each $m_i$ separately. Apply \cref{near} to this array.
+On the resulting neighbourhood of $x$ we have a sequence of choices
+working eventually at each point. At step $k$ the chosen tuple comes
+from a row of index at least $k$. Retain just the entries $i\le k$,
+giving the values of one rule there. Fill the unused positions
+arbitrarily. Use \cref{thin} to choose a countable subcover by these
+neighbourhoods and list the associated rules, repeating if necessary.
+\end{proof}
+
+The second use of sequentiality starts with an array of functions
+whose rows already converge. What matters here is to find a convergent
+sequence visiting successively later rows. Its limit will serve to
+mark a clopen set.
+
+\begin{lemma}\label{escape}
+Suppose $u_{n,m}\to g_n$ in $\CX$ as $m\to\infty$ and $g_n\to f$
+in $\CX$. Some $u_{a_k,b_k}$ converge in $\CX$, with $a_k\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Set $c_n=1-g_n(p)$ and change $u_{n,m}$ to the constant $c_n$ on
+$U_n\setminus U_m$, leaving it unchanged elsewhere. The new maps
+$v_{n,m}$ are continuous. In $\B^X$ row $n$ now converges to
+\[
+ z_n(x)=
+ \begin{cases}
+ c_n& x\in E_n,\\
+ g_n(x)& x\notin E_n .
+ \end{cases}
+\]
+Since $p\in\cl{E_n}$ and $z_n(p)\ne c_n$, the limit is discontinuous.
+In particular $z_n\ne f$. Discard an initial segment of each row so
+that none of the remaining terms is $f$. This is possible because
+$\B^X$ is Hausdorff. Each remaining row is closed in $\CX$, since
+adjoining its limit gives a compact and hence closed set in $\B^X$.
+
+The closure in $\B^X$ of the union of the rows contains every $z_n$.
+At any fixed $x$, eventually $z_n(x)=g_n(x)$, so $z_n\to f$. Thus
+$f$ is in the closure of the union in $\CX$, but outside the union.
+By sequentiality some $v_{a_k,b_k}$ converge to a continuous function
+outside the union. Once again, finite unions of rows are closed, so
+$a_k\to\infty$. For each $x$ the modifications eventually leave $x$
+untouched. Thus the corresponding $u_{a_k,b_k}$ have the same limit.
+\end{proof}
+
+\begin{lemma}\label{further}
+Let $W_{i,m}$ be clopen, with each point eventually outside each
+fixed row as $m\to\infty$. Given a strictly increasing list $M$ of
+columns and a finite set $F\subseteq X$, there are a clopen $H\supseteq F$
+and a subsequence $L$ of $M$ such that for each $x\in H$,
+\begin{equation}\label{bound}
+             x\notin\bigcup_{i\le k} W_{i,L(k)}
+             \qquad\text{for all sufficiently large } k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $V_{n,j}=\bigcup_{i\le n} W_{i,M(j)}$. For fixed $n$ every point
+is eventually outside $V_{n,j}$, so choose $r_n\ge n$ with
+$V_{n,j}\cap F=\varnothing$ for $j\ge r_n$. Apply \cref{escape} to the
+characteristic functions of $V_{n,r_n+m}$, whose rows converge to zero.
+We obtain a sequence of characteristic functions of $V_{a_k,j_k}$
+converging to some $g\in\CX$, where $j_k\ge a_k\to\infty$. Passing
+to a subsequence makes $j_k$ strictly increasing and $a_k\ge k$.
+Then $H=g^{-1}(0)$ contains $F$ and every point of $H$ is eventually
+outside $V_{a_k,j_k}$. Take $L(k)=M(j_k)$.
+\end{proof}
+
+\section{A branch through the subsequences}\label{tree}
+
+\begin{lemma}\label{diag}
+For an array as in \cref{further} there is a function $b:\N\to\N$
+such that every $x\in X$ is eventually outside $W_{k,b(k)}$.
+\end{lemma}
+
+\begin{proof}
+Start with the increasing list of all columns. At a node bearing
+a list $M$, take the pairs $(H,L)$ of \cref{further} as $F$ varies.
+By \cref{thin} keep a countable list of pairs whose clopens still
+cover the finite sets. Use repetitions if necessary. Each pair gives
+a child bearing the list $L$, with the edge labelled by $H$.
+This defines a tree with nodes indexed by finite strings of naturals.
+
+Number the nodes by natural numbers and let $V_{i,m}$ label the
+edge to child $m$ of node $i$. Apply \cref{rules}. A rule $d$, used
+at stage $k$, specifies a child simultaneously for each node with
+number at most $k$. Each $x$ has a rule for which all these choices
+eventually have labels containing $x$.
+
+Follow one branch. At depth $t$ use rule $d_t$, where every rule
+occurs infinitely often. If the current node has number $i$, use
+stage $k=\max(t,i)$ and proceed to child $a_{d_t}(k,i)$. The edge
+labels along this branch cover $X$. Indeed, for each $x$ its rule
+is used at arbitrarily late stages.
+
+Let $M_t$ denote the list at depth $t$, and set $b(k)=M_{k+1}(k)$.
+Fix $x$ and an edge from depth $t$ to depth $t+1$ whose label contains
+$x$. For every $k\ge t$, $b(k)$ occurs in $M_{t+1}$ at a position
+$\ell\ge k$, since passage to a subsequence can only increase the
+original index of the $k$th term. For large $k$, \eqref{bound} for
+$M_{t+1}$ at position $\ell$ excludes every row through $\ell$,
+in particular row $k$.
+\end{proof}
+
+\begin{proposition}\label{bool}
+On a zero-dimensional domain, if $\CX$ is sequential, it is \FU.
+\end{proposition}
+
+\begin{proof}
+After \cref{easy} we may assume the decreasing clopens used above exist.
+For $A\subseteq\CX$ let $S$ be the set of limits of sequences from $A$.
+If $g_i\in S$ and $g_i\to f$, choose $u_{i,m}\in A$ with $u_{i,m}\to g_i$
+in row $i$. Apply \cref{diag} to the clopen disagreement sets
+\[
+                       W_{i,m}=\{x:u_{i,m}(x)\ne g_i(x)\}.
+\]
+They satisfy its hypothesis by pointwise convergence into the discrete
+pair. Then $u_{i,b(i)}(x)=g_i(x)$ eventually at each $x$, so
+$u_{i,b(i)}\to f$. Thus $S$ is sequentially closed, hence closed.
+Since $A\subseteq S$, every point of $\cl A$ is the desired limit.
+\end{proof}
+
+\section{From clopens to open covers}\label{covers}
+
+We now allow arbitrary spaces. Write $X_c$ for the set $X$ with the
+topology generated by its clopens. They form a clopen base for $X_c$.
+Whenever $X$ or $Z$ is zero-dimensional we have, with equality of
+topologies,
+\begin{equation}\label{same}
+                  C_p(X,Z)=C_p(X_c,Z).
+\end{equation}
+Indeed $X=X_c$ if $X$ has a clopen base. If $Z$ has one, a continuous
+map from $X$ pulls its members back to clopens and so is continuous
+on $X_c$. The reverse follows since $X_c$ has a coarser topology.
+Both function spaces have the topology induced by $Z^X$. Taking
+$Z=\B$ extends \cref{bool} to every $X$.
+
+An open $\gamma$-cover is an infinite family of proper open sets such
+that each point belongs to all but finitely many members. Say that a
+space has the \emph{$\gamma$-property} if every open $\omega$-cover
+contains a $\gamma$-cover. This is the covering condition of Gerlits
+and Nagy \cite{GN}. For background on the sequential question for
+real functions see also Pytkeev \cite{Pytkeev}. For metrizable targets
+and more general topologies on the functions see
+\cite[Theorems~3.3 and~3.4]{GO}.
+
+\begin{lemma}\label{detect}
+If $C_p(X,Y)$ is sequential for a nontrivial $T_1$ space $Y$, then
+$X_c$ has the $\gamma$-property.
+\end{lemma}
+
+\begin{proof}
+Any pair of distinct points of $Y$ forms a closed discrete subspace.
+Composition with its inclusion identifies $\CX$ with the closed
+subspace of $C_p(X,Y)$ of maps taking values in the pair. Indeed,
+the range restriction is closed at each evaluation and the two
+pointwise topologies agree by the subspace topology on the pair.
+A closed subspace of a sequential space is sequential, since a
+sequence from a subset escaping that subset has its limit in the
+closed subspace. Thus $C_p(X_c,\B)$ is sequential, hence \FU{}
+by \cref{bool}.
+
+Let $\UC$ be an open $\omega$-cover of $X_c$. As in \cref{thin},
+the constant one lies in the closure of the functions zero off some
+member. Take a sequence converging to one and choose witnessing
+members $U_n$ for its terms. Each point eventually belongs to $U_n$.
+A proper set cannot occur infinitely often, since it misses a point.
+Thus the range is infinite and is a $\gamma$-subcover.
+\end{proof}
+
+The $\gamma$-property passes to every continuous image, with no
+separation assumption. Indeed, let $f:X\to W$ be a continuous
+surjection and pull an open $\omega$-cover of $W$ back to $X$.
+The inverse images are proper, and to cover a finite set it suffices
+to cover its image. If $X$ has the $\gamma$-property, choose a
+$\gamma$-subcover upstairs. The corresponding sets downstairs are
+infinitely many, and only finitely many omit a given $w$, as one
+sees by testing any point of $f^{-1}(w)$.
+
+The next step distinguishes a family of sets from a sequence carrying
+labels. If a set occurs infinitely often, omitting just that one set
+from a family can remove infinitely many terms from a sequence.
+
+\begin{lemma}\label{indexed}
+Suppose $X$ has the $\gamma$-property. In each row $n$ let
+$(U_{n,i})_{i\in I_n}$ be open sets covering the finite sets.
+There are $i_n\in I_n$ such that every point of $X$ belongs to
+$U_{n,i_n}$ for all sufficiently large $n$. Repetitions and whole-space
+members are allowed.
+\end{lemma}
+
+\begin{proof}
+In each row repeat a label giving $X$ if there is one. Otherwise choose
+labels corresponding to a sequence of distinct members of a
+$\gamma$-subcover. This gives an array $G_{n,m}$ with each point
+eventually in every fixed row. It remains to select a column for
+each row.
+
+If every row contains $X$, take it in every row. Otherwise let $r$
+be a row consisting of proper sets. For each $k$ choose a point
+$x_k\notin G_{r,k}$. Form
+\[
+                    W_{k,m}=G_{r,k}\cap\bigcap_{n\le k}G_{n,m}.
+\]
+These are proper open sets. Given a finite set first choose $k$ so
+that $G_{r,k}$ contains it, then $m$ large enough in the first $k+1$
+rows. Hence the $W_{k,m}$ form an $\omega$-cover.
+
+Pass to a $\gamma$-subcover. Give each of its members one representing
+pair $(k,m)$. For each $k$ only finitely many members have that first
+index, since they all miss $x_k$. For row $n$ choose a member with
+first index $k\ge n$, and take its second index $m$ as the column.
+For a fixed point only finitely many members miss it. Once $n$ exceeds
+their first indices, the chosen member contains it, and so does
+$G_{n,m}$. The original label giving this set is our $i_n$.
+\end{proof}
+
+Thus the $\gamma$-property is equivalent to the selection principle
+$S_1(\Omega,\Gamma)$, which asks to choose one member from each of a
+sequence of open $\omega$-covers so that the range is a $\gamma$-cover.
+Indeed \cref{indexed} suffices by the proper-set argument in
+\cref{detect}. Conversely use a constant sequence of covers.
+The row $r$ supplies the proper open sets that force unbounded first
+indices. This avoids any need for open complements of singletons.
+
+\begin{proposition}\label{dev}
+If $X$ has the $\gamma$-property and $Z$ is developable, then
+$C_p(X,Z)$ is strictly \FU.
+\end{proposition}
+
+\begin{proof}
+Let $(\VC_k)$ be a development. Given $f\in\bigcap_n\cl{A_n}$ in
+$C_p(X,Z)$, use the elements $g\in A_n$ as labels in row $n$. Set
+\[
+ U_{n,g}=\bigcap_{k\le n}\ \bigcup_{V\in\VC_k}
+           \bigl(f^{-1}(V)\cap g^{-1}(V)\bigr).
+\]
+These sets are open. At each point of a finite set choose, for
+$k\le n$, a member of $\VC_k$ containing the value of $f$ there.
+The intersections at the finitely many points define a neighbourhood
+of $f$, so some $g\in A_n$ meets all these requirements. Its set
+$U_{n,g}$ contains the given finite set.
+
+By \cref{indexed} choose $g_n\in A_n$ with every point eventually
+in $U_{n,g_n}$. Given $x$ and a neighbourhood of $f(x)$, choose $k$
+such that the star at $f(x)$ in $\VC_k$ lies in that neighbourhood.
+Eventually $n\ge k$ and $g_n(x)$ lies in this star. Thus $g_n\to f$
+pointwise.
+\end{proof}
+
+\section{Products and the sharp exponent}\label{powers}
+
+\begin{proof}[Proof of \cref{transfer}]
+The countable product $Z=\prod_{i\in I} Z_i$ is developable. For each
+finite set of pairs $(i,k)\in I\times\N$ form a cover by intersecting
+cylinders, one for each pair, using the $k$th cover of a development
+in factor $i$. There are only countably many such tests. For a point
+and a basic neighbourhood choose one level in each restricted coordinate
+whose star lies in the required coordinate neighbourhood. In the cover
+for this finite test the star of the point lies in the given basic
+neighbourhood.
+
+By \cref{detect} the space $X_c$ has the $\gamma$-property. We have
+\[
+ \prod_i C_p(X,Z_i)=\prod_i C_p(X_c,Z_i)\cong C_p(X_c,Z).
+\]
+The equality is \eqref{same} in each factor. For the homeomorphism,
+assemble the functions as coordinates of a single map. Continuity
+of this map is equivalent to continuity of every coordinate. The
+topologies agree since both are determined by the tests at a point
+of $X_c$ and a coordinate $i$. Apply \cref{dev}. Strict selection
+transports across the homeomorphism by taking images of the sets
+and pulling back the selected terms.
+\end{proof}
+
+In particular, for a developable $T_1$ target $Y$ with at least two
+points, if either $X$ or $Y$ is zero-dimensional, we have the following
+equivalent conditions.
+\begin{enumerate}
+\item $C_p(X,Y)$ is sequential.
+\item $C_p(X,Y)$ is \FU.
+\item $C_p(X,Y)$ is strictly \FU.
+\item $X_c$ has the $\gamma$-property.
+\end{enumerate}
+Indeed (3) implies (2) and (2) implies (1). Apply \cref{detect} for
+(1) to (4). For (4) to (3), apply \cref{dev} to $X_c$ and use the
+identity $C_p(X,Y)=C_p(X_c,Y)$.
+For a target with at most one point the function space itself has
+at most one point, and so is \FU.
+
+\newpage
+\begin{proof}[Proof of \cref{main}]
+Apply \cref{transfer} with all targets equal to $\B$, including the
+single-factor case. The cover by singletons repeated at every level
+is a development.
+
+For the bound on the exponent, let $D$ be an uncountable discrete
+space and $T$ any nontrivial $T_1$ space. Then $T^D=C_p(D,T)$ lacks
+countable tightness. Indeed the proof of \cref{thin} needs only
+countable tightness of this pointwise space. Use distinct $a,b\in T$
+in place of one and zero. The maps taking value $b$ off a member of
+an open $\omega$-cover approximate the constant $a$ on each finite
+set. From a countable family still approximating that constant,
+test for values in $T\setminus\{b\}$ on finite sets. The corresponding
+cover members still cover the finite sets. This is impossible for
+the cover of $D$ by its finite subsets.
+
+When $X$ is nonempty and $Y$ is nontrivial and $T_1$, the space
+$T=C_p(X,Y)$ is $T_1$ and contains two distinct constants. Hence
+its uncountable powers lack countable tightness and cannot be sequential.
+This applies in particular to $Y=\B$.
+\end{proof}
+
+A $k$-space is a space in which a set is closed whenever its intersection
+with every compact subspace is relatively closed there. A compact
+space passes this test by taking the whole space. With $D$ as above,
+$C_p(D,\B)=\B^D$ is compact by the product theorem, yet lacks countable
+tightness. This is the counterexample to the catalogue formulation
+of Tkachuk's $k$-space question, \TbeOp{1110}. It is the two-point case
+of Choban and Dumbr\u{a}veanu \cite[Example~2.1]{CD}. Their
+Corollary~2.1 concerns a noncompact metric target on a zero-dimensional
+domain. The distinction is already visible on discrete domains.
+
+\section{Generating more domains}\label{operations}
+
+The domain in \cref{dev} can grow considerably. For instance, it can
+be replaced by the subgroup it generates in any topological group,
+with the subspace topology. Orenshtein and Tsaban
+\cite[Theorem~5.2]{OT} give a general theorem on generating subgroups
+in Tychonoff groups. For the $\gamma$-property we can dispense with
+separation and even the group laws.
+
+\begin{theorem}\label{algebra}
+Let $X$ have the $\gamma$-property, let $f:X\to W$ be continuous and
+let $b_i:W\times W\to W$ be continuous for $i\in\mathbb N$.
+Suppose the only subset of $W$ containing $f[X]$ and closed under
+all the $b_i$ is $W$ itself. Then $W$ has the $\gamma$-property.
+\end{theorem}
+
+Here are the three permanence facts we need.
+
+\begin{lemma}\label{images}
+If $X$ has the $\gamma$-property and $W=\bigcup_i f_i[X]$ for
+continuous $f_i:X\to W$, $i\in\mathbb N$, then $W$ has the
+$\gamma$-property.
+\end{lemma}
+\begin{proof}
+Given an open $\omega$-cover $\UC$ of $W$, use in row $n$ the sets
+$\bigcap_{i\le n}f_i^{-1}(U)$ labelled by $U\in\UC$. Each finite
+$F\subseteq X$ is covered by one such set, since we can put all of
+$\bigcup_{i\le n} f_i[F]$ in a single $U$. Choose labels $U_n$ by
+\cref{indexed}. For each $i$ and $x$, the point $f_i(x)$ belongs
+to $U_n$ eventually. As each $U_n$ is proper, the range is a
+$\gamma$-cover.
+\end{proof}
+
+\begin{lemma}\label{squares}
+Every finite power of a space with the $\gamma$-property has the
+$\gamma$-property.
+\end{lemma}
+\begin{proof}
+The zeroth power admits no $\omega$-cover. For $k>0$ and an open
+$\omega$-cover of $X^k$, consider the open sets $V\subseteq X$
+such that $V^k$ lies in some cover member. They are proper. Given
+finite $F\subseteq X$, put $F^k$ in one member and choose inside it
+an open box about each tuple in $F^k$. For each $x\in F$ intersect
+the coordinate neighbourhoods assigned to $x$ in all these boxes.
+The union $V$ of these intersections contains $F$. Each tuple in
+$V^k$ belongs to the box of a tuple in $F^k$, by choosing a witnessing
+point of $F$ for each coordinate. Now take distinct $V_n$ from a
+$\gamma$-subcover and choose cover members containing $V_n^k$.
+Every tuple belongs to all late choices, since it has only finitely
+many coordinates. Their range is a $\gamma$-cover.
+\end{proof}
+
+\begin{lemma}[Jordan {\cite[Theorem~2.8]{OT}}]\label{jordan}
+If $X=\bigcup_n X_n$ with $X_n\subseteq X_{n+1}$ and every $X_n$
+has the $\gamma$-property, so does $X$.
+\end{lemma}
+\begin{proof}
+Let $\UC$ be an open $\omega$-cover. If each $X_n$ lies in a member,
+choose such a member for every $n$. These choices contain every point
+eventually and suffice. Otherwise discard an initial segment so that
+no member contains any $X_n$. The traces on $X_n$ form an open
+$\omega$-cover. Choose $U_{n,m}\in\UC$ whose traces, for fixed $n$,
+are distinct members of a $\gamma$-subcover.
+
+Initially keep all column indices in every row. At stage $j$ thin
+each row $n\ge j$ to an infinite subset of its remaining indices as
+follows. For every pair $(n,r)$ with $n\ge j$ and $r\in\mathbb N$,
+offer the sets $X_j\cap U_{n,m}$ labelled by the remaining $m\ge r$.
+They cover every finite subset of $X_j$ in a single member, since
+$X_j\subseteq X_n$. Enumerate the pairs without repetition and apply
+\cref{indexed} on $X_j$. In each row keep the chosen indices. They
+are unbounded because of $r$. For each $x\in X_j$, only finitely
+many pairs made choices missing $x$, so every retained set in every
+sufficiently late row contains $x$.
+
+Choose a member in row $n$ from the indices left just after stage $n$.
+For each $j$, choices in rows $n\ge j$ respect the thinning at stage
+$j$. Thus every point of $X_j$ belongs to all sufficiently late
+choices, and their range is a $\gamma$-cover of $X$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{algebra}]
+Put $A_0=f[X]$ and
+$A_{n+1}=A_n\cup\bigcup_i b_i[A_n\times A_n]$.
+The first set has the $\gamma$-property by the continuous image
+argument in \cref{covers}. Each next set is a countable union of
+images of the same square, since projection also gives $A_n$.
+Apply \cref{squares,images} inductively. The union contains both
+arguments of any given operation on its elements in a common stage,
+so it is closed under every operation. It is therefore $W$, and
+\cref{jordan} applies.
+\end{proof}
+
+\begin{corollary}
+Let $S$ be a subspace of a topological group and $H$ the subgroup
+generated by $S$. If $S$ has the $\gamma$-property then so does $H$,
+and $C_p(H,Z)$ is strictly \FU{} for every developable $Z$.
+\end{corollary}
+\begin{proof}
+If $S$ is empty then $H$ is a singleton. Otherwise use its inclusion
+into $H$ and the operations $(x,y)\mapsto xy$ and $(x,y)\mapsto x^{-1}$,
+repeated as necessary. Any subset containing $S$ and closed under
+these operations contains the identity and is a subgroup. Apply
+\cref{algebra} and then \cref{dev}.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{CD}
+M.~Choban and R.~Dumbr\u{a}veanu,
+\href{https://rj.romai.ro/arhiva/2021/1/Choban-Dumbraveanu.pdf}{On sequentiality and $k$-property of function spaces},
+\emph{ROMAI J.} \textbf{17} (2021), no.~1, 17--27.
+
+\bibitem{GO}
+S.~Gabriyelyan and A.~V. Osipov,
+\href{https://doi.org/10.1016/j.topol.2020.107248}{Topological properties of some function spaces},
+\emph{Topology Appl.} \textbf{279} (2020), 107248.
+Numbering follows \href{https://arxiv.org/abs/2004.05321v1}{arXiv:2004.05321v1}.
+
+\bibitem{GN}
+J.~Gerlits and Zs.~Nagy,
+\href{https://doi.org/10.1016/0166-8641(82)90065-7}{Some properties of $C(X)$, I},
+\emph{Topology Appl.} \textbf{14} (1982), 151--161.
+
+\bibitem{OT}
+T.~Orenshtein and B.~Tsaban,
+\href{https://arxiv.org/abs/0906.5136v3}{Linear $\sigma$-additivity and some applications},
+\emph{Trans. Amer. Math. Soc.} \textbf{363} (2011), 3621--3637.
+
+\bibitem{Pytkeev}
+E.~G. Pytkeev,
+\href{https://doi.org/10.1070/RM1982v037n05ABEH004037}{On sequentiality of spaces of continuous functions},
+\emph{Russian Math. Surveys} \textbf{37} (1982), no.~5, 190--191.
+
+\bibitem{Tkachuk}
+V.~V. Tkachuk, \emph{A $C_p$-Theory Problem Book: Special Features of
+Function Spaces}, Springer, 2014,
+\href{https://doi.org/10.1007/978-3-319-04747-8_4}{Open Problems}, 539--555.
+
+\end{thebibliography}
+\end{document}

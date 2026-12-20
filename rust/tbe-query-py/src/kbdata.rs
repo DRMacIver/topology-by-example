@@ -1,0 +1,468 @@
+//! The site's data files (`Site.write_data`) and the query data (`query_kb.compile_kb`): the
+//! index of the Lean library they look declarations up in, and their loops over every cell of
+//! the grid.
+
+use pyo3::exceptions::PyValueError;
+use pyo3::prelude::*;
+use pyo3::types::{PyBool, PyDict, PyList, PySet, PyString, PyTuple};
+use std::path::PathBuf;
+use tbe_kernels::kbindex::LeanIndex;
+
+/// The index of the hand-written Lean modules (`content_lean._hand_written_index`): see
+/// `tbe_kernels::kbindex`.
+#[pyclass(name = "LeanIndex", module = "topology_by_example._query", frozen)]
+pub struct PyLeanIndex {
+    inner: LeanIndex,
+}
+
+#[pymethods]
+impl PyLeanIndex {
+    /// Index ``modules`` of the library under ``lean_dir``; ``cache`` names a file that keeps
+    /// each module's scan by its file's modification time and size (None: every file is read).
+    #[new]
+    #[pyo3(signature = (lean_dir, modules, cache=None))]
+    fn new(py: Python<'_>, lean_dir: &str, modules: Vec<String>, cache: Option<PathBuf>) -> PyResult<Self> {
+        let inner = py
+            .detach(|| LeanIndex::load(lean_dir, modules, cache.as_deref()))
+            .map_err(PyValueError::new_err)?;
+        Ok(Self { inner })
+    }
+
+    /// How many modules were read (the others' scans came from the cache).
+    #[getter]
+    fn scanned(&self) -> usize {
+        self.inner.scanned
+    }
+
+    /// The modules declaring ``decl``, sorted; None if none does.
+    fn mods(&self, decl: &str) -> Option<Vec<&str>> {
+        let mut mods: Vec<&str> = self.inner.mods(decl)?.collect();
+        mods.sort_unstable();
+        Some(mods)
+    }
+
+    /// The signature of the theorem or lemma ``decl`` of ``module``, on one line; None if the
+    /// module has no such theorem.
+    fn sig(&self, module: &str, decl: &str) -> Option<&str> {
+        self.inner.sig(module, decl)
+    }
+
+    /// The modules the Lean expression ``text`` needs, with ``extra``, sorted
+    /// (`query_kb._make_mod_resolver`). None for a text that Python must read itself.
+    #[pyo3(signature = (text, extra=None))]
+    fn resolve(&self, text: &str, extra: Option<&Bound<'_, PyAny>>) -> PyResult<Option<Vec<String>>> {
+        let held: Vec<Bound<'_, PyString>> = match extra {
+            None => Vec::new(),
+            Some(extra) => {
+                let mut held = Vec::new();
+                for item in extra.try_iter()? {
+                    let item = item?;
+                    if !item.is_truthy()? {
+                        continue;
+                    }
+                    held.push(item.cast_into::<PyString>().map_err(|_| PyValueError::new_err("a module name is a string"))?);
+                }
+                held
+            }
+        };
+        let mut names: Vec<&str> = Vec::with_capacity(held.len());
+        for item in &held {
+            names.push(item.to_str()?);
+        }
+        Ok(self.inner.resolve(text, &names))
+    }
+
+    /// What `content_lean._hand_written_index` is made from: the modules of each declaration,
+    /// the imports of each module, the modules with an instance, the signatures as (module,
+    /// declaration, signature), and the companion modules of each space module.
+    #[allow(clippy::type_complexity)]
+    fn tables<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<(Bound<'py, PyDict>, Bound<'py, PyDict>, Vec<&str>, Bound<'py, PyDict>, Bound<'py, PyDict>)> {
+        let ix = &self.inner;
+        let names: Vec<Bound<'py, PyString>> = ix.modules.iter().map(|m| PyString::new(py, m)).collect();
+        let decls = PyDict::new(py);
+        let imports = PyDict::new(py);
+        let sigs = PyDict::new(py);
+        let mut with_instance = Vec::new();
+        for (i, scan) in ix.scans.iter().enumerate() {
+            for d in &scan.decls {
+                match decls.get_item(d)? {
+                    Some(set) => set.cast_into::<PySet>()?.add(&names[i])?,
+                    None => decls.set_item(d, PySet::new(py, [&names[i]])?)?,
+                }
+            }
+            imports.set_item(&names[i], PySet::new(py, &scan.imports)?)?;
+            if scan.has_instance {
+                with_instance.push(ix.modules[i].as_str());
+            }
+            for (d, s) in &scan.sigs {
+                sigs.set_item((&names[i], d), s)?;
+            }
+        }
+        let ext = PyDict::new(py);
+        for (space, mods) in ix.space_ext() {
+            ext.set_item(space, PySet::new(py, mods)?)?;
+        }
+        Ok((decls, imports, with_instance, sigs, ext))
+    }
+}
+
+/// The rows of the dynamic grid (`Site.grid_client_data`): for each space of ``spaces``, the
+/// letters of its cells for ``props`` in order, the columns whose value is independent, and
+/// (with ``drafts``) the columns whose value is known but not verified in Lean.
+///
+/// ``cells`` holds the cells by ``(space, property)`` (each with ``value`` and ``status``; a
+/// pair without one is unknown), ``letters`` and ``capitals`` give the letter of each value,
+/// ``main[i]`` says whether ``props[i]`` is a main property, and ``anchored`` holds the pairs
+/// whose fact has a section to link to: the cell of a secondary property without one is written
+/// with the capital letter.
+#[pyfunction]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn grid_rows<'py>(
+    py: Python<'py>,
+    cells: &Bound<'py, PyDict>,
+    spaces: Vec<Bound<'py, PyString>>,
+    props: Vec<Bound<'py, PyString>>,
+    main: Vec<bool>,
+    anchored: &Bound<'py, PyAny>,
+    letters: &Bound<'py, PyDict>,
+    capitals: &Bound<'py, PyDict>,
+    drafts: bool,
+) -> PyResult<Vec<(String, Vec<usize>, Vec<usize>)>> {
+    if main.len() != props.len() {
+        return Err(PyValueError::new_err("one flag per property"));
+    }
+    let (value_attr, status_attr) = (pyo3::intern!(py, "value"), pyo3::intern!(py, "status"));
+    // The values met so far (a handful of strings, nearly always the same objects): by the
+    // object, then by its text.
+    struct Value {
+        text: String,
+        letter: String,
+        capital: String,
+        independent: bool,
+        unknown: bool,
+    }
+    let mut values: Vec<Value> = Vec::new();
+    // (each object is held while the rows are made, so that it stands for one value)
+    let mut objects: Vec<(Bound<'py, PyAny>, usize)> = Vec::new();
+    let mut value_of = |value: &Bound<'py, PyAny>, values: &mut Vec<Value>| -> PyResult<usize> {
+        if let Some((_, at)) = objects.iter().find(|(o, _)| o.is(value)) {
+            return Ok(*at);
+        }
+        let text = value.cast::<PyString>()?.to_str()?;
+        let at = match values.iter().position(|v| v.text == text) {
+            Some(at) => at,
+            None => {
+                let get = |table: &Bound<'py, PyDict>| -> PyResult<String> {
+                    table
+                        .get_item(value)?
+                        .ok_or_else(|| pyo3::exceptions::PyKeyError::new_err(text.to_string()))?
+                        .extract()
+                };
+                values.push(Value {
+                    text: text.to_string(),
+                    letter: get(letters)?,
+                    capital: get(capitals)?,
+                    independent: text == "independent",
+                    unknown: text == "unknown",
+                });
+                values.len() - 1
+            }
+        };
+        if objects.len() < 64 {
+            objects.push((value.clone(), at));
+        }
+        Ok(at)
+    };
+    let unknown = value_of(&PyString::new(py, "unknown").into_any(), &mut values)?;
+    // (the statuses likewise: is this object the text "lean"?)
+    let mut statuses: Vec<(Bound<'py, PyAny>, bool)> = Vec::new();
+    let mut out = Vec::with_capacity(spaces.len());
+    for sid in &spaces {
+        let mut chars = String::with_capacity(props.len());
+        let (mut independent, mut expected) = (Vec::new(), Vec::new());
+        for (ci, pid) in props.iter().enumerate() {
+            let key = PyTuple::new(py, [sid, pid])?;
+            let cell = cells.get_item(&key)?;
+            let capital = !main[ci] && !anchored.contains(&key)?;
+            let at = match &cell {
+                None => unknown,
+                Some(cell) => {
+                    value_of(&cell.getattr(value_attr)?, &mut values)?
+                }
+            };
+            let value = &values[at];
+            chars.push_str(if capital { &value.capital } else { &value.letter });
+            if let Some(cell) = &cell {
+                if value.independent {
+                    independent.push(ci);
+                }
+                if drafts && !value.unknown {
+                    let status = cell.getattr(status_attr)?;
+                    let lean = match statuses.iter().find(|(o, _)| o.is(&status)) {
+                        Some((_, lean)) => *lean,
+                        None => {
+                            let lean = status.eq("lean")?;
+                            if statuses.len() < 64 {
+                                statuses.push((status, lean));
+                            }
+                            lean
+                        }
+                    };
+                    if !lean {
+                        expected.push(ci);
+                    }
+                }
+            }
+        }
+        out.push((chars, independent, expected));
+    }
+    Ok(out)
+}
+
+/// The numbers of the properties a row gives a value of an allowed status, the true ones and
+/// the false ones, each in the row's order (`query_kb.compile_kb`): ``derivations`` are the
+/// row's, by property, ``index`` numbers the properties, ``allowed`` holds the statuses.
+#[pyfunction]
+pub fn kb_row_props<'py>(
+    py: Python<'py>,
+    derivations: &Bound<'py, PyDict>,
+    index: &Bound<'py, PyDict>,
+    allowed: &Bound<'py, PyAny>,
+) -> PyResult<(Bound<'py, PyList>, Bound<'py, PyList>)> {
+    let (value_attr, status_attr) = (pyo3::intern!(py, "value"), pyo3::intern!(py, "status"));
+    let (pos, neg) = (PyList::empty(py), PyList::empty(py));
+    // (the statuses are a few strings, each one object for all the derivations that have it)
+    let mut seen: Vec<(Bound<'py, PyAny>, bool)> = Vec::new();
+    for (pid, d) in derivations.iter() {
+        let status = d.getattr(status_attr)?;
+        let ok = match seen.iter().find(|(o, _)| o.is(&status)) {
+            Some((_, ok)) => *ok,
+            None => {
+                let ok = allowed.contains(&status)?;
+                if seen.len() < 16 {
+                    seen.push((status, ok));
+                }
+                ok
+            }
+        };
+        if !ok {
+            continue;
+        }
+        let value = d.getattr(value_attr)?;
+        let Ok(value) = value.cast::<PyBool>() else { continue };
+        if let Some(i) = index.get_item(&pid)? {
+            (if value.is_true() { &pos } else { &neg }).append(i)?;
+        }
+    }
+    Ok((pos, neg))
+}
+
+/// How [`json_dumps`] writes.
+struct JsonStyle {
+    sort_keys: bool,
+    item_separator: &'static str,
+    key_separator: &'static str,
+    ensure_ascii: bool,
+    script: bool,
+}
+
+/// The value is not one the writer writes as `json.dumps` does: the caller asks `json.dumps`.
+struct Unsupported;
+
+enum JsonError {
+    Unsupported,
+    Python(PyErr),
+}
+
+impl From<PyErr> for JsonError {
+    fn from(e: PyErr) -> Self {
+        JsonError::Python(e)
+    }
+}
+
+impl From<Unsupported> for JsonError {
+    fn from(_: Unsupported) -> Self {
+        JsonError::Unsupported
+    }
+}
+
+const HEX: &[u8; 16] = b"0123456789abcdef";
+
+fn push_u_escape(out: &mut Vec<u8>, unit: u32) {
+    out.extend_from_slice(b"\\u");
+    for shift in [12, 8, 4, 0] {
+        out.push(HEX[((unit >> shift) & 0xf) as usize]);
+    }
+}
+
+/// A string as `json` writes it (`py_encode_basestring`, or `..._ascii` with `ensure_ascii`),
+/// and with `script` the characters `<`, `>` and `&` as `\u003c`, `\u003e` and `\u0026`.
+fn push_json_string(out: &mut Vec<u8>, text: &str, style: &JsonStyle) {
+    let bytes = text.as_bytes();
+    let plain = |b: u8| -> bool {
+        b >= 0x20
+            && b != b'"'
+            && b != b'\\'
+            && !(style.script && (b == b'<' || b == b'>' || b == b'&'))
+            && !(style.ensure_ascii && b >= 0x7f)
+    };
+    out.push(b'"');
+    let mut from = 0;
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if plain(b) {
+            i += 1;
+            continue;
+        }
+        out.extend_from_slice(&bytes[from..i]);
+        if b < 0x80 {
+            match b {
+                b'"' => out.extend_from_slice(b"\\\""),
+                b'\\' => out.extend_from_slice(b"\\\\"),
+                b'\n' => out.extend_from_slice(b"\\n"),
+                b'\r' => out.extend_from_slice(b"\\r"),
+                b'\t' => out.extend_from_slice(b"\\t"),
+                0x08 => out.extend_from_slice(b"\\b"),
+                0x0c => out.extend_from_slice(b"\\f"),
+                _ => push_u_escape(out, b as u32),
+            }
+            i += 1;
+        } else {
+            // (with ensure_ascii only: a character outside ASCII, as one or two UTF-16 units)
+            let ch = text[i..].chars().next().expect("a character starts here");
+            let c = ch as u32;
+            if c >= 0x10000 {
+                let v = c - 0x10000;
+                push_u_escape(out, 0xd800 | ((v >> 10) & 0x3ff));
+                push_u_escape(out, 0xdc00 | (v & 0x3ff));
+            } else {
+                push_u_escape(out, c);
+            }
+            i += ch.len_utf8();
+        }
+        from = i;
+    }
+    out.extend_from_slice(&bytes[from..]);
+    out.push(b'"');
+}
+
+fn push_json(out: &mut Vec<u8>, value: &Bound<'_, PyAny>, style: &JsonStyle, depth: usize) -> Result<(), JsonError> {
+    if depth > 200 {
+        return Err(Unsupported.into()); // (json.dumps says what is wrong with it)
+    }
+    if value.is_none() {
+        out.extend_from_slice(b"null");
+    } else if let Ok(text) = value.cast::<PyString>() {
+        // (a string that is not Unicode text, a lone surrogate, is json.dumps's to write)
+        push_json_string(out, text.to_str().map_err(|_| Unsupported)?, style);
+    } else if let Ok(flag) = value.cast_exact::<PyBool>() {
+        out.extend_from_slice(if flag.is_true() { b"true" } else { b"false" });
+    } else if value.is_exact_instance_of::<pyo3::types::PyInt>() {
+        match value.extract::<i64>() {
+            Ok(n) => out.extend_from_slice(n.to_string().as_bytes()),
+            Err(_) => out.extend_from_slice(value.repr()?.to_str()?.as_bytes()),
+        }
+    } else if let Ok(number) = value.cast_exact::<pyo3::types::PyFloat>() {
+        if !number.value().is_finite() {
+            return Err(Unsupported.into());
+        }
+        // (the shortest text that reads back as the number, laid out as Python lays it out)
+        out.extend_from_slice(value.repr()?.to_str()?.as_bytes());
+    } else if let Ok(items) = value.cast::<PyList>() {
+        push_json_items(out, items.iter(), style, depth)?;
+    } else if let Ok(items) = value.cast::<PyTuple>() {
+        push_json_items(out, items.iter(), style, depth)?;
+    } else if let Ok(dict) = value.cast_exact::<PyDict>() {
+        // (a dict itself: another mapping may list its items in a way of its own)
+        out.push(b'{');
+        let mut first = true;
+        let mut entry = |out: &mut Vec<u8>, key: &str, item: &Bound<'_, PyAny>| -> Result<(), JsonError> {
+            if !first {
+                out.extend_from_slice(style.item_separator.as_bytes());
+            }
+            first = false;
+            push_json_string(out, key, style);
+            out.extend_from_slice(style.key_separator.as_bytes());
+            push_json(out, item, style, depth + 1)
+        };
+        if style.sort_keys {
+            let pairs: Vec<(Bound<'_, PyAny>, Bound<'_, PyAny>)> = dict.iter().collect();
+            let mut keyed: Vec<(&str, &Bound<'_, PyAny>)> = Vec::with_capacity(pairs.len());
+            for (key, item) in &pairs {
+                let key = key.cast::<PyString>().map_err(|_| Unsupported)?;
+                keyed.push((key.to_str().map_err(|_| Unsupported)?, item));
+            }
+            // (as Python orders strings: by code point, which is the order of their UTF-8)
+            keyed.sort_by(|a, b| a.0.cmp(b.0));
+            for (key, item) in keyed {
+                entry(out, key, item)?;
+            }
+        } else {
+            for (key, item) in dict.iter() {
+                let key = key.cast::<PyString>().map_err(|_| Unsupported)?;
+                entry(out, key.to_str().map_err(|_| Unsupported)?, &item)?;
+            }
+        }
+        out.push(b'}');
+    } else {
+        return Err(Unsupported.into());
+    }
+    Ok(())
+}
+
+fn push_json_items<'py>(
+    out: &mut Vec<u8>,
+    items: impl Iterator<Item = Bound<'py, PyAny>>,
+    style: &JsonStyle,
+    depth: usize,
+) -> Result<(), JsonError> {
+    out.push(b'[');
+    let mut first = true;
+    for item in items {
+        if !first {
+            out.extend_from_slice(style.item_separator.as_bytes());
+        }
+        first = false;
+        push_json(out, &item, style, depth + 1)?;
+    }
+    out.push(b']');
+    Ok(())
+}
+
+/// ``json.dumps(value, sort_keys=..., ensure_ascii=..., separators=...)``, the same text, for a
+/// value made of dicts with string keys, lists, tuples, strings, integers, finite floats,
+/// booleans and None (the data files of the site are): the separators are ``(",", ":")`` with
+/// ``compact`` and the default ``(", ", ": ")`` without. With ``script``, ``<``, ``>`` and ``&``
+/// are written as JSON escapes (`site.build.json_script`). None for a value with anything else
+/// in it, which is `json.dumps`'s to write or to refuse.
+#[pyfunction]
+#[pyo3(signature = (value, *, sort_keys=false, ensure_ascii=true, compact=false, script=false))]
+pub fn json_dumps<'py>(
+    py: Python<'py>,
+    value: &Bound<'py, PyAny>,
+    sort_keys: bool,
+    ensure_ascii: bool,
+    compact: bool,
+    script: bool,
+) -> PyResult<Option<Bound<'py, PyString>>> {
+    let style = JsonStyle {
+        sort_keys,
+        item_separator: if compact { "," } else { ", " },
+        key_separator: if compact { ":" } else { ": " },
+        ensure_ascii,
+        script,
+    };
+    let mut out: Vec<u8> = Vec::with_capacity(1 << 16);
+    match push_json(&mut out, value, &style, 0) {
+        Ok(()) => {}
+        Err(JsonError::Unsupported) => return Ok(None),
+        Err(JsonError::Python(e)) => return Err(e),
+    }
+    // (made of the UTF-8 of strings, cut only at ASCII characters, and of ASCII)
+    let text = String::from_utf8(out).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    Ok(Some(PyString::new(py, &text)))
+}

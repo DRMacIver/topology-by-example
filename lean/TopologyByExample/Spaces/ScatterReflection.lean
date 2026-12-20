@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.ScatterOrder
 public import TopologyByExample.Spaces.ScatterSpace
 import TopologyByExample.Spaces.ScatterObstruction
 import TopologyByExample.Spaces.ScatterPetal
@@ -46,7 +47,8 @@ private theorem evaluate {i : Tag} {P : Set ℝ} {x : X} (ho : IsOpen P)
     · have hz := not_not.mp (mt (distFn_ne_zero ho (h x)).mp (mt hi.mpr hx))
       simp [test, target, he, hx, hz]
 
-private theorem reflect_root {ξ : Stage} {p : Cond} (hp : p.Legal ξ) :
+/-- A single section realises all the sets recorded in the root from earlier stages. -/
+theorem reflect_root {ξ : Stage} {p : Cond} (hp : p.Legal ξ) :
     ∃ b : ℝ → X, (∀ t, h (b t) = t) ∧
       ∀ i P, (i, P) ∈ p.root → i.stage < ξ → b ⁻¹' i.input = P := by
   classical

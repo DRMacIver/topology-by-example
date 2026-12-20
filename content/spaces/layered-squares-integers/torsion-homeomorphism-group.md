@@ -1,0 +1,12 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.LayeredSquares.nontorsion
+lean_proof: >-
+  TopologyByExample.LayeredSquares.nontorsion
+    TopologyByExample.Cayley.Cyclic 0
+    TopologyByExample.Cayley.cyclic_order
+---
+By the [classification of homeomorphisms](finite-homeomorphism-group.md),
+adding one in the integer coordinate of each copy of $G$
+gives a homeomorphism of infinite order. $\blacksquare$

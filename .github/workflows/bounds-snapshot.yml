@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "content/**"
+      - "data/bounds-history/properties.yaml"
       - "data/open-problems/solutions/*.yaml"
   schedule:
     # Nightly safety net at 04:17 UTC (skips cleanly if nothing changed since latest snapshot)
@@ -29,12 +30,13 @@ permissions:
 
 concurrency:
   group: bounds-snapshot
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Replay compound witnesses and count both fixed-point classes as well as the upper sets.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,7 +63,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --quiet "$last_commit" HEAD -- content/ 'data/open-problems/solutions/*.yaml'; then
+          if git diff --quiet "$last_commit" HEAD -- content/ data/bounds-history/properties.yaml 'data/open-problems/solutions/*.yaml'; then
             echo "No changes in content/ or data/open-problems/solutions/ since $last_commit; skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
@@ -80,8 +82,8 @@ jobs:
           hhmm=$(date -u +%H%M)
           snap_id="${date_str}-${hhmm}-${head_short}"
           label="${CUSTOM_LABEL:-${date_str} ${ts:11:5} UTC (${head_short})}"
-          PYTHONPATH=src uv run --no-project --python 3.13 \
-            --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+          # Build the project's Rust evaluator for the thousands of compound recipes.
+          uv run --locked --no-dev --python 3.13 --with pyganak \
             python tools/scoring.py snapshot \
             --id "$snap_id" \
             --date "$date_str" \
@@ -89,8 +91,7 @@ jobs:
             --commit "$head_short" \
             --label "$label" \
             --append
-          PYTHONPATH=src uv run --no-project --python 3.13 \
-            --with pyyaml --with python-sat --with jinja2 --with markdown --with latex2mathml \
+          uv run --locked --no-dev --python 3.13 \
             python tools/scoring.py check
 
       - name: Commit and push updated snapshots.yaml to main

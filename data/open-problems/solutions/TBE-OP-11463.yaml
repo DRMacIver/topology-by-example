@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11463
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.mrowkaShrinking
+forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+points: 5
+notes: >-
+  The Cantor-tree Mrówka space on an uncountable Q-set is locally compact,
+  normal and submetacompact. It is shrinking. Collectionwise normality
+  would imply paracompactness, which fails.

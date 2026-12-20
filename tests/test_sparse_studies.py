@@ -344,6 +344,33 @@ def test_conditional_refutation_counts_are_deduplicated_and_formal(tmp_path, mon
     assert sparse.conditional_refutations(c, s) == {}
 
 
+def test_conditional_refutation_specialises_only_true_ambient_literals(tmp_path, monkeypatch):
+    from topology_by_example.slices import study_clause
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    t = c.theorems['delta-implies-not-beta']
+    assert not sparse.conditional_refutations(c, s)
+    s.ambient = ('delta',)
+    # Under delta the theorem forbids beta. The two converse polarities are
+    # vacuous, and a side condition still requires its own evidence.
+    c.theorems['negative'] = replace(t, id='negative', hypotheses=(('delta', False),))
+    c.theorems['automatic'] = replace(t, id='automatic', hypotheses=(('gamma', True),),
+                                     conclusion=('delta', True))
+    c.theorems['guarded'] = replace(t, id='guarded', conditions=((None, 'nonempty'),))
+    clause = study_clause(c, s, t.id)
+    assert clause.literals == {('beta', True)} and clause.order == ('beta',)
+    refutations = sparse.conditional_refutations(c, s)
+    assert set(refutations) == {sparse.word(bits) for bits in ('010', '011', '110', '111')}
+    assert all([r.theorem for r in proofs] == [t.id] for proofs in refutations.values())
+    c.theorems[t.id] = replace(t, lean=None)
+    assert not sparse.conditional_refutations(c, s)
+    # A negated ambient conclusion forbids its hypotheses. With no other
+    # coordinates this rules out the entire ambient class under the axiom.
+    c.theorems['none'] = replace(t, id='none', hypotheses=(), conclusion=('delta', False))
+    assert set(sparse.conditional_refutations(c, s)) == set(s.sparse.candidates)
+
+
 @pytest.mark.parametrize('context', ['uncited', 'contradictory', 'uncited-joint'])
 def test_conditional_refutation_needs_explicit_consistent_context(tmp_path, monkeypatch, context):
     _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
@@ -457,6 +484,24 @@ def test_open_label_cannot_hide_existing_unlisted_canonical_witness(tmp_path, mo
         build_site(tmp_path / 'stale-open', root, SiteConfig(strict=True), with_sources=False)
 
 
+@pytest.mark.parametrize("ambient", [True, False, None])
+def test_open_question_requires_evidence_for_the_ambient_class(tmp_path, monkeypatch, ambient):
+    from study_fixtures import problem, secondary, write
+
+    root, _, _, _ = fixture(tmp_path, monkeypatch)
+    secondary(root)
+    problem(root, '[[~alpha, beta, gamma]]')
+    study = root / "slices/toy.md"
+    study.write_text(study.read_text().replace("sparse:", "ambient: [delta]\nsparse:"))
+    for name, value in [("s110", True), ("s011", ambient)]:
+        if value is not None:
+            write(root / "spaces" / name / "delta.md",
+                  f"---\nvalue: {str(value).lower()}\nstatus: lean\nlean: Toy.decl\n---\nA proof.\n")
+    c = load_content(root)
+    report = check_slice(c, c.slices["toy"])
+    assert any("open, but the space s011 has it" in p for p in report.problems) == (ambient is True)
+
+
 def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, monkeypatch):
     _, c, _, _ = fixture(tmp_path, monkeypatch)
     from topology_by_example.content import References
@@ -474,7 +519,9 @@ def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, 
 
 
 def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     from topology_by_example import reconstruction
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     from select_study_witnesses import add_solution
 
     root, c, _, old = fixture(tmp_path, monkeypatch, allow_unresolved=True)
@@ -512,3 +559,98 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
 def test_malformed_solution_recipe(recipe):
     with pytest.raises(ValueError, match='invalid solution recipe'):
         sparse.solution_id(recipe)
+
+
+def test_profile_dag_keeps_conditional_examples_out_of_zfc_seeds(tmp_path, monkeypatch):
+    from topology_by_example.profile_dag import _collect_study_witness_bits
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True)
+    s = c.slices["toy"]
+    guarded = s.sparse.conditional_recipes[0]
+    s.sparse.conditional_recipes = (guarded, guarded,
+                                    sparse.ConditionalRecipe("s110", ("toy-axiom",)))
+    assert _collect_study_witness_bits(c, s.properties, ()) == ({3}, {4})
+    assert _collect_study_witness_bits(c, s.properties, ("extra",)) == (set(), set())
+
+
+def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from topology_by_example import reconstruction
+    from topology_by_example.profile_dag import _collect_study_witness_bits
+    from topology_by_example.study_replay import replay
+
+    root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    s = c.slices["toy"]
+    patterns = {"TBE-OP-0001": "001", "TBE-OP-0002": "110"}
+    select(root / "certificates/toy.json", [
+        {"pattern": pattern, "verified_witnesses": [f"solution({key.lower()})"]}
+        for key, pattern in patterns.items()
+    ])
+    reads = []
+
+    def read_catalogue(content):
+        reads.append(content)
+        rows = {key: sparse.solution_literals(s.properties, pattern) for key, pattern in patterns.items()}
+        return rows, {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+                      for key in patterns}
+
+    monkeypatch.setattr(reconstruction, "catalogue_rows", read_catalogue)
+    assert replay(c, s).unconditional == {3, 4}
+    assert len(reads) == 1
+    c = load_content(root)
+    s = c.slices["toy"]
+    reads.clear()
+    assert _collect_study_witness_bits(c, s.properties, ()) == ({3, 4}, set())
+    assert len(reads) == 1
+    del patterns["TBE-OP-0002"]
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        replay(c, s)
+    assert len(reads) == 2
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        _collect_study_witness_bits(c, s.properties, ())
+    assert len(reads) == 3
+
+
+def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from topology_by_example import reconstruction
+    from topology_by_example.profile_seeds import compound_rows
+    from topology_by_example.study_replay import replay
+
+    root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    records = {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+               for key in ["TBE-OP-0001", "TBE-OP-0002"]}
+    rows = {"TBE-OP-0001": [("gamma", False)], "TBE-OP-0002": [("beta", False)]}
+    monkeypatch.setattr(reconstruction, "catalogue_rows", lambda _: (rows, records))
+    recipe = "sum(solution(tbe-op-0001), sum(s001, solution(tbe-op-0002)))"
+    select(root / "certificates/toy.json", [
+        {"pattern": "000", "verified_witnesses": [recipe]},
+    ])
+    c = load_content(root)
+    s = c.slices["toy"]
+    original = set(c.spaces)
+    assert replay(c, s).unconditional == {0}
+    assert dict(compound_rows(c))[recipe] == dict.fromkeys(s.properties, False)
+    assert result_json(decide(c, s, 0))["expression"] == {"recipe": recipe}
+    assert set(c.spaces) == original
+    assert sparse.sparse_spaces(c, s) == ["s001"]
+    result = build_site(tmp_path / "site", root, SiteConfig(strict=True), with_sources=False)
+    page = (result.out / "monographs/toy.html").read_text()
+    assert all(key in page for key in records)
+    records["TBE-OP-0001"].resolution = "disproved"
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        list(compound_rows(c))
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        replay(c, s)
+    records["TBE-OP-0001"].resolution = "proved"
+    rows["TBE-OP-0001"].clear()
+    with pytest.raises(ValueError, match="unknown property"):
+        replay(c, s)
+
+
+@pytest.mark.parametrize("text", ["sum(foo, solution(nope))",
+                                  "sum(solution(tbe-op-0001, foo), x)",
+                                  "sum(foo, solution(TBE-OP-0001))"])
+def test_invalid_solution_operand(text):
+    with pytest.raises(ValueError, match="invalid solution recipe"):
+        sparse.solution_ids(text)

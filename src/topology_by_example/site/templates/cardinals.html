@@ -193,11 +193,7 @@ For families, comparisons apply to the example shown.</p>
 <caption id="cardinal-caption">Values and bounds for the spaces in the catalogue</caption>
 <thead><tr><th scope="col">Space</th>{% for k in t.functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
 <tbody>
-{% for sid in site.space_order %}
-<tr data-order="{{ t.comparisons(sid) }}"><th scope="row">{{ cf.space_name(sid) }}</th>
-{% for k,v in t.profiles[sid].values.items() %}<td><a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ cf.result(sid, k, v) }}</a></td>{% endfor %}</tr>
-{% endfor %}
-</tbody></table>
+{{ rows }}</tbody></table>
 </div>
 </section>
 {% endblock %}

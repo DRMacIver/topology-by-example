@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set g = rec %}
+{% block title %}{{ site.plain("glossary", rid) }}{% endblock %}
+{% block main %}
+{{ m.crumb("glossary/index.html", "Glossary") }}
+<h1>{{ site.name("glossary", rid) }}</h1>
+{% set shown = site.shown_aliases(g.name, g.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+<p class="glossary-meta">
+  <span class="glossary-kind-badge glossary-kind-concept">Concept</span>
+  {% for slug in g.topics %}<a class="glossary-topic-pill" href="{{ root }}glossary/index.html#topic-{{ slug }}">{{ site.glossary_topic_label(slug) }}</a>{% endfor %}
+</p>
+<div class="prose">
+{{ site.body(g.body, g.path, root) }}
+</div>
+{% set cited = site.citations("glossary", rid) %}
+{% if cited %}
+<section aria-labelledby="cited-h">
+  <h2 id="cited-h">Where it is used</h2>
+  {{ m.citations(cited) }}
+</section>
+{% endif %}
+{{ m.references(g) }}
+{% endblock %}

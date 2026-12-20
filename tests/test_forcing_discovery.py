@@ -9,6 +9,7 @@ import pytest
 from topology_by_example.forcing_discovery import (
     FORCING_AXIOMS,
     detect_axioms_in_text,
+    detect_missing_models_in_text,
     main,
     parse_frontier_literals,
     query_joint_consistency,
@@ -26,10 +27,57 @@ def test_every_forcing_axiom_is_bridged():
         if aid == "cohen-two-columns":
             assert b.kind == "consistent"
             assert b.declaration == "TopologyByExample.Forcing.cohenTwoColumnsConsistent"
+        elif aid == "borel-conjecture":
+            assert b.kind == "consistent"
+            assert b.declaration == "TopologyByExample.Forcing.borelConjectureConsistent"
         elif aid == "pfa":
             assert b.kind == "relative-supercompact"
         else:
             assert b.kind == "independent"
+
+
+def test_miller_principles_and_cardinal_characteristics():
+    bridge = scan_axiom_bridges()["miller-principles"]
+    assert bridge.kind == "independent"
+    assert bridge.declaration == "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
+    res = query_joint_consistency(
+        [
+            "miller-principles",
+            "~ch",
+            "bounding-number-aleph-one",
+            "~dominating-number-aleph-one",
+            "~martins-axiom-aleph-one",
+        ]
+    )
+    assert [m.id for m in res.pure_zfc_models] == ["model13-miller"]
+    for opposite in (
+        "ch",
+        "~bounding-number-aleph-one",
+        "dominating-number-aleph-one",
+        "martins-axiom-aleph-one",
+    ):
+        assert not query_joint_consistency(["miller-principles", opposite]).certified_with_lc
+    assert query_joint_consistency(["~miller-principles", "ch"]).certified_zfc
+    assert query_joint_consistency(["~miller-principles", "borel-conjecture"]).certified_zfc
+    for text in ("Miller model", "Miller’s model", "MillerPrinciples"):
+        assert "miller-principles" in detect_axioms_in_text(text)
+        assert not detect_missing_models_in_text(text)
+    assert "miller-principles" not in detect_axioms_in_text("Add a single Miller real.")
+    assert "no-q-points" in detect_missing_models_in_text("no Q-points")
+
+
+def test_borel_conjecture_in_the_laver_model():
+    res = query_joint_consistency(["borel-conjecture", "~ch", "continuum-aleph-two"])
+    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    assert not query_joint_consistency(["borel-conjecture", "ch"]).certified_with_lc
+    assert "borel-conjecture" in detect_axioms_in_text("Assume Borel’s conjecture.")
+    for text in (
+        "BorelConjectureAsphericalManifolds",
+        "Borel’s conjecture for closed aspherical manifolds",
+        "Borel's Conjecture for S_fin(ℬ, ℬ)",
+        "Borel’s conjecture for S₁(ℬ_Γ, ℬ_Ω)",
+    ):
+        assert "borel-conjecture" not in detect_axioms_in_text(text)
 
 
 def test_cohen_two_columns_is_certified_only_on_the_known_side():

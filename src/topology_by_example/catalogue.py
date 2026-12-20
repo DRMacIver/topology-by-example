@@ -14,7 +14,8 @@ import subprocess
 from pathlib import Path
 import tempfile
 
-from . import cardinals as cf
+from . import cardinals as cf, compact_profiles, reuse_evidence
+from .finite_profiles import finite_t0_claims
 from .content import load_content, space_requirements
 from .content_lean import (
     required_axiom_name,
@@ -128,6 +129,44 @@ def direct(c):
     for problem in c.open_problems.values():
         for record in problem.lean:
             yield declaration(record.declaration)
+
+
+def finite_sum_claims(c):
+    """Bind the selection lemmas to the predicates and construction used in scoring."""
+    projection = "TopologyByExample.IndependentProjection."
+    for name in ("finiteClopens_of_preconnected", "finiteClopens_of_finite", "finiteClopens_sum",
+                 "finitelyManyOrbits_sum_iff", "compactOpenHomeoGroup_sum_iff"):
+        yield declaration(projection + name)
+    hfpp = "TopologyByExample.HomeomorphismFixedPointProperty"
+    for side, factor in (("left", "X"), ("right", "Y")):
+        name = projection + "MarkerAvoids.prod_" + side
+        binders = spaces(2, level="Type") + [
+            ["hyp", "M", "Type"],
+            ["inst", "tm", ["topology", "M"]],
+            ["inst", "hm", f"{hfpp} M"],
+            ["inst", "hc", f"ConnectedSpace {factor}"],
+            ["hyp", "h", ["not", f"{hfpp} {factor}"]],
+        ]
+        yield claim(name, binders, projection + "MarkerAvoids M (X × Y)", name, ["h"])
+    namespace = projection + "SumCoordinates."
+    for name in ("realise_without_hfpp", "realise_with_hfpp"):
+        yield declaration(namespace + name)
+    for pid, meaning in (
+        ("empty-space-property", "IsEmpty X"),
+        ("subsingleton", "Subsingleton X"),
+        ("finite", "Finite X"),
+        ("finitely-many-orbits", "TopologyByExample.FinitelyManyOrbitsSpace X"),
+        ("compact-open-homeo-group", "TopologyByExample.CompactOpenHomeoGroup X"),
+        ("connected", "PreconnectedSpace X"),
+        ("totally-disconnected", "TotallyDisconnectedSpace X"),
+        ("homeomorphism-fixed-point-property", "TopologyByExample.HomeomorphismFixedPointProperty X"),
+    ):
+        yield claim(f"finite-sum/{pid}", spaces(level="Type"),
+                    ["iff", c.properties[pid].lean, meaning], "Iff.rfl")
+    if c.operators["sum"].lean != "{arg1} ⊕ {arg2}":
+        raise ValueError("finite sums require the topological disjoint sum")
+    if c.operators["product"].lean != "{arg1} × {arg2}":
+        raise ValueError("product suppliers require the topological product")
 
 
 def profile_families(c):
@@ -676,6 +715,10 @@ def main():
         "spaces": facts,
         "families": families,
         "profile-families": profile_families,
+        "profile-evidence": reuse_evidence.claims,
+        "finite-sum": finite_sum_claims,
+        "finite-t0": finite_t0_claims,
+        "compact-inputs": compact_profiles.claims,
         "crosswalk": crosswalk,
     }
     parser.add_argument("sections", nargs="*")
@@ -712,6 +755,10 @@ def main():
             print(json.dumps(checks, ensure_ascii=False))
             return
         mods = modules(cw)
+        if not args.sections or "profile-evidence" in args.sections:
+            mods = sorted(set(mods).union(reuse_evidence.modules()))
+        if not args.sections or "compact-inputs" in args.sections:
+            mods = sorted(set(mods) | {compact_profiles.MODULE})
         expected_dense = (
             {slice_lean_name(s): dense_inputs(c, s) for s in c.slices.values() if s.lean}
             if not args.sections and not args.only

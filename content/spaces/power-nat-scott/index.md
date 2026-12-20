@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-The power set $\mathcal{P}(\mathbb{N})$ ordered by inclusion and equipped with its Scott topology, whose basic open sets are the principal upper sets $\uparrow F = \{S \subseteq \mathbb{N} : F \subseteq S\}$ indexed by finite subsets $F \subseteq \mathbb{N}$.
+The power set $\mathcal{P}(\mathbb{N})$ ordered by inclusion and equipped with its [Scott topology](../../glossary/scott-topology.md), whose basic open sets are the [principal upper sets](../../glossary/specialisation-preorder.md) $\uparrow F = \{S \subseteq \mathbb{N} : F \subseteq S\}$ indexed by finite subsets $F \subseteq \mathbb{N}$.
 
 ## Description
 

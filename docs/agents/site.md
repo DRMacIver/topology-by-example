@@ -73,7 +73,366 @@ workflow), sharing the computed `Site`; otherwise (a pytest-xdist worker has exe
 thread) they are spawned and receive the `Site` pickled without its renderer and template
 environment (`Site.__getstate__`).
 
-**Memory.** Building the `Site` for the real content takes about 1.3 GB (measured 2026-12-14), and
+**Incremental build.** `site build` (unless `--clean`) and `build_site(..., incremental=True)`
+keep, under `work/site-cache/<key>/`, content digests of every build input (`site/incremental.py`:
+BLAKE3 over `content/`, the package, templates, static files, `data/`, `lean/`, `notes/`,
+monographs and the journal, computed in Rust with a stat cache, about 0.2 s), the pickled `Site`
+and the page scans. A build whose inputs are all unchanged, with its output still in place,
+returns in under a second without loading anything (`BuildResult.site` unpickles the model only
+if asked for); edits to templates, static files or journal articles re-render the affected pages;
+any other change rebuilds. The parsed Lean modules are kept separately
+(`work/site-cache/lean-parse.pkl`, keyed on each source file's hash), so a rebuild after a content
+edit does not parse the library again. The file also keeps each source's size, modification time
+and hash (a stat cache, as the fingerprints have): a file with the same size and time is not read
+or hashed again (175 MB otherwise, 0.3 s), unless it changed in the last two seconds. Loading it
+is one `pickle.load` (0.7 s for 3,295 modules: 370,000 declaration and item objects and 120 MB of
+text, about half each); the model reads every statement and proof, so nothing can be loaded
+later, and a format of its own would make the same objects and strings.
+
+While the workers render, the parent renders the native (Lean module) pages, and the data
+files (`Site.write_data`, 1.3 s, measured 2026-12-20; 3.1 s before its loops over the cells, the
+index of the Lean library and the writing of the JSON were Rust kernels: "Rust kernels" in
+`docs/agents/tools.md`; half of it is the query data, `query_kb.compile_kb`) are written by a
+forked process of their own beside
+them (`_data_aside`, where workers are forked; otherwise by the parent); what that appends to the exclusions is kept after what the pages
+append, as in the serial build.
+
+**Native rendering.** Besides the Lean module pages, the Rust extension renders:
+
+- *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages
+  and the pages of its domains; the pages of the theorems, spaces, families, properties,
+  constructions, axioms and cardinal functions; the bibliography) reads
+  only its `view` (`v` for a space: `_space_body.html` is also a member's section of its
+  family's page, which `family.html` includes once for each member's `views.space_view`): plain
+  data that `site/views.py` makes from the model (`views.RECORD_VIEWS` for the pages of the
+  other records), markup marked as such. `tbe_site::pages` renders it with MiniJinja; Jinja renders the same template from the
+  same view where the extension is absent, so the template must stay within what both accept
+  (no `site.` method calls: only `view`, `root`, `page_path`, `site.config.title`, `site.drafts`,
+  `site.nav_groups` and the `notation` filter; and no key of a view named as a method of a
+  dictionary, `items` or `values`, which Jinja would read as the method). To move a page across, write its view, rewrite
+  the template against it, and add it to `VIEW_TEMPLATES`. A long list of a view, whose items
+  are few strings in many arrangements (the examples and values on a theorem's page; the
+  table rows, facts and proof sections of a space's page; a property's value on every space;
+  the items of a list of theorems), is a `views.Pieces` or, where it has an item for every
+  cell, markup of the cell table (below). A
+  `views.Pieces` is numbers of strings of the build's `StringTable` (`site.view_strings`), which
+  the renderer holds a copy of and joins itself, so the list crosses to Rust as numbers (a
+  string among the numbers is the page's own: a recorded proof among the shared sections). A
+  string is known in the table by everything it is made from, so a key must name every input
+  (the draft label, the anchor prefix, `root`). A fragment that a site-calling macro makes
+  (`views.macros`: the legend, a row of a space's cardinal functions) is made by that macro, once
+  for each key. A
+  build in one process makes the views first and hands them over in batches (`VIEW_BATCH`),
+  so that the native renderer works on them while Python renders the other pages; what making
+  a view records in the exclusions is put back where its page stands among the others. The
+  renderer renders the batches in threads of its own (not the pool the Lean module pages are
+  rendered in, which would take a batch up only when those pages are done).
+  The rows of a long table that no other page shares (a domain's problems) are one string the
+  view's maker writes, as the template's loop did. Strings a long loop asks for again are kept
+  with the table under a cheaper key (`StringTable.held`: an example by its row of its study, a
+  space's cells of the cardinal functions).
+  The views cross to the renderer as its own values, without a copy in between
+  (`PageRenderer.prepare`, `ViewTypes::value` of `rust/tbe-query-py/src/site.rs`: a dictionary
+  as a `pages::ViewMap`, whose keys' texts are kept once; a `views.Pieces` as a `pages::Pieces`,
+  joined where the page prints it), in the thread that made them; about a third of a second for
+  the twenty thousand pages, where JSON written and read again took well over a second.
+
+- *The cell table.* The parts of the view pages that have an item for every value of a property
+  on a space (about 240,000 proof sections on the pages of the spaces alone) are not made in
+  Python at all. `views.cell_table` hands the extension, once for each rendering process, the
+  cells themselves (`_query.CellTable`, `rust/tbe-query-py/src/site_cells.rs`, which reads the
+  builder's `Cell`s: value, status, whether explained, shown for the example only or with cases,
+  the theorem and premises of a derived value's last step; the spaces with their family flags and
+  the order of the lists; the properties of the tables and the others; the facts each space lists
+  and shows; for each theorem whether it has side conditions), and a view holds a
+  `_query.CellMarkup`: "the rows of space N", "its facts", "its proof sections", "the column of
+  property P", "the spaces with fact P", "the values theorem T gives". `tbe_site::cells` writes
+  the markup where the page prints it, in the renderer's threads (`Table::write`; Jinja prints the
+  same through `__html__`). Whatever is made of the model's words is a *slot*, a string Python
+  supplies the first time any page needs it (`views._SLOTS`, asked through `views._CellHost`
+  where the view is made, so with the interpreter and in the order of the pages: a property's
+  name, link and predicate phrases, a space's name, link and where its proofs are, a theorem's
+  step heading, the side conditions of a step, the question an open value is asked in), and so
+  is the reason of each derived value, once for each step that reads the
+  same for every space (`Table::reason_key`: the theorem and premises, as `Site._reason_of`
+  remembers them) and otherwise once for each cell. The table words the reasons itself
+  (`tbe_site::reasons`, a port of `Site._reason`, `_step_groups`, `clauses_html`, `predicates`
+  and `_and_list`, whose reference `Site.reason` is; flag `views.NATIVE_REASONS`): Python
+  supplies only the model (`views._reason_model`: each side condition's clause, each theorem's
+  conditions and forward clause by role, each space's operator and arguments) and, the first
+  time each is needed, the forms of a property or condition (`_CellHost.words`), a space as a
+  subject and a theorem's name. A step whose grouping the port does not model
+  (`Model::groups` returns `None`) is asked of `_CellHost.reason` as before; on the real
+  content (2026-12-20) none is: all 388,060 derived cells of the strict site are worded
+  natively and identically, in 0.75 s against Python's 1.8 s for all of them. A section's parts that only Python can
+  write stay Python's and travel in the view (`_SpaceCells.own`: the cases of an independent or
+  conditional value, the sentence of a value proved directly with its Lean link, a recorded
+  proof with its references; about 16,000 of the sections, made in the order of the page since a
+  proof's prose records the links that lead nowhere). The Python builders (`_SpaceCells`,
+  `_column_rows`, `_fact_spaces`, the `derived` of `theorem_view`, with `Pieces`) are the
+  reference and what a build without the native view pages uses:
+  `tests/test_native_site.py::test_cell_markup_matches_python_builders` compares the two on every
+  record of the fixtures (and `..._on_real_spaces` on a sample of the real content), and
+  `test_view_pages_match_jinja` the whole sites. To change that markup, change both. A new kind
+  of slot is a constant of `tbe_site::cells`, an entry of `views._SLOTS` at its number and, if
+  it is not about a property, a line of `PyCellTable::markup`, which names what it is about.
+
+- *Pages that read the builder.* Every other template but a Lean module's (the monographs with
+  the study macros of `_macros.html`, the lists, the front page, the grid, the journal, the
+  problem desk, the resolved-problems log: `native.live_html`) is rendered by MiniJinja too, in
+  the thread that asks for the page, from Python's own objects
+  (`rust/tbe-query-py/src/site_live.rs`): `site` and the page's arguments are handed over as
+  they are, and each attribute, item, call (keyword arguments included), iteration, truth value
+  and comparison is asked of the object as Jinja would ask it (an attribute before an item; for
+  a dictionary the item first; a set answers membership). What an object gives is a string
+  (markup a safe string, as anything with `__html__`), a number, `None`, or another such object,
+  and an object given back to a method is the object itself. A filter other than `length`,
+  `count`, `safe` and `list` is Jinja's own function or the builder's, called
+  (`Environment.call_filter`), and a method of a string is Python's; a number that is not whole
+  prints as Python prints it. A Python error in a call is raised as itself. So these templates
+  are unchanged and call the model as they did, and what they cost is the model's work (the ten
+  monographs about a second together: deciding each study, the expressions of the examples),
+  not Jinja's; they do not gain the threads the view pages have, since every question holds the
+  interpreter. Where such a template looped over thousands of items, each a dozen questions,
+  the builder makes the finished list instead and the template prints it: the page of a sparse
+  study (`slice.html`) takes the list of the combinations that occur, the lists of the
+  combinations decided otherwise and the rows of its table of spaces from
+  `views_slice.made` (`Site.slice_made`, the argument `made` of the macros `study`,
+  `sparse_study` and `matrix`), whose strings are made of the same builder methods; the
+  macros' own loops are the reference (`views_slice.FAST` off;
+  `tests/test_native_slice.py` renders the page both ways). With that, and `Site.expr_html`
+  and `Site.sparse_decision` remembering what the decide control and the lists both ask, the
+  ten monographs take 0.7 s of CPU where they took 1.4 s (measured 2026-12-20, one process). The macros that the makers of views call (`views.macros`: the legend, the rows
+  of the cardinal functions, the references) are the same renderer's (`native.Macros`,
+  `PageRenderer.call_macro`). A build therefore loads and compiles no Jinja template;
+  `Site.render_html_jinja` and, with `build.NATIVE_LIVE_PAGES` and `NATIVE_VIEW_PAGES` off, the
+  whole build are the reference (`tests/test_native_site.py::test_view_pages_match_jinja`
+  compares every page both ways, `test_live_values_are_pythons` the reading of objects). A
+  template of either kind must stay within what Jinja and MiniJinja both accept; one that is
+  hot is better moved to a view, which renders in the renderer's threads.
+
+  What making the views costs is mostly the model's last work (measured 2026-12-20, real
+  content, one thread, `time.process_time` of `args()` by template, to a fifth either way on a
+  shared machine: 8.1 s, of which the pages of the spaces 2.4 s, the theorems 1.9 s, the
+  properties 1.0 s, the catalogue's problems 1.0 s, the families 0.7 s; before the cell table
+  10.5 s, with 3.8, 2.3 and 1.4 s for the first three; after the bodies, the lists of examples
+  and the catalogue's titles moved, below, 6.9 s: spaces 2.0 s, properties 1.15 s, theorems
+  1.1 s, the catalogue's problems 0.9 s, families 0.75 s). What is left is not a function of the
+  cells: the Markdown bodies (`Site.body`: 1.2 s, of which 0.3 s is `latex2mathml` linting the
+  1,900 formulas outside `plain_tex`'s grammar, which a build with an aside process does there
+  instead), the wording of the reasons (`Site._reason`, 0.5 s: 27,000 distinct groups of
+  clauses among 33,000 reasons, so no table shortens it; `Site.predicates`, 3,200 distinct
+  among 36,000 calls, is memoised), a theorem's statement (0.2 s), the rows of the cardinal
+  functions (0.3 s, already one string per distinct row: the cost is the keys), the
+  catalogue's Lean statements, prompts and citations (0.6 s), and reading the cells into
+  the table (0.25 s). A later pass (2026-12-20) took out what was asked more often than it
+  changes, and nothing else: against the same build before it, 6.2 s became about 5.3 s
+  (spaces 1.85 to 1.55 s, theorems 1.05 to 0.8 s, the catalogue's problems 0.97 to 0.9 s, the
+  families 0.8 to 0.7 s, the axioms 0.2 to 0.1 s, the bibliography 0.37 to 0.27 s; measured as
+  below in forked repeats of the views alone, the least of each of several runs of both, since
+  a shared machine moves either by a fifth, and with the 0.45 s of linting in both). What it
+  changed: a theorem's page asks where the values it gives are only for the spaces that cite it
+  (`views._derived_cited`: 150,000 addresses before); the statements are formatted as text
+  where every part is markup (`build._mf`); a record's references are read once
+  (`Site.references`, which the bibliography asks of every record first), and the
+  bibliography labels only the places that have a reference; `Site.axiom_uses` reads one
+  index of what names each axiom (`Site._axiom_mentions`); a row of a space's cardinal
+  functions is written by `views._cardinal_row` and not by the macro `value_row`, its
+  reference (`views.CARDINAL_ROWS`; `test_cardinal_rows_match_macro`), and what follows the
+  table of a space that has nothing there is made once; the items of the side conditions of a
+  step are kept by what they are made from (`views._conditions_html`); a link of a body is
+  resolved once for every directory (below). What remains is flat, and it is the model's
+  words and the conversions, not the assembly: of the theorems' 0.8 s, the Markdown bodies
+  are 0.2 s (half of it the native conversion itself, on this thread because a link the
+  build does not list is recorded in page order), the statements 0.2 s, the consequences of
+  the 57 characterisations 0.1 s; of the catalogue's 0.9 s, the highlighted Lean statement is
+  0.1 s, the agent's prompt 0.1 s, the history 0.04 s, and `PageRenderer.prepare` adds
+  0.3 s for them (11,000 views of 60 small values and 8 kB of text each: 0.17 s for the
+  small values, the rest copying the texts). Reading a record's fields natively would spare
+  the dictionaries (about 0.3 s of the catalogue's and 0.15 s of the theorems') but none of
+  that. The next step that would pay is to convert the bodies and highlight the catalogue's
+  Lean on the renderer's threads, which needs the links a build does not list known before
+  the conversion (the citations' `content_links` has them) and the exclusions put in page
+  order afterwards (`parallel.py` does that for processes). The derivations of the
+  conditional values on the pages of the spaces need rows under axioms that only the processes
+  that found the cases derived: with `aside`, `Site._conditional_proofs_aside` makes them in
+  forked processes while the model finishes (`Site.conditional_proof_html` reads them; without
+  them it derives its own, as a build in one process always did). To measure, time
+  `args()` of each page specification, `render_html` of those that are not view pages and
+  `PageRenderer.prepare` of those that are, in one thread: a profile of
+  `Site.build_pages` itself counts the waits for the interpreter lock that the native
+  renderer's questions take.
+- *Markdown bodies.* `Renderer.body` is one native call, `_query.body_html`
+  (`rust/tbe-query-py/src/site.rs`): it takes the formulas out (`mathtext::extract_math`),
+  converts with `tbe_kernels::md` (a port of the subset of Python-Markdown the content uses:
+  paragraphs, headings, tight bulleted and numbered lists, emphasis including runs that could
+  open or close, links), resolves the links and puts the formulas back. Python still decides
+  each link: `Renderer._links` gives, for a source directory and a depth, the targets already
+  resolved and the resolver for a new one (an excluded target and one with a formula in it are
+  asked every time, since a build records each use of the first). It also gives the directory,
+  the content root and, for the depth, the start of the tag of each content file some body
+  has linked to: the native call works out where a relative link of another directory leads
+  (`Pages::start`, as `posixpath.normpath` of the directory and the link) and finds it there,
+  so that the 1,500 directories of the spaces' proofs do not each ask Python about the same
+  theorem (`test_links_resolved_for_another_directory`). Whether a body's file is a symbolic
+  link is read of its directory's listing, once (`render._plain_files`). A formula is put back
+  natively when it is in the set already linted (`_VALID_TEX`) or `plain_tex` accepts it;
+  otherwise the call returns the formulas and Python restores and lints as before. The
+  converter returns nothing outside its subset (about one body in a thousand: backslash
+  escapes, tables, nested or loose lists, raw HTML) and the body goes the old way, through
+  Python-Markdown, which stays the reference: `tests/test_native_site.py` compares the
+  converter, the links, the formulas and the whole body with it on random inputs.
+- *Lists of a study's examples.* `_query.ExampleTable` (`tbe_site::examples`,
+  `views.example_table`) reads once which theorems each example of each study uses, and makes
+  the lists a theorem's page shows (`witnessed`) and those of a space's page (`items`, the
+  builder's own choice of examples) as markup the renderer writes; the builder supplies an
+  item's text the first time a page at that depth needs it (`_ExampleHost.example_items`).
+  With it `Site.theorem_uses` is asked only for what the cell table does not hold
+  (`theorem_impossible`, `theorem_cited`), and the index of examples by theorem
+  (`Site.theorem_witnessed`) is made only for the reference, `views._example_pieces`, with
+  which `tests/test_native_site.py` compares the lists. A new kind of markup needs a line in
+  `engine::format_value` and in `PyCellMarkup.__html__`.
+- *Lean code.* `tbe_kernels::leanhl` highlights a code block as `lean_pages.highlight` does:
+  its fast path byte for byte, and Pygments' lexer for block comments, docstrings, strings and
+  simple attributes. It hands back to Python only what it does not model (a construct never
+  closed, a keyword Pygments would read as a name). It reads bytes, with one table for ASCII,
+  and a thread keeps the identifiers it resolved at the last scope (`leanhl::Session`: the
+  blocks of a module share a root, a namespace and its opens); the character-at-a-time form it
+  replaced is the test's reference (`leanhl_ref`, compiled for `cargo test` only).
+- *Catalogue notation.* `render.notation_html` renders with `_query.Notation`
+  (`tbe_kernels::notation`); Python gives it the class of each character (`str.isalnum`,
+  `str.isspace`), so the two cannot differ on Unicode. The plain-text form (`notation_text`,
+  the catalogue's titles) is `_query.NotationText` unless the text has a `$`. `render._notation`
+  is the reference of both; `tests/test_notation_native.py` compares them on the
+  catalogue's strings and on mutations of them.
+- *The TeX lint's common case.* `_query.plain_tex` (`tbe_kernels::texlint`) accepts a formula
+  in a small grammar that `latex2mathml` is known to parse (letters, digits, the listed symbol
+  commands, groups, one subscript and one superscript on an atom, a few commands with
+  arguments); `render.lint_tex` and the native pages ask `latex2mathml` only about the rest
+  (about one formula in thirty). It must never accept what the parser refuses:
+  `tests/test_tex_lint.py` parses random formulas of the grammar, and the content's formulas
+  with mutations, with `latex2mathml`. Widen the grammar only together with that test.
+- *Formulas.* One forked process parses every formula of the prose with `latex2mathml` while the
+  model is computed (`render.valid_formulas`); the rendering processes start from what it
+  accepted (`accept_formulas`) and lint only what is new to them, failing where a page shows it.
+
+The Lean module pages are rendered on a thread of their own (`native.start_lean_pages`) while
+the process renders its other pages: the native renderer holds no interpreter lock except in its
+calls back to Python (`native._Host`), and those and each Python page take `native.HOST_LOCK`,
+since the Markdown converter and the memos are not made for two threads. A serial build
+(`jobs=1`) freezes the model for the collector while it renders (`gc.freeze`), as the forked
+workers of a parallel build do, and hands each page it renders to `_query.PageSink`, a thread of
+the extension that writes and scans it without the interpreter lock while the next is rendered
+(flag `build.PAGE_SINK`; a page the scanner leaves to Python is scanned at the end).
+
+Pure `Site` helpers that the pages call hundreds of thousands of times (`name`, `plain`,
+plain `link`s, `value_html`, fixed-subject `predicate`s, `filter_text`, the `reason` of a step
+about the space itself, and the reason of each derived value by its cell) are remembered per
+rendering process (`_memo`). A helper may be given
+`@_memo` only if its result depends on nothing but its arguments and the finished model.
+
+A content of `VALIDATE_ASIDE_MIN_SPACES` spaces or more is validated in a forked process while
+the model is computed (`_validate_aside`); a failure of either reports the validation problems
+first, as before. `build_site` tells the model so (`Site(..., validated=True)`): the model then
+leaves to the validation what that checks of the same content, namely the certificate of each
+sparse study (`sparse_studies.proof_problems`: freshness, selections and the SAT projection of
+the candidates), which was otherwise run twice. A `Site` made without it checks them itself.
+
+**Forked parts of the model.** In the same builds (`Site(..., aside=True)`) the model computes its
+independent parts in forked processes (`_aside`: fork, pickle the result back; a part whose
+process fails is computed in the parent, which then fails with its error): every study's
+combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets) and the rows under
+each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
+with `adopt_derived_cases`), while the parent loads the open-problems catalogue with its
+bounties and the Lean library (the `meanwhile` of `_compute`: work the other processes do not
+read, nor what the parent does before it starts them; a build in one process does it first)
+and then computes the cardinal tables, whose pickle cost more to move than they cost to
+compute. The links of the content's bodies, which the citations are made from, are read at
+once by `_query.content_links` (`tbe_kernels::mdlinks`, on `LINK_THREADS` scoped threads:
+0.15 s of CPU for the 24,600 bodies, where `Renderer.content_links`, its reference, took
+0.53 s) when the citations are made, and in a process of their own (`_links_aside`) only
+without it (`Site._native_links_root`). A `jobs == 1` build writes its data files
+in a fork during rendering (`_data_aside`). The rows in ZFC of every space are derived
+before any of these processes starts (`build_site`, before it forks the validation; `_compute`
+for a `Site` made otherwise, together and on the kernel's threads: `content.prefetch_space_rows`): validation, the studies, the cardinal tables and the cases all read
+them, and each process derived them again when the parent derived them meanwhile (four copies of
+about a second each). A part may be moved to a process only if nothing computed before it joins
+reads what it sets; what several parts read is computed before the first is started. A build given `jobs=1`
+computes everything in order in one process. Processes are forked when no other thread runs
+(`parallel.start_method`), or, with `TBX_SITE_FORK=1`, whatever threads run: a part of the model
+lives a few seconds and writes only to its pipe, a rendering worker renders its pages one by one
+without the extension's thread pool, and all are forked before the parent starts its own
+rendering threads. One that got stuck all the same is killed: a part of the model after
+`ASIDE_TIMEOUT` (the parent computes it), the rendering workers after
+`parallel.FORCED_FORK_TIMEOUT` (the build fails). The test suite sets it in its pytest-xdist
+workers, which always have other threads, with `TBX_SITE_JOBS=2` (`tests/conftest.py` gives the
+measurements).
+
+**The garbage collector.** Loading, validating and the model run without the cyclic collector
+(`content.no_collection`, which `load_content`, `validate_content` and `all_facts` hold
+themselves: every collection walks the millions of records and rows made so far, a fifth to a
+third of the time). A build in one process then freezes the model (`gc.freeze`), renders with the
+collector's first threshold at `RENDER_GC_THRESHOLD`, and writes the data files and resolves the
+links without it.
+
+**Hot loops outside the templates.** The loops that make most of a large page are `Site` methods
+returning the finished HTML, not template loops; in `site/views.py` the `Pieces` of a view
+(`_theorem_groups`: the theorems of a property's page; `_example_pieces`; the rows of the
+cardinal functions); and, for everything with an item for each cell (a space's table, facts and
+proof sections, a property's column, the values a theorem gives), the native cell table above,
+whose reference the builders of `views.py` are. Likewise what every page of
+a kind would compute again is computed once (`catalogue_boards`, `theorems_by_operator`). Their markup is part of the page: change it there, and keep the output of a cold build
+the same unless the change is meant.
+
+**The check.** Each page is scanned as it is written (`check.scan_text`: the Rust scanner, with
+`html.parser` as the reference and the fallback), and its links are kept packed in one string
+(`check.Links`: the real site has seven million). `check_output` then resolves them in Rust
+(`_query.check_links_threads`, on up to eight scoped threads over chunks of pages, each with
+its own caches; the few links it does not judge itself, those with a scheme, a query, a `%` or
+an absolute path, or to an HTML file that is not a page, are asked of Python afterwards in
+order; the Python loop of `_check_site` is its reference and still words every
+problem it reports; 1.55 s → 0.7 s on the real site). The native renderer hands the ids of a
+page over packed too (`check.Ids`, one string with NULs between; a set to whatever asks), which
+the threads read where they are. `tests/test_site_scan.py` and `tests/test_native_site.py`
+compare each with its reference on random inputs. The scanner counts lines only where a problem
+or a link needs one, skips text nothing reads, and reads the token spans of highlighted Lean
+(`<span class="lk">…</span>`) on a fast path: 6.6 s → 3.2 s of scanning over the real site.
+
+*What the native renderer wrote is not parsed back where it noted what a scan would find.* A
+page is rendered into a buffer of its thread (`engine::render_page`), and two kinds of value
+note, as they are printed straight into it, a stretch the scan may pass over
+(`htmlscan::Region`, `scan_with`): a block of highlighted Lean (`engine::Code`: the highlighter
+records each link as it writes it, and inside `<pre>`/`<code>` a scan finds nothing else), and
+the items of a list of examples (`examples::Table`: each item is scanned once, alone, when the
+builder supplies it, and `htmlscan::vouch` answers for those that are balanced markup with
+links only and no `{`, `%` or character reference that could begin a template expression; the
+others are read as before). The scanner takes a stretch only where reading it could not differ
+(inside code for the first; for the second, between tags with no expression half open, and
+never with `scan_resources`), so the scan is the scan of the whole page: `native.CHECK_SCANS`
+(`TBX_SITE_CHECK_SCANS=1`) makes every native page be scanned both ways and fails the build
+where they differ (`tests/test_native_site.py` builds its fixtures so; the real site passes).
+MathJax's head is inserted in place, moving the stretches with it. Lean module pages
+12.3 → about 8.4 s CPU (highlighting 5.3 → about 1.9 s), view pages' rendering 8.4 → 7.6 s.
+
+**The model's CPU time** (measured 2026-12-20, real content, `time.process_time` of the parent
+plus `RUSAGE_CHILDREN`; the machine was shared, so read them to half a second): a build in one
+process, validation and model, 12.7 s (15.3 s before the changes of that day); a build with
+processes aside 15.9 s over the parent (5.4 s) and its seven children (26 s before, of which the
+rows in ZFC derived five times, 646 groundings of the theory and the sparse certificates checked
+twice were about 9 s). What is left is mostly the rows of the studies' examples (about 7,000
+expression rows, 0.35 ms each in the kernel: 0.25 ms of propagation over some 100,000 literal
+occurrences, twice, and 0.1 ms making the row's 270 derivations), then the grid and facts, the
+citations, the Lean library (a second, most of it unpickling the parsed modules and hashing the
+sources) and the open-problems catalogue (7,000 solution files). Profile with `cProfile` around
+`Site(...)` with `aside=False`; with `aside=True` wrap `build._aside` to profile each child (a
+profiler active in the parent makes the children fail).
+
+**Where the time goes.** `TBX_SITE_TIMING=1` prints the seconds each phase of a build takes
+(load, model, render, write, check). On four cores a cold build of the real site takes about a
+minute (measured 2026-12-19: load 5 s, model 21 s, render 31 s, check 2 s); making the views of
+the space, theorem and property pages (the model's last work) is most of what remains of rendering.
+
+**Memory.** Building the `Site` for the real content takes about 2.3 GB (measured 2026-12-19), and
 each spawned render worker holds a copy. What keeps it there:
 
 - *Derived-value caches are shared between the content views.* `full`, `pub` and `c` are filters
@@ -83,10 +442,13 @@ each spawned render worker holds a copy. What keeps it there:
 - *Rows of expressions are not kept.* `Content._rows` is a `RowCache`: rows of spaces stay, rows
   of expressions (one per example of every study) are trimmed after each study is computed and
   capped at `EXPRESSION_ROWS_KEPT` afterwards. Rendering derives again the few it shows.
-- *Grounded clauses are pooled.* The entries of `Content._combine_cache` differ in a few clauses
-  only, so they share their clauses through `Content._combine_pool`. Each entry also holds the
-  clauses numbered for the Rust propagation kernel (`_query.ClauseSet`, in Rust's memory; see
-  "Rust kernels" in `docs/agents/tools.md`).
+- *Grounded clauses are shared.* The Rust propagation kernel grounds the theory once for each
+  kind of subject (an operator with the roles of its arguments: a few dozen `_query.Grounding`s,
+  a few megabytes each in Rust's memory, at most `content._GROUNDINGS_KEPT`), and what the
+  axioms, the side conditions and the subject change is a short list of the conditional clauses
+  that apply (`_query.Present`); see "Rust kernels" in `docs/agents/tools.md`. The reference
+  implementation's entries of `Content._combine_cache` differ in a few clauses only, so they
+  share their clauses through the reference clause sets.
 - *Lean sources are read again, not held.* A module read from a file keeps its path and SHA-256,
   not its bytes; the download of a certificate module is copied from the file, which must still
   have that digest (`Module.raw_bytes`). After the site is computed each ordinary module releases
@@ -159,9 +521,15 @@ other than About, Errata and the Lean pages carry no Lean identifiers (tested).
 **Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
 `<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and
 aliases in `static/search-index.js`, written at build time and loaded on first use, as a script so that it works from
-`file://`), Home, *Catalogue* (Spaces, Properties, Theorems, Constructions), *Explore* (the grid,
+`file://`), Home, *Catalogue* (Glossary, Spaces, Properties, Cardinal functions, Theorems, Constructions), *Explore* (the grid,
 Implications, Find an example), *Research* (Monographs, Open problems, Axioms beyond ZFC, the Lean library)
-and *About* (About, Bibliography, Errata). The current section and page carry `aria-current`. Only the current
+and *About* (About, Bibliography, Errata). The **Glossary** (`glossary/index.html`, built by `site/glossary.py` with
+client payload `static/glossary-index.js` as `window.TBX_GLOSSARY`) unifies standalone concepts (`content/glossary/<id>.md`,
+each with its own page `glossary/<id>.html`, topic pills, and "Where it is used" backlinks) together with all published
+properties, named spaces, families, constructions, cardinal functions, and axioms, providing client-side faceted search
+(text search with exact/prefix ranking, multi-select kind and topic chips with disjunctive live counts, alphabetical
+letter bar, sort toggle, and URL-hash state; tested in Node via `site/jscheck.py`) and a complete no-script alphabetical
+fallback. The current section and page carry `aria-current`. Only the current
 section shows its child links. The sidebar is sticky on wide screens and folds behind the Menu button below 56rem.
 **It works without JavaScript**: an inline script in each page's head adds the class `js` to `<html>` before the page
 is drawn, so script-only controls (`.js-only`: the Menu button, filter boxes, the decide control and the combination

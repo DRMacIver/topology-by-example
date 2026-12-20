@@ -86,6 +86,7 @@ from .content import (
     literal_str,
     load_content,
     load_references,
+    no_collection,
     space_row,
     validate_content,
     weakest,
@@ -126,13 +127,23 @@ def parse_row(s: Slice, text: str) -> int:
     return sum(1 << i for i, p in enumerate(s.properties) if seen[p])
 
 
+def _implications_on(c: Content, props: set[str], zfc: bool) -> list[Theorem]:
+    out = []
+    # (asked several times for each study, of thousands of theorems: the properties of an
+    # implication are those of its hypotheses and its conclusion, read here without a set of them)
+    for t in c.theorems.values():
+        if t.kind != "implication" or t.conditions or (not t.axioms) != zfc:
+            continue
+        if (t.conclusion is None or t.conclusion[0] in props) and all(p in props for p, _ in t.hypotheses):
+            out.append(t)
+    return out
+
+
 def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
     """Unconditional implications all of whose properties are in the slice (ZFC ones, or the
     others). Theorems with side conditions are not clauses about every space, so they are never
     part of a slice's basis."""
-    props = set(s.properties)
-    return [t for t in c.theorems.values()
-            if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
+    return _implications_on(c, set(s.properties), zfc)
 
 
 def violates(t: Theorem | StudyClause, s: Slice, row: int) -> bool:
@@ -210,8 +221,19 @@ def slice_chains(c: Content, s: Slice) -> list[StudyClause]:
 def study_clauses(c: Content, s: Slice, zfc: bool = True) -> list[StudyClause]:
     """The slice's basis, in :func:`decide`'s priority order (fewest literals, then key): its
     single implications (:func:`slice_theorems`) and its chains, ZFC ones or (``zfc=False``) those
-    needing axioms. For a slice without chains these are exactly its implications."""
-    out = [_clause_of(c, (t.id,), t.forbidden()) for t in slice_theorems(c, s, zfc)]
+    needing axioms. Sparse studies also specialise conditional implications to
+    their ambient hypotheses. The ZFC projection already includes those hypotheses."""
+    ambient = set(s.ambient) if s.sparse is not None and not zfc else set()
+    out = []
+    for t in _implications_on(c, set(s.properties) | ambient, zfc):
+        literals = t.forbidden()
+        if ambient:
+            # All ambient properties hold. A forbidden assignment requiring
+            # one of them to fail can never occur in this study.
+            if any(p in ambient and not v for p, v in literals):
+                continue
+            literals = frozenset((p, v) for p, v in literals if p not in ambient)
+        out.append(_clause_of(c, (t.id,), literals))
     out += [x for x in slice_chains(c, s) if x.zfc == zfc]
     return sorted(out, key=lambda x: (len(x.literals), x.id))
 
@@ -261,7 +283,12 @@ class Refuted:
 class SolutionExpression:
     """A space obtained existentially, without choosing a canonical carrier."""
     study: str
-    problem_id: str
+    recipe: str
+
+    @property
+    def problem_id(self):
+        from .catalogue_recipes import solution_id
+        return solution_id(self.recipe)
 
 
 @dataclass(frozen=True)
@@ -471,7 +498,25 @@ class ImpossibleCombination:
         return "--".join(self.theorems)
 
     def violated_by(self, s: Slice, row: int) -> bool:
-        idx = {p: i for i, p in enumerate(s.properties)}
+        # (asked of every row of a study for every combination: the literals are kept as the bits
+        # of the row they fix, for the tuple of properties they were last asked over)
+        properties = s.properties
+        over = self.__dict__.get("_over")
+        if over is not None and over[0] is properties:
+            return row & over[1] == over[2]
+        idx = {p: i for i, p in enumerate(properties)}
+        if type(properties) is tuple and all(p in idx and type(v) is bool for p, v in self.literals):
+            mask = want = 0
+            for p, v in self.literals:
+                bit = 1 << idx[p]
+                if mask & bit and bool(want & bit) != v:
+                    mask, want = 0, -1  # a property both ways: no row has it
+                    break
+                mask |= bit
+                if v:
+                    want |= bit
+            self.__dict__["_over"] = (properties, mask, want)
+            return row & mask == want
         return all(bool(row >> idx[p] & 1) == v for p, v in self.literals)
 
 
@@ -491,6 +536,11 @@ def _rows_over(c: Content, s: Slice, spaces: Iterable[str], axioms: Iterable[str
     out = {}
     for b in spaces:
         r = space_row(c, b, axioms)
+        # Ambient properties are outside the bit string. A matching string
+        # alone cannot witness a question about spaces in the ambient class.
+        if any(r.get(p) is not True for p in s.ambient):
+            out[b] = None
+            continue
         vals = [r.get(p) for p in s.properties]
         out[b] = None if any(v is None for v in vals) else sum(1 << i for i, v in enumerate(vals) if v)
     return out
@@ -579,7 +629,7 @@ def pretty(e: Expr | SolutionExpression) -> str:
     """A sum of spaces as ``a + b + c``, a product as ``a × b × c``; anything else as
     :func:`expr_str`."""
     if isinstance(e, SolutionExpression):
-        return f"the witness for {e.problem_id}"
+        return f"the witness for {e.problem_id}" if e.problem_id else e.recipe
     if isinstance(e, tuple) and e[0] in PRETTY_INFIX and all(isinstance(a, str) or a[0] == e[0] for a in e[1]):
         return PRETTY_INFIX[e[0]].join(pretty(a) for a in e[1])
     return expr_str(e)
@@ -594,8 +644,11 @@ def result_json(r: Result) -> dict:
             out["theorems"] = list(r.theorems)
         return out
     if isinstance(r, Witness):
-        expression = ({"solution": r.expression.problem_id} if isinstance(r.expression, SolutionExpression)
-                      else expr_json(r.expression))
+        if isinstance(r.expression, SolutionExpression):
+            expression = ({"solution": r.expression.problem_id} if r.expression.problem_id
+                          else {"recipe": r.expression.recipe})
+        else:
+            expression = expr_json(r.expression)
         return {"kind": r.kind, "expression": expression, "text": pretty(r.expression),
                 "requires": list(r.requires)}
     if isinstance(r, Independent):
@@ -669,10 +722,18 @@ class SliceReport:
         return not self.problems
 
 
-def check_slice(c: Content, s: Slice) -> SliceReport:
+def check_slice(c: Content, s: Slice, *, digest: str | None = None) -> SliceReport:
+    """Check a study. ``digest``, for a sparse study: ``sparse_studies.input_digest`` of ``c``,
+    when the caller has it (checking several studies of a content it does not change meanwhile);
+    hashing the content is otherwise most of the check of a small study."""
+    with no_collection():  # (the rows of the examples are made and kept: see its docstring)
+        return _check_slice(c, s, digest)
+
+
+def _check_slice(c: Content, s: Slice, digest: str | None) -> SliceReport:
     if s.sparse is not None:
         from .sparse_studies import check_sparse
-        return check_sparse(c, s)
+        return check_sparse(c, s, digest=digest)
     n = len(s.properties)
     top = (1 << n) - 1
     rep = SliceReport(s.id, {})
@@ -1195,8 +1256,12 @@ def run_check(c: Content, refs: References | None, with_sources: bool = True) ->
                 f"{totals['flagged']} flagged; unknown cells: {totals['open_explained']} researched open questions, "
                 f"{totals['open_unexplained']} currently unknown")
     computed = []
+    digest = None  # input_digest(c), for every sparse study
     for s in c.slices.values():
-        rep = check_slice(c, s)
+        if s.sparse is not None and digest is None:
+            from .sparse_studies import input_digest
+            digest = input_digest(c)
+        rep = check_slice(c, s, digest=digest)
         kinds = {k: sum(1 for r in rep.results.values() if r.kind == k) for k in ("refuted", "witness", "independent")}
         if any(r.kind == "open" for r in rep.results.values()):
             kinds["open"] = sum(1 for r in rep.results.values() if r.kind == "open")

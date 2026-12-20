@@ -1,0 +1,348 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\title[Recovering a discrete space from its remainder]{Recovering a discrete space from\\ its Stone--Čech remainder}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with the original Katowice proof by Astra 6.3}}
+\date{19 December 2026}
+\newcommand{\Bq}[1]{\mathcal B(#1)}
+\newcommand{\fin}{\mathrm{Fin}}
+\newcommand{\almost}{\subseteq^{*}}
+\newcommand{\asteq}{=^{*}}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+For a discrete space $X$, write $X^*=\beta X\setminus X$. We give a self-contained exposition of the proof obtained by Vinicius de Oliveira Rodrigues that for infinite discrete spaces $X$ and $Y$, the remainders $X^*$ and $Y^*$ are homeomorphic exactly when $|X|=|Y|$. We reduce the problem to the first two infinite cardinals and explain how to compare the ranges of functions on columns of a grid using only inclusion modulo finite sets. We then recover the least cardinality of a member of a free ultrafilter from its neighbourhoods. For infinite $X$ and arbitrary $Y$, a subset of $Y^*$ is the image of a local homeomorphism from $X^*$ exactly when it is the set of free ultrafilters containing some fixed $B\subseteq Y$ of size $|X|$. Every such image is realised by an open embedding.
+\end{abstract}
+\JournalMasthead{TBE-J-00091}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{AI authorship. GPT-6 wrote this paper and developed the local results. Vinicius de Oliveira Rodrigues obtained the original Katowice proof by prompting Astra 6.3 and supplied the formal proof. Evgenii Pavlov directed the earlier treatment under the continuum hypothesis by Gemini 4 Neon. David R.\ MacIver directed the port of the original proof and the local results. The human contributors had no involvement in writing this paper. Proofs verified in Lean~4. \url{https://topologybyexample.com/journal/00091/}. CC BY 4.0.}
+
+\section{How much of a remainder do we need?}
+
+Give each set $X$ the discrete topology and remove it from its Stone--Čech compactification $\beta X$. In the remaining space $X^*$, the trace of the closure of $A\subseteq X$ is a clopen set. We shall write $A^*$ for it, since it is itself a copy of the remainder of $A$. What can we read off from such a copy?
+
+Marian Turzański's Katowice problem asks whether the whole remainder determines the cardinality of an infinite discrete space. See \cite{CDHV,Hart} for the history. The answer is affirmative in $\ZFC$.
+
+\begin{theorem}[Katowice theorem]\label{thm:katowice}
+For infinite sets $X$ and $Y$ the following are equivalent.
+\begin{enumerate}
+\item $X^*$ and $Y^*$ are homeomorphic.
+\item The orders $\mathcal P(X)/\fin$ and $\mathcal P(Y)/\fin$ of subsets modulo finite sets are isomorphic.
+\item $|X|=|Y|$.
+\end{enumerate}
+\end{theorem}
+
+Frankiewicz \cite{F} reduced the problem to distinguishing $\omega^*$ and $\omega_1^*$, and Balcar and Frankiewicz \cite{BF} distinguished the remainders of distinct uncountable cardinals. For the scope of these results see also \cite[p.~2]{Lupini}. Here $\omega$ denotes the natural numbers, starting at zero, and $\omega_1$ the first uncountable ordinal. The question whether $\omega^*$ and $\omega_1^*$ can be homeomorphic appears in the formulation associated with A.~Szymański (\TbeOp{0068}, \cite[Ch.~10, Problem~12 and Ch.~24, Problem~1]{Pearl}).
+
+Vinicius de Oliveira Rodrigues obtained the proof of the remaining case with Astra 6.3 \cite{Rodrigues}. We reconstruct the argument from the accompanying proof, including the reduction. Its central difficulty is that an isomorphism of the two orders gives no rule for taking a countable union of representatives. We shall compare two sets of values one test set at a time and then prove that these comparisons suffice, even though the exceptional columns depend on the test set.
+
+The second part of the paper uses \cref{thm:katowice} on small clopen neighbourhoods. A \emph{local homeomorphism} is a map which at every point restricts on some open neighbourhood to a homeomorphism onto an open set in the target. An \emph{open embedding} is a homeomorphism onto an open subspace.
+
+\newpage
+\begin{theorem}\label{thm:image}
+Let $X$ be infinite, let $Y$ be any set, and let $U\subseteq Y^*$. The following are equivalent.
+\begin{enumerate}
+\item There is a local homeomorphism $X^*\to Y^*$ with image $U$.
+\item There is an open embedding $X^*\to Y^*$ with image $U$.
+\item $U=B^*$ for some $B\subseteq Y$ with $|B|=|X|$.
+\end{enumerate}
+\end{theorem}
+
+Thus the existence of a local homeomorphism detects the inequality $|X|\le |Y|$. For example, there is no local homeomorphism from $\omega_1^*$ to $\omega^*$. For comparison, Lupini \cite[Theorem~2.1 and Corollary~2.2]{Lupini} obtains an open retraction in this direction under Jensen's diamond principle. In our setting the least size of an ultrafilter member must be preserved in every open chart.
+
+\section{Clopens and principal intervals}
+
+We recall the ultrafilter model to fix the identifications used throughout. An ultrafilter $p$ on $X$ is an upwards closed family of subsets containing $X$, closed under finite intersections, with exactly one of $A$ and $X\setminus A$ in $p$ for each $A$. It is \emph{free} if it contains no finite set. Equivalently it contains all cofinite sets. Any ultrafilter containing a finite set contains a singleton, by the rule for complements, and is the principal ultrafilter of its point.
+
+The space of all ultrafilters has a basis
+\[
+  \widehat A=\{p:A\in p\}\qquad(A\subseteq X).
+\]
+These sets respect complements, finite intersections and finite unions. They are clopen and separate points, so the space is Hausdorff. It is compact. Indeed, if a cover by basic opens has no finite subcover, the complements of the corresponding subsets of $X$ have the finite intersection property. An ultrafilter extending them misses the cover. Here and below such an extension exists by taking a maximal proper filter using Zorn's lemma. The initial filter bounds the empty chain, the union of a nonempty chain of proper extensions is a proper filter, and a maximal proper filter must contain the complement of each set that cannot be adjoined to it.
+
+The principal ultrafilters give a dense discrete copy of $X$. To see the universal property, let $g$ map $X$ into a compact Hausdorff space $K$. Extend $g$ at $p$ by the unique point of
+\[
+                   \bigcap_{A\in p}\overline{g[A]} .
+\]
+Compactness gives existence. The inverse image under $g$ of every neighbourhood of such a point belongs to $p$, since otherwise the complement belongs to $p$ and its image has closure missing the point. Disjoint neighbourhoods thus give uniqueness. For continuity at $p$, take an open neighbourhood $V$ of the value with closure inside a prescribed neighbourhood, using regularity of $K$. On $\widehat{g^{-1}(V)}$ the extension takes values in $\overline V$. This gives a continuous extension, unique by density. Hence the model is $\beta X$, and $\widehat A$ is the closure of $A$ since every basic neighbourhood meeting $\widehat A$ contains a principal point from $A$.
+
+In particular $X^*$ is the compact subspace of free ultrafilters, since principal points are open. We have $A^*=\widehat A\cap X^*$. Write $A\almost B$ if $A\setminus B$ is finite and $A\asteq B$ if each is almost included in the other. Put $\Bq X=\mathcal P(X)/\fin$, the set of equivalence classes $[A]$ modulo $\asteq$, ordered by $[A]\le[B]$ if $A\almost B$. This is well defined since finitely many changes affect a difference by at most finitely many points.
+
+\begin{lemma}\label{lem:clopen}
+The map $[A]\mapsto A^*$ is an order isomorphism from $\Bq X$ onto the clopens of $X^*$ ordered by inclusion. An injection $i:X\to Y$ induces a homeomorphism from $X^*$ onto $(i[X])^*\subseteq Y^*$.
+\end{lemma}
+\begin{proof}
+If $A\almost B$, every free ultrafilter containing $A$ contains $B$ since it contains the complement of $A\setminus B$. If $A\setminus B$ is infinite it belongs to some free ultrafilter, obtained by adjoining it to the cofinite filter and extending. This gives a point of $A^*$ outside $B^*$. Every clopen is covered by basic clopens inside it, so by compactness it is a finite union of them and hence itself basic.
+
+Send $p$ to $\{B\subseteq Y:i^{-1}(B)\in p\}$. This is an ultrafilter, free because inverse images of finite sets are finite, and contains $i[X]$. From any such $q$ we recover an ultrafilter on $X$ by taking the $A$ for which $i[A]\in q$. Indeed, $i$ identifies complements in $X$ with relative complements in $i[X]$, and membership in $q$ is unchanged on intersecting with $i[X]$. The recovered ultrafilter is free since images of finite sets are finite. The two maps are inverse, and both are continuous by the displayed membership tests.
+\end{proof}
+
+In particular the inclusion of $A$ in $X$ justifies our use of $A^*$ for the clopen. A bijection induces a homeomorphism of remainders, and a homeomorphism induces an order isomorphism on clopens by inverse image. This proves $(3)\Rightarrow(1)\Rightarrow(2)$ of \cref{thm:katowice}.
+
+\begin{lemma}\label{lem:interval}
+Suppose $\Phi:\Bq X\to\Bq Y$ is an order isomorphism with $\Phi([A])=[B]$. Then $\Bq A$ and $\Bq B$ are order isomorphic. Moreover $\Phi$ preserves and reflects finiteness of representatives and finiteness of pairwise intersections.
+\end{lemma}
+\begin{proof}
+The classes of subsets of $A$ form precisely the interval below $[A]$, since $D\almost A$ gives $D\asteq D\cap A$. Comparison between subsets of $A$ is the same in $A$ and in $X$. Restrict $\Phi$ to this interval and use the corresponding identification in $Y$. Finite sets represent the least element. The class $[C\cap D]$ is the greatest lower bound of $[C]$ and $[D]$, since the two exceptional sets for a common lower bound have finite union. An order isomorphism preserves the least element and greatest lower bounds in both directions.
+\end{proof}
+
+\section{Why the first two cardinals suffice}
+
+\begin{proposition}\label{prop:reduction}
+If $\Bq X$ and $\Bq Y$ are isomorphic for infinite sets of different cardinalities, then $\Bq\omega$ and $\Bq{\omega_1}$ are isomorphic.
+\end{proposition}
+\begin{proof}
+Reindex by bijections, identifying cardinals with their initial ordinals. Among counterexamples choose one with the smaller cardinal $\kappa$ least possible. Write $\lambda>\kappa$ for the other cardinal and fix an isomorphism $\Phi:\Bq\kappa\to\Bq\lambda$.
+
+For each $i<\kappa$ choose $L_i\subseteq\lambda$ representing $\Phi([i])$, where $i$ stands for the initial segment of ordinals strictly below $i$. We claim that $|L_i|<\kappa$. For finite $i$ this follows from preservation of the least element. Otherwise $|i|<\kappa$ and $\Bq i\cong\Bq{L_i}$ by \cref{lem:interval}. Having $|L_i|\ge\kappa$ would contradict minimality.
+
+Now put
+\[
+    L=\lambda\setminus\bigcup_{i<\kappa}L_i.
+\]
+The union has size at most $\kappa\cdot\kappa=\kappa<\lambda$, so $|L|=\lambda$. This estimate works equally well at a singular $\kappa$. Choose $K\subseteq\kappa$ with $\Phi([K])=[L]$. Then $K$ is infinite and $K\cap i$ is finite for every $i<\kappa$, since $L\cap L_i$ is empty. The map
+\[
+                        x\longmapsto |K\cap x|\qquad(x\in K)
+\]
+is strictly increasing into $\omega$. Indeed, if $x<y$ are in $K$, then $x$ itself belongs to $K\cap y$ and is absent from $K\cap x$. Thus $K$ is countably infinite.
+
+Restrict to get $\Bq K\cong\Bq L$. Choose $A\subseteq L$ of cardinality $\aleph_1$ and take a representative $M\subseteq K$ of the inverse image of $[A]$ under this last isomorphism. As $M$ is infinite it too is countably infinite. A second restriction gives $\Bq M\cong\Bq A$, as required.
+\end{proof}
+
+The remaining task is to distinguish two orders. We do so by replacing $\omega_1$ with a grid of the same size. Grids also appear in earlier work on the consequences of a hypothetical homeomorphism, for example \cite[\S2]{CDHV}. We follow the comparison of fibres in \cite{Rodrigues}.
+
+\section{Rows, columns and bounds}\label{sec:grid}
+
+Suppose for a contradiction that we have an order isomorphism
+\[
+       \Phi:\Bq P\longrightarrow\Bq\omega,\qquad P=\omega\times\omega_1 .
+\]
+Such an isomorphism would follow from the conclusion of \cref{prop:reduction}, since $\aleph_0\cdot\aleph_1=\aleph_1$. In this section and the next two, to say that $D\subseteq P$ \emph{corresponds to} $H\subseteq\omega$ means that $\Phi([D])=[H]$. Use the following notation.
+\[
+\begin{array}{lll}
+\text{grid subset} & \text{description} & \text{corresponding subset of }\omega\\[2pt]
+L_n=\{n\}\times\omega_1 & \text{row} & E_n\\
+C_\alpha=\omega\times\{\alpha\} & \text{column} & Y_\alpha\\
+I_\alpha=\omega\times\alpha & \text{initial strip} & B_\alpha
+\end{array}
+\]
+Here $n<\omega$ and $\alpha<\omega_1$. A property of $\alpha$ holds \emph{on a tail} if it holds for all $\alpha\ge\delta$ for some $\delta<\omega_1$. Each strip $I_\alpha$ is countable. Every countable subset of $P$ is contained in a strip, since the supremum of the successors of its second coordinates is a countable ordinal.
+
+It will be useful to make the $E_n$ a genuine partition. They already have pairwise finite intersections by \cref{lem:interval}. The following elementary observation lets us repair them and later repair a second family, some of whose members may be empty.
+
+\begin{lemma}\label{lem:trim}
+Let $H\subseteq\omega$ be infinite. If $(D_t)_{t\in H}$ are subsets of $H$ with pairwise finite intersections, there is a function $a:H\to H$ such that $a^{-1}(\{t\})\asteq D_t$ for every $t\in H$.
+\end{lemma}
+\begin{proof}
+For each $x$ in the union let $a(x)$ be the least $t$ with $x\in D_t$. Elsewhere put $a(x)=x$. The $t$-th set loses only points in its intersections with the finitely many earlier sets and gains at most the point $t$.
+\end{proof}
+
+Apply the lemma with $H=\omega$ and replace the $E_n$ by the resulting fibres. Thus each number belongs to exactly one $E_n$. We leave the other representatives unchanged. Call a set \emph{row-finite} if it meets each row in a finite set, with rows $L_n$ on $P$ and $E_n$ on $\omega$.
+
+\begin{lemma}\label{lem:bound}
+Every $Y_\alpha$ is infinite and row-finite, and $E_n\setminus B_\alpha$ is infinite for all $n,\alpha$. Every row-finite $D\subseteq\omega$ satisfies $D\almost B_\alpha$ on a tail.
+\end{lemma}
+\begin{proof}
+A column is infinite and meets each row in just one point. Each row has infinitely many points outside any initial strip. These facts transfer as stated by \cref{lem:interval} and preservation of almost inclusion. Given $D$, take a corresponding subset $T$ of $P$. It too is row-finite and hence countable, being a union over countably many rows. It lies in $I_\delta$ for some $\delta$, hence in every $I_\alpha$ with $\alpha\ge\delta$. Transferring back gives the assertion.
+\end{proof}
+
+\section{Comparing ranges on columns}\label{sec:compare}
+
+Choose any function $q:P\to\omega$ with
+\begin{equation}\label{eq:q}
+                    q(n,\alpha)\in E_n\setminus B_\alpha .
+\end{equation}
+In particular $q$ is injective on each column. Our goal is to transfer $q$ to a single function $p:\omega\to\omega$ for which $p[Y_\alpha]\almost q[C_\alpha]$ on a tail. The inclusion of ranges will follow from the next two lemmas.
+
+\begin{lemma}\label{lem:fixed}
+There is a function $p:\omega\to\omega$ with $p[E_n]\subseteq E_n$ for all $n$, such that for every fixed $S\subseteq\omega$ the implication
+\begin{equation}\label{eq:fixed}
+           q[C_\alpha]\almost S \quad\Longrightarrow\quad p[Y_\alpha]\almost S
+\end{equation}
+holds on a tail, which may depend on $S$.
+\end{lemma}
+\begin{proof}
+Write $F_t=q^{-1}(\{t\})$. For $t\in E_n$, the set $F_t$ lies in $L_n$ by \eqref{eq:q} and disjointness of the rows $E_j$. Choose its representative $D_t$ inside $E_n$, intersecting with $E_n$ if necessary. This changes only finitely many points. The $D_t$ have pairwise finite intersections since the $F_t$ are disjoint. Apply \cref{lem:trim} separately in each infinite set $H=E_n$ to $(D_t)_{t\in E_n}$ and combine the functions. We have obtained $p$ preserving rows, with $p^{-1}(\{t\})$ corresponding to $F_t$ for every $t$.
+
+Fix $S$ and take a set $W\subseteq P$ corresponding to $p^{-1}(S)$. For each $t\in S$ we have $F_t\almost W$ by comparison of the corresponding sets on $\omega$. The union
+\[
+                         \bigcup_{t\in S}(F_t\setminus W)
+\]
+is countable, so it is contained in some $I_\eta$. On every column $C_\alpha$ with $\alpha\ge\eta$ all points whose $q$-value belongs to $S$ therefore lie in $W$. If $q[C_\alpha]\almost S$, injectivity on the column gives $C_\alpha\almost W$. It follows that $Y_\alpha\almost p^{-1}(S)$, hence $p[Y_\alpha]\almost S$.
+\end{proof}
+
+The test we would like to use in \eqref{eq:fixed} is $S=q[C_\alpha]$. This varies with $\alpha$, so for that particular test the tail might begin after the column being tested. To remove this dependence we move both ranges back to the grid.
+
+\begin{lemma}[Separation on a tail]\label{lem:separate}
+Let $U_\alpha,V_\alpha$ be countable subsets of $P$ for $\alpha<\omega_1$. Suppose that
+\begin{enumerate}
+\item for every $\delta$, the intersection $U_\alpha\cap I_\delta$ is finite on a tail, and
+\item for each $W\subseteq P$, on a tail one has
+\[
+                   U_\alpha\almost W\quad\Longrightarrow\quad V_\alpha\almost W .
+\]
+\end{enumerate}
+Then $V_\alpha\almost U_\alpha$ on a tail.
+\end{lemma}
+\begin{proof}
+Put $H_\alpha=U_\alpha\cup V_\alpha$. For every fixed $\delta$, the sets $H_\alpha$ have finite intersection with $I_\delta$ on a tail. Indeed, apply the second hypothesis with $W=P\setminus I_\delta$ and use the first hypothesis.
+
+Suppose that there are arbitrarily large bad indices $\alpha$, meaning that $V_\alpha\setminus U_\alpha$ is infinite. Take a maximal family of pairs $(\alpha,T)$ with $\alpha$ bad, $T\subseteq H_\alpha$, $H_\alpha\setminus T$ finite, and the sets $T$ pairwise disjoint. Such a family exists by Zorn's lemma since unions of chains preserve these conditions.
+
+The family must be uncountable. Otherwise the union of the chosen $T$'s is countable and lies in some $I_\delta$. Pick a bad $\alpha$ so late that $H_\alpha\cap I_\delta$ is finite. Then $(\alpha,H_\alpha\setminus I_\delta)$ could be added, since the second component is infinite and disjoint from those already chosen. Moreover two disjoint cofinite subsets of the same infinite $H_\alpha$ are impossible. Thus the selected indices are distinct and unbounded in $\omega_1$.
+
+Now use the single test
+\[
+                W=\bigcup_{(\alpha,T)\,\text{chosen}}(U_\alpha\cap T).
+\]
+At every chosen pair, $U_\alpha\almost W$. But $(V_\alpha\setminus U_\alpha)\cap T$ is infinite and disjoint from $W$, by disjointness of the chosen sets. This contradicts the second hypothesis at any chosen index in the tail for $W$.
+\end{proof}
+
+\begin{proposition}\label{prop:compare}
+For every $q$ satisfying \eqref{eq:q}, there exists $p:\omega\to\omega$ preserving rows such that
+\[
+                         p[Y_\alpha]\almost q[C_\alpha]
+\]
+on a tail.
+\end{proposition}
+\begin{proof}
+Take $p$ from \cref{lem:fixed} and choose $U_\alpha,V_\alpha$ corresponding respectively to $q[C_\alpha]$ and $p[Y_\alpha]$. Each range is row-finite. The first meets each $E_n$ once, and the second meets it only in the image of the finite set $Y_\alpha\cap E_n$. Hence both grid representatives are row-finite and countable.
+
+For $\alpha\ge\delta$ we have $B_\delta\almost B_\alpha$ by inclusion of strips, and $q[C_\alpha]$ misses $B_\alpha$ by \eqref{eq:q}. Thus $q[C_\alpha]\cap B_\delta$ is finite, giving the first hypothesis of \cref{lem:separate}. For any fixed $W\subseteq P$ choose a corresponding $S\subseteq\omega$. The second hypothesis is exactly \eqref{eq:fixed} transferred back by $\Phi^{-1}$. We get $V_\alpha\almost U_\alpha$ on a tail. Applying $\Phi$ gives the desired comparison.
+\end{proof}
+
+\section{The diagonal choice}
+
+For each $\alpha$ define a function $u_\alpha:\omega\to\omega$ by
+\[
+                  u_\alpha(j)=\min(E_j\setminus B_\alpha).
+\]
+The minimum exists by \cref{lem:bound}. The same lemma gives more.
+
+\begin{lemma}\label{lem:dominate}
+For every $g:\omega\to\omega$ there is a tail of $\alpha$ on which
+\[
+                     \{j:u_\alpha(j)\le g(j)\}\quad\text{is finite}.
+\]
+\end{lemma}
+\begin{proof}
+The union of the sets $\{x\in E_j:x\le g(j)\}$ over all $j$ is row-finite by disjointness of the rows. On a tail only finitely many points of this union lie outside $B_\alpha$. For every exceptional $j$ as in the display, $u_\alpha(j)$ is such a point, and distinct $j$ give distinct points.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:katowice}]
+We choose $q$ before knowing $p$. For each $n,\alpha$, take $q(n,\alpha)\in E_n\setminus B_\alpha$ so large that
+\begin{equation}\label{eq:diag}
+                u_\alpha(x)<q(n,\alpha)
+                \qquad\text{for every }x\in Y_\alpha\cap E_n .
+\end{equation}
+There are only finitely many inequalities and infinitely many candidates by \cref{lem:bound}. Notice that the argument of $u_\alpha$ in \eqref{eq:diag} is the point $x$ itself, even though $x$ lies in row $n$.
+
+Take $p$ from \cref{prop:compare}. Choose $\alpha$ in the intersection of the tail from that proposition and the tail from \cref{lem:dominate} for $g=p$. If $x\in Y_\alpha$ and $p(x)=q(n,\alpha)$ for some $n$, then $p(x)\in E_n$. Since $p$ preserves rows, $x$ belongs to $E_n$ as well. Hence $u_\alpha(x)<p(x)$, possible for only finitely many $x$. Thus $p[Y_\alpha]\cap q[C_\alpha]$ is finite. By the comparison its complement in $p[Y_\alpha]$ is also finite.
+
+This is impossible. The infinite row-finite set $Y_\alpha$ meets infinitely many rows, and so does its image under $p$. There is consequently no such grid isomorphism, ruling out the conclusion of \cref{prop:reduction}. This proves $(2)\Rightarrow(3)$ and completes the theorem.
+\end{proof}
+
+In particular $\omega^*$ and $\omega_1^*$ cannot be homeomorphic. We will also need the following consequence, which for the quotient orders on infinite sets gives the cardinality-preservation criterion of Larson and McKenney \cite[Remark~2.8]{LM} for the ideal of finite sets.
+
+\begin{corollary}\label{cor:pieces}
+If $\Phi:\Bq X\to\Bq Y$ is an order isomorphism and $\Phi([A])=[B]$ with $A$ infinite, then $|A|=|B|$. For infinite $A\subseteq X$ and $B\subseteq Y$, the clopens $A^*$ and $B^*$ are homeomorphic exactly when $|A|=|B|$.
+\end{corollary}
+\begin{proof}
+In the first assertion $[B]$ lies strictly above the least element, so $B$ is infinite. Apply \cref{lem:interval} and then \cref{thm:katowice} to $A,B$. For the second, identify each clopen with the remainder of its representative by \cref{lem:clopen} and apply the same theorem.
+\end{proof}
+
+\section{A cardinal visible at a point}\label{sec:local}
+
+For $p\in X^*$ put
+\[
+                       m(p)=\min\{|A|:A\in p\}.
+\]
+This is an infinite cardinal, attained since $X\in p$ and cardinals are well ordered. The value $m(p)=|X|$ singles out the \emph{uniform} ultrafilters, those whose every member has size $|X|$.
+
+\begin{proposition}\label{prop:basis}
+For an infinite set $D$ and $p\in X^*$, the equality $m(p)=|D|$ holds if and only if $p$ has a neighbourhood basis of clopen sets homeomorphic to $D^*$.
+\end{proposition}
+\begin{proof}
+Choose $A\in p$ of minimum size. Every neighbourhood of $p$ contains a basic neighbourhood $B^*$, and $(A\cap B)^*$ is a neighbourhood inside $B^*$. Since $A\cap B$ belongs to $p$ and is contained in $A$, its size is exactly $m(p)$. If this is $|D|$, \cref{cor:pieces} gives the required homeomorphism.
+
+Conversely, choose a member of the stated basis inside $A^*$. Write it as $B^*$ by \cref{lem:clopen}. Then $B^*=(A\cap B)^*$, and again $|A\cap B|=m(p)$ since $p\in B^*$. The homeomorphism to $D^*$ forces $|D|=m(p)$ by \cref{cor:pieces}.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+A homeomorphism $h$ between open subsets of $X^*$ and $Y^*$ satisfies $m(h(p))=m(p)$ at each point of its domain. The same equality holds for every local homeomorphism $X^*\to Y^*$. For infinite $X,Y$, every homeomorphism of the full remainders carries the uniform ultrafilters onto the uniform ultrafilters.
+\end{corollary}
+\begin{proof}
+Choose $D\in p$ of minimum size. Given a neighbourhood of $h(p)$, its preimage contains a clopen neighbourhood of $p$ homeomorphic to $D^*$ by \cref{prop:basis}, since the domain is open. Its image is open in $Y^*$ and compact, hence closed, and is homeomorphic to $D^*$. Apply \cref{prop:basis} at $h(p)$. A local homeomorphism has such a restriction at each point. Finally a homeomorphism of the full remainders identifies the underlying cardinalities by \cref{thm:katowice} when both are infinite.
+\end{proof}
+
+We can now measure a whole clopen set using only this pointwise invariant.
+
+\begin{lemma}\label{lem:max}
+If $B\subseteq Y$ is infinite, then $\max\{m(p):p\in B^*\}=|B|$.
+\end{lemma}
+\begin{proof}
+Membership of $B$ gives the upper bound. On $B$ the complements of sets of cardinality strictly less than $|B|$ form a proper filter. Indeed, the union of two sets of size less than an infinite cardinal still has size less than that cardinal, even if the cardinal is singular. Extend this filter to an ultrafilter. It is free and every member has size $|B|$, since the complement of every smaller set belongs to it. The inclusion of $B$ into $Y$ induces an open embedding by \cref{lem:clopen}. Applying \cref{cor:local} to this embedding gives a point of $B^*$ attaining the bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:image}]
+A local homeomorphism $f:X^*\to Y^*$ is continuous and open, since these properties hold on an open cover of its domain. Its image $U$ is compact and open, hence clopen, so $U=B^*$ for some $B\subseteq Y$. By \cref{lem:max} the domain is nonempty, so $B$ is infinite. Taking maxima in \cref{cor:local} gives
+\[
+  |X|=\max_{p\in X^*}m(p)
+     =\max_{p\in X^*}m(f(p))
+     =\max_{q\in B^*}m(q)=|B| .
+\]
+This proves $(1)\Rightarrow(3)$. For $(3)\Rightarrow(2)$ take a bijection from $X$ to $B$ and compose with the inclusion in $Y$. By \cref{lem:clopen} the induced open embedding has image exactly $B^*$. Every open embedding is a local homeomorphism, proving $(2)\Rightarrow(1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:maps}
+For infinite $X$ and arbitrary $Y$, a local homeomorphism $X^*\to Y^*$ exists precisely when $|X|\le |Y|$, and the same criterion holds for an open embedding. For infinite $X,Y$, a surjective local homeomorphism exists precisely when $|X|=|Y|$.
+\end{corollary}
+\begin{proof}
+The first criterion asks for a subset of $Y$ of cardinality $|X|$, by \cref{thm:image}. For surjectivity the maximum on the image is $|Y|$ by \cref{lem:max}, so the equality of maxima in the preceding proof gives $|X|=|Y|$. Conversely a bijection induces a homeomorphism.
+\end{proof}
+
+The distinction between a point and its ambient space matters here. The basis in \cref{prop:basis} consists of neighbourhoods in the full remainder. The argument about uniform points therefore makes no comparison of the uniform subspaces taken in isolation.
+
+\begin{thebibliography}{9}
+\bibitem{BF}
+B.~Balcar and R.~Frankiewicz, \emph{To distinguish topologically the spaces $m^*$. II},
+Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. \textbf{26} (1978), no.~6, 521--523.
+
+\bibitem{CDHV}
+D.~Chodounský, A.~Dow, K.~P.~Hart and H.~de Vries,
+\emph{The Katowice problem and autohomeomorphisms of $\omega_0^*$},
+Topology Appl. \textbf{213} (2016), 230--237.
+\href{https://doi.org/10.1016/j.topol.2016.08.006}{doi:10.1016/j.topol.2016.08.006}.
+\href{https://arxiv.org/abs/1307.3930}{arXiv:1307.3930}.
+
+\bibitem{F}
+R.~Frankiewicz, \emph{To distinguish topologically the space $m^*$},
+Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. \textbf{25} (1977), no.~9, 891--893.
+
+\bibitem{Hart}
+K.~P.~Hart, \emph{The Katowice Problem for Analysts},
+in \emph{Positivity and Noncommutative Analysis}, Trends in Mathematics,
+Birkhäuser, 2019, 249--255.
+\href{https://doi.org/10.1007/978-3-030-10850-2_12}{doi:10.1007/978-3-030-10850-2\_12}.
+
+\bibitem{LM}
+P.~Larson and P.~McKenney,
+\emph{Automorphisms of $\mathcal P(\lambda)/\mathcal I_\kappa$}, 2015.
+\href{https://arxiv.org/abs/1506.03433v2}{arXiv:1506.03433v2}.
+
+\bibitem{Lupini}
+M.~Lupini, \emph{Open maps from locally compact remainders},
+preprint, 15 November 2026.
+\href{https://zenodo.org/records/24240956}{Zenodo 24240956}.
+
+\bibitem{Pearl}
+E.~Pearl (ed.), \emph{Open Problems in Topology II}, Elsevier, Amsterdam, 2007.
+Ch.~10, Problem~12, p.~112, and Ch.~24, Problem~1, p.~207.
+
+\bibitem{Rodrigues}
+V.~de Oliveira Rodrigues, \emph{The Katowice problem for discrete spaces},
+privately communicated manuscript, 2026.
+The source used here is the
+\href{https://github.com/DRMacIver/topology-by-example/blob/c59e938f987ea2f1830060cd8e410bf51030a2f4/lean/TopologyByExample/Theorems/Katowice.lean}{accompanying proof},
+obtained by prompting Astra 6.3.
+\end{thebibliography}
+\end{document}

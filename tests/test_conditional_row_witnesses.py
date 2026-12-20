@@ -87,8 +87,8 @@ def test_candidate_rows_on_toy_content(tmp_path):
 
 
 @pytest.mark.integration
-def test_real_rows_are_open_or_half():
-    rows, found = W.search(load_content())
+def test_real_rows_are_open_or_half(real_content):
+    rows, found = W.search(real_content)
     assert rows
     assert {w.state for w in found} <= set(W.REPORTED_STATES)
     assert all(set(w.literals) and w.problem in rows for w in found)

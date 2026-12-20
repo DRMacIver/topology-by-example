@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11494
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.FreeSquare.op11494"
+points: 10
+notes: >-
+  Take pairs of ordered pairs in a Hausdorff Hewitt condensation with at least one pair off
+  the diagonal. Simultaneously reversing both pairs gives a connected double cover of a
+  strongly connected quotient. Its countable power is locally arc connected, and semilocal
+  contractibility would contract the quotient.
