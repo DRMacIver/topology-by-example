@@ -3059,3 +3059,7 @@ height ω₁ and proves that it embeds in no topological W-group.
 proximal space. `OpenProblems/ProximalShrinking` compares the formulations
 with and without separation. `OpenProblems/Resolved/ProximalShrinking`
 applies the result to both of Nyikos's questions.
+
+`Theorems/PairAlternativeAlpha` separates α₄ from α₃ given two
+orthogonal families with finite traces. `Spaces/PairAlphaSlice` supplies
+the families in ZFC using two labels of a maximal almost-disjoint family.
