@@ -86,18 +86,20 @@ def with_carriers(content, catalogue, problem_ids):
     # Evaluate before adding the conditions so the argument cannot be circular.
     initial = replace(content, spaces={**content.spaces, **spaces})
     # Theorems, properties, operators, conditions, axioms, and characterisation spaces are
-    # identical, so reusing the already-built theory table and existing space rows avoids
-    # rebuilding all ~10k theorems per carrier batch while keeping `content` itself untouched.
-    if content._induced is not None:
+    # identical. Only share the compiled TheoryTable when `induced` is already installed on it
+    # (so `set_induced` is never called on a table whose groundings live in `content`).
+    key = ("table", len(content.theorems), len(content.properties))
+    shared_entry = content._combine_cache.get(key)
+    if (content._induced is not None and shared_entry is not None
+            and shared_entry[2] is content._induced):
         initial._induced = content._induced
-    if content._combine_cache:
-        initial._combine_cache.update(content._combine_cache)
+        initial._combine_cache[key] = shared_entry
         if "groundings" in content._combine_cache:
             initial._combine_cache["groundings"] = dict(content._combine_cache["groundings"])
     if content._rows:
         initial._rows.update(content._rows)
-    for key, space in spaces.items():
-        row = evaluate(initial, key)
+    for key_sp, space in spaces.items():
+        row = evaluate(initial, key_sp)
         if row.contradictions:
             raise ValueError(f"contradictory solution: {space.name}")
         for cid, rule in content.conditions.items():
@@ -107,10 +109,10 @@ def with_carriers(content, catalogue, problem_ids):
             ):
                 space.conditions[cid] = SpaceCondition(cid, "lean")
     out = replace(content, spaces={**content.spaces, **spaces})
-    if initial._induced is not None:
+    init_entry = initial._combine_cache.get(key)
+    if initial._induced is not None and init_entry is not None and init_entry[2] is initial._induced:
         out._induced = initial._induced
-    if initial._combine_cache:
-        out._combine_cache.update(initial._combine_cache)
+        out._combine_cache[key] = init_entry
         if "groundings" in initial._combine_cache:
             out._combine_cache["groundings"] = dict(initial._combine_cache["groundings"])
     if content._rows:
