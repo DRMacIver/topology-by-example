@@ -7475,6 +7475,14 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     with contextlib.ExitStack() as frozen:
         frozen.callback(gc.unfreeze)
         site.prepare_output(scan_resources)
+        if jobs != 1 and parallel.start_method() == "fork":
+            # Warm read-only caches once before forking so every rendering worker shares them via
+            # copy-on-write instead of rebuilding glossary items, Lean decl hrefs, near-space rows,
+            # and the Lean syntax highlighter four separate times.
+            _ = site.nav_groups
+            _ = site.lean_decl_hrefs
+            _ = site._near_spaces
+            _ = site._native_highlighter
         try:
             # the model is read, never freed: the collector need not walk it for every page, nor
             # (all of it, at once) before the build is over

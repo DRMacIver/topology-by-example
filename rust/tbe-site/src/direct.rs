@@ -1,0 +1,911 @@
+//! Direct Rust HTML renderers for the highest-volume view templates (`theorem.html` and
+//! `catalogue_problem.html`), matching the Jinja templates byte-for-byte without MiniJinja
+//! interpreter overhead.
+
+use std::fmt::Write as _;
+
+use minijinja::value::{Value, ValueKind};
+
+use tbe_kernels::htmlscan::Region;
+
+use crate::engine::{escape_into, format_value, needs_escape};
+use crate::mathtext::TexLint;
+use crate::notation::{notation_html, Tables};
+use crate::pages::Pieces;
+use crate::{Host, RenderError};
+
+fn get(obj: &Value, key: &str) -> Value {
+    obj.get_attr(key).unwrap_or(Value::UNDEFINED)
+}
+
+fn is_not_none(v: &Value) -> bool {
+    !v.is_none() && !v.is_undefined()
+}
+
+fn as_str(v: &Value) -> &str {
+    v.as_str().unwrap_or("")
+}
+
+fn write_escaped(out: &mut String, s: &str) {
+    if needs_escape(s) {
+        escape_into(out, s);
+    } else {
+        out.push_str(s);
+    }
+}
+
+fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(), RenderError> {
+    if v.is_safe() {
+        if let Some(s) = v.as_str() {
+            out.push_str(s);
+            return Ok(());
+        }
+    }
+    if v.kind() == ValueKind::String {
+        if let Some(s) = v.as_str() {
+            write_escaped(out, s);
+            return Ok(());
+        }
+    }
+    if let Some(pieces) = v.downcast_object_ref::<Pieces>() {
+        pieces.write(out);
+        return Ok(());
+    }
+    if let Some(markup) = v.downcast_object_ref::<crate::examples::Markup>() {
+        let mut runs = Vec::new();
+        markup
+            .table
+            .write_noting(markup.study, markup.root, &markup.list, out, &mut runs)
+            .map_err(|e| RenderError::Site(e.to_string()))?;
+        regions.extend(runs.into_iter().map(|(start, end, links)| Region {
+            start,
+            end,
+            links,
+            ids: Vec::new(),
+            whole: true,
+        }));
+        return Ok(());
+    }
+    if let Some(markup) = v.downcast_object_ref::<crate::cells::Markup>() {
+        if !matches!(markup.spec, crate::cells::Spec::Proofs { .. }) {
+            markup
+                .table
+                .write_noting(&markup.spec, markup.root, out, regions)
+                .map_err(|e| RenderError::Site(e.to_string()))?;
+        } else {
+            markup
+                .table
+                .write(&markup.spec, markup.root, out)
+                .map_err(|e| RenderError::Site(e.to_string()))?;
+        }
+        return Ok(());
+    }
+    let mut tmp = String::new();
+    format_value(&mut tmp, v).map_err(|e| RenderError::Site(e.to_string()))?;
+    out.push_str(&tmp);
+    Ok(())
+}
+
+fn write_notation(
+    out: &mut String,
+    text: &str,
+    tables: &Tables,
+    lint: &TexLint,
+    host: &dyn Host,
+) -> Result<(), RenderError> {
+    let html = notation_html(tables, text, "text", lint, host)?;
+    out.push_str(&html);
+    Ok(())
+}
+
+fn write_base_head(
+    out: &mut String,
+    site_title: &str,
+    drafts: bool,
+    root: &str,
+    nav_html: &str,
+    write_title: impl FnOnce(&mut String),
+) {
+    out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+    out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+    out.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
+    write_title(out);
+    out.push_str(" · ");
+    write_escaped(out, site_title);
+    out.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
+    out.push_str("<link rel=\"stylesheet\" href=\"");
+    out.push_str(root);
+    out.push_str("static/style.css\">\n<script src=\"");
+    out.push_str(root);
+    out.push_str("static/site.js\" defer></script>\n<!--MATHJAX-->\n</head>\n");
+    out.push_str("<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
+    out.push_str("<header class=\"site-header\">\n  <a class=\"brand\" href=\"");
+    out.push_str(root);
+    out.push_str("index.html\">");
+    write_escaped(out, site_title);
+    out.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  <a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>\n");
+    if drafts {
+        out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
+    }
+    out.push_str("<div class=\"layout\">\n");
+    out.push_str(nav_html);
+    out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n<!--MATHJAX-NOSCRIPT-->\n");
+}
+
+fn write_base_footer(out: &mut String, root: &str) {
+    out.push_str("</main>\n<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. <a href=\"");
+    out.push_str(root);
+    out.push_str("about.html\">About the project, verification boundaries, and sources</a>.</p>\n  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on <a href=\"");
+    out.push_str(root);
+    out.push_str("about.html#pi-base-credit\">π-Base</a>, a community database of topological spaces, and includes material from it under <a href=\"");
+    out.push_str(root);
+    out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>\n</div>\n</div>\n</body>\n</html>");
+}
+
+/// Direct renderer for `theorem.html`.
+pub fn render_theorem(
+    view: &Value,
+    site_title: &str,
+    drafts: bool,
+    root: &str,
+    nav_html: &str,
+) -> Result<(String, Vec<Region>), RenderError> {
+    let mut out = crate::engine::take_buffer(4096);
+    let mut regions = Vec::new();
+    let title_text = get(view, "title_text");
+    write_base_head(&mut out, site_title, drafts, root, nav_html, |o| {
+        let _ = write_val(o, &mut Vec::new(), &title_text);
+    });
+
+    out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
+    out.push_str(root);
+    out.push_str("index.html\">Home</a><span class=\"crumb-sep\" aria-hidden=\"true\"> › </span><a href=\"");
+    out.push_str(root);
+    out.push_str("theorems/index.html\">Theorems</a></nav>\n\n<h1>");
+    write_val(&mut out, &mut regions, &get(view, "name"))?;
+    out.push_str("</h1>\n\n");
+
+    let statement = get(view, "statement");
+    if is_not_none(&statement) {
+        out.push_str("<p class=\"statement\">");
+        write_val(&mut out, &mut regions, &statement)?;
+        out.push_str("</p>");
+    }
+    let see_lean = get(view, "see_lean");
+    if is_not_none(&see_lean) {
+        out.push_str("<p class=\"see-lean-line\">");
+        write_val(&mut out, &mut regions, &see_lean)?;
+        out.push_str("</p>");
+    }
+    out.push_str("\n<dl class=\"facts\">\n");
+    let status = get(view, "status");
+    if is_not_none(&status) {
+        out.push_str("<div><dt>Status</dt><dd>");
+        write_val(&mut out, &mut regions, &status)?;
+        out.push_str("</dd></div>");
+    }
+    out.push_str("  <div><dt>Axioms</dt><dd>");
+    let axioms = get(view, "axioms");
+    if axioms.is_true() {
+        out.push_str("assumes ");
+        if let Ok(iter) = axioms.try_iter() {
+            let items: Vec<Value> = iter.collect();
+            for (i, a) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                write_val(&mut out, &mut regions, a)?;
+            }
+        }
+        out.push_str(" beyond ZFC");
+    } else {
+        out.push_str("ZFC only");
+    }
+    out.push_str("</dd></div>\n");
+    let construction = get(view, "construction");
+    if is_not_none(&construction) {
+        out.push_str("<div><dt>Construction</dt><dd>");
+        write_val(&mut out, &mut regions, &construction)?;
+        out.push_str("</dd></div>");
+    }
+    let concerns = get(view, "concerns");
+    if is_not_none(&concerns) {
+        out.push_str("<div><dt>Concerns</dt><dd>");
+        write_val(&mut out, &mut regions, &concerns)?;
+        out.push_str("</dd></div>");
+    }
+    out.push_str("</dl>\n\n<div class=\"prose\">\n");
+    write_val(&mut out, &mut regions, &get(view, "body"))?;
+    out.push_str("\n</div>\n\n");
+
+    let consequences = get(view, "consequences");
+    if is_not_none(&consequences) {
+        out.push_str("<section aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences</h2>\n  ");
+        write_val(&mut out, &mut regions, &consequences)?;
+        out.push_str("\n</section>\n");
+    }
+    out.push('\n');
+
+    let impossible = get(view, "impossible");
+    let derived = get(view, "derived");
+    let witnessed = get(view, "witnessed");
+    let cited = get(view, "cited");
+    if impossible.is_true() || is_not_none(&derived) || witnessed.is_true() || cited.is_true() {
+        out.push_str("<section aria-labelledby=\"uses-h\">\n  <h2 id=\"uses-h\">Where it is used</h2>\n");
+        if let Ok(iter) = impossible.try_iter() {
+            for u in iter {
+                out.push_str("  <h3>Combinations it rules out</h3>\n  <p>In ");
+                write_val(&mut out, &mut regions, &get(&u, "slice"))?;
+                out.push_str(", no space is:</p>\n  <ul>");
+                if let Ok(entries) = get(&u, "entries").try_iter() {
+                    for x in entries {
+                        out.push_str("<li>");
+                        write_val(&mut out, &mut regions, &x)?;
+                        out.push_str("</li>");
+                    }
+                }
+                out.push_str("</ul>\n");
+            }
+        }
+        if let Ok(iter) = witnessed.try_iter() {
+            for u in iter {
+                let count = get(&u, "count").as_i64().unwrap_or(0);
+                out.push_str("  <h3>Examples it describes</h3>\n  <p>Used to work out the properties of the example for ");
+                let _ = write!(out, "{count}");
+                out.push_str(" of the combinations that occur in ");
+                write_val(&mut out, &mut regions, &get(&u, "slice"))?;
+                out.push_str(":</p>\n  <details class=\"uses-list\"><summary>The ");
+                let _ = write!(out, "{count}");
+                out.push_str(" example");
+                if count != 1 {
+                    out.push('s');
+                }
+                out.push_str("</summary>\n  <ul>");
+                write_val(&mut out, &mut regions, &get(&u, "examples"))?;
+                out.push_str("</ul>\n  </details>\n");
+            }
+        }
+        if is_not_none(&derived) {
+            out.push_str("  <h3>Properties of spaces it gives</h3>\n  <ul>\n");
+            write_val(&mut out, &mut regions, &derived)?;
+            out.push_str("  </ul>\n");
+        }
+        out.push_str("  ");
+        if let Ok(iter) = cited.try_iter() {
+            for g in iter {
+                out.push_str("<h3>");
+                write_val(&mut out, &mut regions, &get(&g, "heading"))?;
+                out.push_str("</h3>\n<ul class=\"citations\">");
+                if let Ok(places) = get(&g, "places").try_iter() {
+                    for x in places {
+                        out.push_str("<li><a href=\"");
+                        out.push_str(root);
+                        write_val(&mut out, &mut regions, &get(&x, "href"))?;
+                        out.push_str("\">");
+                        write_val(&mut out, &mut regions, &get(&x, "label"))?;
+                        out.push_str("</a></li>");
+                    }
+                }
+                out.push_str("</ul>\n");
+            }
+        }
+        out.push_str("\n</section>\n");
+    }
+
+    let references = get(view, "references");
+    if references.is_true() {
+        out.push_str("<section class=\"references\" aria-labelledby=\"refs-h\">\n  <h2 id=\"refs-h\">References</h2>\n  <ul class=\"refs\">");
+        if let Ok(iter) = references.try_iter() {
+            for r in iter {
+                out.push_str("<li>");
+                write_val(&mut out, &mut regions, &r)?;
+                out.push_str("</li>");
+            }
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+    out.push('\n');
+    write_base_footer(&mut out, root);
+    Ok((out, regions))
+}
+
+fn write_award_credit(out: &mut String, a: &Value) {
+    out.push_str("by <strong>");
+    write_escaped(out, as_str(&get(a, "contributor")));
+    out.push_str("</strong>");
+    let github = get(a, "github");
+    if github.is_true() {
+        out.push_str(" (<code>@");
+        write_escaped(out, as_str(&github));
+        out.push_str("</code>)");
+    }
+    if get(a, "agent").is_true() || get(a, "model").is_true() {
+        out.push_str(" using <strong>");
+        write_escaped(out, as_str(&get(a, "agent_label")));
+        out.push_str("</strong>");
+    }
+}
+
+fn write_award_lean(out: &mut String, a: &Value) {
+    out.push_str("Lean theorem: ");
+    let a_lean = get(a, "lean_href");
+    let decl_val = get(a, "lean_declaration");
+    let decl = as_str(&decl_val);
+    if a_lean.is_true() {
+        out.push_str("<a href=\"");
+        write_escaped(out, as_str(&a_lean));
+        out.push_str("\"><code>");
+        write_escaped(out, decl);
+        out.push_str("</code></a>");
+    } else {
+        out.push_str("<code>");
+        write_escaped(out, decl);
+        out.push_str("</code>");
+    }
+    let forcing = get(a, "forcing_declaration");
+    if forcing.is_true() {
+        out.push_str(" · ");
+        if get(a, "is_half").is_true() {
+            out.push_str("Consistency certificate");
+        } else {
+            out.push_str("Forcing notion");
+        }
+        out.push_str(": <code>");
+        write_escaped(out, as_str(&forcing));
+        out.push_str("</code>");
+    }
+    let pr_url = get(a, "pr_url");
+    if pr_url.is_true() {
+        out.push_str(" · <a href=\"");
+        write_escaped(out, as_str(&pr_url));
+        out.push_str("\">Pull request</a>");
+    }
+}
+
+fn write_award_points(out: &mut String, a: &Value) {
+    if get(a, "points_waived").is_true() {
+        out.push_str("points waived");
+    } else {
+        let pts = get(a, "award_points");
+        let _ = format_value(out, &pts);
+        out.push_str(" points");
+    }
+}
+
+/// Direct renderer for `catalogue_problem.html`.
+#[allow(clippy::too_many_arguments)]
+pub fn render_catalogue_problem(
+    p: &Value,
+    site_title: &str,
+    drafts: bool,
+    root: &str,
+    nav_html: &str,
+    tables: &Tables,
+    lint: &TexLint,
+    host: &dyn Host,
+) -> Result<(String, Vec<Region>), RenderError> {
+    let mut out = crate::engine::take_buffer(8192);
+    let mut regions = Vec::new();
+    let id_val = get(p, "id");
+    let id = as_str(&id_val);
+    let title_text_val = get(p, "title_text");
+    let title_text = as_str(&title_text_val);
+
+    write_base_head(&mut out, site_title, drafts, root, nav_html, |o| {
+        write_escaped(o, id);
+        o.push_str(" · ");
+        write_escaped(o, title_text);
+    });
+
+    let domain_val = get(p, "domain");
+    let domain = as_str(&domain_val);
+    let domain_label_val = get(p, "domain_label");
+    let domain_label = as_str(&domain_label_val);
+    let mut domain_label_html = String::new();
+    write_notation(&mut domain_label_html, domain_label, tables, lint, host)?;
+
+    out.push_str("<nav class=\"crumb\" aria-label=\"Breadcrumb\">\n  <a href=\"");
+    out.push_str(root);
+    out.push_str("problems/index.html\">Open problems</a>\n  <span aria-hidden=\"true\"> / </span>\n  <a href=\"");
+    out.push_str(root);
+    out.push_str("problems/domain/");
+    write_escaped(&mut out, domain);
+    out.push_str(".html\">");
+    out.push_str(&domain_label_html);
+    out.push_str("</a>\n  <span aria-hidden=\"true\"> / </span>\n  <span>");
+    write_escaped(&mut out, id);
+    out.push_str("</span>\n</nav>\n\n<header class=\"op-problem-header\">\n  <div class=\"op-badges\">\n    <span class=\"op-pill op-pill-id\">");
+    write_escaped(&mut out, id);
+    out.push_str("</span>\n    <span class=\"op-pill op-pill-status op-status-");
+    write_escaped(&mut out, as_str(&get(p, "status")));
+    out.push_str("\">");
+    write_escaped(&mut out, as_str(&get(p, "status_label")));
+    out.push_str("</span>\n    <span class=\"op-pill op-pill-tier op-tier-");
+    let tier_val = get(p, "tier");
+    let tier = as_str(&tier_val);
+    write_escaped(&mut out, &tier.to_lowercase());
+    out.push_str("\">Importance ");
+    write_escaped(&mut out, tier);
+    out.push_str("</span>\n    <span class=\"op-pill\">Difficulty ");
+    let diff_val = get(p, "difficulty");
+    let diff = as_str(&diff_val);
+    if diff != "unknown" {
+        write_escaped(&mut out, diff);
+    } else {
+        out.push_str("unrated");
+    }
+    out.push_str("</span>\n    <a class=\"op-pill op-pill-bounty\" href=\"");
+    out.push_str(root);
+    out.push_str("problems/faq.html#ratings\">");
+    let is_solved = get(p, "is_solved").is_true();
+    let is_half_solved = get(p, "is_half_solved").is_true();
+    if get(p, "points_waived").is_true() {
+        out.push_str("Points waived");
+    } else if is_half_solved {
+        write_escaped(&mut out, as_str(&get(p, "points_text")));
+        out.push_str(" points remaining (bounty ");
+        write_escaped(&mut out, as_str(&get(p, "rating_text")));
+        out.push(')');
+    } else {
+        out.push_str("Bounty: ");
+        write_escaped(&mut out, as_str(&get(p, "points_text")));
+        out.push_str(" points");
+        if is_solved && is_not_none(&get(p, "legacy_points")) {
+            out.push_str(" (original award)");
+        }
+    }
+    out.push_str("</a>\n    <span class=\"op-pill op-pill-type\">");
+    let logical_type_val = get(p, "logical_type");
+    let logical_type = as_str(&logical_type_val);
+    write_escaped(&mut out, logical_type);
+    out.push_str("</span>\n    <span class=\"op-pill op-pill-prov\">");
+    write_escaped(&mut out, as_str(&get(p, "provenance_label")));
+    out.push_str("</span>\n  </div>\n  <h1>");
+    write_notation(&mut out, as_str(&get(p, "title")), tables, lint, host)?;
+    out.push_str("</h1>\n</header>\n\n");
+
+    let sol = get(p, "solution");
+    if is_not_none(&sol) {
+        out.push_str("<section class=\"op-solved-banner\" aria-labelledby=\"solved-h\">\n");
+        if get(p, "is_merged").is_true() {
+            let surv = get(p, "surv");
+            let direct = get(p, "direct");
+            out.push_str("  <h2 id=\"solved-h\">Resolved by equivalence</h2>\n  <p>On <strong>");
+            write_escaped(&mut out, as_str(&get(&sol, "date")));
+            out.push_str("</strong> this problem was shown equivalent to ");
+            if get(&sol, "negated").is_true() {
+                out.push_str("the negation of ");
+            }
+            out.push_str("<a href=\"");
+            out.push_str(root);
+            write_escaped(&mut out, as_str(&get(&direct, "page_path")));
+            out.push_str("\"><code>");
+            write_escaped(&mut out, as_str(&get(&direct, "id")));
+            out.push_str("</code>: ");
+            write_notation(&mut out, as_str(&get(&direct, "title")), tables, lint, host)?;
+            out.push_str("</a>, ");
+            write_award_credit(&mut out, &sol);
+            out.push_str(" (");
+            write_award_points(&mut out, &sol);
+            out.push_str("). Its answer is that problem's");
+            if get(p, "survivor") != get(p, "merged_into") {
+                out.push_str(", which in turn is merged into <a href=\"");
+                out.push_str(root);
+                write_escaped(&mut out, as_str(&get(&surv, "page_path")));
+                out.push_str("\"><code>");
+                write_escaped(&mut out, as_str(&get(&surv, "id")));
+                out.push_str("</code></a>");
+            }
+            out.push_str(".</p>\n  <p>The surviving problem <a href=\"");
+            out.push_str(root);
+            write_escaped(&mut out, as_str(&get(&surv, "page_path")));
+            out.push_str("\"><code>");
+            write_escaped(&mut out, as_str(&get(&surv, "id")));
+            out.push_str("</code></a> is <strong>");
+            write_escaped(&mut out, &as_str(&get(&surv, "status_label")).to_lowercase());
+            out.push_str("</strong>");
+            let sst = get(p, "survivor_sides_text");
+            if sst.is_true() {
+                out.push_str("; as seen from this problem it is known: ");
+                write_escaped(&mut out, as_str(&sst));
+            }
+            out.push_str(".</p>\n");
+        } else {
+            out.push_str("  <h2 id=\"solved-h\">Verified resolution: ");
+            if get(&sol, "is_half").is_true() && get(p, "is_model_question").is_true() {
+                if as_str(&get(&sol, "side")) == "consistent_not" {
+                    out.push_str("A model in which the statement fails");
+                } else {
+                    out.push_str("A model in which the statement holds");
+                }
+            } else if get(&sol, "is_half").is_true() {
+                out.push_str("Decided oppositely under ZFC-consistent hypotheses (both directions consistent)");
+            } else {
+                write_escaped(&mut out, as_str(&get(&sol, "resolution_label")));
+            }
+            out.push_str("</h2>\n  <p>Resolved on <strong>");
+            write_escaped(&mut out, as_str(&get(&sol, "date")));
+            out.push_str("</strong> ");
+            write_award_credit(&mut out, &sol);
+            out.push_str(".</p>\n");
+        }
+        out.push_str("  <p>");
+        write_award_lean(&mut out, &sol);
+        out.push_str("</p>\n");
+        if get(&sol, "points_waived").is_true() {
+            out.push_str("<p>This resolution earns no leaderboard points: its points were waived.</p>");
+        }
+        let sol_notes = get(&sol, "notes");
+        if sol_notes.is_true() {
+            out.push_str("<p>");
+            write_notation(&mut out, as_str(&sol_notes), tables, lint, host)?;
+            out.push_str("</p>");
+        }
+        out.push_str("  <p class=\"muted\">Lean verifies the formal statement below as written; it does not check novelty or guarantee faithfulness to the printed source (see <a href=\"");
+        out.push_str(root);
+        out.push_str("about.html#authorship\">verification boundaries</a>). Spot a formalisation mismatch or missing citation? <a href=\"https://github.com/DRMacIver/topology-by-example/issues\">Report it on GitHub</a>.</p>\n</section>\n");
+    }
+
+    let half_awards = get(p, "half_awards");
+    if half_awards.is_true() {
+        let items: Vec<Value> = half_awards.try_iter().map(|i| i.collect()).unwrap_or_default();
+        out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"half-h\">\n  <h2 id=\"half-h\">");
+        if is_half_solved {
+            out.push_str("Half solved");
+        } else if items.len() > 1 {
+            out.push_str("Earlier half awards");
+        } else {
+            out.push_str("Earlier half award");
+        }
+        out.push_str("</h2>\n  <ul>\n");
+        for a in &items {
+            out.push_str("    <li><strong>");
+            write_escaped(&mut out, as_str(&get(a, "side_label")));
+            out.push_str("</strong>: shown on ");
+            write_escaped(&mut out, as_str(&get(a, "date")));
+            out.push(' ');
+            write_award_credit(&mut out, a);
+            out.push_str(" (");
+            write_award_points(&mut out, a);
+            out.push_str("). ");
+            write_award_lean(&mut out, a);
+            let anotes = get(a, "notes");
+            if anotes.is_true() {
+                out.push_str("<br>");
+                write_notation(&mut out, as_str(&anotes), tables, lint, host)?;
+            }
+            out.push_str("</li>\n");
+        }
+        out.push_str("  </ul>\n");
+        if is_half_solved {
+            out.push_str("<p>The problem stays open. A proof that the other direction is consistent, or a proof or refutation in ZFC, completes it and earns the remaining <strong>");
+            let rem = get(p, "remaining_points");
+            let _ = format_value(&mut out, &rem);
+            out.push_str("</strong> points.</p>");
+        }
+        out.push_str("</section>\n");
+    }
+
+    let merged_in = get(p, "merged_in");
+    if merged_in.is_true() {
+        out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"merged-h\">\n  <h2 id=\"merged-h\">Equivalent problems merged into this one</h2>\n  <ul>\n");
+        if let Ok(iter) = merged_in.try_iter() {
+            for m in iter {
+                out.push_str("    <li><a href=\"");
+                out.push_str(root);
+                write_escaped(&mut out, as_str(&get(&m, "page_path")));
+                out.push_str("\"><code>");
+                write_escaped(&mut out, as_str(&get(&m, "id")));
+                out.push_str("</code>: ");
+                write_notation(&mut out, as_str(&get(&m, "title")), tables, lint, host)?;
+                out.push_str("</a>");
+                if get(&m, "negated").is_true() {
+                    out.push_str(" (equivalent to the negation of this problem)");
+                }
+                out.push_str("</li>\n");
+            }
+        }
+        out.push_str("  </ul>\n</section>\n");
+    }
+
+    let bonuses = get(p, "bonuses");
+    if bonuses.is_true() {
+        out.push_str("<section class=\"op-section\" aria-labelledby=\"bonus-h\">\n  <h2 id=\"bonus-h\">Bonus awards</h2>\n  <ul>\n");
+        if let Ok(iter) = bonuses.try_iter() {
+            for b in iter {
+                out.push_str("    <li><strong>");
+                let _ = format_value(&mut out, &get(&b, "points"));
+                out.push_str(" points</strong> to ");
+                write_escaped(&mut out, as_str(&get(&b, "contributor")));
+                if get(&b, "labelled").is_true() {
+                    out.push_str(" (");
+                    write_escaped(&mut out, as_str(&get(&b, "agent_label")));
+                    out.push(')');
+                }
+                out.push_str(" on ");
+                write_escaped(&mut out, as_str(&get(&b, "date")));
+                out.push_str(": ");
+                write_escaped(&mut out, as_str(&get(&b, "note")));
+                out.push_str("</li>\n");
+            }
+        }
+        out.push_str("  </ul>\n</section>\n");
+    }
+    out.push('\n');
+
+    let follow_ups = get(p, "follow_ups");
+    if follow_ups.is_true() {
+        let fus: Vec<Value> = follow_ups.try_iter().map(|i| i.collect()).unwrap_or_default();
+        out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"followup-h\">\n  <h2 id=\"followup-h\">");
+        if fus.len() == 1 {
+            out.push_str("Follow-up problem</h2>\n  <p>A strengthened follow-up formulation adding an intended hypothesis is tracked separately while preserving full credit for resolutions of the original statement:");
+        } else {
+            out.push_str("Follow-up problems</h2>\n  <p>Strengthened follow-up formulations adding intended hypotheses are tracked separately while preserving full credit for resolutions of the original statement:");
+        }
+        out.push_str("</p>\n  <ul>\n");
+        for fu in &fus {
+            out.push_str("    <li><a href=\"");
+            out.push_str(root);
+            write_escaped(&mut out, as_str(&get(fu, "page_path")));
+            out.push_str("\"><code>");
+            write_escaped(&mut out, as_str(&get(fu, "id")));
+            out.push_str("</code>: ");
+            write_notation(&mut out, as_str(&get(fu, "title")), tables, lint, host)?;
+            out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
+            write_escaped(&mut out, as_str(&get(fu, "status")));
+            out.push_str("\">");
+            write_escaped(&mut out, as_str(&get(fu, "status_label")));
+            out.push_str("</span></li>\n");
+        }
+        out.push_str("  </ul>\n</section>\n");
+    }
+    out.push('\n');
+
+    out.push_str("<section class=\"op-section\" aria-labelledby=\"statement-h\">\n  <h2 id=\"statement-h\">Mathematical statement</h2>\n  <p class=\"op-statement-prose\">");
+    write_notation(&mut out, as_str(&get(p, "statement_prose")), tables, lint, host)?;
+    out.push_str("</p>\n");
+    let mq_val = get(p, "model_question");
+    let mq = as_str(&mq_val);
+    if mq == "consistent_not" {
+        out.push_str("  <p class=\"op-forcing-note\"><strong>What answers it:</strong> this question asks for a model. It is answered by a model of ZFC in which the statement fails: a hypothesis shown consistent with ZFC that implies the negation of the statement (for a question whether one axiom implies a conclusion, a consistent hypothesis implying the axiom together with the failure of the conclusion). A proof or a refutation of the statement in ZFC also answers it. A model in which the statement holds does not; see <a href=\"");
+        out.push_str(root);
+        out.push_str("problems/faq.html#ratings\">how problems are scored</a>.</p>\n");
+    } else if mq == "consistent" {
+        out.push_str("  <p class=\"op-forcing-note\"><strong>What answers it:</strong> this question asks for a model. It is answered by a model of ZFC in which the statement holds: a hypothesis shown consistent with ZFC that implies the statement. A proof or a refutation of the statement in ZFC also answers it. A model in which the statement fails does not; see <a href=\"");
+        out.push_str(root);
+        out.push_str("problems/faq.html#ratings\">how problems are scored</a>.</p>\n");
+    }
+    out.push_str("  <dl class=\"facts\">\n");
+    let dr = get(p, "difficulty_reason");
+    if dr.is_true() {
+        out.push_str("    <div><dt>Difficulty estimate</dt><dd>");
+        write_notation(&mut out, as_str(&dr), tables, lint, host)?;
+        out.push_str("</dd></div>\n");
+    }
+    out.push_str("    <div><dt>Domain</dt><dd><a href=\"");
+    out.push_str(root);
+    out.push_str("problems/domain/");
+    write_escaped(&mut out, domain);
+    out.push_str(".html\">");
+    out.push_str(&domain_label_html);
+    out.push_str("</a></dd></div>\n    <div><dt>Logical type</dt><dd>");
+    write_escaped(&mut out, logical_type);
+    let aofn = get(p, "axioms_or_forcing_note");
+    if aofn.is_true() {
+        out.push_str(" — ");
+        write_notation(&mut out, as_str(&aofn), tables, lint, host)?;
+    }
+    out.push_str("</dd></div>\n");
+    let standing = get(p, "standing_assumptions");
+    if standing.is_true() {
+        out.push_str("    <div><dt>Standing assumptions</dt><dd>");
+        if let Ok(iter) = standing.try_iter() {
+            for (i, a) in iter.enumerate() {
+                if i > 0 {
+                    out.push_str("; ");
+                }
+                write_notation(&mut out, as_str(&a), tables, lint, host)?;
+            }
+        }
+        out.push_str("</dd></div>\n");
+    }
+    let origin_authors = get(p, "origin_authors");
+    if origin_authors.is_true() {
+        out.push_str("    <div><dt>Origin</dt><dd>");
+        if let Ok(iter) = origin_authors.try_iter() {
+            for (i, a) in iter.enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                write_escaped(&mut out, as_str(&a));
+            }
+        }
+        out.push_str("</dd></div>\n");
+    }
+    out.push_str("    <div><dt>Reference</dt><dd>");
+    write_val(&mut out, &mut regions, &get(p, "citation_html"))?;
+    out.push_str("</dd></div>\n");
+    let parent_e = get(p, "parent");
+    if parent_e.is_true() {
+        out.push_str("    <div><dt>Follow-up to</dt><dd><a href=\"");
+        out.push_str(root);
+        write_escaped(&mut out, as_str(&get(&parent_e, "page_path")));
+        out.push_str("\"><code>");
+        write_escaped(&mut out, as_str(&get(&parent_e, "id")));
+        out.push_str("</code>: ");
+        write_notation(&mut out, as_str(&get(&parent_e, "title")), tables, lint, host)?;
+        out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
+        write_escaped(&mut out, as_str(&get(&parent_e, "status")));
+        out.push_str("\">");
+        write_escaped(&mut out, as_str(&get(&parent_e, "status_label")));
+        out.push_str("</span></dd></div>\n");
+    }
+    out.push_str("  </dl>\n</section>\n\n");
+
+    let answers = get(p, "answers");
+    if answers.is_true() {
+        out.push_str("<section class=\"op-section\" aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences for other questions</h2>\n  <p>These implications concern the formal statements. For a consistency question,\n    the statement describes a witness in the same model of set theory.\n    Failure in one model leaves open whether a witness exists in another.</p>\n");
+        if let Ok(iter) = answers.try_iter() {
+            for pair in iter {
+                let positive = pair.get_item(&Value::from(0usize)).unwrap_or(Value::UNDEFINED);
+                let targets = pair.get_item(&Value::from(1usize)).unwrap_or(Value::UNDEFINED);
+                out.push_str("  <h3>If the answer is ");
+                out.push_str(if positive.is_true() { "yes" } else { "no" });
+                out.push_str("</h3>\n  <ul>\n");
+                if let Ok(titer) = targets.try_iter() {
+                    for tup in titer {
+                        let other = tup.get_item(&Value::from(0usize)).unwrap_or(Value::UNDEFINED);
+                        let negative = tup.get_item(&Value::from(1usize)).unwrap_or(Value::UNDEFINED);
+                        let equivalent = tup.get_item(&Value::from(2usize)).unwrap_or(Value::UNDEFINED);
+                        let steps = tup.get_item(&Value::from(3usize)).unwrap_or(Value::UNDEFINED);
+                        let step_vec: Vec<Value> = steps.try_iter().map(|i| i.collect()).unwrap_or_default();
+                        out.push_str("    <li><strong>");
+                        out.push_str(if negative.is_true() { "No" } else { "Yes" });
+                        out.push_str("</strong> for\n      <a href=\"");
+                        out.push_str(root);
+                        write_escaped(&mut out, as_str(&get(&other, "page_path")));
+                        out.push_str("\">");
+                        write_escaped(&mut out, as_str(&get(&other, "id")));
+                        out.push_str(" · ");
+                        write_notation(&mut out, as_str(&get(&other, "title")), tables, lint, host)?;
+                        out.push_str("</a>\n");
+                        if equivalent.is_true() {
+                            out.push_str("(the converse also holds)");
+                        }
+                        out.push_str("      <details><summary>Proof");
+                        if step_vec.len() > 1 {
+                            let _ = write!(out, " in {} steps", step_vec.len());
+                        }
+                        out.push_str("</summary>\n        <ol>");
+                        for step in &step_vec {
+                            let a_val = step.get_item(&Value::from(0usize)).unwrap_or(Value::UNDEFINED);
+                            let b_val = step.get_item(&Value::from(1usize)).unwrap_or(Value::UNDEFINED);
+                            let h_val = step.get_item(&Value::from(2usize)).unwrap_or(Value::UNDEFINED);
+                            let a_s = as_str(&a_val);
+                            let b_s = as_str(&b_val);
+                            out.push_str("          <li>");
+                            write_escaped(&mut out, a_s.trim_start_matches('~'));
+                            out.push(' ');
+                            out.push_str(if a_s.starts_with('~') { "no" } else { "yes" });
+                            out.push_str(" implies\n            ");
+                            write_escaped(&mut out, b_s.trim_start_matches('~'));
+                            out.push(' ');
+                            out.push_str(if b_s.starts_with('~') { "no" } else { "yes" });
+                            out.push_str(".\n            <a href=\"");
+                            write_escaped(&mut out, as_str(&h_val));
+                            out.push_str("\">Lean theorem</a></li>\n");
+                        }
+                        out.push_str("</ol>\n      </details>\n    </li>\n");
+                    }
+                }
+                out.push_str("  </ul>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+    out.push('\n');
+
+    let hist = get(p, "hist");
+    out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  <h2 id=\"history-h\">History and significance</h2>\n  <p>");
+    write_notation(&mut out, as_str(&get(&hist, "origin_summary")), tables, lint, host)?;
+    out.push_str("</p>\n  <p>");
+    write_notation(&mut out, as_str(&get(&hist, "significance")), tables, lint, host)?;
+    out.push_str("</p>\n");
+    let status_notes = get(&hist, "status_notes");
+    if status_notes.is_true() {
+        out.push_str("  <p class=\"op-status-notes\"><strong>");
+        out.push_str(if is_solved {
+            "Pre-resolution catalogue note:"
+        } else {
+            "Status notes:"
+        });
+        out.push_str("</strong> ");
+        write_notation(&mut out, as_str(&status_notes), tables, lint, host)?;
+        out.push_str("</p>\n");
+    }
+    if as_str(&get(p, "type_slug")) == "consistency" {
+        out.push_str("  <p class=\"op-forcing-note\"><strong>Forcing policy:</strong> Because this is a consistency or independence problem, a non-ZFC resolution should be accompanied by a formalized forcing notion establishing consistency (building on <code>lean/TopologyByExample/Forcing/</code> and/or <code>lean/Textbooks/Halbeisen/</code>).</p>\n");
+    }
+    out.push_str("</section>\n\n<section class=\"op-section\" aria-labelledby=\"lean-h\">\n  <h2 id=\"lean-h\">Lean 4 statement to prove</h2>\n  <p class=\"op-lean-meta\">\n    Declaration: <code>");
+    let lean_name_val = get(p, "lean_name");
+    let lean_name = as_str(&lean_name_val);
+    write_escaped(&mut out, lean_name);
+    out.push_str("</code>\n    · File: <code>");
+    write_escaped(&mut out, as_str(&get(p, "lean_file")));
+    out.push_str("</code> (line ");
+    let _ = format_value(&mut out, &get(p, "lean_line"));
+    out.push_str(")\n");
+    let lean_href = get(p, "lean_href");
+    if lean_href.is_true() {
+        out.push_str("· <a href=\"");
+        write_escaped(&mut out, as_str(&lean_href));
+        out.push_str("\">See full module in Lean</a>");
+    }
+    out.push_str("  </p>\n  <pre class=\"lean-code\"><code>");
+    write_val(&mut out, &mut regions, &get(p, "lean_html"))?;
+    out.push_str("</code></pre>\n  <details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>import ");
+    write_escaped(&mut out, as_str(&get(p, "lean_module")));
+    let short_name_val = get(p, "short_lean_name");
+    let short_name = as_str(&short_name_val);
+    out.push_str("\n\n-- Prove the statement:\ntheorem ");
+    write_escaped(&mut out, short_name);
+    out.push_str("_proved :\n    ");
+    write_escaped(&mut out, lean_name);
+    out.push_str(" := by\n  sorry\n\n-- Or disprove the statement:\ntheorem ");
+    write_escaped(&mut out, short_name);
+    out.push_str("_disproved :\n    ¬ ");
+    write_escaped(&mut out, lean_name);
+    out.push_str(" := by\n  sorry");
+    if mq_val.is_true() {
+        out.push_str("\n\n-- Or answer the question with a model: for a hypothesis `H`\n-- with a consistency certificate (ConsistentWithZFC H or the like),\ntheorem ");
+        write_escaped(&mut out, short_name);
+        out.push_str("_model :\n    H → ");
+        if mq == "consistent_not" {
+            out.push_str("¬ ");
+        }
+        write_escaped(&mut out, lean_name);
+        out.push_str(" := by\n  sorry");
+    }
+    out.push_str("</code></pre>\n  </details>\n</section>\n\n<section class=\"op-section op-work-box\" aria-labelledby=\"work-h\">\n  <h2 id=\"work-h\">");
+    out.push_str(if !is_solved {
+        "Run an agent or claim credit"
+    } else {
+        "Reproduce or inspect locally"
+    });
+    out.push_str("</h2>\n  <p>Hand this problem directly to an autonomous coding agent from a local checkout:</p>\n  <pre class=\"op-pre\"><code>uv run tools/pick_problem.py --id ");
+    write_escaped(&mut out, id);
+    out.push_str(" --format prompt</code></pre>\n  <div class=\"op-actions\">\n    <button type=\"button\" class=\"op-btn op-btn-primary js-only op-copy-prompt\" data-target=\"op-prompt-text\">Copy agent prompt</button>\n    <a class=\"op-btn\" href=\"");
+    out.push_str(root);
+    out.push_str("problems/faq.html\">Agent FAQ</a>\n    <a class=\"op-btn\" href=\"");
+    out.push_str(root);
+    out.push_str("problems/leaderboard.html\">Leaderboard &amp; claiming credit</a>\n  </div>\n  <details class=\"op-prompt-details\">\n    <summary>View full agent prompt</summary>\n    <pre class=\"op-pre\" id=\"op-prompt-text\"><code>");
+    write_escaped(&mut out, as_str(&get(p, "prompt")));
+    out.push_str("</code></pre>\n  </details>\n</section>\n\n<nav class=\"op-pager-nav\" aria-label=\"Adjacent catalogue problems\">\n  <div>");
+    let prev_e = get(p, "prev");
+    if prev_e.is_true() {
+        out.push_str("<a href=\"");
+        out.push_str(root);
+        write_escaped(&mut out, as_str(&get(&prev_e, "page_path")));
+        out.push_str("\">← ");
+        write_escaped(&mut out, as_str(&get(&prev_e, "id")));
+        out.push_str(": ");
+        write_notation(&mut out, as_str(&get(&prev_e, "title")), tables, lint, host)?;
+        out.push_str("</a>");
+    }
+    out.push_str("</div>\n  <div>");
+    let next_e = get(p, "next");
+    if next_e.is_true() {
+        out.push_str("<a href=\"");
+        out.push_str(root);
+        write_escaped(&mut out, as_str(&get(&next_e, "page_path")));
+        out.push_str("\">");
+        write_escaped(&mut out, as_str(&get(&next_e, "id")));
+        out.push_str(": ");
+        write_notation(&mut out, as_str(&get(&next_e, "title")), tables, lint, host)?;
+        out.push_str(" →</a>");
+    }
+    out.push_str("</div>\n</nav>\n");
+
+    write_base_footer(&mut out, root);
+    Ok((out, regions))
+}

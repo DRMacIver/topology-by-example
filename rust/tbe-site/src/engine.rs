@@ -322,6 +322,23 @@ pub fn render_page(
     Ok((unsafe { String::from_utf8_unchecked(buf) }, regions))
 }
 
+/// Take the thread's recycled page buffer (or allocate one with at least `min_cap` bytes).
+pub(crate) fn take_buffer(min_cap: usize) -> String {
+    let mut buf = PAGE.with_borrow_mut(|p| {
+        if !p.on && p.buf.capacity() > 0 {
+            let mut b = std::mem::take(&mut p.buf);
+            b.clear();
+            b
+        } else {
+            Vec::with_capacity(min_cap)
+        }
+    });
+    if buf.capacity() < min_cap {
+        buf.reserve(min_cap);
+    }
+    String::from_utf8(buf).expect("empty buffer is valid utf-8")
+}
+
 /// Give a page's text back when it is done with, for the thread's next page to be written in.
 pub fn recycle(html: String) {
     if html.capacity() <= KEEP_BUFFER {
@@ -335,7 +352,7 @@ pub fn recycle(html: String) {
 }
 
 /// Whether markupsafe's escaping changes `s`.
-fn needs_escape(s: &str) -> bool {
+pub(crate) fn needs_escape(s: &str) -> bool {
     s.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\''))
 }
 

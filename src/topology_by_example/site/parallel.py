@@ -176,7 +176,8 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
 
 
 _HEAVY_TEMPLATES = frozenset({"slice.html", "family.html", "property.html", "problems.html", "list_spaces.html",
-                              "list_theorems.html", "grid.html", "implications.html"})
+                              "list_theorems.html", "grid.html", "implications.html", "cardinals.html",
+                              "bibliography.html", "glossary.html", "problems_domain.html"})
 
 
 def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:

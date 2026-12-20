@@ -197,6 +197,8 @@ pub struct Renderer {
     shared: Arc<Shared>,
     mathjax: MathJax,
     site: Value,
+    site_title: String,
+    drafts: bool,
     nav_cache: NavCache,
 }
 
@@ -243,6 +245,18 @@ impl Renderer {
             })
             .collect();
         let nav_cache = NavCache::from_items(nav_items.into_iter());
+        let site_title = head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = head
+            .site
+            .get("drafts")
+            .and_then(|d| d.as_bool())
+            .unwrap_or(false);
         Renderer {
             env,
             shared,
@@ -253,6 +267,8 @@ impl Renderer {
                 sri: head.mathjax.sri,
             },
             site: value(&head.site, &Default::default()),
+            site_title,
+            drafts,
             nav_cache,
         }
     }
@@ -260,26 +276,63 @@ impl Renderer {
     fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
         let root = "../".repeat(page.path.matches('/').count());
         let nav_html = self.nav_cache.get_or_render(&self.env, &self.site, &root, &page.path)?;
+        let (html, mut regions) = if page.template == "theorem.html" {
+            if let Some(view) = page.context.get("view") {
+                crate::direct::render_theorem(
+                    view,
+                    &self.site_title,
+                    self.drafts,
+                    &root,
+                    nav_html.as_str().unwrap_or(""),
+                )?
+            } else {
+                self.render_minijinja(page, &root, nav_html)?
+            }
+        } else if page.template == "catalogue_problem.html" {
+            if let Some(view) = page.context.get("view") {
+                crate::direct::render_catalogue_problem(
+                    view,
+                    &self.site_title,
+                    self.drafts,
+                    &root,
+                    nav_html.as_str().unwrap_or(""),
+                    &self.shared.tables,
+                    &self.shared.lint,
+                    &*self.shared.host,
+                )?
+            } else {
+                self.render_minijinja(page, &root, nav_html)?
+            }
+        } else {
+            self.render_minijinja(page, &root, nav_html)?
+        };
+        let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
+        let written =
+            write_and_scan_in_dir(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
+        crate::engine::recycle(html);
+        written
+    }
+
+    fn render_minijinja(
+        &self,
+        page: &Page,
+        root: &str,
+        nav_html: Value,
+    ) -> Result<(String, Vec<tbe_kernels::htmlscan::Region>), RenderError> {
         let mut ctx = page.context.clone();
         ctx.insert("site".into(), self.site.clone());
-        ctx.insert("root".into(), Value::from(root.as_str()));
+        ctx.insert("root".into(), Value::from(root));
         ctx.insert("page_path".into(), Value::from(page.path.as_str()));
         ctx.insert("_nav_html".into(), nav_html);
         let tmpl = self
             .env
             .get_template(&page.template)
             .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
-        let rendered = crate::engine::render_page(&tmpl, Value::from(ctx));
-        let (html, mut regions) = rendered.map_err(|e| {
+        crate::engine::render_page(&tmpl, Value::from(ctx)).map_err(|e| {
             self.shared.failure.lock().unwrap().take().unwrap_or_else(|| {
                 RenderError::Site(format!("{}: template {}: {e:#}", page.path, page.template))
             })
-        })?;
-        let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
-        let written =
-            write_and_scan_in_dir(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
-        crate::engine::recycle(html);
-        written
+        })
     }
 
     /// The view strings, for the [`Pieces`] of this renderer's pages.

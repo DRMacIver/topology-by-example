@@ -276,7 +276,7 @@ impl Ctx {
         };
         let has_endpoints = m.compact && m.decls.iter().any(&is_endpoint);
 
-        let mut out = String::with_capacity(8192 + m.decls.len() * 512);
+        let mut out = crate::engine::take_buffer(8192 + m.decls.len() * 512);
         let mut regions: Vec<Region> = Vec::new();
 
         // base.html header
