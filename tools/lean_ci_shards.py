@@ -61,6 +61,7 @@ _NATIVE_SCAN_HEADERS = getattr(_NATIVE_QUERY, "scan_lean_headers", None)
 _NATIVE_PLAN_WAVES = getattr(_NATIVE_QUERY, "plan_ci_waves", None)
 _NATIVE_PACK_WAVE = getattr(_NATIVE_QUERY, "pack_ci_wave", None)
 _NATIVE_TOPO_ORDER = getattr(_NATIVE_QUERY, "topo_order_ci", None)
+_NATIVE_WAVE_RECORDS = getattr(_NATIVE_QUERY, "wave_records_ci", None)
 _NATIVE_STAT_FP = getattr(_NATIVE_QUERY, "stat_fingerprint", None)
 _GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = {}
 _GRAPH_INDEX_CACHE: dict[int, tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]] = {}
@@ -1321,7 +1322,34 @@ def _make_wave_records(
     cpu: dict[str, float],
 ) -> list[dict]:
     """Build shard records for wave ``wi`` from per-worker node sets."""
-    records: list[dict] = []
+    if _NATIVE_WAVE_RECORDS is not None:
+        nonempty = [(i, nodes) for i, nodes in enumerate(wnodes) if nodes]
+        if not nonempty:
+            return []
+        all_names, idx_of, deps_i, _ = _graph_index(deps, rdeps)
+        if all(u in idx_of for _, nodes in nonempty for u in nodes):
+            cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+            shards_i = [[idx_of[u] for u in nodes] for _, nodes in nonempty]
+            metrics = _NATIVE_WAVE_RECORDS(deps_i, cpu_i, shards_i)
+            records: list[dict] = []
+            for (i, nodes), (t_idx, tot, mcp, wall) in zip(nonempty, metrics):
+                wid = worker_ids[i]
+                eff_wall = wall * speeds[i]
+                records.append({
+                    "id": f"w{wi}-{wid}",
+                    "wave": f"w{wi}",
+                    "wave_index": wi,
+                    "worker": wid,
+                    "targets": [all_names[u] for u in t_idx],
+                    "build_count": len(nodes),
+                    "est_cpu_s": round(tot, 1),
+                    "est_cp_s": round(mcp, 1),
+                    "est_wall_s": round(eff_wall, 1),
+                    "vm_speed": round(speeds[i], 4),
+                    "_nodes": nodes,
+                })
+            return records
+    records = []
     for i, nodes in enumerate(wnodes):
         if not nodes:
             continue

@@ -201,13 +201,16 @@ def math_html(latex: str, display: bool, where: str) -> str:
     return f'<span class="math">\\({tex}\\)</span>'
 
 
+_DISPLAY_P_RE = re.compile(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>")
+
+
 def restore_math(html: str, spans: list[tuple[str, bool]], where: str) -> str:
     def sub(m: re.Match) -> str:
         latex, display = spans[int(m.group(1))]
         return math_html(latex, display, where)
 
     # a display formula alone in a paragraph: drop the paragraph so the block is not inside <p>
-    html = re.sub(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>", r"\1", html)
+    html = _DISPLAY_P_RE.sub(r"\1", html)
     return _TOKEN_RE.sub(sub, html)
 
 

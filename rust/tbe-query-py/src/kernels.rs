@@ -2064,6 +2064,28 @@ pub fn topo_order_ci(
         .map_err(PyValueError::new_err)
 }
 
+/// Batch compute `(ordered_targets, tot, mcp, wall)` for all shards in a wave
+/// (`tools/lean_ci_shards.py::_make_wave_records`).
+#[pyfunction]
+#[allow(clippy::type_complexity)]
+pub fn wave_records_ci(
+    py: Python<'_>,
+    deps: Vec<Vec<u32>>,
+    cpu: Vec<f64>,
+    shards: Vec<Vec<u32>>,
+) -> PyResult<Vec<(Vec<u32>, f64, f64, f64)>> {
+    let n = cpu.len();
+    let graph = tbe_kernels::ci_shards::ShardGraph {
+        n,
+        deps,
+        rdeps: vec![Vec::new(); n],
+        cpu,
+        rcp: vec![0.0; n],
+    };
+    py.detach(|| graph.wave_records(&shards))
+        .map_err(PyValueError::new_err)
+}
+
 /// Read and parse every `*.yaml` / `*.yml` file directly in `dir` in parallel (fork-safe).
 ///
 /// `known` maps filename -> 32-byte BLAKE3 digest of previously cached file contents.

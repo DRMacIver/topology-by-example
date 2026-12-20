@@ -392,6 +392,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::sim_ci_4cpu, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::pack_ci_wave, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::topo_order_ci, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::wave_records_ci, m)?)?;
     m.add_class::<kbdata::PyLeanIndex>()?;
     m.add_function(wrap_pyfunction!(kbdata::grid_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;

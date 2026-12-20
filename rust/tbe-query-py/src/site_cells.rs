@@ -329,48 +329,78 @@ impl PyCellTable {
         let mut table_cells = vec![Cell { theorem: cells::NONE, ..Default::default() }; spaces.len() * n];
         let mut cell_how = vec![cells::NONE; spaces.len() * n];
         let mut premises: Vec<Premise> = Vec::new();
-        for x in cells.values() {
-            let space = x.getattr(intern!(py, "space"))?;
-            let property = x.getattr(intern!(py, "property"))?;
-            let (Some(&s), Some(&p)) = (space_index.get(text(&space)?), property_index.get(text(&property)?)) else {
+        let value_attr = intern!(py, "value");
+        let status_attr = intern!(py, "status");
+        let rec_unk_attr = intern!(py, "recorded_unknown");
+        let problem_attr = intern!(py, "problem");
+        let witness_only_attr = intern!(py, "witness_only");
+        let cases_attr = intern!(py, "cases");
+        let derivation_attr = intern!(py, "derivation");
+        let theorem_attr = intern!(py, "theorem");
+        let family_attr = intern!(py, "family");
+        let premises_attr = intern!(py, "premises");
+        let s_true = intern!(py, "true");
+        let s_false = intern!(py, "false");
+        let s_ind = intern!(py, "independent");
+        let s_unk = intern!(py, "unknown");
+        let s_lean = intern!(py, "lean");
+        for (k, x) in cells.iter() {
+            let tup = k.cast::<PyTuple>()?;
+            let (Some(&s), Some(&p)) = (
+                space_index.get(text(&tup.get_item(0)?)?),
+                property_index.get(text(&tup.get_item(1)?)?),
+            ) else {
                 continue; // (no page shows it)
             };
             let index = s as usize * n + p as usize;
-            let value = x.getattr(intern!(py, "value"))?;
-            let value = match text(&value)? {
-                "true" => cells::TRUE,
-                "false" => cells::FALSE,
-                "independent" => cells::INDEPENDENT,
-                "unknown" => cells::UNKNOWN,
-                other => return Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
+            if !sectioned[index] {
+                continue; // (unsectioned secondary cell: never shown in rows, facts, proofs, or derived)
+            }
+            let value_obj = x.getattr(value_attr)?;
+            let value = if value_obj.is(s_true) {
+                cells::TRUE
+            } else if value_obj.is(s_false) {
+                cells::FALSE
+            } else if value_obj.is(s_unk) {
+                cells::UNKNOWN
+            } else if value_obj.is(s_ind) {
+                cells::INDEPENDENT
+            } else {
+                match text(&value_obj)? {
+                    "true" => cells::TRUE,
+                    "false" => cells::FALSE,
+                    "independent" => cells::INDEPENDENT,
+                    "unknown" => cells::UNKNOWN,
+                    other => return Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
+                }
             };
             let mut flags = cells::PRESENT;
-            let status = x.getattr(intern!(py, "status"))?;
-            if !status.is_none() && text(&status)? == "lean" {
+            let status = x.getattr(status_attr)?;
+            if !status.is_none() && (status.is(s_lean) || text(&status)? == "lean") {
                 flags |= cells::LEAN;
             }
             let explained = value == cells::UNKNOWN
-                && x.getattr(intern!(py, "recorded_unknown"))?.is_truthy()?
-                && !x.getattr(intern!(py, "problem"))?.is_none();
+                && x.getattr(rec_unk_attr)?.is_truthy()?
+                && !x.getattr(problem_attr)?.is_none();
             if explained {
                 flags |= cells::EXPLAINED;
             }
-            if x.getattr(intern!(py, "witness_only"))?.is_truthy()? {
+            if x.getattr(witness_only_attr)?.is_truthy()? {
                 flags |= cells::WITNESS_ONLY;
             }
-            if x.getattr(intern!(py, "cases"))?.is_truthy()? {
+            if x.getattr(cases_attr)?.is_truthy()? {
                 flags |= cells::CASES;
             }
             let mut theorem = cells::NONE;
             let mut range = (0u32, 0u32);
             let mut how = if explained { cells::HOW_OPEN } else { cells::HOW_UNKNOWN };
-            let d = x.getattr(intern!(py, "derivation"))?;
+            let d = x.getattr(derivation_attr)?;
             if !d.is_none() {
                 flags |= cells::DERIVATION;
-                let t = d.getattr(intern!(py, "theorem"))?;
+                let t = d.getattr(theorem_attr)?;
                 if t.is_none() {
                     flags |= cells::ASSERTED;
-                    how = if d.getattr(intern!(py, "family"))?.is_none() { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
+                    how = if d.getattr(family_attr)?.is_none() { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
                 } else {
                     let t = text(&t)?;
                     theorem = *theorem_index
@@ -378,7 +408,7 @@ impl PyCellTable {
                         .ok_or_else(|| PyKeyError::new_err(format!("theorem {t}")))?;
                     how = cells::NONE;
                     let start = premises.len();
-                    let ps = d.getattr(intern!(py, "premises"))?;
+                    let ps = d.getattr(premises_attr)?;
                     let mut whole = true;
                     for premise in ps.try_iter()? {
                         let premise = premise?;
@@ -394,15 +424,10 @@ impl PyCellTable {
                         }
                     }
                     if !whole {
-                        flags |= cells::PARTIAL;
-                        if sectioned[index] {
-                            return Err(PyKeyError::new_err(format!(
-                                "a premise of {} for {} is no value of a listed space",
-                                properties[p as usize], spaces[s as usize].0
-                            )));
-                        }
-                        // (no page shows its step, nor its reason)
-                        premises.truncate(start);
+                        return Err(PyKeyError::new_err(format!(
+                            "a premise of {} for {} is no value of a listed space",
+                            properties[p as usize], spaces[s as usize].0
+                        )));
                     }
                     range = (start as u32, (premises.len() - start) as u32);
                 }

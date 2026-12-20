@@ -207,6 +207,93 @@ impl ShardGraph {
         Ok(rank)
     }
 
+    /// Sink targets of `nodes` ordered by `(-fcp[u], -cpu[u], u)`, matching Python `_ordered_targets`.
+    pub fn ordered_targets(&self, nodes: &[u32]) -> Result<Vec<u32>, String> {
+        if nodes.is_empty() {
+            return Ok(Vec::new());
+        }
+        let mut in_set = vec![false; self.n];
+        for &u in nodes {
+            in_set[u as usize] = true;
+        }
+        let mut indeg = vec![0u32; self.n];
+        let mut rev: Vec<Vec<u32>> = vec![Vec::new(); self.n];
+        for &u in nodes {
+            let mut d = 0u32;
+            for &v in &self.deps[u as usize] {
+                if in_set[v as usize] {
+                    d += 1;
+                    rev[v as usize].push(u);
+                }
+            }
+            indeg[u as usize] = d;
+        }
+        let mut order: Vec<u32> = Vec::with_capacity(nodes.len());
+        for &u in nodes {
+            if indeg[u as usize] == 0 {
+                order.push(u);
+            }
+        }
+        let mut sinks: Vec<u32> = Vec::new();
+        let mut head = 0usize;
+        while head < order.len() {
+            let u = order[head];
+            head += 1;
+            let ch = &rev[u as usize];
+            if ch.is_empty() {
+                sinks.push(u);
+            } else {
+                for &w in ch {
+                    indeg[w as usize] -= 1;
+                    if indeg[w as usize] == 0 {
+                        order.push(w);
+                    }
+                }
+            }
+        }
+        if order.len() != nodes.len() {
+            return Err("Cycle detected in Lean module import graph".to_string());
+        }
+        let mut fcp = vec![0.0f64; self.n];
+        for &u in &order {
+            let mut best = 0.0f64;
+            for &v in &self.deps[u as usize] {
+                if in_set[v as usize] {
+                    let fv = fcp[v as usize];
+                    if fv > best {
+                        best = fv;
+                    }
+                }
+            }
+            fcp[u as usize] = self.cpu[u as usize] + best;
+        }
+        sinks.sort_by(|&a, &b| {
+            fcp[b as usize]
+                .total_cmp(&fcp[a as usize])
+                .then_with(|| self.cpu[b as usize].total_cmp(&self.cpu[a as usize]))
+                .then_with(|| a.cmp(&b))
+        });
+        Ok(sinks)
+    }
+
+    /// Batch compute `(ordered_targets, total_cpu, cp, wall)` for every shard in a wave.
+    pub fn wave_records(
+        &self,
+        shards: &[Vec<u32>],
+    ) -> Result<Vec<(Vec<u32>, f64, f64, f64)>, String> {
+        let mut out = Vec::with_capacity(shards.len());
+        for nodes in shards {
+            if nodes.is_empty() {
+                out.push((Vec::new(), 0.0, 0.0, 0.0));
+                continue;
+            }
+            let targets = self.ordered_targets(nodes)?;
+            let (tot, mcp, wall) = self.sim_4cpu(nodes, None)?;
+            out.push((targets, tot, mcp, wall));
+        }
+        Ok(out)
+    }
+
     /// Exact lexicographic topological order matching `_topo_order(nodes, deps)`.
     pub fn topo_order_lex(&self, mask: &[bool]) -> Result<Vec<u32>, String> {
         let mut indeg = vec![0u32; self.n];

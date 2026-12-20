@@ -3298,6 +3298,21 @@ class Site:
                 self.predicates(self._hypothesis_items(t), root=root), _or_to_list(others))))
         return out
 
+    @functools.cached_property
+    def _induced_by_char(self) -> dict[str, list]:
+        out: dict[str, list] = {}
+        for x in induced_clauses(self.c):
+            out.setdefault(x.characterisation, []).append(x)
+        order = self._prop_order_idx
+        default = len(order)
+        for xs in out.values():
+            xs.sort(key=lambda x: order.get(x.property, default))
+        return out
+
+    @functools.cached_property
+    def _prop_order_idx(self) -> dict[str, int]:
+        return {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+
     def characterisation_consequences(self, tid: str, root: str) -> Markup | None:
         """What a characterisation gives (its induced clauses in this build), as a lead sentence and
         a list grouped as the grid groups the main properties (by study), the secondary properties
@@ -3305,11 +3320,9 @@ class Site:
         that has at most one point has them too:", then one item per group ("<study>: it is first
         countable, ..."). None if it gives nothing."""
         t = self.c.theorems[tid]
-        xs = [x for x in induced_clauses(self.c) if x.characterisation == tid]
+        xs = self._induced_by_char.get(tid)
         if not xs:
             return None
-        order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
-        xs.sort(key=lambda x: order.get(x.property, len(order)))
         value = {x.property: x.value for x in xs}
         groups: list[tuple[Markup, list[str]]] = []
         for g, ps in self.property_groups:
@@ -5292,7 +5305,11 @@ class Site:
             vals = [self.cell[(s, p)].value for p in self.property_order]
             rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
         near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
-        return {s: [(d, j, order[j]) for j, d in near[i]] for i, s in enumerate(order) if rows[i] is not None}
+        return {
+            s: sorted(((d, j, order[j]) for j, d in near[i]), key=lambda x: (x[0], x[1]))
+            for i, s in enumerate(order)
+            if rows[i] is not None
+        }
 
     @_memo
     def _main_values(self, sid: str) -> tuple[str, ...]:
@@ -5313,13 +5330,12 @@ class Site:
         siblings = set(self.siblings(sid))  # compared on the family's page already
         near = self._near_spaces.get(sid)
         if near is not None:
-            # _near_spaces already computed diff counts in Rust; sort and select top SIMILAR_MAX
+            # _near_spaces already computed and sorted diff counts in Rust; select top SIMILAR_MAX
             # before materialising per-property diff lists.
-            candidates = sorted(near, key=lambda x: (x[0], x[1]))
             seen: set[str] = set()
             picked = []
             spaces = self.c.spaces
-            for _, _, o in candidates:
+            for _, _, o in near:
                 if o == sid or o in siblings:
                     continue
                 fam = spaces[o].family
@@ -7858,14 +7874,16 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site._near_spaces
             _ = site._native_highlighter
             _ = site._theorem_impossible_index
-            _ = site._theorem_uses_index
-            _ = site._theorem_witnessed_index
+            _ = site._induced_by_char
             _ = site._space_examples_index
             _ = site._axiom_derived_values
-            _ = site.glossary_items
-            _ = views.cell_table(site)
+            ct = views.cell_table(site)
+            if ct is None:
+                _ = site._theorem_uses_index
             et = views.example_table(site)
-            if et is not None:
+            if et is None:
+                _ = site._theorem_witnessed_index
+            else:
                 for sid, st in site.studies.items():
                     if st.occurring:
                         et.items(sid, "../", list(range(len(st.occurring))))
