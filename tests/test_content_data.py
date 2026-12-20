@@ -261,3 +261,21 @@ def test_skipped_branches_decide_nothing_new(content):
                 assert not branch.contradictions, (sid, literal)
                 assert ({p: d.value for p, d in branch.derivations.items()}
                         == {p: d.value for p, d in base.derivations.items()}), (sid, literal)
+
+
+def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, monkeypatch):
+    """The candidates of every sparse study and the digest of the mathematical records, by the
+    Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+    studies = [s for s in content.slices.values() if s.sparse is not None]
+    assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
+    monkeypatch.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+    monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
+    assert sparse_studies.input_digest(content) == digest
+    theory = sparse_studies.candidate_theory(content)
+    for s in studies:
+        assert sparse_studies.enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
+            == s.sparse.manifest["candidate_patterns"], s.id

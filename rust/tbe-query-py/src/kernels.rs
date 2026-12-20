@@ -821,3 +821,216 @@ pub fn yaml_subset<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyAn
         Err(_) => Ok(py.NotImplemented().into_bound(py)),
     }
 }
+
+/// Every ``*.md`` file under ``root`` whose front matter and body are beyond doubt (see
+/// `tbe_kernels::frontmatter`), read and parsed in parallel: ``{path: (front matter, body)}``
+/// with what ``content.split_front_matter`` gives for the file's text. A file that is not in
+/// the result is read by the caller.
+#[pyfunction]
+pub fn front_matter_tree<'py>(py: Python<'py>, root: &str) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    let files = py.detach(|| tbe_kernels::frontmatter::read_tree(root));
+    let out = pyo3::types::PyDict::new(py);
+    for (path, node, body) in &files {
+        out.set_item(path, (yaml_node(py, node)?, body))?;
+    }
+    Ok(out)
+}
+
+/// Whether ``str.strip`` removes the character, as `tbe_kernels::frontmatter` has it (for the
+/// test that compares it with ``str.isspace``).
+#[pyfunction]
+pub fn python_space(c: char) -> bool {
+    tbe_kernels::frontmatter::python_space(c)
+}
+
+/// A clause set prepared for `tbe_kernels::satproject`: the projections of its models onto some
+/// of its variables (`sparse_studies.enumerate_candidates`).
+#[pyclass(name = "Projector", module = "topology_by_example._query", frozen)]
+pub struct PyProjector {
+    inner: tbe_kernels::satproject::Projector,
+}
+
+#[pymethods]
+impl PyProjector {
+    /// ``clauses``: lists of literals ``±v`` for the variables ``1..=n_vars``.
+    #[new]
+    fn new(py: Python<'_>, n_vars: usize, clauses: Vec<Vec<i32>>) -> PyResult<Self> {
+        py.detach(|| tbe_kernels::satproject::Projector::new(n_vars, &clauses))
+            .map(|inner| PyProjector { inner })
+            .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
+    }
+
+    /// The projections onto the variables ``coords`` of the models in which the variables
+    /// ``units`` are true, as strings of ``0`` and ``1``, each once, in no particular order;
+    /// ``"limit"`` if there are more than ``limit`` of them, ``"budget"`` if the search took
+    /// more than ``budget`` steps (the caller then asks a SAT solver).
+    fn project<'py>(
+        &self,
+        py: Python<'py>,
+        coords: Vec<u32>,
+        units: Vec<u32>,
+        limit: usize,
+        budget: u64,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        use tbe_kernels::satproject::Stop;
+        if coords.iter().chain(&units).any(|&v| v == 0 || v > u32::MAX / 4) {
+            return Err(PyValueError::new_err("variables are numbered from 1"));
+        }
+        match py.detach(|| self.inner.project(&coords, &units, limit, budget)) {
+            Ok(patterns) => Ok(patterns.into_pyobject(py)?.into_any()),
+            Err(Stop::Limit) => Ok(pyo3::types::PyString::new(py, "limit").into_any()),
+            Err(Stop::Budget) => Ok(pyo3::types::PyString::new(py, "budget").into_any()),
+        }
+    }
+}
+
+/// What `mathematical_json` knows of a class of records: its fields in the order of their
+/// names, each with the name as a JSON string.
+type RecordFields = Option<std::rc::Rc<Vec<(Vec<u8>, Py<pyo3::types::PyString>)>>>;
+
+struct MathematicalJson<'a, 'py> {
+    out: Vec<u8>,
+    fields_of: &'a Bound<'py, PyAny>,
+    /// by the address of a type (the values hold their types for the length of the call)
+    records: rustc_hash::FxHashMap<usize, RecordFields>,
+}
+
+/// A string as ``json.dumps(..., ensure_ascii=False)`` writes it.
+fn json_string(text: &str, out: &mut Vec<u8>) {
+    out.push(b'"');
+    let bytes = text.as_bytes();
+    let mut from = 0;
+    for (i, &b) in bytes.iter().enumerate() {
+        if b >= 0x20 && b != b'"' && b != b'\\' {
+            continue;
+        }
+        out.extend_from_slice(&bytes[from..i]);
+        from = i + 1;
+        match b {
+            b'"' => out.extend_from_slice(b"\\\""),
+            b'\\' => out.extend_from_slice(b"\\\\"),
+            b'\n' => out.extend_from_slice(b"\\n"),
+            b'\r' => out.extend_from_slice(b"\\r"),
+            b'\t' => out.extend_from_slice(b"\\t"),
+            0x08 => out.extend_from_slice(b"\\b"),
+            0x0c => out.extend_from_slice(b"\\f"),
+            _ => out.extend_from_slice(format!("\\u{b:04x}").as_bytes()),
+        }
+    }
+    out.extend_from_slice(&bytes[from..]);
+    out.push(b'"');
+}
+
+impl MathematicalJson<'_, '_> {
+    /// Write the value; false for one that is left to the reference.
+    fn write(&mut self, value: &Bound<'_, PyAny>, depth: usize) -> PyResult<bool> {
+        use pyo3::types::{PyBool, PyDict, PyInt, PyList, PyString};
+        if depth > 64 {
+            return Ok(false);
+        }
+        if value.is_none() {
+            self.out.extend_from_slice(b"null");
+        } else if value.is_exact_instance_of::<PyString>() {
+            let Ok(text) = value.cast::<PyString>()?.to_str() else { return Ok(false) };
+            json_string(text, &mut self.out);
+        } else if value.is_exact_instance_of::<PyBool>() {
+            self.out.extend_from_slice(if value.is_truthy()? { b"true" } else { b"false" });
+        } else if value.is_exact_instance_of::<PyInt>() {
+            match value.extract::<i64>() {
+                Ok(n) => self.out.extend_from_slice(n.to_string().as_bytes()),
+                Err(_) => self.out.extend_from_slice(value.str()?.to_str()?.as_bytes()),
+            }
+        } else if value.is_exact_instance_of::<PyList>() || value.is_exact_instance_of::<PyTuple>() {
+            self.out.push(b'[');
+            for (i, item) in value.try_iter()?.enumerate() {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                if !self.write(&item?, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b']');
+        } else if value.is_exact_instance_of::<PyDict>() {
+            let mut items = Vec::new();
+            for (key, item) in value.cast::<PyDict>()?.iter() {
+                if !key.is_exact_instance_of::<PyString>() {
+                    return Ok(false);
+                }
+                let Ok(text) = key.cast::<PyString>()?.to_str() else { return Ok(false) };
+                items.push((text.to_owned(), item));
+            }
+            items.sort_by(|a, b| a.0.cmp(&b.0));
+            self.out.push(b'{');
+            for (i, (key, item)) in items.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                json_string(key, &mut self.out);
+                self.out.push(b':');
+                if !self.write(item, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b'}');
+        } else {
+            let kind = value.get_type();
+            let known = match self.records.get(&(kind.as_ptr() as usize)) {
+                Some(known) => known.clone(),
+                None => {
+                    let names = self.fields_of.call1((value,))?;
+                    let known = if names.is_none() {
+                        None
+                    } else {
+                        let mut fields = Vec::new();
+                        for name in names.try_iter()? {
+                            let name = name?.cast_into::<PyString>()?;
+                            let Ok(text) = name.to_str() else { return Ok(false) };
+                            let mut key = Vec::new();
+                            json_string(text, &mut key);
+                            fields.push((text.to_owned(), key, name.unbind()));
+                        }
+                        fields.sort_by(|a, b| a.0.cmp(&b.0));
+                        if fields.windows(2).any(|w| w[0].0 == w[1].0) {
+                            return Ok(false);
+                        }
+                        Some(std::rc::Rc::new(fields.into_iter().map(|(_, key, name)| (key, name)).collect()))
+                    };
+                    self.records.insert(kind.as_ptr() as usize, known.clone());
+                    known
+                }
+            };
+            let Some(fields) = known else { return Ok(false) };
+            self.out.push(b'{');
+            for (i, (key, name)) in fields.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                self.out.extend_from_slice(key);
+                self.out.push(b':');
+                if !self.write(&value.getattr(name.bind(value.py()))?, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b'}');
+        }
+        Ok(true)
+    }
+}
+
+/// The JSON text, in UTF-8, that `sparse_studies.input_digest` hashes: ``json.dumps`` (sorted
+/// keys, no spaces, not only ASCII) of ``sparse_studies._mathematical(value)``, written in one
+/// pass over the records. ``fields_of(record)`` gives the names of the mathematical fields of
+/// a record's class, or ``None`` for a value that is not a record. ``None`` for a value with
+/// anything in it but strings, integers, booleans, ``None``, lists, tuples, dictionaries with
+/// strings for keys (all of exactly those types) and such records: the reference handles it.
+#[pyfunction]
+pub fn mathematical_json<'py>(
+    py: Python<'py>,
+    value: &Bound<'py, PyAny>,
+    fields_of: &Bound<'py, PyAny>,
+) -> PyResult<Option<Bound<'py, pyo3::types::PyBytes>>> {
+    let mut writer =
+        MathematicalJson { out: Vec::with_capacity(1 << 16), fields_of, records: Default::default() };
+    Ok(if writer.write(value, 0)? { Some(pyo3::types::PyBytes::new(py, &writer.out)) } else { None })
+}

@@ -78,16 +78,43 @@ def _mathematical(value: Any) -> Any:
     return value
 
 
+try:
+    from ._query import mathematical_json as _NATIVE_JSON
+except ImportError:  # the extension is not built, or is an older one
+    _NATIVE_JSON = None
+
+
+def _record_fields(value: Any) -> tuple[str, ...] | None:
+    """For ``_query.mathematical_json``: the names of the mathematical fields of a record, as
+    :func:`_mathematical` takes them (``None`` for a value that is not a record)."""
+    kind = type(value)
+    names = _MATHEMATICAL_FIELDS.get(kind)
+    if names is None and is_dataclass(value) and not isinstance(value, type):
+        names = _MATHEMATICAL_FIELDS[kind] = tuple(
+            f.name for f in fields(value) if not f.name.startswith("_") and f.name not in _PRESENTATION)
+    return names
+
+
+#: the collections of a content whose mathematical records :func:`input_digest` hashes
+_DIGESTED = ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
+             "families", "property_order", "consistency")
+
+
 def input_digest(content) -> str:
     """Hash mathematical records, excluding prose, studies and generated artifacts.
 
     Including property order preserves deterministic derivation preferences. Study order and
     witness recipes are separately bound by the manifest's own digest/source generation.
+
+    The digest is of the JSON text of :func:`_mathematical` of the records. The Rust kernel
+    (``_query.mathematical_json``) writes that text in one pass over them when they hold only
+    the usual kinds of values, and declines otherwise.
     """
-    payload = {k: _mathematical(getattr(content, k)) for k in
-               ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
-                "families", "property_order", "consistency")}
-    return json_digest(payload)
+    if _NATIVE_JSON is not None:
+        text = _NATIVE_JSON({k: getattr(content, k) for k in _DIGESTED}, _record_fields)
+        if text is not None:
+            return hashlib.sha256(text).hexdigest()
+    return json_digest({k: _mathematical(getattr(content, k)) for k in _DIGESTED})
 
 
 def json_digest(value) -> str:
@@ -196,18 +223,60 @@ def candidate_theory(content) -> tuple[dict[str, int], list[list[int]]]:
     return var, clauses
 
 
-def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None) -> list[str]:
-    """Enumerate canonical SAT-projected candidate patterns for a sparse study (``theory``:
-    :func:`candidate_theory` of the content, if the caller has it)."""
-    from pysat.solvers import Solver
+try:
+    from ._query import Projector as _NATIVE_PROJECTOR
+except ImportError:  # the extension is not built: the SAT solver enumerates
+    _NATIVE_PROJECTOR = None
 
+#: how many decisions and conflicts the native search of :func:`enumerate_candidates` may take
+#: before the SAT solver is asked instead (the content's studies take a few per candidate)
+_PROJECTION_BUDGET = 2_000_000
+
+
+def candidate_projector(theory):
+    """``theory`` (:func:`candidate_theory`) prepared for :func:`enumerate_candidates`, for a
+    caller that enumerates several studies; ``None`` when the native search cannot be used."""
+    if _NATIVE_PROJECTOR is None:
+        return None
+    var, clauses = theory
+    try:
+        return _NATIVE_PROJECTOR(len(var), clauses)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None,
+                         projector=None) -> list[str]:
+    """Enumerate canonical SAT-projected candidate patterns for a sparse study (``theory``:
+    :func:`candidate_theory` of the content, if the caller has it; ``projector``:
+    :func:`candidate_projector` of that theory).
+
+    The patterns are the projections onto the study's properties of the models of the theory,
+    in order: a set fixed by the clauses. The native search (``_query.Projector``,
+    ``tbe_kernels::satproject``) finds it when it can; the reference asks a SAT solver for one
+    model after another."""
     var, clauses = theory if theory is not None else candidate_theory(content)
+    if projector is None:
+        projector = candidate_projector((var, clauses))
     var, clauses = dict(var), list(clauses)
     for p in (*properties, *ambient):
         var.setdefault(p, len(var) + 1)
-    clauses += [[var[p]] for p in ambient]
     coords = [var[p] for p in properties]
 
+    if projector is not None and type(candidate_limit) is int and 0 <= candidate_limit < 2**62:
+        try:
+            found = projector.project(coords, [var[p] for p in ambient], candidate_limit, _PROJECTION_BUDGET)
+        except (TypeError, ValueError, OverflowError):
+            found = None
+        if found == "limit":
+            raise ValueError("candidate limit exceeded; projection is not sparse enough")
+        if isinstance(found, list):
+            found.sort()
+            return found
+
+    from pysat.solvers import Solver
+
+    clauses += [[var[p]] for p in ambient]
     patterns = []
     with Solver(bootstrap_with=clauses) as solver:
         for v in coords:
@@ -223,11 +292,12 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
 
 
 def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: Path | None = None,
-                   digest: str | None = None, theory=None) -> dict:
+                   digest: str | None = None, theory=None, projector=None) -> dict:
     """Build a complete sparse study manifest on demand from witnesses.json and current content."""
     properties_list = list(properties)
     ambient_list = list(ambient)
-    patterns = enumerate_candidates(content, properties_list, ambient=ambient_list, theory=theory)
+    patterns = enumerate_candidates(content, properties_list, ambient=ambient_list, theory=theory,
+                                    projector=projector)
     candidate_set = set(patterns)
     ordered_witnesses = sorted(config["witnesses"], key=lambda w: word(w["pattern"]))
     if any(w["pattern"] not in candidate_set for w in ordered_witnesses):
@@ -249,10 +319,11 @@ def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
         return []
     digest = input_digest(content)
     theory = candidate_theory(content)
+    projector = candidate_projector(theory)
     for study in studies:
         config = load_witnesses_config(study.sparse.path, study.properties)
-        study.sparse.manifest = build_manifest(content, study.properties, config,
-                                               ambient=study.ambient, digest=digest, theory=theory)
+        study.sparse.manifest = build_manifest(content, study.properties, config, ambient=study.ambient,
+                                               digest=digest, theory=theory, projector=projector)
     return [study.id for study in studies]
 
 

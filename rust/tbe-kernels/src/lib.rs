@@ -5,12 +5,14 @@
 
 pub mod cardinals;
 pub mod fingerprint;
+pub mod frontmatter;
 pub mod htmlscan;
 pub mod leanhl;
 pub mod leanscan;
 pub mod md;
 pub mod propagate;
 pub mod readertext;
+pub mod satproject;
 pub mod notation;
 pub mod texlint;
 pub mod theory;

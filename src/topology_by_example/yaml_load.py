@@ -41,6 +41,11 @@ try:
 except ImportError:  # the extension is not built: PyYAML parses everything
     _NATIVE_SUBSET = None
 
+try:
+    from ._query import front_matter_tree as _NATIVE_TREE
+except ImportError:  # the extension is not built, or is an older one: files are read one by one
+    _NATIVE_TREE = None
+
 #: texts on which the C and pure-Python parsers are known to differ, whatever their structure
 _DIVERGENT = re.compile(r"[\t\ufeff]|[|>][-+0-9]*#")
 
@@ -128,3 +133,22 @@ def safe_load_yaml(stream: Any) -> Any:
             if result is not _UNSURE:
                 return result
     return yaml.safe_load(stream)
+
+
+def front_matter_tree(root: Any) -> dict[str, tuple[dict, str]]:
+    """The Markdown files under the directory ``root`` that need no care, read at once:
+    ``{str(path): (front matter, body)}``, for each what ``content.split_front_matter`` gives for
+    ``path.read_text(encoding="utf-8")``.
+
+    The Rust reader (``_query.front_matter_tree``, ``tbe_kernels::frontmatter``) reads and
+    parses the files in parallel. It leaves out every file that is not plainly one of the
+    reference's good cases (not UTF-8, a carriage return, no ``---`` lines, a front matter
+    outside the subset of ``_query.yaml_subset`` or not a mapping), and the caller reads a file
+    that is not in the result as before, so the values and the errors are the reference's.
+    Empty without the extension."""
+    if _NATIVE_TREE is None or _NATIVE_SUBSET is None:
+        return {}
+    try:
+        return _NATIVE_TREE(str(root))
+    except (OSError, UnicodeError, ValueError):
+        return {}

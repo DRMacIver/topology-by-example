@@ -312,6 +312,10 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyLeanHighlighter>()?;
     m.add_class::<kernels::PyNotation>()?;
     m.add_function(wrap_pyfunction!(kernels::yaml_subset, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;
+    m.add_class::<kernels::PyProjector>()?;
+    m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;
     m.add_class::<kernels::PySink>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::markdown, m)?)?;

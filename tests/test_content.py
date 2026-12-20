@@ -150,8 +150,10 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
                 assert copied is not original, f.name
     # A new memo or stateful attribute must be added here deliberately, after deciding what
     # scratch_copy should do with it: these are left empty on the copy and recomputed.
+    # (``_front`` holds files read ahead while the content loads, and is empty afterwards)
     assert {f.name for f in fields if not f.init} == {
-        "_induced", "_combine_cache", "_combine_pool", "_char_by_space"}
+        "_induced", "_combine_cache", "_combine_pool", "_char_by_space", "_front"}
+    assert toy._front == {} == scratch._front
     memos = set(vars(toy)) - {f.name for f in fields}
     assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache", "_axiom_cache"}
     assert scratch._induced is None
@@ -1464,3 +1466,147 @@ def test_views_that_share_derived_caches_share_grounded_clauses(toy):
     row = space_row(toy, "s011")
     assert space_row(view, "s011") is row
     assert view._combine_cache is toy._combine_cache and toy._combine_cache
+
+
+# ---------------------------------------------------------------------------
+# The native readers and kernels of the loader against their references
+
+
+def _same_content(a, b) -> bool:
+    return all(getattr(a, f.name) == getattr(b, f.name) for f in dataclasses.fields(a) if f.compare)
+
+
+def test_load_is_the_same_without_the_tree_reader(copy, monkeypatch):
+    from topology_by_example import yaml_load
+
+    # some files the tree reader leaves to the reference, and some it must not misread
+    write(copy / "properties" / "crlf.md", "---\r\nname: X\r\n---\r\nBody\r\n")
+    write(copy / "properties" / "no-front.md", "name: X\n")
+    write(copy / "properties" / "sequence.md", "---\n- a\n---\n")
+    write(copy / "properties" / ".hidden.md", "---\nname: Hidden\n---\n")
+    write(copy / "spaces" / "stray.md", "---\nname: X\n---\n")
+    write(copy / "spaces" / "pair" / "notes" / "x.md", "x")
+    write(copy / "spaces" / "pair" / "results" / "note.txt", "x")
+    write(copy / "spaces" / "pair" / "results" / "r.md", "---\nname: R\nstatus: lean\nlean: A.b\n---\n\n Text \u3000\n")
+    native = load_content(copy)
+    assert not native._front
+    monkeypatch.setattr(yaml_load, "_NATIVE_TREE", None)
+    reference = load_content(copy)
+    assert native.problems == reference.problems and len(native.problems) >= 6
+    assert _same_content(native, reference)
+    assert native.spaces["pair"].results["r"].body == "Text\n"
+
+
+def test_native_candidate_projection_is_the_sat_solvers(monkeypatch):
+    import random
+
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None:
+        pytest.skip("the extension is not built")
+    rng = random.Random(20261220)
+    cases = []
+    for round_ in range(150):
+        names = [f"p{i}" for i in range(rng.randint(1, 9))]
+        var = {p: i for i, p in enumerate(names, 1)}
+        clauses = [[rng.choice([1, -1]) * rng.randint(1, len(names)) for _ in range(rng.randint(1, 4))]
+                   for _ in range(rng.randint(0, 14))]
+        if round_ % 3 == 0:  # implications of one set of hypotheses, as a characterisation gives
+            body = [-rng.randint(1, len(names)) for _ in range(rng.randint(1, 3))]
+            clauses += [[*body, rng.choice([1, 1, -1]) * rng.randint(1, len(names))] for _ in range(rng.randint(3, 6))]
+        pool = names + ["new", "newer"]
+        properties = [rng.choice(pool) for _ in range(rng.randint(0, 5))]
+        ambient = [rng.choice(pool) for _ in range(rng.choice([0, 0, 1, 2]))]
+        cases.append((var, clauses, properties, ambient))
+
+    def outcomes():
+        out = []
+        for var, clauses, properties, ambient in cases:
+            for limit in (100000, 2):
+                try:
+                    out.append(sparse_studies.enumerate_candidates(
+                        None, properties, ambient=ambient, theory=(var, clauses), candidate_limit=limit))
+                except ValueError as exc:
+                    out.append(str(exc))
+        return out
+
+    native = outcomes()
+    monkeypatch.setattr(sparse_studies, "_PROJECTION_BUDGET", 0)  # the search gives up: the solver is asked
+    assert outcomes() == native
+    monkeypatch.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+    assert outcomes() == native
+    assert any(isinstance(o, str) for o in native) and sum(len(o) > 1 for o in native if isinstance(o, list)) > 50
+
+
+@dataclasses.dataclass
+class _Record:
+    id: str
+    lean: object
+    values: object
+    name: str = "presentation only"
+    _memo: object = None
+
+
+def test_native_digest_text_is_the_references(toy, monkeypatch):
+    import hashlib
+    import json
+    import random
+
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+
+    def reference(value):
+        return json.dumps(sparse_studies._mathematical(value), sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=False).encode("utf-8")
+
+    def native(value):
+        return sparse_studies._NATIVE_JSON(value, sparse_studies._record_fields)
+
+    rng = random.Random(20261220)
+    strings = ["", "a", "é", "\U0001f600", 'q"uote', "back\\slash", "\n\r\t\b\f", "\x00\x01\x1f\x7f\x80", "\u2028\u2029",
+               "</script>", "ключ", "a b"]
+
+    def value(depth=0):
+        kind = rng.randrange(11 if depth < 4 else 5)
+        if kind == 0:
+            return rng.choice(strings) + rng.choice(strings)
+        if kind == 1:
+            return rng.choice([0, -1, 7, 2**63 - 1, -2**63, 2**80, -10**30])
+        if kind == 2:
+            return rng.choice([True, False])
+        if kind in (3, 4):
+            return None
+        if kind in (5, 6):
+            return [value(depth + 1) for _ in range(rng.randint(0, 4))]
+        if kind == 7:
+            return tuple(value(depth + 1) for _ in range(rng.randint(0, 4)))
+        if kind in (8, 9):
+            return {rng.choice(strings) + str(rng.randint(0, 9)): value(depth + 1) for _ in range(rng.randint(0, 4))}
+        return _Record(rng.choice(strings), value(depth + 1), value(depth + 1), "n", value(depth + 1))
+
+    for _ in range(400):
+        v = value()
+        assert native(v) == reference(v), v
+    # what the kernel leaves to the reference
+    class Text(str):
+        pass
+
+    for odd in (1.5, {1, 2}, frozenset(), {1: "a"}, {("a",): 1}, Text("a"), "\ud800", {"\ud800": 1}, Path("a"), b"a",
+                _Record, object()):
+        assert native(odd) is None, odd
+        assert native({"a": [odd]}) is None, odd
+    deep = []
+    for _ in range(100):
+        deep = [deep]
+    assert native(deep) is None
+    # the digest of a content either way
+    digest = sparse_studies.input_digest(toy)
+    assert digest == hashlib.sha256(reference({k: getattr(toy, k) for k in sparse_studies._DIGESTED})).hexdigest()
+    monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
+    assert sparse_studies.input_digest(toy) == digest
+    toy.property_order.append(1.5)  # a value the kernel declines
+    declined = sparse_studies.input_digest(toy)
+    monkeypatch.undo()
+    assert sparse_studies.input_digest(toy) == declined != digest

@@ -1,0 +1,155 @@
+//! Reading the Markdown files of a content tree: front matter and body, in parallel.
+//!
+//! The Python reference reads one file at a time (`content.split_front_matter` of
+//! `Path.read_text`): the text must start with a `---` line, the front matter runs to the next
+//! `---` line and is parsed as YAML, and the body is the rest, stripped, with a line break.
+//! This module does that for every `*.md` file under a directory, but only for the files where
+//! nothing is in doubt: valid UTF-8 without a carriage return (Python's text mode translates
+//! those), both `---` lines present, and a front matter that `yamlsubset` reads as a mapping.
+//! Any other file is left out, and the caller reads it as before, so the errors are the
+//! reference's own.
+
+use std::fs;
+use std::path::Path;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use crate::yamlsubset::{self, Node};
+
+/// Whether Python's `str.strip` removes the character (`str.isspace`): the characters of
+/// bidirectional type WS, B or S and of category Zs. `tests/test_yaml_load.py` checks the list
+/// against the running Python.
+pub fn python_space(c: char) -> bool {
+    matches!(
+        c,
+        '\u{9}'..='\u{d}'
+            | '\u{1c}'..='\u{20}'
+            | '\u{85}'
+            | '\u{a0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200a}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202f}'
+            | '\u{205f}'
+            | '\u{3000}'
+    )
+}
+
+/// The front matter (a mapping) and the body of a file's text, or `None` for a text the
+/// reference must read itself.
+pub fn split(text: &str) -> Option<(Node, String)> {
+    if !text.starts_with("---\n") || text.contains('\r') {
+        return None;
+    }
+    // Python: `text.find("\n---\n", 3)`, so the opening line's own break may close an empty block
+    let end = 3 + text[3..].find("\n---\n")?;
+    let front = if end > 4 { &text[4..end] } else { "" };
+    let node = match yamlsubset::parse(front) {
+        Ok(node @ Node::Map(_)) => node,
+        _ => return None,
+    };
+    let mut body = text[end + 5..].trim_matches(python_space).to_string();
+    body.push('\n');
+    Some((node, body))
+}
+
+fn collect(dir: &Path, prefix: &str, out: &mut Vec<String>) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else { continue };
+        let Ok(ty) = entry.file_type() else { continue };
+        let path = format!("{prefix}{name}");
+        if ty.is_dir() {
+            collect(&entry.path(), &format!("{path}/"), out);
+        } else if name.ends_with(".md") {
+            out.push(path); // (a link is read through; one to a directory fails to read)
+        }
+    }
+}
+
+fn read(path: String) -> Option<(String, Node, String)> {
+    let text = String::from_utf8(fs::read(&path).ok()?).ok()?;
+    let (node, body) = split(&text)?;
+    Some((path, node, body))
+}
+
+/// The most threads `read_tree` reads with, and the fewest files it starts them for.
+const THREADS: usize = 4;
+const FILES_FOR_THREADS: usize = 512;
+/// How many files a thread takes at a time.
+const BLOCK: usize = 64;
+
+/// Every `*.md` file under `root` that `split` reads: `(path, front matter, body)`, the path
+/// being `root`, a slash and the names below it (as `pathlib` writes it), in no particular
+/// order. Directories that are symbolic links are not entered.
+///
+/// A large tree is read by a few threads that live only for the call (not a thread pool: the
+/// Python process may fork afterwards, and a forked process has none of a pool's threads).
+pub fn read_tree(root: &str) -> Vec<(String, Node, String)> {
+    let prefix = match root {
+        "" | "." => String::new(),
+        r if r.ends_with('/') => r.to_string(),
+        r => format!("{r}/"),
+    };
+    let mut paths = Vec::new();
+    collect(Path::new(if root.is_empty() { "." } else { root }), &prefix, &mut paths);
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(THREADS);
+    if threads < 2 || paths.len() < FILES_FOR_THREADS {
+        return paths.into_iter().filter_map(read).collect();
+    }
+    let next = AtomicUsize::new(0);
+    let paths = &paths;
+    std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads)
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut out = Vec::new();
+                    loop {
+                        let from = next.fetch_add(BLOCK, Ordering::Relaxed);
+                        if from >= paths.len() {
+                            return out;
+                        }
+                        let to = (from + BLOCK).min(paths.len());
+                        out.extend(paths[from..to].iter().cloned().filter_map(read));
+                    }
+                })
+            })
+            .collect();
+        workers.into_iter().flat_map(|w| w.join().expect("a reader does not panic")).collect()
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn splits() {
+        let (node, body) = split("---\nname: A\n---\n\n  Body. \u{1f}\u{3000}\n").expect("plain");
+        assert_eq!(node, Node::Map(vec![(Node::Str("name".into()), Node::Str("A".into()))]));
+        assert_eq!(body, "Body.\n");
+        assert_eq!(split("---\na: 1\n---\n").expect("no body").1, "\n");
+        assert_eq!(split("---\na: 1\n---\n---\n").expect("a rule in the body").1, "---\n");
+    }
+
+    #[test]
+    fn declines() {
+        for text in [
+            "",
+            "name: A\n",
+            "\u{feff}---\na: 1\n---\n",
+            "---\na: 1\n",
+            "---\na: 1\n---",
+            "---\r\na: 1\r\n---\r\n",
+            "---\na: 1\n---\nbody\r\n",
+            "---\n- a\n---\n",
+            "---\n---\n",
+            "---\n\n---\n",
+            "---\na: [1\n---\n",
+            "---\na:\t1\n---\n",
+        ] {
+            assert!(split(text).is_none(), "{text:?}");
+        }
+    }
+}

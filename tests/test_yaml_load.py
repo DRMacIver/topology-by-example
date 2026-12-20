@@ -2,6 +2,7 @@
 
 import io
 import random
+from pathlib import Path
 
 import pytest
 import yaml
@@ -192,3 +193,135 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
             read += 1
             assert ("value", repr(value)) == outcome(yaml.safe_load, d), d
     assert read > 300
+
+
+# ---------------------------------------------------------------------------
+# front_matter_tree: the files of a tree read at once, as split_front_matter reads each
+
+needs_tree = pytest.mark.skipif(yaml_load._NATIVE_TREE is None or yaml_load._NATIVE_SUBSET is None,
+                                reason="the extension is not built")
+
+
+def _split_outcome(path):
+    from topology_by_example.content import split_front_matter
+
+    try:
+        return ("value", split_front_matter(path.read_text(encoding="utf-8")))
+    except Exception as exc:  # noqa: BLE001
+        return ("error", type(exc).__name__, str(exc))
+
+
+#: files the tree reader must take, and files it must leave to the reference
+_PLAIN_FILES = {
+    "plain.md": b"---\nname: A\nlist: [a, b]\n---\n\nBody.\n",
+    "no-body.md": b"---\nname: A\n---\n",
+    "rule-in-body.md": b"---\nname: A\n---\n---\nmore\n---\n",
+    "spaces-around.md": "---\nname: A\n---\n\u3000\x1c\x1d\x1e\x1f \x0b\x0c\x85\u2028Body \u00e9\u2029\u205f\u202f\u1680\u2000\u200a\n".encode(),
+    "not-spaces.md": "---\nname: A\n---\n\u200b\u180eBody\ufeff\u2060\x00\n".encode(),
+    "sub/dir/deep.md": b"---\nvalue: true\nstatus: lean\n---\nDeep.\n",
+    ".hidden.md": b"---\nname: H\n---\nHidden.\n",
+}
+_LEFT_FILES = {
+    "empty.md": b"",
+    "no-front.md": b"name: A\n",
+    "bom.md": b"\xef\xbb\xbf---\nname: A\n---\nBody\n",
+    "unclosed.md": b"---\nname: A\n",
+    "unclosed-at-end.md": b"---\nname: A\n---",
+    "crlf.md": b"---\r\nname: A\r\n---\r\nBody\r\n",
+    "cr-in-body.md": b"---\nname: A\n---\nBody\rmore\n",
+    "cr.md": b"---\rname: A\r---\rBody\r",
+    "sequence.md": b"---\n- a\n---\nBody\n",
+    "scalar.md": b"---\nword\n---\nBody\n",
+    "empty-front.md": b"---\n---\nBody\n",
+    "blank-front.md": b"---\n\n---\nBody\n",
+    "bad-yaml.md": b"---\nname: [a\n---\nBody\n",
+    "tab.md": b"---\nname:\t1\n---\nBody\n",
+    "comment.md": b"---\nname: A # note\n---\nBody\n",
+    "not-utf8.md": b"---\nname: A\n---\nBody \xff\n",
+    "nul-front.md": b"---\nname: \"a\x00b\"\n---\nBody\n",
+}
+
+
+@needs_tree
+def test_front_matter_tree_reads_plain_files_and_leaves_the_rest(tmp_path):
+    for name, data in {**_PLAIN_FILES, **_LEFT_FILES}.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (tmp_path / "directory.md").mkdir()
+    (tmp_path / "dangling.md").symlink_to(tmp_path / "nowhere.md")
+    (tmp_path / "link.md").symlink_to(tmp_path / "plain.md")
+    (tmp_path / "other.txt").write_bytes(_PLAIN_FILES["plain.md"])
+    tree = yaml_load.front_matter_tree(tmp_path)
+    assert set(tree) == {str(tmp_path / name) for name in [*_PLAIN_FILES, "link.md"]}
+    for key, value in tree.items():
+        assert _split_outcome(Path(key)) == ("value", value), key
+    # the same through a root written otherwise
+    assert yaml_load.front_matter_tree(str(tmp_path) + "/") == tree
+    assert yaml_load.front_matter_tree(tmp_path / "missing") == {}
+
+
+_FRONT_LINES = ["name: A\n", "a: 1\n", "b: [x, y]\n", "k: |\n  x\n", "c: 'q'\n", "d:\n  - e\n  - f: g\n", "h: {i: j}\n"]
+_ODD_LINES = ["- a\n", "x:\ty\n", "# c\n", "text\n", "\n", "name: B\n", "l: \"m\rn\"\n", "o: !!str p\n", "---\n", "\ufeffq: r\n"]
+_BODY_PIECES = ["Body.", "\n", " ", "\n---\n", "---", "\t", "\r\n", "\ufeff", "\u2028", "\x85", "\x1c", "\xa0", "\u3000",
+                "\u200b", "\x00", "é", "name: A\n"]
+
+
+@needs_tree
+def test_front_matter_tree_fuzz(tmp_path):
+    """Whatever file the tree reader takes, it reads as ``split_front_matter`` does, and it takes
+    none that the reference rejects."""
+    rng = random.Random(20261220)
+    paths = []
+    for i in range(1200):
+        lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
+        if rng.random() < 0.25:
+            lines.insert(rng.randrange(len(lines) + 1), rng.choice(_ODD_LINES))
+        text = (rng.choice(["---\n"] * 9 + ["", "--- \n", "\n---\n"]) + "".join(lines)
+                + rng.choice(["---\n"] * 9 + ["", "---", "--\n"])
+                + "".join(rng.choice(_BODY_PIECES) for _ in range(rng.randint(0, 6))))
+        path = tmp_path / f"d{i % 7}" / f"f{i}.md"
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(text.encode("utf-8"))
+        paths.append(path)
+    tree = yaml_load.front_matter_tree(tmp_path)
+    assert set(tree) <= {str(p) for p in paths}
+    taken = errors = 0
+    for path in paths:
+        expected = _split_outcome(path)
+        errors += expected[0] == "error"
+        if str(path) in tree:
+            taken += 1
+            assert expected == ("value", tree[str(path)]), path.read_bytes()
+    assert taken > 300 and errors > 100
+
+
+@needs_tree
+@pytest.mark.integration
+def test_front_matter_tree_agrees_on_the_content():
+    from topology_by_example.content import CONTENT_DIR, split_front_matter
+
+    tree = yaml_load.front_matter_tree(CONTENT_DIR)
+    files = list(CONTENT_DIR.rglob("*.md"))
+    assert set(tree) <= {str(p) for p in files}
+    assert len(tree) > 0.95 * len(files) > 1000
+    for path in files:
+        if str(path) in tree:
+            assert tree[str(path)] == split_front_matter(path.read_text(encoding="utf-8")), path
+
+
+@needs_tree
+def test_the_tree_reader_strips_what_python_strips():
+    from topology_by_example._query import python_space
+
+    points = [c for c in range(0x110000) if not 0xD800 <= c < 0xE000]
+    assert [c for c in points if python_space(chr(c))] == [c for c in points if chr(c).isspace()]
+
+
+def test_front_matter_tree_without_the_extension(tmp_path, monkeypatch):
+    (tmp_path / "a.md").write_bytes(_PLAIN_FILES["plain.md"])
+    monkeypatch.setattr(yaml_load, "_NATIVE_TREE", None)
+    assert yaml_load.front_matter_tree(tmp_path) == {}
+    monkeypatch.undo()
+    monkeypatch.setattr(yaml_load, "_NATIVE_SUBSET", None)
+    assert yaml_load.front_matter_tree(tmp_path) == {}

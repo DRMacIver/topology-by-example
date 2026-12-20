@@ -373,6 +373,36 @@ a module flag, and is what the tests compare the kernel with:
   content's files, eight times faster than libyaml with PyYAML's constructor.
   `tests/test_yaml_load.py` compares it with `yaml.safe_load` on real front matter and on random
   edits of it; widen the subset only with the same comparison run at length.
+- **Reading the content's files** (`yaml_load.front_matter_tree`, used by `content.load_content`
+  through `content._front_matter`; reference `content.split_front_matter` of `Path.read_text`,
+  one file at a time). `_query.front_matter_tree` (`tbe_kernels::frontmatter`) walks the content
+  root once and reads, splits and parses every `*.md` file under it (a few threads that live
+  only for the call: no thread pool, since a process may fork after loading), returning
+  `{str(path): (front matter, body)}`. It takes a file only when nothing is in doubt (valid
+  UTF-8, no carriage return, both `---` lines, a front matter in the YAML subset that is a
+  mapping) and leaves out every other one, which the loader then reads as before, so the errors
+  and problem messages are the reference's own. The loader lists directories by name
+  (`content._md_names`, `_scan`) instead of sorting `Path` objects. `tests/test_yaml_load.py`
+  compares the reader with the reference on awkward files, generated ones and the whole content,
+  and its whitespace with `str.isspace`; `tests/test_content.py` compares a load with and
+  without it.
+- **Candidates of the sparse studies** (`sparse_studies.enumerate_candidates`; reference the same
+  function's loop over a SAT solver's models). The candidates are the projections of the models
+  of the implication theory onto a study's properties, a set fixed by the clauses, listed in
+  order. `_query.Projector` (`tbe_kernels::satproject`) is prepared once for a content
+  (`candidate_projector`) and finds each study's set by a depth-first search over the study's
+  variables with unit propagation, clause counters that tell when the remaining variables can
+  all be false, and the clauses that differ in one literal kept as implications. It has no
+  clause learning, so it stops at a budget of steps (`_PROJECTION_BUDGET`) and the solver is
+  asked instead. The independent check of a manifest (`check_projection`) still uses a SAT
+  solver. Rust unit tests compare it with brute force; `tests/test_content.py` with the solver
+  on random theories, and `tests/test_content_data.py` on every study of the content.
+- **Digest of the mathematical records** (`sparse_studies.input_digest`; reference
+  `json_digest` of `_mathematical`). `_query.mathematical_json` writes the same JSON text
+  (sorted keys, `json.dumps` escapes) in one pass over the records and returns `None` for any
+  value outside the plain kinds (a float, a set, a key that is not a string, a subclass, ...),
+  for which the reference runs. Compared in `tests/test_content.py` (random values and
+  records) and `tests/test_content_data.py` (the content).
 
 The site's other native parts (Markdown, Lean highlighting, the catalogue's notation, the TeX
 lint's acceptor, the page renderers) are described under "Native rendering" in

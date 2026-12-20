@@ -42,7 +42,7 @@ except ImportError:  # standalone runs (e.g. Python 3.13 + pyganak) without the 
     _query = None  # type: ignore[assignment]
 from . import REPO_ROOT, SOURCES_DIR
 from .records import compact
-from .yaml_load import safe_load_yaml
+from .yaml_load import front_matter_tree, safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -964,12 +964,15 @@ class Content:
     _combine_pool: dict = field(default_factory=dict, init=False, repr=False, compare=False)
     #: cache of characterisation theorem ids grouped by space id
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
+    #: while :func:`load_content` runs: the files read ahead (:func:`_front_matter`)
+    _front: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
     def __getstate__(self) -> dict:
         """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
         state = dict(self.__dict__)
         state["_combine_cache"] = {}
         state["_combine_pool"] = {}
+        state["_front"] = {}
         return state
 
     @property
@@ -1075,6 +1078,54 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     if not isinstance(meta, dict):
         raise _Bad("front matter is not a mapping")
     return meta, text[end + 5 :].strip() + "\n"
+
+
+def _front_matter(c: Content, path: Path, key: str | None = None) -> tuple[dict, str]:
+    """:func:`split_front_matter` of the file's text. :func:`load_content` reads the plain files
+    of the content ahead, all at once (``c._front``, :func:`~.yaml_load.front_matter_tree`); any
+    other file is read here. ``key`` is ``str(path)``, for a caller that has it more cheaply
+    (:func:`_dir_prefix` of the directory, and the name)."""
+    if c._front:
+        hit = c._front.pop(str(path) if key is None else key, None)
+        if hit is not None:
+            return hit
+    return split_front_matter(path.read_text(encoding="utf-8"))
+
+
+def _dir_prefix(d: Path) -> str:
+    """What ``str(d / name)`` is ``name`` after."""
+    text = str(d)
+    return "" if text == "." else text if text.endswith("/") else text + "/"
+
+
+def _md_names(d: Path) -> list[str]:
+    """The names of ``sorted(d.glob("*.md"))`` (a sorted list of paths in one directory is in the
+    order of their names; like ``glob``, nothing for a directory that cannot be listed)."""
+    try:
+        names = os.listdir(d)
+    except OSError:
+        return []
+    return sorted(n for n in names if n.endswith(".md"))
+
+
+def _md_stem(name: str) -> str:
+    """``Path(name).stem`` for a name that ends with ``.md``."""
+    stem = name[:-3]
+    return stem if stem.lstrip(".") else name
+
+
+def _scan(d: Path) -> tuple[list[str], list[str]]:
+    """The entries of a directory, as ``sorted(d.iterdir())`` has them: (the names of all of
+    them, the names of those that are directories), each in order."""
+    def is_dir(entry: os.DirEntry) -> bool:  # as Path.is_dir: false for what cannot be examined
+        try:
+            return entry.is_dir()
+        except OSError:
+            return False
+
+    with os.scandir(d) as it:
+        entries = list(it)
+    return sorted(e.name for e in entries), sorted(e.name for e in entries if is_dir(e))
 
 
 def _str(meta: dict, key: str, required: bool = True) -> str | None:
@@ -1249,15 +1300,16 @@ def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
     d = root / sub
     if not d.is_dir():
         return
-    for path in sorted(d.glob("*.md")):
-        if path.name == "README.md":
+    prefix = _dir_prefix(d)
+    for name in _md_names(d):
+        if name == "README.md":
             continue
-        rel = path.relative_to(root)
+        path = d / name
         try:
-            meta, body = split_front_matter(path.read_text(encoding="utf-8"))
-            parse(path.stem, meta, body, path)
+            meta, body = _front_matter(content, path, prefix + name)
+            parse(_md_stem(name), meta, body, path)
         except _Bad as exc:
-            content.problems.append(f"{rel}: {exc}")
+            content.problems.append(f"{path.relative_to(root)}: {exc}")
 
 
 @_without_collection
@@ -1265,7 +1317,15 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
     c = Content(root)
+    c._front = front_matter_tree(root)
+    try:
+        _load_content(c, root, study_manifests)
+    finally:
+        c._front = {}
+    return c
 
+
+def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
     def prop(pid, meta, body, path):
         _check_keys(meta, PROPERTY_KEYS)
         role = meta.get("role", "main")
@@ -1596,18 +1656,21 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
 
     fdir = root / FAMILIES_DIR
     if fdir.is_dir():
-        for d in sorted(p for p in fdir.iterdir() if p.is_dir() and not p.name.startswith(".")):
-            _load_family(c, d)
-        for p in sorted(fdir.glob("*.md")):
-            if p.name != "README.md":
-                c.problems.append(f"{p.relative_to(root)}: a family is a directory {FAMILIES_DIR}/<id>/ with index.md")
+        names, dirs = _scan(fdir)
+        for name in dirs:
+            if not name.startswith("."):
+                _load_family(c, fdir / name)
+        for name in names:
+            if name.endswith(".md") and name != "README.md":
+                c.problems.append(f"{(fdir / name).relative_to(root)}: a family is a directory {FAMILIES_DIR}/<id>/ with index.md")
     sdir = root / "spaces"
     if sdir.is_dir():
-        for d in sorted(p for p in sdir.iterdir() if p.is_dir()):
-            _load_space(c, d)
-        for p in sorted(sdir.glob("*.md")):
-            if p.name != "README.md":
-                c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
+        names, dirs = _scan(sdir)
+        for name in dirs:
+            _load_space(c, sdir / name)
+        for name in names:
+            if name.endswith(".md") and name != "README.md":
+                c.problems.append(f"{(sdir / name).relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
     _set_member_types(c, c.spaces)
     if (c.root / "cardinals.yaml").exists():
         from .cardinals import direct_values, finite_profiles
@@ -1620,7 +1683,6 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     if study_manifests and any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
         from .sparse_studies import ensure_sparse_manifests
         ensure_sparse_manifests(c)
-    return c
 
 
 def _set_member_types(c: Content, ids: Iterable[str]) -> None:
@@ -1722,7 +1784,7 @@ def _load_family(c: Content, d: Path) -> None:
         c.problems.append(f"{_rel(d, root)}: no index.md")
         return
     try:
-        meta, body = split_front_matter(index.read_text(encoding="utf-8"))
+        meta, body = _front_matter(c, index)
         _check_keys(meta, FAMILY_KEYS)
         lean = meta.get("lean")
         if lean is not None and (not isinstance(lean, dict) or set(lean) - FAMILY_LEAN_KEYS
@@ -1762,7 +1824,7 @@ def _load_family(c: Content, d: Path) -> None:
     vdir = d / VALUES_DIR
     for path in sorted(vdir.glob("*.md")) if vdir.is_dir() else []:
         try:
-            meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
+            meta, vbody = _front_matter(c, path)
             _check_keys(meta, FAMILY_VALUE_KEYS)
             prop, cond = meta.get("property"), meta.get("condition")
             if (prop is None) == (cond is None) or not isinstance(prop or cond, str):
@@ -1782,7 +1844,7 @@ def _load_family(c: Content, d: Path) -> None:
     found: list[FamilyResult] = []
     for path in sorted(rdir.glob("*.md")) if rdir.is_dir() else []:
         try:
-            meta, rbody = split_front_matter(path.read_text(encoding="utf-8"))
+            meta, rbody = _front_matter(c, path)
             if "lean_proof" in meta:
                 raise _Bad("a result names the declaration that proves it in 'lean' (no lean_proof)")
             _check_keys(meta, FAMILY_RESULT_KEYS)
@@ -1804,7 +1866,7 @@ def _load_home(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+        meta, body = _front_matter(c, path)
         _check_keys(meta, HOME_KEYS)
         raw = meta.get("featured") or []
         if not isinstance(raw, list):
@@ -2209,8 +2271,9 @@ def _load_space(c: Content, d: Path) -> None:
     if not index.is_file():
         c.problems.append(f"{_rel(d, root)}: no index.md")
         return
+    prefix = _dir_prefix(d)
     try:
-        meta, body = split_front_matter(index.read_text(encoding="utf-8"))
+        meta, body = _front_matter(c, index, prefix + "index.md")
         _check_keys(meta, SPACE_KEYS)
         cons = meta.get("construction")
         if cons == "base":
@@ -2266,11 +2329,13 @@ def _load_space(c: Content, d: Path) -> None:
         c.problems.append(f"{_rel(index, root)}: {exc}")
         return
     c.spaces[sid] = sp
-    for path in sorted(d.glob("*.md")):
-        if path.name == "index.md":
+    names, dirs = _scan(d)
+    for name in names:
+        if not name.endswith(".md") or name == "index.md":
             continue
+        path, pid = d / name, _md_stem(name)
         try:
-            meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
+            meta, vbody = _front_matter(c, path, prefix + name)
             _check_keys(meta, VALUE_KEYS)
             value = meta.get("value")
             if isinstance(value, bool):
@@ -2303,27 +2368,31 @@ def _load_space(c: Content, d: Path) -> None:
                 # The value is as verified as its weakest case (None if some case has a bad status).
                 sts = [cs.status for cs in cases]
                 status = weakest(sts) if all(x in STATUS_RANK for x in sts) else None
-            sp.values[path.stem] = Value(sid, path.stem, value, tuple(cases), status, lean, proof, _sources(meta),
+            sp.values[pid] = Value(sid, pid, value, tuple(cases), status, lean, proof, _sources(meta),
                                          vbody, path, _references(meta), problem)
         except _Bad as exc:
             c.problems.append(f"{_rel(path, root)}: {exc}")
-    for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
-        if sub.name != RESULTS_DIR:
-            c.problems.append(f"{_rel(sub, root)}: a space directory holds only value files and {RESULTS_DIR}/")
-    _load_results(c, sp, d / RESULTS_DIR)
+    for name in dirs:
+        if name != RESULTS_DIR and not name.startswith("."):
+            c.problems.append(f"{_rel(d / name, root)}: a space directory holds only value files and {RESULTS_DIR}/")
+    if RESULTS_DIR in dirs:
+        _load_results(c, sp, d / RESULTS_DIR, f"{prefix}{RESULTS_DIR}/")
 
 
-def _load_results(c: Content, sp: Space, d: Path) -> None:
-    """``spaces/<id>/results/*.md``: the results about the space, in page order."""
-    if not d.is_dir():
-        return
+def _load_results(c: Content, sp: Space, d: Path, prefix: str) -> None:
+    """``spaces/<id>/results/*.md`` (``d``, a directory, and :func:`_dir_prefix` of it): the
+    results about the space, in page order."""
     found: list[SpaceResult] = []
-    for path in sorted(p for p in d.iterdir() if not p.name.startswith(".")):
-        if path.is_dir() or path.suffix != ".md":
+    names, dirs = _scan(d)
+    for name in names:
+        if name.startswith("."):
+            continue
+        path = d / name
+        if name in dirs or not name.endswith(".md"):
             c.problems.append(f"{_rel(path, c.root)}: {RESULTS_DIR}/ holds only result files <id>.md")
             continue
         try:
-            meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+            meta, body = _front_matter(c, path, prefix + name)
             if "lean_proof" in meta:
                 raise _Bad("a result names the declaration that proves it in 'lean' (no lean_proof)")
             _check_keys(meta, RESULT_KEYS)
@@ -2331,7 +2400,7 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
             order = meta.get("order")
             if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
                 raise _Bad("'order' must be an integer")
-            found.append(SpaceResult(sp.id, path.stem, _str(meta, "name"), status, lean, _str_list(meta, "axioms"),
+            found.append(SpaceResult(sp.id, _md_stem(name), _str(meta, "name"), status, lean, _str_list(meta, "axioms"),
                                      order, _sources(meta), body, path, _references(meta)))
         except _Bad as exc:
             c.problems.append(f"{_rel(path, c.root)}: {exc}")
