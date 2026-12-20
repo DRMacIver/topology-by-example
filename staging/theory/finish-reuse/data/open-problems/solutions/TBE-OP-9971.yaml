@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9971
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FinishReuse.noetherianTree"
+notes: >-
+  Take the product of the binary branch tree and the indiscrete real line. Both factors are
+  Noetherian. The second gives the product size continuum, and the first forces weight above
+  the continuum.
+points: 10
