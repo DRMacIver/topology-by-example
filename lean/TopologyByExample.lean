@@ -1278,7 +1278,7 @@ public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
-public import TopologyByExample.Theorems.PseudoradialSequences
+public import TopologyByExample.Theorems.PytkeevSubsequences
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.AlphaSelection
 public import TopologyByExample.Theorems.FilteredCompactSequences

@@ -379,7 +379,8 @@ private theorem strong_of_local_test (hf : FanTightness .fin X)
 
 /-- Countable fan tightness implies countable strong fan tightness in a
 compactly generated space. -/
-theorem strong_of_compactlyGenerated_of_local_test [CompactlyGeneratedSpace X] (hf : FanTightness .fin X) :
+theorem strong_of_compactlyGenerated_of_local_test [CompactlyGeneratedSpace X]
+    (hf : FanTightness .fin X) :
     FanTightness .one X :=
   strong_of_local_test hf CompactTests.onOpens_of_compactlyGenerated
 

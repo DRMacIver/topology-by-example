@@ -79,7 +79,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
   of spaces with few homeomorphism orbits.
-  `Theorems/PseudoradialSequences` proves the Pytkeev property using subsequences.
+  `Theorems/PytkeevSubsequences` proves the Pytkeev property using subsequences.
   `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
