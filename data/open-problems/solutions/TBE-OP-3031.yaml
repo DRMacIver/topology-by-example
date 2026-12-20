@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3031
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.hereditary
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
+  selection hypothesis imply countability via Rothberger’s property. Enumeration of
+  finite subsets gives the selection on each subspace. The remaining direction
+  requires a failure of heredity.

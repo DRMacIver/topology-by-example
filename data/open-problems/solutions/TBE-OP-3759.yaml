@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3759
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.onTau
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  The first selection principle implies Rothberger’s property, hence countability
+  under Borel’s conjecture. Choosing a set covering the first n enumerated points from
+  each n-cover gives a γ-cover and hence a τ-cover. The remaining direction asks for
+  consistency of a separating example.

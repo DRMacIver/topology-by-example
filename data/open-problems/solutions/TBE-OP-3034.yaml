@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3034
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.borelPowers
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
+  selection hypothesis imply countability via Rothberger’s property. Each finite power
+  is countable, so one can cover its points in turn. A countermodel still requires
+  failure of the conclusion for some finite power.
