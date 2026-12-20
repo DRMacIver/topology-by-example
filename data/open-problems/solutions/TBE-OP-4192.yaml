@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4192
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PseudoCompactFactor.disproved"
+points: 60
+notes: >-
+  Use a trivial Lindelöf P-group as the first factor. Every locally finite family of
+  nonempty open sets in a separable space is countable. The separable counterexample
+  to ℝ-factorizability from TBE-OP-0894 therefore supplies the second factor.
