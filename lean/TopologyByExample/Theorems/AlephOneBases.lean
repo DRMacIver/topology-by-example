@@ -35,10 +35,13 @@ theorem openExtension {X : Type u} (h : #X = aleph 1) :
 
 /-- When the power of aleph one equals the continuum, even the basis of all open
 sets has cardinality at most the continuum. -/
-theorem weight_of_power (h : (2 : Cardinal.{u}) ^ aleph 1 = 𝔠)
+theorem weight_of_power (h : (2 : Cardinal.{0}) ^ aleph 1 = 𝔠)
     {X : Type u} [TopologicalSpace X] (hx : #X = aleph 1) :
     WeightAtMostContinuum X := by
+  have hpow : (2 : Cardinal.{u}) ^ aleph 1 = 𝔠 := by
+    simpa only [lift_power, lift_ofNat, lift_aleph, Ordinal.lift_one, lift_continuum]
+      using congrArg lift.{u, 0} h
   refine ⟨⟨{U : Set X | IsOpen U}, isTopologicalBasis_opens, ?_⟩⟩
-  exact (mk_set_le _).trans (by rw [mk_set, hx, h])
+  exact (mk_set_le _).trans (by rw [mk_set, hx, hpow])
 
 end TopologyByExample.CardinalityAlephOne
