@@ -107,12 +107,15 @@ Removing a point leaves a [rigid space](../spaces/punctured-van-mill-group/rigid
 
 ## Homeomorphisms of sums
 
-Two [rigid](../properties/rigid.md) spaces can have a nonrigid sum.
+Two [rigid](../properties/rigid.md) spaces can have a
+[sum with a countably infinite discrete group](../theorems/finite-chain-swaps.md).
 A point can cross between summands precisely when it has a
 [matching clopen neighbourhood](../theorems/sum-clopen-match.md)
 on the other side. This gives criteria for
 [rigidity](../theorems/sum-clopen-match-rigid.md) and
 [commutativity](../theorems/sum-clopen-match-abelian.md).
+For two rigid summands the group is precisely the family of
+[matching clopen sets under symmetric difference](../theorems/sum-rigid-group-matching-clopens.md).
 If the group is abelian, each orbit crossing the partition consists of
 [exactly two points](../theorems/abelian-clopen-orbit-pair.md).
 
@@ -125,6 +128,18 @@ exactly when both summand groups have the corresponding property.
 When each summand has at most countably many clopen sets, the group
 of the sum is [countable](../theorems/sum-countable-clopens-countable-homeomorphism-group.md)
 if and only if both summand groups are countable.
+
+There is another way to control this group. If just one summand is
+connected, the subgroup preserving both summands has
+[at most two double cosets](../theorems/sum-connected-double-cosets.md).
+In particular, [finiteness](../theorems/sum-connected-finite-homeomorphism-group.md)
+and [countability](../theorems/sum-connected-countable-homeomorphism-group.md)
+pass from both groups to the group of the sum. So do
+[torsion](../theorems/sum-connected-torsion-homeomorphism-group.md)
+and [continuity of the group operations](../theorems/sum-connected-compact-open-homeo-group.md)
+in the compact-open topology.
+Having finitely many orbits [passes to any sum of two spaces](../theorems/sum-finitely-many-orbits.md).
+A connected summand gives the [converse](../theorems/sum-connected-finitely-many-orbits.md).
 
 ## Status of the classification
 
