@@ -3087,3 +3087,10 @@ $k_1$ property on a countable space.
 
 `Theorems/PairAlphaMiller` groups ω-covers of ω-Rothberger and
 $k$-Rothberger spaces under reaping and grouping in the Miller model.
+
+`Theorems/GapFilterCH` constructs a filter with arbitrarily late
+prescribed gaps and a single selection property under CH.
+`Theorems/GapFilterIntervals` and `Theorems/GapFilterMenger` give
+finite selections when the bounding and dominating numbers agree.
+`Theorems/GapFilterScale` treats strict inequality and deduces the
+finite selection result in ZFC.

@@ -1313,6 +1313,10 @@ public import TopologyByExample.Theorems.CpGammaProduct
 public import TopologyByExample.Theorems.CpSum
 public import TopologyByExample.Theorems.GDeltaCoincidence
 public import TopologyByExample.Theorems.GDeltaDiagonalCompact
+public import TopologyByExample.Theorems.GapFilterCH
+public import TopologyByExample.Theorems.GapFilterIntervals
+public import TopologyByExample.Theorems.GapFilterMenger
+public import TopologyByExample.Theorems.GapFilterScale
 public import TopologyByExample.Theorems.GammaPair
 public import TopologyByExample.Theorems.GammaPairBoolean
 public import TopologyByExample.Theorems.GammaPairCardinal
