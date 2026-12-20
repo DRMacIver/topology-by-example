@@ -3054,3 +3054,8 @@ hereditarily Lindelöf zero-dimensional Hausdorff non-D-space.
 
 `Spaces/PairProximalTree` builds a proximal space from branches of
 height ω₁ and proves that it embeds in no topological W-group.
+
+`Theorems/PairProximalShrinking` proves the shrinking property for every
+proximal space. `OpenProblems/ProximalShrinking` compares the formulations
+with and without separation. `OpenProblems/Resolved/ProximalShrinking`
+applies the result to both of Nyikos's questions.

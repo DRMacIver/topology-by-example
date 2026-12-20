@@ -3581,6 +3581,7 @@ public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 public import TopologyByExample.Theorems.ProximalCovers
+public import TopologyByExample.Theorems.PairProximalShrinking
 public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
