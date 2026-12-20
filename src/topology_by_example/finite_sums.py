@@ -22,8 +22,9 @@ these bits never merges two fully certified outputs. Each pair of leaves
 disagrees on a bit decided on both paths, even if later decisions differ.
 
 Within either class we can refine the projection for spaces with finitely
-many clopens. Count the refined outputs and subtract their old projections
-before adding them. See Theorems/ProjectionGroups.lean.
+many clopens. Each step counts the refined outputs and subtracts their
+immediate projections on the same restricted inputs. See the proofs in
+Theorems/ProjectionGroups.lean and Theorems/ProjectionGroupSizes.lean.
 """
 
 from __future__ import annotations
@@ -49,6 +50,8 @@ if TYPE_CHECKING:
 HFPP = "homeomorphism-fixed-point-property"
 EMPTY = "empty-space-property"
 GROUPS = ("finitely-many-orbits", "compact-open-homeo-group")
+GROUP_SIZES = ("finite-homeomorphism-group", "countable-homeomorphism-group",
+               "torsion-homeomorphism-group")
 
 # A fixed list keeps product generation linear in the witness pool.
 # The first five partners account for most of the gain on the current alphabet.
@@ -264,20 +267,31 @@ def count_matrices(cases, *, native=None, adaptive=False):
             return [n for (n,) in pool.map(run, ([case] for case in cases))]
 
 
+def _group_layers(extras):
+    return [layer for group in (GROUPS, GROUP_SIZES)
+            if (layer := tuple(p for p in group if p in extras))]
+
+
 def group_refinement(rows, laws, keep, split, extras):
-    """Count splits within a subset whose two extra AND laws are justified.
+    """Count successive splits on nested sets of eligible suppliers.
 
     A connected or finite space has finitely many clopens. This condition is
     preserved by sums. Require known extra bits on each input, so forgetting
     them maps the refined outputs onto exactly the restricted coarse outputs.
-    Each coarse output already contributes one to the unrestricted count.
+    Each such projection is already counted at the preceding step. A row
+    missing a group size can still distinguish two orbit profiles. Dropping
+    it at the outset would sacrifice those distinctions.
     """
-    restricted = [r for r in rows if (r.get("connected") or r.get("finite"))
-                  and r.keys() >= set(extras)]
-    coarse = matrices(restricted, laws, keep, split)
-    fine = matrices(restricted, laws | dict.fromkeys(extras, True), (*keep, *extras), split)
-    for branch in range(1 + split):
-        yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
+    restricted = [r for r in rows if r.get("connected") or r.get("finite")]
+    for layer in _group_layers(extras):
+        required = set(layer)
+        restricted = [r for r in restricted if r.keys() >= required]
+        coarse = matrices(restricted, laws, keep, split)
+        keep = (*keep, *layer)
+        laws = laws | dict.fromkeys(layer, True)
+        fine = matrices(restricted, laws, keep, split)
+        for branch in range(1 + split):
+            yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
 
 
 def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozenset()):
@@ -312,7 +326,7 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
     # theory makes it a sum column or a query supplies a hypothetical law.
     eligible = list(forced_rows(engine.theory, rows))
     split = HFPP in target and HFPP not in laws
-    extras = tuple(p for p in GROUPS if p in target and p not in laws
+    extras = tuple(p for p in GROUPS + GROUP_SIZES if p in target and p not in laws
                    and engine.content.properties[p].lean_invariant)
     keeps = {}
     cases = []
@@ -378,12 +392,16 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
         refinements = []
         if extras:
             j = i + 1 + use_marker
-            for branch in range(1 + use_marker):
-                coarse, fine = counts[j:j+2]
-                if not coarse <= fine or coarse > counts[i+branch]:
-                    raise ValueError("inconsistent group refinement counts")
-                refinements.append(fine - coarse)
-                j += 2
+            previous = counts[i:j]
+            refinements = [0] * len(previous)
+            for _ in _group_layers(extras):
+                for branch, limit in enumerate(previous):
+                    coarse, fine = counts[j:j+2]
+                    if not coarse <= fine or coarse > limit:
+                        raise ValueError("inconsistent group refinement counts")
+                    refinements[branch] += fine - coarse
+                    previous[branch] = fine
+                    j += 2
         total = counts[i] + positive + sum(refinements)
         if keep == full and len(adaptive_counts) > branches:
             # Each ZFC group refinement remains valid in the first context.

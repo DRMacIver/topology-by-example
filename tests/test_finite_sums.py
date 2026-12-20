@@ -118,6 +118,35 @@ def test_refinement_counts_only_extra_distinctions(monkeypatch):
     assert (total, info["group_refinements"]) == (6, [1, 1])
 
 
+def test_nested_refinements_preserve_partly_known_orbits(monkeypatch):
+    orbit = sums.GROUPS[0]
+    size, countable, torsion = sums.GROUP_SIZES
+    props = ("a", orbit, size, countable, torsion, sums.HFPP, "connected", "subsingleton", sums.EMPTY)
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory)
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: {"a": True})
+    base = {sums.EMPTY: False, "a": True, "connected": True, "subsingleton": False,
+            sums.HFPP: True, orbit: True}
+    finite = base | {size: True, countable: True, torsion: True}
+    large = finite | {size: False, countable: False}
+    # Within each marker branch, two orbit signs are certified. Only the
+    # positive sign splits by size. The fourth row lacks the earlier sign.
+    partial = base | {orbit: False}
+    unknown = {p: v for p, v in (large | {torsion: False}).items() if p != orbit}
+    total, info = sums.count_projections(engine, props, [finite, large, partial, unknown])
+    assert total == 6
+    assert info["group_refinements"] == [2, 2]
+    # Size alone is eligible if orbit is outside the target.
+    small = ("a", size, countable, torsion)
+    total, info = sums.count_projections(engine, small, [finite, large, partial, unknown])
+    assert total == 3
+    assert info["group_refinements"] == [2]
+    # A hypothetical global size law must not be counted a second time.
+    assert sums.count_projections(engine, small, [finite, large, partial, unknown],
+                                  trial_rules=[(size, "AND")])[0] == 3
+
+
 def test_named_constructions_inherit_carriers_transitively():
     from topology_by_example.profile_seeds import formal_carriers
 
