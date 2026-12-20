@@ -1801,13 +1801,18 @@ def family_parameters(f: Family) -> list[str]:
     return [n for names in re.findall(r"\(([^():]+?)\s*:", f.lean["binders"]) for n in names.split()]
 
 
+@functools.lru_cache(maxsize=256)
+def _substitute_pattern(keys: tuple[str, ...]) -> re.Pattern[str]:
+    return re.compile(r"(?<![\w.'])(" + "|".join(re.escape(k) for k in sorted(keys, key=len, reverse=True))
+                      + r")(?![\w'])")
+
+
 def substitute(expr: str, mapping: Mapping[str, str]) -> str:
     """``expr`` with each parameter name (a whole Lean identifier) replaced by its term (wrapped in
     parentheses unless it is a single identifier)."""
     if not mapping:
         return expr
-    pat = re.compile(r"(?<![\w.'])(" + "|".join(re.escape(k) for k in sorted(mapping, key=len, reverse=True))
-                     + r")(?![\w'])")
+    pat = _substitute_pattern(tuple(mapping))
 
     def wrap(t: str) -> str:
         return t if re.fullmatch(r"[\w.]+", t) else f"({t})"
@@ -2586,6 +2591,10 @@ def _expression_key(key) -> bool:
     return isinstance(key, tuple) and len(key) == 3 and key[2] == "expression"
 
 
+#: Cached property-index lists for ``Row.known_each`` keyed by ``(id(prop_index), props_tuple)``.
+_KNOWN_EACH_IDX: dict[tuple[int, tuple[str, ...]], list[int | None]] = {}
+
+
 @dataclass
 class Row:
     """Derived values of one subject (a space id or an expression), with derivations.
@@ -2663,10 +2672,24 @@ class Row:
         derivations = state.get("derivations")
         if derivations is None:
             given, result, prop_index, _ = state["_native"]
+            idx_key = (id(prop_index), props if type(props) is tuple else tuple(props))
+            indices = _KNOWN_EACH_IDX.get(idx_key)
+            if indices is None:
+                indices = [prop_index.get(p) for p in props]
+                if len(_KNOWN_EACH_IDX) >= 64:
+                    _KNOWN_EACH_IDX.clear()
+                _KNOWN_EACH_IDX[idx_key] = indices
+            raw = result.at_each(indices)
             if not given:
-                return [None if x is None else (bool(x & 1), STATUSES[x >> 1])
-                        for x in result.at_each([prop_index.get(p) for p in props])]
-            return [self.known(p) for p in props]
+                return [None if x is None else (bool(x & 1), STATUSES[x >> 1]) for x in raw]
+            out: list[tuple[bool, str] | None] = []
+            for p, x in zip(props, raw):
+                if x is not None:
+                    out.append((bool(x & 1), STATUSES[x >> 1]))
+                else:
+                    d = given.get(p)
+                    out.append(None if d is None else (d.value, d.status))
+            return out
         return [None if (d := derivations.get(p)) is None else (d.value, d.status) for p in props]
 
     def theorems(self) -> set[str | None]:

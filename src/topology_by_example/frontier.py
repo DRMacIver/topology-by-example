@@ -363,6 +363,7 @@ class _CandidateEvaluator:
         self.implications = c.implications(axioms) + induced_implications(c, axioms)
         self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
         self.programs: dict[tuple, tuple | None] = {}
+        self.program_raws: dict[tuple, tuple | None] = {}
         self._implication_bits: dict[Any, list[int] | None] = {}
         self._implication_prefixes: dict[Any, tuple | None] = {}
         self._implications_own = all(role in (None, "result") for t in self.implications
@@ -499,6 +500,66 @@ class _CandidateEvaluator:
             prefix = (unit_known, bin_adj, long_clauses, unit_lits, bin_edges, long_starts, long_lits)
         self._implication_prefixes[own] = prefix
         return prefix
+
+    def _program_raw(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Compile only the raw little-endian closure byte buffers (no Python int unpacking)
+        when the Rust kernel is available; returns ``None`` if unavailable or inconsistent."""
+        key = (op, conditions)
+        if key in self.program_raws:
+            return self.program_raws[key]
+        try:
+            from . import _query as _q
+            _native_fc = getattr(_q, "compile_frontier_closure", None)
+        except Exception:
+            _native_fc = None
+        if _native_fc is None:
+            return None
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        own = conditions[0] if self._implications_own else conditions
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._clause_bits(self.implications, conditions, roles)
+        more = None if clauses is None else self._clause_bits(self.c.transfers(op, self.axioms), conditions, roles)
+        if more is None:
+            self.program_raws[key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            self.program_raws[key] = None
+            return None
+        _unit_known, _prefix_adj, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        n_lits = len(conditions) * self.width
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
+        long_clauses_list: list[int] = list(prefix_long)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
+        seen_long: set[int] = set()
+        for clause in more:
+            if not clause:
+                self.program_raws[key] = None
+                return None
+            rem = clause & (clause - 1)
+            if not rem:
+                unit_lits.append(clause.bit_length() - 1)
+            elif not (rem & (rem - 1)):
+                a = (clause & -clause).bit_length() - 1
+                b = rem.bit_length() - 1
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                long_clauses_list.append(clause)
+                todo = clause
+                while todo:
+                    bit = todo & -todo
+                    long_lits.append(bit.bit_length() - 1)
+                    todo ^= bit
+                long_starts.append(len(long_lits))
+        raw = _native_fc(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+        res = (n_lits, tuple(long_clauses_list), raw)
+        self.program_raws[key] = res
+        return res
 
     def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[int],
                  more: list[int], own: Any) -> tuple | None:

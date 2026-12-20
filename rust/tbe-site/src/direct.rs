@@ -909,3 +909,419 @@ pub fn render_catalogue_problem(
     write_base_footer(&mut out, root);
     Ok((out, regions))
 }
+
+fn write_row_table(out: &mut String, regions: &mut Vec<Region>, v: &Value, v_a: &str, h2: &str, member: bool) -> Result<(), RenderError> {
+    out.push_str("<section aria-labelledby=\"");
+    write_escaped(out, v_a);
+    out.push_str("row-h\">\n  <");
+    out.push_str(h2);
+    out.push_str(" id=\"");
+    write_escaped(out, v_a);
+    out.push_str("row-h\">Properties</");
+    out.push_str(h2);
+    out.push_str(">\n  ");
+    write_val(out, regions, &get(v, "legend"))?;
+    out.push_str("\n  <div class=\"table-scroll\" role=\"region\" aria-labelledby=\"");
+    write_escaped(out, v_a);
+    out.push_str("row-cap\" tabindex=\"0\">\n  <table class=\"detail\">\n    <caption id=\"");
+    write_escaped(out, v_a);
+    out.push_str("row-cap\" class=\"sr-only\">");
+    write_val(out, regions, &get(v, "name"))?;
+    out.push_str(": every property, its value, and how it is known: proved directly");
+    if member {
+        out.push_str(" or for the family");
+    }
+    out.push_str(", or the reason it follows from other values</caption>\n    <thead><tr><th scope=\"col\">Property</th><th scope=\"col\">Value</th><th scope=\"col\">How</th></tr></thead>\n    <tbody>\n");
+    write_val(out, regions, &get(v, "rows"))?;
+    out.push_str("    </tbody>\n  </table>\n  </div>\n</section>\n");
+    Ok(())
+}
+
+fn write_space_body(out: &mut String, regions: &mut Vec<Region>, v: &Value, root: &str) -> Result<(), RenderError> {
+    let member = get(v, "member").is_true();
+    let h2 = if member { "h3" } else { "h2" };
+    let h3 = if member { "h4" } else { "h3" };
+    let v_a_val = get(v, "a");
+    let v_a = as_str(&v_a_val);
+
+    let aliases = get(v, "aliases");
+    if aliases.is_true() {
+        out.push_str("<p class=\"aliases\">Also: ");
+        if let Ok(iter) = aliases.try_iter() {
+            let items: Vec<Value> = iter.collect();
+            for (i, x) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push_str("; ");
+                }
+                write_val(out, regions, x)?;
+            }
+        }
+        out.push_str("</p>");
+    }
+
+    if get(v, "facts_dl").is_true() {
+        out.push_str("<dl class=\"facts\">\n");
+        if member {
+            out.push_str("<div><dt>Stands for every space of the family such that</dt><dd>");
+            write_val(out, regions, &get(v, "hypothesis"))?;
+            if get(v, "witness_only").is_true() {
+                out.push_str(" (except where a value is marked as shown for this example only)");
+            }
+            out.push_str("</dd></div>\n");
+            let example = get(v, "example");
+            if !example.is_none() {
+                out.push_str("<div><dt>Example</dt><dd>");
+                write_val(out, regions, &example)?;
+                out.push_str("</dd></div>");
+            }
+        }
+        let construction = get(v, "construction");
+        if !construction.is_none() {
+            out.push_str("<div><dt>Construction</dt><dd>");
+            write_val(out, regions, &construction)?;
+            out.push_str("</dd></div>");
+        }
+        let requirements = get(v, "requirements");
+        if requirements.is_true() {
+            out.push_str("<div><dt>Assumes</dt><dd>");
+            if let Ok(iter) = requirements.try_iter() {
+                let items: Vec<Value> = iter.collect();
+                for (i, x) in items.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(", ");
+                    }
+                    write_val(out, regions, x)?;
+                }
+            }
+            out.push_str("</dd></div>");
+        }
+        out.push_str("</dl>\n");
+    }
+
+    let see_lean = get(v, "see_lean");
+    if !see_lean.is_none() {
+        out.push_str("<p class=\"see-lean-line\">");
+        write_val(out, regions, &see_lean)?;
+        out.push_str("</p>");
+    }
+
+    if member {
+        let contrast = get(v, "contrast");
+        if contrast.is_true() {
+            out.push_str("<p class=\"member-contrast\">");
+            if let Ok(iter) = contrast.try_iter() {
+                let items: Vec<Value> = iter.collect();
+                for (i, x) in items.iter().enumerate() {
+                    if i > 0 {
+                        out.push(' ');
+                    }
+                    out.push_str("Unlike ");
+                    let x0 = x.get_item(&Value::from(0usize)).unwrap_or(Value::UNDEFINED);
+                    let x1 = x.get_item(&Value::from(1usize)).unwrap_or(Value::UNDEFINED);
+                    write_val(out, regions, &x0)?;
+                    out.push_str(", it ");
+                    write_val(out, regions, &x1)?;
+                    out.push('.');
+                }
+            }
+            out.push_str("</p>");
+        }
+        write_row_table(out, regions, v, v_a, h2, member)?;
+        out.push('\n');
+    }
+
+    out.push_str("\n<div class=\"prose\">\n");
+    write_val(out, regions, &get(v, "body"))?;
+    out.push_str("\n</div>\n\n");
+
+    let cardinals = get(v, "cardinals");
+    if !cardinals.is_none() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("cardinals\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("cardinals\">Cardinal functions</");
+        out.push_str(h2);
+        out.push_str(">\n  <p>Cardinality counts the points. The other functions have a minimum value of ℵ₀.\n  <a href=\"");
+        out.push_str(root);
+        out.push_str("cardinals/index.html\">Compare spaces</a> · <a href=\"");
+        out.push_str(root);
+        out.push_str("cardinals/index.html#symbols\">Symbols</a> · <a href=\"");
+        out.push_str(root);
+        out.push_str("cardinals/index.html#finite\">Finite spaces without the minimum</a></p>\n  <div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("cardinals\">\n  <table class=\"detail cardinal-values\">\n    <thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Value or bounds</th>\n");
+        if get(&cardinals, "raw").is_true() {
+            out.push_str("<th scope=\"col\">Without the minimum");
+            if member {
+                out.push_str("<br><small>Example only</small>");
+            }
+            out.push_str("</th>");
+        }
+        out.push_str("      <th scope=\"col\">Justification</th></tr></thead>\n    <tbody>\n");
+        write_val(out, regions, &get(&cardinals, "rows"))?;
+        out.push_str("    </tbody>\n  </table>\n  </div>\n");
+        write_val(out, regions, &get(&cardinals, "tail"))?;
+        out.push_str("</section>");
+    }
+
+    let facts = get(v, "facts");
+    if !facts.is_none() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("facts-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("facts-h\">Facts</");
+        out.push_str(h2);
+        out.push_str(">\n  <ul class=\"facts-list\">\n");
+        write_val(out, regions, &facts)?;
+        out.push_str("  </ul>\n</section>\n");
+    }
+    out.push('\n');
+
+    let chars = get(v, "chars");
+    if chars.is_true() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("characterisations-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("characterisations-h\">Characterisations</");
+        out.push_str(h2);
+        out.push_str(">\n  <ul>");
+        if let Ok(iter) = chars.try_iter() {
+            for x in iter {
+                out.push_str("<li>");
+                write_val(out, regions, &x)?;
+                out.push_str("</li>");
+            }
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+    out.push('\n');
+
+    let results = get(v, "results");
+    if results.is_true() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("results-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("results-h\">Results</");
+        out.push_str(h2);
+        out.push_str(">\n");
+        if let Ok(iter) = results.try_iter() {
+            for r in iter {
+                let r_a_val = get(&r, "a");
+                let r_a = as_str(&r_a_val);
+                out.push_str("  <section class=\"result-detail\" id=\"");
+                write_escaped(out, r_a);
+                out.push_str("\" aria-labelledby=\"");
+                write_escaped(out, r_a);
+                out.push_str("-h\">\n    <");
+                out.push_str(h3);
+                out.push_str(" id=\"");
+                write_escaped(out, r_a);
+                out.push_str("-h\">");
+                write_val(out, regions, &get(&r, "name"))?;
+                out.push(' ');
+                write_val(out, regions, &get(&r, "status"))?;
+                out.push_str("</");
+                out.push_str(h3);
+                out.push_str(">\n");
+                let r_axioms = get(&r, "axioms");
+                if r_axioms.is_true() {
+                    out.push_str("<p class=\"how\">Assumes ");
+                    if let Ok(ait) = r_axioms.try_iter() {
+                        let items: Vec<Value> = ait.collect();
+                        for (i, x) in items.iter().enumerate() {
+                            if i > 0 {
+                                out.push_str(" and ");
+                            }
+                            write_val(out, regions, x)?;
+                        }
+                    }
+                    out.push_str(".</p>");
+                }
+                let r_lean = get(&r, "see_lean");
+                if !r_lean.is_none() {
+                    out.push_str("<p class=\"how\">");
+                    write_val(out, regions, &r_lean)?;
+                    out.push_str("</p>");
+                }
+                out.push_str("    <div class=\"prose\">");
+                write_val(out, regions, &get(&r, "body"))?;
+                out.push_str("</div>\n    ");
+                write_val(out, regions, &get(&r, "used_in"))?;
+                out.push_str("\n    ");
+                write_val(out, regions, &get(&r, "references"))?;
+                out.push_str("\n  </section>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+    out.push('\n');
+
+    if !member {
+        write_row_table(out, regions, v, v_a, h2, member)?;
+    }
+    out.push('\n');
+
+    out.push_str("<section aria-labelledby=\"");
+    write_escaped(out, v_a);
+    out.push_str("details-h\">\n  <");
+    out.push_str(h2);
+    out.push_str(" id=\"");
+    write_escaped(out, v_a);
+    out.push_str("details-h\">Proofs</");
+    out.push_str(h2);
+    out.push_str(">\n");
+    write_val(out, regions, &get(v, "proofs"))?;
+    out.push_str("</section>\n\n");
+
+    let uses = get(v, "uses");
+    if !uses.is_none() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("uses-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("uses-h\">Where it is used</");
+        out.push_str(h2);
+        out.push_str(">\n");
+        let u_slices = get(&uses, "slices");
+        if u_slices.is_true() {
+            out.push_str("<p>One of the basic examples in ");
+            if let Ok(iter) = u_slices.try_iter() {
+                let items: Vec<Value> = iter.collect();
+                let n = items.len();
+                for (i, x) in items.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(if i + 1 == n { ", and " } else { ", " });
+                    }
+                    write_val(out, regions, x)?;
+                }
+            }
+            out.push_str(", from which the examples for the other combinations are built.</p>");
+        }
+        let u_built = get(&uses, "built");
+        if u_built.is_true() {
+            out.push_str("<p>Spaces built from it: ");
+            if let Ok(iter) = u_built.try_iter() {
+                let items: Vec<Value> = iter.collect();
+                for (i, x) in items.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(", ");
+                    }
+                    write_val(out, regions, x)?;
+                }
+            }
+            out.push_str(".</p>");
+        }
+        let u_examples = get(&uses, "examples");
+        if let Ok(iter) = u_examples.try_iter() {
+            for u in iter {
+                out.push_str("  <p>A ");
+                write_val(out, regions, &get(&u, "part"))?;
+                out.push_str(" of the example for ");
+                let count = get(&u, "count");
+                write_val(out, regions, &count)?;
+                out.push_str(" of the combinations that occur in ");
+                write_val(out, regions, &get(&u, "slice"))?;
+                out.push_str(":</p>\n  <details class=\"uses-list\"><summary>The ");
+                write_val(out, regions, &count)?;
+                out.push_str(" example");
+                if count.as_i64() != Some(1) {
+                    out.push('s');
+                }
+                out.push_str("</summary>\n  <ul>");
+                write_val(out, regions, &get(&u, "examples"))?;
+                out.push_str("</ul>\n  </details>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+
+    let similar = get(v, "similar");
+    if similar.is_true() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("similar-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("similar-h\">Spaces most like this one</");
+        out.push_str(h2);
+        out.push_str(">\n  <p>The spaces whose values in the table above differ from this space’s in the fewest properties");
+        if get(v, "siblings").is_true() {
+            out.push_str(" (the other spaces of its family are compared above)");
+        }
+        out.push_str(".</p>\n  <ul class=\"similar\">");
+        if let Ok(iter) = similar.try_iter() {
+            for x in iter {
+                out.push_str("<li>");
+                write_val(out, regions, &x)?;
+                out.push_str(".</li>");
+            }
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+
+    let references = get(v, "references");
+    if references.is_true() {
+        out.push_str("<section class=\"references\" aria-labelledby=\"");
+        write_escaped(out, v_a);
+        out.push_str("refs-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, v_a);
+        out.push_str("refs-h\">References</");
+        out.push_str(h2);
+        out.push_str(">\n  <ul class=\"refs\">");
+        if let Ok(iter) = references.try_iter() {
+            for x in iter {
+                out.push_str("<li>");
+                write_val(out, regions, &x)?;
+                out.push_str("</li>");
+            }
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+    Ok(())
+}
+
+/// Direct renderer for `space.html`.
+pub fn render_space(
+    v: &Value,
+    site_title: &str,
+    drafts: bool,
+    root: &str,
+    nav_html: &str,
+) -> Result<(String, Vec<Region>), RenderError> {
+    let mut out = crate::engine::take_buffer(32768);
+    let mut regions = Vec::new();
+    let title_text_val = get(v, "title_text");
+    let title_text = as_str(&title_text_val);
+
+    write_base_head(&mut out, site_title, drafts, root, nav_html, |o| {
+        write_escaped(o, title_text);
+    });
+
+    out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
+    out.push_str(root);
+    out.push_str("index.html\">Home</a><span class=\"crumb-sep\" aria-hidden=\"true\"> › </span><a href=\"");
+    out.push_str(root);
+    out.push_str("spaces/index.html\">Spaces</a></nav>\n\n<h1>");
+    write_val(&mut out, &mut regions, &get(v, "name"))?;
+    out.push_str("</h1>\n");
+    write_space_body(&mut out, &mut regions, v, root)?;
+    write_base_footer(&mut out, root);
+    Ok((out, regions))
+}

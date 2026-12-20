@@ -303,6 +303,18 @@ impl Renderer {
             } else {
                 self.render_minijinja(page, &root, nav_html)?
             }
+        } else if page.template == "space.html" {
+            if let Some(v) = page.context.get("v") {
+                crate::direct::render_space(
+                    v,
+                    &self.site_title,
+                    self.drafts,
+                    &root,
+                    nav_html.as_str().unwrap_or(""),
+                )?
+            } else {
+                self.render_minijinja(page, &root, nav_html)?
+            }
         } else {
             self.render_minijinja(page, &root, nav_html)?
         };

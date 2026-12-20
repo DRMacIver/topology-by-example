@@ -228,10 +228,15 @@ def export_closure_data(content: Content, out_dir: Path, *,
             )
             key = (result, *(cs & needed for cs in args))
             if key not in seen:
-                prog = ev._program(o.id, key)
-                assert prog is not None
-                seen[key] = len(programs)
-                programs.append((o.id, o.arity, fset_to_mask(result), prog))
+                raw_prog = ev._program_raw(o.id, key)
+                if raw_prog is not None:
+                    seen[key] = len(programs)
+                    programs.append((o.id, o.arity, fset_to_mask(result), True, raw_prog))
+                else:
+                    prog = ev._program(o.id, key)
+                    assert prog is not None
+                    seen[key] = len(programs)
+                    programs.append((o.id, o.arity, fset_to_mask(result), False, prog))
             prog_ids.append(seen[key])
         op_meta.append({"id": o.id, "arity": o.arity, "prog_ids": prog_ids})
 
@@ -245,31 +250,58 @@ def export_closure_data(content: Content, out_dir: Path, *,
         for om in op_meta:
             pids = om["prog_ids"] + [0] * (n_cond_masks ** 2 - len(om["prog_ids"]))
             f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
-        for _op_id, arity, res_cm, prog in programs:
-            (
-                unit_closed, unit_sat, unit_wake,
-                bin_closure, sat_closure, wake_closure,
-                long_clauses, _positives, _pos_shifted, _cond_mask, _arg_cache,
-            ) = prog
-            n_lits = (1 + arity) * w
-            n_long = len(long_clauses)
-            n_lit_words = (n_lits + 63) // 64
-            n_clause_words = max(1, (n_long + 63) // 64)
-            max_lw = max(max_lw, n_lit_words)
-            max_cw = max(max_cw, n_clause_words)
-            f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
-            # Each bitset is written as little-endian 64-bit words, which is its little-endian
-            # byte string: one conversion a bitset, not one a word. (``to_bytes`` raises on a
-            # value that does not fit, where the engine's layout would be violated anyway.)
-            lit_bytes = 8 * n_lit_words
-            clause_bytes = 8 * n_clause_words
-            f.write(unit_closed.to_bytes(lit_bytes, "little"))
-            f.write(unit_sat.to_bytes(clause_bytes, "little"))
-            f.write(unit_wake.to_bytes(clause_bytes, "little"))
-            f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in bin_closure]))
-            f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in sat_closure]))
-            f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in wake_closure]))
-            f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
+        for _op_id, arity, res_cm, is_raw, prog in programs:
+            if is_raw:
+                n_lits, long_clauses, (lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b) = prog
+                n_long = len(long_clauses)
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                lit_bytes = 8 * n_lit_words
+                clause_bytes = 8 * n_clause_words
+                assert lit_b == lit_bytes
+                f.write(uc_b)
+                if cl_b == clause_bytes:
+                    f.write(us_b)
+                    f.write(uw_b)
+                    f.write(bc_b)
+                    f.write(sc_b)
+                    f.write(wc_b)
+                else:
+                    zero_cl = bytes(clause_bytes)
+                    f.write(zero_cl)
+                    f.write(zero_cl)
+                    f.write(bc_b)
+                    f.write(bytes(clause_bytes * n_lits))
+                    f.write(bytes(clause_bytes * n_lits))
+                f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
+            else:
+                (
+                    unit_closed, unit_sat, unit_wake,
+                    bin_closure, sat_closure, wake_closure,
+                    long_clauses, _positives, _pos_shifted, _cond_mask, _arg_cache,
+                ) = prog
+                n_lits = (1 + arity) * w
+                n_long = len(long_clauses)
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                # Each bitset is written as little-endian 64-bit words, which is its little-endian
+                # byte string: one conversion a bitset, not one a word. (``to_bytes`` raises on a
+                # value that does not fit, where the engine's layout would be violated anyway.)
+                lit_bytes = 8 * n_lit_words
+                clause_bytes = 8 * n_clause_words
+                f.write(unit_closed.to_bytes(lit_bytes, "little"))
+                f.write(unit_sat.to_bytes(clause_bytes, "little"))
+                f.write(unit_wake.to_bytes(clause_bytes, "little"))
+                f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in bin_closure]))
+                f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in sat_closure]))
+                f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in wake_closure]))
+                f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
 
     # Test each condition mask that occurs, including rare side conditions
     # whose carriers need not occur among the first few named spaces.
