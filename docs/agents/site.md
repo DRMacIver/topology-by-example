@@ -121,12 +121,36 @@ append, as in the serial build.
   view's maker writes, as the template's loop did. Strings a long loop asks for again are kept
   with the table under a cheaper key (`StringTable.held`: an example by its row of its study, a
   space's cells of the cardinal functions).
-  Not moved, for what they cost is not the template's: the monograph pages (`slice.html`, ten
-  pages, about a second together: the study macros of `_macros.html`, which other pages share,
-  and the model's work, deciding each study), and the pages there are one or a few of (the
-  lists, the problem desk, the journal; each a tenth of a second or less). The table of every
-  cardinal function (`cardinals.html`) is Jinja's, but its rows are made as a view's
-  (`views.cardinal_rows`, of the strings the functions' own pages are made of).
+  The views cross to the renderer as its own values, without a copy in between
+  (`PageRenderer.prepare`, `ViewTypes::value` of `rust/tbe-query-py/src/site.rs`: a dictionary
+  as a `pages::ViewMap`, whose keys' texts are kept once; a `views.Pieces` as a `pages::Pieces`,
+  joined where the page prints it), in the thread that made them; about a third of a second for
+  the twenty thousand pages, where JSON written and read again took well over a second.
+
+- *Pages that read the builder.* Every other template but a Lean module's (the monographs with
+  the study macros of `_macros.html`, the lists, the front page, the grid, the journal, the
+  problem desk, the resolved-problems log: `native.live_html`) is rendered by MiniJinja too, in
+  the thread that asks for the page, from Python's own objects
+  (`rust/tbe-query-py/src/site_live.rs`): `site` and the page's arguments are handed over as
+  they are, and each attribute, item, call (keyword arguments included), iteration, truth value
+  and comparison is asked of the object as Jinja would ask it (an attribute before an item; for
+  a dictionary the item first; a set answers membership). What an object gives is a string
+  (markup a safe string, as anything with `__html__`), a number, `None`, or another such object,
+  and an object given back to a method is the object itself. A filter other than `length`,
+  `count`, `safe` and `list` is Jinja's own function or the builder's, called
+  (`Environment.call_filter`), and a method of a string is Python's; a number that is not whole
+  prints as Python prints it. A Python error in a call is raised as itself. So these templates
+  are unchanged and call the model as they did, and what they cost is the model's work (the ten
+  monographs about a second together: deciding each study, the expressions of the examples),
+  not Jinja's; they do not gain the threads the view pages have, since every question holds the
+  interpreter. The macros that the makers of views call (`views.macros`: the legend, the rows
+  of the cardinal functions, the references) are the same renderer's (`native.Macros`,
+  `PageRenderer.call_macro`). A build therefore loads and compiles no Jinja template;
+  `Site.render_html_jinja` and, with `build.NATIVE_LIVE_PAGES` and `NATIVE_VIEW_PAGES` off, the
+  whole build are the reference (`tests/test_native_site.py::test_view_pages_match_jinja`
+  compares every page both ways, `test_live_values_are_pythons` the reading of objects). A
+  template of either kind must stay within what Jinja and MiniJinja both accept; one that is
+  hot is better moved to a view, which renders in the renderer's threads.
 
   What making the views costs is mostly the model's last work. The derivations of the
   conditional values on the pages of the spaces need rows under axioms that only the processes
@@ -134,7 +158,7 @@ append, as in the serial build.
   forked processes while the model finishes (`Site.conditional_proof_html` reads them; without
   them it derives its own, as a build in one process always did). To measure, time
   `args()` of each page specification, `render_html` of those that are not view pages and
-  `json.dumps(native._jsonable(...))` of those that are, in one thread: a profile of
+  `PageRenderer.prepare` of those that are, in one thread: a profile of
   `Site.build_pages` itself counts the waits for the interpreter lock that the native
   renderer's questions take.
 - *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
@@ -224,8 +248,8 @@ problem it reports). `tests/test_site_scan.py` compares each with its reference 
 
 **Where the time goes.** `TBX_SITE_TIMING=1` prints the seconds each phase of a build takes
 (load, model, render, write, check). On four cores a cold build of the real site takes about a
-minute (measured 2026-12-19: load 5 s, model 21 s, render 31 s, check 2 s); rendering the space,
-theorem and property pages through Jinja is most of what remains.
+minute (measured 2026-12-19: load 5 s, model 21 s, render 31 s, check 2 s); making the views of
+the space, theorem and property pages (the model's last work) is most of what remains of rendering.
 
 **Memory.** Building the `Site` for the real content takes about 2.3 GB (measured 2026-12-19), and
 each spawned render worker holds a copy. What keeps it there:

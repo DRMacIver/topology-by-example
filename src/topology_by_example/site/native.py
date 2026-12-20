@@ -1,13 +1,21 @@
 """The pages the Rust renderer (``rust/tbe-site``, through ``_query``) renders for the builder.
 
 The Rust renderer renders the same templates with MiniJinja, byte for byte as Jinja renders them
-here, in parallel threads, and writes and scans each page for the site check as it goes. This
-module hands it the data the templates read (as JSON) and a host object that answers what the
+here. This module hands it what the templates read and a host object that answers what the
 native code leaves to Python: Markdown outside its subset, code the fast highlighter leaves to
-Pygments, the TeX lint and unusual character references. ``tests/test_site_data.py`` compares the
-pages with the ones Jinja renders.
+Pygments, the TeX lint and unusual character references. Three kinds of page:
 
-Only the Lean library's module pages are rendered natively so far.
+- the Lean library's module pages (:func:`start_lean_pages`), from the modules themselves, in
+  threads, written and scanned as they are rendered (``tests/test_site_data.py`` compares them
+  with the pages Jinja renders);
+- the pages whose templates read only a view (:data:`VIEW_TEMPLATES`, :func:`start_view_pages`):
+  plain data, converted once to the renderer's own values, rendered in threads likewise;
+- every other page (:func:`live_html`): its template reads the builder itself, so the renderer
+  asks Python for each attribute, item and call as Jinja would, in the thread that asks for the
+  page; and the macros the makers of views call (:class:`Macros`).
+
+So a build renders no page with Jinja, which stays as the reference
+(``tests/test_native_site.py``, ``Site.render_html_jinja``).
 """
 
 from __future__ import annotations
@@ -87,41 +95,28 @@ def lean_proofs(site: Site) -> list[list[str | None]]:
     return [[d.proof for d in m.decls] for m in site.lean_modules]
 
 
-def lean_data(site: Site, proofs: list[list[str | None]]) -> str:
-    """What the Lean module pages read, as JSON (see ``tbe_site::lean::LeanSite``)."""
+def lean_data(site: Site) -> str:
+    """What the Lean module pages read, as JSON (see ``tbe_site::lean::LeanSite``), but the
+    large parts, which the binding reads from the builder's objects (:func:`lean_pages`): each
+    module's declarations and items, and each declaration's page."""
     from .build import _KIND_WORD, _is_url, mathjax_config
 
     cfg = site.config
     src, integrity = cfg.mathjax
     vendored = not _is_url(src)
-    decls = {name: m.page + "#" + fragment(d.anchor) for name, (m, d) in site.lean_decl.items()}
     mathlib = {}
     for name, hit in site.mathlib_decls.items():
         url = site.mathlib_module_url(hit.module)
         if url:
             mathlib[name] = url
     modules = []
-    for m, mproofs in zip(site.lean_modules, proofs, strict=True):
-        index = {id(d): k for k, d in enumerate(m.decls)}
-        out_decls = []
-        for d, proof in zip(m.decls, mproofs, strict=True):
-            # a certificate's page lists the declarations it does not show by name, kind and line
-            shown = not m.certificate_mode or m.is_endpoint(d)
-            out_decls.append({
-                "kind": d.kind, "name": d.name, "anchor": d.anchor, "line": d.line,
-                "namespace": d.namespace, "opens": list(d.opens), "doc": d.doc if shown else None,
-                "statement": d.statement if shown else "", "proof": proof if shown else None, "label": d.label,
-                "heading": None if d.subject is None else str(site.decl_heading(m, d, ROOT_SENTINEL)),
-            })
+    for m in site.lean_modules:
         modules.append({
             "name": m.name, "path": m.path, "page": m.page, "raw_page": m.raw_page, "title": m.title,
             "compact": m.compact, "certificate_mode": m.certificate_mode,
             "endpoint_names": sorted(x for x in m.endpoint_names if x is not None),
             "endpoint_anchors": sorted(m.endpoint_anchors),
             "imports": list(m.imports),
-            "items": [{"kind": i.kind, "text": i.text, "namespace": i.namespace, "opens": list(i.opens),
-                       "decl": None if i.decl is None else index[id(i.decl)]} for i in m.items],
-            "decls": out_decls,
         })
     source_rel = {}
     if not cfg.source_base_url:
@@ -142,15 +137,21 @@ def lean_data(site: Site, proofs: list[list[str | None]]) -> str:
         "mathlib_commit": site.src.mathlib_snapshot.get("commit") or None,
         "module_pages": {name: m.page for name, m in site.lean_module.items()},
         "word_kws": sorted(_FAST_WORD_KWS), "err_kws": sorted(_FAST_ERR_KWS), "ops": list(FAST_OPS),
-        "decls": decls, "mathlib_decls": mathlib,
+        "mathlib_decls": mathlib,
         "uses": [[[page, anchor], [[_text(label), href] for label, href in uses]]
                  for (page, anchor), uses in site.decl_uses.items()],
         "title_plain": {m.title: site.lean_doc_plain(m.title) for m in site.lean_modules},
         "modules": modules,
     }
-    # ASCII: Lean's text has characters beyond U+FFFF, which would make the string 4 bytes a
-    # character
     return json.dumps(data)
+
+
+def lean_pages(site: Site, proofs: list[list[str | None]]) -> Any:
+    """The native renderer's copy of what the Lean module pages read (``_query.LeanPages``)."""
+    def heading(m: Any, d: Any) -> str:
+        return str(site.decl_heading(m, d, ROOT_SENTINEL))
+
+    return _query.LeanPages(lean_data(site), site.lean_modules, proofs, site.lean_decl_hrefs, heading)
 
 
 def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dict[str, PageScan | None]]:
@@ -161,9 +162,7 @@ def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dic
     proofs = site.__dict__.get("_native_lean_proofs")
     if proofs is None:
         raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-    data = lean_data(site, proofs)
-    pages = _query.LeanPages(data)
-    del data  # parsed: only the native copy is needed while rendering
+    pages = lean_pages(site, proofs)
     host = _Host(site)
     result: dict[str, Any] = {}
 
@@ -202,9 +201,6 @@ _HTML_KEY = "\x01h"
 #: numbers (and the strings given as themselves), joined, as markup
 #: (``tbe_site::pages::PIECES_KEY``; ``views.Pieces``)
 _PIECES_KEY = "\x01c"
-
-
-_ASCII = bytes(range(128))
 
 
 def _jsonable(x: Any) -> Any:
@@ -254,7 +250,7 @@ def view_renderer(site: Site) -> Any:
                     "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
         "notation": {"words": _NOTATION_WORDS, "ops": _NOTATION_OPS, "single": "".join(sorted(_NOTATION_SINGLE))},
     })
-    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site))
+    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site), Markup, Pieces)
     site.__dict__[key] = (os.getpid(), renderer)
     return renderer
 
@@ -269,19 +265,15 @@ def start_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], o
     ``parallel``: in threads (not in a forked process)."""
     if not pages:
         return list
-    text = json.dumps([{"path": path, "template": template, "context": _jsonable(context)}
-                       for path, template, context in pages], ensure_ascii=False)
-    # Python's own classification of the characters beyond ASCII
-    # (the characters beyond ASCII alone: the bytes of the others are dropped before the text
-    # is looked through)
-    chars = {c: c.isalnum() + 2 * c.isalpha() for c in set(text.encode().translate(None, _ASCII).decode())}
-    batch = '{"chars": ' + json.dumps(chars, ensure_ascii=False) + ', "pages": ' + text + "}"
     renderer = view_renderer(site)
     strings = site.view_strings.strings
     sent = site.__dict__.get("_view_strings_sent", 0)
     if len(strings) > sent:
         renderer.add_strings(strings[sent:])
         site.__dict__["_view_strings_sent"] = len(strings)
+    # the views as the renderer's own values (and Python's classification of the characters
+    # beyond ASCII in them)
+    batch = renderer.prepare(pages)
 
     def render() -> list[tuple[str, PageScan | None]]:
         written = renderer.render(batch, out, resources, parallel, SiteError)
@@ -294,3 +286,69 @@ def render_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], 
                       parallel: bool) -> list[tuple[str, PageScan | None]]:
     """:func:`start_view_pages`, and the pages rendered."""
     return start_view_pages(site, pages, out, resources, parallel)()
+
+
+# ----- pages that read the builder itself
+
+#: the templates Jinja renders in a build: every other that is not a view's reads the builder as
+#: it is rendered by the native renderer (:func:`live_html`). The page of a Lean module is the
+#: native renderer's own (:func:`start_lean_pages`), and Jinja's only where that is turned off.
+JINJA_TEMPLATES = frozenset({"lean_module.html"})
+
+
+def live_html(site: Site, path: str, template: str, context: dict[str, Any]) -> str:
+    """The page at ``path`` of ``template``, whose variables are ``context`` and the template
+    environment's globals (``site`` among them), rendered by the native renderer: it reads the
+    objects, and calls their methods, as Jinja would (``_query``'s ``site_live``). Before
+    MathJax's markers are replaced."""
+    root = "../" * path.count("/")
+    return live_renderer(site).render_live(path, template, {"root": root, "page_path": path, **context}, SiteError)
+
+
+def live_renderer(site: Site) -> Any:
+    """The native renderer, with the environment of the templates that read the builder."""
+    renderer = view_renderer(site)
+    if site.__dict__.get("_live") is not renderer:
+        from jinja2.runtime import new_context
+
+        env = site.env
+        jinja_context = new_context(env, None, {}, {})
+        call_filter = env.call_filter
+
+        def apply(name: str, value: Any, args: tuple, kwargs: dict | None) -> Any:
+            return call_filter(name, value, args, kwargs, context=jinja_context)
+
+        renderer.start_live(apply, sorted(env.filters), {k: v for k, v in env.globals.items()
+                                                         if k not in _JINJA_GLOBALS})
+        site.__dict__["_live"] = renderer
+    return renderer
+
+
+class Macros:
+    """The macros of a template for a page at a given depth, called from Python (as the module
+    Jinja makes of the template is): each gives its fragment as markup, made by the native
+    renderer."""
+
+    def __init__(self, site: Site, template: str, root: str) -> None:
+        self._call = live_renderer(site).call_macro
+        self._where = (template, root)
+
+    def __getattr__(self, name: str) -> Callable[..., Markup]:
+        call, (template, root) = self._call, self._where
+
+        def macro(*args: Any, **kwargs: Any) -> Markup:
+            with HOST_LOCK:
+                return Markup(call(template, root, name, args, SiteError, kwargs or None))
+
+        self.__dict__[name] = macro
+        return macro
+
+
+def _jinja_globals() -> frozenset[str]:
+    from jinja2.defaults import DEFAULT_NAMESPACE
+
+    return frozenset(DEFAULT_NAMESPACE)
+
+
+#: Jinja's own globals (``range``, ``namespace``...), which the native renderer has as its own
+_JINJA_GLOBALS = _jinja_globals()

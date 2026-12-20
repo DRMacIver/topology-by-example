@@ -4,10 +4,17 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+use std::collections::BTreeMap;
+
+use tbe_site::minijinja::{self, Value};
 use pyo3::prelude::*;
+use pyo3::types::{PyBool, PyDict, PyFloat, PyInt, PyList, PyString, PyTuple};
 use tbe_site::{Host, RenderError};
 
 use crate::kernels::{learn_chars, scan_to_py, ScanTuple};
+
+#[path = "site_live.rs"]
+mod live;
 
 /// The Python host: an object with `markdown`, `highlight`, `lint_tex`, `unescape` and
 /// `unescape_attr`. The first Python error is kept, and raised once rendering stops.
@@ -75,20 +82,91 @@ impl Host for PyHost {
     }
 }
 
-/// The Lean module pages' data, parsed from the builder's JSON (`LeanPages(data)`), so that the
-/// JSON text can be freed before the pages are rendered (`render`, once).
+/// The Lean module pages' data (`LeanPages(data, modules, proofs, decls, heading)`): the
+/// builder's JSON of the small parts, and the large ones read from its objects (each module's
+/// declarations and items, with `proofs` the declarations' proofs, module by module; `decls`,
+/// each declaration's page and fragment by its name; `heading(module, declaration)`, the heading
+/// of a declaration of the generated content check). Rendered by `render`, once.
 #[pyclass(name = "LeanPages")]
 pub struct PyLeanPages {
     site: Mutex<Option<tbe_site::lean::LeanSite>>,
 }
 
+fn opt_string(x: &Bound<'_, PyAny>) -> PyResult<Option<String>> {
+    if x.is_none() {
+        Ok(None)
+    } else {
+        Ok(Some(x.cast::<PyString>()?.to_str()?.to_owned()))
+    }
+}
+
+fn strings(x: &Bound<'_, PyAny>) -> PyResult<Vec<String>> {
+    x.try_iter()?.map(|s| Ok(s?.cast::<PyString>()?.to_str()?.to_owned())).collect()
+}
+
 #[pymethods]
 impl PyLeanPages {
     #[new]
-    fn new(py: Python<'_>, data: &str) -> PyResult<Self> {
-        let site: tbe_site::lean::LeanSite = py
-            .detach(|| serde_json::from_str(data))
+    fn new(
+        py: Python<'_>,
+        data: &str,
+        modules: &Bound<'_, PyList>,
+        proofs: &Bound<'_, PyList>,
+        decls: std::collections::HashMap<String, String>,
+        heading: &Bound<'_, PyAny>,
+    ) -> PyResult<Self> {
+        use pyo3::intern;
+        let mut site: tbe_site::lean::LeanSite = serde_json::from_str(data)
             .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
+        site.decls = decls;
+        let text = |x: &Bound<'_, PyAny>, name: &Bound<'_, PyString>| -> PyResult<String> {
+            Ok(x.getattr(name)?.cast::<PyString>()?.to_str()?.to_owned())
+        };
+        for ((out, m), mproofs) in site.modules.iter_mut().zip(modules.iter()).zip(proofs.iter()) {
+            let certificate = out.certificate_mode;
+            let mdecls = m.getattr(intern!(py, "decls"))?;
+            let mut index = rustc_hash::FxHashMap::default();
+            for (k, (d, proof)) in mdecls.try_iter()?.zip(mproofs.try_iter()?).enumerate() {
+                let (d, proof) = (d?, proof?);
+                index.insert(d.as_ptr() as usize, k);
+                // a certificate's page lists the declarations it does not show by name, kind and line
+                let shown = !certificate || m.call_method1(intern!(py, "is_endpoint"), (&d,))?.is_truthy()?;
+                out.decls.push(tbe_site::lean::DeclData {
+                    kind: text(&d, intern!(py, "kind"))?,
+                    name: opt_string(&d.getattr(intern!(py, "name"))?)?,
+                    anchor: text(&d, intern!(py, "anchor"))?,
+                    line: d.getattr(intern!(py, "line"))?.extract()?,
+                    namespace: text(&d, intern!(py, "namespace"))?,
+                    opens: strings(&d.getattr(intern!(py, "opens"))?)?,
+                    doc: if shown { opt_string(&d.getattr(intern!(py, "doc"))?)? } else { None },
+                    statement: if shown { text(&d, intern!(py, "statement"))? } else { String::new() },
+                    proof: if shown { opt_string(&proof)? } else { None },
+                    label: opt_string(&d.getattr(intern!(py, "label"))?)?,
+                    heading: if d.getattr(intern!(py, "subject"))?.is_none() {
+                        None
+                    } else {
+                        Some(heading.call1((&m, &d))?.str()?.to_str()?.to_owned())
+                    },
+                });
+            }
+            for i in m.getattr(intern!(py, "items"))?.try_iter()? {
+                let i = i?;
+                let decl = i.getattr(intern!(py, "decl"))?;
+                out.items.push(tbe_site::lean::ItemData {
+                    kind: text(&i, intern!(py, "kind"))?,
+                    text: text(&i, intern!(py, "text"))?,
+                    namespace: text(&i, intern!(py, "namespace"))?,
+                    opens: strings(&i.getattr(intern!(py, "opens"))?)?,
+                    decl: if decl.is_none() {
+                        None
+                    } else {
+                        Some(*index.get(&(decl.as_ptr() as usize)).ok_or_else(|| {
+                            pyo3::exceptions::PyValueError::new_err("an item's declaration is not its module's")
+                        })?)
+                    },
+                });
+            }
+        }
         Ok(PyLeanPages {
             site: Mutex::new(Some(site)),
         })
@@ -135,18 +213,139 @@ impl PyLeanPages {
     }
 }
 
+/// Pages ready for the native renderer (`PageRenderer.prepare`): their views as template values.
+#[pyclass(name = "ViewBatch")]
+pub struct PyViewBatch {
+    batch: Mutex<Option<tbe_site::pages::Batch>>,
+}
+
+/// What the conversion of views needs of Python: the classes it tells apart.
+struct ViewTypes<'py> {
+    markup: Bound<'py, PyAny>,
+    pieces: Bound<'py, PyAny>,
+    ids: Bound<'py, PyString>,
+    strings: tbe_site::pages::Strings,
+    /// the characters beyond ASCII in the strings
+    chars: rustc_hash::FxHashSet<char>,
+    /// the keys of the dictionaries, by the address of their string
+    keys: rustc_hash::FxHashMap<usize, Arc<str>>,
+}
+
+impl ViewTypes<'_> {
+    fn string<'a>(&mut self, s: &'a Bound<'_, PyString>) -> PyResult<&'a str> {
+        let text = s.to_str()?;
+        if !text.is_ascii() {
+            self.chars.extend(text.chars().filter(|c| !c.is_ascii()));
+        }
+        Ok(text)
+    }
+
+    /// A key of a dictionary (the same string object is the key of many: its text is kept once).
+    fn key(&mut self, k: &Bound<'_, PyAny>) -> PyResult<Arc<str>> {
+        let id = k.as_ptr() as usize;
+        if let Some(known) = self.keys.get(&id) {
+            return Ok(known.clone());
+        }
+        let text: Arc<str> = match k.cast::<PyString>() {
+            Ok(k) => Arc::from(self.string(k)?),
+            Err(_) => Arc::from(k.str()?.to_str()?),
+        };
+        // (the dictionaries of the views keep their keys alive for as long as this is used)
+        self.keys.insert(id, text.clone());
+        Ok(text)
+    }
+
+    /// A view as a template value (`native._jsonable`, which the JSON hand-over made of it):
+    /// markup as safe strings, a `views.Pieces` as the pieces it joins, anything that is not
+    /// plain data as the text a template would print for it.
+    fn value(&mut self, x: &Bound<'_, PyAny>) -> PyResult<Value> {
+        if x.is_none() {
+            return Ok(Value::from(()));
+        }
+        if let Ok(s) = x.cast_exact::<PyString>() {
+            return Ok(Value::from(self.string(s)?));
+        }
+        if let Ok(b) = x.cast_exact::<PyBool>() {
+            return Ok(Value::from(b.is_true()));
+        }
+        if x.is_exact_instance_of::<PyInt>() {
+            return Ok(match x.extract::<i64>() {
+                Ok(i) => Value::from(i),
+                Err(_) => Value::from(x.extract::<f64>()?),
+            });
+        }
+        if let Ok(d) = x.cast::<PyDict>() {
+            let mut items = Vec::with_capacity(d.len());
+            for (k, v) in d.iter() {
+                items.push((self.key(&k)?, self.value(&v)?));
+            }
+            return Ok(Value::from_object(tbe_site::pages::ViewMap::new(items)));
+        }
+        if let Ok(l) = x.cast::<PyList>() {
+            let mut items = Vec::with_capacity(l.len());
+            for v in l.iter() {
+                items.push(self.value(&v)?);
+            }
+            return Ok(Value::from(items));
+        }
+        if let Ok(t) = x.cast::<PyTuple>() {
+            let mut items = Vec::with_capacity(t.len());
+            for v in t.iter() {
+                items.push(self.value(&v)?);
+            }
+            return Ok(Value::from(items));
+        }
+        if x.is_instance(&self.markup)? {
+            let s = x.cast::<PyString>()?;
+            return Ok(Value::from_safe_string(self.string(s)?.to_owned()));
+        }
+        if x.is_instance(&self.pieces)? {
+            let ids = x.getattr(&self.ids)?;
+            let ids = ids.cast::<PyList>()?;
+            let mut pieces = Vec::with_capacity(ids.len());
+            for i in ids.iter() {
+                pieces.push(match i.cast::<PyString>() {
+                    Ok(s) => tbe_site::pages::Piece::Own(self.string(s)?.to_owned()),
+                    Err(_) => tbe_site::pages::Piece::Shared(i.extract()?),
+                });
+            }
+            return Ok(Value::from_object(tbe_site::pages::Pieces {
+                strings: self.strings.clone(),
+                pieces,
+            }));
+        }
+        if let Ok(s) = x.cast::<PyString>() {
+            return Ok(Value::from(self.string(s)?));
+        }
+        if x.is_instance_of::<PyInt>() {
+            return Ok(Value::from(x.extract::<i64>()?));
+        }
+        if let Ok(f) = x.cast::<PyFloat>() {
+            return Ok(Value::from(f.value()));
+        }
+        let text = x.str()?;
+        Ok(Value::from(self.string(&text)?))
+    }
+}
+
 /// The native renderer of the pages whose templates read only a view (`tbe_site::pages`):
-/// `PageRenderer(head, templates, host)`, with `head` the JSON of what every page shares.
+/// `PageRenderer(head, templates, host, markup, pieces)`, with `head` the JSON of what every page
+/// shares and the classes of markup and of the pieces of a view (`views.Pieces`).
 #[pyclass(name = "PageRenderer")]
 pub struct PyPageRenderer {
     renderer: tbe_site::pages::Renderer,
     host: Arc<PyHost>,
+    markup: Py<PyAny>,
+    pieces: Py<PyAny>,
+    /// the environment of the pages that read the builder itself (`live`)
+    live: std::sync::OnceLock<minijinja::Environment<'static>>,
+    templates: PathBuf,
 }
 
 #[pymethods]
 impl PyPageRenderer {
     #[new]
-    fn new(head: &str, templates: PathBuf, host: Py<PyAny>) -> PyResult<Self> {
+    fn new(head: &str, templates: PathBuf, host: Py<PyAny>, markup: Py<PyAny>, pieces: Py<PyAny>) -> PyResult<Self> {
         let head: tbe_site::pages::Head = serde_json::from_str(head)
             .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("page data: {e}")))?;
         let host = Arc::new(PyHost {
@@ -158,32 +357,73 @@ impl PyPageRenderer {
         Ok(PyPageRenderer {
             renderer: tbe_site::pages::Renderer::new(head, &templates, h),
             host,
+            markup,
+            pieces,
+            live: std::sync::OnceLock::new(),
+            templates,
         })
     }
 
-    /// Add to the view strings (`tbe_site::pages::PIECES_KEY`): the next numbers are theirs.
+    /// Add to the view strings (`tbe_site::pages::Pieces`): the next numbers are theirs.
     fn add_strings(&self, strings: Vec<String>) {
         self.renderer.add_strings(strings);
     }
 
-    /// Render, write (below `out`) and scan the pages of `batch` (JSON: the pages and the
-    /// classification of their characters); returns `(path, scan)` for each, in order.
-    /// `site_error` is the build's error class, raised with the native message.
+    /// `pages` (path, template, the template's arguments: views) as template values, with
+    /// Python's classification of the characters beyond ASCII in them.
+    fn prepare(&self, py: Python<'_>, pages: &Bound<'_, PyList>) -> PyResult<PyViewBatch> {
+        let mut types = ViewTypes {
+            markup: self.markup.bind(py).clone(),
+            pieces: self.pieces.bind(py).clone(),
+            ids: pyo3::intern!(py, "ids").clone(),
+            strings: self.renderer.strings(),
+            chars: Default::default(),
+            keys: Default::default(),
+        };
+        let mut out = Vec::with_capacity(pages.len());
+        for page in pages.iter() {
+            let (path, template, context): (String, String, Bound<'_, PyDict>) = page.extract()?;
+            types.chars.extend(path.chars().filter(|c| !c.is_ascii()));
+            let mut ctx = BTreeMap::new();
+            for (k, v) in context.iter() {
+                ctx.insert(k.extract::<String>()?, types.value(&v)?);
+            }
+            types.keys.clear(); // (a later page's keys may be new strings at these addresses)
+            out.push(tbe_site::pages::Page { path, template, context: ctx });
+        }
+        let mut chars = rustc_hash::FxHashMap::default();
+        let mut buf = [0u8; 4];
+        for c in types.chars {
+            if self.renderer.knows_char(c) {
+                continue;
+            }
+            let s = PyString::new(py, c.encode_utf8(&mut buf));
+            let alnum: bool = s.call_method0("isalnum")?.extract()?;
+            let alpha: bool = s.call_method0("isalpha")?.extract()?;
+            chars.insert(c, alnum as u8 + 2 * alpha as u8);
+        }
+        Ok(PyViewBatch {
+            batch: Mutex::new(Some(tbe_site::pages::Batch { chars, pages: out })),
+        })
+    }
+
+    /// Render, write (below `out`) and scan the pages of `batch` (`prepare`); returns
+    /// `(path, scan)` for each, in order. `site_error` is the build's error class, raised with
+    /// the native message.
     fn render(
         &self,
         py: Python<'_>,
-        batch: &str,
+        batch: &PyViewBatch,
         out: PathBuf,
         resources: bool,
         parallel: bool,
         site_error: Bound<'_, PyAny>,
     ) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
         let renderer = &self.renderer;
-        let result = py.detach(|| {
-            let batch: tbe_site::pages::Batch = serde_json::from_str(batch)
-                .map_err(|e| RenderError::Site(format!("page data: {e}")))?;
-            renderer.render(batch, &out, resources, parallel)
-        });
+        let batch = batch.batch.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the batch was rendered already")
+        })?;
+        let result = py.detach(|| renderer.render(batch, &out, resources, parallel));
         if let Some(e) = self.host.error.lock().unwrap().take() {
             return Err(e);
         }
@@ -195,6 +435,99 @@ impl PyPageRenderer {
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
+    }
+
+    /// Make the environment of the pages that read the builder itself (`render_live`):
+    /// `globals` are the variables every template has (`site` among them) as Python's own
+    /// objects; `filters` is called with a filter's name, its value, its arguments and its
+    /// keyword arguments for each filter of `filter_names` that is Jinja's own or the builder's.
+    fn start_live(&self, filters: Py<PyAny>, filter_names: Vec<String>, globals: &Bound<'_, PyDict>) -> PyResult<()> {
+        let env = live::environment(self.templates.clone(), filters, filter_names, globals)?;
+        self.live
+            .set(env)
+            .map_err(|_| pyo3::exceptions::PyRuntimeError::new_err("the environment was made already"))
+    }
+
+    /// What the macro `name` of `template` gives for `args` and `kwargs` (Python's own objects)
+    /// on a page whose root is `root` (after `start_live`): a fragment of a page, as markup.
+    #[pyo3(signature = (template, root, name, args, site_error, kwargs=None))]
+    fn call_macro(
+        &self,
+        py: Python<'_>,
+        template: &str,
+        root: &str,
+        name: &str,
+        args: &Bound<'_, PyTuple>,
+        site_error: Bound<'_, PyAny>,
+        kwargs: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<String> {
+        let env = self
+            .live
+            .get()
+            .ok_or_else(|| pyo3::exceptions::PyRuntimeError::new_err("start_live comes first"))?;
+        let mut values: Vec<Value> = args.iter().map(|a| live::value(&a)).collect();
+        if let Some(kwargs) = kwargs {
+            let mut named = Vec::with_capacity(kwargs.len());
+            for (k, v) in kwargs.iter() {
+                named.push((k.extract::<String>()?, live::value(&v)));
+            }
+            values.push(Value::from(minijinja::value::Kwargs::from_iter(named)));
+        }
+        let saved = live::take_error(); // (the macro may be called for a page that is being rendered)
+        let result = env.get_template(template).and_then(|t| {
+            let mut module = t.render_captured(minijinja::context! { root => root })?;
+            module.with_state_mut(|state| state.call_macro(name, &values))
+        });
+        let failed = live::take_error();
+        if let Some(e) = saved {
+            live::keep_error(e);
+        }
+        if let Some(e) = failed {
+            return Err(e);
+        }
+        let _ = py;
+        result.map_err(|e| {
+            PyErr::from_value(
+                site_error
+                    .call1((format!("template {template}: macro {name}: {e:#}"),))
+                    .expect("the build's error"),
+            )
+        })
+    }
+
+    /// The page at `path` of `template`, which reads the builder itself (after `start_live`):
+    /// `context` holds the template's variables as Python's own objects, which the template
+    /// reads, and whose methods it calls, as Jinja would (`live`). Before MathJax's markers are
+    /// replaced.
+    fn render_live(
+        &self,
+        path: &str,
+        template: &str,
+        context: &Bound<'_, PyDict>,
+        site_error: Bound<'_, PyAny>,
+    ) -> PyResult<String> {
+        let env = self
+            .live
+            .get()
+            .ok_or_else(|| pyo3::exceptions::PyRuntimeError::new_err("start_live comes first"))?;
+        let mut ctx = BTreeMap::new();
+        for (k, v) in context.iter() {
+            ctx.insert(k.extract::<String>()?, live::value(&v));
+        }
+        live::take_error();
+        let result = env
+            .get_template(template)
+            .and_then(|t| t.render(Value::from(ctx)));
+        if let Some(e) = live::take_error() {
+            return Err(e);
+        }
+        result.map_err(|e| {
+            PyErr::from_value(
+                site_error
+                    .call1((format!("{path}: template {template}: {e:#}"),))
+                    .expect("the build's error"),
+            )
+        })
     }
 }
 

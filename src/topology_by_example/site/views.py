@@ -224,7 +224,13 @@ def macros(site: Site, template: str, root: str) -> Any:
     held = site.__dict__.setdefault("_view_macros", {})
     module = held.get((template, root))
     if module is None:
-        module = held[template, root] = site.env.get_template(template).make_module({"site": site, "root": root})
+        from . import build, native
+
+        if build.NATIVE_LIVE_PAGES:
+            module = native.Macros(site, template, root)
+        else:
+            module = site.env.get_template(template).make_module({"site": site, "root": root})
+        held[template, root] = module
     return module
 
 

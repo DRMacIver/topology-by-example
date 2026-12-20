@@ -54,16 +54,15 @@ pub fn environment(dir: PathBuf) -> Environment<'static> {
 }
 
 /// What Jinja (with markupsafe) prints for a value.
-fn format_value(out: &mut String, value: &Value) -> Result<(), Error> {
+pub fn format_value(out: &mut String, value: &Value) -> Result<(), Error> {
     if value.is_safe() {
         out.push_str(value.as_str().unwrap_or_default());
         return Ok(());
     }
     match value.kind() {
-        ValueKind::Undefined => Err(Error::new(
-            ErrorKind::UndefinedError,
-            "undefined value printed",
-        )),
+        // (what a conditional expression without `else` gives where its condition fails: the
+        // engine stops at any other undefined value before it is printed)
+        ValueKind::Undefined => Ok(()),
         ValueKind::None => {
             out.push_str("None");
             Ok(())
@@ -87,10 +86,18 @@ fn format_value(out: &mut String, value: &Value) -> Result<(), Error> {
                 ))
             }
         }
-        _ => Err(Error::new(
-            ErrorKind::InvalidOperation,
-            format!("printing a {:?}", value.kind()),
-        )),
+        _ => {
+            if let Some(pieces) = value.downcast_object_ref::<crate::pages::Pieces>() {
+                // markup, joined here
+                pieces.write(out);
+                Ok(())
+            } else {
+                Err(Error::new(
+                    ErrorKind::InvalidOperation,
+                    format!("printing a {:?}", value.kind()),
+                ))
+            }
+        }
     }
 }
 

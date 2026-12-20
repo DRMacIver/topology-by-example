@@ -58,7 +58,10 @@ pub struct ModuleData {
     pub endpoint_names: Vec<String>,
     pub endpoint_anchors: Vec<String>,
     pub imports: Vec<String>,
+    /// (left out of the builder's JSON: the binding reads them from the builder's objects)
+    #[serde(default)]
     pub items: Vec<ItemData>,
+    #[serde(default)]
     pub decls: Vec<DeclData>,
 }
 
@@ -115,7 +118,9 @@ pub struct LeanSite {
     pub word_kws: Vec<String>,
     pub err_kws: Vec<String>,
     pub ops: Vec<String>,
-    /// declaration name -> page and fragment below the root
+    /// declaration name -> page and fragment below the root (left out of the builder's JSON,
+    /// as the modules' declarations are)
+    #[serde(default)]
     pub decls: HashMap<String, String>,
     /// Mathlib declaration name -> URL
     pub mathlib_decls: HashMap<String, String>,

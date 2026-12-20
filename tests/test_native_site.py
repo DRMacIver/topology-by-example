@@ -289,17 +289,20 @@ def test_pieces_join_numbered_and_own_strings():
 
 
 @pytest.mark.parametrize("drafts", [False, True])
-def test_view_pages_match_jinja(tmp_path, drafts):
-    """Every page the Rust renderer renders from a view (the pages of the spaces, families,
-    properties, constructions and axioms among them, and the bibliography) is, byte for byte, the
-    page Jinja renders from the same view."""
+def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
+    """Every page the Rust renderer renders, from a view (the pages of the spaces, families,
+    properties, constructions and axioms among them, and the bibliography) or reading the builder
+    itself (the monographs, the lists, the journal: every other page but a Lean module's), is,
+    byte for byte, the page Jinja renders; and so is the whole site built without the native
+    renderer of either (where the fragments of the views that macros make are Jinja's too)."""
     from pathlib import Path
 
     from big_fixture import make_big_content
 
     from topology_by_example.site import SiteConfig, build_site, native
+    from topology_by_example.site import build as site_build
 
-    if not hasattr(_query, "PageRenderer"):
+    if not hasattr(_query, "PageRenderer") or not site_build.NATIVE_LIVE_PAGES:
         pytest.skip("the extension has no view renderer")
     big = tmp_path / "content"
     make_big_content(big, spaces=24, properties=10, theorems=40)
@@ -311,16 +314,97 @@ def test_view_pages_match_jinja(tmp_path, drafts):
     conditional = tmp_path / "conditional-content"  # (with an axiom, a secondary property and an open problem)
     shutil.copytree(fixture, conditional)
     study_fixtures.conditional_study(conditional)
-    for name, content in (("fixture", fixture), ("big", big), ("conditional", conditional)):
+    contents = (("fixture", fixture), ("big", big), ("conditional", conditional))
+    live = set()
+    for name, content in contents:
         res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
         site = res.site
         kinds = set()
         for path, template, args in site.page_specs():
-            if site.is_view_page(template):
-                kinds.add(template)
-                assert (res.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+            if template in native.JINJA_TEMPLATES:
+                continue
+            (kinds if site.is_view_page(template) else live).add(template)
+            assert (res.out / path).read_text(encoding="utf-8") == site.render_html_jinja(path, template, **args()), path
         assert kinds and kinds <= native.VIEW_TEMPLATES
         assert {"property.html", "operator.html", "bibliography.html"} <= kinds
         assert "family.html" in kinds or name != "big"
         assert "axiom.html" in kinds or name != "conditional" or not drafts
         assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)
+    assert {"index.html", "about.html", "grid.html", "implications.html", "slice.html", "problem.html",
+            "list_spaces.html", "list_theorems.html", "list_slices.html", "find.html", "errata.html"} <= live
+    # the same sites, every page Jinja's
+    monkeypatch.setattr(site_build, "NATIVE_VIEW_PAGES", False)
+    monkeypatch.setattr(site_build, "NATIVE_LIVE_PAGES", False)
+    for name, content in contents:
+        out = tmp_path / name
+        res = build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+        pages = sorted(p.relative_to(res.out) for p in res.out.rglob("*.html"))
+        assert pages == sorted(p.relative_to(out) for p in out.rglob("*.html"))
+        for page in pages:
+            assert (out / page).read_bytes() == (res.out / page).read_bytes(), page
+
+
+def test_live_values_are_pythons():
+    """A template that reads the builder itself reads Python's objects as Jinja does: attributes
+    before items (items first for a dictionary), methods and keyword arguments, markup kept,
+    numbers printed as Python prints them, Jinja's own filters."""
+    import dataclasses
+
+    from markupsafe import Markup
+
+    from topology_by_example.site import SiteConfig, build_site, native
+    from topology_by_example.site import build as site_build
+
+    if not site_build.NATIVE_LIVE_PAGES:
+        pytest.skip("the extension has no renderer of the pages that read the builder")
+
+    @dataclasses.dataclass
+    class Thing:
+        name: str
+        items: list
+        ratio: float = 98.0
+
+        def shout(self, x, *, mark="!"):
+            return Markup(f"<b>{x}{mark}</b>")
+
+        def fails(self):
+            raise ZeroDivisionError("no")
+
+    source = (
+        "{{ t.name }}|{{ t.shout('a<b', mark='?') }}|{{ t.ratio }}|{{ t['items']|length }}|"
+        "{% for x in t.items %}{{ loop.index }}{{ x }}{% if not loop.last %},{% endif %}{% endfor %}|"
+        "{{ d.items()|list|length }}|{{ d['items'] }}|{{ d.k }}|{{ 'k' in d }}|{{ 'x' in s }}|{{ 'q' in s }}|"
+        "{{ t.items|join('&') }}|{{ (t.shout('x') ~ '<') }}|{{ '{:,}'.format(n) }}|{{ '%.2f'|format(t.ratio) }}|"
+        "{{ 'y' if n > 5 }}{{ 'n' if n < 5 }}|{{ t.items|sort|first }}|{{ none_value is none }}|{{ pieces }}"
+    )
+
+    class Pieces:
+        def __html__(self):
+            return "<i>p</i>"
+
+    context = {"t": Thing("A & B", ["<z>", Markup("<y>")]), "d": {"items": 3, "k": "v"}, "s": frozenset({"x"}),
+               "n": 1234567, "none_value": None, "pieces": Pieces()}
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as tmp:
+        res = build_site(Path(tmp) / "site", Path(__file__).parent / "fixtures" / "content", SiteConfig(),
+                         with_sources=False, jobs=1)
+        site = res.site
+        want = site.env.from_string(source).render(**context)
+        templates = Path(tmp) / "templates"
+        templates.mkdir()
+        (templates / "t.html").write_text(source, encoding="utf-8")
+        renderer = _query.PageRenderer('{"site": {}, "mathjax": {"config_script": "", "src": "", "vendored": true, '
+                                       '"sri": ""}, "notation": {"words": {}, "ops": [], "single": ""}}',
+                                       templates, native._Host(site), Markup, type("P", (), {}))
+        filters = site.env.call_filter
+        renderer.start_live(lambda name, value, args, kwargs: filters(name, value, args, kwargs), sorted(site.env.filters), {})
+        assert renderer.render_live("t.html", "t.html", context, RuntimeError) == want
+        assert "A &amp; B|<b>a<b?</b>|98.0|2|1&lt;z&gt;,2<y>|" in want
+        (templates / "f.html").write_text("{{ t.fails() }}", encoding="utf-8")
+        with pytest.raises(ZeroDivisionError):  # the model's own error, not the template engine's
+            renderer.render_live("f.html", "f.html", context, RuntimeError)
+        (templates / "u.html").write_text("{{ t.nothing }}", encoding="utf-8")
+        with pytest.raises(RuntimeError, match="u.html"):
+            renderer.render_live("u.html", "u.html", context, RuntimeError)

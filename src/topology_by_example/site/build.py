@@ -10,6 +10,7 @@ template variable, and (after writing) any internal link or anchor that does not
 
 from __future__ import annotations
 
+import collections
 import contextlib
 from concurrent.futures import Future, ThreadPoolExecutor
 import dataclasses
@@ -108,6 +109,10 @@ NATIVE_LEAN_PAGES = True
 #: whether the pages whose templates read only a view (``native.VIEW_TEMPLATES``) are rendered by
 #: the Rust renderer
 NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
+#: whether the Rust renderer also renders the templates that read the builder itself, asking it
+#: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
+#: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
+NATIVE_LIVE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query.PageRenderer, "render_live")
 
 #: whether a build in one process hands each page it renders to a thread of the extension that
 #: writes and scans it (``_query.PageSink``) while the next is rendered
@@ -967,7 +972,7 @@ class Site:
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
-                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos",
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held",
                   "_proofs_aside", "_conditional_proofs"):
             state.pop(k, None)
@@ -3466,13 +3471,29 @@ class Site:
     def _native_highlighter(self):
         """The Rust port of :func:`highlight`'s fast path, with :meth:`_lean_lookup`'s tables:
         each of our declarations' page and fragment, and each Mathlib declaration's URL."""
-        decls = {name: m.page + "#" + fragment(d.anchor) for name, (m, d) in self.lean_decl.items()}
         mathlib = {}
         for name, hit in self.mathlib_decls.items():
             url = self.mathlib_module_url(hit.module)
             if url:
                 mathlib[name] = url
-        return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS), decls, mathlib)
+        return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS),
+                                      self.lean_decl_hrefs, mathlib)
+
+    @property
+    def lean_decl_hrefs(self) -> dict[str, str]:
+        """Each of our declarations' page and fragment, below the root, by its full name (made
+        once: the native highlighter and the native renderer of the Lean pages each copy it)."""
+        held = self.__dict__.get("_lean_decl_hrefs")
+        if held is None:
+            pages: dict[int, str] = {}
+            held = {}
+            for name, (m, d) in self.lean_decl.items():
+                page = pages.get(id(m))
+                if page is None:
+                    page = pages[id(m)] = m.page + "#"
+                held[name] = page + fragment(d.anchor)
+            self.__dict__["_lean_decl_hrefs"] = held
+        return held
 
     def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
         """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
@@ -4342,10 +4363,11 @@ class Site:
                         study_imp.setdefault(tid, []).append(x)
             for tid, hits in study_imp.items():
                 imp_by_tid.setdefault(tid, []).append((sid, hits))
-            study_wit: dict[str, list[OccurringView]] = {}
+            # (a few thousand examples, each using a few hundred theorems: millions of pairs)
+            study_wit: dict[str, list[OccurringView]] = collections.defaultdict(list)
             for o in st.occurring:
                 for tid in o.used_theorems:
-                    study_wit.setdefault(tid, []).append(o)
+                    study_wit[tid].append(o)
             for tid, used in study_wit.items():
                 wit_by_tid.setdefault(tid, []).append((sid, used))
         der_by_tid: dict[str, list[Cell]] = {}
@@ -4356,10 +4378,16 @@ class Site:
             for x in xs:
                 if x.derivation is not None and x.derivation.theorem is not None:
                     der_by_tid.setdefault(x.derivation.theorem, []).append(x)
-        space_rank = {s: i for i, s in enumerate(self.space_order)}
+        # by space, then by property (in the grid's order), those of one cell as they came: one
+        # number for a value, and a list is sorted only where its numbers are out of order
         prop_rank = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+        width = len(prop_rank)
+        space_rank = {s: i * width for i, s in enumerate(self.space_order)}
         for xs in der_by_tid.values():
-            xs.sort(key=lambda x: (space_rank[x.space], prop_rank[x.property]))
+            if len(xs) > 1:
+                ranks = [space_rank[x.space] + prop_rank[x.property] for x in xs]
+                if sorted(ranks) != ranks:
+                    xs[:] = [xs[i] for i in sorted(range(len(xs)), key=ranks.__getitem__)]
         return imp_by_tid, wit_by_tid, der_by_tid
 
     def theorem_uses(self, tid: str) -> dict:
@@ -5986,7 +6014,16 @@ class Site:
         return self.renderer.body(text, path, root, shift)
 
     def render_html(self, path: str, template: str, **ctx: Any) -> str:
-        """The HTML of the page at ``path``."""
+        """The HTML of the page at ``path``: the native renderer's, reading this builder as Jinja
+        would (``native.live_html``), or Jinja's (:meth:`render_html_jinja`, the reference)."""
+        if not NATIVE_LIVE_PAGES or template in native.JINJA_TEMPLATES:
+            return self.render_html_jinja(path, template, **ctx)
+        root = "../" * path.count("/")
+        html = native.live_html(self, path, template, ctx)
+        return self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
+
+    def render_html_jinja(self, path: str, template: str, **ctx: Any) -> str:
+        """The HTML of the page at ``path`` as Jinja renders it."""
         root = "../" * path.count("/")
         module = ctx.get("module") if template == "lean_module.html" else None
         try:

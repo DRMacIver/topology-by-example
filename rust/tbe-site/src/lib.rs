@@ -7,6 +7,9 @@
 //! [`Host`]: Markdown outside the native subset, code the fast highlighter leaves to Pygments,
 //! the TeX lint, and the unescaping of unusual character references.
 
+pub use minijinja;
+pub use minijinja_contrib;
+
 pub mod engine;
 pub mod lean;
 pub mod mathtext;
