@@ -586,6 +586,7 @@ public import TopologyByExample.Operators.WedgeRigidity
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
+public import TopologyByExample.Slices.Dispersion
 public import TopologyByExample.Slices.FiniteT0.Acyclic84Homology
 public import TopologyByExample.Slices.FiniteT0.Audit
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
@@ -3961,6 +3962,7 @@ public import TopologyByExample.Theorems.UniformConeFixedPoint
 public import TopologyByExample.Theorems.UniformConeMetric
 public import TopologyByExample.Theorems.UniformConeSequentialLimits
 public import TopologyByExample.Theorems.UniformConeTransfers
+public import TopologyByExample.Theorems.UnionProfileFamily
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
