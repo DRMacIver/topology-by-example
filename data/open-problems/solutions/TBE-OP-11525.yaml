@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11525
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op11525
+points: 10
+notes: >-
+  The example from TBE-OP-6296 suffices. Deleting a point forces fixed points
+  while preserving periodicity and transitivity.

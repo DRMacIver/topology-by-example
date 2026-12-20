@@ -974,4 +974,45 @@ public theorem op6594 : HomeomorphismProfile00001000001111101100000 :=
 
 end
 
+/-- The refined punctured group is homogeneous and nonmetrizable but fails countable dense
+homogeneity. -/
+public theorem op11511 : HomeomorphismObstructionRowMUA11511 := by
+  obtain ⟨Z, t, h₂, _, _, hd, _, hm, _, _, hp, _, hn⟩ := op6296
+  have : BihomogeneousSpace Z := stronglyTwoHomogeneous_bihomogeneous
+  exact ⟨Z, t, inferInstance, PolishSpaces.bihomogeneous_homogeneous, hp, hn, hd, hm⟩
+
+/-- The refined punctured group is disconnected and homogeneous, and every homeomorphism fixes
+a point. -/
+public theorem op11521 : HomeomorphismObstructionRowMUA11521 := by
+  obtain ⟨Z, t, h₂, _, _, hd, hdis, _, _, _, hp, _, hn⟩ := op6296
+  have : BihomogeneousSpace Z := stronglyTwoHomogeneous_bihomogeneous
+  exact ⟨Z, t, inferInstance, PolishSpaces.bihomogeneous_homogeneous, hp, hn, hdis⟩
+
+/-- Deleting a point forces fixed points while preserving periodicity and transitivity. -/
+public theorem op11525 : HomeomorphismObstructionRowMUA11525 := by
+  obtain ⟨Z, t, h₂, ht, _, hd, hdis, _, _, _, hp, _, _⟩ := op6296
+  have : BihomogeneousSpace Z := stronglyTwoHomogeneous_bihomogeneous
+  exact ⟨Z, t, inferInstance, ht, PolishSpaces.bihomogeneous_homogeneous, hp, hdis⟩
+
+/-- The nonseparable Boolean group has periodic homeomorphisms and fails the compact-open
+condition. -/
+public theorem op11540 : HomeomorphismObstructionRowMUA11540 := by
+  obtain ⟨Z, t, _, ht, _, hd, _, _, _, hk, _, _, _, ha⟩ := op6293
+  exact ⟨Z, t, inferInstance, ht, hk, ha⟩
+
+/-- In the nonseparable Boolean group, countable dense homogeneity holds vacuously. -/
+public theorem op11541 : HomeomorphismObstructionRowMUA11541 := by
+  obtain ⟨Z, t, _, ht, _, hd, _, hm, _, _, _, _, hn, ha⟩ := op6293
+  exact ⟨Z, t, inferInstance, ht, hn, ha, hm⟩
+
+/-- Removing two points from the separable group rules out a compatible group law. -/
+public theorem op11542 : HomeomorphismObstructionRowMUA11542 := by
+  obtain ⟨Z, t, h₂, _, _, hd, hdis, _, _, _, _, _, hn, ha⟩ := op6286
+  exact ⟨Z, t, inferInstance, h₂, hn, ha, hdis⟩
+
+/-- The refined punctured group admits double transitivity without strong local homogeneity. -/
+public theorem op11561 : HomeomorphismObstructionRowMUA11561 := by
+  obtain ⟨Z, t, h₂, _, _, hd, hdis, _, _, _, hp, hs, _⟩ := op6296
+  exact ⟨Z, t, inferInstance, h₂, hp, hs, hdis⟩
+
 end TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup

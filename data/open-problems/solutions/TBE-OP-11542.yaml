@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11542
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op11542
+points: 10
+notes: >-
+  The example from TBE-OP-6286 suffices. Removing two points from the separable
+  group rules out a compatible group law.
