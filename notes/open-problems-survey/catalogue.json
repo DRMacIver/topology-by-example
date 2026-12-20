@@ -50325,7 +50325,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.7, p. 7",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Under CH one may enumerate the pairs of infinite sets and construct matchings so that every finite join retains a uniform finite bound on class sizes. Open as of 2026; surveyed in QAGT 40(2) (2022).",
       "rank": 1684,
       "id": "TBE-OP-1684"
     },
@@ -98222,7 +98222,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.8, p. 8",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Under CH the minimum is the continuum. This establishes only the opposite consistency direction. The consistency of strict inequality remains to be decided. Open as of 2026; surveyed in QAGT 40(2) (2022).",
       "rank": 3397,
       "id": "TBE-OP-3397"
     },
@@ -98334,7 +98334,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.10, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Under CH every countable base admits an infinite discrete subset by diagonal selection, and the cellular construction in TBE-OP-1684 attains weight ℵ₁. Thus equality is consistent. Open as of 2026; surveyed in QAGT 40(2) (2022).",
       "rank": 3401,
       "id": "TBE-OP-3401"
     },
@@ -131141,8 +131141,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 27, p. 643",
-      "axioms_or_forcing_note": "ZFC (Borst's compactum E_{omega_0} gives a positive answer to at least one of Questions 27 and 28).",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). An essential system contains at least one nonempty family of closed sets.",
+      "axioms_or_forcing_note": "ZFC, allowing a system of arity zero.",
+      "status_notes": "Yes for the stated ranks. The unit interval has binary weak rank at most one, but a pair of endpoints together with a system indexed by Fin 0 witnesses failure of the variable bound at one. The correction on 2026-12-11 requires at least one nonempty family, which the endpoints supply. See TBE-OP-11588 for the positive-arity version.",
       "rank": 4572,
       "id": "TBE-OP-4595"
     },
@@ -330283,6 +330283,37 @@
       "follow_up_to": "TBE-OP-4460",
       "bounty": 60,
       "literature_search": "We checked Definitions 1.11, 1.12 and 1.15 and Propositions 1.13 and 1.16 of Fedorchuk’s survey Weakly infinite-dimensional spaces (2007). They motivate requiring nonempty families. We have not verified an answer for this formulation or checked the convention in the book independently."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.NonemptyClosedFamilies.positiveWeakDimensionGap",
+      "lean_module": "TopologyByExample.OpenProblems.NonemptyClosedFamilies",
+      "lean_file": "lean/TopologyByExample/OpenProblems/NonemptyClosedFamilies.lean",
+      "lean_line": 102,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "A gap between the binary and positive-arity weak dimensions",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 75,
+      "tier": "C",
+      "statement_prose": "Is there a compact metrizable space and an ordinal bounding its binary weak dimension but failing to bound its variable weak dimension when every closed system has positive arity?",
+      "standing_assumptions": [
+        "Compact metrizable space",
+        "Each finite system has at least one index."
+      ],
+      "origin_authors": [
+        "V. V. Fedorchuk"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 58 (Fedorchuk), Question 27, p. 643",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The interval argument for TBE-OP-4595 uses a system with no indices. The positive-arity condition excludes that system. The coincidence theorem of Fedorchuk and Osipov suggests a negative answer. Its application to the precise ranks here remains to be verified.",
+      "rank": 11541,
+      "id": "TBE-OP-11588",
+      "follow_up_to": "TBE-OP-4595",
+      "bounty": 20,
+      "literature_search": "We checked the abstract of V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly infinite-dimensional spaces and topological games (2008), doi:10.1016/j.topol.2007.11.007. It reports equality of the weak transfinite dimensions. We have not checked the detailed conventions against this formulation."
     }
   ],
   "legacy_points": {

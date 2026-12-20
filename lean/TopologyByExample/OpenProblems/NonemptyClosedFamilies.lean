@@ -90,4 +90,18 @@ open Opit2Ch57To70 TopologicalSpace
     CompactSpace X → MetrizableSpace X → CompactSpace Y → MetrizableSpace Y →
     ∀ f : X → Y, IsLightMap f → Function.Surjective f → WeakMC m Y → WeakMC m X
 
+/-- The variable weak dimension tested only on systems of positive arity. -/
+@[expose] public def positiveWeakDimLe (α : Ordinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  BorstOrdLe
+    {σ : Set (Σ k : ℕ, Fin k → Set X) | σ.Finite ∧ σ.Nonempty ∧
+      (∀ f ∈ σ, 0 < f.fst ∧ (∀ i, IsClosed (f.snd i)) ∧
+        Pairwise (fun i j => Disjoint (f.snd i) (f.snd j))) ∧
+      IsEssentialClosedSystems (fun f : σ => Set.range f.val.snd)} α
+
+/-- TBE-OP-4595 with nonempty systems at every arity. -/
+@[expose] public def positiveWeakDimensionGap : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X) (α : Ordinal.{0}),
+    CompactSpace X ∧ MetrizableSpace X ∧
+    TransfiniteDimWmLe 2 α X ∧ ¬ positiveWeakDimLe α X
+
 end TopologyByExample.OpenProblems.NonemptyClosedFamilies
