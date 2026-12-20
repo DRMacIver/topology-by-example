@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2626
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterLinearRefinement.equality
+points: 30
+notes: A linear refinement of a free ultrafilter would provide pseudointersections inside the ultrafilter
+  for countable families. The row filter gives an obstruction. Conversely, a pseudointersection always
+  yields a linear refinement. Under CH the resulting upper and lower bounds coincide. Consistency of
+  inequality remains open.
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
