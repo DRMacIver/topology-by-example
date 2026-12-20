@@ -464,6 +464,8 @@ fn propagate_single_space_bits_uncached(
                     return true;
                 } else if holds {
                     false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
                 } else {
                     unknown_lit = Some((pi, !ppos));
                 }
@@ -476,6 +478,8 @@ fn propagate_single_space_bits_uncached(
                     return true;
                 } else if falsified {
                     false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
                 } else {
                     unknown_lit = Some((cpi, cpos));
                 }
@@ -519,6 +523,8 @@ fn propagate_single_space_bits_uncached(
                         return true;
                     } else if falsified {
                         false_count += 1;
+                    } else if unknown_lit.is_some() {
+                        return true;
                     } else {
                         unknown_lit = Some((off, lpos));
                     }
@@ -566,7 +572,25 @@ fn propagate_single_space_bits_uncached(
                     work_conds.push(ci);
                 }
             }
-            for &cidx in &kb.imp_by_falsified_lit[lit] {
+            for &forced in &kb.binary_zfc_edges[lit] {
+                let fpi = forced >> 1;
+                if (forced & 1) != 0 {
+                    if has_bit(neg, fpi) {
+                        return false;
+                    }
+                    if set_bit(pos, fpi) {
+                        work_lits.push(forced);
+                    }
+                } else {
+                    if has_bit(pos, fpi) {
+                        return false;
+                    }
+                    if set_bit(neg, fpi) {
+                        work_lits.push(forced);
+                    }
+                }
+            }
+            for &cidx in &kb.non_binary_imp_by_falsified_lit[lit] {
                 if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
                     return false;
                 }
@@ -619,6 +643,8 @@ fn propagate_single_space_delta(
                     return true;
                 } else if holds {
                     false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
                 } else {
                     unknown_lit = Some((pi, !ppos));
                 }
@@ -631,6 +657,8 @@ fn propagate_single_space_delta(
                     return true;
                 } else if falsified {
                     false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
                 } else {
                     unknown_lit = Some((cpi, cpos));
                 }
@@ -670,6 +698,8 @@ fn propagate_single_space_delta(
                         return true;
                     } else if falsified {
                         false_count += 1;
+                    } else if unknown_lit.is_some() {
+                        return true;
                     } else {
                         unknown_lit = Some((off, lpos));
                     }
@@ -715,7 +745,25 @@ fn propagate_single_space_delta(
                     work_conds.push(ci);
                 }
             }
-            for &cidx in &kb.imp_by_falsified_lit[lit] {
+            for &forced in &kb.binary_zfc_edges[lit] {
+                let fpi = forced >> 1;
+                if (forced & 1) != 0 {
+                    if has_bit(neg, fpi) {
+                        return false;
+                    }
+                    if set_bit(pos, fpi) {
+                        work_lits.push(forced);
+                    }
+                } else {
+                    if has_bit(pos, fpi) {
+                        return false;
+                    }
+                    if set_bit(neg, fpi) {
+                        work_lits.push(forced);
+                    }
+                }
+            }
+            for &cidx in &kb.non_binary_imp_by_falsified_lit[lit] {
                 if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
                     return false;
                 }
@@ -998,6 +1046,75 @@ pub fn eval_operator_bits(
         uses_hypothetical,
         hyp_laws_used,
     }
+}
+
+/// Allocation-free check whether `op_id(arg_bits...)` is consistent and entails `(req_pos, req_neg)`,
+/// reusing caller-provided scratch buffers `pos` and `neg`.
+fn eval_operator_bits_entails(
+    kb: &KbIndex,
+    op_id: &str,
+    arg_bits: &[(&[u64], &[u64], u64)],
+    axioms: &HashSet<String>,
+    req_pos: &[u64],
+    req_neg: &[u64],
+    pos: &mut [u64],
+    neg: &mut [u64],
+) -> bool {
+    pos.fill(0);
+    neg.fill(0);
+    let mut conds = 0u64;
+    if let Some(&ne_ci) = kb.cond_idx.get("nonempty") {
+        if ne_ci < 64 {
+            let bit = 1u64 << ne_ci;
+            if op_id == "product" && arg_bits.len() == 2 {
+                if (arg_bits[0].2 & bit) != 0 && (arg_bits[1].2 & bit) != 0 {
+                    conds |= bit;
+                }
+            } else if op_id == "sum" && arg_bits.len() == 2 {
+                if (arg_bits[0].2 & bit) != 0 || (arg_bits[1].2 & bit) != 0 {
+                    conds |= bit;
+                }
+            }
+        }
+    }
+    let clauses = kb
+        .transfers_by_op
+        .get(op_id)
+        .map(Vec::as_slice)
+        .unwrap_or(&[]);
+    let mut dummy_hyp = Vec::new();
+    let ver_ok = propagate_operator_clauses(
+        kb,
+        clauses,
+        arg_bits,
+        pos,
+        neg,
+        &mut conds,
+        axioms,
+        false,
+        &mut dummy_hyp,
+    );
+    if !ver_ok {
+        return false;
+    }
+    let has_hyp = clauses.iter().any(|c| c.hypothetical);
+    if has_hyp {
+        let ok = propagate_operator_clauses(
+            kb,
+            clauses,
+            arg_bits,
+            pos,
+            neg,
+            &mut conds,
+            axioms,
+            true,
+            &mut dummy_hyp,
+        );
+        if !ok {
+            return false;
+        }
+    }
+    bits_entail(pos, neg, req_pos, req_neg)
 }
 
 /// Recursively evaluate an arbitrary structured `Recipe` using fast bitset propagation.
@@ -2078,6 +2195,8 @@ fn backward_search_with_avail(
 
     let mut results: Vec<SpaceExpr> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
+    let mut ev_pos = vec![0u64; kb.prop_words];
+    let mut ev_neg = vec![0u64; kb.prop_words];
     fn push_res(
         results: &mut Vec<SpaceExpr>,
         seen: &mut HashSet<SpaceExpr>,
@@ -2130,8 +2249,16 @@ fn backward_search_with_avail(
             let (ap, an, ac) = &suff.args[0];
             for &(si, ref sp, ref sn, sc) in avail {
                 if (sc & ac) == *ac && bits_entail(sp, sn, ap, an) && tested_si.insert(si) {
-                    let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
-                    if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                    if eval_operator_bits_entails(
+                        kb,
+                        op_id,
+                        &[(sp.as_ref(), sn.as_ref(), sc)],
+                        axioms,
+                        req_pos,
+                        req_neg,
+                        &mut ev_pos,
+                        &mut ev_neg,
+                    ) {
                         let cand = SpaceExpr::Op {
                             op: op_id.to_string(),
                             args: vec![SpaceExpr::Named {
@@ -2210,8 +2337,16 @@ fn backward_search_with_avail(
                 if screened % 16 == 0 {
                     deadline.check()?;
                 }
-                let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
-                if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                if eval_operator_bits_entails(
+                    kb,
+                    op_id,
+                    &[(sp.as_ref(), sn.as_ref(), sc)],
+                    axioms,
+                    req_pos,
+                    req_neg,
+                    &mut ev_pos,
+                    &mut ev_neg,
+                ) {
                     let cand = SpaceExpr::Op {
                         op: (*op_id).to_string(),
                         args: vec![SpaceExpr::Named {
@@ -2285,13 +2420,16 @@ fn backward_search_with_avail(
                     if op_id == "sum" && si1 == si2 {
                         continue;
                     }
-                    let ev = eval_operator_bits(
+                    if eval_operator_bits_entails(
                         kb,
                         op_id,
                         &[(p1.as_ref(), n1.as_ref(), c1), (p2.as_ref(), n2.as_ref(), c2)],
                         axioms,
-                    );
-                    if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                        req_pos,
+                        req_neg,
+                        &mut ev_pos,
+                        &mut ev_neg,
+                    ) {
                         let cand = SpaceExpr::Op {
                             op: op_id.to_string(),
                             args: vec![
@@ -2364,13 +2502,16 @@ fn backward_search_with_avail(
                 deadline.check()?;
                 let (si1, ref p1, ref n1, c1) = avail[i1];
                 let (si2, ref p2, ref n2, c2) = avail[i2];
-                let ev = eval_operator_bits(
+                if eval_operator_bits_entails(
                     kb,
                     op_id,
                     &[(p1.as_ref(), n1.as_ref(), c1), (p2.as_ref(), n2.as_ref(), c2)],
                     axioms,
-                );
-                if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                    req_pos,
+                    req_neg,
+                    &mut ev_pos,
+                    &mut ev_neg,
+                ) {
                     let cand = SpaceExpr::Op {
                         op: op_id.to_string(),
                         args: vec![

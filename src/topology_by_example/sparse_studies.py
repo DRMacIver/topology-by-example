@@ -5,7 +5,7 @@ The solver and the signed rule engine are tested independently of the library bu
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, fields, is_dataclass
+from dataclasses import dataclass, field, fields, is_dataclass
 import hashlib
 import json
 from pathlib import Path
@@ -159,6 +159,7 @@ class SparseStudy:
     conditional_recipes: tuple[ConditionalRecipe, ...] = ()
     allow_unresolved: bool = False
     witnesses_path: Path | None = None
+    _witnesses_config: dict | None = field(default=None, repr=False, compare=False)
 
     @property
     def candidates(self) -> dict[int, str]:
@@ -363,7 +364,10 @@ def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
                     found.sort()
                     precomputed[study.id] = found
     for study in studies:
-        config = load_witnesses_config(study.sparse.path, study.properties)
+        config = study.sparse._witnesses_config
+        if config is None:
+            config = load_witnesses_config(study.sparse.path, study.properties)
+            study.sparse._witnesses_config = config
         patterns = precomputed.get(study.id)
         if patterns is not None:
             properties_list = list(study.properties)
@@ -402,7 +406,7 @@ def load_sparse(root: Path, raw: dict, properties, ambient=(), *, read_manifest=
         raise ValueError("sparse witness inventory escapes the content root")
     if not path.is_file():
         raise ValueError(f"missing sparse witness inventory {rel}")
-    load_witnesses_config(path, properties)
+    config = load_witnesses_config(path, properties)
     conditional = raw.get("conditional_recipes", [])
     if not isinstance(conditional, list):
         raise ValueError("sparse conditional_recipes must be a list")
@@ -415,7 +419,7 @@ def load_sparse(root: Path, raw: dict, properties, ambient=(), *, read_manifest=
                 or len(set(entry["axioms"])) != len(entry["axioms"])):
             raise ValueError("a sparse conditional recipe is {recipe: <expression>, axioms: [<literal>, ...]}")
         entries.append(ConditionalRecipe(entry["recipe"], tuple(entry["axioms"])))
-    return SparseStudy(path, None, tuple(entries), allow_unresolved, witnesses_path=path)
+    return SparseStudy(path, None, tuple(entries), allow_unresolved, witnesses_path=path, _witnesses_config=config)
 
 
 def validate_manifest(m: dict, properties, ambient=()) -> None:

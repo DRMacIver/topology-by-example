@@ -692,6 +692,11 @@ pub struct KbIndex {
     /// Trigger index: `imp_by_falsified_lit[pi * 2 + usize::from(val)]` lists indices into
     /// `compiled_implications` whose clause contains `(pi, !val)` (so setting `pi = val` falsifies it).
     pub imp_by_falsified_lit: Vec<Vec<usize>>,
+    /// Direct binary implication edges for unconditional ZFC 2-literal clauses:
+    /// setting literal `lit` immediately forces every literal in `binary_zfc_edges[lit]`.
+    pub binary_zfc_edges: Vec<Vec<usize>>,
+    /// Subset of `imp_by_falsified_lit` excluding clauses already handled by `binary_zfc_edges`.
+    pub non_binary_imp_by_falsified_lit: Vec<Vec<usize>>,
     /// Trigger index: `imp_by_cond[ci]` lists indices into `compiled_implications` guarded by condition `ci`.
     pub imp_by_cond: Vec<Vec<usize>>,
     /// Indices into `compiled_implications` with `clause.len() <= 1`.
@@ -1050,22 +1055,49 @@ impl KbIndex {
 
         // Build literal/condition trigger index for O(touched) bitset unit propagation.
         let mut imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
+        let mut binary_zfc_edges = vec![Vec::new(); num_props * 2];
+        let mut non_binary_imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
         let mut imp_by_cond = vec![Vec::new(); kb.conditions.len()];
         let mut unit_implications = Vec::new();
         for (cidx, cimp) in compiled_implications.iter().enumerate() {
             if cimp.clause.len() <= 1 {
                 unit_implications.push(cidx);
             }
+            let is_binary_zfc = cimp.axioms.is_empty()
+                && !cimp.has_conditions
+                && cimp.clause.len() == 2
+                && cimp.clause[0].0 < num_props
+                && cimp.clause[1].0 < num_props;
+            if is_binary_zfc {
+                let (p0, v0) = cimp.clause[0];
+                let (p1, v1) = cimp.clause[1];
+                let f0 = p0 * 2 + usize::from(!v0);
+                let t1 = p1 * 2 + usize::from(v1);
+                let f1 = p1 * 2 + usize::from(!v1);
+                let t0 = p0 * 2 + usize::from(v0);
+                binary_zfc_edges[f0].push(t1);
+                binary_zfc_edges[f1].push(t0);
+            }
             for &(off, lpos) in &cimp.clause {
                 if off < num_props {
                     // Clause literal `(off, lpos)` is falsified when `off` takes value `!lpos`.
-                    imp_by_falsified_lit[off * 2 + usize::from(!lpos)].push(cidx);
+                    let flit = off * 2 + usize::from(!lpos);
+                    imp_by_falsified_lit[flit].push(cidx);
+                    if !is_binary_zfc {
+                        non_binary_imp_by_falsified_lit[flit].push(cidx);
+                    }
                 } else {
                     let ci = off - num_props;
                     if ci < imp_by_cond.len() {
                         imp_by_cond[ci].push(cidx);
                     }
                 }
+            }
+        }
+        for edges in &mut binary_zfc_edges {
+            if edges.len() > 1 {
+                edges.sort_unstable();
+                edges.dedup();
             }
         }
 
@@ -1564,6 +1596,8 @@ impl KbIndex {
             compiled_implications,
             compiled_cond_implied_by,
             imp_by_falsified_lit,
+            binary_zfc_edges,
+            non_binary_imp_by_falsified_lit,
             imp_by_cond,
             unit_implications,
             cond_by_lit,

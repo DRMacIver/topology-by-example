@@ -876,10 +876,17 @@ pub fn yaml_subset<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyAn
 #[pyfunction]
 pub fn front_matter_tree<'py>(py: Python<'py>, root: &str) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     let files = py.detach(|| tbe_kernels::frontmatter::read_tree(root));
+    build_front_matter_dict(py, &files)
+}
+
+fn build_front_matter_dict<'py>(
+    py: Python<'py>,
+    files: &[(String, tbe_kernels::yamlsubset::Node, String)],
+) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     let out = pyo3::types::PyDict::new(py);
     let empty_body = pyo3::types::PyString::intern(py, "\n");
     let mut keys = rustc_hash::FxHashMap::default();
-    for (path, node, body) in &files {
+    for (path, node, body) in files {
         let py_node = yaml_node_interned(py, node, &mut keys, false)?;
         let py_body = if body == "\n" {
             empty_body.clone()
@@ -890,6 +897,55 @@ pub fn front_matter_tree<'py>(py: Python<'py>, root: &str) -> PyResult<Bound<'py
         out.set_item(path, pair)?;
     }
     Ok(out)
+}
+
+/// Like [`front_matter_tree`], also returning ``{dir_path: (sorted_names, sorted_dirs)}`` and
+/// whether any symbolic link was seen under ``root``.
+#[pyfunction]
+pub fn front_matter_tree_with_dirs<'py>(
+    py: Python<'py>,
+    root: &str,
+) -> PyResult<(
+    Bound<'py, pyo3::types::PyDict>,
+    Bound<'py, pyo3::types::PyDict>,
+    bool,
+)> {
+    let tree = py.detach(|| tbe_kernels::frontmatter::read_tree_with_dirs(root));
+    let out = build_front_matter_dict(py, &tree.files)?;
+    let dirs = pyo3::types::PyDict::new(py);
+    let mut intern: rustc_hash::FxHashMap<&str, Py<pyo3::types::PyString>> =
+        rustc_hash::FxHashMap::default();
+    for (dpath, all_names, dir_names) in &tree.dirs {
+        let py_all = pyo3::types::PyList::new(
+            py,
+            all_names.iter().map(|s| {
+                if s.len() <= 32 && s.is_ascii() {
+                    if let Some(c) = intern.get(s.as_str()) {
+                        return c.bind(py).clone();
+                    }
+                    if intern.len() < 4096 {
+                        let ps = pyo3::types::PyString::intern(py, s);
+                        intern.insert(s.as_str(), ps.clone().unbind());
+                        return ps;
+                    }
+                }
+                pyo3::types::PyString::new(py, s)
+            }),
+        )?;
+        let py_dirs = pyo3::types::PyList::new(
+            py,
+            dir_names.iter().map(|s| {
+                if let Some(c) = intern.get(s.as_str()) {
+                    c.bind(py).clone()
+                } else {
+                    pyo3::types::PyString::new(py, s)
+                }
+            }),
+        )?;
+        let pair = PyTuple::new(py, [py_all.into_any(), py_dirs.into_any()])?;
+        dirs.set_item(dpath, pair)?;
+    }
+    Ok((out, dirs, tree.has_symlinks))
 }
 
 /// Whether ``str.strip`` removes the character, as `tbe_kernels::frontmatter` has it (for the

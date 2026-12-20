@@ -1271,6 +1271,10 @@ def finite_profiles(c) -> dict[str, FiniteProfile]:
     path = c.root / "finite-cardinals.yaml"
     if not path.exists():
         return {}
+    cache_key = (str(path), len(c.spaces), len(c.theorems))
+    cached = c.__dict__.get("_finite_profiles_cache")
+    if cached is not None and cached[0] == cache_key:
+        return dict(cached[1])
     records = safe_load_yaml(path.read_text(encoding="utf8"))
     if not isinstance(records, list):
         raise ValueError(f"{path}: expected a list")
@@ -1307,4 +1311,5 @@ def finite_profiles(c) -> dict[str, FiniteProfile]:
             "hereditaryDensity": spread, "hereditaryLindelof": spread,
             "pseudocharacter": int(n > 1) if "t1" in facts else None,
         })
-    return out
+    c.__dict__["_finite_profiles_cache"] = (cache_key, out)
+    return dict(out)

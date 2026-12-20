@@ -844,8 +844,8 @@ class Site:
         #: what this build starts from: everything with drafts; otherwise without the slices in
         #: progress (``publish.publishable``)
         self.full = c if config.drafts else publishable(c)
-        if self.full is not c and "_rows" in c.__dict__:
-            self.full.__dict__["_rows"] = c._rows
+        if self.full is not c:
+            self.full.share_derived_caches(c)
         self.out = out_dir.resolve()
         self.config = config
         self.monographs: list[MonographEntry] = []
@@ -1072,7 +1072,10 @@ class Site:
 
     def _init_rendering(self) -> None:
         """The body renderer (not pickled: :meth:`__getstate__`); :attr:`env` is built lazily."""
-        self.renderer = Renderer(self.all.root, self.repo_root, self.content_url, self.source_url)
+        self.renderer = Renderer(
+            self.all.root, self.repo_root, self.content_url, self.source_url,
+            symlink_free_root=getattr(self.all, "_symlink_free_root", None),
+        )
         self.__dict__.pop("env", None)
 
     @functools.cached_property
@@ -1203,6 +1206,19 @@ class Site:
             views = [self._row_view(s, r, res, imp, bits, solutions=solutions) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
+            if self.c._rows is not full._rows:
+                # Prefetch operator-node expression rows on self.c in batch so _study_view's
+                # _used_theorems does not re-evaluate thousands of witness trees serially.
+                from ..content import prefetch_rows
+                to_prefetch = []
+                for v in views:
+                    if (v.kind == "witness" or (self.drafts and v.kind == "expected" and v.direction == "witness")):
+                        e = v.expression
+                        if e is not None and not isinstance(e, (str, SolutionExpression)):
+                            ax = sorted({a for x in expr_leaves(e) for a in space_requirements(full, x)})
+                            to_prefetch.append((e, ax))
+                if to_prefetch:
+                    prefetch_rows(self.c, to_prefetch, threads=2 if slice_ids is not None else None)
             self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
             for v in views:
                 if v.kind == "expected":
@@ -1249,8 +1265,12 @@ class Site:
                 loads[k] += _study_weight(sid)
             buckets = [sorted(b) for b in buckets if b]
 
+        worker_threads = max(1, (os.process_cpu_count() or 1) // max(1, len(buckets)))
+
         def make_task(chunk: list[str]):
             def task():
+                from .. import content as _cmod
+                _cmod.ROW_THREADS = worker_threads
                 before = {n: len(getattr(ex, n)) for n in names}
                 self._compute_studies(chunk)
                 return ({k: getattr(self, k) for k in self._STUDY_STATE},
@@ -1342,12 +1362,18 @@ class Site:
         c = self.c
         # the rows in ZFC, which the grid and (where there are several) every process of the
         # model read: derived together, on the kernel's threads, before any process is started
-        from ..content import prefetch_space_rows
+        from ..content import _theory_table, prefetch_space_rows
 
         prefetch_space_rows(c, c.spaces)
         if self._aside:
             for sid in c.spaces:
                 space_row(c, sid)
+            # Warm the Rust TheoryTable + induced clauses for both c and full before forking
+            # _studies_aside and derived_case_table workers so they share them via copy-on-write.
+            if getattr(c, "theorems", None):
+                _theory_table(c, True)
+                if full._combine_cache is not c._combine_cache:
+                    _theory_table(full, True)
         studies_done = self._studies_aside()
 
         def cardinal_tables():
@@ -1368,8 +1394,17 @@ class Site:
             # rows in ZFC meanwhile
             from ..content import adopt_derived_cases, derived_case_table
 
-            parts = [list(c.spaces)[k::CASE_PROCESSES] for k in range(CASE_PROCESSES)]
-            waits = [_aside(lambda part=part: derived_case_table(c, part)) for part in parts]
+            cpus = os.process_cpu_count() or 1
+            case_procs = 1 if cpus <= 4 else CASE_PROCESSES
+            case_threads = max(1, cpus // max(1, case_procs * 2))
+            parts = [list(c.spaces)[k::case_procs] for k in range(case_procs)]
+
+            def _run_cases(part):
+                from .. import content as _cmod
+                _cmod.ROW_THREADS = case_threads
+                return derived_case_table(c, part)
+
+            waits = [_aside(lambda part=part: _run_cases(part)) for part in parts]
             # Start the native Rust markdown link extractor on a background thread ONLY AFTER
             # all _aside processes have forked, so it overlaps with meanwhile()/grid()/cardinals.
             _links_root = self._native_links_root()
@@ -7783,6 +7818,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site._theorem_witnessed_index
             _ = site._space_examples_index
             _ = site._axiom_derived_values
+            _ = site.glossary_items
             _ = views.cell_table(site)
             et = views.example_table(site)
             if et is not None:

@@ -42,7 +42,7 @@ except ImportError:  # standalone runs (e.g. Python 3.13 + pyganak) without the 
     _query = None  # type: ignore[assignment]
 from . import REPO_ROOT, SOURCES_DIR
 from .records import compact
-from .yaml_load import front_matter_tree, safe_load_yaml
+from .yaml_load import front_matter_tree, front_matter_tree_with_dirs, safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -1004,6 +1004,10 @@ class Content:
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
     #: while :func:`load_content` runs: the files read ahead (:func:`_front_matter`)
     _front: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: while :func:`load_content` runs: per-directory (names, dirs) read ahead
+    _dirs: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: resolved root if the content tree was verified symlink-free during load_content
+    _symlink_free_root: Path | None = field(default=None, init=False, repr=False, compare=False)
     #: ``sparse_studies.laws_of``: the projection laws last made of this content, with the
     #: digest of the content they were made of
     _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
@@ -1014,6 +1018,7 @@ class Content:
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_front"] = {}
+        state["_dirs"] = {}
         return state
 
     @property
@@ -1187,9 +1192,13 @@ def _dir_prefix(d: Path) -> str:
     return "" if text == "." else text if text.endswith("/") else text + "/"
 
 
-def _md_names(d: Path) -> list[str]:
+def _md_names(d: Path, c: Content | None = None) -> list[str]:
     """The names of ``sorted(d.glob("*.md"))`` (a sorted list of paths in one directory is in the
     order of their names; like ``glob``, nothing for a directory that cannot be listed)."""
+    if c is not None and c._dirs:
+        hit = c._dirs.get(str(d))
+        if hit is not None:
+            return [n for n in hit[0] if n.endswith(".md")]
     try:
         names = os.listdir(d)
     except OSError:
@@ -1203,9 +1212,14 @@ def _md_stem(name: str) -> str:
     return stem if stem.lstrip(".") else name
 
 
-def _scan(d: Path) -> tuple[list[str], list[str]]:
+def _scan(d: Path, c: Content | None = None) -> tuple[list[str], list[str]]:
     """The entries of a directory, as ``sorted(d.iterdir())`` has them: (the names of all of
     them, the names of those that are directories), each in order."""
+    if c is not None and c._dirs:
+        hit = c._dirs.get(str(d))
+        if hit is not None:
+            return hit
+
     def is_dir(entry: os.DirEntry) -> bool:  # as Path.is_dir: false for what cannot be examined
         try:
             return entry.is_dir()
@@ -1387,10 +1401,13 @@ def expand_rule(rule: str, prop: str, arity: int) -> tuple[tuple[RoleLiteral, ..
 
 def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
     d = root / sub
-    if not d.is_dir():
+    if content._dirs:
+        if str(d) not in content._dirs and not d.is_dir():
+            return
+    elif not d.is_dir():
         return
     prefix = _dir_prefix(d)
-    for name in _md_names(d):
+    for name in _md_names(d, content):
         if name == "README.md":
             continue
         path = d / name
@@ -1406,11 +1423,16 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
     c = Content(root)
-    c._front = front_matter_tree(root)
+    front, dirs, has_symlinks = front_matter_tree_with_dirs(root)
+    c._front = front
+    c._dirs = dirs
+    if not has_symlinks and dirs:
+        c._symlink_free_root = root.resolve()
     try:
         _load_content(c, root, study_manifests)
     finally:
         c._front = {}
+        c._dirs = {}
     return c
 
 
@@ -1757,8 +1779,8 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             t.clauses = expand_rule(t.rule, t.rule_property, arity)
 
     fdir = root / FAMILIES_DIR
-    if fdir.is_dir():
-        names, dirs = _scan(fdir)
+    if str(fdir) in c._dirs or fdir.is_dir():
+        names, dirs = _scan(fdir, c)
         for name in dirs:
             if not name.startswith("."):
                 _load_family(c, fdir / name)
@@ -1766,8 +1788,8 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             if name.endswith(".md") and name != "README.md":
                 c.problems.append(f"{(fdir / name).relative_to(root)}: a family is a directory {FAMILIES_DIR}/<id>/ with index.md")
     sdir = root / "spaces"
-    if sdir.is_dir():
-        names, dirs = _scan(sdir)
+    if str(sdir) in c._dirs or sdir.is_dir():
+        names, dirs = _scan(sdir, c)
         for name in dirs:
             _load_space(c, sdir / name)
         for name in names:
@@ -2375,7 +2397,12 @@ def _load_space(c: Content, d: Path) -> None:
     root = c.root
     index = d / "index.md"
     sid = d.name
-    if not index.is_file():
+    cached_scan = c._dirs.get(str(d)) if c._dirs else None
+    if cached_scan is not None and c._symlink_free_root is not None:
+        has_index = "index.md" in cached_scan[0] and "index.md" not in cached_scan[1]
+    else:
+        has_index = index.is_file()
+    if not has_index:
         c.problems.append(f"{_rel(d, root)}: no index.md")
         return
     prefix = _dir_prefix(d)
@@ -2436,7 +2463,7 @@ def _load_space(c: Content, d: Path) -> None:
         c.problems.append(f"{_rel(index, root)}: {exc}")
         return
     c.spaces[sid] = sp
-    names, dirs = _scan(d)
+    names, dirs = cached_scan if cached_scan is not None else _scan(d, c)
     for name in names:
         if not name.endswith(".md") or name == "index.md":
             continue
@@ -2490,7 +2517,7 @@ def _load_results(c: Content, sp: Space, d: Path, prefix: str) -> None:
     """``spaces/<id>/results/*.md`` (``d``, a directory, and :func:`_dir_prefix` of it): the
     results about the space, in page order."""
     found: list[SpaceResult] = []
-    names, dirs = _scan(d)
+    names, dirs = _scan(d, c)
     for name in names:
         if name.startswith("."):
             continue
@@ -4236,15 +4263,33 @@ class InducedClause:
     property: str
     value: bool
     status: str
-    derivations: tuple[tuple[str, Derivation], ...]
+    derivations: tuple[tuple[str, Derivation], ...] | None
     theorem: Theorem
+    _lazy_rows: tuple[tuple[str, Row], ...] | None = field(default=None, repr=False, compare=False)
+
+    def __getattribute__(self, name: str):
+        val = object.__getattribute__(self, name)
+        if name == "derivations" and val is None:
+            lazy = object.__getattribute__(self, "_lazy_rows")
+            if lazy is not None:
+                pid = object.__getattribute__(self, "property")
+                val = tuple((s, r.derivation(pid)) for s, r in lazy)
+                object.__setattr__(self, "derivations", val)
+                object.__setattr__(self, "_lazy_rows", None)
+        return val
 
     @property
     def spaces(self) -> tuple[str, ...]:
         tspaces = self.theorem.spaces
-        if len(tspaces) == len(self.derivations):
+        lazy = object.__getattribute__(self, "_lazy_rows")
+        if lazy is not None:
+            if len(tspaces) == len(lazy):
+                return tspaces if isinstance(tspaces, tuple) else tuple(tspaces)
+            return tuple(s for s, _ in lazy)
+        ds = self.derivations
+        if len(tspaces) == len(ds):
             return tspaces if isinstance(tspaces, tuple) else tuple(tspaces)
-        return tuple(s for s, _ in self.derivations)
+        return tuple(s for s, _ in ds)
 
 
 def characterisation_rows(c: Content, t: Theorem) -> list[Row]:
@@ -4259,28 +4304,80 @@ def induced_clauses(c: Content) -> list[InducedClause]:
     property (derived without characterisations), the clause "hypotheses ⇒ that value"."""
     if c._induced is not None:
         return c._induced
-    out: list[InducedClause] = []
-    for t in list(c.theorems.values()):
-        if t.kind != "characterisation" or t.status not in STATUS_RANK or not t.spaces \
-                or any(s not in c.spaces or space_requirements(c, s) for s in t.spaces):
-            continue
+    chars = [
+        t for t in c.theorems.values()
+        if t.kind == "characterisation" and t.status in STATUS_RANK and t.spaces
+        and not any(s not in c.spaces or space_requirements(c, s) for s in t.spaces)
+    ]
+    if not chars:
+        c._induced = []
+        return c._induced
+    inv_pids = [pid for pid, p in c.properties.items() if p.lean_invariant is not None and p.lean is not None]
+    if not inv_pids:
+        c._induced = []
+        return c._induced
+    unique_spaces = list(dict.fromkeys(s for t in chars for s in t.spaces))
+    prefetch_space_rows(c, unique_spaces, induced=False)
+    row_by_space: dict[str, Row | None] = {}
+    known_by_space: dict[str, list[tuple[bool, str] | None]] = {}
+    for s in unique_spaces:
         try:
-            rows = characterisation_rows(c, t)
+            r = space_row(c, s, induced=False)
         except ValueError:
+            row_by_space[s] = None
             continue
+        row_by_space[s] = r
+        known_by_space[s] = r.known_each(inv_pids)
+    out: list[InducedClause] = []
+    for t in chars:
+        rows = [row_by_space.get(s) for s in t.spaces]
+        if any(r is None for r in rows):
+            continue
+        krows = [known_by_space[s] for s in t.spaces]
         hyp = {p for p, _ in t.hypotheses}
-        for pid, p in c.properties.items():
-            if pid in hyp or p.lean_invariant is None or p.lean is None:
-                continue
-            ds = [r.derivation(pid) for r in rows]
-            if any(d is None for d in ds) or len({d.value for d in ds}) != 1:
-                continue
-            value = ds[0].value
-            status = weakest([t.status] + [d.status for d in ds])
-            th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
-                         hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
-                         induced_by=t.id, spaces=t.spaces)
-            out.append(InducedClause(t.id, pid, value, status, tuple(zip(t.spaces, ds)), th))
+        n_rows = len(rows)
+        if n_rows == 1:
+            r0, k0 = rows[0], krows[0]
+            s0 = t.spaces[0]
+            lazy_pair = ((s0, r0),)
+            for idx, pid in enumerate(inv_pids):
+                if pid in hyp:
+                    continue
+                kv = k0[idx]
+                if kv is None:
+                    continue
+                value, st = kv
+                status = weakest((t.status, st))
+                th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
+                             hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
+                             induced_by=t.id, spaces=t.spaces)
+                out.append(InducedClause(t.id, pid, value, status, None, th, lazy_pair))
+        else:
+            k0 = krows[0]
+            rest_k = krows[1:]
+            lazy_pairs = tuple(zip(t.spaces, rows))
+            for idx, pid in enumerate(inv_pids):
+                if pid in hyp:
+                    continue
+                kv0 = k0[idx]
+                if kv0 is None:
+                    continue
+                value = kv0[0]
+                st_list = [t.status, kv0[1]]
+                same = True
+                for kr in rest_k:
+                    kv = kr[idx]
+                    if kv is None or kv[0] != value:
+                        same = False
+                        break
+                    st_list.append(kv[1])
+                if not same:
+                    continue
+                status = weakest(st_list)
+                th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
+                             hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
+                             induced_by=t.id, spaces=t.spaces)
+                out.append(InducedClause(t.id, pid, value, status, None, th, lazy_pairs))
     c._induced = out
     return out
 
@@ -4446,9 +4543,9 @@ def _derive_deferred(jobs: Sequence[tuple], threads: int) -> list[Row | None]:
     return rows
 
 
-def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
+def prefetch_space_rows(c: Content, spaces: Iterable[str], *, induced: bool = True) -> None:
     """Derive together the rows :func:`space_row` would derive for these spaces (with no axioms
-    but those each requires, and the induced clauses), and keep them as it does:
+    but those each requires, and the induced clauses when ``induced`` is True), and keep them as it does:
     :func:`space_row` then finds them. The spaces that are built from no other are derived at
     once by the Rust kernel, on several threads, then those built from them, and so on; a row
     that cannot be derived so is left to :func:`space_row`."""
@@ -4487,12 +4584,12 @@ def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
         for sid in level:
             try:
                 axioms = tuple(sorted(axiom_closure(c, space_requirements(c, sid))))
-                key = (sid, axioms, True)
+                key = (sid, axioms, induced)
                 if key in rows or any("~" + a in axioms for a in axioms if not a.startswith("~")):
                     continue
                 sp = known[sid]
-                args = [space_row(c, a, axioms) for a in sp.args if a in known]
-                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+                args = [space_row(c, a, axioms, induced=induced) for a in sp.args if a in known]
+                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, induced, defer=True)
             except Exception:  # noqa: BLE001 (space_row raises it where it is asked for the row)
                 continue
             if type(out) is tuple:
@@ -4504,7 +4601,7 @@ def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
                 rows[key] = row
 
 
-def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]]) -> None:
+def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]], *, threads: int | None = None) -> None:
     """Derive together the rows :func:`evaluate` would derive for these expressions, each with
     its axioms, and keep them as it does: :func:`evaluate` then finds them. The rows of the
     spaces are derived as usual; those of the operator nodes that depend on no other are derived
@@ -4544,7 +4641,8 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]])
         except Exception:  # noqa: BLE001 (evaluate raises it where it is asked for the row)
             continue
     done: dict[tuple, Row] = {}
-    threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    if threads is None:
+        threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
     for level in levels:
         jobs = []
         for i in level:
@@ -5658,7 +5756,7 @@ def _branch_adds_nothing(c: Content, sid: str, lit: str, ac: dict | None = None)
     ``lit``, so the two rows have the same values (their derivations may differ). Every clause of
     such a theorem is tested, whether or not its side conditions are established, and anything
     unusual answers False: the caller then derives the row."""
-    base = c._rows.get((sid, ()))
+    base = c._rows.get((sid, (), True))
     if base is None:
         base = space_row(c, sid)
     if ac is None:
@@ -5778,7 +5876,7 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
         if op_transfers:
             rows = {"result": (sid, base)}
             for i, a in enumerate(sp.args, start=1):
-                arow = c._rows.get((a, ()))
+                arow = c._rows.get((a, (), True))
                 if arow is None:
                     arow = space_row(c, a)
                 rows[f"arg{i}"] = (a, arow)
@@ -5823,13 +5921,17 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
 
 
 def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...], minimum: int,
-                     seen: frozenset = frozenset(), memo: dict | None = None) -> bool:
+                     seen: frozenset = frozenset(), memo: dict | None = None,
+                     closed_ax: tuple[str, ...] | None = None) -> bool:
     """Is the value of ``prop`` in the row of ``space`` under ``axioms`` derived, at status rank
     ``minimum`` at least, by implications and transfer theorems from recorded values?"""
     key = space, prop
     if key in seen or space not in c.spaces:
         return False
-    branch = space_row(c, space, axioms)
+    rows_cache = c._rows
+    branch = rows_cache.get((space, closed_ax, True)) if closed_ax is not None else None
+    if branch is None:
+        branch = space_row(c, space, axioms)
     if memo is not None:
         mkey = (space, prop, axioms, minimum)
         hit = memo.get(mkey)
@@ -5846,9 +5948,18 @@ def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...],
             ok = False
         else:
             next_seen = seen | {key}
-            ok = all(_reconstructible(c, subj, p, axioms, minimum, next_seen, memo)
-                     and (k := space_row(c, subj, axioms).known(p)) is not None and k[0] == value
-                     for subj, p, value in d.premises)
+            ok = True
+            for subj, p, value in d.premises:
+                if not _reconstructible(c, subj, p, axioms, minimum, next_seen, memo, closed_ax):
+                    ok = False
+                    break
+                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                if sub_row is None:
+                    sub_row = space_row(c, subj, axioms)
+                k = sub_row.known(p)
+                if k is None or k[0] != value:
+                    ok = False
+                    break
     if memo is not None and (ok or not seen):
         memo[(space, prop, axioms, minimum)] = (branch, ok)
     return ok
@@ -5960,13 +6071,21 @@ def _space_cases(c: Content, sid: str, row: Row, ac: dict | None = None) -> dict
             continue
         literals = (aid, '~' + aid)
         recon_memo = ac.setdefault("reconstructible", {})
+        ctbl = ac["closure_of"]
+        closed_lits = []
+        for a in literals:
+            at = (a,)
+            ca = ctbl.get(at)
+            if ca is None:
+                ca = ctbl[at] = tuple(sorted(axiom_closure(c, at)))
+            closed_lits.append(ca)
         # (the properties the two rows decide differently: few, of hundreds)
         for pid in _differing(c, *branches):
             if pid in settled or pid in values or row.known(pid) is not None:
                 continue
             ds = [branch.derivation(pid) for branch in branches]
-            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status], memo=recon_memo)
-                       for a, d in zip(literals, ds)):
+            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status], memo=recon_memo, closed_ax=ca)
+                       for a, ca, d in zip(literals, closed_lits, ds)):
                 continue
             pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))
             if all(cs.status == "lean" for cs in pair):
@@ -6152,7 +6271,7 @@ def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
     for sid in sids_list:
         if sid not in known:
             continue
-        row = rows_cache.get((sid, ()))
+        row = rows_cache.get((sid, (), True))
         if row is None:
             row = space_row(c, sid)
         viable_aids = _case_axioms(c, sid, row, ac)[1]

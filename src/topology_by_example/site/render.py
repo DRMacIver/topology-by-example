@@ -375,6 +375,13 @@ _URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 @functools.lru_cache(maxsize=None)
 def _resolved_directory(directory: str) -> Path:
+    parent, name = os.path.split(directory)
+    if parent and parent != directory and name and name not in (".", ".."):
+        try:
+            if not stat.S_ISLNK(os.lstat(directory).st_mode):
+                return _resolved_directory(parent) / name
+        except OSError:
+            pass
     return Path(directory).resolve()
 
 
@@ -413,11 +420,19 @@ class Renderer:
     """
 
     def __init__(self, content_root: Path, repo_root: Path,
-                 content_url: Callable[[str], str | None], source_url: Callable[[str, str], str]):
+                 content_url: Callable[[str], str | None], source_url: Callable[[str, str], str],
+                 *, symlink_free_root: Path | None = None):
         self.content_root = content_root.resolve()
         self.repo_root = repo_root.resolve()
         self.content_url = content_url
         self.source_url = source_url
+        self._symlink_free_root = symlink_free_root
+        self._raw_content_prefix = (
+            str(content_root).rstrip("/") + "/" if symlink_free_root is not None else ""
+        )
+        self._resolved_content_prefix = (
+            str(self.content_root).rstrip("/") + "/" if symlink_free_root is not None else ""
+        )
         self._link_proc = _LinkAndHeading(None, lambda h: h, 0)
         self._md_body = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", _Ext(self._link_proc)])
         self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
@@ -428,6 +443,20 @@ class Renderer:
         bases = self.__dict__.setdefault("_bases", {})
         base = bases.get(where)
         if base is None:
+            sfr = self.__dict__.get("_symlink_free_root")
+            if sfr is not None:
+                s = str(source_file)
+                if ".." not in s:
+                    if s.startswith(self._resolved_content_prefix):
+                        base = bases[where] = source_file.parent
+                        return base
+                    if s.startswith(self._raw_content_prefix):
+                        rel = s[len(self._raw_content_prefix):]
+                        slash = rel.rfind("/")
+                        base = bases[where] = (
+                            self.content_root / rel[:slash] if slash >= 0 else self.content_root
+                        )
+                        return base
             base = bases[where] = _resolved_parent(source_file)
         return base
 

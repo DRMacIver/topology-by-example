@@ -623,10 +623,14 @@ pub fn render_catalogue_problem(
             whole: true,
         });
     }
-    out.push_str("\n\n<header class=\"op-problem-header\">\n  <div class=\"op-badges\">\n    <span class=\"op-pill op-pill-id\">");
+    out.push_str("\n\n");
+    let hdr_start = out.len();
+    out.push_str("<header class=\"op-problem-header\">\n  <div class=\"op-badges\">\n    <span class=\"op-pill op-pill-id\">");
     write_escaped(&mut out, id);
     out.push_str("</span>\n    <span class=\"op-pill op-pill-status op-status-");
-    write_escaped(&mut out, as_str(&get(p, "status")));
+    let status_val = get(p, "status");
+    let status_s = as_str(&status_val);
+    write_escaped(&mut out, status_s);
     out.push_str("\">");
     write_escaped(&mut out, as_str(&get(p, "status_label")));
     out.push_str("</span>\n    <span class=\"op-pill op-pill-tier op-tier-");
@@ -643,7 +647,9 @@ pub fn render_catalogue_problem(
     } else {
         out.push_str("unrated");
     }
-    out.push_str("</span>\n    <a class=\"op-pill op-pill-bounty\" href=\"");
+    out.push_str("</span>\n    ");
+    let hdr_bounty_off = (out.len() - hdr_start) as u32;
+    out.push_str("<a class=\"op-pill op-pill-bounty\" href=\"");
     out.push_str(root);
     out.push_str("problems/faq.html#ratings\">");
     let is_solved = get(p, "is_solved").is_true();
@@ -671,7 +677,26 @@ pub fn render_catalogue_problem(
     write_escaped(&mut out, as_str(&get(p, "provenance_label")));
     out.push_str("</span>\n  </div>\n  <h1>");
     write_notation(&mut out, as_str(&get(p, "title")), tables, lint, host, cache)?;
-    out.push_str("</h1>\n</header>\n\n");
+    out.push_str("</h1>\n</header>");
+    let hdr_end = out.len();
+    if root_clean
+        && !out[hdr_start..hdr_end]
+            .bytes()
+            .any(|b| matches!(b, b'{' | b'%' | b'\r'))
+    {
+        let mut bh = String::with_capacity(root.len() + 25);
+        bh.push_str(root);
+        bh.push_str("problems/faq.html#ratings");
+        regions.push(Region {
+            start: hdr_start,
+            end: hdr_end,
+            links: vec![(bh, hdr_bounty_off)],
+            ids: Vec::new(),
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    }
+    out.push_str("\n\n");
 
     let sol = get(p, "solution");
     if is_not_none(&sol) {
@@ -1016,7 +1041,10 @@ pub fn render_catalogue_problem(
     out.push('\n');
 
     let hist = get(p, "hist");
-    out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  <h2 id=\"history-h\">History and significance</h2>\n  <p>");
+    let hist_start = out.len();
+    out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  ");
+    let hist_h2_off = (out.len() - hist_start) as u32;
+    out.push_str("<h2 id=\"history-h\">History and significance</h2>\n  <p>");
     write_notation(&mut out, as_str(&get(&hist, "origin_summary")), tables, lint, host, cache)?;
     out.push_str("</p>\n  <p>");
     write_notation(&mut out, as_str(&get(&hist, "significance")), tables, lint, host, cache)?;
@@ -1036,7 +1064,22 @@ pub fn render_catalogue_problem(
     if as_str(&get(p, "type_slug")) == "consistency" {
         out.push_str("  <p class=\"op-forcing-note\"><strong>Forcing policy:</strong> Because this is a consistency or independence problem, a non-ZFC resolution should be accompanied by a formalized forcing notion establishing consistency (building on <code>lean/TopologyByExample/Forcing/</code> and/or <code>lean/Textbooks/Halbeisen/</code>).</p>\n");
     }
-    out.push_str("</section>\n\n<section class=\"op-section\" aria-labelledby=\"lean-h\">\n  <h2 id=\"lean-h\">Lean 4 statement to prove</h2>\n  <p class=\"op-lean-meta\">\n    Declaration: <code>");
+    out.push_str("</section>");
+    let hist_end = out.len();
+    if !out[hist_start..hist_end]
+        .bytes()
+        .any(|b| matches!(b, b'{' | b'%' | b'\r'))
+    {
+        regions.push(Region {
+            start: hist_start,
+            end: hist_end,
+            links: Vec::new(),
+            ids: vec![("history-h".to_string(), hist_h2_off)],
+            landmarks: Vec::new(),
+            whole: true,
+        });
+    }
+    out.push_str("\n\n<section class=\"op-section\" aria-labelledby=\"lean-h\">\n  <h2 id=\"lean-h\">Lean 4 statement to prove</h2>\n  <p class=\"op-lean-meta\">\n    Declaration: <code>");
     let lean_name_val = get(p, "lean_name");
     let lean_name = as_str(&lean_name_val);
     write_escaped(&mut out, lean_name);
