@@ -4035,8 +4035,8 @@ the union of an increasing sequence of subsets of `ℝ`, each with the property 
 theorem, in the form proved by Orenshtein and Tsaban (Theorem 2.8), and is recorded as the
 solution of the problem in Update 5 of the arXiv version of Tsaban's survey.
 
-The general statement for increasing unions of subspaces of a `T₁` space is
-`TopologyByExample.SelectionPrinciples.omegaGamma_of_monotone_of_t1`; here it is applied inside
+The general statement for increasing unions of subspaces of any space is
+`TopologyByExample.SelectionPrinciples.OmegaGamma.of_monotone`; here it is applied inside
 the subspace `⋃ n, X n` of `ℝ`, after identifying each `X n` with its copy in that subspace.
 
 ## References
@@ -4070,7 +4070,7 @@ theorem proved : OmegaGammaIncreasingUnion := by
     fun _ _ h => preimage_mono (monotone_nat_of_le_succ hmono h)
   have hunion : ⋃ n, (Subtype.val : (⋃ k, X k) → ℝ) ⁻¹' X n = univ := by
     rw [← preimage_iUnion, Subtype.coe_preimage_self]
-  exact omegaGamma_of_monotone_of_t1 hmono' hunion fun n => omegaGamma_preimage_val n (hX n)
+  exact OmegaGamma.of_monotone hmono' hunion fun n => omegaGamma_preimage_val n (hX n)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4287
 
