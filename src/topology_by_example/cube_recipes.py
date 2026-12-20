@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from .content import parse_expr
-from .finite_sums import EMPTY, HFPP, _moves_clopens, forced_rows, sum_laws
+from .finite_sums import EMPTY, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
 from .profile_seeds import named_rows
 from .recipe_validation import validate_unconditional_recipe
+
+COMPACT_OPEN = "compact-open-homeo-group"
 
 
 def _marker(row):
@@ -26,12 +28,34 @@ def _operator(engine, name):
         raise ValueError(f"no verified transfer for {name}")
 
 
+def _evaluate(engine, named, expr):
+    if isinstance(expr, str):
+        if expr not in named:
+            raise ValueError(f"no unconditional formal carrier for {expr}")
+        return next(forced_rows(engine.theory, [named[expr]])), False, False
+    op, args = expr
+    _operator(engine, op)
+    operands = [_evaluate(engine, named, a)[0] for a in args]
+    row = engine.forced_result_literals(op, *operands, full_sat_backbone=True)
+    if row is None:
+        raise ValueError(f"inconsistent transfer for {expr}")
+    moves = op == "product" and any(_moves_clopens(x) for x in operands)
+    absorbs_double = (op == "product" and operands[0].get("discrete") is True
+                      and operands[0].get("finite") is False)
+    return row, moves, absorbs_double
+
+
 def replay(engine, certificate):
     """Recompute all required signs from named ZFC inputs, without the search index.
 
     With a marker, every change has a supplier avoiding clopen copies
     of the marker. For a connected supplier the changed sign separates
     the two spaces. For a product we can also use a factor moving clopens.
+
+    The compact-open group property is conjunctive on sums of spaces
+    with finitely many clopens and copies of a single space D satisfying
+    D + D ≅ D. See SumGroupAdmissible. An infinite discrete first factor
+    certifies this condition on a product.
     """
     marked = "marker" in certificate
     base = "marker" if marked else "base"
@@ -44,6 +68,10 @@ def replay(engine, certificate):
         raise ValueError("preserved properties must be separate from the changes")
     props = (*certificate["changes"], *preserve)
     laws = sum_laws(engine, props)
+    restricted = COMPACT_OPEN in props and COMPACT_OPEN not in laws
+    if restricted:
+        _operator(engine, "sum")
+        laws[COMPACT_OPEN] = True
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
@@ -51,26 +79,17 @@ def replay(engine, certificate):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
     named = _named(engine)
 
-    def evaluate(expr):
-        if isinstance(expr, str):
-            if expr not in named:
-                raise ValueError(f"no unconditional formal carrier for {expr}")
-            return next(forced_rows(engine.theory, [named[expr]])), False
-        op, args = expr
-        _operator(engine, op)
-        operands = [evaluate(a)[0] for a in args]
-        row = engine.forced_result_literals(op, *operands, full_sat_backbone=True)
-        if row is None:
-            raise ValueError(f"inconsistent transfer for {expr}")
-        moves = op == "product" and any(_moves_clopens(x) for x in operands)
-        return row, moves
-
+    repeated = None
     for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
         expr = parse_expr(recipe)
         validate_unconditional_recipe(engine.content, expr)
-        row, moves = evaluate(expr)
+        row, moves, absorbs_double = _evaluate(engine, named, expr)
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")
+        if restricted and not _finite_clopens(row):
+            if not absorbs_double or (repeated is not None and expr != repeated):
+                raise ValueError(f"missing compact-open sum evidence: {recipe}")
+            repeated = expr
         if marked and not (_marker(row) if change is None else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
         for p, neutral in laws.items():
@@ -132,10 +151,25 @@ def suppliers(engine, expanded):
             yield from apply("open-extension", prefix)
 
 
-def matrix(engine, laws, *, marked, expanded, preserve=None):
+def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None):
     """Keep the first recipe per row with the requested fixed neutral signs."""
+    def eligible():
+        restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
+        if repeat:
+            if not restricted:
+                raise ValueError("a repeated summand needs the compact-open coordinate")
+            expr = parse_expr(repeat)
+            validate_unconditional_recipe(engine.content, expr)
+            row, moves, absorbs_double = _evaluate(engine, _named(engine), expr)
+            if not absorbs_double:
+                raise ValueError("expected a product with an infinite discrete first factor")
+            yield repeat, row, moves
+        for name, row, moves in suppliers(engine, expanded):
+            if not restricted or _finite_clopens(row):
+                yield name, row, moves
+
     labels = {}
-    for name, row, moves in suppliers(engine, expanded):
+    for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
             continue
         if preserve and any(row.get(p) != v for p, v in preserve.items()):

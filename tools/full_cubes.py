@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from topology_by_example.content import load_content
-from topology_by_example.cube_recipes import matrix, replay
+from topology_by_example.cube_recipes import COMPACT_OPEN, matrix, replay
 from topology_by_example.finite_sums import HFPP, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_clauses import irredundant_prefix
@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--marked", action="store_true", help="also switch HFPP")
     parser.add_argument("--require", nargs="+", default=[], help="grow this set of sum properties")
     parser.add_argument("--preserve", nargs="+", default=[], help="hold these sum properties neutral")
+    parser.add_argument("--repeat", help="one product with an infinite discrete first factor "
+                                         "for a compact-open group search")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--restarts", type=int, default=16)
     parser.add_argument("--swaps", type=int, default=100)
@@ -30,7 +32,7 @@ def main():
     parser.add_argument("--samples", type=int, default=64, help="extra random rows per sign")
     parser.add_argument("--defer", type=Path, help="JSON list of property sets to park in the frontier")
     args = parser.parse_args()
-    if args.replay and (args.require or args.preserve or args.marked or args.expanded):
+    if args.replay and (args.require or args.preserve or args.marked or args.expanded or args.repeat):
         parser.error("replay takes its coordinates and recipes from the certificate")
     if args.samples < 0 or (args.defer or args.pairs) and not args.frontier:
         parser.error("samples must be nonnegative and --defer and --pairs require --frontier")
@@ -46,6 +48,10 @@ def main():
             certificate = json.loads(args.replay.read_text())
         else:
             laws = sum_laws(engine, theory.all_props)
+            if COMPACT_OPEN in args.require + args.preserve:
+                laws[COMPACT_OPEN] = True
+            elif args.repeat:
+                parser.error("--repeat needs --require or --preserve compact-open-homeo-group")
             if args.marked:
                 laws = {p: v for p, v in laws.items() if p != HFPP and c.properties[p].lean_invariant}
             if set(args.require + args.preserve) - laws.keys():
@@ -54,7 +60,7 @@ def main():
                 parser.error("a coordinate cannot be both required and preserved")
             preserve = {p: laws.pop(p) for p in dict.fromkeys(args.preserve)}
             rows, labels = matrix(engine, laws, marked=args.marked, expanded=args.expanded,
-                                  preserve=preserve)
+                                  preserve=preserve, repeat=args.repeat)
             pool = Pool(tuple(laws), rows, marked=args.marked)
             cube, visited, complete = pool.search(required=args.require, seed=args.seed,
                                                   restarts=args.restarts, swaps=args.swaps,

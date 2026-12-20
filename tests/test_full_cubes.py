@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_recipes import matrix, replay
+from topology_by_example.cube_recipes import COMPACT_OPEN, matrix, replay
 from topology_by_example.finite_sums import HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
@@ -72,6 +72,17 @@ def test_holding_a_future_coordinate_neutral_filters_even_unknowns(monkeypatch):
     monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
     assert matrix(None, {"a": True}, marked=False, expanded=False,
                   preserve={"b": False}) == (("0",), ("usable",))
+
+
+def test_compact_open_search_needs_a_common_admissible_class(monkeypatch):
+    row = {"empty-space-property": False, COMPACT_OPEN: True}
+    seeds = [("unchecked", row, False), ("connected", row | {"connected": True}, False),
+             ("finite", row | {"finite": True, COMPACT_OPEN: False}, False)]
+    monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
+    assert matrix(None, {COMPACT_OPEN: True}, marked=False, expanded=False) == (
+        ("0", "1"), ("connected", "finite"))
+    with pytest.raises(ValueError, match="compact-open coordinate"):
+        matrix(None, {"a": True}, marked=False, expanded=False, repeat="unused")
 
 
 def theory(*props):
@@ -154,6 +165,13 @@ def test_catalogue_cube_replays(real_content):
         neutral = replay(engine, full)
         assert len(neutral) == 26 and neutral[HFPP]
         assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
+        extended = json.loads((directory / "cube27.json").read_text())
+        assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
+        # The proof requires an infinite discrete *first* factor. The swapped
+        # product has the same signs but lacks this particular evidence.
+        extended["changes"]["finitely-generated-homology"] = "product(real-line,discrete-naturals)"
+        with pytest.raises(ValueError, match="compact-open sum evidence"):
+            replay(engine, extended)
         full["changes"]["weakly-locally-simply-connected"] = "closed-square"
         with pytest.raises(ValueError, match="sign for weakly-locally-simply-connected"):
             replay(engine, full)

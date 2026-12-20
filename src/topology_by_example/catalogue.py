@@ -135,7 +135,10 @@ def finite_sum_claims(c):
     """Bind the selection lemmas to the predicates and construction used in scoring."""
     projection = "TopologyByExample.IndependentProjection."
     for name in ("finiteClopens_of_preconnected", "finiteClopens_of_finite", "finiteClopens_sum",
-                 "finitelyManyOrbits_sum_iff", "compactOpenHomeoGroup_sum_iff"):
+                 "finiteClopens_of_fg", "finiteClopens_of_euler", "finiteClopens_of_noetherian",
+                 "finiteClopens_of_pseudocompact_openComponents", "finitelyManyOrbits_sum_iff",
+                 "compactOpenHomeoGroup_sum_iff", "Admissible.self", "Admissible.sum",
+                 "Admissible.compactOpenHomeoGroup_sum_iff", "discreteProdSum"):
         yield declaration(projection + name)
     hfpp = "TopologyByExample.HomeomorphismFixedPointProperty"
     for side, factor in (("left", "X"), ("right", "Y")):
@@ -157,6 +160,12 @@ def finite_sum_claims(c):
         ("empty-space-property", "IsEmpty X"),
         ("subsingleton", "Subsingleton X"),
         ("finite", "Finite X"),
+        ("discrete", "DiscreteTopology X"),
+        ("finitely-generated-homology", "TopologyByExample.FinitelyGeneratedHomologySpace X"),
+        ("euler-characteristic-zero", "TopologyByExample.EulerCharacteristicZeroSpace X"),
+        ("noetherian", "TopologicalSpace.NoetherianSpace X"),
+        ("pseudocompact", "TopologyByExample.PseudocompactSpace X"),
+        ("open-components", "TopologyByExample.LocalHomotopy.OpenComponents X"),
         ("finitely-many-orbits", "TopologyByExample.FinitelyManyOrbitsSpace X"),
         ("compact-open-homeo-group", "TopologyByExample.CompactOpenHomeoGroup X"),
         ("connected", "PreconnectedSpace X"),
