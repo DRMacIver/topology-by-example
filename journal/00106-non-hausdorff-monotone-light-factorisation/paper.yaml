@@ -1,0 +1,134 @@
+id: TBE-J-00106
+slug: non-hausdorff-monotone-light-factorisation
+title: "Non-Hausdorff Monotone–Light Factorisation, Contact Subspaces, and Countable Dispersion Sets"
+short_title: "Non-Hausdorff monotone–light factorisation"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.3 Astra, and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the Noetherian dispersion and tuple-separation lemmas"
+    bib_role: "contributor"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.MonotoneLight.CountableContacts
+  - TopologyByExample.MonotoneLight.contacts_of_locallyHausdorff
+  - TopologyByExample.MonotoneLight.noetherian_of_contact
+  - TopologyByExample.MonotoneLight.countable_of_contact
+  - TopologyByExample.MonotoneLight.contacts_of_dispersion
+  - TopologyByExample.MonotoneLight.factorization_of_contacts
+  - TopologyByExample.MonotoneLight.factorization_of_dispersion
+  - TopologyByExample.MonotoneLight.factorization_of_locallyHausdorff
+  - TopologyByExample.PolishSpaces.dimAtMostOne_of_compact_pieces
+  - TopologyByExample.MonotoneLight.dimension
+  - TopologyByExample.MonotoneLight.aspherical_of_contacts
+  - TopologyByExample.MonotoneLight.torsionFree_of_contacts
+  - TopologyByExample.MonotoneLight.aspherical_of_dispersion
+  - TopologyByExample.MonotoneLight.torsionFree_of_dispersion
+  - TopologyByExample.MonotoneLight.aspherical_of_locallyHausdorff
+  - TopologyByExample.MonotoneLight.torsionFree_of_locallyHausdorff
+  - TopologyByExample.MonotoneLight.homology_of_contacts
+  - TopologyByExample.MonotoneLight.homology_of_dispersion
+  - TopologyByExample.MonotoneLight.homology_torsionFree
+  - TopologyByExample.MonotoneLight.homology_fg
+  - TopologyByExample.MonotoneLight.acyclic
+  - TopologyByExample.MonotoneLight.homology_of_locallyHausdorff
+  - TopologyByExample.MonotoneLight.locallyHausdorff_homology_torsionFree
+  - TopologyByExample.MonotoneLight.locallyHausdorff_homology_fg
+  - TopologyByExample.MonotoneLight.locallyHausdorff_acyclic
+  - TopologyByExample.MonotoneLight.contacts_of_dimension
+  - TopologyByExample.MonotoneLight.factorization_of_dimension
+  - TopologyByExample.MonotoneLight.aspherical_of_dimension
+  - TopologyByExample.MonotoneLight.torsionFree_of_dimension
+  - TopologyByExample.MonotoneLight.homology_of_dimension
+  - TopologyByExample.MonotoneLight.dimension_homology_torsionFree
+  - TopologyByExample.MonotoneLight.dimension_homology_fg
+  - TopologyByExample.MonotoneLight.dimension_acyclic
+  - TopologyByExample.DispersionCardinality.connected_gdelta
+  - TopologyByExample.DispersionCardinality.gdelta
+  - TopologyByExample.DispersionCardinality.cardinality
+  - TopologyByExample.PiBounds.spread
+  - TopologyByExample.IsTotallyDisconnected.finite_of_noetherianSpace
+  - TopologyByExample.HasCountableDispersionSet.countable_of_noetherianSpace
+  - TopologyByExample.LocallyHausdorffSpace.t1
+  - TopologyByExample.OrbitIntersections.dimension
+  - TopologyByExample.IsPreconnected.subsingleton_setOf_inter_nonempty
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_punctiform_zeroDimensional
+  - TopologyByExample.CurveRank.fg_homology_of_higher
+  - TopologyByExample.LocalHomotopy.separationEquiv
+  - TopologyByExample.KolmogorovQuotient.coveringDimLe_iff
+  - TopologyByExample.KolmogorovQuotient.finiteDimensional_iff
+  - TopologyByExample.KolmogorovQuotient.hasCountableDispersionSet_of
+summary: >-
+  Extends the Eilenberg–Whyburn monotone–light factorisation theorem to
+  non-Hausdorff $T_1$ targets via contact subspaces, Vietoris hyperspaces, and
+  Sierpiński's continuum theorem; establishes covering dimension at most one for
+  $\sigma$-compact regular $T_1$ domains of light maps into $T_1$ spaces with
+  countable dispersion sets, deducing asphericity and one-dimensional integral
+  homology; and proves a continuum cardinality bound for hereditarily Lindelöf
+  spaces with countable dispersion sets without separation axioms.
+abstract: >-
+  We establish a monotone–light factorisation theorem for continuous maps
+  from compact Hausdorff spaces into non-Hausdorff $T_1$ spaces. Call a
+  subset $B$ of a topological space $X$ a finite-contact set if every nonempty
+  finite family of open sets of $X$ meeting $B$ has nonempty common
+  intersection, and say that $X$ has countable compact contacts if every
+  compact finite-contact subset of $X$ is countable. Using compactness of the
+  Vietoris hyperspace together with Sierpiński's continuum theorem, we show
+  that whenever $X$ is $T_1$ with countable compact contacts, every continuous
+  map $f : A \to X$ from a compact Hausdorff space factors as $f = q \circ p$
+  through a compact Hausdorff space $Y$, with $p : A \to Y$ a monotone
+  surjection and $q : Y \to X$ a light map. We verify countable compact
+  contacts for three broad classes of spaces: locally Hausdorff spaces,
+  finite-dimensional $T_1$ spaces, and hereditarily paracompact spaces with a
+  countable dispersion set—where, without any separation axiom, every subset
+  whose points admit no disjoint ambient open neighbourhoods is Noetherian and
+  hence countable. Next, we prove that any $\sigma$-compact regular $T_1$
+  space admitting a light map into a $T_1$ space with a countable dispersion
+  set has covering dimension at most one. Combining this dimension bound with
+  our factorisation theorem and the one-dimensional compact-test criterion of
+  TBE-J-00076 yields asphericity, torsion-free fundamental groups, vanishing
+  higher integral singular homology, and torsion-free integral homology for
+  all $T_1$ spaces with countable compact contacts and a countable dispersion
+  set—and, via the Kolmogorov quotient, for all finite-dimensional $R_0$
+  spaces with a countable dispersion set. Finally, as a companion result
+  requiring no separation axiom, we prove that every point of a hereditarily
+  Lindelöf space belongs to a connected closed $G_\delta$ set, whence every
+  hereditarily Lindelöf totally disconnected space has $G_\delta$ points and
+  every hereditarily Lindelöf space with a countable dispersion set has
+  cardinality at most the continuum $\mathfrak{c}$.
+novelty_note: >-
+  The classical monotone–light factorisation theorem for maps between compact
+  Hausdorff spaces is due independently to Eilenberg (1934) and Whyburn
+  (1934), while the hyperspace framework builds on Michael's (1951) theory of
+  the Vietoris topology and Sierpiński's (1918) theorem on countable closed
+  partitions of continua. Dispersion points originated with Knaster and
+  Kuratowski (1921), and dimension bounds for light maps relate to Hurewicz's
+  (1927) dimension-lowering theory and the countable sum theorems surveyed by
+  Engelking (1989, 1995). The algebraic-topology consequences build on the
+  one-dimensional compact-test theorem of TBE-J-00076, and the companion
+  cardinality bound connects with the countable-spread and $G_\delta$-point
+  cardinal inequalities of Hajnal and Juhász (1967) and Hodel (1984). The
+  present paper unifies non-Hausdorff monotone–light factorisation under the
+  countable compact contacts condition, establishes the Noetherian contact
+  theorem for hereditarily paracompact spaces, proves the dimension-one bound
+  for light maps into spaces with countable dispersion sets, and derives the
+  resulting homotopy, homology, and cardinality theorems. No priority claim is
+  made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00106-v1.0.0.pdf"
