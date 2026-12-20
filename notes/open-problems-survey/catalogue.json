@@ -25733,7 +25733,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), §2, p. 147",
       "axioms_or_forcing_note": "ZFC problem asking whether every stratifiable space lies in Oka's class EM_3 (which implies dim = Ind).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 15 (Gruenhage), §2, p. 147).",
+      "status_notes": "The two formulations of perfect representation in this question and TBE-OP-0368 agree. A stratifiable domain is perfectly normal, so every open set is a cozero set. The existence of such a representation remains open.",
       "rank": 805,
       "id": "TBE-OP-0805"
     },
@@ -45407,7 +45407,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.7.6 (Hausdorff), Sec. 5.7, p. 343",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "A Hausdorff rectifiable space is regular. Thus the assertion is equivalent to TBE-OP-1131, which asks for the same representation under the additional regularity hypothesis.",
       "rank": 1508,
       "id": "TBE-OP-1508"
     },
@@ -50757,7 +50757,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question B4, p. 25",
       "axioms_or_forcing_note": "Balogh proved consistency for locally compact normal spaces from a supercompact cardinal; extension to all k-spaces (quotients of locally compact spaces) is open.",
-      "status_notes": "Open in ZFC + large cardinals.",
+      "status_notes": "In Model 7a the Niemytzki plane over an uncountable Q-set is a first-countable normal Hausdorff space that fails collectionwise normality. First countability makes it a k-space. The requested positive consistency direction remains open.",
       "rank": 1699,
       "id": "TBE-OP-1699"
     },
