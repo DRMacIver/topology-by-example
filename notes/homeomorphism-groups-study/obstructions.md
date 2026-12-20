@@ -50,7 +50,7 @@ one candidate outside the other 68 families.
 | Other uncountable | 756 | 555 | 201 |
 
 The product of the double arrow space with the rationals answers
-TBE-OP-11542. Of the 28 candidates that required this question, one
+TBE-OP-11542. Of the 18 candidates that required this question, one
 was covered by no other question. The product realises precisely that
 profile, `00000011101101001100000`.
 
