@@ -184,6 +184,44 @@ impl SatSolver {
         self.num_vars
     }
 
+    /// Append a disjoint copy of a clean guarded-clause template (`tpl.trail.is_empty()`),
+    /// shifting all variable indices by `self.num_vars`. Returns the `var_offset` used.
+    pub fn append_shifted_template(&mut self, tpl: &SatSolver) -> usize {
+        debug_assert!(tpl.trail.is_empty() && tpl.ok);
+        let var_offset = self.num_vars;
+        let lit_delta = (var_offset as u32) * 2;
+        let lits_base = self.lits.len() as u32;
+        let clause_base = self.starts.len() - 1;
+        let dec_base = self.decision_vars.len() as u32;
+
+        self.num_vars += tpl.num_vars;
+        self.lits.reserve(tpl.lits.len());
+        self.lits.extend(tpl.lits.iter().map(|&l| Lit(l.0 + lit_delta)));
+        self.starts.reserve(tpl.starts.len() - 1);
+        self.starts.extend(tpl.starts[1..].iter().map(|&s| s + lits_base));
+        self.watches.reserve(tpl.watches.len());
+        for ws in &tpl.watches {
+            let mut shifted = Vec::with_capacity(ws.len());
+            shifted.extend(ws.iter().map(|&cid| cid + clause_base));
+            self.watches.push(shifted);
+        }
+        self.assigns.resize(self.num_vars, Val::Unassigned);
+        self.level.resize(self.num_vars, 0);
+        self.reason.resize(self.num_vars, None);
+        self.activity.resize(self.num_vars, 0.0);
+        self.decision_vars.reserve(tpl.decision_vars.len());
+        self.decision_vars.extend(tpl.decision_vars.iter().map(|&v| v + var_offset));
+        self.decision_place.reserve(tpl.decision_place.len());
+        self.decision_place.extend(tpl.decision_place.iter().map(|&p| {
+            if p == u32::MAX {
+                u32::MAX
+            } else {
+                p + dec_base
+            }
+        }));
+        var_offset
+    }
+
     #[inline]
     fn lit_val(&self, lit: Lit) -> Val {
         match (self.assigns[lit.var()], lit.is_neg()) {

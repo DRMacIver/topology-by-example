@@ -296,19 +296,28 @@ fn simulate_consequences(
             .iter()
             .map(|&(pi, pos)| Lit::from_signed(pi, pos))
             .collect();
-        let probe: Vec<usize> = (0..num_props).collect();
-        if let Ok(forced) = sat.forced_literals(&assump, &probe) {
-            let forced_set: HashSet<(usize, bool)> = forced.into_iter().collect();
-            for p in &kb.kb.open_problems {
-                if p.resolved.is_some() || p.necessary_only || p.facts.is_empty() || p.carrier.is_some() {
+        if let Ok(forced) = sat.forced_literals(&assump, &kb.open_problem_probe_vars) {
+            let mut forced_pos = vec![false; num_props];
+            let mut forced_neg = vec![false; num_props];
+            for (pi, val) in forced {
+                if pi < num_props {
+                    if val {
+                        forced_pos[pi] = true;
+                    } else {
+                        forced_neg[pi] = true;
+                    }
+                }
+            }
+            for &(p_idx, necessary_only, ref p_lits) in &kb.unresolved_profile_problems {
+                if necessary_only {
                     continue;
                 }
-                let matched = p.facts.iter().all(|(pid, pos)| {
-                    kb.prop_idx
-                        .get(pid)
-                        .is_some_and(|&pi| forced_set.contains(&(pi, *pos)))
+                let matched = p_lits.iter().all(|lit| {
+                    let v = lit.var();
+                    if lit.is_pos() { forced_pos[v] } else { forced_neg[v] }
                 });
                 if matched {
+                    let p = &kb.kb.open_problems[p_idx];
                     let proved = !p.counterexample;
                     let signed = if proved {
                         p.id.clone()
@@ -340,45 +349,54 @@ fn simulate_consequences(
             .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
             .collect();
         sat.add_clause(excl);
-        // Remember up to 8 recent SAT models: any problem whose literals all hold in a known
-        // model of `sat` is guaranteed SAT without invoking the SAT solver.
-        let mut recent_models: Vec<Vec<u8>> = Vec::with_capacity(8);
-        let mut assump = Vec::with_capacity(16);
-        for (p_idx, p) in kb.kb.open_problems.iter().enumerate() {
-            if p_idx % 32 == 0 && deadline.is_expired() {
+        // Remember up to 64 recent SAT models in transposed u64 bitsets: checking whether ANY
+        // of the 64 models satisfies an open problem's literals is a ~3ns bitwise AND loop.
+        let mut model_pos = vec![0u64; num_props];
+        let mut model_neg = vec![0u64; num_props];
+        let mut all_models_mask = 0u64;
+        let mut model_slot = 0usize;
+        for (k, &(p_idx, _, ref p_lits)) in kb.unresolved_profile_problems.iter().enumerate() {
+            if k % 64 == 0 && deadline.is_expired() {
                 break;
             }
-            if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
-                continue;
-            }
-            assump.clear();
-            let mut ok = true;
-            for (pid, pos) in &p.facts {
-                if let Some(&pi) = kb.prop_idx.get(pid) {
-                    assump.push(Lit::from_signed(pi, *pos));
-                } else {
-                    ok = false;
-                    break;
+            if all_models_mask != 0 {
+                let mut alive = all_models_mask;
+                for &lit in p_lits {
+                    let v = lit.var();
+                    alive &= if lit.is_pos() { model_pos[v] } else { model_neg[v] };
+                    if alive == 0 {
+                        break;
+                    }
+                }
+                if alive != 0 {
+                    continue;
                 }
             }
-            if !ok {
-                continue;
-            }
-            if recent_models
-                .iter()
-                .any(|m| crate::sat::SatSolver::snapshot_satisfies(m, &assump))
-            {
-                continue;
-            }
-            match sat.solve(&assump) {
+            match sat.solve(p_lits) {
                 SolveResult::Sat => {
-                    if recent_models.len() < 8 {
-                        recent_models.push(sat.snapshot_model(num_props));
-                    } else {
-                        recent_models[p_idx & 7] = sat.snapshot_model(num_props);
+                    let bit = 1u64 << (model_slot & 63);
+                    model_slot += 1;
+                    all_models_mask |= bit;
+                    let inv = !bit;
+                    for v in 0..num_props {
+                        match sat.model_value(v) {
+                            Some(true) => {
+                                model_pos[v] |= bit;
+                                model_neg[v] &= inv;
+                            }
+                            Some(false) => {
+                                model_neg[v] |= bit;
+                                model_pos[v] &= inv;
+                            }
+                            None => {
+                                model_pos[v] &= inv;
+                                model_neg[v] &= inv;
+                            }
+                        }
                     }
                 }
                 SolveResult::Unsat(_) => {
+                    let p = &kb.kb.open_problems[p_idx];
                     let proved = p.counterexample;
                     let signed = if proved {
                         p.id.clone()

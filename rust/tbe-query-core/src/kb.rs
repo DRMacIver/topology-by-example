@@ -727,6 +727,10 @@ pub struct KbIndex {
     pub zfc_space0_selectors: Vec<crate::sat::Lit>,
     pub zfc_space0_labels: Vec<crate::env::StoredLabel>,
     pub zfc_space0_sel_map: Vec<u32>,
+    /// Pre-indexed unresolved profile open problems `(open_problem_idx, necessary_only, lits)`.
+    pub unresolved_profile_problems: Vec<(usize, bool, Vec<crate::sat::Lit>)>,
+    /// Distinct property indices referenced by any unresolved profile open problem.
+    pub open_problem_probe_vars: Vec<usize>,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -1481,7 +1485,7 @@ impl KbIndex {
         let mut zfc_space0_selectors: Vec<crate::sat::Lit> = Vec::with_capacity(zfc_imp_count);
         let mut zfc_space0_labels: Vec<crate::env::StoredLabel> = Vec::with_capacity(zfc_imp_count);
         let mut zfc_space0_sel_map: Vec<u32> =
-            vec![u32::MAX; num_props_sat + num_conds_sat + zfc_imp_count + 4];
+            vec![u32::MAX; num_props_sat + num_conds_sat + zfc_imp_count];
         let mut s0_src: Vec<crate::sat::Lit> = Vec::with_capacity(8);
         let mut s0_buf: Vec<crate::sat::Lit> = Vec::with_capacity(9);
         for (ci, cimp) in compiled_implications.iter().enumerate() {
@@ -1508,6 +1512,35 @@ impl KbIndex {
             }
             zfc_space0_sel_map[v] = idx;
         }
+
+        let mut unresolved_profile_problems = Vec::new();
+        let mut open_prop_seen = vec![false; num_props];
+        for (p_idx, p) in kb.open_problems.iter().enumerate() {
+            if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
+                continue;
+            }
+            let mut lits = Vec::with_capacity(p.facts.len());
+            let mut ok = true;
+            for (pid, pos) in &p.facts {
+                if let Some(&pi) = prop_idx.get(pid) {
+                    lits.push(crate::sat::Lit::from_signed(pi, *pos));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                for &lit in &lits {
+                    open_prop_seen[lit.var()] = true;
+                }
+                unresolved_profile_problems.push((p_idx, p.necessary_only, lits));
+            }
+        }
+        let open_problem_probe_vars: Vec<usize> = open_prop_seen
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &used)| used.then_some(i))
+            .collect();
 
         let mut idx = Self {
             closure_memo: ClosureMemo::default(),
@@ -1551,6 +1584,8 @@ impl KbIndex {
             zfc_space0_selectors,
             zfc_space0_labels,
             zfc_space0_sel_map,
+            unresolved_profile_problems,
+            open_problem_probe_vars,
         };
         let empty_ax: std::collections::HashSet<String> = std::collections::HashSet::new();
         let empty_p = vec![0u64; idx.prop_words];

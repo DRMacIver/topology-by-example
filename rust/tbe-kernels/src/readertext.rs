@@ -173,7 +173,7 @@ fn findings_with_buf(
     html: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    all_ascii_names: bool,
+    has_non_ascii_names: bool,
     min_len: usize,
     text: &mut String,
 ) -> Option<Findings> {
@@ -187,59 +187,67 @@ fn findings_with_buf(
     let mut found: Vec<String> = Vec::new();
     let tb = text.as_bytes();
     if !names.is_empty() {
-        if all_ascii_names {
-            // Fast byte-level scan: since every target name is pure ASCII, any word containing
-            // a non-ASCII byte (b >= 0x80) can still split words accurately if we check whether
-            // a non-ASCII char is a word_char, and skip the whole word if it contains non-ASCII.
-            let len = tb.len();
-            let mut i = 0;
+        // Single-pass byte-level word scan: tracks `.`, CamelCase/UpperDigit trigger, and non-ASCII
+        // inline so 99.9% of words skip `trim_matches`, `has_ident_trigger`, and hash lookups.
+        let len = tb.len();
+        let mut i = 0;
+        while i < len {
             while i < len {
-                // Skip non-word bytes
-                while i < len {
-                    let b = tb[i];
-                    if b < 128 {
-                        if is_ascii_word_byte(b) {
-                            break;
-                        }
-                        i += 1;
-                    } else {
-                        let c = text[i..].chars().next().unwrap();
-                        if word_char(c) {
-                            break;
-                        }
-                        i += c.len_utf8();
+                let b = tb[i];
+                if b < 128 {
+                    if is_ascii_word_byte(b) {
+                        break;
                     }
-                }
-                let start = i;
-                let mut has_non_ascii = false;
-                while i < len {
-                    let b = tb[i];
-                    if b < 128 {
-                        if !is_ascii_word_byte(b) {
-                            break;
-                        }
-                        i += 1;
-                    } else {
-                        let c = text[i..].chars().next().unwrap();
-                        if !word_char(c) {
-                            break;
-                        }
-                        has_non_ascii = true;
-                        i += c.len_utf8();
+                    i += 1;
+                } else {
+                    let c = text[i..].chars().next().unwrap();
+                    if word_char(c) {
+                        break;
                     }
-                }
-                if !has_non_ascii && i - start >= min_len {
-                    let w = text[start..i].trim_matches('.');
-                    if w.len() >= min_len && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
-                        found.push(w.to_string());
-                    }
+                    i += c.len_utf8();
                 }
             }
-        } else {
-            for raw in text.split(|c| !word_char(c)) {
-                if raw.len() >= min_len {
-                    let w = raw.trim_matches('.');
-                    if w.len() >= min_len && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
+            let start = i;
+            let mut has_non_ascii = false;
+            let mut has_dot = false;
+            let mut has_trigger = false;
+            let mut prev = 0u8;
+            while i < len {
+                let b = tb[i];
+                if b < 128 {
+                    if !is_ascii_word_byte(b) {
+                        break;
+                    }
+                    if b == b'.' {
+                        has_dot = true;
+                    } else if (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
+                        || (prev.is_ascii_uppercase() && b.is_ascii_digit())
+                    {
+                        has_trigger = true;
+                    }
+                    prev = b;
+                    i += 1;
+                } else {
+                    let c = text[i..].chars().next().unwrap();
+                    if !word_char(c) {
+                        break;
+                    }
+                    has_non_ascii = true;
+                    prev = 0;
+                    i += c.len_utf8();
+                }
+            }
+            if i - start >= min_len && (!has_non_ascii || has_non_ascii_names) {
+                if !all_triggered || has_trigger || has_dot {
+                    let w = if has_dot {
+                        text[start..i].trim_matches('.')
+                    } else {
+                        &text[start..i]
+                    };
+                    if w.len() >= min_len
+                        && (!all_triggered || has_trigger || memchr::memchr(b'.', w.as_bytes()).is_some())
+                        && names.contains(w)
+                    {
                         found.push(w.to_string());
                     }
                 }
@@ -258,17 +266,17 @@ fn findings_with_buf(
 /// What the page shows of Lean: None for a page without the main element.
 pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
-    let all_ascii_names = names.iter().all(|n| n.is_ascii());
+    let has_non_ascii_names = names.iter().any(|n| !n.is_ascii());
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
     let mut buf = String::new();
-    findings_with_buf(html, names, all_triggered, all_ascii_names, min_len, &mut buf)
+    findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &mut buf)
 }
 
 /// [`findings`] of each file, read in parallel (fork-safe scoped threads with dynamic
 /// work-stealing so large space pages balance evenly with small theorem pages).
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
-    let all_ascii_names = names.iter().all(|n| n.is_ascii());
+    let has_non_ascii_names = names.iter().any(|n| !n.is_ascii());
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
     let nthreads = crate::par::thread_count(paths.len(), 0, 16);
     if nthreads <= 1 {
@@ -280,7 +288,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
             let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
             std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
             let html = std::str::from_utf8(&html_buf).map_err(|e| format!("{p}: {e}"))?;
-            out.push(findings_with_buf(html, names, all_triggered, all_ascii_names, min_len, &mut buf));
+            out.push(findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &mut buf));
         }
         return Ok(out);
     }
@@ -309,7 +317,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
                                 .map_err(|e| format!("{p}: {e}"))?;
                             local.push((
                                 start + idx,
-                                findings_with_buf(html, names, all_triggered, all_ascii_names, min_len, &mut buf),
+                                findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &mut buf),
                             ));
                         }
                     }

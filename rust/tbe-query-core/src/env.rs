@@ -389,6 +389,7 @@ impl DpllEnv {
         let sid = self.spaces.len();
         let sat_base = self.sat.num_vars();
         let use_zfc_space0_template = sid == 0 && sat_base == 0 && self.selectors.is_empty();
+        let mut shifted_zfc_selectors: Option<Vec<Lit>> = None;
         if use_zfc_space0_template {
             // Fast path: clone the pre-built ZFC space-0 implication SAT solver instead of
             // inserting ~9,000 guarded clauses one by one.
@@ -396,7 +397,37 @@ impl DpllEnv {
             self.selector_labels = kb.zfc_space0_labels.clone();
             self.sel_var_to_idx = kb.zfc_space0_sel_map.clone();
         } else {
-            self.sat.ensure_vars(sat_base + self.num_props + self.num_conds);
+            // Fast path for spaces sid >= 1 too: append a shifted copy of the pre-built ZFC
+            // space-0 implication template instead of inserting ~9,000 guarded clauses one by one.
+            self.sat.append_shifted_template(&kb.zfc_space0_sat);
+            let label_base = self.selector_labels.len() as u32;
+            self.selector_labels.reserve(kb.zfc_space0_labels.len());
+            for lbl in &kb.zfc_space0_labels {
+                match lbl {
+                    StoredLabel::Implication { imp_idx, .. } => {
+                        self.selector_labels.push(StoredLabel::Implication {
+                            space: sid,
+                            imp_idx: *imp_idx,
+                        });
+                    }
+                    other => self.selector_labels.push(other.clone()),
+                }
+            }
+            self.sel_var_to_idx.resize(sat_base, u32::MAX);
+            self.sel_var_to_idx.reserve(kb.zfc_space0_sel_map.len());
+            self.sel_var_to_idx.extend(kb.zfc_space0_sel_map.iter().map(|&idx| {
+                if idx == u32::MAX {
+                    u32::MAX
+                } else {
+                    label_base + idx
+                }
+            }));
+            shifted_zfc_selectors = Some(
+                kb.zfc_space0_selectors
+                    .iter()
+                    .map(|&l| Lit::from_signed(l.var() + sat_base, l.is_pos()))
+                    .collect(),
+            );
         }
 
         let named_id = match expr {
@@ -527,43 +558,21 @@ impl DpllEnv {
         }
 
         // 2. Wire all single-space implications valid in `self.axioms` (pre-compiled, zero String/Arc clones!).
+        // ZFC implications are already in `self.sat` / `self.selector_labels` from the template;
+        // append their selectors after the space's own facts so unit propagation still sees
+        // direct facts first, then wire only active axiom-gated implications.
         if use_zfc_space0_template {
-            // Space 0's ZFC implications are already in `self.sat` / `self.selector_labels`;
-            // append their selectors after Space 0's own facts so unit propagation still sees
-            // direct facts first, then wire only active axiom-gated implications.
             self.selectors.extend_from_slice(&kb.zfc_space0_selectors);
-            if !self.axioms.is_empty() && !kb.compiled_axiom_implications.is_empty() {
-                let mut src_buf: Vec<Lit> = Vec::with_capacity(8);
-                let mut scratch: Vec<Lit> = Vec::with_capacity(9);
-                self.sat.reserve_vars(kb.compiled_axiom_implications.len());
-                for &ci in &kb.compiled_axiom_implications {
-                    let cimp = &kb.compiled_implications[ci];
-                    if !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
-                        continue;
-                    }
-                    src_buf.clear();
-                    src_buf.extend(cimp.clause.iter().map(|&(off, pos)| {
-                        Lit::from_signed(sat_base + off, pos)
-                    }));
-                    self.add_labelled_buf(
-                        &src_buf,
-                        &mut scratch,
-                        ClauseLabel::Implication {
-                            space: sid,
-                            imp_idx: cimp.imp_idx,
-                        },
-                    );
-                }
-            }
-        } else {
-            let n_imp = kb.compiled_implications.len();
-            self.selectors.reserve(n_imp);
-            self.selector_labels.reserve(n_imp);
-            self.sat.reserve_vars(n_imp);
+        } else if let Some(sels) = shifted_zfc_selectors {
+            self.selectors.extend(sels);
+        }
+        if !self.axioms.is_empty() && !kb.compiled_axiom_implications.is_empty() {
             let mut src_buf: Vec<Lit> = Vec::with_capacity(8);
             let mut scratch: Vec<Lit> = Vec::with_capacity(9);
-            for cimp in &kb.compiled_implications {
-                if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
+            self.sat.reserve_vars(kb.compiled_axiom_implications.len());
+            for &ci in &kb.compiled_axiom_implications {
+                let cimp = &kb.compiled_implications[ci];
+                if !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
                     continue;
                 }
                 src_buf.clear();

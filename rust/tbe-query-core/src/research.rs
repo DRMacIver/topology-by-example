@@ -587,6 +587,155 @@ fn propagate_single_space_bits_uncached(
     !has_contradiction(pos, neg)
 }
 
+/// Incrementally propagate starting from already-seeded `work_lits` (plus any newly implied
+/// conditions), without re-seeding already-closed ZFC bits.
+fn propagate_single_space_delta(
+    kb: &KbIndex,
+    pos: &mut [u64],
+    neg: &mut [u64],
+    conds: &mut u64,
+    axioms: &HashSet<String>,
+    mut work_lits: Vec<usize>,
+) -> bool {
+    let num_props = kb.kb.properties.len();
+    let mut work_conds: Vec<usize> = Vec::new();
+    let check_imp = |cidx: usize,
+                     pos: &mut [u64],
+                     neg: &mut [u64],
+                     conds: &u64,
+                     work_lits: &mut Vec<usize>|
+     -> bool {
+        let ci_imp = &kb.compiled_implications[cidx];
+        if !ci_imp.axioms.is_empty() && !ci_imp.axioms.iter().all(|a| axioms.contains(a)) {
+            return true;
+        }
+        if !ci_imp.has_conditions {
+            let mut false_count = 0usize;
+            let mut unknown_lit: Option<(usize, bool)> = None;
+            for &(pi, ppos) in &ci_imp.hyps {
+                let holds = if ppos { has_bit(pos, pi) } else { has_bit(neg, pi) };
+                let falsified = if ppos { has_bit(neg, pi) } else { has_bit(pos, pi) };
+                if falsified {
+                    return true;
+                } else if holds {
+                    false_count += 1;
+                } else {
+                    unknown_lit = Some((pi, !ppos));
+                }
+            }
+            let total = ci_imp.hyps.len() + usize::from(ci_imp.concl.is_some());
+            if let Some((cpi, cpos)) = ci_imp.concl {
+                let holds = if cpos { has_bit(pos, cpi) } else { has_bit(neg, cpi) };
+                let falsified = if cpos { has_bit(neg, cpi) } else { has_bit(pos, cpi) };
+                if holds {
+                    return true;
+                } else if falsified {
+                    false_count += 1;
+                } else {
+                    unknown_lit = Some((cpi, cpos));
+                }
+            }
+            if false_count == total {
+                return false;
+            }
+            if false_count + 1 == total {
+                if let Some((upi, upos)) = unknown_lit {
+                    let opp = if upos { has_bit(neg, upi) } else { has_bit(pos, upi) };
+                    if opp {
+                        return false;
+                    }
+                    let added = if upos { set_bit(pos, upi) } else { set_bit(neg, upi) };
+                    if added {
+                        work_lits.push(upi * 2 + usize::from(upos));
+                    }
+                }
+            }
+            true
+        } else {
+            let mut false_count = 0usize;
+            let mut unknown_lit: Option<(usize, bool)> = None;
+            let total = ci_imp.clause.len();
+            for &(off, lpos) in &ci_imp.clause {
+                if off >= num_props {
+                    let ci = off - num_props;
+                    if ci < 64 && (*conds & (1u64 << ci)) != 0 {
+                        false_count += 1;
+                    } else {
+                        return true;
+                    }
+                } else {
+                    let holds = if lpos { has_bit(pos, off) } else { has_bit(neg, off) };
+                    let falsified = if lpos { has_bit(neg, off) } else { has_bit(pos, off) };
+                    if holds {
+                        return true;
+                    } else if falsified {
+                        false_count += 1;
+                    } else {
+                        unknown_lit = Some((off, lpos));
+                    }
+                }
+            }
+            if false_count == total {
+                return false;
+            }
+            if false_count + 1 == total {
+                if let Some((upi, upos)) = unknown_lit {
+                    let opp = if upos { has_bit(neg, upi) } else { has_bit(pos, upi) };
+                    if opp {
+                        return false;
+                    }
+                    let added = if upos { set_bit(pos, upi) } else { set_bit(neg, upi) };
+                    if added {
+                        work_lits.push(upi * 2 + usize::from(upos));
+                    }
+                }
+            }
+            true
+        }
+    };
+
+    for &cidx in &kb.compiled_axiom_implications {
+        if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
+            return false;
+        }
+    }
+    if work_lits.is_empty() {
+        return !has_contradiction(pos, neg);
+    }
+
+    let mut head_l = 0usize;
+    let mut head_c = 0usize;
+    while head_l < work_lits.len() || head_c < work_conds.len() {
+        while head_l < work_lits.len() {
+            let lit = work_lits[head_l];
+            head_l += 1;
+            for &ci in &kb.cond_by_lit[lit] {
+                if ci < 64 && (*conds & (1u64 << ci)) == 0 {
+                    *conds |= 1u64 << ci;
+                    work_conds.push(ci);
+                }
+            }
+            for &cidx in &kb.imp_by_falsified_lit[lit] {
+                if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
+                    return false;
+                }
+            }
+        }
+        while head_c < work_conds.len() {
+            let ci = work_conds[head_c];
+            head_c += 1;
+            if let Some(imps) = kb.imp_by_cond.get(ci) {
+                for &cidx in imps {
+                    if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+    !has_contradiction(pos, neg)
+}
+
 /// Get a named space's `(pos_bits, neg_bits, cond_bits)` under `axioms` (overlaying any active
 /// `independent_cases` and propagating axiom-gated implications when needed).
 pub fn space_bits_under_axioms(
@@ -598,25 +747,29 @@ pub fn space_bits_under_axioms(
     let mut neg = kb.space_neg_bits[si].clone();
     let mut conds = kb.space_cond_bits[si];
     if !axioms.is_empty() {
-        let mut changed = false;
+        let mut work_lits: Vec<usize> = Vec::new();
         for ic in &kb.kb.spaces[si].independent_cases {
             if !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)) {
                 if let Some(&pi) = kb.prop_idx.get(&ic.property) {
-                    if ic.value {
-                        changed |= set_bit(&mut pos, pi);
+                    let added = if ic.value {
+                        set_bit(&mut pos, pi)
                     } else {
-                        changed |= set_bit(&mut neg, pi);
+                        set_bit(&mut neg, pi)
+                    };
+                    if added {
+                        work_lits.push(pi * 2 + usize::from(ic.value));
                     }
                 }
             }
         }
-        // Also propagate if any axiom-gated implication exists
-        let has_ax_imp = kb
-            .compiled_implications
-            .iter()
-            .any(|imp| !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a)));
-        if changed || has_ax_imp {
-            let _ = propagate_single_space_bits(kb, &mut pos, &mut neg, &mut conds, axioms);
+        let has_ax_imp = kb.compiled_axiom_implications.iter().any(|&cidx| {
+            kb.compiled_implications[cidx]
+                .axioms
+                .iter()
+                .all(|a| axioms.contains(a))
+        });
+        if !work_lits.is_empty() || has_ax_imp {
+            let _ = propagate_single_space_delta(kb, &mut pos, &mut neg, &mut conds, axioms, work_lits);
         }
     }
     (pos, neg, conds)
