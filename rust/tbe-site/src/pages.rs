@@ -459,6 +459,11 @@ impl Renderer {
         self.shared.tables.chars.read().unwrap().contains_key(&c)
     }
 
+    /// The MathJax configuration for this build.
+    pub fn mathjax(&self) -> &MathJax {
+        &self.mathjax
+    }
+
     /// Add to the view strings: the next numbers are theirs.
     pub fn add_strings(&self, strings: Vec<String>) {
         self.shared.strings.write().unwrap().extend(strings);

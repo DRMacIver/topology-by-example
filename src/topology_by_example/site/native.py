@@ -335,6 +335,16 @@ def live_html(site: Site, path: str, template: str, context: dict[str, Any]) -> 
     return live_renderer(site).render_live(path, template, {"root": root, "page_path": path, **context}, SiteError)
 
 
+def write_live_page(site: Site, path: str, template: str, context: dict[str, Any], out: Path,
+                    resources: bool, force_math: bool) -> PageScan | None:
+    """Render, apply MathJax, write to ``out / path``, and scan a live page in one Rust call."""
+    root = "../" * path.count("/")
+    scan = live_renderer(site).write_live(
+        path, template, {"root": root, "page_path": path, **context}, out, resources, force_math, SiteError
+    )
+    return None if scan is None else PageScan.of(native_page(scan))
+
+
 def live_renderer(site: Site) -> Any:
     """The native renderer, with the environment of the templates that read the builder."""
     renderer = view_renderer(site)

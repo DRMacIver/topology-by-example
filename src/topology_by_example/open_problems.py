@@ -1381,60 +1381,116 @@ def _build_catalogue(
     domain_labels: dict[str, str] = {}
 
     for pid, raw in raw_by_id.items():
-        try:
-            validate_difficulty(raw)
-        except ValueError as exc:
-            raise ValueError(f"{pid}: {exc}") from exc
+        level = raw.get("difficulty", "unknown")
+        reason = raw.get("difficulty_reason", "")
+        if type(level) is not str or level not in DIFFICULTY_DESCRIPTIONS:
+            raise ValueError(f"{pid}: invalid difficulty {level!r}")
+        if type(reason) is not str:
+            raise ValueError(f"{pid}: difficulty_reason must be text")
+        reason_s = reason.strip()
+        notes_raw = raw.get("status_notes")
+        notes_s = notes_raw.strip() if type(notes_raw) is str else (str(notes_raw).strip() if notes_raw else "")
+        if level != "unknown" and not (reason_s or notes_s):
+            raise ValueError(f"{pid}: rated problems need a difficulty_reason or supporting status_notes")
         slug = pid.lower()
-        dom = str(raw["domain"]).strip()
-        dom_label = str(raw.get("domain_label") or dom).strip()
+        dom_raw = raw["domain"]
+        dom = dom_raw.strip() if type(dom_raw) is str else str(dom_raw).strip()
+        dl_raw = raw.get("domain_label")
+        dom_label = dl_raw.strip() if type(dl_raw) is str and dl_raw else (str(dl_raw).strip() if dl_raw else dom)
         domain_labels[dom] = dom_label
         state = own_state.get(pid, "open")
-        merge: dict[str, Any] = {}
+        title_raw = raw["title"]
+        wave_raw = raw.get("wave")
+        prov_raw = raw.get("provenance")
+        ltype_raw = raw.get("logical_type")
+        tier_raw = raw.get("tier")
+        prose_raw = raw.get("statement_prose")
+        src_raw = raw.get("source_id")
+        loc_raw = raw.get("locator")
+        axn_raw = raw.get("axioms_or_forcing_note")
+        ln_raw = raw["lean_name"]
+        lm_raw = raw["lean_module"]
+        lf_raw = raw["lean_file"]
+        lit_raw = raw.get("literature_search")
+        fu_raw = raw.get("follow_up_to")
+        sa_raw = raw.get("standing_assumptions")
+        oa_raw = raw.get("origin_authors")
+        bounty_raw = raw.get("bounty")
         if state == "merged":
             survivor, parity = survivors[pid]
-            surv_awards = awards_by_id.get(survivor, [])
-            merge = dict(
+            surv_awards = awards_by_id.get(survivor, ())
+            entry = OpenProblemEntry(
+                id=pid,
+                rank=int(raw["rank"]),
+                slug=slug,
+                title=title_raw.strip() if type(title_raw) is str else str(title_raw).strip(),
+                domain=dom,
+                domain_label=dom_label,
+                wave=wave_raw.strip() if type(wave_raw) is str else (str(wave_raw).strip() if wave_raw else ""),
+                provenance=prov_raw.strip() if type(prov_raw) is str and prov_raw else (str(prov_raw).strip() if prov_raw else "literature"),
+                logical_type=ltype_raw.strip() if type(ltype_raw) is str and ltype_raw else (str(ltype_raw).strip() if ltype_raw else "Type A (ZFC)"),
+                importance_score=int(raw["importance_score"]),
+                tier=tier_raw.strip() if type(tier_raw) is str and tier_raw else (str(tier_raw).strip() if tier_raw else "B"),
+                statement_prose=prose_raw.strip() if type(prose_raw) is str else (str(prose_raw).strip() if prose_raw else ""),
+                standing_assumptions=tuple(x if type(x) is str else str(x) for x in sa_raw) if sa_raw else (),
+                origin_authors=tuple(x if type(x) is str else str(x) for x in oa_raw) if oa_raw else (),
+                source_id=src_raw.strip() if type(src_raw) is str else (str(src_raw).strip() if src_raw else ""),
+                locator=loc_raw.strip() if type(loc_raw) is str else (str(loc_raw).strip() if loc_raw else ""),
+                axioms_or_forcing_note=axn_raw.strip() if type(axn_raw) is str else (str(axn_raw).strip() if axn_raw else ""),
+                status_notes=notes_s,
+                lean_name=ln_raw.strip() if type(ln_raw) is str else str(ln_raw).strip(),
+                lean_module=lm_raw.strip() if type(lm_raw) is str else str(lm_raw).strip(),
+                lean_file=lf_raw.strip() if type(lf_raw) is str else str(lf_raw).strip(),
+                lean_line=int(raw["lean_line"]),
+                literature_search=lit_raw.strip() if type(lit_raw) is str else (str(lit_raw).strip() if lit_raw else ""),
+                follow_up_to=fu_raw.strip() if type(fu_raw) is str else (str(fu_raw).strip() if fu_raw else ""),
+                awards=tuple(awards_by_id.get(pid, ())),
+                difficulty=level,
+                difficulty_reason=reason_s,
+                bounty_override=int(bounty_raw) if bounty_raw is not None else None,
+                legacy_points=legacy.get(pid),
+                state=state,
+                model_question=model_questions.get(pid, ""),
                 merged_into=edges[pid][0],
                 survivor=survivor,
                 merge_negated=parity,
                 survivor_state=own_state.get(survivor, "open"),
                 survivor_sides=tuple(_flip(a.side, parity) for a in surv_awards if not a.is_equivalence),
             )
-        entry = OpenProblemEntry(
-            id=pid,
-            rank=int(raw["rank"]),
-            slug=slug,
-            title=str(raw["title"]).strip(),
-            domain=dom,
-            domain_label=dom_label,
-            wave=str(raw.get("wave") or "").strip(),
-            provenance=str(raw.get("provenance") or "literature").strip(),
-            logical_type=str(raw.get("logical_type") or "Type A (ZFC)").strip(),
-            importance_score=int(raw["importance_score"]),
-            tier=str(raw.get("tier") or "B").strip(),
-            statement_prose=str(raw.get("statement_prose") or "").strip(),
-            standing_assumptions=tuple(str(x) for x in (raw.get("standing_assumptions") or ())),
-            origin_authors=tuple(str(x) for x in (raw.get("origin_authors") or ())),
-            source_id=str(raw.get("source_id") or "").strip(),
-            locator=str(raw.get("locator") or "").strip(),
-            axioms_or_forcing_note=str(raw.get("axioms_or_forcing_note") or "").strip(),
-            status_notes=str(raw.get("status_notes") or "").strip(),
-            lean_name=str(raw["lean_name"]).strip(),
-            lean_module=str(raw["lean_module"]).strip(),
-            lean_file=str(raw["lean_file"]).strip(),
-            lean_line=int(raw["lean_line"]),
-            literature_search=str(raw.get("literature_search") or "").strip(),
-            follow_up_to=str(raw.get("follow_up_to") or "").strip(),
-            awards=tuple(awards_by_id.get(pid, ())),
-            difficulty=raw.get("difficulty", "unknown"),
-            difficulty_reason=raw.get("difficulty_reason", "").strip(),
-            bounty_override=int(raw["bounty"]) if raw.get("bounty") is not None else None,
-            legacy_points=legacy.get(pid),
-            state=state,
-            model_question=model_questions.get(pid, ""),
-            **merge,
-        )
+        else:
+            entry = OpenProblemEntry(
+                id=pid,
+                rank=int(raw["rank"]),
+                slug=slug,
+                title=title_raw.strip() if type(title_raw) is str else str(title_raw).strip(),
+                domain=dom,
+                domain_label=dom_label,
+                wave=wave_raw.strip() if type(wave_raw) is str else (str(wave_raw).strip() if wave_raw else ""),
+                provenance=prov_raw.strip() if type(prov_raw) is str and prov_raw else (str(prov_raw).strip() if prov_raw else "literature"),
+                logical_type=ltype_raw.strip() if type(ltype_raw) is str and ltype_raw else (str(ltype_raw).strip() if ltype_raw else "Type A (ZFC)"),
+                importance_score=int(raw["importance_score"]),
+                tier=tier_raw.strip() if type(tier_raw) is str and tier_raw else (str(tier_raw).strip() if tier_raw else "B"),
+                statement_prose=prose_raw.strip() if type(prose_raw) is str else (str(prose_raw).strip() if prose_raw else ""),
+                standing_assumptions=tuple(x if type(x) is str else str(x) for x in sa_raw) if sa_raw else (),
+                origin_authors=tuple(x if type(x) is str else str(x) for x in oa_raw) if oa_raw else (),
+                source_id=src_raw.strip() if type(src_raw) is str else (str(src_raw).strip() if src_raw else ""),
+                locator=loc_raw.strip() if type(loc_raw) is str else (str(loc_raw).strip() if loc_raw else ""),
+                axioms_or_forcing_note=axn_raw.strip() if type(axn_raw) is str else (str(axn_raw).strip() if axn_raw else ""),
+                status_notes=notes_s,
+                lean_name=ln_raw.strip() if type(ln_raw) is str else str(ln_raw).strip(),
+                lean_module=lm_raw.strip() if type(lm_raw) is str else str(lm_raw).strip(),
+                lean_file=lf_raw.strip() if type(lf_raw) is str else str(lf_raw).strip(),
+                lean_line=int(raw["lean_line"]),
+                literature_search=lit_raw.strip() if type(lit_raw) is str else (str(lit_raw).strip() if lit_raw else ""),
+                follow_up_to=fu_raw.strip() if type(fu_raw) is str else (str(fu_raw).strip() if fu_raw else ""),
+                awards=tuple(awards_by_id.get(pid, ())),
+                difficulty=level,
+                difficulty_reason=reason_s,
+                bounty_override=int(bounty_raw) if bounty_raw is not None else None,
+                legacy_points=legacy.get(pid),
+                state=state,
+                model_question=model_questions.get(pid, ""),
+            )
         entries.append(entry)
         by_id[pid] = entry
         by_slug[slug] = entry

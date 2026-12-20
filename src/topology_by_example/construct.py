@@ -97,7 +97,7 @@ def _cached_read_bytes(path: Path) -> bytes:
 
 
 _PKG_DIR = str(Path(__file__).parent)
-_PKG_PY_DIGEST_CACHE: tuple[tuple[tuple[str, int, int, int], ...], bytes] | None = None
+_PKG_PY_DIGEST_CACHE: tuple[Any, bytes] | None = None
 _CONDITION_TRANSFERS_BYTES = json.dumps(
     sorted((cid, op, rule) for (cid, op), rule in CONDITION_TRANSFERS.items())
 ).encode()
@@ -125,9 +125,20 @@ def _pkg_py_digest() -> bytes:
     return out
 
 
+try:
+    from ._query import json_dumps as _NATIVE_JSON_DUMPS
+except ImportError:
+    _NATIVE_JSON_DUMPS = None
+
+
 def fingerprint(content):
     """Conservatively invalidate on content or evaluator/search implementation changes."""
-    digest = hashlib.sha256(json.dumps(_jsonable(content), sort_keys=True).encode())
+    jc = _jsonable(content)
+    dumped = (_NATIVE_JSON_DUMPS(jc, sort_keys=True, ensure_ascii=True, compact=False, script=False)
+              if _NATIVE_JSON_DUMPS is not None else None)
+    if dumped is None:
+        dumped = json.dumps(jc, sort_keys=True)
+    digest = hashlib.sha256(dumped.encode())
     digest.update(json.dumps({name: list(getattr(content, name))
                               for name in ('properties', 'theorems', 'operators', 'axioms',
                                            'spaces', 'conditions', 'families')}).encode())

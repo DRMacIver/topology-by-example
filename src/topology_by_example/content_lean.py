@@ -49,7 +49,7 @@ def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
     return list(listed)
 
 
-def _list_hand_written_modules(lean_dir: Path) -> list[str]:
+def _list_hand_written_modules_tuple(lean_dir: Path) -> tuple[str, ...]:
     import os
     import time
 
@@ -64,7 +64,7 @@ def _list_hand_written_modules(lean_dir: Path) -> list[str]:
         # changed.
         try:
             if all(os.stat(dirpath).st_mtime_ns == mtime for dirpath, mtime in cached[1]):
-                return list(cached[2])
+                return cached[2]
         except OSError:
             pass
     # A directory can change twice within one filesystem timestamp tick. Only
@@ -95,11 +95,16 @@ def _list_hand_written_modules(lean_dir: Path) -> list[str]:
             todo.extend(sorted(inner, reverse=True))
         files.sort()
         out.extend(files)
+    res = tuple(out)
     if all(mtime < cache_before for _, mtime in dir_mtimes):
-        _HW_MODULES_CACHE[root] = (present, tuple(dir_mtimes), tuple(out))
+        _HW_MODULES_CACHE[root] = (present, tuple(dir_mtimes), res)
     else:
         _HW_MODULES_CACHE.pop(root, None)
-    return out
+    return res
+
+
+def _list_hand_written_modules(lean_dir: Path) -> list[str]:
+    return list(_list_hand_written_modules_tuple(lean_dir))
 
 
 def kb_reference() -> bool:
@@ -114,6 +119,8 @@ def kb_reference() -> bool:
 #: the Rust-held index of each library asked for (:func:`native_index`), by its directory and
 #: modules
 _NATIVE_INDEXES: dict[tuple[Path, tuple[str, ...]], Any] = {}
+#: fast-path cache keyed by (resolved root, id(cached_modules_tuple)) to skip hashing 1,500+ strings
+_NATIVE_INDEXES_FAST: dict[tuple[Path, int], tuple[tuple[str, ...], Any]] = {}
 
 
 def native_index(lean_dir: Path = LEAN_DIR) -> Any:
@@ -129,13 +136,18 @@ def native_index(lean_dir: Path = LEAN_DIR) -> Any:
 
     if kb_reference():
         return None
-    modules = tuple(hand_written_modules(lean_dir))
-    key = (lean_dir.resolve(), modules)
+    root = lean_dir.resolve()
+    modules = _list_hand_written_modules_tuple(lean_dir)
+    fast_key = (root, id(modules))
+    fast_hit = _NATIVE_INDEXES_FAST.get(fast_key)
+    if fast_hit is not None and fast_hit[0] is modules:
+        return fast_hit[1]
+    key = (root, modules)
     index = _NATIVE_INDEXES.get(key)
     if index is None:
         cache = None
-        if os.environ.get("TBX_SITE_CACHE", "1") != "0" and key[0] == LEAN_DIR.resolve():
-            cache = str(key[0].parent / "work" / "site-cache" / "lean-index.bin")
+        if os.environ.get("TBX_SITE_CACHE", "1") != "0" and root == LEAN_DIR.resolve():
+            cache = str(root.parent / "work" / "site-cache" / "lean-index.bin")
         try:
             from . import _query
 
@@ -144,7 +156,9 @@ def native_index(lean_dir: Path = LEAN_DIR) -> Any:
             return None
         if len(_NATIVE_INDEXES) >= 64:
             _NATIVE_INDEXES.clear()
+            _NATIVE_INDEXES_FAST.clear()
         _NATIVE_INDEXES[key] = index
+    _NATIVE_INDEXES_FAST[fast_key] = (modules, index)
     return index
 
 

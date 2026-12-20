@@ -833,6 +833,78 @@ impl PyPageRenderer {
             )
         })
     }
+
+    /// Render a live template, apply MathJax, write to ``out / path`` and scan HTML in one Rust
+    /// call without roundtripping the HTML string through Python. Returns ``None`` when the native
+    /// scanner defers the page to ``html.parser``.
+    #[allow(clippy::too_many_arguments)]
+    fn write_live(
+        &self,
+        py: Python<'_>,
+        path: &str,
+        template: &str,
+        context: &Bound<'_, PyDict>,
+        out: PathBuf,
+        resources: bool,
+        force_math: bool,
+        site_error: Bound<'_, PyAny>,
+    ) -> PyResult<Option<crate::site_check::PackedScan>> {
+        let env = self
+            .live
+            .get()
+            .ok_or_else(|| pyo3::exceptions::PyRuntimeError::new_err("start_live comes first"))?;
+        let mut ctx = BTreeMap::new();
+        for (k, v) in context.iter() {
+            ctx.insert(k.extract::<String>()?, live::value(&v));
+        }
+        live::take_error();
+        let html = env
+            .get_template(template)
+            .and_then(|t| t.render(Value::from(ctx)));
+        if let Some(e) = live::take_error() {
+            return Err(e);
+        }
+        let html = html.map_err(|e| {
+            PyErr::from_value(
+                site_error
+                    .call1((format!("{path}: template {template}: {e:#}"),))
+                    .expect("the build's error"),
+            )
+        })?;
+        let root = "../".repeat(path.matches('/').count());
+        let map_err = |e: RenderError| -> PyErr {
+            if let Some(he) = self.host.error.lock().unwrap().take() {
+                return he;
+            }
+            match e {
+                RenderError::Host(m) => pyo3::exceptions::PyRuntimeError::new_err(m),
+                RenderError::Site(m) => match site_error.call1((m,)) {
+                    Ok(v) => PyErr::from_value(v),
+                    Err(err) => err,
+                },
+            }
+        };
+        let html = self
+            .renderer
+            .mathjax()
+            .apply_to(html, &root, force_math, &mut [])
+            .map_err(&map_err)?;
+        let h: &dyn Host = &*self.host;
+        let written = tbe_site::engine::write_and_scan_with(
+            &out,
+            path,
+            &html,
+            resources,
+            h,
+            &mut [],
+            false,
+        )
+        .map_err(&map_err)?;
+        match written.scan {
+            Some(s) => Ok(Some(crate::site_check::pack_ids(py, crate::kernels::scan_to_py(py, s)?)?)),
+            None => Ok(None),
+        }
+    }
 }
 
 /// `render.extract_math(text, where)`: the text with each formula replaced by a token, and the

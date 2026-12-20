@@ -209,7 +209,7 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
             views.append((len(out), (path, template, args())))
             scan = None
         else:
-            scan = site.write_page(path, site.render_html(path, template, **args()))
+            scan = site.render_and_write(path, template, args())
         added = {}
         for name, items in base_items:
             now = getattr(ex, name)

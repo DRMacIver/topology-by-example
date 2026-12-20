@@ -103,7 +103,7 @@ from . import native, views
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, _decl_from_native
 from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
-from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
+from .publish import (Exclusions, RowClass, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import (EXCLUDED, Renderer, SiteError, accept_formulas, math_html, notation_html, notation_text,
                      plain_text, valid_formulas)
@@ -1180,7 +1180,7 @@ class Site:
                 if pub_recon_cat is None:
                     pub_recon_cat = catalogue_rows(self.pub)
                 solutions = solution_catalogue(self.pub, s.sparse.witnesses.values(), base_catalogue=pub_recon_cat)
-                if self.pub is full:
+                if self.pub is full or self._pub_matches_full:
                     full_solutions = solutions
                 else:
                     if full_recon_cat is None:
@@ -1204,7 +1204,20 @@ class Site:
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
             bits = self._impossible_bits(s, imp)
-            views = [self._row_view(s, r, res, imp, bits, solutions=solutions) for r, res in report.results.items()]
+            # When pub matches full with all spaces listed and check_sparse reported no problems,
+            # every unconditional sparse witness of s was already revalidated against the exact same
+            # verified material in check_sparse above.
+            verified_sparse = (
+                s.sparse is not None
+                and self._pub_matches_full
+                and not report.problems
+                and (s.lean is not None or bool(s.sparse.manifest.get("external_sat")))
+            )
+            views = [
+                self._row_view(s, r, res, imp, bits, solutions=solutions,
+                               verified_sparse_witness=verified_sparse and isinstance(res, Witness) and not res.requires)
+                for r, res in report.results.items()
+            ]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
             if self.c._rows is not full._rows:
@@ -1347,6 +1360,7 @@ class Site:
             not ex.theorems and not ex.values and not ex.results
             and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
         )
+        self._pub_matches_full = pub_matches_full and not ex.spaces
         if pub_matches_full:
             pub.share_derived_caches(full)
         if self.drafts:
@@ -1986,6 +2000,7 @@ class Site:
         result, each proof shown), theorem pages, then the other pages; each group in the order the
         site lists it. (Most bodies cite nothing, so their places are never made.)"""
         c = self.c
+        prop_rank: dict[str, int] | None = None
         for sid in self.space_order:
             sp = c.spaces[sid]
             sname = None
@@ -2008,10 +2023,11 @@ class Site:
             if sp.values:
                 val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
                 if val_links:
-                    for p in self.property_order:
-                        v = val_links.get(p)
-                        if v is None:
-                            continue
+                    if prop_rank is None:
+                        prop_rank = {p: i for i, p in enumerate(self.property_order)}
+                    ordered_main = sorted((p for p in val_links if p in prop_rank), key=prop_rank.__getitem__)
+                    for p in ordered_main:
+                        v = val_links[p]
                         cell = self.cell[(sid, p)]
                         if sname is None:
                             sname = self.name("space", sid)
@@ -2327,12 +2343,16 @@ class Site:
         return bits
 
     def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None,
-                  bits: list[tuple[int, int]] | None = None, *, solutions=None) -> RowView:
+                  bits: list[tuple[int, int]] | None = None, *, solutions=None,
+                  verified_sparse_witness: bool = False) -> RowView:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
-        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res,
-                           checked_study=s if solutions is not None else None, catalogue=solutions)
+        if verified_sparse_witness:
+            cls = RowClass("witness")
+        else:
+            cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res,
+                               checked_study=s if solutions is not None else None, catalogue=solutions)
         entry = None
         if imp is not None:
             if bits is not None:
@@ -6945,10 +6965,21 @@ class Site:
             base = made[self._staging, directory] = os.path.join(self._staging, directory)
         return os.path.join(base, name)
 
+    def render_and_write(self, path: str, template: str, ctx: dict[str, Any]) -> PageScan:
+        """Render, write, and scan a non-view page, using the single-call Rust live writer when available."""
+        if NATIVE_LIVE_PAGES and template not in native.JINJA_TEMPLATES and self._staging is not None:
+            force = ((path == "grid.html" and self.grid_has_math)
+                     or (path == "glossary/index.html" and self.glossary_has_math))
+            scan = native.write_live_page(self, path, template, ctx, self._staging, self._scan_resources, force)
+            if scan is not None:
+                return scan
+            return scan_file(self._staging / path, self._scan_resources)
+        return self.write_page(path, self.render_html(path, template, **ctx))
+
     def render(self, path: str, template: str, **ctx: Any) -> None:
         if path in self.scans:
             raise SiteError(f"two pages at {path}")
-        self.scans[path] = self.write_page(path, self.render_html(path, template, **ctx))
+        self.scans[path] = self.render_and_write(path, template, ctx)
 
     def _mathjax(self, html: str, root: str, *, force: bool = False) -> str:
         """Load MathJax on a page that has mathematics (including in data a script inserts)."""

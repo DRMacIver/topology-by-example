@@ -3596,7 +3596,13 @@ def _implication_ground_with_est(theorems: Iterable[Theorem], subject: str,
                           else weakest([t.status, weakest(statuses)]))
             if len(statuses) != len(conds):
                 continue
-        append((t.id, status, tuple((subject, p, v) for p, v in t.implication_clause())))
+        if subject == "_r":
+            lits = t.__dict__.get("_imp_clause_r")
+            if lits is None:
+                lits = t.__dict__["_imp_clause_r"] = tuple(("_r", p, v) for p, v in t.implication_clause())
+        else:
+            lits = tuple((subject, p, v) for p, v in t.implication_clause())
+        append((t.id, status, lits))
     return out
 
 
