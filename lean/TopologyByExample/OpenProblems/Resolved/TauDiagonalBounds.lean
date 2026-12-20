@@ -21,7 +21,8 @@ open Cardinal Set TopologyByExample.CardinalCharacteristics
 
 namespace TopologyByExample.OpenProblems.Resolved.TauDiagonalBounds
 
-private theorem lower : ℵ₁ ≤ covMeagre := by
+/-- A countable family of meagre sets cannot cover the real line. -/
+theorem alephOne_le_covMeagre : ℵ₁ ≤ covMeagre := by
   unfold covMeagre
   refine le_csInf ?_ ?_
   · refine ⟨_, range (fun x : ℝ => ({x} : Set ℝ)), ?_, by ext; simp, rfl⟩
@@ -43,7 +44,7 @@ theorem noGap (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
     apply mk_range_le.trans
     rw [mk_arrow, lift_id, mk_nat, aleph0_power_aleph0]
   apply not_lt_of_ge
-  refine (csInf_le' ?_).trans (hu.trans (h.le.trans lower))
+  refine (csInf_le' ?_).trans (hu.trans (h.le.trans alephOne_le_covMeagre))
   refine ⟨range A, ⟨?_, ?_⟩, ?_, rfl⟩
   · rintro _ ⟨g, rfl⟩ n
     exact infinite_univ.sdiff (finite_singleton (g n))

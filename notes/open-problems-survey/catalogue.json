@@ -3,23 +3,23 @@
   "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11527,
-  "total_modules": 71,
+  "total_problems": 11528,
+  "total_modules": 72,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 943,
-      "B": 5491,
+      "B": 5492,
       "C": 4997
     },
     "by_logical_type": {
       "Type C (Consistency)": 881,
-      "Type A (ZFC)": 10532,
+      "Type A (ZFC)": 10533,
       "Type B (Conditional)": 114
     },
     "by_provenance": {
-      "literature": 4836,
+      "literature": 4837,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 321
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1381
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1382
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -58,7 +58,7 @@
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
-        "count": 284
+        "count": 285
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
@@ -427,6 +427,11 @@
       "NowhereMadExtension": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.NowhereMadExtension",
+        "count": 1
+      },
+      "ExcludedMiddleAdditivity": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.ExcludedMiddleAdditivity",
         "count": 1
       }
     }
@@ -62772,7 +62777,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 25 (Nyikos), Problem 3(a), p. 218",
       "axioms_or_forcing_note": "Consistency question (asks whether Nyikos's Problem 1 strictly generalizes the good non-splendid problem)",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "At 𝔱 = ℵ₁ the Franklin–Rajagopalan example refutes the assertion that all good spaces are splendid. The opposite direction requires this universal assertion together with a first-countable countably compact Hausdorff space that fails ω-boundedness.",
       "rank": 2127,
       "id": "TBE-OP-2127"
     },
@@ -75480,7 +75485,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 25 (Nyikos), Problem 3(b), p. 218",
       "axioms_or_forcing_note": "Consistency question (asks whether local compactness can be separated from first countability in Nyikos's Problem 1)",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "At 𝔱 = ℵ₁ the Franklin–Rajagopalan example refutes the locally compact assertion. The opposite direction requires ω-boundedness in the locally compact case and a failure of ω-boundedness in the larger class in the same model.",
       "rank": 2582,
       "id": "TBE-OP-2582"
     },
@@ -108216,24 +108221,24 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/SpmAndArxivSurveys.lean",
       "lean_line": 2274,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-      "title": "Is cov(M) <= add(X, D) for the avoiding-middles cardinal invariant?",
+      "title": "A partition condition on dominating families and the meagre covering number",
       "domain": "selection-principles-reals",
       "domain_label": "Selection Principles & Special Sets of Reals",
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "importance_score": 78,
       "tier": "B",
-      "statement_prose": "Does the covering number of the meagre ideal cov(M) satisfy cov(M) <= add(X, D), the minimal size of a dominating family Y in N^N whose partitions into |Y| pieces always contain a piece with no function avoiding middles?",
+      "statement_prose": "Suppose every partition of a dominating family into κ indexed pieces has a piece on which no function avoids middles. Must cov(ℳ) be at most κ?",
       "standing_assumptions": [
-        "Cardinal invariants of the continuum"
+        "The number κ of pieces is independent of the size of the dominating family."
       ],
       "origin_authors": [
         "Boaz Tsaban"
       ],
       "source_id": "tsaban-2006-selection-open-problems",
       "locator": "Problem 11.5",
-      "axioms_or_forcing_note": "ZFC cardinal inequality.",
-      "status_notes": "Open in Tsaban (2006). Formalization corrected on 2026-12-11 (issue #46). The number of pieces is bounded independently of the size of the dominating family. Issue #46 (2026-12-18): it is checked here that the corrected statement is still trivially false: for kappa = 0 the nonempty dominating set Y has no partition into 0 pieces, so the hypothesis holds vacuously and the conclusion cov(M) <= 0 fails (for kappa = 1 the single piece Y is dominating and passes the test). The source's definition of add(X, D) has not been checked here, so the statement is not corrected.",
+      "axioms_or_forcing_note": "The one-piece counterexample works in ZFC.",
+      "status_notes": "Taking κ = 1 and all of Baire space gives a counterexample, as observed in issue #46. Problem 11.5 of Tsaban’s survey links κ to the size of the dominating family. The additivity bound using the definition in the cited paper of Shelah and Tsaban is TBE-OP-11578.",
       "rank": 3755,
       "id": "TBE-OP-3755"
     },
@@ -123519,7 +123524,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H37, p. 37",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H37, p. 37; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18): it is checked here that the statement as written is false: for Y = R x {0, 1} and any nonempty X, a homeomorphism of X x Y permutes the components, so it cannot carry two points of one component to two points in different components. The source wording has not been checked here.",
+      "status_notes": "As observed in issue #46, take Y to be the disjoint union of two real lines. For every nonempty factor X, a pair on a single line in the product cannot be carried to a pair in different copies by a homeomorphism. The source wording has not been checked.",
       "rank": 4300,
       "id": "TBE-OP-4306"
     },
@@ -126944,7 +126949,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.25, p. 31",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; true for the Moscow property, open for countable o-tightness. Issue #46 reports, and it is checked here, that the statement is trivially true: countable o-tightness passes to every dense subspace of any space (if V is open in X and D is dense then V ⊆ cl(V ∩ D)), so the group structure is not used. The wording of Problem 6.25 has not been checked against the source; it may ask the converse (whether a group with a dense subgroup of countable o-tightness has countable o-tightness).",
+      "status_notes": "Countable o-tightness passes to every dense subspace, as observed in issue #46. Every open set is contained in the closure of its intersection with a dense subspace. This proves the stated direction without the group hypothesis. The wording of the source has not been checked.",
       "rank": 4421,
       "id": "TBE-OP-4427"
     },
@@ -329966,6 +329971,37 @@
       "follow_up_to": "TBE-OP-2998",
       "bounty": 60,
       "literature_search": "We checked the definition and Problem 4 in Hrušák’s chapter and searched for extensions of nowhere MAD families under RPC(ω). We found no general solution to the infinite-family version in that search."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.ExcludedMiddleAdditivity.covMeagre_le_add",
+      "lean_module": "TopologyByExample.OpenProblems.ExcludedMiddleAdditivity",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ExcludedMiddleAdditivity.lean",
+      "lean_line": 27,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "The meagre covering number and additivity of the excluded middle property",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Must a family of subsets of Baire space with dominating union have at least cov(ℳ) members if each member admits a function avoiding middles?",
+      "standing_assumptions": [
+        "For each member Y choose a function g such that no f in Y eventually dominates g. For f, h in Y, at least one of the two sets of indices given by f < g ≤ h and h < g ≤ f must be finite."
+      ],
+      "origin_authors": [
+        "S. Shelah",
+        "B. Tsaban"
+      ],
+      "source_id": "tsaban-2006-selection-open-problems",
+      "locator": "Problem 11.5 and its reference [59], Shelah and Tsaban, arXiv:math/0304019, Problem 23",
+      "axioms_or_forcing_note": "The family size is measured independently of the cardinality of its union.",
+      "status_notes": "The bound concerns a union of sets each of which has the excluded middle property. Each set may have a different witnessing function.",
+      "rank": 11531,
+      "id": "TBE-OP-11578",
+      "follow_up_to": "TBE-OP-3755",
+      "bounty": 60,
+      "literature_search": "We compared Tsaban’s survey, Problem 11.5 (arXiv:math/0609601), with the definition of add(I, J) and Problem 23 of Shelah and Tsaban (arXiv:math/0304019). This question uses the latter definition. We have not verified a general answer."
     }
   ],
   "legacy_points": {
