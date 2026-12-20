@@ -1513,6 +1513,7 @@ public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
+public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Theorems.PairAlphaCopies
 public import TopologyByExample.Theorems.AnticompactRadialPSpace
 public import TopologyByExample.Theorems.ApexConsequences

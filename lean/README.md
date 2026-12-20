@@ -2678,6 +2678,9 @@ cardinality continuum fails both realcompactness and Dieudonné completeness.
 
 ## Implications in the alpha hierarchy
 
+`Theorems/AlphaFrechet` reduces every universal implication in the five-level
+α hierarchy to countable Hausdorff Fréchet–Urysohn spaces.
+
 `Theorems/PairAlphaCopies` proves that countably many indistinguishable
 copies preserve α₂ and that α₁.₅ on the product gives α₁ on the original
 space. Thus the two universal implications from α₂ to the two stronger
