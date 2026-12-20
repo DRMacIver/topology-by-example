@@ -1,31 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11517,
-  "total_modules": 66,
+  "total_problems": 11525,
+  "total_modules": 69,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 941,
-      "B": 5487,
-      "C": 4993
+      "A": 943,
+      "B": 5489,
+      "C": 4997
     },
     "by_logical_type": {
       "Type C (Consistency)": 880,
-      "Type A (ZFC)": 10524,
+      "Type A (ZFC)": 10532,
       "Type B (Conditional)": 113
     },
     "by_provenance": {
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 312
+      "classification": 320
     },
     "by_wave": {
-      "Core": 7317,
+      "Core": 7325,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -34,11 +34,11 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1132
+        "count": 1134
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2556
+        "count": 2558
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1296
+        "count": 1300
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -403,6 +403,21 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
         "count": 67
+      },
+      "TorontoImplications": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+        "count": 4
+      },
+      "AlphaImplications": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+        "count": 2
+      },
+      "ManifoldImplications": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
+        "count": 2
       }
     }
   },
@@ -329632,6 +329647,254 @@
       "id": "TBE-OP-11567",
       "bounty": 10,
       "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.cozero",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 30,
+      "wave": "Core",
+      "title": "Cozero complementation of Toronto spaces",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "In every Toronto space, does each cozero set have a disjoint cozero set whose union with it is dense?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "GCH implies this statement by the neighbourhood trace argument. Does ZFC suffice?",
+      "status_notes": "TorontoTraces.cozero proves the GCH case. The reductions in the accompanying research note restrict a possible counterexample to a nondiscrete Hausdorff Toronto space with uncountably many isolated points. Compare TBE-OP-0359.",
+      "rank": 11521,
+      "id": "TBE-OP-11568",
+      "difficulty": "D4",
+      "difficulty_reason": "When the dense set of isolated points is cozero, deleting any given cozero set from that set gives a complement. A countable partition witnessing this for one neighbourhood filter need not work for all of them. Counting traces loses force when distinct cardinals have equal power sets in cardinality.",
+      "literature_search": "The local survey, the recorded π-Base implications for Toronto spaces and the study of the classical Hausdorff Toronto problem did not give a ZFC answer to this implication. The search did not include a fresh external literature review.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.strongZero",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 34,
+      "wave": "Core",
+      "title": "Clopen separation of zero sets in Toronto spaces",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "In every Toronto space, can any two disjoint zero sets be separated by a clopen set?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "GCH implies this statement by the neighbourhood trace argument. Does ZFC suffice?",
+      "status_notes": "TorontoTraces.strong proves the GCH case. The research note reduces a possible failure to a nondiscrete Hausdorff Toronto space of size at least continuum. Compare TBE-OP-0359.",
+      "rank": 11522,
+      "id": "TBE-OP-11569",
+      "difficulty": "D4",
+      "difficulty_reason": "Below the continuum a missing real value supplies a cut. At larger sizes the counting argument can fail when the isolate set and the whole space have power sets of the same size.",
+      "literature_search": "The local survey, the recorded π-Base implications for Toronto spaces and the study of the classical Hausdorff Toronto problem did not give a ZFC answer to this implication. The search did not include a fresh external literature review.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.finiteGeneration",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 38,
+      "wave": "Core",
+      "title": "Finite generation of fundamental groups in Toronto spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does every Toronto space have finitely generated fundamental group at every basepoint?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "No separation axiom or cardinality bound.",
+      "status_notes": "The research note gives informal reductions to crowded T₁ spaces where no path has full image. In that case semilocal simple connectivity would give trivial fundamental groups. See TBE-OP-11571.",
+      "rank": 11523,
+      "id": "TBE-OP-11570",
+      "difficulty": "D4",
+      "difficulty_reason": "When a path has full image, compactness of the interval permits simultaneous refinement to construct a path tending to all points. For smaller images the refinements can lose full cardinality, so the Toronto hypothesis no longer supplies connecting paths.",
+      "literature_search": "The search recorded in the problem on fundamental groups in Toronto spaces found separation and cardinality results. A further check of the local survey and π-Base implications found no resolution of this question.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.TorontoImplications.semilocal",
+      "lean_module": "TopologyByExample.OpenProblems.TorontoImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/TorontoImplications.lean",
+      "lean_line": 42,
+      "wave": "Core",
+      "title": "Small loops in Toronto spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "In every Toronto space, does each point have a neighbourhood in which every loop based at that point contracts in the whole space?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "No separation axiom or cardinality bound.",
+      "status_notes": "The research note handles full path images informally and relates the question to finite generation in TBE-OP-11570. Uncountable cofinite spaces alone cannot give a counterexample because all their positive homotopy groups vanish.",
+      "rank": 11524,
+      "id": "TBE-OP-11571",
+      "difficulty": "D4",
+      "difficulty_reason": "Nonconstant paths would force path connectedness on every full subspace. Convergence of a sequence to all points does not by itself give simultaneous convergence of connecting paths, as required for the contraction by distance to a closed set.",
+      "literature_search": "The search recorded in the problem on fundamental groups in Toronto spaces found separation and cardinality results. A further check of the local survey and π-Base implications found no resolution of this question.",
+      "bounty": 40
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.AlphaImplications.halfOne",
+      "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/AlphaImplications.lean",
+      "lean_line": 25,
+      "wave": "Core",
+      "title": "From α₁.₅ to α₁",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does every α₁.₅ space satisfy α₁? In α₁.₅ the input converging sets must be pairwise disjoint.",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "CH implies the negation, with a certificate for CH. The consistency of the implication would establish independence.",
+      "status_notes": "The CH matrix refutes the implication. The remaining task includes formalising the positive consistency direction. The index reports consistency of every Fréchet α₂ space being α₁. Alpha.frechet_test_iff reduces the universal assertion to countable Hausdorff Fréchet–Urysohn spaces. Since α₁.₅ implies α₂, a positive model for TBE-OP-11573 would also work here.",
+      "rank": 11525,
+      "id": "TBE-OP-11572",
+      "difficulty": "D4",
+      "difficulty_reason": "The known negative example uses countable initial segments of a CH enumeration. The positive consistency route through α₂ requires transferring a statement about all convergent families in a forcing extension.",
+      "literature_search": "The local reference index for the Encyclopedia of General Topology (p. 163) reports a consistency result of Dow and Steprāns for Fréchet α₂ spaces. We checked the index and the local survey, without verifying the original proof or its forcing hypotheses against the source.",
+      "bounty": 120
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.AlphaImplications.twoOne",
+      "lean_module": "TopologyByExample.OpenProblems.AlphaImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/AlphaImplications.lean",
+      "lean_line": 29,
+      "wave": "Core",
+      "title": "From α₂ to α₁ or α₁.₅",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does every α₂ space satisfy α₁? Equivalently, does every α₂ space satisfy α₁.₅?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "CH implies the negation, with a certificate for CH. The consistency of the implication would establish independence.",
+      "status_notes": "The CH matrix refutes the implication. The remaining task includes formalising the positive consistency direction. The index reports consistency of every Fréchet α₂ space being α₁. Alpha.frechet_test_iff reduces the universal assertion to countable Hausdorff Fréchet–Urysohn spaces. The equivalence with the implication to α₁.₅ is Alpha.two_one_iff_two_half. A positive model would also give the positive side of TBE-OP-11572.",
+      "rank": 11526,
+      "id": "TBE-OP-11573",
+      "difficulty": "D4",
+      "difficulty_reason": "Passing to countable spaces controls the carrier but leaves the family of neighbourhoods unrestricted. Cardinal arithmetic in a model alone does not verify the required universal assertion about those families.",
+      "literature_search": "The local reference index for the Encyclopedia of General Topology (p. 163) reports a consistency result of Dow and Steprāns for Fréchet α₂ spaces. We checked the index and the local survey, without verifying the original proof or its forcing hypotheses against the source.",
+      "bounty": 120
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.ManifoldImplications.withoutBoundary",
+      "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ManifoldImplications.lean",
+      "lean_line": 25,
+      "wave": "Core",
+      "title": "CW structures on topological manifolds without boundary",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 90,
+      "tier": "A",
+      "statement_prose": "Does every Hausdorff second-countable topological manifold without boundary admit a CW structure?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "ZFC, including noncompact manifolds.",
+      "status_notes": "The hypotheses are Hausdorffness, second countability and a single finite chart dimension. A CW structure must give the topology itself. A homotopy equivalence does not suffice. A counterexample here would also refute TBE-OP-11575. The compact four-dimensional case is among the questions recorded in the cited survey.",
+      "rank": 11527,
+      "id": "TBE-OP-11574",
+      "difficulty": "D4",
+      "difficulty_reason": "The compact problem already includes closed four-manifolds. A mapping cylinder with finite lower-dimensional CW base would suffice there, but nontriangulability alone does not obstruct such a cylinder.",
+      "literature_search": "The existing manifold CW problem page cites Friedl, Nagel, Orson and Powell, Theorem 3.13 and Questions 3.14–3.15, p. 22, and records a search for subsequent answers. We checked the local survey and formal library without independently verifying that paper or finding a general answer.",
+      "bounty": 360
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.ManifoldImplications.allowingBoundary",
+      "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ManifoldImplications.lean",
+      "lean_line": 29,
+      "wave": "Core",
+      "title": "CW structures on topological manifolds allowing a boundary",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 90,
+      "tier": "A",
+      "statement_prose": "Does every Hausdorff second-countable topological manifold, possibly with boundary, admit a CW structure?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Directed implications, notes/pair-completion/batch-2",
+      "axioms_or_forcing_note": "ZFC, including noncompact manifolds and empty boundary.",
+      "status_notes": "The hypotheses are Hausdorffness, second countability and a single finite chart dimension. A CW structure must give the topology itself. A homotopy equivalence does not suffice. The boundary need not be a subcomplex. This includes TBE-OP-11574. Even for compact manifolds the survey records a question about nonempty boundary in dimensions at least five.",
+      "rank": 11528,
+      "id": "TBE-OP-11575",
+      "difficulty": "D4",
+      "difficulty_reason": "Doubling gives a manifold without boundary. A CW decomposition of the double need not respect the seam. Capping by balls applies to spherical boundary components but gives no general reduction.",
+      "literature_search": "The existing manifold CW problem page cites Friedl, Nagel, Orson and Powell, Theorem 3.13 and Questions 3.14–3.15, p. 22, and records a search for subsequent answers. We checked the local survey and formal library without independently verifying that paper or finding a general answer.",
+      "bounty": 360
     }
   ],
   "legacy_points": {

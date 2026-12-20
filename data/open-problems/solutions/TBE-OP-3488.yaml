@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3488
+resolution: proved
+date: '2026-12-20'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.nyikosProximalWeakShrinking
+points: 60
+notes: >-
+  Apply the shrinking theorem for arbitrary open covers in TBE-OP-2251
+  to a well-ordered increasing cover.

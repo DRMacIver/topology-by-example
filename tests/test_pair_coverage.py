@@ -10,8 +10,8 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
-    Answer, Theory, _consistency, _extra_facts, _measurable_examples, _signed_solutions, assignments, canonical_rules,
-    constructions, link_open_questions, record, write_csv,
+    Answer, Theory, _consistency, _extra_facts, _measurable_examples, _separable_dowker, _signed_solutions, assignments, canonical_rules,
+    constructions, link_open_questions, named_profiles, record, write_csv,
 )
 
 VARS = {'a': 1, 'b': 2, 'c': 3}
@@ -97,6 +97,19 @@ def test_legacy_signs_include_consolidated_proofs_and_skip_ambiguity(tmp_path):
     assert _signed_solutions(entries, new, old) == {}
 
 
+def test_named_sum_without_a_carrier_uses_both_operands_and_their_requirements():
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    c.spaces['s110'].lean = {'type': 'First'}
+    assert 'pair' not in dict(named_profiles(c))
+    c.spaces['s001'].lean = {'type': 'Second'}
+    assert 'pair' in dict(named_profiles(c))
+    c.spaces['s001'].requires = ('ch',)
+    assert 'pair' not in dict(named_profiles(c))
+    c.spaces['s001'].requires = ()
+    c.operators['sum'].stub = True
+    assert 'pair' not in dict(named_profiles(c))
+
+
 def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
     c = load_content(Path(__file__).parent / 'fixtures/content')
     c.theorems = {k: t for k, t in c.theorems.items() if t.kind == 'transfer'}
@@ -175,6 +188,21 @@ def test_one_sided_result_requires_exact_evidence():
         list(_extra_facts(space))
 
 
+def test_separable_dowker_needs_the_unconditional_solution():
+    key = 'TBE-OP-0067'
+    proof = SimpleNamespace(side='proved', lean_declaration='TopologyByExample.SeparableDowker.proved')
+    entry = SimpleNamespace(lean_name='TopologyByExample.OpenProblems.SetTheoreticFlagship.SeparableDowkerSpaceZfc',
+                            awards=[proof])
+    assert _separable_dowker({key: entry}) == {
+        key: {('normal', True), ('t1', True), ('countably-paracompact', False), ('separable', True)}}
+    proof.side = 'consistent'
+    assert not _separable_dowker({key: entry})
+    proof.side = 'proved'
+    proof.lean_declaration = 'DifferentTheorem'
+    assert not _separable_dowker({key: entry})
+    assert not _separable_dowker({})
+
+
 def test_measurable_examples_require_the_verified_declaration():
     key = 'existence-door-not-countable-dimensional'
     theorem = SimpleNamespace(status='lean', axioms=(),
@@ -189,3 +217,22 @@ def test_measurable_examples_require_the_verified_declaration():
     theorem.axioms = ()
     theorem.lean = 'DifferentTheorem'
     assert key not in _measurable_examples(content)
+
+
+def test_measurable_witnesses_preserve_their_own_conjunctions():
+    cube = 'existence-cube-above-measurable'
+    rigid = 'existence-rigid-above-measurable'
+    large = ('below-measurable', False)
+    theorems = {
+        cube: SimpleNamespace(status='lean', axioms=(), lean='TopologyByExample.BelowMeasurable.exists_cube'),
+        rigid: SimpleNamespace(status='lean', axioms=(), lean='TopologyByExample.BelowMeasurable.exists_rigid'),
+    }
+    content = SimpleNamespace(theorems=theorems)
+    assert _measurable_examples(content) == {
+        cube: {large, ('compact', True), ('t2', True), ('path-connected', True)},
+        rigid: {large, ('rigid', True)},
+    }
+    theorems[cube].lean = theorems[rigid].lean
+    assert cube not in _measurable_examples(content)
+    theorems[rigid].axioms = ('ch',)
+    assert not _measurable_examples(content)

@@ -231,6 +231,24 @@ fn concrete_card_ne_zero_lean(exp: &CardExpr) -> Option<String> {
     }
 }
 
+/// Defining modules for the closed standard bounds used in cardinal.rs.
+fn standard_bound_module(lean: &str) -> Option<&'static str> {
+    let name = lean.strip_prefix("TopologyByExample.Cardinals.Standard.")?;
+    Some(match name {
+        "aleph_one_le_boundingStar" | "boundingStar_le_dominatingNumber"
+        | "continuum_lt_dominatingReal" | "dominatingReal_le_power" => "StandardFanReduction",
+        "dominating_le_densityZeroCof" | "densityZeroCof_le_continuum" => "LeafBundle002",
+        "aleph_one_le_ordinalFanCof" | "ordinalFanCof_le_power_one" => "TinyBundle001",
+        "aleph_one_le_cofContinuum" => "TinyBundle005",
+        "aleph_one_le_logPower" | "logPower_le_continuum"
+        | "aleph_one_le_hyperCharacter" | "hyperCharacter_le_continuum" => "TinyBundle008",
+        "aleph_one_le_sepCountable" | "sepCountable_le_continuum" => "LeafBundle003",
+        "aleph_two_le_dominatingOne" | "dominatingOne_le_power_aleph_one" => "StandardDominatingOne",
+        "aleph_two_le_uniformCharacter" | "uniformCharacter_le_powerOne" => "StandardStoneUniform",
+        _ => return None,
+    })
+}
+
 /// Build a `ProofNode::ByContradiction` from a DPLL(T) `Contradiction`.
 pub fn proof_from_contradiction(
     goal_desc: String,
@@ -1202,10 +1220,12 @@ pub fn proof_from_contradiction(
                     if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
                         imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
                     }
+                    if let Some(module) = standard_bound_module(lean) {
+                        imports.insert(format!("TopologyByExample.Cardinals.{module}"));
+                    }
                     let lean_lines = if !lean.contains(" _")
                         && !lean.starts_with("by ")
                         && !lean.contains("Ordinal.cof_ord_le")
-                        && !lean.contains("Cardinals.Standard.")
                     {
                         let k = step_counter;
                         step_counter += 1;
@@ -2556,6 +2576,12 @@ fn map_quals_lean(q: MapQuals) -> &'static str {
 }
 
 fn subst_x_lean(template: &str, space: &str) -> String {
+    // Substituting the query variable x into "∀ x : X, ... Set X" would
+    // turn the second occurrence into a reference to the bound point.
+    // Bind the whole carrier expression outside the property's binders.
+    if template.contains(['∀', '∃', '↦']) && space != "X" {
+        return format!("(let X := ({space}); {template})");
+    }
     let mut out = String::with_capacity(template.len() + space.len());
     let chars: Vec<char> = template.chars().collect();
     for (i, &c) in chars.iter().enumerate() {
