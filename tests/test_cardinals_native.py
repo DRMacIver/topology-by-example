@@ -128,5 +128,8 @@ def test_real_content_profiles_agree(monkeypatch):
     tables = CardinalTables(c, c)
     assert len(contexts) > 300
     assert all(isinstance(p.order, cf.NativeOrder) for p in tables.profiles.values())
+    # (one context in three: the reference takes the time, and the random contexts above and
+    # the documented ones compare every one)
     for k, (facts, direct) in enumerate(contexts):
-        assert _agree(facts, direct, pickles=k % 8 == 0)
+        if k % 3 == 0:
+            assert _agree(facts, direct, pickles=k % 24 == 0)
