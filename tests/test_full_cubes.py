@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_recipes import COMPACT_OPEN, matrix, replay
+from topology_by_example.cube_recipes import COMPACT_OPEN, group_laws, matrix, replay
 from topology_by_example.finite_sums import HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
@@ -83,6 +83,15 @@ def test_compact_open_search_needs_a_common_admissible_class(monkeypatch):
         ("0", "1"), ("connected", "finite"))
     with pytest.raises(ValueError, match="compact-open coordinate"):
         matrix(None, {"a": True}, marked=False, expanded=False, repeat="unused")
+
+
+def test_group_search_requires_connected_suppliers_preserving_all_axes(monkeypatch):
+    row = {"empty-space-property": False, "connected": True, COMPACT_OPEN: True, "a": False}
+    seeds = [("disconnected", row | {"connected": False}, False),
+             ("changes two", row | {COMPACT_OPEN: False}, False), ("usable", row, False)]
+    monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
+    assert matrix(None, {"a": True}, marked=False, expanded=False, groups=[COMPACT_OPEN]) == (
+        ("0", "1"), (None, "usable"))
 
 
 def theory(*props):
@@ -177,3 +186,22 @@ def test_catalogue_cube_replays(real_content):
             replay(engine, full)
         with pytest.raises(ValueError, match="sign"):
             replay(engine, {"base": "circle", "changes": {"finite-fundamental-group": "circle"}})
+
+
+@pytest.mark.integration
+def test_group_markers_cover_every_combination(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    original = json.loads((directory / "cube26.json").read_text())
+    operators = {"sum", "open-extension", "closed-extension"}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        for dimension in (13, 14):
+            proof = json.loads((directory / f"group{dimension}.json").read_text())
+            assert len(replay(engine, proof)) == dimension
+            assert len(proof["group_axes"]) == 4
+            assert "cardinality-at-most-2-to-c" in proof["changes"]
+            if dimension == 13:
+                assert proof["changes"].keys() <= original["changes"].keys()
+                assert proof["changes"].keys() <= group_laws(engine, proof, original["changes"]).keys()
+        proof["markers"][1] = proof["markers"][0]
+        with pytest.raises(ValueError, match="duplicate group assignment"):
+            replay(engine, proof)

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import Mathlib.SetTheory.Cardinal.Continuum
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 import TopologyByExample.Theorems.TinyBundle063
 
@@ -93,6 +94,21 @@ theorem Free.card_le_four {s : Finset GroupAxis} (h : Free s) : s.card ≤ 4 := 
     (Nat.add_le_add_right (Finset.card_insert_le _ _) 1 |>.trans
       (Nat.add_le_add_right (Nat.add_le_add_right (Finset.card_insert_le _ _) 1) 1 |>.trans
         (by simp)))
+
+/-- A full extension of a 26-cube containing the cardinal bound by group
+axes has dimension at most thirty. We require only the slice on which the
+cardinal bound fails, forgetting all the other original properties. -/
+theorem extension_le_thirty {s : Finset GroupAxis}
+    (h : ∀ t : Finset GroupAxis, ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬Cardinal.mk X ≤ 2 ^ Cardinal.continuum ∧ ∀ i ∈ s, holds X i ↔ i ∈ t) :
+    26 + s.card ≤ 30 := by
+  have free : Free s := by
+    intro t
+    obtain ⟨X, tx, hx, bits⟩ := h t
+    refine ⟨X, tx, fun hc ↦ hx ?_, bits⟩
+    exact Cardinal.mk_le_aleph0.trans (Cardinal.aleph0_le_continuum.trans
+      (Cardinal.cantor Cardinal.continuum).le)
+  exact Nat.add_le_add_left free.card_le_four 26
 
 end GroupAxis
 

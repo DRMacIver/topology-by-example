@@ -1,0 +1,37 @@
+{
+  "group_axes": [
+    "abelian-homeomorphism-group",
+    "countable-homeomorphism-group",
+    "torsion-homeomorphism-group",
+    "compact-open-homeo-group"
+  ],
+  "markers": [
+    "open-extension(closed-extension(one-point-space))",
+    "open-extension(closed-extension(t2-cyclic-torsion-non-compact-open-space))",
+    "open-extension(closed-extension(sparse-gap-grid))",
+    "open-extension(closed-extension(gap-grid))",
+    "open-extension(closed-extension(rigid-slots-two-each))",
+    "open-extension(closed-extension(sum(open-extension(rigid-slots-two-each),t2-cyclic-torsion-non-compact-open-space)))",
+    "open-extension(closed-extension(sum(open-extension(rigid-slots-two-each),sparse-gap-grid)))",
+    "open-extension(closed-extension(sum(open-extension(rigid-slots-two-each),gap-grid)))",
+    "open-extension(closed-extension(three-point-discrete))",
+    "open-extension(closed-extension(sum(open-extension(t2-cyclic-torsion-non-compact-open-space),three-point-discrete)))",
+    "open-extension(closed-extension(affine-order))",
+    "open-extension(closed-extension(cone-dihedral-space))",
+    "open-extension(closed-extension(rigid-slots-three-each))",
+    "open-extension(closed-extension(t2-torsion-non-compact-open-space))",
+    "open-extension(closed-extension(plane))",
+    "open-extension(closed-extension(omega-one))"
+  ],
+  "changes": {
+    "baire": "right-order-naturals",
+    "cardinality-at-most-2-to-c": "open-extension(large-rigid-dyadic-continuum)",
+    "collectionwise-normal": "cofinite-point-rigid-square",
+    "countably-paracompact": "right-order-reverse-naturals",
+    "finite-dimensional": "rigid-hilbert-cube",
+    "lindelof": "left-ray-omega-one",
+    "locally-connected": "open-extension(marker-tree-cut-rigid)",
+    "t0": "indiscrete-pair",
+    "weakly-locally-compact": "chain-hedgehog"
+  }
+}

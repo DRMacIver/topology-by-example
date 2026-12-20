@@ -8,6 +8,14 @@ from .profile_seeds import named_rows
 from .recipe_validation import validate_unconditional_recipe
 
 COMPACT_OPEN = "compact-open-homeo-group"
+GROUP_AXES = {
+    "finite-homeomorphism-group": "finite",
+    "countable-homeomorphism-group": "countable",
+    "torsion-homeomorphism-group": "torsion",
+    "abelian-homeomorphism-group": "abelian",
+    COMPACT_OPEN: "compactOpen",
+    "finitely-many-orbits": "orbits",
+}
 
 
 def _marker(row):
@@ -45,6 +53,65 @@ def _evaluate(engine, named, expr):
     return row, moves, absorbs_double
 
 
+def _group_markers(engine, named, axes, markers):
+    """One connected starting space per assignment on the selected group axes."""
+    if (not isinstance(axes, list) or not axes or len(set(axes)) != len(axes)
+            or not set(axes) <= GROUP_AXES.keys()):
+        raise ValueError("expected distinct homeomorphism group axes")
+    if not isinstance(markers, list) or len(markers) != 1 << len(axes):
+        raise ValueError("expected one marker per group assignment")
+    rows = {}
+    for recipe in markers:
+        expr = parse_expr(recipe)
+        validate_unconditional_recipe(engine.content, expr)
+        row = _evaluate(engine, named, expr)[0]
+        if (row.get(EMPTY) is not False or not row.get("connected")
+                or any(p not in row for p in axes)):
+            raise ValueError(f"missing group marker evidence: {recipe}")
+        bits = tuple(row[p] for p in axes)
+        if bits in rows:
+            raise ValueError(f"duplicate group assignment: {recipe}")
+        rows[bits] = row
+    return rows.values()
+
+
+def group_laws(engine, template, properties):
+    """Sum coordinates on which all the group markers are neutral."""
+    axes = template["group_axes"]
+    rows = _group_markers(engine, _named(engine), axes, template["markers"])
+    return {p: b for p, b in sum_laws(engine, properties).items()
+            if p not in axes and engine.content.properties[p].lean_invariant
+            and all(row.get(p) == b for row in rows)}
+
+
+def _replay_groups(engine, certificate):
+    """Apply SumCoordinates.realise_group_profile, without doubling."""
+    if set(certificate) != {"group_axes", "markers", "changes"}:
+        raise ValueError("expected group axes, markers and changes")
+    axes, changes = certificate["group_axes"], certificate["changes"]
+    named = _named(engine)
+    markers = _group_markers(engine, named, axes, certificate["markers"])
+    if not isinstance(changes, dict) or set(axes).intersection(changes):
+        raise ValueError("group axes must be separate from the changes")
+    laws = sum_laws(engine, changes)
+    if (laws.keys() != changes.keys()
+            or any(not engine.content.properties[p].lean_invariant for p in changes)):
+        raise ValueError("group suppliers require invariant sum coordinates")
+    if any(r.get(p) != b for r in markers for p, b in laws.items()):
+        raise ValueError("non-neutral group marker")
+    for change, recipe in changes.items():
+        expr = parse_expr(recipe)
+        validate_unconditional_recipe(engine.content, expr)
+        row = _evaluate(engine, named, expr)[0]
+        if (row.get(EMPTY) is not False or not row.get("connected")
+                or not all(row.get(p) for p in axes)):
+            raise ValueError(f"missing group supplier evidence: {recipe}")
+        for p, neutral in laws.items():
+            if row.get(p) != (neutral != (p == change)):
+                raise ValueError(f"missing or incorrect sign for {p} in {recipe}")
+    return laws | dict.fromkeys(axes, True)
+
+
 def replay(engine, certificate):
     """Recompute all required signs from named ZFC inputs, without the search index.
 
@@ -57,6 +124,8 @@ def replay(engine, certificate):
     D + D ≅ D. See SumGroupAdmissible. An infinite discrete first factor
     certifies this condition on a product.
     """
+    if "group_axes" in certificate:
+        return _replay_groups(engine, certificate)
     marked = "marker" in certificate
     base = "marker" if marked else "base"
     if set(certificate) - {"preserve"} != {base, "changes"} or not isinstance(certificate["changes"], dict):
@@ -151,7 +220,7 @@ def suppliers(engine, expanded):
             yield from apply("open-extension", prefix)
 
 
-def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None):
+def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=()):
     """Keep the first recipe per row with the requested fixed neutral signs."""
     def eligible():
         restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
@@ -168,9 +237,13 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None):
             if not restricted or _finite_clopens(row):
                 yield name, row, moves
 
-    labels = {}
+    # The zero row represents all the group markers, already checked by
+    # group_laws. A singleton supplier must preserve every group sign.
+    labels = {"0" * len(laws): None} if groups else {}
     for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
+            continue
+        if groups and (not row.get("connected") or not all(row.get(p) for p in groups)):
             continue
         if preserve and any(row.get(p) != v for p, v in preserve.items()):
             continue
