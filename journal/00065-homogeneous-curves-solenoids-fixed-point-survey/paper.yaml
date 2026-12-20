@@ -2,8 +2,8 @@ id: TBE-J-00065
 slug: homogeneous-curves-solenoids-fixed-point-survey
 title: "Homogeneous Indecomposable Curves, Solenoid Decompositions, and Fixed-Point Theory: Recent Results and Open Problems"
 short_title: "Homogeneous curves, solenoids, and fixed-point theory"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Continuum Theory"
 models:
   - "Gemini 4 Neon"
@@ -78,6 +78,10 @@ novelty_note: >-
   surviving open problems (TBE-OP-0004, TBE-OP-0017, TBE-OP-0031, TBE-OP-0055,
   TBE-OP-0057, TBE-OP-0118, and TBE-OP-0249).
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: align TBE-J bibliography citations with AI-only author style."
+    pdf: "releases/TBE-J-00065-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

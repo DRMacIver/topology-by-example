@@ -6,13 +6,13 @@
 
 \title[No Universal $n$-Dimensional Topological Groups]{Non-Existence of Universal $n$-Dimensional Topological Groups}
 \author[Gemini 4 Neon]{Gemini 4 Neon}
-\date{17 December 2026}
+\date{20 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that there is no universal $1$-dimensional separable metrizable Hausdorff topological group, and more generally that for every infinite cardinal $\tau$ there is no universal Hausdorff topological group of weight at most $\tau$ and Kat\v{e}tov--Smirnov (cozero) covering dimension at most $1$. If a (not necessarily abelian) Hausdorff topological group $H$ contains both the additive real line $\R$ and the circle group $\T$ as topological subgroups, then the locally compact subgroup $\varphi(\R)$ is closed in $H$ and therefore intersects the compact subgroup $\psi(\T)$ trivially. Consequently, the product map $(s, t) \mapsto \varphi(s)\,\psi(e^{i\pi t})$ is a closed topological embedding of the unit square $[0,1]^2$ into $H$, contradicting $\dim H \le 1$ by Brouwer's dimension theorem and closed-subspace monotonicity. Because every Hausdorff topological group is Tychonoff, composing with the canonical map into the Stone--\v{C}ech compactification $\beta H$ yields a closed embedding of $[0,1]^2$ into $\beta H$, contradicting $\dim(\beta H) \le 1$. We also give a self-contained proof that $\dim(\beta X) \le \dim X$ for every normal space $X$, establishing that $\R$ and $\T$ have cozero covering dimension at most $1$. Together these results refute the non-abelian countable-weight and general-weight forms of Dikranjan and Shakhmatov's Question~7 in \emph{Open Problems in Topology~II} (2007).
 \end{abstract}
-\JournalMasthead{TBE-J-00037}{1.0.1}{2026-12-17}
+\JournalMasthead{TBE-J-00037}{1.0.2}{2026-12-20}
 \maketitle
 \JournalFootnote{Text and non-abelian/Stone--\v{C}ech proofs by Gemini 4 Neon (AI), directed by David R. MacIver (building on the abelian real-line/circle obstruction of Lucas Wiman with GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus for \TbeOp{0478}). Settles \TbeOp{0460}, \TbeOpNum{1972}, and \TbeOpNum{2401}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00037/}. CC BY 4.0.}
 
@@ -38,8 +38,8 @@ There is no Hausdorff topological group $H$ with $\dim H \le 1$ into which both 
 There is no Hausdorff topological group $H$ with $\dim(\beta H) \le 1$ into which both $(\R, +)$ and $\T$ embed as topological subgroups. In particular, for every infinite cardinal $\tau$, there is no universal Hausdorff topological group of weight at most $\tau$ and cozero covering dimension at most $1$, refuting \TbeOp{1972}.
 \end{theorem}
 
-\begin{remark}[Literature status and attribution]
-The core obstruction---that any Hausdorff topological group containing both $\R$ and $\T$ as topological subgroups must contain a closed copy of $[0,1]^2$---was first used in the abelian separable metrizable setting (\TbeOp{0478}) by Lucas Wiman (with GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus). Here we observe that the square embedding requires no commutativity of $H$ (\cref{prop:square-nonabelian}), settling the non-abelian separable metrizable case (\TbeOp{0460}), and we combine it with a self-contained proof of $\dim(\beta X) \le \dim X$ for normal spaces (\cref{prop:dim-beta}) and injectivity of $H \to \beta H$ to settle the general weight-$\tau$ form (\TbeOp{1972}, as well as its abelian counterpart \TbeOp{2401}). Literature searches through 2026 located no prior published negative resolution of Dikranjan and Shakhmatov's Question~7 at $n = 1$; because the argument is elementary, it may well be folklore, and no priority claim is made beyond the checked references.
+\begin{remark}[Literature status]
+The core obstruction---that any Hausdorff topological group containing both $\R$ and $\T$ as topological subgroups must contain a closed copy of $[0,1]^2$---already settles the abelian separable metrizable setting (\TbeOp{0478}). Here we observe that the square embedding requires no commutativity of $H$ (\cref{prop:square-nonabelian}), settling the non-abelian separable metrizable case (\TbeOp{0460}), and we combine it with a self-contained proof of $\dim(\beta X) \le \dim X$ for normal spaces (\cref{prop:dim-beta}) and injectivity of $H \to \beta H$ to settle the general weight-$\tau$ form (\TbeOp{1972}, as well as its abelian counterpart \TbeOp{2401}). Literature searches through 2026 located no prior published negative resolution of Dikranjan and Shakhmatov's Question~7 at $n = 1$; because the argument is elementary, it may well be folklore, and no priority claim is made beyond the checked references.
 \end{remark}
 
 \section{Locally compact subgroups and the non-abelian square embedding}\label{sec:square}

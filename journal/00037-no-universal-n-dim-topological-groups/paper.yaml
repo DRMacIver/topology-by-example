@@ -2,8 +2,8 @@ id: TBE-J-00037
 slug: no-universal-n-dim-topological-groups
 title: "Non-Existence of Universal $n$-Dimensional Topological Groups"
 short_title: "No universal $n$-dimensional topological groups"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
@@ -54,11 +54,10 @@ novelty_note: >-
   of topological groups*, *Open Problems in Topology II* (E. Pearl, ed.,
   Elsevier, 2007, Ch. 41, p. 390; originally traced to Shakhmatov 1990), by
   refuting the universal statement at $n = 1$ (and for every infinite cardinal
-  $\tau$ in the general-weight form). The core real-line and circle intersection obstruction
-  was first used for the abelian separable metrizable case (TBE-OP-0478) by
-  Lucas Wiman with GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus; the
-  present article removes the commutativity hypothesis via the non-abelian
-  identity $\varphi(s_2)^{-1}\varphi(s_1) = \psi(e^{i\pi t_2})\psi(e^{i\pi t_1})^{-1}$
+  $\tau$ in the general-weight form). Extending the real-line and circle
+  intersection obstruction from the abelian separable metrizable case
+  (TBE-OP-0478), the present article removes the commutativity hypothesis via
+  the non-abelian identity $\varphi(s_2)^{-1}\varphi(s_1) = \psi(e^{i\pi t_2})\psi(e^{i\pi t_1})^{-1}$
   and extends the obstruction to Katětov–Smirnov covering dimension $\dim(\beta H)$
   for arbitrary infinite weight $\tau$. Related published work on universal
   topological groups without dimension bounds includes Uspenskij (1986) for
@@ -69,6 +68,10 @@ novelty_note: >-
   at $n = 1$; because the argument is elementary, it may well be folklore, and
   no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove contributor and model-attribution prose from the literature-status remark and novelty note."
+    pdf: "releases/TBE-J-00037-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."

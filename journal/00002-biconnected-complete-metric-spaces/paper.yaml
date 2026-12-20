@@ -2,8 +2,8 @@ id: TBE-J-00002
 slug: biconnected-complete-metric-spaces
 title: "Complete Metric and Polish Biconnected Spaces Without a Dispersion Point"
 short_title: "Complete metric and Polish biconnected spaces"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.0.2"
+date: "2026-12-20"
 domain: "Continua & Dimension Theory"
 models:
   - "Gemini 4 Neon"
@@ -55,14 +55,18 @@ novelty_note: >-
   Lipham's 2016 dissertation (§2.2, Question 1 = TBE-OP-0700) asked whether a
   completely metrizable biconnected space without a dispersion point exists;
   his 2018 *Fundamenta Mathematicae* paper (§7, Question 1 = TBE-OP-0169)
-  asked the stronger separable (Polish) question. The $\mathsf{CH}$
-  non-separable construction and the $\mathsf{ZFC}$ countable-dispersion-set
-  theorem were developed as part of the Topology by Example project, and the
-  $V = L$ Polish construction arose from an unpublished 2026 note directed by
-  Vinicius de Oliveira Rodrigues with GPT-6.3 Astra. Both the $\mathsf{ZFC}$
+  asked the stronger separable (Polish) question. This article proves in
+  $\mathsf{ZFC}$ that every Polish biconnected space has a countable dispersion
+  set, constructs a non-separable completely metrizable example under
+  $\mathsf{CH}$, and constructs a Polish example under Vidnyánszky's coanalytic
+  induction principle (which holds in $V = L$). Both the $\mathsf{ZFC}$
   existence question and the $\mathsf{CH}$ Polish question remain open. No
   priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-20"
+    summary: "Editorial cleanup: remove process and contributor-attribution prose from the web essay and novelty note."
+    pdf: "releases/TBE-J-00002-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
