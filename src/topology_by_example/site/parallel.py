@@ -124,6 +124,50 @@ class RenderedPage:
 _WORKER: dict[str, Any] = {}
 
 
+class _GuardedList(list):
+    """A ``list`` that remembers if any operation other than appending touched it, so
+    ``_render_chunk`` can verify unchanged exclusion lists in O(1) instead of copying and
+    comparing tens of thousands of items on every page."""
+
+    __slots__ = ("_dirty",)
+
+    def __init__(self, items):
+        super().__init__(items)
+        self._dirty = False
+
+    def __setitem__(self, index, value):
+        self._dirty = True
+        return super().__setitem__(index, value)
+
+    def __delitem__(self, index):
+        self._dirty = True
+        return super().__delitem__(index)
+
+    def clear(self):
+        self._dirty = True
+        return super().clear()
+
+    def insert(self, index, obj):
+        self._dirty = True
+        return super().insert(index, obj)
+
+    def pop(self, index=-1):
+        self._dirty = True
+        return super().pop(index)
+
+    def remove(self, value):
+        self._dirty = True
+        return super().remove(value)
+
+    def reverse(self):
+        self._dirty = True
+        return super().reverse()
+
+    def sort(self, *args, **kwargs):
+        self._dirty = True
+        return super().sort(*args, **kwargs)
+
+
 def _init_worker(site: Site | bytes) -> None:
     die_with_parent()
     if isinstance(site, bytes):
@@ -136,23 +180,30 @@ def _init_worker(site: Site | bytes) -> None:
     # The site is read, never freed: keep the collector from walking it again and again.
     gc.freeze()
     ex = site.exclusions
-    _WORKER.update(site=site, specs=site.python_page_specs(),
-                   base={f.name: list(getattr(ex, f.name)) for f in dataclasses.fields(ex)})
+    base = {f.name: list(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
+    for name, items in base.items():
+        setattr(ex, name, _GuardedList(items))
+    _WORKER.update(site=site, specs=site.python_page_specs(), base=base)
 
 
 def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     site, specs, base = _WORKER["site"], _WORKER["specs"], _WORKER["base"]
     ex = site.exclusions
+    base_items = tuple(base.items())
     out: list[RenderedPage] = []
     views: list[tuple[int, tuple[str, str, dict]]] = []  # (place in out, page rendered from its view)
     for i in indices:
         path, template, args = specs[i]
         # every page starts from the state the parent had before rendering, so that what a page
         # records does not depend on which pages this worker rendered before it
-        for name, items in base.items():
+        for name, items in base_items:
             cur = getattr(ex, name)
-            if cur or items:
-                setattr(ex, name, list(items))
+            n_base = len(items)
+            if type(cur) is not _GuardedList or cur._dirty:
+                setattr(ex, name, _GuardedList(items))
+            elif len(cur) != n_base:
+                del cur[n_base:]
+                cur._dirty = False
         if site.is_view_page(template):
             # what the page records, it records while its view is made
             views.append((len(out), (path, template, args())))
@@ -160,13 +211,17 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
         else:
             scan = site.write_page(path, site.render_html(path, template, **args()))
         added = {}
-        for name, items in base.items():
+        for name, items in base_items:
             now = getattr(ex, name)
             n_base = len(items)
-            if len(now) != n_base or (n_base and now[:n_base] != items):
-                if now[:n_base] != items:
+            dirty = type(now) is not _GuardedList or now._dirty
+            if dirty or len(now) != n_base:
+                if dirty and now[:n_base] != items:
                     raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
-                added[name] = now[n_base:]
+                if len(now) > n_base:
+                    added[name] = now[n_base:]
+                elif len(now) < n_base:
+                    raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
         out.append(RenderedPage(path, scan, added))
     if views:
         # a forked process has no thread pool: the worker's pages are rendered one by one
