@@ -83800,7 +83800,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 3M.3, p. 337",
       "axioms_or_forcing_note": "Companion ring version of Shell's Question 3M.3.",
-      "status_notes": "This ring variant is the catalogue's own companion to Shell's field question TBE-OP-0328; the source asks only about fields (reported in issue #46). The statement as written has a negative answer: the totally disconnected, non-zero-dimensional Hausdorff topological field recorded for TBE-OP-0328 is in particular such a ring, and issue #46 reports a simpler counterexample, the square-zero extension of the discrete integers by Erdos space. Neither argument has been formalised against this declaration here.",
+      "status_notes": "This is the companion ring version of the field question TBE-OP-0328. As noted in issue #46, the totally disconnected Hausdorff topological field from the negative answer to that question remains a counterexample when viewed as a topological ring.",
       "rank": 2879,
       "id": "TBE-OP-2879"
     },
@@ -100296,7 +100296,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 68 (Lin), Question 5, p. 733",
       "axioms_or_forcing_note": "ZFC (every k-space is a quotient image of a paracompact locally compact space, and every connected sequential space is a quotient image of a connected metrizable space).",
-      "status_notes": "Open in ZFC as of 2026. Issue #46 (2026-12-18): it is checked here that the statement as written is false: a connected, locally compact, paracompact Hausdorff space is sigma-compact, so its quotient images are sigma-compact, while R^N is a connected metrizable space, hence a k-space, that is not sigma-compact. Issue #46 reports that the printed question has the same paracompact domain; that has not been checked here.",
+      "status_notes": "A connected locally compact paracompact Hausdorff space is σ-compact, so every quotient image is σ-compact. The space of real sequences with the product topology is a connected metrizable counterexample, as noted in issue #46. The printed wording has not been independently checked here.",
       "rank": 3471,
       "id": "TBE-OP-3471"
     },
@@ -100546,8 +100546,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem H3 (1st printing), p. 116",
-      "axioms_or_forcing_note": "ZFC (solved positively for separable spaces by Christensen and Ostrovskii; nonseparable open)",
-      "status_notes": "Open in ZFC as of 2026 for nonseparable metrizable targets. Issue #46 (2026-12-18): it is checked here that the statement as written is false: the topological sum of all compact subsets of the rationals is completely metrizable, and the map that is the inclusion on each summand is a compact-covering continuous surjection onto the rationals, which are not completely metrizable. The source wording has not been checked here.",
+      "axioms_or_forcing_note": "The formulation allows a nonseparable completely metrizable domain even when the image is separable.",
+      "status_notes": "Under the compact-covering interpretation of the term k-covering in Problem H3 (first printing), the topological sum of all compact subspaces of the rationals gives a counterexample, as observed in issue #46. The sum is completely metrizable. Each compact subset of the target is the image of its own summand. The target is separable but fails to be completely metrizable. The note about separable spaces in the source therefore needs further hypotheses or a different interpretation of the map condition.",
       "rank": 3480,
       "id": "TBE-OP-3480"
     },
@@ -122048,7 +122048,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 2 (Steprāns), Question 2.4, p. 17",
       "axioms_or_forcing_note": "Pure descriptive/general topology problem in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 (2026-12-18): it is checked here that the statement as written is false: the closed graph {(x, x + 1/2) : 0 <= x <= 1/2} on [0, 1] is 2-colourable, but for an open set U with U and its complement independent, x lies in U exactly when x + 1/2 does not, so U meets [0, 1/2] in a set that is clopen in [0, 1/2], hence empty or all of it, and both cases fail at the point 1/2. Neither the source nor the paper of Krawczyk and Steprans has been checked here.",
+      "status_notes": "For the interval case of Question 2.4 use the closed directed graph of translation by 1/2 on [0, 1/2], as suggested in issue #46. One colour class can be [1/2, 1). If a colour class were open, its inverse images under the two coordinate projections would partition the connected graph into two open sets. Neither could be empty since the projections have a common value at 1/2.",
       "rank": 4247,
       "id": "TBE-OP-4253"
     },
