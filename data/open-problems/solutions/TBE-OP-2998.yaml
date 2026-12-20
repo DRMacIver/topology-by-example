@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2998
+resolution: equivalent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadIdealTests.extension_iff
+points: 60
+notes: >-
+  The formal statement admits the family consisting only of the whole set of natural numbers. It
+  has no positive sets and cannot extend to an infinite almost disjoint family. Thus the
+  implication is equivalent to the negation of TBE-OP-0191. The extension question for infinite
+  families remains unanswered.
+equivalent_to: TBE-OP-0191
+negated: true
