@@ -351,9 +351,19 @@ a module flag, and is what the tests compare the kernel with:
   groundings by kind and, in each, the `Present`s by axioms, established conditions and excluded
   characterisations. (Before 2026-12-20 a grounding was made for each such combination: the real
   build asked for 646, of 448 distinct ones that a cache of 64 kept dropping; it now makes 57.)
-  A propagation walks the occurrences of every key that gets a value, which is most of its time:
-  they are kept apart by value (`ClauseSet.occ`), so the clauses the value satisfies are marked
-  and the others counted down with nothing to decide per occurrence. `_query.ClauseSet`
+  The reference touches every occurrence of every key that gets a value (some hundred thousand
+  a row); the kernel reaches the same clauses in the same order with a few thousand steps (the
+  module comment of `tbe_kernels::propagate` has the argument). A run of consecutive clauses
+  that differ in their last literal only, as a characterisation induces (most clauses), is one
+  *block* whose shared literals are counted once; only the literals known false are walked, a
+  clause being read when at most one of its literals is not false; and the preferred derivations
+  are sought among the *supporting* clauses only (one literal true, a derived value, the others
+  false), each waiting on one premise that has no derivation yet, the deferred ones only if their
+  phase is reached. A `Present` holds the clauses' statuses and starting counts, resolved once.
+  `Grounding.row` writes the derived `Derivation`s straight into the row's dict (`into`), building
+  them through the class's slots and sharing the premise tuples of a row. A row of the real
+  content takes about 0.11 ms in the kernel (0.24 before) and 0.29 ms in `_combine` (0.51), of
+  which the rest is making the Python objects. `_query.ClauseSet`
   (picklable) is the same kernel over clauses numbered by the caller. `tests/test_native_propagation.py`
   compares kernel and reference on random clause sets made to tie often, on the toy content and
   (integration) on every row of the real content.
@@ -515,7 +525,16 @@ other options without `-n`/`--dist`). `tests/conftest.py`
 supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
 a module-scoped fixture is built once), except that a few single slow tests get groups of
 their own and that `tests/test_sparse_study_data.py` shares the group of
-`tests/test_content_data.py` (`_WITH`); the heavy groups start first. (`xdist_group` marks have no
+`tests/test_content_data.py` (`_WITH`); the heavy groups start first. The tests of
+`tests/test_site_data.py` that read only the pages of the built site (its fixture `site_pages`,
+listed in `_SITE_PAGES`) are a group of their own, so that the longest chain of the suite, the
+real build and the tests of its model, is shorter: the building worker (fixture `built`) records
+the result of its build in a directory of the run's temporary directory, the scheduler offers
+the group to the next free worker once a test of the builder has finished (`_AFTER`; before
+that it is last in the order), and `site_pages` waits for that record, failing if the build
+failed, if its process died or after `$TBX_SITE_WAIT` seconds (900). There is still one build:
+in a single process, or when only those tests are selected, `site_pages` uses `built` itself.
+(`xdist_group` marks have no
 effect: xdist 3.8 cannot tag pytest 9.2's node ids.) The two files of that shared group read the
 session fixture `real_content` (the real content, loaded once per worker process), so the
 second finds on it the rows the first derived. Other files whose tests only read the real

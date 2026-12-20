@@ -89,6 +89,16 @@ def toy(tmp_path) -> Path:
 _SOLO = {
     "test_remaining.py::test_remaining_on_real_data",
 }
+#: the tests of ``tests/test_site_data.py`` that read only the pages of the built site (its
+#: fixture ``site_pages``): a group of their own, so that another worker than the one holding the
+#: site's model can run them once the build is made. That build and the tests of its model are
+#: the longest chain of the suite (about 70 s of 77 s, 2026-12-20), and these come off it.
+SITE_PAGES_GROUP = "test_site_data.py::pages"
+_SITE_PAGES = {
+    "test_site_data.py::test_native_scan_matches_html_parser",
+    "test_site_data.py::test_links_resolve",
+    "test_site_data.py::test_self_contained",
+}
 #: files that share a group, hence a worker, with another: they read the same session fixture
 #: (``real_content``), and the second finds on it what the first derived. (Sending the other
 #: files that read ``real_content`` to one worker as well made no measurable difference to the
@@ -107,6 +117,10 @@ _HEAVY = (
     "test_remaining.py::test_remaining_on_real_data",
     "test_monograph_data.py",
 )
+#: groups that wait for what the first test of another group makes (the build of the site): they
+#: are last in the order, so that no worker takes one only to wait while it has other work, and
+#: the scheduler moves one to the front when a test of the other group has finished
+_AFTER = {SITE_PAGES_GROUP: "test_site_data.py"}
 
 
 def _group(nodeid: str) -> str:
@@ -115,14 +129,16 @@ def _group(nodeid: str) -> str:
     file = path.rsplit("/", 1)[-1]
     name = rest.split("[", 1)[0]
     local = f"{file}::{name}"
+    if local in _SITE_PAGES:
+        return SITE_PAGES_GROUP
     return local if local in _SOLO else _WITH.get(file, file)
 
 
 def pytest_collection_modifyitems(config, items):
-    """In an xdist worker, put the heavy groups first."""
+    """In an xdist worker, put the heavy groups first and the waiting ones last."""
     if hasattr(config, "workerinput"):  # every worker collects, and orders, the same items
-        rank = {g: i for i, g in enumerate(_HEAVY)}
-        items.sort(key=lambda item: rank.get(_group(item.nodeid), len(rank)))
+        rank = {g: i for i, g in enumerate(_HEAVY)} | {g: len(_HEAVY) + 1 for g in _AFTER}
+        items.sort(key=lambda item: rank.get(_group(item.nodeid), len(_HEAVY)))
 
 
 @pytest.hookimpl(tryfirst=True, optionalhook=True)
@@ -149,5 +165,12 @@ def pytest_xdist_make_scheduler(config, log):
         def _split_scope(self, nodeid: str) -> str:
             return _group(nodeid)
 
-    config.option.loadscopereorder = False  # keep the heavy groups first
+        def mark_test_complete(self, node, item_index, duration=0):
+            done = _group(self.registered_collections[node][item_index])
+            for group, first in _AFTER.items():
+                if first == done and group in self.workqueue:
+                    self.workqueue.move_to_end(group, last=False)  # the next a worker takes
+            super().mark_test_complete(node, item_index, duration)
+
+    config.option.loadscopereorder = False  # keep the order: the heavy groups first, the waiting ones last
     return GroupScheduling(config, log)

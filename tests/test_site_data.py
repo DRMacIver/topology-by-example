@@ -7,7 +7,9 @@ import html as html_lib
 import json
 import os
 import re
+import time
 from pathlib import Path
+from typing import NamedTuple
 
 import pytest
 
@@ -23,11 +25,7 @@ from topology_by_example.slices import (Witness, decide, pretty, row_str)
 SPARSE_STUDY = "connectedness-separation-covering"
 
 
-@pytest.fixture(scope="module")
-def built(real_site_dir):
-    """The publishing build. The builder checks its links (failing on any problem) and, asked to,
-    scans what its pages load from the same parse of each page. The build is kept between runs
-    and made again only when one of its inputs has changed."""
+def _build(real_site_dir):
     # The builder turns the cyclic collector off while it makes its model, whose millions of
     # objects are kept; here it stays off to the end of the build, where this process renders its
     # share of the pages and writes the data beside the rendering processes (2.5 s of collections
@@ -35,6 +33,123 @@ def built(real_site_dir):
     with no_collection():
         return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
                           incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0")
+
+
+class SitePages(NamedTuple):
+    """What a test of the built pages alone reads of the build: it needs no model of the site, so
+    under pytest-xdist it can run in another process than the one that built."""
+
+    out: Path
+    #: ``BuildResult.checked_pages`` and ``BuildResult.external_resources`` of the build
+    checked_pages: int
+    external_resources: tuple[str, ...] | None
+
+
+def _shared_dir(tmp_path_factory) -> Path | None:
+    """In a pytest-xdist worker, the directory of this run where the building worker says how its
+    build went (a sibling of the workers' base temporary directories, so it is new with every
+    run); None in a run of one process."""
+    if not os.environ.get("PYTEST_XDIST_WORKER"):
+        return None
+    shared = tmp_path_factory.getbasetemp().parent / "tbx-site-build"
+    shared.mkdir(exist_ok=True)
+    return shared
+
+
+def _write(path: Path, data: dict) -> None:
+    tmp = path.with_name(f"{path.name}.{os.getpid()}")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    os.replace(tmp, path)  # readers see the whole file or none
+
+
+def _lock(path: Path, *, wait: bool):
+    """An exclusive lock on ``path``, as an open file (closing it, or the death of the process,
+    releases it); None if ``wait`` is false and another process holds it, or where there are no
+    such locks. (A lock of the process, ``lockf``, and not of the open file, ``flock``: the
+    processes a build forks to render inherit the file, and would hold a ``flock`` after the
+    builder was killed.)"""
+    try:
+        import fcntl
+    except ImportError:  # no such lock: a waiting test finds a dead builder by its time limit only
+        return None
+    handle = path.open("a")
+    try:
+        fcntl.lockf(handle, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+    except OSError:
+        handle.close()
+        return None
+    return handle
+
+
+@pytest.fixture(scope="module")
+def built(real_site_dir, tmp_path_factory):
+    """The publishing build. The builder checks its links (failing on any problem) and, asked to,
+    scans what its pages load from the same parse of each page. The build is kept between runs
+    and made again only when one of its inputs has changed.
+
+    Under pytest-xdist it also tells the other workers how the build went, for ``site_pages``:
+    it holds ``lock`` from before ``started`` exists until ``done.json`` does."""
+    shared = _shared_dir(tmp_path_factory)
+    if shared is None:
+        return _build(real_site_dir)
+    held = _lock(shared / "lock", wait=True)
+    try:
+        (shared / "started").touch()
+        try:
+            result = _build(real_site_dir)
+        except BaseException as e:
+            _write(shared / "done.json", {"ok": False, "error": f"{type(e).__name__}: {e}"[:2000]})
+            raise
+        resources = result.external_resources
+        _write(shared / "done.json", {
+            "ok": True, "out": str(result.out), "checked_pages": result.checked_pages,
+            "external_resources": None if resources is None else list(resources)})
+        return result
+    finally:
+        if held is not None:
+            held.close()
+
+
+def _builder_expected(session) -> bool:
+    """Whether a test of this run, outside the group of the tests of the pages alone, has the
+    build made (in whichever worker its group is sent to)."""
+    from conftest import SITE_PAGES_GROUP, _group
+
+    return any("built" in item.fixturenames and _group(item.nodeid) != SITE_PAGES_GROUP
+               for item in session.items)
+
+
+@pytest.fixture(scope="module")
+def site_pages(request, tmp_path_factory) -> SitePages:
+    """The built site for a test that reads only its pages (the tests of the group
+    ``conftest.SITE_PAGES_GROUP``, which pytest-xdist may run in another worker than ``built``,
+    after the other groups). There is one build in a run: where another test of the run has it
+    made, this waits for it (at most ``$TBX_SITE_WAIT`` seconds, 900 unless set) and fails if it
+    failed or if its process died; otherwise (one process, or only these tests selected) the
+    build is made here."""
+    shared = _shared_dir(tmp_path_factory)
+    if shared is None or not _builder_expected(request.session):
+        result = request.getfixturevalue("built")
+        return SitePages(result.out, result.checked_pages, result.external_resources)
+    done, limit = shared / "done.json", float(os.environ.get("TBX_SITE_WAIT", "900"))
+    start = time.monotonic()
+    while not done.exists():
+        if (shared / "started").exists() and (free := _lock(shared / "lock", wait=False)) is not None:
+            free.close()
+            if done.exists():  # finished between the two looks
+                break
+            pytest.fail("the process building the real site (the fixture `built`) ended without "
+                        "reporting a result", pytrace=False)
+        if time.monotonic() - start > limit:
+            pytest.fail(f"no build of the real site after {limit:.0f} s (the fixture `built` of "
+                        "another worker makes it)", pytrace=False)
+        time.sleep(0.1)
+    report = json.loads(done.read_text(encoding="utf-8"))
+    if not report["ok"]:
+        pytest.fail(f"the build of the real site failed in another worker: {report['error']}", pytrace=False)
+    resources = report["external_resources"]
+    return SitePages(Path(report["out"]), report["checked_pages"],
+                     None if resources is None else tuple(resources))
 
 
 @pytest.fixture(scope="module")
@@ -65,19 +180,6 @@ def space_html(built, sid: str) -> str:
 
 
 @pytest.mark.integration
-def test_native_scan_matches_html_parser(built):
-    """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
-    (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
-    from topology_by_example.site import check
-
-    for path in sorted(built.out.rglob("*.html"))[::20]:
-        text = path.read_text(encoding="utf-8")
-        page = check._native_parse(text, True)
-        assert page is not None, path
-        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
-
-
-@pytest.mark.integration
 def test_native_pages_match_python(built, monkeypatch):
     """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
     reference implementations render (a sample of every kind of page, and of the Lean pages)."""
@@ -92,19 +194,6 @@ def test_native_pages_match_python(built, monkeypatch):
     assert len(sample) > 200
     for path, template, args in sample:
         assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
-
-
-@pytest.mark.integration
-def test_links_resolve(built):
-    # The builder checked every page of this output (it fails on any problem).
-    assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
-
-
-@pytest.mark.integration
-def test_self_contained(built):
-    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
-    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
-    assert built.external_resources == ()
 
 
 @pytest.mark.integration
@@ -828,3 +917,31 @@ def test_cell_markup_matches_python_builders(built):
     spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
     assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
                                        list(c.theorems)[::25]) > 300
+
+
+# The tests of the built pages alone (``conftest.SITE_PAGES_GROUP``: see ``site_pages``).
+
+@pytest.mark.integration
+def test_native_scan_matches_html_parser(site_pages):
+    """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
+    (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
+    from topology_by_example.site import check
+
+    for path in sorted(site_pages.out.rglob("*.html"))[::20]:
+        text = path.read_text(encoding="utf-8")
+        page = check._native_parse(text, True)
+        assert page is not None, path
+        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+
+@pytest.mark.integration
+def test_links_resolve(site_pages):
+    # The builder checked every page of this output (it fails on any problem).
+    assert site_pages.checked_pages == sum(1 for _ in site_pages.out.rglob("*.html")) > 1000
+
+
+@pytest.mark.integration
+def test_self_contained(site_pages):
+    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
+    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
+    assert site_pages.external_resources == ()
