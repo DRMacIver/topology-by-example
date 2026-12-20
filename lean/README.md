@@ -3094,3 +3094,7 @@ prescribed gaps and a single selection property under CH.
 finite selections when the bounding and dominating numbers agree.
 `Theorems/GapFilterScale` treats strict inequality and deduces the
 finite selection result in ZFC.
+
+`Spaces/RigidSixPointOrder` computes the Euler characteristic of a
+rigid six-point space by counting the vertices and edges of its
+order complex.
