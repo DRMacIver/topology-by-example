@@ -80,14 +80,33 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
     Ok(())
 }
 
+type NotationCache = std::sync::RwLock<rustc_hash::FxHashMap<String, String>>;
+
 fn write_notation(
     out: &mut String,
     text: &str,
     tables: &Tables,
     lint: &TexLint,
     host: &dyn Host,
+    cache: &NotationCache,
 ) -> Result<(), RenderError> {
-    notation_html_into(tables, text, "text", lint, host, out)
+    if text.is_empty() {
+        return Ok(());
+    }
+    if let Ok(guard) = cache.read() {
+        if let Some(hit) = guard.get(text) {
+            out.push_str(hit);
+            return Ok(());
+        }
+    }
+    let start = out.len();
+    notation_html_into(tables, text, "text", lint, host, out)?;
+    if let Ok(mut guard) = cache.write() {
+        if guard.len() < 8192 {
+            guard.insert(text.to_string(), out[start..].to_string());
+        }
+    }
+    Ok(())
 }
 
 fn write_base_head(
@@ -367,6 +386,7 @@ fn write_award_points(out: &mut String, a: &Value) {
 
 /// Direct renderer for `catalogue_problem.html`.
 #[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 pub fn render_catalogue_problem(
     p: &Value,
     site_title: &str,
@@ -376,6 +396,7 @@ pub fn render_catalogue_problem(
     tables: &Tables,
     lint: &TexLint,
     host: &dyn Host,
+    cache: &NotationCache,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(8192);
     let mut regions = Vec::new();
@@ -395,7 +416,7 @@ pub fn render_catalogue_problem(
     let domain_label_val = get(p, "domain_label");
     let domain_label = as_str(&domain_label_val);
     let mut domain_label_html = String::new();
-    write_notation(&mut domain_label_html, domain_label, tables, lint, host)?;
+    write_notation(&mut domain_label_html, domain_label, tables, lint, host, cache)?;
 
     out.push_str("<nav class=\"crumb\" aria-label=\"Breadcrumb\">\n  <a href=\"");
     out.push_str(root);
@@ -454,7 +475,7 @@ pub fn render_catalogue_problem(
     out.push_str("</span>\n    <span class=\"op-pill op-pill-prov\">");
     write_escaped(&mut out, as_str(&get(p, "provenance_label")));
     out.push_str("</span>\n  </div>\n  <h1>");
-    write_notation(&mut out, as_str(&get(p, "title")), tables, lint, host)?;
+    write_notation(&mut out, as_str(&get(p, "title")), tables, lint, host, cache)?;
     out.push_str("</h1>\n</header>\n\n");
 
     let sol = get(p, "solution");
@@ -475,7 +496,7 @@ pub fn render_catalogue_problem(
             out.push_str("\"><code>");
             write_escaped(&mut out, as_str(&get(&direct, "id")));
             out.push_str("</code>: ");
-            write_notation(&mut out, as_str(&get(&direct, "title")), tables, lint, host)?;
+            write_notation(&mut out, as_str(&get(&direct, "title")), tables, lint, host, cache)?;
             out.push_str("</a>, ");
             write_award_credit(&mut out, &sol);
             out.push_str(" (");
@@ -531,7 +552,7 @@ pub fn render_catalogue_problem(
         let sol_notes = get(&sol, "notes");
         if sol_notes.is_true() {
             out.push_str("<p>");
-            write_notation(&mut out, as_str(&sol_notes), tables, lint, host)?;
+            write_notation(&mut out, as_str(&sol_notes), tables, lint, host, cache)?;
             out.push_str("</p>");
         }
         out.push_str("  <p class=\"muted\">Lean verifies the formal statement below as written; it does not check novelty or guarantee faithfulness to the printed source (see <a href=\"");
@@ -565,7 +586,7 @@ pub fn render_catalogue_problem(
             let anotes = get(a, "notes");
             if anotes.is_true() {
                 out.push_str("<br>");
-                write_notation(&mut out, as_str(&anotes), tables, lint, host)?;
+                write_notation(&mut out, as_str(&anotes), tables, lint, host, cache)?;
             }
             out.push_str("</li>\n");
         }
@@ -590,7 +611,7 @@ pub fn render_catalogue_problem(
                 out.push_str("\"><code>");
                 write_escaped(&mut out, as_str(&get(&m, "id")));
                 out.push_str("</code>: ");
-                write_notation(&mut out, as_str(&get(&m, "title")), tables, lint, host)?;
+                write_notation(&mut out, as_str(&get(&m, "title")), tables, lint, host, cache)?;
                 out.push_str("</a>");
                 if get(&m, "negated").is_true() {
                     out.push_str(" (equivalent to the negation of this problem)");
@@ -643,7 +664,7 @@ pub fn render_catalogue_problem(
             out.push_str("\"><code>");
             write_escaped(&mut out, as_str(&get(fu, "id")));
             out.push_str("</code>: ");
-            write_notation(&mut out, as_str(&get(fu, "title")), tables, lint, host)?;
+            write_notation(&mut out, as_str(&get(fu, "title")), tables, lint, host, cache)?;
             out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
             write_escaped(&mut out, as_str(&get(fu, "status")));
             out.push_str("\">");
@@ -655,7 +676,7 @@ pub fn render_catalogue_problem(
     out.push('\n');
 
     out.push_str("<section class=\"op-section\" aria-labelledby=\"statement-h\">\n  <h2 id=\"statement-h\">Mathematical statement</h2>\n  <p class=\"op-statement-prose\">");
-    write_notation(&mut out, as_str(&get(p, "statement_prose")), tables, lint, host)?;
+    write_notation(&mut out, as_str(&get(p, "statement_prose")), tables, lint, host, cache)?;
     out.push_str("</p>\n");
     let mq_val = get(p, "model_question");
     let mq = as_str(&mq_val);
@@ -672,7 +693,7 @@ pub fn render_catalogue_problem(
     let dr = get(p, "difficulty_reason");
     if dr.is_true() {
         out.push_str("    <div><dt>Difficulty estimate</dt><dd>");
-        write_notation(&mut out, as_str(&dr), tables, lint, host)?;
+        write_notation(&mut out, as_str(&dr), tables, lint, host, cache)?;
         out.push_str("</dd></div>\n");
     }
     out.push_str("    <div><dt>Domain</dt><dd><a href=\"");
@@ -686,7 +707,7 @@ pub fn render_catalogue_problem(
     let aofn = get(p, "axioms_or_forcing_note");
     if aofn.is_true() {
         out.push_str(" — ");
-        write_notation(&mut out, as_str(&aofn), tables, lint, host)?;
+        write_notation(&mut out, as_str(&aofn), tables, lint, host, cache)?;
     }
     out.push_str("</dd></div>\n");
     let standing = get(p, "standing_assumptions");
@@ -697,7 +718,7 @@ pub fn render_catalogue_problem(
                 if i > 0 {
                     out.push_str("; ");
                 }
-                write_notation(&mut out, as_str(&a), tables, lint, host)?;
+                write_notation(&mut out, as_str(&a), tables, lint, host, cache)?;
             }
         }
         out.push_str("</dd></div>\n");
@@ -726,7 +747,7 @@ pub fn render_catalogue_problem(
         out.push_str("\"><code>");
         write_escaped(&mut out, as_str(&get(&parent_e, "id")));
         out.push_str("</code>: ");
-        write_notation(&mut out, as_str(&get(&parent_e, "title")), tables, lint, host)?;
+        write_notation(&mut out, as_str(&get(&parent_e, "title")), tables, lint, host, cache)?;
         out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
         write_escaped(&mut out, as_str(&get(&parent_e, "status")));
         out.push_str("\">");
@@ -760,7 +781,7 @@ pub fn render_catalogue_problem(
                         out.push_str("\">");
                         write_escaped(&mut out, as_str(&get(&other, "id")));
                         out.push_str(" · ");
-                        write_notation(&mut out, as_str(&get(&other, "title")), tables, lint, host)?;
+                        write_notation(&mut out, as_str(&get(&other, "title")), tables, lint, host, cache)?;
                         out.push_str("</a>\n");
                         if equivalent.is_true() {
                             out.push_str("(the converse also holds)");
@@ -800,9 +821,9 @@ pub fn render_catalogue_problem(
 
     let hist = get(p, "hist");
     out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  <h2 id=\"history-h\">History and significance</h2>\n  <p>");
-    write_notation(&mut out, as_str(&get(&hist, "origin_summary")), tables, lint, host)?;
+    write_notation(&mut out, as_str(&get(&hist, "origin_summary")), tables, lint, host, cache)?;
     out.push_str("</p>\n  <p>");
-    write_notation(&mut out, as_str(&get(&hist, "significance")), tables, lint, host)?;
+    write_notation(&mut out, as_str(&get(&hist, "significance")), tables, lint, host, cache)?;
     out.push_str("</p>\n");
     let status_notes = get(&hist, "status_notes");
     if status_notes.is_true() {
@@ -813,7 +834,7 @@ pub fn render_catalogue_problem(
             "Status notes:"
         });
         out.push_str("</strong> ");
-        write_notation(&mut out, as_str(&status_notes), tables, lint, host)?;
+        write_notation(&mut out, as_str(&status_notes), tables, lint, host, cache)?;
         out.push_str("</p>\n");
     }
     if as_str(&get(p, "type_slug")) == "consistency" {
@@ -903,7 +924,7 @@ pub fn render_catalogue_problem(
         out.push_str("\">← ");
         write_escaped(&mut out, as_str(&get(&prev_e, "id")));
         out.push_str(": ");
-        write_notation(&mut out, as_str(&get(&prev_e, "title")), tables, lint, host)?;
+        write_notation(&mut out, as_str(&get(&prev_e, "title")), tables, lint, host, cache)?;
         out.push_str("</a>");
     }
     out.push_str("</div>\n  <div>");
@@ -915,7 +936,7 @@ pub fn render_catalogue_problem(
         out.push_str("\">");
         write_escaped(&mut out, as_str(&get(&next_e, "id")));
         out.push_str(": ");
-        write_notation(&mut out, as_str(&get(&next_e, "title")), tables, lint, host)?;
+        write_notation(&mut out, as_str(&get(&next_e, "title")), tables, lint, host, cache)?;
         out.push_str(" →</a>");
     }
     out.push_str("</div>\n</nav>\n");

@@ -169,6 +169,149 @@ fn is_ascii_word_byte(b: u8) -> bool {
     b < 128 && TABLE[b as usize]
 }
 
+fn decode_entities_into(seg: &str, out: &mut String) {
+    out.clear();
+    let mut rest = seg;
+    while let Some(i) = memchr::memchr(b'&', rest.as_bytes()) {
+        out.push_str(&rest[..i]);
+        rest = &rest[i..];
+        if let Some((ch, n)) = entity(rest) {
+            out.push(ch);
+            rest = &rest[n..];
+        } else {
+            out.push('&');
+            rest = &rest[1..];
+        }
+    }
+    out.push_str(rest);
+}
+
+#[inline]
+#[allow(clippy::too_many_arguments)]
+fn scan_segment(
+    seg: &str,
+    names: &FxHashSet<String>,
+    all_triggered: bool,
+    has_non_ascii_names: bool,
+    min_len: usize,
+    found: &mut Vec<String>,
+    rule_hit: &mut bool,
+) {
+    let tb = seg.as_bytes();
+    let len = tb.len();
+    if names.is_empty() {
+        if !*rule_hit
+            && (memchr::memmem::find(tb, b"TopologyByExample.").is_some()
+                || memchr::memmem::find(tb, b"Counterexamples.").is_some()
+                || memchr::memmem::find(tb, "×ₗ".as_bytes()).is_some())
+        {
+            *rule_hit = true;
+        }
+        return;
+    }
+    let mut i = 0;
+    while i < len {
+        while i < len {
+            let b = tb[i];
+            if b < 128 {
+                if is_ascii_word_byte(b) {
+                    break;
+                }
+                i += 1;
+            } else {
+                if !*rule_hit && b == 0xC3 && seg[i..].starts_with("×ₗ") {
+                    *rule_hit = true;
+                }
+                let c = seg[i..].chars().next().unwrap();
+                if word_char(c) {
+                    break;
+                }
+                i += c.len_utf8();
+            }
+        }
+        let start = i;
+        let mut has_non_ascii = false;
+        let mut has_dot = false;
+        let mut has_trigger = false;
+        let mut prev = 0u8;
+        while i < len {
+            let b = tb[i];
+            if b < 128 {
+                if !is_ascii_word_byte(b) {
+                    break;
+                }
+                if b == b'.' {
+                    has_dot = true;
+                } else if (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
+                    || (prev.is_ascii_uppercase() && b.is_ascii_digit())
+                {
+                    has_trigger = true;
+                }
+                prev = b;
+                i += 1;
+            } else {
+                if !*rule_hit && b == 0xC3 && seg[i..].starts_with("×ₗ") {
+                    *rule_hit = true;
+                }
+                let c = seg[i..].chars().next().unwrap();
+                if !word_char(c) {
+                    break;
+                }
+                has_non_ascii = true;
+                prev = 0;
+                i += c.len_utf8();
+            }
+        }
+        if i > start {
+            if has_dot && !*rule_hit && i - start >= 16 {
+                let wb = &tb[start..i];
+                if memchr::memmem::find(wb, b"TopologyByExample.").is_some()
+                    || memchr::memmem::find(wb, b"Counterexamples.").is_some()
+                {
+                    *rule_hit = true;
+                }
+            }
+            if i - start >= min_len && (!has_non_ascii || has_non_ascii_names) {
+                if !all_triggered || has_trigger || has_dot {
+                    let w = if has_dot {
+                        seg[start..i].trim_matches('.')
+                    } else {
+                        &seg[start..i]
+                    };
+                    if w.len() >= min_len
+                        && (!all_triggered || has_trigger || memchr::memchr(b'.', w.as_bytes()).is_some())
+                        && names.contains(w)
+                    {
+                        found.push(w.to_string());
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn findings_slow(
+    main: &str,
+    after: &str,
+    names: &FxHashSet<String>,
+    all_triggered: bool,
+    has_non_ascii_names: bool,
+    min_len: usize,
+    text: &mut String,
+) -> Findings {
+    reader_text_into(main, text);
+    let mut found: Vec<String> = Vec::new();
+    let mut _rule_hit = false;
+    scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut _rule_hit);
+    found.sort();
+    found.dedup();
+    Findings {
+        code: memchr::memmem::find(after.as_bytes(), b"<code>").is_some(),
+        rule: rule(text),
+        names: found,
+    }
+}
+
 fn findings_with_buf(
     html: &str,
     names: &FxHashSet<String>,
@@ -183,82 +326,81 @@ fn findings_with_buf(
         Some(end) => &after[..end],
         None => after,
     };
-    reader_text_into(main, text);
     let mut found: Vec<String> = Vec::new();
-    let tb = text.as_bytes();
-    if !names.is_empty() {
-        // Single-pass byte-level word scan: tracks `.`, CamelCase/UpperDigit trigger, and non-ASCII
-        // inline so 99.9% of words skip `trim_matches`, `has_ident_trigger`, and hash lookups.
-        let len = tb.len();
-        let mut i = 0;
-        while i < len {
-            while i < len {
-                let b = tb[i];
-                if b < 128 {
-                    if is_ascii_word_byte(b) {
-                        break;
-                    }
-                    i += 1;
-                } else {
-                    let c = text[i..].chars().next().unwrap();
-                    if word_char(c) {
-                        break;
-                    }
-                    i += c.len_utf8();
-                }
+    let mut has_code = false;
+    let mut rule_hit = false;
+    let mut rest = main;
+    // Fast single-pass zero-copy scan over text runs between HTML tags. Falls back to
+    // `findings_slow` only if a skipped block sits directly adjacent to word chars on both
+    // sides (potentially joining two words across the block).
+    while let Some(i) = memchr::memchr(b'<', rest.as_bytes()) {
+        let seg = &rest[..i];
+        let ends_word = seg.chars().next_back().is_some_and(word_char);
+        if !seg.is_empty() {
+            if memchr::memchr(b'&', seg.as_bytes()).is_none() {
+                scan_segment(seg, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+            } else {
+                decode_entities_into(seg, text);
+                scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
             }
-            let start = i;
-            let mut has_non_ascii = false;
-            let mut has_dot = false;
-            let mut has_trigger = false;
-            let mut prev = 0u8;
-            while i < len {
-                let b = tb[i];
-                if b < 128 {
-                    if !is_ascii_word_byte(b) {
-                        break;
-                    }
-                    if b == b'.' {
-                        has_dot = true;
-                    } else if (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
-                        || (prev.is_ascii_uppercase() && b.is_ascii_digit())
-                    {
-                        has_trigger = true;
-                    }
-                    prev = b;
-                    i += 1;
-                } else {
-                    let c = text[i..].chars().next().unwrap();
-                    if !word_char(c) {
-                        break;
-                    }
-                    has_non_ascii = true;
-                    prev = 0;
-                    i += c.len_utf8();
-                }
+        }
+        rest = &rest[i..];
+        let rb = rest.as_bytes();
+        let skipped = if rb.starts_with(b"<script") {
+            memchr::memmem::find(&rb[7..], b"</script>").map(|j| 7 + j + 9)
+        } else if rb.starts_with(b"<noscript>") {
+            memchr::memmem::find(&rb[10..], b"</noscript>").map(|j| 10 + j + 11)
+        } else if rb.starts_with(b"<section class=\"references\"") {
+            memchr::memmem::find(&rb[27..], b"</section>").map(|j| 27 + j + 10)
+        } else if rb.starts_with(b"<div class=\"proof-refs\">") {
+            memchr::memmem::find(&rb[24..], b"</div>").map(|j| 24 + j + 6)
+        } else {
+            None
+        };
+        if let Some(skip_len) = skipped {
+            if !has_code && memchr::memmem::find(&rb[..skip_len], b"<code>").is_some() {
+                has_code = true;
             }
-            if i - start >= min_len && (!has_non_ascii || has_non_ascii_names) {
-                if !all_triggered || has_trigger || has_dot {
-                    let w = if has_dot {
-                        text[start..i].trim_matches('.')
-                    } else {
-                        &text[start..i]
-                    };
-                    if w.len() >= min_len
-                        && (!all_triggered || has_trigger || memchr::memchr(b'.', w.as_bytes()).is_some())
-                        && names.contains(w)
-                    {
-                        found.push(w.to_string());
-                    }
-                }
+            rest = &rest[skip_len..];
+            if ends_word && rest.chars().next().is_some_and(word_char) {
+                return Some(findings_slow(main, after, names, all_triggered, has_non_ascii_names, min_len, text));
+            }
+            continue;
+        }
+        if !has_code && rb.starts_with(b"<code>") {
+            has_code = true;
+        }
+        match memchr::memchr(b'>', &rb[1..]) {
+            Some(j) if j > 0 => {
+                rest = &rest[j + 2..];
+            }
+            _ => {
+                rest = &rest[1..];
             }
         }
     }
+    if !rest.is_empty() {
+        if memchr::memchr(b'&', rest.as_bytes()).is_none() {
+            scan_segment(rest, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+        } else {
+            decode_entities_into(rest, text);
+            scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, &mut found, &mut rule_hit);
+        }
+    }
+    if !has_code && after.len() > main.len() {
+        has_code = memchr::memmem::find(&after.as_bytes()[main.len()..], b"<code>").is_some();
+    }
+    let rule_res = if rule_hit {
+        reader_text_into(main, text);
+        rule(text)
+    } else {
+        None
+    };
     found.sort();
     found.dedup();
     Some(Findings {
-        code: memchr::memmem::find(after.as_bytes(), b"<code>").is_some(),
-        rule: rule(text),
+        code: has_code,
+        rule: rule_res,
         names: found,
     })
 }

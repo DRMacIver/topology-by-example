@@ -6879,6 +6879,42 @@ class Site:
         self.start_native_pages()()
 
     def build_pages(self) -> None:
+        specs = self.python_page_specs()
+        ex = self.exclusions
+        # Small/synthetic builds (< 64 pages) run synchronously without spawning OS threads
+        # (ThreadPoolExecutor + PageSink) whose startup/teardown exceeds rendering time.
+        if len(specs) < 64 and self.__dict__.get("_native_lean_proofs") is None:
+            fields = [f.name for f in dataclasses.fields(ex)]
+            views_buf: list[tuple[str, str, dict[str, Any]]] = []
+            recorded: dict[str, dict[str, list]] = {}
+            for path, _, _ in specs:
+                if path in self.scans:
+                    raise SiteError(f"two pages at {path}")
+                self.scans[path] = None  # type: ignore[assignment]
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    before = [len(getattr(ex, name)) for name in fields]
+                    views_buf.append((path, template, args()))
+                    for name, n in zip(fields, before):
+                        current = getattr(ex, name)
+                        if len(current) > n:
+                            recorded.setdefault(path, {})[name] = current[n:]
+                            del current[n:]
+            if views_buf:
+                for path, scan in native.render_view_pages(self, views_buf, self._staging, self._scan_resources, False):
+                    if scan is None:
+                        scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+                    self.scans[path] = scan
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    for name, items in recorded.pop(path, {}).items():
+                        current = getattr(ex, name)
+                        for x in items:
+                            if name != "links" or x not in current:
+                                current.append(x)
+                else:
+                    self.scans[path] = self.write_page(path, self.render_html(path, template, **args()))
+            return
         # the native renderer's threads render the Lean library's pages while this one renders
         # the rest (each page under the lock the native renderer's questions wait for)
         finish_native = self.start_native_pages()
@@ -6898,8 +6934,6 @@ class Site:
                 views.clear()
                 batches.append(view_thread.submit(render))
 
-        specs = self.python_page_specs()
-        ex = self.exclusions
         fields = [f.name for f in dataclasses.fields(ex)]
         recorded: dict[str, dict[str, list]] = {}  # what making a view appended to the exclusions
         try:

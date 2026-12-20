@@ -187,6 +187,8 @@ struct Shared {
     host: Arc<dyn Host>,
     /// the view strings (`PIECES_KEY`)
     strings: Strings,
+    /// bounded cache of `notation_html(text)` for repeated catalogue strings
+    notation_cache: std::sync::RwLock<rustc_hash::FxHashMap<String, String>>,
     /// the first failure of a filter (the template engine sees only that one failed)
     failure: Mutex<Option<RenderError>>,
 }
@@ -209,6 +211,7 @@ impl Renderer {
             lint: TexLint::default(),
             host,
             strings: Default::default(),
+            notation_cache: Default::default(),
             failure: Mutex::new(None),
         });
         let mut env = crate::engine::environment(templates.to_path_buf());
@@ -299,6 +302,7 @@ impl Renderer {
                     &self.shared.tables,
                     &self.shared.lint,
                     &*self.shared.host,
+                    &self.shared.notation_cache,
                 )?
             } else {
                 self.render_minijinja(page, &root, nav_val)?

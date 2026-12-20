@@ -283,12 +283,16 @@ pub fn check_links_threads(
         })
         .collect();
     let index: FxHashMap<&str, usize> = table.iter().enumerate().map(|(i, p)| (p.path, i)).collect();
-    let threads = match threads {
-        0 => std::thread::available_parallelism().map_or(1, |n| n.get()).min(8),
-        n => n,
-    }
-    .min(table.len().div_ceil(CHUNK))
-    .max(1);
+    let threads = if table.len() < 128 {
+        1
+    } else {
+        match threads {
+            0 => std::thread::available_parallelism().map_or(1, |n| n.get()).min(8),
+            n => n,
+        }
+        .min(table.len().div_ceil(CHUNK))
+        .max(1)
+    };
     // (pages of a directory stand together, and a thread knows the links of a directory it has
     // judged: so they are handed out some at a time)
     const CHUNK: usize = 32;
