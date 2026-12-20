@@ -1,0 +1,70 @@
+--- a/src/topology_by_example/profile_clauses.py
++++ b/src/topology_by_example/profile_clauses.py
+@@ -68,6 +68,22 @@
+ kolmogorov-quotient ~aspherical coherent has-countable-dispersion-set locally-pseudometrizable
+ kolmogorov-quotient anticompact ~aspherical open-orbits
+ kolmogorov-quotient ~alpha-1 basically-disconnected completely-regular countable-chain-condition pseudoradial
++cofinite-refinement has-countable-dispersion-set ~has-nontrivial-convergent-sequence ~well-filtered
++kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set ~aspherical
++kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set ~torsion-free-fundamental-group
++kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set ~torsion-free-homology
++kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set locally-path-connected cardinality-2-to-c ~countable-dense-homogeneous
++kolmogorov-quotient r0 coherent well-filtered has-countable-dispersion-set injectively-path-connected cardinality-2-to-c
++kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c ~aspherical
++kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c ~torsion-free-fundamental-group
++kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c ~torsion-free-homology
++kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c locally-path-connected ~partition-topology
++kolmogorov-quotient r0 coherent well-filtered cardinality-less-than-c path-connected ~indiscrete
++kolmogorov-quotient abelian-homeomorphism-group basically-disconnected connected core-compact countable-dimensional ~countably-compact countably-metacompact pseudonormal
++kolmogorov-quotient acyclic basically-disconnected compact-open-basis ~countable-extent countable-homeomorphism-group pseudonormal
++kolmogorov-quotient core-compact countable-homeomorphism-group ~limit-point-compact pseudocompact pseudonormal
++kolmogorov-quotient countable-dimensional ~countably-compact countably-metacompact extremally-disconnected finitely-generated-homology pseudonormal torsion-homeomorphism-group
++kolmogorov-quotient abelian-homeomorphism-group closed-discrete-continuum compact-open-basis pseudocompact pseudonormal
+ """
+
+
+--- a/src/topology_by_example/profile_dag.py
++++ b/src/topology_by_example/profile_dag.py
+@@ -441,11 +441,12 @@
+
+     if c.root.resolve() != CONTENT_DIR.resolve():
+         return theory
+-    # These consequences need only the original theory. Establish operator
+-    # impossibility without assuming any of the proposed clauses themselves.
+-    extra = set(checked_clauses(c, var))
++    # Both input and output satisfy the independently checked clauses. Keep
++    # the operator queries themselves out of the theory used to verify them.
++    zfc_set.update(checked_clauses(c, var))
++    premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
++    extra = set(operator_exclusions(c, premises))
+     extra.update(by_cases(c, theory, "ch"))
+-    extra.update(operator_exclusions(c, theory))
+     return replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+
+
+--- a/tests/test_profile_clauses.py
++++ b/tests/test_profile_clauses.py
+@@ -54,3 +54,23 @@
+     th = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)},
+                    ((37, -38), (38, 1)), {("a",): ((-37,), (38, 2))})
+     assert th.count_all_conditional_union(proj)[0] == 2**34
++
++
++def test_operator_can_use_checked_output_constraint(monkeypatch):
++    from topology_by_example.profile_dag import extract_theory_cnf
++
++    # If p holds at the input, q holds at the output. Exclude p only when
++    # the independently checked clause rules out q.
++    monkeypatch.setattr(clauses, "_INPUTS", "op p\nop ~p")
++    op = SimpleNamespace(lean="F X", arity=1, stub=False)
++    transfer = SimpleNamespace(kind="transfer", status="lean", axioms=(), operator="op",
++                               rule=None, conditions=(),
++                               clauses=((("arg1", "p", False), ("result", "q", True)),))
++    c = SimpleNamespace(root=clauses.CONTENT_DIR, properties={"p": None, "q": None},
++                        operators={"op": op}, theorems={"transfer": transfer})
++    monkeypatch.setattr(clauses, "by_cases", lambda *_: ())
++    monkeypatch.setattr(clauses, "checked_clauses", lambda *_: ())
++    assert not extract_theory_cnf(c, include_induced=False).zfc_clauses
++    monkeypatch.setattr(clauses, "checked_clauses", lambda *_: ((-2,),))
++    assert set(extract_theory_cnf(c, include_induced=False).zfc_clauses) == {(-2,), (-1,)}
++    assert not extract_theory_cnf(c, include_induced=False, include_reuse=False).zfc_clauses
