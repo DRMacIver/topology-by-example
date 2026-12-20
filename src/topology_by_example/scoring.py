@@ -235,25 +235,32 @@ class ScopeBounds:
     semilattice_keep: tuple[str, ...] | None = None
 
     @property
-    def u_zfc_eff(self) -> float:
+    def u_zfc_eff(self) -> int | float:
         """Best verified ZFC upper bound (using meta-DAG or symbolic SCC reduction)."""
         l_z = self.l_zfc_eff
-        cap = float(self.u_zfc)
+        # A meta-DAG estimate can be fractional. Keep exact counts as integers
+        # until taking logarithms, even when they exceed 53 significant bits.
+        cap = self.u_zfc
         if self.effective_independent_rows is not None:
-            return max(float(l_z), min(cap, float(l_z) + float(self.effective_independent_rows)))
+            return max(l_z, min(cap, l_z + self.effective_independent_rows))
         if self.scc_count is not None:
-            return max(float(l_z), min(cap, float(l_z) + float(self.scc_count)))
+            return max(l_z, min(cap, l_z + self.scc_count))
         if self.u_zfc_reduced is not None:
-            return max(float(l_z), min(cap, float(self.u_zfc_reduced)))
-        return max(float(l_z), cap)
+            return max(l_z, min(cap, self.u_zfc_reduced))
+        return max(l_z, cap)
 
     @property
-    def u_cons_eff(self) -> float:
+    def u_zfc_eff_text(self) -> str:
+        """Display every digit of a count and round fractional estimates to whole rows."""
+        return f"{round(self.u_zfc_eff):,}"
+
+    @property
+    def u_cons_eff(self) -> int | float:
         """Best verified consistency upper bound (incorporating symbolic reductions)."""
         l_c = self.l_cons_eff
-        base = float(self.u_cons_reduced if self.u_cons_reduced is not None else self.u_cons)
+        base = self.u_cons_reduced if self.u_cons_reduced is not None else self.u_cons
         # Never exceed u_zfc_eff (consistent rows are a subset of ZFC-consistent rows)
-        return max(float(l_c), min(base, self.u_zfc_eff))
+        return max(l_c, min(base, self.u_zfc_eff))
 
     @property
     def l_zfc_eff(self) -> int:
@@ -2092,9 +2099,9 @@ def render_bounds_svg(
         else:
             u_tip = (
                 f"{esc_tip}: U_ZFC = {sb.u_zfc:,} ({sb.log2_u_zfc:.2f}b), "
-                f"U_eff = {sb.u_zfc_eff:,.0f} ({sb.log2_u_zfc_eff:.2f}b)"
+                f"U_eff = {sb.u_zfc_eff_text} ({sb.log2_u_zfc_eff:.2f}b)"
             )
-            uc_tip = f"{esc_tip}: U_cons,eff = {sb.u_cons_eff:,.0f} ({sb.log2_u_cons_eff:.2f}b)"
+            uc_tip = f"{esc_tip}: U_cons,eff = {round(sb.u_cons_eff):,} ({sb.log2_u_cons_eff:.2f}b)"
         dots_parts.append(
             f'<circle cx="{xp:.1f}" cy="{y_of(u_eff_vals[i]):.1f}" r="{r_dot}" fill="#b91c1c">'
             f"<title>{u_tip}</title></circle>"

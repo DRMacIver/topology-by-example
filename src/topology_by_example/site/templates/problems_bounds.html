@@ -17,7 +17,7 @@
 <ul class="bounds-kpi bounds-kpi-3" aria-label="Current bounds summary">
   <li>
     <span class="kpi-label">Upper bound</span>
-    <strong title="{{ '{:,.0f}'.format(pb.u_zfc_eff) }} combinations">{{ site.compact_num(pb.u_zfc_eff) }}</strong>
+    <strong title="{{ pb.u_zfc_eff_text }} combinations">{{ site.compact_num(pb.u_zfc_eff) }}</strong>
     <span class="kpi-sub">{{ "%.2f"|format(pb.log2_u_zfc_eff) }} bits{% if pb.log2_u_cons_eff < pb.log2_u_zfc_eff - 0.05 %} · {{ "%.2f"|format(pb.log2_u_cons_eff) }} cons.{% endif %}</span>
   </li>
   <li>
@@ -62,7 +62,7 @@
         <tr>
           <td>{{ site.link("slice", row.sid, root) }}</td>
           <td class="num">{{ sb.n_props }}</td>
-          <td class="num">{{ "{:,.0f}".format(sb.u_zfc_eff) }}</td>
+          <td class="num">{{ sb.u_zfc_eff_text }}</td>
           <td class="num">{{ "{:,}".format(sb.l_zfc_eff) }}</td>
           <td class="num"><strong>{{ "%.2f"|format(sb.remaining_bits) }}</strong></td>
           <td class="bar-cell" title="{{ row.progress_pct }}% of log₂ upper bound witnessed">
