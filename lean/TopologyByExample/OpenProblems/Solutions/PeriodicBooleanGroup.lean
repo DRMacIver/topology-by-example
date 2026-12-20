@@ -61,6 +61,9 @@ section
 
 variable {bits : Type} [s : Setup bits]
 
+-- The instance determines the implicit index type through its outParam. The abbreviation
+-- reduces to that type, so its body needs no fields of the instance.
+@[nolint unusedArguments]
 private abbrev Index {ι : Type} [Setup ι] := ι
 private instance : Infinite Index := s.inf
 private instance : SeparableSpace (Index → F) := s.sep
