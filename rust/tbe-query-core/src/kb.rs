@@ -720,6 +720,13 @@ pub struct KbIndex {
     pub zfc_sorted_spaces: Vec<usize>,
     /// Pre-built base ZFC implication SAT solver (cloned by `impact.rs` instead of rebuilding from 3,000+ implications).
     pub zfc_implication_sat: crate::sat::SatSolver,
+    /// Indices into `compiled_implications` that require at least one axiom.
+    pub compiled_axiom_implications: Vec<usize>,
+    /// Pre-built guarded ZFC implication template for Space 0 in `DpllEnv::intern_space`.
+    pub zfc_space0_sat: crate::sat::SatSolver,
+    pub zfc_space0_selectors: Vec<crate::sat::Lit>,
+    pub zfc_space0_labels: Vec<crate::env::StoredLabel>,
+    pub zfc_space0_sel_map: Vec<u32>,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -1463,6 +1470,45 @@ impl KbIndex {
             ]);
         }
 
+        let mut compiled_axiom_implications: Vec<usize> = Vec::new();
+        let mut zfc_space0_sat = crate::sat::SatSolver::new();
+        zfc_space0_sat.ensure_vars(num_props_sat + num_conds_sat);
+        let zfc_imp_count = compiled_implications
+            .iter()
+            .filter(|c| c.axioms.is_empty())
+            .count();
+        zfc_space0_sat.reserve_vars(zfc_imp_count);
+        let mut zfc_space0_selectors: Vec<crate::sat::Lit> = Vec::with_capacity(zfc_imp_count);
+        let mut zfc_space0_labels: Vec<crate::env::StoredLabel> = Vec::with_capacity(zfc_imp_count);
+        let mut zfc_space0_sel_map: Vec<u32> =
+            vec![u32::MAX; num_props_sat + num_conds_sat + zfc_imp_count + 4];
+        let mut s0_src: Vec<crate::sat::Lit> = Vec::with_capacity(8);
+        let mut s0_buf: Vec<crate::sat::Lit> = Vec::with_capacity(9);
+        for (ci, cimp) in compiled_implications.iter().enumerate() {
+            if !cimp.axioms.is_empty() {
+                compiled_axiom_implications.push(ci);
+                continue;
+            }
+            s0_src.clear();
+            s0_src.extend(
+                cimp.clause
+                    .iter()
+                    .map(|&(off, pos)| crate::sat::Lit::from_signed(off, pos)),
+            );
+            let sel = zfc_space0_sat.add_guarded_clause_buf(&s0_src, &mut s0_buf);
+            let idx = zfc_space0_labels.len() as u32;
+            zfc_space0_selectors.push(sel);
+            zfc_space0_labels.push(crate::env::StoredLabel::Implication {
+                space: 0,
+                imp_idx: cimp.imp_idx,
+            });
+            let v = sel.var();
+            if zfc_space0_sel_map.len() <= v {
+                zfc_space0_sel_map.resize(v + 1, u32::MAX);
+            }
+            zfc_space0_sel_map[v] = idx;
+        }
+
         let mut idx = Self {
             closure_memo: ClosureMemo::default(),
             kb,
@@ -1500,6 +1546,11 @@ impl KbIndex {
             axiom_gated_ind_cases,
             zfc_sorted_spaces,
             zfc_implication_sat,
+            compiled_axiom_implications,
+            zfc_space0_sat,
+            zfc_space0_selectors,
+            zfc_space0_labels,
+            zfc_space0_sel_map,
         };
         let empty_ax: std::collections::HashSet<String> = std::collections::HashSet::new();
         let empty_p = vec![0u64; idx.prop_words];

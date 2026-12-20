@@ -323,7 +323,34 @@ impl DpllEnv {
             self.has_query_assumptions = true;
         }
         let sel = self.sat.add_guarded_clause(lits);
-        let idx = self.selectors.len() as u32;
+        let idx = self.selector_labels.len() as u32;
+        self.selectors.push(sel);
+        let stored = match label {
+            ClauseLabel::Implication { space, imp_idx } => {
+                StoredLabel::Implication { space, imp_idx }
+            }
+            other => StoredLabel::Other(std::sync::Arc::new(other)),
+        };
+        self.selector_labels.push(stored);
+        let v = sel.var();
+        if self.sel_var_to_idx.len() <= v {
+            self.sel_var_to_idx.resize(v + 1, u32::MAX);
+        }
+        self.sel_var_to_idx[v] = idx;
+        sel
+    }
+
+    fn add_labelled_buf(
+        &mut self,
+        src: &[Lit],
+        buf: &mut Vec<Lit>,
+        label: ClauseLabel,
+    ) -> Lit {
+        if matches!(label, ClauseLabel::QueryAssumption { .. }) {
+            self.has_query_assumptions = true;
+        }
+        let sel = self.sat.add_guarded_clause_buf(src, buf);
+        let idx = self.selector_labels.len() as u32;
         self.selectors.push(sel);
         let stored = match label {
             ClauseLabel::Implication { space, imp_idx } => {
@@ -361,7 +388,16 @@ impl DpllEnv {
 
         let sid = self.spaces.len();
         let sat_base = self.sat.num_vars();
-        self.sat.ensure_vars(sat_base + self.num_props + self.num_conds);
+        let use_zfc_space0_template = sid == 0 && sat_base == 0 && self.selectors.is_empty();
+        if use_zfc_space0_template {
+            // Fast path: clone the pre-built ZFC space-0 implication SAT solver instead of
+            // inserting ~9,000 guarded clauses one by one.
+            self.sat = kb.zfc_space0_sat.clone();
+            self.selector_labels = kb.zfc_space0_labels.clone();
+            self.sel_var_to_idx = kb.zfc_space0_sel_map.clone();
+        } else {
+            self.sat.ensure_vars(sat_base + self.num_props + self.num_conds);
+        }
 
         let named_id = match expr {
             SpaceExpr::Named { id } => Some(id.clone()),
@@ -491,25 +527,58 @@ impl DpllEnv {
         }
 
         // 2. Wire all single-space implications valid in `self.axioms` (pre-compiled, zero String/Arc clones!).
-        let n_imp = kb.compiled_implications.len();
-        self.selectors.reserve(n_imp);
-        self.selector_labels.reserve(n_imp);
-        for cimp in &kb.compiled_implications {
-            if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
-                continue;
+        if use_zfc_space0_template {
+            // Space 0's ZFC implications are already in `self.sat` / `self.selector_labels`;
+            // append their selectors after Space 0's own facts so unit propagation still sees
+            // direct facts first, then wire only active axiom-gated implications.
+            self.selectors.extend_from_slice(&kb.zfc_space0_selectors);
+            if !self.axioms.is_empty() && !kb.compiled_axiom_implications.is_empty() {
+                let mut src_buf: Vec<Lit> = Vec::with_capacity(8);
+                let mut scratch: Vec<Lit> = Vec::with_capacity(9);
+                self.sat.reserve_vars(kb.compiled_axiom_implications.len());
+                for &ci in &kb.compiled_axiom_implications {
+                    let cimp = &kb.compiled_implications[ci];
+                    if !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
+                        continue;
+                    }
+                    src_buf.clear();
+                    src_buf.extend(cimp.clause.iter().map(|&(off, pos)| {
+                        Lit::from_signed(sat_base + off, pos)
+                    }));
+                    self.add_labelled_buf(
+                        &src_buf,
+                        &mut scratch,
+                        ClauseLabel::Implication {
+                            space: sid,
+                            imp_idx: cimp.imp_idx,
+                        },
+                    );
+                }
             }
-            // add_guarded_clause appends a selector to every implication.
-            let mut clause = Vec::with_capacity(cimp.clause.len() + 1);
-            clause.extend(cimp.clause.iter().map(|&(off, pos)| {
-                Lit::from_signed(sat_base + off, pos)
-            }));
-            self.add_labelled(
-                clause,
-                ClauseLabel::Implication {
-                    space: sid,
-                    imp_idx: cimp.imp_idx,
-                },
-            );
+        } else {
+            let n_imp = kb.compiled_implications.len();
+            self.selectors.reserve(n_imp);
+            self.selector_labels.reserve(n_imp);
+            self.sat.reserve_vars(n_imp);
+            let mut src_buf: Vec<Lit> = Vec::with_capacity(8);
+            let mut scratch: Vec<Lit> = Vec::with_capacity(9);
+            for cimp in &kb.compiled_implications {
+                if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
+                    continue;
+                }
+                src_buf.clear();
+                src_buf.extend(cimp.clause.iter().map(|&(off, pos)| {
+                    Lit::from_signed(sat_base + off, pos)
+                }));
+                self.add_labelled_buf(
+                    &src_buf,
+                    &mut scratch,
+                    ClauseLabel::Implication {
+                        space: sid,
+                        imp_idx: cimp.imp_idx,
+                    },
+                );
+            }
         }
 
         // 3. Wire `condition.implied_by` rules.

@@ -160,9 +160,23 @@ impl SatSolver {
         self.alloc_var(true)
     }
 
+    pub fn reserve_vars(&mut self, extra: usize) {
+        self.watches.reserve(extra * 2);
+        self.assigns.reserve(extra);
+        self.level.reserve(extra);
+        self.reason.reserve(extra);
+        self.activity.reserve(extra);
+        self.decision_place.reserve(extra);
+    }
+
     pub fn ensure_vars(&mut self, count: usize) {
-        while self.num_vars < count {
-            self.new_var();
+        if count > self.num_vars {
+            let extra = count - self.num_vars;
+            self.reserve_vars(extra);
+            self.decision_vars.reserve(extra);
+            while self.num_vars < count {
+                self.new_var();
+            }
         }
     }
 
@@ -185,6 +199,34 @@ impl SatSolver {
             Val::False => Some(false),
             Val::Unassigned => None,
         }
+    }
+
+    /// Snapshot the truth assignments of variables `0..count` (`0=Unassigned, 1=True, 2=False`).
+    pub fn snapshot_model(&self, count: usize) -> Vec<u8> {
+        let n = count.min(self.assigns.len());
+        let mut out = Vec::with_capacity(n);
+        for &v in &self.assigns[..n] {
+            out.push(match v {
+                Val::Unassigned => 0,
+                Val::True => 1,
+                Val::False => 2,
+            });
+        }
+        out
+    }
+
+    /// Whether a model snapshot from [`Self::snapshot_model`] satisfies every literal in `lits`.
+    #[inline]
+    pub fn snapshot_satisfies(snapshot: &[u8], lits: &[Lit]) -> bool {
+        for &lit in lits {
+            let v = lit.var();
+            let got = snapshot.get(v).copied().unwrap_or(0);
+            let want = if lit.is_pos() { 1 } else { 2 };
+            if got != want {
+                return false;
+            }
+        }
+        true
     }
 
     fn decision_level(&self) -> usize {
@@ -280,6 +322,69 @@ impl SatSolver {
         lits.push(sel.not());
         self.add_clause(lits);
         sel
+    }
+
+    /// Add a guarded clause from a slice without allocating a new `Vec` per call, reusing `buf`.
+    pub fn add_guarded_clause_buf(&mut self, src: &[Lit], buf: &mut Vec<Lit>) -> Lit {
+        let sel = Lit::pos(self.alloc_var(false));
+        buf.clear();
+        buf.extend_from_slice(src);
+        buf.push(sel.not());
+        self.add_clause_in_place(buf);
+        sel
+    }
+
+    /// Like `add_clause`, operating in-place on a caller-owned scratch `Vec<Lit>`.
+    fn add_clause_in_place(&mut self, lits: &mut Vec<Lit>) -> bool {
+        self.backtrack(0);
+        if !self.ok {
+            return false;
+        }
+        lits.sort_unstable();
+        lits.dedup();
+        for i in 0..lits.len() {
+            if i + 1 < lits.len() && lits[i] == lits[i + 1].not() {
+                return true;
+            }
+            let v = lits[i].var();
+            if v >= self.num_vars {
+                self.ensure_vars(v + 1);
+            }
+        }
+        let mut kept = 0;
+        for i in 0..lits.len() {
+            match self.lit_val(lits[i]) {
+                Val::True => return true,
+                Val::False => {}
+                Val::Unassigned => {
+                    lits[kept] = lits[i];
+                    kept += 1;
+                }
+            }
+        }
+        lits.truncate(kept);
+        match lits.len() {
+            0 => {
+                self.ok = false;
+                false
+            }
+            1 => {
+                self.enqueue(lits[0], None);
+                if self.propagate().is_some() {
+                    self.ok = false;
+                    return false;
+                }
+                true
+            }
+            _ => {
+                let l0 = lits[0];
+                let l1 = lits[1];
+                let cid = self.push_clause(lits);
+                self.watches[l0.not().0 as usize].push(cid);
+                self.watches[l1.not().0 as usize].push(cid);
+                true
+            }
+        }
     }
 
     fn propagate(&mut self) -> Option<usize> {

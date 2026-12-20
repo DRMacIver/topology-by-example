@@ -952,7 +952,7 @@ def solution_closes(directory: str, name: str, mtime_ns: int, size: int) -> bool
     """Whether the solution file ``name`` of ``directory`` fully resolves its problem (a file
     with one award for one consistent direction does not), if :func:`load_solutions` read the
     file as it is now (the same time and size); None otherwise."""
-    seen = _SOLUTION_TEXTS.get(directory)
+    seen = _SOLUTION_TEXTS.get(os.path.abspath(directory))
     known = seen.get(name) if seen is not None else None
     if known is None or known[0] != mtime_ns or known[1] != size:
         return None

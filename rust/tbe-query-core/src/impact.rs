@@ -155,6 +155,56 @@ pub fn analyze_impact(
         return OpenProblemImpact::default();
     };
 
+    #[cfg(not(target_arch = "wasm32"))]
+    match pattern {
+        SingleSpacePattern::Existence(lits) => std::thread::scope(|scope| {
+            let lits_ref = &lits;
+            let h_no = scope.spawn(move || {
+                simulate_consequences(kb, axioms, None, Some(lits_ref), None, deadline)
+            });
+            let if_yes = simulate_consequences(kb, axioms, Some(lits_ref), None, None, deadline);
+            let if_no = h_no.join().expect("impact worker panicked");
+            OpenProblemImpact { if_yes, if_no }
+        }),
+        SingleSpacePattern::UniversalExclusion(lits) => std::thread::scope(|scope| {
+            let lits_ref = &lits;
+            let h_no = scope.spawn(move || {
+                simulate_consequences(kb, axioms, Some(lits_ref), None, None, deadline)
+            });
+            let if_yes = simulate_consequences(kb, axioms, None, Some(lits_ref), None, deadline);
+            let if_no = h_no.join().expect("impact worker panicked");
+            OpenProblemImpact { if_yes, if_no }
+        }),
+        SingleSpacePattern::GroundCell {
+            space_id,
+            prop_idx,
+            positive,
+        } => std::thread::scope(|scope| {
+            let sid_ref = space_id.as_str();
+            let h_no = scope.spawn(move || {
+                simulate_consequences(
+                    kb,
+                    axioms,
+                    None,
+                    None,
+                    Some((sid_ref, prop_idx, !positive)),
+                    deadline,
+                )
+            });
+            let if_yes = simulate_consequences(
+                kb,
+                axioms,
+                None,
+                None,
+                Some((sid_ref, prop_idx, positive)),
+                deadline,
+            );
+            let if_no = h_no.join().expect("impact worker panicked");
+            OpenProblemImpact { if_yes, if_no }
+        }),
+    }
+
+    #[cfg(target_arch = "wasm32")]
     match pattern {
         SingleSpacePattern::Existence(lits) => OpenProblemImpact {
             if_yes: simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
@@ -290,6 +340,10 @@ fn simulate_consequences(
             .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
             .collect();
         sat.add_clause(excl);
+        // Remember up to 8 recent SAT models: any problem whose literals all hold in a known
+        // model of `sat` is guaranteed SAT without invoking the SAT solver.
+        let mut recent_models: Vec<Vec<u8>> = Vec::with_capacity(8);
+        let mut assump = Vec::with_capacity(16);
         for (p_idx, p) in kb.kb.open_problems.iter().enumerate() {
             if p_idx % 32 == 0 && deadline.is_expired() {
                 break;
@@ -297,7 +351,7 @@ fn simulate_consequences(
             if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
                 continue;
             }
-            let mut assump = Vec::new();
+            assump.clear();
             let mut ok = true;
             for (pid, pos) in &p.facts {
                 if let Some(&pi) = kb.prop_idx.get(pid) {
@@ -307,24 +361,42 @@ fn simulate_consequences(
                     break;
                 }
             }
-            if ok && matches!(sat.solve(&assump), SolveResult::Unsat(_)) {
-                let proved = p.counterexample;
-                let signed = if proved {
-                    p.id.clone()
-                } else {
-                    format!("~{}", p.id)
-                };
-                if newly_settled
-                    .insert(
-                        p.id.clone(),
-                        (
-                            proved,
-                            "exclusion rules out this problem's target profile".to_string(),
-                        ),
-                    )
-                    .is_none()
-                {
-                    queue.push_back(signed);
+            if !ok {
+                continue;
+            }
+            if recent_models
+                .iter()
+                .any(|m| crate::sat::SatSolver::snapshot_satisfies(m, &assump))
+            {
+                continue;
+            }
+            match sat.solve(&assump) {
+                SolveResult::Sat => {
+                    if recent_models.len() < 8 {
+                        recent_models.push(sat.snapshot_model(num_props));
+                    } else {
+                        recent_models[p_idx & 7] = sat.snapshot_model(num_props);
+                    }
+                }
+                SolveResult::Unsat(_) => {
+                    let proved = p.counterexample;
+                    let signed = if proved {
+                        p.id.clone()
+                    } else {
+                        format!("~{}", p.id)
+                    };
+                    if newly_settled
+                        .insert(
+                            p.id.clone(),
+                            (
+                                proved,
+                                "exclusion rules out this problem's target profile".to_string(),
+                            ),
+                        )
+                        .is_none()
+                    {
+                        queue.push_back(signed);
+                    }
                 }
             }
         }

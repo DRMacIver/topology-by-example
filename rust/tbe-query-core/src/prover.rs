@@ -3947,6 +3947,14 @@ fn collect_matches_for_formula(
     let mut extra_evals = 0usize;
     let mut base_sp_env: Option<Result<DpllEnv, ()>> = None;
 
+    struct ExtraCand {
+        si: usize,
+        extra_axioms: Vec<String>,
+        sp_axioms_owned: Option<HashSet<String>>,
+        unknown_labels: Vec<String>,
+    }
+    let mut extra_cands: Vec<ExtraCand> = Vec::new();
+
     for si in space_order {
         if !extra_conjuncts.is_empty() && (soft_deadline.is_expired() || extra_evals >= 120) {
             break;
@@ -4090,75 +4098,20 @@ fn collect_matches_for_formula(
             }
         }
 
-        // Evaluate any non-property / non-bridged conjuncts (e.g. `|x| > aleph_1`, `x embeds in ...`).
+        // Defer non-property / non-bridged conjuncts (e.g. `|x| > aleph_1`, `x embeds in ...`)
+        // to batch evaluation across threads below.
         if !extra_conjuncts.is_empty() {
-            // Skip expensive general prover checks on spaces already missing many properties or once capped.
             if !extra_axioms.is_empty() && !unknown_labels.is_empty() {
                 continue;
             }
-            if unknown_labels.is_empty()
-                && extra_axioms.is_empty()
-                && out.matches.len() >= max_w
-                && !budget.include_partial
-            {
-                continue;
-            }
             extra_evals += 1;
-            let owned_env: DpllEnv;
-            let sp_env: &DpllEnv = if extra_axioms.is_empty() {
-                match base_sp_env.get_or_insert_with(|| {
-                    let mut e = DpllEnv::new(kb, base_closed.clone());
-                    if e.assert_card_assumptions(card_assumptions, kb).is_err() {
-                        Err(())
-                    } else {
-                        Ok(e)
-                    }
-                }) {
-                    Ok(e) => e,
-                    Err(()) => continue,
-                }
-            } else {
-                let mut e = DpllEnv::new(kb, sp_axioms.clone());
-                if e.assert_card_assumptions(card_assumptions, kb).is_err() {
-                    continue;
-                }
-                owned_env = e;
-                &owned_env
-            };
-            let sp_expr = SpaceExpr::Named { id: sp.id.clone() };
-            let mut p = ProverState::new(kb, check_budget, soft_deadline);
-            let mut timed_out = false;
-            for (conj, label) in &extra_conjuncts {
-                let sub = subst_space_formula(conj, var, &sp_expr);
-                match p.prove(sp_env, &sub, &[], &[]) {
-                    Ok(Some(_)) => {}
-                    Ok(None) => {
-                        let neg_sub = sub.negate_nnf();
-                        match p.prove(sp_env, &neg_sub, &[], &[]) {
-                            Ok(Some(_)) => {
-                                contradicted = true;
-                                break;
-                            }
-                            Ok(None) => {
-                                if !unknown_labels.contains(label) {
-                                    unknown_labels.push(label.clone());
-                                }
-                            }
-                            Err(_) => {
-                                timed_out = true;
-                                break;
-                            }
-                        }
-                    }
-                    Err(_) => {
-                        timed_out = true;
-                        break;
-                    }
-                }
-            }
-            if timed_out || contradicted {
-                continue;
-            }
+            extra_cands.push(ExtraCand {
+                si,
+                extra_axioms,
+                sp_axioms_owned,
+                unknown_labels,
+            });
+            continue;
         }
 
         if unknown_labels.is_empty() {
@@ -4194,6 +4147,138 @@ fn collect_matches_for_formula(
                     unknown: unknown_labels,
                 },
             ));
+        }
+    }
+
+    if !extra_cands.is_empty() {
+        let base_ok = base_sp_env.get_or_insert_with(|| {
+            let mut e = DpllEnv::new(kb, base_closed.clone());
+            if e.assert_card_assumptions(card_assumptions, kb).is_err() {
+                Err(())
+            } else {
+                Ok(e)
+            }
+        });
+        let base_env_ref: Option<&DpllEnv> = base_ok.as_ref().ok();
+        let eval_cand = |cand: &ExtraCand| -> Option<Vec<String>> {
+            if soft_deadline.is_expired() {
+                return None;
+            }
+            let owned_env: DpllEnv;
+            let sp_env: &DpllEnv = if cand.extra_axioms.is_empty() {
+                base_env_ref?
+            } else {
+                let mut e = DpllEnv::new(
+                    kb,
+                    cand.sp_axioms_owned
+                        .as_ref()
+                        .unwrap_or(base_closed)
+                        .clone(),
+                );
+                if e.assert_card_assumptions(card_assumptions, kb).is_err() {
+                    return None;
+                }
+                owned_env = e;
+                &owned_env
+            };
+            let sp = &kb.kb.spaces[cand.si];
+            let sp_expr = SpaceExpr::Named { id: sp.id.clone() };
+            let mut p = ProverState::new(kb, check_budget, soft_deadline);
+            let mut unknown_labels = cand.unknown_labels.clone();
+            for (conj, label) in &extra_conjuncts {
+                let sub = subst_space_formula(conj, var, &sp_expr);
+                match p.prove(sp_env, &sub, &[], &[]) {
+                    Ok(Some(_)) => {}
+                    Ok(None) => {
+                        let neg_sub = sub.negate_nnf();
+                        match p.prove(sp_env, &neg_sub, &[], &[]) {
+                            Ok(Some(_)) => return None,
+                            Ok(None) => {
+                                if !unknown_labels.contains(label) {
+                                    unknown_labels.push(label.clone());
+                                }
+                            }
+                            Err(_) => return None,
+                        }
+                    }
+                    Err(_) => return None,
+                }
+            }
+            Some(unknown_labels)
+        };
+
+        #[cfg(not(target_arch = "wasm32"))]
+        let outcomes: Vec<Option<Vec<String>>> = {
+            let n = extra_cands.len();
+            let threads = if n >= 4 {
+                std::thread::available_parallelism()
+                    .map_or(1, |c| c.get())
+                    .min(8)
+                    .min(n / 2)
+                    .max(1)
+            } else {
+                1
+            };
+            if threads <= 1 {
+                extra_cands.iter().map(eval_cand).collect()
+            } else {
+                let chunk_size = n.div_ceil(threads);
+                let eval_ref = &eval_cand;
+                std::thread::scope(|scope| {
+                    let handles: Vec<_> = extra_cands
+                        .chunks(chunk_size)
+                        .map(|chunk| scope.spawn(move || chunk.iter().map(eval_ref).collect::<Vec<_>>()))
+                        .collect();
+                    handles
+                        .into_iter()
+                        .flat_map(|h| h.join().expect("match collector panicked"))
+                        .collect()
+                })
+            }
+        };
+
+        #[cfg(target_arch = "wasm32")]
+        let outcomes: Vec<Option<Vec<String>>> = extra_cands.iter().map(eval_cand).collect();
+
+        for (mut cand, outcome) in extra_cands.into_iter().zip(outcomes) {
+            let Some(unknown_labels) = outcome else {
+                continue;
+            };
+            let sp = &kb.kb.spaces[cand.si];
+            if unknown_labels.is_empty() {
+                if cand.extra_axioms.is_empty() {
+                    if out.matches.len() < max_w && seen_zfc.insert(sp.id.clone()) {
+                        out.matches.push(WitnessMatch {
+                            assignments: vec![(var.clone(), sp.id.clone())],
+                            axioms: Vec::new(),
+                            unknown: Vec::new(),
+                        });
+                    }
+                } else if seen_cond.insert(sp.id.clone()) {
+                    cand.extra_axioms.sort();
+                    cond_ranked.push((
+                        cand.extra_axioms.len(),
+                        sp.simplicity_rank,
+                        cand.si,
+                        WitnessMatch {
+                            assignments: vec![(var.clone(), sp.id.clone())],
+                            axioms: cand.extra_axioms,
+                            unknown: Vec::new(),
+                        },
+                    ));
+                }
+            } else if budget.include_partial && cand.extra_axioms.is_empty() {
+                partial_ranked.push((
+                    unknown_labels.len(),
+                    sp.simplicity_rank,
+                    cand.si,
+                    WitnessMatch {
+                        assignments: vec![(var.clone(), sp.id.clone())],
+                        axioms: Vec::new(),
+                        unknown: unknown_labels,
+                    },
+                ));
+            }
         }
     }
 

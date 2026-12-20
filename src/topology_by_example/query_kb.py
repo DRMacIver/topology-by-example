@@ -251,20 +251,48 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
     """The problems with a solution file that fully resolves them (a half award leaves one open)."""
     import os
 
+    if not sol_dir.is_dir():
+        return frozenset()
+    directory = os.path.abspath(str(sol_dir))
+    from .open_problems import _NATIVE_STAT_FP, _SOLUTION_TEXTS, load_solutions, solution_closes
+
+    if _NATIVE_STAT_FP is not None:
+        try:
+            fp = _NATIVE_STAT_FP("solutions-dir", [directory])
+        except OSError:
+            fp = None
+        if fp is not None:
+            sig = ("fp", directory, fp)
+            known = _READ.get("solutions")
+            if known is not None and known[0] == sig:
+                return known[1]
+            # Try loading via Rust parallel YAML reader (also warms _SOLUTION_TEXTS and _SOLUTION_DIR_FP_CACHE).
+            try:
+                load_solutions(sol_dir)
+            except ValueError:
+                pass
+            else:
+                seen = _SOLUTION_TEXTS.get(directory)
+                if seen is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (sig, result)
+                    return result
     try:
         with os.scandir(sol_dir) as entries:
             files = sorted((e.name, (st := e.stat()).st_mtime_ns, st.st_size) for e in entries
                            if e.name.endswith(".yaml"))
     except OSError:
         return frozenset()
-    signature = (str(sol_dir), tuple(files))
+    signature = (directory, tuple(files))
     known = _READ.get("solutions")
     if known is not None and known[0] == signature:
         return known[1]
-    from .open_problems import load_solutions, solution_closes
 
     resolved: set[str] = set()
-    directory = str(sol_dir)
     if len(files) >= 50:
         first = files[0]
         if solution_closes(directory, first[0], first[1], first[2]) is None:
