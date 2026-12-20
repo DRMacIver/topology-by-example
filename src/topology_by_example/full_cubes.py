@@ -394,9 +394,15 @@ class Frontier(ExitStack):
 
     def obstruction(self, row: Mapping[str, bool]):
         lits = frozenset(self.theory.lit(p, v) for p, v in row.items())
-        for core, result in self.cores.items():
-            if core <= lits:
-                return result
+        if len(self.cores) > 1 << len(lits):
+            for n in range(1, len(lits) + 1):
+                for subset in combinations(lits, n):
+                    if result := self.cores.get(frozenset(subset)):
+                        return result
+        else:
+            for core, result in self.cores.items():
+                if core <= lits:
+                    return result
         for guard, solver in self.solvers:
             if solver.solve(assumptions=sorted(lits, key=abs)):
                 continue

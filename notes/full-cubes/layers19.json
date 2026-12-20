@@ -1,0 +1,23 @@
+{
+  "marker": "chain-hedgehog",
+  "changes": {
+    "baire": "open-extension(bernstein-connected-set)",
+    "contains-beta-nat": "closed-extension(radial-layers)",
+    "countable-dimensional": "closed-extension-of-two-copies-of-van-mill-boolean-group",
+    "countable-pi-character": "many-chains-top-scott",
+    "cozero-complemented": "real-line-sierpinski-wedge",
+    "density-at-most-c": "open-extension(circle-plus-discrete-power-set-reals)",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "discrete-naturals",
+    "locally-connected": "closed-infinite-broom",
+    "pseudoradial": "closed-extension-rigid-tree-layer",
+    "quasi-sober": "closed-extension-of-two-copies-of-sparse-gap-grid",
+    "semilocally-contractible": "pinched-long-strip",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "finite-support-extension-discrete-reals",
+    "weakly-locally-simply-connected": "earring-torus"
+  }
+}

@@ -255,7 +255,18 @@ def _close(theory, inputs):
     return {n: v for n, v in zip(names.values(), closed, strict=True) if v.get(EMPTY) is False}
 
 
-def suppliers(engine, expanded, *, exact=False):
+def additional_suppliers(engine, recipes):
+    """Replay selected nested expressions before admitting their signs to the index."""
+    if recipes:
+        named = _inputs(engine, recipes)
+        for name in recipes:
+            row, moves, _ = _evaluate(engine, named, parse_expr(name))
+            if row.get(EMPTY) is not False:
+                raise ValueError(f"unconfirmed nonempty supplier: {name}")
+            yield name, row, moves
+
+
+def suppliers(engine, expanded, *, exact=False, extra=()):
     """Short labelled recipes. Optionally compute the full backbone at every step."""
     original = _named(engine)
     named = _close(engine.theory, original.items())
@@ -270,7 +281,7 @@ def suppliers(engine, expanded, *, exact=False):
         # therefore have been removed by _close.
         right = None
         if partner:
-            right = next(forced_rows(engine.theory, [original[partner]]))
+            right = dict(sorted(next(forced_rows(engine.theory, [original[partner]])).items()))
             if right.get(EMPTY) is not False:
                 raise ValueError(f"unconfirmed nonempty partner: {partner}")
         # Solver propagation omits level-zero literals. They are common
@@ -279,11 +290,12 @@ def suppliers(engine, expanded, *, exact=False):
         if fixed is None:
             raise ValueError(f"inconsistent operator {op}")
         for name, left in inputs.items():
+            left = dict(sorted(left.items()))
             row = engine.forced_result_literals(op, left, right, full_sat_backbone=exact)
             if row is None or any(row.get(p, v) != v for p, v in fixed.items()):
                 raise ValueError(f"inconsistent {op} for {name}")
             args = name if partner is None else f"{name},{partner}"
-            moves = partner is not None and (_moves_clopens(left) or _moves_clopens(right))
+            moves = op == "product" and (_moves_clopens(left) or _moves_clopens(right))
             yield f"{op}({args})", row | fixed, moves
 
     for op, partner in (("open-extension", None), ("closed-extension", None),
@@ -294,6 +306,8 @@ def suppliers(engine, expanded, *, exact=False):
         if op == "countable-power" or partner == "unit-interval":
             prefix = _close(engine.theory, ((name, row) for name, row, _ in batch))
             yield from apply("open-extension", prefix)
+    for op, partner in extra:
+        yield from apply(op, named, partner)
 
 
 def relaxed_matrices(engine):

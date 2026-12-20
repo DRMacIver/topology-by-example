@@ -268,6 +268,15 @@ def test_catalogue_cube_replays(real_content):
         grown = json.loads((directory / "grown28.json").read_text())
         assert len(replay(engine, grown)) == 28
         assert {"weakly-infinite-dimensional", "torsion-free-fundamental-group"} <= grown["changes"].keys()
+        layers = json.loads((directory / "layers19.json").read_text())
+        axes = replay(engine, layers)
+        assert len(axes) == 19
+        assert {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "t0", "quasi-sober", "locally-connected"} <= axes.keys()
+        assert layers["changes"]["contains-beta-nat"] == "closed-extension(radial-layers)"
+        nested = json.loads((directory / "layers23.json").read_text())
+        assert len(replay(engine, nested)) == 23
+        assert nested["changes"]["contains-beta-nat"] == "open-extension(closed-extension(radial-layers))"
         semilocal = json.loads((directory / "cube28.json").read_text())
         assert replay(engine, semilocal) == neutral | {
             COMPACT_OPEN: True, "semilocally-contractible": True,
