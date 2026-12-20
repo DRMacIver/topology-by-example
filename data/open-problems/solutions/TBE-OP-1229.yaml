@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1229
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoCirclesLocalConnectivity.not_two_homogeneous
+points: 60
+notes: >-
+  Formalizes the counterexample recorded in issue 46 and the catalogue. Two
+  disjoint circles form a homogeneous compact metric space. Open interval
+  charts and Tietze extension give local connectivity in every dimension.
+  A homeomorphism cannot carry two points on one circle onto points in
+  different components. The connected variant TBE-OP-11262 remains open.
