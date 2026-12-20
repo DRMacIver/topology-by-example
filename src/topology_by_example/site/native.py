@@ -35,7 +35,7 @@ from .. import _query
 from .check import PageScan, _UNESCAPE_ATTR, native_page
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
 from .render import SiteError, lint_tex
-from .views import Pieces
+from .views import LeanCode, Pieces
 
 if TYPE_CHECKING:
     from .build import Site
@@ -257,7 +257,9 @@ def view_renderer(site: Site) -> Any:
                     "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
         "notation": {"words": _NOTATION_WORDS, "ops": _NOTATION_OPS, "single": "".join(sorted(_NOTATION_SINGLE))},
     })
-    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site), Markup, Pieces)
+    from .build import NATIVE_HIGHLIGHT
+    hl = site._native_highlighter if (NATIVE_HIGHLIGHT and site.lean_dir is not None) else None
+    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site), Markup, Pieces, LeanCode if hl is not None else None, hl)
     site.__dict__[key] = (os.getpid(), renderer)
     return renderer
 

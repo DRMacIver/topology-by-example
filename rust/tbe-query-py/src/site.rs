@@ -270,6 +270,8 @@ impl CharSet {
 struct ViewTypes<'py> {
     markup: Bound<'py, PyAny>,
     pieces: Bound<'py, PyAny>,
+    lean_code: Option<Bound<'py, PyAny>>,
+    lean_chars: Option<Arc<std::sync::RwLock<tbe_kernels::leanhl::CharTable>>>,
     ids: Bound<'py, PyString>,
     strings: tbe_site::pages::Strings,
     /// the characters beyond ASCII in the strings
@@ -367,6 +369,26 @@ impl ViewTypes<'_> {
                 pieces,
             }));
         }
+        if let Some(ref lc_cls) = self.lean_code {
+            if x.is_instance(lc_cls)? {
+                let py = x.py();
+                let code: String = x.getattr(pyo3::intern!(py, "code"))?.extract()?;
+                if let Some(ref ct) = self.lean_chars {
+                    learn_chars(py, ct, [code.as_str()])?;
+                }
+                let root: String = x.getattr(pyo3::intern!(py, "root"))?.extract()?;
+                let namespace: String = x.getattr(pyo3::intern!(py, "namespace"))?.extract()?;
+                let opens: Vec<String> = x.getattr(pyo3::intern!(py, "opens"))?.extract()?;
+                let self_href: Option<String> = x.getattr(pyo3::intern!(py, "self_href"))?.extract()?;
+                return Ok(Value::from_object(tbe_site::pages::LeanCode {
+                    code,
+                    root,
+                    namespace,
+                    opens,
+                    self_href,
+                }));
+            }
+        }
         if let Ok(s) = x.cast::<PyString>() {
             return Ok(Value::from(self.string(s)?));
         }
@@ -390,6 +412,8 @@ pub struct PyPageRenderer {
     host: Arc<PyHost>,
     markup: Py<PyAny>,
     pieces: Py<PyAny>,
+    lean_code: Option<Py<PyAny>>,
+    lean_chars: Option<Arc<std::sync::RwLock<tbe_kernels::leanhl::CharTable>>>,
     /// the environment of the pages that read the builder itself (`live`)
     live: std::sync::OnceLock<minijinja::Environment<'static>>,
     templates: PathBuf,
@@ -398,7 +422,17 @@ pub struct PyPageRenderer {
 #[pymethods]
 impl PyPageRenderer {
     #[new]
-    fn new(head: &str, templates: PathBuf, host: Py<PyAny>, markup: Py<PyAny>, pieces: Py<PyAny>) -> PyResult<Self> {
+    #[pyo3(signature = (head, templates, host, markup, pieces, lean_code=None, highlighter=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        head: &str,
+        templates: PathBuf,
+        host: Py<PyAny>,
+        markup: Py<PyAny>,
+        pieces: Py<PyAny>,
+        lean_code: Option<Py<PyAny>>,
+        highlighter: Option<&crate::kernels::PyLeanHighlighter>,
+    ) -> PyResult<Self> {
         let head: tbe_site::pages::Head = serde_json::from_str(head)
             .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("page data: {e}")))?;
         let host = Arc::new(PyHost {
@@ -407,11 +441,17 @@ impl PyPageRenderer {
             error: Mutex::new(None),
         });
         let h: Arc<dyn Host> = host.clone();
+        let (shared_hl, lean_chars) = match highlighter {
+            Some(hl) => (Some((hl.inner.clone(), hl.chars.clone())), Some(hl.chars.clone())),
+            None => (None, None),
+        };
         Ok(PyPageRenderer {
-            renderer: tbe_site::pages::Renderer::new(head, &templates, h),
+            renderer: tbe_site::pages::Renderer::new_with_highlighter(head, &templates, h, shared_hl),
             host,
             markup,
             pieces,
+            lean_code,
+            lean_chars,
             live: std::sync::OnceLock::new(),
             templates,
         })
@@ -428,6 +468,8 @@ impl PyPageRenderer {
         let mut types = ViewTypes {
             markup: self.markup.bind(py).clone(),
             pieces: self.pieces.bind(py).clone(),
+            lean_code: self.lean_code.as_ref().map(|c| c.bind(py).clone()),
+            lean_chars: self.lean_chars.clone(),
             ids: pyo3::intern!(py, "ids").clone(),
             strings: self.renderer.strings(),
             chars: Default::default(),

@@ -280,8 +280,8 @@ pub fn learn_chars<'a>(
 /// The site's fast Lean highlighter (`lean_pages.highlight`): see `tbe_kernels::leanhl`.
 #[pyclass(name = "LeanHighlighter", module = "topology_by_example._query", frozen)]
 pub struct PyLeanHighlighter {
-    inner: leanhl::Highlighter,
-    chars: std::sync::RwLock<leanhl::CharTable>,
+    pub(crate) inner: std::sync::Arc<leanhl::Highlighter>,
+    pub(crate) chars: std::sync::Arc<std::sync::RwLock<leanhl::CharTable>>,
 }
 
 #[pymethods]
@@ -301,7 +301,7 @@ impl PyLeanHighlighter {
             mathlib: mathlib.into_iter().collect(),
         };
         Self {
-            inner: leanhl::Highlighter::new(word_kws, err_kws, ops, resolver),
+            inner: std::sync::Arc::new(leanhl::Highlighter::new(word_kws, err_kws, ops, resolver)),
             chars: Default::default(),
         }
     }
@@ -329,31 +329,34 @@ impl PyLeanHighlighter {
 #[pyfunction]
 pub fn near_rows(py: Python<'_>, rows: Vec<Option<Vec<u8>>>, max_diff: usize) -> Vec<Vec<(usize, usize)>> {
     py.detach(|| {
-        rows.iter()
-            .enumerate()
-            .map(|(i, a)| {
-                let Some(a) = a else { return Vec::new() };
-                rows.iter()
-                    .enumerate()
-                    .filter_map(|(j, b)| {
-                        let b = b.as_ref()?;
-                        if i == j || a.len() != b.len() {
-                            return None;
-                        }
-                        let mut d = 0;
-                        for (x, y) in a.iter().zip(b) {
-                            if x != y {
-                                d += 1;
-                                if d > max_diff {
-                                    return None;
-                                }
+        let rows_ref = &rows;
+        let indices: Vec<usize> = (0..rows.len()).collect();
+        tbe_kernels::par::map_indexed(&indices, 128, 8, |&i| {
+            let Some(a) = rows_ref[i].as_ref() else {
+                return Vec::new();
+            };
+            let a_len = a.len();
+            rows_ref
+                .iter()
+                .enumerate()
+                .filter_map(|(j, b)| {
+                    let b = b.as_ref()?;
+                    if i == j || a_len != b.len() {
+                        return None;
+                    }
+                    let mut d = 0;
+                    for (x, y) in a.iter().zip(b) {
+                        if x != y {
+                            d += 1;
+                            if d > max_diff {
+                                return None;
                             }
                         }
-                        Some((j, d))
-                    })
-                    .collect()
-            })
-            .collect()
+                    }
+                    Some((j, d))
+                })
+                .collect()
+        })
     })
 }
 
@@ -1410,9 +1413,10 @@ fn parsed_module_to_py(
     py: Python<'_>,
     m: tbe_kernels::leanparse::ParsedModule,
 ) -> PyResult<Py<PyAny>> {
-    use pyo3::types::PyList;
+    use pyo3::types::{PyList, PyString};
     use tbe_kernels::leanparse::ParsedItem;
 
+    let empty_opens = PyTuple::empty(py);
     let items = PyList::empty(py);
     for it in m.items {
         match it {
@@ -1425,18 +1429,29 @@ fn parsed_module_to_py(
                 namespace,
                 opens,
             } => {
-                let opens_t = PyTuple::new(py, &opens)?;
-                items.append((1u8, text, line, namespace, opens_t))?;
+                let ns = PyString::intern(py, &namespace);
+                let opens_t = if opens.is_empty() {
+                    empty_opens.clone()
+                } else {
+                    PyTuple::new(py, &opens)?
+                };
+                items.append((1u8, text, line, ns, opens_t))?;
             }
             ParsedItem::Decl(d) => {
-                let opens_t = PyTuple::new(py, &d.opens)?;
+                let kind = PyString::intern(py, &d.kind);
+                let ns = PyString::intern(py, &d.namespace);
+                let opens_t = if d.opens.is_empty() {
+                    empty_opens.clone()
+                } else {
+                    PyTuple::new(py, &d.opens)?
+                };
                 items.append((
                     2u8,
-                    d.kind,
+                    kind,
                     d.name,
                     d.anchor,
                     d.line,
-                    d.namespace,
+                    ns,
                     opens_t,
                     d.doc,
                     d.statement,

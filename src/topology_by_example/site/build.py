@@ -926,9 +926,30 @@ class Site:
 
         def lean() -> None:
             # (the catalogue of open problems and its bounties too: the model's other processes
-            # read neither, nor does what this one does before they are started)
-            catalogue()
-            self._load_lean()
+            # read neither, nor does what this one does before they are started).
+            # Run _load_lean (whose parse_lean_files releases the GIL in Rust) concurrently with
+            # catalogue() + scoring on the main thread, joining before lean() returns so no thread
+            # survives past _compute().
+            if self.lean_dir is not None and cat_path is not None:
+                lean_err: list[BaseException] = []
+
+                def _run_lean() -> None:
+                    try:
+                        self._load_lean()
+                    except BaseException as exc:  # noqa: BLE001
+                        lean_err.append(exc)
+
+                t = threading.Thread(target=_run_lean, name="load-lean")
+                t.start()
+                try:
+                    catalogue()
+                finally:
+                    t.join()
+                if lean_err:
+                    raise lean_err[0]
+            else:
+                catalogue()
+                self._load_lean()
             self.answer_paths = {}
             self.answer_proofs = {}
             if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
@@ -957,9 +978,13 @@ class Site:
             m.release_proofs()
 
     def _init_rendering(self) -> None:
-        """The body renderer and the template environment (not pickled: :meth:`__getstate__`)."""
+        """The body renderer (not pickled: :meth:`__getstate__`); :attr:`env` is built lazily."""
         self.renderer = Renderer(self.all.root, self.repo_root, self.content_url, self.source_url)
-        self.env = Environment(
+        self.__dict__.pop("env", None)
+
+    @functools.cached_property
+    def env(self) -> Environment:
+        env = Environment(
             loader=PackageLoader("topology_by_example.site", "templates"),
             autoescape=select_autoescape(["html"]),
             undefined=StrictUndefined,
@@ -968,19 +993,20 @@ class Site:
             auto_reload=False,  # (a build reads each template once: no check of its file per page)
             bytecode_cache=_COMPILED,
         )
-        self.env.context_class = _Calls
+        env.context_class = _Calls
         if _ESCAPE_OUT is not None:
-            self.env.code_generator_class = _Templates
-            self.env.escape_out = _ESCAPE_OUT
-        self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
-                                LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
-        self.env.filters["json_script"] = json_script
-        self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
+            env.code_generator_class = _Templates
+            env.escape_out = _ESCAPE_OUT
+        env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
+                           LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
+        env.filters["json_script"] = json_script
+        env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
         # the open-problems catalogue's informal notation (``X_i``, ``2^{aleph_0}``): render.notation_html
-        self.env.filters["notation"] = notation_html
+        env.filters["notation"] = notation_html
         # what an open-problem award establishes ("consistent_not" → "Negation consistent with ZFC")
-        self.env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
-        self.env.filters["notation_text"] = notation_text
+        env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
+        env.filters["notation_text"] = notation_text
+        return env
 
     def _memo_table(self, name: str) -> dict:
         """The table ``name`` of what this process remembers of the finished model (as
@@ -1743,7 +1769,7 @@ class Site:
             # (:meth:`fact_listed`, of hundreds of thousands of cells)
             value = x.value
             if (value == "true" or value == "independent" or (value == "unknown" and x.explained)
-                    or (value == "false" and (d := x.derivation) is not None and d.asserted)):
+                    or (value == "false" and (d := x.derivation) is not None and d.theorem is None)):
                 listed_facts[x.space].append(x)
         shown = {(x.space, x.property) for xs in self.listed_facts.values() for x in xs}
         listed_keys = set(shown)
@@ -3628,7 +3654,7 @@ class Site:
         for tid, t in c.theorems.items():
             if t.status == "lean":
                 add(("theorem", tid), self._lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
-                    Markup("Theorem: {}").format(self.name("theorem", tid)), self.href("theorem", tid))
+                    Markup(f"Theorem: {self.name('theorem', tid)}"), self.href("theorem", tid))
         for sid, sp in c.spaces.items():
             if sp.lean:
                 typ, mod = sp.lean.get("type"), sp.lean.get("module")
@@ -3638,16 +3664,16 @@ class Site:
                     target = (self.lean_module[mod].page, "")
                 else:
                     target = self._lean_target(None, ("space", sid), f"space {sid}")
-                add(("space", sid), target, Markup("Space: {}").format(self.name("space", sid)), self.href("space", sid))
+                add(("space", sid), target, Markup(f"Space: {self.name('space', sid)}"), self.href("space", sid))
             for pid, v in sp.values.items():
                 if v.value == "independent":
                     for k, cs in enumerate(v.cases, start=1):
                         if cs.status == "lean":
                             key = f"{sid}/{pid}/{k}"
+                            pred = self.predicate(pid, cs.value, subject=self.space_subject(sid, initial=True))
+                            axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
                             add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
-                                Markup("{} (assuming {})").format(
-                                    self.predicate(pid, cs.value, subject=self.space_subject(sid, initial=True)),
-                                    Markup(", ").join(self.axiom_literal_markup(a) for a in cs.axioms)),
+                                Markup(f"{escape(pred)} (assuming {axs})"),
                                 self.href("space", sid, f"p-{pid}"))
                 elif v.status == "lean":
                     add(("value", f"{sid}/{pid}"),
@@ -3657,7 +3683,7 @@ class Site:
             for r in sp.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
-                        Markup("{}: {}").format(self.name("space", sid), self.result_name(r)),
+                        Markup(f"{self.name('space', sid)}: {self.result_name(r)}"),
                         self.href("space", sid, self.result_anchor(r.id)))
         for fid, f in c.families.items():
             if f.lean is None:
@@ -3665,16 +3691,16 @@ class Site:
             mod = f.lean.get("module")
             target = ((self.lean_module[mod].page, "") if mod in self.lean_module
                       else self._lean_target(None, ("family", fid), f"family {fid}"))
-            add(("family", fid), target, Markup("Family: {}").format(self.name("family", fid)), self.href("family", fid))
+            add(("family", fid), target, Markup(f"Family: {self.name('family', fid)}"), self.href("family", fid))
             for v in f.values.values():
                 if v.status == "lean":
                     add(("family-value", v.key), self._lean_target(v.lean, ("family-value", v.key), f"families/{v.key}"),
-                        Markup("{}: {}").format(self.name("family", fid), self.family_value_phrase(v)),
+                        Markup(f"{self.name('family', fid)}: {self.family_value_phrase(v)}"),
                         self.href("family", fid, self.family_value_anchor(v.id)))
             for r in f.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"families/{r.key}"),
-                        Markup("{}: {}").format(self.name("family", fid), self.result_name(r)),
+                        Markup(f"{self.name('family', fid)}: {self.result_name(r)}"),
                         self.href("family", fid, self.result_anchor(r.id)))
         for sid, sp in c.spaces.items():
             if sp.family is None:
@@ -5274,16 +5300,21 @@ class Site:
 
     @functools.cached_property
     def _axiom_derived_values(self) -> dict[str, list[tuple[str, str]]]:
-        from ..content import derived_cases
+        from ..content import derived_case_table
         by_axiom: dict[str, list[tuple[str, str]]] = {}
-        from ..content import space_row
+        table = derived_case_table(self.c, self.space_order)
+        if not table:
+            return by_axiom
+        by_space: dict[str, dict[str, Any]] = {}
+        for (sid, pid), cases in table.items():
+            if cases:
+                by_space.setdefault(sid, {})[pid] = cases
         for sid in self.space_order:
-            # (as ``derived_cases`` begins: nothing for a value that is derived or recorded)
-            known = space_row(self.c, sid).derivations.keys() | self.c.spaces[sid].values.keys()
+            per_prop = by_space.get(sid)
+            if not per_prop:
+                continue
             for pid in self.c.properties:
-                if pid in known:
-                    continue
-                cases = derived_cases(self.c, sid, pid)
+                cases = per_prop.get(pid)
                 if not cases:
                     continue
                 for aid in {a.lstrip("~") for cs in cases for a in cs.axioms}:
@@ -5700,6 +5731,18 @@ class Site:
                                   self_href=root + m.page + "#" + fragment(d.anchor))
         raw = extract_lean_declaration_source(entry, self.repo_root)
         return self.lean_code(raw, root, entry.lean_module, ())
+
+    def catalogue_lean_code(self, entry: OpenProblemEntry, root: str) -> views.LeanCode:
+        """Lazy syntax-highlighted Lean 4 statement for ``entry`` (highlighted directly in Rust
+        by the native view renderer with a vouched HTML scan region, or via :meth:`lean_code` for Jinja)."""
+        target = self.lean_decl.get(entry.lean_name)
+        if target is not None:
+            m, d = target
+            code = d.statement + (d.proof or "")
+            return views.LeanCode(self, code, root, d.namespace, d.opens,
+                                  root + m.page + "#" + fragment(d.anchor))
+        raw = extract_lean_declaration_source(entry, self.repo_root)
+        return views.LeanCode(self, raw, root, entry.lean_module, (), None)
 
     def catalogue_prompt(self, entry: OpenProblemEntry) -> str:
         assert self.catalogue is not None

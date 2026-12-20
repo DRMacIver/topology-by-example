@@ -918,6 +918,7 @@ impl<'a> Noter<'a> {
     }
 
     fn rows(&mut self, space: u32) {
+        self.out.reserve(self.table.main * 180);
         for p in 0..self.table.main as u32 {
             let index = self.table.cell_index(space, p);
             let cell = &self.table.cells[index as usize];
@@ -1191,7 +1192,9 @@ impl<'a> Noter<'a> {
     }
 
     fn derived_items(&mut self, theorem: u32, root: u8) {
-        for &index in &self.table.derived[theorem as usize] {
+        let items = &self.table.derived[theorem as usize];
+        self.out.reserve(items.len() * 140);
+        for &index in items {
             let (space, p) = self.table.cell_of(index);
             let cell = &self.table.cells[index as usize];
             let pid = &self.table.properties[p as usize];
@@ -1209,7 +1212,10 @@ impl<'a> Noter<'a> {
             self.out.push_str(pid);
             self.out.push_str("\">");
             if let Some(pref) = pref {
-                self.item_links.push((format!("{pref}{pid}"), a));
+                let mut href = String::with_capacity(pref.len() + pid.len());
+                href.push_str(pref);
+                href.push_str(pid);
+                self.item_links.push((href, a));
             }
             self.slot(Slot::new(PRED_IT, 0, p, (cell.value == TRUE) as u32));
             self.out.push_str("</a> ");

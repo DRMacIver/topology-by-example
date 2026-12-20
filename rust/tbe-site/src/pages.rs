@@ -181,6 +181,33 @@ pub fn value(v: &serde_json::Value, strings: &Strings) -> Value {
     }
 }
 
+/// Lazy Lean syntax-highlighted code spec (`views.LeanCode`), highlighted directly in Rust
+/// with a vouched HTML scan region instead of per-page Python highlighter calls.
+#[derive(Debug)]
+pub struct LeanCode {
+    pub code: String,
+    pub root: String,
+    pub namespace: String,
+    pub opens: Vec<String>,
+    pub self_href: Option<String>,
+}
+
+impl minijinja::value::Object for LeanCode {
+    fn is_true(self: &Arc<Self>) -> bool {
+        !self.code.is_empty()
+    }
+
+    fn render(self: &Arc<Self>, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.code)
+    }
+}
+
+/// Shared native Lean highlighter and its character classification table.
+pub type SharedHighlighter = (
+    Arc<tbe_kernels::leanhl::Highlighter>,
+    Arc<std::sync::RwLock<tbe_kernels::leanhl::CharTable>>,
+);
+
 struct Shared {
     tables: Tables,
     lint: TexLint,
@@ -189,6 +216,8 @@ struct Shared {
     strings: Strings,
     /// bounded cache of `notation_html(text)` for repeated catalogue strings
     notation_cache: std::sync::RwLock<rustc_hash::FxHashMap<String, String>>,
+    /// optional native Lean highlighter shared with the Python builder
+    highlighter: Option<SharedHighlighter>,
     /// the first failure of a filter (the template engine sees only that one failed)
     failure: Mutex<Option<RenderError>>,
 }
@@ -206,12 +235,22 @@ pub struct Renderer {
 
 impl Renderer {
     pub fn new(head: Head, templates: &Path, host: Arc<dyn Host>) -> Renderer {
+        Self::new_with_highlighter(head, templates, host, None)
+    }
+
+    pub fn new_with_highlighter(
+        head: Head,
+        templates: &Path,
+        host: Arc<dyn Host>,
+        highlighter: Option<SharedHighlighter>,
+    ) -> Renderer {
         let shared = Arc::new(Shared {
             tables: head.notation,
             lint: TexLint::default(),
             host,
             strings: Default::default(),
             notation_cache: Default::default(),
+            highlighter,
             failure: Mutex::new(None),
         });
         let mut env = crate::engine::environment(templates.to_path_buf());
@@ -279,74 +318,95 @@ impl Renderer {
     fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
         let root = "../".repeat(page.path.matches('/').count());
         let (nav, nav_val) = self.nav_cache.get_or_render_arc(&self.env, &self.site, &root, &page.path)?;
-        let (html, mut regions) = if page.template == "theorem.html" {
+        let (html, mut regions, mathjax_done) = if page.template == "theorem.html" {
             if let Some(view) = page.context.get("view") {
-                crate::direct::render_theorem(
+                let (h, r) = crate::direct::render_theorem(
                     view,
                     &self.site_title,
                     self.drafts,
                     &root,
                     &nav,
-                )?
+                    &self.mathjax,
+                )?;
+                (h, r, true)
             } else {
-                self.render_minijinja(page, &root, nav_val)?
+                let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                (h, r, false)
             }
         } else if page.template == "catalogue_problem.html" {
             if let Some(view) = page.context.get("view") {
-                crate::direct::render_catalogue_problem(
+                let (h, r) = crate::direct::render_catalogue_problem(
                     view,
                     &self.site_title,
                     self.drafts,
                     &root,
                     &nav,
+                    &self.mathjax,
                     &self.shared.tables,
                     &self.shared.lint,
                     &*self.shared.host,
                     &self.shared.notation_cache,
-                )?
+                    self.shared.highlighter.as_ref(),
+                )?;
+                (h, r, true)
             } else {
-                self.render_minijinja(page, &root, nav_val)?
+                let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                (h, r, false)
             }
         } else if page.template == "space.html" {
             if let Some(v) = page.context.get("v") {
-                crate::direct::render_space(
+                let (h, r) = crate::direct::render_space(
                     v,
                     &self.site_title,
                     self.drafts,
                     &root,
                     &nav,
-                )?
+                    &self.mathjax,
+                )?;
+                (h, r, true)
             } else {
-                self.render_minijinja(page, &root, nav_val)?
+                let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                (h, r, false)
             }
         } else if page.template == "family.html" {
             if let Some(view) = page.context.get("view") {
-                crate::direct::render_family(
+                let (h, r) = crate::direct::render_family(
                     view,
                     &self.site_title,
                     self.drafts,
                     &root,
                     &nav,
-                )?
+                    &self.mathjax,
+                )?;
+                (h, r, true)
             } else {
-                self.render_minijinja(page, &root, nav_val)?
+                let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                (h, r, false)
             }
         } else if page.template == "property.html" {
             if let Some(view) = page.context.get("view") {
-                crate::direct::render_property(
+                let (h, r) = crate::direct::render_property(
                     view,
                     &self.site_title,
                     self.drafts,
                     &root,
                     &nav,
-                )?
+                    &self.mathjax,
+                )?;
+                (h, r, true)
             } else {
-                self.render_minijinja(page, &root, nav_val)?
+                let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                (h, r, false)
             }
         } else {
-            self.render_minijinja(page, &root, nav_val)?
+            let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+            (h, r, false)
         };
-        let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
+        let html = if mathjax_done {
+            html
+        } else {
+            self.mathjax.apply_to(html, &root, false, &mut regions)?
+        };
         let written =
             write_and_scan_in_dir(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
         crate::engine::recycle(html);

@@ -433,7 +433,7 @@ pub struct MathJax {
 }
 
 /// `_HAS_MATH`: `class=\\?"math[ \\"]`.
-fn has_math(html: &str) -> bool {
+pub fn has_math(html: &str) -> bool {
     // (`"math` is rare where `class=` is not: a page of code has one for every token)
     let b = html.as_bytes();
     memchr::memmem::find_iter(b, "\"math").any(|k| {
@@ -443,6 +443,28 @@ fn has_math(html: &str) -> bool {
 }
 
 impl MathJax {
+    /// The inline `<script>` tags for `<head>` and `<noscript>` note for `<main>` when `has` is true.
+    pub fn head_and_note(&self, root: &str, has: bool) -> (String, &'static str) {
+        if !has {
+            return (String::new(), "");
+        }
+        let src = if self.vendored {
+            format!("{root}{}", self.src)
+        } else {
+            self.src.clone()
+        };
+        (
+            format!(
+                "<script>{}</script>\n<script defer src=\"{}\"{}></script>",
+                self.config_script,
+                escape(&src),
+                self.sri
+            ),
+            "<noscript><p class=\"noscript-note\">The mathematics on this page is shown as TeX source; \
+             it is typeset by MathJax, which needs JavaScript.</p></noscript>",
+        )
+    }
+
     /// `Site._mathjax(html, root)`.
     pub fn apply(&self, html: String, root: &str, force: bool) -> Result<String, RenderError> {
         self.apply_to(html, root, force, &mut [])
@@ -458,26 +480,8 @@ impl MathJax {
         regions: &mut [Region],
     ) -> Result<String, RenderError> {
         let has = force || has_math(&html);
-        let (head, note) = if has {
-            let src = if self.vendored {
-                format!("{root}{}", self.src)
-            } else {
-                self.src.clone()
-            };
-            (
-                format!(
-                    "<script>{}</script>\n<script defer src=\"{}\"{}></script>",
-                    self.config_script,
-                    escape(&src),
-                    self.sri
-                ),
-                "<noscript><p class=\"noscript-note\">The mathematics on this page is shown as TeX source; \
-                 it is typeset by MathJax, which needs JavaScript.</p></noscript>"
-                    .to_string(),
-            )
-        } else {
-            (String::new(), String::new())
-        };
+        let (head, note_str) = self.head_and_note(root, has);
+        let note = note_str.to_string();
         // each marker once: both begin alike, so one search finds them
         const HEAD: &str = "<!--MATHJAX-->";
         const NOTE: &str = "<!--MATHJAX-NOSCRIPT-->";
@@ -663,13 +667,19 @@ fn unescape_simple(s: &str) -> Option<String> {
 pub struct VouchedNav {
     pub html: String,
     pub vouched: Option<(usize, VouchedBlock)>,
+    pub has_math: bool,
 }
 
 impl VouchedNav {
     pub fn new(html: String) -> Self {
         let trimmed = html.trim_end_matches('\n');
         let vouched = vouch_block(trimmed).map(|b| (trimmed.len(), b));
-        VouchedNav { html, vouched }
+        let nav_has_math = has_math(&html);
+        VouchedNav {
+            html,
+            vouched,
+            has_math: nav_has_math,
+        }
     }
 
     /// Append this navigation HTML to `out` and record its vouched [`Region`] in `regions`.

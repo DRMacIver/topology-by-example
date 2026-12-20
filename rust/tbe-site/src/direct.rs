@@ -68,10 +68,17 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
         return Ok(());
     }
     if let Some(markup) = v.downcast_object_ref::<crate::cells::Markup>() {
-        markup
-            .table
-            .write_noting(&markup.spec, markup.root, out, regions)
-            .map_err(|e| RenderError::Site(e.to_string()))?;
+        if matches!(markup.spec, crate::cells::Spec::Proofs { .. }) {
+            markup
+                .table
+                .write(&markup.spec, markup.root, out)
+                .map_err(|e| RenderError::Site(e.to_string()))?;
+        } else {
+            markup
+                .table
+                .write_noting(&markup.spec, markup.root, out, regions)
+                .map_err(|e| RenderError::Site(e.to_string()))?;
+        }
         return Ok(());
     }
     let mut tmp = String::new();
@@ -109,39 +116,114 @@ fn write_notation(
     Ok(())
 }
 
-fn write_base_head(
-    out: &mut String,
-    regions: &mut Vec<Region>,
+#[allow(clippy::too_many_arguments)]
+fn assemble_page(
+    body: String,
+    mut body_regions: Vec<Region>,
     site_title: &str,
     drafts: bool,
     root: &str,
     nav: &crate::engine::VouchedNav,
+    mathjax: &crate::engine::MathJax,
     write_title: impl FnOnce(&mut String),
-) {
+) -> (String, Vec<Region>) {
+    let mut title = String::with_capacity(64);
+    write_title(&mut title);
+    let has = nav.has_math || crate::engine::has_math(&title) || crate::engine::has_math(&body);
+    let (mj_head, mj_note) = mathjax.head_and_note(root, has);
+    let mut out = crate::engine::take_buffer(body.len() + nav.html.len() + mj_head.len() + 1024);
+    let mut regions = Vec::with_capacity(body_regions.len() + 1);
     out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     out.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
-    write_title(out);
+    out.push_str(&title);
     out.push_str(" · ");
-    write_escaped(out, site_title);
+    write_escaped(&mut out, site_title);
     out.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
     out.push_str("<link rel=\"stylesheet\" href=\"");
     out.push_str(root);
     out.push_str("static/style.css\">\n<script src=\"");
     out.push_str(root);
-    out.push_str("static/site.js\" defer></script>\n<!--MATHJAX-->\n</head>\n");
+    out.push_str("static/site.js\" defer></script>\n");
+    out.push_str(&mj_head);
+    out.push_str("\n</head>\n");
     out.push_str("<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
     out.push_str("<header class=\"site-header\">\n  <a class=\"brand\" href=\"");
     out.push_str(root);
     out.push_str("index.html\">");
-    write_escaped(out, site_title);
+    write_escaped(&mut out, site_title);
     out.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  <a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>\n");
     if drafts {
         out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
     }
     out.push_str("<div class=\"layout\">\n");
-    nav.write_into(out, regions);
-    out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n<!--MATHJAX-NOSCRIPT-->\n");
+    nav.write_into(&mut out, &mut regions);
+    out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
+    out.push_str(mj_note);
+    out.push('\n');
+    let prefix_len = out.len();
+    out.push_str(&body);
+    for r in &mut body_regions {
+        r.start += prefix_len;
+        r.end += prefix_len;
+    }
+    regions.extend(body_regions);
+    crate::engine::recycle(body);
+    (out, regions)
+}
+
+fn write_direct_lean_code(
+    out: &mut String,
+    regions: &mut Vec<Region>,
+    lc: &crate::pages::LeanCode,
+    hl: &tbe_kernels::leanhl::Highlighter,
+    chars: &std::sync::RwLock<tbe_kernels::leanhl::CharTable>,
+    host: &dyn Host,
+) -> Result<(), RenderError> {
+    thread_local! {
+        static SESSION: std::cell::RefCell<tbe_kernels::leanhl::Session> = Default::default();
+    }
+    let got = {
+        let chars_guard = chars.read().unwrap();
+        SESSION.with_borrow_mut(|session| {
+            hl.highlight_links(
+                crate::engine::Code::buffer(),
+                session,
+                &lc.code,
+                &lc.root,
+                &lc.namespace,
+                &lc.opens,
+                lc.self_href.as_deref(),
+                &*chars_guard,
+            )
+        })
+    };
+    let (html, links) = match got {
+        Ok((html, links)) => (html, links.plain.then_some(links.at)),
+        Err(buffer) => {
+            drop(crate::engine::Code::new(buffer, None));
+            let html = host
+                .highlight(&lc.code, &lc.root, &lc.namespace, &lc.opens, lc.self_href.as_deref())
+                .map_err(RenderError::Host)?;
+            (html, None)
+        }
+    };
+    let start = out.len();
+    out.push_str(&html);
+    if !html.is_empty() {
+        if let Some(links) = links {
+            regions.push(Region {
+                start,
+                end: out.len(),
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: false,
+            });
+        }
+    }
+    drop(crate::engine::Code::new(html, None));
+    Ok(())
 }
 
 fn write_base_footer(out: &mut String, root: &str) {
@@ -161,13 +243,11 @@ pub fn render_theorem(
     drafts: bool,
     root: &str,
     nav: &crate::engine::VouchedNav,
+    mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(4096);
     let mut regions = Vec::new();
     let title_text = get(view, "title_text");
-    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
-        let _ = write_val(o, &mut Vec::new(), &title_text);
-    });
 
     out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
     out.push_str(root);
@@ -318,7 +398,9 @@ pub fn render_theorem(
     }
     out.push('\n');
     write_base_footer(&mut out, root);
-    Ok((out, regions))
+    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+        let _ = write_val(o, &mut Vec::new(), &title_text);
+    }))
 }
 
 fn write_award_credit(out: &mut String, a: &Value) {
@@ -386,17 +468,18 @@ fn write_award_points(out: &mut String, a: &Value) {
 
 /// Direct renderer for `catalogue_problem.html`.
 #[allow(clippy::too_many_arguments)]
-#[allow(clippy::too_many_arguments)]
 pub fn render_catalogue_problem(
     p: &Value,
     site_title: &str,
     drafts: bool,
     root: &str,
     nav: &crate::engine::VouchedNav,
+    mathjax: &crate::engine::MathJax,
     tables: &Tables,
     lint: &TexLint,
     host: &dyn Host,
     cache: &NotationCache,
+    highlighter: Option<&crate::pages::SharedHighlighter>,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(8192);
     let mut regions = Vec::new();
@@ -404,12 +487,6 @@ pub fn render_catalogue_problem(
     let id = as_str(&id_val);
     let title_text_val = get(p, "title_text");
     let title_text = as_str(&title_text_val);
-
-    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
-        write_escaped(o, id);
-        o.push_str(" · ");
-        write_escaped(o, title_text);
-    });
 
     let domain_val = get(p, "domain");
     let domain = as_str(&domain_val);
@@ -856,7 +933,15 @@ pub fn render_catalogue_problem(
         out.push_str("\">See full module in Lean</a>");
     }
     out.push_str("  </p>\n  <pre class=\"lean-code\"><code>");
-    write_val(&mut out, &mut regions, &get(p, "lean_html"))?;
+    let lean_html_val = get(p, "lean_html");
+    if let (Some(lc), Some((hl, chars))) = (
+        lean_html_val.downcast_object_ref::<crate::pages::LeanCode>(),
+        highlighter,
+    ) {
+        write_direct_lean_code(&mut out, &mut regions, lc, hl, chars, host)?;
+    } else {
+        write_val(&mut out, &mut regions, &lean_html_val)?;
+    }
     out.push_str("</code></pre>\n  <details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>");
     let skel_start = out.len();
     out.push_str("import ");
@@ -942,7 +1027,11 @@ pub fn render_catalogue_problem(
     out.push_str("</div>\n</nav>\n");
 
     write_base_footer(&mut out, root);
-    Ok((out, regions))
+    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+        write_escaped(o, id);
+        o.push_str(" · ");
+        write_escaped(o, title_text);
+    }))
 }
 
 fn write_row_table(out: &mut String, regions: &mut Vec<Region>, v: &Value, v_a: &str, h2: &str, member: bool) -> Result<(), RenderError> {
@@ -1339,15 +1428,12 @@ pub fn render_space(
     drafts: bool,
     root: &str,
     nav: &crate::engine::VouchedNav,
+    mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(32768);
     let mut regions = Vec::new();
     let title_text_val = get(v, "title_text");
     let title_text = as_str(&title_text_val);
-
-    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
-        write_escaped(o, title_text);
-    });
 
     out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
     out.push_str(root);
@@ -1358,7 +1444,9 @@ pub fn render_space(
     out.push_str("</h1>\n");
     write_space_body(&mut out, &mut regions, v, root)?;
     write_base_footer(&mut out, root);
-    Ok((out, regions))
+    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+        write_escaped(o, title_text);
+    }))
 }
 
 /// Direct renderer for `family.html`.
@@ -1368,15 +1456,12 @@ pub fn render_family(
     drafts: bool,
     root: &str,
     nav: &crate::engine::VouchedNav,
+    mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(65536);
     let mut regions = Vec::new();
     let title_text_val = get(view, "title_text");
     let title_text = as_str(&title_text_val);
-
-    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
-        write_escaped(o, title_text);
-    });
 
     out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
     out.push_str(root);
@@ -1628,7 +1713,9 @@ pub fn render_family(
     write_val(&mut out, &mut regions, &get(view, "references"))?;
     out.push('\n');
     write_base_footer(&mut out, root);
-    Ok((out, regions))
+    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+        write_escaped(o, title_text);
+    }))
 }
 
 /// Direct renderer for `property.html`.
@@ -1638,15 +1725,12 @@ pub fn render_property(
     drafts: bool,
     root: &str,
     nav: &crate::engine::VouchedNav,
+    mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(32768);
     let mut regions = Vec::new();
     let title_text_val = get(view, "title_text");
     let title_text = as_str(&title_text_val);
-
-    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
-        write_escaped(o, title_text);
-    });
 
     out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
     out.push_str(root);
@@ -1806,5 +1890,7 @@ pub fn render_property(
     write_val(&mut out, &mut regions, &get(view, "references"))?;
     out.push('\n');
     write_base_footer(&mut out, root);
-    Ok((out, regions))
+    Ok(assemble_page(out, regions, site_title, drafts, root, nav, mathjax, |o| {
+        write_escaped(o, title_text);
+    }))
 }

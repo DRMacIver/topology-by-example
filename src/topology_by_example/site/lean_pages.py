@@ -145,11 +145,6 @@ class Decl:
     #: ("theorem"|"property"|"space"|"operator", id) or ("value", "space/property")
     subject: tuple[str, str] | None = None
 
-    def __post_init__(self) -> None:
-        # one string per kind and per namespace, not one per declaration
-        self.kind = sys.intern(self.kind)
-        self.namespace = sys.intern(self.namespace)
-
     @property
     def short(self) -> str | None:
         return self.name.rsplit(".", 1)[-1] if self.name else None
@@ -163,9 +158,6 @@ class Item:
     line: int = 0
     namespace: str = ""
     opens: tuple[str, ...] = ()
-
-    def __post_init__(self) -> None:
-        self.namespace = sys.intern(self.namespace)
 
 
 @dataclass

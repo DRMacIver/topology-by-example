@@ -81,7 +81,7 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
         answers=[[positive, [[_problem_link(other), negative, equivalent, [list(step) for step in steps]]
                              for other, negative, equivalent, steps in targets]]
                  for positive, targets in site.catalogue_consequences(p.id, root)],
-        lean_html=site.catalogue_lean_html(p, root),
+        lean_html=site.catalogue_lean_code(p, root),
         prompt=site.catalogue_prompt(p),
     )
     if p.solution is not None and p.is_merged:
@@ -89,6 +89,28 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
         view["direct"] = _problem_link(cat.by_id[p.merged_into])
         view["survivor_sides_text"] = "; ".join(SIDE_LABELS.get(s, s) for s in p.survivor_sides)
     return view
+
+
+class LeanCode:
+    """Lazy Lean syntax-highlighted code for a view: Jinja calls :meth:`__html__`, while the
+    native renderer highlights directly in Rust and vouches its HTML scan region."""
+
+    __slots__ = ("site", "code", "root", "namespace", "opens", "self_href")
+
+    def __init__(self, site: Site, code: str, root: str, namespace: str,
+                 opens: tuple[str, ...], self_href: str | None = None) -> None:
+        self.site = site
+        self.code = code
+        self.root = root
+        self.namespace = namespace
+        self.opens = opens
+        self.self_href = self_href
+
+    def __html__(self) -> str:
+        return str(self.site.lean_code(self.code, self.root, self.namespace, self.opens, self.self_href))
+
+    def __bool__(self) -> bool:
+        return bool(self.code)
 
 
 class Pieces:
