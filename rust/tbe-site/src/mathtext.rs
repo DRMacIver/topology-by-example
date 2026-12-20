@@ -32,6 +32,14 @@ pub fn extract_math(text: &str, place: &str) -> Result<(String, Spans), RenderEr
     let mut i = 0;
     let mut at_line_start = true;
     while i < n {
+        // (text that is neither a backtick, a dollar sign nor a backslash is copied as it is)
+        let run = memchr::memchr3(b'`', b'$', b'\\', &b[i..]).unwrap_or(n - i);
+        if run > 0 {
+            out.push_str(&text[i..i + run]);
+            i += run;
+            at_line_start = b[i - 1] == b'\n';
+            continue;
+        }
         let ch = b[i];
         if at_line_start && text[i..].starts_with("```") {
             let mut end = match text[i + 3..].find("\n```") {
@@ -76,11 +84,10 @@ pub fn extract_math(text: &str, place: &str) -> Result<(String, Spans), RenderEr
             let start = i + delim.len();
             let end = text[start..].find(delim).map(|k| start + k);
             if !display {
-                let nl = text[start..].find("\n\n").map(|k| start + k);
-                let bad = match (end, nl) {
-                    (None, _) => true,
-                    (Some(e), Some(l)) => l < e,
-                    _ => false,
+                // (unterminated, or a blank line before its end)
+                let bad = match end {
+                    None => true,
+                    Some(e) => text[start..e].contains("\n\n"),
                 };
                 if bad {
                     return Err(RenderError::Site(format!(
@@ -102,16 +109,19 @@ pub fn extract_math(text: &str, place: &str) -> Result<(String, Spans), RenderEr
                     char_offset(text, i)
                 )));
             }
-            out.push_str(&format!("@@TBXMATH{}@@", spans.len()));
+            {
+                use std::fmt::Write;
+                let _ = write!(out, "@@TBXMATH{}@@", spans.len());
+            }
             spans.push((latex.to_string(), display));
             i = end + delim.len();
             at_line_start = false;
             continue;
         }
-        let c = text[i..].chars().next().unwrap();
-        out.push(c);
-        at_line_start = c == '\n';
-        i += c.len_utf8();
+        // a backslash before anything but a dollar sign
+        out.push('\\');
+        at_line_start = false;
+        i += 1;
     }
     Ok((out, spans))
 }
@@ -122,7 +132,7 @@ pub struct TexLint(std::sync::RwLock<rustc_hash::FxHashSet<String>>);
 
 impl TexLint {
     pub fn check(&self, latex: &str, place: &str, host: &dyn Host) -> Result<(), RenderError> {
-        if self.0.read().unwrap().contains(latex) {
+        if tbe_kernels::texlint::plain_tex(latex) || self.0.read().unwrap().contains(latex) {
             return Ok(());
         }
         host.lint_tex(latex, place).map_err(RenderError::Host)?;
@@ -149,13 +159,39 @@ pub fn restore_math(
     lint: &TexLint,
     host: &dyn Host,
 ) -> Result<String, RenderError> {
-    if spans.is_empty() && !html.contains("@@TBXMATH") {
+    if spans.is_empty() && memchr::memmem::find(html.as_bytes(), b"@@TBXMATH").is_none() {
         return Ok(html.to_string());
     }
+    restore_math_with(html, spans, place, &mut |latex| lint.check(latex, place, host))
+}
+
+/// Are the tokens of `html` all ones [`restore_math_with`] reads as Python does: `@@TBXMATH`,
+/// ASCII digits that number one of `count` formulas, `@@`? (Python's `\d` takes the digits of
+/// every script, and a number with no formula is an error of its own there.)
+pub fn plain_tokens(html: &str, count: usize) -> bool {
+    let mut i = 0;
+    while let Some(k) = html[i..].find("@@TBXMATH") {
+        let at = i + k;
+        match token_at(&html[at..]) {
+            Some((idx, tlen)) if idx < count => i = at + tlen,
+            _ => return false,
+        }
+    }
+    true
+}
+
+/// [`restore_math`] with the lint given as a function of the formula.
+pub fn restore_math_with(
+    html: &str,
+    spans: &Spans,
+    place: &str,
+    lint: &mut dyn FnMut(&str) -> Result<(), RenderError>,
+) -> Result<String, RenderError> {
     // a display formula alone in a paragraph: `<p>\s*(@@TBXMATH\d+@@)\s*</p>` -> the token
     let mut s = String::with_capacity(html.len());
     let mut i = 0;
-    while let Some(k) = html[i..].find("<p>") {
+    let paragraph = memchr::memmem::Finder::new("<p>");
+    while let Some(k) = paragraph.find(&html.as_bytes()[i..]) {
         let at = i + k;
         let inner = &html[at + 3..];
         let lead = inner.len() - inner.trim_start_matches(py_space).len();
@@ -177,7 +213,8 @@ pub fn restore_math(
     // every token -> its formula
     let mut out = String::with_capacity(s.len() + 64);
     let mut i = 0;
-    while let Some(k) = s[i..].find("@@TBXMATH") {
+    let token = memchr::memmem::Finder::new("@@TBXMATH");
+    while let Some(k) = token.find(&s.as_bytes()[i..]) {
         let at = i + k;
         out.push_str(&s[i..at]);
         match token_at(&s[at..]) {
@@ -185,20 +222,26 @@ pub fn restore_math(
                 let (latex, display) = spans
                     .get(idx)
                     .ok_or_else(|| RenderError::Site(format!("{place}: stray math token")))?;
-                lint.check(latex, place, host)?;
-                let tex = latex
-                    .replace('&', "&amp;")
-                    .replace('<', "&lt;")
-                    .replace('>', "&gt;");
-                if *display {
-                    out.push_str("<span class=\"math math-display\">\\[");
-                    out.push_str(&tex);
-                    out.push_str("\\]</span>");
+                lint(latex)?;
+                out.push_str(if *display {
+                    "<span class=\"math math-display\">\\["
                 } else {
-                    out.push_str("<span class=\"math\">\\(");
-                    out.push_str(&tex);
-                    out.push_str("\\)</span>");
+                    "<span class=\"math\">\\("
+                });
+                let mut from = 0;
+                for (k, c) in latex.bytes().enumerate() {
+                    let to = match c {
+                        b'&' => "&amp;",
+                        b'<' => "&lt;",
+                        b'>' => "&gt;",
+                        _ => continue,
+                    };
+                    out.push_str(&latex[from..k]);
+                    out.push_str(to);
+                    from = k + 1;
                 }
+                out.push_str(&latex[from..]);
+                out.push_str(if *display { "\\]</span>" } else { "\\)</span>" });
                 i = at + tlen;
             }
             None => {

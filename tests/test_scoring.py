@@ -368,7 +368,9 @@ def test_unified_model_leaderboard_aggregates_row_awards():
 @pytest.mark.integration
 def test_repository_scoring_data_integrity():
     """Validate tracked bounds snapshots, obstruction bounties, and row awards against content/."""
-    c = load_content()
+    # (only the property and study records are read below, so the sparse studies' candidate
+    # projections, which this test never looks at, are not computed)
+    c = load_content(study_manifests=False)
     cat = load_open_problems_catalogue(
         Path("notes/open-problems-survey/catalogue.json"),
         Path("data/open-problems/solutions"),

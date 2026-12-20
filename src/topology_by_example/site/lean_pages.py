@@ -41,8 +41,11 @@ import contextlib
 import dataclasses
 import hashlib
 import html
+import os
+import pickle
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -887,8 +890,84 @@ def _doc_text(s: str, opener: str) -> str:
 HOLDING_DIRS = ("Wip",)
 
 
+def _load_module(job: tuple[Path, str, str, Collection[str] | None], data: bytes | None = None) -> Module:
+    path, name, repo_rel, endpoints = job
+    if data is None:
+        data = path.read_bytes()
+    module = parse_module(data.decode("utf-8"), name, repo_rel, certificate_endpoints=endpoints)
+    module.raw_source = None
+    module.source_file = path
+    module.source_sha256 = hashlib.sha256(data).hexdigest()
+    return module
+
+
+#: a file changed this recently (ns) is read whatever its time and size were when last read: a
+#: second change within the clock's step would show the same ones
+_STAT_SETTLE_NS = 2_000_000_000
+
+
+def _load_modules_cached(jobs: list[tuple[Path, str, str, Collection[str] | None]], cache: Path) -> list[Module]:
+    """``[_load_module(job) for job in jobs]``, taking from the file ``cache`` the modules whose
+    source (and name, and place, and endpoints) it has parsed before with this parser, and
+    writing it again if it lacked any. A module is a function of exactly those.
+
+    The cache also keeps, by path, the size, modification time and digest of each file when it
+    was read (a stat cache, as the build's fingerprints have: ``tbe_kernels::fingerprint``): a
+    file with the same size and time is taken to have the same bytes, and is not read (175 MB of
+    them, and their digests, otherwise, for a library that has not changed)."""
+    parser = hashlib.sha256(Path(__file__).read_bytes() + sys.version.encode()).hexdigest()
+    cached: dict = {}
+    stats: dict[str, tuple[int, int, str]] = {}
+    try:
+        with cache.open("rb") as f:
+            stored = pickle.load(f)
+        if stored.get("parser") == parser:
+            cached = stored["modules"]
+            stats = stored.get("stats") or {}
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ImportError, IndexError, KeyError,
+            TypeError, ValueError):
+        cached = {}
+        stats = {}
+    sources: list[bytes | None] = []
+    keys = []
+    seen: dict[str, tuple[int, int, str]] = {}
+    settled = time.time_ns() - _STAT_SETTLE_NS
+    for path, name, repo_rel, endpoints in jobs:
+        where = str(path)
+        st = os.stat(path)
+        known = stats.get(where)
+        if known is not None and known[0] == st.st_size and known[1] == st.st_mtime_ns:
+            data, digest = None, known[2]
+        else:
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+        if st.st_mtime_ns < settled:
+            seen[where] = (st.st_size, st.st_mtime_ns, digest)
+        sources.append(data)
+        keys.append((name, repo_rel, digest, None if endpoints is None else tuple(endpoints)))
+    out: list[Module | None] = [cached.get(key) for key in keys]
+    todo = [i for i, m in enumerate(out) if m is None]
+    for i in todo:
+        out[i] = _load_module(jobs[i], sources[i])
+    if todo or seen != stats:
+        try:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
+            with tmp.open("wb") as f:  # before the caller changes the modules
+                pickle.dump({"parser": parser, "modules": dict(zip(keys, out)), "stats": seen}, f,
+                            pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, cache)
+        except OSError:
+            pass
+    for (path, *_), module in zip(jobs, out):
+        assert module is not None
+        module.source_file = path
+    return out  # type: ignore[return-value]
+
+
 def load_library(lean_dir: Path, repo_root: Path, *,
-                 certificates: Mapping[str, Collection[str]] | None = None) -> list[Module]:
+                 certificates: Mapping[str, Collection[str]] | None = None,
+                 parse_cache: Path | None = None) -> list[Module]:
     """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name, except
     those in a holding directory (:data:`HOLDING_DIRS`).
 
@@ -896,6 +975,9 @@ def load_library(lean_dir: Path, repo_root: Path, *,
     fully-qualified endpoint names. Missing/invalid registrations fail; ordinary
     modules are unaffected regardless of their size. This is a presentation
     registration, not verification evidence or a substitute for manifest checks.
+
+    ``parse_cache`` names a file that keeps the parsed modules from one call to the next
+    (:func:`_load_modules_cached`).
     """
     certificates = dict(certificates or {})
     for key in certificates:
@@ -912,27 +994,51 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if certificates:
             raise ValueError("registered certificate modules have no Lean library")
         return out
-    for path in sorted(root.rglob("*.lean")):
-        rel = path.relative_to(lean_dir)
-        if rel.parts[1:3] == ("Generated", "Recipes"):
-            continue  # Local build inputs generated only for full certificate replay.
-        if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
-            continue
-        name = ".".join(rel.with_suffix("").parts)
+    jobs: list[tuple[Path, str, str, Collection[str] | None]] = []
+    repo_resolved = repo_root.resolve()
+
+    def repo_relative(path: Path, resolved: Path) -> str:
         try:
-            repo_rel = path.resolve().relative_to(repo_root.resolve()).as_posix()
+            return resolved.relative_to(repo_resolved).as_posix()
         except ValueError:
-            repo_rel = path.as_posix()
-        registered = rel.as_posix() in certificates
-        data = path.read_bytes()
-        module = parse_module(data.decode("utf-8"), name, repo_rel,
-            certificate_endpoints=certificates[rel.as_posix()] if registered else None)
+            return path.as_posix()
+
+    # (thousands of files in a few directories: a file that is not a symbolic link is resolved
+    # by its directory, which is resolved once, and the paths are compared as their parts)
+    directories: dict[Path, tuple[Path, str | None]] = {}
+    skip = len(lean_dir.parts)
+    for path in sorted(root.rglob("*.lean")):
+        parts = path.parts[skip:]
+        if parts[1:3] == ("Generated", "Recipes"):
+            continue  # Local build inputs generated only for full certificate replay.
+        if ".lake" in parts or (len(parts) > 2 and parts[1] in HOLDING_DIRS):
+            continue
+        rel = "/".join(parts)
+        name = ".".join((*parts[:-1], PurePosixPath(parts[-1]).stem))
+        if path.is_symlink():
+            repo_rel = repo_relative(path, path.resolve())
+        else:
+            parent = path.parent
+            known = directories.get(parent)
+            if known is None:
+                resolved = parent.resolve()
+                try:
+                    inside = resolved.relative_to(repo_resolved).as_posix()
+                except ValueError:
+                    inside = None
+                known = directories[parent] = (resolved, inside)
+            if known[1] is None:
+                repo_rel = path.as_posix()
+            else:
+                repo_rel = path.name if known[1] == "." else f"{known[1]}/{path.name}"
+        registered = rel in certificates
         if registered:
-            found.add(rel.as_posix())
-        module.raw_source = None
-        module.source_file = path
-        module.source_sha256 = hashlib.sha256(data).hexdigest()
-        out.append(module)
+            found.add(rel)
+        jobs.append((path, name, repo_rel, certificates[rel] if registered else None))
+    if not isinstance(parse_cache, Path):
+        out = [_load_module(job) for job in jobs]
+    else:
+        out = _load_modules_cached(jobs, parse_cache)
     missing = certificates.keys() - found
     if missing:
         raise ValueError("registered certificate modules not found: " + ", ".join(sorted(missing)))
@@ -1200,8 +1306,14 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     return Markup(rendered.rstrip("\n"))
 
 
+#: an anchor :func:`fragment` leaves as it is (most are)
+_PLAIN_FRAGMENT = re.compile(r"[A-Za-z0-9._\-'~]*").fullmatch
+
+
 def fragment(anchor: str) -> str:
     """An anchor as a URL fragment (percent-encoding non-ASCII characters)."""
+    if _PLAIN_FRAGMENT(anchor):
+        return anchor
     return quote(anchor, safe="._-'~")
 
 

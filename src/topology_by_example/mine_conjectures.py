@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from pysat.solvers import Solver
-import yaml
+from .yaml_load import safe_load_yaml
 
 from .construct import ConstructionSearch, Refutations
 from .content import (
@@ -495,7 +495,7 @@ def _select_property_group(content: Content, group_id: str) -> list[str]:
     groups_file = content.root / "property-groups.yaml"
     if not groups_file.is_file():
         raise ValueError("content/property-groups.yaml not found")
-    groups = yaml.safe_load(groups_file.read_text(encoding="utf-8")) or []
+    groups = safe_load_yaml(groups_file.read_text(encoding="utf-8")) or []
     for g in groups:
         if isinstance(g, dict) and g.get("id") == group_id:
             return list(g.get("properties") or ())

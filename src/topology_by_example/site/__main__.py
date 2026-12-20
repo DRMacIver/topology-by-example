@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import os
 import sys
 from pathlib import Path
 
@@ -80,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"built {len(res.pages)} pages in {res.out}" + (" (DRAFTS: includes unformalised material)"
                                                                  if config.drafts else ""))
-        print("\n".join(res.exclusions.lines()))
+        print("\n".join(res.exclusion_lines()))
         if args.cmd == "build":
             return 0
     out = args.out.resolve()
@@ -103,4 +104,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = main()
+    # the build's model is a couple of gigabytes of small objects: leave without freeing them one by one
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)

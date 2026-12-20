@@ -77,14 +77,26 @@ def test_snippets(native, code, opens):
 
 
 def test_fallback_is_where_python_falls_back(native):
-    for code in ["@[simp] theorem t := rfl", "/- block -/ x", '"s"', "a#b", "?x:.y", "a.?x:", "fun' x"]:
+    for code in ["a#b", "?x:.y", "a.?x:", "fun' x", "/- never closed", '"never closed', '"a \\q b"',
+                 "@[local instance] x", "@[a @[b]]", '\n"s"']:
         assert native.highlight(code, "", "", [], None) is None
+
+
+@pytest.mark.parametrize("code", [
+    "@[simp] theorem t := rfl", "/- block -/ x", '"s"', "/-- A doc /- not nested -/ theorem x := 1",
+    "/- a /- nested -/ still - / -/ def y := 2\n", '"a \\"q\\" \\\\ \\n <b> & c" ++ "" x',
+    "@[simp, to_additive (attr := simp) \"doc\"] lemma Foo.bar : x = y := by\n  simp -- c\n",
+    "@[x] ]! @ [y] @[z]' -/ /--/ /---/", "/-\n-/\n\n", "a /- b -/\n",
+])
+def test_comments_strings_and_attributes_are_native(native, code):
+    assert check(native, code, namespace="Top.X", opens=("Foo",))
+    assert check(native, code, root="", self_href="lean/Foo.html#Foo.bar")
 
 
 _PIECES = ["Foo", "Foo.bar", "bar", "baz'", "Top", "X", "y", "z", "α₁", "x₀", "_x", "theorem", "fun", "by",
            "sorry", "admit", "Type", "if", ".", "..", "...", ":", ":=", "->", "→", "-", "--", "/", "\\", "<",
            ">", "&", "'", "]", "[", "]'", "(", ")", "⁻", "⁻¹", "1", "2.", "3.5", "4e5", "1.5e+3", "e", "`", "``",
-           "?", "?x", ":", "!", "#", "@", "\"", "/-", "-/", "$", "%", "^", " ", " ", "  ", "\n", "\t", "\r",
+           "?", "?x", ":", "!", "#", "@", "\"", "/-", "-/", "/--", "@[", "\\\"", "\\n", "\\\\", "simp", "$", "%", "^", " ", " ", "  ", "\n", "\t", "\r",
            "\x0b", "\u00a0", "\u3000", "٣", "²", "Ⅻ", "é", "ﬁ", "𝔽", "λ", "Π", "Σ", "ω", "ℕ"]
 
 
@@ -149,7 +161,8 @@ def check_markdown(text: str, shift: int = 0) -> bool:
     "a < b > c", "a <= b", "a <\nb", "x  y", "trailing  ", "@@TBXMATH0@@ and @@TBXMATH1@@",
     "*a*", "_a_", "a_b", "[x](y)", "a & b", "&amp;", "a\\b", "<b>x</b>", "`<div>`", "- a\n- b", "1. a",
     "a, b``é`<`````a b`\n\n\n`  \n", "`*a*`\n< `&`\n\n\n# \r\n``é```a b`##", "x <`<`@@TBXMATH0@@ y@z>",
-    "<=` x `@@TBXMATH0@@\nℝ>", "> q", "---", "a\n===", "a | b", "```\ncode\n```", "    indented", "a  \nb", "tab\there", "nbsp\u00a0x",
+    "<=` x `@@TBXMATH0@@\nℝ>", "> q", "---", "a\n===", "a | b", "a | b\n--|--\nc | d", "|a|\n|-|\n|b|", "a | b\nc | d", "x `a | b` y\n\n| z", "a|b\n - | :-: \n",
+    "```\ncode\n```", "    indented", "a  \nb", "tab\there", "nbsp\u00a0x",
 ])
 @pytest.mark.parametrize("shift", [0, 1, 3])
 def test_markdown_snippets(text, shift):
@@ -173,7 +186,7 @@ def test_markdown_random(seed):
 
 
 _MD_EMPHASIS = ["a", "b c", " ", " ", "*", "*", "**", "***", "_", "__", "a_b", "[", "]", "[x]", "`x`", "\n", "\n\n",
-                ".", ",", "(", ")", ":", "!", "é", "@@TBXMATH0@@", "# "]
+                ".", ",", "(", ")", ":", "!", "é", "@@TBXMATH0@@", "# ", "*a*", "**a**", "*a*,"]
 
 
 @pytest.mark.parametrize("seed", range(20))
@@ -185,3 +198,633 @@ def test_markdown_random_emphasis(seed):
         text = "".join(rnd.choice(_MD_EMPHASIS) for _ in range(rnd.randint(0, 16)))
         handled += check_markdown(text, 0)
     assert handled > 100
+
+
+_MD_LISTS = ["- ", "- ", "* ", "+ ", "-", "a", "b c", "`x`", "*e*", "\n", "\n", "\n\n", "  ", "    ", " ", "1. ", "# ", "> ",
+             "@@TBXMATH0@@", "é", "- - ", "---", "[x]", ".", ":", "1. ", "2. ", "10. ", "1.", "٣. ", "*e*."]
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_markdown_random_lists(seed):
+    """Bulleted and numbered lists, densely: tight lists are in the native subset (a numbered one
+    that starts at 1), the rest must be refused."""
+    rnd = random.Random(seed)
+    handled = 0
+    for _ in range(500):
+        text = "".join(rnd.choice(_MD_LISTS) for _ in range(rnd.randint(0, 14)))
+        handled += check_markdown(text, rnd.choice([0, 1]))
+    assert handled > 100
+
+
+_MD_LINKS = ["a", "b c", " ", "[", "]", "(", ")", "[x](y.md)", "[x](y.md#f)", "[`c`](https://e.org/a_b)",
+             "[a *b*](../z.md)", "[x](<y z>)", '[x](y "t")', "[x][y]", "![i](p.png)", "[x]( y.md )", "[a](b(c)d)",
+             "*", "_", "`", "\n", "\n\n", "$x_1$", "<", "&", "é", "[x](#frag)", "[x]()", "[[x](y)](z)"]
+
+
+#: the links the renderer of :func:`_linked` resolved for the body being rendered
+_SEEN: list[str] = []
+_LINK_RENDERER = None
+
+
+def _link_renderer():
+    """One renderer for every body, as a build has (making one sets up three Python-Markdown
+    converters, which took most of the time of the six thousand bodies below)."""
+    global _LINK_RENDERER
+    if _LINK_RENDERER is None:
+        from pathlib import Path
+        from topology_by_example.site import render
+
+        def content_url(rel: str):
+            _SEEN.append(rel)
+            return render.EXCLUDED if "z" in rel else "p/" + rel
+
+        _LINK_RENDERER = render.Renderer(Path("/c"), Path("/"), content_url, lambda rel, root: root + "src/" + rel)
+    return _LINK_RENDERER
+
+
+def _linked(text: str, native: bool, shift: int):
+    """The body renderer's HTML for ``text`` and the links it found that the build does not list,
+    in order (those a build records for each body; the native conversion asks the resolver about
+    any other target once for all the bodies of a directory)."""
+    from pathlib import Path
+    from topology_by_example.site import render
+
+    renderer = _link_renderer()
+    _SEEN.clear()
+    old = render.NATIVE_MARKDOWN
+    render.NATIVE_MARKDOWN = native
+    try:
+        return str(renderer.body(text, Path("/c/spaces/s.md"), "../", shift)), [x for x in _SEEN if "z" in x]
+    except render.SiteError as e:
+        return f"error: {e}", [x for x in _SEEN if "z" in x]
+    finally:
+        render.NATIVE_MARKDOWN = old
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_markdown_links_random(seed):
+    """Bodies with links and mathematics: the native conversion with the Python resolver gives
+    Python-Markdown's page (or its error), finding the same unlisted links in the same order."""
+    rnd = random.Random(seed)
+    for _ in range(300):
+        text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
+        shift = rnd.choice([0, 1])
+        assert _linked(text, True, shift) == _linked(text, False, shift), text
+
+
+def test_body_native_matches_python_parts():
+    """The native body (``_query.body_html``) against the conversion in parts (the native
+    Markdown with Python's links and mathematics), on formulas linted and not, display formulas
+    alone in a paragraph, tokens written out and links to what is not listed."""
+    from topology_by_example.site import render
+
+    def parts(text, shift):
+        old = render._NATIVE_BODY
+        render._NATIVE_BODY = None
+        try:
+            return _linked(text, True, shift)
+        finally:
+            render._NATIVE_BODY = old
+
+    pieces = ["a ", "$x$", "$y<z$", "$$\\frac{1}{2}$$", "\n\n", "$$w$$", "[x](y.md)", "[`c` $x$](z.md)", "@@TBXMATH0@@",
+              "@@TBXMATH٣@@", "@@TBXMATH9@@", "*e*,", "- ", "1. ", "# ", "[t](q/$x$.md)", "[x](../../outside.md)", "$\\badcommand{$",
+              "[x](#frag)", "\u00a0", " "]
+    rnd = random.Random(7)
+    for _ in range(4000):
+        text = "".join(rnd.choice(pieces) for _ in range(rnd.randint(0, 9)))
+        shift = rnd.choice([0, 2])
+        try:
+            want = parts(text, shift)
+        except IndexError:  # a token written out, with no formula of its number
+            with pytest.raises(IndexError):
+                _linked(text, True, shift)
+            continue
+        assert _linked(text, True, shift) == want, text
+
+
+_MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`", "``", "```", "\n", "\n\n",
+         "\\", "é", "{", "}", "<", "$ ", " $", "1"]
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_extract_math_random(seed):
+    from topology_by_example.site import render
+
+    def run(f, text):
+        try:
+            return f(text)
+        except render.SiteError as e:
+            return str(e)
+
+    rnd = random.Random(seed)
+    for _ in range(500):
+        text = "".join(rnd.choice(_MATH) for _ in range(rnd.randint(0, 14)))
+        want = run(lambda t: render._extract_math(t, "here"), text)
+        got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
+        assert got == want, text
+
+
+_NOTATION_PIECES = ["http://", "https://", "omega", "aleph_0", "a_b", "foo.bar", "x_{", "^(", "|->", "<=", "snake_case",
+                    "Pi", "_", "^", "`", ".", " ", "^{}", "_{}", "x^{a b}", "x_{a b}", "^|A|", "_-1", "^*", "  ", "\t",
+                    *"_^`{}()|.-+−*'<=>!&\"abxAB01 \t\nαω₀é²Ⅷ\u00a0"]
+
+
+def test_notation_text_matches_python():
+    """The native plain-text form of the catalogue's notation (``_query.NotationText``) against
+    ``render._notation_text``, on the catalogue's strings, mutations of them and random pieces;
+    where the reference raises (an empty superscript), the native form hands the text back."""
+    import json
+    from pathlib import Path
+    from topology_by_example.site import render
+
+    native = render._NATIVE_NOTATION_TEXT
+    assert native is not None
+
+    def same(text: str) -> None:
+        if "$" in text:
+            return  # (mathematics is the reference's)
+        try:
+            want = render._notation_text(text)
+        except IndexError:
+            want = None
+        assert native.text(text) == want, text
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            for value in node.values():
+                yield from strings(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from strings(value)
+
+    root = Path(__file__).resolve().parents[1]
+    catalogue = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
+    real = sorted(set(strings(catalogue)))
+    rng = random.Random(0)
+    for text in ["", " ", "2^{aleph_0} <= omega_1", "x^{}", "x_{}", "`C_p(X)` & x_(a)", "a_b_cD", "x^|A| y_-1 z^*"]:
+        same(text)
+    for text in rng.sample(real, min(len(real), 4000)):
+        same(text)
+        start = rng.randrange(len(text) + 1)
+        chars = list(text[start:start + rng.randrange(5, 60)])
+        for _ in range(rng.randrange(1, 6)):
+            at = rng.randrange(len(chars) + 1)
+            if rng.random() < 0.7:
+                chars[at:at] = rng.choice(_NOTATION_PIECES)
+            elif chars:
+                del chars[min(at, len(chars) - 1)]
+        same("".join(chars))
+        same("".join(rng.choice(_NOTATION_PIECES) for _ in range(rng.randrange(1, 14))))
+
+
+# ----- pages rendered from views
+
+def test_pieces_join_numbered_and_own_strings():
+    from topology_by_example.site.views import Pieces, StringTable
+
+    table = StringTable()
+    a = table.number("a", lambda: "<li>one</li>")
+    assert table.number("a", lambda: "never made") == a
+    b = table.add("b", "<li>two</li>")
+    pieces = Pieces(table, [a, "<li>its own</li>", b, a])
+    assert pieces.__html__() == "<li>one</li><li>its own</li><li>two</li><li>one</li>"
+    assert pieces and not Pieces(table, [])
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
+    """Every page the Rust renderer renders, from a view (the pages of the spaces, families,
+    properties, constructions and axioms among them, and the bibliography) or reading the builder
+    itself (the monographs, the lists, the journal: every other page but a Lean module's), is,
+    byte for byte, the page Jinja renders; and so is the whole site built without the native
+    renderer of either (where the fragments of the views that macros make are Jinja's too)."""
+    from pathlib import Path
+
+    from big_fixture import make_big_content
+
+    from topology_by_example.site import SiteConfig, build_site, native
+    from topology_by_example.site import build as site_build
+
+    if not hasattr(_query, "PageRenderer") or not site_build.NATIVE_LIVE_PAGES:
+        pytest.skip("the extension has no view renderer")
+    big = tmp_path / "content"
+    make_big_content(big, spaces=24, properties=10, theorems=40)
+    import shutil
+
+    import study_fixtures
+
+    fixture = Path(__file__).parent / "fixtures" / "content"
+    conditional = tmp_path / "conditional-content"  # (with an axiom, a secondary property and an open problem)
+    shutil.copytree(fixture, conditional)
+    study_fixtures.conditional_study(conditional)
+    contents = (("fixture", fixture), ("big", big), ("conditional", conditional))
+    live = set()
+    # (each native page is also scanned twice, from what its renderer noted as it wrote it, the
+    # links of highlighted code and of lists of examples, and whole: the build fails where the
+    # two scans differ)
+    monkeypatch.setattr(native, "CHECK_SCANS", True)
+    for name, content in contents:
+        res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+        site = res.site
+        kinds = set()
+        for path, template, args in site.page_specs():
+            if template in native.JINJA_TEMPLATES:
+                continue
+            (kinds if site.is_view_page(template) else live).add(template)
+            assert (res.out / path).read_text(encoding="utf-8") == site.render_html_jinja(path, template, **args()), path
+        assert kinds and kinds <= native.VIEW_TEMPLATES
+        assert {"property.html", "operator.html", "bibliography.html"} <= kinds
+        assert "family.html" in kinds or name != "big"
+        assert "axiom.html" in kinds or name != "conditional" or not drafts
+        assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)
+    assert {"index.html", "about.html", "grid.html", "implications.html", "slice.html", "problem.html",
+            "list_spaces.html", "list_theorems.html", "list_slices.html", "find.html", "errata.html"} <= live
+    # the same sites, every page Jinja's
+    monkeypatch.setattr(site_build, "NATIVE_VIEW_PAGES", False)
+    monkeypatch.setattr(site_build, "NATIVE_LIVE_PAGES", False)
+    for name, content in contents:
+        out = tmp_path / name
+        res = build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+        pages = sorted(p.relative_to(res.out) for p in res.out.rglob("*.html"))
+        assert pages == sorted(p.relative_to(out) for p in out.rglob("*.html"))
+        for page in pages:
+            assert (out / page).read_bytes() == (res.out / page).read_bytes(), page
+
+
+def _assert_cell_markup_matches(site, spaces, properties, theorems):
+    """The native cell table's markup of the given records' pages is what the builders of
+    ``views.py`` (its reference) join; returns how many parts were compared."""
+    from topology_by_example.site import views
+
+    table = views.cell_table(site)
+    assert table is not None
+    root = "../"
+    compared = 0
+    for sid in spaces:
+        cells = views._SpaceCells(site, sid, root)
+        assert table.rows(sid, root).__html__() == cells.rows().__html__(), sid
+        facts = site.listed_facts[sid]
+        assert table.facts(sid, root).__html__() == (cells.facts(facts).__html__() if facts else ""), sid
+        assert table.proofs(sid, root, cells.own(table)).__html__() == cells.proofs().__html__(), sid
+        compared += 3
+    for pid in properties:
+        if site.c.properties[pid].main:
+            assert table.column(pid, root).__html__() == views._column_rows(site, pid, root).__html__(), pid
+            compared += 1
+        else:
+            for value in (True, False):
+                got, want = table.fact_spaces(pid, value, root), views._fact_spaces(site, pid, root, value)
+                assert (got is None) == (want is None), (pid, value)
+                assert got is None or got.__html__() == want.__html__(), (pid, value)
+                compared += got is not None
+    reference = site.derived_uses_html  # (the list as the template made it before the views)
+    for tid in theorems:
+        got, cells = table.derived(tid, root), site.theorem_uses(tid)["derived"]
+        assert (got is None) == (not cells), tid
+        assert got is None or got.__html__() == str(reference(cells, root)), tid
+        compared += got is not None
+    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
+
+
+def _assert_reasons_match(site, table):
+    """The reason of every derived value, as the native table words it of its own grammar
+    (``tbe_site::reasons``), is what ``Site.reason`` words; returns how many it worded."""
+    from topology_by_example.site import views
+
+    if not views.NATIVE_REASONS or not hasattr(table, "native_reason_of"):
+        return 0
+    host = views._CellHost(site)
+    listed = set(site.property_order) | set(site.c.secondary_properties)
+    worded = 0
+    for (sid, pid), cell in site.cell.items():
+        d = cell.derivation
+        if sid not in site.c.spaces or pid not in listed or d is None or d.asserted or cell.value == "independent":
+            continue
+        got = table.native_reason_of(sid, pid)
+        if got is not None:
+            assert tuple(got) == host.reason(sid, pid), (sid, pid)
+            worded += 1
+    return worded
+
+
+def _assert_examples_match(site, theorems, root):
+    """The lists of the studies' examples the native table makes (a theorem's, and a list of the
+    builder's own choosing) are what ``views._example_pieces`` joins; returns how many."""
+    from topology_by_example.site import views
+
+    table = views.example_table(site)
+    if table is None:
+        return 0
+    compared = 0
+    for tid in theorems:
+        want = [(sid, len(occurring), views._example_pieces(site, sid, root, occurring).__html__())
+                for sid, occurring in site.theorem_witnessed(tid)]
+        got = [(sid, count, items.__html__()) for sid, count, items in table.witnessed(tid, root)]
+        assert got == want, tid
+        assert all(bool(items) for _, _, items in table.witnessed(tid, root)), tid
+        compared += len(got)
+    for sid, study in site.studies.items():
+        # a list of the builder's own: every other example, last first, one of them twice
+        own = list(study.occurring)[::-2]
+        own += own[:1]
+        got = views._examples(site, sid, root, own)
+        assert bool(got) == bool(own), sid
+        assert got.__html__() == views._example_pieces(site, sid, root, own).__html__(), sid
+        compared += 1
+    return compared
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_cell_markup_matches_python_builders(tmp_path, drafts):
+    """The parts of the pages that have an item for every cell (a space's rows, facts and proof
+    sections; a property's value on every space; the values a theorem gives), as the native cell
+    table makes them, are what the Python builders make: on the fixtures, for every record."""
+    import shutil
+    from pathlib import Path
+
+    import study_fixtures
+    from big_fixture import make_big_content
+
+    from topology_by_example.content import load_content
+    from topology_by_example.site import SiteConfig, views
+    from topology_by_example.site.build import Site, Sources
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    big = tmp_path / "content"
+    make_big_content(big, spaces=24, properties=10, theorems=40)
+    fixture = Path(__file__).parent / "fixtures" / "content"
+    conditional = tmp_path / "conditional-content"
+    shutil.copytree(fixture, conditional)
+    study_fixtures.conditional_study(conditional)
+    compared = 0
+    for name, content in (("fixture", fixture), ("big", big), ("conditional", conditional)):
+        site = Site(load_content(content), tmp_path / name, SiteConfig(drafts=drafts), Sources())
+        compared += _assert_cell_markup_matches(site, site.c.spaces, site.c.properties, site.c.theorems)
+        if name == "big" and views.NATIVE_REASONS and hasattr(views.cell_table(site), "native_reason_of"):
+            assert _assert_reasons_match(site, views.cell_table(site)) > 50
+    assert compared > (60 if drafts else 20)
+
+
+def _conditional_site(tmp_path, drafts=True):
+    """A builder of the fixture with an axiom, a secondary property and an open problem."""
+    import shutil
+    from pathlib import Path
+
+    import study_fixtures
+
+    from topology_by_example.content import load_content
+    from topology_by_example.site import SiteConfig
+    from topology_by_example.site.build import Site, Sources
+
+    content = tmp_path / "conditional-content"
+    shutil.copytree(Path(__file__).parent / "fixtures" / "content", content)
+    study_fixtures.conditional_study(content)
+    return Site(load_content(content), tmp_path / "site", SiteConfig(drafts=drafts), Sources())
+
+
+def test_cardinal_rows_match_macro(tmp_path):
+    """A row of the table of a space's cardinal functions, as ``views._cardinal_row`` writes it,
+    is the row the macro ``value_row`` of ``_cardinal_macros.html`` gives: on stand-ins for the
+    functions' values with and without axioms, facts, results, a domain and unfloored values."""
+    from types import SimpleNamespace as Stand
+
+    from topology_by_example.site import views
+
+    site = _conditional_site(tmp_path)
+    sid = next(iter(site.c.spaces))
+    props = list(site.c.properties)[:2]
+    axiom = next(iter(site.c.axioms))
+    rnd = random.Random(3)
+
+    def value(k):
+        facts = tuple(rnd.choice(["", "~"]) + p for p in rnd.sample(props, rnd.randint(0, len(props))))
+        trail = Stand(axioms=tuple([axiom, "~" + axiom][:rnd.randint(0, 2)]), facts=facts,
+                      results=tuple(rnd.sample(["Card.a_le_b", "Card.<odd>&name", "Other.thing"], rnd.randint(0, 3))))
+        return Stand(label=lambda key, k=k: f"ℵ₀ ≤ {key} < 2^𝔠 & {k}", domain=rnd.choice(["", "t1"]), proof=trail)
+
+    keys = ["weight", "density", "odd<key>"]
+    site.cardinals = Stand(
+        functions={"weight": Stand(name="Weight & more"), "density": Stand(name="Density")},
+        symbols={"weight": "w", "density": "d", "odd<key>": "<o>"}, ch=set(), witness={(sid, "density")},
+        used={(sid, "t1")}, explanations={"Card.a_le_b": "a ≤ b <c>"})
+    for root in ("../", ""):
+        macro = views.macros(site, "_cardinal_macros.html", root)
+        for a in ("", f"m-{sid}-"):
+            for raw in (None, Stand(values={"weight": None, "density": 3, "odd<key>": "x<y"})):
+                for k in keys * 4:
+                    v = value(k)
+                    assert views._cardinal_row(site, sid, a, k, v, raw, root) == str(macro.value_row(sid, a, k, v, raw))
+
+
+def test_axiom_uses_match_the_search_of_the_model(tmp_path):
+    """What names an axiom (``Site.axiom_uses``, of an index of the model made once) is what a
+    search of the model for that axiom finds."""
+    for drafts in (False, True):
+        site = _conditional_site(tmp_path / str(drafts), drafts)
+        c = site.c
+        assert c.axioms
+        for aid in list(c.axioms) + ["no-such-axiom"]:
+            def mentions(lits, aid=aid):
+                return any(a.lstrip("~") == aid for a in lits)
+
+            want = {
+                "theorems": sorted(t.id for t in c.theorems.values() if mentions(t.axioms)),
+                "spaces": site._spaces_requiring.get(aid, []),
+                "values": [(s, p) for s in site.space_order for p, v in c.spaces[s].values.items()
+                           if any(mentions(cs.axioms) for cs in v.cases)] + site._axiom_derived_values.get(aid, []),
+                "results": [c.spaces[s].results[r] for s in site.space_order for r, x in c.spaces[s].results.items()
+                            if mentions(x.axioms)],
+                "problems": sorted(p for p, pr in c.open_problems.items() if mentions(pr.axioms)),
+                "slices": site.study_order([x for x, sl in c.slices.items()
+                                            if any(mentions(cr.axioms) for cr in sl.conditional)]),
+                "relations": sorted(t.id for t in c.theorems.values()
+                                    if t.axiom_implication and mentions(t.axiom_implication)),
+                "consistency": [r for r in c.consistency if mentions(r.axioms)],
+            }
+            got = site.axiom_uses(aid)
+            assert {k: got[k] for k in want} == want
+            if aid in c.axioms and drafts:
+                assert got["theorems"] and got["values"] and got["problems"]
+
+
+def test_cited_theorem_leaves_out_the_values_it_gives(tmp_path):
+    """The places a theorem's page leaves out of those that cite it (``views._derived_cited``:
+    the values the theorem gives, on the pages of the spaces that cite it) leave the list of
+    its citations as leaving out every value it gives does."""
+    from big_fixture import make_big_content
+    from markupsafe import Markup
+
+    from topology_by_example.content import load_content
+    from topology_by_example.site import SiteConfig, views
+    from topology_by_example.site.build import Citation, Site, Sources
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    make_big_content(tmp_path / "content", spaces=24, properties=10, theorems=40)
+    site = Site(load_content(tmp_path / "content"), tmp_path / "site", SiteConfig(drafts=True), Sources())
+    cells = views.cell_table(site)
+    checked = 0
+    for tid in site.c.theorems:
+        places = cells.derived_places(tid)
+        if not places:
+            continue
+        (s, p), other = places[0], next((x for x in site.c.spaces if all(x != y for y, _ in places)), None)
+        cited = [Citation("space", site.href("space", s, f"p-{p}"), Markup("a value it gives"), s, Markup("x")),
+                 Citation("space", site.href("space", s), Markup("the space"), s, Markup("x")),
+                 Citation("theorem", site.href("theorem", tid), Markup("a theorem"))]
+        if other is not None:
+            cited.append(Citation("space", site.href("space", other, f"p-{p}"), Markup("another's"), other, Markup("x")))
+        for citations in (cited, cited[2:], cited[:1] + [Citation("space", "families/f.html", Markup("f"), "f", None)]):
+            site._citations["theorem", tid] = citations
+            every = [site.href("space", x, f"p-{q}") for x, q in places]
+            got = site.citations("theorem", tid, skip=views._derived_cited(site, cells, tid))
+            assert got == site.citations("theorem", tid, skip=every)
+            checked += 1
+        assert all(x.href != cited[0].href for _, xs in site.citations("theorem", tid, skip=every) for x in xs)
+    assert checked > 10
+
+
+def test_links_resolved_for_another_directory():
+    """A link to a content page is resolved once for the bodies of every directory (the native
+    conversion works out where it leads, as ``Renderer._resolver`` does): the pages are those
+    of a renderer that resolves each link itself, and a target the build does not list is still
+    asked of the builder by each body."""
+    from pathlib import Path
+
+    from topology_by_example.site import render
+
+    def renderer(asked):
+        def content_url(rel: str):
+            asked.append(rel)
+            return render.EXCLUDED if "z" in rel else "p/" + rel
+
+        return render.Renderer(Path("/c"), Path("/"), content_url, lambda rel, root: root + "src/" + rel)
+
+    bodies = [("/c/theorems/a.md", "[x](b.md) [y](../spaces/s/index.md) [z](../theorems/z.md) [u](https://e.org/a.md)"),
+              ("/c/spaces/s/values/p.md", "[x](../../../theorems/b.md) [y](../index.md) [w](./../.././s//index.md)"),
+              ("/c/spaces/t/values/q.md", "[x](../../../theorems/b.md) [z](../../../theorems/z.md) [m](mailto:a@b.c)"),
+              ("/c/spaces/t/values/q.md", "[x](../../../theorems/b.md) [out](../../../../c2/x.md)"),
+              ("/c/spaces/t/r.md", "[x](../../theorems/b.md#frag)"),
+              ("/c/spaces/t/r.md", "[x](../../theorems/b.md) [$a$](../../theorems/b.md)")]
+    asked: list[str] = []
+    shared = renderer(asked)
+    for root in ("../", ""):
+        for where, text in bodies:
+            results = []
+            for r in (shared, renderer([])):
+                try:
+                    results.append(str(r.body(text, Path(where), root)))
+                except render.SiteError as e:
+                    results.append(f"error: {e}")
+            assert results[0] == results[1], (where, text)
+    # each page asked of the builder once at each depth; what is not listed, by each body
+    assert asked.count("theorems/b.md") == 2 + 2  # (and by the link with a fragment, an error)
+    assert asked.count("spaces/s/index.md") == 2
+    assert asked.count("theorems/z.md") == 4
+
+
+def test_live_values_are_pythons():
+    """A template that reads the builder itself reads Python's objects as Jinja does: attributes
+    before items (items first for a dictionary), methods and keyword arguments, markup kept,
+    numbers printed as Python prints them, Jinja's own filters."""
+    import dataclasses
+
+    from markupsafe import Markup
+
+    from topology_by_example.site import SiteConfig, build_site, native
+    from topology_by_example.site import build as site_build
+
+    if not site_build.NATIVE_LIVE_PAGES:
+        pytest.skip("the extension has no renderer of the pages that read the builder")
+
+    @dataclasses.dataclass
+    class Thing:
+        name: str
+        items: list
+        ratio: float = 98.0
+
+        def shout(self, x, *, mark="!"):
+            return Markup(f"<b>{x}{mark}</b>")
+
+        def fails(self):
+            raise ZeroDivisionError("no")
+
+    source = (
+        "{{ t.name }}|{{ t.shout('a<b', mark='?') }}|{{ t.ratio }}|{{ t['items']|length }}|"
+        "{% for x in t.items %}{{ loop.index }}{{ x }}{% if not loop.last %},{% endif %}{% endfor %}|"
+        "{{ d.items()|list|length }}|{{ d['items'] }}|{{ d.k }}|{{ 'k' in d }}|{{ 'x' in s }}|{{ 'q' in s }}|"
+        "{{ t.items|join('&') }}|{{ (t.shout('x') ~ '<') }}|{{ '{:,}'.format(n) }}|{{ '%.2f'|format(t.ratio) }}|"
+        "{{ 'y' if n > 5 }}{{ 'n' if n < 5 }}|{{ t.items|sort|first }}|{{ none_value is none }}|{{ pieces }}"
+    )
+
+    class Pieces:
+        def __html__(self):
+            return "<i>p</i>"
+
+    context = {"t": Thing("A & B", ["<z>", Markup("<y>")]), "d": {"items": 3, "k": "v"}, "s": frozenset({"x"}),
+               "n": 1234567, "none_value": None, "pieces": Pieces()}
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as tmp:
+        res = build_site(Path(tmp) / "site", Path(__file__).parent / "fixtures" / "content", SiteConfig(),
+                         with_sources=False, jobs=1)
+        site = res.site
+        want = site.env.from_string(source).render(**context)
+        templates = Path(tmp) / "templates"
+        templates.mkdir()
+        (templates / "t.html").write_text(source, encoding="utf-8")
+        renderer = _query.PageRenderer('{"site": {}, "mathjax": {"config_script": "", "src": "", "vendored": true, '
+                                       '"sri": ""}, "notation": {"words": {}, "ops": [], "single": ""}}',
+                                       templates, native._Host(site), Markup, type("P", (), {}))
+        filters = site.env.call_filter
+        renderer.start_live(lambda name, value, args, kwargs: filters(name, value, args, kwargs), sorted(site.env.filters), {})
+        assert renderer.render_live("t.html", "t.html", context, RuntimeError) == want
+        assert "A &amp; B|<b>a<b?</b>|98.0|2|1&lt;z&gt;,2<y>|" in want
+        (templates / "f.html").write_text("{{ t.fails() }}", encoding="utf-8")
+        with pytest.raises(ZeroDivisionError):  # the model's own error, not the template engine's
+            renderer.render_live("f.html", "f.html", context, RuntimeError)
+        (templates / "u.html").write_text("{{ t.nothing }}", encoding="utf-8")
+        with pytest.raises(RuntimeError, match="u.html"):
+            renderer.render_live("u.html", "u.html", context, RuntimeError)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_threaded_link_check_reads_packed_ids(seed, tmp_path, monkeypatch):
+    """The link check on threads (``_query.check_links_threads``), given the ids of the pages
+    packed as the native renderer hands them over, reports what the Python loop reports of the
+    same pages with their ids as sets: over more pages than one thread takes at a time."""
+    import pickle
+
+    from topology_by_example.site import check
+
+    if not hasattr(_query, "check_links_threads"):
+        pytest.skip("the extension has no threaded link check")
+    rnd = random.Random(seed)
+    out = tmp_path.resolve()
+    (out / "d").mkdir()
+    (out / "other.html").write_text('<p id="o">o</p>')
+    (out / "data.json").write_text("{}")
+    names = [f"p{k}.html" for k in range(90)] + [f"d/q{k}.html" for k in range(40)]
+    own = {name: {rnd.choice(["a", "b", "é", "x y", "c-1"]) for _ in range(rnd.randint(0, 4))} for name in names}
+    hrefs = ["#a", "#zz", "p1.html", "p1.html#a", "p2.html#%C3%A9", "d/q3.html#b", "../p4.html#c-1", "q5.html#x%20y",
+             "missing.html", "d", "d/", "other.html#o", "other.html#no", "data.json", "https://e.org/", "mailto:x@e.org",
+             "p6.html?x=1#a", "/p7.html", "", "#", "p8.html#", "./p9.html#b", "d/../p3.html#a", "é.html"]
+    packed, plain = {}, {}
+    for name in names:
+        (out / name).write_text("")
+        links = check.Links.of([(rnd.choice(hrefs), rnd.randint(1, 9)) for _ in range(rnd.randint(0, 12))])
+        ids = check.Ids.of(own[name])
+        assert isinstance(ids, check.Ids) and ids == own[name] and pickle.loads(pickle.dumps(ids)) == own[name]
+        packed[out / name] = check.PageScan(ids, links, [])
+        plain[out / name] = check.PageScan(set(own[name]), links, [])
+    assert not isinstance(check.Ids.of(["a", ""]), check.Ids)
+    monkeypatch.setattr(check, "NATIVE_CHECK", False)
+    expected = check._check_site(out, plain)
+    assert expected
+    monkeypatch.setattr(check, "NATIVE_CHECK", True)
+    assert check._check_site(out, packed) == expected
+    assert check._check_site(out, plain) == expected

@@ -172,8 +172,9 @@ pub struct DpllEnv {
     pub num_conds: usize,
     pub sat: SatSolver,
     pub selectors: Vec<Lit>,
-    /// Parallel to `selectors`: compact Vec for O(1) lookup via `sel_var_to_idx` and fast cloning.
-    pub selector_labels: Vec<ClauseLabel>,
+    /// Parallel to `selectors`: compact Vec for O(1) lookup via `sel_var_to_idx` and fast cloning
+    /// (the labels are shared between the copies of an environment).
+    pub selector_labels: Vec<std::sync::Arc<ClauseLabel>>,
     sel_var_to_idx: Vec<u32>,
     pub has_query_assumptions: bool,
     pub spaces: Vec<SpaceNode>,
@@ -297,7 +298,7 @@ impl DpllEnv {
         if idx == u32::MAX {
             None
         } else {
-            self.selector_labels.get(idx as usize)
+            self.selector_labels.get(idx as usize).map(|label| &**label)
         }
     }
 
@@ -312,7 +313,7 @@ impl DpllEnv {
         let sel = self.sat.add_guarded_clause(lits);
         let idx = self.selectors.len() as u32;
         self.selectors.push(sel);
-        self.selector_labels.push(label);
+        self.selector_labels.push(std::sync::Arc::new(label));
         let v = sel.var();
         if self.sel_var_to_idx.len() <= v {
             self.sel_var_to_idx.resize(v + 1, u32::MAX);

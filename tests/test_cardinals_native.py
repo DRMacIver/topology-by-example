@@ -1,0 +1,136 @@
+"""The Rust order calculus (``_query.CardinalCalculus``, behind ``cardinals.deduce``) against its
+Python reference implementation (``cardinals.deduce_reference``): the same paths with the same
+strictness and trails, first related in the same order, the same values, and the same errors."""
+
+from __future__ import annotations
+
+import pickle
+import random
+
+import pytest
+
+from topology_by_example import cardinals as cf
+
+pytestmark = pytest.mark.skipif(not cf.NATIVE_CARDINALS, reason="the extension lacks the cardinal kernel")
+
+
+def _whole(p: cf.Profile) -> tuple:
+    order = p.order
+    return list(order.paths.items()), order.before, order.after, p.values
+
+
+def _outcome(fn, facts, direct):
+    try:
+        return fn(facts, direct)
+    except ValueError as exc:
+        return str(exc)
+
+
+def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> bool:
+    """Compare the two on one context (with ``pickles``, also what pickling the native result
+    before and after its paths are built gives back). Returns whether it is consistent."""
+    native = _outcome(cf.deduce, facts, direct)
+    reference = _outcome(cf.deduce_reference, facts, direct)
+    if isinstance(reference, str):
+        assert native == reference
+        return False
+    assert isinstance(native.order, cf.NativeOrder)
+    # the relations are first read from the kernel's table, then from the paths
+    symbols = list(cf.SYMBOLS)
+    relations = [reference.order.compare(a, b) for a in symbols for b in symbols]
+    binary = [reference.order.binary(pid) for pid in cf.BRIDGES]
+    assert [native.order.compare(a, b) for a in symbols for b in symbols] == relations
+    assert [native.order.binary(pid) for pid in cf.BRIDGES] == binary
+    assert native.order.compare("size", "no such symbol") == reference.order.compare("size", "no such symbol")
+    restored = pickle.loads(pickle.dumps(native)) if pickles else None
+    assert "paths" not in vars(native.order)
+    whole = _whole(reference)
+    assert _whole(native) == whole
+    assert restored is None or _whole(restored) == whole
+    assert [native.order.compare(a, b) for a in symbols for b in symbols] == relations
+    assert {k: native.order.value(k) for k in cf.FUNCTIONS if not native.values[k].domain} == {
+        k: v for k, v in reference.values.items() if not v.domain}
+    assert not pickles or _whole(pickle.loads(pickle.dumps(native))) == whole
+    return True
+
+
+def test_documented_contexts_agree():
+    assert _agree(frozenset())
+    assert _agree(frozenset({"~subsingleton", "~at-least-three-points", "second-countable", "~t1"}))
+    assert _agree(frozenset({"~first-countable", "weight-at-most-c", "@ch"}))
+    assert _agree(frozenset({"separable", "first-countable", "t2", "t1", "~@ch"}))
+    assert _agree(frozenset({"discrete", "t1"}), (("size", "=", "power", "Example.size"),))
+    assert not _agree(frozenset({"finite", "~countable"}))
+    assert not _agree(frozenset({"countable", "~countable"}))
+    assert not _agree(frozenset(), (("pseudocharacter", "=", "aleph0", "Example.psi"),))
+    assert not _agree(frozenset({"@ch", "~@ch"}))
+
+
+def _random_context(rng: random.Random) -> tuple[frozenset[str], tuple]:
+    inputs = sorted(cf.INPUTS)
+    # mostly positive, as verified profiles are; a contradiction is still likely in large draws
+    facts = {pid if rng.random() < rng.choice((0.5, 0.8, 0.95)) else "~" + pid
+             for pid in rng.sample(inputs, rng.randrange(0, rng.choice((4, 8, 16, len(inputs)))))}
+    if rng.random() < 0.6:
+        facts.add("t1")
+    if rng.random() < 0.3:
+        facts.add(rng.choice(("@ch", "~@ch")))
+    functions = list(cf.FUNCTIONS)
+    constants = [k for k in cf.CONSTANTS if k not in cf.SMALL[5:]]
+    direct = []
+    for i in range(rng.choice((0, 0, 1, 2, 4))):
+        a = rng.choice(functions)
+        b = rng.choice(constants if rng.random() < 0.7 else functions)
+        if a == b:
+            continue
+        if rng.random() < 0.2:
+            a, b = b, a
+        direct.append((a, rng.choice("=≤≤<"), b, f"Example.result{i}"))
+    return frozenset(facts), tuple(direct)
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_random_contexts_agree(seed):
+    rng = random.Random(seed)
+    consistent = 0
+    # (pickling is compared on one context in four, 300 in all, and on every documented one: a
+    # round trip makes the native paths twice more, which costs more than the reference does)
+    for k in range(150):
+        consistent += _agree(*_random_context(rng), pickles=k % 4 == 0)
+    assert 10 < consistent < 150
+
+
+def test_base_order_agrees():
+    """With no premise edge beyond the size's floor, the closure extends the base order."""
+    native = cf.deduce(frozenset())
+    base = cf._base_order()
+    paths = list(native.order.paths.items())
+    assert paths[:len(base.paths)] == list(base.paths.items())
+    assert cf._calculus().n_symbols == len(cf.SYMBOLS)
+
+
+@pytest.mark.integration
+def test_real_content_profiles_agree(monkeypatch, real_content):
+    """Every hypothesis context that the content's validation and the site's cardinal tables
+    deduce from."""
+    from topology_by_example.site.cardinals import CardinalTables
+
+    c = real_content
+    contexts: dict[tuple, None] = {}
+    profile = cf.profile
+
+    def recording(facts, direct=()):
+        contexts[facts, direct] = None
+        return profile(facts, direct)
+
+    monkeypatch.setattr(cf, "profile", recording)
+    for sid, items in cf.read_computations(c).items():
+        recording(cf.premises(c, sid), items)
+    tables = CardinalTables(c, c)
+    assert len(contexts) > 300
+    assert all(isinstance(p.order, cf.NativeOrder) for p in tables.profiles.values())
+    # (one context in three: the reference takes the time, and the random contexts above and
+    # the documented ones compare every one)
+    for k, (facts, direct) in enumerate(contexts):
+        if k % 3 == 0:
+            assert _agree(facts, direct, pickles=k % 24 == 0)

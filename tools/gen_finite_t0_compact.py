@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 import gen_finite_t0_doubles as doubles
@@ -271,6 +272,15 @@ SMALL_SEEDS = (
 
 
 def plan() -> Plan:
+    """The compact plan: computed once in a process (it depends on the tracked data alone and
+    takes a second or two), and given to each caller as a plan of its own, with its own dicts
+    (their values are immutable)."""
+    kept = _plan()
+    return Plan(**{k: v.copy() for k, v in vars(kept).items()})
+
+
+@cache
+def _plan() -> Plan:
     base = sources()
     data = unions.metrics(base)
     target = closure(base.keys() | unions.candidates(data).keys())

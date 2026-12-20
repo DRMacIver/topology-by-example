@@ -431,12 +431,11 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert [e.id for e in loaded_fu.follow_ups("TBE-OP-0010")] == [fu_id]
 
 
-def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
+def test_frontier_skips_canonical_partial_profile_witnesses(real_content) -> None:
     """Frontier mining must skip tuples already witnessed by a canonical space with a partial profile."""
-    from topology_by_example.content import load_content
     from topology_by_example.expand_open_problems import mine_candidate_batch
 
-    content = load_content(Path("content"))
+    content = real_content
     batch = mine_candidate_batch(
         content,
         sources=("frontier",),
@@ -459,9 +458,8 @@ def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
     }) not in queries
 
 
-def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path) -> None:
+def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path, real_content) -> None:
     """Verify math-preserving lowercasing, quantified conjunct parenthesization, and idempotent coverage."""
-    from topology_by_example.content import load_content
     from topology_by_example.expand_open_problems import (
         _lower_prose_preserving_math,
         mine_monograph_rows,
@@ -472,7 +470,7 @@ def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path) -> None:
         r"contains a copy of $\beta\mathbb{N}$"
     )
 
-    content = load_content(Path("content"))
+    content = real_content
     # countable-chain-condition expands to a ∀-expression and must be parenthesized in ∃ conjuncts
     prop_str = synthesize_existence_prop(
         content,

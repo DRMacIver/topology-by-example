@@ -1,0 +1,311 @@
+//! Pages rendered from data alone: the Python builder gives, for each page, the template and a
+//! JSON context holding everything the template reads (a *view* of the page: plain values, with
+//! markup marked as such), and the pages are rendered here in parallel, written and scanned.
+//!
+//! A template rendered this way calls nothing of the builder: it reads its view, `root`,
+//! `page_path` and the few parts of `site` every page shows (`site.config.title`, `site.drafts`,
+//! `site.nav_groups`), and uses the filters defined here.
+
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::sync::{Arc, Mutex, OnceLock};
+
+use minijinja::value::Value;
+use minijinja::{Error, ErrorKind};
+use rayon::prelude::*;
+use serde::Deserialize;
+
+use crate::engine::{write_and_scan_with, MathJax, Written};
+use crate::mathtext::TexLint;
+use crate::notation::{notation_html, Tables};
+use crate::{Host, RenderError};
+
+/// The key of a one-entry object that stands for markup (a `Markup` of the builder).
+pub const HTML_KEY: &str = "\u{1}h";
+/// The key of a one-entry object that stands for markup made of the view strings with the
+/// given numbers (`Renderer::add_strings`) and of the strings given as themselves, joined: the
+/// long lists of a page.
+pub const PIECES_KEY: &str = "\u{1}c";
+
+#[derive(Deserialize)]
+pub struct MathJaxData {
+    pub config_script: String,
+    pub src: String,
+    pub vendored: bool,
+    pub sri: String,
+}
+
+pub struct Page {
+    pub path: String,
+    pub template: String,
+    /// the template's variables
+    pub context: BTreeMap<String, Value>,
+}
+
+/// What every page shares (`native.view_renderer`).
+#[derive(Deserialize)]
+pub struct Head {
+    /// the parts of `site` the templates read
+    pub site: serde_json::Value,
+    pub mathjax: MathJaxData,
+    pub notation: Tables,
+}
+
+/// Pages to render, and Python's classification (`notation::Tables::chars`) of the characters
+/// beyond ASCII in them.
+pub struct Batch {
+    pub chars: rustc_hash::FxHashMap<char, u8>,
+    pub pages: Vec<Page>,
+}
+
+/// The view strings of a build (`Renderer::add_strings`), which its pages' [`Pieces`] join.
+pub type Strings = Arc<std::sync::RwLock<Vec<String>>>;
+
+/// One of the strings a [`Pieces`] joins.
+pub enum Piece {
+    /// the view string with this number (one that is not gives nothing: the builder made them)
+    Shared(usize),
+    /// a string of the page's own
+    Own(String),
+}
+
+/// Markup made of view strings and of strings of the page's own, joined where it is printed: the
+/// long lists of a page (a `views.Pieces` of the builder). True where it has a piece.
+pub struct Pieces {
+    pub strings: Strings,
+    pub pieces: Vec<Piece>,
+}
+
+impl std::fmt::Debug for Pieces {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "<{} pieces>", self.pieces.len())
+    }
+}
+
+impl Pieces {
+    /// The pieces joined, onto `out`.
+    pub fn write(&self, out: &mut String) {
+        let strings = self.strings.read().unwrap();
+        fn piece<'a>(strings: &'a [String], p: &'a Piece) -> &'a str {
+            match p {
+                Piece::Shared(i) => strings.get(*i).map_or("", String::as_str),
+                Piece::Own(s) => s.as_str(),
+            }
+        }
+        out.reserve(self.pieces.iter().map(|p| piece(&strings, p).len()).sum());
+        self.pieces.iter().for_each(|p| out.push_str(piece(&strings, p)));
+    }
+}
+
+impl minijinja::value::Object for Pieces {
+    fn is_true(self: &Arc<Self>) -> bool {
+        !self.pieces.is_empty()
+    }
+
+    fn render(self: &Arc<Self>, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut html = String::new();
+        self.write(&mut html);
+        f.write_str(&html)
+    }
+}
+
+/// A dictionary of a view: its keys in order, each key's text kept once for all the dictionaries
+/// that have it.
+#[derive(Debug)]
+pub struct ViewMap {
+    items: Vec<(Arc<str>, Value)>,
+}
+
+impl ViewMap {
+    pub fn new(mut items: Vec<(Arc<str>, Value)>) -> ViewMap {
+        items.sort_by(|a, b| a.0.cmp(&b.0));
+        ViewMap { items }
+    }
+}
+
+impl minijinja::value::Object for ViewMap {
+    fn get_value(self: &Arc<Self>, key: &Value) -> Option<Value> {
+        self.get_value_by_str(key.as_str()?)
+    }
+
+    fn get_value_by_str(self: &Arc<Self>, key: &str) -> Option<Value> {
+        let items = &self.items;
+        if items.len() <= 8 {
+            items.iter().find(|(k, _)| &**k == key).map(|(_, v)| v.clone())
+        } else {
+            items.binary_search_by(|(k, _)| (**k).cmp(key)).ok().map(|i| items[i].1.clone())
+        }
+    }
+
+    fn enumerate(self: &Arc<Self>) -> minijinja::value::Enumerator {
+        minijinja::value::Enumerator::Values(self.items.iter().map(|(k, _)| Value::from(k.clone())).collect())
+    }
+
+    fn enumerator_len(self: &Arc<Self>) -> Option<usize> {
+        Some(self.items.len())
+    }
+}
+
+/// A JSON value as a template value; `strings` are the view strings.
+pub fn value(v: &serde_json::Value, strings: &Strings) -> Value {
+    use serde_json::Value as J;
+    match v {
+        J::Null => Value::from(()),
+        J::Bool(b) => Value::from(*b),
+        J::Number(n) => match n.as_i64() {
+            Some(i) => Value::from(i),
+            None => Value::from(n.as_f64().unwrap_or(f64::NAN)),
+        },
+        J::String(s) => Value::from(s.as_str()),
+        J::Array(xs) => Value::from(xs.iter().map(|x| value(x, strings)).collect::<Vec<_>>()),
+        J::Object(m) => {
+            if m.len() == 1 {
+                if let Some(J::String(h)) = m.get(HTML_KEY) {
+                    return Value::from_safe_string(h.clone());
+                }
+                if let Some(J::Array(ids)) = m.get(PIECES_KEY) {
+                    // a number is a view string's; a string is the page's own
+                    let pieces = ids
+                        .iter()
+                        .filter_map(|i| match i {
+                            J::String(s) => Some(Piece::Own(s.clone())),
+                            _ => Some(Piece::Shared(i.as_u64()? as usize)),
+                        })
+                        .collect();
+                    return Value::from_object(Pieces { strings: strings.clone(), pieces });
+                }
+            }
+            Value::from(
+                m.iter().map(|(k, x)| (k.clone(), value(x, strings))).collect::<BTreeMap<String, Value>>(),
+            )
+        }
+    }
+}
+
+struct Shared {
+    tables: Tables,
+    lint: TexLint,
+    host: Arc<dyn Host>,
+    /// the view strings (`PIECES_KEY`)
+    strings: Strings,
+    /// the first failure of a filter (the template engine sees only that one failed)
+    failure: Mutex<Option<RenderError>>,
+}
+
+/// The renderer of the pages of one build: the template environment and what the pages share.
+pub struct Renderer {
+    env: minijinja::Environment<'static>,
+    shared: Arc<Shared>,
+    mathjax: MathJax,
+    site: Value,
+    /// The threads that render the batches: the renderer's own, for the pool every parallel
+    /// loop shares takes work given to it from outside only when it has none of its own, and
+    /// the Lean library's pages, which wait on the builder for much of their time, are in it
+    /// for as long as the builder makes the views.
+    pool: OnceLock<rayon::ThreadPool>,
+}
+
+impl Renderer {
+    pub fn new(head: Head, templates: &Path, host: Arc<dyn Host>) -> Renderer {
+        let shared = Arc::new(Shared {
+            tables: head.notation,
+            lint: TexLint::default(),
+            host,
+            strings: Default::default(),
+            failure: Mutex::new(None),
+        });
+        let mut env = crate::engine::environment(templates.to_path_buf());
+        let sh = shared.clone();
+        env.add_filter("notation", move |text: &str| -> Result<Value, Error> {
+            match notation_html(&sh.tables, text, "text", &sh.lint, &*sh.host) {
+                Ok(html) => Ok(Value::from_safe_string(html)),
+                Err(e) => {
+                    let msg = e.to_string();
+                    sh.failure.lock().unwrap().get_or_insert(e);
+                    Err(Error::new(ErrorKind::InvalidOperation, msg))
+                }
+            }
+        });
+        Renderer {
+            env,
+            shared,
+            mathjax: MathJax {
+                config_script: head.mathjax.config_script,
+                src: head.mathjax.src,
+                vendored: head.mathjax.vendored,
+                sri: head.mathjax.sri,
+            },
+            site: value(&head.site, &Default::default()),
+            pool: OnceLock::new(),
+        }
+    }
+
+    fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
+        let root = "../".repeat(page.path.matches('/').count());
+        let mut ctx = page.context.clone();
+        ctx.insert("site".into(), self.site.clone());
+        ctx.insert("root".into(), Value::from(root.as_str()));
+        ctx.insert("page_path".into(), Value::from(page.path.as_str()));
+        let tmpl = self
+            .env
+            .get_template(&page.template)
+            .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
+        let rendered = crate::engine::render_page(&tmpl, Value::from(ctx));
+        let (html, mut regions) = rendered.map_err(|e| {
+            self.shared.failure.lock().unwrap().take().unwrap_or_else(|| {
+                RenderError::Site(format!("{}: template {}: {e:#}", page.path, page.template))
+            })
+        })?;
+        let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
+        let written =
+            write_and_scan_with(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
+        crate::engine::recycle(html);
+        written
+    }
+
+    /// The view strings, for the [`Pieces`] of this renderer's pages.
+    pub fn strings(&self) -> Strings {
+        self.shared.strings.clone()
+    }
+
+    /// The characters beyond ASCII whose classification (`Batch::chars`) is known.
+    pub fn knows_char(&self, c: char) -> bool {
+        self.shared.tables.chars.read().unwrap().contains_key(&c)
+    }
+
+    /// Add to the view strings: the next numbers are theirs.
+    pub fn add_strings(&self, strings: Vec<String>) {
+        self.shared.strings.write().unwrap().extend(strings);
+    }
+
+    /// Render, write (below `out`) and scan every page of `batch`, in order; in threads if
+    /// `parallel` (not in a forked process, whose thread pool did not survive the fork). With
+    /// `check`, as for the Lean module pages (`lean::render`).
+    pub fn render(
+        &self,
+        batch: Batch,
+        out: &Path,
+        resources: bool,
+        parallel: bool,
+        check: bool,
+    ) -> Result<Vec<Written>, RenderError> {
+        self.shared.tables.chars.write().unwrap().extend(batch.chars);
+        if parallel {
+            // every template is compiled before the threads start
+            for page in &batch.pages {
+                self.env
+                    .get_template(&page.template)
+                    .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
+            }
+            let pool = self.pool.get_or_init(|| {
+                rayon::ThreadPoolBuilder::new()
+                    .thread_name(|i| format!("view-pages-{i}"))
+                    .build()
+                    .expect("the threads that render the view pages")
+            });
+            pool.install(|| batch.pages.par_iter().map(|page| self.page(page, out, resources, check)).collect())
+        } else {
+            batch.pages.iter().map(|page| self.page(page, out, resources, check)).collect()
+        }
+    }
+}

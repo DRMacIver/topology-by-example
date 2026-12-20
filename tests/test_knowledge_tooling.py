@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from topology_by_example.content import CONTENT_DIR, load_content
+from topology_by_example.content import load_content
 from topology_by_example.lean_index import (
     ConceptRegistry,
     LeanIndex,
@@ -438,8 +438,8 @@ def test_mine_implications_and_lakatosian_refutation():
 # ---------------------------------------------------------------------------
 
 @pytest.mark.integration
-def test_real_textbook_manifest_is_valid_and_registered():
-    content = load_content(CONTENT_DIR)
+def test_real_textbook_manifest_is_valid_and_registered(real_content):
+    content = real_content
     registry = ConceptRegistry.load(content=content)
     assert any(e.id == "paracompact" for e in registry.resolve("P000030"))
     # Engelking Tier-2 manifest validates cleanly and wires into the dialect registry

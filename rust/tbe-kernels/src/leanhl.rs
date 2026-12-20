@@ -1,9 +1,11 @@
 //! The site's fast Lean highlighter: a port of `lean_pages.highlight`'s regex fast path.
 //!
 //! Python's fast path tokenises a code block with one alternation (`_FAST_TOKEN_RE`) and falls
-//! back to Pygments for anything it cannot handle exactly (attributes, block comments, strings,
-//! keyword-prefixed identifiers). This module reproduces the fast path byte for byte and returns
-//! `None` wherever Python would fall back, so the caller runs the Python fallback.
+//! back to Pygments for anything it cannot handle exactly. This module reproduces the fast path
+//! byte for byte, and for the commonest reasons Python falls back (block comments, docstrings,
+//! strings and attributes) follows Pygments' Lean 4 lexer itself. It returns `None` wherever it
+//! does neither (keyword-prefixed identifiers, constructs never closed, keywords that Pygments
+//! would not read as keywords), so the caller runs the Python highlighter.
 //!
 //! Character classes that depend on Unicode (`\w`, `\d`, `\s`, `str.isidentifier`) follow
 //! Python's definitions: ASCII is decided here, other characters by the caller's [`CharInfo`]
@@ -65,18 +67,18 @@ impl CharInfo for CharTable {
     }
 }
 
-fn name_first_no_us(c: char) -> bool {
+pub(crate) fn name_first_no_us(c: char) -> bool {
     matches!(c,
         'a'..='z' | 'A'..='Z' | '\u{3b1}'..='\u{3ba}' | '\u{3bc}'..='\u{3c9}' | '\u{391}'..='\u{39f}'
         | '\u{3a1}' | '\u{3a4}'..='\u{3a9}' | '\u{3ca}'..='\u{3fb}' | '\u{1f00}'..='\u{1ffe}'
         | '\u{2100}'..='\u{214f}' | '\u{1d49c}'..='\u{1d59f}')
 }
 
-fn name_first(c: char) -> bool {
+pub(crate) fn name_first(c: char) -> bool {
     c == '_' || name_first_no_us(c)
 }
 
-fn name_rest(c: char) -> bool {
+pub(crate) fn name_rest(c: char) -> bool {
     name_first(c)
         || matches!(c, '0'..='9' | '\'' | '!' | '?' | '\u{207f}'..='\u{2089}' | '\u{2090}'..='\u{209c}'
             | '\u{1d62}'..='\u{1d6a}')
@@ -84,16 +86,22 @@ fn name_rest(c: char) -> bool {
 
 /// markupsafe's escaping (`&<>"'`).
 pub fn escape_into(out: &mut String, s: &str) {
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&#34;"),
-            '\'' => out.push_str("&#39;"),
-            _ => out.push(c),
-        }
+    let b = s.as_bytes();
+    let mut from = 0;
+    for (i, &x) in b.iter().enumerate() {
+        let rep = match x {
+            b'&' => "&amp;",
+            b'<' => "&lt;",
+            b'>' => "&gt;",
+            b'"' => "&#34;",
+            b'\'' => "&#39;",
+            _ => continue,
+        };
+        out.push_str(&s[from..i]);
+        out.push_str(rep);
+        from = i + 1;
     }
+    out.push_str(&s[from..]);
 }
 
 /// The URL fragment for an anchor: `urllib.parse.quote(anchor, safe="._-'~")`.
@@ -152,7 +160,20 @@ impl Scope {
         Scope { prefixes }
     }
 
-    fn lookup<'r>(&self, r: &'r Resolver, ident: &str, buf: &mut String) -> Option<Target<'r>> {
+    /// The first of the scope's names for `ident` that `table` has.
+    fn lookup_in<'r>(&self, table: &'r HashMap<String, String>, ident: &str, buf: &mut String) -> Option<&'r str> {
+        for p in &self.prefixes {
+            buf.clear();
+            buf.push_str(p);
+            buf.push_str(ident);
+            if let Some(t) = table.get(buf.as_str()) {
+                return Some(t);
+            }
+        }
+        None
+    }
+
+    pub(crate) fn lookup<'r>(&self, r: &'r Resolver, ident: &str, buf: &mut String) -> Option<Target<'r>> {
         if let Some(rest) = ident.strip_prefix("_root_.") {
             if let Some(p) = r.decls.get(rest) {
                 return Some(Target::Local(p));
@@ -182,42 +203,203 @@ impl Scope {
     }
 }
 
-/// Resolution within one code block: the scope's prefixes, and the identifiers seen so far.
-struct Lookup<'a> {
-    r: &'a Resolver,
-    root: &'a str,
-    scope: Scope,
-    buf: String,
-    seen: HashMap<String, Option<String>>,
+/// A resolved identifier as a code block prints it.
+struct Href {
+    /// the address (below the page's root, or absolute)
+    raw: Box<str>,
+    /// `<a href="...">`, escaped
+    open: Box<str>,
+    /// whether a scan of the page reads the address off the tag as it is here (printable ASCII,
+    /// and not the address of a page's landmark)
+    plain: bool,
 }
 
-impl<'a> Lookup<'a> {
-    fn href(&mut self, ident: &str) -> Option<String> {
-        if let Some(h) = self.seen.get(ident) {
-            return h.clone();
+/// The links of a highlighted block, noted as they are written: what a scan of the block for
+/// the site check would find in it (`htmlscan`), without the scan.
+#[derive(Default)]
+pub struct Links {
+    /// each link's address and the offset of its tag in the block
+    pub at: Vec<(String, u32)>,
+    /// whether a scan may be spared the block: none of its addresses is unusual
+    pub plain: bool,
+}
+
+/// What a thread remembers between code blocks: the identifiers resolved at the last scope (a
+/// page root, a namespace and its opens), which the blocks of a module mostly share. A session
+/// is for one [`Highlighter`]: it forgets everything when given to another.
+#[derive(Default)]
+pub struct Session {
+    highlighter: usize,
+    root: String,
+    namespace: String,
+    opens: Vec<String>,
+    scope: Option<Scope>,
+    buf: String,
+    /// the identifiers asked about, each with its number among `hrefs`
+    seen: HashMap<Box<str>, u32>,
+    hrefs: Vec<Option<Href>>,
+    dots: Vec<usize>,
+}
+
+/// More identifiers than this at one scope and the session starts again (a bound on its memory).
+const SESSION_LIMIT: usize = 1 << 16;
+
+impl Session {
+    fn enter(&mut self, highlighter: usize, root: &str, namespace: &str, opens: &[String]) {
+        if self.scope.is_some()
+            && self.highlighter == highlighter
+            && self.root == root
+            && self.namespace == namespace
+            && self.opens == opens
+        {
+            if self.seen.len() > SESSION_LIMIT {
+                self.seen.clear();
+                self.hrefs.clear();
+            }
+            return;
         }
-        let h = self
-            .scope
-            .lookup(self.r, ident, &mut self.buf)
-            .map(|t| match t {
-                Target::Local(p) => format!("{}{p}", self.root),
-                Target::Url(u) => u.to_string(),
-            });
-        self.seen.insert(ident.to_string(), h.clone());
-        h
+        self.highlighter = highlighter;
+        self.root.clear();
+        self.root.push_str(root);
+        self.namespace.clear();
+        self.namespace.push_str(namespace);
+        self.opens.clear();
+        self.opens.extend(opens.iter().cloned());
+        self.scope = Some(Scope::new(namespace, opens));
+        self.seen.clear();
+        self.hrefs.clear();
+    }
+
+    /// Where `ident` goes at the session's scope.
+    fn href(&mut self, hl: &Highlighter, ident: &str) -> Option<&Href> {
+        let k = match self.seen.get(ident) {
+            Some(&k) => k,
+            None => {
+                let scope = self.scope.as_ref().expect("a session is entered before it is asked");
+                let h = hl.lookup(scope, ident, &mut self.buf).map(|t| {
+                    let raw: Box<str> = match t {
+                        Target::Local(p) => {
+                            let mut s = String::with_capacity(self.root.len() + p.len());
+                            s.push_str(&self.root);
+                            s.push_str(p);
+                            s.into()
+                        }
+                        Target::Url(u) => u.into(),
+                    };
+                    let mut open = String::with_capacity(raw.len() + 11);
+                    open.push_str("<a href=\"");
+                    escape_into(&mut open, &raw);
+                    open.push_str("\">");
+                    let plain = raw.bytes().all(|b| (0x20..0x7f).contains(&b)) && &*raw != "#main";
+                    Href { raw, open: open.into(), plain }
+                });
+                let k = self.hrefs.len() as u32;
+                self.hrefs.push(h);
+                self.seen.insert(ident.into(), k);
+                k
+            }
+        };
+        self.hrefs[k as usize].as_ref()
     }
 }
 
+/// What the highlighter knows of an ASCII character.
+const A_NAME_FIRST: u8 = 1; // a letter
+const A_NAME_REST: u8 = 2; // a letter, `_`, a digit, `'`, `!`, `?`
+const A_SIMPLE_OP: u8 = 4;
+const A_COMPLEX_FIRST: u8 = 8;
+const A_SPACE: u8 = 16;
+const A_WORD: u8 = 32;
+const A_DIGIT: u8 = 64;
+
 /// The highlighter's fixed tables, from Pygments' Lean 4 lexer (supplied by the caller).
 pub struct Highlighter {
-    word_kws: HashSet<String>,
-    err_kws: HashSet<String>,
+    /// which highlighter this is, for a [`Session`]
+    id: usize,
+    /// the keywords: 1 for a word keyword, 2 for one Pygments marks as an error
+    kws: HashMap<Box<str>, u8>,
+    /// for each ASCII first character of a keyword, the lengths (under 64) keywords that begin
+    /// with it have, one bit each; all of them if a keyword is longer, none if none begins so
+    kw_lengths: [u64; 128],
+    /// what each ASCII character is (the `A_` flags)
+    ascii: [u8; 128],
     /// operators and punctuation of more than one character, or whose first character starts a
-    /// longer one: longest first
-    complex_ops: Vec<String>,
-    complex_first: HashSet<char>,
-    simple_ops: HashSet<char>,
+    /// longer one: longest first, by their first character where it is ASCII
+    complex_ascii: Vec<Vec<Box<str>>>,
+    complex_other: HashMap<char, Vec<Box<str>>>,
+    simple_other: HashSet<char>,
+    /// `<span class="lo">c</span>` for each ASCII character `c`
+    lo_html: Vec<Box<str>>,
+    /// a hash of every name that a declaration's name ends with after a dot (or is), and the
+    /// same of Mathlib's: an identifier that is none of them resolves to nothing at any scope
+    tails: std::sync::OnceLock<(HashSet<u64>, HashSet<u64>)>,
     pub resolver: Resolver,
+}
+
+fn hash_of(s: &str) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = rustc_hash::FxHasher::default();
+    s.hash(&mut h);
+    h.finish()
+}
+
+/// [`hash_of`] every name that a name of `names` ends with after a dot, or is.
+fn tails<'a>(names: impl Iterator<Item = &'a String>) -> HashSet<u64> {
+    let mut out = HashSet::default();
+    for name in names {
+        out.insert(hash_of(name));
+        for (k, _) in name.match_indices('.') {
+            out.insert(hash_of(&name[k + 1..]));
+        }
+    }
+    out
+}
+
+#[inline]
+fn char_at(code: &str, i: usize) -> (char, usize) {
+    let b = code.as_bytes()[i];
+    if b < 0x80 {
+        (b as char, 1)
+    } else {
+        let c = code[i..].chars().next().unwrap();
+        (c, c.len_utf8())
+    }
+}
+
+fn push_name(out: &mut String, v: &str) {
+    if memchr::memchr(b'\'', v.as_bytes()).is_some() {
+        escape_into(out, v)
+    } else {
+        out.push_str(v)
+    }
+}
+
+/// Note the link about to be written at the end of `out`, a block that began at `start`.
+#[inline]
+fn note(links: &mut Option<&mut Links>, h: &Href, out: &str, start: usize) {
+    if let Some(links) = links {
+        links.at.push((h.raw.to_string(), (out.len() - start) as u32));
+        links.plain &= h.plain;
+    }
+}
+
+fn push_link(
+    out: &mut String,
+    href: Option<&Href>,
+    self_href: Option<&str>,
+    v: &str,
+    links: &mut Option<&mut Links>,
+    start: usize,
+) {
+    match href {
+        Some(h) if Some(&*h.raw) != self_href => {
+            note(links, h, out, start);
+            out.push_str(&h.open);
+            push_name(out, v);
+            out.push_str("</a>");
+        }
+        _ => push_name(out, v),
+    }
 }
 
 impl Highlighter {
@@ -238,58 +420,233 @@ impl Highlighter {
             .filter(|w| w.chars().count() > 1)
             .map(|w| w.chars().next().unwrap())
             .collect();
-        let mut complex_ops = Vec::new();
-        let mut simple_ops = HashSet::default();
+        let mut ascii = [0u8; 128];
+        for (b, f) in ascii.iter_mut().enumerate() {
+            let c = b as u8 as char;
+            if name_first_no_us(c) {
+                *f |= A_NAME_FIRST;
+            }
+            if name_rest(c) {
+                *f |= A_NAME_REST;
+            }
+            let flags = ascii_flags(c).unwrap();
+            if flags & SPACE != 0 {
+                *f |= A_SPACE;
+            }
+            if flags & WORD != 0 {
+                *f |= A_WORD;
+            }
+            if flags & DECIMAL != 0 {
+                *f |= A_DIGIT;
+            }
+        }
+        let mut complex_ascii: Vec<Vec<Box<str>>> = vec![Vec::new(); 128];
+        let mut complex_other: HashMap<char, Vec<Box<str>>> = HashMap::default();
+        let mut simple_other = HashSet::default();
         for w in ops {
             let mut cs = w.chars();
             let c = cs.next().unwrap();
             if cs.next().is_none() && !prefix.contains(&c) {
-                simple_ops.insert(c);
+                if c.is_ascii() {
+                    ascii[c as usize] |= A_SIMPLE_OP;
+                } else {
+                    simple_other.insert(c);
+                }
+            } else if c.is_ascii() {
+                ascii[c as usize] |= A_COMPLEX_FIRST;
+                complex_ascii[c as usize].push(w.into());
             } else {
-                complex_ops.push(w);
+                complex_other.entry(c).or_default().push(w.into());
             }
         }
-        let complex_first = complex_ops
-            .iter()
-            .map(|w| w.chars().next().unwrap())
-            .collect();
+        let mut kws: HashMap<Box<str>, u8> = HashMap::default();
+        // (a word of both lists is a word keyword first, as below)
+        for w in err_kws {
+            kws.insert(w.into(), 2);
+        }
+        for w in word_kws {
+            kws.insert(w.into(), 1);
+        }
+        static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(1);
         Highlighter {
-            complex_first,
-            word_kws: word_kws.into_iter().collect(),
-            err_kws: err_kws.into_iter().collect(),
-            complex_ops,
-            simple_ops,
+            id: NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+            kw_lengths: {
+                let mut lengths = [0u64; 128];
+                for w in kws.keys() {
+                    match w.as_bytes().first() {
+                        Some(&x) if x < 0x80 && w.len() < 64 => lengths[x as usize] |= 1 << w.len(),
+                        _ => lengths = [u64::MAX; 128],
+                    }
+                }
+                lengths
+            },
+            kws,
+            ascii,
+            complex_ascii,
+            complex_other,
+            simple_other,
+            lo_html: (0..128u8)
+                .map(|b| {
+                    let mut s = String::from("<span class=\"lo\">");
+                    escape_into(&mut s, (b as char).encode_utf8(&mut [0; 4]));
+                    s.push_str("</span>");
+                    s.into()
+                })
+                .collect(),
+            tails: Default::default(),
             resolver,
         }
     }
 
+    /// `Scope::lookup`, asking the tables only about an identifier that some name ends with.
+    fn lookup(&self, scope: &Scope, ident: &str, buf: &mut String) -> Option<Target<'_>> {
+        let r = &self.resolver;
+        if ident.starts_with("_root_.") {
+            return scope.lookup(r, ident, buf);
+        }
+        let (ours, mathlib) = self.tails.get_or_init(|| (tails(r.decls.keys()), tails(r.mathlib.keys())));
+        let h = hash_of(ident);
+        if ours.contains(&h) {
+            if let Some(t) = scope.lookup_in(&r.decls, ident, buf) {
+                return Some(Target::Local(t));
+            }
+        }
+        if mathlib.contains(&h) {
+            if let Some(t) = scope.lookup_in(&r.mathlib, ident, buf) {
+                return Some(Target::Url(t));
+            }
+        }
+        None
+    }
+
+    /// 1 for a word keyword, 2 for an error keyword, 0 for any other word.
+    #[inline]
+    fn kw(&self, w: &str) -> u8 {
+        // (most words begin and are as long as no keyword)
+        match w.as_bytes().first() {
+            Some(&x) if x < 0x80 && self.kw_lengths[x as usize] >> w.len().min(63) & 1 == 0 => 0,
+            _ => self.kws.get(w).copied().unwrap_or(0),
+        }
+    }
+
+    #[inline]
     fn is_kw(&self, w: &str) -> bool {
-        self.word_kws.contains(w) || self.err_kws.contains(w)
+        self.kw(w) != 0
+    }
+
+    #[inline]
+    fn name_first_no_us(&self, c: char) -> bool {
+        if c.is_ascii() {
+            self.ascii[c as usize] & A_NAME_FIRST != 0
+        } else {
+            name_first_no_us(c)
+        }
+    }
+
+    #[inline]
+    fn name_first(&self, c: char) -> bool {
+        c == '_' || self.name_first_no_us(c)
+    }
+
+    /// The end of the run of [`name_rest`] characters from `j`.
+    #[inline]
+    fn name_run(&self, code: &str, mut j: usize) -> usize {
+        let b = code.as_bytes();
+        while j < b.len() {
+            let x = b[j];
+            if x < 0x80 {
+                if self.ascii[x as usize] & A_NAME_REST == 0 {
+                    break;
+                }
+                j += 1;
+            } else {
+                let c = code[j..].chars().next().unwrap();
+                if !name_rest(c) {
+                    break;
+                }
+                j += c.len_utf8();
+            }
+        }
+        j
+    }
+
+    /// Python's `\w` of the character at `i`, and its length.
+    #[inline]
+    fn word_at(&self, code: &str, i: usize, info: &impl CharInfo) -> (bool, usize) {
+        let x = code.as_bytes()[i];
+        if x < 0x80 {
+            (self.ascii[x as usize] & A_WORD != 0, 1)
+        } else {
+            let c = code[i..].chars().next().unwrap();
+            (info.flags(c) & WORD != 0, c.len_utf8())
+        }
+    }
+
+    /// Python's `\w` of the character before `i` (`i > 0`).
+    #[inline]
+    fn word_before(&self, code: &str, i: usize, info: &impl CharInfo) -> bool {
+        let x = code.as_bytes()[i - 1];
+        if x < 0x80 {
+            self.ascii[x as usize] & A_WORD != 0
+        } else {
+            info.flags(code[..i].chars().next_back().unwrap()) & WORD != 0
+        }
+    }
+
+    /// The length of the decimal digit (Python's `\d`) at `i`, or 0.
+    #[inline]
+    fn dec(&self, code: &str, i: usize, info: &impl CharInfo) -> usize {
+        let b = code.as_bytes();
+        if i >= b.len() {
+            return 0;
+        }
+        let x = b[i];
+        if x < 0x80 {
+            (self.ascii[x as usize] & A_DIGIT != 0) as usize
+        } else {
+            let c = code[i..].chars().next().unwrap();
+            if info.flags(c) & DECIMAL != 0 {
+                c.len_utf8()
+            } else {
+                0
+            }
+        }
+    }
+
+    /// The end of the run of `[\w']` from `j`.
+    fn word_quote_run(&self, code: &str, mut j: usize, info: &impl CharInfo) -> usize {
+        let b = code.as_bytes();
+        while j < b.len() {
+            if b[j] == b'\'' {
+                j += 1;
+                continue;
+            }
+            let (w, len) = self.word_at(code, j, info);
+            if !w {
+                break;
+            }
+            j += len;
+        }
+        j
     }
 
     /// Python's `_FAST_FALLBACK_RE.search(code)`:
     /// `@\[|/-|"|\w#|\?[a-z][\w']*:\.|\.\?[a-z][\w']*:`.
     fn needs_fallback(&self, code: &str, info: &impl CharInfo) -> bool {
-        if code.contains("@[") || code.contains("/-") || code.contains('"') {
-            return true;
-        }
-        let cs: Vec<char> = code.chars().collect();
-        let word = |c: char| info.flags(c) & WORD != 0;
-        for (i, &c) in cs.iter().enumerate() {
-            if c == '#' && i > 0 && word(cs[i - 1]) {
-                return true;
-            }
-            if c == '?' && i + 1 < cs.len() && cs[i + 1].is_ascii_lowercase() {
-                let mut j = i + 2;
-                while j < cs.len() && (word(cs[j]) || cs[j] == '\'') {
-                    j += 1;
+        let b = code.as_bytes();
+        for i in memchr::memchr2_iter(b'#', b'?', b) {
+            if b[i] == b'#' {
+                if i > 0 && self.word_before(code, i, info) {
+                    return true;
                 }
-                if j < cs.len() && cs[j] == ':' {
+            } else if i + 1 < b.len() && b[i + 1].is_ascii_lowercase() {
+                let j = self.word_quote_run(code, i + 2, info);
+                if j < b.len() && b[j] == b':' {
                     // `\?[a-z][\w']*:\.`, backtracking over the run cannot find another ':'
-                    if j + 1 < cs.len() && cs[j + 1] == '.' {
+                    if j + 1 < b.len() && b[j + 1] == b'.' {
                         return true;
                     }
-                    if i > 0 && cs[i - 1] == '.' {
+                    if i > 0 && b[i - 1] == b'.' {
                         return true;
                     }
                 }
@@ -300,6 +657,20 @@ impl Highlighter {
 
     /// Python's `str.isidentifier()`.
     fn is_identifier(s: &str, info: &impl CharInfo) -> bool {
+        let b = s.as_bytes();
+        let mut ascii = true;
+        for &x in b {
+            if x >= 0x80 {
+                ascii = false;
+                break;
+            }
+            if !(x.is_ascii_alphanumeric() || x == b'_') {
+                return false; // (which no identifier has)
+            }
+        }
+        if ascii {
+            return b.first().is_some_and(|x| !x.is_ascii_digit());
+        }
         let mut cs = s.chars();
         match cs.next() {
             None => false,
@@ -309,34 +680,16 @@ impl Highlighter {
         }
     }
 
-    /// Does a name segment that is not an identifier start with a keyword (`_FAST_KW_PREFIX_RE`)?
-    fn kw_prefixed(&self, seg: &str) -> bool {
+    /// Is a name segment no identifier, and begins with a keyword (`_FAST_KW_PREFIX_RE`)? Then
+    /// Pygments would read the keyword.
+    #[inline]
+    fn kw_prefixed(&self, seg: &str, info: &impl CharInfo) -> bool {
         let end = seg
             .bytes()
             .position(|b| !(b.is_ascii_alphabetic() || b == b'_'))
             .unwrap_or(seg.len());
-        end > 0 && self.is_kw(&seg[..end])
-    }
-
-    fn push_name(out: &mut String, v: &str) {
-        if v.contains('\'') {
-            escape_into(out, v)
-        } else {
-            out.push_str(v)
-        }
-    }
-
-    fn push_link(&self, out: &mut String, href: Option<String>, self_href: Option<&str>, v: &str) {
-        match href {
-            Some(h) if Some(h.as_str()) != self_href => {
-                out.push_str("<a href=\"");
-                escape_into(out, &h);
-                out.push_str("\">");
-                Self::push_name(out, v);
-                out.push_str("</a>");
-            }
-            _ => Self::push_name(out, v),
-        }
+        // (a segment of letters and `_` alone is an identifier)
+        end > 0 && end < seg.len() && self.is_kw(&seg[..end]) && !Self::is_identifier(seg, info)
     }
 
     /// `lean_pages.highlight`'s fast path; `None` where Python falls back to Pygments.
@@ -349,211 +702,523 @@ impl Highlighter {
         self_href: Option<&str>,
         info: &impl CharInfo,
     ) -> Option<String> {
+        self.highlight_in(&mut Session::default(), code, root, namespace, opens, self_href, info)
+    }
+
+    /// [`Highlighter::highlight`], with what `session` remembers of the blocks before.
+    #[allow(clippy::too_many_arguments)]
+    pub fn highlight_in(
+        &self,
+        session: &mut Session,
+        code: &str,
+        root: &str,
+        namespace: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+        info: &impl CharInfo,
+    ) -> Option<String> {
+        let mut out = String::new();
+        self.highlight_into(&mut out, session, code, root, namespace, opens, self_href, info, None)
+            .then_some(out)
+    }
+
+    /// [`Highlighter::highlight_in`], written in `out` (which is empty, and is handed back
+    /// where Python falls back), with the block's links.
+    #[allow(clippy::too_many_arguments)]
+    pub fn highlight_links(
+        &self,
+        mut out: String,
+        session: &mut Session,
+        code: &str,
+        root: &str,
+        namespace: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+        info: &impl CharInfo,
+    ) -> Result<(String, Links), String> {
+        let mut links = Links { at: Vec::new(), plain: true };
+        if self.highlight_into(&mut out, session, code, root, namespace, opens, self_href, info, Some(&mut links)) {
+            Ok((out, links))
+        } else {
+            Err(out)
+        }
+    }
+
+    /// [`Highlighter::highlight_in`], appended to `out`; false (with `out` as it was) where
+    /// Python falls back to Pygments. `links` is given the links written (and is of no use
+    /// where the answer is false).
+    #[allow(clippy::too_many_arguments)]
+    pub fn highlight_into(
+        &self,
+        out: &mut String,
+        session: &mut Session,
+        code: &str,
+        root: &str,
+        namespace: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+        info: &impl CharInfo,
+        mut links: Option<&mut Links>,
+    ) -> bool {
+        let start = out.len();
+        let done = self.run(out, session, code, root, namespace, opens, self_href, info, &mut links);
+        if done.is_none() {
+            out.truncate(start);
+            return false;
+        }
+        let trimmed = start + out[start..].trim_end_matches('\n').len();
+        out.truncate(trimmed);
+        true
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn run(
+        &self,
+        out: &mut String,
+        session: &mut Session,
+        code: &str,
+        root: &str,
+        namespace: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+        info: &impl CharInfo,
+        links: &mut Option<&mut Links>,
+    ) -> Option<()> {
+        let block = out.len();
         if self.needs_fallback(code, info) {
             return None;
         }
+        // Block comments, strings and attributes send Python to Pygments, whose lexer this
+        // follows for them (below); it also strips a block's leading newlines and a byte order
+        // mark, which the fast path does not.
+        let pygments = memchr::memchr(b'"', code.as_bytes()).is_some()
+            || memchr::memmem::find(code.as_bytes(), b"@[").is_some()
+            || memchr::memmem::find(code.as_bytes(), b"/-").is_some();
+        if pygments && code.starts_with(['\n', '\r', '\u{feff}']) {
+            return None;
+        }
+        // inside `@[ ... ]`, where Pygments reads the declaration keywords as names
+        let mut attribute = false;
         let normalised;
-        let code = if code.contains('\r') {
+        let code = if memchr::memchr(b'\r', code.as_bytes()).is_some() {
             normalised = code.replace("\r\n", "\n").replace('\r', "\n");
             normalised.as_str()
         } else {
             code
         };
-        let mut lk = Lookup {
-            r: &self.resolver,
-            root,
-            scope: Scope::new(namespace, opens),
-            buf: String::new(),
-            seen: HashMap::default(),
-        };
-        let cs: Vec<(usize, char)> = code.char_indices().collect();
-        let n = cs.len();
-        let byte = |k: usize| if k < n { cs[k].0 } else { code.len() };
-        let mut out = String::with_capacity(code.len() * 2);
+        session.enter(self.id, root, namespace, opens);
+        let b = code.as_bytes();
+        let n = b.len();
+        out.reserve(code.len() * 6 + 16);
         let mut i = 0;
         while i < n {
-            let c = cs[i].1;
-            // 1: a dotted name
-            if name_first_no_us(c) {
-                let mut j = i + 1;
-                loop {
-                    while j < n && name_rest(cs[j].1) {
-                        j += 1;
+            let x = b[i];
+            let (c, clen) = char_at(code, i);
+            let class = if x < 0x80 { self.ascii[x as usize] } else { 0 };
+            if pygments {
+                let rest = &code[i..];
+                if x == b'/' && rest.starts_with("/-") {
+                    // a docstring (`/--`, which does not nest) or a block comment
+                    let doc = rest.starts_with("/--");
+                    let open = if doc { 3 } else { 2 };
+                    let piece = |out: &mut String, text: &str| {
+                        out.push_str("<span class=\"lc\">");
+                        escape_into(out, text);
+                        out.push_str("</span>");
+                    };
+                    piece(out, &rest[..open]);
+                    let rb = rest.as_bytes();
+                    let mut k = open;
+                    let mut depth = 1;
+                    while depth > 0 {
+                        if k >= rb.len() {
+                            return None; // never closed: Pygments' added newline is inside it
+                        }
+                        if rb[k] != b'/' && rb[k] != b'-' {
+                            let end = memchr::memchr2(b'/', b'-', &rb[k..]).map_or(rb.len(), |e| k + e);
+                            piece(out, &rest[k..end]);
+                            k = end;
+                        } else if !doc && rb[k..].starts_with(b"/-") {
+                            piece(out, "/-");
+                            depth += 1;
+                            k += 2;
+                        } else if rb[k..].starts_with(b"-/") {
+                            piece(out, "-/");
+                            depth -= 1;
+                            k += 2;
+                        } else {
+                            piece(out, &rest[k..k + 1]);
+                            k += 1;
+                        }
                     }
-                    if j + 1 < n && cs[j].1 == '.' && name_first_no_us(cs[j + 1].1) {
-                        j += 2;
+                    i += k;
+                    continue;
+                }
+                if x == b'"' {
+                    let piece = |out: &mut String, text: &str| {
+                        out.push_str("<span class=\"ls\">");
+                        escape_into(out, text);
+                        out.push_str("</span>");
+                    };
+                    piece(out, "\"");
+                    let rb = rest.as_bytes();
+                    let mut k = 1;
+                    loop {
+                        if k >= rb.len() {
+                            return None; // never closed
+                        }
+                        match rb[k] {
+                            b'"' => {
+                                piece(out, "\"");
+                                k += 1;
+                                break;
+                            }
+                            b'\\' => {
+                                if k + 1 < rb.len() && matches!(rb[k + 1], b'n' | b'"' | b'\\' | b'\n') {
+                                    piece(out, &rest[k..k + 2]);
+                                    k += 2;
+                                } else {
+                                    return None; // an escape Pygments marks as an error
+                                }
+                            }
+                            _ => {
+                                let end = memchr::memchr2(b'"', b'\\', &rb[k..]).map_or(rb.len(), |e| k + e);
+                                piece(out, &rest[k..end]);
+                                k = end;
+                            }
+                        }
+                    }
+                    i += k;
+                    continue;
+                }
+                if x == b'@' && rest.starts_with("@[") {
+                    if attribute {
+                        return None;
+                    }
+                    attribute = true;
+                    out.push_str("<span class=\"lk\">@[</span>");
+                    i += 2;
+                    continue;
+                }
+                if attribute && x == b']' {
+                    attribute = false;
+                    out.push_str("<span class=\"lk\">]</span>");
+                    i += 1;
+                    continue;
+                }
+            }
+            // 1: a dotted name
+            if class & A_NAME_FIRST != 0 || (x >= 0x80 && name_first_no_us(c)) {
+                let dots = &mut session.dots;
+                dots.clear();
+                let mut j = i + clen;
+                loop {
+                    j = self.name_run(code, j);
+                    if j + 1 < n && b[j] == b'.' && self.name_first_no_us(char_at(code, j + 1).0) {
+                        dots.push(j - i);
+                        j += 1 + char_at(code, j + 1).1;
                     } else {
                         break;
                     }
                 }
-                let v = &code[byte(i)..byte(j)];
+                let v = &code[i..j];
+                let start = i;
                 i = j;
-                if !v.contains('.') {
-                    if self.word_kws.contains(v) {
+                if dots.is_empty() {
+                    let kw = self.kw(v);
+                    if pygments && kw != 0 {
+                        // Pygments wants a word boundary on both sides of a keyword, and reads
+                        // the declaration keywords as names inside an attribute
+                        if attribute
+                            || (start > 0 && self.word_before(code, start, info))
+                            || (j < n && self.word_at(code, j, info).0)
+                        {
+                            return None;
+                        }
+                    }
+                    if kw == 1 {
                         out.push_str("<span class=\"lk\">");
                         out.push_str(v);
                         out.push_str("</span>");
                         continue;
                     }
-                    if self.err_kws.contains(v) {
+                    if kw == 2 {
                         out.push_str(v);
                         continue;
                     }
-                    if !Self::is_identifier(v, info) && self.kw_prefixed(v) {
+                    if self.kw_prefixed(v, info) {
                         return None;
                     }
-                    let href = lk.href(v);
-                    self.push_link(&mut out, href, self_href, v);
+                    let href = session.href(self, v);
+                    push_link(out, href, self_href, v, links, block);
                     continue;
                 }
-                let segs: Vec<&str> = v.split('.').collect();
-                for seg in &segs {
-                    if self.is_kw(seg) || (!Self::is_identifier(seg, info) && self.kw_prefixed(seg))
-                    {
+                let mut from = 0;
+                for &end in dots.iter().chain(std::iter::once(&v.len())) {
+                    let seg = &v[from..end];
+                    if self.is_kw(seg) || self.kw_prefixed(seg, info) {
                         return None;
                     }
+                    from = end + 1;
                 }
-                let mut found = None;
+                // the longest head of the name that resolves
                 let mut head_len = v.len();
-                for k in (1..=segs.len()).rev() {
-                    let head = segs[..k].join(".");
-                    head_len = head.len();
-                    if let Some(h) = lk.href(&head) {
-                        found = Some(h);
+                let mut k = session.dots.len() + 1;
+                let mut found = false;
+                while k >= 1 {
+                    head_len = if k > session.dots.len() { v.len() } else { session.dots[k - 1] };
+                    if session.href(self, &v[..head_len]).is_some() {
+                        found = true;
                         break;
                     }
+                    k -= 1;
                 }
-                match found {
-                    Some(h) if Some(h.as_str()) != self_href => {
-                        out.push_str("<a href=\"");
-                        escape_into(&mut out, &h);
-                        out.push_str("\">");
-                        Self::push_name(&mut out, &v[..head_len]);
+                match found.then(|| session.href(self, &v[..head_len])).flatten() {
+                    Some(h) if Some(&*h.raw) != self_href => {
+                        note(links, h, out, block);
+                        out.push_str(&h.open);
+                        push_name(out, &v[..head_len]);
                         out.push_str("</a>");
-                        Self::push_name(&mut out, &v[head_len..]);
+                        push_name(out, &v[head_len..]);
                     }
-                    _ => Self::push_name(&mut out, v),
+                    _ => push_name(out, v),
                 }
                 continue;
             }
             // 2: an operator of one character that starts no longer one
-            if self.simple_ops.contains(&c) {
-                out.push_str("<span class=\"lo\">");
-                escape_into(&mut out, &code[byte(i)..byte(i + 1)]);
-                out.push_str("</span>");
+            if class & A_SIMPLE_OP != 0 {
+                out.push_str(&self.lo_html[x as usize]);
                 i += 1;
                 continue;
             }
-            let rest = &code[byte(i)..];
-            // 3: a line comment
-            if rest.starts_with("--") {
-                let end = rest.find('\n').unwrap_or(rest.len());
-                out.push_str("<span class=\"lc\">");
-                escape_into(&mut out, &rest[..end]);
+            if x >= 0x80 && self.simple_other.contains(&c) {
+                out.push_str("<span class=\"lo\">");
+                escape_into(out, &code[i..i + clen]);
                 out.push_str("</span>");
-                i += rest[..end].chars().count();
+                i += clen;
+                continue;
+            }
+            let rest = &code[i..];
+            // 3: a line comment
+            if x == b'-' && rest.starts_with("--") {
+                let end = memchr::memchr(b'\n', rest.as_bytes()).unwrap_or(rest.len());
+                out.push_str("<span class=\"lc\">");
+                escape_into(out, &rest[..end]);
+                out.push_str("</span>");
+                i += end;
                 continue;
             }
             // 4: the longest operator here
-            if self.complex_first.contains(&c) {
-                if let Some(op) = self
-                    .complex_ops
-                    .iter()
-                    .find(|w| rest.starts_with(w.as_str()))
-                {
-                    out.push_str("<span class=\"lo\">");
-                    escape_into(&mut out, op);
-                    out.push_str("</span>");
-                    i += op.chars().count();
-                    continue;
-                }
+            let complex = if x < 0x80 {
+                (class & A_COMPLEX_FIRST != 0).then(|| &self.complex_ascii[x as usize])
+            } else {
+                self.complex_other.get(&c)
+            };
+            if let Some(op) = complex.and_then(|ops| ops.iter().find(|w| rest.starts_with(&***w))) {
+                out.push_str("<span class=\"lo\">");
+                escape_into(out, op);
+                out.push_str("</span>");
+                i += op.len();
+                continue;
             }
             // 5: a number
-            let dec = |k: usize| k < n && info.flags(cs[k].1) & DECIMAL != 0;
-            if dec(i) {
+            let d = self.dec(code, i, info);
+            if d > 0 {
                 let mut j = i;
-                while dec(j) {
-                    j += 1;
-                }
-                let after_dot = i > 0 && cs[i - 1].1 == '.';
-                if !after_dot && j < n && cs[j].1 == '.' {
-                    j += 1;
-                    while dec(j) {
-                        j += 1;
+                let digits = |mut j: usize| {
+                    loop {
+                        let d = self.dec(code, j, info);
+                        if d == 0 {
+                            return j;
+                        }
+                        j += d;
                     }
-                    if j < n && (cs[j].1 == 'e' || cs[j].1 == 'E') {
+                };
+                j = digits(j);
+                let after_dot = i > 0 && b[i - 1] == b'.';
+                if !after_dot && j < n && b[j] == b'.' {
+                    j = digits(j + 1);
+                    if j < n && (b[j] == b'e' || b[j] == b'E') {
                         let mut k = j + 1;
-                        if k < n && (cs[k].1 == '+' || cs[k].1 == '-') {
+                        if k < n && (b[k] == b'+' || b[k] == b'-') {
                             k += 1;
                         }
-                        if dec(k) {
-                            while dec(k) {
-                                k += 1;
-                            }
-                            j = k;
+                        if self.dec(code, k, info) > 0 {
+                            j = digits(k);
                         }
                     }
                 }
+                let number = &code[i..j];
+                if pygments && !number.is_ascii() && number.contains(['e', 'E']) {
+                    return None; // Pygments takes only ASCII digits in an exponent
+                }
                 out.push_str("<span class=\"ln\">");
-                out.push_str(&code[byte(i)..byte(j)]);
+                out.push_str(number);
                 out.push_str("</span>");
                 i = j;
                 continue;
             }
             // 6: a quoted name
-            if c == '`' {
-                let s = if i + 1 < n && cs[i + 1].1 == '`' && i + 2 < n && name_first(cs[i + 2].1) {
+            if x == b'`' {
+                let s = if i + 2 < n && b[i + 1] == b'`' && self.name_first(char_at(code, i + 2).0) {
                     Some(i + 2)
-                } else if i + 1 < n && name_first(cs[i + 1].1) {
+                } else if i + 1 < n && self.name_first(char_at(code, i + 1).0) {
                     Some(i + 1)
                 } else {
                     None
                 };
                 if let Some(s) = s {
-                    let mut j = s + 1;
+                    let mut j = s + char_at(code, s).1;
                     loop {
-                        while j < n && name_rest(cs[j].1) {
-                            j += 1;
-                        }
-                        if j + 1 < n && cs[j].1 == '.' && name_first(cs[j + 1].1) {
-                            j += 2;
+                        j = self.name_run(code, j);
+                        if j + 1 < n && b[j] == b'.' && self.name_first(char_at(code, j + 1).0) {
+                            j += 1 + char_at(code, j + 1).1;
                         } else {
                             break;
                         }
                     }
                     out.push_str("<span class=\"ls\">");
-                    escape_into(&mut out, &code[byte(i)..byte(j)]);
+                    escape_into(out, &code[i..j]);
                     out.push_str("</span>");
                     i = j;
                     continue;
                 }
             }
             // 7: `?x:` (a named argument)
-            if c == '?' && i + 1 < n && cs[i + 1].1.is_ascii_lowercase() {
-                let mut j = i + 2;
-                while j < n && (info.flags(cs[j].1) & WORD != 0 || cs[j].1 == '\'') {
-                    j += 1;
-                }
-                if j < n && cs[j].1 == ':' {
-                    let v = &code[byte(i)..byte(j + 1)];
-                    let href = lk.href(v);
-                    self.push_link(&mut out, href, self_href, v);
+            if x == b'?' && i + 1 < n && b[i + 1].is_ascii_lowercase() {
+                let j = self.word_quote_run(code, i + 2, info);
+                if j < n && b[j] == b':' {
+                    let v = &code[i..j + 1];
+                    let href = session.href(self, v);
+                    push_link(out, href, self_href, v, links, block);
                     i = j + 1;
                     continue;
                 }
             }
             // 8: any other character but white space
-            if info.flags(c) & SPACE == 0 {
-                out.push_str("<span class=\"lo\">");
-                escape_into(&mut out, &code[byte(i)..byte(i + 1)]);
-                out.push_str("</span>");
+            let space = if x < 0x80 { class & A_SPACE != 0 } else { info.flags(c) & SPACE != 0 };
+            if space {
+                out.push_str(&code[i..i + clen]);
+            } else if x < 0x80 {
+                out.push_str(&self.lo_html[x as usize]);
             } else {
-                out.push(c);
+                out.push_str("<span class=\"lo\">");
+                escape_into(out, &code[i..i + clen]);
+                out.push_str("</span>");
             }
-            i += 1;
+            i += clen;
         }
-        let trimmed = out.trim_end_matches('\n').len();
-        out.truncate(trimmed);
-        Some(out)
+        Some(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::leanhl_ref;
+
+    const PIECES: &[&str] = &[
+        "theorem", "lemma", "def", "by", "sorry", "fun", "at", "import", "Foo", "Foo.bar", "bar", "baz'",
+        "Nat.succ", "Sum.forall", "x.1", "h₁", "α", "β", "→", "↔", "∀", "λ", ":=", "::", ":", "(", ")", "{",
+        "}", "[", "]", "⟨", "⟩", "<", ">", "&", "\"", "\"a \\\" b\"", "'c'", "0x1F", "12", "3.5", "1e3",
+        " ", "  ", "\n", "\t", "--", "-- a < b & c\n", "/-", "-/", "/- x -/", "/-- doc -/", "@[simp]",
+        "#check", "«a b»", ".", "..", "_", "·", "+", "-", "*", "/", "=", "≠", "|", "|>.", "$", "%", "!",
+        "?", "`", "é", "T2Space", "Topology.T2Space", "Set.univ", "end", "namespace", "open",
+    ];
+
+    fn table() -> CharTable {
+        let mut t = CharTable::default();
+        for c in PIECES.iter().flat_map(|p| p.chars()).filter(|c| !c.is_ascii()) {
+            t.0.insert(c, 0);
+        }
+        for c in "αβλé₁".chars() {
+            t.0.insert(c, WORD | ID_CONTINUE | if c == '₁' { 0 } else { ID_START });
+        }
+        t
+    }
+
+    fn resolver() -> Resolver {
+        let mut r = Resolver::default();
+        for (name, page) in [
+            ("Foo", "lean/Foo.html#Foo"),
+            ("Foo.bar", "lean/Foo.html#Foo.bar"),
+            ("Topology.T2Space", "lean/T.html#a&b"),
+            ("Topology.baz'", "lean/T.html#baz'"),
+        ] {
+            r.decls.insert(name.into(), page.into());
+        }
+        for (name, url) in [("Nat.succ", "https://example.org/Nat.html#Nat.succ"), ("Set.univ", "https://example.org/S.html#x")] {
+            r.mathlib.insert(name.into(), url.into());
+        }
+        r
+    }
+
+    fn tables() -> (Vec<String>, Vec<String>, Vec<String>) {
+        let strs = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        (
+            strs(&["theorem", "lemma", "def", "by", "fun", "at", "import", "end", "namespace", "open", "forall"]),
+            strs(&["sorry"]),
+            strs(&[":=", "::", ":", "(", ")", "{", "}", "[", "]", "⟨", "⟩", "<", ">", "→", "↔", "∀", "λ", ".", "..", "+", "-", "*", "/", "=", "≠", "|", "|>.", "$", "%", "!", "?", "·", "@[", "&"]),
+        )
+    }
+
+    /// The highlighter writes what the reference (its first, character-at-a-time form) writes,
+    /// with or without a session kept across blocks and scopes, and the links it notes are the
+    /// `<a href>` tags of what it wrote.
+    #[test]
+    fn it_agrees_with_the_reference() {
+        let (w, e, o) = tables();
+        let new = Highlighter::new(w.clone(), e.clone(), o.clone(), resolver());
+        let old = leanhl_ref::Highlighter::new(w, e, o, resolver());
+        let chars = table();
+        let scopes: [(&str, &str, Vec<String>); 4] = [
+            ("", "", vec![]),
+            ("../", "Topology", vec![]),
+            ("../../", "Foo", vec!["Topology".to_string(), "Nat".to_string()]),
+            ("", "", vec!["Set".to_string()]),
+        ];
+        let mut session = Session::default();
+        let mut state = 0x2545_f491_4f6c_dd1du64;
+        let mut next = |n: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            (state % n as u64) as usize
+        };
+        let (mut answered, mut linked) = (0, 0);
+        for round in 0..4000 {
+            let mut code = String::new();
+            for _ in 0..1 + next(12) {
+                code.push_str(PIECES[next(PIECES.len())]);
+                if next(3) == 0 {
+                    code.push(' ');
+                }
+            }
+            let (root, ns, opens) = &scopes[(round / 7) % scopes.len()];
+            let own = (next(4) == 0).then_some("#Foo.bar");
+            let want = old.highlight(&code, root, ns, opens, own, &chars);
+            assert_eq!(new.highlight(&code, root, ns, opens, own, &chars), want, "{code:?}");
+            match new.highlight_links(String::new(), &mut session, &code, root, ns, opens, own, &chars) {
+                Err(left) => {
+                    assert!(want.is_none() && left.is_empty(), "{code:?}");
+                }
+                Ok((html, links)) => {
+                    assert_eq!(Some(&html), want.as_ref(), "{code:?}");
+                    answered += 1;
+                    let at: Vec<usize> = html.match_indices("<a href=\"").map(|(i, _)| i).collect();
+                    assert_eq!(links.at.iter().map(|(_, i)| *i as usize).collect::<Vec<_>>(), at, "{code:?}");
+                    for (href, i) in &links.at {
+                        let rest = &html[*i as usize + 9..];
+                        let raw = &rest[..rest.find('"').unwrap()];
+                        // (the address is noted as a scan would read it: unescaped)
+                        let mut escaped = String::new();
+                        escape_into(&mut escaped, href);
+                        assert!(!links.plain || raw == escaped, "{code:?}");
+                    }
+                    linked += links.at.len();
+                }
+            }
+        }
+        assert!(answered > 1000 && linked > 500, "{answered} {linked}");
     }
 }

@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from topology_by_example.yaml_load import safe_load_yaml
 
 _SCRIPT = Path(__file__).parents[1] / "tools" / "check_awards.py"
 _spec = importlib.util.spec_from_file_location("check_awards", _SCRIPT)
@@ -109,7 +110,7 @@ def test_checks_every_award():
     records = gen.load_records()
     expected = 0
     for path in sorted(gen.SOLUTIONS.glob("*.yaml")):
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = safe_load_yaml(path.read_text(encoding="utf-8"))  # (what ``yaml.safe_load`` gives)
         expected += len(raw["awards"]) if "awards" in raw else 1
     assert len(records) == expected > 0
     _, awards = request(*records)

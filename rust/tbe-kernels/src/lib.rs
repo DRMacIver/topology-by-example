@@ -3,8 +3,25 @@
 //! Each kernel reproduces a Python reference implementation exactly (same results, same order),
 //! and the Python test suite compares the two on the real content.
 
+pub mod cardinals;
+pub mod cosets;
+pub mod fingerprint;
+pub mod frontmatter;
 pub mod htmlscan;
+pub mod kbindex;
 pub mod leanhl;
+#[cfg(test)]
+mod leanhl_ref;
 pub mod leanscan;
 pub mod md;
+pub mod mdlinks;
 pub mod propagate;
+pub mod readertext;
+pub mod rewrite;
+pub mod satproject;
+pub mod notation;
+pub mod piprover;
+pub mod texlint;
+pub mod theory;
+pub mod unitprop;
+pub mod yamlsubset;

@@ -519,6 +519,7 @@ def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, 
 
 
 def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     from topology_by_example import reconstruction
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     from select_study_witnesses import add_solution

@@ -31,6 +31,8 @@ from typing import Any, Iterable, Sequence
 
 import yaml
 
+from .yaml_load import safe_load_yaml
+
 from . import REPO_ROOT, SOURCES_DIR
 from .content import CONTENT_DIR, Content, load_content
 from .mathlib_crosswalk import MATHLIB_CROSSWALK
@@ -963,7 +965,7 @@ class ConceptRegistry:
         ml_by_book: dict[str, dict[str, Any]] = {}
         ml_path = mathlib_crosswalk_dir / "properties.yaml"
         if ml_path.is_file():
-            raw_ml = yaml.safe_load(ml_path.read_text(encoding="utf-8")) or []
+            raw_ml = safe_load_yaml(ml_path.read_text(encoding="utf-8")) or []
             for rec in raw_ml:
                 if isinstance(rec, dict) and rec.get("book"):
                     ml_by_book[str(rec["book"])] = rec
@@ -972,7 +974,7 @@ class ConceptRegistry:
         pibase_props: dict[str, dict[str, Any]] = {}
         pb_path = sources_dir / "pi-base" / "properties.yaml"
         if pb_path.is_file():
-            raw_pb = yaml.safe_load(pb_path.read_text(encoding="utf-8")) or []
+            raw_pb = safe_load_yaml(pb_path.read_text(encoding="utf-8")) or []
             for rec in raw_pb:
                 if isinstance(rec, dict) and rec.get("uid"):
                     pibase_props[str(rec["uid"])] = rec
@@ -985,7 +987,7 @@ class ConceptRegistry:
         if tb_root.is_dir():
             for manifest_path in sorted(tb_root.glob("*/manifest.yaml")):
                 try:
-                    mdata = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
+                    mdata = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
                 except yaml.YAMLError:
                     continue
                 book_id = str(mdata.get("id") or manifest_path.parent.name)

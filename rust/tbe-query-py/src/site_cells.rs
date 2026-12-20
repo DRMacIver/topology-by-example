@@ -1,0 +1,749 @@
+//! Binding of the cell table of a site build (`tbe_site::cells`): the builder hands over its
+//! cells once (`CellTable`), read here from its own objects, and asks for the markup of the
+//! parts of its pages that have an item for every cell (`CellMarkup`, which a view holds and the
+//! native renderer writes where the page prints it). What the markup needs of the model's words
+//! is asked of the builder (`host`) the first time a page needs it, where the markup is asked for.
+
+use std::sync::{Arc, Mutex, OnceLock};
+
+use pyo3::exceptions::{PyKeyError, PyValueError};
+use pyo3::intern;
+use pyo3::prelude::*;
+use pyo3::types::{PyDict, PyString, PyTuple};
+use rustc_hash::FxHashMap;
+use tbe_site::cells::{self, Cell, Missing, Premise, Spec, Table};
+use tbe_site::examples;
+use tbe_site::reasons;
+use tbe_site::minijinja::Value;
+
+/// `CellTable(spaces, properties, main, space_order, cells, listed, shown, theorems, values,
+/// draft, witness_only, hows, drafts, host)`: `spaces` are `(id, whether a member of a family)`;
+/// `properties` those of the tables in their order (the first `main`) and then the others;
+/// `cells` the builder's cells by `(space, property)`; `listed` and `shown` the cells of each
+/// space's facts; `theorems` gives each theorem 1 if the reason of a step by it about the space
+/// alone reads the same for every space, plus 2 if it has side conditions; `values` the markup
+/// of true, false, independent and unknown; `hows` the ways a value without a reason is known
+/// (inside a sentence, and with a capital), in the order of `tbe_site::cells::HOW_*`. `host`
+/// answers `supply(kind, a, b, flag, root)` (the string of a slot: `tbe_site::cells`) and
+/// `reason(space, property)` (the reason of a derived value: inside a sentence, with a capital).
+#[pyclass(name = "CellTable")]
+pub struct PyCellTable {
+    table: Arc<Table>,
+    host: Py<PyAny>,
+    spaces: Vec<String>,
+    properties: Vec<String>,
+    theorems: Vec<String>,
+    space_index: FxHashMap<String, u32>,
+    property_index: FxHashMap<String, u32>,
+    theorem_index: FxHashMap<String, u32>,
+    /// the roots of the pages that have asked for markup
+    roots: Mutex<Vec<String>>,
+    /// what the reasons of the derived values read of the model (`reason_model`): without it
+    /// the builder words every reason
+    reasons: OnceLock<ReasonModel>,
+    /// the builder's words the reasons are made of, each asked for once
+    lexicon: Mutex<Lexicon>,
+}
+
+/// The model of the reasons (`tbe_site::reasons`), and the ids of what it numbers.
+struct ReasonModel {
+    model: reasons::Model,
+    conditions: Vec<String>,
+    /// the spaces that are arguments and none of the table's: subjects from its count on
+    others: Vec<String>,
+}
+
+#[derive(Default)]
+struct Lexicon {
+    words: FxHashMap<(bool, u32), reasons::Words>,
+    subjects: FxHashMap<u32, String>,
+    theorems: FxHashMap<u32, String>,
+}
+
+impl reasons::Lexicon for Lexicon {
+    fn words(&self, condition: bool, id: u32) -> &reasons::Words {
+        &self.words[&(condition, id)]
+    }
+    fn subject(&self, subject: u32) -> &str {
+        &self.subjects[&subject]
+    }
+}
+
+/// Markup of a part of a page, made of the cell table (or of the table of the studies' examples)
+/// where it is printed.
+#[pyclass(name = "CellMarkup")]
+pub struct PyCellMarkup {
+    pub value: Value,
+}
+
+#[pymethods]
+impl PyCellMarkup {
+    fn __html__(&self) -> PyResult<String> {
+        if let Some(markup) = self.value.downcast_object_ref::<examples::Markup>() {
+            let mut out = String::new();
+            markup
+                .table
+                .write(markup.study, markup.root, &markup.list, &mut out)
+                .map_err(|_| PyValueError::new_err("the markup of examples could not be written"))?;
+            return Ok(out);
+        }
+        let markup = self.value.downcast_object_ref::<cells::Markup>().expect("markup of cells");
+        let mut out = String::new();
+        markup
+            .table
+            .write(&markup.spec, markup.root, &mut out)
+            .map_err(|_| PyValueError::new_err("the markup of cells could not be written"))?;
+        Ok(out)
+    }
+
+    fn __str__(&self) -> PyResult<String> {
+        self.__html__()
+    }
+
+    fn __bool__(&self) -> bool {
+        self.value.is_true()
+    }
+}
+
+fn text<'a>(x: &'a Bound<'_, PyAny>) -> PyResult<&'a str> {
+    x.cast::<PyString>()?.to_str()
+}
+
+impl PyCellTable {
+    fn space(&self, id: &str) -> PyResult<u32> {
+        self.space_index.get(id).copied().ok_or_else(|| PyKeyError::new_err(format!("space {id}")))
+    }
+
+    fn property(&self, id: &str) -> PyResult<u32> {
+        self.property_index.get(id).copied().ok_or_else(|| PyKeyError::new_err(format!("property {id}")))
+    }
+
+    fn root(&self, root: &str) -> PyResult<u8> {
+        let mut roots = self.roots.lock().unwrap();
+        if let Some(k) = roots.iter().position(|r| r == root) {
+            return Ok(k as u8);
+        }
+        if roots.len() == 255 {
+            return Err(PyValueError::new_err("too many depths of pages"));
+        }
+        roots.push(root.to_owned());
+        Ok(roots.len() as u8 - 1)
+    }
+
+    /// The reason of the derived value of `cell`, inside a sentence and with a capital, made
+    /// here of the builder's words (`tbe_site::reasons`); `None` where the builder words it.
+    fn native_reason(&self, host: &Bound<'_, PyAny>, cell: u32) -> PyResult<Option<(String, String)>> {
+        let Some(held) = self.reasons.get() else {
+            return Ok(None);
+        };
+        let Some(groups) = held.model.groups(&self.table, cell) else {
+            return Ok(None);
+        };
+        let py = host.py();
+        let (space, _) = self.table.cell_of(cell);
+        let theorem = self.table.cells[cell as usize].theorem;
+        let mut lexicon = self.lexicon.lock().unwrap();
+        if !lexicon.theorems.contains_key(&theorem) {
+            let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
+            lexicon.theorems.insert(theorem, text(&name)?.to_owned());
+        }
+        for (subject, items) in &groups {
+            if *subject != space && !lexicon.subjects.contains_key(subject) {
+                let id = match self.spaces.get(*subject as usize) {
+                    Some(id) => id,
+                    None => &held.others[*subject as usize - self.spaces.len()],
+                };
+                let name = host.call_method1(intern!(py, "subject"), (id,))?;
+                lexicon.subjects.insert(*subject, text(&name)?.to_owned());
+            }
+            for item in items {
+                let key = (item.condition, item.id);
+                if lexicon.words.contains_key(&key) {
+                    continue;
+                }
+                let id = if item.condition { &held.conditions[item.id as usize] } else { &self.properties[item.id as usize] };
+                type Forms = (String, bool, bool, String, String, String, String, bool, bool);
+                let (adjective, lacks, has, not_one, not_many, one, many, negative_one, negative_many): Forms =
+                    host.call_method1(intern!(py, "words"), (item.condition, id))?.extract()?;
+                lexicon.words.insert(
+                    key,
+                    reasons::Words {
+                        adjective,
+                        copular: [lacks, has],
+                        verb: [[not_one, not_many], [one, many]],
+                        negative: [negative_one, negative_many],
+                    },
+                );
+            }
+        }
+        let plain = reasons::reason(&groups, space, &lexicon.theorems[&theorem], &*lexicon);
+        let capital = reasons::cap_html(&plain);
+        Ok(Some((plain, capital)))
+    }
+
+    /// Ask the builder for what `spec` needs and has not been supplied, and give its markup.
+    fn markup(&self, py: Python<'_>, spec: Spec, root: &str) -> PyResult<PyCellMarkup> {
+        let root_number = self.root(root)?;
+        let missing = self.table.missing(&spec, root_number);
+        if !missing.is_empty() {
+            let host = self.host.bind(py);
+            let mut slots = Vec::new();
+            let mut reasons = Vec::new();
+            // (the reasons this call has asked for, by what names them for other spaces)
+            let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+            for m in missing {
+                match m {
+                    Missing::Slot(slot) => {
+                        let (a, b) = (slot.a() as usize, slot.b());
+                        let (first, second, flag): (&str, &str, bool) = match slot.kind() {
+                            cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
+                            | cells::ARG_LINK => (&self.spaces[a], "", false),
+                            cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                            cells::STEP_HEAD => (&self.theorems[a], "", false),
+                            _ => (&self.properties[a], "", b != 0),
+                        };
+                        let s = host.call_method1(
+                            intern!(py, "supply"),
+                            (slot.kind(), first, second, flag, root),
+                        )?;
+                        slots.push((slot, text(&s)?.to_owned()));
+                    }
+                    Missing::Reason(cell) => {
+                        let (s, p) = self.table.cell_of(cell);
+                        let c = self.table.cells[cell as usize];
+                        if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                            return Err(PyKeyError::new_err(format!(
+                                "no derived value of {} for {}",
+                                self.properties[p as usize], self.spaces[s as usize]
+                            )));
+                        }
+                        let key = self.table.reason_key(cell);
+                        if let Some(key) = &key {
+                            if let Some(n) = self.table.known_reason(key) {
+                                reasons.push((cell, Ok(n)));
+                                continue;
+                            }
+                            if let Some(&k) = asked.get(key) {
+                                let (_, first): &(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>) = &reasons[k];
+                                let words = match first {
+                                    Err((words, _)) => words.clone(),
+                                    Ok(_) => unreachable!("a reason asked for in this call"),
+                                };
+                                reasons.push((cell, Err((words, None))));
+                                continue;
+                            }
+                            asked.insert(key.clone(), reasons.len());
+                        }
+                        let (plain, capital): (String, String) = match self.native_reason(host, cell)? {
+                            Some(words) => words,
+                            None => host
+                                .call_method1(
+                                    intern!(py, "reason"),
+                                    (&self.spaces[s as usize], &self.properties[p as usize]),
+                                )?
+                                .extract()?,
+                        };
+                        reasons.push((cell, Err(([plain, capital], key))));
+                    }
+                }
+            }
+            self.table.supply(slots, reasons);
+        }
+        Ok(PyCellMarkup {
+            value: Value::from_object(cells::Markup { table: self.table.clone(), spec, root: root_number }),
+        })
+    }
+}
+
+#[pymethods]
+impl PyCellTable {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        spaces: Vec<(String, bool)>,
+        properties: Vec<String>,
+        main: usize,
+        space_order: Vec<String>,
+        cells: &Bound<'_, PyDict>,
+        listed: &Bound<'_, PyDict>,
+        shown: &Bound<'_, PyDict>,
+        theorems: &Bound<'_, PyDict>,
+        values: [String; 4],
+        draft: String,
+        witness_only: String,
+        hows: Vec<(String, String)>,
+        drafts: bool,
+        host: Py<PyAny>,
+    ) -> PyResult<Self> {
+        if hows.len() != cells::HOW_FIXED || main > properties.len() {
+            return Err(PyValueError::new_err("the cell table's fixed parts"));
+        }
+        let space_index: FxHashMap<String, u32> =
+            spaces.iter().enumerate().map(|(k, (id, _))| (id.clone(), k as u32)).collect();
+        let property_index: FxHashMap<String, u32> =
+            properties.iter().enumerate().map(|(k, id)| (id.clone(), k as u32)).collect();
+        let mut theorem_ids = Vec::with_capacity(theorems.len());
+        let mut theorem_index = FxHashMap::default();
+        let (mut theorem_own, mut theorem_conditions) = (Vec::new(), Vec::new());
+        for (id, flags) in theorems.iter() {
+            let id = text(&id)?.to_owned();
+            let flags: u8 = flags.extract()?;
+            theorem_index.insert(id.clone(), theorem_ids.len() as u32);
+            theorem_ids.push(id);
+            theorem_own.push(flags & 1 != 0);
+            theorem_conditions.push(flags & 2 != 0);
+        }
+        let n = properties.len();
+        let name = |k: &Bound<'_, PyAny>| -> PyResult<u32> {
+            let id = text(k)?;
+            space_index.get(id).copied().ok_or_else(|| PyKeyError::new_err(format!("space {id}")))
+        };
+        let order = space_order
+            .iter()
+            .map(|id| space_index.get(id).copied().ok_or_else(|| PyKeyError::new_err(format!("space {id}"))))
+            .collect::<PyResult<Vec<u32>>>()?;
+        // the facts of each space, as the numbers of their properties
+        let facts = |by_space: &Bound<'_, PyDict>| -> PyResult<Vec<Vec<u32>>> {
+            let mut out = vec![Vec::new(); spaces.len()];
+            for (sid, xs) in by_space.iter() {
+                let s = name(&sid)? as usize;
+                for x in xs.try_iter()? {
+                    let p = x?.getattr(intern!(py, "property"))?;
+                    let p = text(&p)?;
+                    out[s].push(
+                        *property_index.get(p).ok_or_else(|| PyKeyError::new_err(format!("property {p}")))?,
+                    );
+                }
+            }
+            Ok(out)
+        };
+        let (listed, shown) = (facts(listed)?, facts(shown)?);
+        // which cells a page shows a section for (their premises must be cells too)
+        let mut sectioned = vec![false; spaces.len() * n];
+        for s in 0..spaces.len() {
+            for p in (0..main as u32).chain(shown[s].iter().copied()) {
+                sectioned[s * n + p as usize] = true;
+            }
+        }
+        let mut table_cells = vec![Cell { theorem: cells::NONE, ..Default::default() }; spaces.len() * n];
+        let mut cell_how = vec![cells::NONE; spaces.len() * n];
+        let mut premises: Vec<Premise> = Vec::new();
+        for x in cells.values() {
+            let space = x.getattr(intern!(py, "space"))?;
+            let property = x.getattr(intern!(py, "property"))?;
+            let (Some(&s), Some(&p)) = (space_index.get(text(&space)?), property_index.get(text(&property)?)) else {
+                continue; // (no page shows it)
+            };
+            let index = s as usize * n + p as usize;
+            let value = x.getattr(intern!(py, "value"))?;
+            let value = match text(&value)? {
+                "true" => cells::TRUE,
+                "false" => cells::FALSE,
+                "independent" => cells::INDEPENDENT,
+                "unknown" => cells::UNKNOWN,
+                other => return Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
+            };
+            let mut flags = cells::PRESENT;
+            let status = x.getattr(intern!(py, "status"))?;
+            if !status.is_none() && text(&status)? == "lean" {
+                flags |= cells::LEAN;
+            }
+            let explained = value == cells::UNKNOWN
+                && x.getattr(intern!(py, "recorded_unknown"))?.is_truthy()?
+                && !x.getattr(intern!(py, "problem"))?.is_none();
+            if explained {
+                flags |= cells::EXPLAINED;
+            }
+            if x.getattr(intern!(py, "witness_only"))?.is_truthy()? {
+                flags |= cells::WITNESS_ONLY;
+            }
+            if x.getattr(intern!(py, "cases"))?.is_truthy()? {
+                flags |= cells::CASES;
+            }
+            let mut theorem = cells::NONE;
+            let mut range = (0u32, 0u32);
+            let mut how = if explained { cells::HOW_OPEN } else { cells::HOW_UNKNOWN };
+            let d = x.getattr(intern!(py, "derivation"))?;
+            if !d.is_none() {
+                flags |= cells::DERIVATION;
+                let t = d.getattr(intern!(py, "theorem"))?;
+                if t.is_none() {
+                    flags |= cells::ASSERTED;
+                    how = if d.getattr(intern!(py, "family"))?.is_none() { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
+                } else {
+                    let t = text(&t)?;
+                    theorem = *theorem_index
+                        .get(t)
+                        .ok_or_else(|| PyKeyError::new_err(format!("theorem {t}")))?;
+                    how = cells::NONE;
+                    let start = premises.len();
+                    let ps = d.getattr(intern!(py, "premises"))?;
+                    let mut whole = true;
+                    for premise in ps.try_iter()? {
+                        let premise = premise?;
+                        let premise = premise.cast::<PyTuple>()?;
+                        let (ps, pp) = (premise.get_item(0)?, premise.get_item(1)?);
+                        match (space_index.get(text(&ps)?), property_index.get(text(&pp)?)) {
+                            (Some(&ps), Some(&pp)) => premises.push(Premise {
+                                space: ps,
+                                property: pp,
+                                value: premise.get_item(2)?.is_truthy()?,
+                            }),
+                            _ => whole = false,
+                        }
+                    }
+                    if !whole {
+                        flags |= cells::PARTIAL;
+                        if sectioned[index] {
+                            return Err(PyKeyError::new_err(format!(
+                                "a premise of {} for {} is no value of a listed space",
+                                properties[p as usize], spaces[s as usize].0
+                            )));
+                        }
+                        // (no page shows its step, nor its reason)
+                        premises.truncate(start);
+                    }
+                    range = (start as u32, (premises.len() - start) as u32);
+                }
+            }
+            if value == cells::INDEPENDENT {
+                how = cells::HOW_CASES;
+            }
+            table_cells[index] = Cell { value, flags, theorem, premises: range };
+            cell_how[index] = how;
+        }
+        let mut table = Table {
+            spaces: spaces.iter().map(|(id, member)| cells::Space { id: cells::escape(id), member: *member }).collect(),
+            properties: properties.iter().map(|id| cells::escape(id)).collect(),
+            main,
+            space_order: order,
+            cells: table_cells,
+            premises,
+            listed,
+            shown,
+            theorem_own,
+            theorem_conditions,
+            derived: Vec::new(),
+            fixed: cells::Fixed { values, draft, witness_only },
+            drafts,
+            supplied: Default::default(),
+        };
+        table.index_derived(theorem_ids.len());
+        table.start(hows.into_iter().map(|(a, b)| [a, b]).collect(), cell_how);
+        Ok(PyCellTable {
+            table: Arc::new(table),
+            host,
+            spaces: spaces.into_iter().map(|(id, _)| id).collect(),
+            properties,
+            theorems: theorem_ids,
+            space_index,
+            property_index,
+            theorem_index,
+            roots: Mutex::new(Vec::new()),
+            reasons: OnceLock::new(),
+            lexicon: Default::default(),
+        })
+    }
+
+    /// Hand over what the reasons of the derived values read of the model, so that they are
+    /// worded here (`tbe_site::reasons`) of the forms `host.words(is a side condition, id)`
+    /// gives, the subjects `host.subject(space)` and the names `host.theorem_name(theorem)`.
+    /// `conditions`: each side condition with the literals that imply it; `theorems`: for each
+    /// theorem its side conditions as `(role, condition)` (role 0: the space itself; k: its
+    /// k-th argument) and, where its forward clause needs none, `(operator, that clause as
+    /// (role, property, value))`; `spaces`: for each space of the table its operator and its
+    /// arguments.
+    fn reason_model(
+        &self,
+        conditions: Vec<(String, Vec<(String, bool)>)>,
+        theorems: &Bound<'_, PyDict>,
+        spaces: &Bound<'_, PyDict>,
+    ) -> PyResult<()> {
+        type Clause = Vec<(u8, String, bool)>;
+        type TheoremIn = (Vec<(u8, String)>, Option<(String, Clause)>);
+        let condition_index: FxHashMap<&str, u32> =
+            conditions.iter().enumerate().map(|(k, (id, _))| (id.as_str(), k as u32)).collect();
+        let mut operators: FxHashMap<String, u32> = FxHashMap::default();
+        let mut operator = |id: String| -> u32 {
+            let next = operators.len() as u32;
+            *operators.entry(id).or_insert(next)
+        };
+        let mut model_theorems: Vec<Option<reasons::Theorem>> = (0..self.theorems.len()).map(|_| None).collect();
+        for (tid, given) in theorems.iter() {
+            let Some(&t) = self.theorem_index.get(text(&tid)?) else {
+                continue;
+            };
+            let (conds, forward): TheoremIn = given.extract()?;
+            let conds = conds
+                .into_iter()
+                .map(|(role, cid)| {
+                    let c = condition_index
+                        .get(cid.as_str())
+                        .ok_or_else(|| PyKeyError::new_err(format!("condition {cid}")))?;
+                    Ok((role, *c))
+                })
+                .collect::<PyResult<Vec<_>>>()?;
+            let forward = forward.map(|(op, clause)| {
+                let clause = clause
+                    .into_iter()
+                    .map(|(role, q, v)| (role, self.property_index.get(&q).copied().unwrap_or(cells::NONE), v))
+                    .collect();
+                (operator(op), clause)
+            });
+            model_theorems[t as usize] = Some(reasons::Theorem { conditions: conds, forward });
+        }
+        let Some(model_theorems) = model_theorems.into_iter().collect::<Option<Vec<_>>>() else {
+            return Err(PyKeyError::new_err("reason_model: a theorem of the table is not given"));
+        };
+        let mut others: Vec<String> = Vec::new();
+        let mut other_index: FxHashMap<String, u32> = FxHashMap::default();
+        let mut model_spaces: Vec<reasons::Space> =
+            (0..self.spaces.len()).map(|_| reasons::Space { operator: cells::NONE, args: Vec::new() }).collect();
+        for (sid, given) in spaces.iter() {
+            let Some(&s) = self.space_index.get(text(&sid)?) else {
+                continue;
+            };
+            let (op, args): (Option<String>, Vec<String>) = given.extract()?;
+            let args = args
+                .into_iter()
+                .map(|a| match self.space_index.get(&a) {
+                    Some(&k) => k,
+                    None => *other_index.entry(a.clone()).or_insert_with(|| {
+                        others.push(a);
+                        (self.spaces.len() + others.len() - 1) as u32
+                    }),
+                })
+                .collect();
+            model_spaces[s as usize] = reasons::Space { operator: op.map_or(cells::NONE, &mut operator), args };
+        }
+        let implied_by = conditions
+            .iter()
+            .map(|(_, lits)| lits.iter().filter_map(|(q, v)| Some((*self.property_index.get(q)?, *v))).collect())
+            .collect();
+        let held = ReasonModel {
+            model: reasons::Model { theorems: model_theorems, spaces: model_spaces, implied_by },
+            conditions: conditions.into_iter().map(|(id, _)| id).collect(),
+            others,
+        };
+        self.reasons
+            .set(held)
+            .map_err(|_| PyValueError::new_err("reason_model: the table has its model already"))
+    }
+
+    /// The reason of the derived value of a property on a space as it is worded here (inside a
+    /// sentence, and with a capital), or None where the builder words it: for the tests.
+    fn native_reason_of(&self, py: Python<'_>, space: &str, property: &str) -> PyResult<Option<(String, String)>> {
+        let cell = self.table.cell_index(self.space(space)?, self.property(property)?);
+        self.native_reason(self.host.bind(py), cell)
+    }
+
+    /// The rows of the table of a space's properties (`views._SpaceCells.rows`).
+    fn rows(&self, py: Python<'_>, space: &str, root: &str) -> PyResult<PyCellMarkup> {
+        self.markup(py, Spec::Rows { space: self.space(space)? }, root)
+    }
+
+    /// The items of the list of a space's facts (`views._SpaceCells.facts`).
+    fn facts(&self, py: Python<'_>, space: &str, root: &str) -> PyResult<PyCellMarkup> {
+        self.markup(py, Spec::Facts { space: self.space(space)? }, root)
+    }
+
+    /// The sections of a space's proofs that the builder writes part of: `(place, property)`
+    /// for each whose value is proved directly, has cases, or is one of `recorded` (the
+    /// properties whose values the space records).
+    fn own_sections(&self, space: &str, recorded: Vec<String>) -> PyResult<Vec<(u32, String)>> {
+        let s = self.space(space)?;
+        let recorded: rustc_hash::FxHashSet<u32> =
+            recorded.iter().filter_map(|p| self.property_index.get(p).copied()).collect();
+        Ok(self
+            .table
+            .sections(s)
+            .enumerate()
+            .filter(|&(_, p)| {
+                let c = self.table.cell(s, p);
+                c.flags & (cells::CASES | cells::ASSERTED) != 0 || recorded.contains(&p)
+            })
+            .map(|(place, p)| (place as u32, self.properties[p as usize].clone()))
+            .collect())
+    }
+
+    /// The sections of a space's proofs (`views._SpaceCells.proofs`); `own`: for the sections
+    /// of `own_sections` that need it, `(place, how the value is known or None, the recorded
+    /// proof or None)`, in order.
+    fn proofs(
+        &self,
+        py: Python<'_>,
+        space: &str,
+        root: &str,
+        own: Vec<(u32, Option<String>, Option<String>)>,
+    ) -> PyResult<PyCellMarkup> {
+        self.markup(py, Spec::Proofs { space: self.space(space)?, own }, root)
+    }
+
+    /// The rows of the table of a property's value on every space (`views._column_rows`).
+    fn column(&self, py: Python<'_>, property: &str, root: &str) -> PyResult<PyCellMarkup> {
+        self.markup(py, Spec::Column { property: self.property(property)? }, root)
+    }
+
+    /// The spaces whose facts give a secondary property the value (`views._fact_spaces`), or
+    /// None where there is none.
+    fn fact_spaces(&self, py: Python<'_>, property: &str, value: bool, root: &str) -> PyResult<Option<PyCellMarkup>> {
+        let Some(&p) = self.property_index.get(property) else {
+            return Ok(None);
+        };
+        if self.table.spaces_with_fact(p, value).next().is_none() {
+            return Ok(None);
+        }
+        self.markup(py, Spec::FactSpaces { property: p, value }, root).map(Some)
+    }
+
+    /// The values a theorem gives (the `derived` of `views.theorem_view`), or None where it
+    /// gives none.
+    fn derived(&self, py: Python<'_>, theorem: &str, root: &str) -> PyResult<Option<PyCellMarkup>> {
+        match self.theorem_index.get(theorem) {
+            Some(&t) if !self.table.derived[t as usize].is_empty() => {
+                self.markup(py, Spec::Derived { theorem: t }, root).map(Some)
+            }
+            _ => Ok(None),
+        }
+    }
+
+    /// The values a theorem gives, as `(space, property)`, in the order of the list of them.
+    fn derived_places(&self, theorem: &str) -> Vec<(&str, &str)> {
+        let Some(&t) = self.theorem_index.get(theorem) else {
+            return Vec::new();
+        };
+        self.table.derived[t as usize]
+            .iter()
+            .map(|&cell| {
+                let (s, p) = self.table.cell_of(cell);
+                (self.spaces[s as usize].as_str(), self.properties[p as usize].as_str())
+            })
+            .collect()
+    }
+
+    /// How many reasons the builder has been asked for, and how many slots (for measuring).
+    fn asked(&self) -> (usize, usize) {
+        let supplied = self.table.supplied.read().unwrap();
+        supplied.counts()
+    }
+}
+
+/// `ExampleTable(studies, host)`: the lists of the studies' examples that a theorem or a space is
+/// used in (`tbe_site::examples`). `studies` are `(id, the theorems each example uses)`, in the
+/// order the pages list the studies and each study its examples. `host` answers
+/// `example_items(study, root, examples)`: the items of those examples (by their places in the
+/// study) on a page at depth `root`.
+#[pyclass(name = "ExampleTable")]
+pub struct PyExampleTable {
+    table: Arc<examples::Table>,
+    host: Py<PyAny>,
+    studies: Vec<String>,
+    study_index: FxHashMap<String, u32>,
+    theorem_index: FxHashMap<String, u32>,
+    roots: Mutex<Vec<String>>,
+}
+
+impl PyExampleTable {
+    fn root(&self, root: &str) -> PyResult<u8> {
+        let mut roots = self.roots.lock().unwrap();
+        if let Some(k) = roots.iter().position(|r| r == root) {
+            return Ok(k as u8);
+        }
+        if roots.len() == 255 {
+            return Err(PyValueError::new_err("too many depths of pages"));
+        }
+        roots.push(root.to_owned());
+        Ok(roots.len() as u8 - 1)
+    }
+
+    /// Ask the builder for the items the list needs and has not supplied, and give its markup.
+    fn markup(&self, py: Python<'_>, study: u32, root: &str, list: examples::List) -> PyResult<PyCellMarkup> {
+        let root_number = self.root(root)?;
+        let missing = self.table.missing(study, root_number, &list);
+        if !missing.is_empty() {
+            let items: Vec<String> = self
+                .host
+                .bind(py)
+                .call_method1(intern!(py, "example_items"), (&self.studies[study as usize], root, missing.clone()))?
+                .extract()?;
+            if items.len() != missing.len() {
+                return Err(PyValueError::new_err("one item for each example"));
+            }
+            self.table.supply(study, root_number, missing.into_iter().zip(items));
+        }
+        Ok(PyCellMarkup {
+            value: Value::from_object(examples::Markup { table: self.table.clone(), study, root: root_number, list }),
+        })
+    }
+}
+
+#[pymethods]
+impl PyExampleTable {
+    #[new]
+    fn new(studies: Vec<(String, Bound<'_, PyAny>)>, host: Py<PyAny>) -> PyResult<Self> {
+        let mut theorem_index: FxHashMap<String, u32> = FxHashMap::default();
+        // (the ids are the model's own strings, the same object wherever a theorem is used)
+        let mut by_object: FxHashMap<usize, u32> = FxHashMap::default();
+        let mut uses = Vec::with_capacity(studies.len());
+        for (_, examples) in &studies {
+            let mut study = Vec::new();
+            for used in examples.try_iter()? {
+                let used = used?;
+                let used = used.cast::<PyTuple>()?;
+                let mut numbers = Vec::with_capacity(used.len());
+                for t in used.iter() {
+                    let at = t.as_ptr() as usize;
+                    let n = match by_object.get(&at) {
+                        Some(&n) => n,
+                        None => {
+                            let id = text(&t)?;
+                            let next = theorem_index.len() as u32;
+                            let n = *theorem_index.entry(id.to_owned()).or_insert(next);
+                            by_object.insert(at, n);
+                            n
+                        }
+                    };
+                    numbers.push(n);
+                }
+                study.push(numbers);
+            }
+            uses.push(study);
+        }
+        // (`by_object` is dropped here: an address means its string only while the lists live)
+        let ids: Vec<String> = studies.into_iter().map(|(id, _)| id).collect();
+        Ok(PyExampleTable {
+            table: Arc::new(examples::Table::new(uses)),
+            host,
+            study_index: ids.iter().enumerate().map(|(k, id)| (id.clone(), k as u32)).collect(),
+            studies: ids,
+            theorem_index,
+            roots: Mutex::new(Vec::new()),
+        })
+    }
+
+    /// The studies with examples a theorem is used in, in order: `(study, how many, the list)`.
+    fn witnessed(&self, py: Python<'_>, theorem: &str, root: &str) -> PyResult<Vec<(String, usize, PyCellMarkup)>> {
+        let Some(&t) = self.theorem_index.get(theorem) else {
+            return Ok(Vec::new());
+        };
+        let mut out = Vec::new();
+        for (k, study) in self.table.studies.iter().enumerate() {
+            if let Some(examples) = study.by_theorem.get(&t) {
+                let markup = self.markup(py, k as u32, root, examples::List::Theorem(t))?;
+                out.push((self.studies[k].clone(), examples.len(), markup));
+            }
+        }
+        Ok(out)
+    }
+
+    /// The list of the given examples of a study (by their places in it).
+    fn items(&self, py: Python<'_>, study: &str, root: &str, examples: Vec<u32>) -> PyResult<PyCellMarkup> {
+        let &k = self.study_index.get(study).ok_or_else(|| PyKeyError::new_err(format!("study {study}")))?;
+        let len = self.table.studies[k as usize].len;
+        if examples.iter().any(|&x| x as usize >= len) {
+            return Err(PyKeyError::new_err(format!("an example of study {study}")));
+        }
+        self.markup(py, k, root, examples::List::Own(examples))
+    }
+}
