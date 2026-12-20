@@ -207,22 +207,29 @@ def _strip_markdown(text: str) -> str:
     return _WS_RE.sub(" ", "".join(cleaned)).strip()
 
 
+_DEF_SEC_RE = re.compile(r"^##\s+(?:Definition|Statement)\s*\n+(.*?)(?:\n##\s+|\Z)", re.M | re.S)
+_PARA_SPLIT_RE = re.compile(r"\n\s*\n")
+_ABBREV_RE = re.compile(r"(?:\b(?:e\.g|i\.e|cf|vs|etc|Dr|Mr|Jr|No|St)|\b[A-Z])$")
+
+
 def _first_sentence_tex(body: str, max_len: int = 210) -> str:
     """Extract the first prose sentence from a Markdown body (keeping inline TeX intact)."""
     if not body:
         return ""
     # Prefer the ## Definition or ## Statement section if present
     sec = body
-    m = re.search(r"^##\s+(?:Definition|Statement)\s*\n+(.*?)(?:\n##\s+|\Z)", body, re.M | re.S)
-    if m:
-        sec = m.group(1)
+    if "## " in body:
+        m = _DEF_SEC_RE.search(body)
+        if m:
+            sec = m.group(1)
     # Take the first non-heading, non-list paragraph
-    paras = [p.strip() for p in re.split(r"\n\s*\n", sec) if p.strip()]
     para = ""
-    for p in paras:
-        if p.startswith("#") or p.startswith("$$"):
+    for raw in _PARA_SPLIT_RE.split(sec):
+        p = raw.strip()
+        if not p or p.startswith("#") or p.startswith("$$"):
             continue
-        p = _HEADING_RE.sub("", p).strip()
+        if "#" in p:
+            p = _HEADING_RE.sub("", p).strip()
         if p:
             para = p
             break
@@ -232,31 +239,42 @@ def _first_sentence_tex(body: str, max_len: int = 210) -> str:
     if not flat:
         return ""
     # Find sentence boundary outside $...$ math spans
-    in_math = False
     end = len(flat)
-    for i, ch in enumerate(flat):
-        if ch == "$" and (i == 0 or flat[i - 1] != "\\"):
-            in_math = not in_math
-        elif not in_math and ch == "." and (i + 1 == len(flat) or flat[i + 1] == " "):
-            # Avoid breaking on common abbreviations like "e.g." or "i.e." or single initials
-            prefix = flat[:i]
-            if re.search(r"(?:\b(?:e\.g|i\.e|cf|vs|etc|Dr|Mr|Jr|No|St)|\b[A-Z])$", prefix):
-                continue
-            end = i + 1
-            break
+    if "$" not in flat:
+        pos = flat.find(".")
+        while pos != -1:
+            if pos + 1 == end or flat[pos + 1] == " ":
+                if not _ABBREV_RE.search(flat, 0, pos):
+                    end = pos + 1
+                    break
+            pos = flat.find(".", pos + 1)
+    else:
+        in_math = False
+        for i, ch in enumerate(flat):
+            if ch == "$" and (i == 0 or flat[i - 1] != "\\"):
+                in_math = not in_math
+            elif not in_math and ch == "." and (i + 1 == end or flat[i + 1] == " "):
+                # Avoid breaking on common abbreviations like "e.g." or "i.e." or single initials
+                if _ABBREV_RE.search(flat, 0, i):
+                    continue
+                end = i + 1
+                break
     sent = flat[:end].strip()
     if len(sent) <= max_len:
         return sent
     # Truncate cleanly outside math mode at a word boundary
-    in_math = False
-    last_safe = 0
-    for i, ch in enumerate(sent):
-        if i >= max_len - 1:
-            break
-        if ch == "$" and (i == 0 or sent[i - 1] != "\\"):
-            in_math = not in_math
-        elif not in_math and ch == " ":
-            last_safe = i
+    if "$" not in sent:
+        last_safe = sent.rfind(" ", 0, max_len - 1)
+    else:
+        in_math = False
+        last_safe = 0
+        for i, ch in enumerate(sent):
+            if i >= max_len - 1:
+                break
+            if ch == "$" and (i == 0 or sent[i - 1] != "\\"):
+                in_math = not in_math
+            elif not in_math and ch == " ":
+                last_safe = i
     if last_safe > 40:
         return sent[:last_safe].rstrip(",;:") + "…"
     return sent

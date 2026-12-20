@@ -2714,3 +2714,169 @@ pub fn lean_decl_hrefs<'py>(
     }
     Ok(out)
 }
+
+/// Transposed `u64`-word bitset dominance index for `frontier.py::closure`.
+///
+/// Tracks a growing set of undominated bitsets of width `total_bits`, supporting O(popcount)
+/// refinement checks (`admissible`) and subsumption retirement (`add`).
+#[pyclass(name = "BitsetFrontier", module = "topology_by_example._query")]
+pub struct PyBitsetFrontier {
+    n_words: usize,
+    /// Per bit `j < total_bits`, bitset of alive slot indices having bit `j` set.
+    has_bit: Vec<Vec<u64>>,
+    /// Per slot index, its list of set bit positions.
+    slot_bits: Vec<Vec<u16>>,
+    alive: Vec<u64>,
+    alive_count: usize,
+    all_seen: Vec<u64>,
+}
+
+impl PyBitsetFrontier {
+    fn bytes_to_words(&self, bytes: &[u8], out: &mut Vec<u64>) {
+        out.clear();
+        out.resize(self.n_words, 0);
+        for (i, chunk) in bytes.chunks(8).enumerate() {
+            if i >= self.n_words {
+                break;
+            }
+            let mut buf = [0u8; 8];
+            buf[..chunk.len()].copy_from_slice(chunk);
+            out[i] = u64::from_le_bytes(buf);
+        }
+    }
+}
+
+#[pymethods]
+impl PyBitsetFrontier {
+    #[new]
+    fn new(total_bits: usize) -> Self {
+        let n_words = total_bits.div_ceil(64).max(1);
+        Self {
+            n_words,
+            has_bit: vec![Vec::new(); total_bits],
+            slot_bits: Vec::new(),
+            alive: Vec::new(),
+            alive_count: 0,
+            all_seen: vec![0u64; n_words],
+        }
+    }
+
+    /// Return True if no alive slot refines `bits` (i.e. has every bit of `bits` set).
+    fn admissible(&self, bits: &[u8]) -> bool {
+        if self.alive_count == 0 {
+            return true;
+        }
+        let mut words = Vec::with_capacity(self.n_words);
+        self.bytes_to_words(bits, &mut words);
+        let mut any_bit = false;
+        for w in 0..self.n_words {
+            if words[w] != 0 {
+                any_bit = true;
+                if (words[w] & !self.all_seen[w]) != 0 {
+                    return true;
+                }
+            }
+        }
+        if !any_bit {
+            return false;
+        }
+        let mut cand = self.alive.clone();
+        let sw = cand.len();
+        for (w, &word) in words.iter().enumerate() {
+            let mut x = word;
+            while x != 0 {
+                let b = w * 64 + x.trailing_zeros() as usize;
+                x &= x - 1;
+                let hb = &self.has_bit[b];
+                let mut nonempty = false;
+                let lim = sw.min(hb.len());
+                for i in 0..lim {
+                    cand[i] &= hb[i];
+                    nonempty |= cand[i] != 0;
+                }
+                for c in &mut cand[lim..sw] {
+                    *c = 0;
+                }
+                if !nonempty {
+                    return true;
+                }
+            }
+        }
+        false
+    }
+
+    /// Insert `bits`, retiring all alive slots whose bits are a subset of `bits`.
+    /// Returns `(new_slot, retired_slots)`.
+    fn add(&mut self, bits: &[u8]) -> (usize, Vec<usize>) {
+        let mut words = Vec::with_capacity(self.n_words);
+        self.bytes_to_words(bits, &mut words);
+        let sw = self.alive.len();
+        let mut retired = Vec::new();
+        if self.alive_count > 0 {
+            let mut sub = self.alive.clone();
+            let mut nonempty = true;
+            for w in 0..self.n_words {
+                let mut rem = self.all_seen[w] & !words[w];
+                while rem != 0 && nonempty {
+                    let b = w * 64 + rem.trailing_zeros() as usize;
+                    rem &= rem - 1;
+                    let hb = &self.has_bit[b];
+                    let lim = sw.min(hb.len());
+                    nonempty = false;
+                    for i in 0..lim {
+                        sub[i] &= !hb[i];
+                        nonempty |= sub[i] != 0;
+                    }
+                    for &c in &sub[lim..sw] {
+                        nonempty |= c != 0;
+                    }
+                }
+                if !nonempty {
+                    break;
+                }
+            }
+            if nonempty {
+                for (wi, &word) in sub.iter().enumerate() {
+                    let mut x = word;
+                    while x != 0 {
+                        let sbit_i = x.trailing_zeros() as usize;
+                        x &= x - 1;
+                        let slot = wi * 64 + sbit_i;
+                        let mask = 1u64 << sbit_i;
+                        self.alive[wi] &= !mask;
+                        self.alive_count -= 1;
+                        for &b in &self.slot_bits[slot] {
+                            self.has_bit[b as usize][wi] &= !mask;
+                        }
+                        retired.push(slot);
+                    }
+                }
+            }
+        }
+        let slot = self.slot_bits.len();
+        let wi = slot / 64;
+        let mask = 1u64 << (slot % 64);
+        if self.alive.len() <= wi {
+            self.alive.resize(wi + 1, 0);
+        }
+        self.alive[wi] |= mask;
+        self.alive_count += 1;
+        let mut set_bits = Vec::new();
+        for (w, &word) in words.iter().enumerate() {
+            self.all_seen[w] |= word;
+            let mut x = word;
+            while x != 0 {
+                let b = w * 64 + x.trailing_zeros() as usize;
+                x &= x - 1;
+                let hb = &mut self.has_bit[b];
+                if hb.len() <= wi {
+                    hb.resize(wi + 1, 0);
+                }
+                hb[wi] |= mask;
+                set_bits.push(b as u16);
+            }
+        }
+        self.slot_bits.push(set_bits);
+        (slot, retired)
+    }
+}

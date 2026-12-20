@@ -801,6 +801,44 @@ impl PyRowResult {
         Some(PyBytes::new(py, &bytes))
     }
 
+    /// Return `(pos_bytes, neg_bytes)` little-endian bitsets over `prop_map[table_prop] -> out_idx`
+    /// for all derived (and non-overridden given) facts with `status >= min_rank`.
+    fn frontier_pos_neg<'py>(
+        &self,
+        py: Python<'py>,
+        prop_map: Vec<Option<usize>>,
+        n_out: usize,
+        min_rank: i8,
+    ) -> (Bound<'py, PyBytes>, Bound<'py, PyBytes>) {
+        let nbytes = n_out.div_ceil(8).max(1);
+        let mut pos = vec![0u8; nbytes];
+        let mut neg = vec![0u8; nbytes];
+        for (p, &x) in self.at.iter().enumerate() {
+            if x != NO_VALUE && (x >> 1) >= min_rank {
+                if let Some(Some(out_i)) = prop_map.get(p) {
+                    if (x & 1) != 0 {
+                        pos[out_i >> 3] |= 1u8 << (out_i & 7);
+                    } else {
+                        neg[out_i >> 3] |= 1u8 << (out_i & 7);
+                    }
+                }
+            }
+        }
+        for &(prop, value, status) in &self.given {
+            let p = prop as usize;
+            if self.at.get(p).copied().unwrap_or(NO_VALUE) == NO_VALUE && status >= min_rank {
+                if let Some(Some(out_i)) = prop_map.get(p) {
+                    if value {
+                        pos[out_i >> 3] |= 1u8 << (out_i & 7);
+                    } else {
+                        neg[out_i >> 3] |= 1u8 << (out_i & 7);
+                    }
+                }
+            }
+        }
+        (PyBytes::new(py, &pos), PyBytes::new(py, &neg))
+    }
+
     /// How many of the facts the row was given are kept here (those about a property of the
     /// table).
     #[getter]

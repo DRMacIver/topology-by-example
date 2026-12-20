@@ -990,8 +990,21 @@ def _combine_patterns(patterns: Sequence[str], *, case_sensitive_keys: bool = Tr
     return re.compile("|".join(parts))
 
 
+# Case-sensitive anchors checked against raw text (avoids false positives like "which"/"compact"/"locally")
+# paired with case-insensitive anchors checked against text.lower().
+_AXIOM_CS_ANCHORS: dict[str, tuple[str, ...]] = {
+    "ch": ("CH", "ℵ"),
+    "martins-axiom-sigma-centred": ("MA",),
+    "martins-axiom-aleph-one": ("MA",),
+    "oca": ("OCA",),
+    "pfa": ("PFA",),
+    "binary-souslin-tree": ("SH",),
+    "nsv-tower": ("NSV",),
+    "sigma-centred-nsv-tower": ("NSV",),
+}
+
 _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
-    "ch": ("ch", "continuum hypothesis", "ℵ", "aleph_1"),
+    "ch": ("continuum hypothesis", "aleph_1"),
     "continuum-aleph-two": ("aleph_2", "ℵ", "aleph 2", "omega_2"),
     "continuum-above-aleph-two": ("aleph_2", "ℵ", "aleph_3"),
     "continuum-at-least-aleph-omega": ("aleph_omega", "ℵ_ω"),
@@ -1003,19 +1016,24 @@ _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "splitting-number-aleph-one": ("=", "<", ">", "≤", "≥", "splitting", "mathfrak{s}"),
     "pseudo-intersection-number-continuum": ("=", "<", ">", "≤", "≥", "pseudo", "mathfrak{p}"),
     "dominating-number-aleph-one": ("=", "<", ">", "≤", "≥", "dominating", "mathfrak{d}"),
-    "martins-axiom-sigma-centred": ("ma", "martin"),
-    "martins-axiom-aleph-one": ("ma", "martin"),
-    "oca": ("oca", "open coloring axiom", "open colouring axiom"),
-    "pfa": ("pfa", "proper forcing axiom"),
+    "martins-axiom-sigma-centred": ("martin",),
+    "martins-axiom-aleph-one": ("martin",),
+    "oca": ("open coloring axiom", "open colouring axiom"),
+    "pfa": ("proper forcing axiom",),
     "diamond": ("diamond", "◊", "◇"),
     "diamond-for-stationary-systems": ("diamond", "◊(s)", "="),
-    "binary-souslin-tree": ("souslin", "suslin", "sh"),
+    "binary-souslin-tree": ("souslin", "suslin"),
     "club-guessing-star": ("club", "♣", "ostaszewski"),
-    "nsv-tower": ("nsv", "nyikos"),
-    "sigma-centred-nsv-tower": ("nsv",),
+    "nsv-tower": ("nyikos",),
+    "sigma-centred-nsv-tower": (),
     "cohen-two-columns": ("compacthausdorff.cohen.hypothesis", "two-column principle"),
     "borel-conjecture": ("borel",),
     "miller-principles": ("miller",),
+}
+
+_MISSING_CS_ANCHORS: dict[str, tuple[str, ...]] = {
+    "suslin-free-ch": ("CH", "SH"),
+    "determinacy-ad": ("AD",),
 }
 
 _MISSING_ANCHORS: dict[str, tuple[str, ...]] = {
@@ -1026,19 +1044,19 @@ _MISSING_ANCHORS: dict[str, tuple[str, ...]] = {
     "shelah-no-ppoints": ("no p", "ncf", "near coherence"),
     "mm-bpfa": ("mm", "martin", "bpfa", "bmm"),
     "cichon-measure-category": ("(", "cicho"),
-    "suslin-free-ch": ("ch", "sh"),
+    "suslin-free-ch": (),
     "large-cardinal-weakly-strongly-compact": ("compact", "measurable", "woodin"),
     "ultrafilter-cardinals-u-i-a-r": ("<", "mathfrak{"),
-    "determinacy-ad": ("ad", "determinacy"),
+    "determinacy-ad": ("determinacy",),
 }
 
-_AXIOM_SCAN: tuple[tuple[str, tuple[str, ...], re.Pattern[str]], ...] = tuple(
-    (a.id, _AXIOM_ANCHORS.get(a.id, ()), _combine_patterns(a.patterns))
+_AXIOM_SCAN: tuple[tuple[str, tuple[str, ...], tuple[str, ...], re.Pattern[str]], ...] = tuple(
+    (a.id, _AXIOM_CS_ANCHORS.get(a.id, ()), _AXIOM_ANCHORS.get(a.id, ()), _combine_patterns(a.patterns))
     for a in FORCING_AXIOMS
 )
 
-_MISSING_SCAN: tuple[tuple[str, tuple[str, ...], re.Pattern[str]], ...] = tuple(
-    (mid, _MISSING_ANCHORS.get(mid, ()), re.compile("|".join(f"(?:{p})" for p in pats)))
+_MISSING_SCAN: tuple[tuple[str, tuple[str, ...], tuple[str, ...], re.Pattern[str]], ...] = tuple(
+    (mid, _MISSING_CS_ANCHORS.get(mid, ()), _MISSING_ANCHORS.get(mid, ()), re.compile("|".join(f"(?:{p})" for p in pats)))
     for mid, _desc, pats in MISSING_MODEL_PATTERNS
 )
 
@@ -1081,9 +1099,20 @@ def detect_axioms_in_text(text: str) -> tuple[str, ...]:
     more than once sees the same texts again: the answers for the latest texts are kept.)"""
     low = text.lower()
     out: list[str] = []
-    for aid, anchors, rx in _AXIOM_SCAN:
-        if anchors and not any(tok in low for tok in anchors):
-            continue
+    for aid, cs_anchors, ci_anchors, rx in _AXIOM_SCAN:
+        if cs_anchors or ci_anchors:
+            hit = False
+            for tok in cs_anchors:
+                if tok in text:
+                    hit = True
+                    break
+            if not hit:
+                for tok in ci_anchors:
+                    if tok in low:
+                        hit = True
+                        break
+            if not hit:
+                continue
         if rx.search(text) is not None:
             out.append(aid)
     return tuple(out)
@@ -1094,9 +1123,20 @@ def detect_missing_models_in_text(text: str) -> tuple[str, ...]:
     """Return missing-model IDs referenced in ``text`` (the latest answers are kept, as above)."""
     low = text.lower()
     out: list[str] = []
-    for mid, anchors, rx in _MISSING_SCAN:
-        if anchors and not any(tok in low for tok in anchors):
-            continue
+    for mid, cs_anchors, ci_anchors, rx in _MISSING_SCAN:
+        if cs_anchors or ci_anchors:
+            hit = False
+            for tok in cs_anchors:
+                if tok in text:
+                    hit = True
+                    break
+            if not hit:
+                for tok in ci_anchors:
+                    if tok in low:
+                        hit = True
+                        break
+            if not hit:
+                continue
         if rx.search(text) is not None:
             out.append(mid)
     return tuple(out)

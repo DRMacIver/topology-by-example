@@ -1031,8 +1031,15 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     #: `has_bit[j]` for every bit `j` present in `kept_bits_by_slot[i]`. Both refinement checks
     #: (`admissible`) and subsumption scans (`add`) reduce to C-speed bitwise ops on Python ints.
     total_bits = 2 * len(bits.prop) + len(bits.cond)
+    nbytes = max(1, (total_bits + 7) // 8)
+    try:
+        from . import _query as _q
+        _native_cls = getattr(_q, "BitsetFrontier", None)
+    except ImportError:
+        _native_cls = None
+    native_frontier = _native_cls(total_bits) if _native_cls is not None else None
     kept_bits_by_slot: list[int] = []
-    has_bit: list[int] = [0] * total_bits
+    has_bit: list[int] = [] if native_frontier is not None else [0] * total_bits
     alive = 0
     all_seen_bits = 0
     retired: list[Node] = []  # kept for a while, then dominated by a later (larger) construction
@@ -1043,6 +1050,11 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
         nonlocal dominated
         if b in kept:
             return False
+        if native_frontier is not None:
+            if not native_frontier.admissible(b.to_bytes(nbytes, "little")):
+                dominated += 1
+                return False
+            return True
         # b & ~k == 0 for some known k: refined by a known space
         if b:
             if b & ~all_seen_bits:
@@ -1064,6 +1076,14 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     def add(n: Node) -> None:
         nonlocal dominated, all_seen_bits, alive
         nb = n.bits
+        if native_frontier is not None:
+            _, retired_slots = native_frontier.add(nb.to_bytes(nbytes, "little"))
+            for slot in retired_slots:
+                retired.append(kept.pop(kept_bits_by_slot[slot]))
+                dominated += 1
+            kept_bits_by_slot.append(nb)
+            kept[nb] = n
+            return
         sub = alive
         rem = all_seen_bits & ~nb
         while rem and sub:
@@ -1246,14 +1266,50 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
                     pos |= out_bit
                     neg |= out_bit
         else:
-            pos = neg = 0
-            for i, p in enumerate(props):
-                d = n.row.derivations.get(p)
-                if d is not None and _good(d.status, min_status):
-                    if d.value:
-                        pos |= 1 << i
-                    else:
-                        neg |= 1 << i
+            row = n.row
+            state = row.__dict__
+            min_rank = STATUS_RANK.get(min_status)
+            if "derivations" not in state and "_native" in state and min_rank is not None:
+                given, result, prop_index, _ = state["_native"]
+                if not hasattr(result, "frontier_pos_neg"):
+                    pos = neg = 0
+                    for i, p in enumerate(props):
+                        d = row.derivations.get(p)
+                        if d is not None and _good(d.status, min_status):
+                            if d.value:
+                                pos |= 1 << i
+                            else:
+                                neg |= 1 << i
+                else:
+                    pmap_cache = state.get("_wp_cache")
+                    if pmap_cache is None or pmap_cache[0] is not prop_index:
+                        p_to_out = {p: i for i, p in enumerate(props)}
+                        inv = [None] * len(prop_index)
+                        for p, ti in prop_index.items():
+                            oi = p_to_out.get(p)
+                            if oi is not None:
+                                inv[ti] = oi
+                        pmap_cache = (prop_index, inv, p_to_out)
+                    _, inv, p_to_out = pmap_cache
+                    pb, nb = result.frontier_pos_neg(inv, len(props), min_rank)
+                    pos = int.from_bytes(pb, "little")
+                    neg = int.from_bytes(nb, "little")
+                    if given:
+                        for p, d in given.items():
+                            if p not in prop_index and (oi := p_to_out.get(p)) is not None and _good(d.status, min_status):
+                                if d.value:
+                                    pos |= 1 << oi
+                                else:
+                                    neg |= 1 << oi
+            else:
+                pos = neg = 0
+                for i, p in enumerate(props):
+                    d = row.derivations.get(p)
+                    if d is not None and _good(d.status, min_status):
+                        if d.value:
+                            pos |= 1 << i
+                        else:
+                            neg |= 1 << i
         k = (pos, neg)
         if k not in best or (n.size, n.text) < (best[k].size, best[k].text):
             best[k] = n
