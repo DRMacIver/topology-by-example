@@ -510,6 +510,17 @@ def _extract_query_from_lean_body(
     return tuple(sorted(set(lits)))
 
 
+_EXISTING_INDEX_CACHE: dict[Any, tuple[frozenset[str], frozenset[str], tuple[tuple[str, tuple[tuple[str, bool], ...]], ...], frozenset[tuple[str, str]], frozenset[str]]] = {}
+
+
+def _stat_sig(path: Path) -> tuple[str, int, int] | None:
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return (str(path), st.st_mtime_ns, st.st_size)
+
+
 class ExistingOpenProblemsIndex:
     """Index of existing open problems for syntactic and SAT-equivalence deduplication."""
 
@@ -525,6 +536,29 @@ class ExistingOpenProblemsIndex:
         self.existing_queries: list[tuple[str, tuple[tuple[str, bool], ...]]] = []
         self.existing_space_props: set[tuple[str, str]] = set()
         self.existing_sharpness_keys: set[str] = set()
+
+        # Check process-local stat-guarded cache for large real-repo scans.
+        frontier_files = sorted(frontier_lean_path.parent.glob("*.lean")) if frontier_lean_path.parent.is_dir() else []
+        supp_files = [frontier_lean_path.parent.parent / f"{module}.lean" for module in MINED_SUPPLEMENTS]
+        cache_key = None
+        if len(content.properties) >= 50 and len(frontier_files) >= 5:
+            file_sigs = tuple(
+                sig for p in (catalogue_path, *frontier_files, *supp_files)
+                if (sig := _stat_sig(p)) is not None
+            )
+            prop_sig = tuple((pid, p.lean) for pid, p in content.properties.items() if p.lean)
+            space_sig = tuple((sid, ty) for sid, sp in content.spaces.items() if (ty := _space_lean_type(sp)))
+            cache_key = (file_sigs, prop_sig, space_sig)
+            cached = _EXISTING_INDEX_CACHE.get(cache_key)
+            if cached is not None:
+                short_n, full_n, queries, sp_props, sharp = cached
+                self.existing_short_names = set(short_n)
+                self.existing_full_names = set(full_n)
+                self.existing_queries = list(queries)
+                self.existing_space_props = set(sp_props)
+                self.existing_sharpness_keys = set(sharp)
+                self._exact_query_set = {frozenset(q) for _, q in self.existing_queries}
+                return
 
         # Build property Lean head -> canonical property id table
         prop_head_to_id: dict[str, str] = dict(_OPEN_PROBLEMS_LEAN_ALIASES)
@@ -563,8 +597,8 @@ class ExistingOpenProblemsIndex:
                     self.existing_sharpness_keys.add(m_sh.group(1))
 
         definitions = list(_frontier_definitions(frontier_lean_path))
-        for module in MINED_SUPPLEMENTS:
-            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.parent.parent / f"{module}.lean"))
+        for path in supp_files:
+            definitions.extend(_parse_frontier_lean_defs(path))
         # Many statements mention the same few space types, so each type's property statements
         # are rendered once; and a head's pattern is compiled once, and tried only on a statement
         # that contains the head at all.
@@ -604,6 +638,15 @@ class ExistingOpenProblemsIndex:
         self._exact_query_set: set[frozenset[tuple[str, bool]]] = {
             frozenset(q) for _, q in self.existing_queries
         }
+        if cache_key is not None:
+            _EXISTING_INDEX_CACHE.clear()
+            _EXISTING_INDEX_CACHE[cache_key] = (
+                frozenset(self.existing_short_names),
+                frozenset(self.existing_full_names),
+                tuple(self.existing_queries),
+                frozenset(self.existing_space_props),
+                frozenset(self.existing_sharpness_keys),
+            )
 
     def query_already_covered(
         self,

@@ -843,6 +843,16 @@ pub fn python_space(c: char) -> bool {
     tbe_kernels::frontmatter::python_space(c)
 }
 
+/// Every Unicode scalar value for which [`python_space`] holds, in ascending order.
+#[pyfunction]
+pub fn python_spaces_all() -> Vec<u32> {
+    (0u32..0x110000)
+        .filter_map(char::from_u32)
+        .filter(|&c| tbe_kernels::frontmatter::python_space(c))
+        .map(|c| c as u32)
+        .collect()
+}
+
 /// A clause set prepared for `tbe_kernels::satproject`: the projections of its models onto some
 /// of its variables (`sparse_studies.enumerate_candidates`).
 #[pyclass(name = "Projector", module = "topology_by_example._query", frozen)]

@@ -29,7 +29,7 @@ import heapq
 import os
 import re
 from copy import deepcopy
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field, fields, replace
 from functools import cached_property
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -1057,15 +1057,63 @@ class Content:
             self.__dict__[name] = getattr(other, name)
 
     def scratch_copy(self) -> Content:
-        """An independent deep copy of the recorded content, with empty memo caches.
+        """An independent copy of the recorded content, with empty memo caches.
 
-        Every initialisable field is deep-copied; the caches derived from them (``_rows``,
+        Every initialisable container and mutable record container is copied so edits to either
+        content are isolated from the other; the caches derived from them (``_rows``,
         ``_induced`` and ``_derived_case_cache``) start empty on the copy and are recomputed on
-        demand. Edits to either content are isolated from the other. This is much cheaper than
-        ``deepcopy`` of a content whose rows have been computed.
+        demand. This is much cheaper than ``deepcopy`` of a content whose rows have been computed.
         """
-        recorded = {f.name: getattr(self, f.name) for f in fields(self) if f.init}
-        return type(self)(**deepcopy(recorded))
+        spaces = {
+            sid: replace(
+                sp,
+                cross_ids=dict(sp.cross_ids),
+                lean=dict(sp.lean) if sp.lean is not None else None,
+                values=dict(sp.values),
+                conditions=dict(sp.conditions),
+                results=dict(sp.results),
+                witness=dict(sp.witness),
+                witness_proofs=dict(sp.witness_proofs),
+            )
+            for sid, sp in self.spaces.items()
+        }
+        families = {
+            fid: replace(
+                fam,
+                conditions=dict(fam.conditions),
+                lean=dict(fam.lean) if fam.lean is not None else None,
+                values=dict(fam.values),
+                results=dict(fam.results),
+            )
+            for fid, fam in self.families.items()
+        }
+        highlights = Highlights(
+            themes=list(self.highlights.themes),
+            theorems=list(self.highlights.theorems),
+            monograph_highlights={k: list(v) for k, v in self.highlights.monograph_highlights.items()},
+        )
+        home = replace(self.home) if self.home is not None else None
+        return type(self)(
+            root=self.root,
+            properties=dict(self.properties),
+            operators=dict(self.operators),
+            axioms=dict(self.axioms),
+            spaces=spaces,
+            theorems=dict(self.theorems),
+            slices=dict(self.slices),
+            problems=list(self.problems),
+            conditions=dict(self.conditions),
+            open_problems=dict(self.open_problems),
+            consistency=list(self.consistency),
+            property_order=list(self.property_order),
+            property_groups=list(self.property_groups),
+            space_groups=list(self.space_groups),
+            highlights=highlights,
+            home=home,
+            families=families,
+            profile_families=dict(self.profile_families),
+            glossary=dict(self.glossary),
+        )
 
 
 

@@ -313,15 +313,17 @@ class _Bits:
     """Bit positions: for property i, 2i (true) and 2i+1 (false); then one per side condition."""
 
     def __init__(self, c: Content):
-        self.prop = {p: i for i, p in enumerate(c.properties)}
+        self.prop_names = tuple(c.properties)
+        self.prop = {p: i for i, p in enumerate(self.prop_names)}
         n = len(self.prop)
         self.cond = {cid: 2 * n + i for i, cid in enumerate(sorted(c.conditions))}
 
     def of(self, c: Content, subject: str, row: Row, min_status: str) -> int:
         out = 0
-        for p, d in row.derivations.items():
-            if p in self.prop and _good(d.status, min_status):
-                out |= 1 << (2 * self.prop[p] + (0 if d.value else 1))
+        min_rank = STATUS_RANK[min_status]
+        for i, kv in enumerate(row.known_each(self.prop_names)):
+            if kv is not None and STATUS_RANK[kv[1]] >= min_rank:
+                out |= 1 << (2 * i + (0 if kv[0] else 1))
         for cid, st in established_conditions(c, subject).items():
             if cid in self.cond and _good(st, min_status):
                 out |= 1 << self.cond[cid]
@@ -395,10 +397,16 @@ class _CandidateEvaluator:
         else:
             row = node.row
             conditions = established_conditions(self.c, row.subject)
-            supported = all(_good(d.status, self.min_status) for d in row.derivations.values())
-            supported &= all(_good(st, self.min_status) for st in conditions.values())
-            state = sum(1 << (2 * self.bits.prop[p] + (not d.value))
-                        for p, d in row.derivations.items() if p in self.bits.prop)
+            min_rank = STATUS_RANK[self.min_status]
+            supported = all(_good(st, self.min_status) for st in conditions.values())
+            state = 0
+            if supported:
+                for i, kv in enumerate(row.known_each(self.bits.prop_names)):
+                    if kv is not None:
+                        if STATUS_RANK[kv[1]] < min_rank:
+                            supported = False
+                            break
+                        state |= 1 << (2 * i + (0 if kv[0] else 1))
             res = (state, frozenset(conditions)) if supported else None
         self.inputs[node.expr] = res
         return res
@@ -1010,12 +1018,19 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
             has_bit[low.bit_length() - 1] |= sbit
             rem ^= low
 
-    level0 = []
-    for sid, sp in c.spaces.items():
+    from .content import prefetch_space_rows
+
+    valid_sids = []
+    for sid in c.spaces:
         try:
             validate_recipe(c, sid, axioms)
         except ConditionalRecipe:
             continue
+        valid_sids.append(sid)
+    if not axioms:
+        prefetch_space_rows(c, valid_sids)
+    level0 = []
+    for sid in valid_sids:
         row = space_row(c, sid, axioms)
         if row.contradictions:
             contradictions += [f"{sid}: {m}" for m in row.contradictions]
@@ -1024,7 +1039,7 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     for n in sorted(level0, key=lambda n: n.text):
         if admissible(n.bits):
             add(n)
-    ops = sorted((o for o in c.operators.values() if not o.stub and o.arity in (1, 2)), key=lambda o: o.id)
+    ops = sorted((o for o in c.operators.values() if not o.stub and o.arity in (1, 2)), key=lambda o: o.id) if max_depth > 0 else []
     sym = {o.id: o.arity == 2 and symmetric_operator(c, o.id, axioms) for o in ops}
     evaluations = 0
     levels = 0

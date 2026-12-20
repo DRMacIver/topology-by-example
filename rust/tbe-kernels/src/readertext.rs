@@ -37,39 +37,44 @@ fn entity(s: &str) -> Option<(char, usize)> {
 
 /// The visible text of the page's main content, without its scripts and its References
 /// sections: tags become spaces and character references their characters. None for a page
-/// without the main element. Single-pass scan with zero intermediate full-HTML copies.
+/// without the main element. Single-pass SIMD scan with zero intermediate full-HTML copies.
 pub fn reader_text(html: &str) -> Option<String> {
-    let after = &html[html.find(MAIN)? + MAIN.len()..];
-    let main = &after[..after.find("</main>").unwrap_or(after.len())];
+    let main_pos = memchr::memmem::find(html.as_bytes(), MAIN.as_bytes())?;
+    let after = &html[main_pos + MAIN.len()..];
+    let main = match memchr::memmem::find(after.as_bytes(), b"</main>") {
+        Some(end) => &after[..end],
+        None => after,
+    };
     let mut out = String::with_capacity(main.len() / 2);
     let mut rest = main;
-    while let Some(i) = rest.find(['<', '&']) {
+    while let Some(i) = memchr::memchr2(b'<', b'&', rest.as_bytes()) {
         out.push_str(&rest[..i]);
         rest = &rest[i..];
-        if rest.starts_with('<') {
-            if rest.starts_with("<script") {
-                if let Some(j) = rest[7..].find("</script>") {
+        if rest.as_bytes()[0] == b'<' {
+            let rb = rest.as_bytes();
+            if rb.starts_with(b"<script") {
+                if let Some(j) = memchr::memmem::find(&rb[7..], b"</script>") {
                     rest = &rest[7 + j + 9..];
                     continue;
                 }
-            } else if rest.starts_with("<noscript>") {
-                if let Some(j) = rest[10..].find("</noscript>") {
+            } else if rb.starts_with(b"<noscript>") {
+                if let Some(j) = memchr::memmem::find(&rb[10..], b"</noscript>") {
                     rest = &rest[10 + j + 11..];
                     continue;
                 }
-            } else if rest.starts_with("<section class=\"references\"") {
-                if let Some(j) = rest[27..].find("</section>") {
+            } else if rb.starts_with(b"<section class=\"references\"") {
+                if let Some(j) = memchr::memmem::find(&rb[27..], b"</section>") {
                     rest = &rest[27 + j + 10..];
                     continue;
                 }
-            } else if rest.starts_with("<div class=\"proof-refs\">") {
-                if let Some(j) = rest[24..].find("</div>") {
+            } else if rb.starts_with(b"<div class=\"proof-refs\">") {
+                if let Some(j) = memchr::memmem::find(&rb[24..], b"</div>") {
                     rest = &rest[24 + j + 6..];
                     continue;
                 }
             }
             // a tag: `<`, at least one character that is not `>`, then `>`
-            match rest[1..].find('>') {
+            match memchr::memchr(b'>', &rb[1..]) {
                 Some(j) if j > 0 => {
                     out.push(' ');
                     rest = &rest[j + 2..];
@@ -110,9 +115,10 @@ fn context(text: &str, start: usize, end: usize) -> String {
 /// A namespace of the library at the start of a word (`TopologyByExample.`, `Counterexamples.X`)
 /// or the Lean-only symbol `×ₗ`.
 fn rule(text: &str) -> Option<String> {
-    for (needle, upper_next) in [("TopologyByExample.", false), ("Counterexamples.", true)] {
+    let tb = text.as_bytes();
+    for (needle, upper_next) in [(b"TopologyByExample.".as_slice(), false), (b"Counterexamples.".as_slice(), true)] {
         let mut from = 0;
-        while let Some(i) = text[from..].find(needle) {
+        while let Some(i) = memchr::memmem::find(&tb[from..], needle) {
             let (at, end) = (from + i, from + i + needle.len());
             let boundary = text[..at].chars().next_back().is_none_or(|c| !(c.is_alphanumeric() || c == '_'));
             let next = !upper_next || text[end..].chars().next().is_some_and(|c| c.is_ascii_uppercase());
@@ -122,13 +128,13 @@ fn rule(text: &str) -> Option<String> {
             from = end;
         }
     }
-    text.find("×ₗ").map(|i| context(text, i, i + "×ₗ".len()))
+    memchr::memmem::find(tb, "×ₗ".as_bytes()).map(|i| context(text, i, i + "×ₗ".len()))
 }
 
 #[inline]
 fn has_ident_trigger(w: &str) -> bool {
     let b = w.as_bytes();
-    if b.contains(&b'.') {
+    if memchr::memchr(b'.', b).is_some() {
         return true;
     }
     for pair in b.windows(2) {
@@ -142,18 +148,49 @@ fn has_ident_trigger(w: &str) -> bool {
     false
 }
 
+#[inline]
+fn is_ascii_word_byte(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'\'')
+}
+
 fn findings_with_flag(html: &str, names: &FxHashSet<String>, all_triggered: bool) -> Option<Findings> {
+    let main_pos = memchr::memmem::find(html.as_bytes(), MAIN.as_bytes())?;
+    let after = &html[main_pos + MAIN.len()..];
     let text = reader_text(html)?;
-    let after = &html[html.find(MAIN)? + MAIN.len()..];
-    let mut found: Vec<String> = text
-        .split(|c| !word_char(c))
-        .map(|w| w.trim_matches('.'))
-        .filter(|w| !w.is_empty() && (!all_triggered || has_ident_trigger(w)) && names.contains(*w))
-        .map(str::to_string)
-        .collect();
+    let mut found: Vec<String> = Vec::new();
+    let tb = text.as_bytes();
+    if text.is_ascii() {
+        let mut i = 0;
+        while i < tb.len() {
+            while i < tb.len() && !is_ascii_word_byte(tb[i]) {
+                i += 1;
+            }
+            let start = i;
+            while i < tb.len() && is_ascii_word_byte(tb[i]) {
+                i += 1;
+            }
+            if i > start {
+                let w = text[start..i].trim_matches('.');
+                if !w.is_empty() && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
+                    found.push(w.to_string());
+                }
+            }
+        }
+    } else {
+        for raw in text.split(|c| !word_char(c)) {
+            let w = raw.trim_matches('.');
+            if !w.is_empty() && (!all_triggered || has_ident_trigger(w)) && names.contains(w) {
+                found.push(w.to_string());
+            }
+        }
+    }
     found.sort();
     found.dedup();
-    Some(Findings { code: after.contains("<code>"), rule: rule(&text), names: found })
+    Some(Findings {
+        code: memchr::memmem::find(after.as_bytes(), b"<code>").is_some(),
+        rule: rule(&text),
+        names: found,
+    })
 }
 
 /// What the page shows of Lean: None for a page without the main element.

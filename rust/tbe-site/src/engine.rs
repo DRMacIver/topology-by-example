@@ -4,27 +4,40 @@
 //! page shares: MathJax loading and the writing and scanning of the page.
 
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
+use std::time::UNIX_EPOCH;
 
 use minijinja::value::{Value, ValueKind};
 use minijinja::{Environment, Error, ErrorKind, UndefinedBehavior};
+use rustc_hash::FxHashMap;
 
 use tbe_kernels::htmlscan::Region;
 
 use crate::{Host, RenderError};
 
-/// markupsafe's escaping (`&<>"'`).
-pub fn escape_into(out: &mut String, s: &str) {
-    tbe_kernels::leanhl::escape_into(out, s)
+type TemplateSig = Vec<(String, u64, u128)>;
+
+fn scan_templates(root: &Path, cur: &Path, out: &mut Vec<(String, PathBuf, u64, u128)>) {
+    let Ok(rd) = std::fs::read_dir(cur) else { return };
+    for entry in rd.flatten() {
+        let path = entry.path();
+        let Ok(meta) = entry.metadata() else { continue };
+        if meta.is_dir() {
+            scan_templates(root, &path, out);
+        } else if meta.is_file() {
+            let Ok(rel) = path.strip_prefix(root) else { continue };
+            let name = rel.to_string_lossy().replace('\\', "/");
+            let mtime = meta
+                .modified()
+                .ok()
+                .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+                .map_or(0, |d| d.as_nanos());
+            out.push((name, path, meta.len(), mtime));
+        }
+    }
 }
 
-pub fn escape(s: &str) -> String {
-    let mut out = String::with_capacity(s.len() + 8);
-    escape_into(&mut out, s);
-    out
-}
-
-/// The environment for the templates in `dir`.
-pub fn environment(dir: PathBuf) -> Environment<'static> {
+fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) -> Environment<'static> {
     let mut env = Environment::new();
     env.set_syntax(
         minijinja::syntax::SyntaxConfig::builder()
@@ -35,6 +48,11 @@ pub fn environment(dir: PathBuf) -> Environment<'static> {
     );
     env.set_undefined_behavior(UndefinedBehavior::Strict);
     env.set_unknown_method_callback(minijinja_contrib::pycompat::unknown_method_callback);
+    for (name, path, _, _) in files {
+        if let Ok(src) = std::fs::read_to_string(path) {
+            let _ = env.add_template_owned(name.clone(), src);
+        }
+    }
     env.set_loader(move |name| {
         let p = dir.join(name);
         match std::fs::read_to_string(&p) {
@@ -105,6 +123,44 @@ pub fn environment(dir: PathBuf) -> Environment<'static> {
         }
         done
     });
+    env
+}
+
+/// markupsafe's escaping (`&<>"'`).
+pub fn escape_into(out: &mut String, s: &str) {
+    tbe_kernels::leanhl::escape_into(out, s)
+}
+
+pub fn escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 8);
+    escape_into(&mut out, s);
+    out
+}
+
+/// The environment for the templates in `dir` (reusing the pre-parsed template cache when
+/// `dir`'s files have not changed).
+pub fn environment(dir: PathBuf) -> Environment<'static> {
+    static CACHE: OnceLock<Mutex<FxHashMap<PathBuf, (TemplateSig, Environment<'static>)>>> =
+        OnceLock::new();
+    let mut files = Vec::new();
+    scan_templates(&dir, &dir, &mut files);
+    files.sort_by(|a, b| a.0.cmp(&b.0));
+    let sig: TemplateSig = files.iter().map(|(n, _, sz, mt)| (n.clone(), *sz, *mt)).collect();
+    let cache = CACHE.get_or_init(|| Mutex::new(FxHashMap::default()));
+    if let Ok(guard) = cache.lock() {
+        if let Some((cached_sig, cached_env)) = guard.get(&dir) {
+            if *cached_sig == sig {
+                return cached_env.clone();
+            }
+        }
+    }
+    let env = build_base_environment(dir.clone(), &files);
+    if let Ok(mut guard) = cache.lock() {
+        if guard.len() > 16 {
+            guard.clear();
+        }
+        guard.insert(dir, (sig, env.clone()));
+    }
     env
 }
 

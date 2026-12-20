@@ -328,6 +328,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::copy_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::python_spaces_all, m)?)?;
     m.add_class::<kernels::PyProjector>()?;
     m.add_class::<kernels::PyModelCounter>()?;
     m.add_function(wrap_pyfunction!(kernels::count_models, m)?)?;

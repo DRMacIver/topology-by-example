@@ -390,24 +390,31 @@ def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False)
     out = out.resolve()
     # by strings: ``pathlib`` takes seconds over the pages of the real site
     root = str(out)
-    html_names: list[str] = []
+    html_entries: list[tuple[str, bool]] = []
     css_names: list[str] = []
-    for d, _, files in os.walk(root):
-        for f in files:
-            if f.endswith(".html"):
-                html_names.append(os.path.join(d, f))
-            elif resources and f.endswith(".css"):
-                css_names.append(os.path.join(d, f))
-    html_names.sort(key=lambda name: name.split(os.sep))  # the order of the paths
+    stack = [root]
+    while stack:
+        d = stack.pop()
+        with os.scandir(d) as it:
+            for entry in it:
+                name = entry.name
+                if entry.is_dir(follow_symlinks=False):
+                    stack.append(entry.path)
+                elif name.endswith(".html"):
+                    html_entries.append((entry.path, entry.is_symlink()))
+                elif resources and name.endswith(".css"):
+                    css_names.append(entry.path)
+    html_entries.sort(key=lambda item: item[0].split(os.sep))  # the order of the paths
     prefix_len = len(root) + 1
     parsed = []
-    for name in html_names:
+    pages: dict[Path, PageScan] = {}
+    for name, is_link in html_entries:
         rel_key = name[prefix_len:] if os.sep == "/" else name[prefix_len:].replace(os.sep, "/")
         scan = scans.get(rel_key)
         p = Path(name)
-        parsed.append((p, name, scan if scan is not None else scan_page(p, resources)))
-    # (the output is resolved and the walk follows no link: only a linked file is elsewhere)
-    pages = {(p.resolve() if os.path.islink(name) else p): page for p, name, page in parsed}
+        page = scan if scan is not None else scan_page(p, resources)
+        parsed.append((p, name, page))
+        pages[p.resolve() if is_link else p] = page
     problems = _check_site(out, pages)
     if not resources:
         return CheckResult(problems, None, len(pages))

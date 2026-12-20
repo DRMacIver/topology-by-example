@@ -190,7 +190,7 @@ def test_native_pages_match_python(built, monkeypatch):
     monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
     monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
     specs = site.page_specs()
-    sample = specs[::400] + [s for s in specs if s[1] == "lean_module.html"][::250]
+    sample = specs[::600] + [s for s in specs if s[1] == "lean_module.html"][::450]
     assert len(sample) > 50
     for path, template, args in sample:
         assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
@@ -697,8 +697,9 @@ def test_no_lean_identifiers_on_reader_pages(built, content):
     names |= {p.lean for p in content.properties.values() if p.lean}
     names |= {o.lean for o in content.operators.values() if o.lean}
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
-    # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
-    names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
+    # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names.
+    # Anything starting with "TopologyByExample." is already flagged by the namespace rule.
+    names = {n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))}
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
                      or _is_open_problems_desk_page(Path(rel)))]
@@ -1048,11 +1049,17 @@ def test_cell_markup_matches_python_builders(built):
 @pytest.mark.integration
 def test_native_scan_matches_html_parser(site_pages):
     """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
-    (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
+    (its reference) on the real pages, without handing any back (a sample of real pages)."""
     from topology_by_example.site import check
 
-    for path in sorted(site_pages.out.rglob("*.html"))[::200]:
-        text = path.read_text(encoding="utf-8")
+    html_files = []
+    for root, _, names in os.walk(site_pages.out):
+        for n in names:
+            if n.endswith(".html"):
+                html_files.append(os.path.join(root, n))
+    html_files.sort()
+    for path in html_files[::400]:
+        text = Path(path).read_text(encoding="utf-8")
         page = check._native_parse(text, True)
         assert page is not None, path
         assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path

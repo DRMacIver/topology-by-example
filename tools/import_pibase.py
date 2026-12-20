@@ -122,9 +122,12 @@ def comment_lines(front: list[str]) -> list[str]:
     return out
 
 
+_BASE_LOADER = getattr(yaml, "CBaseLoader", yaml.BaseLoader)
+
+
 def load_front(front: list[str], where: str) -> dict:
     try:
-        data = yaml.load("\n".join(front), Loader=yaml.BaseLoader)  # noqa: S506 - BaseLoader builds no objects
+        data = yaml.load("\n".join(front), Loader=_BASE_LOADER)  # noqa: S506 - BaseLoader builds no objects
     except yaml.YAMLError as exc:
         raise ImportError_(f"{where}: invalid front matter: {exc}") from exc
     if data is None:

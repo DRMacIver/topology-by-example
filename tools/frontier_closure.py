@@ -142,6 +142,8 @@ def compile_engine(
     n_props: int,
     max_clause_words: int = 64,
     cache_dir: Path | None = None,
+    *,
+    opt_level: str = "-O3",
 ) -> Path:
     """Compile ``frontier_closure_engine.c`` for ``n_props`` into ``cache_dir`` (cached by hash)."""
     if cache_dir is None:
@@ -149,12 +151,13 @@ def compile_engine(
     cache_dir.mkdir(parents=True, exist_ok=True)
     src_hash = hashlib.sha256(ENGINE_SRC.read_bytes()).hexdigest()[:10]
     cw = max(64, max_clause_words)
-    bin_path = cache_dir / f"frontier_closure_engine_p{n_props}_c{cw}_{src_hash}"
+    opt_tag = opt_level.lstrip("-")
+    bin_path = cache_dir / f"frontier_closure_engine_p{n_props}_c{cw}_{opt_tag}_{src_hash}"
     if bin_path.exists():
         return bin_path
     cc = os.environ.get("CC", "cc")
     cmd = [
-        cc, "-O3", "-Wall", "-Wextra",
+        cc, opt_level, "-Wall", "-Wextra",
         f"-DN_PROPS={n_props}",
         f"-DMAX_CLAUSE_WORDS={cw}",
         "-pthread",
