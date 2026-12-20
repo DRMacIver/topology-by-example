@@ -10,6 +10,7 @@
 pub use minijinja;
 pub use minijinja_contrib;
 
+pub mod cells;
 pub mod engine;
 pub mod lean;
 pub mod mathtext;

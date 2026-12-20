@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 from markupsafe import Markup, escape
 
+from .. import _query
 from .render import notation_text
 
 if TYPE_CHECKING:
@@ -180,7 +181,10 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
                   "examples": _example_pieces(site, sid, root, occurring)} for sid, occurring in uses["witnessed"]]
 
     derived = None
-    if uses["derived"]:
+    cells = cell_table(site)
+    if cells is not None:
+        derived = cells.derived(rid, root)
+    elif uses["derived"]:
         ids = []
         for cell in uses["derived"]:
             s, p, value = cell.space, cell.property, cell.value == "true"
@@ -270,12 +274,123 @@ def _proof_references(site: Site, rec: Any, root: str) -> str:
     return f'<div class="proof-refs"><p class="refs-label">References</p>\n<ul class="refs">{items}</ul></div>\n'
 
 
+# ----- the native cell table (``tbe_site::cells``), and what it asks of the builder
+
+#: Whether the parts of the pages that have an item for every cell (the rows, facts and proof
+#: sections of a space; a property's value on every space; the values a theorem gives) are made
+#: by the native cell table, where the pages are rendered natively. The builders of this module
+#: (:class:`_SpaceCells`, :func:`_column_rows`, :func:`_fact_spaces`, the ``derived`` of
+#: :func:`theorem_view`) are its reference: ``tests/test_native_site.py`` compares them.
+NATIVE_CELLS = hasattr(_query, "CellTable")
+
+
+def _step_head(site: Site, tid: str, root: str) -> str:
+    """The start of the last step of a derived value: its theorem, before the premises."""
+    t = site.c.theorems[tid]
+    return (f'      <p class="how">Follows from the theorem “{site.link("theorem", t.id, root)}”'
+            f'{site.draft_html(t.status)}, applied to:</p>\n      <ul class="premises">\n')
+
+
+def _asked(site: Site, problem: str, root: str) -> str:
+    """How an open value that a recorded problem asks is known."""
+    return f'      <p class="how">An open question, asked in “{site.link("problem", problem, root)}”.</p>\n'
+
+
+def _conditions(site: Site, cell: Any, root: str, drafts: bool) -> Any:
+    """The side conditions the last step of a derived value needs, as items among its premises:
+    for each, what the item is made from and a function that makes it."""
+    sid = cell.space
+    for subj, cid in site.step_conditions(cell):
+        how = ("proved directly" if site.condition_recorded(subj, cid)
+               else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
+        status = site.condition_status(subj, cid) if drafts else "lean"
+
+        def make(subj: str = subj, cid: str = cid, how: str = how, status: Any = status) -> str:
+            who = "this space" if subj == sid else site.arg_subject_link(subj, root)
+            return (f'        <li>{site.condition_html(subj, cid, who)} '
+                    f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
+
+        yield ("condition", None if subj == sid else subj, cid, root, how, status != "lean"), make
+
+
+#: what the cell table asks for the first time a page needs it, by the kind of slot
+#: (``tbe_site::cells``): the arguments are the ids the slot is about, its truth value, the root
+_SLOTS: tuple[Any, ...] = (
+    lambda site, p, _, flag, root: site.name("property", p),  # PROP_NAME
+    lambda site, p, _, flag, root: site.predicate(p, flag, subject="this space"),  # PRED_THIS
+    lambda site, p, _, flag, root: site.predicate(p, flag, subject=""),  # PRED_BARE
+    lambda site, p, _, flag, root: escape(site.predicate(p, flag, subject="it")),  # PRED_IT
+    lambda site, s, _, flag, root: site.name("space", s),  # SPACE_NAME
+    lambda site, s, _, flag, root: escape(site.filter_text("space", s)),  # SPACE_FILTER
+    lambda site, p, _, flag, root: site.link("property", p, root),  # PROP_LINK
+    lambda site, p, _, flag, root: site.predicate(p, True, subject="it", root=root),  # PRED_IT_LINKED
+    lambda site, p, _, flag, root: site.predicate(p, flag, root=root, initial=True),  # PRED_INITIAL
+    lambda site, s, _, flag, root: site.link("space", s, root),  # SPACE_LINK
+    lambda site, s, _, flag, root: escape(root + site.href("space", s, "p-")),  # SPACE_PROOFS
+    lambda site, s, _, flag, root: site.arg_subject_link(s, root),  # ARG_LINK
+    lambda site, t, _, flag, root: _step_head(site, t, root),  # STEP_HEAD
+    lambda site, s, p, flag, root: _asked(site, site.cell[(s, p)].problem, root),  # ASKED
+    lambda site, s, p, flag, root: "".join([make() for _, make in  # CONDITIONS
+                                            _conditions(site, site.cell[(s, p)], root, bool(site.drafts))]),
+)
+
+
+class _CellHost:
+    """What the native cell table asks of the builder (``rust/tbe-query-py/src/site_cells.rs``),
+    where a view is made: the model's words, each the first time a page needs it."""
+
+    def __init__(self, site: Site) -> None:
+        self.site = site
+
+    def supply(self, kind: int, a: str, b: str, flag: bool, root: str) -> str:
+        return str(_SLOTS[kind](self.site, a, b, flag, root))
+
+    def reason(self, sid: str, pid: str) -> tuple[str, str]:
+        """Why a derived value holds: inside a sentence, and with a capital."""
+        from .build import _cap_html
+
+        r = self.site.reason(self.site.cell[(sid, pid)])
+        return str(r), str(_cap_html(r))
+
+
+def cell_table(site: Site) -> Any:
+    """The native cell table of this process's build (``_query.CellTable``): the cells, read
+    once, of which it makes the markup that has an item for every cell. None where the pages are
+    not rendered natively (the builders of this module make that markup then)."""
+    if not (NATIVE_CELLS and site.is_view_page("space.html")):
+        return None
+    table = site.__dict__.get("_cell_table")
+    if table is None:
+        from types import SimpleNamespace as Stand
+
+        c, full = site.c, site.full
+        theorems = {tid: (t.kind != "transfer" and all(role in (None, "result") for role, _ in t.conditions))
+                    + 2 * bool(t.conditions) for tid, t in full.theorems.items()}
+        # how a value that has no reason is known, in the order of ``tbe_site::cells::HOW_*``
+        asserted, family = Stand(asserted=True, family=None), Stand(asserted=True, family="x")
+        fixed = [Stand(value="independent", derivation=None, explained=False),
+                 Stand(value="true", derivation=family, explained=False),
+                 Stand(value="true", derivation=asserted, explained=False),
+                 Stand(value="unknown", derivation=None, explained=True),
+                 Stand(value="unknown", derivation=None, explained=False)]
+        table = site.__dict__["_cell_table"] = _query.CellTable(
+            [(sid, sp.family is not None) for sid, sp in c.spaces.items()],
+            list(site.property_order) + list(c.secondary_properties),
+            len(site.property_order), list(site.space_order), site.cell, site.listed_facts, site.shown_facts,
+            theorems, [str(site.value_html(v)) for v in ("true", "false", "independent", "unknown")],
+            str(site.draft_html(None)), str(site.witness_only_html(Stand(witness_only=True))),
+            [(str(site.how_text(x)), str(site.how_text(x, True))) for x in fixed], bool(site.drafts),
+            _CellHost(site))
+    return table
+
+
 class _SpaceCells:
     """The parts of a space's page that have an item for every property: the rows of the table of
     its properties, its facts and the sections of its proofs, as the numbers of strings of the
     view strings. A string is known by everything it is made from, so that the pages of the
     spaces share them (a row "compact: true, because it is finite" is one string, whichever the
-    space)."""
+    space). The reference of the native cell table (:func:`cell_table`), which makes the same
+    markup of the cells themselves but for the parts of a section that :meth:`own` gives."""
 
     def __init__(self, site: Site, sid: str, root: str) -> None:
         self.site, self.sid, self.root = site, sid, root
@@ -378,20 +493,12 @@ class _SpaceCells:
         key = ("step", d.theorem, root)
         n = get(key)
         if n is None:
-            t = site.c.theorems[d.theorem]
-            n = add(key, f'      <p class="how">Follows from the theorem “{site.link("theorem", t.id, root)}”'
-                         f'{site.draft_html(t.status)}, applied to:</p>\n      <ul class="premises">\n')
+            n = add(key, _step_head(site, d.theorem, root))
         ids.append(n)
-        for subj, cid in site.step_conditions(cell):
-            how = ("proved directly" if site.condition_recorded(subj, cid)
-                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
-            status = site.condition_status(subj, cid) if drafts else "lean"
-            key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
+        for key, make in _conditions(site, cell, root, drafts):
             n = get(key)
             if n is None:
-                who = "this space" if subj == sid else site.arg_subject_link(subj, root)
-                n = add(key, f'        <li>{site.condition_html(subj, cid, who)} '
-                             f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
+                n = add(key, make())
             ids.append(n)
         for subj, q, val in dict.fromkeys(d.premises):
             pc = cells[(subj, q)]
@@ -440,7 +547,6 @@ class _SpaceCells:
         each fact shown."""
         site, sid, root, sp = self.site, self.sid, self.root, self.sp
         values = sp.values
-        shift = 3 if self.member else 2
         get, add = self.table.numbers.get, self.table.add
         closed, known, unknown = (
             self.table.number(("end", x), lambda x=x: x)
@@ -456,35 +562,63 @@ class _SpaceCells:
                 self._step(cell, ids)
                 ids.append(closed)
                 continue
-            if (cell.value == "independent" and v) or cell.cases:
-                ids.append(self._cases(cell, v))
+            how = self._how(cell, v)
+            if how is not None:
+                ids.append(how)
             elif d is None:
                 key = ("unknown", cell.problem if cell.explained else None, root)
                 n = get(key)
                 if n is None:
-                    n = add(key, '      <p class="how">' + (
-                        f'An open question, asked in “{site.link("problem", cell.problem, root)}”.' if cell.explained
-                        else "Currently unknown here. No verified value is recorded.") + "</p>\n")
+                    n = add(key, _asked(site, cell.problem, root) if cell.explained else
+                            '      <p class="how">Currently unknown here. No verified value is recorded.</p>\n')
                 ids.append(n)
-            elif d.asserted:
-                lean = (f' {site.see_lean("value", f"{sid}/{p}", root)}' if site.lean_href("value", f"{sid}/{p}", root)
-                        else "")
-                if d.family:
-                    fv = site.family_of_value(d.family)
-                    when = f" when {site.when_html(fv.family, fv.when)}" if fv.when else ""
-                    target = site.href("family", fv.family, site.family_value_anchor(fv.id))
-                    ids.append(f'      <p class="how">Proved for every space of the family{when}: '
-                               f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
-                else:
-                    ids.append(f'      <p class="how">{escape(site.how_word(cell))} for this space.{lean}</p>\n')
             else:
                 self._step(cell, ids)
                 ids.append("      </ul>\n")
             if v:
-                ids.append(f'      <div class="prose">{site.body(v.body, v.path, root, shift=shift)}</div>\n'
-                           f'      {_proof_references(site, v, root)}\n')
+                ids.append(self._recorded(v))
             ids.append(known if cell.value != "unknown" else unknown)
         return Pieces(self.table, ids)
+
+    def _how(self, cell: Any, v: Any) -> str | None:
+        """How a value with cases, or one proved directly, is known: the part of its section
+        that is the page's own. None for any other value."""
+        site, sid, root, p = self.site, self.sid, self.root, cell.property
+        d = cell.derivation
+        if (cell.value == "independent" and v) or cell.cases:
+            return self._cases(cell, v)
+        if d is None or not d.asserted:
+            return None
+        lean = (f' {site.see_lean("value", f"{sid}/{p}", root)}' if site.lean_href("value", f"{sid}/{p}", root)
+                else "")
+        if d.family:
+            fv = site.family_of_value(d.family)
+            when = f" when {site.when_html(fv.family, fv.when)}" if fv.when else ""
+            target = site.href("family", fv.family, site.family_value_anchor(fv.id))
+            return (f'      <p class="how">Proved for every space of the family{when}: '
+                    f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
+        return f'      <p class="how">{escape(site.how_word(cell))} for this space.{lean}</p>\n'
+
+    def _recorded(self, v: Any) -> str:
+        """The recorded proof of a value, with its references."""
+        site, root = self.site, self.root
+        return (f'      <div class="prose">{site.body(v.body, v.path, root, shift=3 if self.member else 2)}</div>\n'
+                f'      {_proof_references(site, v, root)}\n')
+
+    def own(self, table: Any) -> list[tuple[int, str | None, str | None]]:
+        """What the native cell table does not make of the sections of the space's proofs: for
+        each section that has any, its place, how its value is known (:meth:`_how`) and its
+        recorded proof, made in the order of the page (a proof records the links of its prose
+        that lead nowhere)."""
+        cells, values = self.site.cell, self.sp.values
+        out = []
+        for place, p in table.own_sections(self.sid, list(values)):
+            v = values.get(p)
+            how = self._how(cells[(self.sid, p)], v)
+            body = self._recorded(v) if v else None
+            if how is not None or body is not None:
+                out.append((place, how, body))
+        return out
 
 
 def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> dict[str, Any]:
@@ -540,11 +674,12 @@ def space_view(site: Site, sid: str, root: str) -> dict[str, Any]:
     view["contrast"] = ([[site.space_subject_link(o, root), pred] for o, pred in site.member_contrast(sid, root)]
                         if member else [])
     view["legend"] = _legend(site, general, member, len(site.members(sp.family)) if member else 2, root)
-    view["rows"] = cells.rows()
+    table = cell_table(site)
+    view["rows"] = cells.rows() if table is None else table.rows(sid, root)
     view["body"] = site.body(sp.body, sp.path, root, shift=(1 if member else 0))
     view["cardinals"] = _cardinals_view(site, sid, root, member, a) if site.cardinals else None
     facts = site.listed_facts[sid]
-    view["facts"] = cells.facts(facts) if facts else None
+    view["facts"] = (cells.facts(facts) if table is None else table.facts(sid, root)) if facts else None
     view["chars"] = [
         Markup(f'{sentence} ({link("theorem", tid, root, text="theorem")}'
                + (f'; {site.see_lean("theorem", tid, root)}' if site.lean_href("theorem", tid, root) else "") + ")")
@@ -562,7 +697,7 @@ def space_view(site: Site, sid: str, root: str) -> dict[str, Any]:
             "references": Markup(_proof_references(site, r, root)),
         })
     view["results"] = results
-    view["proofs"] = cells.proofs()
+    view["proofs"] = cells.proofs() if table is None else table.proofs(sid, root, cells.own(table))
     uses = site.space_uses(sid)
     view["uses"] = None
     if uses["slices"] or uses["built"] or uses["examples"]:
@@ -797,10 +932,15 @@ def property_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         }
     if p.main:
         view["filter"] = _held(site, ("filter", "col-table", root), lambda: general.filter_box("col-table", "spaces"))
-        view["rows"] = _column_rows(site, rid, root)
+        table = cell_table(site)
+        view["rows"] = _column_rows(site, rid, root) if table is None else table.column(rid, root)
         view["slices"] = [link("slice", s.id, root) for s in site.slices_with_property(rid)]
     else:
-        has, lacks = _fact_spaces(site, rid, root, True), _fact_spaces(site, rid, root, False)
+        table = cell_table(site)
+        if table is None:
+            has, lacks = _fact_spaces(site, rid, root, True), _fact_spaces(site, rid, root, False)
+        else:
+            has, lacks = table.fact_spaces(rid, True, root), table.fact_spaces(rid, False, root)
         view["has"], view["lacks"] = has, lacks
         view["has_predicate"] = site.predicate(rid, True, form="plural") if has is not None else None
         view["lacks_predicate"] = site.predicate(rid, False, form="plural") if lacks is not None else None

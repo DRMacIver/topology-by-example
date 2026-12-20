@@ -9,7 +9,9 @@ Pygments, the TeX lint and unusual character references. Three kinds of page:
   threads, written and scanned as they are rendered (``tests/test_site_data.py`` compares them
   with the pages Jinja renders);
 - the pages whose templates read only a view (:data:`VIEW_TEMPLATES`, :func:`start_view_pages`):
-  plain data, converted once to the renderer's own values, rendered in threads likewise;
+  plain data, converted once to the renderer's own values, rendered in threads likewise (what
+  has an item for every cell is markup of the native cell table, ``views.cell_table``, which the
+  renderer writes where the page prints it);
 - every other page (:func:`live_html`): its template reads the builder itself, so the renderer
   asks Python for each attribute, item and call as Jinja would, in the thread that asks for the
   page; and the macros the makers of views call (:class:`Macros`).

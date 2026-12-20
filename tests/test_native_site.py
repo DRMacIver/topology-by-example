@@ -360,6 +360,89 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
             assert (out / page).read_bytes() == (res.out / page).read_bytes(), page
 
 
+def _assert_cell_markup_matches(site, spaces, properties, theorems):
+    """The native cell table's markup of the given records' pages is what the builders of
+    ``views.py`` (its reference) join; returns how many parts were compared."""
+    from topology_by_example.site import views
+
+    table = views.cell_table(site)
+    assert table is not None
+    root = "../"
+    compared = 0
+    for sid in spaces:
+        cells = views._SpaceCells(site, sid, root)
+        assert table.rows(sid, root).__html__() == cells.rows().__html__(), sid
+        facts = site.listed_facts[sid]
+        assert table.facts(sid, root).__html__() == (cells.facts(facts).__html__() if facts else ""), sid
+        assert table.proofs(sid, root, cells.own(table)).__html__() == cells.proofs().__html__(), sid
+        compared += 3
+    for pid in properties:
+        if site.c.properties[pid].main:
+            assert table.column(pid, root).__html__() == views._column_rows(site, pid, root).__html__(), pid
+            compared += 1
+        else:
+            for value in (True, False):
+                got, want = table.fact_spaces(pid, value, root), views._fact_spaces(site, pid, root, value)
+                assert (got is None) == (want is None), (pid, value)
+                assert got is None or got.__html__() == want.__html__(), (pid, value)
+                compared += got is not None
+    reference = site.derived_uses_html  # (the list as the template made it before the views)
+    for tid in theorems:
+        got, cells = table.derived(tid, root), site.theorem_uses(tid)["derived"]
+        assert (got is None) == (not cells), tid
+        assert got is None or got.__html__() == str(reference(cells, root)), tid
+        compared += got is not None
+    return compared
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_cell_markup_matches_python_builders(tmp_path, drafts):
+    """The parts of the pages that have an item for every cell (a space's rows, facts and proof
+    sections; a property's value on every space; the values a theorem gives), as the native cell
+    table makes them, are what the Python builders make: on the fixtures, for every record."""
+    import shutil
+    from pathlib import Path
+
+    import study_fixtures
+    from big_fixture import make_big_content
+
+    from topology_by_example.content import load_content
+    from topology_by_example.site import SiteConfig, views
+    from topology_by_example.site.build import Site, Sources
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    big = tmp_path / "content"
+    make_big_content(big, spaces=24, properties=10, theorems=40)
+    fixture = Path(__file__).parent / "fixtures" / "content"
+    conditional = tmp_path / "conditional-content"
+    shutil.copytree(fixture, conditional)
+    study_fixtures.conditional_study(conditional)
+    compared = 0
+    for name, content in (("fixture", fixture), ("big", big), ("conditional", conditional)):
+        site = Site(load_content(content), tmp_path / name, SiteConfig(drafts=drafts), Sources())
+        compared += _assert_cell_markup_matches(site, site.c.spaces, site.c.properties, site.c.theorems)
+    assert compared > (60 if drafts else 20)
+
+
+@pytest.mark.integration
+def test_cell_markup_matches_python_builders_on_real_spaces(tmp_path, real_content):
+    """The same on the real content: a sample of its spaces (members of families among them), of
+    its properties and of its theorems."""
+    from topology_by_example.site import SiteConfig, views
+    from topology_by_example.site.build import Site, load_sources
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    site = Site(real_content, tmp_path / "site", SiteConfig(strict=True), load_sources())
+    c = site.c
+    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
+    properties = list(c.properties)[::9]
+    theorems = list(c.theorems)[::25]
+    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), properties, theorems) > 300
+
+
 def test_live_values_are_pythons():
     """A template that reads the builder itself reads Python's objects as Jinja does: attributes
     before items (items first for a dictionary), methods and keyword arguments, markup kept,

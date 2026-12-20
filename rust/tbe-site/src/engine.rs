@@ -91,6 +91,12 @@ pub fn format_value(out: &mut String, value: &Value) -> Result<(), Error> {
                 // markup, joined here
                 pieces.write(out);
                 Ok(())
+            } else if let Some(markup) = value.downcast_object_ref::<crate::cells::Markup>() {
+                // markup made of the build's cell table, written here
+                markup
+                    .table
+                    .write(&markup.spec, markup.root, out)
+                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
             } else {
                 Err(Error::new(
                     ErrorKind::InvalidOperation,

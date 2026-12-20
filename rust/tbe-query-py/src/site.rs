@@ -295,6 +295,10 @@ impl ViewTypes<'_> {
             }
             return Ok(Value::from(items));
         }
+        if let Ok(m) = x.cast_exact::<crate::site_cells::PyCellMarkup>() {
+            // markup the renderer makes of the build's cell table where the page prints it
+            return Ok(m.borrow().value.clone());
+        }
         if x.is_instance(&self.markup)? {
             let s = x.cast::<PyString>()?;
             return Ok(Value::from_safe_string(self.string(s)?.to_owned()));

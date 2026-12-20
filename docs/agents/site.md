@@ -104,8 +104,9 @@ append, as in the serial build.
   the template against it, and add it to `VIEW_TEMPLATES`. A long list of a view, whose items
   are few strings in many arrangements (the examples and values on a theorem's page; the
   table rows, facts and proof sections of a space's page; a property's value on every space;
-  the items of a list of theorems), is a
-  `views.Pieces`: numbers of strings of the build's `StringTable` (`site.view_strings`), which
+  the items of a list of theorems), is a `views.Pieces` or, where it has an item for every
+  cell, markup of the cell table (below). A
+  `views.Pieces` is numbers of strings of the build's `StringTable` (`site.view_strings`), which
   the renderer holds a copy of and joins itself, so the list crosses to Rust as numbers (a
   string among the numbers is the page's own: a recorded proof among the shared sections). A
   string is known in the table by everything it is made from, so a key must name every input
@@ -126,6 +127,37 @@ append, as in the serial build.
   as a `pages::ViewMap`, whose keys' texts are kept once; a `views.Pieces` as a `pages::Pieces`,
   joined where the page prints it), in the thread that made them; about a third of a second for
   the twenty thousand pages, where JSON written and read again took well over a second.
+
+- *The cell table.* The parts of the view pages that have an item for every value of a property
+  on a space (about 240,000 proof sections on the pages of the spaces alone) are not made in
+  Python at all. `views.cell_table` hands the extension, once for each rendering process, the
+  cells themselves (`_query.CellTable`, `rust/tbe-query-py/src/site_cells.rs`, which reads the
+  builder's `Cell`s: value, status, whether explained, shown for the example only or with cases,
+  the theorem and premises of a derived value's last step; the spaces with their family flags and
+  the order of the lists; the properties of the tables and the others; the facts each space lists
+  and shows; for each theorem whether it has side conditions), and a view holds a
+  `_query.CellMarkup`: "the rows of space N", "its facts", "its proof sections", "the column of
+  property P", "the spaces with fact P", "the values theorem T gives". `tbe_site::cells` writes
+  the markup where the page prints it, in the renderer's threads (`Table::write`; Jinja prints the
+  same through `__html__`). Whatever is made of the model's words is a *slot*, a string Python
+  supplies the first time any page needs it (`views._SLOTS`, asked through `views._CellHost`
+  where the view is made, so with the interpreter and in the order of the pages: a property's
+  name, link and predicate phrases, a space's name, link and where its proofs are, a theorem's
+  step heading, the side conditions of a step, the question an open value is asked in), and so
+  is the reason of each derived value (`Site.reason`), asked once for each step that reads the
+  same for every space (`Table::reason_key`: the theorem and premises, as `Site._reason_of`
+  remembers them) and otherwise once for each cell. A section's parts that only Python can
+  write stay Python's and travel in the view (`_SpaceCells.own`: the cases of an independent or
+  conditional value, the sentence of a value proved directly with its Lean link, a recorded
+  proof with its references; about 16,000 of the sections, made in the order of the page since a
+  proof's prose records the links that lead nowhere). The Python builders (`_SpaceCells`,
+  `_column_rows`, `_fact_spaces`, the `derived` of `theorem_view`, with `Pieces`) are the
+  reference and what a build without the native view pages uses:
+  `tests/test_native_site.py::test_cell_markup_matches_python_builders` compares the two on every
+  record of the fixtures (and `..._on_real_spaces` on a sample of the real content), and
+  `test_view_pages_match_jinja` the whole sites. To change that markup, change both. A new kind
+  of slot is a constant of `tbe_site::cells`, an entry of `views._SLOTS` at its number and, if
+  it is not about a property, a line of `PyCellTable::markup`, which names what it is about.
 
 - *Pages that read the builder.* Every other template but a Lean module's (the monographs with
   the study macros of `_macros.html`, the lists, the front page, the grid, the journal, the
@@ -152,7 +184,19 @@ append, as in the serial build.
   template of either kind must stay within what Jinja and MiniJinja both accept; one that is
   hot is better moved to a view, which renders in the renderer's threads.
 
-  What making the views costs is mostly the model's last work. The derivations of the
+  What making the views costs is mostly the model's last work (measured 2026-12-20, real
+  content, one thread, `time.process_time` of `args()` by template, to a fifth either way on a
+  shared machine: 8.1 s, of which the pages of the spaces 2.4 s, the theorems 1.9 s, the
+  properties 1.0 s, the catalogue's problems 1.0 s, the families 0.7 s; before the cell table
+  10.5 s, with 3.8, 2.3 and 1.4 s for the first three). What is left is not a function of the
+  cells: the Markdown bodies and the resolution of their links (`Site.body`: 2.6 s, of which
+  the recorded proofs on the pages of the spaces 0.9 s), the wording of the reasons
+  (`Site._reason`, 30,000 distinct ones, 0.6 s: the grammar of `clauses_html` over the recorded
+  forms), a theorem's statement (0.3 s), the lists of a study's examples a theorem or a space is
+  used in with their index (`_example_pieces`, `_theorem_uses_index`: 0.8 s; the next candidate
+  for a table of its own, keyed by study and row), the rows of the cardinal functions (0.3 s),
+  the catalogue's Lean statements, prompts and citations (0.8 s), and reading the cells into
+  the table (0.25 s). The derivations of the
   conditional values on the pages of the spaces need rows under axioms that only the processes
   that found the cases derived: with `aside`, `Site._conditional_proofs_aside` makes them in
   forked processes while the model finishes (`Site.conditional_proof_html` reads them; without
@@ -240,10 +284,11 @@ collector's first threshold at `RENDER_GC_THRESHOLD`, and writes the data files 
 links without it.
 
 **Hot loops outside the templates.** The loops that make most of a large page are `Site` methods
-returning the finished HTML, not template loops, and in `site/views.py` the `Pieces` of a view
-(`_SpaceCells`: a space's table, facts and proof sections, where the section of a value with no
-recorded proof and no case, which most are, is a few shared strings; the values a theorem gives;
-`_column_rows`: a property's column; `_theorem_groups`: the theorems of a property's page). Likewise what every page of
+returning the finished HTML, not template loops; in `site/views.py` the `Pieces` of a view
+(`_theorem_groups`: the theorems of a property's page; `_example_pieces`; the rows of the
+cardinal functions); and, for everything with an item for each cell (a space's table, facts and
+proof sections, a property's column, the values a theorem gives), the native cell table above,
+whose reference the builders of `views.py` are. Likewise what every page of
 a kind would compute again is computed once (`catalogue_boards`, `theorems_by_operator`). Their markup is part of the page: change it there, and keep the output of a cold build
 the same unless the change is meant.
 

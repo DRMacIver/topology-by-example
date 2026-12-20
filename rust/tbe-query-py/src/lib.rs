@@ -4,6 +4,7 @@ mod cardinals;
 mod kernels;
 mod piprover;
 mod site;
+mod site_cells;
 mod theory;
 
 use pyo3::exceptions::{PyTimeoutError, PyValueError};
@@ -329,6 +330,8 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyPageRenderer>()?;
+    m.add_class::<site_cells::PyCellTable>()?;
+    m.add_class::<site_cells::PyCellMarkup>()?;
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())

@@ -980,7 +980,7 @@ class Site:
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
-                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held",
+                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs"):
             state.pop(k, None)
         return state
@@ -4436,7 +4436,10 @@ class Site:
         impossible = imp_by_tid.get(tid, [])
         witnessed = wit_by_tid.get(tid, [])
         derived = der_by_tid.get(tid, [])
-        derived_hrefs = [self.href("space", x.space, f"p-{x.property}") for x in derived]
+        # (where the values it gives are, for the places that cite it to leave out: asked of a
+        # theorem that is cited only)
+        derived_hrefs = ([self.href("space", x.space, f"p-{x.property}") for x in derived]
+                         if self._citations.get(("theorem", tid)) else [])
         return {"impossible": impossible, "witnessed": witnessed, "derived": derived, "derived_hrefs": derived_hrefs}
 
     @property
