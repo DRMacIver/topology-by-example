@@ -44,6 +44,7 @@ from topology_by_example.scoring import (
     save_bounds_history,
     save_catalogue_bounties,
     score_award_interval,
+    scoring_properties,
     unclaimed_bounds_steps,
     validate_bounties,
 )
@@ -69,6 +70,15 @@ def cmd_check(args: argparse.Namespace) -> int:
     errors: list[str] = []
 
     snaps = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    try:
+        tracked, admit = scoring_properties(c, snaps)
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    if admit:
+        print("To admit at next snapshot: " + ", ".join(admit))
+    if pending := sorted(set(c.properties).difference(tracked, admit)):
+        print("Awaiting scoring review: " + ", ".join(pending))
     snap_ids = [s.id for s in snaps]
     if len(snap_ids) != len(set(snap_ids)):
         errors.append("Duplicate snapshot IDs in data/bounds-history/snapshots.yaml")
@@ -85,6 +95,8 @@ def cmd_check(args: argparse.Namespace) -> int:
     row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
     snap_id_set = set(snap_ids)
     for ra in row_awards:
+        if ra.delta_bits_cooldown != 0:
+            errors.append(f"row award {ra.id}: delta_bits_cooldown must be zero")
         if ra.base_snapshot and ra.base_snapshot not in snap_id_set:
             errors.append(f"row award {ra.id}: unknown base_snapshot {ra.base_snapshot!r}")
         if ra.head_snapshot and ra.head_snapshot not in snap_id_set:
@@ -195,9 +207,13 @@ def cmd_diff(args: argparse.Namespace) -> int:
     else:
         print(f"Diff {args.base} -> {args.head} (scope={args.scope}, eval_date={rep.eval_date}, "
               f"rate={rep.points_per_bit:,} pts/bit; measured from the record low at or before the base):")
-        print(f"  Base remaining eff. bits : {rep.base_remaining_bits:.4f}")
+        if rep.pending:
+            print("  Awaiting scoring review  : " + ", ".join(rep.pending))
+        if rep.added_properties_excluded:
+            print("  Admitted at zero credit  : " + ", ".join(rep.added_properties_excluded))
+        print(f"  Base record (eff. bits)  : {rep.base_remaining_bits:.4f}")
         print(f"  Head remaining eff. bits : {rep.head_remaining_bits:.4f}")
-        print(f"  Delta eff. bits          : {rep.effective_delta_bits:+.4f}")
+        print(f"  Credited eff. bits       : {rep.effective_delta_bits:+.6f}")
         print(f"  Raw score                : {rep.points:,} pts")
     return 0
 
@@ -211,6 +227,17 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
     )
     commit = args.commit or _git_head_short()
     history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    if args.append and (args.no_all or args.no_closure):
+        print("ERROR: recorded snapshots require all properties and closure", file=sys.stderr)
+        return 1
+    if args.append and any(s.id == args.id for s in history):
+        print(f"ERROR: snapshot {args.id!r} already exists", file=sys.stderr)
+        return 1
+    try:
+        tracked, admit = scoring_properties(c, history)
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
     snap = capture_bounds_snapshot(
         c,
         snapshot_id=args.id,
@@ -223,11 +250,13 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         include_studies=not args.no_studies,
         closure_cap=args.closure_cap,
         notes=args.notes or "",
-        previous=next((h for h in reversed(history) if h.id != args.id), None),
+        previous=history[-1] if history else None,
+        tracked=tracked if not args.no_all else None,
+        admit=admit if not args.no_all else (),
     )
     if args.append:
-        history = [h for h in history if h.id != snap.id]
         history.append(snap)
+        scoring_properties(c, history)
         save_bounds_history(history, DEFAULT_SNAPSHOTS_REL)
         print(f"Saved snapshot {snap.id!r} to {DEFAULT_SNAPSHOTS_REL} ({len(history)} total).")
     else:

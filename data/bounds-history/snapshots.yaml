@@ -1,6 +1,9 @@
-schema_version: 1
+schema_version: 2
 points_per_bit: 3000
-new_property_cooldown_days: 7
+legacy_changes:
+- 2026-12-19-1708-ca814bf77
+- 2026-12-19-1841-f18054784
+- 2026-12-19-1913-e0f3df42f
 snapshots:
 - id: 2026-11-29-bf209a8
   date: '2026-11-29'

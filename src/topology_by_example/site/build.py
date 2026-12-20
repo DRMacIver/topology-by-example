@@ -5267,11 +5267,6 @@ class Site:
         from ..scoring import POINTS_PER_BIT
         return POINTS_PER_BIT
 
-    @property
-    def scoring_cooldown_days(self) -> int:
-        from ..scoring import NEW_PROPERTY_COOLDOWN_DAYS
-        return NEW_PROPERTY_COOLDOWN_DAYS
-
     def unified_leaderboard(self):
         from ..scoring import compute_unified_leaderboard
         return compute_unified_leaderboard(self.catalogue, self.row_awards, self.bounties)

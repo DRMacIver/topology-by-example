@@ -31,15 +31,11 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
      ``2 - log2(3) ≈ 0.415`` of an SCC collapse (fan-out proof and telescoping
      to 1.0 when the reverse edge closes the SCC).
 
-2. **7-day new-property cooldown & zero self-credit (`score_bounds_delta`)**:
-   - In the pull request that adds a new property ``p``, rows split by ``p``
-     earn **0 points**: the PR is scored strictly on the projection onto
-     pre-existing properties ``P_old``, so spillover resolutions on old
-     properties automatically earn 100% credit.
-   - For ``0 <= age < 7`` days after a property's ``added_date``, extra bit
-     gains attributable to that young property are linearly damped by
-     ``age / 7``. After 7 days, properties carry full weight.
-   - Curated obstruction bounties cannot target properties younger than 7 days.
+2. **Reviewed property admissions (`score_award_interval`)**:
+   The public bounds cover every property. Awards track the reviewed set in
+   data/bounds-history/properties.yaml. An admission measures the same theory
+   on both sets. Progress on the old set earns credit, and the new measurement
+   starts the next comparison. Dates never affect the score.
 
 3. **Curated Obstruction Bounties (`data/bounties/<ID>.yaml`)** and
    **Row-Resolution Awards (`data/row-awards/<ID>.yaml`)**:
@@ -64,6 +60,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 import yaml
+from pysat.solvers import Solver
 
 from .content import Content
 from .open_problems import OpenProblemsCatalogue
@@ -95,9 +92,6 @@ POINTS_PER_BIT: int = 3_000
 #: Compatibility alias for the primary scoring rate.
 POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
-#: Cooldown window (in calendar days) for newly added properties.
-NEW_PROPERTY_COOLDOWN_DAYS: int = 7
-
 #: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed every
 #: study's U: a truncated enumeration drops witnesses and the partial-profile and meta-DAG
 #: counts. Both enumerations in :func:`capture_bounds_snapshot` use it.
@@ -105,6 +99,7 @@ STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
 DEFAULT_SNAPSHOTS_REL = Path("data/bounds-history/snapshots.yaml")
+DEFAULT_PROPERTIES_REL = Path("data/bounds-history/properties.yaml")
 DEFAULT_BOUNTIES_REL = Path("data/bounties")
 DEFAULT_CATALOGUE_BOUNTIES_REL = Path("data/bounties/catalogue-bounties.yaml")
 DEFAULT_ROW_AWARDS_REL = Path("data/row-awards")
@@ -392,6 +387,18 @@ class BoundsSnapshot:
     studies: dict[str, ScopeBounds] = field(default_factory=dict)
     notes: str = ""
     timestamp: str | None = None
+    # Only store the extra counts when the scoring set differs from the full
+    # catalogue, or changes at this snapshot. Legacy snapshots need neither.
+    pending: tuple[str, ...] = ()
+    scored: ScopeBounds | None = None
+    admitted: tuple[str, ...] = ()
+    before_admission: ScopeBounds | None = None
+    # Only the named historical expansions predating reviewed admission.
+    legacy_change: bool = False
+
+    @property
+    def scoring_bounds(self) -> ScopeBounds:
+        return self.scored or self.all_props or self.main
 
     @property
     def effective_timestamp(self) -> str:
@@ -410,6 +417,14 @@ class BoundsSnapshot:
         out["main"] = self.main.to_dict()
         if self.all_props is not None:
             out["all"] = self.all_props.to_dict()
+        if self.pending:
+            out["pending"] = list(self.pending)
+        if self.scored is not None:
+            out["scored"] = self.scored.to_dict()
+        if self.admitted:
+            out["admitted"] = list(self.admitted)
+        if self.before_admission is not None:
+            out["before_admission"] = self.before_admission.to_dict()
         if self.studies:
             out["studies"] = {sid: sb.to_dict() for sid, sb in sorted(self.studies.items())}
         if self.notes:
@@ -417,7 +432,7 @@ class BoundsSnapshot:
         return out
 
     @classmethod
-    def from_dict(cls, raw: Mapping[str, Any]) -> BoundsSnapshot:
+    def from_dict(cls, raw: Mapping[str, Any], *, legacy_change: bool = False) -> BoundsSnapshot:
         _parse_iso_date(str(raw["date"]), field_name=f"snapshot {raw.get('id')}.date")
         studies_raw = raw.get("studies") or {}
         ts_raw = raw.get("timestamp")
@@ -429,9 +444,112 @@ class BoundsSnapshot:
             label=str(raw.get("label", raw["id"])),
             main=ScopeBounds.from_dict(raw["main"]),
             all_props=ScopeBounds.from_dict(raw["all"]) if raw.get("all") else None,
+            legacy_change=legacy_change,
+            pending=_property_ids(raw.get("pending", []), "pending"),
+            scored=ScopeBounds.from_dict(raw["scored"]) if raw.get("scored") else None,
+            admitted=_property_ids(raw.get("admitted", []), "admitted"),
+            before_admission=(
+                ScopeBounds.from_dict(raw["before_admission"]) if raw.get("before_admission") else None
+            ),
             studies={sid: ScopeBounds.from_dict(sraw) for sid, sraw in studies_raw.items()},
             notes=str(raw.get("notes", "")),
         )
+
+
+def _property_ids(raw: Any, field: str) -> tuple[str, ...]:
+    if (not isinstance(raw, list) or not all(isinstance(p, str) and p.strip() for p in raw)
+            or len(set(raw)) != len(raw)):
+        raise ValueError(f"{field} must be a list of distinct IDs")
+    return tuple(raw)
+
+
+def scoring_properties(
+    c: Content, history: Sequence[BoundsSnapshot], path: Path = DEFAULT_PROPERTIES_REL,
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Return the last scoring set and the reviewed additions due at the next capture.
+
+    Check the ordered admission log against the snapshot sequence. Completeness of
+    the defining relationships is a review decision. Every cited implication must
+    actually connect the property to the reviewed set in the unconditional theory.
+    """
+    raw = safe_load_yaml(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or set(raw) != {"initial", "admissions"}:
+        raise ValueError(f"{path}: expected initial and admissions")
+    initial = _property_ids(raw["initial"], "initial")
+    entries = raw["admissions"]
+    if not initial or not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
+        raise ValueError(f"{path}: expected a nonempty initial set and a list of admissions")
+    additions = _property_ids([e.get("property") for e in entries], "admissions")
+    approved = set(initial) | set(additions)
+    if set(initial).intersection(additions):
+        raise ValueError("cannot readmit an initial scoring property")
+    if missing := approved.difference(c.properties):
+        raise ValueError(f"missing scoring properties: {sorted(missing)}")
+    variables = {pid: i for i, pid in enumerate(initial, 1)}
+    for pid, entry in zip(additions, entries):
+        review = entry.get("review")
+        if not isinstance(review, str) or not review.strip():
+            raise ValueError(f"{pid}: admission requires a review of the defining implications")
+        if not isinstance(entry.get("defined"), bool):
+            raise ValueError(f"{pid}: specify whether earlier properties define this one (defined: true/false)")
+        residues = []
+        ids = _property_ids(entry.get("theorems"), f"{pid}.theorems")
+        if not ids:
+            raise ValueError(f"{pid}: admission requires at least one Lean implication")
+        for tid in ids:
+            t = c.theorems.get(tid)
+            if (not t or t.kind != "implication" or t.status != "lean" or t.axioms or t.conditions):
+                raise ValueError(f"{pid}: {tid} must be an unconditional Lean implication")
+            clause = {(p, not v) for p, v in t.hypotheses}
+            if t.conclusion:
+                clause.add(t.conclusion)
+            props = {p for p, _ in clause}
+            if (pid not in props or len(props) < 2 or len(props) != len(clause)
+                    or not (props - {pid}) <= variables.keys()):
+                raise ValueError(f"{pid}: {tid} must link {pid} to earlier scoring properties")
+            residues.append([variables[p] if v else -variables[p] for p, v in clause if p != pid])
+        if entry["defined"]:
+            # Both truth values of pid work on the same old assignment iff
+            # every clause is already satisfied by its other literals.
+            with Solver(name="g4", bootstrap_with=residues) as solver:
+                if solver.solve():
+                    raise ValueError(f"{pid}: cited implications do not determine its value")
+        variables[pid] = len(variables) + 1
+
+    active = set(initial)
+    count = 0
+    # Reconstructed history may contain older expansions without projections.
+    # They must precede the first measurement of the immutable initial set.
+    start = 0
+    for i, snap in enumerate(history):
+        if snap.legacy_change:
+            if (not i or history[i - 1].scoring_bounds.n_props >= snap.scoring_bounds.n_props
+                    or snap.scoring_bounds.n_props > len(initial)):
+                raise ValueError(f"{snap.id}: invalid legacy change")
+            start = i
+        elif i:
+            _previous_projection(history[i - 1], snap)
+    for i, snap in enumerate(history[start:]):
+        if snap.admitted != additions[count:count + len(snap.admitted)]:
+            raise ValueError(f"{snap.id}: admissions disagree with {path}")
+        if snap.before_admission:
+            # A defined coordinate adds no choices for any old assignment.
+            # Compare raw ZFC counts before any heuristic reductions.
+            new_entries = entries[count:count + len(snap.admitted)]
+            splits = sum(not e["defined"] for e in new_entries)
+            old = snap.before_admission.u_zfc
+            if not old <= snap.scoring_bounds.u_zfc <= old * 2**splits:
+                raise ValueError(f"{snap.id}: profile count inconsistent with admission")
+        count += len(snap.admitted)
+        active.update(snap.admitted)
+        if (snap.all_props is None or snap.scoring_bounds.n_props != len(active)
+                or active.intersection(snap.pending)
+                or snap.all_props.n_props != len(active) + len(snap.pending)
+                or bool(snap.pending) != (snap.scored is not None)):
+            raise ValueError(f"{snap.id}: inconsistent scoring property set or missing projection")
+        if not i and (snap.admitted or snap.before_admission):
+            raise ValueError("initial snapshot cannot admit properties")
+    return tuple(sorted(active)), additions[count:]
 
 
 def load_bounds_history(path: Path | str) -> list[BoundsSnapshot]:
@@ -443,19 +561,23 @@ def load_bounds_history(path: Path | str) -> list[BoundsSnapshot]:
     if not raw:
         return []
     snaps_raw = raw.get("snapshots", []) if isinstance(raw, dict) else raw
-    return [BoundsSnapshot.from_dict(item) for item in snaps_raw]
+    legacy = set(_property_ids(raw.get("legacy_changes", []), "legacy_changes")) if isinstance(raw, dict) else set()
+    if not legacy.issubset(str(item["id"]) for item in snaps_raw):
+        raise ValueError("unknown legacy change in bounds history")
+    return [BoundsSnapshot.from_dict(item, legacy_change=item["id"] in legacy) for item in snaps_raw]
 
 
 def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -> None:
     """Write bounds snapshots cleanly to YAML."""
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "schema_version": 1,
+    payload: dict[str, Any] = {
+        "schema_version": 2,
         "points_per_bit": POINTS_PER_BIT,
-        "new_property_cooldown_days": NEW_PROPERTY_COOLDOWN_DAYS,
-        "snapshots": [s.to_dict() for s in snapshots],
     }
+    if legacy := [s.id for s in snapshots if s.legacy_change]:
+        payload["legacy_changes"] = legacy
+    payload["snapshots"] = [s.to_dict() for s in snapshots]
     p.write_text(
         yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100),
         encoding="utf-8",
@@ -476,6 +598,8 @@ def capture_bounds_snapshot(
     closure_cap: int = 300_000,
     notes: str = "",
     previous: BoundsSnapshot | None = None,
+    tracked: Sequence[str] | None = None,
+    admit: Sequence[str] = (),
 ) -> BoundsSnapshot:
     """Compute a live, Lean-verified bounds snapshot directly from ``content/``.
 
@@ -484,6 +608,19 @@ def capture_bounds_snapshot(
     Adaptive branching may change as new values become available.
     """
     _parse_iso_date(date, field_name="snapshot.date")
+    all_ids = tuple(sorted(c.properties))
+    old = tuple(sorted(tracked)) if tracked is not None else all_ids
+    active = tuple(sorted((*old, *admit)))
+    pending = tuple(sorted(set(all_ids).difference(active)))
+    if len(set(active)) != len(active) or not set(active) <= set(all_ids):
+        raise ValueError("expected distinct known scoring properties")
+    if include_all and previous and previous.scoring_bounds.n_props != len(old):
+        raise ValueError("tracked properties must match the preceding scoring set")
+    if admit and previous is None:
+        raise ValueError("admission requires a preceding snapshot")
+    if not include_all and (pending or admit):
+        raise ValueError("scoring projections require an all-property snapshot")
+
     from .profile_clauses import irredundant_prefix
 
     th = extract_theory_cnf(c)
@@ -491,109 +628,63 @@ def capture_bounds_snapshot(
     th = replace(th, zfc_clauses=irredundant_prefix(th.zfc_clauses))
     rows_cache: SpaceRowCache = precompute_space_rows(c)
     with OperatorEngine(c, th) as eng:
-        main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
-        main_rep = assess_global_bounds(
-            c,
-            main_props,
-            scope="main-68" if len(main_props) == 68 else f"main-{len(main_props)}",
-            theory=th,
-            engine=eng,
-            space_rows=rows_cache,
-            run_symbolic_reductions=True,
-            count_strata=False,
-            run_unary_and_sum_closure=include_closure,
-            run_profile_families=include_closure,
-            closure_cap=closure_cap,
-        )
-        main_collapsed = (
-            main_rep.u_zfc - main_rep.u_zfc_reduced
-            if main_rep.u_zfc_reduced is not None
-            else 0
-        )
-        # Also compute U_cons_reduced using the exact same verified blocking clauses
-        main_blocks = [r.blocking_clause for r in main_rep.symbolic_reductions]
-        if main_blocks:
-            u_cons_red, _ = th.count_all_conditional_union(main_props, extra_clauses=main_blocks)
-        else:
-            u_cons_red = main_rep.u_cons
+        main_props = tuple(p for p in all_ids if c.properties[p].main)
 
-        main_bounds = ScopeBounds(
-            n_props=main_rep.n_props,
-            u_zfc=main_rep.u_zfc,
-            u_zfc_reduced=main_rep.u_zfc_reduced,
-            u_cons=main_rep.u_cons,
-            u_cons_reduced=u_cons_red,
-            l_zfc_named=max(main_rep.l_named_complete_zfc, main_rep.l_named_distinct_zfc),
-            l_zfc_closure=main_rep.l_closure_zfc,
-            l_cons_named=max(main_rep.l_named_complete_cons, main_rep.l_named_distinct_cons),
-            l_cons_closure=main_rep.closure_lower_cons(),
-            collapsed_rows=main_collapsed,
-            backend=main_rep.backend,
-        )
-
-        all_bounds: ScopeBounds | None = None
-        if include_all:
-            all_props_list = tuple(sorted(c.properties))
-            all_rep = assess_global_bounds(
-                c,
-                all_props_list,
-                scope=f"all-{len(all_props_list)}",
-                theory=th,
-                engine=eng,
-                space_rows=rows_cache,
-                run_symbolic_reductions=True,
-                count_strata=False,
-                run_unary_and_sum_closure=False,
-                run_profile_families=include_closure,
+        def measure(props: tuple[str, ...], *, main: bool = False,
+                    prior: ScopeBounds | None = None) -> ScopeBounds:
+            # Always use the full theory and all space facts. Project the counts,
+            # including conditional contexts, reductions and witness families.
+            rep = assess_global_bounds(
+                c, props, scope=f"{'main' if main else 'all'}-{len(props)}",
+                theory=th, engine=eng, space_rows=rows_cache,
+                run_symbolic_reductions=True, count_strata=False,
+                run_unary_and_sum_closure=main and include_closure,
+                run_profile_families=include_closure, closure_cap=closure_cap,
             )
-            all_collapsed = (
-                all_rep.u_zfc - all_rep.u_zfc_reduced
-                if all_rep.u_zfc_reduced is not None
-                else 0
-            )
-            all_blocks = [r.blocking_clause for r in all_rep.symbolic_reductions]
-            if all_blocks:
-                all_u_cons_red, _ = th.count_all_conditional_union(
-                    None, extra_clauses=all_blocks
+            blocks = [r.blocking_clause for r in rep.symbolic_reductions]
+            u_cons_red = rep.u_cons
+            if blocks:
+                u_cons_red, _ = th.count_all_conditional_union(
+                    None if props == all_ids else props, extra_clauses=blocks
                 )
-            else:
-                all_u_cons_red = all_rep.u_cons
-            all_l_named = max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc)
-            all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
-            all_l_closure = max(all_l_named, main_bounds.l_zfc_eff, all_rep.l_closure_zfc or 0)
-            semi_keep: tuple[str, ...] | None = None
+            named = max(rep.l_named_complete_zfc, rep.l_named_distinct_zfc)
+            closure = rep.l_closure_zfc
+            keep = None
             semi_cons = 0
-            if include_closure and has_pyganak():
-                prev_keep = (
-                    previous.all_props.semilattice_keep
-                    if previous is not None and previous.all_props is not None
-                    else None
-                )
-                semi_cnt, semi_info = exact_sum_semilattice_count(
-                    eng,
-                    all_props_list,
-                    rows_cache,
-                    zfc_only=True, include_conditional=True,
-                    extra_keep_sets=[prev_keep] if prev_keep is not None else (),
-                )
-                all_l_closure = max(all_l_closure, semi_cnt)
-                semi_keep = tuple(semi_info.get("best_keep", ()))
-                semi_cons = semi_info.get("conditional_count", 0)
-            previous_cons = all_rep.closure_lower_cons(all_l_closure)
-            all_bounds = ScopeBounds(
-                n_props=all_rep.n_props,
-                u_zfc=all_rep.u_zfc,
-                u_zfc_reduced=all_rep.u_zfc_reduced,
-                u_cons=all_rep.u_cons,
-                u_cons_reduced=all_u_cons_red,
-                l_zfc_named=all_l_named,
-                l_zfc_closure=all_l_closure,
-                l_cons_named=all_l_cons_named,
-                l_cons_closure=max(previous_cons or 0, semi_cons) if semi_cons else previous_cons,
-                collapsed_rows=all_collapsed,
-                backend=all_rep.backend,
-                semilattice_keep=semi_keep,
+            if not main:
+                # A witness count for a larger main set need not survive projection.
+                subset = tuple(p for p in main_props if p in props)
+                lower = main_bounds if subset == main_props else measure(subset, main=True)
+                closure = max(named, lower.l_zfc_eff, closure or 0)
+                if include_closure and has_pyganak():
+                    prev_keep = prior.semilattice_keep if prior else None
+                    count, info = exact_sum_semilattice_count(
+                        eng, props, rows_cache, zfc_only=True, include_conditional=True,
+                        extra_keep_sets=[prev_keep] if prev_keep is not None else (),
+                    )
+                    closure = max(closure, count)
+                    keep = tuple(info.get("best_keep", ()))
+                    semi_cons = info.get("conditional_count", 0)
+            cond = rep.closure_lower_cons(closure or 0)
+            return ScopeBounds(
+                n_props=rep.n_props, u_zfc=rep.u_zfc, u_zfc_reduced=rep.u_zfc_reduced,
+                u_cons=rep.u_cons, u_cons_reduced=u_cons_red,
+                l_zfc_named=named, l_zfc_closure=closure,
+                l_cons_named=max(rep.l_named_complete_cons, rep.l_named_distinct_cons),
+                l_cons_closure=max(cond or 0, semi_cons) if semi_cons else cond,
+                collapsed_rows=rep.u_zfc - rep.u_zfc_reduced if rep.u_zfc_reduced is not None else 0,
+                backend=rep.backend, semilattice_keep=keep,
             )
+
+        main_bounds = measure(main_props, main=True)
+        all_bounds = scored = before = None
+        if include_all:
+            prior = previous.scoring_bounds if previous else None
+            if admit:
+                before = measure(old, prior=prior)
+            if pending:
+                scored = measure(active, prior=before or prior)
+            all_bounds = measure(all_ids, prior=previous.all_props if previous else None)
 
         studies: dict[str, ScopeBounds] = {}
         if include_studies:
@@ -693,7 +784,7 @@ def capture_bounds_snapshot(
                         if not dag_rep.truncated
                         else max(0, dag_rep.u_zfc - u_red)
                     ),
-                    backend=dag_rep.meta_backend if not dag_rep.truncated else main_rep.backend,
+                    backend=dag_rep.meta_backend if not dag_rep.truncated else main_bounds.backend,
                 )
 
     return BoundsSnapshot(
@@ -704,61 +795,40 @@ def capture_bounds_snapshot(
         label=label,
         main=main_bounds,
         all_props=all_bounds,
+        pending=pending,
+        scored=scored,
+        admitted=tuple(admit),
+        before_admission=before,
         studies=studies,
         notes=notes,
     )
 
 
 # ---------------------------------------------------------------------------
-# 2. Telescoping Logarithmic Scoring + 7-Day New-Property Cooldown
+# 2. Telescoping logarithmic scoring
 # ---------------------------------------------------------------------------
-
-
-def property_cooldown_weight(
-    added_date: str | None,
-    eval_date: str | dt.date,
-    *,
-    added_in_this_pr: bool = False,
-    cooldown_days: int = NEW_PROPERTY_COOLDOWN_DAYS,
-) -> float:
-    """Return the scoring weight in ``[0.0, 1.0]`` for a property at ``eval_date``.
-
-    - Properties added in the same PR always have weight ``0.0`` (zero self-credit;
-      only spillover resolutions projected onto pre-existing properties score).
-    - Properties without an ``added_date`` are treated as mature (weight ``1.0``).
-    - Properties with ``0 <= age_days < cooldown_days`` ramp linearly: ``age_days / cooldown_days``.
-    - Properties with ``age_days >= cooldown_days`` have full weight ``1.0``.
-    """
-    if added_in_this_pr:
-        return 0.0
-    if added_date is None:
-        return 1.0
-    d_add = _parse_iso_date(added_date, field_name="property.added_date")
-    d_eval = eval_date if isinstance(eval_date, dt.date) else _parse_iso_date(eval_date)
-    age = (d_eval - d_add).days
-    if age <= 0:
-        return 0.0
-    if age >= cooldown_days:
-        return 1.0
-    return age / float(cooldown_days)
 
 
 @dataclass(frozen=True)
 class ScoreDeltaReport:
-    """Exact telescoping score breakdown between a base state and head state."""
+    """The record at the base, the measured head and the credited progress."""
 
     eval_date: str
     points_per_bit: int
     base_remaining_bits: float
     head_remaining_bits: float
-    delta_bits_total_old_props: float
-    delta_bits_mature: float
-    delta_bits_cooldown: float
-    cooldown_multiplier: float
     effective_delta_bits: float
-    points: int
     added_properties_excluded: tuple[str, ...] = ()
-    cooling_properties: tuple[tuple[str, float], ...] = ()
+    pending: tuple[str, ...] = ()
+
+    @property
+    def points(self) -> int:
+        return math.floor(self.effective_delta_bits * self.points_per_bit + 1e-12)
+
+    @property
+    def delta_bits_mature(self) -> float:
+        """The original ledger field now holds the entire gain."""
+        return self.effective_delta_bits
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -766,16 +836,12 @@ class ScoreDeltaReport:
             "points_per_bit": self.points_per_bit,
             "base_remaining_bits": round(self.base_remaining_bits, 6),
             "head_remaining_bits": round(self.head_remaining_bits, 6),
-            "delta_bits_total_old_props": round(self.delta_bits_total_old_props, 6),
             "delta_bits_mature": round(self.delta_bits_mature, 6),
-            "delta_bits_cooldown": round(self.delta_bits_cooldown, 6),
-            "cooldown_multiplier": round(self.cooldown_multiplier, 4),
+            "delta_bits_cooldown": 0.0,
             "effective_delta_bits": round(self.effective_delta_bits, 6),
             "points": self.points,
             "added_properties_excluded": list(self.added_properties_excluded),
-            "cooling_properties": [
-                {"property": p, "weight": round(w, 4)} for p, w in self.cooling_properties
-            ],
+            "pending": list(self.pending),
         }
 
 
@@ -784,72 +850,32 @@ def score_bounds_delta(
     head_old: ScopeBounds,
     *,
     eval_date: str,
-    base_mature: ScopeBounds | None = None,
-    head_mature: ScopeBounds | None = None,
     added_properties: Sequence[str] = (),
-    cooling_property_weights: Mapping[str, float] | None = None,
     points_per_bit: int = POINTS_PER_BIT_MAIN,
 ) -> ScoreDeltaReport:
-    """Compute telescoping logarithmic points from ``base_old -> head_old``.
-
-    Both ``base_old`` and ``head_old`` MUST be projected onto the pre-existing
-    property set ``P_old`` (excluding ``added_properties`` added in the same PR).
-    This automatically grants **100% credit** for any spillover resolutions that a
-    new property exposes on ``P_old``, while granting **0 points** for rows split
-    purely by ``added_properties``.
-
-    When any property in ``P_old`` is still inside the 7-day cooldown window,
-    pass ``base_mature`` / ``head_mature`` (projected onto ``P_mature``) and
-    ``cooling_property_weights`` so mature bits receive weight ``1.0`` and extra
-    bits attributable to cooling properties are damped by their cooldown weight.
-    """
+    """Compare two measurements already projected onto the same properties."""
     _parse_iso_date(eval_date, field_name="eval_date")
-    base_rem = base_old.remaining_bits
-    head_rem = head_old.remaining_bits
-    delta_old = max(0.0, base_rem - head_rem)
-
-    cool_items = sorted(
-        ((p, float(w)) for p, w in (cooling_property_weights or {}).items() if w < 1.0),
-        key=lambda kv: kv[0],
-    )
-    if cool_items and base_mature is not None and head_mature is not None:
-        delta_mature = max(0.0, base_mature.remaining_bits - head_mature.remaining_bits)
-        delta_mature = min(delta_mature, delta_old)
-        delta_cool = max(0.0, delta_old - delta_mature)
-        # Conservative multiplier: minimum weight among active cooling properties
-        cool_mult = min(w for _, w in cool_items)
-    else:
-        delta_mature = delta_old
-        delta_cool = 0.0
-        cool_mult = 1.0
-
-    eff_bits = delta_mature + cool_mult * delta_cool
-    pts = int(math.floor(eff_bits * points_per_bit + 1e-12))
-
+    if base_old.n_props != head_old.n_props:
+        raise ValueError("both bounds must use the same property set")
     return ScoreDeltaReport(
-        eval_date=eval_date,
-        points_per_bit=points_per_bit,
-        base_remaining_bits=base_rem,
-        head_remaining_bits=head_rem,
-        delta_bits_total_old_props=delta_old,
-        delta_bits_mature=delta_mature,
-        delta_bits_cooldown=delta_cool,
-        cooldown_multiplier=cool_mult,
-        effective_delta_bits=eff_bits,
-        points=max(0, pts),
-        added_properties_excluded=tuple(sorted(added_properties)),
-        cooling_properties=tuple(cool_items),
+        eval_date, points_per_bit, base_old.remaining_bits, head_old.remaining_bits,
+        max(0.0, base_old.remaining_bits - head_old.remaining_bits),
+        tuple(sorted(added_properties)),
     )
 
 
-def _scope_of(snap: BoundsSnapshot, scope: str) -> ScopeBounds:
-    if scope == "all":
-        return snap.all_props or snap.main
-    if scope == "main":
-        return snap.main
-    if scope in snap.studies:
-        return snap.studies[scope]
-    raise ValueError(f"snapshot {snap.id!r} has no scope {scope!r}")
+def _previous_projection(previous: BoundsSnapshot, head: BoundsSnapshot) -> ScopeBounds:
+    """Head theory on the scoring set in force immediately before this step."""
+    old = previous.scoring_bounds
+    new = head.scoring_bounds
+    if (head.legacy_change or new.n_props != old.n_props + len(head.admitted)
+            or bool(head.admitted) != (head.before_admission is not None)
+            or (head.before_admission and head.before_admission.n_props != old.n_props)):
+        raise ValueError(
+            f"snapshot {head.id!r} changes the tracked property set without a matching "
+            "admission and projection onto the previous set"
+        )
+    return head.before_admission or new
 
 
 def score_award_interval(
@@ -861,49 +887,63 @@ def score_award_interval(
     eval_date: str | None = None,
     points_per_bit: int = POINTS_PER_BIT,
 ) -> ScoreDeltaReport:
-    """Score a row award from ``base_id`` to ``head_id`` against the recorded history.
+    """Sum improvements to the record, rounding once for the whole interval.
 
-    This is the one scoring rule shared by ``tools/scoring.py diff`` and the CI award check:
-
-    - ``base_id`` must come strictly before ``head_id`` in the history.
-    - The interval must not change the number of tracked properties. Snapshots store only
-      counts, so the projection onto pre-existing properties and the new-property cooldown
-      cannot be applied to an interval that adds or removes a property; such an interval is
-      refused rather than scored as if the property set were unchanged.
-    - Credit is measured from the *record low*: the smallest remaining gap reached at any
-      snapshot up to and including ``base_id`` within the run of snapshots that track the
-      same number of properties. Taking content away and putting it back therefore earns
-      nothing, since only gap below the best ever recorded pays.
+    An admission has two simultaneous measurements. Pay the improvement on the
+    previous set. Transfer any shortfall from the record to the expanded set so
+    that restoring lost progress cannot pay again, even across an admission.
     """
     order = {s.id: i for i, s in enumerate(history)}
-    if base_id not in order:
-        raise ValueError(f"unknown base snapshot {base_id!r}")
-    if head_id not in order:
-        raise ValueError(f"unknown head snapshot {head_id!r}")
+    if len(order) != len(history):
+        raise ValueError("duplicate snapshot IDs")
+    if base_id not in order or head_id not in order:
+        raise ValueError(f"unknown snapshot: {base_id if base_id not in order else head_id!r}")
     bi, hi = order[base_id], order[head_id]
     if bi >= hi:
         raise ValueError(f"base snapshot {base_id!r} must come before head snapshot {head_id!r}")
-    base = _scope_of(history[bi], scope)
-    head = _scope_of(history[hi], scope)
-    for i in range(bi, hi + 1):
-        if _scope_of(history[i], scope).n_props != base.n_props:
-            raise ValueError(
-                f"interval {base_id!r} -> {head_id!r} changes the tracked property set "
-                f"({base.n_props} -> {_scope_of(history[i], scope).n_props} properties at "
-                f"{history[i].id!r}); score the intervals on either side of the change separately"
-            )
-    record = base
-    i = bi
-    while i >= 0 and _scope_of(history[i], scope).n_props == base.n_props:
-        cand = _scope_of(history[i], scope)
-        if cand.remaining_bits < record.remaining_bits:
-            record = cand
-        i -= 1
-    return score_bounds_delta(
-        record,
-        head,
-        eval_date=eval_date or history[hi].date,
-        points_per_bit=points_per_bit,
+    date = eval_date or history[hi].date
+    _parse_iso_date(date, field_name="eval_date")
+
+    if scope != "all":
+        # Diagnostic comparisons only. These scopes have no admission history.
+        def bounds(snap: BoundsSnapshot) -> ScopeBounds:
+            if scope == "main":
+                return snap.main
+            if scope not in snap.studies:
+                raise ValueError(f"snapshot {snap.id!r} has no scope {scope!r}")
+            return snap.studies[scope]
+
+        base = bounds(history[bi])
+        if any(bounds(s).n_props != base.n_props for s in history[bi:hi + 1]):
+            raise ValueError(f"change of property count in scope {scope!r}")
+        record = base
+        for s in reversed(history[:bi]):
+            if (scope != "main" and scope not in s.studies) or bounds(s).n_props != base.n_props:
+                break
+            if bounds(s).remaining_bits < record.remaining_bits:
+                record = bounds(s)
+        return score_bounds_delta(record, bounds(history[hi]), eval_date=date, points_per_bit=points_per_bit)
+
+    start = bi
+    while start and not history[start].legacy_change:
+        start -= 1
+    base_best = best = history[start].scoring_bounds.remaining_bits
+    gains = []
+    additions = []
+    for i in range(start + 1, hi + 1):
+        snap = history[i]
+        if i == bi + 1:
+            base_best = best
+        measured = _previous_projection(history[i - 1], snap).remaining_bits
+        if i > bi:
+            gains.append(max(0.0, best - measured))
+            additions.extend(snap.admitted)
+        best = min(best, measured)
+        if snap.admitted:
+            best = max(0.0, snap.scoring_bounds.remaining_bits - (measured - best))
+    return ScoreDeltaReport(
+        date, points_per_bit, base_best, history[hi].scoring_bounds.remaining_bits,
+        math.fsum(gains), tuple(additions), history[hi].pending,
     )
 
 
@@ -1418,7 +1458,7 @@ def resolve_all_bounties(
 
 
 def validate_bounties(bounties: Sequence[ObstructionBounty], c: Content) -> list[str]:
-    """Validate obstruction bounties against ``content/`` (properties, studies, 7-day cooldown)."""
+    """Validate obstruction bounty properties and studies against ``content/``."""
     errors: list[str] = []
     seen_ids: set[str] = set()
     for b in bounties:
@@ -1430,15 +1470,6 @@ def validate_bounties(bounties: Sequence[ObstructionBounty], c: Content) -> list
         for pid in b.property_ids:
             if pid not in c.properties:
                 errors.append(f"{b.id}: unknown property {pid!r} in literals")
-                continue
-            prop = c.properties[pid]
-            # Policy: do not mint bounties on newly added properties within the 7-day cooldown
-            w = property_cooldown_weight(prop.added_date, b.created_date)
-            if w < 1.0:
-                errors.append(
-                    f"{b.id}: property {pid!r} (added_date={prop.added_date}) is still within "
-                    f"the {NEW_PROPERTY_COOLDOWN_DAYS}-day cooldown at created_date={b.created_date}"
-                )
     return errors
 
 
@@ -1497,7 +1528,7 @@ def parse_row_award(raw: Any, *, source: str, expected_id: str) -> RowAward:
         id=rid,
         date=date,
         contributor=contrib,
-        scope=str(raw.get("scope", "main")),
+        scope=str(raw.get("scope", "all")),
         base_snapshot=str(raw.get("base_snapshot", "")),
         head_snapshot=str(raw.get("head_snapshot", "")),
         delta_bits_mature=float(raw.get("delta_bits_mature", 0.0)),
@@ -1555,7 +1586,7 @@ def unclaimed_bounds_steps(
         if i in covered:
             continue
         a, b = history[i], history[i + 1]
-        if _scope_of(a, "all").n_props != _scope_of(b, "all").n_props:
+        if b.legacy_change:
             continue
         report = score_award_interval(history, a.id, b.id)
         if report.points:

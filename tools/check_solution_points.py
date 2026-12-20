@@ -29,8 +29,9 @@ changing the weights, in the change that pays it gains nothing. It fails if
 * a problem's ``model_question`` changes while it carries an award that pays points;
 * a row award (``data/row-awards/<ID>.yaml``) that exists at the base changes a pinned field, or a
   new paying one pins other points or bits than its two snapshots give under
-  ``scoring.score_award_interval`` (measured from the record low, refused across a change of
-  property set), or its snapshot interval overlaps that of another paying row award;
+  ``scoring.score_award_interval`` (using the old projection at admission), or its
+  snapshot interval overlaps that of another paying row award;
+* the original scoring properties or any existing admissions change;
 * a bounds snapshot recorded at the base is changed, removed or reordered (new snapshots are
   reported, since this check does not recompute them).
 
@@ -44,6 +45,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -62,9 +64,9 @@ from topology_by_example.open_problems import (  # noqa: E402
     problem_points,
 )
 from topology_by_example.scoring import (  # noqa: E402
+    DEFAULT_PROPERTIES_REL,
     POINTS_PER_BIT,
     BoundsSnapshot,
-    ScopeBounds,
     award_intervals_overlap,
     load_bounds_history,
     score_award_interval,
@@ -205,14 +207,6 @@ def base_points_per_bit(source: str | None) -> int:
     return POINTS_PER_BIT
 
 
-def _snapshot_scope(snap: BoundsSnapshot, scope: str) -> ScopeBounds | None:
-    if scope == "all":
-        return snap.all_props or snap.main
-    if scope == "main":
-        return snap.main
-    return snap.studies.get(scope)
-
-
 def check(
     base_records: Mapping[str, Mapping[str, Any]],
     base_catalogue: Mapping[str, Any],
@@ -348,7 +342,7 @@ def check(
     for stem, ra in sorted(row_awards.items()):
         if stem in base_row_awards:
             prev = base_row_awards[stem]
-            for fld in ("points", "waived", "base_snapshot", "head_snapshot",
+            for fld in ("points", "waived", "scope", "base_snapshot", "head_snapshot",
                         "delta_bits_mature", "delta_bits_cooldown"):
                 if ra.get(fld) != prev.get(fld):
                     errors.append(
@@ -382,58 +376,29 @@ def check(
                 f"row-award {stem}: non-waived row award must reference two distinct snapshots "
                 f"(base_snapshot={base_s!r}, head_snapshot={head_s!r})"
             )
+        if float(ra.get("delta_bits_cooldown") or 0.0) != 0.0:
+            errors.append(f"row-award {stem}: delta_bits_cooldown must be zero")
+        if not waived and ra.get("scope", "all") != "all":
+            errors.append(f"row-award {stem}: paying awards must use scope all")
         if not waived and snapshots is not None and base_s in snapshots and head_s in snapshots and base_s != head_s:
-            scope_name = str(ra.get("scope") or "all").strip()
-            base_sb = _snapshot_scope(snapshots[base_s], scope_name)
-            head_sb = _snapshot_scope(snapshots[head_s], scope_name)
-            rep = None
-            if base_sb is None or head_sb is None:
-                errors.append(
-                    f"row-award {stem}: scope {scope_name!r} missing from {base_s!r} or {head_s!r}"
+            try:
+                rep = score_award_interval(
+                    list(snapshots.values()), base_s, head_s, points_per_bit=points_per_bit,
                 )
+            except ValueError as e:
+                errors.append(f"row-award {stem}: cannot be scored: {e}")
             else:
-                eval_date = str(ra.get("date") or snapshots[head_s].date)
-                try:
-                    rep = score_award_interval(
-                        list(snapshots.values()),
-                        base_s,
-                        head_s,
-                        scope=scope_name,
-                        eval_date=eval_date,
-                        points_per_bit=points_per_bit,
-                    )
-                except ValueError as e:
-                    errors.append(f"row-award {stem}: cannot be scored: {e}")
-                    rep = None
-            if rep is not None:
-                d_mat = float(ra.get("delta_bits_mature") or 0.0)
-                d_cool = float(ra.get("delta_bits_cooldown") or 0.0)
-                if d_mat < -1e-9 or d_cool < -1e-9:
+                bits = float(ra.get("delta_bits_mature") or 0.0)
+                if not math.isfinite(bits) or bits < 0 or abs(bits - rep.effective_delta_bits) > 1e-6:
                     errors.append(
-                        f"row-award {stem}: negative delta_bits (mature={d_mat}, cooldown={d_cool})"
+                        f"row-award {stem}: delta_bits_mature={bits:.6f} does not match "
+                        f"{base_s} -> {head_s} ({rep.effective_delta_bits:.6f} bits)"
                     )
-                elif d_cool == 0.0:
-                    if abs(d_mat - rep.delta_bits_mature) > 1e-3:
-                        errors.append(
-                            f"row-award {stem}: delta_bits_mature={d_mat:.6f} does not match "
-                            f"{base_s} -> {head_s} ({rep.delta_bits_mature:.6f} bits)"
-                        )
-                    if isinstance(pts, int) and not isinstance(pts, bool) and pts != rep.points:
-                        errors.append(
-                            f"row-award {stem}: pins {pts} points; {base_s} -> {head_s} yields "
-                            f"{rep.points} points at {points_per_bit:,} pts/bit"
-                        )
-                else:
-                    if d_mat + d_cool > rep.delta_bits_total_old_props + 1e-3:
-                        errors.append(
-                            f"row-award {stem}: delta_bits_mature + delta_bits_cooldown "
-                            f"({d_mat + d_cool:.6f}) exceeds snapshot delta ({rep.delta_bits_total_old_props:.6f})"
-                        )
-                    if isinstance(pts, int) and not isinstance(pts, bool) and pts > rep.points:
-                        errors.append(
-                            f"row-award {stem}: pins {pts} points, exceeding undamped snapshot "
-                            f"maximum {rep.points} points at {points_per_bit:,} pts/bit"
-                        )
+                if pts != rep.points:
+                    errors.append(
+                        f"row-award {stem}: pins {pts} points; {base_s} -> {head_s} yields "
+                        f"{rep.points} points at {points_per_bit:,} pts/bit"
+                    )
         notes.append(
             f"NEW ROW AWARD {stem}: {pts or 0} points"
             f"{' (waived)' if waived else ''} to {ra.get('contributor') or '-'} "
@@ -468,6 +433,18 @@ def _check_award_overlaps(row_awards: Mapping[str, Mapping[str, Any]], order_ids
             if sc1 == sc2 and award_intervals_overlap(iv1, iv2):
                 errors.append(f"row-award {s2}: its snapshot interval overlaps that of {s1}")
     return errors
+
+
+def _check_property_history(base: dict, current: dict, notes: list[str]) -> list[str]:
+    """Review is explicit and append-only, including reviews awaiting snapshot capture."""
+    if current.get("initial") != base["initial"]:
+        return ["the initial scoring properties are immutable"]
+    old, new = base["admissions"], current.get("admissions")
+    if not isinstance(new, list) or new[:len(old)] != old:
+        return ["existing property admissions cannot be edited, removed or reordered"]
+    for entry in new[len(old):]:
+        notes.append(f"NEW SCORING PROPERTY: {entry}")
+    return []
 
 
 def _check_snapshot_history(
@@ -618,6 +595,16 @@ def main(argv: list[str] | None = None) -> int:
         points_per_bit=rate,
         formula=formula,
     )
+    path = DEFAULT_PROPERTIES_REL.as_posix()
+    if _git("ls-tree", "--name-only", args.base, "--", path).strip():
+        base_properties = yaml.safe_load(_git("show", f"{args.base}:{path}"))
+    else:
+        # Bootstrap the original roster from the base checkout, never the incoming PR.
+        paths = _git("ls-tree", "-r", "--name-only", args.base, "--", "content/properties")
+        initial = sorted(Path(f).stem for f in paths.splitlines() if f.endswith(".md"))
+        base_properties = {"initial": initial, "admissions": []}
+    current = yaml.safe_load((REPO_ROOT / path).read_text(encoding="utf-8"))
+    errors += _check_property_history(base_properties, current, notes)
     for line in notes:
         print(f"note: {line}")
     for line in errors:
