@@ -7,9 +7,17 @@
 //! [`Host`]: Markdown outside the native subset, code the fast highlighter leaves to Pygments,
 //! the TeX lint, and the unescaping of unusual character references.
 
+pub use minijinja;
+pub use minijinja_contrib;
+
+pub mod cells;
 pub mod engine;
+pub mod examples;
 pub mod lean;
 pub mod mathtext;
+pub mod notation;
+pub mod pages;
+pub mod reasons;
 
 /// What the native renderer asks of the Python builder. Every call may fail with the Python
 /// error, which stops the build; the binding keeps the error and raises it.

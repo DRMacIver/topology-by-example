@@ -208,6 +208,7 @@ The everyday ones; the full list is in [`docs/agents/commands.md`](docs/agents/c
 ```sh
 uv sync
 uv run pytest                                          # unit tests + data-integrity tests, in parallel (-n 0: serial, or one test)
+uv run pytest --no-test-cache                          # ... including the tests that passed with the same inputs before
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)

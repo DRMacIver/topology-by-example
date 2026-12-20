@@ -23,10 +23,8 @@ def compact(text):
     return " ".join(text.split())
 
 
-def targets(content, problems, source):
-    """Match whole generated propositions, including ambient study hypotheses."""
-    bodies = {name: compact(body) for name, body in re.findall(
-        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
+def _literal_tokens(content):
+    """Each property literal's generated text, and the pattern consuming one of them."""
     literals = {}
     for pid, prop in content.properties.items():
         if prop.lean:
@@ -37,6 +35,16 @@ def targets(content, problems, source):
     # literals instead of splitting those predicates at their internal connective.
     token = re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True)))
                        + r")(?= ∧ |$)")
+    return literals, token
+
+
+def targets(content, problems, source, tokens=None):
+    """Match whole generated propositions, including ambient study hypotheses.
+
+    ``tokens`` is ``_literal_tokens(content)``, for a caller that reads several sources."""
+    bodies = {name: compact(body) for name, body in re.findall(
+        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
+    literals, token = tokens or _literal_tokens(content)
     rows, cells, skipped = {}, {}, []
     for item in problems:
         name = item["lean_name"].split(".")[-1]
@@ -187,11 +195,13 @@ def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByE
     rows, cells, skipped = {}, {}, []
     paths = sorted((directory / "FrontierMined").glob("*.lean"))
     paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
+    tokens = None
     for path in paths:
         module = ".".join(path.relative_to(directory).with_suffix("").parts)
         subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
         if subset:
-            found, named, rest = targets(content, subset, path.read_text())
+            tokens = tokens or _literal_tokens(content)
+            found, named, rest = targets(content, subset, path.read_text(), tokens)
             rows.update(found)
             cells.update(named)
             skipped.extend(rest)

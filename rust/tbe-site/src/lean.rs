@@ -12,7 +12,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
-use crate::engine::{escape, escape_into, write_and_scan, MathJax, Written};
+use crate::engine::{escape, escape_into, recycle, render_page, write_and_scan_with, Code, MathJax, Written};
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
 
@@ -58,7 +58,10 @@ pub struct ModuleData {
     pub endpoint_names: Vec<String>,
     pub endpoint_anchors: Vec<String>,
     pub imports: Vec<String>,
+    /// (left out of the builder's JSON: the binding reads them from the builder's objects)
+    #[serde(default)]
     pub items: Vec<ItemData>,
+    #[serde(default)]
     pub decls: Vec<DeclData>,
 }
 
@@ -115,7 +118,9 @@ pub struct LeanSite {
     pub word_kws: Vec<String>,
     pub err_kws: Vec<String>,
     pub ops: Vec<String>,
-    /// declaration name -> page and fragment below the root
+    /// declaration name -> page and fragment below the root (left out of the builder's JSON,
+    /// as the modules' declarations are)
+    #[serde(default)]
     pub decls: HashMap<String, String>,
     /// Mathlib declaration name -> URL
     pub mathlib_decls: HashMap<String, String>,
@@ -128,22 +133,35 @@ pub struct LeanSite {
 
 // ----- template objects
 
+/// A declaration as the template reads it: each text a value made once (reading one copies
+/// nothing).
 #[derive(Debug)]
 struct Decl {
-    kind: String,
-    name: Option<String>,
-    anchor: String,
+    kind: Value,
+    name: Value,
+    anchor: Value,
     line: i64,
-    namespace: String,
-    opens: Vec<String>,
-    doc: Option<String>,
-    statement: String,
-    proof: Option<String>,
-    label: Option<String>,
+    namespace: Value,
+    opens: Value,
+    doc: Value,
+    statement: Value,
+    proof: Value,
+    label: Value,
     heading: Option<String>,
 }
 
-fn opt(s: &Option<String>) -> Value {
+fn text(s: String) -> Value {
+    Value::from(s)
+}
+
+fn opt(s: Option<String>) -> Value {
+    match s {
+        Some(s) => Value::from(s),
+        None => Value::from(()),
+    }
+}
+
+fn opt_ref(s: &Option<String>) -> Value {
     match s {
         Some(s) => Value::from(s.as_str()),
         None => Value::from(()),
@@ -158,19 +176,44 @@ fn strs(v: &[String]) -> Value {
     )
 }
 
+/// The opens of a declaration or an item: a list of names to the template, and to the helpers
+/// that are given it back the names themselves.
+#[derive(Debug)]
+struct Opens(Vec<String>);
+
+impl Object for Opens {
+    fn repr(self: &Arc<Self>) -> ObjectRepr {
+        ObjectRepr::Seq
+    }
+
+    fn get_value(self: &Arc<Self>, key: &Value) -> Option<Value> {
+        self.0.get(key.as_usize()?).map(|s| Value::from(s.as_str()))
+    }
+
+    fn enumerate(self: &Arc<Self>) -> Enumerator {
+        Enumerator::Seq(self.0.len())
+    }
+}
+
+impl Decl {
+    fn str<'a>(v: &'a Value) -> &'a str {
+        v.as_str().unwrap_or("")
+    }
+}
+
 impl Object for Decl {
     fn get_value_by_str(self: &Arc<Self>, key: &str) -> Option<Value> {
         Some(match key {
-            "kind" => Value::from(self.kind.as_str()),
-            "name" => opt(&self.name),
-            "anchor" => Value::from(self.anchor.as_str()),
+            "kind" => self.kind.clone(),
+            "name" => self.name.clone(),
+            "anchor" => self.anchor.clone(),
             "line" => Value::from(self.line),
-            "namespace" => Value::from(self.namespace.as_str()),
-            "opens" => strs(&self.opens),
-            "doc" => opt(&self.doc),
-            "statement" => Value::from(self.statement.as_str()),
-            "proof" => opt(&self.proof),
-            "label" => opt(&self.label),
+            "namespace" => self.namespace.clone(),
+            "opens" => self.opens.clone(),
+            "doc" => self.doc.clone(),
+            "statement" => self.statement.clone(),
+            "proof" => self.proof.clone(),
+            "label" => self.label.clone(),
             _ => return None,
         })
     }
@@ -178,20 +221,20 @@ impl Object for Decl {
 
 #[derive(Debug)]
 struct Item {
-    kind: String,
-    text: String,
-    namespace: String,
-    opens: Vec<String>,
+    kind: Value,
+    text: Value,
+    namespace: Value,
+    opens: Value,
     decl: Option<Value>,
 }
 
 impl Object for Item {
     fn get_value_by_str(self: &Arc<Self>, key: &str) -> Option<Value> {
         Some(match key {
-            "kind" => Value::from(self.kind.as_str()),
-            "text" => Value::from(self.text.as_str()),
-            "namespace" => Value::from(self.namespace.as_str()),
-            "opens" => strs(&self.opens),
+            "kind" => self.kind.clone(),
+            "text" => self.text.clone(),
+            "namespace" => self.namespace.clone(),
+            "opens" => self.opens.clone(),
             "decl" => self.decl.clone().unwrap_or(Value::from(())),
             _ => return None,
         })
@@ -218,9 +261,9 @@ struct Module {
 impl Module {
     fn is_endpoint(&self, d: &Decl) -> bool {
         d.name
-            .as_ref()
+            .as_str()
             .is_some_and(|n| self.endpoint_names.contains(n))
-            || self.endpoint_anchors.contains(&d.anchor)
+            || self.endpoint_anchors.contains(Decl::str(&d.anchor))
     }
 }
 
@@ -230,7 +273,7 @@ impl Object for Module {
             "name" => Value::from(self.name.as_str()),
             "path" => Value::from(self.path.as_str()),
             "page" => Value::from(self.page.as_str()),
-            "raw_page" => opt(&self.raw_page),
+            "raw_page" => opt_ref(&self.raw_page),
             "title" => Value::from(self.title.as_str()),
             "compact" => Value::from(self.compact),
             "certificate_mode" => Value::from(self.certificate_mode),
@@ -269,17 +312,22 @@ fn str_arg<'a>(args: &'a [Value], i: usize, what: &str) -> Result<&'a str, Error
         .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, format!("expected {what}")))
 }
 
-fn strs_arg(v: Option<&Value>) -> Result<Vec<String>, Error> {
+fn strs_arg(v: Option<&Value>) -> Result<std::borrow::Cow<'_, [String]>, Error> {
+    use std::borrow::Cow;
     match v {
-        None => Ok(Vec::new()),
-        Some(v) => v
-            .try_iter()?
-            .map(|x| {
-                x.as_str()
-                    .map(str::to_string)
-                    .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, "expected strings"))
-            })
-            .collect(),
+        None => Ok(Cow::Borrowed(&[])),
+        Some(v) => match v.downcast_object_ref::<Opens>() {
+            Some(opens) => Ok(Cow::Borrowed(&opens.0)),
+            None => v
+                .try_iter()?
+                .map(|x| {
+                    x.as_str()
+                        .map(str::to_string)
+                        .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, "expected strings"))
+                })
+                .collect::<Result<Vec<_>, _>>()
+                .map(Cow::Owned),
+        },
     }
 }
 
@@ -297,7 +345,7 @@ impl Object for DeclUses {
         if method != "get" || args.len() != 2 {
             return Err(Error::from(ErrorKind::UnknownMethod));
         }
-        let key: Vec<String> = strs_arg(args.first())?;
+        let key = strs_arg(args.first())?;
         if key.len() != 2 {
             return Err(Error::new(
                 ErrorKind::InvalidOperation,
@@ -361,16 +409,24 @@ impl Ctx {
         ns: &str,
         opens: &[String],
         self_href: Option<&str>,
-    ) -> Result<String, RenderError> {
-        if let Some(s) = self
-            .highlighter
-            .highlight(code, root, ns, opens, self_href, &self.chars)
-        {
-            return Ok(s);
+    ) -> Result<Code, RenderError> {
+        thread_local! {
+            static SESSION: std::cell::RefCell<leanhl::Session> = Default::default();
         }
-        self.host
-            .highlight(code, root, ns, opens, self_href)
-            .map_err(RenderError::Host)
+        let got = SESSION.with_borrow_mut(|session| {
+            self.highlighter
+                .highlight_links(Code::buffer(), session, code, root, ns, opens, self_href, &self.chars)
+        });
+        match got {
+            Ok((html, links)) => Ok(Code::new(html, links.plain.then_some(links.at))),
+            Err(buffer) => {
+                drop(Code::new(buffer, None)); // (kept for the next)
+                self.host
+                    .highlight(code, root, ns, opens, self_href)
+                    .map(|html| Code::new(html, None))
+                    .map_err(RenderError::Host)
+            }
+        }
     }
 
     /// `Site.lean_doc`; `None` where the native port leaves the docstring to Python.
@@ -382,7 +438,7 @@ impl Ctx {
         opens: &[String],
         top: bool,
     ) -> Result<Option<String>, RenderError> {
-        if text.contains("@@TBXMATH") {
+        if memchr::memmem::find(text.as_bytes(), b"@@TBXMATH").is_some() {
             return Ok(None);
         }
         // [text][bibkey] -> text
@@ -406,25 +462,27 @@ impl Ctx {
             None => self.host.markdown(&stripped).map_err(RenderError::Host)?,
         };
         let mut html = restore_math(&html, &spans, &place, &self.lint, &*self.host)?;
-        if top {
+        // (a docstring with no heading has none to move down)
+        if memchr::memmem::find(html.as_bytes(), b"<h").is_some() {
             html = html.replace("<h1>", "<h2>").replace("</h1>", "</h2>");
-        } else {
-            html = html.replace("<h1>", "<h2>").replace("</h1>", "</h2>");
-            for n in 4..=6 {
-                html = html
-                    .replace(&format!("<h{n}>"), "<h3>")
-                    .replace(&format!("</h{n}>"), "</h3>");
+            if !top {
+                for n in 4..=6 {
+                    html = html
+                        .replace(&format!("<h{n}>"), "<h3>")
+                        .replace(&format!("</h{n}>"), "</h3>");
+                }
             }
         }
         // identifiers in code: `<code>([^<]*)</code>` -> a link where one resolves
         let scope_opens = opens;
         let mut out = String::with_capacity(html.len() + 64);
         let mut i = 0;
-        while let Some(k) = html[i..].find("<code>") {
+        let code_tag = memchr::memmem::Finder::new("<code>");
+        while let Some(k) = code_tag.find(&html.as_bytes()[i..]) {
             let at = i + k;
             let inner_start = at + 6;
             let rest = &html[inner_start..];
-            let lt = rest.find('<');
+            let lt = memchr::memchr(b'<', rest.as_bytes());
             match lt {
                 Some(l) if rest[l..].starts_with("</code>") => {
                     let inner = &rest[..l];
@@ -487,20 +545,21 @@ impl Ctx {
         if let Some(h) = &d.heading {
             return h.replace(ROOT_SENTINEL, root);
         }
-        let word = self.kind_word.get(&d.kind).unwrap_or(&d.kind);
+        let kind = Decl::str(&d.kind);
+        let word = self.kind_word.get(kind).map_or(kind, |w| w.as_str());
         let mut out = String::from("<span class=\"decl-kind\">");
         escape_into(&mut out, word);
         out.push_str("</span>");
-        if let Some(name) = &d.name {
-            let short = if d.namespace.is_empty() {
-                name.as_str()
+        if let Some(name) = d.name.as_str() {
+            let short = if Decl::str(&d.namespace).is_empty() {
+                name
             } else {
                 name.rsplit('.').next().unwrap()
             };
             out.push_str(" <code>");
             escape_into(&mut out, short);
             out.push_str("</code>");
-        } else if let Some(label) = d.label.as_deref().filter(|l| !l.is_empty()) {
+        } else if let Some(label) = d.label.as_str().filter(|l| !l.is_empty()) {
             out.push_str(" <span class=\"muted\">");
             escape_into(&mut out, &label.chars().skip(3).collect::<String>());
             out.push_str("</span>");
@@ -559,7 +618,7 @@ fn unescape_code(s: &str) -> Option<String> {
 /// `re.sub(r"\[([^\]\[]+)\]\[[\w-]+\]", r"\1", text)`, or `None` where a key holds a character
 /// outside ASCII (whose `\w` this port does not decide).
 fn strip_bibkeys(text: &str) -> Option<String> {
-    if !text.contains("][") {
+    if memchr::memmem::find(text.as_bytes(), b"][").is_none() {
         return Some(text.to_string());
     }
     let b = text.as_bytes();
@@ -629,7 +688,7 @@ impl Object for SiteObj {
             "config" => {
                 let mut m = BTreeMap::new();
                 m.insert("title".to_string(), Value::from(c.title.as_str()));
-                m.insert("source_base_url".to_string(), opt(&c.source_base_url));
+                m.insert("source_base_url".to_string(), opt_ref(&c.source_base_url));
                 Value::from(m)
             }
             "drafts" => Value::from(c.drafts),
@@ -736,7 +795,7 @@ impl Object for SiteObj {
                 let html = c
                     .lean_code(code, root, ns, &opens, self_href)
                     .map_err(|e| c.fail(e))?;
-                Ok(Value::from_safe_string(html))
+                Ok(Value::from_object(html))
             }
             "fragment" => Ok(Value::from(leanhl::fragment(str_arg(
                 &pos,
@@ -750,8 +809,8 @@ impl Object for SiteObj {
             }
             "show_body_inline" => {
                 let d = decl_arg(pos.first())?;
-                let short = matches!(d.kind.as_str(), "def" | "abbrev" | "opaque")
-                    && d.proof.as_deref().unwrap_or("").matches('\n').count() <= 3;
+                let short = matches!(Decl::str(&d.kind), "def" | "abbrev" | "opaque")
+                    && memchr::memchr_iter(b'\n', Decl::str(&d.proof).as_bytes()).count() <= 3;
                 Ok(Value::from(short))
             }
             "module_import" => {
@@ -767,22 +826,22 @@ impl Object for SiteObj {
     }
 }
 
-fn module_value(m: ModuleData) -> (String, Value) {
+fn module_value(m: ModuleData) -> Value {
     let decls: Vec<Arc<Decl>> = m
         .decls
         .into_iter()
         .map(|d| {
             Arc::new(Decl {
-                kind: d.kind,
-                name: d.name,
-                anchor: d.anchor,
+                kind: text(d.kind),
+                name: opt(d.name),
+                anchor: text(d.anchor),
                 line: d.line,
-                namespace: d.namespace,
-                opens: d.opens,
-                doc: d.doc,
-                statement: d.statement,
-                proof: d.proof,
-                label: d.label,
+                namespace: text(d.namespace),
+                opens: Value::from_object(Opens(d.opens)),
+                doc: opt(d.doc),
+                statement: text(d.statement),
+                proof: opt(d.proof),
+                label: opt(d.label),
                 heading: d.heading,
             })
         })
@@ -796,10 +855,10 @@ fn module_value(m: ModuleData) -> (String, Value) {
         .into_iter()
         .map(|i| {
             Value::from_object(Item {
-                kind: i.kind,
-                text: i.text,
-                namespace: i.namespace,
-                opens: i.opens,
+                kind: text(i.kind),
+                text: text(i.text),
+                namespace: text(i.namespace),
+                opens: Value::from_object(Opens(i.opens)),
                 decl: i.decl.map(|k| decl_values[k].clone()),
             })
         })
@@ -807,7 +866,7 @@ fn module_value(m: ModuleData) -> (String, Value) {
     let mut module = Module {
         name: m.name,
         path: m.path,
-        page: m.page.clone(),
+        page: m.page,
         raw_page: m.raw_page,
         title: m.title,
         compact: m.compact,
@@ -826,7 +885,7 @@ fn module_value(m: ModuleData) -> (String, Value) {
         .map(|(_, v)| v.clone())
         .collect();
     module.endpoints = Value::from(endpoints);
-    (m.page, Value::from_object(module))
+    Value::from_object(module)
 }
 
 /// Every character outside ASCII in the code and docstrings of the modules (for the host to
@@ -850,7 +909,8 @@ pub fn non_ascii_chars(site: &LeanSite) -> Vec<char> {
     v
 }
 
-/// Render, write (below `out`) and scan every module page.
+/// Render, write (below `out`) and scan every module page. `check_scan`: each page is scanned
+/// both as its renderer noted it and whole, and it is an error for the two to differ.
 pub fn render(
     site: LeanSite,
     templates: &Path,
@@ -858,6 +918,7 @@ pub fn render(
     resources: bool,
     chars: CharTable,
     host: Arc<dyn Host>,
+    check_scan: bool,
 ) -> Result<Vec<Written>, RenderError> {
     let resolver = Resolver {
         decls: site.decls.into_iter().collect(),
@@ -938,13 +999,15 @@ pub fn render(
         .get_template("lean_module.html")
         .map_err(|e| RenderError::Site(format!("lean_module.html: {e:#}")))?;
     let site_value = Value::from_object(SiteObj(ctx.clone()));
-    let modules: Vec<(String, Value)> = site.modules.into_iter().map(module_value).collect();
-    let result: Result<Vec<Written>, RenderError> = modules
-        .par_iter()
-        .map(|(page, module)| {
+    let result: Result<Vec<Written>, RenderError> = site
+        .modules
+        .into_par_iter()
+        .map(|m| {
+            // (the module's values are made, and dropped, by the thread that renders its page)
+            let page = &m.page.clone();
+            let module = &module_value(m);
             let root = "../".repeat(page.matches('/').count());
-            let html = tmpl
-                .render(context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone() })
+            let (html, mut regions) = render_page(&tmpl, context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone() })
                 .map_err(|e| {
                     ctx.failure
                         .lock()
@@ -952,8 +1015,10 @@ pub fn render(
                         .take()
                         .unwrap_or_else(|| RenderError::Site(format!("{page}: template lean_module.html: {e:#}")))
                 })?;
-            let html = mathjax.apply(&html, &root, false)?;
-            write_and_scan(out, page, &html, resources, &*ctx.host)
+            let html = mathjax.apply_to(html, &root, false, &mut regions)?;
+            let written = write_and_scan_with(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
+            recycle(html);
+            written
         })
         .collect();
     result

@@ -1,0 +1,109 @@
+id: 2026-12-19-cubes-and-scott-spaces
+date: '2026-12-19'
+scope: all
+base_snapshot: 2026-12-18-2239-ff7ade376
+head_snapshot: 2026-12-19-0033-126773dfe
+delta_bits_mature: 1.7553860252370654
+points: 5266
+steps:
+- number: 1017
+  createdAt: '2026-12-18T20:18:25Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1028
+  createdAt: '2026-12-18T21:31:40Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1036
+  createdAt: '2026-12-18T22:35:42Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1037
+  createdAt: '2026-12-18T22:35:44Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1038
+  createdAt: '2026-12-18T22:36:22Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1039
+  createdAt: '2026-12-18T22:36:24Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1038
+  after:
+    commit: 1a04ec09c
+    n_props: 305
+    u_zfc: 31892422746569502696
+    u_cons: 11048946442382612169
+    l_zfc: 1093620953
+    l_cons: 1093620953
+  points: 1878
+- number: 1040
+  createdAt: '2026-12-18T22:37:39Z'
+  agent: Codex
+  model: GPT-6
+  github: ep599
+  contributor: Evgenii Pavlov
+- number: 1043
+  createdAt: '2026-12-18T23:17:46Z'
+  agent: Codex
+  model: GPT-6
+  github: ep599
+  contributor: Evgenii Pavlov
+- number: 1044
+  createdAt: '2026-12-18T23:22:05Z'
+  agent: Codex
+  model: GPT-6
+  github: ep599
+  contributor: Evgenii Pavlov
+- number: 1045
+  createdAt: '2026-12-18T23:26:12Z'
+  agent: Codex
+  model: GPT-6
+  github: ep599
+  contributor: Evgenii Pavlov
+  after:
+    commit: ff42469b8
+    n_props: 305
+    u_zfc: 29267098242770810808
+    u_cons: 9913037458483750815
+    l_zfc: 1285827166
+    l_cons: 1285827166
+  points: 1121
+- number: 1046
+  createdAt: '2026-12-18T23:26:48Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1028
+- number: 1049
+  createdAt: '2026-12-18T23:45:54Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1028
+  - 1046
+- number: 1052
+  createdAt: '2026-12-19T00:15:14Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1028
+  - 1046
+  - 1049
+  points: 2267
+notes: 'Use the cumulative merges of #1050 through #1039 and #1045, then include #1046 and the two later
+  cube PRs. The solution-only changes in #1032, #1034, #1041 and #1042 left content and the counting code
+  unchanged. Both intermediate counts use the 305 properties and the preceding snapshot at ff7ade376 for
+  the extra finite-sum projection.'

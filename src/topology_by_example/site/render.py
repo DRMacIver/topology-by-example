@@ -20,10 +20,13 @@ unterminated math span or a formula that fails the lint.
 
 from __future__ import annotations
 
+import functools
+import os
 import posixpath
 import re
+import stat
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable, Iterable
 from xml.etree import ElementTree as ET
 
 import markdown
@@ -36,6 +39,12 @@ from .. import _query
 #: Convert Markdown with the Rust port of a subset of Python-Markdown where it applies (it hands
 #: anything else back); ``tests/test_native_site.py`` compares the two.
 NATIVE_MARKDOWN = True
+#: the Rust port of :func:`extract_math`, when the extension has it
+_NATIVE_EXTRACT = getattr(_query, "extract_math", None)
+#: the whole of :meth:`Renderer.body` for a text of that subset (``_query.body_html``: the
+#: mathematics cut out, the conversion, the links by what :meth:`Renderer._links` gives, the
+#: mathematics put back), when the extension has it
+_NATIVE_BODY = getattr(_query, "body_html", None)
 
 #: Returned by a link resolver for a target this build does not list: the link becomes plain text.
 EXCLUDED = object()
@@ -51,6 +60,15 @@ _TOKEN_RE = re.compile(r"@@TBXMATH(\d+)@@")
 
 def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
     """Replace math spans by placeholder tokens. Returns (text, [(latex, display), ...])."""
+    if "$" not in text:
+        return text, []  # nothing else is changed
+    if NATIVE_MARKDOWN and _NATIVE_EXTRACT is not None:
+        return _NATIVE_EXTRACT(text, where, SiteError)
+    return _extract_math(text, where)
+
+
+def _extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
+    """:func:`extract_math` in Python (the reference for the native port)."""
     out: list[str] = []
     spans: list[tuple[str, bool]] = []
     i, n = 0, len(text)
@@ -107,12 +125,18 @@ def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
 
 
 _VALID_TEX: set[str] = set()
+#: the native acceptor of plain formulas (None: every formula goes to the parser)
+_PLAIN_TEX = getattr(_query, "plain_tex", None)
 
 
 def lint_tex(latex: str, where: str) -> None:
     """Fail on obviously broken TeX: unbalanced braces or environments, or anything
     ``latex2mathml`` cannot parse."""
     if latex in _VALID_TEX:
+        return
+    if _PLAIN_TEX is not None and _PLAIN_TEX(latex):
+        # of the small grammar the parser is known to take (``tbe_kernels::texlint``)
+        _VALID_TEX.add(latex)
         return
     depth = 0
     i = 0
@@ -141,6 +165,31 @@ def lint_tex(latex: str, where: str) -> None:
     if "<merror" in ml:
         raise SiteError(f"{where}: math {latex!r} does not parse")
     _VALID_TEX.add(latex)
+
+
+def valid_formulas(texts: Iterable[str]) -> set[str]:
+    """The formulas of ``texts`` that :func:`lint_tex` accepts. :func:`accept_formulas` of them
+    spares the processes that render the pages from each parsing the same formulas; a formula
+    that is not accepted is linted where it is rendered, and fails there."""
+    out: set[str] = set()
+    for text in texts:
+        try:
+            spans = extract_math(text, "")[1]
+        except SiteError:
+            continue
+        for latex, _ in spans:
+            if latex not in out:
+                try:
+                    lint_tex(latex, "")
+                except SiteError:
+                    continue
+                out.add(latex)
+    return out
+
+
+def accept_formulas(formulas: Iterable[str]) -> None:
+    """Record formulas :func:`lint_tex` has accepted (in another process)."""
+    _VALID_TEX.update(formulas)
 
 
 def math_html(latex: str, display: bool, where: str) -> str:
@@ -275,6 +324,16 @@ def plain_text(text: str, where: str = "text") -> str:
     return re.sub(r"[ \t]+", " ", out).strip()
 
 
+_ABSOLUTE_URL = re.compile(r"^[a-z][a-z0-9+.-]*:")
+#: a link as the native Markdown conversion writes it (``tbe_kernels::md::LINK_OPEN``)
+_NATIVE_LINK = re.compile("\x02([^\x03]+)\x03(.*?)\x02\x03", re.S)
+
+
+def _escape_attr(value: str) -> str:
+    """An attribute value as Python-Markdown's serializer writes it."""
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
 class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
     def __init__(self, md, resolve: Callable[[str], str], shift: int):
         super().__init__(md)
@@ -314,6 +373,37 @@ _INLINE_LINK_RE = re.compile(
 _URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 
+@functools.lru_cache(maxsize=4096)
+def _resolved_directory(directory: str) -> Path:
+    return Path(directory).resolve()
+
+
+@functools.lru_cache(maxsize=4096)
+def _plain_files(directory: str) -> frozenset[str]:
+    """The names in ``directory`` that are not symbolic links (one reading of the directory, for
+    all its files)."""
+    try:
+        with os.scandir(directory) as entries:
+            return frozenset([e.name for e in entries if not e.is_symlink()])
+    except OSError:
+        return frozenset()
+
+
+def _resolved_parent(path: Path) -> Path:
+    """``path.resolve().parent``. A build asks it of every body with a link, tens of thousands
+    of files in a few hundred directories: where the file is not itself a symbolic link, its
+    directory is resolved (once) instead."""
+    directory, name = os.path.split(path)
+    if name in _plain_files(directory):
+        return _resolved_directory(directory)
+    try:
+        if not stat.S_ISLNK(os.lstat(path).st_mode):
+            return _resolved_directory(str(path.parent))
+    except OSError:
+        pass
+    return path.resolve().parent
+
+
 class Renderer:
     """Renders content bodies for pages.
 
@@ -333,20 +423,76 @@ class Renderer:
         self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
         self._md_inline = markdown.Markdown()
 
+    def _base(self, source_file: Path, where: str) -> Path:
+        """The directory the links of a body of ``source_file`` (``where``, as text) start from."""
+        bases = self.__dict__.setdefault("_bases", {})
+        base = bases.get(where)
+        if base is None:
+            base = bases[where] = _resolved_parent(source_file)
+        return base
+
+    def _links(self, source_file: Path, root: str, where: str) -> tuple[Any, ...]:
+        """For the native conversion of a body (``_query.body_html``): the links already resolved
+        for bodies of this file's directory on pages at depth ``root``, each target as written to
+        the start of its ``<a>`` tag, and a function that resolves another as :meth:`_resolver`
+        does (and adds it to them), giving None for a target this build does not list. Such a
+        target is asked again by each body, which records it; any other resolves the same for
+        every body of the directory."""
+        base = self._base(source_file, where)
+        known = self.__dict__.setdefault("_link_starts", {}).setdefault((base, root), {})
+        # ... and those resolved for any body on pages at this depth, by the content file they
+        # lead to (its path below the content root): the native conversion works out where a
+        # link of another directory leads and finds it here
+        pages = self.__dict__.setdefault("_page_starts", {}).setdefault(root, {})
+        targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
+        resolve = self._resolver(source_file, root, where)
+
+        def start(href: str) -> str | None:
+            target = resolve(href)
+            if target is EXCLUDED:
+                return None
+            out = f'<a href="{_escape_attr(target)}">'
+            if "@@TBXMATH" not in href:  # (a formula's token means another formula in another body)
+                known[href] = out
+                if "#" not in href:
+                    hit = targets.get(href)
+                    if hit is not None and hit[1] is not None and hit[0] is None:
+                        pages[hit[1]] = out
+            return out
+
+        inside = self.__dict__.get("_inside")
+        if inside is None:
+            inside = self.__dict__["_inside"] = str(self.content_root).rstrip("/") + "/"
+        return known, start, str(base), inside, pages
+
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
-        base = source_file.resolve().parent
+        base = self._base(source_file, where)
+        # where a link's path leads from this directory (the file and, if it is content, its
+        # path relative to the content root): the same for every body of the directory
+        targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
+        content_root = str(self.content_root)
+        inside = content_root.rstrip("/") + "/"
 
         def resolve(href: str) -> str:
-            if re.match(r"^[a-z][a-z0-9+.-]*:", href) or href.startswith("//"):
+            if _ABSOLUTE_URL.match(href) or href.startswith("//"):
                 return href  # absolute URL
             if href.startswith("#"):
                 raise SiteError(f"{where}: in-page link {href!r} has no target in the generated page")
             path, _, frag = href.partition("#")
-            target = Path(posixpath.normpath(str(base / path)))
-            try:
-                rel = target.relative_to(self.content_root).as_posix()
-            except ValueError:
-                rel = None
+            hit = targets.get(path)
+            if hit is None:
+                # (the path below the content root, as ``Path.relative_to`` gives it, on text)
+                name = posixpath.normpath(posixpath.join(str(base), path))
+                if name.startswith(inside) and not name.startswith("//"):
+                    hit = targets[path] = (None, name[len(inside):])
+                else:
+                    target = Path(name)
+                    try:
+                        rel = target.relative_to(self.content_root).as_posix()
+                    except ValueError:
+                        rel = None
+                    hit = targets[path] = (target, rel)
+            target, rel = hit
             if rel is not None:
                 page = self.content_url(rel)
                 if page is EXCLUDED:
@@ -369,13 +515,30 @@ class Renderer:
     def body(self, text: str, source_file: Path, root: str, shift: int = 0) -> Markup:
         """Render a Markdown body from ``source_file`` for a page at depth ``root`` ("" or "../")."""
         where = str(source_file)
+        if NATIVE_MARKDOWN and _NATIVE_BODY is not None:
+            done = _NATIVE_BODY(text, where, shift, _VALID_TEX, self._links, source_file, root, SiteError)
+            if done is not None:
+                html, spans = done
+                return Markup(html if spans is None else restore_math(html, spans, where))
         stripped, spans = extract_math(text, where)
-        html = _query.markdown(stripped, shift) if NATIVE_MARKDOWN else None
+        html = _query.markdown_links(stripped, shift) if NATIVE_MARKDOWN and _NATIVE_BODY is None else None
         if html is None:
             self._link_proc.resolve = self._resolver(source_file, root, where)
             self._link_proc.shift = shift
             self._md_body.reset()
             html = self._md_body.convert(stripped)
+        elif "\x02" in html:
+            # the native conversion leaves each link's target to be resolved, as the tree
+            # processor does for Python-Markdown, in the order of the text
+            resolve = self._resolver(source_file, root, where)
+
+            def link(m: re.Match) -> str:
+                target = resolve(m.group(1))
+                if target is EXCLUDED:
+                    return f'<span class="excluded-ref">{m.group(2)}</span>'
+                return f'<a href="{_escape_attr(target)}">{m.group(2)}</a>'
+
+            html = _NATIVE_LINK.sub(link, html)
         return Markup(restore_math(html, spans, where))
 
     def content_links(self, text: str, source_file: Path) -> list[str]:
@@ -385,7 +548,31 @@ class Renderer:
         if "](" not in text and "]:" not in text:
             return []
         where = str(source_file)
-        base = source_file.resolve().parent
+        base = _resolved_parent(source_file)
+        root = Path(self.content_root)
+
+        def relative(href: str) -> str | None:
+            """The link's target relative to the content root; ``None`` for one outside it."""
+            target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
+            try:
+                return target.relative_to(root).as_posix()
+            except ValueError:
+                return None
+
+        if os.name == "posix" and root.is_absolute():
+            # (the same on plain strings: a body has many links, and the site tens of thousands)
+            base_s, root_s = str(base), posixpath.normpath(str(root))
+            inside = root_s.rstrip("/") + "/"
+
+            def relative(href: str) -> str | None:  # noqa: F811
+                path = href.partition("#")[0]
+                target = posixpath.normpath(path if path.startswith("/") else f"{base_s}/{path}")
+                if target.startswith("//"):
+                    target = "/" + target.lstrip("/")
+                if target == root_s:
+                    return "."
+                return target[len(inside):] if target.startswith(inside) else None
+
         stripped, _ = extract_math(text, where)
         # Fast path when no reference links, backslash-escaped brackets, or indented code blocks
         # are present; matches Python-Markdown's link extraction identically without running the
@@ -397,11 +584,7 @@ class Renderer:
             for m in _INLINE_LINK_RE.finditer(cleaned):
                 href = m.group(1) or m.group(2)
                 if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
-                    target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
-                    try:
-                        rel = target.relative_to(self.content_root).as_posix()
-                    except ValueError:
-                        rel = None
+                    rel = relative(href)
                     if rel is not None and rel not in out:
                         out.append(rel)
             return out
@@ -409,11 +592,7 @@ class Renderer:
 
         def collect(href: str) -> str:
             if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
-                target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
-                try:
-                    rel = target.relative_to(self.content_root).as_posix()
-                except ValueError:
-                    rel = None
+                rel = relative(href)
                 if rel is not None and rel not in out:
                     out.append(rel)
             return href
@@ -571,18 +750,63 @@ def _notation(s: str, html: bool) -> str:
     return "".join(out)
 
 
+class _NotationClasses(dict):
+    """For ``str.translate``: each character to one whose code says what the native renderer needs
+    to know of it (bit 0: ``isalnum``; bit 2: ``isspace``), so that it need not know Unicode."""
+
+    def __missing__(self, code: int) -> int:
+        ch = chr(code)
+        cls = self[code] = 64 + ch.isalnum() + 4 * ch.isspace()
+        return cls
+
+
+_NOTATION_CLASSES = _NotationClasses()
+_NATIVE_NOTATION = _query.Notation(_NOTATION_WORDS) if hasattr(_query, "Notation") else None
+
+
+def _notation_html(text: str) -> str:
+    if _NATIVE_NOTATION is None:
+        return _notation(text, html=True)
+    return _NATIVE_NOTATION.html(text, text.translate(_NOTATION_CLASSES))
+
+
 def notation_html(text: str, where: str = "text") -> Markup:
     """HTML for a catalogue string (see above); ``$...$`` spans are typeset by MathJax."""
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
-    html = _notation(stripped, html=True)
+    html = _notation_html(stripped)
     return Markup(restore_math(html, spans, where) if spans else html)
 
 
 def notation_text(text: str, where: str = "text") -> str:
     """The same as plain text (Unicode sub/superscripts where they exist), for ``<title>``, the
     search index and other places that cannot hold markup."""
+    hit = _NOTATION_TEXTS.get(text)
+    if hit is not None:
+        return hit
+    if _NATIVE_NOTATION_TEXT is not None and "$" not in text:
+        out = _NATIVE_NOTATION_TEXT.text(text)
+        if out is not None:  # (None: one the reference raises for)
+            _NOTATION_TEXTS[text] = out
+            return out
+    return _notation_text(text, where)
+
+
+def _notation_text(text: str, where: str = "text") -> str:
+    """:func:`notation_text` in Python (the reference for the native port, and what renders a
+    text with mathematics)."""
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
     out = _notation(stripped, html=False)
     if spans:
         out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), out)
-    return re.sub(r"[ \t]+", " ", out).strip()
+    out = _NOTATION_TEXTS[text] = re.sub(r"[ \t]+", " ", out).strip()
+    return out
+
+
+#: the native form of :func:`notation_text` (``tbe_site::notation::notation_text``), when the
+#: extension has it; ``tests/test_native_site.py`` compares it with :func:`_notation_text`
+_NATIVE_NOTATION_TEXT = (_query.NotationText(_NOTATION_WORDS, list(_NOTATION_OPS), "".join(sorted(_NOTATION_SINGLE)),
+                                             _SUB, _SUP) if hasattr(_query, "NotationText") else None)
+
+#: :func:`notation_text` of each string asked for (``where`` only names the string in an error,
+#: which the first rendering raises): a problem's title is asked for on several pages
+_NOTATION_TEXTS: dict[str, str] = {}

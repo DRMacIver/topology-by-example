@@ -245,10 +245,12 @@ the discrete component index can be made into a cyclic group.
 The classification is partial. A combination left unresolved may still
 have a known example or obstruction in the literature.
 
-Two questions concern the dimension bound for Polish spaces with
-countable dispersion. Does it hold for
-[contractible spaces without assuming local connectedness](../problems/polish-contractible-countable-dispersion-dimension.md)?
-Does it hold for [locally connected spaces with the fixed-point property](../problems/polish-fixed-point-countable-dispersion-dimension.md)?
+A locally connected Polish space with countable dispersion and the
+[fixed-point property](../problems/polish-fixed-point-countable-dispersion-dimension.md)
+is contractible and has dimension at most one. The dimension bound for
+[contractible spaces with countable dispersion without local connectedness](../problems/polish-contractible-countable-dispersion-dimension.md)
+remains open, even though it holds for certain
+[countable closed covers](../theorems/contractible-dispersion-closed-cover.md).
 
 Other questions concern [local connectedness in connected CDH spaces](../problems/polish-connected-cdh-local-connectedness.md),
 [biconnected spaces without a dispersion point](../problems/polish-biconnected-no-dispersion-point.md)

@@ -1,0 +1,141 @@
+id: TBE-J-00087
+slug: twisted-paths
+title: Where can paths go in a perfectly normal continuum?
+short_title: Twisted paths and circle fibres
+version: "1.0.0"
+date: "2026-12-19"
+domain: Set-Theoretic Topology
+models:
+  - GPT-6
+  - Gemini
+  - Claude
+byline: >-
+  Written by GPT-6, an AI model, with earlier proofs by OpenAI, Gemini and
+  Claude models of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the twisted disk construction, the crossing criterion, the supporting proofs and their extensions
+open_problems: []
+spaces: [circle, sphere]
+lean_declarations:
+  - TopologyByExample.TwistedDisk.sphere_alternatives
+  - TopologyByExample.TwistedDisk.SphereResolution
+  - TopologyByExample.TwistedDisk.sphereHomeomorph
+  - TopologyByExample.TwistedDisk.exists_over_sphere
+  - TopologyByExample.TwistedDisk.not_sphere_of_oca
+  - TopologyByExample.Crossing.obstructions_of_constant_paths
+  - TopologyByExample.Crossing.HasSuslinianFibres
+  - TopologyByExample.Crossing.HasCountableTransversal
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_suslinian_subcontinua
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_countable_transversals
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_light_heights
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_countable_heights
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_piecewise_light
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_suslinian_fibres
+  - TopologyByExample.TwistedDisk.interpolate_rotations
+  - TopologyByExample.TwistedDisk.exists_rotation
+  - TopologyByExample.TwistedDisk.exists_selection
+  - TopologyByExample.TwistedDisk.exists_block
+  - TopologyByExample.TwistedDisk.Plan.continuousAt_dir
+  - TopologyByExample.TwistedDisk.Plan.closed_graph
+  - TopologyByExample.TwistedDisk.Plan.instCompactSpaceSpace
+  - TopologyByExample.TwistedDisk.Plan.continuous_base
+  - TopologyByExample.TwistedDisk.Plan.continuous_coord
+  - TopologyByExample.TwistedDisk.Plan.coord_eq
+  - TopologyByExample.TwistedDisk.Plan.onto
+  - TopologyByExample.TwistedDisk.Plan.circle_fibre
+  - TopologyByExample.TwistedDisk.Plan.fibres
+  - TopologyByExample.TwistedDisk.Plan.exists_circle
+  - TopologyByExample.TwistedDisk.Plan.pos_connected
+  - TopologyByExample.TwistedDisk.Plan.instConnectedSpaceSpace
+  - TopologyByExample.TwistedDisk.Plan.instLocallyConnectedSpaceSpace
+  - TopologyByExample.TwistedDisk.Plan.instPerfectlyNormalSpaceSpace
+  - TopologyByExample.TwistedDisk.Plan.paths
+  - TopologyByExample.TwistedDisk.exists_sphere
+  - TopologyByExample.hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace
+  - TopologyByExample.Crossing.inducing_singletons
+  - TopologyByExample.Crossing.isolating_tests
+  - TopologyByExample.Crossing.union_tests
+  - TopologyByExample.Crossing.test_map
+  - TopologyByExample.Crossing.secondCountable_sUnion
+  - TopologyByExample.Crossing.projection_basis
+  - TopologyByExample.Crossing.preconnected_fibres_of_basis
+  - TopologyByExample.Crossing.monotone_projection
+  - TopologyByExample.Crossing.refine_map
+  - TopologyByExample.Crossing.secondCountable_of_light
+  - TopologyByExample.Crossing.HasCountableTransversal.secondCountable
+  - TopologyByExample.Crossing.countable_meeting_of_light
+  - TopologyByExample.Crossing.exists_countable_meeting_of_light
+  - TopologyByExample.Crossing.HasCountableTransversal.of_light
+  - TopologyByExample.Crossing.exists_subcontinuum_of_open
+  - TopologyByExample.Crossing.HasCountableTransversal.of_closed_cover
+  - TopologyByExample.Crossing.HasSuslinianFibres.of_countable_transversals
+  - TopologyByExample.OpenColouring.countable_colouring
+  - TopologyByExample.OpenColouring.overlaps_closed
+  - TopologyByExample.OpenColouring.countable_overlap_cover
+  - TopologyByExample.OpenColouring.isGδ_trivial_fibres
+  - TopologyByExample.OpenColouring.countable_family_meeting_fibres
+  - TopologyByExample.Crossing.exists_compact_of_dense_sections
+  - TopologyByExample.Crossing.exists_avoiding_graph
+  - TopologyByExample.Crossing.exists_residual_height
+  - TopologyByExample.Crossing.compact_lifts_of_suslinian
+  - TopologyByExample.Crossing.compact_lift
+  - TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
+  - TopologyByExample.Crossing.isConnected_of_connected_basis_trace
+  - TopologyByExample.Crossing.locallyConnectedSpace_of_preconnected_basis_trace
+  - TopologyByExample.Crossing.joinedIn_of_connected_basis_trace
+  - TopologyByExample.Crossing.crossings_of_locallyPathConnected
+  - TopologyByExample.Crossing.joinedIn_of_crossingsIn
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_iff_crossings
+  - TopologyByExample.Crossing.HasSuslinianFibres.refine
+  - TopologyByExample.Crossing.crossing_of_projection_of_secondCountable
+  - TopologyByExample.Crossing.crossings_of_suslinian_subcontinua
+  - TopologyByExample.Crossing.circle_re_fibre_subset
+  - TopologyByExample.Crossing.circle_re_level_countable
+  - TopologyByExample.Crossing.circle_rational_marks
+  - TopologyByExample.Crossing.exists_countable_height_of_circle
+  - TopologyByExample.Crossing.HasSuslinianFibres.of_point_or_circle
+  - TopologyByExample.Crossing.locallyPathConnectedSpace_of_point_or_circle
+  - TopologyByExample.Crossing.constant_of_point_or_circle
+  - TopologyByExample.CompactHausdorff.maAlephOne_ccc_caliber_omegaOne_univ
+  - TopologyByExample.Crossing.secondCountable_of_suslinian
+  - TopologyByExample.Crossing.crossings_of_suslinian_fibres
+summary: >-
+  Under the continuum hypothesis a locally connected perfectly normal
+  continuum admits a continuous surjection onto the two-sphere whose
+  fibres are its path components, some points and some circles.
+  The open colouring axiom rules out such a map.
+  Countable sets meeting the nondegenerate subcontinua of individual
+  fibres explain why.
+abstract: >-
+  Under the continuum hypothesis we construct a locally connected
+  perfectly normal continuum mapping onto the two-sphere. Its path
+  components are precisely the fibres, each a point or a circle, with
+  both kinds present. The open colouring axiom rules out such a map.
+  Indeed, under this axiom a locally connected perfectly normal compact
+  Hausdorff space is locally path connected if it admits a continuous
+  map to a metrizable space such that in each fibre a countable set
+  meets every nondegenerate subcontinuum. We prove a more general
+  criterion for Suslinian fibres and show how Martin's axiom at
+  $\aleph_1$ removes the remaining countability hypothesis on their
+  subcontinua.
+novelty_note: >-
+  We searched zbMATH Open, Crossref and OpenAlex for locally connected
+  perfectly normal continua, Suslinian fibres and light maps. Gruenhage’s
+  earlier example under the continuum hypothesis is described in §4 of
+  Nyikos’s Classic Problems III. We checked that account and the
+  bibliographic record, without comparing the original construction.
+  We checked Kunen’s account of Filippov’s construction and his
+  three-neighbourhood argument, the weight and metrizability results of
+  Banakh, Fedorchuk, Nikiel and Tuncali, and Lum’s review of Minc’s
+  example. The paper pairs a twisted disk with a crossing argument and
+  isolates the case in which open colouring alone suffices. It makes
+  no priority claim and leaves Mary Ellen Rudin’s general consistency
+  question, recorded by Gruenhage in Open Problems in Topology (1990),
+  Question 2.3, open.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00087-v1.0.0.pdf

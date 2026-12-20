@@ -1,0 +1,570 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{C_\ast}
+\title[Marked singular chains]{Marked singular chains and torsion\\in the homology of aspherical spaces}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by GPT-6, Gemini 4 Neon and other OpenAI and Gemini models}}
+\date{19 December 2026}
+\begin{document}
+\begin{abstract}
+Mark a singular simplex by the homotopy class of a path to one
+vertex. On a path connected aspherical space the resulting integral
+chains give a free resolution for the fundamental group, with an
+explicit contraction and no local assumptions on the space.
+We use these chains to compute binomial ranks for abelian fundamental
+groups with a free quotient of finite rank and finite kernel.
+Torsion-free abelian groups give torsion-free homology even without
+finite generation. For a prime-order subgroup of a finite quotient
+that lifts to the fundamental group, products of polygons detect
+torsion of that prime order in an arithmetic progression of odd
+degrees. A finite cyclic retract gives torsion in every positive
+odd degree when the retract is nontrivial.
+\end{abstract}
+\JournalMasthead{TBE-J-00094}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI). Evgenii Pavlov directed the
+original marked cones and component retractions, Lucas Wiman the
+denominator argument, and David R. MacIver the marked resolution,
+the abelian and finite group arguments and their extensions. Earlier
+proofs are by GPT-6, Gemini 4 Neon and OpenAI and Gemini models of
+unrecorded versions. None of these human contributors was involved
+in authoring the paper. All results proved here have been verified
+in Lean~4. \url{https://topologybyexample.com/journal/00094/}. CC BY 4.0.}
+
+\section{What a finite quotient can detect}
+
+Let $X$ be a space. Write $H_j(X)$ for its singular homology with
+integer coefficients. We call $X$ \emph{aspherical} if
+$\pi_j(X,x)=0$ for all $x\in X$ and all $j\geq 2$.
+Suppose a subgroup of prime order in a finite quotient of
+$\pi_1(X,x)$ lifts to the fundamental group.
+How far up in the homology of $X$ can one see this prime?
+The answer below uses just a count of cosets in the finite quotient.
+
+\begin{theorem}\label{thm:prime}
+Let $X$ be aspherical, $x\in X$ and $G=\pi_1(X,x)$. Let
+$\varphi:G\to Q$ be a surjective homomorphism onto a finite group.
+Suppose $H\leq Q$ has prime order $p$ and there is a homomorphism
+$i:H\to G$ with $\varphi i(h)=h$ for every $h\in H$. Put
+\[
+ k=\big|\{c\in Q/H : hc=c\text{ for every }h\in H\}\big|.
+\]
+For every $m\geq 1$, $H_{2km-1}(X)$ contains an element of order $p$.
+\end{theorem}
+
+Here $Q/H$ is the set of left cosets. The identity coset is fixed,
+so $k\geq 1$.
+
+\begin{corollary}\label{cor:finite}
+If $X$ is aspherical and $\pi_1(X,x)$ is finite, then for every prime
+divisor $p$ of its order there is a positive integer $k$ such that
+$H_{2km-1}(X)$ contains an element of order $p$ for all $m\geq 1$.
+In particular a nontrivial finite fundamental group at one point
+forces nonzero integral homology in arbitrarily high degrees.
+\end{corollary}
+\begin{proof}
+Use the identity quotient and a subgroup of order $p$ given by
+Cauchy's theorem. Every integer greater than one has a prime divisor.
+\end{proof}
+
+\begin{theorem}\label{thm:retract}
+Let $X$ be aspherical. Suppose a finite cyclic group $H$ of order
+$b>1$ is a retract of $G=\pi_1(X,x)$, meaning that there are
+homomorphisms $i:H\to G$ and $\varphi:G\to H$ with
+$\varphi i=1_H$, the identity map. Then every $H_{2n+1}(X)$,
+$n\geq0$, contains a nonzero element killed by $b$.
+\end{theorem}
+
+The proof compares two chain complexes. The first carries a free
+action on its basis. Its orbit complex consists of the singular chains
+of the path component of $x$. The second is built from polygons.
+On it the action factors
+through $Q$, so we can sum over $Q$ even when $G$ is infinite.
+This last step locates the torsion in a specific odd degree.
+
+The first complex also gives a calculation for abelian groups.
+Here and below a group is \emph{torsion-free} if only the identity
+has finite order.
+
+\begin{theorem}\label{thm:abelian}
+Let $X$ be aspherical.
+\begin{enumerate}
+\item If every fundamental group of $X$ is torsion-free abelian,
+then all $H_j(X)$ are torsion-free.
+\item Suppose $X$ is path connected and $G=\pi_1(X,x)$ is abelian
+with a surjection $G\to\Z^r$ having finite kernel, $r\geq0$.
+Then
+\[
+         \dim_{\Q} H_j(X;\Q)=\binom rj\qquad(j\geq0).
+\]
+In each positive degree there are $\binom rj$ independent integral
+classes whose span contains $M H_j(X)$ for a common positive
+integer $M$. With trivial kernel they give an integral basis.
+\item If a finitely generated abelian fundamental group at one point
+has nontrivial torsion, some integer $b>1$ kills a nonzero class
+in every positive odd degree.
+\end{enumerate}
+\end{theorem}
+
+Part (3) follows from \cref{thm:retract} by the structure theorem for
+finitely generated abelian groups. Such a group with torsion has a
+nontrivial finite cyclic direct factor. The same structure theorem
+supplies the quotient in (2) for every finitely generated abelian
+group. In (2), if the group is infinite then $r>0$ and the Euler
+characteristic, the alternating sum of the rational dimensions,
+is $(1-1)^r=0$.
+
+\subsection*{Background}
+The passage from homotopy to homology here is classical. In their
+1943 account Eilenberg and Mac Lane \cite[\S\S1--3]{EM} encode the
+edges of a simplex with all vertices at a base point by elements of
+the fundamental group. Their Theorem~1 gives the calculation below
+the first possible higher homotopy group. They explicitly discuss
+the scope beyond polyhedra. See also \cite{EMlong}.
+For the classifying-space approach, compare Adem
+\cite[\S2]{Adem}. One starts with a contractible complex with free
+group action and passes to its orbit space. The chains upstairs
+resolve the trivial module. Here we work on the given space,
+constructing the requisite free chains by marking its actual
+singular simplices. We require no universal covering of $X$, local
+connectivity or separation axiom.
+
+For the wider calculation of abelian group homology see Breen
+\cite{Breen}. On the finite group side the question of detecting
+classes on subgroups also occurs in Swan's work on cohomological
+restriction \cite{Swan}. In a different direction, Cruz and
+Marczinzik \cite[Theorem~A]{CM} give a divisibility result for a
+finite group $Q$. The order of its abelianisation divides the order
+of its integral group homology in every positive odd degree.
+The test of \cref{thm:prime} uses an individual subgroup and makes
+no assumption on the abelianisation.
+
+\section{An integral resolution on the given space}\label{sec:resolution}
+
+Fix $x\in X$ and work first in its path component. Positive-dimensional
+based spheres and their based homotopies at a point of this component
+stay in it by path connectedness of their domains. This preserves
+asphericity and the fundamental group. Every singular simplex lies
+in one path component, as do all its faces. Thus the chain complex
+of $X$ is a direct sum over the components. In particular, keeping
+only the simplices in a chosen component gives a chain retraction.
+A nonboundary there remains a nonboundary in $X$, and if a multiple
+of it bounds there the same holds in $X$.
+
+Suppose now $X$ is path connected. Write $G=\pi_1(X,x)$ and multiply
+loops by composition, the right factor traversed first. A group
+action on a basis acts on integral chains by linear extension. For
+a chain complex $A$ with a $G$-action commuting with its boundary,
+write $A_G$ for the complex of \emph{coinvariants}, formed by
+dividing out the subgroup generated by $ga-a$ in each degree.
+On a permuted basis this gives the free abelian group on the orbits.
+Indeed the map sending a basis vector to its orbit has an inverse
+on the quotient obtained by choosing one representative per orbit.
+
+A \emph{free resolution} of the trivial module $\Z$ is an exact sequence
+\[
+ \dotsb\longrightarrow A_2\longrightarrow A_1
+ \longrightarrow A_0\xrightarrow{\eps}\Z\longrightarrow0
+\]
+of $G$-modules in which each $A_j$ is free over the group ring $\Z G$.
+An integral basis with a free permutation action suffices, since
+one representative per orbit is then a $\Z G$-basis.
+In the resolution definition of integral group homology one takes
+the homology of $A_G$, omitting the augmentation $\eps$.
+
+\begin{theorem}\label{thm:marked}
+For $X$ path connected and aspherical, there is such a resolution
+with a contraction over $\Z$ and a basis in each degree on which
+$G$ acts freely. Its coinvariant complex is the singular chain
+complex $\CC(X;\Z)$.
+\end{theorem}
+
+\begin{proof}
+For a singular simplex $\sigma:\Delta^j\to X$, a \emph{mark} assigns
+to each $t\in\Delta^j$ a homotopy class of paths from $x$ to
+$\sigma(t)$, relative to endpoints. Moving from $t$ to $u$ in the
+simplex and following the image of this path after the path for $t$
+must give the class for $u$. The simplex is convex, so any two
+paths with these endpoints are homotopic relative to them. Thus
+one class at one vertex determines a unique mark. Restriction to
+each face is bijective on marks, since we may use a vertex of that
+face to specify the mark.
+
+Take $A_j$ free abelian on the marked $j$-simplices. Use the
+alternating face boundary $\bd$ with restricted marks and the
+coefficient sum for $\eps$ in degree zero. Double restrictions agree
+on common faces, so the two occurrences of each codimension-two
+face cancel in $\bd^2$. Prepending a representative of $g^{-1}$
+to each path gives a left action of $g\in G$ commuting with all
+faces. At one vertex any two path classes from $x$ to the same
+point differ by a unique loop class at $x$, by reversing one path
+and composing. Thus the action on the marks of each simplex is free
+and transitive. Forgetting marks gives exactly $\CC(X;\Z)$ on
+coinvariants.
+
+We cone the marked simplices to an initial vertex over $x$. Write
+$d_i$ for deletion of vertex $i$, numbered from zero. For a marked
+vertex $a$ take $s a$ to be a path representing its class and
+give that edge the mark determined by its terminal vertex $a$.
+Its initial vertex is $o$, the point $x$ with the constant mark.
+We want in higher dimensions
+\[
+             d_0s a=a,\qquad d_{i+1}s a=s(d_i a).
+\]
+For a marked edge these prescriptions bound a triangle. Indeed
+the path to its initial point followed by the edge is homotopic
+relative to endpoints to the path to its terminal point, by the
+marking rule. Thus the boundary loop is null-homotopic and fills.
+
+Inductively, the prescribed faces for a marked $j$-simplex with
+$j\geq2$ agree on all intersections. On the base this is the first
+identity above, and on the intersections of two other faces it
+follows from the second identity and the face relations for $a$.
+After forgetting marks they give a map of the boundary of
+$\Delta^{j+1}$, a $j$-sphere. This map extends over the simplex by
+asphericity, since a null-homotopy supplies a map of the cone on
+the boundary. Put the unique mark on the filling extending the
+mark on its base. Every other face then has the required mark,
+determined by its intersection with the base. This last argument
+works for the triangle too.
+
+Extend these choices linearly. The two face formulas give
+\[
+       \bd s+s\bd=1\quad(j>0),\qquad
+       \bd s z=z-\eps(z)o\quad(j=0).
+\]
+These identities give exactness, since $\eps(o)=1$ and boundaries
+have coefficient sum zero in degree zero. The choices impose no
+equivariance on $s$.
+\end{proof}
+\section{Adjoining one abelian generator}\label{sec:abelian}
+
+Let $A$ be the marked resolution of a path connected aspherical
+space, with the augmentation omitted when taking homology.
+Suppose $G$ is abelian. For $U\leq G$ use $A_U$ for coinvariants
+under $U$ alone. The augmentation still gives $H_0(A_U)=\Z$.
+Indeed it descends through the relations and every chain of sum
+zero lifts to one of sum zero, which bounds already in $A$.
+
+Suppose $g\in G$ has infinite order modulo $U$. Put
+$V=\langle U,g\rangle$ and $D=g-1$. Then
+\[
+ 0\longrightarrow A_U\xrightarrow{D} A_U
+       \longrightarrow A_V\longrightarrow0
+\]
+is exact in each degree. On the $U$-orbits of basis elements the
+action of $g$ has infinite orbits by freeness. Hence a finitely
+supported invariant vector is zero. The final quotient imposes
+just the differences $Dz$, since all differences by integral
+powers of $g$ telescope.
+
+\begin{lemma}\label{lem:homotopy}
+On $A_U$ there are homomorphisms $F$ raising degree by one such that
+$\bd Fz=Dz$ for every cycle $z$.
+\end{lemma}
+\begin{proof}
+Construct $F$ on $A$ first. In degree zero choose a filling of
+$Da$ for each representative $a$ of a basis orbit under $G$.
+The sum of its coefficients before filling is zero. Extend
+equivariantly and linearly. This works because $G$ acts freely
+and $D$ commutes with it.
+Inductively fill $Da-F\bd a$ on orbit representatives and extend
+as before. The prescribed chain is a cycle since
+$\bd F\bd a=D\bd a$ by the previous step. Thus
+$\bd F+F\bd=D$ on $A$ and the maps descend to $A_U$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:abelian}(1)]
+Assume the homology of $A_U$ is torsion-free. In positive degree
+lift to $A_U$ a cycle of $A_V$ whose class is killed by $q>0$.
+Denote the lift by $z$. There are chains $y,a,w$ with
+\[
+                  \bd z=Dy,\qquad qz-\bd a=Dw .
+\]
+Injectivity of $D$ gives $\bd y=0$ and $qy=\bd w$. In degree
+zero the cycle condition on $y$ is automatic. Hence $y=\bd b$
+for some $b$. Now $z-Db$ and $w-qb$ are cycles and
+\[
+ q(z-Db)=\bd a+D(w-qb)=\bd\big(a+F(w-qb)\big).
+\]
+Thus $z-Db$ bounds in $A_U$, proving that the original cycle bounds
+in $A_V$.
+
+If $G$ is torsion-free abelian, any finitely generated subgroup
+is free abelian of finite rank. Start with the trivial subgroup,
+where $A$ has no positive homology, and adjoin its basis elements
+one at a time. This proves torsion-freeness for the coinvariants
+of every finitely generated subgroup. In $A_G$, both the assertion
+that a lift is a cycle modulo translations and the assertion that
+a positive multiple bounds modulo translations involve only finitely
+many translation differences. The subgroup generated by the elements
+used in both assertions therefore suffices. The resulting filling
+projects to $A_G$. Apply this argument in every path component and
+use the direct sum of their chains.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:abelian}(2)]
+Write $B$ for the finite kernel and take inverse images in $G$ of the
+successive coordinate subgroups of $\Z^r$. From $B$ to $G$ each
+step adjoins a lift of a standard generator as above.
+
+In positive degrees $|B|$ kills $H_j(A_B)$. Given a lift of a cycle,
+sum its translates by $B$. Its boundary vanishes because the sum
+kills translation differences by $B$. The sum therefore bounds in
+$A$ and projects to $|B|$ times the cycle. We start with empty
+families in positive degrees, one vertex in degree zero and
+multiplier $M=|B|$.
+
+Suppose we have families of independent classes in all degrees
+of $A_U$, spanning all multiples by $M$. In degrees $j$ and $j-1$,
+$j>0$, let $L(a)$ and $P(b)$ denote linear combinations of their
+representative cycles with coefficient vectors $a$ and $b$.
+Use in $A_V$ the projections of the columns of
+\[
+                      T(a,b)=L(a)+F P(b).
+\]
+They are cycles since $\bd T(a,b)=D P(b)$. If
+$T(a,b)=\bd u+Dw$, then $D P(b)=D\bd w$, giving $P(b)=\bd w$.
+Thus $b=0$. Now $w$ is a cycle and $L(a)=\bd(u+Fw)$, so $a=0$.
+
+For a lifted cycle $z$ write $\bd z=Dy$ as before. Write
+$My=P(b)+\bd c$ using the old family. Then
+\[
+                   z'=Mz-F P(b)-Dc
+\]
+is a cycle. Write $Mz'=L(a)+\bd u$ and project to $A_V$.
+This gives $M^2z=T(a,Mb)+\bd u$ there. The new multiplier is
+therefore $M^2$ in every degree, retaining the single vertex in
+degree zero. When $B$ is trivial the multiplier stays one.
+
+The family sizes follow Pascal's recursion and hence are
+$\binom rj$ after $r$ steps. They give a rational basis as well.
+Clearing the denominators in a rational relation and a chain
+witnessing it yields an integral relation. Conversely any rational
+cycle has an integral multiple represented by an integral cycle,
+and multiplying again by the common multiplier puts its class in
+the integral span. Both assertions use finite support. In degree
+zero the augmentation gives one rational generator.
+\end{proof}
+
+\section{A product of polygons}\label{sec:product}
+
+We give a common criterion for the two torsion theorems.
+Let $H=\langle h\rangle$ be cyclic of order $b>1$.
+
+\subsection*{Chains and signs}
+Take one polygon with vertices $v_a$ and edges $e_a$ for $a\in H$
+and a single face $f$. Use the free integral chain groups in
+degrees $0,1,2$ with
+\[
+        \bd e_a=v_{ha}-v_a,\qquad \bd f=\sum_{a\in H} e_a .
+\]
+For $b=2$ there are two edges between the two vertices.
+The boundary squares to zero. Rotation by $t\in H$ multiplies
+each label by $t$ on the left and fixes $f$.
+
+There is a contraction to any chosen vertex $v_c$. Omit the edge
+$e_1$ from the perimeter, leaving a tree. Send $v_a$ to the
+oriented path in the tree from $v_c$ to $v_a$, send $e_1$ to $f$,
+and send all other cells to zero, giving an operator $s$.
+On vertices $\bd s$ subtracts $v_c$. On each tree edge $s\bd$
+returns the edge, and on $e_1$ it gives $e_1-\bd f$.
+Finally $s\bd f=f$. Thus $\bd s+s\bd$ is the identity minus
+the projection onto the chosen vertex.
+
+For a finite ordered index set $I$ take the product chain complex
+$T$ with basis tuples of cells, one per index, graded by total
+degree. Its boundary is the sum of the individual boundaries,
+each multiplied by $(-1)^e$ where $e$ counts the preceding edge
+coordinates. Distinct coordinate operations in this sum anticommute,
+since acting at the earlier index changes the later sign. Thus
+$\bd^2=0$. The contraction in a single coordinate, with the same
+sign rule, anticommutes with the other boundary terms too. It gives
+a homotopy from the identity to projection onto a chosen vertex in
+that coordinate. Projecting one coordinate after another therefore
+shows that every positive cycle and every zero-chain of sum zero
+bounds. This proof still works with any collection of coordinates
+fixed at prescribed vertices.
+
+\subsection*{The action}
+A group acting on the product by permuting factors and rotating
+the polygons acts on $T$ as follows.
+Act on a basis tuple with the sign of the induced permutation
+of the edge coordinates, that is, $(-1)$ to the number of pairs
+of edge indices whose relative order is reversed. The signs
+multiply under composition since a pair changes order in the
+composite precisely when it changes order once. The action commutes
+with the boundary. Each nonzero term at one index changes its edge
+status. This changes the permutation sign by $(-1)$ to the number
+of other edges crossing that index, precisely the product of the
+coordinate boundary signs before and after permutation.
+
+\begin{proposition}\label{prop:polygon}
+Let $X$ be aspherical, $x\in X$ and $G=\pi_1(X,x)$. Suppose
+$G$ acts on the product as above and the action on $T$ factors
+through a finite quotient $\varphi:G\to Q$. Let $i:H\to G$ be
+a homomorphism. Assume that for some nonempty $J\subseteq I$
+the action of $H$ through $i$ has the following properties.
+\begin{enumerate}
+\item For each index in $J$, $H$ fixes that index and acts
+faithfully by rotations on the corresponding polygon.
+\item In the factors outside $J$ one can choose a vertex per
+factor so that $H$ carries each chosen vertex to the chosen vertex
+in the image factor.
+\end{enumerate}
+Then $H_{2|J|-1}(X)$ has a nonzero element killed by $b$.
+\end{proposition}
+
+\begin{proof}[Deduction of \cref{thm:prime,thm:retract}]
+In \cref{thm:prime} the group $H$ is cyclic of order $b=p$.
+Take $I=(Q/H)\times\{1,\ldots,m\}$ with any total order.
+Write $q\ell$ for the image of an index $\ell$ under left
+translation by $q\in Q$ on its coset. Choose a representative
+$s_\ell$ of that coset. Move the cell from $\ell$ to $q\ell$ and
+rotate it by
+\[
+                        s_{q\ell}^{-1}q s_\ell\in H .
+\]
+Successive rotations compose by cancellation of the intermediate
+representative. Pull this action back along $\varphi$.
+Since $\varphi i$ is the inclusion, the indices fixed by $H$
+form a set $J$ of size $km$. On each such polygon the rotation
+is given by conjugation by the coset representative, hence is
+faithful. All other orbits are free since $|H|$ is prime.
+For each free orbit choose one vertex at one index and assign its
+translates to the others. The proposition gives a nonzero class
+killed by $p$ in degree $2km-1$, so its order is exactly $p$.
+
+For \cref{thm:retract} take $Q=H$ and $m=n+1$ indices. Let each
+$q\in Q$ rotate every polygon by $q$ and fix all indices. Pull
+back along $\varphi$. Since $\varphi i$ is the identity, take
+$J=I$ to obtain the conclusion in degree $2m-1=2n+1$.
+\end{proof}
+
+\subsection*{A fixed subproduct}
+In the setting of \cref{prop:polygon}, put $d=2|J|$.
+Pin every coordinate outside $J$ at its assigned vertex.
+This gives an $H$-invariant subcomplex $B$ which is acyclic after
+augmentation by the contraction above.
+
+On the basis of $B$ the action has positive signs, since all edge
+indices are fixed. The rotations on the factors of $J$ are faithful.
+A cell in degree below $d$ has at least one vertex or edge among
+these factors, so its stabiliser in $H$ is trivial. There is just
+one cell in degree $d$, with a face at every index of $J$.
+
+Define $L:T_d\to\Z$ by summing the coefficients of cells with no
+edge coordinate. It is invariant under $Q$ and kills boundaries.
+Indeed a boundary term replacing a face by an edge contributes
+nothing, and the endpoints of an edge contribute equally with
+opposite signs. On $B_d$ the count is simply the top coefficient.
+
+\section{The odd class}\label{sec:odd}
+
+On chains with an $H$-action put
+\[
+ D_j=\begin{cases}
+       h-1& j\text{ even},\\
+       \sum_{t\in H}t& j\text{ odd}.
+      \end{cases}
+\]
+Consecutive operators have zero composite. On a free permutation
+module $\ker D_j=\operatorname{im}D_{j+1}$. Indeed on each orbit
+the invariant vectors are multiples of the orbit sum, and the
+vectors of coefficient sum zero are generated by successive
+differences around the orbit.
+
+\begin{lemma}\label{lem:count}
+Start with a vertex $b_0$ of $B$ and choose $b_{j+1}\in B_{j+1}$
+with $\bd b_{j+1}=D_j b_j$ up to degree $d$. Such choices exist
+and $b$ does not divide $L b_d$.
+\end{lemma}
+\begin{proof}
+The first required boundary has sum zero. Each later one is a cycle
+since consecutive $D_j$ compose to zero. Thus the choices exist.
+If $b\mid L b_d$, then $b_d=D_{d+1}c_d$ on the single top cell,
+since the norm acts there as multiplication by $b$.
+With $c_{d+1}=0$ descend through the equations
+\[
+                    b_j=\bd c_{j+1}+D_{j+1}c_j .
+\]
+Indeed the equation one degree higher implies
+$D_j(b_j-\bd c_{j+1})=0$, since $D_{j+2}=D_j$.
+Below degree $d$ the permutation action is free, so the equation
+in degree $j$ follows. At degree zero augmentation gives
+$b\mid 1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:polygon}]
+Take the marked resolution $A$ of the path component of $x$.
+Choose a $G$-equivariant chain map $F:A\to T$ preserving the
+augmentation. In degree zero send one representative from each
+basis orbit to a vertex. In higher degrees fill the already mapped
+boundary of each representative. These fillings exist by the
+augmented acyclicity of $T$, and at every step freeness of the
+source basis permits equivariant linear extension.
+
+Starting at a marked vertex $z_0$, choose $z_{j+1}$ in $A$ with
+$\bd z_{j+1}=D_j z_j$ up to degree $d$, using $i$ for the
+$H$-action. This is possible as in \cref{lem:count}.
+By $G$-equivariance, $F$ intertwines the $D_j$.
+We have
+\[
+               F z_j-b_j=\bd u_{j+1}+D_{j+1}u_j
+               \qquad (u_j\in T_j).
+\]
+Start with $u_0=0$ and fill the difference of the vertices.
+At each later step $Fz_j-b_j-D_{j+1}u_j$ has zero boundary.
+Indeed the previous equation gives
+$D_{j-1}(\bd u_j+D_j u_{j-1})$ for the boundary of the first
+two terms, and $D_{j-1}=D_{j+1}$. Fill this cycle to get $u_{j+1}$.
+In degree $d$, invariance and \cref{lem:count} give
+\[
+                    L F z_d\equiv L b_d\not\equiv0\pmod b.
+\]
+
+Use bars for passage to $A_G$. Since $d$ is even and positive,
+\[
+         \bd\bar z_d=b\bar z_{d-1},\qquad \bd\bar z_{d-1}=0.
+\]
+Suppose $\bar z_{d-1}$ bounds and lift a filling to $v\in A_d$.
+Then $w=z_d-bv$ has boundary zero modulo translations.
+The chain
+\[
+                          \sum_{q\in Q} q Fw
+\]
+is a cycle in $T$. Indeed $\bd w$ is a sum of translation
+differences, and each such difference is killed by applying $F$
+and summing over $Q$, since right multiplication by $\varphi(g)$
+permutes $Q$. This cycle bounds in $T$, so applying $L$ gives
+$|Q|\cdot LFw=0$ in $\Z$. Hence $LFz_d=b LFv$, a contradiction.
+
+Thus $\bar z_{d-1}$ represents a nonzero class killed by $b$.
+It remains nonzero in $X$ by the component retraction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Adem}
+A.~Adem, \emph{Lectures on the cohomology of finite groups},
+\href{https://arxiv.org/abs/math/0609776}{arXiv:math/0609776} (2006).
+\bibitem{Breen}
+L.~Breen, \emph{On the functorial homology of abelian groups},
+\href{https://doi.org/10.1016/S0022-4049(98)00140-6}{J. Pure Appl.
+Algebra \textbf{142} (1999), 199--237}.
+\bibitem{CM}
+T.~Cruz and R.~Marczinzik, \emph{Nonvanishing of cohomology for groups},
+\href{https://arxiv.org/abs/2609.24573v1}{arXiv:2609.24573v1} (2026).
+\bibitem{EM}
+S.~Eilenberg and S.~Mac~Lane, \emph{Relations between homology and
+homotopy groups}, \href{https://doi.org/10.1073/pnas.29.5.155}{Proc.
+Natl. Acad. Sci. USA \textbf{29} (1943), 155--158}.
+\bibitem{EMlong}
+S.~Eilenberg and S.~Mac~Lane, \emph{Relations between homology and
+homotopy groups of spaces}, \href{https://doi.org/10.2307/1969165}{Ann.
+of Math. (2) \textbf{46} (1945), 480--509}.
+\bibitem{Swan}
+R.~G.~Swan, \emph{The nontriviality of the restriction map in the
+cohomology of groups}, \href{https://doi.org/10.1090/S0002-9939-1960-0124050-2}{Proc.
+Amer. Math. Soc. \textbf{11} (1960), 885--887}.
+\end{thebibliography}
+\end{document}

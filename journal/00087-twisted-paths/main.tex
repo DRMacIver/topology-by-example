@@ -1,0 +1,911 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\OCA}{\mathsf{OCA}}
+\newcommand{\MA}{\mathsf{MA}(\aleph_1)}
+\newcommand{\fib}[2]{#1^{-1}\{#2\}}
+\title[Twisted paths and circle fibres]{Where can paths go in a perfectly\\normal continuum?}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by OpenAI, Gemini and Claude models}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+Under the continuum hypothesis we construct a locally connected
+perfectly normal continuum mapping onto the two-sphere. Its path
+components are precisely the fibres, each a point or a circle, with
+both kinds present. The open colouring axiom rules out such a map.
+Indeed, under this axiom a locally connected perfectly normal compact
+Hausdorff space is locally path connected if it admits a continuous
+map to a metrizable space such that in each fibre a countable set
+meets every nondegenerate subcontinuum. We prove a more general
+criterion for Suslinian fibres and show how Martin's axiom at
+$\aleph_1$ removes the remaining countability hypothesis on their
+subcontinua.
+\end{abstract}
+\JournalMasthead{TBE-J-00087}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI). David R. MacIver directed the
+construction, the crossing argument and their extensions. Earlier
+proofs are by OpenAI models, with supporting results by Gemini and
+Claude, all of unrecorded versions. David R. MacIver had no
+involvement in authoring this paper. All results proved here have
+been verified in Lean 4.
+\url{https://topologybyexample.com/journal/00087/}. CC BY 4.0.}
+
+\section{Paths above the sphere}
+
+Stand at a point of a disk and record the direction from which a
+moving point approaches you. If the point arrives along a fixed
+ray the record has a limit. Now rotate your frame of reference
+as a function of the distance to the point. Even along a straight
+line the record can visit every arc of the compass arbitrarily
+late in the approach.
+
+We shall put such frames at many different centres. The record at
+each centre will be a continuous circle coordinate of a compact
+space. A proposed path whose record cannot be continued at even
+one centre is thereby excluded. The question is whether this can
+be done to \emph{every} nonconstant path meeting the open disk, while
+retaining local connectedness and perfect normality.
+
+A continuum here is a nonempty compact connected Hausdorff space.
+A perfectly normal space is normal with every closed set a
+$G_\delta$. We write $\TT=\{z\in\CC:|z|=1\}$ and use the one-point
+compactification $\CC\cup\{\infty\}$ for the two-sphere $S^2$,
+via stereographic projection. All maps between spaces are continuous
+unless otherwise specified.
+
+\begin{theorem}\label{thm:sphere}
+Consider the following assertion. There is a locally connected
+perfectly normal continuum $X$ and a surjection $p:X\to S^2$
+such that
+\begin{enumerate}
+\item two points of $X$ can be joined by a path if and only if
+they have the same image under $p$,
+\item each fibre of $p$ is a singleton or homeomorphic to $\TT$,
+and both kinds occur.
+\end{enumerate}
+The continuum hypothesis implies this assertion. The open colouring
+axiom implies its negation.
+\end{theorem}
+
+In fact, in the second direction it suffices to require that $p$
+be constant on paths and that every fibre be a point or a circle.
+In the first direction $X$ fails path connectedness since the sphere
+has distinct points. It therefore fails local path connectedness,
+since path components in a locally path connected space are open.
+It also fails metrizability by the complete metric argument in
+\cref{lem:complete} below.
+
+\subsection*{Background}
+Gruenhage \cite{Two} already obtained under $\CH$ a
+locally connected perfectly normal continuum failing arcwise
+connectedness, as recorded by Nyikos \cite[\S4]{Nyikos}.
+We focus on specifying all the path components and the map to the
+sphere simultaneously. We use the direction coordinates of
+Filippov's construction as described by Kunen
+\cite[\S2]{Kunen}, with a separate radial twist at each centre.
+The three-neighbourhood argument of Kunen
+\cite[Theorem~4.1]{Kunen} will also reappear on the other side,
+where we need a countable cover by closed overlaps.
+
+Mary Ellen Rudin's consistency question, recorded by Gruenhage
+\cite[Question~2.3, p.~90]{Survey} (\TbeOp{0399}), asks whether it is
+consistent that every locally connected perfectly normal compact
+Hausdorff space is metrizable. Our conclusions leave this question
+open. They are implications from specified axioms, with no assertion
+here about the consistency of the axioms.
+
+\subsection*{The positive criterion}
+Throughout, a \emph{nondegenerate} set contains at least two points.
+Call a fibre \emph{Suslinian} if every pairwise disjoint family of
+nondegenerate subcontinua of the fibre is countable. We allow
+disconnected and empty fibres. A \emph{countable transversal} in a
+fibre means a countable subset of the fibre meeting every one of
+its nondegenerate subcontinua. It is also called a countable
+continuumwise dense subset. The distinction matters. Minc
+\cite{Minc}, answering a question of Lelek, constructed a Suslinian
+continuum with no such countable subset. A map is \emph{light}
+if its fibres are totally disconnected.
+
+\begin{theorem}\label{thm:positive}
+Assume $\OCA$. Let $X$ be a compact Hausdorff, locally connected,
+perfectly normal space and $p:X\to Y$ a map to a metrizable space.
+Each of the following conditions suffices for $X$ to be locally
+path connected.
+\begin{enumerate}
+\item Each fibre is Suslinian and every subcontinuum of each fibre
+has a countable base.
+\item Each fibre has a countable transversal.
+\item Each fibre admits a continuous light map to $\R$ with
+countable level sets at a dense set of real heights.
+\item Each fibre has a countable closed cover on each member of
+which there is a map as in (3).
+\end{enumerate}
+If we assume $\MA$ as well, it suffices that each fibre be Suslinian.
+\end{theorem}
+
+In (3) and (4) the maps and the dense sets may vary freely with
+the fibre and the piece.
+In particular one may use a continuous countable-to-one real function on each
+fibre. We prove that (3) and (4) imply (2), which implies (1),
+in $\ZFC$.
+The main work is to pass from (1) to actual paths. We shall first
+find connected subspaces with countable bases, then use another
+projection to turn this weaker conclusion into paths.
+
+\section{Rotating the directions}\label{sec:rotation}
+
+Let $D=\{q\in\CC:|q|\leq1\}$. At a centre $p$ in its interior take
+a continuous function $u_p:(0,\infty)\to\TT$ and put
+\[
+              d_p(q)=u_p(|q-p|)\frac{q-p}{|q-p|}
+              \qquad(q\ne p).
+\]
+For $F\subseteq\CC$ we want each $a\in\TT$ to occur as a cluster
+value of $d_p$ on $F\setminus\{p\}$ at $p$. We call this the
+\emph{test for $F$ at $p$}.
+
+\begin{lemma}\label{lem:rotation}
+A single rotation $u_p$ can pass the tests for any countable family
+of sets $F$ satisfying $p\in\cl{F\setminus\{p\}}$.
+\end{lemma}
+\begin{proof}
+For the empty family take a constant rotation. Otherwise fix a
+countable dense sequence $(a_i)$ in $\TT$ and list all triples
+$(F,i,k)$ with $k\geq1$. At step $n\geq1$ choose $q\in F$ with
+$0<r_n=|q-p|<\min(1/n,1/k)$, also requiring $r_n<r_{n-1}$ after
+the first step. Prescribe $u_p(r_n)$ so that $d_p(q)=a_i$.
+Interpolate on every $[r_{n+1},r_n]$ by a path in $\TT$ and extend
+constantly above $r_1$. The intervals are locally finite on the
+positive axis, so this gives a continuous function there. The
+requests with $a_i$ close to $a$ and $k$ arbitrarily large give
+the test.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+Assume $\CH$. One can choose a set $E\subseteq\Int D$ of centres
+and rotations at them with the following properties.
+\begin{enumerate}
+\item For each closed $F\subseteq\CC$, all but countably many
+$p\in E\cap F$ pass the test for $F$.
+\item For every nonconstant path $g:\I\to\CC$ meeting $\Int D$
+there is $p\in E\cap g[\I]$ such that no continuous $z:\I\to\TT$
+agrees with $d_p(g(t))$ at all times with $g(t)\ne p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Give the paths in (2) distinct ranks below $\omega_1$, and do the
+same, independently, for the closed sets of the plane. There are
+at most continuum many of each, since the plane and $\I\times\CC$
+have countable bases and the graph of a path is closed.
+
+At the rank of $g$ choose a fresh $p\in g[\I]\cap\Int D$.
+Indeed, take an interior image point $q$ and another image point
+$q'\ne q$. The distances to $q$ attain every value between $0$
+and $|q'-q|$, and sufficiently small such distances ensure that
+the point is interior. Only countably many centres have been used.
+Let $E$ consist of these chosen points.
+
+At $p$ request the tests for all closed sets of rank at most the
+rank of $g$ which accumulate at $p$ after deleting $p$. For a
+fixed closed $F$, the omissions among centres in $F$ consist of
+earlier centres and isolated points of $F$. Both sets are countable,
+the latter by second countability.
+
+There is one more countable list for the same rotation. The set
+$g^{-1}\{p\}$ is nonempty, closed and proper in $\I$. Choose a
+point $t$ of it which is not an interior point. For every $n\geq1$
+request the test for
+\[
+                  g\big[\{s\in\I:|s-t|<1/n\}\big].
+\]
+Each of these images accumulates at $p$ after removal of $p$, by
+continuity at $t$ and the choice of $t$. Apply \cref{lem:rotation}
+to the combined lists. If a continuous $z$ as in (2) existed,
+then in small time windows its values would lie close to $z(t)$.
+The test on just one such window supplies a time off the centre
+with direction arbitrarily close to $-z(t)$. This is impossible.
+The use of a boundary time allows even paths which pause at $p$.
+\end{proof}
+
+\section{The space and the boundary}\label{sec:space}
+
+Use the centres and rotations of \cref{lem:block}. In the product
+$D\times\TT^E$ take
+\[
+ X_0=\{(q,z):z_p=d_p(q)\text{ for every }p\in E\text{ with }p\ne q\},
+ \qquad \pi(q,z)=q .
+\]
+Each possible violation of a coordinate equation is open since
+$d_p$ is continuous off its centre. Thus $X_0$ is compact Hausdorff.
+Over a centre $p$ the coordinate $z_p$ is free and all the others
+are prescribed. The free coordinate identifies the fibre
+homeomorphically with $\TT$ by compactness. Every other fibre is
+a singleton.
+
+\begin{lemma}\label{lem:local}
+The space $X_0$ is connected and locally connected.
+\end{lemma}
+\begin{proof}
+A closed surjection with connected fibres has connected inverse
+images of connected sets. Indeed its restriction over any subset of
+the range is still closed as a map onto that subset. A separation
+upstairs would project to a disjoint closed cover by two nonempty
+sets downstairs. Apply this first to $\pi$ over $D$.
+
+At a point over $q\notin E$, inverse images of small relative balls
+about $q$ form a neighbourhood base. Any finitely many prescribed
+coordinates vary continuously there once the radius excludes their
+centres. These relative balls are convex.
+
+At a point over $p\in E$ the same reasoning leaves one coordinate
+to control. A neighbourhood base consists of sets
+\[
+      V=\{(q,z)\in X_0:|q-p|<r,\ z_p\in A\},
+\]
+where $A$ is an open arc about the specified value and
+$r<1-|p|$. The part with $q\ne p$ is the full inverse image of
+the range of
+\[
+         (0,r)\times A\longrightarrow D,\qquad
+         (s,a)\longmapsto p+s\,u_p(s)^{-1}a .
+\]
+It is connected. Each point of $V$ over $p$ is in the closure of
+this part. Fix its value $a$ and take any lifts of the displayed
+points as $s$ decreases to zero. The $p$ coordinate stays equal to
+$a$ and every other coordinate converges by continuity off its own
+centre. Hence $V$ is connected.
+\end{proof}
+
+\begin{lemma}\label{lem:normal}
+The space $X_0$ is perfectly normal.
+\end{lemma}
+\begin{proof}
+Let $H\subseteq X_0$ be closed. Its image $F=\pi[H]$ is compact.
+If $p\in E\cap F$ passes the test for $F$, then $H$ contains
+the entire fibre at $p$. For any $a\in\TT$ take $q_n\in F\setminus
+\{p\}$ tending to $p$ with $d_p(q_n)\to a$. Lift them to $H$.
+The other coordinates converge as in \cref{lem:local}. Thus the
+lift converges to the prescribed point over $p$.
+
+Keep the disk coordinate and just the countably many circle
+coordinates of the exceptional centres in $E\cap F$. The projection
+onto these coordinates can identify two distinct points of $X_0$
+only over an omitted centre, where $H$ contains the whole fibre or
+misses it. Thus $H$ is the inverse image of its compact image in a
+metrizable product. It is a $G_\delta$. Normality follows from
+compactness and the Hausdorff property.
+\end{proof}
+
+\begin{proof}[Proof of the $\CH$ implication of \cref{thm:sphere}]
+A path in $X_0$ whose projection meets the open disk has constant
+projection. Otherwise its coordinate at the centre assigned in
+\cref{lem:block} would be the prohibited function $z$.
+
+Collapse $B=\pi^{-1}[\partial D]$ to one point, obtaining
+$X=X_0/B$. This quotient is compact Hausdorff, since $B$ is closed
+and can be separated from any point off it by disjoint open sets.
+It is connected. For an open set in the quotient its inverse image
+is a countable union of closed sets. Their images are closed and
+cover that open set, giving perfect normality. The space is locally
+connected too. Indeed, components of the inverse image of an open
+set are open and saturated for the collapse since $B$ is connected.
+Their images are connected open neighbourhoods.
+
+The induced map $p:X\to D/\partial D$ is onto. The last quotient
+is the one-point compactification of the open disk, homeomorphic
+to $S^2$ since $q\mapsto q/\sqrt{1-|q|^2}$ takes the open disk
+homeomorphically onto $\CC$. The fibre at $\infty$ is a singleton.
+Interior fibres are unchanged and there is a circle fibre since,
+for example, $t\mapsto t$ required a centre.
+
+Off the collapsed point the quotient map is a homeomorphism onto
+its image. For a path in $X$, its projection is therefore locally
+constant at every time when it is finite. Indeed a small closed
+time interval there lifts to $X_0$, and rescaling that interval
+gives the disk assertion. The times mapping to any one finite value
+form a closed set which is also open. If nonempty this is the whole
+interval. If no finite value occurs the projection is constantly
+$\infty$. Finally points and circles are path connected, so points
+in the same fibre can be joined.
+\end{proof}
+
+\section{Countably many coordinates}\label{sec:quotients}
+
+For the rest of the paper let $X$ be compact Hausdorff, perfectly
+normal and locally connected. We use $X$ also for spaces which are
+disconnected. By a \emph{projection} we mean a continuous surjection
+from $X$ onto a compact metrizable space. We call it \emph{monotone}
+when all its fibres are connected. A set is \emph{saturated} if it
+is a union of fibres.
+
+Every open subspace of $X$ is Lindelöf since it is a countable
+union of compact sets. This makes $X$ hereditarily Lindelöf.
+Indeed one can extend a relative open cover to ambient open sets
+and take a countable subcover of their union. In particular every
+discrete subspace is countable. Also, every open $U$ is a cozero
+set. Write it as $\bigcup_n F_n$ with $F_n$ closed and sum
+$2^{-n}$ times functions to $\I$ which are $1$ on $F_n$ and $0$
+off $U$, starting at $n=1$.
+
+We use repeatedly the following fact about a closed map $q$. Over
+the set of singleton fibres the inverse is continuous. Indeed, if
+the fibre over $y$ is contained in the open set $V$, then
+$Y\setminus q[X\setminus V]$ is a neighbourhood of $y$ with all
+its fibres in $V$.
+
+\begin{lemma}\label{lem:tests}
+For every second-countable subspace $T\subseteq X$ there is a
+countable family of open sets such that any projection saturating
+them has singleton fibres at every point of $T$. In particular
+a countable union of second-countable subspaces is second countable.
+\end{lemma}
+\begin{proof}
+For a countable base of $T$ take the complements in $X$ of the
+closures of its members. If $x\in T$ and $z\ne x$ in $X$, choose
+disjoint open neighbourhoods. A basic set of $T$ about $x$ inside
+the first has closure missing $z$.
+
+For countably many subspaces take all these tests together, and
+form the diagonal map of their cozero functions onto its range.
+This is a projection, closed by compactness, and it embeds the
+union by the singleton observation.
+\end{proof}
+
+\begin{lemma}\label{lem:projection}
+Any countable family of open sets can be saturated by one monotone
+projection $q:X\to Z$. We may enlarge the family to a countable
+family $\mathcal B$ of saturated open sets so that
+\begin{enumerate}
+\item for every fibre and every open set containing it there is a
+connected member of $\mathcal B$ between them,
+\item for each triple of members, $\mathcal B$ contains a prescribed
+countable collection of open sets depending on that triple.
+\end{enumerate}
+The prescription in (2) may be any fixed rule on triples of open sets.
+\end{lemma}
+\begin{proof}
+Choose a cozero function for each open set. Starting with the given
+family and $X$, add at each round the following sets for those
+already present.
+\begin{itemize}
+\item For every pair, a countable cover of its intersection by
+connected open sets inside the intersection. These exist by local
+connectedness and the Lindelöf property.
+\item For each set, the inverse images of rational open intervals
+under its chosen function.
+\item The tests prescribed for each triple.
+\end{itemize}
+After countably many rounds take the union $\mathcal B$, and let
+$q$ be the diagonal of its chosen functions onto the range $Z$.
+Every member is saturated. The images of the connected members
+form a base. Indeed, given a basic neighbourhood determined by
+finitely many coordinates, refine the corresponding interval
+conditions by rational ones and use the pairwise covers successively
+at any specified lift, using $X$ also for a single condition.
+Each saturated open set has open image since $q$ is a quotient map.
+
+For an open set $V$ containing a fibre, use the neighbourhood
+$Z\setminus q[X\setminus V]$ and this base to obtain (1).
+If a fibre were disconnected, its two closed pieces could be
+separated by disjoint open sets. A connected member containing
+the fibre inside their union would be impossible.
+\end{proof}
+
+In particular we can refine any map $p:X\to Y$ to a metrizable
+space, obtaining $q$ with
+\[
+                       q(x)=q(z)\ \Longrightarrow\ p(x)=p(z).
+\]
+Simply add inverse images of a countable base of the compact metric
+image of $p$. We may simultaneously saturate any prescribed open
+set. The target $Z$ is locally connected by the connected base
+above. More generally, a quotient of a locally connected space
+is locally connected. The inverse image of each component of an
+open set is a union of open components of the inverse image of
+that open set.
+
+\begin{proposition}\label{prop:countable}
+A closed subset $F$ of $X$ is second countable if either
+\begin{enumerate}
+\item it admits a light map to a second-countable Hausdorff space, or
+\item it has a countable transversal.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In both cases saturate $X\setminus F$ by \cref{lem:projection}.
+In the first case also saturate ambient open sets tracing out
+inverse images of basic open sets for the light map. A projection
+fibre meeting $F$ then lies in $F$ and maps to a single point
+under the light map, so connectedness makes it a singleton.
+
+In the second case saturate the complements of all individual
+points of a countable transversal. A nondegenerate projection fibre
+in $F$ would contain such a point, but its fibre must be a singleton.
+In either case the projection embeds $F$.
+\end{proof}
+
+For comparison, Banakh, Fedorchuk, Nikiel and Tuncali
+\cite[Theorem~1]{Suslinian} give a related weight bound for light
+maps between compact Hausdorff spaces. Here saturation exploits the particular ambient space.
+
+\begin{lemma}\label{lem:heights}
+Suppose $g:F\to\R$ is light and $g^{-1}\{r\}$ is countable for a
+dense set of $r\in\R$. Then some countable subset of $F$ meets
+every nondegenerate connected subset of $F$. In particular this
+works for countable-to-one maps on compact Hausdorff $F$.
+\end{lemma}
+\begin{proof}
+Choose countably many such $r$ forming a dense set in $\R$ and
+take the union of their level sets. The image of a nondegenerate
+connected set contains a nontrivial interval by lightness and the
+intermediate value property. It meets this dense set. For the
+last assertion, a countable subset of a compact Hausdorff space
+is totally disconnected. Otherwise a continuous real function
+separating two points in one of its connected subsets would map
+that countable set onto a set containing an interval of positive
+length.
+\end{proof}
+
+\begin{proposition}\label{prop:cover}
+In a Hausdorff space, if $F$ is covered by countably many closed
+sets each having a countable transversal, then $F$ has a countable
+transversal.
+\end{proposition}
+\begin{proof}
+Take the union of the transversals and intersect it with $F$.
+For a nondegenerate subcontinuum $K$ of $F$, some piece of the
+cover contains a nonempty relatively open subset $U$ of $K$ by
+the Baire theorem. We show that $U$ contains a nondegenerate
+subcontinuum, which proves the claim.
+
+Fix $x\in U$ and $y\in K$ distinct from $x$. Choose a closed
+neighbourhood $H$ of $x$ in $K$ contained in $U$ and missing
+$y$. The component $C$ of $x$ in $H$ meets $\cl{K\setminus H}$
+by boundary bumping, so it contains a point other than $x$.
+It is closed in $H$, as the closure of a connected set is connected.
+
+For the boundary assertion, recall why $C$ is the intersection
+of the clopen neighbourhoods of $x$ in $H$. If that intersection
+were separated, enclose its two compact pieces in disjoint open
+sets of $H$. A finite intersection of the clopen neighbourhoods
+already lies in their union by compactness. Its part in the open
+set containing $x$ is clopen in $H$ and misses the other piece,
+a contradiction. Thus the intersection is connected and equals
+$C$. If $C$ missed $\cl{K\setminus H}$, compactness would again
+give a clopen neighbourhood in $H$ missing that closure. It would
+be open and closed in $K$, containing $x$ and missing $y$, which
+is impossible.
+\end{proof}
+
+Disjoint nondegenerate subcontinua meeting a countable set can
+be assigned distinct points of it. Thus
+\cref{prop:countable,lem:heights,prop:cover} give the reductions
+in \cref{thm:positive}. The relative closed sets of a closed fibre
+are closed in $X$.
+
+\section{Open colouring and the large fibres}\label{sec:oca}
+
+We use Todorčević's open colouring axiom $\OCA$ in the following
+form. For a separable metric space $M$ and an open symmetric
+relation $R\subseteq M^2$, either some uncountable subset has
+all distinct pairs in $R$ or $M$ is a countable union of sets
+with no distinct pair in $R$.
+
+\begin{lemma}\label{lem:overlaps}
+Assume $\OCA$ and let $q:X\to Z$ be a monotone projection. Its
+nondegenerate fibres are indexed by a countable union of sets
+\[
+                         q[A]\cap q[B],
+\]
+where $A,B$ are disjoint closed subsets of $X$. In particular
+the singleton fibres are indexed by a $G_\delta$.
+\end{lemma}
+\begin{proof}
+Let $E$ be the set of indices of nondegenerate fibres. Each such
+fibre has at least three points by connectedness. For $y\in E$
+choose three pairwise disjoint closed sets $A_y^i$, $1\leq i\leq3$,
+whose interiors meet the fibre. Write $F_y^i=q[A_y^i]$.
+
+Fix $i$. Code each $y\in E$ by $y$ together with the set of
+members of a countable base of $Z$ which miss $F_y^i$. With the
+latter recorded as a sequence of bits, the codes form a separable
+metrizable space. On pairs of codes put the relation
+\[
+                 y\notin F_z^i\quad\text{and}\quad z\notin F_y^i .
+\]
+It is open since a miss is witnessed by membership in a single
+basic set and a single bit in the other code. An uncountable
+set of pairwise related codes would give an uncountable discrete
+subspace of $X$. Take one point over each $y$ in $\Int A_y^i$.
+That same interior isolates the chosen point. Hence $\OCA$
+gives a countable cover by classes in each of which
+$y\in F_z^i$ or $z\in F_y^i$ for every pair.
+
+Use the common refinement for the three values of $i$. Within
+each class the majority of the three comparisons gives
+\[
+ y\in H_z\quad\text{or}\quad z\in H_y,\qquad
+ H_y=\bigcup_{1\leq i<j\leq3}(F_y^i\cap F_y^j).
+\]
+Choose a countable dense subset of the class. If its $H$'s miss
+a member $z$, then $H_z$ contains that entire dense subset and,
+being closed, covers the class. In both cases countably many $H$'s
+suffice. Each constituent overlap indexes only nondegenerate
+fibres, by disjointness of the two patches. This gives equality
+with $E$, and every overlap is closed.
+\end{proof}
+
+A second application to a finer projection will let us meet the
+fibres indexed by each entire overlap with one compact metrizable
+subset of $X$. We need a small selection argument.
+
+\begin{lemma}\label{lem:selection}
+Let $P$ and $H$ be compact Hausdorff spaces with $H$ nonempty.
+If $G\subseteq P\times H$ is a $G_\delta$ with every vertical
+section dense in $H$, then $G$ contains a compact set projecting
+onto $P$.
+\end{lemma}
+\begin{proof}
+Write $G=\bigcap_{n\geq1}U_n$ with $U_n$ open. Starting with
+$K_0=P\times H$, choose closed sets
+\[
+                  K_n\subseteq(\Int K_{n-1})\cap U_n
+\]
+whose interiors project onto $P$. At each step the right side
+has nonempty vertical sections by the density assumption.
+Take open rectangles with closures inside it covering $P$ by
+their first factors. Finitely many suffice. The union of their
+closures works. The decreasing intersection of the $K_n$ meets
+every vertical fibre by compactness.
+\end{proof}
+
+\begin{proposition}\label{prop:lifts}
+Assume $\OCA$ and let $q:X\to Z$ be a monotone projection with
+Suslinian fibres. There is a countable family of compact
+second-countable subsets of $X$ meeting, between them, all
+nondegenerate fibres.
+\end{proposition}
+\begin{proof}
+Fix one overlap $q[A]\cap q[B]$ from \cref{lem:overlaps}. Choose
+$h:X\to\I$ equal to $0$ on $A$ and $1$ on $B$.
+Refine $(q,h)$ to a monotone projection $r$. By
+\cref{lem:overlaps}, the union $N$ of nondegenerate $r$-fibres
+is an $F_\sigma$ in $X$. Therefore
+\[
+                  D=(q,h)[N]\ \subseteq Z\times\I
+\]
+is an $F_\sigma$ as well, by compactness.
+
+For fixed $y$ there are only countably many $t$ with $(y,t)\in D$.
+Indeed, choose for each such $t$ one nondegenerate $r$-fibre
+lying over $(y,t)$. These are pairwise disjoint subcontinua of
+$\fib qy$, which is Suslinian. Hence every vertical section of
+the complement of $D$ is dense. Apply \cref{lem:selection} to get
+a compact $K$ disjoint from $D$ and projecting onto $Z$.
+
+The compact set $(q,h)^{-1}[K]$ consists entirely of points whose
+$r$-fibres are singletons, so $r$ embeds it. Over the overlap,
+$h$ takes all values of $\I$ on each $q$-fibre by connectedness.
+Thus $(q,h)^{-1}[K]$ meets every such fibre. Repeat this for the
+countably many overlaps.
+\end{proof}
+
+\section{Connecting a countable set of lifts}\label{sec:contacts}
+
+The compact sets just constructed need have no connectedness.
+The next lemma explains why meeting the fibres is enough.
+
+\begin{lemma}\label{lem:lift}
+Let $q:X\to Z$ be a projection and $L\subseteq Z$ a locally
+connected subcontinuum. Suppose $W\subseteq X$ contains $q^{-1}[L]$
+and the following hold.
+\begin{enumerate}
+\item Any two points of the same fibre over $L$ belong to a connected
+second-countable subspace of $W$.
+\item Countably many compact second-countable sets $K_n\subseteq X$
+together meet every nondegenerate fibre over $L$.
+\end{enumerate}
+Then any countable subset $D$ of $q^{-1}[L]$ lies in a connected
+second-countable subspace of $W$.
+\end{lemma}
+\begin{proof}
+Intersect each $K_n$ with $q^{-1}[L]$ and write $A_n=q[K_n]$.
+Start with a set $S_0$ consisting of $D$, the union of the $K_n$,
+and the unique lifts of all singleton fibres over $L$. It maps
+onto $L$ and has a countable base by the singleton observation
+and \cref{lem:tests}.
+
+\smallskip
+\noindent\emph{Contacts.}
+Fix a countable base of connected open sets in $L$. One obtains
+such a base by taking the components of members of any countable
+base, since these are open and a disjoint open family in $L$ is
+countable. For each basic $U$ meeting $A_n$ and each component
+$C$ of $U\setminus A_n$, choose
+\[
+                 y\in\cl C\cap U\cap A_n.
+\]
+Indeed $C$ is open and relatively closed in $U\setminus A_n$.
+If it had no such contact it would be a proper nonempty relatively
+clopen subset of $U$. Now choose
+\[
+             x\in\cl{S_0\cap q^{-1}[C]}\cap \fib qy .
+\]
+This is possible since the image of the indicated closure is a
+closed set containing $C$. Add all these $x$ to $S_0$ to form
+$S$. The components in each instruction are disjoint open sets,
+so we have added only countably many points.
+
+\smallskip
+\noindent\emph{Pairs in one fibre.}
+The space $S$ still has a countable base. Take a countable dense
+subset of
+\[
+             \{(x,z)\in S\times S:q(x)=q(z)\}.
+\]
+For each selected pair add a connected second-countable subspace
+of $W$ containing both points, using (1). The resulting union $T$
+is second countable by \cref{lem:tests}.
+
+\smallskip
+\noindent\emph{Testing connectedness.}
+Let $b:T\to\{0,1\}$ be continuous, with discrete target. Each
+selected pair has the same colour at both ends. Equality of
+colours is closed, so this holds for all pairs of points of $S$
+with the same image. We obtain a function $c:L\to\{0,1\}$ with
+$b|_S=c\circ q|_S$.
+
+On each $A_n$ the function $c$ is continuous, since $K_n$ is
+compact and maps onto $A_n$. At every point outside their union
+the fibre is a singleton and $c$ is continuous even with respect
+to all of $L$. In fact an ambient neighbourhood of the unique
+lift has constant colour on its intersection with $S$, and
+closedness of $q$ puts all nearby fibres in that neighbourhood.
+
+Consider the compact set
+\[
+          M=\cl{c^{-1}\{0\}}\cap\cl{c^{-1}\{1\}}\subseteq L .
+\]
+It lies in $\bigcup_n A_n$. If nonempty, by the Baire theorem
+some $A_n$ contains a relatively open nonempty piece of $M$.
+Take a connected basic $U$ meeting $M$ so small that
+$U\cap M\subseteq A_n$ and $c$ is constant on $U\cap A_n$.
+This uses continuity on $A_n$. Each component $C$ of
+$U\setminus A_n$ misses $M$, so $c$ is locally constant there
+and hence constant on $C$. The contact $x$ added for this component
+lies over $U\cap A_n$ and in the closure of points of $S$ over $C$.
+By continuity of $b$, the colour on $C$ equals the colour on
+$U\cap A_n$. This makes $c$ constant throughout $U$, contradicting
+$U\cap M\ne\varnothing$.
+
+Thus $M$ is empty, and $c$ is constant by connectedness of $L$.
+Every connected piece added to $S$ meets $S$, so $b$ is constant
+on $T$. This proves connectedness.
+\end{proof}
+
+\section{From connected crossings to paths}\label{sec:cross}
+
+We include the metric fact used in this passage.
+
+\begin{lemma}\label{lem:complete}
+A locally connected completely metrizable space is locally path
+connected.
+\end{lemma}
+\begin{proof}
+Fix a complete metric $d$. For a point $x$ in an open set $O$,
+choose a connected open $V$ containing $x$ with $\cl V\subseteq O$.
+We join $x$ to any $z\in V$ in $\cl V$.
+
+Embed the metric space isometrically in a Banach space, for instance
+by $u\mapsto(d(u,v)-d(x,v))_v$ in the space of bounded functions
+with the supremum norm. In any connected open set, any two points
+are linked by a finite chain of connected open subsets of arbitrarily
+small prescribed diameter lying in that set. Indeed the classes of
+the relation of being so linked are open by local connectedness.
+
+Choose such a chain in $V$ of diameter bound $1$. Use the endpoints
+and chosen points in consecutive overlaps as successive vertices
+of a polygonal path. Label each edge by the set containing its
+two vertices. Given the path at stage $n\geq0$, with labels of
+diameter at most $2^{-n}$, replace each edge within its own time
+interval by a polygon from a chain inside its label, with diameter
+bound $2^{-n-1}$. On the old edge's interval both polygons lie
+in the closed ball of radius $2^{-n}$ about its initial vertex,
+by convexity of the ball. Thus the paths converge uniformly.
+The $n$th path is within $2^{-n}$ of the embedded $V$ and the
+embedded space is closed by completeness. The limit gives the
+desired path in $\cl V$.
+
+Hence the path component of $x$ in $O$ contains a neighbourhood
+of $x$. Applying this at every point of every such component
+makes these path components open.
+\end{proof}
+
+A \emph{crossing} of two nonempty open sets $A,B$ in a connected
+open set $U$ is a connected second-countable subspace of $U$
+meeting both. We require neither compactness nor path connectedness
+of this witness.
+
+\begin{theorem}\label{thm:cross}
+Under $\OCA$, $X$ is locally path connected if and only if every
+two nonempty open subsets of any connected open $U\subseteq X$
+have a crossing in $U$.
+\end{theorem}
+\begin{proof}
+For necessity, take a path in $U$ between chosen points. Its image
+is second countable. Indeed, under a closed surjection from $\I$
+onto that image, the complements of images of complements of
+finite unions of basic open sets form a countable base, by
+compactness of each fibre.
+
+For sufficiency fix a connected open $W$ and $x,z\in W$. Apply
+\cref{lem:projection} starting with $W$ and the complements of
+$\{x\}$ and $\{z\}$. For each triple $U,A,B$ with $U$ connected
+inside $W$ and $A,B$ nonempty open subsets of $U$, choose a
+crossing and prescribe all the tests of \cref{lem:tests} for it.
+For all other triples prescribe nothing. Thus, for the resulting
+$q:X\to Z$ and family $\mathcal B$, the chosen witnesses for
+triples in $\mathcal B$ consist entirely of points with singleton
+fibres.
+
+Put $V=q[W]$ and let $G$ be the set of singleton indices in $Z$.
+The set $V$ is connected and open, $q(x),q(z)\in G\cap V$, and
+$G$ is a $G_\delta$ by \cref{lem:overlaps}. Use the base of
+images $q[U]$ of connected members $U\in\mathcal B$. For each
+such nonempty image contained in $V$ its trace on $G$ is dense
+in that image and connected. Indeed, in any two nonempty open
+pieces of $q[U]$ choose smaller basic images $q[A]$ and $q[B]$.
+Saturation ensures $A,B\subseteq U\subseteq W$. The chosen
+crossing projects to a connected subset of $G\cap q[U]$ meeting
+both pieces. Taking the two pieces equal gives density. Taking
+pieces inducing opposite sides of a separation gives connectedness.
+
+Consequently $G\cap V$ is locally connected. It is also connected.
+For if there were a separation, each point of $V$ would have a
+basic neighbourhood in $V$ whose trace lies wholly on one side.
+Neighbourhoods assigned opposite sides cannot overlap, by density.
+This would separate $V$ itself.
+
+Now $G\cap V$ is a $G_\delta$ in a compact metric space and is
+therefore completely metrizable. By \cref{lem:complete} and
+connectedness it is path connected. Join $q(x)$ to $q(z)$ in
+it and lift by the continuous inverse on singleton fibres.
+Saturation of $W$ puts the path inside $W$. Connected open sets
+form a base in $X$, giving the result.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:positive} under condition (1)]
+Fix $x,z$ in a connected open set $W$. Refine $p$ by a monotone
+projection $q:X\to Z$ saturating $W$. Every $q$-fibre is a
+subcontinuum of a $p$-fibre. Thus it has a countable base, and
+the Suslinian property passes to it.
+
+The space $Z$ is compact metrizable and locally connected.
+By \cref{lem:complete} the connected open set $q[W]$ contains
+a path from $q(x)$ to $q(z)$. Its image $L$ is a locally connected
+subcontinuum since the map of the interval onto $L$ is a quotient.
+We have $q^{-1}[L]\subseteq W$. Use \cref{prop:lifts} and apply
+\cref{lem:lift} with $D=\{x,z\}$, taking the whole $q$-fibre as
+the witness for any pair in it. The resulting connected
+second-countable space inside $W$ contains both points.
+In particular we have crossings, so \cref{thm:cross} applies.
+\end{proof}
+
+\begin{proof}[Proof of the $\OCA$ implication of \cref{thm:sphere}]
+On the circle, the real coordinate has at most two points in
+each level set. Equal real parts imply equal squares of the
+imaginary parts, so the points are equal or conjugate.
+Use this coordinate on each circular fibre and a constant on
+each singleton fibre. By \cref{lem:heights} these fibres are
+Suslinian and even have countable transversals.
+
+Thus under $\OCA$ any such map from $X$ into a metrizable space
+makes $X$ locally path connected. If $X$ is also nonempty
+and connected, it is path connected, so any map constant on paths
+is constant. In particular it cannot be onto $S^2$.
+\end{proof}
+
+\section{What Martin's axiom supplies}\label{sec:ma}
+
+It remains to dispense with the individual countable bases in
+\cref{thm:positive}. Banakh, Fedorchuk, Nikiel and Tuncali
+\cite[Corollary~4]{Suslinian} proved that under the Suslin
+hypothesis every Suslinian continuum is metrizable. We give a
+direct argument in our ambient space, valid also for a disconnected
+closed subset satisfying the disjointness bound.
+
+Write $\MA$ for Martin's axiom for at most $\aleph_1$ dense open
+sets in a nonempty partially ordered set with the countable chain
+condition. We take smaller conditions to be stronger, so open
+sets are downward closed. Two conditions are incompatible if they
+have no common strengthening. The chain condition requires that
+any pairwise incompatible family be countable. The axiom gives a
+filter meeting every specified dense open set. A filter here is a
+nonempty upward closed set containing a common strengthening of
+every two of its members.
+
+\begin{proposition}\label{prop:ma}
+Assume $\MA$. Let $F$ be closed in $X$, and suppose every
+pairwise disjoint family of nondegenerate subcontinua of $F$
+is countable. Then $F$ has a countable base.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. Recursively choose nondegenerate subcontinua
+$K_\alpha\subseteq F$ and marked points $a_\alpha\in K_\alpha$
+for $\alpha<\omega_1$. At stage $\alpha$ use \cref{lem:projection}
+to saturate the complement of $F$ and the complements of
+$K_\beta$ and $\{a_\beta\}$ for $\beta<\alpha$. Only countably
+many tests are needed. The projection cannot be injective on $F$
+since it would then embed $F$ by compactness. Take as $K_\alpha$
+a nondegenerate fibre in $F$ and mark any of its points. Thus
+\[
+ \beta<\alpha,\quad K_\beta\cap K_\alpha\ne\varnothing
+ \quad\Longrightarrow\quad K_\alpha\subsetneq K_\beta .
+\]
+Indeed the later fibre lies in the earlier set and misses its
+marked point.
+
+Order the $K_\alpha$ by inclusion. Two are compatible exactly
+when they meet, by nesting. Thus the order has the countable
+chain condition. Here is the consequence of $\MA$ that we need.
+Call a condition poor if it is compatible with only countably
+many of the $K_\alpha$. Choose a maximal pairwise incompatible
+family of poor conditions. It is countable, so some $K_\gamma$
+is incompatible with all its members. No condition below
+$K_\gamma$ can be poor, by maximality. In the order below
+$K_\gamma$, for every $\xi<\omega_1$ the set of conditions
+contained in some $K_\alpha$ with $\alpha\geq\xi$ is dense open.
+Indeed any condition there is compatible with uncountably many
+of the $K_\alpha$, and we can take a common strengthening.
+
+A filter meeting these dense open sets supplies an unbounded set
+of indices $\alpha$ with some filter member contained in
+$K_\alpha$. Those $K_\alpha$ meet pairwise, so they form a
+strictly decreasing chain in index order. This contradicts
+hereditary Lindelöfness. The union of their open complements
+already has a countable subcover by these complements. A member
+of the chain later than all its indices, followed by one more
+member, contradicts strict decrease.
+\end{proof}
+
+Apply \cref{prop:ma} to every closed fibre of $p$ with the
+Suslinian property. Its countable base restricts to all its
+subcontinua, so (1) of \cref{thm:positive} applies. This proves
+the last assertion of the theorem.
+
+In the sphere problem this final argument can be omitted
+altogether. The real coordinate on a single circle furnishes
+the countability that the projection argument needs, even though
+there is no requirement that the choices on different circles
+fit together.
+
+\begin{thebibliography}{9}
+\bibitem{Suslinian}
+T.~Banakh, V.~V.~Fedorchuk, J.~Nikiel and M.~Tuncali,
+\emph{The Suslinian number and other cardinal invariants of continua},
+\href{https://arxiv.org/abs/0903.0813}{arXiv:0903.0813v2} (2009).
+\bibitem{Survey}
+G.~Gruenhage, \emph{Perfectly normal compacta, cosmic spaces,
+and some partition problems}, in J.~van Mill and G.~M.~Reed (eds.),
+\emph{Open Problems in Topology}, North-Holland, 1990, 85--95.
+\bibitem{Two}
+G.~Gruenhage, \emph{Two nonmetric locally connected continua},
+\href{https://doi.org/10.1016/0166-8641(90)90106-C}{Topology
+Appl. \textbf{35} (1990), 209--216}.
+\bibitem{Kunen}
+K.~Kunen, \emph{Locally connected HL compacta},
+\href{https://arxiv.org/abs/0808.2795}{arXiv:0808.2795} (2008).
+\bibitem{Minc}
+P.~Minc, \emph{Countable subsets of Suslinian continua},
+\href{https://doi.org/10.4064/fm-124-2-123-129}{Fund. Math.
+\textbf{124} (1984), 123--129}. See also L.~Lum's review,
+\href{https://zbmath.org/0559.54027}{Zbl~0559.54027}.
+\bibitem{Nyikos}
+P.~Nyikos, \emph{Classic problems III},
+\href{https://people.math.sc.edu/nyikos/ClassicIII.pdf}{author's
+manuscript}, \S4, p.~7.
+\end{thebibliography}
+\end{document}

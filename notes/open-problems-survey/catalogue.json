@@ -79208,9 +79208,9 @@
         "Vladimir V. Tkachuk"
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
-      "locator": "C_p-theory in 2022, QAGT 41(2) (2023), pp. 75-118 (Question 8)",
-      "axioms_or_forcing_note": "Open in ZFC; highlighted in Tkachuk's 2022/2023 survey.",
-      "status_notes": "Posed by Tkachuk in his 2022 functional countability problem list and published in C_p-theory in 2022 (QAGT 2023). This is the Fréchet–Urysohn special case of TBE-OP-0827, so a positive answer there settles it (reported in issue #46).",
+      "locator": "C_p-theory in 2022, QAGT 41(2) (2023), pp. 75–133, Problem 76, p. 120 (Fréchet–Urysohn restriction)",
+      "axioms_or_forcing_note": "The question asks for an implication in ZFC.",
+      "status_notes": "This is the Fréchet–Urysohn special case of Tkachuk's Problem 76 (TBE-OP-0827). The printed problem asks about arbitrary compacta. Problem 8 concerns an iterated function space.",
       "rank": 2716,
       "id": "TBE-OP-2716"
     },

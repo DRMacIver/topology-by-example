@@ -36,6 +36,7 @@ import hashlib
 import heapq
 import io
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -142,13 +143,21 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
     for sd in src_dirs:
         if not sd.is_dir():
             continue
-        for p in sorted(sd.rglob("*.lean")):
-            rel = p.relative_to(sd)
-            parts = list(rel.with_suffix("").parts)
-            if not parts or parts[0].startswith(".") or "Wip" in parts:
+        # The files in the order of their sorted paths, without entering hidden top-level
+        # directories (the build directory) or ``Wip``.
+        found: list[tuple[str, ...]] = []
+        top = str(sd)
+        for dirpath, dirnames, filenames in os.walk(top):
+            here = tuple(Path(dirpath).relative_to(sd).parts)
+            dirnames[:] = [d for d in dirnames if d != "Wip" and not (not here and d.startswith("."))]
+            found.extend(here + (f,) for f in filenames if f.endswith(".lean"))
+        for rel in sorted(found):
+            name = rel[-1]
+            parts = [*rel[:-1], name if name == ".lean" else name[:-5]]
+            if parts[0].startswith(".") or "Wip" in parts:
                 continue
             mod = ".".join(parts)
-            mod_to_path.setdefault(mod, p)
+            mod_to_path.setdefault(mod, sd.joinpath(*rel))
 
     default_set = set(default_targets)
     root_globs: set[str] = set()
@@ -208,6 +217,22 @@ def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
     return ds, False
 
 
+#: path -> (its modification time and size, its imports, its line count): a file read once is
+#: not read again by a later plan of the same process while it is unchanged
+_FILE_SCANS: dict[str, tuple[tuple[int, int], frozenset[str], int]] = {}
+
+
+def _file_imports_and_lines(p: Path) -> tuple[frozenset[str], int]:
+    key = os.fspath(p)
+    st = os.stat(key)
+    stamp = (st.st_mtime_ns, st.st_size)
+    hit = _FILE_SCANS.get(key)
+    if hit is None or hit[0] != stamp:
+        raw = p.read_bytes()
+        hit = _FILE_SCANS[key] = (stamp, frozenset(_scan_header_imports(raw)[0]), raw.count(b"\n") + 1)
+    return hit[1], hit[2]
+
+
 def _build_graph(
     mod_to_path: dict[str, Path],
     root_globs: set[str],
@@ -219,9 +244,7 @@ def _build_graph(
     timings = known_timings or {}
 
     for m, p in mod_to_path.items():
-        raw = p.read_bytes()
-        imps, _ = _scan_header_imports(raw)
-        lines_map[m] = raw.count(b"\n") + 1
+        imps, lines_map[m] = _file_imports_and_lines(p)
         raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
 
     reachable: set[str] = set()
@@ -281,12 +304,14 @@ def _closure(
 
 
 def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
-    indeg = {u: sum(1 for v in deps[u] if v in nodes) for u in nodes}
+    # (the order of a node's dependants does not matter: the heap orders the free nodes by name)
+    indeg: dict[str, int] = {}
     rev: dict[str, list[str]] = defaultdict(list)
     for u in nodes:
-        for v in deps[u]:
-            if v in nodes:
-                rev[v].append(u)
+        inside = deps[u] & nodes
+        indeg[u] = len(inside)
+        for v in inside:
+            rev[v].append(u)
     q = sorted(u for u, d in indeg.items() if d == 0)
     heapq.heapify(q)
     order: list[str] = []
@@ -313,13 +338,12 @@ def _sim_4cpu(
         return 0.0, 0.0, 0.0
     indeg: dict[str, int] = {}
     children: dict[str, list[str]] = {}
-    tot = 0.0
-    heavy = 0.0
+    # Set iteration varies with PYTHONHASHSEED. Even one rounding error
+    # at the wall-time budget can move a module to a different worker.
+    costs = [cpu[u] for u in nodes]
+    tot = math.fsum(costs)
+    heavy = math.fsum(c for c in costs if c >= 25.0)
     for u in nodes:
-        cu = cpu[u]
-        tot += cu
-        if cu >= 25.0:
-            heavy += cu
         d = 0
         for v in deps[u]:
             if v in nodes:
@@ -334,7 +358,17 @@ def _sim_4cpu(
     if topo_rank is not None:
         order = sorted(nodes, key=topo_rank.__getitem__)
     else:
-        order = _topo_order(nodes, deps)
+        # Any topological order gives the same remaining critical paths, so the nodes are taken
+        # as they become free, with the edges collected above (not sorted as by `_topo_order`).
+        left = dict(indeg)
+        order = [u for u in nodes if not indeg[u]]
+        for u in order:  # (grows as it is read)
+            for w in children.get(u, ()):
+                left[w] -= 1
+                if not left[w]:
+                    order.append(w)
+        if len(order) != len(nodes):
+            raise ValueError("Cycle detected in Lean module import graph")
     rcp: dict[str, float] = {}
     mcp = 0.0
     for u in reversed(order):
@@ -891,9 +925,24 @@ def _pack_wave_cp_first(
     k = len(speeds)
     wnodes: list[set[str]] = [set() for _ in range(k)]
     wcpu: list[float] = [0.0] * k
+    wheavy: list[float] = [0.0] * k
     wfcp: list[dict[str, float]] = [{} for _ in range(k)]
     wmax_cp: list[float] = [0.0] * k
     owner: dict[str, int] = {}
+    # The keys the workers are ordered by for a module with no unbuilt dependency (heavy, and
+    # not), kept per worker and remade when its load changes rather than at every comparison.
+    heavy_key: list[tuple] = []
+    light_key: list[tuple] = []
+
+    def rekey(i: int) -> None:
+        load = round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i])
+        heavy_key[i] = (wmax_cp[i] >= 28.0, speeds[i], load, i)
+        light_key[i] = (load, speeds[i], i)
+
+    for i in range(k):
+        heavy_key.append(())
+        light_key.append(())
+        rekey(i)
 
     unbuilt: dict[str, set[str]] = {u: set(deps[u] - done) for u in rem}
     in_wave_rem: set[str] = set(rem)
@@ -920,7 +969,7 @@ def _pack_wave_cp_first(
                 missing = _closure(unbuilt[u], deps, rem) - wnodes[i]
                 if any(x not in owner for x in missing):
                     continue
-                dup_cost = sum(cpu[x] for x in missing)
+                dup_cost = math.fsum(cpu[x] for x in missing)
                 if dup_cost > max_dup:
                     continue
                 if ((wcpu[i] + dup_cost + cpu[u]) / eff_cores) * speeds[i] > budget:
@@ -938,35 +987,23 @@ def _pack_wave_cp_first(
                 if x not in wnodes[i]:
                     wnodes[i].add(x)
                     wcpu[i] += cpu[x]
+                    if cpu[x] >= 25.0:
+                        wheavy[i] += cpu[x]
                     xf = cpu[x] + max(
                         (wfcp[i][v] for v in deps[x] if v in wfcp[i]), default=0.0
                     )
                     wfcp[i][x] = xf
                     wmax_cp[i] = max(wmax_cp[i], xf)
+            rekey(i)
             owner[u] = i
             in_wave_rem.remove(u)
         else:
             if len(req_owners) == 1:
                 cand_workers = [next(iter(req_owners))]
             elif cpu[u] >= 28.0:
-                cand_workers = sorted(
-                    range(k),
-                    key=lambda i: (
-                        wmax_cp[i] >= 28.0,
-                        speeds[i],
-                        round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
-                        i,
-                    ),
-                )
+                cand_workers = sorted(range(k), key=heavy_key.__getitem__)
             else:
-                cand_workers = sorted(
-                    range(k),
-                    key=lambda i: (
-                        round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
-                        speeds[i],
-                        i,
-                    ),
-                )
+                cand_workers = sorted(range(k), key=light_key.__getitem__)
 
             chosen = None
             for i in cand_workers:
@@ -977,9 +1014,18 @@ def _pack_wave_cp_first(
                 if nw <= budget:
                     # Near budget cap, verify exact 4-CPU schedule to prevent chain-shape stragglers.
                     if nw > budget * 0.85 and len(wnodes[i]) >= 4:
-                        _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu, topo_rank)
-                        if sim_w * speeds[i] > budget:
+                        # The simulated wall lies between ``eff`` and ``bound`` (a greedy schedule
+                        # on m cores ends by total/m + (1 - 1/m) * critical path), so simulate
+                        # only where those do not decide.
+                        eff = (ncpu + 0.18 * (wheavy[i] + (cpu[u] if cpu[u] >= 25.0 else 0.0))
+                               ) / EFF_CORES_PER_RUNNER
+                        if eff * speeds[i] > budget + 1e-6:
                             continue
+                        bound = max(ncp, eff, ncpu / 4 + 0.75 * ncp)
+                        if bound * speeds[i] > budget - 1e-6:
+                            _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu, topo_rank)
+                            if sim_w * speeds[i] > budget:
+                                continue
                     chosen = (i, uf, ncp, ncpu)
                     break
 
@@ -1001,6 +1047,9 @@ def _pack_wave_cp_first(
             wfcp[i][u] = uf
             wmax_cp[i] = ncp
             wcpu[i] = ncpu
+            rekey(i)
+            if cpu[u] >= 25.0:
+                wheavy[i] += cpu[u]
             in_wave_rem.remove(u)
 
         for w in rdeps[u]:
@@ -1337,7 +1386,7 @@ def _assemble_plan(
         owned = _assign_disjoint_owners(w_records, owned, cpu)
         w_walls = [s["est_wall_s"] for s in w_records]
         w_comp = sum(s["est_cpu_s"] for s in w_records)
-        w_uniq = sum(cpu[m] for m in wdone)
+        w_uniq = math.fsum(cpu[m] for m in wdone)
         wave_summaries.append({
             "wave": f"w{wi}",
             "shards": len(w_records),
@@ -1537,7 +1586,7 @@ def compute_plan(
     rem_speeds = list(live_speeds)
     if silo_rems:
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
-        rem_wave_cpu = sum(cpu[m] for m in rem0)
+        rem_wave_cpu = math.fsum(cpu[m] for m in rem0)
         assigned = _assign_silo_workers(
             worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu
         )
@@ -1782,7 +1831,7 @@ def rebalance_plan(
             ]
         else:
             assigned = _assign_silo_workers(
-                worker_ids, speed_by_w, silo_rems, sum(cpu[m] for m in rem), deps, cpu
+                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu
             )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:

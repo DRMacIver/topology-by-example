@@ -108,6 +108,17 @@ class CardinalTables:
     def comparisons(self, sid: str) -> str:
         """Row-major matrix. Keep incomparable or inapplicable pairs unknown."""
         p = self.profiles[sid]
-        bad = {k for k, v in p.values.items() if v.domain}
-        return "".join("?" if a in bad or b in bad else p.order.compare(a, b)
-                       for a in self.keys for b in self.keys)
+        keys = self.keys
+        # (spaces with the same verified premises share an order: its matrix is made once)
+        held = self.__dict__.setdefault("_matrices", {})
+        hit = held.get(id(p.order))
+        if hit is None or hit[0] is not p.order:
+            compare = p.order.compare
+            hit = held[id(p.order)] = (p.order, "".join([compare(a, b) for a in keys for b in keys]))
+        matrix = hit[1]
+        unknown = {k for k, v in p.values.items() if v.domain}
+        if not unknown:
+            return matrix
+        bad = [k in unknown for k in keys]
+        marks = iter(matrix)
+        return "".join(["?" if a or b else x for a in bad for b, x in zip(bad, marks)])

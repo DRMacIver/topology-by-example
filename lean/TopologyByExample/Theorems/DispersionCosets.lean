@@ -13,8 +13,9 @@ import TopologyByExample.Theorems.CuratedPruningPass1
 # Groups with a countable dispersion set and a nontrivial fundamental group
 
 In such a Hausdorff group, each path component is a circle. The quotient
-by the identity path component is countable and zero-dimensional. Connectedness
-forces a single circle, and first countability gives a product classification.
+by the identity path component is countable and zero-dimensional. The group
+is homeomorphic to the product of a circle and this quotient. Connectedness
+forces a single circle, and first countability determines three types of quotient.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -84,6 +85,16 @@ theorem quotient (h : HasLoop X) :
       ZeroDimensionalSpace (X ⧸ Subgroup.pathComponentOne X) := by
   obtain ⟨-, hc, hq⟩ := coset_data h
   exact ⟨hq, inferInstance, inferInstance⟩
+
+/-- A circle splits off as a factor of the underlying space even if the group
+has no countable neighbourhood base at the identity. -/
+theorem circle_product (h : HasLoop X) :
+    Nonempty (X ≃ₜ Circle × (X ⧸ Subgroup.pathComponentOne X)) := by
+  obtain ⟨⟨e⟩, -, _⟩ := coset_data h
+  have := e.isEmbedding.firstCountableTopology
+  obtain ⟨g⟩ := product_of_compact (Subgroup.pathComponentOne X)
+    (isCompact_iff_compactSpace.mpr e.symm.compactSpace)
+  exact ⟨g.trans (e.prodCongr (Homeomorph.refl _))⟩
 
 /-- Path components are connected components, since their quotient is totally
 disconnected. -/

@@ -23,6 +23,7 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import difflib
+import functools
 import hashlib
 import json
 import os
@@ -632,6 +633,13 @@ def expected_labels(chunk_blocks):
                 found.setdefault(label, []).append(n)
     return [dict(label=label, pdf_page=pages[0], pages=sorted(set(pages)))
             for label, pages in found.items()]
+
+
+@functools.lru_cache(maxsize=4)
+def bibliography_ids(text):
+    """The source ids of a bibliography (the text of data/sources/index.yaml): parsed once per
+    text, as one run checks the index against it several times."""
+    return frozenset(e["id"] for e in yaml.safe_load(text))
 
 
 def bibliography():
@@ -1500,7 +1508,7 @@ def cmd_assemble(args):
         current[sid] = dict(file=rec["name"], format=rec["format"], pages=rec["pages"],
                             sha256=rec["sha256"], other_copies=sorted(others))
     write_json(path, dict(sorted(current.items())))
-    known = {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
+    known = bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
     entries = []
     for sid, candidates in sorted(by_source.items()):
         ident = candidates[0][1]
@@ -1554,7 +1562,7 @@ def local_names(work, index=None):
         return []
     ids = set()
     if SOURCES_YAML.exists():
-        ids |= {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
+        ids |= bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
     if index is not None and (Path(index) / "sources").exists():
         ids |= {p.name.split(".")[0] for p in (Path(index) / "sources").iterdir()}
     names = set()
@@ -1569,6 +1577,30 @@ def local_names(work, index=None):
     return sorted(names)
 
 
+def longest_literal_pattern(literals):
+    """A pattern matching, at each position, the longest of ``literals`` that starts there: what the
+    alternation of the literals, longest first, matches. It is written as a trie (shared prefixes are
+    factored out, and each optional continuation is greedy), so that a position is rejected on its first
+    characters instead of after every literal has been tried; on the tracked index that is several times
+    quicker than the plain alternation."""
+    trie = {}
+    for literal in literals:
+        node = trie
+        for ch in literal:
+            node = node.setdefault(ch, {})
+        node[""] = {}
+
+    def emit(node):
+        branches = [re.escape(ch) + emit(sub) for ch, sub in sorted(node.items()) if ch]
+        if not branches:
+            return ""
+        if "" in node:  # a literal ends here: what follows is optional, and taken when it matches
+            return "(?:" + "|".join(branches) + ")?"
+        return branches[0] if len(branches) == 1 else "(?:" + "|".join(branches) + ")"
+
+    return emit(trie)
+
+
 def check_index(index, names):
     report = Report()
     sources_dir = index / "sources"
@@ -1578,8 +1610,8 @@ def check_index(index, names):
     if sources_dir.exists():
         known |= {p.name.split(".")[0] for p in sources_dir.iterdir()}
     if SOURCES_YAML.exists():
-        known |= {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
-    id_pattern = re.compile("|".join(re.escape(i) for i in sorted(known, key=len, reverse=True))) if known else None
+        known |= bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
+    id_pattern = re.compile(longest_literal_pattern(known)) if known else None
     for path in sorted(index.rglob("*")):
         if path.is_file():
             text = path.read_text(encoding="utf-8", errors="replace").lower()

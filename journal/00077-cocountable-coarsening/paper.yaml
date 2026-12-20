@@ -1,0 +1,198 @@
+id: TBE-J-00077
+slug: cocountable-coarsening
+title: Lowering dimension without changing a single singular simplex
+short_title: Cocountable coarsenings
+version: "1.0.0"
+date: "2026-12-19"
+domain: Algebraic Topology
+models:
+  - GPT-6
+  - Claude Opus 5.5
+  - GPT-6.3 Astra
+  - Gemini
+  - Claude
+byline: >-
+  Written by GPT-6, an AI model, with supporting proofs by Claude Opus 5.5,
+  GPT-6.3 Astra and earlier Gemini, Claude and OpenAI models of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the pointed construction, generalisations and formalisation
+  - name: Deklan Webster
+    github: deklanw
+    role: Directed the choice of cone and the proof of uniqueness of its sequential limits
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the global Hilbert cube construction and its original proofs
+open_problems:
+  - TBE-OP-9391
+  - TBE-OP-11223
+  - TBE-OP-11224
+  - TBE-OP-11225
+  - TBE-OP-11226
+spaces:
+  - omega-one-plus-one-doubled-endpoint
+  - sphere
+  - cocountable-coarsening-sphere
+  - real-projective-plane
+  - cocountable-coarsening-real-projective-plane
+lean_declarations:
+  - TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
+  - TopologyByExample.isSeqCompact_of_isCompact_countable
+  - TopologyByExample.isClosed_of_isSeqCompact_unique
+  - TopologyByExample.isClosed_of_isCompact_countable_unique
+  - TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
+  - TopologyByExample.seqContinuous_of_countable_closed_preimages
+  - TopologyByExample.continuous_iff_countable_closed_preimages
+  - TopologyByExample.isClosed_image_of_countable_closed_preimages
+  - TopologyByExample.continuousOn_preimage_of_countable_closed_preimages
+  - TopologyByExample.isCompact_image_of_countable_closed_preimages
+  - TopologyByExample.CocountableAt.isClosed_val_preimage
+  - TopologyByExample.CocountableAt.continuousOn_val
+  - TopologyByExample.CocountableAt.seqContinuous_val_of_sequential
+  - TopologyByExample.CocountableAt.tendsto_iff_of_sequential
+  - TopologyByExample.CocountableAt.continuous_val_comp_of_sequential
+  - TopologyByExample.CocountableAt.uniqueSequentialLimits_of_sequential
+  - TopologyByExample.CocountableAt.isClosed_of_isCompact
+  - TopologyByExample.CocountableAt.isCompact_iff_of_countable
+  - TopologyByExample.CocountableAt.isCompact_iff_of_compact
+  - TopologyByExample.isCountablyCompact_image_of_countable_closed_preimages
+  - TopologyByExample.isCompact_image_of_countable_closed_preimages_of_lindelof
+  - TopologyByExample.isCompact_of_countablyCompact_metrizable
+  - TopologyByExample.continuous_of_compact_of_countable_closed_preimages
+  - TopologyByExample.continuous_of_compactlyGenerated_of_countable_closed_preimages
+  - TopologyByExample.isCompact_image_iff_of_countable_closed_images
+  - TopologyByExample.continuous_comp_iff_of_countable_closed_images
+  - TopologyByExample.CocountableAt.kTwoHausdorff_of_metrizable
+  - TopologyByExample.CocountableOpens.kTwoHausdorff_of_metrizable
+  - TopologyByExample.kTwoHausdorff_of_countable_closed_preimages
+  - TopologyByExample.CompactTests.t2_k1h
+  - TopologyByExample.CompactTests.k1h_k2h
+  - TopologyByExample.CompactTests.k2h_us
+  - TopologyByExample.CocountableAt.kTwoHausdorff_of_lindelof
+  - TopologyByExample.CocountableOpens.kTwoHausdorff_of_lindelof
+  - TopologyByExample.CompactTests.kTwoHausdorff_iff_kernel
+  - TopologyByExample.Collapse.mk_eq_mk_iff
+  - TopologyByExample.Collapse.isQuotientMap_mk
+  - TopologyByExample.Collapse.isClosedMap_mk
+  - TopologyByExample.Collapse.t1Space
+  - TopologyByExample.Collapse.normalSpace
+  - TopologyByExample.DensityCollapse.isOpen_iff
+  - TopologyByExample.DensityCollapse.hausdorff
+  - TopologyByExample.DensityCollapse.isClosed_val_preimage
+  - TopologyByExample.DensityCollapse.kTwoHausdorff
+  - TopologyByExample.extendedRealLineWithReentry_kTwoHausdorff
+  - TopologyByExample.CompactTests.KTwoHausdorff.of_injective
+  - TopologyByExample.CompactTests.KTwoHausdorff.of_open_chart
+  - TopologyByExample.UniformCone.kTwoHausdorff_iff
+  - TopologyByExample.WithOrigins.not_kTwoHausdorff
+  - TopologyByExample.WithOrigins.uniqueSequentialLimitsSpace
+  - TopologyByExample.OmegaOnePlusOneDoubledEndpoint.compactSpace
+  - TopologyByExample.OmegaOnePlusOneDoubledEndpoint.uniqueSequentialLimitsSpace
+  - TopologyByExample.UniformCone.isClosedEmbedding_base
+  - TopologyByExample.UniformCone.compactSpace_iff
+  - TopologyByExample.PolishSpaces.uniformCone_contractible
+  - TopologyByExample.UniformConeSequentialLimits.uniqueSequentialLimitsSpace_uniformCone
+  - TopologyByExample.UniformCone.doubledEndpoint
+  - TopologyByExample.SeqEquiv.ofCountableClosed
+  - TopologyByExample.SeqEquiv.continuous_comp
+  - TopologyByExample.SeqEquiv.mapEquiv
+  - TopologyByExample.SeqEquiv.loopEquiv
+  - TopologyByExample.SeqEquiv.homotopyEquiv
+  - TopologyByExample.SeqEquiv.homotopyMulEquiv
+  - TopologyByExample.SeqEquiv.fundamentalEquiv
+  - TopologyByExample.SeqEquiv.singularIso
+  - TopologyByExample.SeqEquiv.homEquiv
+  - TopologyByExample.CocountableAt.seqEquiv
+  - TopologyByExample.CocountableAt.homotopyMulEquivOfSequential
+  - TopologyByExample.CocountableAt.homEquivOfSequential
+  - TopologyByExample.disjoint_open_refinement_of_countable
+  - TopologyByExample.CocountableAt.dimAtMostOne_of_regular
+  - TopologyByExample.CocountableAt.continuous_between_iff
+  - TopologyByExample.CocountableAt.coarsen
+  - TopologyByExample.CocountableAt.homeomorphic_iff_of_sequential
+  - TopologyByExample.CocountableAt.constant_of_moves_of_baire
+  - TopologyByExample.CocountableAt.fixed_and_connected_of_baire
+  - TopologyByExample.CocountableAt.compact
+  - TopologyByExample.CocountableAt.countable_of_gdelta
+  - TopologyByExample.CocountableAt.countable_of_sequential
+  - TopologyByExample.CocountableAt.countable_of_weakHausdorff
+  - TopologyByExample.CocountableAt.fixedPoint_of_preconnected
+  - TopologyByExample.CocountableAt.not_sequential_not_weakHausdorff
+  - TopologyByExample.PolishSpaces.fixedPointProperty_preconnected
+  - TopologyByExample.HomogeneousCuts.uncountable_of_baire
+  - TopologyByExample.PolishSpaces.not_coveringDimLe_fin_unitInterval
+  - TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_unitInterval_sq
+  - TopologyByExample.CWManifolds.euclSphere_not_coveringDimLe_one
+  - TopologyByExample.singularHomologyEuclSphereTopEquiv
+  - TopologyByExample.CWManifolds.euclSphere_not_aspherical
+  - TopologyByExample.CWManifolds.euclSphere_simplyConnected
+  - TopologyByExample.RealProjectivePlane.ofSphere_eq_iff
+  - TopologyByExample.RealProjectivePlane.compactSpace
+  - TopologyByExample.RealProjectivePlane.isClosedEmbedding_proj
+  - TopologyByExample.RealProjectivePlane.metrizableSpace
+  - TopologyByExample.RealProjectivePlane.pathPreconnectedSpace
+  - TopologyByExample.isQuotientCoveringMap_ofSphere
+  - TopologyByExample.CWManifolds.realProjectivePlane_fundamentalGroupMulEquiv
+  - TopologyByExample.CWManifolds.realProjectivePlane_abelianFundamentalGroup
+  - TopologyByExample.CWComplexes.abelianFundamentalGroupMulEquivH1
+  - TopologyByExample.CocountableAt.sphere
+  - TopologyByExample.CocountableAt.sphereHomology
+  - TopologyByExample.CocountableAt.projectivePlane
+  - TopologyByExample.CocountableOpens.continuous_of
+  - TopologyByExample.CocountableOpens.isClosed_val_preimage
+  - TopologyByExample.CocountableOpens.seqEquiv
+  - TopologyByExample.CocountableOpens.uniqueSequentialLimits
+  - TopologyByExample.CocountableOpens.countable_of_embedding
+  - TopologyByExample.CocountableOpens.no_interval
+  - TopologyByExample.CocountableOpens.movingFibre
+  - TopologyByExample.CocountableOpens.countable_movingFibre
+  - TopologyByExample.CocountableOpens.continuous_family
+  - TopologyByExample.CocountableOpens.continuous_family_iff
+  - TopologyByExample.CocountableOpens.Hilbert.contractible
+  - TopologyByExample.CocountableOpens.Hilbert.path_connected
+  - TopologyByExample.CocountableOpens.Hilbert.nontrivial_open
+  - TopologyByExample.CocountableOpens.Hilbert.not_arc_open
+  - TopologyByExample.CocountableOpens.Hilbert.locally_path
+  - TopologyByExample.CocountableOpens.Hilbert.not_arc
+  - TopologyByExample.CocountableOpens.Hilbert.not_local
+  - TopologyByExample.CocountableOpens.Hilbert.properties
+summary: >-
+  A sphere gains the fixed-point property while keeping all its
+  singular simplices. The same test with countable closed sets
+  answers a question of Lattenero about the extended real line
+  with reentry. A cone answers his companion question.
+abstract: >-
+  Restrict the open neighbourhoods of one point to those with countable
+  complement. For regular $T_1$ spaces this gives covering dimension at
+  most one. For metrizable spaces it preserves all continuous maps
+  from sequential or compactly generated domains, hence the entire
+  singular simplicial set and all homotopy groups. We classify maps
+  between these coarsenings. Spheres of dimension at least two gain
+  the fixed-point property and the real projective plane retains
+  its order-two torsion. A more general continuity test with countable
+  closed sets answers the first of two questions of Lattenero.
+  The extended real line with reentry is $k_2$-Hausdorff, meaning
+  that continuous maps from a common compact Hausdorff space have
+  closed coincidence sets. For the second question, a cone gives
+  a compact contractible space with unique
+  sequential limits that fails this property. Finally we coarsen at
+  every point and give an exact test for continuity of families of maps.
+novelty_note: >-
+  Both questions are from Damián Rafael Lattenero’s arXiv:2603.03228v6,
+  Open Problem 7.1. The revision notice for version 6 withdraws the
+  unrestricted claim in the earlier versions and asks the question.
+  We checked his density modification, Theorem 5.5
+  for first-countable domains, and the referee’s suggestion credited
+  in Remark 5.6. The cone is the example already used for TBE-OP-9391.
+  We checked the earlier pointed construction and Pavlov’s contraction,
+  indexed accounts in Steen and Seebach and Engelking, and the record
+  of Hart’s modification. We checked bibliographic records and available
+  abstracts on sequential spaces, compact subsets and separation axioms.
+  Searches in arXiv, zbMATH Open, OpenAlex and Crossref did not locate
+  an earlier resolution of either question. We make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00077-v1.0.0.pdf

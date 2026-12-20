@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import json
 import re
 import sys
@@ -1018,8 +1019,12 @@ class ProblemForcingProfile:
     rationale: str
 
 
+@functools.lru_cache(maxsize=16384)
 def detect_axioms_in_text(text: str) -> tuple[str, ...]:
-    """Return sorted axiom IDs mentioned in ``text``."""
+    """Return sorted axiom IDs mentioned in ``text``.
+
+    (Some hundred patterns are searched for in each text, and a process that runs the discovery
+    more than once sees the same texts again: the answers for the latest texts are kept.)"""
     matched: list[str] = []
     for a in FORCING_AXIOMS:
         if any(rx.search(text) for rx in _COMPILED_AXIOM_RES[a.id]):
@@ -1027,8 +1032,9 @@ def detect_axioms_in_text(text: str) -> tuple[str, ...]:
     return tuple(matched)
 
 
+@functools.lru_cache(maxsize=16384)
 def detect_missing_models_in_text(text: str) -> tuple[str, ...]:
-    """Return missing-model IDs referenced in ``text``."""
+    """Return missing-model IDs referenced in ``text`` (the latest answers are kept, as above)."""
     return tuple(
         mid
         for mid, _desc, rxs in _COMPILED_MISSING_MODEL_RES

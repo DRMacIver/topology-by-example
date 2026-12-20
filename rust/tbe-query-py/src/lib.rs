@@ -1,7 +1,15 @@
 //! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
 
+mod cardinals;
+mod grid;
+mod kbdata;
 mod kernels;
+mod links;
+mod piprover;
 mod site;
+mod site_cells;
+mod site_check;
+mod theory;
 
 use pyo3::exceptions::{PyTimeoutError, PyValueError};
 use pyo3::prelude::*;
@@ -297,13 +305,54 @@ impl PyEngine {
 fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyEngine>()?;
     m.add_class::<kernels::PyClauseSet>()?;
+    m.add_class::<theory::PyTheoryTable>()?;
+    m.add_class::<theory::PyGrounding>()?;
+    m.add_class::<theory::PyPresent>()?;
+    m.add_class::<theory::PyRowResult>()?;
+    m.add_function(wrap_pyfunction!(grid::row_cells, m)?)?;
+    m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(theory::derive_rows, m)?)?;
+    m.add_class::<cardinals::PyCardinalCalculus>()?;
+    m.add_class::<cardinals::PyCardinalClosure>()?;
+    m.add_class::<piprover::PyPiProver>()?;
     m.add_function(wrap_pyfunction!(kernels::scan_html, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::fast_unescape, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::escape_out, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::plain_tex, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::plain_tex_tables, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::check_links, m)?)?;
     m.add_class::<kernels::PyLeanHighlighter>()?;
+    m.add_class::<kernels::PyNotation>()?;
+    m.add_function(wrap_pyfunction!(kernels::yaml_subset, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;
+    m.add_class::<kernels::PyProjector>()?;
+    m.add_class::<kernels::PyUnitPropagator>()?;
+    m.add_class::<kernels::PyRewriteTrie>()?;
+    m.add_function(wrap_pyfunction!(kernels::todd_coxeter, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;
+    m.add_class::<kernels::PySink>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::markdown, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::markdown_links, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::stat_fingerprint, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
+    m.add_class::<kbdata::PyLeanIndex>()?;
+    m.add_function(wrap_pyfunction!(kbdata::grid_rows, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
+    m.add_class::<site::PyPageRenderer>()?;
+    m.add_class::<site_cells::PyCellTable>()?;
+    m.add_class::<site_cells::PyCellMarkup>()?;
+    m.add_class::<site_cells::PyExampleTable>()?;
+    m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
+    m.add_function(wrap_pyfunction!(links::content_links, m)?)?;
+    m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
+    m.add_class::<site::PyNotationText>()?;
+    m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

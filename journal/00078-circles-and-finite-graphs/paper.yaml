@@ -1,0 +1,84 @@
+id: TBE-J-00078
+slug: circles-and-finite-graphs
+title: Recognising finite graphs by the first homology of circles
+short_title: Circles and finite graphs
+version: "1.0.0"
+date: "2026-12-19"
+domain: Algebraic Topology
+models:
+  - GPT-6
+  - Gemini
+byline: Written by GPT-6, an AI model, with proofs by GPT-6 and earlier proofs by OpenAI models and Gemini of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research and formalisation
+open_problems: []
+spaces:
+  - circle
+  - figure-eight
+lean_declarations:
+  - TopologyByExample.CurveRank.Test
+  - TopologyByExample.CurveRank.Test.factor
+  - TopologyByExample.DispersionCompact.factor
+  - TopologyByExample.CompactTests.t2_range_of_weakHausdorff
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
+  - TopologyByExample.PolishSpaces.circle_extension
+  - TopologyByExample.PolishSpaces.pinch
+  - TopologyByExample.CurveRank.circleClass
+  - TopologyByExample.CurveRank.independent_circles
+  - TopologyByExample.CurveRank.subset_of_rank_le_one
+  - TopologyByExample.CurveRank.equal_of_commuting
+  - TopologyByExample.CurveRank.equal_of_abelian
+  - TopologyByExample.CurveRank.eq_of_subset
+  - TopologyByExample.GraphRecognition.Drawing
+  - TopologyByExample.GraphRecognition.Patch
+  - TopologyByExample.GraphRecognition.Patch.union
+  - TopologyByExample.GraphRecognition.patch_range
+  - TopologyByExample.GraphRecognition.t1
+  - TopologyByExample.GraphRecognition.closed_on_path
+  - TopologyByExample.GraphRecognition.Patch.closed_on_path
+  - TopologyByExample.GraphRecognition.erase
+  - TopologyByExample.GraphRecognition.extend
+  - TopologyByExample.PathLoopErasure.path_contains_injective
+  - TopologyByExample.GraphRecognition.Patch.hausdorff
+  - TopologyByExample.GraphRecognition.Patch.realisation
+  - TopologyByExample.GraphRecognition.marked_sequence
+  - TopologyByExample.GraphRecognition.independent_sequence
+  - TopologyByExample.GraphRecognition.graph_of_rank_lt_aleph0
+  - TopologyByExample.GraphRecognition.graph_of_fg_first
+  - TopologyByExample.GraphRecognition.graph_of_alternatives
+  - TopologyByExample.PolishSpaces.contains_circle_of_no_cutPoint
+  - TopologyByExample.PolishSpaces.extra_circle
+  - TopologyByExample.GraphRecognition.circle_of_rank_le_one
+  - TopologyByExample.GraphRecognition.circle_of_alternatives
+summary: >-
+  Under two alternative hypotheses, a connected, locally path connected
+  space with at least two points and no cut points is a finite graph
+  or admits a sequence of injective circle maps with independent first
+  homology classes over every nonzero commutative ring.
+abstract: >-
+  Let $X$ be connected and locally path connected, with at least two
+  points and no cut points. Assume it is weak Hausdorff of covering
+  dimension at most one, or has unique sequential limits and a countable
+  subset with totally disconnected complement. Finite rank of the first
+  singular homology over one nonzero commutative ring forces $X$ to be
+  homeomorphic to a finite graph. A rank bound of one or an abelian
+  fundamental group forces the circle. Outside the finite graph case,
+  the same sequence of injective circle maps gives independent classes
+  for every such ring.
+novelty_note: >-
+  We checked the bibliographic record and indexed review of Eda’s
+  classification of the first singular homology groups of
+  one-dimensional Peano continua, and searched for results on graph
+  recognition, first Betti numbers, cut points and graph-like continua.
+  We also checked Sørensen and Thiel’s finite graph criterion for
+  the core of a one-dimensional Peano continuum in their preprint.
+  This paper concerns the topology of the space under weaker separation
+  hypotheses, with a choice of coefficients. These searches do not
+  establish priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00078-v1.0.0.pdf

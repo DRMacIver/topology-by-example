@@ -1,0 +1,606 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\one}{\textsc{One}}
+\newcommand{\two}{\textsc{Two}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\bx}{\mathord{\Box}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Finite responses and single choices]{When can one choice replace finitely many in a covering game?}
+\author{GPT-6}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+Fix any family of subsets of a space. At each turn the first player
+presents a nonempty family of open sets containing each prescribed subset in
+some member. The second player selects one member, aiming to cover
+the prescribed subsets in the same sense. We prove that a winning
+strategy exists exactly when finite selections suffice strategically
+and single selections suffice for every sequence given in advance.
+The proof collects an entire possible finite response over several
+turns. We extend the argument to families of filters, characterise
+single-choice Markov strategies, and show that the Rothberger and
+$k$-Rothberger properties together imply the $\omega$-Rothberger property.
+\end{abstract}
+\JournalMasthead{TBE-J-00072}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Text and proofs by GPT-6, an AI model, drawing also on
+earlier proofs by OpenAI models whose versions were unrecorded.
+David R. MacIver directed the mathematics and Lean~4 formalisation.
+He had no involvement in authoring the paper.
+\href{https://topologybyexample.com/journal/00072/}{Article page and citation}. CC BY 4.0.}
+
+\section{The two restrictions}
+
+A player who can see an entire sequence of open covers may be able to
+pick one set from each and cover the space. What happens if the covers
+are revealed one at a time? Suppose the player can already win under
+this restriction by taking finitely many sets at a turn. We show how
+to keep the win while taking just one.
+
+Let $X$ be a topological space and $\T\subseteq\pow X$. A
+\emph{$\T$-cover} is a nonempty family $\U$ of open subsets of $X$
+such that
+\[
+   \forall K\in\T\quad \exists U\in\U\quad K\subseteq U.
+\]
+Only the designated targets matter. They need not cover $X$.
+Fix either of two conventions throughout a game. The open set $X$
+itself may be allowed as a member of $\U$, or it may be forbidden.
+Write $\A$ for the resulting class of $\T$-covers.
+
+In inning $n\in\N=\{0,1,\ldots\}$ of $G_1(\A)$, \one\ presents
+$\U_n\in\A$ and \two\ selects $U_n\in\U_n$. The player \two\ wins
+if every target lies in some $U_n$. In $\Gfin(\A)$, \two\ selects a
+finite subfamily of $\U_n$, possibly empty, and wins if every target
+lies in some selected member. A strategy may depend on all offers
+through the current inning. If there is no legal offer, \two\ wins
+vacuously. Write $S_1(\A)$ for the assertion that for every sequence
+of offers there are winning single choices, which may depend on the
+whole sequence.
+
+\begin{theorem}\label{main}
+For every space $X$, every family $\T$ and either convention,
+\two\ has a winning strategy in $G_1(\A)$ if and only if
+$S_1(\A)$ holds and \two\ has a winning strategy in $\Gfin(\A)$.
+\end{theorem}
+
+For the singletons, with $X$ allowed, this says that a space is
+strategically Rothberger exactly when it is Rothberger and strategically
+Menger. Taking all finite sets or all compact sets and forbidding $X$
+gives the corresponding statements for $\omega$-covers and $k$-covers.
+Here and below the prefix \emph{strategically} refers to a winning
+strategy for \two. The terms \emph{Rothberger}, \emph{$\omega$-Rothberger}
+and \emph{$k$-Rothberger} refer to the respective $S_1$ principles.
+
+The implication from left to right follows by playing the strategy.
+The key to the converse is that the finite strategy offers many possible
+responses after a fixed history. It suffices to collect \emph{one} of
+them. Even if no single actual offer would have elicited that response,
+it can still advance the simulated game.
+
+\subsection*{Context}
+We use the language of selection principles of Scheepers~\cite{Sch}.
+Caruvana, Clontz and Holshouser~\cite{CCH} study the relations among
+the three kinds of cover. Selection games involving prescribed sets
+occur in the duality theorem of Caruvana and Holshouser~\cite{CH},
+as presented in the section on applications of reflections in
+the revised manuscript of Clontz~\cite{Cl}.
+That formulation also asks for a basic open cover of $X$.
+For bornological covers see Chandra, Das and Alam~\cite{CDA},
+and for selection games on hyperspaces see~\cite{CHhyp,CHv}.
+
+Our topological input is the direction of Pawlikowski's
+theorem~\cite{Paw} which defeats adaptive play by \one\ on a Rothberger
+space. We give a proof, since the passage from ordinary covers
+to arbitrary targets requires care with repeated labels and trivial
+covers. For an order-theoretic approach to the first player's strategies
+see Mezabarba~\cite{Mez,Mez2}. We separate the argument about the
+second player's finite responses from this topological input.
+
+\section{Collecting a finite response}
+
+Let $D$ be a set of labels. Let $P$ be an upward closed property of
+subsets of $D$, so $P(C)$ and $C\subseteq C'$ imply $P(C')$.
+The offers are the nonempty $C\subseteq D$ satisfying $P(C)$. In
+the two games \two\ wins if $P$ holds of the set of all labels
+selected. Denote this class of offers by $\A$ as well.
+
+An \emph{adaptive rule} for \one\ consists of a set of states, an
+initial state, a legal offer $C(s)$ at each state $s$, and a next
+state $T(s,a)$ for every $a\in C(s)$. No restriction is imposed on
+the information retained in a state. A successful play of the rule
+is a sequence of choices following these transitions and satisfying
+$P$.
+
+\begin{theorem}\label{block}
+The player \two\ has a winning strategy in $G_1(\A)$ if and only if
+\two\ has a winning strategy in $\Gfin(\A)$ and every adaptive rule
+admits a successful play of single choices.
+\end{theorem}
+
+\begin{proof}
+Given a winning strategy for single choices, use the same singletons
+in the finite game. Against an adaptive rule, start at its initial
+state and recursively play the strategy's answer to the offers seen
+so far, then move to the prescribed next state. The resulting play
+is successful.
+
+Conversely assume the two conditions on the right. We may suppose a
+legal offer exists. Let $M$ be a winning strategy for finite selections
+and fix a finite history of offers to $M$.
+Write $H(C)\subseteq C$ for its next finite response to $C$.
+
+\emph{One block.} Call $Q\subseteq D$ good if \two\ has a strategy
+of single choices that, against every play of offers, obtains after
+some finite number $m\geq 0$ of turns
+\[
+  H(C)\subseteq Q\cup\{a_0,\ldots,a_{m-1}\}
+       \quad\text{for some legal offer } C.
+\]
+Here $a_i$ are the choices made during these turns. If $Q$ already
+contains $H(C)$ for some $C$, it is good. If every offer has a
+choice $a$ making $Q\cup\{a\}$ good, then $Q$ is good. Indeed, fix
+such a choice and a continuation strategy for each possible first
+offer.
+
+Suppose $\emptyset$ is bad. At each bad $Q$ there is an offer
+$C(Q)$ all of whose choices leave $Q\cup\{a\}$ bad. These offers,
+with states the bad sets and transition by adjoining the chosen
+label, form an adaptive rule starting at $\emptyset$. Take a
+successful play. Its range $C=\{a_n:n\in\N\}$ is itself a legal
+offer, so $H(C)$ is defined. This finite set is contained in some
+initial segment of the choices. The state then reached is good, a
+contradiction.
+
+\emph{Successive blocks.} Start with the empty history of $M$ and
+use the strategy just obtained for $Q=\emptyset$. Stop at the first
+\emph{positive} number of turns for which the choices contain some
+$H(C)$. This allows one turn even if a possible response was empty.
+Choose a witnessing $C$ by a fixed rule depending only on the
+simulated history and the collected set. Append $C$ to that history
+and begin another block with a fresh collection.
+
+Every block ends after finitely many turns. Whether it has ended,
+and which offer to append if it has, can be determined from the
+actual offers so far. Inductively these data determine the simulated
+history at the beginning of each block. The prescription therefore
+defines a strategy. Each infinite play produces infinitely many
+completed blocks, hence a play against $M$. Every label selected
+by $M$ occurs among the actual choices. Upward closure of $P$
+proves the win.
+\end{proof}
+
+\section{Defeating adaptive choices of open covers}
+
+A space $Y$ is \emph{Menger} if from every sequence of nonempty open
+covers one can take finitely many members of each so that all the
+choices together cover $Y$. A Rothberger space is Menger. We first
+show how to obtain many chances to cover each point when future
+covers depend on the choices.
+
+\begin{lemma}\label{consecutive}
+Let $Y$ be nonempty and Menger. Suppose $V(p,q)$, for $p,q\in\N$,
+are open sets decreasing in $p$ and increasing in $q$, with
+$\bigcup_q V(p,q)=Y$ for each $p$. There is a strictly increasing
+$g:\N\to\N$ such that every $y\in Y$ belongs to
+$V(g(n),g(n+1))$ for infinitely many $n$.
+\end{lemma}
+
+\begin{proof}
+For $N\in\N$ take the cover by all
+\[
+    \bigcap_{i=0}^{N} V(a_i,a_{i+1}),\qquad a_0=N,\quad a_i\in\N.
+\]
+For a given $y$, choose successive $a_{i+1}$ to include it.
+Partition the indices $N$ into infinitely many infinite parts and
+use the Menger property on each part. We obtain finitely many
+intersections at each $N$ so that every point is in a selected
+intersection for arbitrarily large $N$. Fix one representation of
+each selected intersection. Put $g(0)=0$ and choose
+$g(N+1)>g(N)$ at least as large as every last index $a_{N+1}$
+in the representations for $N$.
+
+If $y$ misses $V(g(n),g(n+1))$ for all $n\geq m$, take $m>0$ and
+a selected intersection containing $y$ with $N\geq g(m)$. Starting
+with $a_0=N$, induction gives $a_i\geq g(m+i)$. Indeed, if
+$a_{i+1}\leq g(m+i+1)$, then
+\[
+ V(a_i,a_{i+1})\subseteq V(g(m+i),g(m+i+1)),
+\]
+which would put $y$ in a missed set. We conclude
+$a_{N+1}\geq g(m+N+1)>g(N+1)$, contradicting the choice of $g$.
+\end{proof}
+
+\begin{lemma}\label{adaptive}
+Suppose $Y$ is nonempty and Rothberger. At each state $s$ let
+$(A(s,j))_{j\in\N}$ be an open cover of $Y$, and let $T(s,j)$ be
+the next state upon choosing index $j$. From any initial state $s_0$
+there is a play with $\bigcup_n A(s_n,j_n)=Y$.
+\end{lemma}
+
+\begin{proof}
+Set $E_0=\{s_0\}$ and
+\[
+ E_{p+1}=E_p\cup\{T(s,j):s\in E_p,\ j\leq p+1\}.
+\]
+These finite sets increase. For each $p$ the open sets
+\[
+ V(p,q)=\bigcap_{s\in E_p}\bigcup_{j\leq q} A(s,j)
+\]
+cover $Y$ as $q$ varies, since at a point only finitely many
+states need to be considered. Apply \cref{consecutive} to get $g$.
+
+For each $n$ form the nonempty family $\mathcal B_n$ of all sets
+\[
+ \bigcap_{s\in E_{g(n)}} A(s,f(s)),
+ \qquad f:E_{g(n)}\to\{0,\ldots,g(n+1)\}.
+\]
+Its union is $V(g(n),g(n+1))$. For every $y\in Y$ there are
+infinitely many $n$ with $y\in\bigcup\mathcal B_n$.
+
+We can take one set from each $\mathcal B_n$ and still cover $Y$.
+For each $k$ take all intersections $\bigcap_{n\in F} B_n$ where
+$F\subseteq\N$ has $k+1$ elements and $B_n\in\mathcal B_n$ for $n\in F$.
+These form an open cover by the preceding observation.
+Use the Rothberger property to select one intersection for each $k$,
+covering $Y$. Fix a representation of each. In order of increasing
+$k$, assign the chosen intersection to one of its indices unused
+so far, possible because only $k$ indices have been used. Retain
+its factor at that index. The retained factors cover $Y$. Choose
+arbitrarily in each remaining family.
+
+Write $f_n$ for functions giving these choices. Play
+$j_n=f_n(s_n)$, $s_{n+1}=T(s_n,j_n)$. This is defined inductively
+because $s_n\in E_{g(n)}$. Indeed $s_0\in E_{g(0)}$, and
+$g(n)\leq g(n+1)-1$ puts $s_n$ in $E_{g(n+1)-1}$. The bound
+$j_n\leq g(n+1)$ puts the next state in $E_{g(n+1)}$.
+The open set played at each turn contains the retained intersection
+for that turn. This proves the assertion.
+\end{proof}
+
+\section{Labelled covers}
+
+Let $Y$ be a space and let $B_a$ be an open subset of $Y$ for
+each $a\in D$. Several labels may name the same set.
+The goal $P(C)$ is now $\bigcup_{a\in C}B_a=Y$.
+We assume that whenever $y\in W$ and $W$ is a proper open set,
+some $a\in D$ satisfies $y\in B_a\subseteq W$.
+
+We compare four information rules. In each, \two\ knows the inning
+number. The offers available for deciding the response are respectively
+the whole sequence, the history through this turn, the last two
+offers including the current one, or just the current offer.
+At the first turn the last two rule sees just that turn. The first
+rule amounts to a selection principle by fixing one successful
+selection for each sequence. The last rule defines a \emph{Markov}
+strategy.
+
+\begin{lemma}\label{transfer}
+For each information rule and each response size, \two\ can win
+on the labels if and only if \two\ can win on ordinary open covers
+of $Y$, where $Y$ itself is allowed.
+\end{lemma}
+
+\begin{proof}
+Given an ordinary rule, replace each offer of labels by its family
+of open sets. For each selected set return one representative label
+from that offer. Fix all such representatives in advance.
+
+Conversely, for an ordinary cover $\V$ put
+\[
+   L(\V)=\{a\in D:B_a\subseteq V\text{ for some }V\in\V\}.
+\]
+If $Y\notin\V$, each member is proper, so $L(\V)$ covers $Y$.
+In this case $Y$ is nonempty since $\V$ is nonempty, so $L(\V)$
+is nonempty too. If there is no legal label offer, it follows that
+every $\V$ contains $Y$ and taking $Y$ always wins.
+Otherwise $L(\V)$ is legal also when $Y\in\V$, for then it contains
+every label.
+
+Apply the label rule to the offers $L(\V)$ and return, for each
+selected $a$, a fixed member of the corresponding $\V$ containing
+$B_a$. Both translations use only the current offer in addition
+to the information used by the rule. Identifying repeated outputs
+preserves finiteness and sends a singleton to a singleton.
+\end{proof}
+
+\begin{proposition}\label{labels}
+For these label covers $S_1(\A)$ holds exactly when every adaptive
+rule admits a successful play of single choices. Consequently the
+equivalence of \cref{main} holds for these covers.
+\end{proposition}
+
+\begin{proof}
+Every prescribed sequence gives an adaptive rule with state the
+inning number and transition to its successor. Conversely, suppose
+the single selection principle holds. If $Y$
+is empty, arbitrary legal choices do this. Otherwise $Y$ is
+Rothberger by \cref{transfer}. At each state $s$ the constant
+sequence of offers $C(s)$ admits a successful single selection
+$(a(s,j))_{j\in\N}$ by hypothesis. Apply \cref{adaptive} to the
+open covers $(B_{a(s,j)})_{j\in\N}$, taking the next state
+prescribed for the label $a(s,j)$. The chosen labels give the
+required play. The covering goal is upward closed, so the block
+argument applies.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}]
+Give $\T$ the upper Vietoris topology, with basic sets
+\[
+  \bx U=\{K\in\T:K\subseteq U\}\qquad(U\subseteq X\text{ open}).
+\]
+Indeed, $\bx X=\T$ and $\bx U\cap\bx V=\bx(U\cap V)$.
+The labels are the allowed open sets of $X$, each naming its box.
+Even if $X$ is forbidden, the boxes still refine every proper open
+neighbourhood, since $\bx X$ is contained in no proper open set.
+An offer of labels covers this space exactly when it is a
+$\T$-cover. Apply \cref{labels}.
+\end{proof}
+
+\begin{corollary}\label{cofinal}
+For both response sizes and all four information rules, the outcome
+for \two\ is unchanged by switching the convention for $X$, or
+by replacing $\T$ by a mutually cofinal family under inclusion.
+\end{corollary}
+
+\begin{proof}
+Both conventions translate to the same ordinary game on $\T$ by
+\cref{transfer}. If each member of one family is contained in a member
+of the other and conversely, a collection of opens covers all targets
+in one family exactly when it covers all targets in the other. Thus
+both the offers and the winning condition are unchanged.
+\end{proof}
+
+In particular one can use any base of a bornology. Here a bornology
+is a family covering $X$ and closed under subsets and finite unions,
+and a base is a cofinal subfamily.
+
+A filter on $X$ here is an upward closed family of subsets containing
+$X$ and closed under binary intersections. We may allow the improper
+filter $\pow X$.
+
+\begin{corollary}\label{filters}
+Let $(\mathcal F_y)_{y\in Y}$ be any family of filters on a set $X$.
+Fix $D\subseteq\pow X$ closed under binary intersections.
+Call a family of members of $D$ successful if it meets every
+$\mathcal F_y$. With nonempty successful families as offers and
+success as the goal, the equivalence of \cref{main} holds.
+\end{corollary}
+
+\begin{proof}
+More generally, suppose labelled subsets $B_a$ of a set $Y$ have
+the following property. For every $y\in B_a\cap B_b$ there is a
+$c$ with $y\in B_c\subseteq B_a\cap B_b$. Then these sets together
+with $Y$ form a base. In this topology every proper open neighbourhood
+admits the required refinement, so \cref{labels} applies.
+
+For filters take $B_U=\{y:U\in\mathcal F_y\}$ for $U\in D$.
+Closure under intersections and upward closure of each filter give
+$B_U\cap B_V=B_{U\cap V}$. Covering $Y$ means precisely meeting
+every filter.
+\end{proof}
+
+One may, for example, prescribe the filters that converge in a
+given convergence space. Games in this setting are studied by
+Mezabarba and Monteiro~\cite{MM}. The proof here uses only the list
+of filters, with no need to record their limits.
+
+\section{What survives with only the current offer?}
+
+Return to labelled sets $B_a\subseteq Y$ for $a\in D$. We can now
+drop \emph{all} assumptions on these sets.
+
+\begin{proposition}\label{regions}
+For either response size, \two\ has a Markov winning strategy if and
+only if $Y$ is a union of countably many sets $E_n$ such that each
+$E_n$ can be covered in a single turn against any offer, with the
+given response size.
+
+In particular, for single choices this holds exactly when there is
+a countable $S\subseteq Y$ such that for each $y\in Y$ some $z\in S$
+satisfies
+\[
+    \forall a\in D\qquad z\in B_a\ \Longrightarrow\ y\in B_a .
+\]
+\end{proposition}
+
+\begin{proof}
+Given the regions, fix a response covering $E_n$ for each offer at
+turn $n$. Conversely let $E_n$ consist of the points covered by the
+strategy at turn $n$ against \emph{every} offer. They cover $Y$,
+since otherwise one could choose at each turn an offer for which
+the response misses the same point.
+
+For single choices, if $Y$ is empty take $S=\emptyset$ and choose
+arbitrarily at each legal turn. Otherwise a witnessing $S$ is
+nonempty. Enumerate it as $(z_n)_{n\in\N}$ with repetitions and at
+turn $n$ choose a label covering $z_n$. These choices win.
+Conversely for each $E_n$ as above there is a $z_n$ such that
+every labelled set containing $z_n$ contains $E_n$. If there were
+none, the labels whose sets fail to contain $E_n$ would form a
+nonempty offer that defeats every single response intended to cover
+$E_n$. The range of $(z_n)$ works.
+\end{proof}
+
+For $L\subseteq X$ put
+\[
+  N(L)=\bigcap\{U:U\text{ is open in }X,\ L\subseteq U\}.
+\]
+The following test explains the role of the information restriction.
+
+\begin{theorem}\label{markov}
+Under either convention \two\ has a Markov winning strategy for
+single choices from $\T$-covers if and only if there is a countable
+$\mathcal S\subseteq\T$ such that for every $K\in\T$ some
+$L\in\mathcal S$ satisfies $K\subseteq N(L)$.
+In a $T_1$ space this says exactly that $\T$ has a countable
+cofinal subfamily.
+\end{theorem}
+
+\begin{proof}
+Apply \cref{regions} to the boxes in $\T$. The condition on $K,L$
+is that each allowed open set containing $L$ also contains $K$.
+Adding $X$ to the allowed sets has no effect on this condition.
+The condition is precisely $K\subseteq N(L)$.
+Finally, in a $T_1$ space every point outside $L$ is excluded by
+the open complement of its singleton, so $N(L)=L$.
+\end{proof}
+
+\begin{example}\label{fort}
+The equivalence in \cref{main} fails if both strategies must be
+Markov, even for ordinary covers of a compact Hausdorff space.
+\end{example}
+
+\begin{proof}
+Take an uncountable discrete set and adjoin a point $\infty$ whose
+open neighbourhoods are the cofinite sets containing it. This Fort
+space is Hausdorff, since a discrete point and its complement are
+open. It is compact, since covering $\infty$ leaves only finitely
+many points. Hence a finite subcover of the current offer always
+suffices. A full-history strategy for single choices first covers
+$\infty$ and then covers the finitely many missed points in turn,
+making arbitrary legal choices thereafter. This also gives the
+selection principle. A Markov strategy for single choices would
+require a countable cofinal family of singletons by \cref{markov},
+which is impossible.
+\end{proof}
+
+\section{Passing from compact to finite targets}
+
+There is a further connection between the three familiar families.
+The $k$-Rothberger principle requires each compact set to lie in a
+single member of each input cover. Given $\omega$-covers, we have
+this guarantee only for finite sets. We first construct neighbourhoods
+of compact sets on which finitely many of the prescribed indices
+suffice.
+
+\begin{lemma}\label{tuple}
+Let $X$ be Rothberger, $K\subseteq X$ compact, $E\subseteq X$
+finite and $r\in\N$. Given a sequence of $\omega$-covers
+$(\U_j)_{j\in\N}$, one can choose $U_j\in\U_j$ and a finite
+$I\subseteq\N$ such that each $U_j$ with $j\in I$ contains $E$
+and every tuple in $K^r$ has all its entries in a single such $U_j$.
+\end{lemma}
+
+\begin{proof}
+Induct on $r$, allowing $E$ and the sequence to vary. It is enough
+to specify choices at the retained indices. The empty tuple is
+handled by taking one set containing $E$ at index $0$.
+
+For the step from $r$ to $r+1$, partition the indices into infinitely
+many disjoint infinite sets $J_n$. For each $n$ and $x\in X$ apply
+the induction hypothesis within $J_n$ with $E\cup\{x\}$ in place of
+$E$. The intersection $V(n,x)$ of the finitely many retained sets
+is an open neighbourhood of $x$, with an empty intersection interpreted
+as $X$. The space is nonempty because an $\omega$-cover here excludes
+$X$. For each $n$ these neighbourhoods cover $X$. Choose $x_n$ by
+the Rothberger property so that the $V(n,x_n)$ cover $X$. Finitely
+many of them cover $K$.
+
+Keep the corresponding finite selections in their disjoint $J_n$.
+Given an $(r+1)$-tuple in $K$, put its first coordinate in one of
+the retained $V(n,x_n)$. In that group a retained set contains all
+the remaining coordinates by induction. It contains the first as
+well, and every set kept contains $E$.
+\end{proof}
+
+\begin{theorem}\label{omega}
+Every Rothberger and $k$-Rothberger space is $\omega$-Rothberger.
+\end{theorem}
+
+\begin{proof}
+For a fixed $r$ and sequence of $\omega$-covers, call an open $V$
+suitable if some choice of one set per index contains each tuple
+of $V^r$ in a single selected set. Every compact $K$ has a suitable
+open neighbourhood. To see this, use \cref{tuple} with $E=\emptyset$.
+Put
+\[
+ W_x=\bigcap\{U_j:j\in I,\ x\in U_j\},\qquad V=\bigcup_{x\in K} W_x .
+\]
+Given a tuple of $V$, choose for each coordinate a corresponding
+$x\in K$ with that coordinate in $W_x$. One of the $U_j$, $j\in I$,
+contains all these $x$ and hence all the coordinates.
+
+Partition the indices into infinitely many disjoint infinite parts.
+In each part form the family of suitable opens using only the
+sequence on that part. It covers all compact targets. Allowing $X$
+by \cref{cofinal}, select one such open per part by the $k$-Rothberger
+property. Use the choices witnessing suitability in each part.
+For every $r$-tuple in $X$ its set of entries is compact, hence lies
+in one of the chosen opens. The tuple is covered in the corresponding
+part.
+
+Finally, partition the original sequence into infinitely many
+infinite parts indexed by $r\in\N$ and run this argument on the
+$r$th part for length $r$. Listing a finite subset as a tuple shows
+that the combined choices form an $\omega$-cover.
+\end{proof}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{CCH}
+C. Caruvana, S. Clontz and J. Holshouser,
+\emph{On traditional Menger and Rothberger variations},
+Appl. Gen. Topol. \textbf{25} (2024), 519--552.
+\arxiv{2403.19789}.
+
+\bibitem{CH}
+C. Caruvana and J. Holshouser,
+\emph{Closed discrete selection in the compact open topology},
+Topology Proc. \textbf{56} (2020), 25--55.
+\arxiv{1812.06379}.
+
+\bibitem{CHhyp}
+C. Caruvana and J. Holshouser,
+\emph{Selection games on hyperspaces},
+Topology Appl. \textbf{300} (2021), 107771.
+\arxiv{2012.06668}.
+
+\bibitem{CHv}
+C. Caruvana and J. Holshouser,
+\emph{Selection games and the Vietoris space},
+Topology Appl. \textbf{307} (2022), 107772.
+\arxiv{2102.00296}.
+
+\bibitem{CDA}
+D. Chandra, S. Das and N. Alam,
+\emph{Certain results on selection principles associated with bornological
+structure in topological spaces}, preprint (2025).
+\arxiv{2511.04038}.
+
+\bibitem{Cl}
+S. Clontz, \emph{Dual selection games},
+\href{https://github.com/StevenClontz/research/blob/d5ad8d09ad8b310dcb33457f132c9b329ea7e09f/articles/dual-selection-games/article.tex}{revised manuscript}
+(3 January 2020). Earlier version \arxiv{1809.10783}.
+
+\bibitem{Mez}
+R. M. Mezabarba, \emph{Pointless proofs of the Menger and Rothberger games},
+Topology Appl. \textbf{300} (2021), 107774.
+\arxiv{2102.12901}.
+
+\bibitem{Mez2}
+R. M. Mezabarba, \emph{Primeless proofs of the Menger and Rothberger games},
+preprint (2026). \arxiv{2609.28780}.
+
+\bibitem{MM}
+R. M. Mezabarba and R. S. Monteiro,
+\emph{Menger and Rothberger games on convergence spaces},
+preprint (2026). \arxiv{2608.22600}.
+
+\bibitem{Paw}
+J. Pawlikowski, \emph{Undetermined sets of point-open games},
+Fund. Math. \textbf{144} (1994), 279--285.
+\href{https://doi.org/10.4064/fm-144-3-279-285}{doi:10.4064/fm-144-3-279-285}.
+
+\bibitem{Sch}
+M. Scheepers, \emph{Combinatorics of open covers I. Ramsey theory},
+Topology Appl. \textbf{69} (1996), 31--62.
+
+\end{thebibliography}
+\end{document}

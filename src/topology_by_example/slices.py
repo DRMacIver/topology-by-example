@@ -86,6 +86,7 @@ from .content import (
     literal_str,
     load_content,
     load_references,
+    no_collection,
     space_row,
     validate_content,
     weakest,
@@ -127,8 +128,15 @@ def parse_row(s: Slice, text: str) -> int:
 
 
 def _implications_on(c: Content, props: set[str], zfc: bool) -> list[Theorem]:
-    return [t for t in c.theorems.values()
-            if t.kind == "implication" and t.unconditional and t.zfc == zfc and t.properties() <= props]
+    out = []
+    # (asked several times for each study, of thousands of theorems: the properties of an
+    # implication are those of its hypotheses and its conclusion, read here without a set of them)
+    for t in c.theorems.values():
+        if t.kind != "implication" or t.conditions or (not t.axioms) != zfc:
+            continue
+        if (t.conclusion is None or t.conclusion[0] in props) and all(p in props for p, _ in t.hypotheses):
+            out.append(t)
+    return out
 
 
 def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
@@ -490,7 +498,25 @@ class ImpossibleCombination:
         return "--".join(self.theorems)
 
     def violated_by(self, s: Slice, row: int) -> bool:
-        idx = {p: i for i, p in enumerate(s.properties)}
+        # (asked of every row of a study for every combination: the literals are kept as the bits
+        # of the row they fix, for the tuple of properties they were last asked over)
+        properties = s.properties
+        over = self.__dict__.get("_over")
+        if over is not None and over[0] is properties:
+            return row & over[1] == over[2]
+        idx = {p: i for i, p in enumerate(properties)}
+        if type(properties) is tuple and all(p in idx and type(v) is bool for p, v in self.literals):
+            mask = want = 0
+            for p, v in self.literals:
+                bit = 1 << idx[p]
+                if mask & bit and bool(want & bit) != v:
+                    mask, want = 0, -1  # a property both ways: no row has it
+                    break
+                mask |= bit
+                if v:
+                    want |= bit
+            self.__dict__["_over"] = (properties, mask, want)
+            return row & mask == want
         return all(bool(row >> idx[p] & 1) == v for p, v in self.literals)
 
 
@@ -696,10 +722,18 @@ class SliceReport:
         return not self.problems
 
 
-def check_slice(c: Content, s: Slice) -> SliceReport:
+def check_slice(c: Content, s: Slice, *, digest: str | None = None) -> SliceReport:
+    """Check a study. ``digest``, for a sparse study: ``sparse_studies.input_digest`` of ``c``,
+    when the caller has it (checking several studies of a content it does not change meanwhile);
+    hashing the content is otherwise most of the check of a small study."""
+    with no_collection():  # (the rows of the examples are made and kept: see its docstring)
+        return _check_slice(c, s, digest)
+
+
+def _check_slice(c: Content, s: Slice, digest: str | None) -> SliceReport:
     if s.sparse is not None:
         from .sparse_studies import check_sparse
-        return check_sparse(c, s)
+        return check_sparse(c, s, digest=digest)
     n = len(s.properties)
     top = (1 << n) - 1
     rep = SliceReport(s.id, {})
@@ -1222,8 +1256,12 @@ def run_check(c: Content, refs: References | None, with_sources: bool = True) ->
                 f"{totals['flagged']} flagged; unknown cells: {totals['open_explained']} researched open questions, "
                 f"{totals['open_unexplained']} currently unknown")
     computed = []
+    digest = None  # input_digest(c), for every sparse study
     for s in c.slices.values():
-        rep = check_slice(c, s)
+        if s.sparse is not None and digest is None:
+            from .sparse_studies import input_digest
+            digest = input_digest(c)
+        rep = check_slice(c, s, digest=digest)
         kinds = {k: sum(1 for r in rep.results.values() if r.kind == k) for k in ("refuted", "witness", "independent")}
         if any(r.kind == "open" for r in rep.results.values()):
             kinds["open"] = sum(1 for r in rep.results.values() if r.kind == "open")

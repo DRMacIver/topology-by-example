@@ -16,15 +16,15 @@ import shutil
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from .. import REPO_ROOT
-from ..content import CONTENT_DIR
+from .. import REPO_ROOT, _query
+from ..content import CONTENT_DIR, no_collection
 from ..journal import discover_journal_papers
 from .check import check_output
 
 if TYPE_CHECKING:
     from .build import BuildResult, Site, SiteConfig
 
-CACHE_SCHEMA_VERSION = 1
+CACHE_SCHEMA_VERSION = 2
 SHARED_TEMPLATES = frozenset({
     "base.html",
     "_macros.html",
@@ -33,49 +33,6 @@ SHARED_TEMPLATES = frozenset({
     "_query_guide.html",
     "_space_body.html",
 })
-
-
-def _hash_tree(root: Path, *, exclude_dirs: frozenset[str] = frozenset(),
-               extensions: frozenset[str] | None = None) -> str:
-    """Fast stat-based fingerprint ``(relpath, size, mtime_ns)`` of a directory tree."""
-    h = hashlib.blake2b(digest_size=16)
-    if not root.exists():
-        h.update(b"MISSING")
-        return h.hexdigest()
-    if root.is_file():
-        st = root.stat()
-        h.update(f"FILE:{st.st_size}:{st.st_mtime_ns}".encode())
-        return h.hexdigest()
-    entries: list[tuple[str, int, int]] = []
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in exclude_dirs and not d.startswith("."))
-        rel_dir = os.path.relpath(dirpath, root)
-        for fn in sorted(filenames):
-            if fn.startswith("."):
-                continue
-            if extensions is not None and Path(fn).suffix not in extensions:
-                continue
-            fp = os.path.join(dirpath, fn)
-            try:
-                st = os.stat(fp)
-            except OSError:
-                continue
-            rel = fn if rel_dir == "." else f"{rel_dir}/{fn}"
-            entries.append((rel, st.st_size, st.st_mtime_ns))
-    for rel, size, mtime_ns in entries:
-        h.update(f"{rel}\0{size}\0{mtime_ns}\n".encode())
-    return h.hexdigest()
-
-
-def _template_fingerprints(templates_dir: Path) -> dict[str, str]:
-    out: dict[str, str] = {}
-    if not templates_dir.is_dir():
-        return out
-    for p in sorted(templates_dir.iterdir()):
-        if p.is_file() and not p.name.startswith("."):
-            st = p.stat()
-            out[p.name] = f"{st.st_size}:{st.st_mtime_ns}"
-    return out
 
 
 def _config_key(content_dir: Path, config: SiteConfig, with_sources: bool) -> str:
@@ -120,54 +77,74 @@ def _resolve_journal_dir(content_dir: Path, config: SiteConfig, repo_root: Path)
     return Path(j_cfg).resolve() if j_cfg is not None else None
 
 
+#: directory names never read by the build
+_EXCLUDED_DIRS = ["__pycache__", ".lake", "node_modules"]
+
+
 def compute_fingerprints(
     content_dir: Path,
     config: SiteConfig,
     with_sources: bool,
     *,
     repo_root: Path = REPO_ROOT,
+    stat_cache: Path | None = None,
 ) -> dict[str, Any]:
+    """Content digests of everything the build reads (``_query.tree_digests``): the same in any
+    checkout with the same files. ``base`` is what every page may depend on; the journal, the
+    templates and the static assets are kept apart, since a change to one of those alone
+    re-renders only some pages. ``stat_cache`` remembers each file's hash by size and time."""
     site_pkg = Path(__file__).resolve().parent
     src_pkg = site_pkg.parent
     is_repo_content = content_dir.resolve() == CONTENT_DIR.resolve()
+    repo = repo_root.resolve()
 
-    base_parts: dict[str, str] = {
-        "config": _config_key(content_dir, config, with_sources),
-        "content": _hash_tree(content_dir.resolve()),
-        "python": _hash_tree(src_pkg, exclude_dirs=frozenset({"__pycache__", "templates", "static"}),
-                             extensions=frozenset({".py"})),
+    roots: dict[str, tuple[Path, list[str], list[str]]] = {
+        "content": (content_dir.resolve(), [], []),
+        # the package (and the Rust extension built into it), without the templates and assets
+        "python": (src_pkg, ["templates", "static"], ["py", "so", "pyd"]),
+        "static": (site_pkg / "static", [], []),
     }
-    if with_sources:
-        base_parts["data"] = _hash_tree(repo_root / "data")
+    if with_sources or is_repo_content:
+        roots["data"] = (repo / "data", [], [])
     if config.lean_dir == "auto":
         if is_repo_content:
-            base_parts["lean"] = _hash_tree(repo_root / "lean" / "TopologyByExample",
-                                            extensions=frozenset({".lean"}))
+            roots["lean"] = (repo / "lean", [], ["lean", "toml", "json"])
     elif config.lean_dir is not None:
-        base_parts["lean"] = _hash_tree(Path(config.lean_dir).resolve(),
-                                        extensions=frozenset({".lean"}))
+        roots["lean"] = (Path(config.lean_dir).resolve(), [], ["lean", "toml", "json"])
     if config.open_problems_catalogue == "auto":
         if is_repo_content:
-            base_parts["catalogue"] = _hash_tree(repo_root / "notes" / "open-problems-survey" / "catalogue.json")
+            # the catalogue, and the survey and reference index its entries cite
+            roots["notes"] = (repo / "notes", [], [])
     elif config.open_problems_catalogue is not None:
-        base_parts["catalogue"] = _hash_tree(Path(config.open_problems_catalogue).resolve())
+        roots["catalogue"] = (Path(config.open_problems_catalogue).resolve(), [], [])
+    if config.open_problems_solutions not in ("auto", None):
+        roots["solutions"] = (Path(config.open_problems_solutions).resolve(), [], [])
     if config.monographs_dir is not None:
-        base_parts["monographs_dir"] = _hash_tree(Path(config.monographs_dir).resolve())
+        roots["monographs_dir"] = (Path(config.monographs_dir).resolve(), [], [])
     if config.monographs_source_dir == "auto":
         if is_repo_content or config.monographs_dir is not None:
-            base_parts["monographs_src"] = _hash_tree(repo_root / "monographs",
-                                                      exclude_dirs=frozenset({"generated"}))
+            roots["monographs_src"] = (repo / "monographs", ["generated"], [])
     elif config.monographs_source_dir is not None:
-        base_parts["monographs_src"] = _hash_tree(Path(config.monographs_source_dir).resolve(),
-                                                  exclude_dirs=frozenset({"generated"}))
-
+        roots["monographs_src"] = (Path(config.monographs_source_dir).resolve(), ["generated"], [])
     j_dir = _resolve_journal_dir(content_dir, config, repo_root)
+    if j_dir is not None:
+        roots["journal"] = (j_dir, [], [])
+    templates = sorted(p for p in (site_pkg / "templates").iterdir() if p.is_file() and not p.name.startswith("."))
+
+    names = list(roots)
+    digests = _query.tree_digests(
+        [(str(roots[n][0]), _EXCLUDED_DIRS + roots[n][1], roots[n][2]) for n in names]
+        + [(str(p), [], []) for p in templates],
+        None if stat_cache is None else str(stat_cache),
+    )
+    by_name = dict(zip(names, digests))
     return {
         "schema": CACHE_SCHEMA_VERSION,
-        "base": base_parts,
-        "journal": _hash_tree(j_dir) if j_dir is not None else "",
-        "templates": _template_fingerprints(site_pkg / "templates"),
-        "static": _hash_tree(site_pkg / "static"),
+        "base": {"config": _config_key(content_dir, config, with_sources),
+                 **{n: d for n, d in by_name.items() if n not in ("journal", "static")}},
+        "journal": by_name.get("journal", ""),
+        "templates": {p.name: d for p, d in zip(templates, digests[len(names):])},
+        "static": by_name["static"],
     }
 
 
@@ -178,11 +155,21 @@ def _nav_signature(site: Site) -> list[Any]:
     ]
 
 
+def _stat_cache(cache_dir: Path) -> Path:
+    """The stat cache beside the build caches (shared by every output directory's cache)."""
+    return cache_dir.parent / "stat-cache.tsv"
+
+
 def save_cache(
     cache_dir: Path,
     site: Site,
     fingerprints: dict[str, Any],
+    *,
+    checked_pages: int,
+    resources: tuple[str, ...] | None,
 ) -> None:
+    """Record a finished build: its inputs' fingerprints, its pages, the result of its check and
+    (pickled) the site model and the page scans, for the builds that follow."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     specs = site.page_specs()
     manifest = {
@@ -190,6 +177,10 @@ def save_cache(
         "nav_sig": _nav_signature(site),
         "page_templates": {path: tmpl for path, tmpl, _ in specs},
         "journal_pages": [p.page_href for p in site.journal_papers],
+        "pages": sorted(site.scans),
+        "checked_pages": checked_pages,
+        "resources": None if resources is None else list(resources),
+        "exclusions": site.exclusions.lines(),
     }
     # Pickle site without scans/_staging so incremental page updates only rewrite scans.pkl.
     saved_scans = site.scans
@@ -197,15 +188,44 @@ def save_cache(
     try:
         site.scans = {}
         site._staging = None
-        (cache_dir / "site.pkl.tmp").write_bytes(pickle.dumps(site, protocol=pickle.HIGHEST_PROTOCOL))
+        with open(cache_dir / "site.pkl.tmp", "wb") as f:
+            pickle.dump(site, f, protocol=pickle.HIGHEST_PROTOCOL)
     finally:
         site.scans = saved_scans
         site._staging = saved_staging
-    (cache_dir / "scans.pkl.tmp").write_bytes(pickle.dumps(saved_scans, protocol=pickle.HIGHEST_PROTOCOL))
+    with open(cache_dir / "scans.pkl.tmp", "wb") as f:
+        pickle.dump(saved_scans, f, protocol=pickle.HIGHEST_PROTOCOL)
     (cache_dir / "manifest.json.tmp").write_text(json.dumps(manifest, sort_keys=True), encoding="utf-8")
+    # the manifest goes last: it is what says the other two are complete
     os.replace(cache_dir / "site.pkl.tmp", cache_dir / "site.pkl")
     os.replace(cache_dir / "scans.pkl.tmp", cache_dir / "scans.pkl")
     os.replace(cache_dir / "manifest.json.tmp", cache_dir / "manifest.json")
+
+
+def _load_site(cache_dir: Path, out: Path) -> Site:
+    """The site model of the cached build, with its page scans (millions of objects, all kept:
+    read without the cyclic collector, which would walk them again and again meanwhile)."""
+    with no_collection():
+        with open(cache_dir / "site.pkl", "rb") as f:
+            site: Site = pickle.load(f)
+        with open(cache_dir / "scans.pkl", "rb") as f:
+            site.scans = pickle.load(f)
+    site.out = out
+    return site
+
+
+def _cached_result(cache_dir: Path, out: Path, manifest: dict[str, Any]) -> BuildResult:
+    """The result of a build whose output is current: nothing is loaded until the site model is
+    asked for."""
+    from .build import BuildResult
+
+    resources = manifest.get("resources")
+    return BuildResult(
+        out, [out / rel for rel in manifest["pages"]], None, manifest["checked_pages"],
+        None if resources is None else tuple(resources),
+        site_loader=lambda: _load_site(cache_dir, out),
+        cached_exclusions=manifest["exclusions"],
+    )
 
 
 def try_incremental_build(
@@ -241,9 +261,12 @@ def try_incremental_build(
     if prev.get("schema") != CACHE_SCHEMA_VERSION:
         return None
 
-    now = compute_fingerprints(content_dir, config, with_sources, repo_root=repo_root)
+    now = compute_fingerprints(content_dir, config, with_sources, repo_root=repo_root,
+                               stat_cache=_stat_cache(cache_dir))
     if prev.get("base") != now["base"]:
         return None
+    if scan_resources and prev.get("resources") is None:
+        return None  # the cached build did not look at what its pages load
 
     journal_changed = prev.get("journal") != now["journal"]
     static_changed = prev.get("static") != now["static"]
@@ -256,26 +279,18 @@ def try_incremental_build(
 
     # Case 0: Nothing changed at all.
     if not journal_changed and not static_changed and not changed_tmpls:
-        site: Site = pickle.loads(site_pkl.read_bytes())
-        site.scans = pickle.loads(scans_pkl.read_bytes())
-        pages = [out / rel for rel in sorted(site.scans)]
-        return BuildResult(out, pages, site, len(site.scans), None)
+        return _cached_result(cache_dir, out, prev)
 
     # Case 1: Only static assets changed.
-    if static_changed and not journal_changed and not changed_tmpls:
+    if static_changed and not journal_changed and not changed_tmpls and not scan_resources:
         static_src = Path(__file__).resolve().parent / "static"
         shutil.copytree(static_src, out / "static", dirs_exist_ok=True)
-        site = pickle.loads(site_pkl.read_bytes())
-        site.scans = pickle.loads(scans_pkl.read_bytes())
         prev["static"] = now["static"]
         manifest_path.write_text(json.dumps(prev, sort_keys=True), encoding="utf-8")
-        pages = [out / rel for rel in sorted(site.scans)]
-        return BuildResult(out, pages, site, len(site.scans), None)
+        return _cached_result(cache_dir, out, prev)
 
     # Case 2: Base model is unchanged; unpickle Site and re-render only affected pages.
-    site = pickle.loads(site_pkl.read_bytes())
-    site.out = out
-    site.scans = pickle.loads(scans_pkl.read_bytes())
+    site = _load_site(cache_dir, out)
     site._scan_resources = scan_resources
 
     if journal_changed:
@@ -366,7 +381,8 @@ def try_incremental_build(
             + "\n  ".join(check.problems[:50])
         )
 
-    save_cache(cache_dir, site, now)
+    resources = None if check.resources is None else tuple(check.resources)
+    save_cache(cache_dir, site, now, checked_pages=check.pages, resources=resources)
     pages = [out / rel for rel in sorted(site.scans)]
     return BuildResult(out, pages, site, check.pages,
                        None if check.resources is None else tuple(check.resources))

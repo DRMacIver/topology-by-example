@@ -1,8 +1,6 @@
 {% extends "base.html" %}
 {% set cat = site.catalogue %}
-{% set res_counts = cat.resolution_counts() %}
-{% set contribs = cat.contributor_leaderboard() %}
-{% set agents = cat.agent_leaderboard() %}
+{% set res_counts, contribs, agents = site.catalogue_boards() %}
 {% set page_links = site.resolved_log_pagination(page_num, total_pages) %}
 {% block title %}Verified resolutions log{% if page_num > 1 %} (page {{ page_num }} of {{ total_pages }}){% endif %}{% endblock %}
 

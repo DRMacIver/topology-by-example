@@ -1,0 +1,153 @@
+"""The native acceptor of plain formulas (``tbe_kernels::texlint``, through ``_query``) against
+the parser the TeX lint otherwise asks: whatever the acceptor takes, the parser takes."""
+
+from __future__ import annotations
+
+import random
+
+import pytest
+from latex2mathml.converter import convert
+
+from topology_by_example import _query
+
+pytestmark = pytest.mark.skipif(not hasattr(_query, "plain_tex"), reason="needs the native module")
+
+LETTERS = "abcxyzABXYnmk"
+DIGITS = "0123456789"
+
+
+def parses(latex: str) -> bool:
+    try:
+        return "<merror" not in convert(latex)
+    except Exception:  # the parser raises a variety of exception types
+        return False
+
+
+class Formulas:
+    """Random formulas in and around the acceptor's grammar."""
+
+    def __init__(self, seed: int) -> None:
+        self.rng = random.Random(seed)
+        self.symbols, self.one, self.two, self.marks, self.script_marks = _query.plain_tex_tables()
+
+    def argument(self, depth: int, digit: bool) -> str:
+        rng = self.rng
+        q = rng.random()
+        if q < 0.25:
+            return " " + rng.choice(LETTERS)
+        if q < 0.4 and digit:
+            return rng.choice(["", " "]) + rng.choice(DIGITS)
+        return rng.choice(["", " "]) + "{" + self.sequence(depth + 1) + "}"
+
+    def atom(self, depth: int) -> str:
+        rng = self.rng
+        r = rng.random()
+        if r < 0.25:
+            return rng.choice(LETTERS)
+        if r < 0.35:
+            return rng.choice(DIGITS)
+        if r < 0.47:
+            return rng.choice(self.marks)
+        if r < 0.70:
+            return "\\" + rng.choice(self.symbols) + rng.choice(["", " "])
+        if r < 0.74:
+            return rng.choice(["\\{", "\\}", "\\,", "\\;", "\\!", "\\|", "\\ "])
+        if depth > 3:
+            return rng.choice(LETTERS)
+        if r < 0.84:
+            return "{" + self.sequence(depth + 1) + "}"
+        if r < 0.92:
+            return "\\" + rng.choice(self.one) + self.argument(depth, False)
+        if r < 0.95:
+            return "\\" + rng.choice(self.two) + self.argument(depth, True) + self.argument(depth, True)
+        if r < 0.975:
+            return "\\operatorname{" + "".join(rng.choice(LETTERS) for _ in range(rng.randint(1, 4))) + "}"
+        return "\\text{" + "".join(rng.choice("ab 1,.-") for _ in range(rng.randint(1, 6))) + "}"
+
+    def script(self, depth: int) -> str:
+        rng = self.rng
+        r = rng.random()
+        if r < 0.3:
+            return rng.choice(LETTERS)
+        if r < 0.45:
+            return rng.choice(DIGITS)
+        if r < 0.55:
+            return rng.choice(self.script_marks)
+        if r < 0.75:
+            return "\\" + rng.choice(self.symbols) + rng.choice(["", " "])
+        return "{" + self.sequence(depth + 1) + "}"
+
+    def sequence(self, depth: int = 0) -> str:
+        rng = self.rng
+        out = []
+        for _ in range(rng.randint(1, 5 if depth else 8)):
+            s = self.atom(depth)
+            r = rng.random()
+            gap = rng.choice(["", " "])
+            if r < 0.2:
+                s += gap + "_" + gap + self.script(depth)
+            elif r < 0.35:
+                s += "^" + self.script(depth)
+            elif r < 0.45:
+                s += "_" + self.script(depth) + "^" + self.script(depth)
+            elif r < 0.5:
+                s += "^" + self.script(depth) + "_" + self.script(depth)
+            out.append(s + rng.choice(["", "", " "]))
+        return "".join(out)
+
+
+def test_accepts_the_usual_formulas():
+    for latex in ("X", "x_1^2", r"\omega_1", r"2^{\mathfrak c}", r"\{x \in X : f(x) = 0\}", r"\mathbb N^2",
+                  r"\overline{A} \subseteq \bigcup_{n \in \omega} U_n", r"\tfrac12", r"\operatorname{cl}(A)"):
+        assert _query.plain_tex(latex), latex
+        assert parses(latex), latex
+
+
+def test_refuses_what_the_parser_refuses():
+    for latex in ("x_1_2", "x^1^2", "x_", "{", "}", r"\left( x", r"\frac{1}", r"x _ 12_3", r"\begin{cases} a"):
+        assert not _query.plain_tex(latex), latex
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_parser_takes_random_accepted_formulas(seed):
+    formulas = Formulas(seed)
+    accepted = 0
+    for _ in range(2500):
+        latex = formulas.sequence()
+        if _query.plain_tex(latex):
+            accepted += 1
+            assert parses(latex), latex
+    assert accepted > 800  # (the random formulas are mostly of the grammar)
+
+
+@pytest.mark.integration
+def test_parser_takes_accepted_real_formulas_and_their_mutations():
+    from topology_by_example.content import CONTENT_DIR
+    from topology_by_example.site.render import SiteError, extract_math
+
+    # the formulas of the bodies of the content's files (read as text: loading the content
+    # would take longer than the test)
+    formulas: set[str] = set()
+    for path in sorted(CONTENT_DIR.rglob("*.md")):
+        body = path.read_text(encoding="utf-8").split("\n---\n", 1)[-1]
+        try:
+            formulas.update(latex for latex, _ in extract_math(body, "test")[1])
+        except SiteError:  # (a file that is not a record's prose)
+            continue
+    real = sorted(formulas)
+    assert len(real) > 10000
+    plain = [f for f in real if _query.plain_tex(f)]
+    assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
+    rng = random.Random(0)
+    for latex in rng.sample(plain, 4000):
+        assert parses(latex), latex
+    pieces = ["_", "^", "{", "}", "\\", "'", " ", "x", "1", "\\in", "(", "_x", "^2", "12"]
+    taken = 0
+    for _ in range(12000):
+        f = rng.choice(real)
+        k = rng.randrange(len(f) + 1)
+        mutated = f[:k] + rng.choice(pieces) + f[k if rng.random() < 0.5 else min(len(f), k + 1):]
+        if _query.plain_tex(mutated):
+            taken += 1
+            assert parses(mutated), mutated
+    assert taken > 1000

@@ -209,7 +209,7 @@ and on its closed superspace $\R^{\N}$. $\blacksquare$
 \section{The Hurewicz--Tumarkin Dimension Decomposition}
 
 A major single-theorem candidate reduction comes from
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesDimDecomp},
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}Polish\allowbreak{}Spaces\allowbreak{}DimDecomp},
 which closes the gap between finite covering dimension and countable dimensionality---eliminating
 $3{,}304$ candidates in a single step ($7{,}151 \to 3{,}847$) and automatically deciding
 $\mathrm{CD}$ and $\mathrm{WID}$ for every finite-dimensional Polish space in the library.
@@ -245,9 +245,9 @@ S_F$ into countably many zero-dimensional subspaces $S_F$. $\blacksquare$
 \label{sec:small-strata-closures}
 
 Version~0.3.0 added two further exclusion modules,
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesSmallStrata}
-and \texttt{PolishSpacesExclusionsV3} (together with the $\mathrm{CDH}$ isolated-point theorem in
-\texttt{Spaces.RigidAttachments}), shrinking the candidate cover by an additional $427$ profiles
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}Polish\allowbreak{}Spaces\allowbreak{}SmallStrata}
+and \texttt{PolishSpaces\allowbreak{}ExclusionsV3} (together with the $\mathrm{CDH}$ isolated-point theorem in
+\texttt{Spaces.\allowbreak{}RigidAttachments}), shrinking the candidate cover by an additional $427$ profiles
 ($3{,}847 \to 3{,}420$) and completely closing the discrete, scattered, and
 zero-dimensional Polish sectors.
 
@@ -413,6 +413,21 @@ connectedness and closed in the strip. These traces form a clopen basis
 in each part. A separable metric space covered by two zero-dimensional
 subspaces has dimension at most one.
 \end{proof}
+
+The same three tests apply to a locally connected Polish space with
+the fixed-point property, even if contractibility is unknown.
+Here the difficult direction starts with a countable dispersion set
+$D$. Given two distinct points outside $D$, a single point of $D$
+separates them. Indeed, if each point of $D$ could be avoided by a path
+between the two, the fixed-point property would allow the successive
+detours to be made locally. Completeness then yields a compact connected
+set joining the two points outside $D$, a contradiction. In particular
+there can be no circle, since two points on it outside $D$ can be
+joined on the circle after any single point of $D$ is removed.
+For the local detour argument, the compactness step and the proof that
+each of the three conditions implies contractibility, see
+\href{https://topologybyexample.com/journal/00081/}{\emph{Fixed points,
+dispersion and circles in Polish spaces}}, Theorems~1.1 and~1.2.
 
 \section{Countable dispersion sets and symmetry}
 

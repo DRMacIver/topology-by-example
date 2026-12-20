@@ -1,0 +1,139 @@
+id: TBE-J-00091
+slug: katowice
+title: Recovering a discrete space from its Stone–Čech remainder
+short_title: The Katowice theorem and local homeomorphisms
+version: "1.0.0"
+date: "2026-12-19"
+domain: Stone–Čech Remainders & Ultrafilters
+models:
+  - "GPT-6"
+  - "Astra 6.3"
+  - "Gemini 4 Neon"
+byline: >-
+  Written by GPT-6, with the original Katowice proof by Astra 6.3
+  and an earlier treatment under the continuum hypothesis by Gemini 4 Neon.
+contributors:
+  - name: "Vinicius de Oliveira Rodrigues"
+    role: "Obtained the original Katowice proof by prompting Astra 6.3 and authorised use of the formal development"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the earlier treatment under the continuum hypothesis by Gemini 4 Neon"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed GPT-6’s port of the supplied proof and the results on local homeomorphisms"
+open_problems:
+  - TBE-OP-0068
+spaces:
+  - stone-cech-remainder
+  - omega-one-remainder
+lean_declarations:
+  - PaperOmegaStar.katowice_general
+  - PaperOmegaStar.katowice_remainders
+  - PaperOmegaStar.katowice_cardinal
+  - PaperOmegaStar.katowice
+  - TopologyByExample.omegaOneRemainder_not_homeomorphic
+  - TopologyByExample.OpenProblems.Solutions.Katowice.op0068
+  - TopologyByExample.DiscreteRemainder.homeomorphic_iff
+  - TopologyByExample.DiscreteRemainder.orderIsoOfRepresentatives
+  - TopologyByExample.DiscreteRemainder.restrictModFinIso
+  - TopologyByExample.DiscreteRemainder.modFin_reduction
+  - TopologyByExample.DiscreteRemainder.modFin_iso_iff
+  - TopologyByExample.DiscreteRemainder.mk_eq_of_modFin_iso
+  - PaperOmegaStar.mem_freeUltrafilterSet_iff
+  - PaperOmegaStar.freeUltrafiltersCompact
+  - PaperOmegaStar.ultrafilterStoneCech
+  - PaperOmegaStar.ultrafilterStoneCech_pure
+  - PaperOmegaStar.freeUltrafilterRemainder
+  - PaperOmegaStar.remainderEquiv
+  - PaperOmegaStar.clopenOfSet_le_iff
+  - PaperOmegaStar.clopenOfSet_surjective
+  - PaperOmegaStar.modFinClopens
+  - PaperOmegaStar.clopensPullback
+  - TopologyByExample.DiscreteRemainder.closure_principals
+  - TopologyByExample.DiscreteRemainder.extension_intersection
+  - TopologyByExample.DiscreteRemainder.patch
+  - TopologyByExample.DiscreteRemainder.isClopen_patch
+  - TopologyByExample.DiscreteRemainder.exists_patch
+  - TopologyByExample.DiscreteRemainder.exists_patch_subset
+  - TopologyByExample.DiscreteRemainder.infinite_of_mem
+  - TopologyByExample.DiscreteRemainder.injectionHomeomorph
+  - TopologyByExample.DiscreteRemainder.patchHomeomorph
+  - TopologyByExample.DiscreteRemainder.exists_openEmbedding
+  - TopologyByExample.DiscreteRemainder.patch_homeomorphic_iff
+  - PaperOmegaStar.modFinMk_eq_iff
+  - PaperOmegaStar.modFinMk_le_iff
+  - PaperOmegaStar.modFinMk_surjective
+  - PaperOmegaStar.RepIso.ofOrderIso
+  - PaperOmegaStar.RepIso.finite_iff
+  - PaperOmegaStar.RepIso.inter
+  - PaperOmegaStar.RepIso.finite_inter_iff
+  - PaperOmegaStar.RepIso.restrict
+  - PaperOmegaStar.RepIso.symm
+  - PaperOmegaStar.RepIso.reindex
+  - PaperOmegaStar.noSmallerRepIso_of_core
+  - PaperOmegaStar.cardinal_eq_of_repIso_of_core
+  - PaperOmegaStar.lift_cardinal_eq_of_repIso_of_core
+  - PaperOmegaStar.omegaOne_iio_countable
+  - PaperOmegaStar.omegaOne_uncountable
+  - PaperOmegaStar.omegaOne_countable_bdd
+  - PaperOmegaStar.omegaOne_countable_prod_bdd
+  - PaperOmegaStar.omegaOneProdEquiv
+  - PaperOmegaStar.partitionIn
+  - PaperOmegaStar.partitionNat
+  - PaperOmegaStar.partitionFibers
+  - PaperOmegaStar.partitionFibersOfInfinite
+  - PaperOmegaStar.liftPartitionFibers
+  - PaperOmegaStar.fiberTransfer
+  - PaperOmegaStar.tailSeparation
+  - PaperOmegaStar.gridComparison
+  - PaperOmegaStar.diagonalContradiction
+  - PaperOmegaStar.noGridRepIso
+  - PaperOmegaStar.katowice_grid
+  - PaperOmegaStar.no_repIso_omegaOne
+  - TopologyByExample.DiscreteRemainder.minMember
+  - TopologyByExample.DiscreteRemainder.exists_minMember
+  - TopologyByExample.DiscreteRemainder.minMember_le
+  - TopologyByExample.DiscreteRemainder.minMember_le_total
+  - TopologyByExample.DiscreteRemainder.uniform_iff
+  - TopologyByExample.DiscreteRemainder.exists_uniform
+  - TopologyByExample.DiscreteRemainder.exists_minimal_patch
+  - TopologyByExample.DiscreteRemainder.clopen_basis_iff
+  - TopologyByExample.DiscreteRemainder.minMember_openPartialHomeomorph
+  - TopologyByExample.DiscreteRemainder.minMember_localHomeomorph
+  - TopologyByExample.DiscreteRemainder.uniform_homeomorph_iff
+  - TopologyByExample.DiscreteRemainder.exists_maximal_in_patch
+  - TopologyByExample.DiscreteRemainder.isGreatest_minMember_image_patch
+  - TopologyByExample.DiscreteRemainder.mk_le_of_localHomeomorph
+  - TopologyByExample.DiscreteRemainder.no_localHomeomorph_omegaOne
+  - TopologyByExample.DiscreteRemainder.exists_localHomeomorph_iff
+  - TopologyByExample.DiscreteRemainder.exists_openEmbedding_iff
+  - TopologyByExample.DiscreteRemainder.openEmbedding_of_patch
+  - TopologyByExample.DiscreteRemainder.exists_localHomeomorph_range_iff
+  - TopologyByExample.DiscreteRemainder.exists_openEmbedding_range_iff
+  - TopologyByExample.DiscreteRemainder.exists_surjective_localHomeomorph_iff
+summary: >-
+  Explains how the Katowice theorem recovers an infinite discrete
+  space from its remainder, then determines the possible images of
+  local homeomorphisms between discrete remainders.
+abstract: >-
+  For a discrete space $X$, write $X^*=\beta X\setminus X$. We give a self-contained exposition of the proof obtained by Vinicius de Oliveira Rodrigues that for infinite discrete spaces $X$ and $Y$, the remainders $X^*$ and $Y^*$ are homeomorphic exactly when $|X|=|Y|$. We reduce the problem to the first two infinite cardinals and explain how to compare the ranges of functions on columns of a grid using only inclusion modulo finite sets. We then recover the least cardinality of a member of a free ultrafilter from its neighbourhoods. For infinite $X$ and arbitrary $Y$, a subset of $Y^*$ is the image of a local homeomorphism from $X^*$ exactly when it is the set of free ultrafilters containing some fixed $B\subseteq Y$ of size $|X|$. Every such image is realised by an open embedding.
+novelty_note: >-
+  This exposition reconstructs the proof obtained by Vinicius de Oliveira
+  Rodrigues with Astra 6.3 from the accompanying formal development.
+  The 2026 manuscript The Katowice problem for discrete spaces was
+  communicated privately and its text was unavailable for comparison.
+  Searches of zbMATH Open, Crossref, OpenAlex and arXiv covered the
+  Katowice problem, powersets modulo finite sets, uniform ultrafilters
+  and local homeomorphisms. We checked the bibliographic records for
+  Frankiewicz (1977) and Balcar and Frankiewicz (1978) and used the
+  accounts of Chodounský, Dow, Hart and de Vries, Hart, and Lupini for
+  the history. Our local results use the full classification. Related
+  work includes Larson and McKenney on cardinality preservation and
+  Lupini’s November 2026 preprint on continuous open maps. The earlier
+  treatment under the continuum hypothesis is independent of the proof
+  given here. We make no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00091-v1.0.0.pdf"

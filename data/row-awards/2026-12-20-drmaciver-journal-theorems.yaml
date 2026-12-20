@@ -1,0 +1,17 @@
+id: 2026-12-20-drmaciver-journal-theorems
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-20-0830-0d8e10467
+head_snapshot: 2026-12-20-0908-e99c4be1d
+delta_bits_mature: 0.01678113262246228
+points: 50
+commit: e99c4be1d
+pr: 1360
+notes: >-
+  MacIver directed the mathematical additions in #1361. The content
+  tree was unchanged through 2f0538349. The integration of journal
+  papers 71–94 in #1360 added the theorem records that narrow the gap.

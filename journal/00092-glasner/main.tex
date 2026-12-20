@@ -1,0 +1,667 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Hs}{\operatorname{Homeo}}
+\newcommand{\Sph}{S^3}
+\newcommand{\e}{\mathrm e}
+\title[A shift for Glasner's question]{A shift for Glasner's question}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by OpenAI models and Claude Fable 5.2}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+We present the solution of Glasner's problem by a compact shift
+and take the closure of the powers on a minimal subsystem.
+This gives a nontrivial monothetic Polish group with no nontrivial
+continuous circle characters and a free minimal action on a nonempty
+compact metrizable space. The dense cyclic subgroup also has no
+nontrivial continuous characters. The key is that powers approaching
+the generator can simultaneously send any prescribed countable
+family of circle rotations back towards the identity.
+For a dense generator in a first countable group we prove this
+condition equivalent to triviality of all characters. We obtain
+a syndetic set of integers whose difference set has empty Bohr interior.
+\end{abstract}
+\JournalMasthead{TBE-J-00092}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI). The original solution and the
+proofs of its finite inputs are credited to OpenAI models of unrecorded
+version. Sohail Farhangi maintains the solution and supplied the recurrence
+work, including earlier joint work with Ryan Alweiss. Evgenii Pavlov
+directed the GPT-6 port and applications and the earlier stabilizer
+argument. Lucas Wiman directed the Bohr argument and the supporting
+character separation proof by Claude Fable 5.2.
+David R. MacIver directed the present extensions. None of these
+contributors was involved in authoring this paper. All results proved
+here have been verified in Lean 4.
+\url{https://topologybyexample.com/journal/00092/}. CC BY 4.0.}
+
+\section{One generator, two limits}
+
+Can a group act without a common fixed point on a compact space
+even though it has no nontrivial continuous action by rotations
+of the circle? Glasner asked for such a group generated densely
+by one element. We answer both questions about this problem
+left open at the end of the survey \cite{J66}.
+
+A group is \emph{monothetic} if some element $t$ has dense integer
+powers. A Polish group is a separable completely metrizable topological
+group. Write $\T=\R/\Z$ additively, with norm
+$\|x+\Z\|=\min_{n\in\Z}|x-n|$, and identify it with the
+multiplicative circle via
+$\e(a)=\exp(2\pi i a)$. A continuous homomorphism to the circle
+is a \emph{character}. An abelian group is \emph{minimally almost
+periodic} if all its characters are trivial. A group is \emph{extremely
+amenable} if every continuous action on a nonempty compact Hausdorff
+space has a common fixed point. All actions below are jointly
+continuous. Free means that only the identity can fix a point.
+Minimal means that each orbit is dense.
+
+\begin{theorem}\label{thm:main}
+There are a nontrivial abelian Polish group $G$, a topological
+generator $t$ and a free minimal action of $G$ on a nonempty compact
+metrizable space $X$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every sequence $(\alpha_j)_{j\geq 0}$ in $\T$ there
+are integers $u_k$ such that
+\begin{equation}\label{eq:limit}
+       t^{u_k}\longrightarrow t,\qquad
+       u_k\alpha_j\longrightarrow 0\quad\text{for every }j.
+\end{equation}
+\item Every positive power of $t$ generates densely. All characters
+of $G$ and of $\langle t\rangle$ in the subspace topology are trivial.
+\item The subgroup $\langle t\rangle$ is infinite cyclic and still
+acts freely and minimally on $X$.
+\end{enumerate}
+\end{theorem}
+
+This answers the abelian version of Glasner's question recorded by
+Arhangel'skii and Tkachenko \cite[Problem 10.2.1]{AT} (\TbeOp{0078}).
+A minimally almost periodic Hausdorff abelian group need not be
+extremely amenable. The monothetic
+example sought by Glasner \cite{Glasner} and discussed by Pestov
+\cite[Question 1]{Pestov} (\TbeOp{0079}) exists. The free action
+also answers Pestov's Question~3 \cite{Pestov} (\TbeOp{0482}) affirmatively.
+The metrizability of $X$ here concerns one minimal action. Nguyen
+Van Th\'e \cite{NVT} rules out a monothetic Polish example when
+the \emph{universal} minimal flow is metrizable.
+That flow is required to admit an equivariant continuous surjection
+onto every minimal compact flow.
+
+The construction of the shift and the original solution are from
+the 16 December research note and proof project \cite{Solution}.
+The finite inputs come from Farhangi's work on Katznelson's
+question \cite{Farhangi}, drawing on \cite{AF,Four}. We will state
+the precise earlier results used, derive the periodic approximations
+and work out the passage to the compact action. In the original
+action the generator moves every point. To obtain freeness of the
+whole group, we take a minimal subsystem \emph{before} closing the
+powers. This uses the observation behind Pavlov's stabilizer argument
+\cite{Stabilizer}. We also keep countably many tests in
+\eqref{eq:limit} and follow their effect on integer return times.
+
+\section{Consequences of simultaneous approximation}
+
+\begin{proposition}\label{prop:limits}
+Suppose $t$ generates a topological group $G$ densely and
+\eqref{eq:limit} holds for every sequence of angles.
+Every character $\chi$ of $G$ is trivial.
+If $G$ is first countable, then for every $g\in G$, every
+$m\in\Z$ and every sequence $(\alpha_j)$ there are integers $v_k$
+with
+\begin{equation}\label{eq:any}
+      t^{v_k}\longrightarrow g,\qquad
+      v_k\alpha_j\longrightarrow m\alpha_j\quad\text{for all }j.
+\end{equation}
+In that case $t^q$ generates densely for each $q\geq1$.
+\end{proposition}
+
+\begin{proof}
+Take the constant sequence $\alpha_j=\chi(t)$, writing the character
+additively. Then
+\[
+      \chi(t)=\lim_k\chi(t^{u_k})
+             =\lim_k u_k\chi(t)=0.
+\]
+Continuity and density finish the character argument. The very same
+proof works on the subspace $\langle t\rangle$, since the powers in
+\eqref{eq:limit} converge there too.
+
+For $g=t^r$ put $v_k=m+(r-m)u_k$. The two limits follow by
+continuity of multiplication and integer powers. In particular
+$(t^r,(m\alpha_j)_j)$ lies in the closure of
+\[
+       \{(t^n,(n\alpha_j)_j):n\in\Z\}
+                 \ \subseteq\ G\times\T^{\N}.
+\]
+With the second coordinate fixed, membership in that closure is closed
+in the first coordinate. Density gives membership for every $g$.
+First countability of the product then gives a sequence as claimed.
+
+Take $m=0$ and $\alpha_j=1/q\bmod 1$ for all $j$. The multiples
+of this angle form a finite set, so convergence to zero forces
+$q\mid v_k$ eventually. Thus $g$ lies in the closure of the powers
+of $t^q$.
+\end{proof}
+
+In a nontrivial first countable Hausdorff group as above, $t$ has infinite
+order, for the identity cannot generate densely. Hence $n\mapsto t^n$
+identifies $\Z$ with a subgroup, giving a metrizable group topology
+on $\Z$ whenever $G$ is metrizable.
+
+\subsection*{Why the condition is exact}
+For a dense generator in a first countable group, \eqref{eq:limit}
+for all sequences of angles is equivalent to the
+absence of nontrivial characters. We give the converse by a
+closed subgroup argument from \cite{Bohr}. In particular the
+construction below can be understood as a way of enforcing a
+necessary approximation property one finite test at a time.
+
+\begin{proposition}\label{prop:graph}
+Suppose $t$ generates the topological group $G$ densely and every
+character of $G$ is trivial. For any compact abelian topological
+group $K$ and homomorphism $b:\Z\to K$, the closure of
+\[
+                    \{(t^n,b(n)):n\in\Z\}
+\]
+contains $G\times\{1\}$. In particular $\{t^n:b(n)\in V\}$ is
+dense for every neighbourhood $V$ of $1$ in $K$. If $G$ is first
+countable then \eqref{eq:limit} holds for every sequence of angles.
+\end{proposition}
+\begin{proof}
+More generally let $L$ be any closed subgroup of $G\times K$
+with dense first projection. Projection to $G$ is closed by
+compactness of $K$, so this projection is onto. Put
+$H=\{k\in K:(1,k)\in L\}$. Fix $g\in G$ and choose $k$ with
+$(g,k)\in L$. If $k\notin H$, the abelian Peter--Weyl theorem
+(characters separate points of compact Hausdorff abelian groups)
+applied to $K/H$ gives a character $\chi$ of $K$ trivial on $H$
+with $\chi(k)\ne1$. The quotient is Hausdorff because $H$ is closed.
+
+Now define $\psi(g')=\chi(k')$ for any $(g',k')\in L$. Two choices
+of $k'$ differ by an element of $H$, so this is well defined and
+is a homomorphism by the subgroup law. It is continuous, since
+the inverse image of a closed set $C$ in the circle is the first
+projection of $L\cap(G\times\chi^{-1}(C))$. This contradicts
+$\psi(g)=\chi(k)\ne1$. Hence $k\in H$, and dividing $(g,k)$ by
+$(1,k)$ gives $(g,1)\in L$.
+
+Apply this to the closure in the statement, whose first projection
+contains the powers of $t$. Intersecting the graph with products
+of nonempty open sets in $G$ and neighbourhoods of $1$ in $K$ gives the
+density assertion. Finally take $K$ to be a countable product of
+circles with $b(n)_j=\e(n\alpha_j)$. In the first countable case
+we can approach $(t,1)$ by a sequence in the graph, giving exactly
+\eqref{eq:limit}.
+\end{proof}
+
+\section{Finite rotations}
+
+The task now is to arrange \eqref{eq:limit} without letting the
+generator approach the identity during the construction. We shall
+use successive periodic words with entries on a three-sphere.
+Write
+\[
+ \Sph=\{(z,w)\in\C^2: |z|^2+|w|^2=1\},\qquad
+ \xi_b=\e(1/b).
+\]
+Use Euclidean distance on this sphere. Identify $(z,w)$ with the
+unit quaternion $z+w\mathbf j$, where $\mathbf j^2=-1$ and
+$\mathbf j z=\overline z\mathbf j$. Left multiplication by a
+complex unit multiplies both coordinates by it. Multiplication on
+either side by any unit quaternion is isometric, by multiplicativity
+of the quaternion norm.
+
+Use the maximum norm on finite products of $\T$ and write
+$\pi_p:\R^p\to\T^p$ for reduction modulo one in each coordinate.
+For an integer $D\geq0$ say that $O\subseteq\T^p$ meets the
+subspaces of codimension at most $D$ if
+$O\cap\pi_p(L)\ne\varnothing$ for every real linear subspace
+$L\subseteq\R^p$ of codimension at most $D$.
+
+\subsection*{Inputs from recurrence theory}
+We use the following three results of \cite{Farhangi}. We give their
+hypotheses explicitly, since the order of the choices matters.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=*]
+\item \textbf{Cyclic sphere map} \cite[Lemma A.1]{Farhangi}.
+For $m\geq2$ there are a multiple $b\geq2$ of $m$ and a
+continuous map $f:S^7\to\Sph$, with $S^7$ the unit sphere
+in $\C^4$, such that
+$f(\xi_b z)=\xi_m f(z)$.
+\item \textbf{Torus rotations} \cite[Lemma 6.1]{Farhangi}.
+For $b\geq2$, $D\geq0$ and $\delta>0$, some $p>D$ admits
+a continuous map $F:\T^p\to\Sph$ and an open set
+$O\subseteq\T^p$ meeting the subspaces of codimension at most
+$D$, such that
+\[
+  |F(y+w)-\xi_b F(y)|\leq\delta/2
+       \quad(y\in\T^p,\ w\in O).
+\]
+\item \textbf{Free phases, linear case} \cite{Farhangi,AF}.
+For each $d\geq1$ there is $D$ such that, for every $p$ and $\mu>0$,
+there is $\theta\in\T^p$ with $\|\theta\|<\mu$ having the following
+property. Given $\alpha\in\T^d$ there is a real subspace $L$ of
+codimension at most $D$ in $\R^p$. For each open $O$ meeting
+$\pi_p(L)$ and each $\eta>0$ there exists $s\geq1$ with
+$s\theta\in O$ and $\|s\alpha\|<\eta$.
+\end{enumerate}
+For clarity, (C) uses only the degree-one tests in the free phases
+result of \cite{Farhangi}. Lift each angle to $a_i\in[-1/2,1/2]$.
+A monomial $a s^k$ has complexity $\max(\lceil |a|\rceil,k)$.
+Thus the $d$ linear tests $a_i s$ have complexity one and distances
+$\|s\alpha_i\|$ from the integers. Use $d+1$ to bound both the number
+and the complexity of the tests, and $\mu/2$ to bound the frequency.
+The subspace may depend on the test vector.
+
+\begin{lemma}\label{lem:finite}
+For every $d\geq1$ there is $D$ such that for every $p$ and every
+$\mu>0$ one can choose $\theta\in\T^p$, $\|\theta\|<\mu$, as follows.
+Given any open $O$ meeting the subspaces of codimension at most $D$,
+any integer $Q\geq1$ and any $\eta>0$, there is a finite set $S$
+of positive multiples of $Q$ such that $s\theta\in O$ for every
+$s\in S$ and
+\begin{equation}\label{eq:test}
+   \forall\alpha\in\T^d\quad\exists s\in S\quad \|s\alpha\|<\eta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $D,\theta$ from (C) with $d+1$ angles. For each $\alpha$ append
+$1/Q$ and use tolerance $\min(\eta,1/Q)$. The target $O$ meets
+the subspace supplied by (C) modulo one. The resulting $s$ is
+divisible by $Q$, since an integer multiple of $1/Q$ at distance
+strictly less than $1/Q$ from an integer is an integer. As $s$ ranges
+over the positive multiples with $s\theta\in O$, the open sets
+$\{\alpha:\|s\alpha\|<\eta\}$ cover the compact torus $\T^d$.
+Take a finite subcover.
+\end{proof}
+
+\begin{lemma}[Periodic approximation]\label{lem:signal}
+Let $b\geq2$, $T,d\geq1$ be integers and $\delta,\eta>0$.
+There are a positive multiple $N$ of $T$, a finite set
+$S\subset(T,N)\cap T\Z$ satisfying \eqref{eq:test}, and a
+continuous $N$-periodic function $z:\R\to\Sph$ such that for
+every $x\in\R$
+\begin{align}
+ |z(x+t)-z(x)|&<\delta
+      &&(t\in\Z,\ |t|\leq T),\label{eq:slow}\\
+ |z(x+s)-\xi_b z(x)|&<\delta
+      &&(s\in S).\label{eq:fresh}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take $D$ from \cref{lem:finite}. Use (B) for $b,D,\delta$ to
+obtain $p,F,O$. By uniform continuity choose $\rho>0$ so that a
+displacement of norm less than $\rho$ changes $F$ by less than
+$\delta$. Take $\theta$ from \cref{lem:finite} with $\mu=\rho/T$,
+then apply the lemma to $O,Q=2T,\eta$.
+
+The strict bound on $\theta$ and the finitely many conditions
+$s\theta\in O$ persist in an open neighbourhood. Choose a point
+$a$ there with $Na=0$ for a multiple $N$ of $T$ exceeding all of
+$S$. Indeed, for sufficiently large such $N$ we may round the
+coordinates to multiples of $1/N$, with error at most $1/N$.
+For any real lift $w$ of $a$ put
+\[
+                     z(x)=F(\pi_p(xw)).
+\]
+This is continuous and $N$-periodic. Translation by an integer $t$
+changes the argument of $F$ by $ta$, of norm at most $T\|a\|<\rho$
+if $|t|\leq T$. This proves \eqref{eq:slow}. Since $sa\in O$ for
+each $s\in S$, (B) gives \eqref{eq:fresh}.
+\end{proof}
+
+\section{Keeping the old powers}
+
+We shall repeatedly change the period. The key difficulty is to
+make the selected powers look like a single step while preserving
+all the powers selected earlier. This requires estimates uniform in
+the starting point of the next periodic word.
+
+\begin{lemma}\label{lem:bridge}
+Given integers $m\geq2$, $L,d\geq1$ and $\varepsilon,\eta>0$,
+there are an integer $N\geq2$, a finite set $S\subseteq[-N,N]\cap\Z$
+satisfying \eqref{eq:test}, and a continuous map $P:\Sph\to\Sph$
+such that for all $y\in\Sph$
+\begin{align}
+ |P(\xi_N^t y)-\xi_m^t P(y)|&\leq\varepsilon
+     &&(t\in\Z,\ |t|\leq L),\label{eq:old}\\
+ |P(\xi_N^s y)-\xi_m P(y)|&\leq\varepsilon
+     &&(s\in S).\label{eq:new}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose $b,f$ as in (A) for $m$. For $0\leq r\leq1$ put
+$w_0=\min(1,2(1-r))$ and $w_1=\min(1,2r)$. Define
+\[
+ B_r(y_0,y_1)=f\left(
+  \frac{(w_0y_0,w_1y_1)}{\sqrt{w_0^2+w_1^2}}\right)
+          \qquad(y_0,y_1\in\Sph).
+\]
+One weight is always one, so the formula is continuous even
+at the endpoints. At $r=0$ it ignores $y_1$, and at $r=1$ it
+ignores $y_0$. Iterating (A), also backwards, gives
+\[
+ B_r(\xi_b^a y_0,\xi_b^a y_1)=\xi_m^a B_r(y_0,y_1)
+                         \qquad(a\in\Z).
+\]
+Choose $\delta>0$ by uniform continuity so that changing each
+$y_i$ by less than $\delta$ changes $B_r$ by at most $\varepsilon$
+for every $r$.
+
+Apply \cref{lem:signal} with $T=bL$ to get $N,S,z$. On the circle put
+\[
+                   H(x)=\e((N/b)x)\,z(Nx).
+\]
+The expression is independent of the real representative $x$
+by periodicity and $b\mid N$. It is continuous. For $|t|\leq L$,
+translation by $t/N$ multiplies the first factor by $\xi_b^t$,
+and the second changes by less than $\delta$. For $s\in S$ the
+first factor stays fixed since $b\mid s$, and the second is within
+$\delta$ of its rotation by $\xi_b$. The two complex scalars
+commute. These calculations give
+\[
+  |H(x+t/N)-\xi_b^a H(x)|<\delta
+\]
+both for $|t|\leq L,\ a=t$ and for $t\in S,\ a=1$.
+
+Write a point of $\Sph$ as
+\[
+     y=(\sqrt{1-r}\,\e(x_0),\sqrt r\,\e(x_1)),
+     \qquad P(y)=B_r(H(x_0),H(x_1)).
+\]
+Here $r$ is the squared modulus of the second coordinate and
+each nonzero coordinate determines its phase in $\T$. At a zero
+coordinate the unused phase drops out of $B_r$. The parametrization
+from $[0,1]\times\T^2$ is a continuous surjection from a compact
+space onto a Hausdorff space, hence a quotient map. The formula
+therefore gives a continuous $P$. Multiplication by $\xi_N^t$
+adds $t/N$ to both phases. Apply the last estimate twice and use
+the rotation identity for $B_r$ to obtain \eqref{eq:old} and
+\eqref{eq:new}.
+\end{proof}
+
+\subsection*{Iteration}
+Set $a=|\xi_4-1|>0$, $r_k=(a/2)2^{-k}$ and $c_k=r_k-r_{k+1}$.
+At stage $k$ we have an order $m_k$, an integer bound $L_k\geq1$
+and a continuous map $F_k:\Sph\to\Sph$. Start with
+$m_0=4$, $L_0=1$ and $F_0$ the identity. Write
+\[
+                   Y_k(t,y)=F_k(\xi_{m_k}^{t}y).
+\]
+Apply \cref{lem:bridge} with $m=m_k$, $L=L_k$, $d=k+1$ and
+$\eta=r_k$. First choose its $\varepsilon$ so small that points
+at distance at most $\varepsilon$ have $F_k$-images at distance
+at most $c_k$. With the resulting $N,S_k,P_k$ put
+\[
+ m_{k+1}=N,\qquad L_{k+1}=\max(L_k,N),\qquad F_{k+1}=F_k\circ P_k.
+\]
+Thus $Y_{k+1}(0,y)=Y_k(0,P_ky)$ exactly and
+\begin{equation}\label{eq:advance}
+ |Y_{k+1}(t,y)-Y_k(b,P_ky)|\leq c_k
+\quad
+ \begin{cases}
+  b=t & (|t|\leq L_k),\\
+  b=1 & (t\in S_k).
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:bounds}
+For every $y\in\Sph$ and $n\geq0$ we have
+\[
+             |Y_n(1,y)-Y_n(0,y)|\geq a/2+r_n.
+\]
+For $s\in S_k$ and $n\geq k+1$ we also have
+\[
+             |Y_n(s,y)-Y_n(1,y)|\leq 2(r_k-r_n).
+\]
+\end{lemma}
+\begin{proof}
+The first inequality starts with equality by isometry of right
+multiplication. In passing to the next stage the one-step image
+costs at most $c_n$ by \eqref{eq:advance}, and the zero-step
+image costs nothing. Hence the bound decreases by at most
+$r_n-r_{n+1}$.
+
+At stage $k+1$ both the $s$-step and the one-step images are
+within $c_k$ of $Y_k(1,P_ky)$. From then on $|s|\leq L_{k+1}
+\leq L_n$, so \eqref{eq:advance} applies to both times as old
+powers. Each further step adds at most $2c_n$ to their distance.
+Summing gives the second inequality.
+\end{proof}
+
+\section{The compact shift}
+
+Let $\sigma$ denote the homeomorphism of $(\Sph)^\Z$ defined
+by $(\sigma x)(q)=x(q+1)$. With $1$ the identity quaternion put
+\[
+    w_n(q)=Y_n(q,1),\qquad
+    X_0=\bigcap_{j\geq0}
+       \overline{\{\sigma^i w_n:n\geq j,\ i\in\Z\}}.
+\]
+Give the product its product topology. The closed sets are nested,
+nonempty and invariant in both directions, so $X_0$ is nonempty,
+compact, metrizable and invariant. By \cref{lem:bounds}, for
+every $x\in X_0$,
+\begin{align}
+ |x(1)-x(0)| &\geq a/2,\label{eq:gap}\\
+ |x(q+s)-x(q+1)| &\leq 2r_k
+       \qquad(q\in\Z,\ s\in S_k).\label{eq:near}
+\end{align}
+Indeed the first condition is closed and holds on all translated
+words. For each fixed $q,s$ in the second condition, use the tail
+starting at $k+1$ and take $y=\xi_{m_n}^{q+i}$ on the translate
+by $i$.
+
+Equip $\Hs(X_0)$ with the topology of compact-open convergence of
+a map and its inverse. The compact-open topology on continuous maps
+has subbasic sets consisting of maps carrying a given compact set
+into a given open set.
+
+\begin{lemma}\label{lem:compact}
+The shift $T=\sigma|_{X_0}$ has no fixed point and satisfies
+\eqref{eq:limit} in $\Hs(X_0)$ in place of $t$. The same holds on
+every nonempty closed invariant subsystem.
+\end{lemma}
+
+\begin{proof}
+The gap \eqref{eq:gap} rules out a fixed point. Given $(\alpha_j)$,
+use \eqref{eq:test} at stage $k$ for $\alpha_0,\ldots,\alpha_k$
+to choose $u_k\in S_k$. Then $\|u_k\alpha_j\|<r_k$ for $k\geq j$.
+
+By \eqref{eq:near}, $T^{u_k}x$ differs from $Tx$ by at most
+$2r_k$ in every coordinate, uniformly in $x$. The same holds for
+$T^{-u_k}x$ and $T^{-1}x$ by replacing $q$ in \eqref{eq:near} by
+$q-u_k-1$. To check compact-open convergence in the forward
+direction, suppose a compact $K$ maps under $T$ into an open $V$,
+but for arbitrarily large $k$ some $x_k\in K$ satisfies
+$T^{u_k}x_k\notin V$. Pass to a subsequence on which $x_k\to x\in K$.
+In each coordinate the estimate gives $T^{u_k}x_k\to Tx$,
+a contradiction. The inverse argument is identical.
+
+For a subsystem $X$, a compact set in $X$ is compact in $X_0$
+and a relatively open set is the trace of an open set of $X_0$.
+Thus both compact-open limits restrict with the same exponents.
+\end{proof}
+
+\section{Making the action free}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Choose a nonempty closed invariant subset $X\subseteq X_0$ minimal
+under inclusion. Such a set exists by Zorn's lemma, since any
+decreasing chain has nonempty intersection by compactness. Every
+two-sided orbit in $X$ is dense, as its closure is a nonempty
+closed invariant subset. Write $t=T|_X$ and put
+\[
+                 G=\overline{\{t^n:n\in\Z\}}\subseteq\Hs(X).
+\]
+
+For detail on the topology, choose a compatible complete metric on
+$X$. The uniform metric on $C(X,X)$ is complete, since uniform
+limits of continuous maps are continuous. It induces the compact-open
+topology on this compact domain. Composition is jointly continuous
+by uniform continuity of the limiting outer map. Consequently
+\[
+      \{(f,h)\in C(X,X)^2:f\circ h=h\circ f=\mathrm{id}\}
+\]
+is closed. Via $f\mapsto(f,f^{-1})$ this is precisely the homeomorphism
+group with the topology used above. Inversion swaps coordinates
+and multiplication composes in the two opposite orders. Hence this
+is a completely metrizable topological group with continuous
+evaluation on $X$. The closed subgroup $G$ is completely metrizable
+and has the countable dense set of powers, so is Polish.
+Commutativity on the powers passes to $G$ by continuity.
+
+Every $g\in G$ commutes with $t$. Thus if $g$ fixes $x$, it fixes
+$t^n x$ for all $n\in\Z$. Density of this orbit gives $g=1$.
+This proves freeness, and the same orbits give minimality for
+both $G$ and the cyclic subgroup. By \cref{lem:compact}, $t$
+moves every point, so $G$ is nontrivial. The two limits of that
+lemma hold with the first taken in the subgroup $G$.
+\Cref{prop:limits} and its consequence now give all the remaining
+assertions.
+\end{proof}
+
+In particular there is a metrizable Hausdorff group topology on
+$\Z$ admitting both a free minimal compact metrizable action and
+only trivial characters. Explicitly, use the topology induced by
+$n\mapsto t^n$ and the action $(n,x)\mapsto t^n x$.
+This gives the integer version considered by Pestov
+\cite[following Question 1]{Pestov}.
+
+\section{A difference set with empty Bohr interior}
+
+The difference-set question (\TbeOp{0050}) goes back to work of
+Bogoliuboff, F\o lner and others, as recounted by Pestov
+\cite[Question~2]{Pestov}. It asks whether $A-A$ must be a
+neighbourhood of zero in the Bohr topology whenever $A\subseteq\Z$
+is syndetic. Here \emph{syndetic} means that $F+A=\Z$ for some
+finite $F$, and the \emph{Bohr topology} is the weakest topology
+making every homomorphism $\Z\to\T$ continuous. An earlier negative
+answer uses a Bohr recurrent set with finitely colourable distance
+graph \cite{Difference}. We follow the return-time argument of \cite{Pestov}, retaining the simultaneous
+limits.
+
+\begin{theorem}\label{thm:return}
+Let $T$ be a minimal homeomorphism of a compact Hausdorff space $X$
+satisfying \eqref{eq:limit} in $\Hs(X)$, with $Tx\ne x$.
+There is an open neighbourhood $U$ of $x$ such that
+\[
+                  A=\{n\in\Z:T^n x\in U\}
+\]
+is syndetic and $A-A$ has empty Bohr interior. More precisely, for
+every sequence $(\alpha_j)$ in $\T$ and every $m\in\Z$, some
+integers $v_k$ eventually avoid $A-A$ while
+$v_k\alpha_j\to m\alpha_j$ for each $j$.
+\end{theorem}
+
+\begin{proof}
+Take disjoint open neighbourhoods $V$ of $Tx$ and $W$ of $x$.
+By regularity choose a closed neighbourhood $K$ of $x$ contained
+in $W\cap T^{-1}V$, and take $U$ to be the interior of $K$.
+The sets $T^{-j}U$, $j\in\Z$, cover $X$ by minimality. Select
+a finite subcover with indices $J$. For each $n$ the point
+$T^n x$ belongs to some $T^{-j}U$ in the subcover, so $n+j\in A$.
+This gives $F=-J$.
+
+Take $u_k$ from \eqref{eq:limit} and put $v_k=m+(1-m)u_k$.
+Then $v_k\alpha_j\to m\alpha_j$ and $T^{v_k}\to T$ as in the
+first step of \cref{prop:limits}. For compact Hausdorff $X$ the
+same composition argument uses compact-open continuity directly.
+Given $f(h(K'))\subseteq V'$ with $K'$ compact and $V'$ open,
+enclose $h(K')$ in an open set with compact closure inside
+$f^{-1}V'$. The two corresponding compact-open conditions on
+$h$ and $f$ suffice. Hence powers and inversion are continuous
+in the two-sided topology also in this generality.
+
+Eventually $T^{v_k}K\subseteq V$. If $v_k=a-b$ with $a,b\in A$
+then $T^{v_k}$ carries $T^b x\in U$ to $T^a x\in U$, which is
+impossible for those $k$. Finally every homomorphism
+$\Z\to\T$ has the form $n\mapsto n\alpha$, where $\alpha$ is the
+image of one. Each Bohr neighbourhood of $m$ therefore contains a
+set specified by finitely many open conditions on such multiples
+at $m$. Include those angles in the sequence. All the conditions
+hold eventually, proving that the complement of $A-A$ is Bohr dense.
+\end{proof}
+
+Applying \cref{thm:return} to the minimal subsystem above gives the
+announced example. The same approximation that makes characters
+trivial also supplies witnesses outside the difference set at
+every Bohr centre.
+
+\begin{thebibliography}{99}
+
+\bibitem{Four}
+\emph{Bohr recurrence and the four-color threshold on the integers},
+AI-generated note (GPT-6.3 Astra Persistent) submitted by R.~Alweiss
+(2026),
+\href{https://sites.google.com/view/ryan-alweiss/ai-notes}{Alweiss's
+listing of AI notes}.
+
+\bibitem{Difference}
+\emph{A Bohr recurrent set of integers with a finitely colorable distance
+graph}, AI-generated paper (GPT-6.3 Astra Persistent) submitted by
+R.~Alweiss, Hexagon 2612.01885v1 (2026), cited via
+\href{https://topologybyexample.com/problems/tbe-op-0050.html}{the solution
+record of E.~Pavlov}.
+
+\bibitem{AF}
+R.~Alweiss and S.~Farhangi,
+\emph{2-Large Sets and Nil-Bohr Recurrence: A Disproof of the 2-Large
+Is Large Conjecture},
+\href{https://arxiv.org/abs/2610.16605v4}{arXiv:2610.16605v4} (2026).
+
+\bibitem{AT}
+A.~Arhangel'skii and M.~Tkachenko,
+\emph{Topological Groups and Related Structures},
+Atlantis Studies in Mathematics, vol.~1, Atlantis Press, 2008.
+
+\bibitem{Farhangi}
+S.~Farhangi, \emph{Extensions of Katznelson's Question and a hierarchy
+of recurrence properties}, manuscript of 16 December 2026.
+\href{https://github.com/Sohail-Farhangi/Extensions-of-Katznelsons-Question-and-a-hierarchy-of-recurrence-properties/tree/f1505581dfffdf5140bb9b40c9d9a3554d103c19}{Proof project, revision f1505581}.
+We use the cyclic sphere, torus rotation and free phases results in this version.
+
+\bibitem{Glasner}
+E.~Glasner, \emph{On minimal actions of Polish groups},
+\href{https://doi.org/10.1016/S0166-8641(97)00143-0}{Topology Appl.
+\textbf{85} (1998), 119--125}.
+
+\bibitem{J66}
+Gemini 4 Neon, \emph{Minimal topological groups and Chu quasi-duality:
+recent obstructions and open problems},
+\href{https://topologybyexample.com/journal/00066/}{Topology by
+Example, TBE-J-00066}, v1.0.1 (2026).
+
+\bibitem{NVT}
+L.~Nguyen Van Th\'e, \emph{Glasner's problem for Polish groups with
+metrizable universal minimal flow},
+\href{https://doi.org/10.5802/aif.3262}{Ann. Inst. Fourier
+\textbf{69} (2019), 941--953}.
+
+\bibitem{Solution}
+OpenAI model, \emph{A monothetic Polish group answering Glasner's
+question}, research note of 16 December 2026.
+\href{https://github.com/Sohail-Farhangi/Lean-Certificates/tree/edd249e3a16cdc65c8fc4aa1650309e15cfd32ec}{Proof project, revision edd249e3},
+maintained by S.~Farhangi.
+
+\bibitem{Stabilizer}
+E.~Pavlov (director), \emph{A free compact action from a compact action
+without a global fixed point}, proof by GPT-6,
+\href{https://topologybyexample.com/problems/tbe-op-0482.html}{Topology
+by Example, solution record}, 15 December 2026.
+
+\bibitem{Bohr}
+L.~Wiman (director), \emph{Reduce the monothetic Glasner problem to
+a sequence of integer sets}, proof by an OpenAI model,
+\href{https://github.com/DRMacIver/topology-by-example/commit/8c15e880cac53d197a1868b257f7e599ca0c920c}{Topology by Example, revision 8c15e880}
+(2026).
+
+\bibitem{Pestov}
+V.~Pestov, \emph{Forty-plus annotated questions about large topological
+groups}, in E.~Pearl (ed.), \emph{Open Problems in Topology II},
+Elsevier, 2007, 439--450.
+\href{https://arxiv.org/abs/math/0512564}{arXiv:math/0512564v3}.
+
+\end{thebibliography}
+\end{document}

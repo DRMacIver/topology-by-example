@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.GammaJordan
 public import TopologyByExample.Theorems.GammaPairDominating
 public import TopologyByExample.Theorems.GammaPairFiniteSelection
 
@@ -17,31 +18,6 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public noncomputable section
 
 open Set Filter Function Topology
-
-namespace TopologyByExample.SelectionPrinciples
-
-/-- The Gerlits–Nagy property passes to a T₁ continuous image. -/
-theorem GerlitsNagy.of_continuous_surjective {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] [T1Space Y] (hx : GerlitsNagy X)
-    (f : X → Y) (hf : Continuous f) (hs : Surjective f) : GerlitsNagy Y := by
-  classical
-  apply selectionS1_of_omegaGamma
-  intro 𝒰 h𝒰
-  let V (U : 𝒰) : Set X := f ⁻¹' U.val
-  have ho (U : 𝒰) : IsOpen (V U) := (h𝒰.1.isOpen _ U.property).preimage hf
-  have hc : ∀ F : Finset X, ∃ U, (F : Set X) ⊆ V U := by
-    intro F
-    obtain ⟨U, hu, hF⟩ := h𝒰.2.finite_subset (F.image f)
-    exact ⟨⟨U, hu⟩, fun x h ↦ hF (Finset.mem_image_of_mem f h)⟩
-  obtain ⟨U, hU⟩ := (omegaGamma_of_selectionS1 hx).eventually_mem V ho hc
-  refine ⟨range (fun n ↦ (U n).val), range_subset_iff.mpr (fun n ↦ (U n).property),
-    range_mem_gammaCovers_of_eventually _ (fun n ↦ h𝒰.1.isOpen _ (U n).property)
-    (fun n hn ↦ h𝒰.1.not_univ (hn ▸ (U n).property)) ?_⟩
-  intro y
-  obtain ⟨x, rfl⟩ := hs y
-  exact hU x
-
-end TopologyByExample.SelectionPrinciples
 
 namespace TopologyByExample.GammaPair
 

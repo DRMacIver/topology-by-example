@@ -1,0 +1,259 @@
+rank,excluded_conjunction,outcome,assumptions,evidence,source
+1,k1-space k-menger ~sigma-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+2,k-menger countable-tightness ~sigma-compact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+3,k1-space k-menger ~markov-menger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+4,k1-space k-menger ~sigma-relatively-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+5,k-menger countable-tightness ~markov-menger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+6,k-menger countable-tightness ~sigma-relatively-compact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+7,k2-space k-menger ~sigma-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+8,torsion-free-fundamental-group fixed-point-property path-connected ~simply-connected,witness,,disc-face-space,https://github.com/DRMacIver/topology-by-example/pull/1230
+9,k-menger subparacompact ~strategically-k-rothberger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+10,k1-space k-rothberger ~sigma-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+11,k2-space k-menger ~markov-menger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+12,k2-space k-menger ~sigma-relatively-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+13,k-menger countably-paracompact ~strategically-k-rothberger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+14,k1-space semiregular pseudoradial ~k2-space,witness,,upper-ray-private,https://github.com/DRMacIver/topology-by-example/pull/1226
+15,cardinality-less-than-2-to-c k-lindelof countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+16,k-rothberger countable-tightness ~sigma-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+17,omega-lindelof pseudocompact countably-metacompact ~omega-menger,witness,,cofinite-baire,https://github.com/DRMacIver/topology-by-example/pull/1229
+18,omega-lindelof pseudocompact metacompact ~omega-menger,witness,,cofinite-baire,https://github.com/DRMacIver/topology-by-example/pull/1229
+19,torsion-free-fundamental-group fixed-point-property locally-path-connected ~simply-connected,witness,,disc-face-space,https://github.com/DRMacIver/topology-by-example/pull/1230
+20,k1-space k-rothberger ~markov-menger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+21,k1-space k-rothberger ~sigma-relatively-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+22,pseudoradial countable-tightness k2-space ~sequential,witness,diamond,ostaszewski-compactification,https://github.com/DRMacIver/topology-by-example/pull/1231
+23,torsion-free-fundamental-group fixed-point-property ~trivial-first-homology,witness,,fixed-point-pseudocircle,https://github.com/DRMacIver/topology-by-example/pull/1225
+24,normal countable-extent open-components ~strongly-collectionwise-normal,witness,,bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1233
+25,torsion-free-fundamental-group fixed-point-property ~abelian-fundamental-group,witness,,fixed-point-figure-eight,https://github.com/DRMacIver/topology-by-example/pull/1234
+26,countably-paracompact submetacompact ~metacompact,witness,,bing-example-h,https://github.com/DRMacIver/topology-by-example/pull/1235
+27,weight-at-most-c pseudoradial t0 countable-chain-condition ~cardinality-at-most-c,witness,,sierpinski-continuum-power,https://github.com/DRMacIver/topology-by-example/pull/1236
+28,cardinality-less-than-2-to-c strategically-menger countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+29,k1-space k-menger second-category nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+30,torsion-free-fundamental-group fixed-point-property injectively-path-connected ~simply-connected,witness,,disc-face-cylinder,https://github.com/DRMacIver/topology-by-example/pull/1240
+31,below-measurable density-at-most-c pseudoradial ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+32,h-space torsion-free-homology ~torsion-free-fundamental-group,witness,,point-plus-five-sheet-presentation,https://github.com/DRMacIver/topology-by-example/pull/1241
+33,k-rothberger countable-tightness ~markov-menger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+34,k-rothberger countable-tightness ~sigma-relatively-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+35,countably-metacompact meta-lindelof t1 ~metacompact,witness,,finite-colour-supports-isolated,https://github.com/DRMacIver/topology-by-example/pull/1266
+36,cardinality-at-most-c k-lindelof countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+37,below-measurable pseudoradial countable-chain-condition ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+38,collectionwise-normal countable-extent open-components ~strongly-collectionwise-normal,witness,,cohen-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1247
+39,weight-at-most-c pseudoradial t0 countable-tightness ~cardinality-at-most-c,witness,,branch-complements,https://github.com/DRMacIver/topology-by-example/pull/1248
+40,closed-retracts unique-sequential-limits ~coherent,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+41,countably-metacompact meta-lindelof semiregular ~metacompact,witness,,bounded-prefixes-with-descents,https://github.com/DRMacIver/topology-by-example/pull/1336
+42,lindelof pseudocompact ~omega-lindelof,witness,,closed-extension-sorgenfrey-line,https://github.com/DRMacIver/topology-by-example/pull/1250
+43,k2-space k-rothberger ~sigma-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+44,locally-injectively-path-connected lc-one semi-hausdorff ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+45,locally-path-connected semi-hausdorff semiregular ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+46,t1 locally-path-connected semiregular ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+47,k-menger subparacompact ~k-rothberger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+48,cardinality-less-than-2-to-c countable-spread countable-pi-character ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+49,k-menger second-category countable-tightness nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+50,lindelof pseudocompact countably-metacompact t1 ~omega-menger,witness,,cofinite-baire,https://github.com/DRMacIver/topology-by-example/pull/1229
+51,lindelof pseudocompact metacompact t1 ~omega-menger,witness,,cofinite-baire,https://github.com/DRMacIver/topology-by-example/pull/1229
+52,pseudocompact countable-extent metacompact t1 ~omega-menger,witness,,cofinite-baire,https://github.com/DRMacIver/topology-by-example/pull/1229
+53,cardinality-less-than-2-to-c k-menger countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+54,density-at-most-c k-lindelof countable-spread countable-pi-character ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+55,cardinality-at-most-c strategically-menger countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+56,meta-lindelof subparacompact ~metacompact,witness,,height-supports,https://github.com/DRMacIver/topology-by-example/pull/1331
+57,normal countable-chain-condition open-components ~strongly-collectionwise-normal,witness,,iterated-bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1257
+58,closed-retracts semiregular ~coherent,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+59,connected countable-dense-homogeneous quasi-sober countable-homeomorphism-group ~t1,witness,,open-extension-large-rigid-tree,https://github.com/DRMacIver/topology-by-example/pull/1258
+60,fixed-point-property torsion-free-homology ~trivial-first-homology,witness,,fixed-point-pseudocircle,https://github.com/DRMacIver/topology-by-example/pull/1225
+61,semiregular pseudoradial countable-tightness ~k2-space,witness,,cocountable-axis,https://github.com/DRMacIver/topology-by-example/pull/1259
+62,k1-space closed-retracts semiregular ~kc-space,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+63,normal countable-extent countable-chain-condition ~strongly-collectionwise-normal,witness,,iterated-bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1257
+64,k-menger second-category countable-pi-character nowhere-locally-compact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+65,connected countable-dense-homogeneous quasi-sober countable-homeomorphism-group ~r0,witness,,open-extension-large-rigid-tree,https://github.com/DRMacIver/topology-by-example/pull/1258
+66,k2-space k-rothberger ~markov-menger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+67,k2-space k-rothberger ~sigma-relatively-compact,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+68,density-at-most-c strategically-menger countable-spread countable-pi-character ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+69,weight-at-most-c separable pseudoradial t0 ~cardinality-at-most-c,witness,,sierpinski-continuum-power,https://github.com/DRMacIver/topology-by-example/pull/1236
+70,cardinality-less-than-2-to-c rothberger countable-chain-condition ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+71,pseudocompact countable-extent metacompact ~omega-lindelof,witness,,cofinite-row-sorgenfrey-line,https://github.com/DRMacIver/topology-by-example/pull/1261
+72,k2-hausdorff well-filtered ~coherent,witness,,evaluation-glue,https://github.com/DRMacIver/topology-by-example/pull/1264
+73,closed-retracts well-filtered semiregular ~kc-space,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+74,k-menger countably-paracompact ~k-rothberger,witness,ch,sierpinski-density,https://github.com/DRMacIver/topology-by-example/pull/1265
+75,meta-lindelof k1-space countably-metacompact ~submetacompact,witness,,finite-colour-supports,https://github.com/DRMacIver/topology-by-example/pull/1266
+76,pseudocompact countably-paracompact t1 ~countable-extent,witness,,cofinite-spines,https://github.com/DRMacIver/topology-by-example/pull/1267
+77,below-measurable countable-tightness countable-chain-condition ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+78,below-measurable density-at-most-c countable-tightness ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+79,semiregular pseudoradial countable-spread ~k2-space,witness,,cocountable-axis,https://github.com/DRMacIver/topology-by-example/pull/1259
+80,h-space fixed-point-property ~trivial-first-homology,witness,,unit-pseudocircle,https://github.com/DRMacIver/topology-by-example/pull/1270
+81,meta-lindelof submetacompact t1 ~metacompact,witness,,bounded-prefixes-with-descents,https://github.com/DRMacIver/topology-by-example/pull/1336
+82,collectionwise-normal countable-chain-condition ~strongly-collectionwise-normal,witness,,gap-space,https://github.com/DRMacIver/topology-by-example/pull/1271
+83,locally-injectively-path-connected lc t1 ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+84,k2-space k-menger second-category nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+85,cardinality-at-most-c countable-spread countable-pi-character ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+86,locally-injectively-path-connected semi-hausdorff unique-sequential-limits ~locally-arc-connected,witness,,rational-tails,https://github.com/DRMacIver/topology-by-example/pull/1272
+87,locally-path-connected semi-hausdorff unique-sequential-limits ~locally-arc-connected,witness,,rational-tails,https://github.com/DRMacIver/topology-by-example/pull/1272
+88,weakly-first-countable t1 open-components ~alpha-1,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+89,lc-one semi-hausdorff semiregular ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+90,lc-one t1 semiregular ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+91,cardinality-at-most-c k-menger countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+92,countably-paracompact subparacompact ~metacompact,witness,,bing-example-h,https://github.com/DRMacIver/topology-by-example/pull/1235
+93,normal countably-paracompact open-components ~strongly-collectionwise-normal,witness,,bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1233
+94,lc semi-hausdorff ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+95,weakly-first-countable t1 open-path-components ~alpha-1,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+96,cardinality-less-than-2-to-c countable-chain-condition semiregular ~weight-at-most-c,witness,,small-dense-cube,https://github.com/DRMacIver/topology-by-example/pull/1274
+97,scott menger ~hemicompact,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+98,scott menger ~markov-k-menger,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+99,h-space fixed-point-property path-connected ~simply-connected,witness,,moving-particles,https://github.com/DRMacIver/topology-by-example/pull/1347
+100,locally-injectively-path-connected semi-hausdorff semiregular ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+101,locally-injectively-path-connected t1 semiregular ~locally-arc-connected,witness,,attached-lines-cofinite-reals,https://github.com/DRMacIver/topology-by-example/pull/1251
+102,k1-space k-rothberger second-category nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+103,h-space connected ~abelian-fundamental-group,witness,,unit-presentation,https://github.com/DRMacIver/topology-by-example/pull/1277
+104,markov-menger k-menger pseudoradial ~sigma-compact,witness,diamond,coloured-ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1287
+105,sigma-relatively-compact k-menger pseudoradial ~sigma-compact,witness,diamond,coloured-ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1287
+106,meta-lindelof submetacompact semiregular ~metacompact,witness,,bounded-prefixes-with-descents,https://github.com/DRMacIver/topology-by-example/pull/1336
+107,cardinality-less-than-2-to-c k-lindelof hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+108,closed-retracts sober semiregular ~kc-space,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+109,closed-retracts semiregular pseudoradial ~kc-space,witness,,walled-two-ended-quadrant,https://github.com/DRMacIver/topology-by-example/pull/1288
+110,countably-metacompact meta-lindelof weakly-locally-compact ~metacompact,witness,,finite-colour-supports,https://github.com/DRMacIver/topology-by-example/pull/1266
+111,countably-metacompact para-lindelof ~metacompact,witness,,bounded-prefixes,https://github.com/DRMacIver/topology-by-example/pull/1289
+112,closed-retracts semiregular countable-tightness ~kc-space,witness,,walled-two-ended-quadrant,https://github.com/DRMacIver/topology-by-example/pull/1288
+113,submetacompact countably-paracompact ~meta-lindelof,witness,,bing-example-h,https://github.com/DRMacIver/topology-by-example/pull/1290
+114,k2-hausdorff sober ~coherent,witness,,evaluation-glue,https://github.com/DRMacIver/topology-by-example/pull/1264
+115,below-measurable separable ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+116,k1-space closed-retracts semiregular ~k3-space,witness,,attached-lines-cofinite-ladder,https://github.com/DRMacIver/topology-by-example/pull/1291
+117,density-at-most-c k-menger countable-spread countable-pi-character ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+118,markov-menger k-rothberger ~sigma-compact,witness,diamond,single-selection-fan,https://github.com/DRMacIver/topology-by-example/pull/1296
+119,sigma-relatively-compact k-rothberger ~sigma-compact,witness,diamond,single-selection-fan,https://github.com/DRMacIver/topology-by-example/pull/1296
+120,k-menger frechet-urysohn alpha-4 ~weakly-locally-compact,witness,diamond,tower-fan,https://github.com/DRMacIver/topology-by-example/pull/1298
+121,k1-space closed-retracts gdelta-points ~k3-space,witness,,filtered-translates,https://github.com/DRMacIver/topology-by-example/pull/1299
+122,cardinality-at-most-c rothberger countable-chain-condition ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+123,weakly-first-countable semi-hausdorff open-components ~first-countable,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+124,pseudocompact pseudonormal ~countable-extent,witness,,two-ended-spines,https://github.com/DRMacIver/topology-by-example/pull/1300
+125,k2-space closed-retracts pseudoradial ~k3-space,witness,,cofinite-ladder,https://github.com/DRMacIver/topology-by-example/pull/1291
+126,second-category alpha-4 sigma-compact nowhere-locally-compact,witness,,generic-tails,https://github.com/DRMacIver/topology-by-example/pull/1301
+127,lc-one k2-hausdorff ~locally-arc-connected,witness,,simple-tails,https://github.com/DRMacIver/topology-by-example/pull/1302
+128,pseudocompact countably-metacompact collectionwise-hausdorff ~countable-extent,witness,,two-ended-spines,https://github.com/DRMacIver/topology-by-example/pull/1300
+129,scott omega-menger ~hemicompact,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+130,scott omega-menger ~markov-k-menger,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+131,weakly-first-countable t1 locally-path-connected ~alpha-1,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+132,lc-one semi-hausdorff ~locally-injectively-path-connected,witness,,attached-lines-cofinite-origins,https://github.com/DRMacIver/topology-by-example/pull/1303
+133,weight-at-most-c pseudoradial t0 countable-spread ~cardinality-at-most-c,witness,,branch-complements,https://github.com/DRMacIver/topology-by-example/pull/1248
+134,pseudocompact countably-paracompact subparacompact ~countable-extent,witness,,two-ended-spines,https://github.com/DRMacIver/topology-by-example/pull/1300
+135,k1-space second-category sigma-compact nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+136,density-at-most-c countable-pi-character hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+137,weakly-first-countable semi-hausdorff open-path-components ~first-countable,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+138,k-menger semiregular second-category nowhere-locally-compact,witness,,cube-pairs,https://github.com/DRMacIver/topology-by-example/pull/1305
+139,weight-at-most-c sequential t0 ~cardinality-at-most-c,witness,,branch-complements,https://github.com/DRMacIver/topology-by-example/pull/1248
+140,cardinality-at-most-c k-lindelof hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+141,k-rothberger second-category countable-tightness nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+142,closed-retracts semiregular unique-sequential-limits ~kc-space,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+143,k2-space closed-retracts countable-tightness ~k3-space,witness,,cofinite-ladder,https://github.com/DRMacIver/topology-by-example/pull/1291
+144,k2-hausdorff closed-retracts ~coherent,witness,,marked-line,https://github.com/DRMacIver/topology-by-example/pull/1306
+145,meta-lindelof countably-paracompact ~submetacompact,witness,,compatible-colours,https://github.com/DRMacIver/topology-by-example/pull/1307
+146,k2-space well-filtered t1 ~k3-space,witness,ch,doubled-boundary,https://github.com/DRMacIver/topology-by-example/pull/1310
+147,unique-sequential-limits gdelta-points ~coherent,exclusion,ch,ch-unique-sequential-limits-gdelta-points-implies-coherent,https://github.com/DRMacIver/topology-by-example/pull/1341
+148,countably-paracompact meta-lindelof semiregular ~metacompact,witness,,odd-support-bing-h,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/odd-support-bing-h
+149,cardinality-less-than-2-to-c strategically-menger hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+150,locally-injectively-path-connected semi-hausdorff k2-hausdorff ~locally-arc-connected,witness,,rational-tails,https://github.com/DRMacIver/topology-by-example/pull/1272
+151,locally-path-connected semi-hausdorff k2-hausdorff ~locally-arc-connected,witness,,rational-tails,https://github.com/DRMacIver/topology-by-example/pull/1272
+152,lc-one semi-hausdorff unique-sequential-limits ~locally-arc-connected,witness,,attached-lines-simple-tails,https://github.com/DRMacIver/topology-by-example/pull/1311
+153,closed-retracts unique-sequential-limits gdelta-points ~kc-space,witness,,marked-line-square,https://github.com/DRMacIver/topology-by-example/pull/1312
+154,h-space fixed-point-property locally-path-connected ~simply-connected,witness,,moving-particles,https://github.com/DRMacIver/topology-by-example/pull/1347
+155,torsion-free-fundamental-group fixed-point-property arc-connected ~simply-connected,witness,,higman-cross-complex-projective-plane-oscillating-wedge,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/higman-cross-complex-projective-plane-oscillating-wedge
+156,k2-space closed-retracts semiregular ~kc-space,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+157,normal countably-paracompact open-components ~collectionwise-normal,witness,,bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1233
+158,cardinality-less-than-2-to-c rothberger countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+159,k-menger gdelta-points ~hemicompact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+160,well-filtered semiregular unique-sequential-limits ~coherent,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+161,markov-menger countably-metacompact k-menger ~sigma-compact,witness,diamond,prefix-tips,https://github.com/DRMacIver/topology-by-example/pull/1321
+162,markov-menger metacompact k-menger ~sigma-compact,witness,diamond,prefix-tips,https://github.com/DRMacIver/topology-by-example/pull/1321
+163,k-menger gdelta-points ~markov-k-menger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+164,countably-paracompact meta-lindelof t1 ~metacompact,witness,,compatible-colours,https://github.com/DRMacIver/topology-by-example/pull/1307
+165,weakly-first-countable semi-hausdorff locally-path-connected ~first-countable,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+166,scott strategically-menger ~hemicompact,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+167,scott strategically-menger ~markov-k-menger,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+168,countably-paracompact para-lindelof ~paracompact,witness,,bounded-prefixes,https://github.com/DRMacIver/topology-by-example/pull/1289
+169,below-measurable density-at-most-c countable-spread ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+170,below-measurable density-at-most-c radial ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+171,weakly-first-countable t1 open-components ~alpha-2,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+172,scott menger ~sigma-compact,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+173,countable-spread semiregular ~weight-at-most-c,witness,ch,wide-lindelof,https://github.com/DRMacIver/topology-by-example/pull/1326
+174,k-rothberger second-category countable-pi-character nowhere-locally-compact,witness,,absolute-pairs,https://github.com/DRMacIver/topology-by-example/pull/1314
+175,k2-hausdorff countable-tightness ~coherent,witness,diamond,ostaszewski-evaluation,https://github.com/DRMacIver/topology-by-example/pull/1322
+176,shrinking open-components ~strongly-collectionwise-normal,witness,,bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1233
+177,weakly-first-countable semi-hausdorff ~alpha-1,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+178,weakly-first-countable t1 open-path-components ~alpha-2,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+179,weight-at-most-c radial t0 countable-chain-condition ~cardinality-at-most-c,witness,,branch-complements,https://github.com/DRMacIver/topology-by-example/pull/1248
+180,collectionwise-normal countable-spread ~strongly-collectionwise-normal,witness,,descending-limits,https://github.com/DRMacIver/topology-by-example/pull/1315
+181,normal countable-spread ~strongly-collectionwise-normal,witness,,descending-limits,https://github.com/DRMacIver/topology-by-example/pull/1315
+182,countably-metacompact meta-lindelof locally-relatively-compact ~metacompact,witness,,compact-support-levels,https://github.com/DRMacIver/topology-by-example/pull/1327
+183,core-compact k-menger ~markov-k-menger,witness,,cylinder-heights,https://github.com/DRMacIver/topology-by-example/pull/1342
+184,k-menger second-category sigma-compact nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+185,pseudocompact submetacompact collectionwise-hausdorff ~countable-extent,witness,,two-ended-spines,https://github.com/DRMacIver/topology-by-example/pull/1300
+186,below-measurable radial countable-chain-condition ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+187,weight-at-most-c pseudoradial t1 countable-chain-condition ~cardinality-at-most-c,witness,,branch-complements,https://github.com/DRMacIver/topology-by-example/pull/1248
+188,h-space fixed-point-property injectively-path-connected ~simply-connected,witness,,moving-particles-cylinder,https://github.com/DRMacIver/topology-by-example/pull/1348
+189,k-menger gdelta-points ~strategically-k-rothberger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+190,k1-space closed-retracts gdelta-points ~k2-space,witness,,filtered-translates,https://github.com/DRMacIver/topology-by-example/pull/1299
+191,meta-lindelof countably-metacompact t1 ~submetacompact,witness,,finite-colour-supports-isolated,https://github.com/DRMacIver/topology-by-example/pull/1266
+192,gdelta-points k-lindelof ~weight-at-most-c,witness,,duplicate-fan,https://github.com/DRMacIver/topology-by-example/pull/1328
+193,cardinality-at-most-c strategically-menger hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+194,lc t1 ~locally-injectively-path-connected,witness,,attached-lines-cofinite-origins,https://github.com/DRMacIver/topology-by-example/pull/1303
+195,locally-injectively-path-connected weak-hausdorff ~locally-arc-connected,exclusion,,locally-path-connected-weak-hausdorff-implies-locally-arc-connected,https://github.com/DRMacIver/topology-by-example/pull/1316
+196,locally-path-connected weak-hausdorff ~locally-arc-connected,exclusion,,locally-path-connected-weak-hausdorff-implies-locally-arc-connected,https://github.com/DRMacIver/topology-by-example/pull/1316
+197,k1-space closed-retracts semiregular ~k2-space,witness,,attached-lines-ultrafilter-ladder,https://github.com/DRMacIver/topology-by-example/pull/1291
+198,para-lindelof t1 semiregular ~metacompact,witness,,private-sequences,https://github.com/DRMacIver/topology-by-example/pull/1329
+199,cardinality-less-than-2-to-c countable-pi-character hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+200,core-compact semiregular ~weakly-locally-compact,witness,,isolated-hofmann-lawson-duplicates,https://github.com/DRMacIver/topology-by-example/pull/1330
+201,k2-space k-rothberger second-category nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+202,cardinality-less-than-2-to-c k-menger hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+203,strategically-menger gdelta-points ~markov-menger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+204,strategically-menger gdelta-points ~sigma-relatively-compact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+205,coherent closed-retracts gdelta-points ~kc-space,witness,,filtered-translates,https://github.com/DRMacIver/topology-by-example/pull/1299
+206,k2-space sober r0 ~k3-space,witness,ch,doubled-boundary,https://github.com/DRMacIver/topology-by-example/pull/1310
+207,k2-space sober t1 ~k3-space,witness,ch,doubled-boundary,https://github.com/DRMacIver/topology-by-example/pull/1310
+208,below-measurable pseudoradial countable-spread ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+209,meta-lindelof submetacompact weakly-locally-compact ~metacompact,witness,,compact-support-levels,https://github.com/DRMacIver/topology-by-example/pull/1327
+210,closed-retracts semiregular gdelta-points ~kc-space,witness,,walled-two-ended-quadrant,https://github.com/DRMacIver/topology-by-example/pull/1288
+211,k1-space semiregular unique-sequential-limits ~coherent,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+212,h-space fixed-point-property ~torsion-free-fundamental-group,witness,,unit-presentation,https://github.com/DRMacIver/topology-by-example/pull/1277
+213,semiregular unique-sequential-limits pseudoradial ~kc-space,witness,,cocountable-axis,https://github.com/DRMacIver/topology-by-example/pull/1259
+214,k-menger gdelta-points ~sigma-compact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+215,sober semiregular unique-sequential-limits ~coherent,witness,,sequence-cone,https://github.com/DRMacIver/topology-by-example/pull/1249
+216,weak-hausdorff closed-retracts ~kc-space,witness,,marked-line,https://github.com/DRMacIver/topology-by-example/pull/1306
+217,cardinality-at-most-c countable-chain-condition semiregular ~weight-at-most-c,witness,,small-dense-cube,https://github.com/DRMacIver/topology-by-example/pull/1274
+218,density-at-most-c pseudoradial unique-sequential-limits countable-chain-condition ~cardinality-at-most-c,witness,,many-cocountable-limits,https://github.com/DRMacIver/topology-by-example/pull/1317
+219,k2-hausdorff closed-retracts gdelta-points ~kc-space,witness,,marked-line-square,https://github.com/DRMacIver/topology-by-example/pull/1312
+220,abelian-fundamental-group fixed-point-property path-connected torsion-free-homology ~simply-connected,witness,,disc-face-space,https://github.com/DRMacIver/topology-by-example/pull/1319
+221,scott rothberger ~hemicompact,witness,diamond,scott-ladder,https://github.com/DRMacIver/topology-by-example/pull/1276
+222,scott rothberger ~markov-k-menger,witness,diamond,scott-ladder,https://github.com/DRMacIver/topology-by-example/pull/1276
+223,scott menger ~markov-menger,witness,diamond,scott-ladder,https://github.com/DRMacIver/topology-by-example/pull/1276
+224,countably-metacompact meta-lindelof sigma-locally-finite-network ~metacompact,witness,,height-supports,https://github.com/DRMacIver/topology-by-example/pull/1331
+225,countably-paracompact submetacompact locally-relatively-compact ~paracompact,witness,martins-axiom-sigma-centred ~ch,mrowka-qset,https://github.com/DRMacIver/topology-by-example/pull/1333
+226,countably-paracompact submetacompact locally-relatively-compact ~strongly-paracompact,witness,martins-axiom-sigma-centred ~ch,mrowka-qset,https://github.com/DRMacIver/topology-by-example/pull/1333
+227,countably-paracompact submetacompact weakly-locally-compact ~paracompact,witness,martins-axiom-sigma-centred ~ch,mrowka-qset,https://github.com/DRMacIver/topology-by-example/pull/1333
+228,countably-paracompact submetacompact weakly-locally-compact ~strongly-paracompact,witness,martins-axiom-sigma-centred ~ch,mrowka-qset,https://github.com/DRMacIver/topology-by-example/pull/1333
+229,k-menger k3-space ~strategically-k-rothberger,witness,diamond,ladder-fan,https://github.com/DRMacIver/topology-by-example/pull/1223
+230,lc unique-sequential-limits ~locally-arc-connected,witness,,simple-tails,https://github.com/DRMacIver/topology-by-example/pull/1334
+231,locally-path-connected semi-hausdorff semiregular ~locally-injectively-path-connected,witness,,attached-lines-cofinite-origins,https://github.com/DRMacIver/topology-by-example/pull/1303
+232,t1 locally-path-connected semiregular ~locally-injectively-path-connected,witness,,attached-lines-cofinite-origins,https://github.com/DRMacIver/topology-by-example/pull/1303
+233,second-category countable-tightness sigma-compact nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+234,cardinality-at-most-c rothberger countable-spread ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+235,k-menger core-compact alpha-4 ~weakly-locally-compact,witness,,ultra-heights,https://github.com/DRMacIver/topology-by-example/pull/1335
+236,scott omega-menger ~sigma-compact,witness,,scott-tower,https://github.com/DRMacIver/topology-by-example/pull/1313
+237,weakly-first-countable frechet-urysohn t1 ~alpha-1,witness,,split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+238,pseudocompact para-lindelof t1 ~countable-extent,witness,,cofinite-spines,https://github.com/DRMacIver/topology-by-example/pull/1267
+239,weakly-first-countable t1 locally-path-connected ~alpha-2,witness,,attached-lines-split-line-fan,https://github.com/DRMacIver/topology-by-example/pull/1273
+240,para-lindelof submetacompact ~metacompact,witness,,bounded-prefixes-with-descents,https://github.com/DRMacIver/topology-by-example/pull/1336
+241,pseudocompact collectionwise-hausdorff closed-discrete-continuum,witness,,two-ended-spines,https://github.com/DRMacIver/topology-by-example/pull/1300
+242,k2-hausdorff pseudoradial ~coherent,witness,diamond,ostaszewski-evaluation,https://github.com/DRMacIver/topology-by-example/pull/1322
+243,k-menger second-category sequential nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+244,k2-space second-category sigma-compact nowhere-locally-compact,witness,,generic-rows,https://github.com/DRMacIver/topology-by-example/pull/1239
+245,gdelta-points countable-extent countable-pi-character ~weight-at-most-c,witness,,duplicate-fan,https://github.com/DRMacIver/topology-by-example/pull/1328
+246,k-menger gdelta-points ~markov-menger,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+247,k-menger gdelta-points ~sigma-relatively-compact,witness,,countable-closure-interval,https://github.com/DRMacIver/topology-by-example/pull/1260
+248,gdelta-points strategically-menger ~weight-at-most-c,witness,,duplicate-fan,https://github.com/DRMacIver/topology-by-example/pull/1328
+249,weight-at-most-c pseudoradial t1 countable-tightness ~cardinality-at-most-c,witness,,branch-complements,https://github.com/DRMacIver/topology-by-example/pull/1248
+250,closed-retracts sequential ~k3-space,witness,,cofinite-ladder,https://github.com/DRMacIver/topology-by-example/pull/1291
+251,shrinking open-components ~collectionwise-normal,witness,,bing-cone-indiscrete-pair,https://github.com/DRMacIver/topology-by-example/pull/1233
+252,cardinality-at-most-c k-menger hereditarily-lindelof ~weight-at-most-c,witness,,wide-branch-tree,https://github.com/DRMacIver/topology-by-example/pull/1246
+253,locally-injectively-path-connected semiregular unique-sequential-limits ~locally-arc-connected,witness,,attached-lines-simple-tails,https://github.com/DRMacIver/topology-by-example/pull/1311
+254,locally-path-connected semiregular unique-sequential-limits ~locally-arc-connected,witness,,attached-lines-simple-tails,https://github.com/DRMacIver/topology-by-example/pull/1311
+255,below-measurable density-at-most-c sequential ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+256,below-measurable sequential countable-chain-condition ~cardinality-at-most-2-to-c,witness,,cofinite-double-power-set-reals,https://github.com/DRMacIver/topology-by-example/tree/844b076b1704a51521ffd9caf7c215a070125c0e/content/spaces/cofinite-double-power-set-reals
+257,k1-space k-menger core-compact ~weakly-locally-compact,witness,diamond,escaping-strip,https://github.com/DRMacIver/topology-by-example/pull/1346
+258,sigma-locally-finite-network countably-metacompact ~submetacompact,witness,martins-axiom-sigma-centred ~ch,q-set-centres,https://github.com/DRMacIver/topology-by-example/pull/1338
