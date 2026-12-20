@@ -10,7 +10,7 @@ Each of the [three conditions for openness](index.md) prescribes
 a convergence. The sequence of triples at depth zero for $y$ converges
 to $y$. For finite $\mathcal F$, the constant sequence at any point of
 $\bigcap\mathcal F$ converges to $(i,d,\mathcal F)$. Finally, the
-triples for the initial segments of a nonempty well-ordered family
+triples for the initial segments of an infinite family in a well-ordering of least order type
 converge to the triple for the whole family one level above them.
 
 If the complement of $A$ failed any condition, one of these sequences
