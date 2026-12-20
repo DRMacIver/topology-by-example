@@ -24862,7 +24862,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 10.1, Sec. 10, p. 16 (also pearl-2007-open-problems-ii, Ch. 9, Problem 10.1, p. 102)",
       "axioms_or_forcing_note": "Consistent counterexamples exist (e.g. under CH or b = d); ZFC existence is open.",
-      "status_notes": "Open in ZFC; conditional counterexamples exist using special sets of reals, while whether o-boundedness is consistently productive for groups remains open.",
+      "status_notes": "Under CH the subgroup from TBE-OP-2447 is o-bounded and its square fails to be o-bounded. Whether o-boundedness can consistently be productive for Hausdorff groups remains open.",
       "rank": 774,
       "id": "TBE-OP-0774"
     },
@@ -88037,8 +88037,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 10.2, Sec. 10, p. 16 (also pearl-2007-open-problems-ii, Ch. 9, Problem 10.2, p. 103)",
-      "axioms_or_forcing_note": "Even separating the two properties under CH is open (Tsaban Problem 10.2).",
-      "status_notes": "Open; Tsaban notes that it is even open whether CH produces a separating separable metrizable group.",
+      "axioms_or_forcing_note": "CH gives a separating group. The question asks for a model in which the two properties coincide.",
+      "status_notes": "Under CH the subgroup from TBE-OP-2447 is o-bounded, but its square is not. A Scheepers bound on the group would give an o-bound on the square by covering both coordinates simultaneously. It remains to obtain a model in which the two properties coincide for all separable metrizable groups.",
       "rank": 3030,
       "id": "TBE-OP-3030"
     },
@@ -133573,7 +133573,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G16, p. 32",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G16, p. 32; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "This is the same existence question as TBE-OP-2933. In both formulations the continuum is nondegenerate and the homeomorphism must fix a nonempty open set pointwise.",
       "rank": 4659,
       "id": "TBE-OP-4684"
     },
