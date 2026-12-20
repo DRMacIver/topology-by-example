@@ -1,57 +1,19 @@
-Arrange two rows of finite chains. Each row begins with a singleton,
-then a two-point chain, then a three-point chain, and so on. Give
-each chain the topology in which the open sets are the upper sets.
-Keep the chains separate, except that at the end of the first row
-we add a point $\infty$. A set in this row containing $\infty$ is
-open exactly when it meets each chain in an open set and misses only
-finitely many points.
+Given two topological spaces $X$ and $Y$, how is the homeomorphism group $\mathrm{H}(X \sqcup Y)$ of their disjoint topological sum determined by the summand groups $\mathrm{H}(X)$ and $\mathrm{H}(Y)$? Because homeomorphisms of $X \sqcup Y$ need not preserve the two summands, the answer depends delicately on how clopen pieces of $X$ and $Y$ can be matched with one another.
 
-Each row is rigid, meaning that its only self-homeomorphism is the
-identity. In any one chain every nonempty open set contains the
-largest point, so the chain is connected. In the second row the
-chains are the components, each recognisable by its size. The open
-sets recover the order, and a finite linear order has no symmetries
-other than the identity. In the first row we can recognise $\infty$
-as the only point with no finite open neighbourhood. Remove it and
-the same argument applies.
+A pair of closely related spaces illustrates the range of behaviour. Take a sequence of finite chains $C_n = \{0, \dots, n\}$ ($n \in \mathbb{N}$), each equipped with the topology of upper sets, and form their topological sum $Y = \bigsqcup_{n \in \mathbb{N}} C_n$. Let $X = Y^+$ be obtained by adjoining a single point $\infty$ whose open neighbourhoods meet each chain in an open set and miss only finitely many points. Both $X$ and $Y$ are rigid—their only self-homeomorphism is the identity—yet their sum $X \sqcup Y$ admits a countably infinite discrete homeomorphism group consisting of all simultaneous exchanges of finitely many matching chains. By contrast, replacing every chain $C_n$ by a single point produces a convergent sequence $L$ and a countable discrete space $R$ whose individual homeomorphism groups are compact-open topological groups, while inversion fails to be continuous in the compact-open topology on $\mathrm{H}(L \sqcup R)$—recovering [Robert Israel's MathOverflow example](https://mathoverflow.net/a/58725) and answering the *Topology by Example* question TBE-OP-4940 negatively.
 
-Put the rows together. We can now exchange a chain with its twin in
-the other row. Can a homeomorphism take a point to a third destination?
+### Main results
 
-## How far can a point move?
+Working without separation axioms on the underlying spaces, we establish five main results on homeomorphism groups of topological sums:
 
-Suppose a homeomorphism $h$ sends $x$ from the first row to the
-second. Could $h$ send a point $w$ of the first row to $x$?
-Look at the points which, like $w$, stay in that row for
-one step and leave on the next. They form a clopen set $T$, a
-set both closed and open. Its image $h(T)$ is disjoint from it, since points
-of $h(T)$ leave on the very first step. Exchanging $T$ with $h(T)$
-would move $w$ within the first row, contradicting rigidity.
+1. **Commutativity criterion via clopen matches.** Say that $x \in X$ and $y \in Y$ *match* if there is a homeomorphism between clopen neighbourhoods of $x$ in $X$ and $y$ in $Y$ sending $x$ to $y$. Then $\mathrm{H}(X \sqcup Y)$ is abelian if and only if $\mathrm{H}(X)$ and $\mathrm{H}(Y)$ are abelian and, whenever $x \in X$ and $y \in Y$ match, every element of $\mathrm{H}(X)$ fixes $x$ and every element of $\mathrm{H}(Y)$ fixes $y$. In this case every orbit meeting both summands consists of exactly two points, and the square of every homeomorphism preserves both summands. As a corollary, for a totally separated space $W$, $\mathrm{H}(W)$ is abelian if and only if every orbit has at most two points (in which case every element is an involution and the compact-open topology is a group topology).
+2. **Clopen ideals for rigid summands.** When $\mathrm{H}(X \sqcup Y)$ is abelian, the family $\mathcal{I}$ of clopen subsets of $X$ homeomorphic to clopen subsets of $Y$ forms an ideal in the Boolean algebra of clopen subsets of $X$, and the crossing-support map $h \mapsto X \cap h^{-1}(Y)$ is a surjective group homomorphism onto $(\mathcal{I}, \triangle)$ whose kernel is the summand-preserving stabilizer $K \cong \mathrm{H}(X) \times \mathrm{H}(Y)$. For rigid summands $X$ and $Y$, this gives an isomorphism $\mathrm{H}(X \sqcup Y) \cong (\mathcal{I}, \triangle)$, which is discrete in the compact-open topology whenever $X$ is compact.
+3. **Traces, return times, and orbit localization.** Recording the trace $h^{-1}(X)$ of each $h \in \mathrm{H}(X \sqcup Y)$ shows that finiteness and countability of $\mathrm{H}(X \sqcup Y)$ are equivalent to the corresponding property for $\mathrm{H}(X)$, $\mathrm{H}(Y)$, and the set of realized traces, while $\mathrm{H}(X \sqcup Y)$ is torsion if and only if $\mathrm{H}(X)$ and $\mathrm{H}(Y)$ are torsion and $X$ has a return time ($h^n(X) = X$ for some $n > 0$) under every $h$. Whenever a homeomorphism $h$ of a space $W$ has a positive power preserving a clopen set $A$ and sends $x \in A$ to $hx \in A$, there is a homeomorphism of $W$ fixing $W \setminus A$ pointwise and sending $x$ to $hx$. Consequently, under return times (and in particular when $\mathrm{H}(X \sqcup Y)$ is torsion or abelian), the orbits of $\mathrm{H}(X)$ are precisely the intersections of $\mathrm{H}(X \sqcup Y)$-orbits with $X$.
+4. **Compact-open group topology and connected summands.** If either $\mathrm{H}(X \sqcup Y)$ is abelian or both summands have only finitely many clopen sets, then the compact-open topology is a group topology on $\mathrm{H}(X \sqcup Y)$ if and only if it is one on both $\mathrm{H}(X)$ and $\mathrm{H}(Y)$. Moreover, if one summand is connected (meaning it has no nonempty proper clopen subset), then $K$ has at most two double cosets in $\mathrm{H}(X \sqcup Y)$, and all five properties—finiteness, countability, torsion, having finitely many orbits, and continuity of the compact-open group operations—hold for $\mathrm{H}(X \sqcup Y)$ if and only if they hold for both $\mathrm{H}(X)$ and $\mathrm{H}(Y)$.
+5. **Cofinite extensions and chain swaps.** For any infinite rigid space $Y$ covered by finite clopen sets, its cofinite extension $Y^+$ is compact and rigid, and $\mathrm{H}(Y^+ \sqcup Y)$ is discrete in the compact-open topology and isomorphic to the group of finite clopen subsets of $Y$ under symmetric difference. Taking $Y = \bigsqcup_{n \in \mathbb{N}} C_n$ produces a compact rigid space $X$ and a noncompact rigid space $Y$ whose sum has a countably infinite discrete homeomorphism group, contrasting with Israel's shift counterexample on the singleton version $L \sqcup R$ (TBE-OP-4940).
 
-The argument works for either row and also for $h^{-1}$. Thus
-$h^2$ preserves the two rows. On each row the set of points that stay
-in it for one step is invariant and clopen. We can keep $h$ there and fix
-the rest of the row. Rigidity forces $h$ to fix every point that
-stays in its row. Thus two distinct points in the same row can
-never belong to one orbit. Every point with a twin has exactly
-two possible destinations. That leaves $\infty$ fixed.
+### How the proof works
 
-## Which exchanges can happen together?
-
-A whole chain must go together by connectedness. Since $\infty$
-is fixed, the inverse image of the first row contains a neighbourhood
-of $\infty$. Only finitely many chains can cross. Conversely each
-exchange is a homeomorphism, so any finite choice works.
-Composing two choices exchanges precisely the
-chains chosen once.
-
-What if the rows have symmetries of their own? Suppose these
-commute within each row. The paper shows that all symmetries of
-the sum commute exactly when each homeomorphism between clopen
-parts of opposite rows pairs points fixed by all the symmetries
-of their respective rows.
-
-For our two rows the compact-open topology on the group is discrete.
-Replace all the chains by singletons and the same arrangement
-gives [Robert Israel’s example](https://mathoverflow.net/a/58725)
-of discontinuous inversion.
+1. **Clopen transpositions force two-step returns.** Given a clopen partition $W = A \sqcup (W \setminus A)$ whose stabilizer $K_A$ fixes every point of every orbit crossing the partition, suppose a homeomorphism $h$ moves some point $z$ from side $B$ to $hz \in B$ and then to $h^2 z \notin B$. The clopen neighbourhood $T = B \cap h^{-1}(B) \cap h^{-2}(W \setminus B)$ of $z$ is disjoint from $h(T) \subseteq B$; swapping $T$ and $h(T)$ via $h$ and $h^{-1}$ produces an element of $K_A$ moving $z$, a contradiction. Thus $h^2 \in K_A$, the set $D_h = \{w : hw \text{ lies on the same side as } w\}$ is clopen and $h$-invariant, and patching $h$ on $D_h$ with the identity outside produces $p(h) \in K_A$ matching $h$ on all side-preserving moves.
+2. **Localizing moves under return times.** If $h^n(A) = A$ and $x, hx \in A$, either the forward orbit of $x$ stays inside $A$ forever—in which case $\bigcap_{i=0}^{n-1} h^{-i}(A)$ is a clopen $h$-invariant subset of $A$ containing $x$, allowing us to restrict $h$ there and fix its complement—or some iterate leaves $A$ at a first step $h^i x \in A$, $h^{i+1} x \notin A$, in which case $P = h^{-i}(A)$ separates $x$ from $hx$ and a clopen transposition of $(A \cap P) \cap h^{-1}(A \setminus P)$ realizes $x \mapsto hx$ inside $A$.
+3. **Controlling compact-open convergence.** Because left and right translations are homeomorphisms of $\mathrm{H}(W)$ in the compact-open topology, continuity of composition and inversion reduces to checking nets $f_i, g_i \to \mathrm{id}$. When both summands have finitely many clopen sets (or one summand is connected), every net tending to $\mathrm{id}$ eventually enters $K$; when $\mathrm{H}(X \sqcup Y)$ is abelian, the modified nets $p(f_i), p(g_i) \in K$ agree with $f_i, g_i$ and their products and inverses on any fixed compact set $C$ once both maps preserve the summands on $C$.

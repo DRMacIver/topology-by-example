@@ -1,43 +1,20 @@
-Take a circle with two distinct points $0$ and $1$. Attach an interval
-at each, ending in leaves $2$ and $3$ respectively. Choose two of the
-four vertices as marks. Keep all open sets missing the marks. An open
-set meeting a mark survives only if its complement in the whole graph
-is countable.
+Take a finite multigraph $G = (V, E)$, form its usual topological realization $|G|$, and mark a subset $M \subseteq V$ of its vertices. Coarsen the topology on $|G|$ by keeping all ordinary open sets disjoint from $M$, while retaining an open set meeting $M$ only if its complement in $|G|$ is countable. The resulting space $|G|[M]$ has the exact same compact subsets and the exact same continuous maps from compact Hausdorff spaces as $|G|$, yet its self-maps and fixed-point behaviour depend delicately on which vertices are marked.
 
-Suppose the marks are $0$ and $2$, the ends of the same pendant edge.
-A continuous map with no fixed points would have to interchange the
-marks. Indeed, if a mark landed at an unmarked point, its fibre
-would contain all but countably many points. The map is continuous
-for the ordinary topology as well, so the fibre would be closed in
-that topology. Only the whole graph is closed with countable complement.
+A concrete four-vertex example illustrates how sharply the placement of the marks governs fixed points. Start with a circle formed by two parallel edges between vertices $0$ and $1$, and attach two pendant edges ending at leaves $2$ (attached at $0$) and $3$ (attached at $1$). Marking any two vertices produces a compact connected space of covering dimension $2$ with the same compact-Hausdorff test maps. Yet as the two marks move across the four vertices, all three logically possible combinations of the fixed-point property (for all continuous self-maps) and the homeomorphism fixed-point property (for self-homeomorphisms) appear: marking $\{0, 2\}$ forces every continuous self-map to fix a point; marking $\{0, 3\}$ preserves the homeomorphism fixed-point property while admitting a fixed-point-free continuous self-map; and marking $\{0, 1\}$ admits a fixed-point-free self-homeomorphism.
 
-Could a map interchanging the ends of the pendant edge move every
-point of the edge? It has the whole graph to move through, and could
-leave the edge and come back any number of times. Follow its image
-and move a cut along the edge at the same time. The image starts
-on the leaf side of the cut and finishes on the other side. The
-sets of times spent on the two closed sides are closed and cover
-the interval. At a time belonging to both, the moving image meets
-the cut. That is a fixed point.
+### Main results
 
-Now mark $0$ and $3$. Every homeomorphism still fixes a point. It must
-preserve the marks and can distinguish a branch vertex from a leaf
-in the ordinary topology. But a continuous map can exchange the
-marks and move every point. Send the vertices $0,1,2,3$ respectively
-to $3,0,3,0$. Map each of the two arcs of the circle onto a path from
-$3$ to $1$ along the pendant edge, then from $1$ to $0$ along
-the other arc. On each pendant edge go out and back along another
-edge incident to the common image of its endpoints. This keeps
-the fibres finite.
+Extending the marked-coarsening framework of [TBE-J-00096](https://topologybyexample.com/journal/00096/) from disjoint unions of circles to arbitrary finite multigraphs, we obtain four main results:
 
-Finally mark $0$ and $1$. Exchange these vertices and exchange
-the leaves. Interchanging the two arcs as well gives a homeomorphism
-without a fixed point.
+1. **Avoiding-walk criterion for vertex-map extensions.** When $G$ has no isolated vertices and every vertex is marked, a map $f : V \to V$ extends to a continuous fixed-point-free self-map of $|G|[V]$ if and only if $f(x) \neq x$ for every $x \in V$ and, for every edge $e \in E$, the image endpoints $f(a_e)$ and $f(b_e)$ lie in the same connected component of $G \smallsetminus e$. Whenever these conditions hold, a single finite-fibre extension is simultaneously continuous on $|G|[M]$ for every marking $M \subseteq V$ satisfying $f(M) \subseteq M$.
+2. **Trees modulo loops.** For any nonempty finite multigraph $G$ without isolated vertices, the fully marked space $|G|[V]$ has the fixed-point property if and only if deleting all loops from $G$ leaves a tree (a connected graph in which every edge is a bridge). In addition, for any graph without isolated vertices, merely marking the two endpoints of a single bridge already forces the fixed-point property.
+3. **Combinatorial recognition of homeomorphisms.** Whenever $G$ has at least one edge and every vertex of degree $0$ or $2$ is marked, homeomorphisms between marked realizations correspond bijectively (up to a free choice of orientation on each loop) to isomorphisms of marked multigraphs. Consequently, $|G|[M]$ has the homeomorphism fixed-point property if and only if every automorphism of $(G, M)$ fixes a vertex or maps some edge to itself.
+4. **Fixed-point trichotomy at constant dimension.** On the four-vertex circle with two pendant leaves, the three two-vertex markings $\{0, 2\}$, $\{0, 3\}$, and $\{0, 1\}$ produce compact connected spaces of covering dimension $2$ sharing the same continuous maps from all compact Hausdorff spaces while realizing all three possible combinations of the fixed-point property and the homeomorphism fixed-point property.
 
-The three spaces have the same covering dimension and exactly the same
-continuous maps into them from compact Hausdorff spaces. The moving
-cut works on finite graphs without isolated vertices. When all vertices
-are marked, it gives an exact criterion for extending any prescribed
-vertex map without fixed points. On a nonempty graph this reduces the
-fixed point property to a test of whether deleting all loops leaves
-a tree.
+### How the proof works
+
+Three ingredients drive the classification:
+
+1. **Marks are preserved by moving maps.** Because $|G|$ is compact metrizable, every continuous map between marked realizations is continuous for the ordinary topology, and when $G$ has an edge, the marks are precisely the non-$G_\delta$ points. If a continuous self-map sends a mark to an unmarked point $y$, the fibre of $y$ is both cocountable and ordinarily closed; since every nonempty open set in a graph without isolated vertices is uncountable, the map must be constant and fix $y$. Thus every fixed-point-free continuous self-map sends $M$ into $M$. Conversely, any ordinarily continuous map sending $M$ into $M$ with finite fibres is continuous on $|G|[M]$.
+2. **A moving cut along an edge.** To obstruct a fixed-point-free path $\gamma : [0, 1] \to |G|$ along an edge $e$ (so $\gamma(t) \neq e(t)$ for all $t$), colour the component of $\gamma(0)$ in $G \smallsetminus e$ red and all remaining vertices blue. At time $t$, assign the initial segment $d([0, t])$ of each edge $d$ to the colour of its starting vertex and the terminal segment $d([t, 1])$ to the colour of its ending vertex. Every edge other than $e$ has monochromatic endpoints, so the red and blue regions cover $|G|$ and meet only at $e(t)$. Compactness of the closed graphs in $[0, 1]^2$ makes the sets of red and blue times closed, and avoidance makes them disjoint; connectedness of $[0, 1]$ therefore forces $\gamma(0)$ and $\gamma(1)$ to lie in the same component of $G \smallsetminus e$. Conversely, when avoiding walks exist, replacing any length-zero walk at a vertex $w$ by an out-and-back trip along an edge incident to $w$ (which cannot be $e$ since $w \notin \{a_e, b_e\}$) produces an affine edge-by-edge extension with finite fibres.
+3. **Minimal eligible components and local vertex recognition.** When $G$ is connected and every nonloop edge is a bridge, any vertex map satisfying the avoiding-walk condition produces an eligible component of $G \smallsetminus e$ containing both an endpoint $x$ of $e$ and its image $f(x)$; choosing such a component of minimum size and walking from $x$ toward $f(x)$ produces a strictly smaller eligible component, a contradiction. For homeomorphisms, local punctured-neighbourhood tests distinguish unmarked vertices of degree $1$ (arbitrarily small connected punctured neighbourhoods) and degree at least $3$ (a three-way split of every sufficiently small punctured neighbourhood) from open edge points, recovering the vertex bijection, the open-edge components, and the incidence relation.

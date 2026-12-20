@@ -1,55 +1,22 @@
-Take two points $x$ and $y$ of an irreducible closed set $A$. Every
-open neighborhood of $x$ meets every open neighborhood of $y$ in $A$.
-Can we find a single point of $A$ belonging to all those neighborhoods
-at once?
+Given two points $x$ and $y$ in an irreducible closed subset $A$ of a topological space, every open neighbourhood of $x$ intersects every open neighbourhood of $y$ inside $A$. When can one find a single point of $A$ lying in *all* of those neighbourhoods simultaneously? In the Scott topology on a directed complete partial order (dcpo), belonging to every open neighbourhood of both $x$ and $y$ means precisely lying above both $x$ and $y$ in the specialization order. If every pair of points in $A$ admits such a common upper bound in $A$, then $A$ is directed, so its supremum belongs to $A$ and has closure equal to $A$. Showing this for every irreducible closed set $A$ establishes that the Scott space is sober.
 
-In the Scott topology of a directed complete partial order, this asks
-for a point of $A$ above both $x$ and $y$. If every pair has such an
-upper bound, $A$ is directed. Its supremum then belongs to $A$ and has
-closure exactly $A$. Doing this for every irreducible closed set proves
-sobriety.
+Whether local compactness alone forces sobriety of a Scott dcpo was asked by Xu and Zhao (2021) and answered negatively by [Zhengmao He](https://arxiv.org/abs/2612.04077), whose locally compact non-sober Scott dcpo fails first countability. In Problem 4.6 of that paper, He asked whether adding first countability suffices for sobriety, complementing positive theorems under second countability ([He and Zhang](https://arxiv.org/abs/2610.17759)) and under meet-continuity ([He](https://arxiv.org/abs/2611.25901)). Here we prove that first countability *does* suffice under *coherence*—the condition that the intersection of any two compact saturated sets is compact—and that core-compactness suffices in place of local compactness.
 
-### What countable local bases give us
+### Main results
 
-[Zhengmao He](https://arxiv.org/abs/2612.04077) gives a locally compact
-Scott space of a directed complete partial order that fails sobriety.
-His example fails first countability. In Problem 4.6 he asks whether
-adding first countability to local compactness suffices. We prove that
-it does under coherence, meaning that intersections of two compact
-saturated sets are compact.
+We establish two main theorems in $\mathsf{ZFC}$:
 
-It suffices to list the members of countable open local bases at $x$
-and $y$. Local compactness and irreducibility let us choose
-nonempty compact sets inside $A$, one inside each listed open set, with
-each compact set lying in the relative interior of the previous one.
-We have no closedness assumption on these compact sets. The main theorem
-gives a common point of these compact sets. Once we have the sequence,
-this intersection theorem needs no local compactness assumption.
+1. **Nested compact intersection theorem.** Let $X$ be a first-countable coherent Scott dcpo and let $A \subseteq X$ be closed. If $(K_i)_{i \ge 0}$ is any sequence of nonempty compact subsets of $A$ such that each $K_{i+1}$ lies in the relative interior $\operatorname{int}_A K_i$ (with no saturation or closedness assumed on the $K_i$, and with neither local compactness nor core-compactness assumed on $X$), then $\bigcap_{i \ge 0} K_i \ne \varnothing$.
+2. **Sobriety of first-countable coherent Scott dcpos.** Every first-countable, coherent Scott dcpo that is locally compact or core-compact is sober. In particular, this resolves the coherent case of He's Problem 4.6 and rules out the four coherent frontier profiles TBE-OP-6122, TBE-OP-6123, TBE-OP-6128, and TBE-OP-6129 from *Topology by Example*'s non-Hausdorff domain theory study.
 
-### Finite chains and a common choice of limits
+### How the proof works
 
-The countable ordinals in the proof of
-[He and Zhang's second-countable theorem](https://arxiv.org/abs/2610.17759)
-give a way to measure how far a point can be extended upwards through
-the compact sets. We use these ordinals to choose one finite nondecreasing
-sequence of each length. Entries may repeat. The first entries form one column, the second
-entries another, and so on.
+Given two points $x, y \in A$ with countable open local bases $(U_i)$ and $(V_i)$, irreducibility and local compactness allow us to build nonempty compact sets $K_i = B_i \cap A$ inside $U_i \cap V_i \cap A$ with $K_{i+1} \subseteq \operatorname{int}_A K_i$. Once this nested sequence is in hand, finding a common point proceeds in three steps:
 
-The rows need not agree where they overlap. We arrange that
-each entry either lies below every later entry of its column or has a
-neighborhood missing all of them. Thus whenever a term is a limit along
-a free ultrafilter on the rows, every later term of that column lies
-above it. If the ultrafilter concentrates on terms that are limits,
-we can use this observation to find a directed set of limits whose
-supremum is a greatest limit. In the other case we use a theorem from
-[the earlier paper on core-compact spaces](https://topologybyexample.com/journal/00068/).
-In a first-countable coherent space,
-the limits of an ultrafilter form a directed set whenever the set is
-nonempty and the ultrafilter omits it.
+1. **Selecting finite nondecreasing rows via countable ordinals.** Adapting the countable-ordinal survival ranks of He and Zhang, we inductively define sets $S_\alpha$ ($\alpha < \omega_1$) measuring how persistently a point can be extended upwards into arbitrarily late sets $K_j$. Using a Scott-open avoidance lemma for compact subsets of open sets, we prove by transfinite induction that $K_i \cap S_\alpha \ne \varnothing$ for every $i$ and every $\alpha < \omega_1$. Rather than using a countable global base to code an analytic relation, we recursively select finite nondecreasing rows $f_{n,0} \le f_{n,1} \le \dots \le f_{n,n}$ ($f_{n,i} \in K_i$) while partitioning $\omega_1$ at each stage by the countable local bases at the newly recorded entries. Regularity of $\omega_1$ guarantees that every entry $f_{n,i}$ either lies below every later entry $f_{m,i}$ ($m > n$) in its column or has an open neighbourhood missing all of them.
+2. **Greatest ultrafilter limits along columns.** Fix a single free ultrafilter $p$ on $\mathbb{N}$ and consider the pushforward ultrafilter $q_i$ along the $i$-th column $n \mapsto f_{n,i}$. Compactness of $K_i$ ensures that $q_i$ has a nonempty limit set $D_i$. When $D_i \in q_i$, the local-base dichotomy forces $p$-almost every entry of the column to lie below its entire tail, so the set of limits whose upper cones belong to $q_i$ is directed and its supremum is the greatest limit of $q_i$. When $D_i \notin q_i$, the first-countable coherence theorem from [TBE-J-00068](https://topologybyexample.com/journal/00068/) shows directly that $D_i$ is directed, so its supremum is again the greatest limit $z_i$ of $q_i$.
+3. **Assembling the common point and handling core-compactness.** Because the same ultrafilter $p$ is applied to every column and $f_{n,i} \le f_{n,i+1}$ for $n > i$, each $z_i$ is also a limit of $q_{i+1}$, giving a nondecreasing chain $z_0 \le z_1 \le \dots$ with $z_i \in \mathord{\uparrow} K_i \cap \overline{K_i}$. Choosing open sets $O_i \subseteq X$ witnessing $K_{i+1} \subseteq \operatorname{int}_A K_i$ (so $K_{i+1} \subseteq O_i \cap A \subseteq K_i$), the supremum $z$ of $(z_i)$ lies in the closed set $A$ and above every $z_{i+1} \in \mathord{\uparrow} K_{i+1} \subseteq O_i$, hence in $O_i \cap A \subseteq K_i$ for every $i$. Finally, the core-compact case reduces to the locally compact case by the theorem of [TBE-J-00068](https://topologybyexample.com/journal/00068/) that every first-countable, coherent, core-compact $d$-space is locally compact.
 
-Using the same ultrafilter in every column makes the greatest limits
-form a nondecreasing sequence. Their supremum is the point we were looking for. The resulting
-sobriety theorem also holds under core-compactness, since the earlier
-paper supplies local compactness in this setting. In particular, none
-of the coherent counterexamples asked for in TBE-OP-6122, TBE-OP-6123,
-TBE-OP-6128 and TBE-OP-6129 can exist.
+### Open questions
+
+He's Problem 4.6—whether coherence can be dropped from the locally compact case—remains open. In our proof for locally compact spaces, coherence enters at exactly one point: showing that when an ultrafilter omits its limit set, any two limits admit a common upper bound among the limits (used both to intersect principal upper cones and to intersect saturations of two convergent sequences).
