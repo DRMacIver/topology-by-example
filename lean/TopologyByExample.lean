@@ -1238,6 +1238,7 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MadFamilyKCSpace
 public import TopologyByExample.Spaces.MadFamilySpace
 public import TopologyByExample.Spaces.MadIdeal
+public import TopologyByExample.Spaces.MadLimit
 public import TopologyByExample.Spaces.MadNoetherian
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.MarkedBalogh

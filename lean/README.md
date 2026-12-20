@@ -3080,3 +3080,7 @@ counterexample using the open extension of the descending circles.
 
 `Spaces/RigidBranchLine` gives a rigid locally 1-Euclidean space using
 a branching multiplicity that records the history at each rational.
+
+`Spaces/MadLimit` uses a maximal almost disjoint family to separate
+the Pytkeev property and countable strong fan tightness from the
+$k_1$ property on a countable space.
