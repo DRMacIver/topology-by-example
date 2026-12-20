@@ -2626,3 +2626,10 @@ an edge, compact-stage induction and obstructions to finite generation.
 connectivity on subspaces containing arbitrary compact sets.
 `Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
 generation and compute Euler characteristics without a compactness assumption.
+
+## Sequences and selection games
+
+`Spaces/PairAlphaTree` gives a countable space satisfying α₃ and failing α₂.
+Its sets converging to the root are the sets meeting each branch in a finite set.
+`Spaces/OrdinalThreshold` gives an ω-Rothberger space in which every countable
+set is closed and the second player has no winning strategy in the Menger game.
