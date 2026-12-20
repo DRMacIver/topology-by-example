@@ -506,8 +506,48 @@ def automorphism_properties(down: Order, up: Order, *,
         if seen > enumeration_limit:
             raise _EnumerationLimit
 
+    try:
+        from topology_by_example._query import (
+            poset_aut_group as _native_aut_group,
+            poset_find_first_aut as _native_first_aut,
+        )
+    except ImportError:
+        _native_aut_group = _native_first_aut = None
+
     order = None
     generators: list[Order] = []
+    if check_budget is None and _native_aut_group is not None and n > 0:
+        blocks = refinement(down, up)
+        init_all = [0] * n
+        init_fpf = [0] * n
+        for block in blocks:
+            mask = sum(1 << i for i in block)
+            for i in block:
+                init_all[i] = mask
+                init_fpf[i] = mask ^ (1 << i)
+        kind, _g, _p = _native_aut_group(n, down, up, init_all, enumeration_limit)
+        if kind == "rigid":
+            return True, True, n > 0
+        if kind in ("abelian", "nonabelian"):
+            abelian = kind == "abelian"
+            first_fpf = _native_first_aut(n, down, up, init_fpf)
+            return False, abelian, first_fpf is None
+        # kind == "limit": fall through to automorphism_generators
+        generators, lengths = automorphism_generators(down, up, check_budget=check_budget)
+        rigid = not generators
+        abelian = all(all(g[h[i]] == h[g[i]] for i in range(n))
+                      for k, g in enumerate(generators) for h in generators[:k])
+        order = 1
+        for length in lengths:
+            order *= length
+        if rigid:
+            return True, True, n > 0
+        if order <= ENUMERATION_LIMIT:
+            return False, abelian, not _has_fixed_point_free_element(generators, order, n,
+                                                                     check_budget=check_budget)
+        first_fpf = _native_first_aut(n, down, up, init_fpf)
+        return False, abelian, first_fpf is None
+
     try:
         rigid, pair = automorphism_group(down, up, check_budget=bounded)
         abelian = pair is None
@@ -653,6 +693,17 @@ def boundary_rank_and_torsion(matrix: list[list[int]], width: int) -> tuple[int,
     Divisibility between diagonal entries is unnecessary: rank and whether
     the cokernel has torsion are invariant under the row/column operations.
     """
+    try:
+        from topology_by_example._query import boundary_rank_and_torsion as _native_brt
+    except ImportError:
+        _native_brt = None
+    if _native_brt is not None:
+        try:
+            res = _native_brt(matrix, width)
+            if res is not None:
+                return res
+        except OverflowError:
+            pass
     rank = 0
     torsion = False
     height = len(matrix)

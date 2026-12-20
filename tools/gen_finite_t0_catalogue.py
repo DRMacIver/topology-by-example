@@ -185,6 +185,17 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     connected: dict[int, tuple[int, int, int]] = {}
     partners: dict[int, tuple[int, int, int]] = {}
     relevant = compact.unions.BOTH | compact.unions.EITHER | (1 << 28) | (1 << 31)
+    try:
+        from topology_by_example._query import DistinctSumIndex as _NativeDistinctSumIndex
+    except ImportError:
+        _NativeDistinctSumIndex = None
+    ds_index = (
+        _NativeDistinctSumIndex(
+            relevant, RETRACT_MASK, compact.unions.BOTH, compact.unions.EITHER, LIMIT
+        )
+        if _NativeDistinctSumIndex is not None
+        else None
+    )
 
     def combine(a: int, b: int) -> None:
         w = distinct_sum(a, b)
@@ -198,16 +209,20 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             a, b = costs[left]
             offer(w, n + a - 1, m + b - 1, result.direct, p.direct[w])
         if not x & 1:
-            key = x & relevant
-            candidate = n, m, x
-            if x & 8192 and (key not in connected or candidate < connected[key]):
-                connected[key] = candidate
-                for _, _, y in partners.values():
-                    combine(x, y)
-            if key not in partners or candidate < partners[key]:
-                partners[key] = candidate
-                for _, _, y in connected.values():
-                    combine(y, x)
+            if ds_index is not None:
+                for w, ns, ms, a, b in ds_index.update(x, n, m):
+                    offer(w, ns, ms, result.pairs, (a, b))
+            else:
+                key = x & relevant
+                candidate = n, m, x
+                if x & 8192 and (key not in connected or candidate < connected[key]):
+                    connected[key] = candidate
+                    for _, _, y in partners.values():
+                        combine(x, y)
+                if key not in partners or candidate < partners[key]:
+                    partners[key] = candidate
+                    for _, _, y in connected.values():
+                        combine(y, x)
         for w in compact.unions.caps({x}):
             if x & 64 and not x & 4096:
                 offer(w, n + 1, m, result.fans, (x, 1))

@@ -65,6 +65,13 @@ def metrics(base: dict[int, doubles.Source]) -> dict[int, tuple[int, int]]:
 
 def candidates(data: dict[int, tuple[int, int]]) -> dict[int, tuple[int, int, int]]:
     """Choose a smallest eligible pair per word, larger summand first."""
+    try:
+        from topology_by_example._query import unions_candidates as _native_candidates
+    except ImportError:
+        _native_candidates = None
+    if _native_candidates is not None:
+        items = [(w, data[w][0], data[w][1]) for w in sorted(data, key=lambda w: -data[w][0])]
+        return {w: (s, x, y) for w, s, x, y in _native_candidates(items, BOTH, EITHER)}
     best = {}
     for x, y in itertools.combinations(sorted(data, key=lambda w: -data[w][0]), 2):
         n, e = data[x]

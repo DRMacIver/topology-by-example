@@ -1519,3 +1519,250 @@ pub fn site_references_inspect(
     py.detach(|| tbe_kernels::readertext::references_of_files(&jobs))
         .map_err(PyValueError::new_err)
 }
+
+/// Proof-free Knuth-Bendix completion (`tools/finite_t0_group_certificates.py`).
+#[pyfunction]
+pub fn kb_complete(
+    py: Python<'_>,
+    gens: usize,
+    rels: Vec<Vec<u32>>,
+    max_rules: usize,
+) -> PyResult<(Vec<(Vec<u32>, Vec<u32>)>, usize)> {
+    py.detach(|| tbe_kernels::rewrite::kb_complete(gens, &rels, max_rules))
+        .map_err(pyo3::exceptions::PyRuntimeError::new_err)
+}
+
+/// Exhaustive transitive permutation representations (`tools/finite_t0_rules_finite.py`).
+#[pyfunction]
+pub fn transitive_reps(
+    py: Python<'_>,
+    gens: usize,
+    rels: Vec<Vec<u32>>,
+    degrees: Vec<usize>,
+    max_checks: usize,
+) -> Vec<Vec<Vec<u8>>> {
+    py.detach(|| tbe_kernels::cosets::transitive_reps(gens, &rels, &degrees, max_checks))
+}
+
+fn py_ints_to_words(
+    py: Python<'_>,
+    ints: &Bound<'_, pyo3::types::PyAny>,
+    w: usize,
+) -> PyResult<Vec<u64>> {
+    use pyo3::types::PyBytes;
+    let nbytes = w * 8;
+    let mut out = Vec::new();
+    for item in ints.try_iter()? {
+        let obj = item?;
+        let b_obj = obj.call_method1("to_bytes", (nbytes, "little"))?;
+        let raw = b_obj.cast::<PyBytes>()?.as_bytes();
+        for chunk in raw.chunks_exact(8) {
+            out.push(u64::from_le_bytes(chunk.try_into().unwrap()));
+        }
+    }
+    let _ = py;
+    Ok(out)
+}
+
+fn words_to_py_int<'py>(py: Python<'py>, words: &[u64]) -> PyResult<Bound<'py, PyAny>> {
+    use pyo3::types::PyBytes;
+    let mut raw = Vec::with_capacity(words.len() * 8);
+    for &x in words {
+        raw.extend_from_slice(&x.to_le_bytes());
+    }
+    let int_type = py.get_type::<pyo3::types::PyInt>();
+    int_type.call_method1("from_bytes", (PyBytes::new(py, &raw), "little"))
+}
+
+/// Fast bitset beat-point dismantling (`tools/gen_finite_t0_witnesses.py::dismantle`).
+#[pyfunction]
+pub fn poset_dismantle<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+) -> PyResult<(Vec<(usize, usize)>, Bound<'py, PyAny>)> {
+    let w = n.div_ceil(64);
+    let flat = py_ints_to_words(py, &downs, w)?;
+    if flat.len() != n * w {
+        return Err(PyValueError::new_err("downs length does not match n"));
+    }
+    let (steps, rem) = py.detach(|| tbe_kernels::poset::dismantle(n, &flat));
+    Ok((steps, words_to_py_int(py, &rem)?))
+}
+
+/// Fast bitset domain propagation (`tools/finite_t0_certificates.py::propagate`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub fn poset_propagate<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    ups: Bound<'py, PyAny>,
+    domains: Bound<'py, PyAny>,
+    strict: bool,
+    fuel: usize,
+    stop_on_empty: bool,
+) -> PyResult<(Vec<Py<PyAny>>, usize, usize)> {
+    let w = n.div_ceil(64);
+    let d_flat = py_ints_to_words(py, &downs, w)?;
+    let u_flat = py_ints_to_words(py, &ups, w)?;
+    let dom_flat = py_ints_to_words(py, &domains, w)?;
+    if d_flat.len() != n * w || u_flat.len() != n * w || dom_flat.len() != n * w {
+        return Err(PyValueError::new_err("poset bitset lengths do not match n"));
+    }
+    let (res, sweeps, ops) = py.detach(|| {
+        tbe_kernels::poset::propagate(n, &d_flat, &u_flat, &dom_flat, strict, fuel, stop_on_empty)
+    });
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        out.push(words_to_py_int(py, &res[i * w..(i + 1) * w])?.unbind());
+    }
+    Ok((out, sweeps, ops))
+}
+
+/// Bounded poset automorphism group check (`tools/finite_poset_search.py::automorphism_group`).
+#[pyfunction]
+pub fn poset_aut_group<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    ups: Bound<'py, PyAny>,
+    init_domains: Bound<'py, PyAny>,
+    limit: usize,
+) -> PyResult<Py<PyAny>> {
+    use tbe_kernels::poset::AutGroupOutcome;
+    let w = n.div_ceil(64);
+    let d_flat = py_ints_to_words(py, &downs, w)?;
+    let u_flat = py_ints_to_words(py, &ups, w)?;
+    let dom_flat = py_ints_to_words(py, &init_domains, w)?;
+    let outcome = py.detach(|| {
+        tbe_kernels::poset::automorphism_group_bounded(n, &d_flat, &u_flat, &dom_flat, limit)
+    });
+    let obj = match outcome {
+        AutGroupOutcome::Rigid => ("rigid", py.None(), py.None()).into_pyobject(py)?.into_any(),
+        AutGroupOutcome::Abelian => ("abelian", py.None(), py.None()).into_pyobject(py)?.into_any(),
+        AutGroupOutcome::LimitReached => ("limit", py.None(), py.None()).into_pyobject(py)?.into_any(),
+        AutGroupOutcome::NonAbelian(g, p) => ("nonabelian", g, p).into_pyobject(py)?.into_any(),
+    };
+    Ok(obj.unbind())
+}
+
+/// First poset automorphism matching `init_domains` (`fixed_point_free=True`).
+#[pyfunction]
+pub fn poset_find_first_aut<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    ups: Bound<'py, PyAny>,
+    init_domains: Bound<'py, PyAny>,
+) -> PyResult<Option<Vec<usize>>> {
+    let w = n.div_ceil(64);
+    let d_flat = py_ints_to_words(py, &downs, w)?;
+    let u_flat = py_ints_to_words(py, &ups, w)?;
+    let dom_flat = py_ints_to_words(py, &init_domains, w)?;
+    Ok(py.detach(|| tbe_kernels::poset::find_first_automorphism(n, &d_flat, &u_flat, &dom_flat)))
+}
+
+/// Euler characteristic of a finite poset's order complex (`tools/gen_finite_t0_witnesses.py::euler`).
+#[pyfunction]
+pub fn poset_euler<'py>(py: Python<'py>, n: usize, downs: Bound<'py, PyAny>) -> PyResult<i64> {
+    let w = n.div_ceil(64);
+    let d_flat = py_ints_to_words(py, &downs, w)?;
+    if d_flat.len() != n * w {
+        return Err(PyValueError::new_err("downs length does not match n"));
+    }
+    Ok(py.detach(|| tbe_kernels::poset::euler_characteristic(n, &d_flat)))
+}
+
+/// Unimodular Euclidean diagonalization over ℤ (`tools/finite_poset_search.py::boundary_rank_and_torsion`).
+/// Returns `None` on `i128` overflow so caller falls back to arbitrary-precision Python ints.
+#[pyfunction]
+pub fn boundary_rank_and_torsion(
+    py: Python<'_>,
+    rows: Vec<Vec<i128>>,
+    width: usize,
+) -> PyResult<Option<(usize, bool)>> {
+    let height = rows.len();
+    let mut flat = Vec::with_capacity(height * width);
+    for row in rows {
+        if row.len() != width {
+            return Err(PyValueError::new_err("matrix row width mismatch"));
+        }
+        flat.extend(row);
+    }
+    Ok(py.detach(|| tbe_kernels::poset::boundary_rank_and_torsion(flat, height, width)))
+}
+
+/// Choose a smallest eligible pair per word (`tools/gen_finite_t0_unions.py::candidates`).
+#[pyfunction]
+pub fn unions_candidates(
+    py: Python<'_>,
+    items: Vec<(u32, u32, i32)>,
+    both_mask: u32,
+    either_mask: u32,
+) -> Vec<(u32, u32, u32, u32)> {
+    py.detach(|| tbe_kernels::poset::unions_candidates(&items, both_mask, either_mask))
+}
+
+/// Stateful distinct-sum partner matcher (`tools/gen_finite_t0_catalogue.py::smaller_plan`).
+#[pyclass(name = "DistinctSumIndex")]
+pub struct PyDistinctSumIndex {
+    inner: tbe_kernels::poset::DistinctSumIndex,
+}
+
+#[pymethods]
+impl PyDistinctSumIndex {
+    #[new]
+    fn new(relevant: u32, retract_mask: u32, both_mask: u32, either_mask: u32, limit: u32) -> Self {
+        Self {
+            inner: tbe_kernels::poset::DistinctSumIndex::new(
+                relevant,
+                retract_mask,
+                both_mask,
+                either_mask,
+                limit,
+            ),
+        }
+    }
+
+    fn update(&mut self, x: u32, n: u32, m: u32) -> Vec<(u32, u32, u32, u32, u32)> {
+        self.inner.update(x, n, m)
+    }
+}
+
+/// Certified finite-sum counter (`src/topology_by_example/finite_sums.py::count_matrices`).
+/// Returns `None` for any matrix whose count overflows `u64` (caller falls back to exact CNF).
+#[pyfunction]
+pub fn count_finite_sums(
+    py: Python<'_>,
+    cases: Vec<(Vec<String>, usize)>,
+    adaptive: bool,
+) -> PyResult<Vec<Option<u64>>> {
+    py.detach(|| {
+        cases
+            .iter()
+            .map(|(rows, mandatory)| tbe_kernels::finitesums::count_matrix(rows, *mandatory, adaptive))
+            .collect::<Result<Vec<_>, _>>()
+    })
+    .map_err(PyValueError::new_err)
+}
+
+/// Exact two-phase rational simplex (`tools/finite_t0_rules_groups.py::lp_feasible`).
+/// Returns `"overflow"` on `i128` overflow, `None` if infeasible, or `list[(num, den)]` if feasible.
+#[pyfunction]
+pub fn lp_feasible<'py>(
+    py: Python<'py>,
+    a_le: Vec<Vec<(i128, i128)>>,
+    b_le: Vec<(i128, i128)>,
+    a_ge: Vec<Vec<(i128, i128)>>,
+    b_ge: Vec<(i128, i128)>,
+    m: usize,
+) -> PyResult<Py<PyAny>> {
+    use tbe_kernels::lp::LpOutcome;
+    let outcome = py.detach(|| tbe_kernels::lp::lp_feasible(&a_le, &b_le, &a_ge, &b_ge, m));
+    match outcome {
+        LpOutcome::Feasible(x) => Ok(x.into_pyobject(py)?.into_any().unbind()),
+        LpOutcome::Infeasible => Ok(py.None()),
+        LpOutcome::Overflow => Ok("overflow".into_pyobject(py)?.into_any().unbind()),
+    }
+}

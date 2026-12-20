@@ -29,8 +29,10 @@ from pathlib import Path
 
 try:  # the Rust kernel of `KnuthBendix.normal_form` (the script also runs without the package)
     from topology_by_example._query import RewriteTrie as _NATIVE_TRIE
+    from topology_by_example._query import kb_complete as _NATIVE_KB_COMPLETE
 except ImportError:
     _NATIVE_TRIE = None
+    _NATIVE_KB_COMPLETE = None
 
 CHUNK = 16
 
@@ -365,6 +367,21 @@ class KnuthBendix:
 
     def complete(self, *, until: tuple[Word, ...] = ()) -> None:
         """Optionally stop once the requested words have proofs, even for infinite groups."""
+        if (
+            not self.proofs
+            and not until
+            and _NATIVE_KB_COMPLETE is not None
+            and self._native is not None
+            and "normal_form" not in self.__dict__
+            and not self.rules
+        ):
+            rules, peak = _NATIVE_KB_COMPLETE(
+                self.pres.gens, [list(r) for r in self.pres.rels], self.max_rules
+            )
+            self.peak_rules = max(self.peak_rules, peak)
+            for lhs, rhs in rules:
+                self.add_rule(tuple(lhs), tuple(rhs), [])
+            return
         k = self.pres.gens
         for l in range(2 * k):
             self.add_rule((l, inv_letter(l)), (), [])

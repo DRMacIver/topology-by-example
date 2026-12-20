@@ -237,10 +237,21 @@ def count_matrices(cases, *, native=None, adaptive=False):
     """
     cases = list(cases)
     width = max((len(next(iter(rows))) for rows, _ in cases if rows), default=0)
+    try:
+        from ._query import count_finite_sums as _rust_count_finite_sums
+    except ImportError:
+        _rust_count_finite_sums = None
     if native is None:
-        native = 24 < width <= 256 and shutil.which("g++") is not None
+        native = 24 < width <= 256 and (_rust_count_finite_sums is not None or shutil.which("g++") is not None)
     if not native:
         return [count_cnf(rows, marker) for rows, marker in cases]
+    if _rust_count_finite_sums is not None:
+        prepared = [(sorted(rows), int(marker)) for rows, marker in cases]
+        raw = _rust_count_finite_sums(prepared, bool(adaptive))
+        return [
+            count_cnf(rows, marker) if val is None else val
+            for val, (rows, marker) in zip(raw, cases, strict=True)
+        ]
     with TemporaryDirectory(prefix="tbe-sums-") as tmp:
         exe = Path(tmp) / "count"
         subprocess.run(["g++", "-O3", "-std=c++20", "-march=native",
