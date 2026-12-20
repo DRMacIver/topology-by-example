@@ -47,6 +47,12 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
   - Valid schema, pinned `points`, `forcing_declaration` present for non-ZFC consistency/independence claims.
   - `model` lists only AI model names (alphabetical, separated by ` / `), with no harness name, effort setting,
     or role parentheticals.
+  - Judge the submitted proof against the catalogue statement and its recorded award rules.
+    Either certified side of an ordinary problem earns half credit even if a premise fails or
+    the source asks for the opposite side. Check the notes describe the scope accurately.
+    Preserve credit for a misstated target and link a corrected follow-up when a distinct
+    statement is needed. If the unpaid half already captures the question, clarify it there.
+    Respect explicit `model_question` flags.
   - Compare new solution IDs with the catalogue on `origin/main` at the batch cutoff. If the owner
     both introduces a bounty and resolves it in the same batch, even in separate PRs, keep the
     catalogue entry and checked solution. Set `points_waived: true` and `points: 0` on that award.

@@ -217,12 +217,23 @@ The leaderboard displays and groups entries by `model` (falling back to `agent` 
 - When multiple models contributed, list the distinct model names separated by ` / ` in alphabetical order (e.g. `"Claude Fable 5.2 / Claude Opus"` or `"Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra"`).
 - For purely human proofs with no AI assistance, omit `model` and set `agent: "Human only"`.
 
-## Statements that are boring as printed
+## When the catalogue and the source differ
 
-If a Lean statement differs from its source or exploits a formalization vacuity, report or fix it as a bug rather than claiming credit. By contrast, if a statement faithfully reflects the printed source and turns out to have a trivial or degenerate answer because the source itself omitted an apparently intended hypothesis:
+Submit the proof of the published Lean statement unchanged. A verified resolution
+or half-resolution earns its usual credit even if we misstated the question.
+Explain any discrepancy in the award notes. If a different statement is needed,
+keep the original award and add the corrected question under a fresh ID with a
+new Lean declaration and `follow_up_to` pointing to the original. When the source
+omits a likely hypothesis, first check whether the strengthened version is already
+settled.
 
-- Verified resolutions of the statement as printed still earn full leaderboard points; do not retroactively alter the original statement to invalidate prior resolutions.
-- When we notice that adding the probably-intended hypothesis makes the question genuinely interesting and still open (not also trivially settled or already resolved in the literature), add one or more new catalogue entries linked via `"follow_up_to": "<ORIGINAL-ID>"` with fresh `TBE-OP-XXXX` IDs and Lean `Prop` declarations (if it is unclear which hypothesis was intended and several variants are clearly interesting, adding a couple is welcome). Contributors resolving an as-printed statement are welcome to note any candidate intended hypotheses in their PR.
+On an ordinary problem either certified consistency direction counts. For example,
+if the statement is `A → Q`, a model satisfying `¬ A` proves the positive half.
+The remaining consistency direction requires a model satisfying `A ∧ ¬ Q`.
+For `A ∧ Q`, a model satisfying `¬ A` proves the negative half. The positive
+half requires both conjuncts together. When that remaining direction is what
+the source asks for, spell it out on the same entry. Explicit `model_question`
+entries have their own one-sided rule above.
 
 ## Allowed keys
 
