@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11356
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FiniteHistoryRay.cones"
+points: 10
+notes: >-
+  In the tree from TBE-OP-11560, branching below a cone root produces a disjoint
+  open subcone. This makes the strict upper cones a base of regular open sets.
+  The asymmetric specialization relation precludes R₁.
