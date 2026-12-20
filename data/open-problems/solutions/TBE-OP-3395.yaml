@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3395
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LinearLindelofClosureGCH.op3395"
+forcing_declaration: "TopologyByExample.Cardinals.gchConsistentWithZFC"
+points: 30
+notes: >-
+  Under GCH a cover of a closed subset by at most 2^κ open sets has a subcover of size at most κ, by the bound on increasing covers. Coding each point in the closure by κ complements of closures of subsets gives the cardinal bound. Consistency of a counterexample remains open.
