@@ -1466,3 +1466,49 @@ def test_views_that_share_derived_caches_share_grounded_clauses(toy):
     assert view._combine_cache is toy._combine_cache and toy._combine_cache
     entries = list(toy._combine_cache.values())
     assert all(cl in toy._combine_pool for entry in entries for cl in entry[0])
+
+
+def test_glossary_loading_and_validation(copy):
+    gdir = copy / "glossary"
+    write(
+        gdir / "scott-topology.md",
+        "---\n"
+        "name: Scott topology\n"
+        "aliases: [Scott-open set]\n"
+        "topics: [order-and-domain]\n"
+        "summary: The topology on a poset of upward-closed sets inaccessible by directed suprema.\n"
+        "---\n"
+        "## Definition\n\n"
+        "A subset is Scott-open if it is upward-closed and meets every directed set whose supremum lies in it.\n",
+    )
+    c = load_content(copy)
+    assert "scott-topology" in c.glossary
+    g = c.glossary["scott-topology"]
+    assert g.name == "Scott topology" and g.aliases == ("Scott-open set",)
+    assert g.topics == ("order-and-domain",)
+    assert g in list(iter_records(c))
+    assert validate_content(c) == []
+
+    # Invalid topic, duplicate id with property, multiline summary, missing topics
+    write(
+        gdir / "bad-topic.md",
+        "---\nname: Bad\ntopics: [nonexistent-topic]\nsummary: One line.\n---\n## Definition\n\nBody.\n",
+    )
+    write(
+        gdir / "alpha.md",
+        "---\nname: Collides\ntopics: [basics]\nsummary: Collides with property alpha.\n---\n## Definition\n\nBody.\n",
+    )
+    write(
+        gdir / "multi-summary.md",
+        "---\nname: Multi\ntopics: [basics]\nsummary: |\n  Line one.\n  Line two.\n---\n## Definition\n\nBody.\n",
+    )
+    write(
+        gdir / "empty-topics.md",
+        "---\nname: NoTopics\ntopics: []\nsummary: One line.\n---\n## Definition\n\nBody.\n",
+    )
+    c2 = load_content(copy)
+    probs = validate_content(c2)
+    assert any("unknown glossary topic 'nonexistent-topic'" in p for p in probs)
+    assert any("id 'alpha' is used by both a property and a glossary" in p for p in probs)
+    assert any("glossary 'summary' must be a single line" in p for p in probs)
+    assert any("'topics' must be a non-empty list" in p for p in probs)

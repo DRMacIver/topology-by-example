@@ -25,7 +25,7 @@ forms:
 ---
 ## Definition
 
-A set $U \subseteq X$ is *regular open* if it is the interior of its closure:
+A set $U \subseteq X$ is *[regular open](../glossary/regular-open-set.md)* if it is the interior of its closure:
 $U = \operatorname{int} \overline{U}$. A regular open set is open. A space $X$
 is **semiregular** if its regular open sets form a base for its topology.
 

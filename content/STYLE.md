@@ -219,6 +219,14 @@ states it ("The **continuum hypothesis** states that …"), then equivalent form
 reason, as for a property. Consistency results are cited in `references`, never argued. ZFC,
 with choice, is the background throughout and need not be mentioned.
 
+**Glossary concept (`glossary/<id>.md`).** For foundational or recurring topological concepts that
+are not already properties, spaces, families, constructions, cardinal functions or axioms (such as
+the Scott topology on a poset, directed-complete partial orders, the specialisation preorder, or
+ultrafilters). `## Definition`: a concise, self-contained mathematical definition with standard
+terminology and links to related properties, spaces, constructions, axioms and other glossary
+concepts. Front matter carries `name`, optional `aliases`, `topics` (one or more canonical topic
+slugs), a single-line `summary`, and optional `references`.
+
 **Problem (`problems/<id>.md`).** `## Statement`: the question in one sentence, every term defined
 or linked. `## What is known`: partial and conditional results, each with the axioms it assumes;
 every hypothesis named there (an axiom, a cardinal such as $\mathfrak{b}$) is linked to its page
@@ -255,6 +263,9 @@ that has no page of its own is cited through the theorem or fact page that estab
 | `theorems/t.md` | result `r` of space `b` | `[…](../spaces/b/results/r.md)` |
 | `theorems/t.md` | theorem `u` | `[…](u.md)` |
 | `properties/p.md` | property `q` | `[separable](q.md)` |
+| `spaces/a/index.md` | glossary concept `g` | `[Scott topology](../../glossary/g.md)` |
+| `properties/p.md` | glossary concept `g` | `[specialisation preorder](../glossary/g.md)` |
+| `glossary/g.md` | glossary concept `h`, property `q` | `[dcpo](h.md)`, `[sober](../properties/q.md)` |
 | `slices/s.md` | space `b`, theorem `t`, property `q` | `[one-point space](../spaces/b/index.md)`, `(../theorems/t.md)`, `(../properties/q.md)` |
 
 A link to a file that does not exist fails the site build.

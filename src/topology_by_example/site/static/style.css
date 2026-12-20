@@ -893,7 +893,7 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 }
 
 @media print {
-  .site-header, .site-nav, .filters, .decide, .skip, .list-filter, .grid-tools, .grid-panel, .grid-more-btn, .group-toggle, .row-group-toggle, .prev-next, .op-filters, .op-pager, .op-pagination, .op-actions { display: none !important; }
+  .site-header, .site-nav, .filters, .decide, .skip, .list-filter, .grid-tools, .grid-panel, .grid-more-btn, .group-toggle, .row-group-toggle, .prev-next, .op-filters, .op-pager, .op-pagination, .op-actions, .glossary-controls, .glossary-toolbar { display: none !important; }
   .layout { display: block; }
   .table-scroll, .op-table-wrap { overflow: visible; border: none; }
 }
@@ -1200,3 +1200,77 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
   font-variant-numeric: tabular-nums; }
 .bounds-tooltip .bt-swatch { display: inline-block; width: 0.5rem; height: 0.5rem;
   border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; }
+
+/* ----- unified glossary & faceted search */
+
+.glossary-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.5rem 0 1.2rem; }
+.glossary-topic-pill { display: inline-block; font-size: 0.8rem; padding: 0.14rem 0.55rem; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--rule); color: var(--fg); text-decoration: none; }
+.glossary-topic-pill:visited { color: var(--fg); }
+.glossary-topic-pill:hover { background: var(--surface-2); border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.glossary-controls { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 1rem 1.1rem; margin: 1.2rem 0 1rem; max-width: var(--wide); }
+.glossary-search-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin-bottom: 0.85rem; }
+.glossary-search-field { flex: 1 1 18rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.glossary-sort-field { flex: 0 1 13rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.glossary-search-row label span { font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); }
+.glossary-search-row input, .glossary-search-row select { font: inherit; font-size: 0.94rem;
+  padding: 0.4rem 0.6rem; border: 1px solid var(--rule-strong); border-radius: 4px;
+  background: var(--bg); color: var(--fg); }
+.glossary-reset-btn { font: inherit; font-size: 0.85rem; padding: 0.42rem 0.75rem;
+  border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--bg);
+  color: var(--accent); cursor: pointer; font-weight: 600; }
+.glossary-reset-btn:hover { background: var(--surface-2); }
+
+.glossary-facet { border: 0; padding: 0; margin: 0 0 0.75rem; }
+.glossary-facet legend { font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.35rem; padding: 0; }
+.glossary-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.glossary-chip { display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-size: 0.84rem;
+  padding: 0.24rem 0.6rem; border-radius: 999px; border: 1px solid var(--rule-strong);
+  background: var(--bg); color: var(--fg); cursor: pointer; line-height: 1.3; }
+.glossary-chip:hover { background: var(--surface-2); border-color: var(--accent); }
+.glossary-chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.glossary-chip.is-empty { opacity: 0.48; }
+.glossary-chip-count { font-size: 0.76rem; font-variant-numeric: tabular-nums; opacity: 0.8; }
+
+.glossary-letters { display: flex; flex-wrap: wrap; gap: 0.22rem; padding-top: 0.55rem;
+  border-top: 1px solid var(--rule); }
+.glossary-letter-btn { font: inherit; font-size: 0.82rem; min-width: 1.8rem; padding: 0.18rem 0.4rem;
+  border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--accent);
+  cursor: pointer; font-weight: 600; text-align: center; }
+.glossary-letter-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--rule-strong); }
+.glossary-letter-btn.is-active { background: var(--accent); color: var(--bg); }
+.glossary-letter-btn:disabled { color: var(--muted); opacity: 0.4; cursor: default; }
+
+.glossary-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem; margin: 0.75rem 0; max-width: var(--wide); }
+.glossary-count { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.glossary-group-heading { margin: 1.4rem 0 0.5rem; font-size: 1.15rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; max-width: var(--wide); }
+.glossary-list { margin: 0; padding: 0; max-width: var(--wide); }
+.glossary-entry { padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
+.glossary-entry dt { font-weight: 600; line-height: 1.45; }
+.glossary-entry dt a { font-size: 1.02rem; }
+.glossary-entry dd { margin: 0.25rem 0 0; font-size: 0.93rem; color: var(--fg); max-width: 58rem; }
+.glossary-aliases { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.glossary-symbol { display: inline-block; font-weight: 500; font-size: 0.82rem; color: var(--muted);
+  margin-left: 0.2rem; }
+.glossary-entry-topics { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+.glossary-topic-tag { font: inherit; font-size: 0.75rem; padding: 0.08rem 0.45rem; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--muted); cursor: pointer; }
+.glossary-topic-tag:hover { border-color: var(--accent); color: var(--accent); }
+.glossary-empty { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 1rem 1.2rem; color: var(--muted); max-width: var(--wide); }
+
+.glossary-kind-badge { display: inline-block; font-size: 0.74rem; font-weight: 600;
+  padding: 0.08rem 0.48rem; border-radius: 999px; vertical-align: 0.06em; margin-left: 0.25rem;
+  border: 1px solid var(--rule-strong); background: var(--surface); color: var(--fg); }
+.glossary-kind-concept { background: var(--target); border-color: var(--accent); color: var(--accent); }
+.glossary-kind-property { background: var(--surface-2); border-color: var(--rule-strong); color: var(--fg); }
+.glossary-kind-construction { background: var(--surface); border-color: var(--rule-strong); color: var(--muted); }
+.glossary-kind-cardinal { background: var(--surface); border-color: var(--rule-strong); color: var(--fg); }
+.glossary-kind-axiom { background: var(--surface); border-color: var(--rule-strong); color: var(--muted); }
+.glossary-kind-family { background: var(--surface); border-color: var(--rule-strong); color: var(--fg); }
+.glossary-kind-space { background: var(--bg); border-color: var(--rule); color: var(--muted); }

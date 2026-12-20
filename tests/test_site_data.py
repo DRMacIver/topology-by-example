@@ -99,7 +99,7 @@ def test_every_record_has_a_page(built, content):
     c = built.site.c
     assert not (built.out / "studies").exists()
     spaces = {sid: sp for sid, sp in c.spaces.items() if sp.family is None}
-    for d, table in (("properties", content.properties), ("spaces", spaces),
+    for d, table in (("glossary", content.glossary), ("properties", content.properties), ("spaces", spaces),
                      ("theorems", c.theorems), ("constructions", content.operators),
                      ("axioms", content.axioms), ("problems", content.open_problems),
                      ("families", c.families)):
@@ -420,7 +420,8 @@ def _ref_items(html: str) -> list[str] | None:
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
-             "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families"}
+             "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families",
+             "GlossaryEntry": "glossary"}
     checked = 0
     content = built.site.c
     for rec in iter_records(content):
@@ -805,3 +806,28 @@ def test_cardinal_monograph(built):
     html = (built.out / book.page_href).read_text(encoding="utf-8")
     assert 'href="../cardinals/classic-six.html"' in html
     assert 'href="../cardinals/index.html"' in html
+
+
+@pytest.mark.integration
+def test_glossary_page_and_concepts(built, content):
+    """The unified glossary covers concepts, properties, spaces, families, constructions, cardinal
+    functions and axioms, and spaces such as nat-top-scott link to standalone concept definitions."""
+    assert len(content.glossary) >= 40
+    index_html = (built.out / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert 'id="glossary-browser"' in index_html
+    assert 'src="../static/glossary-index.js"' in index_html
+
+    js_text = (built.out / "static" / "glossary-index.js").read_text(encoding="utf-8")
+    assert js_text.startswith("window.TBX_GLOSSARY = ") and js_text.endswith(";\n")
+    payload = json.loads(js_text[len("window.TBX_GLOSSARY = "):-2])
+    kinds = {e["k"] for e in payload["entries"]}
+    assert kinds == {"concept", "property", "space", "family", "construction", "cardinal", "axiom"}
+    assert sum(1 for e in payload["entries"] if e["k"] == "concept") == len(content.glossary)
+
+    nat_scott = (built.out / "spaces" / "nat-top-scott.html").read_text(encoding="utf-8")
+    assert 'href="../glossary/scott-topology.html"' in nat_scott
+    assert 'href="../glossary/dcpo.html"' in nat_scott
+
+    scott_page = (built.out / "glossary" / "scott-topology.html").read_text(encoding="utf-8")
+    assert "Where it is used" in scott_page
+    assert 'href="../spaces/nat-top-scott.html"' in scott_page

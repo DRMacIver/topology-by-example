@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Glossary{% endblock %}
+{% block main %}
+{% set items = site.glossary_items %}
+{% set kind_counts = site.glossary_kind_counts() %}
+{% set topic_counts = site.glossary_topic_counts() %}
+<h1>Glossary</h1>
+<p>A unified index of every defined term on this site: standalone topological concepts, properties (main and supporting), named spaces, families of spaces, constructions{% if site.cardinals %}, cardinal functions{% endif %} and axioms beyond ZFC.</p>
+
+<section class="glossary-browser js-only" id="glossary-browser" aria-labelledby="glossary-filter-h" data-root="{{ root }}">
+  <h2 id="glossary-filter-h" class="sr-only">Filter the glossary</h2>
+  <form class="glossary-controls" id="glossary-controls" aria-label="Search and filter the glossary">
+    <div class="glossary-search-row">
+      <label class="glossary-search-field">
+        <span>Search terms, aliases, and definitions</span>
+        <input type="search" id="glossary-q" autocomplete="off" spellcheck="false" placeholder="e.g. Scott topology, dcpo, ultrafilter, compact, Sorgenfrey…">
+      </label>
+      <label class="glossary-sort-field">
+        <span>Order</span>
+        <select id="glossary-sort">
+          <option value="alpha">Alphabetical (A–Z)</option>
+          <option value="kind">By kind, then A–Z</option>
+        </select>
+      </label>
+      <button type="button" class="glossary-reset-btn" id="glossary-reset" hidden>Reset filters</button>
+    </div>
+
+    <fieldset class="glossary-facet" id="glossary-facet-kind">
+      <legend>Kind</legend>
+      <div class="glossary-chips">
+      {% for kind, label in site.glossary_kinds %}{% if kind_counts[kind] %}
+        <button type="button" class="glossary-chip" id="kind-{{ kind }}" data-facet="kind" data-value="{{ kind }}" aria-pressed="false">{{ label }} <span class="glossary-chip-count">{{ kind_counts[kind] }}</span></button>
+      {% endif %}{% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="glossary-facet" id="glossary-facet-topic">
+      <legend>Topic</legend>
+      <div class="glossary-chips">
+      {% for slug, label in site.glossary_topics %}{% if topic_counts[slug] %}
+        <button type="button" class="glossary-chip" id="topic-{{ slug }}" data-facet="topic" data-value="{{ slug }}" aria-pressed="false">{{ label }} <span class="glossary-chip-count">{{ topic_counts[slug] }}</span></button>
+      {% endif %}{% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="glossary-letters" id="glossary-letters" role="group" aria-label="Filter by starting letter">
+      <button type="button" class="glossary-letter-btn is-active" data-letter="" aria-pressed="true">All</button>
+      {% for letter, _ in site.glossary_by_letter() %}
+      <button type="button" class="glossary-letter-btn" data-letter="{{ letter }}" aria-pressed="false">{{ letter }}</button>
+      {% endfor %}
+    </div>
+  </form>
+
+  <div class="glossary-toolbar" id="glossary-toolbar-top">
+    <p class="glossary-count" id="glossary-count" aria-live="polite">Loading glossary…</p>
+    <nav class="op-pagination" id="glossary-pager-top" aria-label="Glossary pages"></nav>
+  </div>
+
+  <div id="glossary-results" class="glossary-results"></div>
+
+  <div class="glossary-toolbar glossary-toolbar-bottom" id="glossary-toolbar-bottom" hidden>
+    <p class="glossary-count" id="glossary-count-bottom"></p>
+    <nav class="op-pagination" id="glossary-pager-bottom" aria-label="Glossary pages (bottom)"></nav>
+  </div>
+</section>
+
+<div class="no-js-only glossary-static" id="glossary-static">
+  {% set sections = site.glossary_by_letter() %}
+  {% if sections %}
+  <nav class="letters" aria-label="Glossary, by first letter">{% for letter, _ in sections %}<a href="#gl-{{ letter if letter != '#' else 'other' }}">{{ letter }}</a>{% if not loop.last %} {% endif %}{% endfor %}</nav>
+  {% for letter, group in sections %}
+  <section aria-labelledby="gl-{{ letter if letter != '#' else 'other' }}">
+    <h2 id="gl-{{ letter if letter != '#' else 'other' }}" class="letter">{{ letter }} <span class="group-count">{{ group|length }}</span></h2>
+    <dl class="glossary-list">
+    {% for item in group %}
+      <div class="glossary-entry">
+        <dt><a href="{{ root }}{{ item.href }}">{{ item.name_html }}</a> <span class="glossary-kind-badge glossary-kind-{{ item.kind }}">{{ item.kind_label }}</span>{% if item.sub_note and item.kind == "space" %} <span class="item-note">({{ item.sub_note }})</span>{% endif %}{% if item.aliases %} <span class="item-note">also {{ item.aliases[:4]|join("; ") }}</span>{% endif %}</dt>
+        {% if item.summary_plain %}<dd>{{ item.summary_html }}</dd>{% endif %}
+      </div>
+    {% endfor %}
+    </dl>
+  </section>
+  {% endfor %}
+  {% else %}
+  <p>No glossary entries yet.</p>
+  {% endif %}
+</div>
+<script defer src="{{ root }}static/glossary-index.js"></script>
+{% endblock %}

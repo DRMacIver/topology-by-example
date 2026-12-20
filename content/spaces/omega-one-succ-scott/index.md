@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-The ordinal $\omega_1 + 1$ equipped with the Scott topology of its usual well-order: the nonempty open sets are the principal upper rays $\uparrow \alpha = \{\beta \le \omega_1 : \alpha \le \beta\}$ for non-limit ordinals $\alpha < \omega_1$ (namely $0$ and successor ordinals $\gamma + 1$ with $\gamma < \omega_1$).
+The [ordinal](../../glossary/ordinal-and-cofinality.md) $\omega_1 + 1$ equipped with the [Scott topology](../../glossary/scott-topology.md) of its usual well-order: the nonempty open sets are the principal upper rays $\uparrow \alpha = \{\beta \le \omega_1 : \alpha \le \beta\}$ for non-limit ordinals $\alpha < \omega_1$ (namely $0$ and successor ordinals $\gamma + 1$ with $\gamma < \omega_1$).
 
 ## Description
 
