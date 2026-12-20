@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4684
+resolution: equivalent
+equivalent_to: TBE-OP-2933
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StableContinuumQuestions.stable_iff
+points: 20
+notes: >-
+  Both formulations ask for a nonidentity homeomorphism of a homogeneous metric continuum fixing a nonempty open set pointwise. The existence question stays open as TBE-OP-2933.
