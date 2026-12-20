@@ -41195,7 +41195,7 @@
       "source_id": "qagt-v28n2-p167-arhangel-skii",
       "locator": "Problem 2, p. 1",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "The simultaneous absorption question is equivalent to TBE-OP-1022. Given a homogeneous factor B, take countably many copies of B × Y for each eligible Y up to homeomorphism. Shifting the factors corresponding to a given Y absorbs an extra copy of Y.",
       "rank": 1358,
       "id": "TBE-OP-1358"
     },
@@ -55899,7 +55899,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.15 (Corson compact), p. 549",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. If C_p(X) is hereditarily Lindelof then compact X is metrizable. Issue #46 reports that, as stated, the question is answered negatively by Dow, Junnila and Pelant (1997, Corollary 1.7) together with a non-metrizable Eberlein compactum, and that the prefix sigma- may be a slip; neither the paper nor the book's wording has been checked here.",
+      "status_notes": "Take the one-point compactification of an uncountable discrete space. This is a nonmetrizable Corson compactum. Its pointwise function space is hereditarily σ-metacompact, since one can approximate a continuous function by rationals on a finite exceptional set and by a single rational elsewhere. This answers the formulation with the σ prefix. The suggested change to hereditary metacompactness in issue #46 has not been verified against the book.",
       "rank": 1883,
       "id": "TBE-OP-1883"
     },
@@ -67865,7 +67865,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.15 (Eberlein compact), p. 549",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Issue #46 reports that, as stated, the question is answered negatively by Dow, Junnila and Pelant (1997, Corollary 1.7) together with a non-metrizable Eberlein compactum, and that the prefix sigma- may be a slip; neither the paper nor the book's wording has been checked here.",
+      "status_notes": "The one-point compactification of an uncountable discrete space is Eberlein and fails first countability. Rational approximations on a finite exceptional set and its complement give hereditary σ-metacompactness of the pointwise function space. This answers the formulation with the σ prefix. The proposed reading without that prefix in issue #46 has not been verified against the book.",
       "rank": 2311,
       "id": "TBE-OP-2311"
     },
@@ -112855,7 +112855,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.3, Sec. 4.7, p. 281",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 (2026-12-18): it is checked here that the statement as written is false. Let H be 2^{omega_1} with the subgroups {x : x restricted to alpha is 0} (alpha < omega_1) as a base at the identity, a nested Hausdorff group, and pick h_alpha in the alpha-th but not the next subgroup. In R x H the point (0, 1) lies in the closure of {(1/n, h_alpha)}, but no well-ordered subset of that set converges to it: along a cofinal sequence of countable cofinality the second coordinates would converge in H, where every convergent sequence is eventually constant, and along uncountable cofinality the first coordinates would be eventually 0. The intended question is probably narrower; the source has not been checked here.",
+      "status_notes": "The product of the real line and the lexicographically ordered group of finitely supported integer functions on ω₁ fails to be radial. The second factor is a nested P-group. This implements the obstruction suggested in issue #46. The original wording has not been verified against the book.",
       "rank": 3920,
       "id": "TBE-OP-3926"
     },
