@@ -1253,6 +1253,7 @@ public import TopologyByExample.Spaces.MarkerNat
 public import TopologyByExample.Spaces.MarkerRSW
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MarkerSum
+public import TopologyByExample.Spaces.MarkerTriple
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 public import TopologyByExample.Spaces.MengerRecognition
 public import TopologyByExample.Spaces.MengerRecognitionDimension
@@ -1810,6 +1811,7 @@ public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.QuasicomponentPairs
+public import TopologyByExample.Spaces.QueryCylinder
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval
