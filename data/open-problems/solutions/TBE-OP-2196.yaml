@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2196
+resolution: equivalent
+equivalent_to: TBE-OP-1789
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorCubeClosedProduct.iff_product
+points: 60
+notes: >-
+  Encode each closed set by a point of the cube using a basis. In the square
+  cube this point labels a copy of any other factor. Schröder–Bernstein with
+  homeomorphic factors as the relation then reindexes the power as the original
+  product. The existence of a homogeneous product remains open.
