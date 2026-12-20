@@ -373,12 +373,12 @@ _INLINE_LINK_RE = re.compile(
 _URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 
-@functools.lru_cache(maxsize=4096)
+@functools.lru_cache(maxsize=None)
 def _resolved_directory(directory: str) -> Path:
     return Path(directory).resolve()
 
 
-@functools.lru_cache(maxsize=4096)
+@functools.lru_cache(maxsize=None)
 def _plain_files(directory: str) -> frozenset[str]:
     """The names in ``directory`` that are not symbolic links (one reading of the directory, for
     all its files)."""

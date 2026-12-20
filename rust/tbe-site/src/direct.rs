@@ -62,6 +62,7 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
             end,
             links,
             ids: Vec::new(),
+            landmarks: Vec::new(),
             whole: true,
         }));
         return Ok(());
@@ -100,10 +101,11 @@ fn write_notation(
 
 fn write_base_head(
     out: &mut String,
+    regions: &mut Vec<Region>,
     site_title: &str,
     drafts: bool,
     root: &str,
-    nav_html: &str,
+    nav: &crate::engine::VouchedNav,
     write_title: impl FnOnce(&mut String),
 ) {
     out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
@@ -128,7 +130,7 @@ fn write_base_head(
         out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
     }
     out.push_str("<div class=\"layout\">\n");
-    out.push_str(nav_html);
+    nav.write_into(out, regions);
     out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n<!--MATHJAX-NOSCRIPT-->\n");
 }
 
@@ -148,12 +150,12 @@ pub fn render_theorem(
     site_title: &str,
     drafts: bool,
     root: &str,
-    nav_html: &str,
+    nav: &crate::engine::VouchedNav,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(4096);
     let mut regions = Vec::new();
     let title_text = get(view, "title_text");
-    write_base_head(&mut out, site_title, drafts, root, nav_html, |o| {
+    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
         let _ = write_val(o, &mut Vec::new(), &title_text);
     });
 
@@ -379,7 +381,7 @@ pub fn render_catalogue_problem(
     site_title: &str,
     drafts: bool,
     root: &str,
-    nav_html: &str,
+    nav: &crate::engine::VouchedNav,
     tables: &Tables,
     lint: &TexLint,
     host: &dyn Host,
@@ -391,7 +393,7 @@ pub fn render_catalogue_problem(
     let title_text_val = get(p, "title_text");
     let title_text = as_str(&title_text_val);
 
-    write_base_head(&mut out, site_title, drafts, root, nav_html, |o| {
+    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
         write_escaped(o, id);
         o.push_str(" · ");
         write_escaped(o, title_text);
@@ -1303,14 +1305,14 @@ pub fn render_space(
     site_title: &str,
     drafts: bool,
     root: &str,
-    nav_html: &str,
+    nav: &crate::engine::VouchedNav,
 ) -> Result<(String, Vec<Region>), RenderError> {
     let mut out = crate::engine::take_buffer(32768);
     let mut regions = Vec::new();
     let title_text_val = get(v, "title_text");
     let title_text = as_str(&title_text_val);
 
-    write_base_head(&mut out, site_title, drafts, root, nav_html, |o| {
+    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
         write_escaped(o, title_text);
     });
 

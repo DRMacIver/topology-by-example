@@ -806,6 +806,7 @@ impl<'a> Noter<'a> {
                     end: self.out.len(),
                     links: std::mem::take(&mut self.item_links),
                     ids: std::mem::take(&mut self.item_ids),
+                    landmarks: Vec::new(),
                     whole: true,
                 });
                 self.open = true;

@@ -275,7 +275,7 @@ impl Renderer {
 
     fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
         let root = "../".repeat(page.path.matches('/').count());
-        let nav_html = self.nav_cache.get_or_render(&self.env, &self.site, &root, &page.path)?;
+        let (nav, nav_val) = self.nav_cache.get_or_render_arc(&self.env, &self.site, &root, &page.path)?;
         let (html, mut regions) = if page.template == "theorem.html" {
             if let Some(view) = page.context.get("view") {
                 crate::direct::render_theorem(
@@ -283,10 +283,10 @@ impl Renderer {
                     &self.site_title,
                     self.drafts,
                     &root,
-                    nav_html.as_str().unwrap_or(""),
+                    &nav,
                 )?
             } else {
-                self.render_minijinja(page, &root, nav_html)?
+                self.render_minijinja(page, &root, nav_val)?
             }
         } else if page.template == "catalogue_problem.html" {
             if let Some(view) = page.context.get("view") {
@@ -295,13 +295,13 @@ impl Renderer {
                     &self.site_title,
                     self.drafts,
                     &root,
-                    nav_html.as_str().unwrap_or(""),
+                    &nav,
                     &self.shared.tables,
                     &self.shared.lint,
                     &*self.shared.host,
                 )?
             } else {
-                self.render_minijinja(page, &root, nav_html)?
+                self.render_minijinja(page, &root, nav_val)?
             }
         } else if page.template == "space.html" {
             if let Some(v) = page.context.get("v") {
@@ -310,13 +310,13 @@ impl Renderer {
                     &self.site_title,
                     self.drafts,
                     &root,
-                    nav_html.as_str().unwrap_or(""),
+                    &nav,
                 )?
             } else {
-                self.render_minijinja(page, &root, nav_html)?
+                self.render_minijinja(page, &root, nav_val)?
             }
         } else {
-            self.render_minijinja(page, &root, nav_html)?
+            self.render_minijinja(page, &root, nav_val)?
         };
         let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
         let written =

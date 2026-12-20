@@ -230,17 +230,19 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     return out
 
 
-_HEAVY_TEMPLATES = frozenset({"slice.html", "family.html", "property.html", "problems.html", "list_spaces.html",
-                              "list_theorems.html", "grid.html", "implications.html", "cardinals.html",
-                              "bibliography.html", "glossary.html", "problems_domain.html"})
+_SINGLETON_TEMPLATES = frozenset({"slice.html", "bibliography.html", "grid.html", "problems.html",
+                                    "implications.html", "list_spaces.html", "list_theorems.html", "cardinals.html"})
+_HEAVY_TEMPLATES = frozenset({"family.html", "property.html", "glossary.html", "problems_domain.html"})
 
 
 def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
     """Chunks of page indices ordered heaviest-first (LPT) so slow pages (studies, families,
     properties) are distributed across workers instead of clustering on one worker at the tail."""
+    singletons = [[i] for i in range(stop) if specs[i][1] in _SINGLETON_TEMPLATES]
     heavy = [i for i in range(stop) if specs[i][1] in _HEAVY_TEMPLATES]
-    light = [i for i in range(stop) if specs[i][1] not in _HEAVY_TEMPLATES]
-    chunks: list[list[int]] = []
+    light = [i for i in range(stop)
+             if specs[i][1] not in _SINGLETON_TEMPLATES and specs[i][1] not in _HEAVY_TEMPLATES]
+    chunks: list[list[int]] = list(singletons)
     if heavy:
         hsize = max(1, min(8, (len(heavy) + jobs * 4 - 1) // (jobs * 4)))
         chunks.extend(heavy[i:i + hsize] for i in range(0, len(heavy), hsize))

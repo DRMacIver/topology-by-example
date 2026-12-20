@@ -305,7 +305,11 @@ def modules() -> list[str]:
 
 
 def _canonical(c: Content) -> bool:
-    return c.root.resolve() == CONTENT_DIR.resolve()
+    cached = c.__dict__.get("_reuse_canonical")
+    if cached is None:
+        cached = c.root.resolve() == CONTENT_DIR.resolve()
+        c.__dict__["_reuse_canonical"] = cached
+    return cached
 
 
 def _literal(c: Content, term: str) -> Literal:
@@ -323,6 +327,18 @@ def _cells(c):
             if space_requirements(c, sid):
                 raise ValueError(f"conditional space in unconditional bounds: {sid}")
             yield f"TBE-OP-{number}", sid, *_literal(c, term)
+
+
+def _named_by_space(c: Content) -> dict[str, tuple[tuple[str, str, bool], ...]]:
+    cached = c.__dict__.get("_reuse_named_by_space")
+    if cached is not None:
+        return cached
+    grouped: dict[str, list[tuple[str, str, bool]]] = {}
+    for key, sid, pid, truth in _cells(c):
+        grouped.setdefault(sid, []).append((key, pid, truth))
+    out = {sid: tuple(items) for sid, items in grouped.items()}
+    c.__dict__["_reuse_named_by_space"] = out
+    return out
 
 
 def _exclusions(c):
@@ -347,8 +363,8 @@ def named_facts(c: Content) -> Iterator[tuple[str, str, bool]]:
 def named_support(c: Content, space: str, missing: set[str]) -> Iterator[tuple[str, str, bool]]:
     """Match an exact carrier and requested properties to their original signed answers."""
     if missing and _canonical(c):
-        for key, sid, pid, truth in _cells(c):
-            if sid == space and pid in missing:
+        for key, pid, truth in _named_by_space(c).get(space, ()):
+            if pid in missing:
                 yield key, pid, truth
 
 

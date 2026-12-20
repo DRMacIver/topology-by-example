@@ -888,15 +888,18 @@ pub fn read_yaml_dir(
     }
     names.sort();
     crate::par::try_map_indexed(&names, 0, 32, |name| {
+        use std::io::Read;
         let path = dir.join(name);
-        let data = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-        let meta = std::fs::metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let mut file = std::fs::File::open(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let meta = file.metadata().map_err(|e| format!("{}: {e}", path.display()))?;
         let size = meta.len();
         let mtime_ns = meta
             .modified()
             .ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
             .map_or(0, |d| d.as_nanos() as i128);
+        let mut data = Vec::with_capacity(size as usize + 1);
+        file.read_to_end(&mut data).map_err(|e| format!("{}: {e}", path.display()))?;
         let text = String::from_utf8(data).map_err(|e| format!("{}: invalid UTF-8: {e}", path.display()))?;
         let hash = *blake3::hash(text.as_bytes()).as_bytes();
         let closes = !(text.contains("side: consistent") && !text.contains("awards:"));

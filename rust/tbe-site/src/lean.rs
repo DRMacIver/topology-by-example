@@ -208,6 +208,7 @@ impl Ctx {
                     end: out.len(),
                     links,
                     ids: Vec::new(),
+                    landmarks: Vec::new(),
                     whole: false,
                 });
             }
@@ -251,7 +252,7 @@ impl Ctx {
         &self,
         m: &ModuleData,
         root: &str,
-        nav_html: &str,
+        nav: &crate::engine::VouchedNav,
         uses_map: &FxHashMap<(String, String), Vec<(Text, String)>>,
     ) -> Result<(String, Vec<Region>), RenderError> {
         let title_plain = self.title_plain.get(&m.title).ok_or_else(|| {
@@ -302,7 +303,7 @@ impl Ctx {
             out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
         }
         out.push_str("<div class=\"layout\">\n");
-        out.push_str(nav_html);
+        nav.write_into(&mut out, &mut regions);
         out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n<!--MATHJAX-NOSCRIPT-->\n");
 
         // lean_module.html main block
@@ -918,9 +919,8 @@ pub fn render(
     tbe_kernels::par::try_map_owned(site.modules, 0, 8, |m| {
         let page = &m.page;
         let root = "../".repeat(page.matches('/').count());
-        let nav_val = nav_cache.get_or_render(&env, &site_value, &root, page)?;
-        let nav_html = nav_val.as_str().unwrap_or("");
-        let (html, mut regions) = ctx.render_module_direct(&m, &root, nav_html, &uses_map)?;
+        let (nav, _) = nav_cache.get_or_render_arc(&env, &site_value, &root, page)?;
+        let (html, mut regions) = ctx.render_module_direct(&m, &root, &nav, &uses_map)?;
         let html = mathjax.apply_to(html, &root, false, &mut regions)?;
         let written = write_and_scan_in_dir(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
         recycle(html);

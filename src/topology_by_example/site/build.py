@@ -2009,10 +2009,12 @@ class Site:
     @staticmethod
     def _space_order(c: Content) -> list[str]:
         out: list[str] = []
+        seen_out: set[str] = set()
 
         def add(sid: str) -> None:
-            if sid in out or sid not in c.spaces:
+            if sid in seen_out or sid not in c.spaces:
                 return
+            seen_out.add(sid)
             for a in c.spaces[sid].args:
                 add(a)
             out.append(sid)
@@ -2023,14 +2025,20 @@ class Site:
         for sid in sorted(c.spaces):
             add(sid)
         # the members of a family together, where the first of them comes
+        by_fam: dict[str, list[str]] = {}
+        for sid in out:
+            fam = c.spaces[sid].family
+            if fam is not None:
+                by_fam.setdefault(fam, []).append(sid)
         grouped: list[str] = []
+        seen_fam: set[str] = set()
         for sid in out:
             fam = c.spaces[sid].family
             if fam is None:
                 grouped.append(sid)
-            elif sid not in grouped:
-                grouped += sorted((m for m in out if c.spaces[m].family == fam),
-                                  key=lambda m: member_order_key(c.spaces[m]))
+            elif fam not in seen_fam:
+                seen_fam.add(fam)
+                grouped.extend(sorted(by_fam[fam], key=lambda m: member_order_key(c.spaces[m])))
         return grouped
 
     @staticmethod
@@ -2043,13 +2051,24 @@ class Site:
             return grouped
         # the named groups of content/space-groups.yaml, in order (a family by its members), then
         # the spaces in no group, in the order above
+        grouped_set = set(grouped)
+        by_fam: dict[str, list[str]] = {}
+        for sid in grouped:
+            fam = c.spaces[sid].family
+            if fam is not None:
+                by_fam.setdefault(fam, []).append(sid)
         named: list[str] = []
+        seen_named: set[str] = set()
         for g in c.space_groups:
             for x in g.entries:
-                for sid in grouped:
-                    if (sid == x or c.spaces[sid].family == x) and sid not in named:
+                if x in grouped_set and x not in seen_named:
+                    seen_named.add(x)
+                    named.append(x)
+                for sid in by_fam.get(x, ()):
+                    if sid not in seen_named:
+                        seen_named.add(sid)
                         named.append(sid)
-        return named + [sid for sid in grouped if sid not in named]
+        return named + [sid for sid in grouped if sid not in seen_named]
 
     def _space_groups(self) -> list[tuple[RowGroup, list[str]]]:
         """The listed spaces by the named groups of ``content/space-groups.yaml`` (in its order, a

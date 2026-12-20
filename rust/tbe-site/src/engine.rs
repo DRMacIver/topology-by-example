@@ -4,14 +4,14 @@
 //! page shares: MathJax loading and the writing and scanning of the page.
 
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock, RwLock};
+use std::sync::{Arc, Mutex, OnceLock, RwLock};
 use std::time::UNIX_EPOCH;
 
 use minijinja::value::{Value, ValueKind};
 use minijinja::{context, Environment, Error, ErrorKind, UndefinedBehavior};
 use rustc_hash::{FxHashMap, FxHashSet};
 
-use tbe_kernels::htmlscan::Region;
+use tbe_kernels::htmlscan::{vouch_block, Region, VouchedBlock};
 
 use crate::{Host, RenderError};
 
@@ -70,6 +70,8 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
             value.as_str()
         } else if let Some(code) = value.downcast_object_ref::<Code>() {
             return code.print(out);
+        } else if let Some(nav) = value.downcast_object_ref::<VouchedNav>() {
+            return nav.print(out);
         } else if value.kind() == ValueKind::String {
             value.as_str().filter(|s| !needs_escape(s))
         } else {
@@ -106,6 +108,7 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
                                     end: before + end,
                                     links,
                                     ids: Vec::new(),
+                                    landmarks: Vec::new(),
                                     whole: true,
                                 }));
                             }
@@ -254,7 +257,7 @@ impl Code {
             // output for another use: then the page is that much longer, and ends with the code)
             if !self.html.is_empty() && p.buf.len() == before + self.html.len() {
                 if let Some(links) = self.links.lock().unwrap().take() {
-                    p.regions.push(Region { start: before, end: p.buf.len(), links, ids: Vec::new(), whole: false });
+                    p.regions.push(Region { start: before, end: p.buf.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: false });
                 }
             }
         });
@@ -654,11 +657,70 @@ fn unescape_simple(s: &str) -> Option<String> {
     Some(out)
 }
 
+/// Rendered `_nav.html` cached together with its pre-scanned [`VouchedBlock`], so every page
+/// skips scanning the ~3.5 KB / ~30 links of navigation HTML.
+#[derive(Debug)]
+pub struct VouchedNav {
+    pub html: String,
+    pub vouched: Option<(usize, VouchedBlock)>,
+}
+
+impl VouchedNav {
+    pub fn new(html: String) -> Self {
+        let trimmed = html.trim_end_matches('\n');
+        let vouched = vouch_block(trimmed).map(|b| (trimmed.len(), b));
+        VouchedNav { html, vouched }
+    }
+
+    /// Append this navigation HTML to `out` and record its vouched [`Region`] in `regions`.
+    pub fn write_into(&self, out: &mut String, regions: &mut Vec<Region>) {
+        let start = out.len();
+        out.push_str(&self.html);
+        if let Some((len, block)) = &self.vouched {
+            regions.push(Region {
+                start,
+                end: start + *len,
+                links: block.links.clone(),
+                ids: block.ids.clone(),
+                landmarks: block.landmarks.clone(),
+                whole: true,
+            });
+        }
+    }
+
+    fn print(&self, out: &mut minijinja::Output<'_>) -> Result<(), Error> {
+        let before = PAGE.with_borrow(|p| p.on.then_some(p.buf.len()));
+        out.write_str(&self.html)
+            .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))?;
+        if let (Some(before), Some((len, block))) = (before, &self.vouched) {
+            PAGE.with_borrow_mut(|p| {
+                if p.buf.len() == before + self.html.len() {
+                    p.regions.push(Region {
+                        start: before,
+                        end: before + *len,
+                        links: block.links.clone(),
+                        ids: block.ids.clone(),
+                        landmarks: block.landmarks.clone(),
+                        whole: true,
+                    });
+                }
+            });
+        }
+        Ok(())
+    }
+}
+
+impl minijinja::value::Object for VouchedNav {
+    fn render(self: &Arc<Self>, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.html)
+    }
+}
+
 /// Cache of rendered `_nav.html` blocks, keyed by `(root, equivalence class of page_path)`.
 pub struct NavCache {
     exact_paths: FxHashSet<String>,
     child_sections: FxHashSet<String>,
-    rendered: RwLock<FxHashMap<(String, String), Value>>,
+    rendered: RwLock<FxHashMap<(String, String), (Arc<VouchedNav>, Value)>>,
 }
 
 impl NavCache {
@@ -701,13 +763,13 @@ impl NavCache {
         (root.to_string(), bucket)
     }
 
-    pub fn get_or_render(
+    pub fn get_or_render_arc(
         &self,
         env: &Environment<'static>,
         site: &Value,
         root: &str,
         page_path: &str,
-    ) -> Result<Value, RenderError> {
+    ) -> Result<(Arc<VouchedNav>, Value), RenderError> {
         let key = self.key(root, page_path);
         if let Some(v) = self.rendered.read().unwrap().get(&key) {
             return Ok(v.clone());
@@ -718,8 +780,19 @@ impl NavCache {
         let html = tmpl
             .render(context! { site => site.clone(), root => root, page_path => page_path })
             .map_err(|e| RenderError::Site(format!("{page_path}: template _nav.html: {e:#}")))?;
-        let val = Value::from_safe_string(html);
-        self.rendered.write().unwrap().insert(key, val.clone());
-        Ok(val)
+        let nav = Arc::new(VouchedNav::new(html));
+        let val = Value::from_dyn_object(nav.clone());
+        self.rendered.write().unwrap().insert(key, (nav.clone(), val.clone()));
+        Ok((nav, val))
+    }
+
+    pub fn get_or_render(
+        &self,
+        env: &Environment<'static>,
+        site: &Value,
+        root: &str,
+        page_path: &str,
+    ) -> Result<Value, RenderError> {
+        Ok(self.get_or_render_arc(env, site, root, page_path)?.1)
     }
 }

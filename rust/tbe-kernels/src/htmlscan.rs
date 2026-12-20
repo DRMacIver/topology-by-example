@@ -84,8 +84,63 @@ pub struct Region {
     pub links: Vec<(String, u32)>,
     /// each non-empty `id` attribute value and the offset of its tag in the stretch, in order
     pub ids: Vec<(String, u32)>,
+    /// each landmark `(tag, id, aria-label, class)` in the stretch, in order
+    pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
     /// whether the stretch is one that [`vouch`] answered for (or several, one after another)
     pub whole: bool,
+}
+
+/// A vouched balanced HTML block (such as `_nav.html`) that may contain links, ids, and landmarks,
+/// but no resources, problems, or template-syntax boundaries.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VouchedBlock {
+    pub links: Vec<(String, u32)>,
+    pub ids: Vec<(String, u32)>,
+    pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+}
+
+/// Vouch a balanced HTML block (like `<nav>...</nav>`) that begins and ends with a tag, has no
+/// problems, no resources, no unrendered template syntax, and no `{`, `%`, `\r`, or `&#`.
+pub fn vouch_block(fragment: &str) -> Option<VouchedBlock> {
+    let b = fragment.as_bytes();
+    if b.first() != Some(&b'<') || b.last() != Some(&b'>') || memchr::memchr3(b'{', b'%', b'\r', b).is_some() {
+        return None;
+    }
+    if memchr::memmem::find(b, b"&#").is_some() {
+        return None;
+    }
+    let odd = std::cell::Cell::new(false);
+    let un = |raw: &str| {
+        fast_unescape(raw).unwrap_or_else(|| {
+            odd.set(true);
+            String::new()
+        })
+    };
+    let scan = scan(fragment, true, un, un)?;
+    if odd.get() || scan.unrendered || !scan.problems.is_empty() || !scan.resources.is_empty() {
+        return None;
+    }
+    let mut starts = vec![0u32];
+    starts.extend(memchr::memchr_iter(b'\n', b).map(|i| i as u32 + 1));
+    let links = scan
+        .links
+        .into_iter()
+        .map(|(href, line)| (href, starts[line as usize - 1]))
+        .collect();
+    let mut ids = Vec::with_capacity(scan.ids.len());
+    let mut cursor = 0usize;
+    for id in scan.ids {
+        let needle = format!("id=\"{id}\"");
+        let pos = fragment[cursor..].find(&needle)?;
+        let abs = cursor + pos;
+        ids.push((id, abs as u32));
+        cursor = abs + needle.len();
+    }
+    Some(VouchedBlock {
+        links,
+        ids,
+        landmarks: scan.landmarks,
+    })
 }
 
 /// The links of `fragment` (as [`Region::links`] has them) where it may be a [`Region`] that is
@@ -797,6 +852,9 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                             self.scan.ids.push(id);
                         }
                     }
+                    if !self.regions[k].landmarks.is_empty() {
+                        self.scan.landmarks.extend(self.regions[k].landmarks.drain(..));
+                    }
                     let mut line = start_line;
                     let mut at = i;
                     for (href, offset) in self.regions[k].links.drain(..) {
@@ -1096,7 +1154,7 @@ mod tests {
             let page = format!("{before}{code}{after}{before}{code}{after}");
             let mut regions: Vec<Region> = [before.len(), before.len() * 2 + code.len() + after.len()]
                 .iter()
-                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), whole: false })
+                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), whole: false })
                 .collect();
             let un = |t: &str| t.replace("&#39;", "'").replace("&amp;", "&");
             let plain = scan(&page, true, un, un);
@@ -1108,7 +1166,7 @@ mod tests {
         let page = format!("<pre><code>{code}</code></pre>");
         let plain = scan(&page, true, |t| t.to_string(), |t| t.to_string());
         for (start, end) in [(0, 5), (3, 9), (11, 10_000), (11, 11)] {
-            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), whole: false }];
+            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), whole: false }];
             let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions);
             assert_eq!(got, plain, "{start} {end}");
         }
@@ -1151,7 +1209,7 @@ mod tests {
                 for round in 0..3 {
                     for item in &items[round..] {
                         let links = vouch(item).unwrap();
-                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), whole: true });
+                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: true });
                         page.push_str(item);
                     }
                     page.push_str("<li>{\n</li>");
