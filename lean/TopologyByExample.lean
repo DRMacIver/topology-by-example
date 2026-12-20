@@ -1008,6 +1008,7 @@ public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
+public import TopologyByExample.Theorems.AlephOneBases
 public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.BaireNetwork
@@ -2140,6 +2141,7 @@ public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyParacompactSober
+public import TopologyByExample.Theorems.HereditaryCardinality
 public import TopologyByExample.Theorems.HereditaryCovering
 public import TopologyByExample.Theorems.HereditarySeparability
 public import TopologyByExample.Theorems.HewittBaseCondensation
@@ -2190,6 +2192,7 @@ public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.KnasterQuotient
 public import TopologyByExample.Theorems.KnasterQuotientExtras
 public import TopologyByExample.Theorems.KnasterQuotientLindelof
+public import TopologyByExample.Theorems.LargeCardinalSpaces
 public import TopologyByExample.Theorems.LargeStoneCech
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Main
@@ -2246,6 +2249,7 @@ public import TopologyByExample.Theorems.IdempotentUltrafilter
 public import TopologyByExample.Theorems.PortBouquetSeparation
 public import TopologyByExample.Theorems.SeparableCdhOrbits
 public import TopologyByExample.Theorems.SharpBouquetSeparation
+public import TopologyByExample.Theorems.SharpCayley
 public import TopologyByExample.Theorems.LocalExtremal
 public import TopologyByExample.Theorems.LocalGroupArc
 public import TopologyByExample.Theorems.LocalGroupAverage
@@ -2759,6 +2763,7 @@ public import TopologyByExample.Theorems.SineResolutionSelectedSets
 public import TopologyByExample.Theorems.SingularHomologyBase
 public import TopologyByExample.Theorems.SingularHomologyHurewicz
 public import TopologyByExample.Theorems.SingularHomologySubdivision
+public import TopologyByExample.Theorems.SizeReflections
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion

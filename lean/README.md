@@ -2635,3 +2635,13 @@ Its sets converging to the root are the sets meeting each branch in a finite set
 set is closed and the second player has no winning strategy in the Menger game.
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
 successive oscillation counts to separate Rothberger from ω-Lindelöf.
+
+## Cardinal bounds on spaces
+
+`Theorems/AlephOneBases` handles open extensions and the weight bound at
+aleph one. `Theorems/HereditaryCardinality` proves that hereditary
+realcompactness implies cardinality below every measurable cardinal.
+`Theorems/LargeCardinalSpaces` and `Theorems/SizeReflections` give examples
+and size comparisons for constructions. `Theorems/SharpCayley` constructs
+arbitrarily large uniquely homogeneous spaces by encoding a rigid graph
+on the immediate successors of every point.
