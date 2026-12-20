@@ -1417,7 +1417,7 @@ public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars
-public import TopologyByExample.Theorems.MarkedSheetsTransfer
+public import TopologyByExample.Theorems.MarkedSheetsSections
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
@@ -1673,6 +1673,7 @@ public import TopologyByExample.Theorems.MarkedSingularChains
 public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.MixedPowersExamples
+public import TopologyByExample.Theorems.MixedPowersJoinSpectrum
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NormalDisjointExtent
 public import TopologyByExample.Theorems.OpenExpansions
@@ -1816,7 +1817,7 @@ public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.QuasicomponentPairs
-public import TopologyByExample.Spaces.QueryCylinder
+public import TopologyByExample.Spaces.QueryCylinderVariants
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval

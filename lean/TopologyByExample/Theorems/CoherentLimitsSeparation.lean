@@ -88,14 +88,25 @@ theorem SimultaneousDiagonal.upperBound [FrechetUrysohnSpace (X × X)]
   exact ⟨z, hz⟩
 
 /-- In an R₀ space a common upper bound implies topological indistinguishability. -/
-theorem r1Space_of_semiregular_coherent_frechet_cube [R0Space X]
-    [FrechetUrysohnSpace ((X × X) × X)] : R1Space X where
+theorem SimultaneousDiagonal.r1Space [R0Space X] [FrechetUrysohnSpace (X × X)]
+    (h : SimultaneousDiagonal X) : R1Space X where
   specializes_or_disjoint_nhds x y := by
-    have : FrechetUrysohnSpace (X × X) := frechet_sq_of_frechet_cube
     apply or_iff_not_imp_right.mpr
     intro hn
-    obtain ⟨_, hx, hy⟩ := simultaneousDiagonal_of_frechet_cube.upperBound hn
+    obtain ⟨_, hx, hy⟩ := h.upperBound hn
     exact (specLE_iff_specializes.mp hx).symm.trans (specLE_iff_specializes.mp hy)
+
+/-- For a T₁ space the same simultaneous diagonal condition gives Hausdorff separation. -/
+theorem SimultaneousDiagonal.t2Space [T1Space X] [FrechetUrysohnSpace (X × X)]
+    (h : SimultaneousDiagonal X) : T2Space X := by
+  have : R1Space X := h.r1Space
+  infer_instance
+
+/-- A Fréchet cube suffices for R₁ under coherence, semiregularity and R₀. -/
+theorem r1Space_of_semiregular_coherent_frechet_cube [R0Space X]
+    [FrechetUrysohnSpace ((X × X) × X)] : R1Space X := by
+  have : FrechetUrysohnSpace (X × X) := frechet_sq_of_frechet_cube
+  exact simultaneousDiagonal_of_frechet_cube.r1Space
 
 /-- A semiregular coherent R₀ W-space is R₁. -/
 theorem r1Space_of_semiregular_coherent_wSpace [R0Space X] [WSpace X] : R1Space X := by
