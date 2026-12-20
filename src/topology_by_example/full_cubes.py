@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from itertools import combinations, product
 from random import Random
 
+from pysat.card import CardEnc
 from pysat.examples.rc2 import RC2
 from pysat.formula import WCNF
 from pysat.solvers import Solver
@@ -160,6 +161,152 @@ class Pool:
             best = grow(best)
         return self.build(sorted(best.properties)), visited, complete
 
+    def grow(self, *, required=(), seed=0, restarts=8, swaps=40, nodes=None):
+        """Grow certified prefixes, using a SAT decision only to prune branches.
+
+        Start with greedy one-axis walks. Each recursive step keeps all
+        suppliers of every face, so the marker and the old witnesses may
+        change. A missing supplier excludes a set only in this pool.
+        """
+        if nodes is not None and nodes < 0:
+            raise ValueError("invalid search budget")
+        required = tuple(required)
+        best, _, _ = self.search(required=required, seed=seed, restarts=restarts, swaps=swaps)
+        root = self.build(required)
+        axes = self.candidates(root, self.properties)
+        if len(root.properties) + len(axes) <= len(best.properties):
+            return best, 0, True
+        common = self.suppliers
+        for p in required:
+            common &= self.neutral[p]
+        neutral = [self.neutral[p] for p in axes]
+        changes = [self.changed[p] & common for p in axes]
+        visited = 0
+        with Solver(name="cadical195") as sat:
+            # Layer one is axes. Only try triples with three validated pairs.
+            conflicts = [set() for _ in axes]
+            for cut in _small_conflicts(root.witnesses, neutral, changes):
+                sat.add_clause([-i - 1 for i in cut])
+                if len(cut) == 2:
+                    i, j = cut
+                    conflicts[i].add(j)
+                    conflicts[j].add(i)
+            bins = _partition(conflicts)
+            indicators = list(range(len(axes) + 1, len(axes) + len(bins) + 1))
+            for flag, group in zip(indicators, bins):
+                sat.add_clause([-flag, *(i + 1 for i in group)])
+
+            def improve():
+                need = len(best.properties) + 1 - len(required)
+                if need > len(bins):
+                    sat.add_clause([])
+                else:
+                    sat.append_formula(CardEnc.atleast(indicators, bound=need,
+                                                       top_id=sat.nof_vars()).clauses)
+
+            def learn(indices, witnesses):
+                # Each failure is a witness set with empty intersection
+                # against the new neutrality constraints. Shrink that set
+                # only, independently of any other failed obligation.
+                for j, mask in enumerate(witnesses):
+                    if mask:
+                        continue
+                    if j < len(root.witnesses):
+                        cut = _empty_intersection(root.witnesses[j], indices, neutral)
+                    else:
+                        others = list(indices)
+                        i = others.pop(j - len(root.witnesses))
+                        cut = [i, *_empty_intersection(changes[i], others, neutral)]
+                    sat.add_clause([-i - 1 for i in cut])
+
+            def visit(cube, chosen, remaining):
+                nonlocal visited, best
+                size = len(cube.properties)
+                if size > len(best.properties):
+                    best = cube
+                    improve()
+                if size + len(remaining) <= len(best.properties):
+                    return True
+                if visited == nodes:
+                    return False
+                visited += 1
+                children = []
+                for i in remaining:
+                    child = self.append(cube, axes[i])
+                    if all(child.witnesses):
+                        children.append(i)
+                    else:
+                        learn((*chosen, i), child.witnesses)
+                # Every descendant must use a subset of these validated
+                # children. Never read a model or expand an unverified set.
+                assumptions = [i + 1 for i in chosen]
+                assumptions.extend(-i - 1 for i in set(range(len(axes))).difference(chosen, children))
+                while size + len(children) > len(best.properties):
+                    if not sat.solve(assumptions=assumptions):
+                        break
+                    i = children.pop()
+                    if not visit(self.append(cube, axes[i]), (*chosen, i), children):
+                        return False
+                    assumptions.append(-i - 1)
+                return True
+
+            improve()
+            order = sorted(range(len(axes)), key=lambda i: -len(conflicts[i]))
+            complete = visit(root, (), order[::-1])
+        return self.build(sorted(best.properties)), visited, complete
+
+
+def _partition(conflicts):
+    """Partition the remaining axes into cliques of pairwise incompatibility."""
+    left = set(range(len(conflicts)))
+    groups = []
+    while left:
+        choices = left.copy()
+        group = []
+        while choices:
+            i = min(choices, key=lambda j: len(conflicts[j] & choices))
+            group.append(i)
+            left.remove(i)
+            choices &= conflicts[i]
+        groups.append(group)
+    return groups
+
+
+def _empty_intersection(source, indices, neutral):
+    """Shrink an empty intersection by deletion, caching each prefix."""
+    prefixes = [source]
+    for i in indices:
+        prefixes.append(prefixes[-1] & neutral[i])
+    kept = []
+    suffix = source
+    for i, before in zip(reversed(indices), reversed(prefixes[:-1])):
+        if before & suffix:
+            kept.append(i)
+            suffix &= neutral[i]
+    return kept
+
+
+def _small_conflicts(bases, neutral, changes):
+    """Seed the optimisation with the minimal failures of size two and three."""
+    neighbours = [set() for _ in neutral]
+    for i, j in combinations(range(len(neutral)), 2):
+        common = neutral[i] & neutral[j]
+        if (changes[i] & neutral[j] and changes[j] & neutral[i]
+                and all(common & w for w in bases)):
+            neighbours[i].add(j)
+        else:
+            yield i, j
+    for i, later in enumerate(neighbours):
+        for j in sorted(later):
+            common = neutral[i] & neutral[j]
+            left, right = changes[i] & neutral[j], changes[j] & neutral[i]
+            old = [common & w for w in bases]
+            for k in sorted(later & neighbours[j]):
+                nk = neutral[k]
+                if not (common & changes[k] and left & nk and right & nk
+                        and all(nk & w for w in old)):
+                    yield i, j, k
+
 
 def contexts(content, theory):
     """Distinct applicable clause sets, one per jointly supported assumption set."""
@@ -247,9 +394,15 @@ class Frontier(ExitStack):
 
     def obstruction(self, row: Mapping[str, bool]):
         lits = frozenset(self.theory.lit(p, v) for p, v in row.items())
-        for core, result in self.cores.items():
-            if core <= lits:
-                return result
+        if len(self.cores) > 1 << len(lits):
+            for n in range(1, len(lits) + 1):
+                for subset in combinations(lits, n):
+                    if result := self.cores.get(frozenset(subset)):
+                        return result
+        else:
+            for core, result in self.cores.items():
+                if core <= lits:
+                    return result
         for guard, solver in self.solvers:
             if solver.solve(assumptions=sorted(lits, key=abs)):
                 continue

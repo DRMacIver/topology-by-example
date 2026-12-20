@@ -22,6 +22,9 @@ externally. There is no generated Lean statement enumerating the rows.
 The [SAT experiments](../cube-shattering/README.md) concern the weaker
 requirement that every assignment be compatible with the recorded clauses.
 
+See [Bottom-up growth](growth.md) for the search through constructed faces,
+the two projections using radial layers, and the scope of the optimality checks.
+
 ## Reproduce the certificates
 
 After `uv sync`, run from the repository root

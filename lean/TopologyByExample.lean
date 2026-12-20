@@ -505,6 +505,7 @@ public import TopologyByExample.Forcing.TreeIteration.ScheduleFusion
 public import TopologyByExample.Forcing.TreeIteration.ScheduleHistory
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ClosedExtensionK
+public import TopologyByExample.Operators.ClosedExtensionLimits
 public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
@@ -1852,6 +1853,7 @@ public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialIntervalBases
+public import TopologyByExample.Spaces.RadialLayers
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
@@ -2995,6 +2997,7 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FilteredCoincidences
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteComponentRange
+public import TopologyByExample.Theorems.ParaLindelofComponents
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteLocalCover

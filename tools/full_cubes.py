@@ -2,11 +2,14 @@
 
 import argparse
 from dataclasses import replace
+from itertools import chain
 import json
 from pathlib import Path
 
 from topology_by_example.content import load_content
-from topology_by_example.cube_recipes import COMPACT_OPEN, group_laws, matrix, replay, replay_cover
+from topology_by_example.cube_recipes import (
+    COMPACT_OPEN, additional_suppliers, group_laws, matrix, replay, replay_cover, suppliers,
+)
 from topology_by_example.finite_sums import HFPP, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_clauses import irredundant_prefix
@@ -20,6 +23,7 @@ def main():
                         help="use extra summands to cover the opposite face of one preserved axis")
     parser.add_argument("--save", type=Path, help="save a verified construction certificate")
     parser.add_argument("--expanded", action="store_true", help="include short compositions")
+    parser.add_argument("--supplier", action="append", default=[], help="also replay this summand")
     parser.add_argument("--marked", action="store_true", help="also switch HFPP")
     parser.add_argument("--group-base", type=Path,
                         help="reuse the group axes and markers of this certificate")
@@ -32,6 +36,8 @@ def main():
     parser.add_argument("--restarts", type=int, default=16)
     parser.add_argument("--swaps", type=int, default=100)
     parser.add_argument("--nodes", type=int, default=0, help="branch-and-bound node budget")
+    parser.add_argument("--grow", action="store_true",
+                        help="grow witnessed prefixes with conflict pruning (default unlimited nodes)")
     parser.add_argument("--frontier", action="store_true", help="classify all possible additions")
     parser.add_argument("--pairs", action="store_true", help="bound extensions using pair conflicts")
     parser.add_argument("--exact-bound", action="store_true",
@@ -39,8 +45,8 @@ def main():
     parser.add_argument("--samples", type=int, default=64, help="extra random rows per sign")
     parser.add_argument("--defer", type=Path, help="JSON list of property sets to park in the frontier")
     args = parser.parse_args()
-    if args.replay and (args.require or args.preserve or args.marked or args.expanded
-                        or args.repeat or args.within or args.group_base):
+    if args.replay and (args.require or args.preserve or args.marked or args.expanded or args.supplier
+                        or args.repeat or args.within or args.group_base or args.grow):
         parser.error("replay takes its coordinates and recipes from the certificate")
     if args.group_base and (args.repeat or args.preserve or args.marked):
         parser.error("group markers use connected suppliers and their own neutral signs")
@@ -78,12 +84,14 @@ def main():
             if set(args.require).intersection(args.preserve):
                 parser.error("a coordinate cannot be both required and preserved")
             preserve = {p: laws.pop(p) for p in dict.fromkeys(args.preserve)}
+            sources = chain(suppliers(engine, args.expanded), additional_suppliers(engine, args.supplier))
             rows, labels = matrix(engine, laws, marked=args.marked, expanded=args.expanded,
-                                  preserve=preserve, repeat=args.repeat, groups=groups)
+                                  preserve=preserve, repeat=args.repeat, groups=groups, sources=sources)
             pool = Pool(tuple(laws), rows, marked=args.marked)
-            cube, visited, complete = pool.search(required=args.require, seed=args.seed,
-                                                  restarts=args.restarts, swaps=args.swaps,
-                                                  nodes=args.nodes)
+            search = pool.grow if args.grow else pool.search
+            cube, visited, complete = search(required=args.require, seed=args.seed,
+                                             restarts=args.restarts, swaps=args.swaps,
+                                             nodes=None if args.grow and not args.nodes else args.nodes)
             certificate = cube.certificate(labels, marked=args.marked)
             if groups:
                 certificate = dict(group_axes=groups, markers=template["markers"],

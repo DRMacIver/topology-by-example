@@ -1,0 +1,122 @@
+"""Grow full cubes across recipe families. See notes/full-cubes/growth.md."""
+
+import argparse
+from dataclasses import replace
+import json
+from pathlib import Path
+
+from topology_by_example.content import load_content
+from topology_by_example.cube_growth import Growth, Sums, Witnesses
+from topology_by_example.cube_recipes import (
+    COMPACT_OPEN, _inputs, additional_suppliers, matrix, relaxed_matrices, replay, suppliers,
+)
+from topology_by_example.finite_sums import HFPP, sum_laws
+from topology_by_example.full_cubes import Frontier, Pool, contexts
+from topology_by_example.profile_clauses import irredundant_prefix
+from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
+
+DIRECTORY = Path(__file__).resolve().parents[1] / "notes/full-cubes"
+REPEAT = "product(discrete-naturals,real-line)"
+LAYERS = "open-extension(closed-extension(radial-layers))"
+# Partners selected from missing rows of the first two layers.
+EXTRA = (("product", "circle"), ("product", "figure-eight"),
+         ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),
+         ("product", "indiscrete-pair"), ("product", "circle-cross-real-projective-plane"),
+         ("product", "countable-metric-hedgehog"), ("sum", "cocountable-aleph-one"))
+
+
+def sum_bounds(engine):
+    """Bound two supplier languages, independently of any starting coordinates."""
+    bounds = {}
+    for name, (properties, rows) in relaxed_matrices(engine).items():
+        cube, nodes, complete = Pool(properties, rows).grow(restarts=8, swaps=60)
+        assert complete
+        bounds[name] = {
+            "inputs": len(rows), "columns": len(properties), "nodes": nodes,
+            "relaxed_dimension": len(cube.properties),
+            "upper_dimension": len(cube.properties) + int(name == "ordinary"),
+        }
+    return bounds
+
+
+def catalogue(engine, props, seeds, recipes):
+    laws = sum_laws(engine, props)
+    sources = list(suppliers(engine, expanded=True, extra=EXTRA))
+    sources.extend(additional_suppliers(engine, [LAYERS, *recipes]))
+    pools = []
+    for restricted in (False, True):
+        if restricted and COMPACT_OPEN not in props:
+            continue
+        for marked in (False, True):
+            if marked and HFPP not in props:
+                continue
+            usable = {p: b for p, b in laws.items()
+                      if not marked or engine.content.properties[p].lean_invariant}
+            if restricted:
+                usable[COMPACT_OPEN] = True
+            if usable:
+                rows, labels = matrix(engine, usable, marked=marked, expanded=True,
+                                      repeat=REPEAT if restricted else None, sources=sources)
+                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable))
+    direct = [(name, r) for name, r, _ in sources]
+    direct.extend(_inputs(engine, ["empty-space"]).items())
+    direct.extend((n, r) for n, r, _ in additional_suppliers(engine, [REPEAT]))
+    return Witnesses(props, direct, seeds, pools)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sum-bounds", action="store_true", help="only bound the supplier pools")
+    parser.add_argument("--catalogue-bound", action="store_true", help="also bound mixed row witnesses")
+    parser.add_argument("--within", nargs="+", help="restrict the property universe")
+    parser.add_argument("--first", nargs="+", default=[], help="order branches without requiring axes")
+    parser.add_argument("--seed", type=Path, action="append", default=[], help="extra cube to replay")
+    parser.add_argument("--supplier", action="append", default=[], help="extra nonempty recipe")
+    parser.add_argument("--defer", type=Path, help="JSON list of signed rows with reasons")
+    parser.add_argument("--state", type=Path, help="resume and save a local checkpoint")
+    parser.add_argument("--steps", type=int, default=1000, help="additional children to try")
+    parser.add_argument("--limit", type=int, default=10, help="enumerate rows through this dimension")
+    parser.add_argument("--samples", type=int, default=16)
+    args = parser.parse_args()
+    c = load_content(study_manifests=False)
+    if c.problems:
+        raise ValueError(c.problems)
+    theory = extract_theory_cnf(c)
+    theory = replace(theory, zfc_clauses=irredundant_prefix(theory.zfc_clauses))
+    with OperatorEngine(c, theory) as engine:
+        if args.sum_bounds:
+            if (args.within or args.first or args.seed or args.supplier or args.defer or args.state
+                    or args.catalogue_bound):
+                parser.error("the supplier bound is always over all coordinates")
+            print(json.dumps({"sum_bounds": sum_bounds(engine)}, indent=2))
+            return
+        seeds = {}
+        for path in [*sorted(DIRECTORY.glob("*.json")), *args.seed]:
+            label = str(path.relative_to(DIRECTORY)) if path.is_relative_to(DIRECTORY) else str(path)
+            seeds[label] = sorted(replay(engine, json.loads(path.read_text())))
+    universe = args.within or theory.all_props
+    if not set(args.first) <= set(universe) <= theory.var.keys():
+        parser.error("unknown or out-of-scope axis")
+    start = max(seeds.values(), key=lambda axes: len(set(axes).intersection(universe)))
+    props = tuple(dict.fromkeys(p for p in [*args.first, *start, *universe] if p in universe))
+    # Keep learned clauses from replay out of the partial propagation used
+    # in the supplier index. They can depend on the order of assumptions.
+    with OperatorEngine(c, theory) as engine:
+        w = catalogue(engine, props, seeds, args.supplier)
+    deferred = json.loads(args.defer.read_text()) if args.defer else []
+    with Frontier(theory, contexts(c, theory)) as sat:
+        search = Growth(w, sat, deferred=deferred, samples=args.samples, limit=args.limit)
+        resumed = bool(args.state and args.state.exists() and search.resume(args.state))
+        if not resumed:
+            search.pairs()
+        search.advance(args.steps)
+        if args.state:
+            search.save(args.state)
+        report = {"resumed": resumed, **search.report()}
+        if args.catalogue_bound:
+            report["catalogue"] = w.catalogue_bound()
+        print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

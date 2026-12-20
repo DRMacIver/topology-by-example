@@ -51,6 +51,42 @@ def test_search_and_bound_agree_with_all_sums():
         cube, _, done = pool.search(restarts=1, swaps=0, nodes=1000)
         assert done and len(cube.properties) == best
         assert not pool.candidates(cube, props)
+        cube, _, done = pool.grow(restarts=1, swaps=0)
+        assert done and len(cube.properties) == best
+        assert brute(rows, cube.properties)
+
+
+def test_branch_visits_only_constructible_prefixes():
+    class CheckedPool(Pool):
+        def append(self, cube, p):
+            assert all(cube.witnesses)
+            return super().append(cube, p)
+
+    # Every triple works. The a-supplier has to change one other bit.
+    rows = ["0000", "1100", "1010", "1001", "0100", "0010", "0001"]
+    pool = CheckedPool("abcd", rows)
+    with pytest.raises(ValueError, match="budget"):
+        pool.grow(nodes=-1)
+    assert not pool.grow(nodes=0, restarts=1, swaps=0)[2]
+    cube, visited, complete = pool.grow(restarts=1, swaps=0)
+    assert visited and complete and len(cube.properties) == 3
+
+
+def test_growth_respects_required_axes_and_a_common_marker():
+    rng = Random(372)
+    for _ in range(80):
+        props = tuple(range(7))
+        rows = ["00000001"] + [
+            "".join(rng.choices("01?", weights=(5, 3, 1), k=7)) + rng.choice("01")
+            for _ in range(15)
+        ]
+        pool = Pool(props, rows, marked=True)
+        feasible = [s for s in subsets(props) if all(pool.build(s).witnesses)]
+        required = rng.choice(feasible)
+        best = max(len(s) for s in feasible if set(required) <= set(s))
+        cube, _, done = pool.grow(required=required, restarts=1, swaps=0)
+        assert done and len(cube.properties) == best
+        assert set(required) <= set(cube.properties) and all(cube.witnesses)
 
 
 def test_swaps_markers_and_required_properties():
@@ -229,6 +265,18 @@ def test_catalogue_cube_replays(real_content):
         assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
         extended = json.loads((directory / "cube27.json").read_text())
         assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
+        grown = json.loads((directory / "grown28.json").read_text())
+        assert len(replay(engine, grown)) == 28
+        assert {"weakly-infinite-dimensional", "torsion-free-fundamental-group"} <= grown["changes"].keys()
+        layers = json.loads((directory / "layers19.json").read_text())
+        axes = replay(engine, layers)
+        assert len(axes) == 19
+        assert {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "t0", "quasi-sober", "locally-connected"} <= axes.keys()
+        assert layers["changes"]["contains-beta-nat"] == "closed-extension(radial-layers)"
+        nested = json.loads((directory / "layers23.json").read_text())
+        assert len(replay(engine, nested)) == 23
+        assert nested["changes"]["contains-beta-nat"] == "open-extension(closed-extension(radial-layers))"
         semilocal = json.loads((directory / "cube28.json").read_text())
         assert replay(engine, semilocal) == neutral | {
             COMPACT_OPEN: True, "semilocally-contractible": True,
