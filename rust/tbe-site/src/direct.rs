@@ -1327,3 +1327,451 @@ pub fn render_space(
     write_base_footer(&mut out, root);
     Ok((out, regions))
 }
+
+/// Direct renderer for `family.html`.
+pub fn render_family(
+    view: &Value,
+    site_title: &str,
+    drafts: bool,
+    root: &str,
+    nav: &crate::engine::VouchedNav,
+) -> Result<(String, Vec<Region>), RenderError> {
+    let mut out = crate::engine::take_buffer(65536);
+    let mut regions = Vec::new();
+    let title_text_val = get(view, "title_text");
+    let title_text = as_str(&title_text_val);
+
+    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
+        write_escaped(o, title_text);
+    });
+
+    out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
+    out.push_str(root);
+    out.push_str("index.html\">Home</a><span class=\"crumb-sep\" aria-hidden=\"true\"> › </span><a href=\"");
+    out.push_str(root);
+    out.push_str("spaces/index.html\">Spaces</a></nav>\n\n<h1>");
+    let view_name = get(view, "name");
+    write_val(&mut out, &mut regions, &view_name)?;
+    out.push_str("</h1>\n");
+
+    let aliases = get(view, "aliases");
+    if aliases.is_true() {
+        out.push_str("<p class=\"aliases\">Also: ");
+        if let Ok(iter) = aliases.try_iter() {
+            for (i, a) in iter.enumerate() {
+                if i > 0 {
+                    out.push_str("; ");
+                }
+                write_val(&mut out, &mut regions, &a)?;
+            }
+        }
+        out.push_str("</p>");
+    }
+
+    let members: Vec<Value> = get(view, "members")
+        .try_iter()
+        .map(|it| it.collect())
+        .unwrap_or_default();
+
+    out.push_str("<dl class=\"facts\">\n  <div><dt>One space for each choice of</dt><dd>");
+    write_val(&mut out, &mut regions, &get(view, "parameters"))?;
+    out.push_str("</dd></div>\n  <div><dt>In the grid</dt><dd>");
+    for (i, x) in members.iter().enumerate() {
+        if i > 0 {
+            out.push_str("; ");
+        }
+        out.push_str("<a href=\"#");
+        write_val(&mut out, &mut regions, &get(x, "anchor"))?;
+        out.push_str("\">");
+        write_val(&mut out, &mut regions, &get(x, "name"))?;
+        out.push_str("</a>");
+    }
+    out.push_str("</dd></div>\n</dl>\n");
+
+    let see_lean = get(view, "see_lean");
+    if is_not_none(&see_lean) {
+        out.push_str("<p class=\"see-lean-line\">");
+        write_val(&mut out, &mut regions, &see_lean)?;
+        out.push_str("</p>");
+    }
+
+    out.push_str("\n<div class=\"prose\">\n");
+    write_val(&mut out, &mut regions, &get(view, "body"))?;
+    out.push_str("\n</div>\n\n");
+
+    let results: Vec<Value> = get(view, "results")
+        .try_iter()
+        .map(|it| it.collect())
+        .unwrap_or_default();
+    let view_one = get(view, "one").is_true();
+    let value_count = get(view, "value_count");
+    let has_values = is_not_none(&value_count);
+
+    out.push_str("<nav class=\"page-contents\" aria-label=\"On this page\">\n  <h2 class=\"page-contents-h\">On this page</h2>\n  <ul>\n");
+    if !results.is_empty() {
+        out.push_str("<li><a href=\"#results-h\">Results</a> <span class=\"group-count\">");
+        write_val(&mut out, &mut regions, &get(view, "result_count"))?;
+        out.push_str("</span></li>");
+    }
+    out.push_str("    <li><a href=\"#members-h\">The ");
+    out.push_str(if view_one { "space" } else { "spaces" });
+    out.push_str(" of the family in the grid</a></li>\n");
+    if has_values {
+        out.push_str("<li><a href=\"#values-h\">Proved for the whole family</a> <span class=\"group-count\">");
+        write_val(&mut out, &mut regions, &value_count)?;
+        out.push_str("</span></li>");
+    }
+    for x in &members {
+        out.push_str("<li><a href=\"#");
+        write_val(&mut out, &mut regions, &get(x, "anchor"))?;
+        out.push_str("\">");
+        write_val(&mut out, &mut regions, &get(x, "name"))?;
+        out.push_str("</a></li>");
+    }
+    out.push_str("  </ul>\n</nav>\n\n");
+
+    if !results.is_empty() {
+        out.push_str("<section aria-labelledby=\"results-h\">\n  <h2 id=\"results-h\">Results</h2>\n");
+        for r in &results {
+            let ra = get(r, "a");
+            out.push_str("  <section class=\"result-detail\" id=\"");
+            write_val(&mut out, &mut regions, &ra)?;
+            out.push_str("\" aria-labelledby=\"");
+            write_val(&mut out, &mut regions, &ra)?;
+            out.push_str("-h\">\n    <h3 id=\"");
+            write_val(&mut out, &mut regions, &ra)?;
+            out.push_str("-h\">");
+            write_val(&mut out, &mut regions, &get(r, "name"))?;
+            out.push(' ');
+            write_val(&mut out, &mut regions, &get(r, "status"))?;
+            out.push_str("</h3>\n");
+            let when = get(r, "when");
+            if is_not_none(&when) {
+                out.push_str("<p class=\"how\">When ");
+                write_val(&mut out, &mut regions, &when)?;
+                out.push_str(".</p>");
+            }
+            let axioms = get(r, "axioms");
+            if axioms.is_true() {
+                out.push_str("<p class=\"how\">Assumes ");
+                if let Ok(iter) = axioms.try_iter() {
+                    for (i, x) in iter.enumerate() {
+                        if i > 0 {
+                            out.push_str(" and ");
+                        }
+                        write_val(&mut out, &mut regions, &x)?;
+                    }
+                }
+                out.push_str(".</p>");
+            }
+            let r_lean = get(r, "see_lean");
+            if is_not_none(&r_lean) {
+                out.push_str("<p class=\"how\">");
+                write_val(&mut out, &mut regions, &r_lean)?;
+                out.push_str("</p>");
+            }
+            out.push_str("    <div class=\"prose\">");
+            write_val(&mut out, &mut regions, &get(r, "body"))?;
+            out.push_str("</div>\n    ");
+            write_val(&mut out, &mut regions, &get(r, "used_in"))?;
+            out.push_str("\n    ");
+            write_val(&mut out, &mut regions, &get(r, "references"))?;
+            out.push_str("\n  </section>\n");
+        }
+        out.push_str("</section>\n");
+    }
+
+    out.push_str("\n<section aria-labelledby=\"members-h\">\n  <h2 id=\"members-h\">The ");
+    out.push_str(if view_one { "space" } else { "spaces" });
+    out.push_str(" of the family in the grid</h2>\n");
+    let witness_only = get(view, "witness_only").is_true();
+    if view_one {
+        out.push_str("  <p>The grid has one space for this family. It stands for every space of the family that satisfies its condition, and the values below hold for all of them");
+        if witness_only {
+            out.push_str(", except those marked as shown for the example only");
+        }
+        out.push_str(". The column is headed by an example of those spaces; the section below names them and states the condition.</p>\n");
+    } else {
+        out.push_str("  <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them");
+        if witness_only {
+            out.push_str(", except those marked as shown for the example only");
+        }
+        out.push_str(". Each column is headed by an example of the spaces it stands for; its section below names them and states its condition. Rows where they differ are marked.</p>\n");
+    }
+    out.push_str("  ");
+    write_val(&mut out, &mut regions, &get(view, "legend"))?;
+    out.push_str("\n  <div class=\"table-scroll\" role=\"region\" aria-labelledby=\"members-cap\" tabindex=\"0\">\n  <table class=\"detail family-members\">\n    <caption id=\"members-cap\">");
+    write_val(&mut out, &mut regions, &view_name)?;
+    out.push_str(": the value of every property for ");
+    out.push_str(if view_one { "its space" } else { "each of its spaces" });
+    out.push_str(" in the grid</caption>\n    <thead><tr><th scope=\"col\">Property</th>");
+    if let Ok(cols) = get(view, "columns").try_iter() {
+        for x in cols {
+            out.push_str("<th scope=\"col\" title=\"");
+            write_val(&mut out, &mut regions, &get(&x, "title"))?;
+            out.push_str("\"><a href=\"#");
+            write_val(&mut out, &mut regions, &get(&x, "anchor"))?;
+            out.push_str("\">");
+            write_val(&mut out, &mut regions, &get(&x, "label"))?;
+            out.push_str("</a></th>");
+        }
+    }
+    out.push_str("</tr></thead>\n    <tbody>\n");
+    write_val(&mut out, &mut regions, &get(view, "rows"))?;
+    out.push_str("    </tbody>\n  </table>\n  </div>\n</section>\n\n");
+
+    if has_values {
+        out.push_str("<section aria-labelledby=\"values-h\">\n  <h2 id=\"values-h\">Proved for the whole family</h2>\n  <p>Each of these holds for every space of the family, or for every one that satisfies the condition stated; ");
+        out.push_str(if view_one {
+            "the space above takes its values"
+        } else {
+            "the spaces above take their values"
+        });
+        out.push_str(" from here.</p>\n");
+        if let Ok(groups) = get(view, "value_groups").try_iter() {
+            for (gi, g) in groups.enumerate() {
+                let idx = gi + 1;
+                out.push_str("  <section aria-labelledby=\"values-");
+                out.push_str(&idx.to_string());
+                out.push_str("-h\">\n  <h3 id=\"values-");
+                out.push_str(&idx.to_string());
+                out.push_str("-h\">");
+                write_val(&mut out, &mut regions, &get(&g, "heading"))?;
+                out.push_str("</h3>\n");
+                if let Ok(list) = get(&g, "list").try_iter() {
+                    for x in list {
+                        let xa = get(&x, "a");
+                        out.push_str("  <section class=\"cell-detail\" id=\"");
+                        write_val(&mut out, &mut regions, &xa)?;
+                        out.push_str("\" aria-labelledby=\"");
+                        write_val(&mut out, &mut regions, &xa)?;
+                        out.push_str("-h\">\n    <h4 id=\"");
+                        write_val(&mut out, &mut regions, &xa)?;
+                        out.push_str("-h\">");
+                        write_val(&mut out, &mut regions, &get(&x, "heading"))?;
+                        out.push(' ');
+                        write_val(&mut out, &mut regions, &get(&x, "status"))?;
+                        out.push_str("</h4>\n");
+                        let restated = get(&x, "restated");
+                        if is_not_none(&restated) {
+                            out.push_str("<p class=\"how\">");
+                            write_val(&mut out, &mut regions, &restated)?;
+                            out.push_str("</p>");
+                        }
+                        let x_lean = get(&x, "see_lean");
+                        if is_not_none(&x_lean) {
+                            out.push_str("<p class=\"how\">");
+                            write_val(&mut out, &mut regions, &x_lean)?;
+                            out.push_str("</p>");
+                        }
+                        out.push_str("    <div class=\"prose\">");
+                        write_val(&mut out, &mut regions, &get(&x, "body"))?;
+                        out.push_str("</div>\n    ");
+                        write_val(&mut out, &mut regions, &get(&x, "references"))?;
+                        out.push_str("\n  </section>\n");
+                    }
+                }
+                out.push_str("  </section>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+
+    out.push('\n');
+    for x in &members {
+        let xa = get(x, "anchor");
+        out.push_str("<section class=\"member\" id=\"");
+        write_val(&mut out, &mut regions, &xa)?;
+        out.push_str("\" aria-labelledby=\"");
+        write_val(&mut out, &mut regions, &xa)?;
+        out.push_str("-h\">\n  <h2 id=\"");
+        write_val(&mut out, &mut regions, &xa)?;
+        out.push_str("-h\">");
+        write_val(&mut out, &mut regions, &get(x, "name"))?;
+        out.push_str("</h2>\n");
+        write_space_body(&mut out, &mut regions, &get(x, "v"), root)?;
+        out.push_str("</section>\n");
+    }
+    write_val(&mut out, &mut regions, &get(view, "references"))?;
+    out.push('\n');
+    write_base_footer(&mut out, root);
+    Ok((out, regions))
+}
+
+/// Direct renderer for `property.html`.
+pub fn render_property(
+    view: &Value,
+    site_title: &str,
+    drafts: bool,
+    root: &str,
+    nav: &crate::engine::VouchedNav,
+) -> Result<(String, Vec<Region>), RenderError> {
+    let mut out = crate::engine::take_buffer(32768);
+    let mut regions = Vec::new();
+    let title_text_val = get(view, "title_text");
+    let title_text = as_str(&title_text_val);
+
+    write_base_head(&mut out, &mut regions, site_title, drafts, root, nav, |o| {
+        write_escaped(o, title_text);
+    });
+
+    out.push_str("<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"");
+    out.push_str(root);
+    out.push_str("index.html\">Home</a><span class=\"crumb-sep\" aria-hidden=\"true\"> › </span><a href=\"");
+    out.push_str(root);
+    out.push_str("properties/index.html\">Properties</a></nav>\n\n<h1>");
+    let view_name = get(view, "name");
+    write_val(&mut out, &mut regions, &view_name)?;
+    out.push_str("</h1>\n");
+
+    let diagrams: Vec<Value> = get(view, "diagrams")
+        .try_iter()
+        .map(|it| it.collect())
+        .unwrap_or_default();
+    let n_diag = diagrams.len();
+    for (i, d) in diagrams.iter().enumerate() {
+        if i == 0 {
+            out.push_str("<p class=\"diagram-link\">Implication diagrams · ");
+        }
+        out.push_str("<a href=\"");
+        out.push_str(root);
+        out.push_str("implications/index.html#dag-properties-");
+        write_val(&mut out, &mut regions, &get(d, "key"))?;
+        out.push_str("-node-");
+        write_val(&mut out, &mut regions, &get(d, "node"))?;
+        out.push_str("\">");
+        write_val(&mut out, &mut regions, &get(d, "label"))?;
+        out.push_str("</a>");
+        if i + 1 == n_diag {
+            out.push_str("</p>");
+        } else {
+            out.push_str(" · ");
+        }
+    }
+
+    let aliases = get(view, "aliases");
+    if aliases.is_true() {
+        out.push_str("<p class=\"aliases\">Also: ");
+        if let Ok(iter) = aliases.try_iter() {
+            for (i, a) in iter.enumerate() {
+                if i > 0 {
+                    out.push_str("; ");
+                }
+                write_val(&mut out, &mut regions, &a)?;
+            }
+        }
+        out.push_str("</p>");
+    }
+
+    let see_lean = get(view, "see_lean");
+    if is_not_none(&see_lean) {
+        out.push_str("<p class=\"see-lean-line\">");
+        write_val(&mut out, &mut regions, &see_lean)?;
+        out.push_str("</p>");
+    }
+
+    out.push_str("\n<div class=\"prose\">\n");
+    write_val(&mut out, &mut regions, &get(view, "body"))?;
+    out.push_str("\n</div>\n\n");
+
+    let is_main = get(view, "main").is_true();
+    if is_main {
+        out.push_str("<section aria-labelledby=\"ex-h\">\n  <h2 id=\"ex-h\">Examples</h2>\n");
+        if let Ok(examples) = get(view, "examples").try_iter() {
+            for x in examples {
+                out.push_str("  <p class=\"examples\"><span class=\"examples-label\">Spaces that ");
+                write_val(&mut out, &mut regions, &get(&x, "predicate"))?;
+                out.push_str("</span> (");
+                write_val(&mut out, &mut regions, &get(&x, "total"))?;
+                out.push(')');
+                let spaces = get(&x, "spaces");
+                if spaces.is_true() {
+                    out.push_str(": ");
+                    if let Ok(sp_iter) = spaces.try_iter() {
+                        for (i, s) in sp_iter.enumerate() {
+                            if i > 0 {
+                                out.push_str("; ");
+                            }
+                            write_val(&mut out, &mut regions, &s)?;
+                        }
+                    }
+                    let more = get(&x, "more");
+                    if more.as_i64().unwrap_or(0) > 0 {
+                        out.push_str("; and ");
+                        write_val(&mut out, &mut regions, &more)?;
+                        out.push_str(" more, <a href=\"#col-h\">in the table below</a>");
+                    }
+                    out.push('.');
+                } else {
+                    out.push_str(": none here yet.");
+                }
+                out.push_str("</p>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+
+    out.push('\n');
+    let theorems = get(view, "theorems");
+    if is_not_none(&theorems) {
+        out.push_str("<section aria-labelledby=\"thm-h\">\n  <h2 id=\"thm-h\">Theorems <span class=\"group-count\">");
+        write_val(&mut out, &mut regions, &get(&theorems, "count"))?;
+        out.push_str("</span></h2>\n");
+        let filter = get(&theorems, "filter");
+        if is_not_none(&filter) {
+            write_val(&mut out, &mut regions, &filter)?;
+        }
+        out.push_str("  <div id=\"prop-theorems\">");
+        write_val(&mut out, &mut regions, &get(&theorems, "groups"))?;
+        out.push_str("</div>\n</section>\n");
+    }
+
+    out.push('\n');
+    if is_main {
+        out.push_str("<section aria-labelledby=\"col-h\">\n  <h2 id=\"col-h\">Every space</h2>\n  ");
+        write_val(&mut out, &mut regions, &get(view, "filter"))?;
+        out.push_str("\n  <div class=\"table-scroll\" id=\"col-table\" role=\"region\" aria-labelledby=\"col-cap\" tabindex=\"0\">\n  <table class=\"detail\">\n    <caption id=\"col-cap\" class=\"sr-only\">");
+        write_val(&mut out, &mut regions, &view_name)?;
+        out.push_str(": its value on every space, and how it is known</caption>\n    <thead><tr><th scope=\"col\">Space</th><th scope=\"col\">Value</th><th scope=\"col\">How</th></tr></thead>\n    <tbody>\n");
+        write_val(&mut out, &mut regions, &get(view, "rows"))?;
+        out.push_str("    </tbody>\n  </table>\n  </div>\n</section>\n\n");
+        let slices = get(view, "slices");
+        if slices.is_true() {
+            out.push_str("<section aria-labelledby=\"sl-h\"><h2 id=\"sl-h\">Studied with</h2>\n<ul>");
+            if let Ok(sl_iter) = slices.try_iter() {
+                for s in sl_iter {
+                    out.push_str("<li>");
+                    write_val(&mut out, &mut regions, &s)?;
+                    out.push_str("</li>");
+                }
+            }
+            out.push_str("</ul></section>\n");
+        }
+    } else {
+        out.push_str("<section aria-labelledby=\"spaces-h\">\n  <h2 id=\"spaces-h\">Spaces</h2>\n  <p>This property is used in proofs along the way; it is not one of the properties of the systematic tables, so\n  only the spaces for which a proof needs it are listed.</p>\n");
+        let has = get(view, "has");
+        let lacks = get(view, "lacks");
+        if is_not_none(&has) {
+            out.push_str("  <h3>Spaces that ");
+            write_val(&mut out, &mut regions, &get(view, "has_predicate"))?;
+            out.push_str("</h3>\n  <ul>");
+            write_val(&mut out, &mut regions, &has)?;
+            out.push_str("</ul>\n");
+        }
+        if is_not_none(&lacks) {
+            out.push_str("  <h3>Spaces that ");
+            write_val(&mut out, &mut regions, &get(view, "lacks_predicate"))?;
+            out.push_str("</h3>\n  <ul>");
+            write_val(&mut out, &mut regions, &lacks)?;
+            out.push_str("</ul>\n");
+        }
+        if !is_not_none(&has) && !is_not_none(&lacks) {
+            out.push_str("<p>None yet.</p>");
+        }
+        out.push_str("</section>\n");
+    }
+    write_val(&mut out, &mut regions, &get(view, "references"))?;
+    out.push('\n');
+    write_base_footer(&mut out, root);
+    Ok((out, regions))
+}

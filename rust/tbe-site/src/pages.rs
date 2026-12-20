@@ -315,6 +315,30 @@ impl Renderer {
             } else {
                 self.render_minijinja(page, &root, nav_val)?
             }
+        } else if page.template == "family.html" {
+            if let Some(view) = page.context.get("view") {
+                crate::direct::render_family(
+                    view,
+                    &self.site_title,
+                    self.drafts,
+                    &root,
+                    &nav,
+                )?
+            } else {
+                self.render_minijinja(page, &root, nav_val)?
+            }
+        } else if page.template == "property.html" {
+            if let Some(view) = page.context.get("view") {
+                crate::direct::render_property(
+                    view,
+                    &self.site_title,
+                    self.drafts,
+                    &root,
+                    &nav,
+                )?
+            } else {
+                self.render_minijinja(page, &root, nav_val)?
+            }
         } else {
             self.render_minijinja(page, &root, nav_val)?
         };

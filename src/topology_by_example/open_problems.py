@@ -174,7 +174,7 @@ PROVENANCE_LABELS = {
 }
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class SolutionRecord:
     """A verified resolution entry from ``data/open-problems/solutions/<ID>.yaml``."""
 
@@ -272,7 +272,7 @@ class SourceCitation:
         return base
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class OpenProblemEntry:
     """One problem from ``catalogue.json``, paired with optional verified solution."""
 

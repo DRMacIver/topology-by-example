@@ -1821,33 +1821,57 @@ class Site:
                 def result_place(sid=sid, sname=sname, r=r) -> Citation:
                     rname = self.result_name(r)
                     return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
-                                    Markup("{} — {}").format(sname, rname), sid, Markup("“{}”").format(rname))
+                                    Markup(f"{sname} — {rname}"), sid, Markup(f"“{rname}”"))
 
                 yield result_place, r.body, r.path, ("result", r.key)
-            if sp.values and any("](" in v.body or "]:" in v.body for v in sp.values.values()):
-                for cell in self.cells_for_space(sid) + self.shown_facts[sid]:
-                    v = sp.values.get(cell.property)
-                    if v is None or ("](" not in v.body and "]:" not in v.body):
-                        continue
-                    if sname is None:
-                        sname = self.name("space", sid)
+            if sp.values:
+                val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
+                if val_links:
+                    for p in self.property_order:
+                        v = val_links.get(p)
+                        if v is None:
+                            continue
+                        cell = self.cell[(sid, p)]
+                        if sname is None:
+                            sname = self.name("space", sid)
 
-                    def value_place(sid=sid, sname=sname, cell=cell) -> Citation:
-                        p = cell.property
-                        if cell.value in ("true", "false"):
-                            what = self.predicate(p, cell.value == "true")
-                            local = Markup("the proof that {}").format(self.predicate(p, cell.value == "true", subject="it"))
-                        elif cell.value == "independent":
-                            what = Markup("{}: independent of ZFC").format(self.name("property", p))
-                            local = Markup("the proofs of the cases of whether {} (independent of ZFC)").format(
-                                self.predicate(p, True, subject="it"))
-                        else:
-                            what = Markup("{}: an open question").format(self.name("property", p))
-                            local = Markup("the open question whether {}").format(self.predicate(p, True, subject="it"))
-                        return Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
-                                        sid, local)
+                        def value_place(sid=sid, sname=sname, cell=cell) -> Citation:
+                            p = cell.property
+                            if cell.value in ("true", "false"):
+                                what = self.predicate(p, cell.value == "true")
+                                local = Markup(f"the proof that {self.predicate(p, cell.value == 'true', subject='it')}")
+                            elif cell.value == "independent":
+                                what = Markup(f"{self.name('property', p)}: independent of ZFC")
+                                local = Markup(f"the proofs of the cases of whether {self.predicate(p, True, subject='it')} (independent of ZFC)")
+                            else:
+                                what = Markup(f"{self.name('property', p)}: an open question")
+                                local = Markup(f"the open question whether {self.predicate(p, True, subject='it')}")
+                            return Citation("space", self.href("space", sid, f"p-{p}"), Markup(f"{sname} — {what}"),
+                                            sid, local)
 
-                    yield value_place, v.body, v.path, None
+                        yield value_place, v.body, v.path, None
+                    for cell in self.shown_facts[sid]:
+                        v = val_links.get(cell.property)
+                        if v is None:
+                            continue
+                        if sname is None:
+                            sname = self.name("space", sid)
+
+                        def value_place_f(sid=sid, sname=sname, cell=cell) -> Citation:
+                            p = cell.property
+                            if cell.value in ("true", "false"):
+                                what = self.predicate(p, cell.value == "true")
+                                local = Markup(f"the proof that {self.predicate(p, cell.value == 'true', subject='it')}")
+                            elif cell.value == "independent":
+                                what = Markup(f"{self.name('property', p)}: independent of ZFC")
+                                local = Markup(f"the proofs of the cases of whether {self.predicate(p, True, subject='it')} (independent of ZFC)")
+                            else:
+                                what = Markup(f"{self.name('property', p)}: an open question")
+                                local = Markup(f"the open question whether {self.predicate(p, True, subject='it')}")
+                            return Citation("space", self.href("space", sid, f"p-{p}"), Markup(f"{sname} — {what}"),
+                                            sid, local)
+
+                        yield value_place_f, v.body, v.path, None
         for fid in self.family_order:
             f = c.families[fid]
             fname = None
@@ -2753,6 +2777,11 @@ class Site:
         operator's noun (between the article and "of") linked to its page: "the countable power of
         the two-point discrete space", "the product of $[0, \\omega_1]$ and the convergent sequence";
         a product of a space with itself is its square (:data:`SQUARE_OPERATORS`)."""
+        cache = self._memo_table("construction_html")
+        key = (op, tuple(args), root, initial)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
         rec = self.full.operators[op]
         template = rec.phrase_template()
         if op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]:
@@ -2782,7 +2811,8 @@ class Site:
                 out.append(f"{art}{self.link('operator', op, root, text=Markup(inline(lm.group(2))))}{inline(lm.group(3))}")
             else:
                 out.append(inline(text))
-        return Markup("".join(out))
+        res = cache[key] = Markup("".join(out))
+        return res
 
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
         """A literal for :meth:`predicates`: a property or side condition, with its value."""
