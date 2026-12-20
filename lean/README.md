@@ -2688,3 +2688,6 @@ properties are equivalent.
 
 `Spaces/OscillatingSupports` uses Moore's oscillations to obtain a
 hereditarily Lindelöf zero-dimensional Hausdorff non-D-space.
+
+`Spaces/PairProximalTree` builds a proximal space from branches of
+height ω₁ and proves that it embeds in no topological W-group.

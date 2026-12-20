@@ -47,7 +47,7 @@ a variant of a published question. Each entry gives its own scope.
   [uniquely homogeneous](../../content/problems/uniquely-homogeneous-dowker.md)
   or [embeddable in a topological W-group](../../content/problems/w-group-embeddings.md).
 * Two ask whether proximal spaces can fail
-  [this embedding property](../../content/problems/w-group-embeddings.md)
+  [this embedding property](../../content/problems/w-group-proximal.md)
   or [shrinking](../../content/problems/proximal-shrinking.md).
 * Two concern [manifolds without CW structures](../../content/problems/manifold-cw-structures.md),
   with or without permission for a boundary.
