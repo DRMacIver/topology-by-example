@@ -36,6 +36,7 @@ import hashlib
 import heapq
 import io
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -337,13 +338,12 @@ def _sim_4cpu(
         return 0.0, 0.0, 0.0
     indeg: dict[str, int] = {}
     children: dict[str, list[str]] = {}
-    tot = 0.0
-    heavy = 0.0
+    # Set iteration varies with PYTHONHASHSEED. Even one rounding error
+    # at the wall-time budget can move a module to a different worker.
+    costs = [cpu[u] for u in nodes]
+    tot = math.fsum(costs)
+    heavy = math.fsum(c for c in costs if c >= 25.0)
     for u in nodes:
-        cu = cpu[u]
-        tot += cu
-        if cu >= 25.0:
-            heavy += cu
         d = 0
         for v in deps[u]:
             if v in nodes:
@@ -969,7 +969,7 @@ def _pack_wave_cp_first(
                 missing = _closure(unbuilt[u], deps, rem) - wnodes[i]
                 if any(x not in owner for x in missing):
                     continue
-                dup_cost = sum(cpu[x] for x in missing)
+                dup_cost = math.fsum(cpu[x] for x in missing)
                 if dup_cost > max_dup:
                     continue
                 if ((wcpu[i] + dup_cost + cpu[u]) / eff_cores) * speeds[i] > budget:
@@ -1386,7 +1386,7 @@ def _assemble_plan(
         owned = _assign_disjoint_owners(w_records, owned, cpu)
         w_walls = [s["est_wall_s"] for s in w_records]
         w_comp = sum(s["est_cpu_s"] for s in w_records)
-        w_uniq = sum(cpu[m] for m in wdone)
+        w_uniq = math.fsum(cpu[m] for m in wdone)
         wave_summaries.append({
             "wave": f"w{wi}",
             "shards": len(w_records),
@@ -1586,7 +1586,7 @@ def compute_plan(
     rem_speeds = list(live_speeds)
     if silo_rems:
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
-        rem_wave_cpu = sum(cpu[m] for m in rem0)
+        rem_wave_cpu = math.fsum(cpu[m] for m in rem0)
         assigned = _assign_silo_workers(
             worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu
         )
@@ -1831,7 +1831,7 @@ def rebalance_plan(
             ]
         else:
             assigned = _assign_silo_workers(
-                worker_ids, speed_by_w, silo_rems, sum(cpu[m] for m in rem), deps, cpu
+                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu
             )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:

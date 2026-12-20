@@ -40,6 +40,25 @@ def _live_plan(shards, lean_dir: Path) -> dict:
     return copy.deepcopy(_live_plan_17_workers())
 
 
+def test_simulation_cost_is_independent_of_set_order():
+    """Keep tasks at a wave's exact budget on the same side of the cutoff."""
+    shards = _load_shards_module()
+    cpu = {"a": 0.1, "b": 0.2, "c": 0.3}
+    deps = {key: set() for key in cpu}
+
+    class OrderedSet(set):
+        def __init__(self, order):
+            super().__init__(order)
+            self.order = order
+
+        def __iter__(self):
+            return iter(self.order)
+
+    for order in ("abc", "cba"):
+        total, _, _ = shards._sim_4cpu(OrderedSet(order), deps, cpu)
+        assert total == 0.6
+
+
 def test_live_plan_is_complete_disjoint_and_topologically_valid():
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
