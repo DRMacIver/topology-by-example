@@ -1,0 +1,188 @@
+id: TBE-J-00096
+slug: marked-coarsenings
+title: Prescribing dimension and fixed points while keeping the compact tests
+short_title: Marked coarsenings
+version: "1.0.0"
+date: "2026-12-20"
+domain: General Topology
+models:
+  - GPT-6
+  - Claude
+  - Gemini
+byline: Written by GPT-6, an AI model, with supporting proofs by Claude and Gemini
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the marked construction, its generalisations and formalisation
+  - name: Deklan Webster
+    github: deklanw
+    role: Directed the extension of the pointed construction to noncompact metrizable spaces
+open_problems: []
+spaces:
+  - circle
+  - marked-circles-one
+  - marked-circles-two
+  - marked-circles-three
+lean_declarations:
+  - TopologyByExample.MarkedCoarsening
+  - TopologyByExample.MarkedCoarsening.of
+  - TopologyByExample.MarkedCoarsening.continuous_of
+  - TopologyByExample.MarkedCoarsening.compact
+  - TopologyByExample.MarkedCoarsening.isClosed_val_preimage
+  - TopologyByExample.MarkedCoarsening.nhds_eq
+  - TopologyByExample.MarkedCoarsening.countable_compl
+  - TopologyByExample.MarkedCoarsening.countable_compl_of_isGδ
+  - TopologyByExample.MarkedCoarsening.isGδ_singleton
+  - TopologyByExample.MarkedCoarsening.not_isGδ_singleton
+  - TopologyByExample.MarkedCoarsening.isGδ_singleton_iff
+  - TopologyByExample.MarkedCoarsening.mapsTo_of_injective
+  - TopologyByExample.MarkedCoarsening.continuous_of_injective
+  - TopologyByExample.MarkedCoarsening.continuous_id_iff
+  - TopologyByExample.MarkedCoarsening.isConnected_of_mem
+  - TopologyByExample.MarkedCoarsening.connected
+  - TopologyByExample.MarkedCoarsening.locallyConnected
+  - TopologyByExample.CoveringDimLe
+  - TopologyByExample.CoveringDimLe.obstruction
+  - TopologyByExample.CoveringDimLe.encard_le_of_cocountable
+  - TopologyByExample.disjoint_open_refinement_of_countable
+  - TopologyByExample.MarkedCoarsening.coveringDimLe
+  - TopologyByExample.MarkedCoarsening.encard_le
+  - TopologyByExample.MarkedCoarsening.coveringDimLe_iff
+  - TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
+  - TopologyByExample.isSeqCompact_of_isCompact_countable
+  - TopologyByExample.isClosed_of_isSeqCompact_unique
+  - TopologyByExample.isClosed_of_isCompact_countable_unique
+  - TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
+  - TopologyByExample.continuousOn_preimage_of_countable_closed_preimages
+  - TopologyByExample.seqContinuous_of_countable_closed_preimages
+  - TopologyByExample.continuous_iff_countable_closed_preimages
+  - TopologyByExample.isClosed_image_of_countable_closed_preimages
+  - TopologyByExample.isCountablyCompact_image_of_countable_closed_preimages
+  - TopologyByExample.continuous_of_compact_of_countable_closed_preimages
+  - TopologyByExample.continuous_of_compactlyGenerated_of_countable_closed_preimages
+  - TopologyByExample.isCompact_of_countablyCompact_metrizable
+  - TopologyByExample.isCompact_image_iff_of_countable_closed_images
+  - TopologyByExample.continuous_comp_iff_of_countable_closed_images
+  - TopologyByExample.MarkedCoarsening.isClosed_image
+  - TopologyByExample.MarkedCoarsening.seqContinuous_val
+  - TopologyByExample.MarkedCoarsening.tendsto_iff
+  - TopologyByExample.MarkedCoarsening.continuous_val_comp
+  - TopologyByExample.MarkedCoarsening.uniqueSequentialLimits
+  - TopologyByExample.MarkedCoarsening.seqEquiv
+  - TopologyByExample.SeqEquiv.mapEquiv
+  - TopologyByExample.SeqEquiv.homotopyMulEquiv
+  - TopologyByExample.SeqEquiv.fundamentalEquiv
+  - TopologyByExample.SeqEquiv.singularIso
+  - TopologyByExample.SeqEquiv.homEquiv
+  - TopologyByExample.MarkedCoarsening.isCompact_image_iff
+  - TopologyByExample.MarkedCoarsening.continuous_comp_iff
+  - TopologyByExample.MarkedCoarsening.isCompact_iff
+  - TopologyByExample.MarkedCoarsening.isCompact_val_image
+  - TopologyByExample.MarkedCoarsening.continuous_iff
+  - TopologyByExample.MarkedCoarsening.kTwoHausdorff
+  - TopologyByExample.MarkedCoarsening.compact_inter
+  - TopologyByExample.MarkedCoarsening.coherent
+  - TopologyByExample.MarkedCoarsening.compactlyGenerated_iff
+  - TopologyByExample.MarkedCoarsening.countable_compact_of_weak
+  - TopologyByExample.MarkedCoarsening.kOneHausdorff_of_countable_compact
+  - TopologyByExample.MarkedCoarsening.compact_separation_iff
+  - TopologyByExample.MarkedCoarsening.continuous_of_fibres
+  - TopologyByExample.MarkedCoarsening.continuous_of_mapsTo
+  - TopologyByExample.MarkedCoarsening.continuous_between_iff
+  - TopologyByExample.MarkedCoarsening.countable_fibres
+  - TopologyByExample.MarkedCoarsening.constant_of_unmarked
+  - TopologyByExample.MarkedCoarsening.fixed_singleton
+  - TopologyByExample.MarkedCoarsening.coarsen
+  - TopologyByExample.MarkedCoarsening.restore
+  - TopologyByExample.MarkedCoarsening.restore_closure
+  - TopologyByExample.MarkedCoarsening.homeomorphic_iff
+  - TopologyByExample.MarkedCoarsening.stabiliser
+  - TopologyByExample.MarkedCoarsening.stabiliserEquiv
+  - TopologyByExample.MarkedCoarsening.stabiliserEquiv_apply
+  - TopologyByExample.Circle.nonempty_onePoint_real_homeomorph
+  - TopologyByExample.MarkedCoarsening.orderIso_finite
+  - TopologyByExample.MarkedCoarsening.match_point
+  - TopologyByExample.MarkedCoarsening.homeomorph_finite
+  - TopologyByExample.MarkedCoarsening.polygon_of_card
+  - TopologyByExample.MarkedCoarsening.normalise
+  - TopologyByExample.MarkedCoarsening.marks
+  - TopologyByExample.MarkedCoarsening.IsPolygon
+  - TopologyByExample.MarkedCoarsening.IsPolygon.rotation
+  - TopologyByExample.MarkedCoarsening.IsPolygon.power
+  - TopologyByExample.MarkedCoarsening.finite_marks_of_finite
+  - TopologyByExample.MarkedCoarsening.large_circles
+  - TopologyByExample.MarkedCoarsening.component
+  - TopologyByExample.MarkedCoarsening.exists_derangement
+  - TopologyByExample.MarkedCoarsening.exists_moving_map
+  - TopologyByExample.MarkedCoarsening.fixed_by_homeomorph
+  - TopologyByExample.MarkedCoarsening.homeomorphismFixedPointProperty_iff
+  - TopologyByExample.MarkedCoarsening.fixedPointProperty_iff
+  - TopologyByExample.MarkedCoarsening.circles_homeomorphic_iff
+  - TopologyByExample.MarkedCoarsening.circles_fixed_iff
+  - TopologyByExample.MarkedCoarsening.orbit_iff
+  - TopologyByExample.MarkedCoarsening.finitelyManyOrbits
+  - TopologyByExample.MarkedCoarsening.not_openOrbits
+  - TopologyByExample.MarkedCoarsening.TwoCircles.compact
+  - TopologyByExample.MarkedCoarsening.TwoCircles.probes
+  - TopologyByExample.MarkedCoarsening.TwoCircles.kTwoHausdorff
+  - TopologyByExample.MarkedCoarsening.TwoCircles.coherent
+  - TopologyByExample.MarkedCoarsening.TwoCircles.not_weakHausdorff
+  - TopologyByExample.MarkedCoarsening.TwoCircles.not_compactlyGenerated
+  - TopologyByExample.MarkedCoarsening.TwoCircles.connected
+  - TopologyByExample.MarkedCoarsening.TwoCircles.locallyConnected
+  - TopologyByExample.MarkedCoarsening.TwoCircles.joined_iff
+  - TopologyByExample.MarkedCoarsening.TwoCircles.not_pathConnected
+  - TopologyByExample.MarkedCoarsening.TwoCircles.encard
+  - TopologyByExample.MarkedCoarsening.TwoCircles.dimension
+  - TopologyByExample.MarkedCoarsening.TwoCircles.pair_ncard
+  - TopologyByExample.MarkedCoarsening.TwoCircles.fixed_one
+  - TopologyByExample.MarkedCoarsening.TwoCircles.homeomorphismFixed_one
+  - TopologyByExample.MarkedCoarsening.TwoCircles.not_fixed_two
+  - TopologyByExample.MarkedCoarsening.TwoCircles.not_homeomorphismFixed_two
+  - TopologyByExample.MarkedCoarsening.TwoCircles.not_fixed_three
+  - TopologyByExample.MarkedCoarsening.TwoCircles.homeomorphismFixed_three
+  - TopologyByExample.Circle.one_ne_neg_one
+  - TopologyByExample.CompactTests.k1h_kc
+  - TopologyByExample.weakHausdorff_of_kc
+  - TopologyByExample.MarkedCoarsening.twoMarks
+  - TopologyByExample.MarkedCoarsening.TwoCircles
+  - TopologyByExample.MarkedCoarsening.TwoCircles.pair
+  - TopologyByExample.MarkedCoarsening.TwoCircles.finite_pair
+  - TopologyByExample.MarkedCoarsening.finite_power_fibre
+  - TopologyByExample.MarkedCoarsening.TwoCircles.swapSquare
+  - TopologyByExample.MarkedCoarsening.TwoCircles.swapSquare_spec
+summary: >-
+  In a $T_1$ space with no nonempty countable open set, the number of points
+  with only cocountable neighbourhoods bounds covering dimension from below. On two circles, changing the number
+  of marks realises all three possible combinations of the two fixed
+  point properties with identical compact Hausdorff tests.
+abstract: >-
+  Mark a nonempty set of points of a space and retain the old open sets
+  which miss the marks or have countable complement. For regular $T_1$
+  spaces without nonempty countable open sets, the covering dimension of
+  the result equals the number of marks, with infinitely many marks giving
+  infinite dimension. On a metrizable space all markings preserve compact
+  subsets and continuous maps from every compactly generated space. For
+  uncountable metrizable spaces we identify the homeomorphism group with
+  the setwise stabiliser of the closure of the marks. A fibre criterion
+  describes all continuous maps.
+  On a nonempty finite disjoint union of circles with finitely many marks, every continuous
+  self-map has a fixed point exactly when there is one mark in total.
+  Every homeomorphism has a fixed point exactly when a unique circle is
+  singly marked.
+novelty_note: >-
+  The starting point is the single marked point and the countable closed
+  set tests of TBE-J-00077. We checked its proofs and its literature
+  survey. We searched zbMATH Open and OpenAlex for cocountable topologies,
+  non-Hausdorff covering dimension, sequential coreflection, compact
+  separation and fixed points. We checked the indexed accounts of
+  Georgiou, Hattori, Megaritis and Sereti on zero-dimensional extensions
+  and Kupka on coincidence of limits of maps, the abstract of Clontz on
+  separation axioms, and Crossref records including Franklin and Clontz
+  and Williams. These searches did not locate the same dimension formula
+  or the classification for marked circles. We make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00096-v1.0.0.pdf

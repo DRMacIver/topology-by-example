@@ -1,0 +1,79 @@
+id: TBE-J-00102
+slug: first-countable-scott-sobriety
+title: Nested compact sets and sobriety of first-countable Scott spaces
+short_title: Nested compact sets and Scott sobriety
+version: "1.0.0"
+date: "2026-12-20"
+domain: Non-Hausdorff Topology & Domain Theory
+models:
+  - GPT-6
+  - Claude
+byline: Written by GPT-6, an AI model, with supporting proofs by Claude and by OpenAI and Google models of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research
+    bib_role: director
+open_problems:
+  - TBE-OP-6122
+  - TBE-OP-6123
+  - TBE-OP-6128
+  - TBE-OP-6129
+spaces: []
+lean_declarations:
+  - TopologyByExample.FirstScott.nonempty_inter
+  - TopologyByExample.FirstScott.soberSpace
+  - TopologyByExample.FirstScott.soberSpace_of_coreCompact
+  - TopologyByExample.FirstScott.meets_opens
+  - TopologyByExample.FirstScott.rows
+  - TopologyByExample.FirstScott.increasing
+  - TopologyByExample.SecondScott.survivors
+  - TopologyByExample.SecondScott.extend
+  - TopologyByExample.SecondScott.survivors_antitone
+  - TopologyByExample.SecondScott.survivors_nonempty
+  - TopologyByExample.OmegaOne.bddAbove_of_countable
+  - TopologyByExample.CoherentFirstLocal.directed_limits
+  - TopologyByExample.CoherentFirstLocal.locallyCompactSpace_of_dSpace
+  - TopologyByExample.CoreCompactSpace.interpolate
+  - TopologyByExample.wayBelowOpen_biUnion
+  - TopologyByExample.specLE_iff_forall_isOpen
+  - TopologyByExample.mem_saturation_iff
+  - TopologyByExample.IsCompact.saturation
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6122
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6123
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6128
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6129
+summary: >-
+  A first-countable locally compact Scott space of a directed complete
+  partial order is sober if intersections of two compact saturated sets
+  are compact. We arrange finite nondecreasing sequences in rows so that
+  the greatest ultrafilter limits of the columns form a nondecreasing sequence.
+abstract: >-
+  We prove that a first-countable locally compact Scott space of a directed
+  complete partial order is sober if intersections of two compact saturated
+  sets are compact. Core-compactness suffices in place of local compactness.
+  The main step requires neither local compactness nor core-compactness.
+  In any closed subspace, a sequence of nonempty compact sets,
+  each contained in the relative interior of its predecessor, has a common
+  point. We use the countable ordinals of He and Zhang to select finite
+  nondecreasing sequences. Local bases at the selected points let us control the
+  limits of each column of the resulting array. Taking greatest limits
+  along a single ultrafilter on the rows produces a nondecreasing
+  sequence.
+novelty_note: >-
+  OpenAlex searches covered Scott sobriety, local compactness, first
+  countability, coherence and ultrafilter limits. We checked Xu and Zhao's
+  Question 3.14 (arXiv:2005.00539v1) and He's counterexample and Problem
+  4.6 (arXiv:2612.04077v1).
+  Our result treats the coherent case of that problem. We adapt the lower
+  bound and countable ordinal arguments of He and Zhang, arXiv:2610.17759,
+  proving the needed forms here. The limit and local compactness arguments
+  draw on TBE-J-00068. Comparisons include Goubault-Larrecq on greatest
+  limits, TBE-J-00095 on simultaneous limits, He on meet-continuity
+  (arXiv:2611.25901) and Chen on core-compactness (arXiv:2610.22033).
+  The search is partial and we make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00102-v1.0.0.pdf
