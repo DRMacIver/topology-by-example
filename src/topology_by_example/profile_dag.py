@@ -409,10 +409,12 @@ class TheoryCNF:
 def extract_theory_cnf(c: Content, *, include_induced: bool = True,
                        include_reuse: bool = True) -> TheoryCNF:
     """Build :class:`TheoryCNF` from all Lean-verified implications in ``c``."""
+    cacheable = isinstance(c, Content)
     cache_key = ("_theory_cnf", include_induced, include_reuse, len(c.properties), len(c.theorems))
-    cached = c.__dict__.get(cache_key)
-    if cached is not None:
-        return cached
+    if cacheable:
+        cached = c.__dict__.get(cache_key)
+        if cached is not None:
+            return cached
     all_props = tuple(sorted(c.properties.keys()))
     var = {p: i + 1 for i, p in enumerate(all_props)}
 
@@ -472,13 +474,15 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         conditional_clauses={ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())},
     )
     if not include_reuse:
-        c.__dict__[cache_key] = theory
+        if cacheable:
+            c.__dict__[cache_key] = theory
         return theory
     from .content import CONTENT_DIR
     from .profile_clauses import by_cases, checked_clauses, operator_exclusions
 
     if c.root.resolve() != CONTENT_DIR.resolve():
-        c.__dict__[cache_key] = theory
+        if cacheable:
+            c.__dict__[cache_key] = theory
         return theory
     # Both input and output satisfy the independently checked clauses. Keep
     # the operator queries themselves out of the theory used to verify them.
@@ -487,7 +491,8 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     extra = set(operator_exclusions(c, premises))
     extra.update(by_cases(c, theory, "ch"))
     out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
-    c.__dict__[cache_key] = out
+    if cacheable:
+        c.__dict__[cache_key] = out
     return out
 
 
