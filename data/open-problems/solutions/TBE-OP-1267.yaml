@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1267
+resolution: equivalent
+equivalent_to: TBE-OP-0184
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparationEquivalences.symmetrizableDowker_iff
+points: 60
+notes: >-
+  The two formulations of Davis's problem ask for a Dowker space with
+  the same symmetric distance condition. Their definitions coincide.

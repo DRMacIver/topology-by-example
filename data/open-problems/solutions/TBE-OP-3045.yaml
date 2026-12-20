@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3045
+resolution: equivalent
+equivalent_to: TBE-OP-1351
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparationEquivalences.countableDeltaBase_iff
+points: 60
+notes: >-
+  Retain only those members of a countable Δ-base whose closures
+  contain the chosen point. Each is nonempty and every neighbourhood
+  still contains a member. Conversely, such a family is a Δ-base.
+  A singleton suffices at any point of a finite Hausdorff space.
