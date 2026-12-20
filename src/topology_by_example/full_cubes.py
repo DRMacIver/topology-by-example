@@ -1,0 +1,316 @@
+"""Full projections obtained from finite sums, with a separate SAT frontier.
+
+Normalize an AND property by calling false a change, and an OR property
+by calling true a change. The changes in a sum are the union of the
+changes in its summands. A full projection requires the empty change set
+and each singleton. Consequently *one* summand per such request suffices
+and is necessary in the pool. A '?' cannot supply either sign.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping, Sequence
+from contextlib import ExitStack
+from dataclasses import dataclass
+from itertools import combinations, product
+from random import Random
+
+from pysat.examples.rc2 import RC2
+from pysat.formula import WCNF
+from pysat.solvers import Solver
+
+from .content import axiom_closure, consistency_covered
+from .finite_sums import HFPP
+from .profile_dag import TheoryCNF
+
+
+@dataclass(frozen=True)
+class Cube:
+    properties: tuple[str, ...]
+    # One bit per input. First the neutral witnesses, then the single changes.
+    witnesses: tuple[int, ...]
+
+    def certificate(self, labels, *, marked=False):
+        if not all(self.witnesses):
+            raise ValueError("missing cube witness")
+        witnesses = [labels[(bits & -bits).bit_length() - 1] for bits in self.witnesses]
+        return {"marker" if marked else "base": witnesses[0],
+                "changes": dict(zip(self.properties, witnesses[1:], strict=True))}
+
+
+class Pool:
+    """A vertical index over ternary rows, optionally requiring a neutral marker.
+
+    For the latter, use only the marker-compatible suppliers from
+    finite_sums.matrices. An unchanged marker gives HFPP true, and doubling
+    gives HFPP false. A changed supplier need not itself be a marker.
+    """
+
+    def __init__(self, properties: Sequence[str], rows: Sequence[str], *, marked=False):
+        self.properties = tuple(properties)
+        self.marked = marked
+        width = len(properties) + int(marked)
+        if len(set(properties)) != len(properties):
+            raise ValueError("duplicate property")
+        if not rows or any(len(r) != width or r.strip("01?") for r in rows):
+            raise ValueError("expected a nonempty rectangular ternary matrix")
+        self.neutral, self.changed = {}, {}
+        columns = zip(*(r.encode() for r in reversed(rows)))
+        for p in properties:
+            col = bytes(next(columns))
+            self.neutral[p] = int(col.translate(bytes.maketrans(b"01?", b"100")), 2)
+            self.changed[p] = int(col.replace(b"?", b"0"), 2)
+        base = (1 << len(rows)) - 1
+        if marked:
+            base = int(bytes(next(columns)).replace(b"?", b"0"), 2)
+            if not base:
+                raise ValueError("no eligible marker")
+        self.root = Cube((), (base,))
+        self.suppliers = (1 << len(rows)) - 1
+
+    def append(self, cube: Cube, p: str) -> Cube:
+        """Keep all choices for the old requirements and introduce one new one."""
+        if p in cube.properties:
+            raise ValueError(f"duplicate property {p}")
+        neutral = self.neutral[p]
+        # The neutral row can be restricted to markers. Single changes
+        # have no such restriction, including the newly introduced one.
+        changed = self.changed[p]
+        for q in cube.properties:
+            changed &= self.neutral[q]
+        return Cube((*cube.properties, p), (*(w & neutral for w in cube.witnesses), changed))
+
+    def build(self, properties: Iterable[str]) -> Cube:
+        cube = self.root
+        for p in properties:
+            cube = self.append(cube, p)
+        return cube
+
+    def candidates(self, cube, remaining):
+        """Every returned extension has a simultaneous certificate for all its faces."""
+        suppliers = self.suppliers
+        for q in cube.properties:
+            suppliers &= self.neutral[q]
+        return [p for p in remaining if p not in cube.properties
+                and self.changed[p] & suppliers
+                and all(w & self.neutral[p] for w in cube.witnesses)]
+
+    def search(self, *, required=(), seed=0, restarts=8, swaps=40, nodes=0):
+        """Greedy growth and local replacements, then bounded exact search.
+
+        The bound uses every remaining legal extension of the current prefix.
+        Absence from this pool can prune this search only, never the SAT theory.
+        """
+        if restarts < 1 or min(swaps, nodes) < 0:
+            raise ValueError("invalid search budget")
+        rng = Random(seed)
+        root = self.build(required)
+        if not all(root.witnesses):
+            raise ValueError("required projection is missing witnesses")
+        available = self.candidates(root, self.properties)
+        best = root
+
+        def grow(cube):
+            for p in rng.sample(available, len(available)):
+                if p in cube.properties:
+                    continue
+                if not all(w & self.neutral[p] for w in cube.witnesses):
+                    continue
+                larger = self.append(cube, p)
+                if larger.witnesses[-1]:
+                    cube = larger
+            return cube
+
+        for _ in range(restarts):
+            current = grow(root)
+            for i in range(swaps + 1):
+                if len(current.properties) > len(best.properties):
+                    best = current
+                if i == swaps:
+                    break
+                tail = list(current.properties[len(root.properties):])
+                rng.shuffle(tail)
+                prefix = (*root.properties, *tail[:-rng.randint(1, 4)])
+                proposal = grow(self.build(prefix))
+                if len(proposal.properties) >= len(current.properties) or rng.random() < 0.02:
+                    current = proposal
+
+        visited = 0
+
+        def visit(cube, remaining):
+            nonlocal visited, best
+            if len(cube.properties) > len(best.properties):
+                best = cube
+            if len(cube.properties) + len(remaining) <= len(best.properties):
+                return True
+            if visited == nodes:
+                return False
+            visited += 1
+            remaining = self.candidates(cube, remaining)
+            while len(cube.properties) + len(remaining) > len(best.properties):
+                p = remaining.pop()
+                if not visit(self.append(cube, p), remaining):
+                    return False
+            return True
+
+        complete = visit(root, sorted(available, key=lambda p: p in best.properties))
+        # A budget can expire just after finding a larger prefix.
+        if not complete:
+            best = grow(best)
+        return self.build(sorted(best.properties)), visited, complete
+
+
+def contexts(content, theory):
+    """Distinct applicable clause sets, one per jointly supported assumption set."""
+    yield (), theory.zfc_clauses
+    seen = {frozenset()}
+    bases = [tuple(r.axioms) for r in content.consistency]
+    bases.extend((lit,) for a in content.axioms for lit in (a, "~" + a))
+    for guard in sorted(bases, key=lambda g: (len(g), g)):
+        if not consistency_covered(content, guard):
+            continue
+        reach = axiom_closure(content, guard)
+        extra = frozenset(cl for g, cs in theory.conditional_clauses.items()
+                          if reach.issuperset(g) for cl in cs)
+        if extra not in seen:
+            seen.add(extra)
+            yield guard, theory.zfc_clauses + tuple(sorted(extra))
+
+
+class Frontier(ExitStack):
+    """Test signed rows in separate models and cache inclusion-minimal obstructions."""
+
+    def __init__(self, theory: TheoryCNF, regimes):
+        super().__init__()
+        self.theory = theory
+        self.solvers = []
+        self.cores = {}
+        with ExitStack() as stack:
+            for guard, clauses in regimes:
+                solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
+                if not solver.solve():
+                    raise ValueError(f"inconsistent theory under {guard}")
+                self.solvers.append((guard, solver))
+            self.enter_context(stack.pop_all())
+
+    def obstruction(self, row: Mapping[str, bool]):
+        lits = frozenset(self.theory.lit(p, v) for p, v in row.items())
+        for core, result in self.cores.items():
+            if core <= lits:
+                return result
+        for guard, solver in self.solvers:
+            if solver.solve(assumptions=sorted(lits, key=abs)):
+                continue
+            core = solver.get_core()
+            for lit in core.copy():
+                if lit in core and not solver.solve(assumptions=[x for x in core if x != lit]):
+                    core = solver.get_core()
+            result = {"assumptions": list(guard),
+                      "forbidden": {self.theory.all_props[abs(x)-1]: x > 0
+                                    for x in sorted(core, key=abs)}}
+            self.cores[frozenset(core)] = result
+            return result
+        return None
+
+    def pair_bound(self, pending, rows):
+        """Upper bound on simultaneous additions from the sampled conflict graph.
+
+        Only use the unconditional theory here. Each discovered edge has a
+        signed witness, and incomplete sampling can only make the bound looser.
+        The MaxSAT variables express membership, not signs of the properties.
+        """
+        formula = WCNF()
+        for i in range(len(pending)):
+            formula.append([i + 1], weight=1)
+        conflicts = []
+        with Frontier(self.theory, [((), self.theory.zfc_clauses)]) as sat:
+            for (i, p), (j, q) in combinations(enumerate(pending, 1), 2):
+                for row in rows:
+                    core = next((bad for x, y in product((False, True), repeat=2)
+                                 if (bad := sat.obstruction({**row, p: x, q: y}))), None)
+                    if core:
+                        conflicts.append({"pair": [p, q], **core})
+                        formula.append([-i, -j])
+                        break
+        if not conflicts:
+            return len(pending), conflicts
+        with RC2(formula) as solver:
+            solver.compute()
+            return len(pending) - solver.cost, conflicts
+
+    def probe(self, neutral, *, samples, seed, pairs=False):
+        """Screen *all* one-coordinate extensions, including non-sum properties.
+
+        Try both signs with the same chosen assignments on the old cube.
+        A failed SAT query is conclusive. A survivor still needs constructions.
+        """
+        rng = Random(seed)
+        n = len(neutral)
+        full = (1 << n) - 1
+        masks = [0, full]
+        for i in range(n):
+            masks.extend((1 << i, full ^ (1 << i)))
+        masks.extend(rng.getrandbits(n) for _ in range(samples))
+        rows = [{p: v != bool(mask & (1 << i)) for i, (p, v) in enumerate(neutral.items())}
+                for mask in dict.fromkeys(masks)]
+        excluded, pending = {}, []
+        for p in self.theory.all_props:
+            if p in neutral:
+                continue
+            for row in rows:
+                core = self.obstruction({**row, p: True}) or self.obstruction({**row, p: False})
+                if core:
+                    if p not in core["forbidden"]:
+                        raise ValueError("obstruction to the starting cube itself")
+                    excluded[p] = core
+                    break
+            else:
+                pending.append(p)
+        result = {"samples_per_sign": len(rows), "excluded": excluded, "pending": pending}
+        if pairs:
+            limit, conflicts = self.pair_bound(pending, rows)
+            result.update(upper_dimension=n + limit, conflicts=conflicts)
+        return result
+
+    def extensions(self, pool, cube, laws, deferred=()):
+        """Separate exclusions, research decisions and missing summands.
+
+        For a failed extension descend to a minimal missing subprojection.
+        Every immediate deletion there has a certificate. Inspect every
+        missing corner rather than sampling exponentially many ordinary rows.
+        """
+        if not all(cube.witnesses):
+            raise ValueError("start from a full cube")
+        out = {"validated": [], "excluded": {}, "deferred": {}, "pending": {}}
+        for p in pool.properties:
+            if p in cube.properties:
+                continue
+            larger = pool.append(cube, p)
+            if all(larger.witnesses):
+                out["validated"].append(p)
+                continue
+            block = next((d for d in deferred if set(d) <= set(larger.properties)), None)
+            if block is not None:
+                out["deferred"][p] = block
+                continue
+            missing = []
+            for change, w in zip((None, *larger.properties), larger.witnesses, strict=True):
+                if w:
+                    continue
+                row = {q: laws[q] != (q == change) for q in larger.properties}
+                core = self.obstruction(row)
+                if not core and pool.marked:
+                    core = (self.obstruction({**row, HFPP: True}) or
+                            self.obstruction({**row, HFPP: False}))
+                if core:
+                    out["excluded"][p] = core
+                    break
+                missing.append(row)
+            else:
+                minimal = larger
+                for q in cube.properties:
+                    child = pool.build(x for x in minimal.properties if x != q)
+                    if not all(child.witnesses):
+                        minimal = child
+                out["pending"][p] = {"missing": missing, "minimal": minimal.properties}
+        return out
