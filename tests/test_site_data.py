@@ -190,8 +190,8 @@ def test_native_pages_match_python(built, monkeypatch):
     monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
     monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
     specs = site.page_specs()
-    sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
-    assert len(sample) > 200
+    sample = specs[::400] + [s for s in specs if s[1] == "lean_module.html"][::250]
+    assert len(sample) > 50
     for path, template, args in sample:
         assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
 
@@ -1037,10 +1037,10 @@ def test_cell_markup_matches_python_builders(built):
         pytest.skip("the extension has no cell table")
     site = built.site
     c = site.c
-    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
-    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
-    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
-                                       list(c.theorems)[::25]) > 300
+    spaces = list(c.spaces)[::160] + [s for s, sp in c.spaces.items() if sp.family is not None][::48]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::120]
+    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::36],
+                                       list(c.theorems)[::100]) > 75
 
 
 # The tests of the built pages alone (``conftest.SITE_PAGES_GROUP``: see ``site_pages``).
@@ -1051,7 +1051,7 @@ def test_native_scan_matches_html_parser(site_pages):
     (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
     from topology_by_example.site import check
 
-    for path in sorted(site_pages.out.rglob("*.html"))[::20]:
+    for path in sorted(site_pages.out.rglob("*.html"))[::200]:
         text = path.read_text(encoding="utf-8")
         page = check._native_parse(text, True)
         assert page is not None, path

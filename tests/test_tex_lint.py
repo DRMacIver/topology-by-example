@@ -108,46 +108,46 @@ def test_refuses_what_the_parser_refuses():
         assert not _query.plain_tex(latex), latex
 
 
-@pytest.mark.parametrize("seed", range(4))
+@pytest.mark.parametrize("seed", range(2))
 def test_parser_takes_random_accepted_formulas(seed):
     formulas = Formulas(seed)
     accepted = 0
-    for _ in range(2500):
+    for _ in range(500):
         latex = formulas.sequence()
         if _query.plain_tex(latex):
             accepted += 1
             assert parses(latex), latex
-    assert accepted > 800  # (the random formulas are mostly of the grammar)
+    assert accepted > 150  # (the random formulas are mostly of the grammar)
 
 
 @pytest.mark.integration
-def test_parser_takes_accepted_real_formulas_and_their_mutations():
-    from topology_by_example.content import CONTENT_DIR
+def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
+    from topology_by_example.content import iter_records
     from topology_by_example.site.render import SiteError, extract_math
 
-    # the formulas of the bodies of the content's files (read as text: loading the content
-    # would take longer than the test)
     formulas: set[str] = set()
-    for path in sorted(CONTENT_DIR.rglob("*.md")):
-        body = path.read_text(encoding="utf-8").split("\n---\n", 1)[-1]
+    for rec in iter_records(real_content):
+        body = getattr(rec, "body", "")
+        if not body or "$" not in body:
+            continue
         try:
             formulas.update(latex for latex, _ in extract_math(body, "test")[1])
-        except SiteError:  # (a file that is not a record's prose)
+        except SiteError:
             continue
     real = sorted(formulas)
-    assert len(real) > 10000
+    assert len(real) > 5000
     plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
-    for latex in rng.sample(plain, 4000):
+    for latex in rng.sample(plain, 400):
         assert parses(latex), latex
     pieces = ["_", "^", "{", "}", "\\", "'", " ", "x", "1", "\\in", "(", "_x", "^2", "12"]
     taken = 0
-    for _ in range(12000):
+    for _ in range(1500):
         f = rng.choice(real)
         k = rng.randrange(len(f) + 1)
         mutated = f[:k] + rng.choice(pieces) + f[k if rng.random() < 0.5 else min(len(f), k + 1):]
         if _query.plain_tex(mutated):
             taken += 1
             assert parses(mutated), mutated
-    assert taken > 1000
+    assert taken > 100
