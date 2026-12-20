@@ -969,7 +969,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     if not path.is_dir():
         raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
-    directory = str(path)
+    directory = os.path.abspath(str(path))
     seen = _SOLUTION_TEXTS.setdefault(directory, {})
     if _READ_YAML_DIR is not None:
         dir_cache = _SOLUTION_DIR_CACHE.setdefault(directory, {})

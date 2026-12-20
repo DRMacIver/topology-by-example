@@ -4,12 +4,12 @@
 //! page shares: MathJax loading and the writing and scanning of the page.
 
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Mutex, OnceLock, RwLock};
 use std::time::UNIX_EPOCH;
 
 use minijinja::value::{Value, ValueKind};
-use minijinja::{Environment, Error, ErrorKind, UndefinedBehavior};
-use rustc_hash::FxHashMap;
+use minijinja::{context, Environment, Error, ErrorKind, UndefinedBehavior};
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use tbe_kernels::htmlscan::Region;
 
@@ -105,6 +105,7 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
                                     start: before + start,
                                     end: before + end,
                                     links,
+                                    ids: Vec::new(),
                                     whole: true,
                                 }));
                             }
@@ -112,6 +113,45 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
                     }
                     Ok(())
                 })
+        } else if let Some(markup) = value.downcast_object_ref::<crate::cells::Markup>() {
+            let mut regions = Vec::new();
+            let before = PAGE.with_borrow(|p| p.on.then_some(p.buf.len()));
+            // `Spec::Proofs` emits many `id`s and internal links where allocating per-cell strings
+            // for `Noter` costs more than `htmlscan`'s fast SIMD pass; vouch the link-heavy lists
+            // (`Derived`, `Column`, `FactSpaces`, `Rows`, `Facts`) instead.
+            let vouch_spec = before.is_some()
+                && !matches!(markup.spec, crate::cells::Spec::Proofs { .. });
+            if vouch_spec {
+                markup
+                    .table
+                    .write_noting(&markup.spec, markup.root, &mut s, &mut regions)
+                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+                    .and_then(|()| {
+                        out.write_str(&s)
+                            .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))?;
+                        if let Some(before) = before {
+                            PAGE.with_borrow_mut(|p| {
+                                if p.buf.len() == before + s.len() {
+                                    for mut reg in regions {
+                                        reg.start += before;
+                                        reg.end += before;
+                                        p.regions.push(reg);
+                                    }
+                                }
+                            });
+                        }
+                        Ok(())
+                    })
+            } else {
+                markup
+                    .table
+                    .write(&markup.spec, markup.root, &mut s)
+                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+                    .and_then(|()| {
+                        out.write_str(&s)
+                            .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+                    })
+            }
         } else {
             format_value(&mut s, value).and_then(|()| {
                 out.write_str(&s)
@@ -214,7 +254,7 @@ impl Code {
             // output for another use: then the page is that much longer, and ends with the code)
             if !self.html.is_empty() && p.buf.len() == before + self.html.len() {
                 if let Some(links) = self.links.lock().unwrap().take() {
-                    p.regions.push(Region { start: before, end: p.buf.len(), links, whole: false });
+                    p.regions.push(Region { start: before, end: p.buf.len(), links, ids: Vec::new(), whole: false });
                 }
             }
         });
@@ -595,4 +635,74 @@ fn unescape_simple(s: &str) -> Option<String> {
     }
     out.push_str(rest);
     Some(out)
+}
+
+/// Cache of rendered `_nav.html` blocks, keyed by `(root, equivalence class of page_path)`.
+pub struct NavCache {
+    exact_paths: FxHashSet<String>,
+    child_sections: FxHashSet<String>,
+    rendered: RwLock<FxHashMap<(String, String), Value>>,
+}
+
+impl NavCache {
+    pub fn from_items<'a>(
+        items: impl Iterator<Item = (&'a str, &'a str, bool, Vec<&'a str>)>,
+    ) -> Self {
+        let mut exact_paths = FxHashSet::default();
+        exact_paths.insert("index.html".to_string());
+        exact_paths.insert("problems/bounds.html".to_string());
+        exact_paths.insert("problems/leaderboard.html".to_string());
+        exact_paths.insert("problems/faq.html".to_string());
+        exact_paths.insert("problems/resolved/index.html".to_string());
+        exact_paths.insert("problems/index.html".to_string());
+        let mut child_sections = FxHashSet::default();
+        for (path, section, has_children, children) in items {
+            exact_paths.insert(path.to_string());
+            if has_children {
+                child_sections.insert(section.to_string());
+                for ch in children {
+                    exact_paths.insert(ch.to_string());
+                }
+            }
+        }
+        NavCache {
+            exact_paths,
+            child_sections,
+            rendered: RwLock::default(),
+        }
+    }
+
+    fn key(&self, root: &str, page_path: &str) -> (String, String) {
+        let section = page_path.split('/').next().unwrap_or("");
+        let bucket = if self.exact_paths.contains(page_path) || self.child_sections.contains(section) {
+            format!("E:{page_path}")
+        } else if page_path.starts_with("problems/resolved/") {
+            "R".to_string()
+        } else {
+            format!("S:{section}")
+        };
+        (root.to_string(), bucket)
+    }
+
+    pub fn get_or_render(
+        &self,
+        env: &Environment<'static>,
+        site: &Value,
+        root: &str,
+        page_path: &str,
+    ) -> Result<Value, RenderError> {
+        let key = self.key(root, page_path);
+        if let Some(v) = self.rendered.read().unwrap().get(&key) {
+            return Ok(v.clone());
+        }
+        let tmpl = env
+            .get_template("_nav.html")
+            .map_err(|e| RenderError::Site(format!("_nav.html: {e:#}")))?;
+        let html = tmpl
+            .render(context! { site => site.clone(), root => root, page_path => page_path })
+            .map_err(|e| RenderError::Site(format!("{page_path}: template _nav.html: {e:#}")))?;
+        let val = Value::from_safe_string(html);
+        self.rendered.write().unwrap().insert(key, val.clone());
+        Ok(val)
+    }
 }

@@ -1042,19 +1042,33 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         except ValueError:
             return path.as_posix()
 
-    # (thousands of files in a few directories: a file that is not a symbolic link is resolved
-    # by its directory, which is resolved once, and the paths are compared as their parts)
+    # Walk with os.scandir so we never stat() non-symlink .lean files or descend into
+    # holding / .lake / Generated/Recipes directories.
+    lean_files: list[tuple[str, Path, tuple[str, ...], bool]] = []
+
+    def _scan(dir_path: str, rel_parts: tuple[str, ...]) -> None:
+        with os.scandir(dir_path) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            ename = entry.name
+            if ename == ".lake":
+                continue
+            if entry.is_dir(follow_symlinks=True):
+                if len(rel_parts) == 1 and ename in HOLDING_DIRS:
+                    continue
+                if rel_parts == (LIBRARY, "Generated") and ename == "Recipes":
+                    continue
+                _scan(entry.path, (*rel_parts, ename))
+            elif ename.endswith(".lean"):
+                parts = (*rel_parts, ename)
+                rel = "/".join(parts)
+                lean_files.append((rel, Path(entry.path), parts, entry.is_symlink()))
+
+    _scan(str(root), (LIBRARY,))
     directories: dict[Path, tuple[Path, str | None]] = {}
-    skip = len(lean_dir.parts)
-    for path in sorted(root.rglob("*.lean")):
-        parts = path.parts[skip:]
-        if parts[1:3] == ("Generated", "Recipes"):
-            continue  # Local build inputs generated only for full certificate replay.
-        if ".lake" in parts or (len(parts) > 2 and parts[1] in HOLDING_DIRS):
-            continue
-        rel = "/".join(parts)
-        name = ".".join((*parts[:-1], PurePosixPath(parts[-1]).stem))
-        if path.is_symlink():
+    for rel, path, parts, is_sym in lean_files:
+        name = ".".join((*parts[:-1], parts[-1][:-5]))
+        if is_sym:
             repo_rel = repo_relative(path, path.resolve())
         else:
             parent = path.parent

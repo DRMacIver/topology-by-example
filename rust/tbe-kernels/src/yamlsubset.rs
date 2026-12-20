@@ -127,6 +127,15 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// Whether a non-blank line more indented than `indent` follows immediately.
+    fn has_continuation(&self, indent: usize) -> bool {
+        let mut j = self.i;
+        while j < self.lines.len() && self.lines[j].text.is_empty() {
+            j += 1;
+        }
+        j < self.lines.len() && self.lines[j].indent > indent
+    }
+
     /// After a value that ends its line: nothing more indented than the collection may follow
     /// (it would continue the scalar, or be an error).
     fn no_continuation(&mut self, indent: usize) -> R<()> {
@@ -184,6 +193,10 @@ impl<'a> Parser<'a> {
                 self.block_scalar(indent, value)?
             } else if value.starts_with('\'') && inline(value).is_err() {
                 self.multiline_single_quoted(indent, value)?
+            } else if !matches!(value.as_bytes()[0], b'"' | b'\'' | b'[' | b'{')
+                && self.has_continuation(indent)
+            {
+                self.multiline_plain(indent, value)?
             } else {
                 let v = inline(value)?;
                 self.no_continuation(indent)?;
@@ -355,6 +368,52 @@ impl<'a> Parser<'a> {
             out.truncate(trimmed_len);
         }
         no("unclosed single-quoted scalar")
+    }
+
+    /// A plain scalar that spans multiple lines (`key: foo\n  bar`), with YAML 1.1 folding:
+    /// a single line break becomes `' '`, `k >= 2` line breaks become `k - 1` newlines. Every
+    /// continuation line must be indented more than `indent` and free of YAML indicators.
+    fn multiline_plain(&mut self, indent: usize, first: &str) -> R<Node> {
+        if first.ends_with(':') || first.contains(": ") || first.contains(" #") {
+            return no("plain scalar with an indicator");
+        }
+        // Validate the opening token is a valid plain scalar start (no leading indicator).
+        let _ = plain(first, false)?;
+        let mut out = String::from(first);
+        let mut blank = 0usize;
+        while self.i < self.lines.len() {
+            let (line_indent, line_text) = (self.lines[self.i].indent, self.lines[self.i].text);
+            if line_text.is_empty() {
+                blank += 1;
+                self.i += 1;
+                continue;
+            }
+            if line_indent <= indent {
+                break;
+            }
+            if line_text.starts_with('#')
+                || line_text.ends_with(':')
+                || line_text.contains(": ")
+                || line_text.contains(" #")
+            {
+                return no("plain continuation with an indicator");
+            }
+            if blank == 0 {
+                out.push(' ');
+            } else {
+                for _ in 0..blank {
+                    out.push('\n');
+                }
+            }
+            blank = 0;
+            out.push_str(line_text);
+            self.i += 1;
+        }
+        // Re-check combined text as plain scalar (always Str unless malformed).
+        match plain(&out, false)? {
+            Node::Str(s) => Ok(Node::Str(s)),
+            _ => no("multiline plain resolved to non-string"),
+        }
     }
 }
 
@@ -676,7 +735,7 @@ mod tests {
 
     #[test]
     fn declines_what_it_does_not_know() {
-        for text in ["a: 1.5", "a: b\n  c", "a: b # c", "# c\na: b", "a: &x b", "a:\tb", "a: 2001-01-01", "a: [b,\n  c]",
+        for text in ["a: 1.5", "a: b # c", "# c\na: b", "a: &x b", "a:\tb", "a: 2001-01-01", "a: [b,\n  c]",
                      "a: 0x10", "a b: c", "a: |+\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]"] {
             assert!(parse(text).is_err(), "{text}");
         }
@@ -694,6 +753,13 @@ mod tests {
             Node::Map(vec![
                 (s("notes"), s("hello 'world' second line\nthird")),
                 (s("b"), Node::Int(1)),
+            ])
+        );
+        assert_eq!(
+            parse("a: hello\n  world\n\n  again\nb: 2\n").unwrap(),
+            Node::Map(vec![
+                (s("a"), s("hello world\nagain")),
+                (s("b"), Node::Int(2)),
             ])
         );
     }

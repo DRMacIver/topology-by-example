@@ -125,6 +125,7 @@ SUBSET = [
     ("note: >-\n  one\n  two\n\n  three\nproof: |\n  x\n   y\n\n  z\nlast: |\n  kept", "block scalars"),
     ("a: \"\\u00e9\"\nb: >\n  x\n    y\n  z\nc: >-\n  foo\n    bar\n\n  baz\n", "unicode escapes and indented folded blocks"),
     ("a: 'b\n  c'\nd: 'hello ''world''\n  second\n\n  third'\n", "multiline single-quoted scalars"),
+    ("a: b\n  c\nd: first\n  second\n\n  third\n", "multiline plain scalars"),
     ("a: -1\nb: +7\nc: 0\nd: No\ne: nulls\nf: 2-manifold\ng: http://x/y\n1: one\ntrue: yes\n", "plain scalars"),
     ("- a\n- b: c\n- \"d\"\n- [e]\n", "a sequence as the document"),
     ("\n\n", "blank lines only"),
@@ -132,7 +133,7 @@ SUBSET = [
 #: documents the parser must leave to PyYAML (each has something outside the subset)
 NOT_SUBSET = [
     "a: 1.5", "a: 1e3", "a: 0x10", "a: 010", "a: 1_000", "a: 2001-01-01", "a: 1:30", "a: .inf", "<<: b", "a: =",
-    "a: b\n  c", "a: b # c", "# c\na: b", "a: &x b", "a: *x", "a: !!str b", "a:\tb", "a: [b,\n  c]", "a b: c",
+    "a: b # c", "# c\na: b", "a: &x b", "a: *x", "a: !!str b", "a:\tb", "a: [b,\n  c]", "a b: c",
     "a: |+\n  x", "a: |2\n  x", "a: \"\\U000000e9\"", "- - a", "a: {b: c: d}", "a: [b?]", "a: b \nc: d", "a: \"b\n  c\"",
     "---\na: b", "a: b\n...", "a: |\n\n  x", "a: \x85", "? a\n: b", "a: {b}", "a: [b, ]",
     "a: - b", "\"a\": b", "a:b",

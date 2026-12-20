@@ -31,8 +31,11 @@ def _build(real_site_dir, content=None):
     # share of the pages and writes the data beside the rendering processes (2.5 s of collections
     # that free next to nothing, measured 2026-12-20).
     with no_collection():
+        # Reuse the incremental site cache locally between runs, but skip writing the ~1.2 GB
+        # ephemeral cache on fresh CI runners unless TBX_SITE_CACHE is explicitly requested.
+        default_cache = "0" if os.environ.get("CI") else "1"
         return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
-                          incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0", content=content)
+                          incremental=os.environ.get("TBX_SITE_CACHE", default_cache) != "0", content=content)
 
 
 class SitePages(NamedTuple):

@@ -14,7 +14,7 @@ use minijinja::value::Value;
 use minijinja::{Error, ErrorKind};
 use serde::Deserialize;
 
-use crate::engine::{ensure_parent_dirs, write_and_scan_in_dir, MathJax, Written};
+use crate::engine::{ensure_parent_dirs, write_and_scan_in_dir, MathJax, NavCache, Written};
 use crate::mathtext::TexLint;
 use crate::notation::{notation_html, Tables};
 use crate::{Host, RenderError};
@@ -197,6 +197,7 @@ pub struct Renderer {
     shared: Arc<Shared>,
     mathjax: MathJax,
     site: Value,
+    nav_cache: NavCache,
 }
 
 impl Renderer {
@@ -220,6 +221,28 @@ impl Renderer {
                 }
             }
         });
+        let nav_items: Vec<(&str, &str, bool, Vec<&str>)> = head
+            .site
+            .get("nav_groups")
+            .and_then(|v| v.as_array())
+            .into_iter()
+            .flatten()
+            .filter_map(|g| g.as_array()?.get(1)?.as_array())
+            .flatten()
+            .filter_map(|item| {
+                let path = item.get("path")?.as_str()?;
+                let section = item.get("section")?.as_str()?;
+                let children: Vec<&str> = item
+                    .get("children")
+                    .and_then(|c| c.as_array())
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|pair| pair.as_array()?.first()?.as_str())
+                    .collect();
+                Some((path, section, !children.is_empty(), children))
+            })
+            .collect();
+        let nav_cache = NavCache::from_items(nav_items.into_iter());
         Renderer {
             env,
             shared,
@@ -230,15 +253,18 @@ impl Renderer {
                 sri: head.mathjax.sri,
             },
             site: value(&head.site, &Default::default()),
+            nav_cache,
         }
     }
 
     fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
         let root = "../".repeat(page.path.matches('/').count());
+        let nav_html = self.nav_cache.get_or_render(&self.env, &self.site, &root, &page.path)?;
         let mut ctx = page.context.clone();
         ctx.insert("site".into(), self.site.clone());
         ctx.insert("root".into(), Value::from(root.as_str()));
         ctx.insert("page_path".into(), Value::from(page.path.as_str()));
+        ctx.insert("_nav_html".into(), nav_html);
         let tmpl = self
             .env
             .get_template(&page.template)

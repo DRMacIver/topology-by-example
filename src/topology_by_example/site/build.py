@@ -1020,7 +1020,7 @@ class Site:
     #: what :meth:`_compute_studies` sets
     _STUDY_STATE = ("rows", "studies", "_theorem_sets", "_results", "_sparse_status")
 
-    def _compute_studies(self) -> None:
+    def _compute_studies(self, slice_ids: list[str] | None = None) -> None:
         """Decide every study's combinations and make their views. Needs the listed content
         (``self.c``) but not the grid, and nothing else needs the rows it derives (those of every
         example), so :meth:`_compute` may run it in another process."""
@@ -1031,7 +1031,9 @@ class Site:
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
         all_digest = all_laws = None  # input_digest(self.all) and its laws, for every sparse study
-        for sid, s in sorted(full.slices.items()):
+        target_ids = sorted(full.slices) if slice_ids is None else slice_ids
+        for sid in target_ids:
+            s = full.slices[sid]
             sparse_refutations = None
             solutions = None
             if s.sparse is not None:
@@ -1090,30 +1092,70 @@ class Site:
                 content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
 
     def _studies_aside(self) -> Callable[[], None]:
-        """Start :meth:`_compute_studies` (in a forked process, if the build allows); the function
+        """Start :meth:`_compute_studies` (in forked processes, if the build allows); the function
         returned finishes it: this model then holds what it sets."""
         if not self._aside:
             return self._compute_studies
         ex = self.exclusions
         names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
+        all_sids = sorted(self.full.slices)
+        from .parallel import default_jobs
+        n_workers = min(4, max(2, default_jobs()), max(1, len(all_sids)))
+        if n_workers <= 1 or len(all_sids) <= 4:
+            buckets = [all_sids]
+        else:
+            # Balance sparse studies (heaviest) and regular studies round-robin across workers.
+            sparse_sids = [sid for sid in all_sids if self.full.slices[sid].sparse is not None]
+            dense_sids = [sid for sid in all_sids if self.full.slices[sid].sparse is None]
+            ordered = sparse_sids + dense_sids
+            buckets = [ordered[k::n_workers] for k in range(n_workers)]
+            buckets = [b for b in buckets if b]
 
-        def task():
-            before = {n: len(getattr(ex, n)) for n in names}
-            self._compute_studies()
-            return ({k: getattr(self, k) for k in self._STUDY_STATE},
-                    {n: getattr(ex, n)[k:] for n, k in before.items() if len(getattr(ex, n)) > k})
+        def make_task(chunk: list[str]):
+            def task():
+                before = {n: len(getattr(ex, n)) for n in names}
+                self._compute_studies(chunk)
+                return ({k: getattr(self, k) for k in self._STUDY_STATE},
+                        {n: getattr(ex, n)[k:] for n, k in before.items() if len(getattr(ex, n)) > k})
+            return task
 
-        wait = _aside(task)
+        waits = [(chunk, _aside(make_task(chunk))) for chunk in buckets]
 
         def finish() -> None:
-            done = wait()
-            if done is None:  # the process failed: here it fails with its error
-                self._compute_studies()
-                return
-            state, excluded = done[0]
-            self.__dict__.update(state)
-            for n, items in excluded.items():
-                getattr(ex, n).extend(items)
+            results = []
+            for chunk, wait in waits:
+                done = wait()
+                if done is None:  # a process failed: fall back to running all studies here
+                    self._compute_studies()
+                    return
+                results.append((chunk, done[0]))
+            self.rows = {}
+            self.studies = {}
+            self._theorem_sets = {}
+            self._results = {}
+            self._sparse_status = {}
+            # Merge per-study dicts in deterministic sorted(full.slices) order.
+            by_sid_state: dict[str, tuple[dict[str, Any], dict[str, list]]] = {}
+            for _, (state, excluded) in results:
+                self._theorem_sets.update(state["_theorem_sets"])
+                for sid in state["rows"]:
+                    by_sid_state[sid] = (state, excluded)
+            for sid in all_sids:
+                state, _ = by_sid_state[sid]
+                self.rows[sid] = state["rows"][sid]
+                self.studies[sid] = state["studies"][sid]
+                self._results[sid] = state["_results"][sid]
+                if sid in state["_sparse_status"]:
+                    self._sparse_status[sid] = state["_sparse_status"][sid]
+            # Merge exclusions ordered by study id (each item's first element is sid).
+            for n in names:
+                merged: list = []
+                for _, (_, excluded) in results:
+                    merged.extend(excluded.get(n, ()))
+                if merged:
+                    sid_rank = {sid: i for i, sid in enumerate(all_sids)}
+                    merged.sort(key=lambda item: sid_rank.get(item[0], len(all_sids)) if isinstance(item, tuple) and item else len(all_sids))
+                    getattr(ex, n).extend(merged)
 
         return finish
 
@@ -1751,7 +1793,7 @@ class Site:
                                     Markup("{} — {}").format(sname, rname), sid, Markup("“{}”").format(rname))
 
                 yield result_place, r.body, r.path, ("result", r.key)
-            if sp.values:
+            if sp.values and any("](" in v.body or "]:" in v.body for v in sp.values.values()):
                 for cell in self.cells_for_space(sid) + self.shown_facts[sid]:
                     v = sp.values.get(cell.property)
                     if v is None or ("](" not in v.body and "]:" not in v.body):
@@ -7330,6 +7372,15 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                              + "\n  ".join(problems))
 
         if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
+            # Warm the solutions cache once before forking so validate_content, _studies_aside,
+            # and catalogue() share the parsed awards via copy-on-write instead of each re-reading
+            # thousands of YAML files.
+            try:
+                from ..open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+                if DEFAULT_SOLUTIONS_PATH.is_dir():
+                    load_solutions(DEFAULT_SOLUTIONS_PATH)
+            except Exception:  # noqa: BLE001
+                pass
             # the rows in ZFC, which validation and every process of the model read, are derived
             # once, before the processes start (an invalid content may fail here: validation
             # then says why)

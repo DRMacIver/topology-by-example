@@ -200,11 +200,25 @@ pub fn scan_to_py(py: Python<'_>, sc: tbe_kernels::htmlscan::Scan) -> PyResult<S
         sc.links.into_pyobject(py)?.into_any().unbind()
     } else {
         let mut packed = String::with_capacity(sc.links.iter().map(|(h, _)| h.len() + 6).sum());
+        let mut buf = [0u8; 10];
         for (k, (href, line)) in sc.links.iter().enumerate() {
             if k > 0 {
                 packed.push('\0');
             }
-            packed.push_str(&line.to_string());
+            let mut n = *line;
+            let mut pos = buf.len();
+            if n == 0 {
+                pos -= 1;
+                buf[pos] = b'0';
+            } else {
+                while n > 0 {
+                    pos -= 1;
+                    buf[pos] = b'0' + (n % 10) as u8;
+                    n /= 10;
+                }
+            }
+            // SAFETY: buf[pos..] contains only ASCII digits '0'..='9'.
+            packed.push_str(unsafe { std::str::from_utf8_unchecked(&buf[pos..]) });
             packed.push('\0');
             packed.push_str(href);
         }

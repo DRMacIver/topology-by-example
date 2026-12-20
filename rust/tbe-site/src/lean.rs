@@ -11,7 +11,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
-use crate::engine::{ensure_parent_dirs, escape, escape_into, recycle, render_page, write_and_scan_in_dir, Code, MathJax, Written};
+use crate::engine::{ensure_parent_dirs, escape, escape_into, recycle, render_page, write_and_scan_in_dir, Code, MathJax, NavCache, Written};
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
 
@@ -924,6 +924,12 @@ pub fn render(
         mathlib: site.mathlib_decls.into_iter().collect(),
     };
     let highlighter = Highlighter::new(site.word_kws, site.err_kws, site.ops, resolver);
+    let nav_cache = NavCache::from_items(site.nav_groups.iter().flat_map(|(_, items)| {
+        items.iter().map(|x| {
+            let children: Vec<&str> = x.children.iter().map(|(h, _)| h.as_str()).collect();
+            (x.path.as_str(), x.section.as_str(), !children.is_empty(), children)
+        })
+    }));
     let nav_groups = Value::from(
         site.nav_groups
             .iter()
@@ -1004,7 +1010,8 @@ pub fn render(
         let page = &m.page.clone();
         let module = &module_value(m);
         let root = "../".repeat(page.matches('/').count());
-        let (html, mut regions) = render_page(&tmpl, context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone() })
+        let nav_html = nav_cache.get_or_render(&env, &site_value, &root, page)?;
+        let (html, mut regions) = render_page(&tmpl, context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone(), _nav_html => nav_html })
             .map_err(|e| {
                 ctx.failure
                     .lock()
