@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1266
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HusekCompactCH.cardinal
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the Hušek bound gives countable tightness and first countability
+  of closures of countable sets. At any non-Gδ point these would yield an
+  injective convergent ω₁-sequence by successively isolating the point from
+  closures of initial segments, contradicting the bound. The continuum bound
+  follows by first countability. The opposite consistency side remains open.
