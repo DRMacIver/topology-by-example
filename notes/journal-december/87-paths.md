@@ -11,21 +11,20 @@ Question 0399 is about consistency of metrizability in general and stays separat
   application, and synthesis. Neither arm depends on an unmerged result.
 * Crossref DOI 10.1016/0166-8641(90)90106-C, bibliographic search "Filippov Gruenhage
   perfectly normal connected arcwise compacta", checked the earlier conclusion specifically in
-  Nyikos, Classic Problems III, section 4 p.7 Related Problem F(a), twisted-nyik-0.txt lines
-  299–302. No claim that these examples differ, or that Gruenhage's detailed construction
-  has been checked. Gruenhage, Open Problems in Topology (1990), 197 Question 2.3, direct
-  download twisted-survey-0.txt lines 3832ff for Rudin's consistency question.
+  Nyikos, Classic Problems III, section 4 p.7 Related Problem F(a). No claim that these examples differ, or that Gruenhage's detailed construction
+  has been checked. Gruenhage, Open Problems in Topology (1990), p. 197, Question 2.3,
+  gives Rudin’s consistency question.
 * zbMATH Open: "perfectly normal" "locally connected", "Suslinian continua" by title,
   "Filippov" "perfectly normal", "perfect compacta" "basis", "locally connected"
   "Gruenhage", "countable-to-one" "metrizable" "connected". OpenAlex "perfect compacta"
   "Gruenhage" "Kunen", "perfectly normal" "path connected" "forcing", "Suslinian fibers"
   maps, "perfectly normal" "connected" "nonmetrizable", "light map" "metrizability"
   "continuum", "countable-to-one" "metrizable" "connected". Several other queries 404 or
-  rate-limited, no inference from absence. Files twisted-oa*, twisted-zb*, twisted-doi*.
+  rate-limited, no inference from absence.
 * arXiv:0808.2795 Kunen, Locally Connected HL Compacta, §2 (Filippov described there,
-  see Lemma 2.3 and Theorem 2.5), §4 and Theorem 1.1, twisted-arx-0.txt. Related
+  see Lemma 2.3 and Theorem 2.5), §4 and Theorem 1.1. Related
   untwisted construction. arXiv:0903.0813 Banakh, Fedorchuk, Nikiel and Tuncali,
-  Theorem 1 and Corollary 4, twisted-arx-1.txt: a light map controls weight via the
+  Theorem 1 and Corollary 4 show that a light map controls weight via the
   Suslinian number, and under the Suslin hypothesis Suslinian continua are metrizable.
   Direct proof below for closed subsets in our ambient spaces, no Suslinian bound
   on the weight of a disconnected set required.
@@ -107,8 +106,8 @@ by the same interval argument. On the unit circle S may be the rational real par
 The additional cover argument prompted OpenAlex searches for “continuumwise dense”,
 “countable” “nondegenerate subcontinuum” “Suslinian” and corresponding zbMATH Open queries.
 The latter found L. Lum's review Zbl 0559.54027 of Piotr Minc's 1984 paper. Checked the
-counterexample and attribution to Lelek in that review (twisted-zb3-2) and publication
-details via Crossref (twisted-minc-0). EuDML timed out. The paper distinguishes the
+counterexample and attribution to Lelek in that review and publication
+details via Crossref. EuDML timed out. The paper distinguishes the
 transversal condition from Suslinianity by attributing Minc's example explicitly. The other
 historical statements are likewise attributed. They are not claims of new proofs here.
 Nyikos's exact p. 7 and reference [18] checked. Gruenhage's question 2.3 is on p. 90 in

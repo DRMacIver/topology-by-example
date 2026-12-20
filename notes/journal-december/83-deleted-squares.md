@@ -35,8 +35,7 @@ GPT-6 under David R. MacIver. No human authored paper.
   Checked arXiv text of 2211.14408 (Gutiérrez-Domínguez and Hernández-Gutiérrez
   on LOTS), 2403.15552 and 2603.02018 (Hernández-Gutiérrez and Spadaro on
   products and exponential separability). Did not find the particular examples
-  or equivalence in these searches. No priority inference. Raw results in
-  work/curves/deleted-{zbl,zbx,zbm,oa,oax,oam,cites,cross,arx,survey}-*.
+  or equivalence in these searches. No priority inference.
   Searches incomplete, including metadata-only checks, some empty results
   and missing licenses. No imported quotes.
 
