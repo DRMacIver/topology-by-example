@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6138
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryProfiles.op6138
+points: 60
+notes: >-
+  On the countable family of nonempty finite subsets of a second-countable query
+  cylinder, binary union gives coherence and finite hit conditions give core
+  compactness. A path encoding a proposed compact neighbourhood of the root singleton
+  contradicts compactness. The construction draws on the coded cylinder in paper 68
+  and the finite lower Vietoris argument of Evgenii Pavlov's submission for TBE-
+  OP-6086.

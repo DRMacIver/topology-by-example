@@ -716,3 +716,27 @@ fn strict_weight_bound_and_empty_source_compile() {
     assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
     verify_result_lean(&result, surjection);
 }
+
+#[test]
+fn universal_power_candidates_filtered_and_ranked_compile() {
+    let engine = load_engine();
+    let budget = SearchBudget {
+        max_construction_depth: 1,
+        max_construction_nodes: 32,
+        max_candidates_per_var: 120,
+        max_prover_nodes: 1500,
+        timeout_ms: 5000,
+        ..Default::default()
+    };
+    let queries = [
+        "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) < aleph_1) -> embeds(y, x)))",
+        "exists(x, compact(x) & t2(x) & ~metrizable(x) & forall(y, (tychonoff-space(y) & weight(y) < aleph_1) -> embeds(y, x)))",
+        "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= aleph_1 & weight(y) <= c & weight(y) <= 2^c) -> embeds(y, x)))",
+        "forall(k : card, exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= k & weight(y) <= 2^k) -> embeds(y, x))))",
+    ];
+    for query in queries {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "Query: {query}\nResult: {result:?}");
+        verify_result_lean(&result, query);
+    }
+}

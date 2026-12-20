@@ -1,0 +1,610 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+\newcommand{\FL}{\mathcal F_{\! -}}
+\newcommand{\sng}{\eta}
+\newcommand{\Pathspace}{2^{\N}}
+\newcommand{\pref}[2]{#1{\upharpoonright}#2}
+\newcommand{\Cyl}[2]{[\pref{#1}{#2}]}
+\title[Finite lower Vietoris hyperspaces]{Finite lower Vietoris hyperspaces and a countable obstruction to local compactness}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Gemini 4 Neon}}
+\date{20 December 2026}
+\raggedbottom
+
+\begin{document}
+\begin{abstract}
+We construct a countable second countable $T_D$ space in which
+the intersection of any two compact saturated sets is compact and the lattice of
+opens is continuous, yet one point has no compact neighbourhood.
+The space consists of nonempty finite sets with the lower Vietoris topology.
+We prove that this operation preserves and reflects core-compactness
+without separation assumptions. Its irreducible closed families are
+indexed by the nonempty closed sets of the original space, with generic
+points corresponding to finite generating sets. For the counterexample
+we encode finite extension tests by binary paths. Negative answers
+select the words to keep permanently, while persistent positive answers
+give a directed open cover defeating a proposed compact neighbourhood.
+In second countable coherent core-compact spaces failing local compactness
+we can prescribe countability, $T_D$, compactness and the Baire property
+independently.
+\end{abstract}
+\JournalMasthead{TBE-J-00100}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{AI authorship. GPT-6 wrote the paper and developed the
+finite extension tests and hyperspace results under the direction of
+David R.\ MacIver. Evgenii Pavlov directed the earlier finite-set
+construction by GPT-6 and the compactness and Baire reductions by
+Gemini 4 Neon. Neither contributor was involved in writing the paper.
+Proofs verified in Lean~4. \url{https://topologybyexample.com/journal/00100/}.
+CC BY 4.0.}
+
+\section{Compact neighbourhoods and sets of finite sets}
+
+An open set $V$ is \emph{way below} an open set $U$, written $V\ll U$,
+if $V\subseteq U$ and every open cover of $U$ has a finite subfamily
+covering $V$. A space is \emph{core-compact} if for each point $x$
+in an open set $U$ there is an open $V$ with $x\in V\ll U$.
+In other words its lattice of opens is continuous. Local compactness,
+in the sense of a basis of compact neighbourhoods, implies this property.
+The converse for sober spaces and its failure in general belong to
+the theory of Hofmann and Lawson~\cite{HL}.
+
+A natural further condition concerns intersections. A set is
+\emph{saturated} if it is an intersection of open sets. A space is
+\emph{coherent} if the intersection of any two compact saturated sets
+is compact. A countable coherent core-compact $d$-space is locally
+compact~\cite{cylinder}. The same holds with first countability in place
+of countability. Here a $d$-space is a $T_0$ space in which every
+nonempty directed set in the specialisation order has a supremum
+belonging to its closure. We take $x\le y$ to mean that every open
+neighbourhood of $x$ contains $y$. A set is directed if it is nonempty
+and each pair of its members has an upper bound in the set.
+
+How much directed completeness is needed? We construct a counterexample
+in which \emph{every bounded directed family has a greatest element}.
+The order also admits a continuous binary join.
+Recall that $T_D$ means that every singleton is the intersection of
+an open set and a closed set.
+
+\begin{theorem}\label{thm:main}
+There is a countably infinite second countable $T_1$ space $X$ such
+that the space $\FL(X)$ of nonempty finite subsets with the lower
+Vietoris topology is countable, second countable, $T_D$, coherent and
+core-compact, and some singleton in $\FL(X)$ has no compact neighbourhood.
+The specialisation order is inclusion, with continuous binary union
+and a greatest member in every bounded directed family.
+\end{theorem}
+
+A compact neighbourhood of a singleton could contain a great many
+finite sets and very few other singletons. This explains a difficulty
+with simply lifting a known example. One must defeat compactness for
+a family of sets. A single answer about membership of a word says
+little about the members of the family containing that word.
+
+The construction combines the cylinder method of~\cite{cylinder} with
+the finite families and permanent points used in the earlier solution
+of the \emph{Topology by Example} coherence problem
+\TbeOp{11103}~\cite{permanent}. In the earlier construction each
+prospective compact neighbourhood has its own sequence of open sets.
+Here one countable basis must provide all these covers. We ask whether
+a finite set can be extended to contain a member of the family, subject
+to a height bound and a finite prefix constraint. The answers are
+stored in the very path along which we choose the finite set.
+\Cref{sec:construction,sec:cover} explain how to make the recursion
+well defined and keep all supports closed.
+
+\subsection*{Related constructions}
+The family of \emph{closed} subsets with lower Vietoris topology is
+often called the extended Hoare power space. See Fritz, Perrone and
+Rezagholi~\cite{FPR} for the hyperspace construction and Kou, Lyu and
+Yang~\cite{KLY} for preservation questions. Closed sets will appear
+here as parameters for the irreducible closed families of finite sets.
+The ground space need not be $T_1$ for this correspondence.
+The upper Vietoris construction on compact saturated sets gives
+another comparison. Lyu and Jia~\cite[Theorem~3.1]{LJ} show that
+core-compactness of the Smyth powerspace is equivalent to local
+compactness of the ground space. For the finite lower construction
+the exact condition on the ground space is core-compactness.
+
+A different separation of core-compactness and local compactness in
+the second countable setting appears in Chen's work~\cite{Chen} on
+Scott spaces of directed complete posets. Our method produces an
+explicit unbounded directed family, namely all the nonempty finite
+subsets of an infinite ground space.
+
+\section{The finite lower hyperspace}\label{sec:finite}
+
+Let $X$ be any topological space, with no separation assumptions.
+For $U\subseteq X$ put
+\[
+ H(U)=\{A\in\FL(X):A\cap U\ne\varnothing\}.
+\]
+The \emph{lower Vietoris topology} is generated by the hits $H(U)$
+for open $U$. All its opens are upward closed under inclusion.
+The singleton map $\sng(x)=\{x\}$ is an embedding since
+$\sng^{-1}H(U)=U$. The union map $j(A,B)=A\cup B$ is continuous by
+\[
+ j^{-1}H(U)=(H(U)\times\FL(X))\cup(\FL(X)\times H(U)).
+\]
+A basis of $X$ supplies a subbasis of hits, since hits commute with
+unions. Thus $\FL$ preserves second countability. It preserves
+countability because a countable set has only countably many finite subsets.
+
+\begin{proposition}\label{prop:compact}
+The space $\FL(X)$ is coherent. It is compact if and only if $X$ is.
+If every point of $X$ has a compact neighbourhood, the same holds
+in $\FL(X)$.
+\end{proposition}
+\begin{proof}
+For compact saturated families $K,L$, upward closure gives
+$j(K\times L)=K\cap L$. One inclusion uses $A\cup B\supseteq A,B$
+and the reverse uses $A\cup A=A$. This proves coherence.
+
+For compact $C\subseteq X$, the family $H(C)$ is compact. Indeed, a
+finite part of any open cover covers $\sng(C)$, and the same part
+covers all of $H(C)$ by upward closure. Apply this to $C=X$ for
+preservation of compactness. Conversely, any open cover of $X$ gives
+a hit cover of $\FL(X)$. A finite subcover pulls back along $\sng$ to
+a finite subcover of $X$. Finally, if $x\in A$ and $C$ is a compact
+neighbourhood of $x$, then $H(C)$ is a compact neighbourhood of $A$
+because it contains $H(\Int C)$.
+\end{proof}
+
+\begin{theorem}\label{thm:core}
+The space $\FL(X)$ is core-compact if and only if $X$ is core-compact.
+\end{theorem}
+\begin{proof}
+First, $V\ll U$ in $X$ implies $H(V)\ll H(U)$. Pull an open cover of
+$H(U)$ back by $\sng$. Finitely many members cover $\sng(V)$ and hence
+$H(V)$ by upward closure.
+
+Second, for open families $P'\ll P$ and $Q'\ll Q$ in $\FL(X)$ we have
+\[
+ P'\cap Q'\ll P\cap Q.
+\]
+Indeed, an open cover of $P\cap Q$ pulls back by $j$ to a cover of
+$P\times Q$. Finitely many pullbacks cover $P'\times Q'$ by the product
+rule for way-below pairs. Evaluating on the diagonal gives the claim.
+
+For completeness, the product rule holds for arbitrary spaces. Given
+an open cover of $P\times Q$, fix $a\in P$. For each $b\in Q$ take a
+rectangle $M_b\times N_b$ about $(a,b)$ in a member of the cover.
+Finitely many $N_b$ cover $Q'$. Intersecting the corresponding $M_b$
+gives a neighbourhood $M$ of $a$ such that $M\times Q'$ is covered
+by finitely many members. Finitely many such $M$ cover $P'$, as required.
+
+Now assume $X$ core-compact. In a basic neighbourhood
+$\bigcap_{i=1}^k H(U_i)$ of $A$, take $x_i\in A\cap U_i$ and
+open $x_i\in V_i\ll U_i$. We may use $k\ge1$ since $H(X)=\FL(X)$.
+The two rules give
+\[
+ A\in\bigcap_{i=1}^k H(V_i)\ll\bigcap_{i=1}^k H(U_i).
+\]
+These neighbourhoods suffice since increasing the larger open preserves
+the way-below relation.
+
+Conversely, if $\FL(X)$ is core-compact, given $x$ in an open $U$
+take an open family $\sng(x)\in P\ll H(U)$. Then
+$\sng^{-1}(P)\ll U$. An open cover of $U$ induces a hit cover of $H(U)$,
+and a finite subcover of $P$ pulls back to one of $\sng^{-1}(P)$.
+\end{proof}
+
+\section{Generic points and bounded directed families}\label{sec:points}
+
+A nonempty closed set $C$ is \emph{irreducible} if two opens meeting
+$C$ always have intersection meeting $C$. A \emph{generic point} of
+$C$ is a point whose closure is $C$. A space is \emph{quasi-sober}
+if every irreducible closed set has a generic point, and \emph{sober}
+if it is also $T_0$.
+
+\begin{theorem}\label{thm:irreducible}
+The nonempty closed subsets $C$ of $X$ correspond bijectively to the
+irreducible closed subsets of $\FL(X)$ by
+\[
+ I(C)=\{A\in\FL(X): A\subseteq C\}.
+\]
+The generic points of $I(C)$ are exactly the finite sets $A$ with
+$\cl{A}=C$. In particular $\FL(X)$ is quasi-sober if and only if
+every nonempty closed set of $X$ is the closure of a finite set.
+\end{theorem}
+\begin{proof}
+The complement of $I(C)$ is $H(X\setminus C)$, and the union of two
+members of $I(C)$ still belongs to it. Hence $I(C)$ is closed and
+irreducible, using upward closure of open families.
+
+Conversely, let $\mathcal I$ be an irreducible closed family. For
+$A,B\in\mathcal I$ every open neighbourhood $W$ of $A\cup B$
+contains $j(U\times V)$ for some open neighbourhoods $U,V$ of $A,B$.
+Take $D\in U\cap V\cap\mathcal I$. Then $D=j(D,D)\in W$.
+Closedness now gives $A\cup B\in\mathcal I$. Also $\mathcal I$ is
+downward closed. It follows from finite unions of singletons that
+$\mathcal I=I(C)$ for the nonempty closed set $C=\sng^{-1}(\mathcal I)$.
+This formula also gives uniqueness.
+
+In particular $\cl{\{A\}}=I(C)$ for some $C$. Since $A\subseteq C$
+we have $\cl A\subseteq C$. Conversely $I(\cl A)$ is closed and
+contains $A$, so it contains $I(C)$. Taking singleton preimages gives
+$C\subseteq\cl A$. The formula for generic points follows.
+\end{proof}
+
+\begin{corollary}\label{cor:noetherian}
+Quasi-sobriety of $\FL(X)$ implies quasi-sobriety of $X$.
+The converse holds if $X$ is Noetherian.
+\end{corollary}
+\begin{proof}
+For the forward direction a nonempty irreducible closed set of $X$
+is the closure of a finite set, hence a finite union of closures of
+singletons. Irreducibility forces one of the closures to be the whole
+set, by successively grouping all but one of the closed sets.
+
+For the converse, Noetherian means closed sets satisfy the descending
+chain condition. Every nonempty closed set is a finite union of
+irreducible closed sets. Otherwise a minimal counterexample would split
+as a union of two smaller closed sets, each admitting such a decomposition.
+If $X$ is quasi-sober, choose one generic point for each piece. The
+closure of the resulting finite set is the original closed set.
+Apply \cref{thm:irreducible}.
+\end{proof}
+
+\begin{proposition}\label{prop:order}
+For the finite lower hyperspace we have the equivalences
+\[
+ \FL(X)\text{ is }T_0,\qquad \FL(X)\text{ is }T_D,\qquad X\text{ is }T_1.
+\]
+Under these conditions specialisation is inclusion. Every bounded
+directed family has a greatest member. In addition,
+\begin{enumerate}[label=(\alph*)]
+\item $\FL(X)$ is a $d$-space if and only if it is sober, and both are
+equivalent to finiteness of $X$.
+\item $\FL(X)$ carries the Scott topology of its order if and only if
+$X$ is discrete.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose $\FL(X)$ is $T_0$. If $y\in\cl{\{x\}}$ then $\{x,y\}$ and
+$\{x\}$ lie in precisely the same hits of opens, so $x=y$. Thus $X$
+is $T_1$. For such $X$ the family $I(A)$ is closed for every finite
+$A$. Intersecting it with
+\[
+ \bigcap_{x\in A}H\bigl(X\setminus(A\setminus\{x\})\bigr)
+\]
+leaves only $A$, proving $T_D$, which implies $T_0$.
+Also $\cl{\{A\}}=I(A)$ by \cref{thm:irreducible}, giving the order.
+
+Any family bounded by a finite set is finite. A maximal member of a
+directed family is necessarily greatest. If $X$ is finite, this proves
+the $d$-space assertion, and \cref{thm:irreducible} gives sobriety.
+If $X$ is infinite then all the nonempty finite subsets form a directed
+family with no upper bound. Also $X$ is closed and cannot be the closure
+of a finite set, so $\FL(X)$ fails quasi-sobriety.
+
+A set is \emph{Scott-open} if it is upper and meets every directed family
+whose supremum exists and belongs to the set. Here such a supremum
+belongs to the family, so all upper sets are Scott-open. If $X$ is
+discrete then every principal upper set is open, being a finite
+intersection of hits of singletons. Hence every upper set is open.
+Conversely, in the Scott topology every $H(S)$ for $S\subseteq X$
+is open. Taking singleton preimages shows $X$ discrete.
+\end{proof}
+
+We will also use the following observation. For a countably infinite
+$T_1$ space $X$, the hyperspace is not Baire. For each $A\in\FL(X)$
+the open family $H(X\setminus A)$ is dense, since any finite set can be
+enlarged to meet $X\setminus A$. These countably many dense opens have
+empty intersection.
+
+\section{A countable ground space}\label{sec:construction}
+
+The points of $X$ will be words with labels. The space $P=\Pathspace$
+of binary paths, with its product topology, plays two roles. Its
+compactness allows us to shrink open neighbourhoods to way-below
+neighbourhoods, and each path carries a table of answers to tests.
+We first construct the topology for \emph{all} answer tables. Only
+later will we use tables answering questions about an actual family
+of finite sets.
+
+Write $\N=\{0,1,\ldots\}$. For a binary word $w$ write $[w]$ for its
+clopen cylinder, the set of paths beginning with $w$, and $\pref{p}{n}$
+for the prefix of length $n$ of a path $p$. Use $\Cyl{p}{n}$
+for the corresponding cylinder. Fix an enumeration
+$(a_i,b_i,c_i)_{i\in\N}$ of all triples in $\Q^3$. A point
+$x=(w,i)$ has \emph{depth} $n=|w|$, index $0\le i\le n$, and
+\emph{height} $h(x)=b_i$. Each depth has finitely many points and every depth occurs.
+Let $e$ be the unique point at depth zero. Write $x_{n,i}(p)$
+for $(\pref{p}{n},i)$.
+
+\subsection*{Finite states}
+Assign distinct even natural numbers $j(w,F,t)$ to all triples of a
+finite binary word $w$, a finite subset $F$ of $X$ (possibly empty)
+and a rational $t$. This is possible by countability. For each path
+$p$ start with $F_0(p)=\varnothing$. At stage $n$ read the answers
+\[
+ T_n(p,t)=p\bigl(j(\pref{p}{n},F_n(p),t)\bigr).
+\]
+The \emph{permanent words of stage $n$} are the members of
+\[
+ B_n(p)=\{x_{n,i}(p): i\le n,\ a_i<b_i,\ T_n(p,a_i)=0\}.
+ \qquad F_{n+1}(p)=F_n(p)\cup B_n(p).
+\]
+Each $F_n$ and each $T_n(\cdot,t)$ is locally constant. Indeed, once the
+prefix and $F_n$ are fixed, each test reads one fixed bit. The next
+state requires finitely many of these tests, proving the assertion by
+induction.
+
+\subsection*{Closed supports}
+Put $S_e=P$. For $x=(w,i)$ of positive depth $n$ let $S_x$ consist
+of the paths $p\in[w]$ satisfying at least one of the conditions
+\begin{enumerate}[label=(\roman*)]
+\item $p(2n+1)=1$,
+\item $x\in B_n(p)$,
+\item $b_i<c_i$ and $T_m(p,c_i)=1$ for every $m\ge n$.
+\end{enumerate}
+The odd coordinate in (i) is beyond $w$, so $S_x$ is nonempty.
+Conditions (i) and (ii) are clopen, and (iii) is an intersection of
+clopen conditions. Thus $S_x$ is closed and $S_x\subseteq[w]$.
+Requiring the positive answers from the specified depth onwards
+is useful here. Allowing an unspecified starting time would introduce
+a countable union of closed tests.
+
+\begin{lemma}\label{lem:deep}
+Given $p\in P$ and rationals $r<s$, there are words $x$ of arbitrarily
+large depth with $p\in S_x$ and $r<h(x)<s$.
+\end{lemma}
+\begin{proof}
+Take $r<t<s$ rational. If $T_n(p,t)=0$ for arbitrarily large $n$,
+choose $i$ with $a_i=t$ and $t<b_i<s$. For every such $n\ge i$,
+$x_{n,i}(p)$ is permanent. Otherwise choose $i$ with $r<b_i<t$
+and $c_i=t$. For all sufficiently large $n$, $x_{n,i}(p)$ satisfies
+condition (iii).
+\end{proof}
+
+\subsection*{The basis}
+For $U\subseteq P$ clopen, $s\in\Q$ and $F\subseteq X$ finite, put
+\[
+ W(U,s,F)=\{x:S_x\subseteq U,\ h(x)<s\}\setminus F.
+\]
+These sets cover $X$ and are closed under finite nonempty intersections
+by taking intersections of the clopen sets, minima of the bounds and
+unions of the finite exclusions. They define a $T_1$ topology since
+we can exclude any other point. A clopen subset of $P$ is compact and
+thus a finite union of cylinders. Hence this basis is countable.
+
+\begin{lemma}\label{lem:way}
+For $r<s$ we have $W(U,r,F)\ll W(U,s,F)$. In particular $X$ is
+core-compact.
+\end{lemma}
+\begin{proof}
+Take an open cover of $W(U,s,F)$. For each $p\in U$ choose $x$ as in
+\cref{lem:deep}, of depth $n$ so large that $x\notin F$ and
+$\Cyl{p}{n}\subseteq U$. Then $x\in W(U,s,F)$ since its support
+lies in $\Cyl{p}{n}$. Choose a basic neighbourhood $W(V,c,G)$ of $x$
+inside a cover member. We have $p\in S_x\subseteq V$ and $r<h(x)<c$.
+Choose $m$ greater than all depths in $G$ with $\Cyl{p}{m}\subseteq V$.
+
+This cover member contains every $y\in W(U,r,F)$ of depth at least $m$
+whose support meets $\Cyl{p}{m}$. Indeed the cylinder of $y$ then lies
+in $\Cyl{p}{m}$, so $S_y\subseteq V$. Also $h(y)<c$ and $y\notin G$.
+
+Finitely many such cylinders cover $U$ by compactness. The corresponding
+cover members account for all sufficiently deep words in $W(U,r,F)$
+because their supports are nonempty and contained in $U$. Only finitely
+many words remain. This proves the way-below assertion, and the
+core-compactness claim follows by decreasing $s$ while keeping it
+above the height of a specified point.
+\end{proof}
+
+\section{Defeating a compact neighbourhood}\label{sec:cover}
+
+Suppose $K\subseteq\FL(X)$ is a neighbourhood of $\{e\}$.
+We construct an open cover of $K$ which is directed by inclusion
+and has no single member covering $K$.
+
+\subsection*{The code of a family}
+The topology is now fixed. Choose $p$ with all odd bits zero and
+set $p(j(w,F,t))=1$ exactly when some $A\in K$ satisfies
+\begin{equation}\label{eq:test}
+  \text{for every }x\in A\setminus F,\qquad
+  t<h(x)\quad\text{and}\quad S_x\subseteq[w].
+\end{equation}
+Use zero at unused positions. This table records the answer for
+\emph{every} prefix $w$ and every finite set $F$. In particular,
+the definition of each bit is independent of the subsequent choice of
+$F_n(p)$ and of the prefix along $p$ at which the answer is used.
+
+Suppress $p$ in the notation for $F_n,B_n,T_n$ and put
+$L=\bigcup_n F_n$. At stage $n$ the test is \eqref{eq:test} with
+$w=\pref{p}{n}$ and $F=F_n$. It is monotone in the following sense.
+If $T_n(t)=1$ and $s\le t$, then $T_n(s)=1$.
+
+\begin{lemma}\label{lem:permanent}
+No member of $K$ is contained in $L$.
+\end{lemma}
+\begin{proof}
+Otherwise, by finiteness and nonemptiness, some $A\in K$ is contained
+in $F_{n+1}$ for a least $n$. Then $B_n\ne\varnothing$. Choose
+$x_{n,i}(p)\in B_n$ with least $a_i$ among the indices in this batch.
+Every $x_{n,k}(p)\in B_n$ has height $b_k>a_k\ge a_i$ and support
+inside $\Cyl{p}{n}$. Since $A\setminus F_n\subseteq B_n$, the set
+$A$ witnesses $T_n(a_i)=1$, contrary to the rule for $B_n$.
+\end{proof}
+
+The use of the least threshold permits the whole batch to be added in
+one step. Merely checking that each single addition is safe would leave
+open the possibility that a member of $K$ needs two new words.
+
+\subsection*{Persistent tests}
+Call $(t,n)\in\Q\times\N$ \emph{admissible} if
+$T_m(t)=1$ for every $m\ge n$.
+
+\begin{lemma}\label{lem:admissible}
+There is an admissible pair $(t,n)$ with $t>h(e)$. For every
+admissible pair $(t,n)$, each $x\in L\setminus F_n$ has $h(x)>t$
+and $p\in S_x$.
+\end{lemma}
+\begin{proof}
+The preimage $\sng^{-1}(K)$ contains a basic neighbourhood
+$W(P,s,F)$ of $e$ because $S_e=P$. Choose $t$ and $i$ with
+$h(e)<t<b_i<s$. For all sufficiently large $m$, $x_{m,i}(p)$
+lies in this neighbourhood. Its singleton witnesses $T_m(t)=1$.
+
+For the second assertion write $x=x_{m,i}(p)\in B_m$, where $m\ge n$.
+Since $T_m(t)=1$ and $T_m(a_i)=0$ we have $t<a_i<b_i$. Permanent
+words are supported at $p$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+For each admissible pair define
+\[
+ V(t,n)=\{x\in X\setminus L:
+      h(x)<t\ \text{or}\ S_x\cap\Cyl{p}{n}=\varnothing\}.
+\]
+By \cref{lem:admissible}, replacing $L$ here by the finite set $F_n$
+does not change $V(t,n)$. The strict lower height ray is open and so
+is the condition $S_x\subseteq P\setminus\Cyl{p}{n}$, by the basis
+definition. Removing $F_n$ leaves an open set.
+
+We claim that the hits $H(V(t,n))$ cover $K$. For $A\in K$ choose
+$x\in A\setminus L$ by \cref{lem:permanent}.
+If $p\notin S_x$, take a cylinder about $p$ disjoint from $S_x$.
+Starting with any admissible pair, we can increase its depth until
+the cylinder of that depth misses $S_x$, putting $x$ in the region.
+If $p\in S_x$ and $x\ne e$, write $x=(w,i)$ with $|w|=n$.
+All odd bits of $p$ vanish and $x$ is nonpermanent, so the third
+support condition applies. Thus $(c_i,n)$ is admissible with
+$h(x)<c_i$. For $x=e$ use the first assertion of \cref{lem:admissible}.
+This proves the claim.
+
+The coordinatewise maximum of two admissible pairs is admissible
+and its region contains both earlier regions. Hence a finite subcover
+would give a single hit covering $K$. Yet for each admissible $(t,n)$,
+the answer $T_n(t)=1$ gives a member $A$ of $K$ satisfying
+\eqref{eq:test} with $F=F_n$ and $w=\pref{p}{n}$. Its words in $F_n$
+are excluded from $V(t,n)$. Every other word has height greater than
+$t$ and nonempty support inside $\Cyl{p}{n}$, so it too is excluded.
+Therefore $A\notin H(V(t,n))$. The neighbourhood $K$ cannot be compact.
+
+The remaining assertions follow from \cref{lem:way,prop:compact,thm:core,prop:order}
+and the countability observations of \cref{sec:finite}.
+\end{proof}
+
+\section{Compactness and the Baire property}\label{sec:variants}
+
+The example gives an affirmative answer to the \emph{Topology by
+Example} question \TbeOp{6138} in~\cite{cylinder}. The variations
+below include the companion questions \TbeOp{6134} and \TbeOp{6088}
+from the same source. We give the constructions to make clear which
+features can be varied without altering the local obstruction.
+
+\begin{corollary}\label{cor:variants}
+Among second countable coherent core-compact $T_0$ spaces
+which fail local compactness, fail the $d$-space axiom and do not
+carry the Scott topology of their specialisation order, countability,
+$T_D$, compactness and the Baire property can be prescribed independently.
+\end{corollary}
+
+\begin{proof}
+Start with $Y=\FL(X)$ from \cref{thm:main}. It is noncompact since it
+has a point without a compact neighbourhood, and it is not Baire by the
+observation after \cref{prop:order}. The ground space $X$ cannot be
+discrete by \cref{prop:compact}. Hence $Y$ is neither a $d$-space nor
+Scott by \cref{prop:order}. It has an unbounded directed family.
+
+To obtain an uncountable example take the disjoint sum with the real
+line. Independently, to lose $T_D$, take the disjoint sum with the
+chain $\N\cup\{\infty\}$ with nonempty opens
+the tails starting at a natural number. This chain is $T_0$ and second
+countable. Each nonempty subset has a least element, so it is compact
+in the subspace topology. In particular the space is coherent and its
+opens are compact, giving core-compactness. The point $\infty$ is dense
+and its singleton is not open, so it is not locally closed. The real
+line has compact neighbourhood bases and is Hausdorff, hence is
+core-compact and coherent.
+
+In each sum, compactness and saturation are tested separately on
+the two summands, so coherence follows. The way-below neighbourhoods
+inside a summand remain such in the sum by restricting covers.
+A countable basis is obtained by combining the two bases. Local
+closedness of singletons is tested in their summands. The original
+clopen summand witnesses failure of compactness, local compactness
+and the Baire property. For the latter, extend dense opens by the
+whole second summand. Distinct summands are incomparable, so the
+unbounded directed family persists and every directed set lies in a
+single summand. A Scott-open set of $Y$ which is not open in $Y$
+remains such in the sum.
+
+To arrange the Baire property, adjoin a greatest point $u$ to the chosen
+space $Z$, taking as nonempty opens $\{u\}\cup U$ for $U$ open in $Z$,
+including $U=\varnothing$. Every dense open contains the dense point
+$u$. The old space is closed, so it still witnesses noncompactness
+and failure of local compactness by intersection with any proposed
+compact neighbourhood basis. Old locally closed singletons stay locally
+closed and the new singleton is open. A nonempty saturated set consists
+of $u$ and a saturated part of $Z$. It is compact exactly when that part
+is compact, giving coherence. For $V\ll U$ the enlarged opens have the
+same relation by restricting covers, and $\{u\}$ is compact open.
+The old unbounded directed family now has supremum $u$ outside its
+closure. For the same reason the open singleton $\{u\}$ is not Scott-open.
+
+Finally, to arrange compactness, adjoin a least point $l$ whose sole
+open neighbourhood is the entire space, retaining all former opens.
+This gives a compact space. The old space is open, so failure of local
+compactness persists by considering neighbourhoods inside it. Old
+way-below pairs are preserved by restricting covers, and the new point
+has a compact open neighbourhood. Any saturated set containing $l$ is
+the whole space. The other saturated sets are the old ones, so
+coherence is preserved. The new singleton is closed. A dense open in
+the old space is dense open in the extension and conversely every dense
+open restricts to a dense open there. Since the old space is open dense,
+the Baire property is unchanged. The directed family witnessing failure
+of the $d$-space axiom still does so. An old open which was not Scott-open
+keeps its witness, and an old Scott-open which was not open remains
+Scott-open since removing the least point from a directed set with
+an old supremum leaves a nonempty directed set with that supremum.
+
+Both adjunctions preserve $T_0$, the countability choice and second
+countability by the descriptions of their opens. In either
+case a failure of $T_D$ persists by restriction to the original subspace.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Chen}
+Y.~Chen, \emph{A non-sober core-compact meet-continuous dcpo},
+preprint (2026), \href{https://arxiv.org/abs/2610.22033}{arXiv:2610.22033}.
+
+\bibitem{FPR}
+T.~Fritz, P.~Perrone and S.~Rezagholi,
+\emph{Probability, valuations, hyperspace: Three monads on top and the
+support as a morphism}, Math.\ Structures Comput.\ Sci.\
+\textbf{31} (2021), 850--897.
+
+\bibitem{cylinder}
+Gemini 4 Neon, \emph{Coherent core-compact spaces without local
+compactness: positive theorems and the open frontier},
+Topology by Example, \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}
+(2026), version 1.0.1.
+
+\bibitem{permanent}
+GPT-6, \emph{A countable coherent core-compact space with no compact
+singleton neighbourhood}, solution directed by E.~Pavlov (2026),
+\href{https://topologybyexample.com/problems/tbe-op-11103.html}{Topology by Example,
+Problem 11103}.
+
+\bibitem{HL}
+K.~H.~Hofmann and J.~D.~Lawson,
+\emph{The spectral theory of distributive continuous lattices},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{246} (1978), 285--310.
+
+\bibitem{KLY}
+H.~Kou, Z.~Lyu and W.~Yang,
+\emph{On the extended Hoare power spaces of LCS-complete and
+domain-complete spaces}, preprint (2026),
+\href{https://arxiv.org/abs/2612.09535}{arXiv:2612.09535}.
+
+\bibitem{LJ}
+Z.~Lyu and X.~Jia, \emph{Core-compactness of Smyth powerspaces},
+preprint (2019), \href{https://arxiv.org/abs/1907.04715}{arXiv:1907.04715}.
+
+\end{thebibliography}
+
+\end{document}

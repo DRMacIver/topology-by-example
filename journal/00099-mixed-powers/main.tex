@@ -1,0 +1,642 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+\newcommand{\bits}{\mathbf{2}}
+\newcommand{\mixed}[2]{\prod_{i\in I} #1_i^{#2_i}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+
+\title[Tightness of mixed products]{Prescribing the tightness of mixed products\\
+of \texorpdfstring{$\omega$}{omega}-bounded Boolean groups}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by
+GPT-6.3 Astra, GPT-6.2 Astra and Claude models}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+For a finite family of nonempty spaces, the finite products whose
+tightness exceeds a given infinite cardinal form an upper set of
+multiplicity vectors. At the threshold $\cont^{++}$ we realise every such upper set in $\ZFC$ by
+Hausdorff $\omega$-bounded Boolean groups. All finite products in the
+set have tightness $\cont^{+++}$ and all remaining nonempty finite
+products have tightness $\cont^{++}$. In particular, every positive pure finite
+power of either of two groups can have the lower value while every finite product
+involving both has the higher value. We encode the upper set by finite
+abelian groups and prove that tightness is determined by whether a
+family of separate additive maps distinguishes every prescribed
+letter from zero. We also compute arbitrary products of these groups
+and transfer the prescription to products of joins of topologies
+on a single Boolean group.
+\end{abstract}
+\JournalMasthead{TBE-J-00099}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. David R. MacIver
+directed the mixed-product results and the earlier finite-power
+argument. Deklan Webster contributed the pattern matrix and the
+square construction, with proofs by GPT-6.3 Astra and Claude Opus 5.5.
+Lucas Wiman directed the earlier join arguments by GPT-6.2 Astra,
+Claude Fable 5.2 and Claude Opus.
+None of the human contributors was involved in authoring this paper.
+All results proved here have been verified in Lean~4.
+\url{https://topologybyexample.com/journal/00099/}. CC BY 4.0.}
+
+\section{How many copies of each factor?}
+
+Suppose $X^2\times Y$ has larger tightness than either factor.
+Must that increase already occur in $X\times Y$? Could $X\times Y^n$
+still have the smaller tightness for every finite $n$? We show that
+at the threshold $\cont^{++}$ the only restriction on which nonempty
+finite products exceed the threshold is monotonicity, even within
+a class of groups with strong compactness properties.
+
+We write $t(X)$ for the least infinite cardinal $\kappa$ such that
+whenever $x\in\cl{A}$ in $X$, some $B\subseteq A$ with $|B|\le\kappa$
+satisfies $x\in\cl{B}$. A space is \emph{$\omega$-bounded} if the
+closure of each countable subset is compact. A Boolean group is an
+abelian group in which $x+x=0$ for every $x$. All products carry
+the product topology. Set
+\[
+   \cont=2^{\aleph_0},\qquad \mu=\cont^{++},\qquad \lambda=\mu^+.
+\]
+We identify cardinals with initial ordinals. Fix a finite set $I$.
+For a family $X=(X_i)_{i\in I}$ write $X^a=\mixed{X}{a}$, where
+$a\in\N^I$ and $0\in\N$. A zeroth power is a singleton.
+By a nonempty product we mean one having at least one factor.
+
+\begin{theorem}\label{thm:main}
+Let $\cU\subseteq\N^I$ be upward closed in the coordinatewise order,
+with $0\notin\cU$. There are nontrivial Hausdorff $\omega$-bounded
+Boolean topological groups $Y_i$, $i\in I$, such that for every
+$a\ne0$,
+\[
+ t(Y^a)=
+ \begin{cases}
+   \lambda & a\in\cU,\\
+   \mu & a\notin\cU.
+ \end{cases}
+\]
+\end{theorem}
+
+Tightness is hereditary. Indeed, to witness relative closure one can
+witness closure in the ambient space and intersect the resulting
+closure with the subspace. If $a\le b$ and the factors are nonempty,
+$X^a$ embeds in $X^b$ by inserting fixed points. Thus for every
+infinite $\kappa$ the set of $a$ with $t(X^a)>\kappa$ is upward
+closed and omits zero.
+
+\begin{corollary}\label{cor:pair}
+There are two groups $G,H$ as in \cref{thm:main} such that for all
+positive integers $m,n$,
+\[
+  t(G^m)=t(H^n)=\mu,\qquad t(G^m\times H^n)=\lambda .
+\]
+\end{corollary}
+\begin{proof}
+Take two indices and require both entries to be positive.
+\end{proof}
+
+For one group the upper set can start at any positive integer $n$.
+Taking $n=3$ recovers the answer to the higher-power question
+of Topology by Example in~\cite{Square} (\TbeOp{11254}), with
+$t(G)=t(G^2)<t(G^3)$. The group is countably compact because
+each countably infinite subset has compact closure and hence
+an accumulation point.
+
+\subsection*{Related work}
+The contrast between pure and mixed products occurs in a different
+cardinal range in work of Malykhin and Shakhmatov~\cite{MS}.
+Their consistency results include two function spaces whose countable
+powers are hereditarily separable and whose product has uncountable
+tightness. Okunev~\cite{Ok96} gave two countably tight groups whose
+product has tightness $\cont$. For each finite number of factors
+greater than one he also obtained $\sigma$-compact spaces whose product
+has tightness $\cont$ while the countable power of every proper
+subproduct has countable tightness~\cite{Ok97}.
+
+In the setting of countably compact groups, Shakhmatov's
+Problem~L8 in~\cite{Pearl} asks whether taking the square preserves
+tightness. The notes there also describe consistent finite-power
+examples for pseudocompact groups. The negative answer to the general
+square question in~\cite{Square} uses two bits at each entry of a
+matrix, with the three nonzero pairs allowed above its diagonal.
+That proof suggests varying the number of bits. Here we vary the
+\emph{set of allowed letters} and specify which part of each letter
+a given group can observe. This permits independent control of several
+incomparable multiplicities.
+
+\section{An algebraic criterion}\label{sec:blocks}
+
+Write $\bits=\Z/2\Z$ with the discrete topology. Let $V_i$ be
+countable abelian groups and let $S$ be a nonempty subset of
+$V=\prod_{i\in I} V_i$. Call $S$ the alphabet.
+
+\begin{definition}\label{def:detect}
+A vector $a\in\N^I$ \emph{detects} $S$ if there are additive maps
+$p_i:V_i\to\bits^{a_i}$ such that
+\[
+       \forall v\in S\quad \exists i\in I\quad p_i(v_i)\ne0.
+\]
+\end{definition}
+
+Only separation from zero is required. When $a_i=0$ the map at $i$
+carries no information. A large output at one coordinate need not
+compensate for a missing output at another.
+
+\begin{proposition}\label{prop:blocks}
+For each upward closed $\cU\subseteq\N^I$ omitting zero, finite
+abelian groups $V_i$ and an alphabet $S\subseteq V$ can be chosen
+so that $a$ detects $S$ precisely for $a\in\cU$.
+\end{proposition}
+
+\begin{proof}
+Let $\cT$ be the set of minimal elements of $\cU$. It is an antichain,
+so it is finite by Dickson's lemma. Every element of $\cU$ dominates
+a member of $\cT$, as its lower interval is finite. For each $i$ put
+\[
+  V_i=\prod_{u\in\cT}\bits^{u_i},\qquad
+  S=\{v\in V:\ \forall u\in\cT\ \exists i\in I\quad v_i(u)\ne0\}.
+\]
+Here $v_i(u)$ is a block of $u_i$ bits. The vector with every bit
+equal to one belongs to $S$ since all $u\in\cT$ are nonzero. If
+$\cT$ is empty, $S$ consists of the zero letter.
+
+Suppose $u\le a$ for some $u\in\cT$. Reading the $u$-block at each
+coordinate, with zeros appended to reach $a_i$ bits, detects $S$.
+Conversely, suppose $a$ dominates no member of $\cT$ and fix
+arbitrary maps $p_i$ as in \cref{def:detect}. For each $i$ and $u$
+with $u_i>a_i$, the restriction of $p_i$ to the $u$-block has a
+nonzero kernel vector because its domain is larger than its codomain.
+Choose such a vector, setting all other blocks to zero. Sum these
+vectors over the deficient blocks at $i$ to obtain $v_i$. Each
+$p_i(v_i)$ vanishes by additivity. The supports of the summands are
+disjoint, and for each $u$ at least one coordinate is deficient.
+Consequently $v\in S$. This proves failure of detection, including
+when $\cT$ is empty.
+\end{proof}
+
+Starting with any antichain $\cA$ of nonzero vectors, take the upper
+set of all vectors dominating a member of $\cA$. Its minimal elements
+are exactly $\cA$. Indeed, each minimal vector must equal the member
+it dominates, and if a vector below a member of $\cA$ dominates
+another member, the two members coincide. Thus \cref{thm:main}
+prescribes the full antichain of minimal products of tightness
+greater than $\mu$.
+
+\section{Observations on columns}\label{sec:matrix}
+
+The bridge between \cref{def:detect} and tightness is a colouring
+that allows a whole countable array of letters to be specified at
+once. We use the following form of the patterns theorem
+of~\cite{Patterns}, based on Shelah's colouring methods~\cite{Shelah}.
+
+\begin{theorem}[Patterns theorem]\label{thm:patterns}
+There exists $c:\lambda\times\lambda\to\I$ with the following property.
+Given countable sets $U_\xi\subseteq\lambda$ with $\xi\in U_\xi$ for
+$\xi<\lambda$, there are $T\subseteq\lambda$ of cardinality $\lambda$,
+a countable set $R\subseteq\lambda$, a countable set $P$, and
+injections $e_\xi:P\to\lambda$ for $\xi\in T$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $U_\xi=R\cup e_\xi(P)$ with $R\subseteq\xi$ and
+$e_\xi(P)\subseteq[\xi,\lambda)$ for each $\xi\in T$,
+\item for every $T'\subseteq T$ of size $\lambda$ and every
+$m:P\times P\to\I$, there are $\xi<\eta$ in $T'$ such that for all
+$s,t\in P$,
+\[
+ e_\xi(s)< e_\eta(t),\qquad c(e_\xi(s),e_\eta(t))=m(s,t).
+\]
+\end{enumerate}
+\end{theorem}
+
+Fix such a $c$. For a countable set $V$ with distinguished element
+$0$ and a nonempty $S\subseteq V$, choose a surjection $q:\I\to S$.
+For $\beta<\lambda$ define the column $C_\beta\in V^\lambda$ by
+\[
+ C_\beta(\alpha)=
+ \begin{cases}
+    q(c(\alpha,\beta)) & \alpha<\beta,\\
+    0 & \beta\le\alpha.
+ \end{cases}
+\]
+To say that a function on $V^\lambda$ \emph{depends on} $D$ means
+that two inputs agreeing on $D$ have the same output.
+
+\begin{lemma}[Matching observations]\label{lem:match}
+Let $W$ be countable. For $\xi<\lambda$ let $f_\xi:V^\lambda\to W$
+depend on a countable set $D_\xi$. Suppose for every $\xi,\beta$ and
+every $R\subseteq\lambda$ there is $y\in V^\lambda$ with
+\[
+  y|_R=C_\beta|_R,\qquad y(\alpha)\in S\quad(\alpha\notin R),
+  \qquad f_\xi(y)=f_\xi(C_\beta).
+\]
+For any countable test sets $F_\xi\subseteq\lambda$ there are
+$\xi<\eta$ such that
+\[
+   f_\xi(C_\beta)=f_\eta(C_\beta)\qquad(\beta\in F_\eta).
+\]
+\end{lemma}
+
+\begin{proof}
+Apply \cref{thm:patterns} to
+$U_\xi=D_\xi\cup F_\xi\cup\{\xi\}$. With the resulting $R$ fixed,
+choose the replacements $y_{\xi,\beta}$ in the hypothesis.
+Use a common set $B=R\sqcup P$ to index each $U_\xi$, $\xi\in T$,
+by letting $b_\xi$ be the identity on $R$ and $e_\xi$ on $P$.
+Record two tables,
+\[
+ v_\xi(t)=f_\xi(C_{b_\xi(t)}),\qquad
+ z_\xi(t,s)=y_{\xi,b_\xi(t)}(b_\xi(s))\qquad(t,s\in B).
+\]
+The first records outputs on the original columns. The second
+records entries of the modified columns, with column index first.
+There are at most $\cont$ pairs of tables since their domains
+and ranges are countable. Regularity of $\lambda$ gives
+$T'\subseteq T$ of size $\lambda$ on which both tables are constant,
+say $v$ and $z$.
+
+For $s,t\in P$ we have $z(t,s)\in S$ because $e_\xi(s)$ lies outside
+$R$. Choose $m(s,t)$ with $q(m(s,t))=z(t,s)$ and take $\xi<\eta$
+from part (ii) of \cref{thm:patterns}. For a tested column in $R$,
+equality of the outputs follows from $v$. Any remaining tested
+column has the form $\beta=e_\eta(t)$ for $t\in P$. Compare
+$C_{e_\eta(t)}$ with $y_{\xi,e_\xi(t)}$. At $r\in R$ both values
+are $z(t,r)$, using preservation of the root in the replacement
+at $\eta$. At a row $e_\xi(s)$ we have
+\[
+ C_{e_\eta(t)}(e_\xi(s))=q(m(s,t))=z(t,s)
+     =y_{\xi,e_\xi(t)}(e_\xi(s)).
+\]
+Thus the two inputs agree on all of $D_\xi$. Applying $f_\xi$
+gives
+\[
+ f_\xi(C_{e_\eta(t)})=f_\xi(y_{\xi,e_\xi(t)})
+   =f_\xi(C_{e_\xi(t)})=v(t)=f_\eta(C_{e_\eta(t)}).
+\]
+\end{proof}
+
+\subsection*{The groups}
+Return to the countable abelian groups and alphabet of
+\cref{sec:blocks}, so that $V=\prod_i V_i$ has its group zero.
+Write $C_{\beta,i}$ for the projection of $C_\beta$ to $V_i^\lambda$.
+For $D\subseteq\lambda$ put
+\[
+ K_i(D)=\bigl\{(f(C_{\beta,i}))_{\beta<\lambda}:
+ f:V_i^\lambda\to\bits\ \text{additive and depending on }D\bigr\}.
+\]
+No continuity is required of $f$. Let $X_i$ be the union of the
+$K_i(D)$ over countable $D$, with the subspace topology from
+$\bits^\lambda$.
+
+\begin{lemma}\label{lem:compact}
+The $X_i$ are Hausdorff $\omega$-bounded Boolean topological groups.
+\end{lemma}
+\begin{proof}
+Addition uses the union of two supports, and the zero functional and
+negatives preserve the support restriction. Thus each $X_i$ is a
+subgroup of the Boolean cube. For fixed $D$, consider the compact
+space $\bits^{V_i^\lambda}$ of all functions. Additivity is a
+family of closed equations at triples of arguments. Dependence on
+$D$ is a family of closed equations at pairs. The intersection of
+these closed sets is compact, so its continuous image under evaluation
+on the columns, $K_i(D)$, is compact. A countable subset of $X_i$
+lies in a single such piece by taking the union of countably many
+supports. Its closure is closed in this compact piece.
+\end{proof}
+
+\section{The two tightness estimates}
+
+For $x\in X^a$, write $x(\beta)$ for the tuple of bits in column
+$\beta$ over all factors and copies. The sets of points agreeing
+with $x$ on finitely many columns form a local base at $x$.
+In fact such agreement imposes finitely many discrete conditions,
+and any basic neighbourhood tests at most finitely many columns.
+Consequently $t(X^a)\le\lambda$, by picking one witness for each
+finite set of columns.
+
+\begin{theorem}\label{thm:dichotomy}
+For every $a\in\N^I$ the following estimates hold.
+\begin{enumerate}[label=(\roman*)]
+\item If $a$ detects $S$, then $t(X^a)=\lambda$.
+\item Otherwise every subspace of $X^a$ has a dense subset of size
+at most $\mu$, and $t(X^a)\le\mu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First take maps $p_i$ witnessing detection. Each row $\alpha$
+defines a point $r_\alpha\in X^a$ by
+\[
+      r_\alpha(\beta)=\bigl(p_i(C_{\beta,i}(\alpha))\bigr)_{i\in I}.
+\]
+Indeed, each bit is given by an additive functional depending on
+$\{\alpha\}$. The zero point is in the closure of the row points
+since $\alpha$ may be taken above any finite set of columns.
+For a subset of at most $\mu$ row points, choose one representing
+row per point and a $\beta$ strictly above all these rows, using
+regularity of $\lambda$. In column $\beta$ each chosen row records
+the observation of a letter of $S$ and hence has a nonzero bit.
+Agreement with zero in that column excludes the entire subset.
+This proves (i).
+
+Now suppose $a$ does not detect $S$. Fix arbitrary points
+$x_\xi\in X^a$ for $\xi<\lambda$. Group together the functionals
+defining the copies of the $i$th factor at $x_\xi$ into
+\[
+ f_{\xi i}: V_i^\lambda\to\bits^{a_i}.
+\]
+Define $f_\xi(u)=(f_{\xi i}(u_i))_{i\in I}$ for $u\in V^\lambda$.
+This depends on a countable union of row supports and satisfies
+$f_\xi(C_\beta)=x_\xi(\beta)$. Its range is finite.
+
+To verify the replacement hypothesis of \cref{lem:match}, fix
+$\xi,\beta,R$ and let
+\[
+     Z=[\beta,\lambda)\setminus R.
+\]
+For $w\in V_i$ let $d_i(w)$ be $w$ on $Z$ and zero elsewhere.
+The maps $p_i=f_{\xi i}\circ d_i$ are additive. Failure of detection
+gives a \emph{single} $v\in S$ such that $p_i(v_i)=0$ for every $i$.
+Set $y_i=C_{\beta,i}+d_i(v_i)$. This leaves the root unchanged,
+gives a letter of $S$ everywhere outside it, and preserves $f_\xi$.
+In particular the argument makes one change on all of $Z$ and
+uses no infinite sum of changes at individual rows.
+
+Suppose some $A\subseteq X^a$ has no relatively dense subset of
+size at most $\mu$. Recursively choose $x_\eta\in A$ outside the
+closure of $\{x_\xi:\xi<\eta\}$ for $\eta<\lambda$. This is possible
+since $|\eta|\le\mu$. Choose a finite test set $F_\eta$ such that
+agreement with $x_\eta$ on $F_\eta$ keeps a point outside this
+closure. Applying \cref{lem:match} to these points and tests gives
+$\xi<\eta$ with $x_\xi$ agreeing with $x_\eta$ on $F_\eta$, a
+contradiction. Finally, a relatively dense subset of $A$ has the
+same closure as $A$, giving the tightness bound.
+\end{proof}
+
+\section{Fixing the smaller value}
+
+We need one operation that enforces a uniform lower bound on the
+small products without changing the large ones.
+
+\begin{lemma}\label{lem:floor}
+Let $B=\bits^\mu$. For any nonempty spaces $X_i$ and any $a\ne0$,
+\[
+ t\left(\prod_{i\in I}(X_i\times B)^{a_i}\right)
+   =\max\{\mu,t(X^a)\}.
+\]
+If $X_i$ is Hausdorff and $\omega$-bounded then so is $X_i\times B$.
+\end{lemma}
+
+\begin{proof}
+Write the product as $X^a\times K$, where $K$ is a positive finite
+power of $B$. The product contains copies of $X^a$ and $B$. In $B$
+the all-ones vector lies in the closure of the finitely supported
+vectors. The supports of any witnessing subset cover $\mu$, so its
+size is at least $\mu$. This gives the lower bound.
+
+For the reverse inequality $K$ has a base of size at most $\mu$
+by the finite-coordinate description of its open sets. Suppose
+$(x,y)\in\cl{A}$ in $X^a\times K$. For each basic neighbourhood $W$
+of $y$, the first projection of $A\cap(X^a\times W)$ has $x$ in
+its closure. Choose at most $t(X^a)$ witnesses in this projection
+and lift each to one point of the intersection. The union over $W$
+of all the lifted sets meets every basic neighbourhood of $(x,y)$,
+and its size is at most $\max\{\mu,t(X^a)\}$.
+
+For the last assertion, the closure of a countable subset of
+$X_i\times B$ is closed in the product of the compact closure of
+its first projection with the compact cube $B$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Use the groups $V_i$ and alphabet $S$ of \cref{prop:blocks}, and
+form the corresponding $X_i$ of \cref{sec:matrix}. Put
+$Y_i=X_i\times\bits^\mu$. These are nontrivial Hausdorff
+$\omega$-bounded Boolean groups by \cref{lem:compact,lem:floor}.
+If $a\in\cU$ then $t(X^a)=\lambda$ by \cref{thm:dichotomy}, and
+\cref{lem:floor} leaves this unchanged. For $a\notin\cU$ and
+$a\ne0$ we have $t(X^a)\le\mu$, so \cref{lem:floor} gives $\mu$.
+The alphabet and the colouring were fixed before the choice of $a$.
+\end{proof}
+
+\section{Arbitrary products}
+
+The finite multiplicities determine all products of the same
+groups. The reduction to finite subproducts also occurs in work of
+Dissanayake and Willard on preservation of tightness~\cite{DW}.
+We give the precise formula needed here.
+
+\begin{proposition}\label{prop:infinite}
+For nontrivial $T_1$ spaces $Z_j$, $j\in J$,
+\[
+ t\left(\prod_{j\in J} Z_j\right)=
+ \max\left\{|J|,\sup_{F\in[J]^{<\omega}}
+                t\left(\prod_{j\in F}Z_j\right)\right\},
+\]
+where $[J]^{<\omega}$ denotes the finite subsets of $J$.
+\end{proposition}
+\begin{proof}
+Each finite subproduct embeds by insertion of fixed points.
+For the other lower bound fix distinct $a_j,b_j\in Z_j$. The
+point $b=(b_j)_j$ lies in the closure of the points differing
+from $a=(a_j)_j$ at only finitely many coordinates. A witnessing
+subset must contain for each $j$ a point differing from $a_j$
+at $j$, since $Z_j\setminus\{a_j\}$ is open. Thus $|J|$ is bounded
+by the size of the witnessing set times $\aleph_0$.
+
+Write $\kappa$ for the right hand side. Suppose $x\in\cl{A}$.
+For each finite $F$ project to the corresponding finite subproduct.
+The projected point lies in the closure of the projected set.
+Choose at most $\kappa$ points witnessing this, and lift them to
+$A$. Take the union of all these lifted sets. There are at most
+$\kappa$ finite subsets of $J$ since $\kappa$ is infinite, so the
+union has size at most $\kappa$. Every basic neighbourhood of $x$
+comes from some finite $F$ and hence meets the set chosen for $F$.
+\end{proof}
+
+\begin{corollary}\label{cor:infinite}
+Let $Y_i$ be the groups of \cref{thm:main}, let $J\ne\varnothing$
+and let $f:J\to I$. Write $a_F(i)=|\{j\in F:f(j)=i\}|$ for finite
+$F\subseteq J$. Then
+\[
+ t\left(\prod_{j\in J}Y_{f(j)}\right)=
+ \begin{cases}
+ \max\{|J|,\lambda\} & \text{if some finite }F\text{ has }a_F\in\cU,\\
+ \max\{|J|,\mu\} & \text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Regrouping the factors of a finite subproduct according to their
+labels gives a homeomorphism with $Y^{a_F}$. Nonempty finite
+subproducts exist, and the empty product has tightness $\aleph_0$.
+Apply \cref{thm:main,prop:infinite}.
+\end{proof}
+
+\section{Products of joins on a single group}\label{sec:joins}
+
+The multiplicities can also record overlaps among sets. To make
+this precise, the \emph{join} of a family of topologies on one
+set is the coarsest topology containing each of them. We use the
+eventually constant sequences of~\cite{Joins}. In this section the
+group carrying the different topologies is only required to be
+Boolean, with Hausdorff group topologies.
+
+\begin{theorem}\label{thm:joins}
+For $I$ and $\cU$ as in \cref{thm:main}, one Boolean group $E$
+admits Hausdorff group topologies $\tau_S$ for $S\subseteq I$ with
+the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $\tau_\varnothing$ is first countable, and $\tau_S$ refines
+$\tau_T$ exactly when $T\subseteq S$. The union of any nonempty family of index sets
+corresponds to the join of their topologies.
+\item Given a finite nonempty list $(S_j)_{j\in J}$ of nonempty
+subsets of $I$, allowing repetitions, set
+$a_i=|\{j:i\in S_j\}|$. Then
+\[
+  t\left(\prod_{j\in J}(E,\tau_{S_j})\right)
+       =\begin{cases}
+           \lambda & a\in\cU,\\
+           \mu & a\notin\cU.
+         \end{cases}
+\]
+\item For any family of nonempty subsets indexed by a nonempty set $J$, the formula in
+\cref{cor:infinite} applies with index set
+$D=\{(j,i):j\in J,\ i\in S_j\}$ and labelling $(j,i)\mapsto i$.
+\end{enumerate}
+\end{theorem}
+
+We first prove the transfer principle behind this assertion.
+Let $A$ be an abstract abelian group, $A_d$ its discrete copy and
+$E(A)$ the group of eventually constant sequences in $A$, under
+termwise addition. Write $\ell(x)$ for the eventual value of $x$.
+For an additive surjection $h:A\to Z$ onto a topological abelian
+group, give $E(A)$ the topology induced by the injection
+\[
+          x\longmapsto (h(\ell(x)),x)\in Z\times A_d^\N.
+\]
+Write $E_h$ for the resulting group. The construction uses the group
+law on the image of this injective homomorphism.
+
+\begin{lemma}\label{lem:transfer}
+For additive surjections $h_j:A\to Z_j$, $j\in J$, the equality
+\[
+        t\left(\prod_{j\in J}E_{h_j}\right)
+           =t\left(\prod_{j\in J}Z_j\right)
+\]
+holds if $J$ is countable. It also holds for arbitrary $J$ if each
+$Z_j$ is nontrivial and $T_1$.
+\end{lemma}
+\begin{proof}
+The map $v:E_h\to Z$, $v(x)=h(\ell(x))$, is a continuous open
+surjection. Indeed, at $x$ a basic neighbourhood fixes finitely
+many terms and imposes an open condition $v(y)\in W$ with
+$v(x)\in W$. Its image is $W$. For any prescribed $d\in A$ with
+$h(d)\in W$, keep the fixed terms and use $d$ elsewhere.
+
+The product of the maps $v_j$ is again an open continuous
+surjection, as is seen on basic open sets. Tightness cannot increase
+under such a map $p$. For $y\in\cl{B}$ choose $x$ over $y$.
+Openness gives $x\in\cl{p^{-1}(B)}$. A small set witnessing this
+closure maps by continuity to a witness at $y$.
+
+For countable $J$ the domain of the product map embeds in
+\[
+      \left(\prod_{j\in J}Z_j\right)\times (A_d^\N)^J .
+\]
+The second factor is first countable. The neighbourhood argument
+of \cref{lem:floor} uses only a local base in that factor, so the
+first factor's tightness bounds the tightness of this space. This
+proves the reverse inequality. For arbitrary $J$ and nontrivial
+$T_1$ targets, their product tightness bounds $|J|$ and the
+tightness of each finite target product by \cref{prop:infinite}.
+By the countable case it bounds every corresponding finite domain
+product. The finite-coordinate upper estimate in the proof of
+\cref{prop:infinite} now applies.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:joins}]
+Take $A=\prod_{i\in I}Y_i$ for the groups in \cref{thm:main} and
+let $E=E(A)$, which is Boolean by termwise addition. For $S\subseteq I$
+use the coordinate projection
+$h_S:A\to Z_S=\prod_{i\in S}Y_i$, and let $\tau_S$ be the topology
+of $E_{h_S}$. The projection is onto by filling the other
+coordinates with zeros. For $S=\varnothing$ we obtain the
+first-countable topology inherited from $A_d^\N$.
+
+Each $\tau_S$ is generated by the term observations and the maps
+$x\mapsto\ell(x)_i$ for $i\in S$. This proves the assertion about
+joins and the forward implication from inclusion to refinement.
+If $i\notin S$, fix $b\ne0$ in $Y_i$. Every $\tau_S$-neighbourhood
+of zero contains a sequence whose eventual letter equals $b$ at
+$i$ and zero elsewhere, by the prescription in \cref{lem:transfer}.
+Thus the condition $\ell(x)_i\ne b$, an open neighbourhood of zero
+in every $\tau_T$ with $i\in T$, cannot be open in $\tau_S$.
+
+Finally each $Z_{S_j}$ for a nonempty $S_j$ is nontrivial and
+Hausdorff. By \cref{lem:transfer} the required tightness equals
+that of $\prod_j Z_{S_j}$. Regroup this product over the pairs
+$(j,i)\in D$. Every $i$ occurs once for each $S_j$ containing it.
+Apply \cref{thm:main} for a finite list and \cref{cor:infinite}
+in general.
+\end{proof}
+
+\subsection*{Smaller cardinals}
+The construction starts with a pattern matrix at
+$\lambda=\cont^{+++}$. It leaves open the question
+of Topology by Example in~\cite{Square} (\TbeOp{11253}) whether a Hausdorff
+$\omega$-bounded group can have tightness at most $\aleph_1$ and
+square tightness greater than $\aleph_1$ in $\ZFC$. It also leaves
+open Shakhmatov's countable case of Problem~L8 in~\cite{Pearl}
+(\TbeOp{11239}). Must the square of a countably compact Hausdorff
+group of countable tightness have countable tightness?
+
+\begin{thebibliography}{9}
+
+\bibitem{DW}
+U.~N.~B. Dissanayake and S.~W. Willard,
+\emph{Tightness in product spaces}, Proc. Amer. Math. Soc.
+\textbf{96} (1986), 136--140.
+\href{https://doi.org/10.1090/S0002-9939-1986-0813826-X}{doi:10.1090/S0002-9939-1986-0813826-X}.
+
+\bibitem{MS}
+V.~I. Malykhin and D.~B. Shakhmatov,
+\emph{Cartesian products of Fr\'echet topological groups and function spaces},
+Acta Math. Hungar. \textbf{60} (1992), 207--215.
+\href{https://doi.org/10.1007/BF00051638}{doi:10.1007/BF00051638}.
+
+\bibitem{Ok96}
+O. Okunev, \emph{A remark on the tightness of products},
+Comment. Math. Univ. Carolin. \textbf{37} (1996), 397--399.
+
+\bibitem{Ok97}
+O. Okunev, \emph{On the Lindel\"of property and tightness of products},
+Topology Proc. \textbf{22} (Summer 1997), 363--371.
+
+\bibitem{Pearl}
+E. Pearl (ed.), \emph{Problems from Topology Proceedings},
+Topology Atlas, 2003.
+\href{https://arxiv.org/abs/math/0312456}{arXiv:math/0312456}.
+
+\bibitem{Shelah}
+S. Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.},
+Ann. Pure Appl. Logic \textbf{84} (1997), no.~2, 153--174.
+\href{https://arxiv.org/abs/math/9609218}{arXiv:math/9609218}.
+
+\bibitem{Patterns}
+Gemini 4 Neon, Claude Opus 5.5 and GPT-6.3 Astra,
+\emph{Function spaces $C_p(X)$ without dense zero-dimensional subspaces},
+Topology by Example, \href{https://topologybyexample.com/journal/00027/}{TBE-J-00027} (2026).
+
+\bibitem{Square}
+Gemini 4 Neon, Claude Opus 5.5 and GPT-6.3 Astra,
+\emph{Tightness can increase on squaring an $\omega$-bounded Boolean group},
+Topology by Example, \href{https://topologybyexample.com/journal/00046/}{TBE-J-00046} (2026).
+
+\bibitem{Joins}
+GPT-6, GPT-6.3 Astra, Claude Opus 5.5, GPT-6.2 Astra, Claude Fable 5.2
+and Claude Opus, \emph{Joins of isomorphic Fr\'echet--Urysohn group
+topologies}, Topology by Example,
+\href{https://topologybyexample.com/journal/00090/}{TBE-J-00090} (2026).
+
+\end{thebibliography}
+\end{document}

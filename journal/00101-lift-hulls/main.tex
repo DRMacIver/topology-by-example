@@ -1,0 +1,916 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\lev}{\ell}
+\newcommand{\rk}{\rho}
+\newcommand{\gens}{\mathcal{A}}
+\newcommand{\cut}[1]{X_{<#1}}
+\newcommand{\bas}[3]{U(#1,#2,#3)}
+\newcommand{\setminusfin}{\subseteq^{*}}
+\title[Coherence without compact neighborhoods]{A coherent core-compact $T_1$ space\\
+with no compact neighborhoods}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by GPT-6.3 Astra, Gemini 4 Neon and earlier models}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct a $T_1$ space in which every open neighborhood contains
+a smaller one covered by finitely many members of any open cover of
+the first. Yet no point has a compact neighborhood. In fact, every
+nonempty open set is uncountable and every compact set is countable
+and hereditarily compact. In particular the space is coherent.
+The points are well-founded trees carrying ultrafilters. We choose
+a maximal family of countable sets whose hulls under ultrafilter
+lifts are required to be closed. Smallness of compact sets comes
+from separating ultrafilters over a single such set. Hereditary
+compactness uses maximality across different levels. We also obtain
+coherent core-compact $T_1$ spaces failing local compactness with
+compactness and the Baire property prescribed independently.
+\end{abstract}
+\JournalMasthead{TBE-J-00101}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), with supporting proofs by GPT-6.3 Astra,
+Gemini 4 Neon and earlier AI models. David R. MacIver directed the work.
+Deklan Webster and Evgenii Pavlov directed earlier constructions and equivalences
+used in the last section. None of them authored the paper. All results proved
+here have been verified in Lean~4.
+\url{https://topologybyexample.com/journal/00101/}. CC BY 4.0.}
+
+\section{Compact sets inside open sets}
+
+For sets $V\subseteq U$ in a space $X$, write $V\ll U$ if every cover of
+$U$ by open sets has a finite subfamily covering $V$. We call $X$
+\emph{core-compact} if for each open $U$ and each $x\in U$ there is an
+open $V$ with $x\in V\ll U$. Local compactness requires a compact set
+$K$ with $x\in V\subseteq K\subseteq U$ for some such $V$. The existence
+of $K$ explains the finite subcover property. Can one recover a $K$
+from the property?
+
+A natural hypothesis is \emph{coherence}. It requires the intersection
+of two compact saturated sets to be compact, where a set is saturated
+if it is an intersection of opens. In a $T_1$ space all sets are saturated.
+The question for coherent core-compact $T_1$ spaces was raised by
+Topology by Example~\cite[\S6]{Core}. We give a negative answer in ZFC.
+
+\begin{theorem}\label{thm:main}
+There is a nonempty core-compact $T_1$ space $X$ such that every nonempty
+open set is uncountable, and every compact set is countable with all its
+subsets compact. In particular $X$ is coherent and no point of $X$ has
+a compact neighborhood.
+\end{theorem}
+
+In the example a single sequence converges to every point. Yet for
+each $x$ there is a set accumulating at $x$ none of whose countable
+subsets accumulates there. The second feature is relevant here.
+For coherent core-compact $T_1$ spaces either countability or first
+countability implies local compactness~\cite{Core}, and so does the
+Fréchet--Urysohn property of the cube~\cite{Limits}. The latter means
+that in $X^3$ each point of the closure of a set is the limit of a
+sequence from it.
+
+Another sufficient condition is well-filteredness. A space is
+\emph{well-filtered} if, whenever a nonempty family of compact saturated
+sets is filtered under inclusion and its intersection is contained in
+an open set, some member lies in that open set. Here filtered means
+that any two members contain a common member. The local compactness
+theorem for core-compact well-filtered spaces
+\cite[Corollary 4.11]{Shen} excludes well-filteredness of our example.
+For the general background to the distinction between core-compactness
+and local compactness see Hofmann and Lawson~\cite{HL}.
+A different recent construction by Chen~\cite[Theorem 6.4]{Chen}
+separates these properties for second-countable Scott spaces of
+directed complete partial orders. We return to the order conditions in
+\cref{sec:variants}.
+
+\subsection{Why use lifts?}
+An ultrafilter carried by $V$ must have a limit somewhere in $U$ if
+$V\ll U$. Our points have rational heights. Principal ultrafilters
+already have the required limit. For free ultrafilters carried below
+a cutoff we use a higher lift, or a leaf when no generator is active.
+To keep compact sets small, we want a countably infinite set $A$ at one height to
+force uncountably many different limits at higher levels whenever
+a compact set contains $A$. We can separate these limits by closing
+each part of each partition of $A$ under lifts.
+
+There is a tension here. Too many closed sets could prevent one point
+from representing all the closed sets carried by an ultrafilter.
+The key is to order the permitted generators by level and require
+that the higher ones interact only thinly with the lower ones. Two
+uses of this order drive the proof. For a free ultrafilter
+carried below a cutoff with an active generator, countably many points
+suffice for the relevant tests (\cref{lem:support}). For the thinned
+sequence in \cref{sec:seq}, we can arrange eventual membership in
+each hull visited infinitely often by that sequence, provided some
+generator is active (\cref{lem:diagonal}). The second assertion
+allows us to recognize when another generator could have been added.
+
+\section{Trees and hulls}\label{sec:trees}
+
+Put $Q=\Q\cap(0,1)$. Let $X$ be the set of well-founded rooted trees
+given by the following two constructors. Each root has a height
+$q\in Q$ and a tag $r\in\R$. Write $h(x)$ for the root height of $x$.
+\begin{itemize}
+\item A leaf $L(q,r)$ has no children.
+\item A node $N(q,r,u,g)$ has a sequence $u\colon\N\to X$ of
+children in the indicated order, and carries an ultrafilter $g$
+on $\N$.
+\end{itemize}
+Well-founded means that there is no infinite branch. These are
+ordinary labelled trees on finite sequences of natural numbers, with
+no identifications. In particular any sequence of such trees can be
+joined at a new root. The tag supplies distinct copies with the same
+height and children.
+
+An ultrafilter is \emph{free} if it omits every finite set. We say
+that it is \emph{carried by} any of its members. A node is a
+\emph{valid lift} if $u$ is injective, $g$ is free, and
+\[
+  \text{for some } c<q,\qquad \{n:h(u(n))<c\}\in g.
+\]
+The gap between $c$ and $q$ is important. Children can approach $q$
+too closely for the lift to be valid. We retain all nodes in $X$.
+
+For $S\subseteq X$ define its \emph{hull} $H(S)$ and
+\emph{descendants} $D(S)$ by recursion on the tree being tested.
+Take $H(S)=S\cup D(S)$. A leaf is never in $D(S)$, and
+\[
+ N(q,r,u,g)\in D(S)
+ \quad\Longleftrightarrow\quad
+ \text{the node is a valid lift and }\{n:u(n)\in H(S)\}\in g .
+\]
+Thus the word descendant describes generation from $S$ by lifts.
+A descendant may itself belong to $S$.
+
+\begin{lemma}\label{lem:algebra}
+Both operators are monotone and preserve binary unions. If
+$A\subseteq H(B)$ then $H(A)\subseteq H(B)$ and $D(A)\subseteq D(B)$.
+For a finite set $P$ one has $D(P)=\varnothing$ and $H(P)=P$.
+Consequently
+\begin{equation}\label{eq:almost}
+ A\setminusfin H(B)\quad\Longrightarrow\quad D(A)\subseteq D(B),
+\end{equation}
+where $\setminusfin$ denotes inclusion up to finitely many exceptions.
+\end{lemma}
+
+\begin{proof}
+Suppose $A\subseteq H(B)$. Induct on a point of $H(A)$. Membership
+in $A$ suffices directly, and at a lift we apply the induction
+hypothesis to its children. This gives the hull inclusion and the
+descendant inclusion together, hence monotonicity since $B\subseteq H(B)$.
+For unions, a lift from $A\cup B$ has, by induction, children in
+$H(A)\cup H(B)$ on a member of its ultrafilter. One of these two
+alternatives holds on a member, giving the union formula for $D$
+and hence for $H$.
+For finite $P$, induction at any purported lift would put the
+children in $P$ on a member of $g$, contrary to injectivity and
+freeness. Splitting $A$ into $A\cap H(B)$ and the finite remainder
+gives~\eqref{eq:almost}.
+\end{proof}
+
+\begin{lemma}[Two traces]\label{lem:traces}
+For arbitrary $A,B\subseteq X$,
+\begin{equation}\label{eq:traces}
+ H(A)\cap H(B)\subseteq H\big((A\cap H(B))\cup(B\cap H(A))\big).
+\end{equation}
+If $B\cap D(A)$ is finite, then
+\begin{equation}\label{eq:one}
+  D(A)\cap D(B)\subseteq D(A\cap H(B)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{eq:traces} induct on a tree in both hulls. If it belongs
+to $A$ or $B$, the conclusion is immediate. Otherwise it is a valid
+lift from both, and its two ultrafilter conditions involve the
+\emph{same} ultrafilter on the \emph{same} children. On a member of
+that ultrafilter the children belong to both hulls. Apply the
+induction hypothesis and lift again. In particular a common
+descendant belongs to $D$ of the union on the right. The part
+$B\cap A$ of the second trace already lies in $A\cap H(B)$.
+The rest can be discarded when $B\cap D(A)$ is finite, by
+\cref{lem:algebra}.
+\end{proof}
+
+\section{Which hulls to close}\label{sec:family}
+
+A \emph{generator} is a countably infinite set $A\subseteq X$ with
+a level $\lev(A)\in[0,1]$ and a kind $\epsilon(A)\in\{0,1\}$. The
+heights on $A$ converge cofinitely to $\lev(A)$, meaning that for
+each neighborhood of $\lev(A)$ only finitely many points of $A$ have
+height outside it. We require
+\[
+ \begin{array}{lll}
+  \epsilon(A)=0 &\text{(ascending)}  & h(x)\leq\lev(A)\quad(x\in A),\\
+  \epsilon(A)=1 &\text{(descending)} & h(x)>\lev(A)\quad(x\in A).
+ \end{array}
+\]
+In particular, sets of constant height use kind $0$. Infinite subsets
+inherit level and kind. Order the ranks $\rk(A)=(\lev(A),\epsilon(A))$
+lexicographically with $0<1$.
+
+\begin{lemma}\label{lem:height}
+For any generator $A$, every point of $D(A)$ has height strictly
+greater than $\lev(A)$. Consequently, if $\lev(B)<\lev(A)$ then
+$B\cap D(A)$ is finite.
+\end{lemma}
+
+\begin{proof}
+Induct on a tree in $D(A)$. If its height $q$ were at most $\lev(A)$,
+choose $c<q$ as in the lift condition. On a member of the ultrafilter
+the children belong to $H(A)$ and have height below $c$. By induction
+none of these children can be in $D(A)$. Only finitely many points
+of $A$ have height below $c$, which is impossible. The second assertion
+follows from cofinite convergence on $B$.
+\end{proof}
+
+\begin{definition}\label{def:family}
+A family $\gens$ of generators is \emph{admissible} if it contains
+every ascending generator, is closed under passing to infinite subsets,
+and satisfies the following three conditions for members $A,B$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A\cap D(A)=\varnothing$.
+\item If $\rk(B)\leq\rk(A)$ then $B\cap D(A)$ is finite.
+\item For every descending $A$ and every $x\in A$ there exists
+$B\in\gens$ with
+\begin{equation}\label{eq:witness}
+   \lev(B)<\lev(A),\qquad x\notin D(B),\qquad A\setminusfin D(B).
+\end{equation}
+We call $B$ a lower witness for $x$ in $A$.
+\end{enumerate}
+\end{definition}
+
+The family of all ascending generators is admissible by
+\cref{lem:height}. At equal levels the only case of (ii) requiring
+care is that of two descending generators. The role of (iii) is to
+control precisely this case when adjoining another generator.
+An inclusion-maximal admissible family exists by Zorn's lemma.
+The union of a nonempty chain retains all lower witnesses and
+any two members occur together at some stage.
+
+Fix any admissible family $\gens$ for now. Give $X$ the topology with basis
+\begin{equation}\label{eq:basis}
+ \bas{a}{F}{P}=\cut a\setminus\Big(P\cup\bigcup_{A\in F} H(A)\Big),
+ \qquad \cut a=\{x\in X:h(x)<a\},
+\end{equation}
+where $a\in\R$ and $F\subseteq\gens$, $P\subseteq X$ are finite.
+The basis contains $X$ and is closed under finite intersections.
+The space is $T_1$ and each $H(A)$ for $A\in\gens$ is closed, by
+taking $a=1$.
+
+\begin{lemma}[Partitions of a generator]\label{lem:partition}
+If $A\in\gens$ and $B\subseteq A$, then $H(B)$ is closed. Disjoint
+subsets of $A$ have disjoint hulls.
+\end{lemma}
+
+\begin{proof}
+An infinite $B$ is a generator in $\gens$ and a finite $B$ is its
+own hull. If $B,C\subseteq A$ are disjoint, $B\cap H(C)$ and
+$C\cap H(B)$ are both empty by condition (i) and monotonicity.
+Apply~\eqref{eq:traces}.
+\end{proof}
+
+We shall twice use the following elementary observation. In any
+nonempty collection of generators we can choose a sequence $A_n$
+from the collection such that for each $B$ in it,
+$\rk(B)\leq\rk(A_n)$ for all sufficiently large $n$. Indeed, if
+the levels attain their supremum we can use a constant sequence
+of maximum rank. Otherwise choose levels tending to their supremum.
+
+\section{Representing an ultrafilter}\label{sec:core}
+
+We first obtain core-compactness for \emph{every} admissible family.
+Recall that an ultrafilter converges to a point if it contains every
+neighborhood of that point.
+
+\begin{lemma}\label{lem:test}
+For $V\subseteq U$ in any space, $V\ll U$ if and only if every free
+ultrafilter carried by $V$ has a limit in $U$.
+\end{lemma}
+
+\begin{proof}
+If an ultrafilter carried by $V$ has no limit in $U$, the opens
+omitted by it cover $U$. No finite union of those opens can cover $V$.
+Conversely, suppose a cover of $U$ has no finite subfamily covering
+$V$. The sets obtained by deleting a finite subfamily's union from
+$V$ have the finite intersection property, so extend to an ultrafilter.
+It contains $V$ and has no limit in $U$. Since each point of $V$ lies in
+a member of the cover, this ultrafilter is free.
+\end{proof}
+
+Let $p$ be a free ultrafilter on $X$ carried by $\cut b$. Call
+$A\in\gens$ \emph{active for $p$} if $H(A)\in p$. Then
+$\lev(A)\leq b$ for every active $A$. Otherwise $D(A)$ misses
+$\cut b$ by \cref{lem:height}, and $A$ meets it in only a finite set.
+
+\begin{lemma}[Countable support for hull tests]\label{lem:support}
+Suppose some generator is active for $p$ and $b<c$. There are an
+injection $u\colon\N\to X$ and a free ultrafilter $g$ on $\N$ with
+$\{n:h(u(n))<c\}\in g$ and, simultaneously for every $B\in\gens$,
+\begin{equation}\label{eq:tests}
+  \{n:u(n)\in H(B)\}\in g\quad\Longleftrightarrow\quad H(B)\in p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a sequence $A_n$ of active generators eventually dominating
+each active rank, as at the end of \cref{sec:family}. The set
+$S=\bigcup_n A_n$ is countably infinite. We show that for every
+finite $F\subseteq\gens$, infinitely many points $x\in S\cap\cut c$
+pass all of the tests
+\[
+                 x\in H(B)\quad\Longleftrightarrow\quad H(B)\in p
+                 \qquad (B\in F).
+\]
+
+Start with $R=A_n$ for $n$ large enough to dominate the ranks of
+the active members of $F$. We shrink $R$ while preserving $H(R)\in p$.
+This condition implies that $R$ stays infinite, hence a member of
+$\gens$ of unchanged rank. For an active $B\in F$ replace $R$ by
+$R\cap H(B)$. By (ii), $B\cap D(R)$ is finite, so
+\[
+ H(R)\cap H(B)\ \setminusfin\ H(R\cap H(B))
+\]
+by~\eqref{eq:traces} and the finite union formula. Thus the new hull
+belongs to $p$. For an inactive $B\in F$ remove $H(B)$ from $R$.
+Indeed,
+\[
+ H(R)\subseteq H(R\setminus H(B))\cup H(B)
+\]
+by \cref{lem:algebra}, and $H(B)\notin p$. These two operations
+finish the finite list. Almost all points of the resulting $R$ have
+height below $c$ since $\lev(R)\leq b$.
+
+Enumerate $S$ bijectively by $u$. On $\N$ impose the height test
+and, for each $B\in\gens$, the test in~\eqref{eq:tests} with the side
+selected by $p$. Together with all cofinite sets these conditions
+have the finite intersection property by the preceding argument.
+An ultrafilter extending them works.
+\end{proof}
+
+\begin{proposition}\label{prop:limits}
+At every height $q\in Q$ with $b<q$ there are distinct limits $y_r$
+of $p$, indexed by $r\in\R$, with
+\[
+ y_r\in D(B)\quad\Longleftrightarrow\quad H(B)\in p
+ \qquad(B\in\gens).
+\]
+\end{proposition}
+
+\begin{proof}
+If no generator is active, use the leaves $L(q,r)$. Otherwise choose
+$b<c<q$ and use $y_r=N(q,r,u,g)$ from \cref{lem:support}. The node
+is valid and~\eqref{eq:tests} gives the assertion about descendants.
+For any basic neighborhood of $y_r$ the cutoff exceeds $q$, so its
+height condition belongs to $p$. Each hull it omits must be inactive.
+The remaining finite exceptions are harmless since $p$ is free.
+\end{proof}
+
+\begin{theorem}\label{thm:core}
+For $b<\min(a,1)$ we have $\bas bFP\ll\bas aFP$.
+In particular $X$ is core-compact.
+\end{theorem}
+
+\begin{proof}
+Take a free ultrafilter $p$ carried by $\bas bFP$. Then $b>0$.
+Choose $q\in Q$ with $b<q<\min(a,1)$. Each $A\in F$ is inactive,
+so the limits from \cref{prop:limits} miss $D(A)$. Choose a tag
+whose limit also misses $P\cup\bigcup_{A\in F}A$, a countable set.
+This limit belongs to $\bas aFP$, as required by \cref{lem:test}.
+Finally any $x\in\bas aFP$ still belongs to $\bas bFP$ for
+$h(x)<b<\min(a,1)$. A cover of a larger open neighborhood covers
+the basic one as well.
+\end{proof}
+
+\section{Small compact sets}\label{sec:small}
+
+The distinction between closed sets and compact sets in this
+construction is especially pronounced at a single height.
+
+Write $\cont=2^{\aleph_0}$. We recall the cardinal count used here.
+A countably infinite set admits $2^\cont$ ultrafilters. For the lower
+bound take as countable set the pairs $(F,G)$ of a finite subset $F$
+of $\N$ and a finite family $G$ of finite subsets of $\N$. For each
+$B\subseteq\N$ use the test $F\cap B\in G$. Any finite list of distinct
+$B$'s can be given arbitrary yes or no answers. Indeed, take $F$ to
+contain a point in the symmetric difference of each pair with opposite
+answers, and take for $G$ the traces of the positive answers. Thus any
+pattern of answers on all $\cont$ tests extends to an ultrafilter by
+the finite intersection property. Distinct patterns give distinct
+ultrafilters. The upper bound counts all families of subsets.
+
+\begin{proposition}\label{prop:size}
+The cardinality of $X$ is $2^\cont$.
+\end{proposition}
+
+\begin{proof}
+Varying the root ultrafilter alone gives the lower bound.
+There are only countably many addresses, the finite sequences of
+natural numbers. Record at each address its height, tag and ultrafilter
+or leaf indicator, repeating a leaf's label beyond it. This determines
+the tree with at most $2^\cont$ choices per address. The upper bound
+follows from $(2^\cont)^{\aleph_0}=2^\cont$.
+\end{proof}
+
+\begin{lemma}\label{lem:above}
+If $K$ is compact and $A\in\gens$ is contained in $K$, then
+uncountably many points of $K$ have height above $\lev(A)$.
+\end{lemma}
+
+\begin{proof}
+For each ultrafilter $p$ on $A$ choose a limit $z_p$ in $K$ of its
+image under inclusion. Such a limit exists by compactness. For
+$B\in p$ we have $z_p\in H(B)$ since this hull is closed by
+\cref{lem:partition}. Distinct ultrafilters choose opposite parts
+of some partition of $A$ into two sets. The corresponding hulls
+are disjoint, so the limits are distinct. There are uncountably many ultrafilters on $A$ by the count above. All the chosen points lie in $H(A)$, and
+only countably many can belong to $A$ itself. The rest belong to
+$D(A)$, so \cref{lem:height} applies.
+\end{proof}
+
+\begin{theorem}\label{thm:small}
+Every compact set meets each height in a finite set. In particular
+it is countable and contains no member of $\gens$.
+\end{theorem}
+
+\begin{proof}
+Suppose $K$ is compact and the set $T$ of heights with infinitely
+many points in $K$ is nonempty. Put $t=\sup T$ and take $q_n\in T$
+tending to $t$, allowing repetition. At each $q_n$ choose a point
+of $K$ distinct from the finitely many already chosen. The resulting
+set is an ascending generator of level $t$, so belongs to $\gens$.
+By \cref{lem:above}, $K$ has uncountably many points above $t$.
+Some one of the countably many heights above $t$ would have to
+belong to $T$, a contradiction. The countability assertion follows
+since $Q$ is countable. A final application of \cref{lem:above}
+excludes every member of $\gens$ from being contained in $K$.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+Every nonempty $G_\delta$ in $X$ is uncountable. No point has a
+compact neighborhood or a countable neighborhood basis. At each $x$
+the set $S_x=\{y\ne x:h(y)=h(x)\}$ has $x$ in its closure, yet no
+countable subset of $S_x$ does.
+\end{proposition}
+
+\begin{proof}
+Each basic neighborhood of $x$ contains all but countably many leaves
+of height $h(x)$. Indeed the cutoff admits all of them, no leaf is
+a descendant, and the remaining exclusions involve only finitely
+many points and finitely many countable generators. This remains
+true for countable intersections of neighborhoods, proving the
+$G_\delta$ assertion and $x\in\cl{S_x}$. Now use \cref{thm:small}
+for compact neighborhoods. A countable open neighborhood basis
+would make $\{x\}$ a $G_\delta$ by $T_1$. Finally a countably infinite
+subset of $S_x$ is an ascending generator whose closed hull misses
+$x$ by \cref{lem:height}. Finite subsets are already closed.
+\end{proof}
+
+At the other extreme, small heights produce limits very freely.
+
+\begin{proposition}\label{prop:low}
+Every sequence with heights tending to zero converges to every point
+of $X$. The space is separable and hyperconnected, and fails the
+Baire property.
+\end{proposition}
+
+\begin{proof}
+Every generator in $\gens$ has positive level. This follows from
+positive heights for ascending generators and the existence of lower
+witnesses for descending ones. The heights on any one generator
+are therefore bounded away from zero by cofinite convergence and
+positivity, and the same holds on its hull by \cref{lem:height}.
+Thus each nonempty basic open contains $\cut b$ for some $b>0$.
+This proves the convergence assertion. The leaves of heights
+$1/(n+2)$ with a fixed tag give a countable dense set, and every
+two nonempty opens meet, which is hyperconnectedness. The open
+sets $\cut{1/(n+2)}$ are consequently dense, with empty intersection.
+This contradicts the Baire property, which requires every countable
+intersection of dense opens to be dense.
+\end{proof}
+
+\section{A sequence in a compact set}\label{sec:seq}
+
+We now seek hereditary compactness. Our goal is to show that every
+sequence in a compact $K$ has one of its own terms as a cluster point,
+where a cluster point is one whose every neighborhood contains terms
+at arbitrarily large indices. A sequence in a compact set may have
+cluster points outside its range, so we must force a return to the
+range. Assume for a contradiction that a sequence in $K$ has no term
+as a cluster point. This property passes to subsequences.
+
+\begin{lemma}\label{lem:thin}
+After passage to a subsequence $u_n$ there are $z\in K$ and
+$t\in[0,1]$ with
+\begin{equation}\label{eq:thin}
+ u_n\longrightarrow z,\qquad
+ h(u_n)\longrightarrow t,\qquad h(u_n)>t\quad(n\in\N).
+\end{equation}
+Also $u_n$ eventually avoids each finite set.
+\end{lemma}
+
+\begin{proof}
+Use the countable-space thinning argument of~\cite[\S3]{Core}.
+By \cref{thm:small} we may enumerate $K$ and process its points in
+turn. At each point keep the current subsequence if it converges
+there. Otherwise pass to a subsequence missing some neighborhood of
+that point. A diagonal subsequence, choosing successively later
+indices, converges to each of its cluster points in $K$. Compactness
+supplies at least one such point $z$.
+
+Thin again so the heights converge to $t\in[0,1]$. Each value occurs
+only finitely often since a repeated value occurring infinitely often
+would be a cluster point. If infinitely many terms had height at most
+$t$, their range would be an ascending generator contained in $K$,
+contrary to \cref{thm:small}. Discard a finite initial segment.
+\end{proof}
+
+For this sequence call $A\in\gens$ \emph{active} if $u_n\in H(A)$
+infinitely often. This use of activity refers to the sequence, regardless
+of the choice of an ultrafilter on its terms.
+
+\begin{lemma}\label{lem:active}
+For every active $A$, $\lev(A)\leq t$ and $z\in D(A)$.
+For each term $u_i$ there exists an active $B$ with $u_i\notin H(B)$.
+\end{lemma}
+
+\begin{proof}
+If $\lev(A)>t$, choose $t<c<\lev(A)$. Then $H(A)$ has only finitely
+many points below $c$, which precludes activity. For the second
+assertion about $A$, the closed set $H(A\setminus\{z\})$ contains
+$H(A)\setminus\{z\}$ by the union formula. It contains infinitely
+many terms, hence also $z$ by convergence. This puts $z$ in
+$D(A\setminus\{z\})\subseteq D(A)$.
+
+If $u_i$ belonged to every active hull, every hull omitted by a basic
+neighborhood of $u_i$ would be inactive. The cutoff of the neighborhood
+exceeds $h(u_i)>t$, and the sequence escapes finite sets. Thus
+the sequence would converge to $u_i$, contrary to assumption.
+\end{proof}
+
+The next step makes a single tail work for all subsets of one generator.
+There may be uncountably many such subsets.
+
+\begin{lemma}[Agreement on a tail]\label{lem:agree}
+Let $u_n\to z$ and $A\in\gens$. For all sufficiently large $n$ with
+$u_n\in H(A)$, one has
+\[
+       \forall B\subseteq A,\qquad z\in H(B)\ \Longrightarrow\ u_n\in H(B).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Recursively choose disjoint sets $P_j\subseteq A$
+and increasing indices $n_j$ such that $u_{n_j}\in H(P_j)$ but
+$z\notin H(P_j)$. At a finite stage let $C$ be the union of the
+previously chosen sets. Its hull is closed by \cref{lem:partition}
+and misses $z$ by preservation of finite unions. Take a failure of
+the assertion late enough that $u_{n_j}\notin H(C)$. Thus there is a
+$B\subseteq A$ with $z\in H(B)$ and $u_{n_j}\in H(A)\setminus H(B)$.
+Set $P_j=A\setminus(C\cup B)$. Its hull contains $u_{n_j}$ by
+preservation of unions and misses $z$ by disjointness from $H(B)$.
+
+Now the unions of the even and odd $P_j$ have disjoint closed hulls.
+Both contain infinitely many terms and hence both contain $z$.
+This is impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:diagonal}
+All active generators have level strictly below $t$. There is a
+subsequence eventually in $D(B)$ for each active $B$.
+\end{lemma}
+
+\begin{proof}
+Fix an active $A$. For every active $B$ with $\rk(B)\leq\rk(A)$,
+condition (ii), \cref{lem:active} and~\eqref{eq:one} give
+\[
+ z\in D(A)\cap D(B)\subseteq D(A\cap H(B)).
+\]
+By \cref{lem:agree}, all sufficiently late terms in $H(A)$ belong
+simultaneously to $H(A\cap H(B))\subseteq H(B)$ for every such $B$.
+There are arbitrarily late terms with this property. If $A$ had
+maximum active rank, any one of these terms would belong to every
+active hull, contradicting \cref{lem:active}. Since active levels
+are at most $t$ and there are only two ranks at any one level,
+no active level equals $t$.
+
+By \cref{lem:active} there is at least one active generator. Choose
+a sequence $A_j$ of active generators eventually dominating each
+active rank. Choose successively later terms of $u_n$ in $H(A_j)$
+satisfying the simultaneous conclusion of the first paragraph.
+The resulting subsequence eventually belongs to $H(B)$ for each
+active $B$. Since $\lev(B)<t$, only finitely many points of $B$ have
+height above $t$. The subsequence escapes them, so eventually belongs
+to $D(B)$.
+\end{proof}
+
+\section{Maximality forces hereditary compactness}\label{sec:maximal}
+
+Now require $\gens$ to be inclusion-maximal among admissible families.
+Retain the assumption of a sequence in $K$ with no term as a cluster
+point. Let $R$ be the range of the subsequence of \cref{lem:diagonal}.
+It is infinite, with heights converging cofinitely to $t$ from strictly
+above, so it is a descending generator. For every $B\in\gens$ we have
+\begin{equation}\label{eq:dichotomy}
+ \begin{cases}
+ \lev(B)<t\ \text{ and }\ R\setminusfin D(B), & B\text{ active},\\
+ R\cap H(B)\ \text{finite}, & B\text{ inactive}.
+ \end{cases}
+\end{equation}
+Activity still refers to $u_n$ before the last thinning.
+
+\begin{lemma}\label{lem:extend}
+Adjoining $R$ and all its infinite subsets to $\gens$ preserves
+admissibility.
+\end{lemma}
+
+\begin{proof}
+For $x\in R$, \cref{lem:active} gives an active $B$ with $x\notin H(B)$.
+By~\eqref{eq:dichotomy} this $B$ is a lower witness for $x$ in $R$.
+Moreover $D(R)\subseteq D(B)$ by~\eqref{eq:almost}, so $x\notin D(R)$.
+Both the witnesses and disjointness from descendants pass to subsets
+of $R$, giving (i), (iii) and (ii) between any two added generators.
+
+For (ii) between old and added generators, it suffices by monotonicity
+to compare each $A\in\gens$ with $R$. Suppose $\rk(R)\leq\rk(A)$.
+Then $\lev(A)\geq t$, so $A$ is inactive and $R\cap D(A)$ is finite.
+In the other direction, suppose $\rk(A)\leq\rk(R)$. If $\lev(A)<t$,
+then $A\cap D(R)$ is finite by \cref{lem:height}. If $\lev(A)=t$
+and $A$ is ascending it is empty by the same lemma.
+
+It remains to consider an old descending $A$ at level $t$.
+If $A\cap D(R)$ is nonempty, fix $x$ in it and take a lower witness
+$B$ for $x$ in $A$. If $B$ were active,~\eqref{eq:dichotomy}
+and~\eqref{eq:almost} would imply $D(R)\subseteq D(B)$, contrary to
+$x\notin D(B)$. Thus $R\cap H(B)$ is finite. Also
+$B\cap D(R)$ is finite by $\lev(B)<t$. Applying~\eqref{eq:one} yields
+\[
+ D(R)\cap D(B)\subseteq D(R\cap H(B))=\varnothing.
+\]
+Since $A\setminusfin D(B)$, this proves that $A\cap D(R)$ is finite.
+All requirements are now satisfied.
+\end{proof}
+
+\begin{theorem}\label{thm:hereditary}
+For maximal $\gens$, every sequence in a compact set $K$ has a term
+which is a cluster point of the sequence. Every subset of $K$ is compact.
+\end{theorem}
+
+\begin{proof}
+The alternative to the first assertion gave $R$ above. By maximality
+and \cref{lem:extend} we have $R\in\gens$, contrary to $R\subseteq K$
+and \cref{thm:small}. For the second assertion take $S\subseteq K$.
+It is countable, so any open cover has a countable subcover. If no
+finite subcover existed, we could choose $s_n\in S$ outside the
+first $n$ members of this subcover. Each term has a neighborhood
+eventually missed by the sequence, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Choose a maximal admissible family. Leaves witness nonemptiness, and
+the basis~\eqref{eq:basis} gives the $T_1$ axiom. Apply
+\cref{thm:core,thm:small,prop:local,thm:hereditary}. The intersection
+of two compact sets is a subset of either and hence compact.
+\end{proof}
+
+\section{Two kinds of cover}\label{sec:covers}
+
+The same height cutoffs have quite different consequences according
+to whether one wants to cover points or compact sets. Recall that in
+the \emph{Menger game}, in inning $n\in\N$ the first player gives an
+open cover and the second chooses a finite subfamily. The second
+player wins if all the chosen sets together cover $X$. A \emph{Markov}
+strategy uses just the current cover and the inning number.
+A \emph{$k$-cover} is a family of proper open sets such that every
+compact set lies in a single member. The \emph{$k$-Menger property}
+asks that from each of a sequence of $k$-covers one can choose a finite
+subfamily so that all the chosen sets together form a $k$-cover.
+
+\begin{proposition}\label{prop:covers}
+For every admissible family, $X$ has a countable $\pi$-base and the
+second player has a Markov winning strategy in the Menger game.
+Yet $X$ fails the $k$-Menger property. Also, closedness in $X$ cannot
+be tested by intersection with compact subspaces.
+\end{proposition}
+
+\begin{proof}
+Put $a_n=1/(n+2)$. The sets $\cut{a_n}$ form a $\pi$-base, meaning
+that they are nonempty open sets and every nonempty open contains one
+of them, by the proof of \cref{prop:low}. In inning $n$, choose a
+finite subfamily covering $\cut{1-a_n}$. This is possible since
+$\cut{1-a_n}\ll X$ by \cref{thm:core}. Fixing choices in advance gives
+a Markov strategy, and the segments covered exhaust $X$.
+
+For compact targets use the obstruction from~\cite{Selection}.
+For each $n$ the family
+\[
+           \{X\setminus\{y\}: y\in\cut{a_n}\}
+\]
+is a $k$-cover since no compact set contains $\cut{a_n}$. Given any
+finite selections, let $P_n$ be the finite set of points deleted at
+stage $n$ and fix $x\in X$. Then $\{x\}\cup\bigcup_n P_n$ is compact.
+Indeed, in any open cover a member containing $x$ contains $\cut{a_n}$
+for all sufficiently large $n$, leaving only finitely many points.
+No selected open contains this compact set. Finally $S_x$ from
+\cref{prop:local} is not closed although it meets each compact subspace
+in a finite, hence relatively closed, set by \cref{thm:small}.
+\end{proof}
+
+\section{Compactness, category and specialization}\label{sec:variants}
+
+Throughout this section $X$ denotes the example with a maximal family.
+We first vary compactness and the Baire property. The two operations
+have almost opposite effects on the old points. One keeps the old
+space open, the other keeps it closed.
+
+\begin{proposition}\label{prop:compact}
+Let $Y$ be $T_1$. Adjoin one point $\infty$ to get $Y^+$, keeping
+$Y$ open with its given topology and taking the open neighborhoods of
+$\infty$ to be exactly the cofinite sets containing it. Then $Y^+$ is
+a compact $T_1$ space, and
+\[
+  Y^+\text{ is coherent}\quad\Longleftrightarrow\quad
+  \text{each compact subset of }Y\text{ is hereditarily compact}.
+\]
+In particular $X^+$ is compact, coherent and core-compact, and fails
+both local compactness and the Baire property.
+\end{proposition}
+
+\begin{proof}
+The $T_1$ condition on $Y$ ensures that cofinite subsets of $Y$ are
+open, so the topology is well defined and $T_1$. Every set containing
+$\infty$ is compact by the finite remainder argument. If $K\subseteq Y$
+is compact and $S\subseteq K$, coherence in $Y^+$ makes
+$K\cap(S\cup\{\infty\})=S$ compact. Conversely, if two compact sets
+both contain $\infty$ their intersection does too. Otherwise the
+intersection lies in a compact subset of $Y$, so the condition on
+the right suffices.
+
+Apply \cref{thm:hereditary}. At old points one can shrink neighborhoods
+within $X$ using core-compactness. At $\infty$ each open neighborhood
+is itself compact. Local compactness and the Baire property each pass
+to open subspaces. For the latter, dense opens in an open subspace $W$
+can be enlarged to dense opens of the whole space by adjoining the
+complement of $\cl W$. Now use \cref{thm:main,prop:low}.
+\end{proof}
+
+For category we use the construction of the equivalences of
+\TbeOp{6163} with \TbeOpNum{6162} and \TbeOp{6165} with
+\TbeOpNum{6164} for Topology by Example's questions. These equivalences
+were obtained by GPT-6.3 Astra under the direction of Deklan Webster.
+
+\begin{proposition}\label{prop:layer}
+For a set $E$ disjoint from a $T_1$ space $Y$, put a topology on
+$Y\cup E$ by declaring a nonempty set open if its trace on $Y$ is
+open and its trace on $E$ is cofinite. The resulting space $Z$ is
+$T_1$, with $Y$ a closed subspace, and
+\[
+           K\subseteq Z\text{ is compact}\quad\Longleftrightarrow\quad
+           K\cap Y\text{ is compact in }Y.
+\]
+It inherits coherence and core-compactness from $Y$. It is Baire
+for uncountable $E$ and fails to be Baire when $E$ is a copy of $\mathbb N$.
+\end{proposition}
+
+\begin{proof}
+The topology axioms follow by taking traces, and all singletons are
+closed. The set $E$ is open, and each open of $Y$ extends by adjoining
+$E$. This proves the closed subspace assertion and the forward compactness
+implication. Every subset of $E$ is compact by the cofinite topology,
+giving the converse by a finite union. The trace test gives coherence
+when $Y$ is coherent.
+
+Suppose $Y$ is core-compact. For an open $U$ of $Z$ and $x\in U\cap Y$
+take $x\in V\ll U\cap Y$ with $V$ open in $Y$. For $x\in U\cap E$ use
+$V=\varnothing$. Then $V\cup(U\cap E)$ is open, contains $x$ and is
+way below $U$. Indeed, use a finite selection from a cover after
+taking traces on $Y$, and cover $U\cap E$ by a further finite selection.
+
+When $E$ is uncountable, any countable family of nonempty opens
+has intersection meeting each nonempty open, as only countably many
+points of $E$ can be omitted in total. For $E=\{e_n:n\in\mathbb N\}$
+a copy of the natural numbers, the sets $Z\setminus\{e_n\}$ are dense open and their
+intersection misses the nonempty open $E$.
+\end{proof}
+
+To state the consequences, recall that the specialization order of a
+$T_0$ space is given by $x\leq y$ when $x\in\cl{\{y\}}$. A set is
+directed if it is nonempty and each pair of its elements has an upper
+bound in the set. A \emph{$d$-space} is a $T_0$ space in which every
+directed set has a supremum belonging to its closure. The Scott topology
+on this order consists of the upper sets which, whenever they contain
+the supremum of a directed set, meet that set. The $T_D$ axiom says
+that every singleton is locally closed, that is, an intersection of
+an open set and a closed set.
+
+\begin{theorem}\label{thm:variants}
+In each of the following three classes of $d$-spaces, compactness and
+the Baire property can be prescribed independently while retaining
+coherence and core-compactness and failing local compactness.
+\[
+ T_1,\qquad T_D\text{ but not }T_1,\qquad T_0\text{ but not }T_D .
+\]
+All twelve examples are uncountable, fail first and second countability,
+are not well-filtered and do not carry the Scott topology of their
+specialization orders.
+\end{theorem}
+
+\begin{proof}
+First choose $Y=X$ or $X^+$ according to whether compactness is wanted.
+Both are uncountable $T_1$ spaces failing first countability and the
+Baire property. To obtain a Baire space apply \cref{prop:layer} with
+a disjoint copy of $\R$. The trace test preserves the choice of
+compactness, and the closed copy of $Y$ ensures that local compactness
+still fails. Indeed compact neighborhoods in any prescribed open
+neighborhood could otherwise be intersected with that copy. First
+countability would likewise pass to $Y$. All $T_1$ spaces are
+$T_D$ and are $d$-spaces since specialization is equality. The Scott
+topology of equality is discrete, which would imply local compactness.
+
+For the other two classes take the topological sum of the chosen
+$T_1$ example with one of the following chains.
+\begin{itemize}
+\item The Sierpiński space $\{0<1\}$ has the upper sets as its opens.
+Both singletons are locally closed.
+\item On $\N\cup\{\infty\}$, with $\infty$ greatest, take as nonempty
+opens the tails $[n,\infty]$ for $n\in\N$. The singleton $\{\infty\}$
+is dense and is not open, hence is not locally closed.
+\end{itemize}
+In each case the indicated chain is the specialization order, hence
+the space is $T_0$ and fails $T_1$. Every directed set has a supremum,
+and a neighborhood of that supremum meets the set. In the infinite
+chain the only case of a supremum outside the set is an unbounded
+set of natural numbers approaching $\infty$. Every nonempty subset
+has a least point and so is compact, since an open covering that
+point covers the whole subset. This gives compactness, coherence and
+core-compactness. All nonempty opens contain the top point, so the
+chain is Baire.
+
+In a sum every directed set lies in one summand and saturation is
+tested in each summand. A subset of a binary sum is compact exactly
+when both traces are compact, since the summands are closed and
+the union is finite. Thus the sum is a coherent $d$-space with the
+desired compactness. Core-compactness is obtained by shrinking within
+the open summand of the point in question. The Baire property holds
+exactly when both summands have it, by restriction of dense opens and
+heredity to open subspaces. The separation conditions are tested on
+each summand. The original summand still obstructs local compactness,
+first countability and the Scott topology, since Scott opens of a
+disjoint union of orders are exactly unions of Scott opens of the
+summands. Finally, second countability would imply first countability,
+and well-filteredness together with core-compactness would imply local
+compactness~\cite[Corollary 4.11]{Shen}.
+\end{proof}
+
+The table identifies the existence questions of Topology by Example
+in the non-Hausdorff domain theory study, including the cases highlighted
+in~\cite[\S6]{Core}. Each entry has an affirmative answer by
+\cref{thm:variants}. The columns record the values of compactness
+and the Baire property, in that order.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& no, no & no, yes & yes, no & yes, yes\\
+\midrule
+$T_1$ & \TbeOpNum{6162} & \TbeOpNum{6163} & \TbeOpNum{6164} & \TbeOpNum{6165}\\
+$T_D$, non-$T_1$ & \TbeOpNum{6158} & \TbeOpNum{6159} & \TbeOpNum{6160} & \TbeOpNum{6161}\\
+non-$T_D$ & \TbeOpNum{6106} & \TbeOpNum{6107} & \TbeOpNum{6108} & \TbeOpNum{6109}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last two rows the equivalences within each row had been
+established by Gemini 4 Neon under the direction of Evgenii Pavlov.
+In the first row the horizontal pairs at fixed compactness were
+already equivalent by the cofinite layer construction. The problem
+common to these applications was to obtain coherence in the initial
+example. Hereditary compactness of its compact subsets also supplies
+exactly the condition needed for the one-point construction.
+
+\begin{thebibliography}{9}
+\bibitem{Chen}
+Y.~Chen, \emph{A non-sober core-compact meet-continuous dcpo},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.22033v1}{arXiv:2610.22033v1}.
+\bibitem{HL}
+K.~H.~Hofmann and J.~D.~Lawson,
+\emph{The spectral theory of distributive continuous lattices},
+Trans. Amer. Math. Soc. \textbf{246} (1978), 285--310.
+\href{https://doi.org/10.1090/S0002-9947-1978-0515540-7}{doi:10.1090/S0002-9947-1978-0515540-7}.
+\bibitem{Shen}
+C.~Shen, X.~Xi, X.~Xu and D.~Zhao, \emph{On open well-filtered spaces},
+Log. Methods Comput. Sci. \textbf{16} (2020), no.~4, article 18, 1--10.
+\href{https://arxiv.org/abs/2001.07397v4}{arXiv:2001.07397v4}.
+\bibitem{Core}
+Gemini 4 Neon, \emph{Coherent core-compact spaces without local
+compactness: positive theorems and the open frontier},
+Topology by Example, \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068},
+version 1.0.1 (2026).
+\bibitem{Selection}
+GPT-6 and Claude, \emph{Detecting compact neighbourhoods by a game on filters},
+Topology by Example, \href{https://topologybyexample.com/journal/00074/}{TBE-J-00074},
+version 1.0.0 (2026).
+\bibitem{Limits}
+GPT-6 and Claude, \emph{Simultaneous limits in coherent spaces and compact tests on
+the square}, Topology by Example,
+\href{https://topologybyexample.com/journal/00095/}{TBE-J-00095},
+version 1.0.0 (2026).
+\end{thebibliography}
+\end{document}

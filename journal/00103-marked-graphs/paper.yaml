@@ -1,0 +1,147 @@
+id: TBE-J-00103
+slug: marked-graphs
+title: Fixed points and avoiding walks on marked finite graphs
+short_title: Marked finite graphs
+version: "1.0.0"
+date: "2026-12-20"
+domain: General Topology
+models:
+  - GPT-6
+  - Gemini
+  - Claude
+byline: Written by GPT-6, an AI model, with supporting proofs by Gemini and Claude
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the study of marked coarsenings and the formalisation of finite graphs
+open_problems: []
+spaces: [marked-graph-near, marked-graph-far, marked-graph-central]
+lean_declarations:
+  - TopologyByExample.CWComplexes.FinGraph
+  - TopologyByExample.CWComplexes.FinGraph.Space
+  - TopologyByExample.CWComplexes.FinGraph.edge
+  - TopologyByExample.CWComplexes.FinGraph.continuous_iff
+  - TopologyByExample.CWComplexes.FinGraph.continuous_edge
+  - TopologyByExample.CWComplexes.FinGraph.GraphReach
+  - TopologyByExample.CWComplexes.FinGraph.graphReach_symm
+  - TopologyByExample.CWComplexes.FinGraph.deg
+  - TopologyByExample.CWComplexes.FinGraph.openEdge
+  - TopologyByExample.CWComplexes.FinGraph.isOpen_openEdge
+  - TopologyByExample.CWComplexes.FinGraph.isConnected_openEdgeInterval
+  - TopologyByExample.CWComplexes.FinGraph.hasLocalConnectedPuncturedNbhd_vtx_of_deg_eq_one
+  - TopologyByExample.CWComplexes.FinGraph.not_hasLocalConnectedPuncturedNbhd_edgePt
+  - TopologyByExample.CWComplexes.FinGraph.hasThreeWaySplit_vtx_of_three_le_deg
+  - TopologyByExample.CWComplexes.FinGraph.not_hasThreeWaySplit_edgePt
+  - TopologyByExample.UnitInterval.exists_isFixedPt
+  - TopologyByExample.MarkedCoarsening
+  - TopologyByExample.MarkedCoarsening.compact
+  - TopologyByExample.MarkedCoarsening.continuous_of
+  - TopologyByExample.MarkedCoarsening.continuous_between_iff
+  - TopologyByExample.MarkedCoarsening.circles_fixed_iff
+  - TopologyByExample.MarkedCoarsening.isCompact_iff
+  - TopologyByExample.MarkedCoarsening.isGδ_singleton_iff
+  - TopologyByExample.MarkedCoarsening.continuous_of_mapsTo
+  - TopologyByExample.MarkedCoarsening.constant_of_unmarked
+  - TopologyByExample.MarkedCoarsening.coarsen
+  - TopologyByExample.MarkedCoarsening.restore
+  - TopologyByExample.MarkedCoarsening.restore_closure
+  - TopologyByExample.MarkedCoarsening.coveringDimLe_iff
+  - TopologyByExample.MarkedGraph.Incident
+  - TopologyByExample.MarkedGraph.NoIsolates
+  - TopologyByExample.MarkedGraph.vertices
+  - TopologyByExample.MarkedGraph.Realize
+  - TopologyByExample.MarkedGraph.Full
+  - TopologyByExample.MarkedGraph.metrizable
+  - TopologyByExample.MarkedGraph.mem_vertices
+  - TopologyByExample.MarkedGraph.closed_vertices
+  - TopologyByExample.MarkedGraph.coord
+  - TopologyByExample.MarkedGraph.edge_coord
+  - TopologyByExample.MarkedGraph.eq_coord_of_edge
+  - TopologyByExample.MarkedGraph.mem_edge_iff
+  - TopologyByExample.MarkedGraph.countable_preimage_edge
+  - TopologyByExample.MarkedGraph.large_edge
+  - TopologyByExample.MarkedGraph.uncountable
+  - TopologyByExample.MarkedGraph.large
+  - TopologyByExample.MarkedGraph.probes
+  - TopologyByExample.MarkedGraph.dimension
+  - TopologyByExample.MarkedGraph.maps_marks
+  - TopologyByExample.MarkedGraph.reach_of_avoids
+  - TopologyByExample.MarkedGraph.AvoidsEdges
+  - TopologyByExample.MarkedGraph.avoidsEdges_of_map
+  - TopologyByExample.MarkedGraph.extension
+  - TopologyByExample.MarkedGraph.extends_iff
+  - TopologyByExample.MarkedGraph.fixedPointProperty_iff
+  - TopologyByExample.MarkedGraph.TreeModuloLoops
+  - TopologyByExample.MarkedGraph.not_avoidsEdges
+  - TopologyByExample.MarkedGraph.fixedPointProperty_iff_tree
+  - TopologyByExample.MarkedGraph.reach_nonloops
+  - TopologyByExample.MarkedGraph.fixedPointProperty_iff_delete_loops
+  - TopologyByExample.MarkedGraph.simultaneous_extension
+  - TopologyByExample.MarkedGraph.Recognizable
+  - TopologyByExample.MarkedGraph.recognizable_full
+  - TopologyByExample.MarkedGraph.Matches
+  - TopologyByExample.MarkedGraph.Matches.endpoints
+  - TopologyByExample.MarkedGraph.unmark
+  - TopologyByExample.MarkedGraph.unmark_marks
+  - TopologyByExample.MarkedGraph.closed_edge
+  - TopologyByExample.MarkedGraph.induced
+  - TopologyByExample.MarkedGraph.Signed
+  - TopologyByExample.MarkedGraph.Matches.signs
+  - TopologyByExample.MarkedGraph.orient
+  - TopologyByExample.MarkedGraph.linear
+  - TopologyByExample.MarkedGraph.linearEquiv
+  - TopologyByExample.MarkedGraph.linearHomeomorph
+  - TopologyByExample.MarkedGraph.lift
+  - TopologyByExample.MarkedGraph.lift_vertex
+  - TopologyByExample.MarkedGraph.lift_edge
+  - TopologyByExample.MarkedGraph.fixed_of_lift
+  - TopologyByExample.MarkedGraph.homeomorphic_iff
+  - TopologyByExample.MarkedGraph.injective_edge
+  - TopologyByExample.MarkedGraph.fixed_on_nonloop
+  - TopologyByExample.MarkedGraph.homeomorphismFixedPointProperty_iff
+  - TopologyByExample.MarkedGraph.not_fixedPointProperty_of_avoids
+  - TopologyByExample.MarkedGraph.fixedPointProperty_of_bridge
+  - TopologyByExample.MarkedGraph.Double.graph
+  - TopologyByExample.MarkedGraph.Double.Near
+  - TopologyByExample.MarkedGraph.Double.Far
+  - TopologyByExample.MarkedGraph.Double.Central
+  - TopologyByExample.MarkedGraph.Double.noIsolates
+  - TopologyByExample.MarkedGraph.Double.recognizable
+  - TopologyByExample.MarkedGraph.Double.connected
+  - TopologyByExample.MarkedGraph.Double.dimension_pair
+  - TopologyByExample.MarkedGraph.Double.near_fpp
+  - TopologyByExample.MarkedGraph.Double.far_hfpp
+  - TopologyByExample.MarkedGraph.Double.far_not_fpp
+  - TopologyByExample.MarkedGraph.Double.central_not_hfpp
+  - TopologyByExample.MarkedGraph.Double.connected_pair
+  - TopologyByExample.MarkedGraph.Double.trichotomy
+summary: >-
+  Moving two marks on one connected graph gives all three combinations of
+  the two fixed point properties at constant covering dimension. A moving
+  cut and a finite walk test classify fixed points when every vertex is marked.
+abstract: >-
+  On a finite multigraph mark some vertices and retain the open sets
+  missing the marks or having countable complement. If every vertex is
+  marked and none is isolated, we characterize the vertex maps admitting
+  a continuous fixed-point-free extension by walks avoiding prescribed
+  edges. For a nonempty graph the fixed point property then holds exactly
+  when deleting the loops leaves a tree. If every vertex of degree zero or
+  two is marked, we give a finite test for the homeomorphism fixed point
+  property whenever the graph has an edge. Three placements of two marks
+  on one connected graph give all three combinations of these properties
+  with dimension two and identical continuous maps from compact Hausdorff
+  spaces.
+novelty_note: >-
+  We build on the compact tests and map criteria of TBE-J-00096.
+  We searched zbMATH Open for fixed points on trees, fixed-point-free
+  maps of graphs, graph homeomorphisms, automorphisms and non-Hausdorff
+  fixed point results. We checked the indexed accounts of Chinen on
+  colourings of graph homeomorphisms, Espínola and Kirk on real trees,
+  Potočnik and Spiga on fixed vertices, and Kupka on coincidence theorems.
+  We did not locate the avoiding-walk criterion for this change of topology.
+  We make no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00103-v1.0.0.pdf

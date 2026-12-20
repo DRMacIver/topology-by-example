@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6162
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LiftHulls.op6162
+points: 120
+notes: >-
+  Use the lift space of countably branching trees. A maximal admissible
+  family of closed hulls gives hereditary compactness on compact subsets.
+  Compact sets are countable, while all neighbourhoods are uncountable.
+  Ultrafilter lifts between height levels give core compactness.

@@ -65,6 +65,35 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Compact tests and homeomorphism actions
+
+* `Theorems.FiniteLowerCore` relates the core compactness of a space to
+  that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
+  constructs a countable base space using closed subsets of the binary
+  path space. `Spaces.QueryCylinder` uses these supports to rule out a
+  compact neighbourhood in the finite lower Vietoris space.
+* `Theorems.MarkedSheets` and `Theorems.MarkedSheetsGroup` describe the
+  homeomorphisms of a rigid space times a discrete set. The extension over
+  a common point at infinity is in `Theorems.MarkedSheetsExtension` and
+  `Theorems.MarkedSheetsSpace`. `Spaces.MarkerTriple` applies it to four
+  biconnected Polish spaces.
+* `Operators.StrategicMenger` gives point-cover selections on countable
+  unions of continuous images. The finite-response proof starts one
+  strategy per turn, preserving the last-two-cover memory rule.
+* `Theorems.CoherentLimitsExamples` imports the simultaneous-limit criteria,
+  their local compactness and separation consequences, and applications
+  to products and finite lower Vietoris spaces.
+* `Spaces.MarkedCoarseningExamples` imports the marked topology, compact
+  tests, dimension computation and classification on finite unions of
+  circles. `Theorems.MarkedSheetsTransfer` handles dimension for finite
+  families of rigid sheets.
+* `Theorems.TargetSumsCylinder` imports the product theorems for selection
+  games with prescribed information and the transfers to disjoint sums
+  via upper Vietoris spaces.
+* `Theorems.MixedPowersExamples` imports the construction prescribing the
+  tightness spectrum of mixed products of Boolean groups, including a
+  two-factor example and the antichain description.
+
 The Lean codebase spans over **2.07 million lines** across two Lake packages — the canonical
 `TopologyByExample` library (`lean/TopologyByExample/`, 2,291 files, ~1.82M lines) and the
 isolated Tier-2 textbook package (`lean/Textbooks/`, 154 files, ~255k lines) — all verified

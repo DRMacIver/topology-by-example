@@ -790,7 +790,7 @@ def _assign_silo_workers(
     if not non_empty:
         return []
     n_wave = max(1, len(worker_ids) - len(non_empty))
-    avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
+    avg_s = math.fsum(speed_by_w[w] for w in worker_ids) / max(len(worker_ids), 1)
     est_waves = (
         (rem_wave_cpu * 1.16) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s
         + 70.0
@@ -849,7 +849,7 @@ def _pick_silo_worker(
         return min(worker_ids, key=lambda w: (speed_by_w[w], w))
     _, _, silo_1x = _sim_4cpu(silo_rem, deps, cpu)
     n_wave = max(1, len(worker_ids) - 1)
-    avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
+    avg_s = math.fsum(speed_by_w[w] for w in worker_ids) / max(len(worker_ids), 1)
     est_waves = (rem_wave_cpu * 1.18) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s + 55.0
     margin = max(40.0, est_waves * 0.12)
     cap = est_waves - margin
@@ -1349,14 +1349,14 @@ def _assemble_plan(
         if w_records and "_nodes" in w_records[0]:
             owned = _assign_disjoint_owners(w_records, owned, cpu)
             w_comp = sum(s["est_cpu_s"] for s in w_records)
-            w_uniq = sum(cpu[m] for s in w_records for m in s["upload_modules"])
+            w_uniq = math.fsum(cpu[m] for s in w_records for m in s["upload_modules"])
         else:
             for s in w_records:
                 s["lint_modules"] = []
                 s["lint_count"] = 0
                 owned.update(s["upload_modules"])
             w_comp = sum(float(s["est_cpu_s"]) for s in w_records)
-            w_uniq = sum(cpu[m] for s in w_records for m in s["upload_modules"])
+            w_uniq = math.fsum(cpu[m] for s in w_records for m in s["upload_modules"])
         w_walls = [float(s["est_wall_s"]) for s in w_records]
         wave_summaries.append({
             "wave": f"w{wi}",
@@ -2340,7 +2340,7 @@ def unpack_wave(
 
     found_files: dict[str, Path] = {}
     if archive_dir.is_dir():
-        for p in archive_dir.rglob("*.tar.zst"):
+        for p in sorted(archive_dir.rglob("*.tar.zst")):
             sid = p.name[: -len(".tar.zst")]
             found_files.setdefault(sid, p)
 

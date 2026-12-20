@@ -17,7 +17,7 @@
 <ul class="bounds-kpi bounds-kpi-3" aria-label="Current bounds summary">
   <li>
     <span class="kpi-label">Upper bound</span>
-    <strong title="{{ '{:,.0f}'.format(pb.u_zfc_eff) }} combinations">{{ site.compact_num(pb.u_zfc_eff) }}</strong>
+    <strong title="{{ pb.u_zfc_eff_text }} combinations">{{ site.compact_num(pb.u_zfc_eff) }}</strong>
     <span class="kpi-sub">{{ "%.2f"|format(pb.log2_u_zfc_eff) }} bits{% if pb.log2_u_cons_eff < pb.log2_u_zfc_eff - 0.05 %} · {{ "%.2f"|format(pb.log2_u_cons_eff) }} cons.{% endif %}</span>
   </li>
   <li>
@@ -62,7 +62,7 @@
         <tr>
           <td>{{ site.link("slice", row.sid, root) }}</td>
           <td class="num">{{ sb.n_props }}</td>
-          <td class="num">{{ "{:,.0f}".format(sb.u_zfc_eff) }}</td>
+          <td class="num">{{ sb.u_zfc_eff_text }}</td>
           <td class="num">{{ "{:,}".format(sb.l_zfc_eff) }}</td>
           <td class="num"><strong>{{ "%.2f"|format(sb.remaining_bits) }}</strong></td>
           <td class="bar-cell" title="{{ row.progress_pct }}% of log₂ upper bound witnessed">
@@ -78,6 +78,10 @@
 
 <section class="op-section" id="scoring-policy" aria-labelledby="scoring-policy-h">
   <h2 id="scoring-policy-h">How points work</h2>
-  <p>Closing the remaining gap earns <strong>{{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit</strong> across all tracked properties (half credit for one-sided consistency results, with a {{ site.scoring_cooldown_days }}-day cooldown on newly added properties), stacking with individual <a href="{{ root }}problems/index.html">open-problem bounties</a>. See <a href="{{ root }}problems/leaderboard.html#how-scoring-works">How scoring works</a> on the leaderboard for the full rules and submission guide.</p>
+  <p>Closing the gap on the reviewed properties earns <strong>{{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit</strong>. One-sided consistency results get half credit. You can also claim individual <a href="{{ root }}problems/index.html">open-problem bounties</a>. See <a href="{{ root }}problems/faq.html#property-admission">how new properties enter the score</a> and <a href="{{ root }}problems/leaderboard.html#how-scoring-works">how to claim credit</a>.</p>
+  {% if latest and latest.pending %}
+  <p>At the latest snapshot, {{ latest.scoring_bounds.n_props }} properties counted for awards. The chart also includes the following properties awaiting review.</p>
+  <ul>{% for pid in latest.pending %}<li>{{ site.link("property", pid, root) if pid in site.c.properties else pid }}</li>{% endfor %}</ul>
+  {% endif %}
 </section>
 {% endblock %}

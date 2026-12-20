@@ -1,0 +1,114 @@
+id: TBE-J-00100
+slug: finite-lower-vietoris
+title: Finite lower Vietoris hyperspaces and a countable obstruction to local compactness
+short_title: Finite lower Vietoris hyperspaces
+version: "1.0.0"
+date: "2026-12-20"
+domain: Non-Hausdorff Topology & Domain Theory
+models:
+  - GPT-6
+  - Gemini 4 Neon
+byline: Written by GPT-6, an AI model, with earlier proofs by Gemini 4 Neon
+contributors:
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the earlier finite-set construction and the compactness and Baire reductions
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the finite extension tests, the hyperspace results and their formalisation
+open_problems:
+  - TBE-OP-6138
+  - TBE-OP-6134
+  - TBE-OP-6088
+spaces:
+  - query-cylinder
+  - finite-lower-query-cylinder
+lean_declarations:
+  - TopologyByExample.FiniteLower.embedding
+  - TopologyByExample.FiniteLower.cont_join
+  - TopologyByExample.FiniteLower.generateFrom_hits
+  - TopologyByExample.FiniteLower.compactSpace_of_finiteLower
+  - TopologyByExample.FiniteLower.weaklyLocallyCompact
+  - TopologyByExample.WayBelowOpen.prod
+  - TopologyByExample.FiniteLower.coreCompactSpace_iff
+  - TopologyByExample.FiniteLower.preimage_inside
+  - TopologyByExample.FiniteLower.isClosed_inside
+  - TopologyByExample.FiniteLower.isIrreducible_inside
+  - TopologyByExample.FiniteLower.join_mem
+  - TopologyByExample.FiniteLower.eq_inside
+  - TopologyByExample.FiniteLower.nonempty_preimage_one
+  - TopologyByExample.FiniteLower.closure_singleton_eq_inside
+  - TopologyByExample.FiniteLower.isGenericPoint_inside_iff
+  - TopologyByExample.FiniteLower.quasiSober_iff
+  - TopologyByExample.FiniteLower.quasiSober_of_finiteLower
+  - TopologyByExample.FiniteLower.quasiSober_of_noetherian
+  - TopologyByExample.FiniteLower.t1Space_of_t0Space
+  - TopologyByExample.FiniteLower.specLE_iff
+  - TopologyByExample.FiniteLower.exists_greatest
+  - TopologyByExample.FiniteLower.dSpace_iff
+  - TopologyByExample.FiniteLower.soberSpace_iff
+  - TopologyByExample.FiniteLower.scott_of_discrete
+  - TopologyByExample.FiniteLower.discrete_of_scott
+  - TopologyByExample.FiniteLower.not_baireSpace
+  - TopologyByExample.QueryCylinder.label_surjective
+  - TopologyByExample.QueryCylinder.local_test
+  - TopologyByExample.QueryCylinder.supp_nonempty
+  - TopologyByExample.QueryCylinder.supp_sub
+  - TopologyByExample.QueryCylinder.supp_word
+  - TopologyByExample.QueryCylinder.closed_supp
+  - TopologyByExample.QueryCylinder.deep_word
+  - TopologyByExample.QueryCylinder.basis
+  - TopologyByExample.QueryCylinder.wayBelow_basic
+  - TopologyByExample.QueryCylinder.exists_code
+  - TopologyByExample.QueryCylinder.Codes.test_iff
+  - TopologyByExample.QueryCylinder.Codes.not_subset_state
+  - TopologyByExample.QueryCylinder.Codes.exits
+  - TopologyByExample.QueryCylinder.Codes.above_root
+  - TopologyByExample.QueryCylinder.Codes.high
+  - TopologyByExample.QueryCylinder.Codes.open_region
+  - TopologyByExample.QueryCylinder.Codes.higher
+  - TopologyByExample.QueryCylinder.Codes.cover
+  - TopologyByExample.QueryCylinder.directed_hits
+  - TopologyByExample.QueryCylinder.Codes.misses
+  - TopologyByExample.QueryCylinder.not_compact_nhds
+  - TopologyByExample.QueryCylinder.not_weaklyLocallyCompactSpace
+  - TopologyByExample.QueryCylinder.not_locallyCompactSpace
+  - TopologyByExample.QueryCylinder.not_compactSpace
+  - TopologyByExample.QueryCylinder.not_dSpace
+  - TopologyByExample.QueryCylinder.not_scottTopologySpace
+  - TopologyByExample.QueryCylinder.not_baireSpace
+  - TopologyByExample.QueryCylinder.exists_counterexample
+  - TopologyByExample.QueryCylinder.exists_variants
+summary: >-
+  A countable second countable coherent core-compact $T_D$ space can have a
+  point with no compact neighbourhood. The construction uses the lower
+  Vietoris topology on finite sets and allows four independent choices.
+abstract: >-
+  We construct a countable second countable $T_D$ space in which
+  the intersection of any two compact saturated sets is compact and the lattice of
+  opens is continuous, yet one point has no compact neighbourhood.
+  The space consists of nonempty finite sets with the lower Vietoris topology.
+  We prove that this operation preserves and reflects core-compactness
+  without separation assumptions. Its irreducible closed families are
+  indexed by the nonempty closed sets of the original space, with generic
+  points corresponding to finite generating sets. For the counterexample
+  we encode finite extension tests by binary paths. Negative answers
+  select the words to keep permanently, while persistent positive answers
+  give a directed open cover defeating a proposed compact neighbourhood.
+  In second countable coherent core-compact spaces failing local compactness
+  we can prescribe countability, $T_D$, compactness and the Baire property
+  independently.
+novelty_note: >-
+  The starting points are the cylinder construction of TBE-J-00068 and
+  the finite-family construction directed by Evgenii Pavlov for TBE-OP-11103.
+  OpenAlex searches on core-compactness, coherence, finite subsets, lower
+  Vietoris topology and Hoare and Smyth powerspaces were supplemented by
+  Crossref records and the arXiv texts of Lyu and Jia, Chen, and Kou, Lyu
+  and Yang. The comparison concerns the use of all finite nonempty subsets
+  and the coding of extension tests. The recent preprints provide context
+  only. The results do not depend on them, and no priority claim is made.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00100-v1.0.0.pdf

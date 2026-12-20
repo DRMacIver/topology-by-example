@@ -211,35 +211,42 @@ This work-in-progress collection considers twenty-six properties together, organ
   [weakly locally compact](../properties/weakly-locally-compact.md).
 
 Implications among these twenty-six properties restrict every topological space to a cover of
-5,233 candidate combinations.
+5,226 candidate combinations.
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 3,073 of the 5,233 candidate combinations are realised by the examples listed below,
+In ZFC, 3,503 of the 5,226 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md),
-[indiscrete tail blow-ups](../operators/indiscrete-tail-blowup.md),
+[indiscrete doubles](../operators/indiscrete-double.md),
+[graphs with pathless edges](../operators/pathless-graph.md),
 [open extensions](../operators/open-extension.md),
 [closed extensions](../operators/closed-extension.md),
-[one-point compactifications](../operators/one-point-compactification.md) and
+[Alexandroff duplicates](../operators/alexandroff-duplicate.md) and
 [countable powers](../operators/countable-power.md).
 
-Fifty-one further candidate combinations are realised under additional set-theoretic assumptions:
+Forty-nine further candidate combinations are realised under additional set-theoretic assumptions:
 
-- twenty-six under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md);
+- twenty-five under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md);
 - ten under [the diamond principle](../axioms/diamond.md) $\diamondsuit$;
 - eight under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md);
-- seven under [$\mathfrak{t} = \aleph_1$](../axioms/tower-number-aleph-one.md), including
+- six under [$\mathfrak{t} = \aleph_1$](../axioms/tower-number-aleph-one.md), including
   examples bearing on [Nyikos's Problem 1](../problems/nyikos-problem-1.md).
 
-Each conditional example states the additional assumption it uses; such examples do not establish
+Each conditional example states the additional assumption it uses. Such examples do not establish
 existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 3,073 of the 5,233 candidate combinations are
-realised in ZFC, 51 further combinations are realised under explicit additional set-theoretic
-assumptions, and 2,109 candidate combinations remain unresolved. An unresolved candidate records
-only the absence of an example or refutation here, not an open problem in the literature.
+All 50 metrizable combinations have examples. One of these is the disjoint sum
+of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
+[circle](../spaces/circle/index.md). This sum is disconnected, locally
+connected and $\sigma$-compact. It fails local path connectedness and weak
+local compactness.
+
+Of the 5,226 candidate combinations, 1,674 still lack either an example
+or an exclusion here. Among these, 879 require countable compactness
+without compactness. A gap in this classification may have a known
+answer in the literature.

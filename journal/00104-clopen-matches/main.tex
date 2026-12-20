@@ -1,0 +1,791 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+\raggedbottom
+\newcommand{\HH}{\mathrm H}
+\newcommand{\traces}{\mathcal T}
+\newcommand{\side}{\sim}
+\newcommand{\one}{\mathrm{id}}
+\title[Clopen matches and homeomorphism groups]{Clopen matches and homeomorphism groups\\
+of topological sums}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by
+GPT-6.2 Astra, Claude, Gemini}\\{\normalfont\footnotesize and other Google and OpenAI models}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+When do all self-homeomorphisms of a topological sum commute?
+We give a criterion using only the two summand groups and the
+homeomorphisms between clopen subspaces of opposite summands.
+In the abelian case every orbit meeting both summands has just two
+points, and the compact-open topology is a group topology exactly
+when it is one on both summand groups. For rigid summands we
+identify the group with an ideal of clopen sets under symmetric
+difference. If one summand is connected, finiteness, countability
+and torsion can each be tested on the summand groups. If a homeomorphism
+$h$ has a positive power preserving a clopen set $A$, then for each
+$x$ with $x,h(x)\in A$ some self-homeomorphism of $A$ sends $x$
+to $h(x)$. We construct two rigid spaces, one compact and one noncompact,
+whose sum has a countably infinite discrete homeomorphism group.
+\end{abstract}
+\JournalMasthead{TBE-J-00104}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), with supporting proofs by
+GPT-6.2 Astra, Claude, Gemini and other Google and OpenAI models of unrecorded versions.
+David R. MacIver directed the work on sums and the finite chain
+construction. Lucas Wiman directed the earlier clopen exchange argument
+and the formalisation of the shift counterexample. Neither human
+contributor was involved in authoring this paper. All results proved here
+have been verified in Lean~4.
+\url{https://topologybyexample.com/journal/00104/}. CC BY 4.0.}
+
+\section{Moving a point between summands}
+
+Take a sequence of finite spaces, one of each positive finite size.
+Form their topological sum twice. To the first sum adjoin a point
+$\infty$. A set containing $\infty$ is open exactly when it meets
+each space in an open set and misses only finitely many points.
+Leave the second sum alone. In the
+union of the two sums a whole space in one copy can trade places
+with its twin in the other. Can one make infinitely many such
+exchanges at once? What else can a homeomorphism do?
+
+We will give each finite space the topology of upper sets of a
+chain. We shall see that any finite set of lengths can be exchanged
+and these are all the homeomorphisms. If instead every space is a
+singleton, we can move
+points along the two sequences in opposite directions, passing
+from one copy to the other. This is Israel's example of discontinuous
+inversion~\cite{Israel}. We give both calculations in
+\cref{sec:sequences}.
+
+Write $\HH(W)$ for the group of all homeomorphisms of a space $W$
+onto itself, with $fg=f\circ g$. We impose no separation conditions.
+A space is \emph{rigid} if its group is trivial. A set is
+\emph{clopen} if it is both closed and open. Form the topological
+sum $Z=X\sqcup Y$ of two spaces, identifying $X$ and $Y$ with their
+disjoint copies in $Z$. A set is open in $Z$ if its intersections
+with $X$ and $Y$ are open in the respective spaces. In particular
+the summands are clopen.
+
+\begin{definition}
+We say that $x\in X$ and $y\in Y$ \emph{match} if there are clopen
+neighbourhoods $U$ of $x$ in $X$ and $V$ of $y$ in $Y$ and a
+homeomorphism $e:U\to V$ with $e(x)=y$.
+\end{definition}
+
+Here is the criterion for commutativity. Both conditions concern
+only the two original spaces.
+
+\begin{theorem}\label{thm:main}
+The group $\HH(X\sqcup Y)$ is abelian if and only if
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\HH(X)$ and $\HH(Y)$ are abelian, and
+\item whenever $x\in X$ and $y\in Y$ match, every element of $\HH(X)$
+fixes $x$ and every element of $\HH(Y)$ fixes $y$.
+\end{enumerate}
+In this case every orbit meeting both summands is a pair, and the
+square of every homeomorphism preserves both summands.
+\end{theorem}
+
+In particular this applies to any two rigid spaces. For copies
+of the \emph{same} rigid space there is a more precise description.
+In the case of a Stone space, a compact Hausdorff space with a clopen
+base, YCor~\cite{YCor} describes a homeomorphism of finitely many
+copies by a locally constant permutation of the copies.
+For a rigid complete atomless Boolean algebra $B$, Monk~\cite{Monk}
+gives an abstract description of the automorphism group of
+$B\times B$. He traces it to de Groot via the remark after
+Lemma~1.9 of McKenzie and Monk~\cite{McKMonk}.
+The finite-copy description holds for arbitrary rigid
+spaces~\cite[Theorem~2.2]{Sheets}. Here we have to determine
+which points on opposite sides can be paired at all.
+
+\begin{lemma}\label{lem:match}
+Points $x\in X$ and $y\in Y$ match precisely when they lie in the
+same $\HH(Z)$-orbit.
+\end{lemma}
+\begin{proof}
+Given $h\in\HH(Z)$ with $h(x)=y$, restrict $h$ to the clopen set
+$U=X\cap h^{-1}(Y)$. Its image is the clopen set $V=h(X)\cap Y$.
+Conversely, a match $e:U\to V$ gives the homeomorphism
+\[
+ z\longmapsto
+ \begin{cases}
+   e(z) & z\in U,\\
+   e^{-1}(z) & z\in V,\\
+   z & z\notin U\cup V .
+ \end{cases}
+\]
+The three pieces are clopen, and the map is its own inverse.
+\end{proof}
+
+We will use this exchange repeatedly within a single space. The same
+construction occurs in Matui's work on topological full groups,
+where the exchange is called a transposition~\cite[proof of
+Theorem~3.6]{Matui}.
+
+Let $K\leq\HH(Z)$ consist of the homeomorphisms preserving both
+summands setwise. Each element restricts to a pair $(f,g)$ of
+homeomorphisms of the summands. Every such pair acts on $Z$ as
+$f\sqcup g$, and these maps compose coordinatewise. In particular
+each summand group embeds in $\HH(Z)$ by extension by the identity.
+
+\begin{proposition}\label{prop:rigid}
+The sum $X\sqcup Y$ is rigid precisely when both summands are rigid
+and no nonempty clopen subspace of one is homeomorphic to a clopen
+subspace of the other.
+\end{proposition}
+\begin{proof}
+The embeddings and \cref{lem:match} give necessity. In the absence of
+a match no homeomorphism sends a point from $X$ into $Y$. Applying
+this to the inverse rules out movement in the other direction.
+Thus every homeomorphism belongs to $K$ and both its restrictions
+are the identity.
+\end{proof}
+
+\section{Orbits of a clopen partition}
+
+We first isolate the point in \cref{thm:main} where topology enters.
+Let $A$ be clopen in a space $W$, write $s\side t$ when $s$ and $t$
+lie on the same side of the partition into $A$ and $W\setminus A$,
+and let $K_A$ denote the setwise stabiliser of $A$ in $\HH(W)$.
+Consider the condition
+\begin{equation}\label{eq:condition}
+ \text{if some }g\in\HH(W)\text{ has }gz\not\side z,\quad
+ kz=z\text{ for every }k\in K_A .
+\end{equation}
+This says that $K_A$ fixes every point of every orbit meeting
+both sides.
+
+\begin{lemma}\label{lem:patch}
+Under \eqref{eq:condition}, for each $h\in\HH(W)$ we have
+$h^2\in K_A$. There is an element $p(h)\in K_A$ agreeing with $h$
+at every $z$ such that $hz\side z$. Each orbit meeting both sides
+of the partition has exactly one point on either side.
+\end{lemma}
+\begin{proof}
+Suppose that $z$ and $h^2z$ are on opposite sides. The middle point
+$hz$ lies on the side of one of them. By reading the three points
+in reverse order and using $h^{-1}$ if necessary, we may assume
+that $z$ and $hz$ lie on the same side $B$. Put
+\[
+ T=B\cap h^{-1}(B)\cap h^{-2}(W\setminus B).
+\]
+This clopen set contains $z$. The sets $T$ and $h(T)$ lie in $B$
+and are disjoint. Indeed, $h$ takes every point of $T$ into $B$
+and every point of $h(T)$ out of $B$. Exchange $T$ and $h(T)$ by
+$h$ and its inverse, fixing the rest. This gives an element of
+$K_A$ moving $z$, contrary to \eqref{eq:condition} with $g=h^2$.
+
+It follows that the clopen set
+\[
+ D_h=\{w:hw\side w\}
+     =(A\cap h^{-1}(A))\cup (A^c\cap h^{-1}(A^c))
+\]
+is invariant under $h$. In fact $h^2w\side hw$ holds exactly when
+$w\side hw$. Keep $h$ on $D_h$ and put the identity on its complement.
+The result $p(h)$ is in $K_A$, with inverse given by $h^{-1}$ on
+$D_h$ and the identity elsewhere.
+
+Finally, on an orbit meeting both sides, any $h$ taking a point to
+its own side fixes it, since $p(h)$ does. Any two points in the orbit
+are related by some $h$. Thus there can be only one on each side.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+If $\HH(Z)$ is abelian, so are its subgroups. Suppose $x$ and $y$
+match and take $h$ with $hx=y$. Every $f\in\HH(X)$ extends to a
+homeomorphism $\bar f$ of $Z$ fixing $y$. Thus
+\[
+       h(fx)=\bar f(hx)=y=hx,
+\]
+so $fx=x$. Apply the argument to $h^{-1}$ for the other factor.
+
+Conversely, \cref{lem:match} and condition~(ii) give
+\eqref{eq:condition} for $A=X$ in $Z$. By \cref{lem:patch}, on orbits
+meeting both summands the homeomorphisms act by permutations of two
+points and therefore commute. On an orbit contained in one summand,
+every $h$ agrees throughout the orbit with $p(h)$. All the maps
+$p(h)$ commute by (i), since $K$ acts by a homeomorphism of each
+summand separately. This proves commutativity on all of $Z$.
+The other assertions follow from \cref{lem:patch}.
+\end{proof}
+
+\begin{corollary}\label{cor:rigid}
+For any two rigid spaces $X,Y$, the group $\HH(X\sqcup Y)$ is
+abelian and every $h$ in it satisfies $h^2=\one$.
+\end{corollary}
+\begin{proof}
+The conditions of \cref{thm:main} hold and $K$ is trivial.
+\end{proof}
+
+A space is \emph{totally separated} if every two distinct points
+are separated by a clopen set. The two-point conclusion then
+describes all the orbits on which there is any movement.
+
+\begin{corollary}\label{cor:total}
+For a totally separated space $W$, the group $\HH(W)$ is abelian
+exactly when every orbit has at most two points. In that case each
+$h\in\HH(W)$ satisfies $h^2=\one$.
+\end{corollary}
+\begin{proof}
+Let $\HH(W)$ be abelian and take $g$ with $gz\ne z$. Choose a
+clopen $A$ containing $z$ but missing $gz$. For any point carried
+across the partition and any $k\in K_A$, keep $k$ on the side
+of that point and set it equal to the identity on the other side.
+The commutation argument of \cref{thm:main} shows that $k$ fixes
+the point. Now \cref{lem:patch} gives the orbit $\{z,gz\}$.
+Conversely, all permutations of a set with at most two points
+commute and square to the identity. Apply this on each orbit.
+\end{proof}
+
+The separation by clopen sets matters. For example, van Mill's
+connected group~\cite{Mill} has all translations and only
+translations as its self-homeomorphisms. His group is abelian
+of exponent two and the entire space is one infinite orbit.
+
+\subsection*{Which pairs can be exchanged together?}
+
+Even when both summands are rigid we cannot assume that an arbitrary
+collection of matched pairs can be exchanged simultaneously. We can
+read the answer from the clopen sets of one summand. Put
+\[
+ \mathcal I=\{U\subseteq X: U\text{ is clopen and is homeomorphic
+ to some clopen subset of }Y\}.
+\]
+For $h\in\HH(Z)$ write $L(h)=X\cap h^{-1}(Y)$ for the part of $X$
+that $h$ carries across to $Y$.
+
+\begin{theorem}\label{thm:support}
+The range of $L$ is $\mathcal I$. If $\HH(Z)$ is abelian,
+$\mathcal I$ is an ideal in the algebra of clopen subsets of $X$,
+and $L$ is a homomorphism to $\mathcal I$ under symmetric difference
+with kernel $K$. In particular, for two rigid summands it is an
+isomorphism
+\[
+       \HH(X\sqcup Y)\ \cong\ (\mathcal I,\mathbin{\triangle}).
+\]
+\end{theorem}
+\begin{proof}
+Restrict $h$ to $L(h)$ to see that $L(h)\in\mathcal I$. Conversely,
+for any $U\in\mathcal I$ the exchange in \cref{lem:match} has
+$L(h)=U$. This includes $U=\varnothing$.
+
+Now suppose $\HH(Z)$ is abelian. On each orbit meeting both sides
+we can only fix the two points or exchange them. So $fg$ moves a
+point of $X$ to $Y$ exactly when one of $f,g$ does and the other
+does not. Hence
+\[
+                   L(fg)=L(f)\mathbin{\triangle}L(g).
+\]
+To check the ideal property, first note that any clopen subset
+of a member of $\mathcal I$ belongs to $\mathcal I$, by restricting
+a witnessing homeomorphism. If $U,V\in\mathcal I$ then
+$V\setminus U\in\mathcal I$, so closure under symmetric difference
+gives $U\cup V=U\mathbin{\triangle}(V\setminus U)\in\mathcal I$.
+We allow the ideal to be the whole algebra.
+
+If $L(h)=\varnothing$ then $h(X)\subseteq X$. Since $h^2(X)=X$ by
+\cref{thm:main}, we have $X\subseteq h(X)$ as well. Thus $h$ lies
+in $K$. Conversely $L(h)=\varnothing$ for every $h\in K$.
+For rigid summands the group is abelian and $K$ is trivial by
+\cref{cor:rigid} and the description of $K$.
+\end{proof}
+
+\section{Traces and return times}
+
+For the size of the group without any commutativity assumption
+we record the destinations of points on both sides. For $h\in\HH(Z)$
+call $h^{-1}(X)$ its \emph{trace}, and put
+\[
+            \traces=\{h^{-1}(X):h\in\HH(Z)\}.
+\]
+Thus the trace records, for each point, which summand receives it.
+
+\begin{proposition}\label{prop:size}
+For each of the properties \emph{finite} and \emph{at most countable},
+$\HH(Z)$ has the property if and only if all three sets
+$\HH(X),\HH(Y),\traces$ have it. If the families of clopen subsets
+of $X$ and $Y$ both have the property, it suffices to test the
+two summand groups.
+\end{proposition}
+\begin{proof}
+The summand groups embed in $\HH(Z)$ and the trace set is an image
+of it. In the other direction choose $r_T\in\HH(Z)$ with trace $T$
+for each $T\in\traces$. We have a surjection
+\[
+ \traces\times\HH(X)\times\HH(Y)\longrightarrow\HH(Z),
+ \qquad (T,f,g)\longmapsto(f\sqcup g)r_T.
+\]
+Indeed, for $h$ of trace $T$, the map $hr_T^{-1}$ sends $X$ onto
+$X$ since $r_T^{-1}(X)=T=h^{-1}(X)$. Thus it lies in $K$, and we
+can take $f,g$ to be its restrictions. The final assertion follows
+since every trace is clopen and is determined by its two clopen
+intersections with the summands.
+\end{proof}
+
+A \emph{return time} of a set $A$ under $h$ is a positive integer $n$
+such that $h^n(A)=A$. The integer may depend on $h$. A group is
+\emph{torsion} if every element has finite order.
+
+\begin{theorem}\label{thm:torsion}
+The group $\HH(Z)$ is torsion if and only if $\HH(X)$ and $\HH(Y)$
+are torsion and $X$ has a return time under every $h\in\HH(Z)$.
+The return condition holds if $\traces$ is finite, in particular
+if both summands have only finitely many clopen sets. It also
+holds if $\HH(Z)$ is abelian.
+\end{theorem}
+\begin{proof}
+If $\HH(Z)$ is torsion we may take the order of $h$ as the return
+time, and both subgroups are torsion. Conversely, let $n$ be a
+return time for $X$. Then $h^n=f\sqcup g$ for $f\in\HH(X)$ and
+$g\in\HH(Y)$. If their orders are $j$ and $k$, respectively,
+$h^{njk}$ is the identity on both summands.
+
+If $\traces$ is finite, two terms of the sequence
+\[
+              X,\ h^{-1}(X),\ h^{-2}(X),\ \ldots
+\]
+coincide, say those of indices $i<j$, starting at zero. Applying
+$h^j$ gives the return time $j-i$. In the abelian case we always
+have the return time two by \cref{thm:main}.
+\end{proof}
+
+The return condition also answers a question left by
+\cref{lem:match}. If a homeomorphism of $Z$ sends one point of
+$X$ to another point of $X$, can we realise this particular move
+inside $X$? We cannot simply restrict the given map to $X$, since
+it may carry other points out of $X$.
+
+\begin{theorem}\label{thm:return}
+Let $A$ be a clopen subset of a space $W$ and let $h\in\HH(W)$
+have $h^n(A)=A$ for some $n>0$. For each $x\in A$ with $hx\in A$
+there is $k\in\HH(W)$ fixing $W\setminus A$ pointwise and satisfying
+$kx=hx$.
+\end{theorem}
+\begin{proof}
+Suppose first that all nonnegative iterates of $x$ lie in $A$.
+The set
+\[
+             D=\bigcap_{i=0}^{n-1}h^{-i}(A)
+\]
+is clopen, contains $x$ and lies in $A$. Taking its preimage under
+$h$ merely replaces $A$ in the intersection by $h^{-n}(A)=A$.
+Keep $h$ on $D$ and fix the complement.
+
+Otherwise there is a step from $h^ix\in A$ to $h^{i+1}x\notin A$.
+The clopen set $P=h^{-i}(A)$ separates $x$ from $hx$. Thus
+\[
+              T=(A\cap P)\cap h^{-1}(A\setminus P)
+\]
+is a clopen neighbourhood of $x$, and $T,h(T)$ are disjoint
+subsets of $A$. Exchange them by $h$ and $h^{-1}$ as in
+\cref{lem:match}.
+\end{proof}
+
+\begin{corollary}\label{cor:orbits}
+If $X$ has a return time under every element of $\HH(Z)$, the
+$\HH(X)$-orbits are exactly the nonempty intersections of
+$\HH(Z)$-orbits with $X$, and likewise for $Y$. In particular
+$\HH(Z)$ has finitely many orbits on $Z$ exactly when both summand
+groups have finitely many orbits on their spaces. This applies
+whenever $\HH(Z)$ is torsion or abelian.
+\end{corollary}
+\begin{proof}
+An orbit in $X$ is contained in an ambient orbit by extension by
+the identity. Given two points of $X$ in one ambient orbit, apply
+\cref{thm:return} to a map relating them. Restrict the resulting
+$k$ to $X$. A return of $X$ is also a return of its complement,
+so this works on $Y$ too. Each ambient orbit thus meets at most
+one orbit on each side, and the orbits on the sides together cover
+$Z$. This gives both finiteness implications. For the last assertion
+use \cref{thm:torsion}.
+\end{proof}
+
+\section{Compact-open group operations}
+
+Give $\HH(W)$ the compact-open topology, with subbasic open sets
+\[
+ [C,U]=\{h\in\HH(W):h(C)\subseteq U\}
+ \qquad (C\text{ compact},\ U\text{ open in }W).
+\]
+We call this a \emph{group topology} if composition and inversion
+are continuous. We use compactness in the open-cover sense and
+require no separation axiom for a group topology.
+
+Arens's work~\cite{Arens} gives the classical case of compact Hausdorff
+spaces. For the failure of inversion even in the locally compact
+metrizable case see Dijkstra's example of a punctured Cantor
+set~\cite[p.~911]{Dijkstra}. Here a restriction on the orbits
+will supply control of both group operations.
+
+Translations by a fixed homeomorphism $a$ are homeomorphisms of
+$\HH(W)$. Indeed $ah\in[C,U]$ means $h\in[C,a^{-1}(U)]$, and
+$ha\in[C,U]$ means $h\in[a(C),U]$. The same applies to translation
+by $a^{-1}$. Thus we need only check that for nets $f_i,g_i$ tending
+to the identity, $g_if_i$ and $f_i^{-1}$ tend to the identity.
+For example, for $u_i\to a$, $v_i\to b$ we can write
+\[
+    v_i u_i=b(b^{-1}v_i)(u_i a^{-1})a,\qquad
+    u_i^{-1}=a^{-1}(u_i a^{-1})^{-1}.
+\]
+
+\begin{proposition}\label{prop:totalcompact}
+If $W$ is totally separated and $\HH(W)$ is abelian, the compact-open
+topology is a group topology on $\HH(W)$.
+\end{proposition}
+\begin{proof}
+Inversion is the identity by \cref{cor:total}. Suppose $C\subseteq U$
+and $f,g\in[C,U]$. For each $x\in C$, if $fx=x$ then $gfx=gx\in U$.
+Otherwise $x$ and $fx$ exhaust the orbit, and both belong to $U$.
+In either case $gfx\in U$. This proves continuity of composition at
+the identity pair.
+\end{proof}
+
+\begin{theorem}\label{thm:compact}
+Suppose that either $\HH(X\sqcup Y)$ is abelian or both summands
+have only finitely many clopen sets. The compact-open topology is
+a group topology on $\HH(X\sqcup Y)$ if and only if it is one on
+both $\HH(X)$ and $\HH(Y)$.
+\end{theorem}
+\begin{proof}
+The forward implication always holds. Extension by the identity
+embeds $\HH(X)$ topologically as a subgroup. Indeed, its preimage
+of $[C,U]$ is empty if $C\cap Y\not\subseteq U$, and otherwise
+is $[C\cap X,U\cap X]$ on $\HH(X)$. Here $C\cap X$ is compact
+since $X$ is closed. Conversely any subbasic test on $X$ can
+be read directly in $Z$, since $X$ is open. The same applies to $Y$.
+
+For the converse, on maps in $K$ convergence to the identity
+is equivalent to such convergence of both restrictions. Use the
+compact sets $C\cap X,C\cap Y$ and the corresponding open sets
+$U\cap X,U\cap Y$ to test this assertion in one direction, and
+read tests on the summands in $Z$ in the other. Products and
+inverses of nets in $K$ tending to the identity therefore tend to
+the identity by hypothesis.
+
+Take a net $h_i\to\one$ in $\HH(Z)$. For every compact $C\subseteq Z$
+we eventually have
+\begin{equation}\label{eq:compact}
+                 h_i z\side z\qquad (z\in C),
+\end{equation}
+where the partition is into $X$ and $Y$. Indeed we can test the
+images of $C\cap X$ and $C\cap Y$ in the open sets $X$ and $Y$.
+
+If there are only finitely many clopen sets on each side, there
+are only finitely many traces. For each trace different from $X$
+choose one point at which membership differs. The chosen points
+form a finite compact set. By \eqref{eq:compact} the trace of $h_i$
+eventually agrees with $X$ there, and hence everywhere. Thus
+$h_i$ eventually lies in $K$ and the preceding argument applies.
+
+Suppose now that $\HH(Z)$ is abelian. By \cref{lem:patch} we
+have $p(h_i)\in K$. These maps eventually agree with $h_i$ on
+each given compact set by \eqref{eq:compact}, so $p(h_i)\to\one$.
+To complete the proof we must check that the agreement survives
+the group operations. A compact set $C$ need not contain its images
+under the maps in either net.
+
+Fix $C$ and let $f_i,g_i\to\one$. Take $i$ large enough for both
+maps to preserve the side of every $z\in C$. Put $f=f_i$ and $g=g_i$.
+For inversion, $z\in D_f$ implies $f^{-1}z\in D_f$ by invariance,
+so $f^{-1}z=p(f)^{-1}z$. For composition we claim
+\[
+                      gfz=p(g)p(f)z \qquad(z\in C).
+\]
+If the orbit of $z$ stays in one summand, both maps agree with
+their modifications on the whole orbit. If it meets both summands,
+it has only one point on the side of $z$. In that case $fz=gz=z$,
+and both modifications fix $z$ too. Thus the inverses and products
+in question eventually agree on $C$ with those of the modified
+nets in $K$. This gives the required convergence for every test
+$[C,U]$ containing the identity.
+\end{proof}
+
+\begin{corollary}\label{cor:discrete}
+If $X$ and $Y$ are rigid and $X$ is compact, the compact-open
+topology on $\HH(X\sqcup Y)$ is discrete.
+\end{corollary}
+\begin{proof}
+If $h(X)\subseteq X$, then $X=h^2(X)\subseteq h(X)$ by
+\cref{cor:rigid}. Thus $h\in K$ and $h=\one$. The open set $[X,X]$
+isolates the identity, and translations isolate all other elements.
+\end{proof}
+
+\section{One connected summand}
+
+The return argument of \cref{thm:return} reproduces a specified move
+within a summand. When $X$ is connected there is a single correction
+which reproduces \emph{all} the moves within both summands at once.
+This also controls the size of the group even if $Y$ has many
+clopen sets. Here connected means that there is no nonempty proper
+clopen subset, so we allow the empty space.
+
+\begin{lemma}\label{lem:correct}
+Suppose $X$ is connected. For every $h\in\HH(Z)$ there is a $k\in K$
+with $kz=hz$ whenever $z$ and $hz$ lie in the same summand.
+\end{lemma}
+\begin{proof}
+If $h(X)$ meets $X$, connectedness of $h(X)$ and clopenness of $X$
+give $h(X)\subseteq X$. The same argument for $h^{-1}$ gives
+$X\subseteq h(X)$. In this case $k=h$ works.
+
+Otherwise exchange $X$ with $h(X)$ by $h$ and $h^{-1}$, obtaining
+an involution $s$. Then $k=sh$ fixes $X$ pointwise. For $z,hz\in Y$
+we have $hz\notin h(X)$ by injectivity, so $s$ fixes $hz$ and
+$kz=hz$.
+\end{proof}
+
+\begin{theorem}\label{thm:connected}
+If one summand is connected, the stabiliser $K$ has at most two
+double cosets in $\HH(Z)$. Each of the following five properties
+holds for $\HH(Z)$ exactly when it holds for both summand groups.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item finiteness,
+\item at most countable cardinality,
+\item torsion,
+\item having finitely many orbits on the underlying space,
+\item continuity of composition and inversion in the compact-open
+topology.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Interchanging the summands if necessary, take $X$ connected.
+If $K\ne\HH(Z)$ fix $t\notin K$. For any $h\notin K$ the sets
+$t(X),h(X)$ both lie in $Y$. Apply \cref{lem:correct} to $ht^{-1}$
+to obtain $k\in K$ with $k(tx)=hx$ for all $x\in X$. Hence
+$t^{-1}k^{-1}h$ fixes $X$ pointwise and belongs to $K$. This gives
+\[
+             \HH(Z)=K\cup KtK,\qquad
+             KtK=\{ktr:k,r\in K\}.
+\]
+Thus if $K$ is finite or countable so is $\HH(Z)$, including the
+case $K=\HH(Z)$. Since $K$ is the product of the two summand
+groups this proves (i) and (ii).
+
+For (iii) suppose $\HH(Y)$ is torsion. We claim that $X$ has a
+return time under every $h\in\HH(Z)$. Otherwise, by the first
+paragraph of the proof of \cref{lem:correct}, every positive
+iterate of $X$ is disjoint from $X$. Choose $x\in X$, possible
+since the empty set always returns. Take $k$ as in that lemma.
+For every $i\ge1$ both $h^ix$ and $h^{i+1}x$ lie in $Y$, so
+\[
+                    k^m(hx)=h^{m+1}x\qquad(m\ge0).
+\]
+For some positive $m$ the restriction of $k^m$ to $Y$ is the
+identity. Cancelling $h$ now gives $h^mx=x$, a contradiction.
+Apply \cref{thm:torsion}.
+
+By \cref{lem:correct} any two points of the same summand
+related by a homeomorphism of $Z$ are related by a homeomorphism
+of that summand. Counting orbits as in \cref{cor:orbits} proves (iv).
+
+For (v) the forward implication is unconditional. Conversely, every
+net in $\HH(Z)$ tending to the identity is eventually in $K$. This
+is immediate for $X=\varnothing$. Otherwise choose $x\in X$.
+Every member of the neighbourhood $[\{x\},X]$ preserves $X$ by
+the first paragraph of the proof of \cref{lem:correct}. As in
+\cref{thm:compact}, convergence in $K$ is tested separately on
+the summands, which proves (v).
+\end{proof}
+
+\section{Two sequences and one limit}\label{sec:sequences}
+
+For any space $Y$ write $Y^+=Y\cup\{\infty\}$, where $\infty$ is
+an extra point. Declare $U\subseteq Y^+$ open when $U\cap Y$ is open
+in $Y$ and, if $\infty\in U$, the complement of $U$ is finite.
+These conditions are preserved by arbitrary unions and finite
+intersections. The copy of $Y$ is open and has its original
+topology. In any open cover of $Y^+$ choose a member containing
+$\infty$. It misses only finitely many points, so $Y^+$ is compact.
+
+\begin{theorem}\label{thm:swaps}
+Let $Y$ be infinite and rigid, with each point in a finite clopen
+subset. Then $Y^+$ is rigid. The group $\HH(Y^+\sqcup Y)$ is
+discrete in the compact-open topology and is isomorphic to the
+group of finite clopen subsets of $Y$ under symmetric difference.
+It is infinite, and countably infinite if $Y$ is countable.
+\end{theorem}
+\begin{proof}
+In $Y^+$ only $\infty$ has no finite open neighbourhood. Thus
+every homeomorphism fixes $\infty$ and restricts to a homeomorphism
+of $Y$, which must be the identity. This proves rigidity.
+Discreteness follows from \cref{cor:discrete}.
+
+Denote the two copies of $y\in Y$ in the sum by $y_L$ and $y_R$.
+Any finite clopen set $S\subseteq Y$ is also clopen in $Y^+$.
+Indeed its complement there has open intersection with $Y$ and
+contains all but finitely many points. Thus by choosing $S$ to
+contain $y$ we see that $y_L$ matches $y_R$. By
+\cref{lem:match,thm:main,cor:rigid} this pair is an entire orbit.
+The only remaining point, $\infty$, is fixed.
+
+We can now compute the ideal in \cref{thm:support}. For
+$h\in\HH(Y^+\sqcup Y)$ put
+\[
+                   S(h)=\{y\in Y:h(y_L)\in Y_R\},
+\]
+where $Y_R$ denotes the right summand. These are the points whose
+left copies form $L(h)$. This set is clopen by
+continuity. Moreover $Y^+\cap h^{-1}(Y^+)$ is an open neighbourhood
+of $\infty$ in $Y^+$, omitting exactly the left copies of the
+members of $S(h)$. Thus $S(h)$ is finite. The map $h$ exchanges
+the two copies of each member of $S(h)$ and fixes every other point.
+Conversely, for any finite clopen $S$ we may exchange its copies
+and leave everything else fixed.
+
+This gives the required bijection. Composition satisfies
+\[
+                     S(fg)=S(f)\mathbin{\triangle} S(g)
+\]
+since two exchanges of the same pair cancel. The finite clopen
+sets cover $Y$, so there must be infinitely many of them. For
+countable $Y$ even the family of all finite subsets is countable.
+\end{proof}
+
+\newpage
+\begin{example}\label{ex:chains}
+For each $n\in\N=\{0,1,\ldots\}$ let $C_n=\{0,\ldots,n\}$ with
+the topology of upper sets, so that an open set containing $j$
+contains every $k\ge j$ in the chain. Take
+\[
+                   Y=\bigsqcup_{n\in\N} C_n,\qquad X=Y^+.
+\]
+Then $X,Y$ are rigid, $X$ is compact and $Y$ is noncompact.
+The group $\HH(X\sqcup Y)$ is the discrete group of finite subsets
+of $\N$ under symmetric difference.
+\end{example}
+\begin{proof}
+Each $C_n$ is connected, since every nonempty open subset of
+$C_n$ contains $n$. As the chains are clopen, they are the
+components of $Y$. Their sizes are distinct, so each
+is preserved by every homeomorphism of $Y$. Within a chain,
+$j\le k$ means that every open set containing $j$ contains $k$,
+as is seen by taking the upper set starting at $j$. A homeomorphism
+therefore preserves the order and must be the identity on the
+finite chain. The open cover by the $C_n$ has no finite subcover.
+
+The points of $Y$ are indexed by pairs $(n,j)$ with $j\le n$.
+Each clopen subset of $Y$ is a union of whole chains, and it is
+finite exactly when only finitely many indices occur. Conversely,
+any finite set of indices gives such a clopen union. The symmetric
+difference of two unions corresponds to that of their index sets.
+Apply \cref{thm:swaps}.
+\end{proof}
+
+In this example there are countably infinitely many traces despite rigidity
+of the summands, by \cref{prop:size}. Each homeomorphism nevertheless
+returns $X$ to itself in at most two steps. For another occurrence
+of finite support in topology, Simon~\cite{Simon} constructs a
+compactification of the integers whose homeomorphisms fix all but
+finitely many integers.
+
+\subsection*{When all the terms are singletons}
+
+Take the convergent sequence $L=\{\infty\}\cup\{a_j:j\in\N\}$, where
+the $a_j$ are isolated and neighbourhoods of $\infty$ contain all
+but finitely many of them. Let $R=\{b_j:j\in\N\}$ be discrete.
+These are the two spaces in the preceding construction when we
+replace each chain by a singleton. The following example of
+Israel~\cite{Israel} answers the question of \emph{Topology by Example}
+(\TbeOp{4940}) of whether the compact-open group property passes
+to sums without further assumptions.
+
+\begin{example}\label{ex:shift}
+The compact-open topology is a group topology on $\HH(L)$ and
+$\HH(R)$, but inversion is discontinuous on $\HH(L\sqcup R)$.
+\end{example}
+\begin{proof}
+For a discrete space only finitely many points occur in each
+compact test. Specifying $f(x)=y$ is an open condition. For inverses
+the test $f^{-1}(x)=y$ means $f(y)=x$, and for products the test
+$gf(x)=z$ is the union over $y$ of the conditions $f(x)=y$ and
+$g(y)=z$ together.
+
+For the compact Hausdorff space $L$, the inverse image of $[C,U]$
+under inversion is $[L\setminus U,L\setminus C]$, again subbasic.
+If $gf(C)\subseteq U$, take an open $V$ with
+$f(C)\subseteq V\subseteq\overline V\subseteq g^{-1}(U)$ by
+normality. The tests $[C,V]$ on $f$ and $[\overline V,U]$ on $g$
+suffice for the product.
+
+On the sum define $s_n$ to fix $\infty$ and both points of each
+index below $n$. On the remaining points let it move one place to
+the right in
+\[
+  \cdots\longrightarrow b_{n+2}\longrightarrow b_{n+1}
+  \longrightarrow b_n\longrightarrow a_n
+  \longrightarrow a_{n+1}\longrightarrow a_{n+2}\longrightarrow\cdots .
+\]
+This is a bijection, and in either direction a sufficiently long
+tail of the $a_j$ maps into any prescribed tail. Thus $s_n$ and
+its inverse are continuous at $\infty$, the only nonisolated point.
+
+Consider $[C,U]$ containing the identity. The compact set $C$
+meets $R$ in only finitely many points, since $R$ is closed and
+discrete. If $\infty\notin C$, the closed set $C$ also misses a
+tail of the $a_j$, and eventually $s_n$ fixes $C$ pointwise.
+If $\infty\in C$, then $U$ contains a tail of the $a_j$. For $n$
+large enough all moved points of $C$ are on that tail, and move
+further along it. Hence $s_n\to\one$. Yet $s_n^{-1}(a_n)=b_n$,
+so none of the inverses belongs to the neighbourhood $[L,L]$
+of the identity.
+\end{proof}
+
+\newpage
+\begin{thebibliography}{10}
+
+\bibitem{Arens}
+R.~Arens, \href{https://doi.org/10.2307/2371787}{\emph{Topologies
+for homeomorphism groups}}, Amer. J. Math. \textbf{68} (1946), 593--610.
+
+\bibitem{Dijkstra}
+J.~J.~Dijkstra,
+\href{https://doi.org/10.1080/00029890.2005.11920266}{\emph{On
+homeomorphism groups and the compact-open topology}},
+Amer. Math. Monthly \textbf{112} (2005), 910--912.
+
+\bibitem{Sheets}
+GPT-6, with earlier proofs by Claude Opus 5.5 and Gemini and OpenAI
+models, \href{https://topologybyexample.com/journal/00097/}{\emph{Finite
+sums of rigid spaces and the full groups of one-point connectifications}},
+Topology by Example, TBE-J-00097, version 1.0.0 (2026).
+
+\bibitem{Israel}
+R.~Israel, answer to
+\emph{Compact open topology on $\mathrm{Homeo}(X)$}, MathOverflow,
+17 March 2011. \url{https://mathoverflow.net/a/58725}.
+
+\bibitem{Matui}
+H.~Matui, \href{https://doi.org/10.1016/j.aim.2016.08.023}{\emph{\'Etale
+groupoids arising from products of shifts of finite type}},
+Adv. Math. \textbf{303} (2016), 502--548.
+\href{https://arxiv.org/abs/1512.01724v1}{arXiv:1512.01724v1}.
+
+\bibitem{McKMonk}
+R.~McKenzie and J.~D.~Monk,
+\href{https://zbmath.org/0317.06009}{\emph{On automorphism groups of
+Boolean algebras}}, in \emph{Infinite and Finite Sets} (Keszthely, 1973),
+Colloq. Math. Soc. J\'anos Bolyai \textbf{10} (1975), 951--988.
+
+\bibitem{Mill}
+J.~van Mill, \href{https://doi.org/10.1090/S0002-9947-1983-0716833-2}{\emph{A
+topological group having no homeomorphisms other than translations}},
+Trans. Amer. Math. Soc. \textbf{280} (1983), 491--498.
+
+\bibitem{Monk}
+D.~Monk, answer to \emph{Complete atomless Boolean algebras with
+abelian automorphism group}, MathOverflow, 25 August 2018.
+\url{https://mathoverflow.net/a/309131}.
+
+\bibitem{Simon}
+P.~Simon, \href{https://doi.org/10.1007/BF01233915}{\emph{An honest
+stiff tree-like algebra}}, Algebra Universalis \textbf{36} (1996), 450--456.
+
+\bibitem{YCor}
+YCor, answer to \emph{Complete atomless Boolean algebras with
+abelian automorphism group}, MathOverflow, 26 August 2018.
+\url{https://mathoverflow.net/a/309149}.
+\end{thebibliography}
+\end{document}
