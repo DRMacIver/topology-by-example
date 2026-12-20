@@ -3,18 +3,18 @@
   "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11525,
-  "total_modules": 69,
+  "total_problems": 11526,
+  "total_modules": 70,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 943,
-      "B": 5489,
+      "B": 5490,
       "C": 4997
     },
     "by_logical_type": {
-      "Type C (Consistency)": 880,
+      "Type C (Consistency)": 881,
       "Type A (ZFC)": 10532,
       "Type B (Conditional)": 113
     },
@@ -22,10 +22,10 @@
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 320
+      "classification": 321
     },
     "by_wave": {
-      "Core": 7325,
+      "Core": 7326,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -54,7 +54,7 @@
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
-        "count": 156
+        "count": 157
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
@@ -418,6 +418,11 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.ManifoldImplications",
         "count": 2
+      },
+      "CardinalSequenceModels": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.CardinalSequenceModels",
+        "count": 1
       }
     }
   },
@@ -105696,7 +105701,7 @@
       "logical_type": "Type C (Consistency)",
       "importance_score": 79,
       "tier": "B",
-      "statement_prose": "Is it consistent with GCH that for every nonzero ordinal δ < ω_3 there exists a locally compact scattered Hausdorff space of height δ whose every level below δ has cardinality ℵ_1?",
+      "statement_prose": "Does GCH imply that for every nonzero ordinal δ < ω₃ there exists a locally compact scattered Hausdorff space of height δ with exactly ℵ₁ points on each level below δ?",
       "standing_assumptions": [
         "GCH; locally compact, Hausdorff (T2), scattered, nonzero length δ < ω_3"
       ],
@@ -105705,8 +105710,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 70 (Martínez), Problem 3, p. 745",
-      "axioms_or_forcing_note": "Asks whether GCH is consistent with every nonzero δ < ω_3 admitting an LCS space whose every level below δ has size ℵ_1.",
-      "status_notes": "Open.",
+      "axioms_or_forcing_note": "GCH is the premise of the implication.",
+      "status_notes": "The original prose asked for joint consistency with GCH. The formal implication holds whenever CH fails, since GCH implies CH. Its negation requires a model of GCH with at least one missing height. TBE-OP-11576 asks for GCH and the constructions at all heights in a single model.",
       "rank": 3667,
       "id": "TBE-OP-3667"
     },
@@ -329895,6 +329900,37 @@
       "difficulty_reason": "Doubling gives a manifold without boundary. A CW decomposition of the double need not respect the seam. Capping by balls applies to spherical boundary components but gives no general reduction.",
       "literature_search": "The existing manifold CW problem page cites Friedl, Nagel, Orson and Powell, Theorem 3.13 and Questions 3.14–3.15, p. 22, and records a search for subsequent answers. We checked the local survey and formal library without independently verifying that paper or finding a general answer.",
       "bounty": 360
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CardinalSequenceModels.constantAlephOneWithGCH",
+      "lean_module": "TopologyByExample.OpenProblems.CardinalSequenceModels",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CardinalSequenceModels.lean",
+      "lean_line": 24,
+      "wave": "Core",
+      "title": "A single model of GCH with constant ℵ₁ cardinal sequences at every nonzero height below ω₃",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Is there a model of GCH in which, for every nonzero ordinal δ < ω₃, some locally compact scattered Hausdorff space of height δ has exactly ℵ₁ points on each level below δ?",
+      "standing_assumptions": [
+        "The spaces for all heights must exist in the same model."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "The joint consistency question in the original wording of TBE-OP-3667.",
+      "axioms_or_forcing_note": "The model must satisfy GCH together with the assertion about all heights.",
+      "status_notes": "A model in which GCH fails satisfies the implication in TBE-OP-3667 automatically. This question requires a model in which GCH holds.",
+      "rank": 11529,
+      "id": "TBE-OP-11576",
+      "follow_up_to": "TBE-OP-3667",
+      "model_question": "consistent",
+      "literature_search": "The abstract of Martínez and Soukup, Cardinal sequences of LCS spaces under GCH (arXiv:0712.0584), gives a consistency result for each fixed height below the second successor of a regular uncountable cardinal. That formulation alone does not give one model for all the heights here.",
+      "bounty": 60
     }
   ],
   "legacy_points": {
