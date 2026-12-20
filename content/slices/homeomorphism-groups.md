@@ -105,6 +105,27 @@ and square to the identity, yet the group has
 [cardinality continuum](../spaces/van-mill-boolean-group/results/cardinality.md).
 Removing a point leaves a [rigid space](../spaces/punctured-van-mill-group/rigid.md).
 
+## Homeomorphisms of sums
+
+Two [rigid](../properties/rigid.md) spaces can have a nonrigid sum.
+A point can cross between summands precisely when it has a
+[matching clopen neighbourhood](../theorems/sum-clopen-match.md)
+on the other side. This gives criteria for
+[rigidity](../theorems/sum-clopen-match-rigid.md) and
+[commutativity](../theorems/sum-clopen-match-abelian.md).
+If the group is abelian, each orbit crossing the partition consists of
+[exactly two points](../theorems/abelian-clopen-orbit-pair.md).
+
+The [possible inverse images of a summand](../theorems/sum-clopen-traces.md)
+also control the size of the group. When each summand has only finitely
+many clopen sets, the group of the sum is
+[finite](../theorems/sum-finite-clopens-finite-homeomorphism-group.md)
+or [torsion](../theorems/sum-finite-clopens-torsion-homeomorphism-group.md)
+exactly when both summand groups have the corresponding property.
+When each summand has at most countably many clopen sets, the group
+of the sum is [countable](../theorems/sum-countable-clopens-countable-homeomorphism-group.md)
+if and only if both summand groups are countable.
+
 ## Status of the classification
 
 The classification is partial. A combination left unresolved may still

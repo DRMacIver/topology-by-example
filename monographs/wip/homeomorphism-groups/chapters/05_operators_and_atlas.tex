@@ -60,6 +60,57 @@ $\mathrm{TorH}$, $\mathrm{COGrp}$, and $\mathrm{Rig}$ from $(X, Y)$, satisfies $
 whenever either summand does, fails $\mathrm{Hom}$, and reflects $\mathrm{FinO}$ and
 $\mathrm{OpO}$ to both summands.
 
+\subsection{When a homeomorphism crosses the partition}
+
+A homeomorphism of $Z=X\oplus Y$ can send $x\in X$ to $y\in Y$
+precisely when some clopen neighbourhood of $x$ in $X$ is homeomorphic
+to a clopen neighbourhood of $y$ in $Y$ by a map carrying $x$ to $y$.
+Restrict the given homeomorphism to $X\cap h^{-1}(Y)$ for one direction.
+For the converse exchange the matched pieces by the given map and its
+inverse, fixing their complement. Thus two rigid spaces have a rigid
+sum exactly when they share no nonempty homeomorphic clopen pieces.
+
+For size questions put $H=\Homeo(Z)$ and
+$\mathcal T=\{h^{-1}(X):h\in H\}$. The subgroup preserving $X$ and $Y$
+is a copy of $\Homeo(X)\times\Homeo(Y)$. Two elements give the same
+inverse image of $X$ precisely when they differ by left multiplication
+by an element of this subgroup. Consequently $H$ is finite, respectively
+countable, exactly when both summand groups and $\mathcal T$ have the
+corresponding size bound.
+
+For periodicity it suffices to consider one homeomorphism at a time.
+Suppose both summand groups are torsion. Then $h$ has finite order
+if and only if some positive power preserves $X$. Indeed that power
+restricts to homeomorphisms of finite order on the two sides. Raising
+it to the product of their orders gives the identity. In particular,
+when both summands have finitely many clopen sets, some two iterated
+inverse images of $X$ coincide, so every $h$ has finite order.
+
+Commutativity also restricts how the partition can be crossed. Suppose
+$H$ is abelian and $h(x)\in Y$ for $x\in X$. Every homeomorphism
+supported on $X$ fixes $h(x)$, so commutation forces it to fix $x$.
+The same holds on the other side. The orbit of $x$ consists of exactly
+$x$ and $h(x)$. To see this, for any $g\in H$ that carries $x$ into $X$,
+keep $g$ where it preserves sides and use the identity elsewhere.
+This is a homeomorphism because $g^2$ preserves both sides. For if $z,g(z)$
+belong to one side and $g^2(z)$ to the other, the clopen set of all
+points with this itinerary and its image are disjoint. Swapping them
+moves $z$ inside its own side, contrary to the preceding observation.
+Reversing the itinerary treats the other possible crossing. Thus $g$
+fixes $x$. If $g(x)\in Y$, apply this argument at $h(x)$ to
+$gh^{-1}$ to obtain $g(x)=h(x)$.
+
+The same argument applies to any clopen partition. In a totally
+separated space with abelian homeomorphism group every orbit therefore
+has at most two points. Each homeomorphism is its own inverse. Moreover
+the compact-open topology is a group topology. For a compact set $K$
+inside an open set $U$, if $f$ and $g$ both carry $K$ into $U$ then so
+does $gf$. At a point $x\in K$ fixed by $f$ the composite takes value
+$g(x)$, and otherwise it takes one of the two values $x,f(x)$. This
+gives continuity of composition at the identity. Translations by fixed
+homeomorphisms are homeomorphisms for the compact-open topology, so
+composition is continuous everywhere.
+
 \subsection{Products and Countable Powers}
 
 For products $X \times Y$ of nonempty spaces, $\Homeo(X) \times \Homeo(Y) \hookrightarrow
