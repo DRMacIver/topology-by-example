@@ -10355,7 +10355,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 7-8, pp. 82-83",
       "axioms_or_forcing_note": "PFA implies (S) and c = aleph_2; Todorcevic's ZFC-equiconsistent model for (S) also has c = aleph_2.",
-      "status_notes": "Major surviving open problem in S-space theory. Literature check 2026-12-08: reported resolved (yes: for every regular kappa > aleph_2 it is consistent that c = kappa and there are no S-spaces) by A. Dow and S. Shelah, S-spaces and large continuum, Topology Appl. 333 (2023) 108526, arXiv:2206.11122; caveat: the Lean statement is the plain sentence rather than a consistency statement, and is false under CH; not yet formalised here.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₂ and no S-spaces. Literature check 2026-12-08: reported resolved (yes: for every regular kappa > aleph_2 it is consistent that c = kappa and there are no S-spaces) by A. Dow and S. Shelah, S-spaces and large continuum, Topology Appl. 333 (2023) 108526, arXiv:2206.11122; caveat: the Lean statement is the plain sentence rather than a consistency statement, and is false under CH; not yet formalised here.",
       "rank": 257,
       "id": "TBE-OP-0257"
     },
@@ -11255,7 +11255,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 18 (Hart, Efimov's problem), Question 1, p. 174",
       "axioms_or_forcing_note": "Efimov spaces exist under CH, Diamond, and in the random model (Dow-Fremlin); whether MA + not-CH (or PFA) rules them out is open.",
-      "status_notes": "Literature check 2026-12-09: reported resolved negatively (consistent counterexample) by Alan Dow and Saharon Shelah, An Efimov space from Martin's Axiom, Houston J. Math. 39 (2013), no. 4, 1423-1435 (MR3164725); full text audited; not yet formalised here.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with an infinite compact Hausdorff space with neither a nontrivial convergent sequence nor a copy of βℕ. Literature check 2026-12-09: reported resolved negatively (consistent counterexample) by Alan Dow and Saharon Shelah, An Efimov space from Martin's Axiom, Houston J. Math. 39 (2013), no. 4, 1423-1435 (MR3164725); full text audited; not yet formalised here.",
       "rank": 289,
       "id": "TBE-OP-0289"
     },
@@ -14528,7 +14528,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Classic Problem V, p. 85",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Classic Problem V, p. 85; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a separable compact T₅ space of cardinality at least 2^𝔠. Open in Pearl (2003), Classic Problem V, p. 85; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
       "rank": 405,
       "id": "TBE-OP-0405"
     },
@@ -17797,7 +17797,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 4.3 (GCH), p. 118",
       "axioms_or_forcing_note": "Conditional on GCH; open even under GCH despite existence in L.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 11 (Bagaria), Problem 4.3 (GCH), p. 118).",
+      "status_notes": "Failure of CH rules out GCH, so the implication holds. A countermodel requires GCH together with the nonexistence of the stated scattered space of height ω₂. Surveyed in Open Problems in Topology II (Ch. 11 (Bagaria), Problem 4.3 (GCH), p. 118).",
       "rank": 522,
       "id": "TBE-OP-0522"
     },
@@ -17826,7 +17826,7 @@
       "source_id": "kunen-2011-set-theory",
       "locator": "Ch. V, Sec. 6, p. 376",
       "axioms_or_forcing_note": "Baumgartner's model has c = aleph_2; consistency of BA with c >= aleph_3 remains open.",
-      "status_notes": "Major surviving open problem on order types of reals. Literature check 2026-12-08: reported resolved (BA is consistent with c > aleph_2) by U. Abraham, M. Rubin and S. Shelah, Ann. Pure Appl. Logic 29 (1985) 123-206; caveat: the Lean statement asserts BA and c >= aleph_3 outright, so it is independent of ZFC (false under CH) rather than settled; not yet formalised here.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 ≥ ℵ₃ and Baumgartner’s axiom. Literature check 2026-12-08: reported resolved (BA is consistent with c > aleph_2) by U. Abraham, M. Rubin and S. Shelah, Ann. Pure Appl. Logic 29 (1985) 123-206; caveat: the Lean statement asserts BA and c >= aleph_3 outright, so it is independent of ZFC (false under CH) rather than settled; not yet formalised here.",
       "rank": 523,
       "id": "TBE-OP-0523"
     },
@@ -18611,7 +18611,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27, Problem 10, p. 235",
       "axioms_or_forcing_note": "Conditional on MartinsAxiom and c != aleph_1 (also asked for PFA)",
-      "status_notes": "Open as of 2026. Under MA + not-CH, Balogh's ZFC Dowker space has size c >= aleph_2, and many small-Dowker constructions (using diamond, Souslin trees, or b = aleph_1) fail; whether MA + not-CH (or PFA) completely rules out size-aleph_1 Dowker spaces remains open.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a Dowker space of cardinality ℵ₁. Under MA + not-CH, Balogh's ZFC Dowker space has size c >= aleph_2, and many small-Dowker constructions (using diamond, Souslin trees, or b = aleph_1) fail; whether MA + not-CH (or PFA) completely rules out size-aleph_1 Dowker spaces remains open.",
       "rank": 551,
       "id": "TBE-OP-0551"
     },
@@ -18801,7 +18801,7 @@
       "source_id": "ongay-valverde-2021-kens-colorful-questions",
       "locator": "Question 1.6",
       "axioms_or_forcing_note": "Famous consistency problem; OGA implies b = aleph_2 and is known consistent with c = aleph_2.",
-      "status_notes": "Open in Ongay-Valverde (2021).",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₂ and the Open Graph Axiom. Open in Ongay-Valverde (2021).",
       "rank": 558,
       "id": "TBE-OP-0558"
     },
@@ -18994,7 +18994,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Moore), Problem 1, p. 159",
       "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1} (CH implies 2^c nontrivial autohomeomorphisms)",
-      "status_notes": "Open as of 2026. Asks whether weak CH alone produces a nontrivial autohomeomorphism of N*.",
+      "status_notes": "Equality of the two powers makes the premise false. A countermodel requires 2^ℵ₀ < 2^ℵ₁ together with the triviality of every autohomeomorphism of ℕ*. Asks whether weak CH alone produces a nontrivial autohomeomorphism of N*.",
       "rank": 565,
       "id": "TBE-OP-0565"
     },
@@ -24515,7 +24515,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Dow), Question 1 Notes, p. 99",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 1 Notes, p. 99; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with a non-pseudocompact ccc Tychonoff space of weight below ℵ_ω without remote points. Open in Pearl (2003), New Classic Problems (Dow), Question 1 Notes, p. 99; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
       "rank": 762,
       "id": "TBE-OP-0762"
     },
@@ -25130,7 +25130,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 5(b), p. 571",
       "axioms_or_forcing_note": "Consistency question; without CH, [0, omega_2] is not a continuous image of omega*, motivating the Banach-space embedding test.",
-      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by C. Brech and P. Koszmider, On universal Banach spaces of density continuum, Israel J. Math. 190 (2012) 93-110, arXiv:1005.3530; full text audited; not yet formalised here. Formalization corrected on 2026-12-11 (issue #46). The consistency question includes the density bound for C([0,ω₂]).",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 ≥ ℵ₂ in which the stated Banach space embedding fails. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by C. Brech and P. Koszmider, On universal Banach spaces of density continuum, Israel J. Math. 190 (2012) 93-110, arXiv:1005.3530; full text audited; not yet formalised here. Formalization corrected on 2026-12-11 (issue #46). The consistency question includes the density bound for C([0,ω₂]).",
       "rank": 784,
       "id": "TBE-OP-0784"
     },
@@ -31439,7 +31439,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 12 (Dow), Question 4 (𝔰 = 𝔠 part), p. 126",
       "axioms_or_forcing_note": "Consistency problem complementary to b = c > aleph_1; under CH order omega_1 exists (Baskirov).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 12 (Dow), Question 4 (𝔰 = 𝔠 part), p. 126).",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔰 = 𝔠 > ℵ₁ and a compact Hausdorff sequential space of infinite sequential order. Surveyed in Open Problems in Topology II (Ch. 12 (Dow), Question 4 (𝔰 = 𝔠 part), p. 126).",
       "rank": 1010,
       "id": "TBE-OP-1010"
     },
@@ -31524,7 +31524,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C35, p. 17",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C35, p. 17; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with the nonexistence of the specified locally compact space. Open in Pearl (2003), Contributed Problems C35, p. 17; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
       "rank": 1013,
       "id": "TBE-OP-1013"
     },
@@ -31670,7 +31670,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems K6, p. 39",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems K6, p. 39; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent no) by K. Kunen, 'Locally Connected HL Compacta', arXiv:0808.2795 (2008), Theorem 1.1 (with Lemma 2.3 and Theorem 2.5); question attributed by Nyikos (1982) to M. E. Rudin, as stated in Kunen's introduction; full text audited; not yet formalised here.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a nonmetrizable compact, perfectly normal, locally connected Hausdorff space. Open in Pearl (2003), Contributed Problems K6, p. 39; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent no) by K. Kunen, 'Locally Connected HL Compacta', arXiv:0808.2795 (2008), Theorem 1.1 (with Lemma 2.3 and Theorem 2.5); question attributed by Nyikos (1982) to M. E. Rudin, as stated in Kunen's introduction; full text audited; not yet formalised here.",
       "rank": 1018,
       "id": "TBE-OP-1018"
     },
@@ -31751,7 +31751,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §1.6, p. 125",
       "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1} (open even under CH alone)",
-      "status_notes": "Open as of 2026. Diamond yields a nonseparable perfectly normal compactum, but whether 2^{aleph_0} < 2^{aleph_1} (or even CH) suffices remains open.",
+      "status_notes": "Equality of the two powers makes the premise false. A countermodel requires 2^ℵ₀ < 2^ℵ₁ together with separability of every perfectly normal compact Hausdorff space. Diamond yields a nonseparable perfectly normal compactum, but whether 2^{aleph_0} < 2^{aleph_1} (or even CH) suffices remains open.",
       "rank": 1021,
       "id": "TBE-OP-1021"
     },
@@ -35632,7 +35632,7 @@
       "source_id": "monk-1989-handbook-boolean-algebras-vol1",
       "locator": "Ch. 22 (Fremlin), Sec. 4.8(c)(i), p. 935",
       "axioms_or_forcing_note": "CH yields a Borel lifting (von Neumann / Maharam); Carlson-Frankiewicz-Zbierski proved consistency with c = aleph_2, leaving c >= aleph_3 open.",
-      "status_notes": "Famous surviving Borel lifting problem.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 ≥ ℵ₃ and a multiplicative Borel lifting on the unit interval.",
       "rank": 1160,
       "id": "TBE-OP-1160"
     },
@@ -39151,7 +39151,7 @@
       "source_id": "qagt-v29n2-p91-tall",
       "locator": "Problem 6.4, p. 9",
       "axioms_or_forcing_note": "Consistency with GCH (consistent with CH + 2^{aleph_1} > aleph_2 by Koszmider-Tall 2002)",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Failure of CH rules out GCH. The positive direction requires GCH together with the reflection assertion for Lindelöf P-spaces of size ℵ₂. Open as posed in QAGT; no general resolution known in ZFC.",
       "rank": 1285,
       "id": "TBE-OP-1285"
     },
@@ -41020,7 +41020,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Classic Problem V, p. 85",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Classic Problem V, p. 85; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a separable compact T₅ space that fails sequential compactness. Open in Pearl (2003), Classic Problem V, p. 85; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
       "rank": 1352,
       "id": "TBE-OP-1352"
     },
@@ -41129,7 +41129,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, §3.2 Problem 1, p. 126",
       "axioms_or_forcing_note": "Conditional on MA + not-CH (such spaces are separable under MA + not-CH)",
-      "status_notes": "Open as of 2026. Under MA + not-CH every compact ccc countably tight space is separable, but whether its cardinality is bounded by c remains open.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a compact Hausdorff ccc space of countable tightness and cardinality greater than 𝔠. Under MA + not-CH every compact ccc countably tight space is separable, but whether its cardinality is bounded by c remains open.",
       "rank": 1356,
       "id": "TBE-OP-1356"
     },
@@ -50175,7 +50175,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 70 (Soukup), Problem 2, p. 745",
       "axioms_or_forcing_note": "Conditional on GCH (known under GCH for delta < omega_2 and for delta = omega_2 when kappa != omega_1).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Failure of CH rules out GCH, so the implication holds. A countermodel requires GCH together with a failure of the asserted equality at some uncountable regular κ and some nonzero δ below κ⁺⁺.",
       "rank": 1679,
       "id": "TBE-OP-1679"
     },
@@ -50571,7 +50571,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 2, p. 103",
       "axioms_or_forcing_note": "Exists under CH; Velickovic showed a nontrivial (somewhere trivial) autohomeomorphism is consistent with MA + not-CH. Totally nontrivial under MA + not-CH remains open.",
-      "status_notes": "Still open in Hart-van Mill (2025), Problem 3. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by S. Shelah and J. Steprāns, 'Martin's Axiom is consistent with the existence of nowhere trivial automorphisms', Proc. Amer. Math. Soc. 130 (2002), no. 7, 2097-2106, DOI 10.1090/S0002-9939-01-06280-3, arXiv:math/0011166; full text audited; not yet formalised here.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with MA, the failure of CH and a totally nontrivial autohomeomorphism of ℕ*. Still open in Hart-van Mill (2025), Problem 3. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by S. Shelah and J. Steprāns, 'Martin's Axiom is consistent with the existence of nowhere trivial automorphisms', Proc. Amer. Math. Soc. 130 (2002), no. 7, 2097-2106, DOI 10.1090/S0002-9939-01-06280-3, arXiv:math/0011166; full text audited; not yet formalised here.",
       "rank": 1693,
       "id": "TBE-OP-1693"
     },
@@ -51597,7 +51597,7 @@
       "source_id": "ongay-valverde-2021-kens-colorful-questions",
       "locator": "Conjecture 4.7",
       "axioms_or_forcing_note": "Consistency question for uncountable-color / size-aleph_2 homogeneous sets.",
-      "status_notes": "Open in Ongay-Valverde (2021). Lean statement corrected 2026-12-09 (reported in issue #46): SOCA(aleph_2) was encoded in the open-graph form (a homogeneous set of size aleph_2 in the open colour or a cover by aleph_1 free sets); it now follows Ongay-Valverde's Definition 4.1: every separable metric space of size at least aleph_2 with an open coloring has a subset of size at least aleph_2 homogeneous in one of the two colours. As before, the consistency question is stated as the plain proposition. Lean statement corrected on 2026-12-09: conjoined aleph_2 <= c so SOCA(aleph_2) is not vacuously satisfied under CH.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 ≥ ℵ₂ and the stated open coloring property. Open in Ongay-Valverde (2021). Lean statement corrected 2026-12-09 (reported in issue #46): SOCA(aleph_2) was encoded in the open-graph form (a homogeneous set of size aleph_2 in the open colour or a cover by aleph_1 free sets); it now follows Ongay-Valverde's Definition 4.1: every separable metric space of size at least aleph_2 with an open coloring has a subset of size at least aleph_2 homogeneous in one of the two colours. As before, the consistency question is stated as the plain proposition. Lean statement corrected on 2026-12-09: conjoined aleph_2 <= c so SOCA(aleph_2) is not vacuously satisfied under CH.",
       "rank": 1729,
       "id": "TBE-OP-1729"
     },
@@ -51708,7 +51708,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 6, Question 46, p. 14",
       "axioms_or_forcing_note": "Under CH, N* has weight aleph_1 and maps onto all compacta of weight <= aleph_1. In the aleph_2-Cohen model no universal compactum of weight aleph_1 exists. Open whether one can exist with not-CH.",
-      "status_notes": "Open in 2025 (Hart-van Mill Question 46).",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ and the required universal compactum of weight ℵ₁. Open in 2025 (Hart-van Mill Question 46).",
       "rank": 1733,
       "id": "TBE-OP-1733"
     },
@@ -52266,7 +52266,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Conjecture 4, p. 81",
       "axioms_or_forcing_note": "Conditional on CH; partially supported by Zapletal's consistency result.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 4, p. 81).",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with a failure of the proposed description of the spectrum. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 4, p. 81).",
       "rank": 1753,
       "id": "TBE-OP-1753"
     },
@@ -61990,7 +61990,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 6, p. 275",
       "axioms_or_forcing_note": "Conditional on GCH; singular-cardinal Kurepa tree problem with deep connections to PCF theory and large cardinals.",
-      "status_notes": "Open as of 2026. Lean statement and prose corrected on 2026-12-09: replaced the aleph_omega-Kurepa tree encoding (trivially provable in ZFC via Konig's theorem without GCH) with Todorcevic's actual KH_{aleph_omega} subset-family definition from Handbook Ch. 6, §8, p. 282.",
+      "status_notes": "Failure of CH rules out GCH, so the implication holds. A countermodel requires GCH together with the failure of the stated Kurepa hypothesis at ℵ_ω. Lean statement and prose corrected on 2026-12-09: replaced the aleph_omega-Kurepa tree encoding (trivially provable in ZFC via Konig's theorem without GCH) with Todorcevic's actual KH_{aleph_omega} subset-family definition from Handbook Ch. 6, §8, p. 282.",
       "rank": 2100,
       "id": "TBE-OP-2100"
     },
@@ -62048,7 +62048,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 70 (Soukup), Problem 5, p. 745",
       "axioms_or_forcing_note": "Conditional on c = aleph_2 and <omega>_{omega_2} in C_omega(omega_2) (consistently holds via a universal LCS space).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "CH rules out 𝔠 = ℵ₂. A countermodel must have 𝔠 = ℵ₂ and realize the specified constant sequence while omitting one of the proposed sequences.",
       "rank": 2102,
       "id": "TBE-OP-2102"
     },
@@ -62078,7 +62078,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 70 (Soukup), Problem 1, p. 744",
       "axioms_or_forcing_note": "Consistency with GCH (Martinez and Soukup forced C_kappa(delta) = D_kappa(delta) for each individual delta < kappa^{++}, using posets depending on delta; simultaneous consistency across all delta < kappa^{++} remained open).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Failure of CH rules out GCH. The positive direction requires GCH together with the stated equalities for all the indicated cardinals and ordinals in a single model.",
       "rank": 2103,
       "id": "TBE-OP-2103"
     },
@@ -62273,7 +62273,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 9, p. 402",
       "axioms_or_forcing_note": "Conditional on MA + not CH; related to Lane/Gruenhage/Balogh work on locally compact perfectly normal spaces.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a perfectly normal locally compact Hausdorff space that fails subparacompactness.",
       "rank": 2110,
       "id": "TBE-OP-2110"
     },
@@ -62473,7 +62473,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question A2, p. 23",
       "axioms_or_forcing_note": "Tall (1988) established consistency for spaces of size <= aleph_1; Devlin and Shelah (1979) refuted it in a GCH model. Consistency for all normal Moore spaces is open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Failure of CH rules out GCH. The positive direction requires GCH together with para-Lindelöfness of every normal Moore space.",
       "rank": 2117,
       "id": "TBE-OP-2117"
     },
@@ -63171,7 +63171,7 @@
       "logical_type": "Type C (Consistency)",
       "importance_score": 82,
       "tier": "B",
-      "statement_prose": "Is it consistent with not-CH that N* admits a universal autohomeomorphism realizing every autohomeomorphism of every closed subspace via an embedding? (Independent of ZFC: true under CH, false under PFA.)",
+      "statement_prose": "Is it consistent with not-CH that N* admits a universal autohomeomorphism realizing every autohomeomorphism of every closed subspace via an embedding?",
       "standing_assumptions": [
         "ZFC; N* = beta N \\ N."
       ],
@@ -63181,7 +63181,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 2, Problem 12, p. 4",
       "axioms_or_forcing_note": "Hart and van Mill proved a universal autohomeomorphism exists under CH and no trivial autohomeomorphism is universal (so none exists under PFA); open beyond CH.",
-      "status_notes": "Exists under CH; fails under PFA since no trivial autohomeomorphism is universal. Open in weaker models of not-CH (Hart-van Mill Problem 12).",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ and a universal autohomeomorphism of ℕ*. Exists under CH; fails under PFA since no trivial autohomeomorphism is universal. Open in weaker models of not-CH (Hart-van Mill Problem 12).",
       "rank": 2142,
       "id": "TBE-OP-2142"
     },
@@ -63346,7 +63346,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 7, Question 60, p. 19",
       "axioms_or_forcing_note": "Every unbounded RF-chain has cardinality c or c+; under CH a chain of length c exists. Open in ZFC when CH fails.",
-      "status_notes": "Open in 2025 (Hart-van Mill Question 60; 1990 Question 72). Lean statement corrected on 2026-12-09: required distinct elements of the RF-chain C to be pairwise non-RF-equivalent (strict chain of RF-types). Lean statement corrected 2026-12-18 (reported in issue #46): the statement asked only for an unbounded strict chain of cardinality c, while unbounded chains always have cardinality c or c+ (as reported); it now asks for a strictly RF-increasing sequence of order type c with no RF upper bound. Locator corrected 2026-12-18 (reported in issue #46 from the printed paper): the section number was wrong; the page was right.",
+      "status_notes": "CH makes the premise false. A countermodel must have 𝔠 > ℵ₁ and no unbounded Rudin–Frolík chain of the stated order type. Open in 2025 (Hart-van Mill Question 60; 1990 Question 72). Lean statement corrected on 2026-12-09: required distinct elements of the RF-chain C to be pairwise non-RF-equivalent (strict chain of RF-types). Lean statement corrected 2026-12-18 (reported in issue #46): the statement asked only for an unbounded strict chain of cardinality c, while unbounded chains always have cardinality c or c+ (as reported); it now asks for a strictly RF-increasing sequence of order type c with no RF upper bound. Locator corrected 2026-12-18 (reported in issue #46 from the printed paper): the section number was wrong; the page was right.",
       "rank": 2148,
       "id": "TBE-OP-2148"
     },
@@ -63824,7 +63824,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Ch. 15, pp. 63-67",
       "axioms_or_forcing_note": "Miller's classic question on the Borel orders of subspaces of R in the random real model.",
-      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X). Further defect reported in issue #46, not settled here: in the model obtained by adding random reals to a model of CH one has cov(N) = c and non(N) = aleph_1, so the constellation cov(N) = aleph_1, non(N) = c stated here is not that of the random model. The issue also reports that Miller (Ch. 15) shows a Luzin set of the ground model to have exact Borel order 3 in the random extension, which would answer the random-model question. Miller's text was not checked here, so the statement is left unchanged.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with the stated cardinal characteristics and a separable metrizable space of exact Borel order three. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X). Further defect reported in issue #46, not settled here: in the model obtained by adding random reals to a model of CH one has cov(N) = c and non(N) = aleph_1, so the constellation cov(N) = aleph_1, non(N) = c stated here is not that of the random model. The issue also reports that Miller (Ch. 15) shows a Luzin set of the ground model to have exact Borel order 3 in the random extension, which would answer the random-model question. Miller's text was not checked here, so the statement is left unchanged.",
       "rank": 2166,
       "id": "TBE-OP-2166"
     },
@@ -64020,7 +64020,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 12.3, Sec. 12, p. 19 (also pearl-2007-open-problems-ii, Ch. 9, Problem 12.3, p. 105)",
       "axioms_or_forcing_note": "Consistency over ZFC (Bartoszyński–Judah); in Cohen models cov(M) = ℵ₁ gives ℵ₁-Luzin sets, while c-Luzin sets usually arise when cov(M) = c.",
-      "status_notes": "Open consistency problem; Pearl 2007 notes the specific test case c = ℵ_{ω₁}.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with cov(ℳ) = ℵ₁ < 𝔠 and a 𝔠-Luzin set. Open consistency problem; Pearl 2007 notes the specific test case c = ℵ_{ω₁}.",
       "rank": 2173,
       "id": "TBE-OP-2173"
     },
@@ -64297,7 +64297,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 12 (Dow, Sequential order), Question 3, p. 126",
       "axioms_or_forcing_note": "Consistent with CH (Baskirov 1974); consistency with not-CH is asked.",
-      "status_notes": "Open in Dow's OPIT II Ch. 12; explores whether CH is essential to reach sequential order omega_1. Lean statement corrected on 2026-12-09: changed implication ¬CH → E to conjunction ¬CH ∧ E per Type C convention.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ and a compact Hausdorff sequential space of sequential order ω₁. Open in Dow's OPIT II Ch. 12; explores whether CH is essential to reach sequential order omega_1. Lean statement corrected on 2026-12-09: changed implication ¬CH → E to conjunction ¬CH ∧ E per Type C convention.",
       "rank": 2183,
       "id": "TBE-OP-2183"
     },
@@ -74509,7 +74509,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 14, Problem 4.19, p. 643",
       "axioms_or_forcing_note": "Consistency question; linked to PFA and non-metrizable manifold classification.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ in which the manifold dichotomy holds.",
       "rank": 2549,
       "id": "TBE-OP-2549"
     },
@@ -74829,7 +74829,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8 (Nyikos), Problem 14, p. 155",
       "axioms_or_forcing_note": "Holds under CH; a yes answer gives a separable countably compact noncompact 2-manifold whenever b = aleph_1 (via Nyikos Example 6.7). Open.",
-      "status_notes": "Open conditional problem. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
+      "status_notes": "The premise fails when 𝔟 differs from ℵ₁. A countermodel requires 𝔟 = ℵ₁ without the indicated tight gap. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
       "rank": 2560,
       "id": "TBE-OP-2560"
     },
@@ -74858,7 +74858,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), §8, remark after Theorem 8.1, p. 176",
       "axioms_or_forcing_note": "Knight (1989) proved consistency of a Delta-set that is not a Q-set; consistency together with 2^{aleph_0} < 2^{aleph_1} is open and tests whether CH can be weakened in Fleissner's (1978) theorem.",
-      "status_notes": "Open consistency question.",
+      "status_notes": "Equality of the two powers refutes the conjunction. The positive direction requires 2^ℵ₀ < 2^ℵ₁ together with a Δ-set of reals that is not a Q-set.",
       "rank": 2561,
       "id": "TBE-OP-2561"
     },
@@ -85681,7 +85681,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §13, p. 49",
       "axioms_or_forcing_note": "Under GCH, compact Hausdorff spaces can omit ℵ_1 and cardinals of countable cofinality, and cannot omit both κ^+ and κ^{++} (Juhász 1977); whether ℵ_2 alone can be omitted under GCH is open.",
-      "status_notes": "Open under GCH.",
+      "status_notes": "Failure of CH rules out GCH, so the implication holds. A countermodel requires GCH together with a closed subset of size ℵ₂ in every compact Hausdorff space larger than ℵ₂.",
       "rank": 2946,
       "id": "TBE-OP-2946"
     },
@@ -85928,7 +85928,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, §3.2 Problem 2, p. 126",
       "axioms_or_forcing_note": "Conditional on MA + not-CH (Szentmiklossy proved the compact case)",
-      "status_notes": "Open as of 2026. Compact case was settled by Szentmiklossy under MA + not-CH, whereas the countably compact case remains open.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a countably compact hereditarily separable regular T₁ space of cardinality greater than 𝔠. Compact case was settled by Szentmiklossy under MA + not-CH, whereas the countably compact case remains open.",
       "rank": 2955,
       "id": "TBE-OP-2955"
     },
@@ -86363,7 +86363,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 1, p. 40",
       "axioms_or_forcing_note": "Under V = L normal spaces of character <= aleph_1 are CWH; whether CH forces a normal non-CWH space of character aleph_2 is open.",
-      "status_notes": "Open conditional problem on minimum character of normal non-CWH spaces. Page number corrected 2026-12-18 from p. 38 to p. 40 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with the nonexistence of a normal T₁ space of character ℵ₂ that fails collectionwise Hausdorffness. Open conditional problem on minimum character of normal non-CWH spaces. Page number corrected 2026-12-18 from p. 38 to p. 40 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 2970,
       "id": "TBE-OP-2970"
     },
@@ -86477,7 +86477,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 2, p. 38",
       "axioms_or_forcing_note": "PMEA / Cohen-real arguments force normal spaces of character < c to be CWH; whether not-CH forces a normal non-CWH space of character c is open.",
-      "status_notes": "Open conditional problem.",
+      "status_notes": "CH makes the premise false. A countermodel requires failure of CH and the nonexistence of the specified normal space of character 𝔠.",
       "rank": 2974,
       "id": "TBE-OP-2974"
     },
@@ -86893,7 +86893,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 11.2, p. 631",
       "axioms_or_forcing_note": "Consistency question over ZFC.",
-      "status_notes": "Asks whether the minimal extension cardinal a^+(aleph_1) can be forced to equal aleph_1 while c > aleph_1.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ in which every almost disjoint family of size ℵ₁ has the stated extension. Asks whether the minimal extension cardinal a^+(aleph_1) can be forced to equal aleph_1 while c > aleph_1.",
       "rank": 2989,
       "id": "TBE-OP-2989"
     },
@@ -86948,7 +86948,7 @@
       "source_id": "ongay-valverde-2021-kens-colorful-questions",
       "locator": "Question 2.7",
       "axioms_or_forcing_note": "Consistency question separating fragments of SOCA.",
-      "status_notes": "Open in Ongay-Valverde (2021). Lean statement corrected 2026-12-09 (reported in issue #46): SOCA and its dense/clopen restrictions were encoded as open graph dichotomies (OCA[T]) rather than the Abraham-Rubin-Shelah semi-open coloring axiom used by Ongay-Valverde; they now use the semi-open form (an uncountable set homogeneous in one of the two colours).",
+      "status_notes": "OCA implies SOCA, ruling out the conjunction. The other direction requires clopen SOCA together with the failure of SOCA. Open in Ongay-Valverde (2021). Lean statement corrected 2026-12-09 (reported in issue #46): SOCA and its dense/clopen restrictions were encoded as open graph dichotomies (OCA[T]) rather than the Abraham-Rubin-Shelah semi-open coloring axiom used by Ongay-Valverde; they now use the semi-open form (an uncountable set homogeneous in one of the two colours).",
       "rank": 2991,
       "id": "TBE-OP-2991"
     },
@@ -86975,7 +86975,7 @@
       "source_id": "ongay-valverde-2021-kens-colorful-questions",
       "locator": "Question 2.6",
       "axioms_or_forcing_note": "Consistency question separating fragments of SOCA.",
-      "status_notes": "Open in Ongay-Valverde (2021). Lean statement corrected 2026-12-09 (reported in issue #46): SOCA and its dense/clopen restrictions were encoded as open graph dichotomies (OCA[T]) rather than the Abraham-Rubin-Shelah semi-open coloring axiom used by Ongay-Valverde; they now use the semi-open form (an uncountable set homogeneous in one of the two colours).",
+      "status_notes": "OCA implies SOCA, ruling out the conjunction. The other direction requires dense SOCA together with the failure of SOCA. Open in Ongay-Valverde (2021). Lean statement corrected 2026-12-09 (reported in issue #46): SOCA and its dense/clopen restrictions were encoded as open graph dichotomies (OCA[T]) rather than the Abraham-Rubin-Shelah semi-open coloring axiom used by Ongay-Valverde; they now use the semi-open form (an uncountable set homogeneous in one of the two colours).",
       "rank": 2992,
       "id": "TBE-OP-2992"
     },
@@ -88276,7 +88276,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 18 (Hart, Efimov's problem), Question 2, p. 174",
       "axioms_or_forcing_note": "Weakening of Efimov's problem under MA + not-CH (mapping onto I^c is equivalent to containing beta N).",
-      "status_notes": "Open weakening of Question 1 in Hart's OPIT II Ch. 18.",
+      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with an infinite compact Hausdorff space without nontrivial convergent sequences that admits no continuous surjection onto the cube [0,1]^ω₁. Open weakening of Question 1 in Hart's OPIT II Ch. 18.",
       "rank": 3039,
       "id": "TBE-OP-3039"
     },
@@ -89008,7 +89008,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 10, p. 12",
       "axioms_or_forcing_note": "Consistency problem parallel to Jones's lemma for property (a).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 10, p. 12).",
+      "status_notes": "Equality of the two powers refutes the conjunction. The positive direction requires 2^ℵ₀ < 2^ℵ₁ together with a first-countable ccc Tychonoff (a)-space with an uncountable closed discrete subspace. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 10, p. 12).",
       "rank": 3065,
       "id": "TBE-OP-3065"
     },
@@ -98437,7 +98437,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 6(a), p. 723",
       "axioms_or_forcing_note": "Conditional on CH; related to Tall's reflection questions for collectionwise normality.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with a normal T₁ space of character below 2^𝔠 that is ℵ₁-collectionwise normal but fails collectionwise normality.",
       "rank": 3405,
       "id": "TBE-OP-3405"
     },
@@ -98947,7 +98947,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 24 (Nyikos), Problem 3, p. 211",
       "axioms_or_forcing_note": "Consistency question (all three assertions are known consequences of Axiom Omega)",
-      "status_notes": "Open as of 2026. Tests whether the known consequences of Axiom Omega can be realized simultaneously in a forcing model. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by D. Chodounsky, A. Dow, K. P. Hart, H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', Topology Appl. 213 (2016) 230-237, arXiv:1307.3930 (v2), Section 3 (p. 4-5) and Theorem 4.2 (p. 6-7), which is Theorem 4.5.1 of D. Chodounsky; full text audited; not yet formalised here.",
+      "status_notes": "A model with 𝔡 ≠ ℵ₁ refutes the conjunction. The positive direction requires 𝔡 = ℵ₁, a strong Q-sequence and the stated oval in a single model. Tests whether the known consequences of Axiom Omega can be realized simultaneously in a forcing model. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by D. Chodounsky, A. Dow, K. P. Hart, H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', Topology Appl. 213 (2016) 230-237, arXiv:1307.3930 (v2), Section 3 (p. 4-5) and Theorem 4.2 (p. 6-7), which is Theorem 4.5.1 of D. Chodounsky; full text audited; not yet formalised here.",
       "rank": 3423,
       "id": "TBE-OP-3423"
     },
@@ -103256,7 +103256,7 @@
       "source_id": "monk-1989-handbook-boolean-algebras-vol1",
       "locator": "Ch. 22 (Fremlin), Sec. 4.8(c)(iii), p. 935",
       "axioms_or_forcing_note": "Asked specifically for random-real extensions over a CH ground model.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔡 = ℵ₁ < cov(𝒩) = 𝔠 and the stated Borel lifting.",
       "rank": 3578,
       "id": "TBE-OP-3578"
     },
@@ -105768,7 +105768,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 6, p. 269",
       "axioms_or_forcing_note": "Conditional on GCH; compares rigidity of higher Aronszajn trees under GCH.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Failure of CH rules out GCH, so the implication holds. A countermodel requires GCH together with the nonexistence of the specified pair of trees.",
       "rank": 3669,
       "id": "TBE-OP-3669"
     },
@@ -105823,7 +105823,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 6(b), p. 723",
       "axioms_or_forcing_note": "Conditional on CH; probes the minimum character of normal non-cwH P-spaces under CH.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with the nonexistence of a normal T₁ P-space of character ℵ₂ that fails collectionwise Hausdorffness.",
       "rank": 3671,
       "id": "TBE-OP-3671"
     },
@@ -105937,7 +105937,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8 (Nyikos), Problem 10, pp. 148-149",
       "axioms_or_forcing_note": "Refuted by PFA (Baumgartner 1984 showed PFA rules out (omega_1, omega_2*)-gaps); consistency with t = aleph_2 is open and yields new models for Nyikos's title problem.",
-      "status_notes": "Open consistency question. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔱 = ℵ₂ and the extension property for every ascending sequence in the question. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
       "rank": 3675,
       "id": "TBE-OP-3675"
     },
@@ -106227,7 +106227,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 106, p. 66",
       "axioms_or_forcing_note": "Holds under diamond (Ostaszewski 1976) and from a Souslin line (Rudin 1972); a yes under CH would construct an Ostaszewski space from CH (Nyikos Problem 4). Open.",
-      "status_notes": "Combinatorial equivalent behind CH -> Ostaszewski space; open. As printed (reported in issue #46, not checked here against the source) the conditions allow SMALL to be empty, and then SMALL empty with LARGE all countably infinite subsets satisfies them, so the statement is provable. The version with SMALL nonempty is the follow-up TBE-OP-11265.",
+      "status_notes": "The printed conditions allow SMALL to be empty. Taking LARGE to consist of all countably infinite subsets then works in ZFC, as observed in issue #46. TBE-OP-11265 asks for a nonempty SMALL family.",
       "rank": 3685,
       "id": "TBE-OP-3685"
     },
@@ -106254,7 +106254,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 106, p. 66 (follow-up to TBE-OP-3685)",
       "axioms_or_forcing_note": "Holds under diamond (Ostaszewski 1976) and from a Souslin line (Rudin 1972); a yes under CH would construct an Ostaszewski space from CH (Nyikos Problem 4). Open.",
-      "status_notes": "Follow-up to TBE-OP-3685, whose printed conditions are satisfied trivially when SMALL is empty. With SMALL nonempty, condition (i) makes every member of LARGE contain a member of SMALL, which is the Ostaszewski-type requirement. Open.",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with the nonexistence of the required families with SMALL nonempty. Follow-up to TBE-OP-3685, whose printed conditions are satisfied trivially when SMALL is empty. With SMALL nonempty, condition (i) makes every member of LARGE contain a member of SMALL, which is the Ostaszewski-type requirement. Open.",
       "follow_up_to": "TBE-OP-3685",
       "rank": 11218,
       "lean_line": 955
@@ -107426,7 +107426,7 @@
       "source_id": "qagt-v32n1-p1-martinez",
       "locator": "Question 6, p. 4",
       "axioms_or_forcing_note": "Consistency with not-CH. Martinez proved that GMA + CH + 2^{omega_1} > omega_2 implies every omega_1-Lindelof P-space of size omega_2 is D, using CH crucially.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ in which every ℵ₁-Lindelöf T₁ P-space of size ℵ₂ is a D-space.",
       "rank": 3726,
       "id": "TBE-OP-3726"
     },
@@ -116578,7 +116578,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §13, p. 49",
       "axioms_or_forcing_note": "Generalizes the ℵ_2 omitting problem under GCH to all cardinals κ > ℵ_1 with uncountable cofinality.",
-      "status_notes": "Open under GCH.",
+      "status_notes": "Failure of CH rules out GCH, so the implication holds. A countermodel requires GCH together with a compact Hausdorff space omitting at least one of the specified cardinalities among its closed subsets.",
       "rank": 4053,
       "id": "TBE-OP-4059"
     },
@@ -117091,7 +117091,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 71, p. 58",
       "axioms_or_forcing_note": "Unlike BA^+, no monotonicity in the cardinal parameter is known for BA(R^n, kappa).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "CH leaves no pair of cardinals in the required range. A countermodel must have ℵ₁ ≤ κ < μ ≤ 𝔠 with the property at μ and its failure at κ. Open in ZFC.",
       "rank": 4071,
       "id": "TBE-OP-4077"
     },
@@ -117121,7 +117121,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 10, p. 40",
       "axioms_or_forcing_note": "Open under CH (holds under GCH by Tall 1976c).",
-      "status_notes": "Open conditional problem.",
+      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with a normal first-countable T₁ space that fails weak ℵ₂-collectionwise Hausdorffness.",
       "rank": 4072,
       "id": "TBE-OP-4078"
     },
@@ -121810,7 +121810,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2 (Juhász), §4 (*), p. 84 (follow-up to TBE-OP-4245)",
       "axioms_or_forcing_note": "Consistency question. Without CH and 2^{ℵ_1} > ℵ_2 the dichotomy is consistent for trivial reasons (for instance under GCH). Its status after Juhász's survey has not been checked here.",
-      "status_notes": "Follow-up to TBE-OP-4245, adding the cardinal arithmetic under which the dichotomy is not trivially decided (reported in issue #46).",
+      "status_notes": "Failure of CH refutes the first conjunct. The positive direction requires CH, 2^ℵ₁ > ℵ₂ and the cardinality dichotomy to hold together. Follow-up to TBE-OP-4245, adding the cardinal arithmetic under which the dichotomy is not trivially decided (reported in issue #46).",
       "follow_up_to": "TBE-OP-4245",
       "rank": 11221,
       "lean_line": 220
@@ -122180,7 +122180,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 3, p. 38",
       "axioms_or_forcing_note": "Steprans (1982) and Jech-Prikry (1984) proved yes if 2^{aleph_0} < aleph_{omega_1} or under the covering lemma over L; general case is open.",
-      "status_notes": "Arises from lowering the character of Bing's space (Watson 1988a); open.",
+      "status_notes": "Equality of the two powers makes the premise false. A countermodel requires 2^ℵ₀ < 2^ℵ₁ together with a generating family of size less than 2^ℵ₁. Arises from lowering the character of Bing's space (Watson 1988a); open.",
       "rank": 4252,
       "id": "TBE-OP-4258"
     },
@@ -123123,7 +123123,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 12 (Dow, Sequential order), Question 4, p. 126",
       "axioms_or_forcing_note": "Asked under b = c > aleph_1 (or s = c > aleph_1).",
-      "status_notes": "Open. Dow constructed order-4 examples under combinatorial assumptions, but reaching infinite order under b = c > aleph_1 remains open. Lean statement corrected on 2026-12-09: changed implication (b = c > aleph_1) → E to conjunction per Type C convention.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔟 = 𝔠 > ℵ₁ and a compact Hausdorff sequential space of infinite sequential order. Dow constructed order-4 examples under combinatorial assumptions, but reaching infinite order under b = c > aleph_1 remains open. Lean statement corrected on 2026-12-09: changed implication (b = c > aleph_1) → E to conjunction per Type C convention.",
       "rank": 4286,
       "id": "TBE-OP-4292"
     },
@@ -131825,7 +131825,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 4, p. 38",
       "axioms_or_forcing_note": "Refuted by MA(aleph_1); adding aleph_omega Cohen reals gives a generator of size aleph_omega < c. Consistency with aleph_2 < aleph_3 is open.",
-      "status_notes": "Open consistency question.",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 2^ℵ₀ = 2^ℵ₁ = ℵ₃ and a generating family of size ℵ₂.",
       "rank": 4597,
       "id": "TBE-OP-4620"
     },
@@ -134485,7 +134485,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question D5, p. 27",
       "axioms_or_forcing_note": "Related to Laver's dominating family question D7; open in ZFC.",
-      "status_notes": "Open conditional implication.",
+      "status_notes": "Equality of the two powers makes the premise false. A countermodel requires 2^ℵ₀ < 2^ℵ₁ together with a closed discrete set satisfying the stated witness bound but failing separation.",
       "rank": 4692,
       "id": "TBE-OP-4717"
     },
@@ -135396,7 +135396,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 9, p. 11",
       "axioms_or_forcing_note": "Consistent counterexamples relate to cardinal arithmetic (2^aleph_0 < 2^aleph_1 vs MA + not CH); open in ZFC.",
-      "status_notes": "Open. Without the 2^{ℵ₀} < 2^{ℵ₁} hypothesis of Question 9, the unconstrained existence statement holds under MA(ℵ₁) and fails under CH (see Solutions/TbeOp4756.lean); Gomes da Silva (Comment. Math. Univ. Carolin. 52 (2011), Question 5.2) restates the source question with 2^{ℵ₀} < 2^{ℵ₁} as open.",
+      "status_notes": "Equality of the two powers refutes the conjunction. The positive direction requires 2^ℵ₀ < 2^ℵ₁ together with a separable Tychonoff (a)-space with an uncountable closed discrete subspace. Without the 2^{ℵ₀} < 2^{ℵ₁} hypothesis of Question 9, the unconstrained existence statement holds under MA(ℵ₁) and fails under CH (see Solutions/TbeOp4756.lean); Gomes da Silva (Comment. Math. Univ. Carolin. 52 (2011), Question 5.2) restates the source question with 2^{ℵ₀} < 2^{ℵ₁} as open.",
       "rank": 4725,
       "id": "TBE-OP-4756"
     },
@@ -136928,7 +136928,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3G (Tall), Question G5, p. 31",
       "axioms_or_forcing_note": "Tests how chain-condition calibers propagate across singular cardinals under GCH.",
-      "status_notes": "Open. Formalization corrected on 2026-12-11 (issue #46). The proposition requires GCH together with the precaliber implication.",
+      "status_notes": "Failure of CH rules out GCH. The positive direction requires GCH together with the stated precaliber implication for all Hausdorff spaces. Formalization corrected on 2026-12-11 (issue #46). The proposition requires GCH together with the precaliber implication.",
       "rank": 4779,
       "id": "TBE-OP-4810"
     },
