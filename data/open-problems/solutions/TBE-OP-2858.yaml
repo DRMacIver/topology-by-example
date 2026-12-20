@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2858
+resolution: equivalent
+equivalent_to: TBE-OP-2430
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntegerPowerReflection.continuum_iff
+points: 60
+notes: >-
+  A failure of real factorization reflects to a subgroup projected onto at most aleph-one coordinates.
+  A transfinite sequence of countable sets retains failures on earlier coordinates and supplies
+  coordinates for continuity at all retained points. Conversely a second-countable factor has
+  countable coordinate control. Both sides of TBE-OP-2430 remain open.
