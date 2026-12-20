@@ -3367,6 +3367,7 @@ public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairFanKannan
 public import TopologyByExample.Theorems.PairFanUltrafilter
 public import TopologyByExample.Theorems.PairLoops
+public import TopologyByExample.Theorems.PairPointed
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParaLindelofShrinking

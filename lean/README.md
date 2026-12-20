@@ -3072,3 +3072,8 @@ the point added by an ultrafilter.
 `Theorems/PairAlphaGroupable` proves that every ω-cover of a Polish
 space has a groupable ω-subcover by bounding successive hits on Baire
 space.
+
+`Theorems/PairPointed` places pointed contractions between hereditary
+connectedness and local contractibility in the sense of LC. It also
+proves a transfer theorem for local simple connectivity and gives a
+counterexample using the open extension of the descending circles.
