@@ -1206,6 +1206,7 @@ public import TopologyByExample.Theorems.DispersionLightDimension
 public import TopologyByExample.Theorems.DispersionLightFactor
 public import TopologyByExample.Theorems.DispersionLightHomology
 public import TopologyByExample.Theorems.DispersionLightHomotopy
+public import TopologyByExample.Theorems.FiniteDimensionLight
 public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection
