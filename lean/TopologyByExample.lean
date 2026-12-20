@@ -1864,6 +1864,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidBaireMillerSet
 public import TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Spaces.RigidBranch
+public import TopologyByExample.Spaces.RigidBranchLine
 public import TopologyByExample.Spaces.RigidBranches
 public import TopologyByExample.Spaces.RigidCW
 public import TopologyByExample.Spaces.RigidCWComponent

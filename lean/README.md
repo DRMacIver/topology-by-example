@@ -3077,3 +3077,6 @@ space.
 connectedness and local contractibility in the sense of LC. It also
 proves a transfer theorem for local simple connectivity and gives a
 counterexample using the open extension of the descending circles.
+
+`Spaces/RigidBranchLine` gives a rigid locally 1-Euclidean space using
+a branching multiplicity that records the history at each rational.
