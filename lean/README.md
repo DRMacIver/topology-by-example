@@ -3063,3 +3063,8 @@ applies the result to both of Nyikos's questions.
 `Theorems/PairAlternativeAlpha` separates α₄ from α₃ given two
 orthogonal families with finite traces. `Spaces/PairAlphaSlice` supplies
 the families in ZFC using two labels of a maximal almost-disjoint family.
+
+`Theorems/PairFanKannan` separates countability of the endomorphism
+monoid from countable fan tightness. `Theorems/PairFanUltrafilter`
+proves the failure of the Pytkeev and Reznichenko properties at
+the point added by an ultrafilter.

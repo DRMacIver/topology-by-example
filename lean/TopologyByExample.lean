@@ -3363,6 +3363,8 @@ public import TopologyByExample.Theorems.PLimitClosure
 public import TopologyByExample.Theorems.PSpaceParacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PairDensity
+public import TopologyByExample.Theorems.PairFanKannan
+public import TopologyByExample.Theorems.PairFanUltrafilter
 public import TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
