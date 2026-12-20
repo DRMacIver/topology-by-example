@@ -2911,6 +2911,14 @@
     Consistently, every compact space whose square is hereditarily normal is
     metrizable (Corollary 6.6, from SA_ω₁ followed by forcing with a coherent
     Souslin tree).
+- id: goldstern-judah-shelah-1993-strong-measure-zero
+  kind: reference
+  authors: [Martin Goldstern, Haim Judah, Saharon Shelah]
+  title: Strong measure zero sets without Cohen reals
+  year: 1993
+  publisher: The Journal of Symbolic Logic 58, 1323–1341
+  doi: 10.2307/2275146
+  url: https://shelah.logic.at/files/95913/438.pdf
 - id: blass-shelah-1987-simple-p-points-rk-directed
   kind: reference
   authors: [Andreas Blass, Saharon Shelah]
