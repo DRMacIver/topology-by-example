@@ -44,6 +44,7 @@ abbrev Far := Realize graph {0, 3}
 /-- Mark both branch vertices. -/
 abbrev Central := Realize graph {0, 1}
 
+/-- Incidence is decidable by comparing the vertex with the two explicit endpoints. -/
 local instance (e : graph.E) (v : graph.V) : Decidable (Incident graph e v) := by
   unfold Incident
   infer_instance

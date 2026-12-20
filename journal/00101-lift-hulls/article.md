@@ -67,4 +67,3 @@ The article also varies the Baire property independently of
 compactness. It answers the four $T_1$ questions TBE-OP-6162 through
 TBE-OP-6165 from Topology by Example’s study of non-Hausdorff domain
 theory and gives the corresponding examples with weaker separation.
-
