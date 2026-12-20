@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3030
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OBoundedSquareCH.not_scheepers_of_ch
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Under CH the subgroup from TBE-OP-2447 is o-bounded and its square fails
+  o-boundedness. Scheepers bounds would cover each pair of points simultaneously
+  and give o-boundedness of the square. Consistency of coincidence remains open.
+points: 30

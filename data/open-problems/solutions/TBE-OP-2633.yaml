@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2633
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiStarDiagonal.noExample
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH every MAD family has size continuum. In that size label the added points by sequences
+  of finite selections with uncountably many copies of each label. Shrinking their neighborhoods
+  defeats every selection. The consistency of the requested star-Menger example remains open.

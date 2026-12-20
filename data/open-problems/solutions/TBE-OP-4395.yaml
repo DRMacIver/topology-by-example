@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4395
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BinaryOrdinalJumps.disproved
+points: 60
+notes: >-
+  The ordinal example [0,ω₁] suggested in issue 46 works. A binary continuous function
+  is determined by its initial value and finitely many jumps. Requiring each centre's
+  jumps to persist gives a point-finite open refinement on every subspace. The initial
+  segment indicators preclude Lindelöfness by the library result used in TBE-OP-3196.
+  This answers the catalogue statement. A possible missing source hypothesis is unverified.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0413
+resolution: equivalent
+equivalent_to: TBE-OP-0282
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaNatHomogeneousFactor.iff_stoneCech
+points: 180
+notes: >-
+  The homeomorphism from the ultrafilter model of βℕ to StoneCech ℕ induces
+  a homeomorphism of the two products with any fixed compact Hausdorff factor.
+  Conjugation transfers homogeneity. The existence of such a factor remains open.

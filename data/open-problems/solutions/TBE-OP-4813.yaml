@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4813
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompletelyNormalCompactTriples.not_op4813"
+forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+points: 10
+notes: >-
+  Diamond for stationary systems makes every completely normal Corson compactum
+  hereditarily paracompact. The consistency of a counterexample remains open.

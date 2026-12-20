@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1699
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalKSpaceCountermodel.not_op1699
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a the Niemytzki plane over an uncountable Q-set is normal and first countable, hence a k-space. Its boundary singletons cannot be separated by pairwise disjoint open sets. The requested positive consistency direction remains open.

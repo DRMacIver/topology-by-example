@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1692
+resolution: equivalent
+equivalent_to: TBE-OP-1312
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactHereditaryCellularity.iff_weight
+points: 60
+notes: >-
+  Hereditary countable cellularity bounds every discrete subset by ℵ₀.
+  For a compact Hausdorff space the weight bound in TBE-OP-1312 follows by
+  the weight and spread inequality. The continuous image question remains open.

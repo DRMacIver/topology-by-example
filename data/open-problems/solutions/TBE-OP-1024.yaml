@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1024
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.realPower
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH excludes uncountable exponents below the continuum, so the universal statement holds
+  vacuously. It remains open whether a power of the real line with such an exponent can
+  consistently fail countable dense homogeneity.

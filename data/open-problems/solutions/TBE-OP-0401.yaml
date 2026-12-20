@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0401
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCharacterCH.sequence
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Countable π-weight implies separability and hence weight at most continuum. The
+  homogeneous image bound and CH give size at most ℵ₁. Čech–Pospíšil and homogeneity
+  give first countability, so sequential compactness produces the sequence. A model
+  with a counterexample remains to be found.

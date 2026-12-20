@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3734
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderClopenAvoidance.clusters
+points: 30
+notes: Every cluster set can be avoided in a smaller nonempty open set because convergent sequences in
+  βℕ are eventually constant. Decreasing clopens avoid ℵ₁ such sets, which suffices under GCH. Consistency
+  of a smaller cover remains open.
+side: consistent
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC

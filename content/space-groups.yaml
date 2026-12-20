@@ -30,6 +30,11 @@
   spaces: [discrete-spaces, indiscrete-spaces, finite-block-partition, sum-finite-stars, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
            cofinite-topology, cofinite-whiskers, cofinite-reals-times-plane, affine-hyperplanes, polynomial-shears, cocountable-topology, singular-toronto, toronto-rows, lower-toronto, double-pointed-cocountable, hart-modified-cocountable,
            uniform-cone-cocountable-reals]
+- id: chains-and-extensions
+  name: Finite chains and extensions
+  spaces: [dense-finite-chains, closed-extension-stone-cech-naturals, stone-cech-extension-cylinder,
+           tree-layer-extension-cylinder, closed-extension-descending-comb, open-extension-unit-interval,
+           extended-comb-product]
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
   spaces: [particular-point-topologies, closed-extension-discrete-supercontinuum, excluded-point-topologies, either-or, rationals-open-extension,
@@ -54,7 +59,8 @@
            deleted-dieudonne-plank, cohen-modified-plank, tychonoff-corkscrew, deleted-tychonoff-corkscrew, thomas-corkscrew, hewitt-condensed-corkscrew]
 - id: long-lines
   name: Long lines
-  spaces: [long-ray, open-long-ray, joined-long-rays, long-line, closed-long-ray, altered-long-ray, long-circle]
+  spaces: [long-ray, open-long-ray, joined-long-rays, long-line, closed-long-ray, long-ray-interval-tip,
+           altered-long-ray, long-circle]
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
   spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,

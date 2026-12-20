@@ -216,7 +216,12 @@ If any local or CI check fails, fix the issue, commit, and push so CI restarts p
    gh pr close <N> --comment "Superseded by and merged via #<UNIFIED-PR>."
    ```
 4. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).
-5. When the bounds snapshot lands, check `uv run tools/scoring.py check` on the updated
+5. Changes to counting code alone can alter the bounds without triggering a snapshot.
+   If the reviewed change affects the count and no run covers it, dispatch
+   `gh workflow run bounds-snapshot.yml --ref main -f force=true` after merge.
+   Queued runs check out main when they start. Use the commit recorded in the snapshot
+   to identify the measured inputs, since more PRs may have landed since the trigger.
+6. When the bounds snapshot lands, check `uv run tools/scoring.py check` on the updated
    checkout for unclaimed gains. Review the actual inputs against the preceding snapshot, including
    any intervening branch measurements. Record [bounds credit](../../data/row-awards/README.md)
    for each paying step. For multiple contributors, supply the cumulative counts to

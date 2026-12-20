@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7763
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op7763
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. Submetrizability and small cardinality make X realcompact. Its one-point compactification is compact and the product is realcompact. Consistency of nonexistence remains open.

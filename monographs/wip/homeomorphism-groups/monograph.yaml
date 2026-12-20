@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Homeomorphism Groups
 subtitle: A Work-in-Progress Partial Classification of Twenty-Three Properties of Homeomorphism Groups of T0 Spaces
-version: "0.24.0"
+version: "0.24.1"
 date: "2026-12-20"
 slice: homeomorphism-groups
 summary: >-
@@ -25,5 +25,5 @@ summary: >-
   witnesses spanning finite posets, right-order topologies, cofinite and
   cocountable spaces, manifolds, solenoids, zero-dimensional metric spaces, van Mill’s Boolean group and
   rigid dendrite sums and metric bouquets realise every study property both positively and
-  negatively and leave 882 unresolved candidates. Each entails at least one of 72
+  negatively and leave 882 unresolved candidates. Each entails at least one of 73
   inclusion-minimal existence questions. All 34 rigid profiles are realised.

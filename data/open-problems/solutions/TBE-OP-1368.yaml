@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1368
+resolution: equivalent
+equivalent_to: TBE-OP-0408
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaOneHomogeneousFactor.iff_interval
+points: 60
+notes: >-
+  As observed in issue 46, adjoining an endpoint to ω₁ by one-point compactification
+  gives the closed ordinal interval. Conjugation along the product homeomorphism
+  preserves homogeneity for each candidate second factor. Existence remains open.

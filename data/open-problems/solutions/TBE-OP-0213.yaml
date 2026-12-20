@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0213
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CollectionwiseSquareMA.op0213
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Under MA(ℵ₁) the compactum is separable and first countable by the
+  Katětov square argument. The square then has countable spread, and all
+  of its closed subspaces are separable by MA(ℵ₁). Countable tightness
+  gives hereditary separability. MA(ℵ₁) gives perfect normality of the
+  square, hence a Gδ diagonal and metrizability. The opposite consistency
+  direction remains open.

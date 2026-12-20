@@ -40,6 +40,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # A queued event can predate the previous run's append. Start from
+          # the published history and record the actual checkout SHA below.
+          ref: main
           fetch-depth: 0
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0

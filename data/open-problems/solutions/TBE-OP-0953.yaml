@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0953
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.not_op0953"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  The normal nonmetrizable Moore plane in Model 7a embeds as a set into the real plane and thus has size at most the continuum. Consistency of metrizability for every such space remains open.

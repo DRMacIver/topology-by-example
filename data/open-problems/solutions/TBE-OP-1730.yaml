@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1730
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RestrictedColoringPremises.ars
+forcing_declaration: TopologyByExample.Forcing.ocaAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Embedding Baire space into the reals shows OGA implies OCA(ℵ₁). When the restriction
+  fails, the implication holds. A model of OGA together with failure of OCA[ARS]
+  remains to be found.

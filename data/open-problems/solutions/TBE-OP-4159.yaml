@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4159
+resolution: equivalent
+equivalent_to: TBE-OP-3918
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.GDeltaPreservingProducts.countable_iff_binary"
+points: 60
+notes: >-
+  Finite projections of a union of Gδ sets are unions of Gδ sets by taking
+  sections. Intersecting inverse images of the finite-product witnesses
+  gives the countable-product assertion. Conversely a binary product is
+  a retract of a countable product of the two factors. The common question
+  remains open.

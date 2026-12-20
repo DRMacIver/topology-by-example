@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1795
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.HomogeneousSeparableMA.op1795"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 30
+notes: >-
+  MA(ℵ₁) gives perfect normality for all hereditarily separable compact Hausdorff
+  spaces, including homogeneous ones. The consistency of a homogeneous counterexample
+  remains open.

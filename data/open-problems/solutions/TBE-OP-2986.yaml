@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2986
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ShaninCountableTraces.op2986"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  The external networks of open sets at singletons yield first countability. Under CH caliber aleph one now gives separability by the argument for TBE-OP-1262. Applying the external network condition to a countable dense set gives a countable base. Consistency of failure remains open.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3550
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntegerUltrafilterRays.right
+points: 60
+notes: >-
+  Using the integer example reported in issue 46, any free ultrafilter
+  contains a ray open in the right topology. Inversion would make the opposite
+  ray open and isolate zero, contradicting freeness. No idempotence is needed.
+  The same example rules out both choices in the joint question.

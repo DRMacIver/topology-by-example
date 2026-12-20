@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3423
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.oval
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  The two definitions of eventual domination yield the same dominating number. Its
+  inequality with ℵ₁ contradicts the first conjunct. The other direction requires all
+  three conditions in the same model.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2149
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CharacterBoundsCH.op2149"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH every free ultrafilter on the integers has character exactly the continuum by the uniform lower bound and the Stone basis. Any free point then works for every map. The consistency of failure remains open.

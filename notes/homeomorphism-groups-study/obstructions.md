@@ -62,6 +62,20 @@ infinite order and a nontrivial stabiliser occurs in 170 profiles.
 Connectedness forces transitivity. A regular action of a Boolean group
 ensures periodicity but cannot have a nontrivial stabiliser.
 
+## Refinement after TBE-OP-11560
+
+The countable branching tree answers TBE-OP-11560 positively. Its existence
+statement does not specify the homeomorphism fixed-point property. Of the
+seven remaining profiles extending its four requirements, four require a
+fixed-point-free homeomorphism and three require every homeomorphism to
+have a fixed point.
+
+The two further questions split these profiles by that property. Deleting
+the fixed-point requirement in either case leaves exactly TBE-OP-11560.
+For the other deletions the existing complete examples suffice. The list
+now has 59 numbered questions and 14 unnumbered refinements covering the
+same 882 profiles.
+
 ## What was tried
 
 We tested the recorded constructions and their partial property lists,
@@ -115,10 +129,12 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Two deletions use a recipe directly because only the shorter list is
-needed. These recipes have no bearing on the count of complete profiles.
+Four deletions use recipes directly because only the shorter list is
+needed. Two of these use the same solution of TBE-OP-11560, once for
+each fixed-point requirement. These recipes have no bearing on the
+count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 369 deletions, the match with the problem pages, the catalogue
+checks all 375 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -144,3 +160,4 @@ The SHA-256 digests are
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
+The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.

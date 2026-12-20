@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4718
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.tall
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 10
+notes: >-
+  CH is the conclusion of the implication, so CH suffices for the positive side. The remaining
+  side asks whether the separation principle in the premise can consistently hold together with
+  the failure of CH.

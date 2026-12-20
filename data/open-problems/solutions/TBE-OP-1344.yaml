@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1344
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ComfortHomogeneousTightness.disproved
+points: 60
+notes: >-
+  As observed in issue 46, a positive answer would imply the group assertion refuted
+  by Lucas Wiman's TBE-OP-2874 solution. The right uniformity gives complete regularity,
+  and left translations witness homogeneity. This deduction leaves the compact variant open.

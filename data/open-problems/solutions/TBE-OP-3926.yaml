@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3926
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NestedIntegerProduct.disproved
+points: 60
+notes: >-
+  As suggested by the strategy in issue 46, take the real line and a nested P-group.
+  Here the second factor is the library's lexicographically ordered group of finitely
+  supported integer functions on ω₁. Initial-segment cylinders are nested and the group
+  is not countably tight, so the product fails radiality. This settles the stated
+  hypotheses. No narrower source interpretation has been verified.

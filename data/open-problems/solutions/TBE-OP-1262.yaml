@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1262
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ShaninCountableTraces.op1262"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH caliber aleph one implies countable cellularity, so the Hajnal–Juhász inequality bounds the size by aleph one. If all countable initial segments failed to be dense, the complements of their closures would contradict that caliber. Consistency of failure remains open.

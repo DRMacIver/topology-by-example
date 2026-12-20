@@ -89,11 +89,12 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
     assert tuple(study.ambient) == ("t0",)
     assert not (sp.allow_unresolved or study.in_progress)
     records = json.loads((ROOT / "notes/homeomorphism-groups-study/obstructions.json").read_text())
+    followups = json.loads((ROOT / "notes/homeomorphism-groups-study/refinements.json").read_text())
     questions = set(slice_problems(sparse_content, study))
     catalogue = json.loads((ROOT / "notes/open-problems-survey/catalogue.json").read_text())
     problems = {p["id"]: p for p in catalogue["problems"]}
     assert len({q["id"] for q in records}) == len(records)
-    smaller = [d for q in records for d in q["deletions"] if isinstance(d, dict)]
+    smaller = [d for q in records + followups for d in q["deletions"] if isinstance(d, dict)]
     batch = solution_catalogue(sparse_content, smaller)
     rows, settled = batch.catalogue if batch else catalogue_rows(sparse_content)
 
@@ -104,7 +105,6 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
 
     # Follow-up combinations are study questions without catalogue bounties.
     # Check their minimality and coverage against the same verified examples.
-    followups = json.loads((ROOT / "notes/homeomorphism-groups-study/refinements.json").read_text())
     covered = set()
 
     def check_combination(q, page):

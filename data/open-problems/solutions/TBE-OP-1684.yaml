@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1684
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CellularCoarseCH.op1684"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH enumerate all pairs of infinite sets and add matchings one at a time. Each finite join of earlier equivalence relations has only finitely many collisions with the new matching, so the enlarged join retains uniformly finite classes. This gives an inseparated cellular finitary coarse structure. Consistency of nonexistence remains open.

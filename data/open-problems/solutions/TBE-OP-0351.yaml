@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0351
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScatteredWidthBounds.not_width_one_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  Under GCH a locally compact scattered Hausdorff space with at most ℵ₁ isolated
+  points has at most ℵ₂ points by Weiss.mk_le_power_isolated. Height ω₃ requires
+  ℵ₃ distinct points. Consistency of existence remains open.
+points: 90

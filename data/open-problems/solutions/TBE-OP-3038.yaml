@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3038
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinSorgenfrey.op3038
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  A compact Suslin interval is first countable with countable spread.
+  Nonseparability rules out a countable network. Every separable subspace
+  lies in a metrizable closed subspace, excluding uncountable Sorgenfrey
+  subspaces. This gives negative consistency. Positive consistency remains open.

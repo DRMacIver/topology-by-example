@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0748
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SmallColourRectangles.op0748"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 90
+notes: >-
+  Under CH the Erdős–Rado pair step applied to a finite colouring gives an uncountable set omitting one colour in both directions. Thus both sides of the equivalence hold under CH. The consistency of failure of the equivalence remains open.

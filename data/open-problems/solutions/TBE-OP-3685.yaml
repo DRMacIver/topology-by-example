@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3685
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WatsonEmptySmall.proved
+points: 60
+notes: >-
+  As observed in the catalogue, take LARGE to consist of all countably infinite
+  subsets of ω₁ and SMALL to be empty. Every uncountable set contains a member
+  of LARGE. The other conditions hold vacuously, without CH. The requirement
+  that SMALL be nonempty is addressed separately in TBE-OP-11265.

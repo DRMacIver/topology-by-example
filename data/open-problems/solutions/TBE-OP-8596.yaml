@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8596
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSBooleanGroup.op8596
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH the free Boolean group on Todorčević’s strong S-space contains a closed copy of the non-Lindelöf space. Its finite word images form a countable cover by hereditarily separable subspaces. The group itself is not Lindelöf, so hereditary Lindelöfness also fails. Consistency of nonexistence remains open.

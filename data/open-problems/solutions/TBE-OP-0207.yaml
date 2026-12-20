@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0207
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinSorgenfrey.op0207
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 90
+notes: >-
+  The compact Suslin interval is perfectly normal and nonseparable, whereas
+  every continuous image of the double arrow times the unit interval is
+  separable. This verifies the known negative consistency direction.
+  The positive consistency question asked by the source remains open.

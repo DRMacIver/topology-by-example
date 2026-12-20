@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4286
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConcentratedBorelImages.image
+points: 30
+notes: Use disjoint sequences of indices for balls covering a countable set of concentration and the
+  countably many remaining points. Under Borel’s conjecture the set itself is countable, so the identity
+  is a suitable map. Consistency of failure remains open.
+side: consistent
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent

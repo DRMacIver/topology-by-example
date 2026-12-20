@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3445
+resolution: literature_resolution
+side: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HartOrdinalObstruction.no_threshold
+points: 60
+notes: >-
+  Hart points out compact ordinal examples in Open Problems in Topology II,
+  p. 175. In a compact ordinal every subspace is scattered and the image
+  of a one-point compactification of a discrete space under an embedding
+  must be countable. This disproves the catalogue variant based solely on
+  cardinality. The question of structural hypotheses remains open.

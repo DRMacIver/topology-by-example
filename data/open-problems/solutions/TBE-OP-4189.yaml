@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4189
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ShiftKernelMoscow.disproved"
+points: 60
+notes: >-
+  An uncountable discrete group acts by shifts on its compact circle power. The semidirect
+  product is locally compact, hence Raikov complete. Every normal Gδ subgroup contains
+  a function with a prescribed nonidentity value at the identity coordinate. This refutes
+  the small-kernel formulation in 4189 and leaves the factorization question 1527 untouched.
+  The shift construction adapts Evgenii Pavlov's solution of TBE-OP-0244.

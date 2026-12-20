@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2127
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FranklinGoodSpace.notSplendid
+forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  At tower number ℵ₁, countable initial segments make the Franklin–Rajagopalan space
+  locally countable and hence good. Its countable dense subset has uncountable
+  closure, refuting the universal conjunct. The opposite side requires both a non-ω-
+  bounded example as stated and all good spaces splendid.

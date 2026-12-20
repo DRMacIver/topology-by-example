@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4307
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoCirclesLocalConnectivity.exists_example
+points: 60
+notes: >-
+  Formalizes the example recorded in issue 46 and the catalogue. Take n = 0
+  and two disjoint circles. The space is homogeneous and has covering
+  dimension at most one. Real interval charts give the local extension
+  condition. The two components prevent 2-homogeneity. The connected
+  variant TBE-OP-11269 remains open.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4253
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedGraphHalfShift.no_open_coloring
+points: 60
+notes: >-
+  Use the graph of translation by one half on the left half of
+  the unit interval, as in Issue 46. The interval [1/2, 1) gives a proper
+  color class. If one color were open, the pullbacks of that class along
+  the two projections would give a nontrivial clopen partition of the graph.
+  This refutes the recorded formulation.

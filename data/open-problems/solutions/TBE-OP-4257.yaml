@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4257
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WatsonThreePoints.proved
+points: 60
+notes: >-
+  As suggested in the catalogue, use the three two-block partitions on
+  three points. Any fourth complement would have to be T₁ and thus discrete.
+  This answers the unrestricted problem only, leaving the cardinality and
+  T₁ variants separate.

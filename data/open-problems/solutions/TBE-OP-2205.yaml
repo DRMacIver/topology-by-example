@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2205
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCharacterCH.tightFrechet
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH de la Vega’s cardinality bound gives size at most ℵ₁. Čech–Pospíšil gives a
+  point of countable character in each nonempty case. Homogeneity transfers this to
+  every point. This gives the Fréchet–Urysohn property. A counterexample to that
+  conclusion remains to be found.

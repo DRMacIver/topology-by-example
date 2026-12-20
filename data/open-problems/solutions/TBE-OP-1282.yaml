@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1282
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FiniteColourBoxes.op1282"
+forcing_declaration: "TopologyByExample.Cardinals.gchConsistentWithZFC"
+points: 30
+notes: >-
+  Under GCH induct on the dimension. For each first coordinate one can label a monochromatic box on a smaller alphabet using finitely many sequences. A repeated label on infinitely many first coordinates supplies the larger box. The consistency of failure remains open.

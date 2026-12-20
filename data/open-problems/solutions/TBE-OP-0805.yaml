@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0805
+resolution: equivalent
+equivalent_to: TBE-OP-0368
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StratifiablePerfectCover.perfect_iff
+points: 180
+notes: >-
+  The stratifiable domain is perfectly normal, so each open set is a cozero set. Its zero-dimensionality in either convention gives a finite disjoint open refinement of every finite open cover. The perfect representation question stays open as TBE-OP-0368.

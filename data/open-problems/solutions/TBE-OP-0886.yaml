@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0886
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ThinSetsBooleanGroup.op0886"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 90
+notes: >-
+  Under CH use the countable Boolean group constructed for TBE-OP-0684. Each subset is constant in membership on a suitable punctured basic coset at each point. A thin set cannot contain any such coset, since translation by a nonidentity subgroup element would give infinitely many pairs. Its complement is open. Consistency of nonexistence remains open.

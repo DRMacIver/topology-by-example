@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1820
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiJonesBounds.normal
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The natural numbers are dense in the Ψ-space and the added points are closed discrete. The Jones
+  bound for separable normal spaces makes their number countable under CH. The theorem
+  for TBE-OP-2223 gives property (a). The existence of a consistent normal counterexample remains open.

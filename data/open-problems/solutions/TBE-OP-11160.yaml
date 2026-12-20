@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11160
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallVaughanCountermodel.refuted_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 120
+notes: >-
+  CH gives the strict inequality by Cantor's theorem. Take the separation
+  quotient of the example for TBE-OP-0732. It is regular Hausdorff, separable,
+  first countable and countably compact, hence countably paracompact. It is
+  nonnormal and so cannot be collectionwise normal. This closes the model
+  question, even with first countability imposed.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2118
+resolution: equivalent
+equivalent_to: TBE-OP-1689
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactPowerThreshold.threshold_iff
+points: 60
+notes: >-
+  Reindexing a power by a bijection is a homeomorphism, so a single representative of a cardinal suffices to test countable compactness. Both sides of TBE-OP-1689 remain open.
