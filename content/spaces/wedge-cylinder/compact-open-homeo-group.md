@@ -12,8 +12,9 @@ vertical segment at the point of attachment. Each point of the extra
 interval specializes to its image. For a compact saturated set $K$, its
 trace on the extra interval is exactly the inverse image there of its
 projection to the square, by saturation and injectivity on the interval.
-Consequently this trace is compact. The trace on the square is compact
-by closedness.
+The projection is compact and therefore closed in the Hausdorff square.
+Its inverse image is closed in the compact extra interval, so that trace
+is compact. The trace on the square is compact by closedness.
 
 In a compact-open test we may saturate the compact set without changing
 the test. We can therefore split each test into two compact-open tests

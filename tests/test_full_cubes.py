@@ -219,6 +219,10 @@ def test_catalogue_cube_replays(real_content):
         assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
         extended = json.loads((directory / "cube27.json").read_text())
         assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
+        semilocal = json.loads((directory / "cube28.json").read_text())
+        assert replay(engine, semilocal) == neutral | {
+            COMPACT_OPEN: True, "semilocally-contractible": True,
+        }
         # The proof requires an infinite discrete *first* factor. The swapped
         # product has the same signs but lacks this particular evidence.
         extended["changes"]["finitely-generated-homology"] = "product(real-line,discrete-naturals)"
