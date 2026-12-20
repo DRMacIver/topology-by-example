@@ -61,6 +61,7 @@ from topology_by_example.open_problems import (  # noqa: E402
     half_points,
     problem_points,
 )
+from topology_by_example.bounds_credit import parse_shared_award  # noqa: E402
 from topology_by_example.scoring import (  # noqa: E402
     POINTS_PER_BIT,
     BoundsSnapshot,
@@ -344,8 +345,24 @@ def check(
                               f"{expected}")
     # Row awards: existing records are immutable; new ones are validated and reported.
     for stem in sorted(set(base_row_awards) - set(row_awards)):
-        notes.append(f"row-award {stem}: removed since the base")
+        errors.append(f"row-award {stem}: removed since the base")
     for stem, ra in sorted(row_awards.items()):
+        if "steps" in ra or "steps" in base_row_awards.get(stem, {}):
+            if stem in base_row_awards:
+                if ra != base_row_awards[stem]:
+                    errors.append(f"row-award {stem}: changed immutable allocation")
+            elif snapshots is None:
+                errors.append(f"row-award {stem}: shared credit requires snapshot history")
+            else:
+                try:
+                    award = parse_shared_award(ra, list(snapshots.values()), expected_id=stem,
+                                               source=stem, points_per_bit=points_per_bit)
+                except (ValueError, TypeError) as exc:
+                    errors.append(f"row-award {stem}: {exc}")
+                else:
+                    for share in award.shares:
+                        notes.append(f"NEW ROW SHARE {stem}: {share.points} points to {share.contributor}")
+            continue
         if stem in base_row_awards:
             prev = base_row_awards[stem]
             for fld in ("points", "waived", "base_snapshot", "head_snapshot",

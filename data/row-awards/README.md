@@ -93,3 +93,60 @@ awards. A warning leaves the snapshot workflow free to publish the measurement.
    uv run tools/scoring.py check
    uv run tools/check_solution_points.py --base origin/main
    ```
+
+## Sharing one interval between contributors
+
+A batch earns exactly the same total as the single change from its published
+base to its published head. Credit each PR for the additional progress it
+makes, in opening order. At each step take the earliest opened PR whose
+prerequisites have already been included. Break ties by PR number. A result
+that requires two contributions counts when the second becomes available.
+
+Keep the best gap so far, starting at the record used by `scoring.py diff`.
+At each measurement, multiply the cumulative gain by the rate, round down
+and subtract points already allocated. A regression and recovery earn
+nothing. Cap the cumulative gain at the published interval's gain. For
+example, if two successive improvements are each worth 1.6 points, the
+first earns 1 point and the second earns 2, preserving the total of 3.
+
+1. Save the reviewed PR list for this interval as JSON or YAML. Include
+   `number`, GitHub's UTC `createdAt`, `contributor` and the usual credit
+   fields. The tool also reads `author.login` and `author.name` from
+   `gh pr list --json number,createdAt,author,headRefOid`. Check human names
+   and fill in blank ones. Use fetched `headRefOid` values to detect stacked
+   PRs. Add any other prerequisites within the batch to `depends_on` as a
+   list of PR numbers. Exclude changes already credited at the base and
+   changes with no inputs to the global count. Review the actual inputs,
+   especially when one snapshot was measured on another branch.
+2. Run `uv run tools/attribute_bounds.py work/prs.json --plan`. Keep the
+   cumulative tree at each marked boundary. Consecutive work with identical
+   credit can share a measurement. Measure additional intermediate steps
+   if an improvement could be lost inside a group. Always include everything
+   earlier in the order, including conflict resolutions.
+3. At each boundary run the exact counter on that cumulative tree with the
+   same scoring properties and preceding published history. For example,
+   after PR 12 use the following command. Keep these measurements off the
+   published timeline. The final measurement comes from the published head.
+
+   ```sh
+   uv run --locked --no-dev --python 3.13 --with pyganak python tools/scoring.py snapshot \
+     --id after-12 --no-studies >work/after-12.json
+   ```
+
+4. After the head is published, generate one file for the adjacent snapshot
+   pair. Supply one `--after` per intermediate measurement. Review the output
+   before placing it in `data/row-awards/` and run both ledger checks above.
+
+   ```sh
+   uv run tools/attribute_bounds.py work/prs.json --base BASE --head HEAD \
+     --after 12=work/after-12.json --id shared-example \
+     --notes "Describe the counted changes and how to reproduce each checkpoint." \
+     >work/shared-example.yaml
+   ```
+
+The file's `steps` preserve the order, dependencies, credit and integer
+bounds. A `points` entry pays the group ending at that step. CI checks
+the order, recomputes every share from the supplied counts and the
+published endpoints, and rejects overlapping or modified awards.
+Reviewers verify the PR metadata and the provenance of intermediate
+counts, just as for new snapshots.

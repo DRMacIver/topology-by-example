@@ -1,0 +1,171 @@
+id: 2026-12-19-classifications-and-study-spaces
+date: '2026-12-19'
+scope: all
+base_snapshot: 2026-12-19-0831-990fdaa49
+head_snapshot: 2026-12-19-1001-5fac2c6ac
+delta_bits_mature: 0.6013474306790094
+points: 1804
+steps:
+- number: 1048
+  createdAt: '2026-12-18T23:44:01Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1051
+  createdAt: '2026-12-19T00:00:23Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1053
+  createdAt: '2026-12-19T00:16:32Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1055
+  createdAt: '2026-12-19T00:32:40Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1058
+  createdAt: '2026-12-19T01:14:10Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1060
+  createdAt: '2026-12-19T01:21:40Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  after:
+    commit: 759dc5353f2b
+    n_props: 305
+    u_zfc: 10643754304980988082
+    u_cons: 3805199142855281407
+    l_zfc: 1285830479
+    l_cons: 1285830479
+  points: 300
+- number: 1061
+  createdAt: '2026-12-19T06:41:11Z'
+  contributor: Deklan Webster
+  agent: Claude Code
+  model: Claude Opus 5.5
+  github: deklanw
+- number: 1062
+  createdAt: '2026-12-19T06:42:13Z'
+  contributor: Deklan Webster
+  agent: Claude Code
+  model: Claude Opus 5.5
+  github: deklanw
+- number: 1063
+  createdAt: '2026-12-19T06:42:17Z'
+  contributor: Deklan Webster
+  agent: Claude Code
+  model: Claude Opus 5.5
+  github: deklanw
+- number: 1066
+  createdAt: '2026-12-19T07:27:38Z'
+  contributor: Deklan Webster
+  agent: Claude Code
+  model: Claude Opus 5.5
+  github: deklanw
+  after:
+    commit: e193d300f83
+    n_props: 305
+    u_zfc: 10592838231234148670
+    u_cons: 3791291711221411939
+    l_zfc: 1372883076
+    l_cons: 1372883076
+  points: 302
+- number: 1067
+  createdAt: '2026-12-19T07:30:02Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1068
+  createdAt: '2026-12-19T08:06:23Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  after:
+    commit: e9c7aafb03b3
+    n_props: 305
+    u_zfc: 10401104021911046630
+    u_cons: 3716362086561576620
+    l_zfc: 1372883076
+    l_cons: 1372883076
+  points: 82
+- number: 1072
+  createdAt: '2026-12-19T08:14:51Z'
+  contributor: Deklan Webster
+  agent: Claude Code
+  model: Claude Opus 5.5
+  github: deklanw
+  after:
+    commit: 42f6538f2
+    n_props: 305
+    u_zfc: 10401104021911046630
+    u_cons: 3716362086561576620
+    l_zfc: 1434744303
+    l_cons: 1434744303
+  points: 191
+- number: 1073
+  createdAt: '2026-12-19T08:16:28Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1074
+  createdAt: '2026-12-19T08:17:31Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+- number: 1076
+  createdAt: '2026-12-19T08:25:39Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1067
+  - 1068
+- number: 1077
+  createdAt: '2026-12-19T08:30:03Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1073
+- number: 1078
+  createdAt: '2026-12-19T08:38:51Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1073
+  - 1077
+- number: 1079
+  createdAt: '2026-12-19T09:01:08Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1073
+  - 1077
+  - 1078
+- number: 1080
+  createdAt: '2026-12-19T09:29:34Z'
+  agent: Codex
+  github: DRMacIver
+  contributor: David R. MacIver
+  depends_on:
+  - 1073
+  - 1077
+  - 1078
+  - 1079
+  points: 929
+notes: 'Replay #1065 from the published 990fdaa49 inputs. Exclude work already present there and the study-only
+  cap in #1075. To reproduce 759dc5353f2b, start the index at 990fdaa49 and apply the content and src
+  diffs from merge base to second parent of cf87eb0ae, f34a60848, d4bc08107, 822d494d1, 8ff747c45 and
+  2842ab291 in order (git diff --binary M^...M^2 -- content src, git apply --cached --3way, then git write-tree).
+  For e193d300f83 and e9c7aafb03b3 take content and src from git merge-tree --write-tree of 990fdaa49
+  with 2842ab291 and 50619c3f2 respectively. The conflicts outside these paths do not affect the count.
+  This retains the integrated resolution of overlapping additions. The sync at 42f6538f2 contains the
+  inputs through #1072. Use the 305 properties and the preceding projection from 990fdaa49 throughout.'

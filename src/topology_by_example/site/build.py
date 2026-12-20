@@ -895,6 +895,7 @@ class Site:
                 load_catalogue_bounties,
                 load_row_awards,
                 resolve_all_bounties,
+                row_credits,
             )
             if self.catalogue is not None:
                 self.bounds_history = load_bounds_history(self.repo_root / DEFAULT_SNAPSHOTS_REL)
@@ -903,7 +904,7 @@ class Site:
                 self.bounties = resolve_all_bounties(
                     self.catalogue, standalone_b, cat_b, bounty_since=b_since
                 )
-                self.row_awards = load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)
+                self.row_awards = list(row_credits(load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)))
             else:
                 self.bounds_history = []
                 self.bounties = []
