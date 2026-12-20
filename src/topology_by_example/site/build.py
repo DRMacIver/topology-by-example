@@ -7036,7 +7036,11 @@ class Site:
         from ..query_kb import compile_kb_json
 
         (out / QUERY_KB).write_text(
-            compile_kb_json(self.c, lean_only=not self.drafts),
+            compile_kb_json(
+                self.c,
+                lean_only=not self.drafts,
+                include_open_problems=self.catalogue is not None,
+            ),
             encoding="utf-8",
         )
         (out / GLOSSARY_INDEX).write_text("window.TBX_GLOSSARY = " + json_script(self.glossary_client_data()) + ";\n",

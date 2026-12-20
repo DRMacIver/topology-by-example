@@ -25,9 +25,11 @@ from . import REPO_ROOT
 from .yaml_load import safe_load_yaml
 
 try:
+    from ._query import load_solutions_dir as _LOAD_SOLUTIONS_DIR
     from ._query import read_yaml_dir as _READ_YAML_DIR
     from ._query import stat_fingerprint as _NATIVE_STAT_FP
 except ImportError:
+    _LOAD_SOLUTIONS_DIR = None
     _READ_YAML_DIR = None
     _NATIVE_STAT_FP = None
 
@@ -971,7 +973,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     out: list[SolutionRecord] = []
     directory = os.path.abspath(str(path))
     seen = _SOLUTION_TEXTS.setdefault(directory, {})
-    if _READ_YAML_DIR is not None:
+    if _LOAD_SOLUTIONS_DIR is not None or _READ_YAML_DIR is not None:
         dir_cache = _SOLUTION_DIR_CACHE.setdefault(directory, {})
         dir_fp: str | None = None
         if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
@@ -983,8 +985,44 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
             if dir_fp is not None and cached_dir is not None and cached_dir[0] == dir_fp:
                 return list(cached_dir[1])
         known = {name: entry[0] for name, entry in dir_cache.items()}
+        if _LOAD_SOLUTIONS_DIR is not None:
+            try:
+                fast_entries = _LOAD_SOLUTIONS_DIR(directory, known)
+            except ValueError:
+                fast_entries = None
+            if fast_entries is not None:
+                out = []
+                for name, mtime_ns, size, digest, closes, cached, recs_tuples, fallback, raw_text in fast_entries:
+                    seen[name] = (mtime_ns, size, closes)
+                    if cached:
+                        records = dir_cache[name][1]
+                    elif recs_tuples is not None:
+                        records = tuple(SolutionRecord(*t) for t in recs_tuples)
+                        if len(dir_cache) >= 50_000:
+                            dir_cache.clear()
+                        dir_cache[name] = (digest, records)
+                    else:
+                        f = path / name
+                        raw = safe_load_yaml(raw_text) if raw_text is not None else fallback
+                        if raw is None:
+                            raise ValueError(f"{f}: empty solution file")
+                        records = tuple(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+                        if len(dir_cache) >= 50_000:
+                            dir_cache.clear()
+                        dir_cache[name] = (digest, records)
+                    out.extend(records)
+                resolved = _resolve_contributor_names(out)
+                if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
+                    try:
+                        fp = dir_fp if dir_fp is not None else _NATIVE_STAT_FP("solutions-dir", [directory])
+                        if len(_SOLUTION_DIR_FP_CACHE) >= 8:
+                            _SOLUTION_DIR_FP_CACHE.clear()
+                        _SOLUTION_DIR_FP_CACHE[directory] = (fp, tuple(resolved))
+                    except OSError:
+                        pass
+                return resolved
         try:
-            entries = _READ_YAML_DIR(directory, known)
+            entries = _READ_YAML_DIR(directory, known) if _READ_YAML_DIR is not None else None
         except ValueError:
             entries = None
         if entries is not None:

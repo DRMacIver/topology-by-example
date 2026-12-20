@@ -61,6 +61,8 @@ _NATIVE_SCAN_HEADERS = getattr(_NATIVE_QUERY, "scan_lean_headers", None)
 _NATIVE_PLAN_WAVES = getattr(_NATIVE_QUERY, "plan_ci_waves", None)
 _NATIVE_STAT_FP = getattr(_NATIVE_QUERY, "stat_fingerprint", None)
 _GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = {}
+_WAVE_INDEX_CACHE: dict[tuple[int, int, int], tuple[list[str], dict[str, int], list[list[int]], list[list[int]]]] = {}
+_TOPO_CACHE: dict[tuple[int, int], list[str]] = {}
 
 IMPORT_LINE_RE = re.compile(
     rb"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)"
@@ -330,8 +332,8 @@ def _load_graph(
                 dict(m2p),
                 set(rglobs),
                 set(reach),
-                {k: set(v) for k, v in deps.items()},
-                {k: set(v) for k, v in rdeps.items()},
+                deps,
+                rdeps,
                 dict(lmap),
             )
     mod_to_path, root_globs = _discover_modules(lean_dir)
@@ -344,8 +346,8 @@ def _load_graph(
             dict(mod_to_path),
             set(root_globs),
             set(reachable),
-            {k: set(v) for k, v in deps.items()},
-            {k: set(v) for k, v in rdeps.items()},
+            deps,
+            rdeps,
             dict(lines_map),
         )
     return mod_to_path, root_globs, reachable, deps, rdeps, lines_map
@@ -389,6 +391,11 @@ def _closure(
 
 
 def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
+    if len(nodes) == len(deps) and len(nodes) >= 100:
+        ck = (id(deps), len(nodes))
+        cached = _TOPO_CACHE.get(ck)
+        if cached is not None and len(cached) == len(nodes):
+            return list(cached)
     # (the order of a node's dependants does not matter: the heap orders the free nodes by name)
     indeg: dict[str, int] = {}
     rev: dict[str, list[str]] = defaultdict(list)
@@ -409,6 +416,10 @@ def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
                 heapq.heappush(q, w)
     if len(order) != len(nodes):
         raise ValueError("Cycle detected in Lean module import graph")
+    if len(nodes) == len(deps) and len(nodes) >= 100:
+        if len(_TOPO_CACHE) >= 8:
+            _TOPO_CACHE.clear()
+        _TOPO_CACHE[(id(deps), len(nodes))] = list(order)
     return order
 
 
@@ -1314,11 +1325,20 @@ def _plan_remaining_waves(
         return [], set(), {"mode": "empty_tail", "budget_s": 0.0, "md1": 0.0, "md": 0.0}
 
     if _NATIVE_PLAN_WAVES is not None:
-        all_names = sorted(rem0 | done0 | base_merge_set)
-        idx_of = {u: i for i, u in enumerate(all_names)}
-        n = len(all_names)
-        deps_i = [[idx_of[v] for v in deps.get(u, ()) if v in idx_of] for u in all_names]
-        rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+        all_set = rem0 | done0 | base_merge_set
+        wkey = (id(deps), id(rdeps), len(all_set))
+        cached_idx = _WAVE_INDEX_CACHE.get(wkey)
+        if cached_idx is not None and len(cached_idx[1]) == len(all_set) and all_set <= cached_idx[1].keys():
+            all_names, idx_of, deps_i, rdeps_i = cached_idx
+        else:
+            all_names = sorted(all_set)
+            idx_of = {u: i for i, u in enumerate(all_names)}
+            deps_i = [[idx_of[v] for v in deps.get(u, ()) if v in idx_of] for u in all_names]
+            rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+            if len(all_names) >= 100:
+                if len(_WAVE_INDEX_CACHE) >= 8:
+                    _WAVE_INDEX_CACHE.clear()
+                _WAVE_INDEX_CACHE[wkey] = (all_names, idx_of, deps_i, rdeps_i)
         cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
         rcp_i = [float(rcp.get(u, 0.0)) for u in all_names]
         rem0_i = [idx_of[u] for u in rem0]

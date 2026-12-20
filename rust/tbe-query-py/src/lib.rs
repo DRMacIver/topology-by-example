@@ -325,6 +325,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyNotation>()?;
     m.add_function(wrap_pyfunction!(kernels::yaml_subset, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::read_yaml_dir, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::load_solutions_dir, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;

@@ -1658,6 +1658,301 @@ pub fn read_yaml_dir<'py>(
     Ok(out)
 }
 
+struct ParsedSolution {
+    problem_id: String,
+    resolution: String,
+    date: String,
+    contributor: String,
+    lean_declaration: String,
+    github: String,
+    agent: String,
+    model: String,
+    forcing_declaration: String,
+    pr_url: String,
+    notes: String,
+    points_waived: bool,
+    points: Option<i64>,
+    side: String,
+    equivalent_to: String,
+    negated: bool,
+}
+
+fn node_to_trimmed_str(n: &tbe_kernels::yamlsubset::Node) -> Option<String> {
+    use tbe_kernels::yamlsubset::Node;
+    match n {
+        Node::Null => Some(String::new()),
+        Node::Str(s) => Some(s.trim().to_string()),
+        Node::Int(i) => Some(i.to_string()),
+        Node::BigInt(s) => Some(s.trim().to_string()),
+        Node::Float(f) => Some(f.to_string()),
+        Node::Bool(b) => Some(if *b { "True".into() } else { "False".into() }),
+        _ => None,
+    }
+}
+
+fn extract_solution_entry(
+    node: &tbe_kernels::yamlsubset::Node,
+    expected_pid: &str,
+) -> Option<ParsedSolution> {
+    use tbe_kernels::yamlsubset::Node;
+    let Node::Map(pairs) = node else { return None };
+    let mut pid = String::new();
+    let mut res = String::new();
+    let mut date = String::new();
+    let mut contrib = String::new();
+    let mut decl = String::new();
+    let mut github = String::new();
+    let mut agent = String::new();
+    let mut model = String::new();
+    let mut forcing_decl = String::new();
+    let mut pr_url = String::new();
+    let mut notes = String::new();
+    let mut waived = false;
+    let mut points: Option<i64> = None;
+    let mut side = String::new();
+    let mut target = String::new();
+    let mut negated = false;
+    for (k, v) in pairs {
+        let Node::Str(ks) = k else { return None };
+        match ks.as_str() {
+            "problem_id" => pid = node_to_trimmed_str(v)?,
+            "resolution" => res = node_to_trimmed_str(v)?,
+            "date" => date = node_to_trimmed_str(v)?,
+            "contributor" => contrib = node_to_trimmed_str(v)?,
+            "lean_declaration" => decl = node_to_trimmed_str(v)?,
+            "github" => github = node_to_trimmed_str(v)?,
+            "agent" => agent = node_to_trimmed_str(v)?,
+            "model" => model = node_to_trimmed_str(v)?,
+            "forcing_declaration" => forcing_decl = node_to_trimmed_str(v)?,
+            "pr_url" => pr_url = node_to_trimmed_str(v)?,
+            "notes" => notes = node_to_trimmed_str(v)?,
+            "points_waived" => match v {
+                Node::Bool(b) => waived = *b,
+                _ => return None,
+            },
+            "points" => match v {
+                Node::Null => points = None,
+                Node::Int(i) if *i >= 0 => points = Some(*i),
+                _ => return None,
+            },
+            "side" => side = node_to_trimmed_str(v)?,
+            "equivalent_to" => target = node_to_trimmed_str(v)?,
+            "negated" => match v {
+                Node::Bool(b) => negated = *b,
+                _ => return None,
+            },
+            "resolved" | "answer" | "lean_file" | "references" => {}
+            _ => return None,
+        }
+    }
+    if pid.is_empty() {
+        pid = expected_pid.to_string();
+    }
+    if pid.is_empty() || pid != expected_pid || contrib.is_empty() || decl.is_empty() {
+        return None;
+    }
+    if waived && points.is_some_and(|p| p != 0) {
+        return None;
+    }
+    if side.is_empty() {
+        side = match res.as_str() {
+            "proved" => "proved",
+            "disproved" => "disproved",
+            "independent" => "independent",
+            "literature_resolution" => "resolved",
+            "equivalent" => "equivalent",
+            _ => return None,
+        }
+        .to_string();
+    }
+    let allowed = match res.as_str() {
+        "proved" => side == "proved",
+        "disproved" => side == "disproved",
+        "independent" => side == "independent",
+        "consistent" => matches!(side.as_str(), "consistent" | "consistent_not"),
+        "equivalent" => side == "equivalent",
+        "literature_resolution" => matches!(
+            side.as_str(),
+            "proved" | "disproved" | "independent" | "resolved" | "consistent" | "consistent_not"
+        ),
+        _ => false,
+    };
+    if !allowed {
+        return None;
+    }
+    if side == "equivalent" {
+        if target.is_empty() || target == pid {
+            return None;
+        }
+    } else if !target.is_empty() || negated {
+        return None;
+    }
+    Some(ParsedSolution {
+        problem_id: pid,
+        resolution: res,
+        date,
+        contributor: contrib,
+        lean_declaration: decl,
+        github,
+        agent,
+        model,
+        forcing_declaration: forcing_decl,
+        pr_url,
+        notes,
+        points_waived: waived,
+        points,
+        side,
+        equivalent_to: target,
+        negated,
+    })
+}
+
+fn extract_solution_file(
+    node: &tbe_kernels::yamlsubset::Node,
+    expected_pid: &str,
+) -> Option<Vec<ParsedSolution>> {
+    use tbe_kernels::yamlsubset::Node;
+    let Node::Map(pairs) = node else { return None };
+    let has_awards = pairs.iter().any(|(k, _)| matches!(k, Node::Str(s) if s == "awards"));
+    if has_awards {
+        let mut pid = String::new();
+        let mut items: Option<&[Node]> = None;
+        for (k, v) in pairs {
+            let Node::Str(ks) = k else { return None };
+            match ks.as_str() {
+                "problem_id" => pid = node_to_trimmed_str(v)?,
+                "awards" => match v {
+                    Node::Seq(xs) if !xs.is_empty() => items = Some(xs),
+                    _ => return None,
+                },
+                _ => return None,
+            }
+        }
+        if pid != expected_pid {
+            return None;
+        }
+        let items = items?;
+        let mut out = Vec::with_capacity(items.len());
+        for item in items {
+            out.push(extract_solution_entry(item, expected_pid)?);
+        }
+        Some(out)
+    } else {
+        Some(vec![extract_solution_entry(node, expected_pid)?])
+    }
+}
+
+/// Fast parallel loader for `open_problems.load_solutions`: parses and validates solution YAML
+/// files directly in Rust without creating intermediate Python dicts.
+/// Returns a list of `(name, mtime_ns, size, hash_bytes, closes, cached, records_tuples, fallback_obj, raw_text)`.
+#[pyfunction]
+#[pyo3(signature = (dir, known=None))]
+pub fn load_solutions_dir<'py>(
+    py: Python<'py>,
+    dir: &str,
+    known: Option<Bound<'py, pyo3::types::PyDict>>,
+) -> PyResult<Vec<Py<PyAny>>> {
+    use pyo3::types::{PyBytes, PyString};
+    let mut known_map = rustc_hash::FxHashMap::default();
+    if let Some(d) = known {
+        for (k, v) in d.iter() {
+            let name: String = k.extract()?;
+            let bytes: &[u8] = v.cast::<PyBytes>()?.as_bytes();
+            if bytes.len() == 32 {
+                let mut h = [0u8; 32];
+                h.copy_from_slice(bytes);
+                known_map.insert(name, h);
+            }
+        }
+    }
+    let dir_path = std::path::PathBuf::from(dir);
+    let processed = py
+        .detach(|| {
+            let entries = tbe_kernels::yamlsubset::read_yaml_dir(&dir_path, &known_map)?;
+            let out: Vec<_> = entries
+                .into_iter()
+                .map(|e| {
+                    let stem = std::path::Path::new(&e.name)
+                        .file_stem()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("");
+                    let parsed = if !e.cached {
+                        e.node.as_ref().and_then(|n| extract_solution_file(n, stem))
+                    } else {
+                        None
+                    };
+                    (e, parsed)
+                })
+                .collect();
+            Ok::<_, String>(out)
+        })
+        .map_err(PyValueError::new_err)?;
+
+    let mut out = Vec::with_capacity(processed.len());
+    let mut interned: rustc_hash::FxHashMap<String, Py<PyString>> = rustc_hash::FxHashMap::default();
+    let mut keys = rustc_hash::FxHashMap::default();
+    let intern = |py: Python<'py>, map: &mut rustc_hash::FxHashMap<String, Py<PyString>>, s: &str| -> Py<PyString> {
+        if let Some(existing) = map.get(s) {
+            return existing.clone_ref(py);
+        }
+        let pystr = PyString::new(py, s).unbind();
+        if map.len() < 4096 {
+            map.insert(s.to_string(), pystr.clone_ref(py));
+        }
+        pystr
+    };
+
+    for (e, parsed) in processed {
+        let hash_py = PyBytes::new(py, &e.hash);
+        let (recs_py, fallback_py): (Py<PyAny>, Py<PyAny>) = if e.cached {
+            (py.None(), py.None())
+        } else if let Some(recs) = parsed {
+            let mut list = Vec::with_capacity(recs.len());
+            for r in recs {
+                let elems: [Py<PyAny>; 16] = [
+                    PyString::new(py, &r.problem_id).into_any().unbind(),
+                    intern(py, &mut interned, &r.resolution).into_any(),
+                    intern(py, &mut interned, &r.date).into_any(),
+                    intern(py, &mut interned, &r.contributor).into_any(),
+                    PyString::new(py, &r.lean_declaration).into_any().unbind(),
+                    intern(py, &mut interned, &r.github).into_any(),
+                    intern(py, &mut interned, &r.agent).into_any(),
+                    intern(py, &mut interned, &r.model).into_any(),
+                    PyString::new(py, &r.forcing_declaration).into_any().unbind(),
+                    PyString::new(py, &r.pr_url).into_any().unbind(),
+                    PyString::new(py, &r.notes).into_any().unbind(),
+                    r.points_waived.into_pyobject(py)?.to_owned().into_any().unbind(),
+                    r.points.into_pyobject(py)?.into_any().unbind(),
+                    intern(py, &mut interned, &r.side).into_any(),
+                    PyString::new(py, &r.equivalent_to).into_any().unbind(),
+                    r.negated.into_pyobject(py)?.to_owned().into_any().unbind(),
+                ];
+                list.push(PyTuple::new(py, elems)?.into_any().unbind());
+            }
+            (list.into_pyobject(py)?.into_any().unbind(), py.None())
+        } else {
+            let fb = match &e.node {
+                Some(n) => yaml_node_interned(py, n, &mut keys, false)?.unbind(),
+                None => py.None(),
+            };
+            (py.None(), fb)
+        };
+        let tup = (
+            e.name,
+            e.mtime_ns,
+            e.size,
+            hash_py,
+            e.closes,
+            e.cached,
+            recs_py,
+            fallback_py,
+            e.raw_text,
+        );
+        out.push(tup.into_pyobject(py)?.into_any().unbind());
+    }
+    Ok(out)
+}
+
 /// Fast fork-safe parallel directory copy (`site.build.write_data`, test fixtures).
 #[pyfunction]
 pub fn copy_tree(py: Python<'_>, src: &str, dst: &str) -> PyResult<()> {
