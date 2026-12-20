@@ -26,8 +26,10 @@ from .yaml_load import safe_load_yaml
 
 try:
     from ._query import read_yaml_dir as _READ_YAML_DIR
+    from ._query import stat_fingerprint as _NATIVE_STAT_FP
 except ImportError:
     _READ_YAML_DIR = None
+    _NATIVE_STAT_FP = None
 
 DEFAULT_CATALOGUE_PATH = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
 DEFAULT_SOLUTIONS_PATH = REPO_ROOT / "data" / "open-problems" / "solutions"
@@ -935,6 +937,8 @@ def _resolve_contributor_names(records: list[Any]) -> list[Any]:
 _SOLUTION_FILES: dict[tuple[str, str, str], tuple[SolutionRecord, ...]] = {}
 #: Parallel Rust cache keyed by ``directory -> (name -> (blake3_bytes, records))``.
 _SOLUTION_DIR_CACHE: dict[str, dict[str, tuple[bytes, tuple[SolutionRecord, ...]]]] = {}
+#: Whole-directory stat-fingerprint cache for large solution directories (``directory -> (fp, records)``).
+_SOLUTION_DIR_FP_CACHE: dict[str, tuple[str, tuple[SolutionRecord, ...]]] = {}
 
 
 #: By directory and file name, for each solution file :func:`load_solutions` has read: its time
@@ -969,6 +973,15 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     seen = _SOLUTION_TEXTS.setdefault(directory, {})
     if _READ_YAML_DIR is not None:
         dir_cache = _SOLUTION_DIR_CACHE.setdefault(directory, {})
+        dir_fp: str | None = None
+        if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
+            try:
+                dir_fp = _NATIVE_STAT_FP("solutions-dir", [directory])
+            except OSError:
+                dir_fp = None
+            cached_dir = _SOLUTION_DIR_FP_CACHE.get(directory)
+            if dir_fp is not None and cached_dir is not None and cached_dir[0] == dir_fp:
+                return list(cached_dir[1])
         known = {name: entry[0] for name, entry in dir_cache.items()}
         try:
             entries = _READ_YAML_DIR(directory, known)
@@ -990,7 +1003,16 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                         dir_cache.clear()
                     dir_cache[name] = (digest, records)
                 out.extend(records)
-            return _resolve_contributor_names(out)
+            resolved = _resolve_contributor_names(out)
+            if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
+                try:
+                    fp = dir_fp if dir_fp is not None else _NATIVE_STAT_FP("solutions-dir", [directory])
+                    if len(_SOLUTION_DIR_FP_CACHE) >= 8:
+                        _SOLUTION_DIR_FP_CACHE.clear()
+                    _SOLUTION_DIR_FP_CACHE[directory] = (fp, tuple(resolved))
+                except OSError:
+                    pass
+            return resolved
     # (thousands of files: one directory scan says which are files, and names sort as paths do)
     with os.scandir(path) as entries:
         names = sorted(e.name for e in entries
@@ -1124,19 +1146,29 @@ def load_open_problems_catalogue(
     """Load the open-problems catalogue JSON, verified awards, and the bonus ledger
     (``bonuses_path="auto"``: the ``bonuses`` directory beside ``solutions_path``)."""
     stat = _stat_key(catalogue_path)
-    content = catalogue_path.read_bytes()
+    known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
+    content: bytes | None = None
+    if stat is not None and known is not None and known[0] == stat and known[1] in _PARSED_CATALOGUES:
+        digest = known[1]
+    else:
+        content = catalogue_path.read_bytes()
+        digest = hashlib.blake2b(content, digest_size=20).digest()
+        if stat is not None:
+            _CATALOGUE_FILES[stat[0]] = (stat, digest)
     solutions_list = load_solutions(solutions_path)
     if bonuses_path == "auto":
         bonuses_path = default_bonuses_path(solutions_path)
     bonuses = load_bonuses(Path(bonuses_path) if bonuses_path else None)
     sources = _load_source_citations(repo_root)
-    digest = hashlib.blake2b(content, digest_size=20).digest()
-    if stat is not None:
-        _CATALOGUE_FILES[stat[0]] = (stat, digest)
     key = (digest, tuple(solutions_list), tuple(bonuses), tuple(sources.items()))
     kept = _CATALOGUES.get(key)
     if kept is None:
-        kept = _build_catalogue(_parsed_catalogue(content, digest), solutions_list, bonuses, sources)
+        data = _PARSED_CATALOGUES.get(digest)
+        if data is None:
+            if content is None:
+                content = catalogue_path.read_bytes()
+            data = _parsed_catalogue(content, digest)
+        kept = _build_catalogue(data, solutions_list, bonuses, sources)
         if len(_CATALOGUES) >= 4:
             del _CATALOGUES[next(iter(_CATALOGUES))]
         _CATALOGUES[key] = kept

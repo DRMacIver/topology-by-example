@@ -18,7 +18,7 @@ from .content import Content, Literal
 from .expand_open_problems import (
     MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
 )
-from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
+from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions, read_catalogue_json
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
                          if module.endswith("Profiles")) + ("Curated100Frontier", "RankedTriple")
@@ -63,6 +63,12 @@ def targets(content, problems, source, tokens=None):
                 cells[pid] = (sid, prop)
                 continue
         elif "RowMUA" in name or name.startswith(PROFILE_PREFIXES):
+            if body.startswith(EXISTS):
+                raw_parts = body[len(EXISTS):].split(" ∧ ")
+                mapped = [literals.get(p) for p in raw_parts]
+                if mapped and all(m is not None for m in mapped):
+                    rows[pid] = mapped
+                    continue
             parts = token.findall(body)
             if parts and body == EXISTS + " ∧ ".join(parts):
                 rows[pid] = [literals[p] for p in parts]
@@ -200,12 +206,15 @@ def failed_literal(content, seed, goal, extra):
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
+    by_mod: dict[str, list] = {}
+    for p in problems:
+        by_mod.setdefault(p["lean_module"], []).append(p)
     paths = sorted((directory / "FrontierMined").glob("*.lean"))
     paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
     tokens = None
     for path in paths:
         module = ".".join(path.relative_to(directory).with_suffix("").parts)
-        subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
+        subset = by_mod.get(f"TopologyByExample.OpenProblems.{module}")
         if subset:
             tokens = tokens or _literal_tokens(content)
             found, named, rest = targets(content, subset, path.read_text(), tokens)
@@ -238,7 +247,7 @@ def catalogue_targets(content):
     ) if fp is not None else None
     if key is not None and key in _CATALOGUE_TARGETS_CACHE:
         return _CATALOGUE_TARGETS_CACHE[key]
-    problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
+    problems = read_catalogue_json(DEFAULT_CATALOGUE_PATH)['problems']
     rows, cells, skipped = generated_targets(content, problems)
     # Half awards (one direction consistent) leave a problem open.
     records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}

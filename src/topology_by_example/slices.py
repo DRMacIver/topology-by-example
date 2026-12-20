@@ -533,16 +533,28 @@ def impossible_combinations(c: Content, s: Slice, zfc: bool = True) -> list[Impo
 
 def _rows_over(c: Content, s: Slice, spaces: Iterable[str], axioms: Iterable[str] = ()) -> dict[str, int | None]:
     """Each space's row over the slice under the given axiom literals (None if not determined)."""
+    spaces = list(spaces)
+    if not axioms and len(spaces) >= 16:
+        from .content import prefetch_space_rows
+        prefetch_space_rows(c, spaces)
+    ambient = s.ambient
+    props = s.properties
+    all_props = (*ambient, *props)
+    n_amb = len(ambient)
     out = {}
     for b in spaces:
         r = space_row(c, b, axioms)
+        known = r.known_each(all_props)
         # Ambient properties are outside the bit string. A matching string
         # alone cannot witness a question about spaces in the ambient class.
-        if any(r.get(p) is not True for p in s.ambient):
+        if n_amb and any(k is None or k[0] is not True for k in known[:n_amb]):
             out[b] = None
             continue
-        vals = [r.get(p) for p in s.properties]
-        out[b] = None if any(v is None for v in vals) else sum(1 << i for i, v in enumerate(vals) if v)
+        pknown = known[n_amb:]
+        if any(k is None for k in pknown):
+            out[b] = None
+        else:
+            out[b] = sum(1 << i for i, k in enumerate(pknown) if k[0])
     return out
 
 

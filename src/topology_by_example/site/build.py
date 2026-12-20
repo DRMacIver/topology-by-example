@@ -1734,45 +1734,60 @@ class Site:
         c = self.c
         for sid in self.space_order:
             sp = c.spaces[sid]
-            sname = self.name("space", sid)
-            yield ((lambda sid=sid, sname=sname: Citation(
-                        "space", self.href("space", sid), sname, sid, Markup("the description of the space"))),
-                   sp.body, sp.path, None)
+            sname = None
+            if "](" in sp.body or "]:" in sp.body:
+                sname = self.name("space", sid)
+                yield ((lambda sid=sid, sname=sname: Citation(
+                            "space", self.href("space", sid), sname, sid, Markup("the description of the space"))),
+                       sp.body, sp.path, None)
             for r in sp.results.values():
+                if "](" not in r.body and "]:" not in r.body:
+                    continue
+                if sname is None:
+                    sname = self.name("space", sid)
                 def result_place(sid=sid, sname=sname, r=r) -> Citation:
                     rname = self.result_name(r)
                     return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
                                     Markup("{} — {}").format(sname, rname), sid, Markup("“{}”").format(rname))
 
                 yield result_place, r.body, r.path, ("result", r.key)
-            for cell in self.cells_for_space(sid) + self.shown_facts[sid]:
-                v = sp.values.get(cell.property)
-                if v is None:
-                    continue
+            if sp.values:
+                for cell in self.cells_for_space(sid) + self.shown_facts[sid]:
+                    v = sp.values.get(cell.property)
+                    if v is None or ("](" not in v.body and "]:" not in v.body):
+                        continue
+                    if sname is None:
+                        sname = self.name("space", sid)
 
-                def value_place(sid=sid, sname=sname, cell=cell) -> Citation:
-                    p = cell.property
-                    if cell.value in ("true", "false"):
-                        what = self.predicate(p, cell.value == "true")
-                        local = Markup("the proof that {}").format(self.predicate(p, cell.value == "true", subject="it"))
-                    elif cell.value == "independent":
-                        what = Markup("{}: independent of ZFC").format(self.name("property", p))
-                        local = Markup("the proofs of the cases of whether {} (independent of ZFC)").format(
-                            self.predicate(p, True, subject="it"))
-                    else:
-                        what = Markup("{}: an open question").format(self.name("property", p))
-                        local = Markup("the open question whether {}").format(self.predicate(p, True, subject="it"))
-                    return Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
-                                    sid, local)
+                    def value_place(sid=sid, sname=sname, cell=cell) -> Citation:
+                        p = cell.property
+                        if cell.value in ("true", "false"):
+                            what = self.predicate(p, cell.value == "true")
+                            local = Markup("the proof that {}").format(self.predicate(p, cell.value == "true", subject="it"))
+                        elif cell.value == "independent":
+                            what = Markup("{}: independent of ZFC").format(self.name("property", p))
+                            local = Markup("the proofs of the cases of whether {} (independent of ZFC)").format(
+                                self.predicate(p, True, subject="it"))
+                        else:
+                            what = Markup("{}: an open question").format(self.name("property", p))
+                            local = Markup("the open question whether {}").format(self.predicate(p, True, subject="it"))
+                        return Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
+                                        sid, local)
 
-                yield value_place, v.body, v.path, None
+                    yield value_place, v.body, v.path, None
         for fid in self.family_order:
             f = c.families[fid]
-            fname = self.name("family", fid)
-            yield ((lambda fid=fid, fname=fname: Citation(
-                        "space", self.href("family", fid), fname, fid, Markup("the description of the family"))),
-                   f.body, f.path, None)
+            fname = None
+            if "](" in f.body or "]:" in f.body:
+                fname = self.name("family", fid)
+                yield ((lambda fid=fid, fname=fname: Citation(
+                            "space", self.href("family", fid), fname, fid, Markup("the description of the family"))),
+                       f.body, f.path, None)
             for r in f.results.values():
+                if "](" not in r.body and "]:" not in r.body:
+                    continue
+                if fname is None:
+                    fname = self.name("family", fid)
                 def family_result_place(fid=fid, fname=fname, r=r) -> Citation:
                     rname = self.result_name(r)
                     return Citation("space", self.href("family", fid, self.result_anchor(r.id)),
@@ -1780,6 +1795,10 @@ class Site:
 
                 yield family_result_place, r.body, r.path, ("result", r.key)
             for v in f.values.values():
+                if "](" not in v.body and "]:" not in v.body:
+                    continue
+                if fname is None:
+                    fname = self.name("family", fid)
                 def family_value_place(fid=fid, fname=fname, v=v) -> Citation:
                     what = self.family_value_phrase(v)
                     return Citation("space", self.href("family", fid, self.family_value_anchor(v.id)),
@@ -1788,8 +1807,9 @@ class Site:
 
                 yield family_value_place, v.body, v.path, None
         for t in self.sorted_theorems():
-            yield ((lambda t=t: Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id))),
-                   t.body, t.path, ("theorem", t.id))
+            if "](" in t.body or "]:" in t.body:
+                yield ((lambda t=t: Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id))),
+                       t.body, t.path, ("theorem", t.id))
         others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
                   + [("problem", "Open problem", p.id, p) for p in self.problems_sorted()]
                   + [("operator", "Construction", o, c.operators[o]) for o in sorted(c.operators)]
@@ -1797,23 +1817,28 @@ class Site:
                   + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)]
                   + [("glossary", "Concept", g, c.glossary[g]) for g in sorted(c.glossary)])
         for kind, word, rid, rec in others:
-            yield ((lambda kind=kind, word=word, rid=rid: Citation(
-                        "other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid)))),
-                   rec.body, rec.path, (kind, rid))
+            if "](" in rec.body or "]:" in rec.body:
+                yield ((lambda kind=kind, word=word, rid=rid: Citation(
+                            "other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid)))),
+                       rec.body, rec.path, (kind, rid))
 
     @staticmethod
     def _bodies(c: Content) -> Iterator[tuple[str, Path]]:
-        """Every body :meth:`_citing_places` may show, with its file."""
+        """Every body :meth:`_citing_places` may show that might contain a Markdown link, with its file."""
         for holders in (c.spaces, c.families):
             for holder in holders.values():
-                yield holder.body, holder.path
+                if "](" in holder.body or "]:" in holder.body:
+                    yield holder.body, holder.path
                 for r in holder.results.values():
-                    yield r.body, r.path
+                    if "](" in r.body or "]:" in r.body:
+                        yield r.body, r.path
                 for v in holder.values.values():
-                    yield v.body, v.path
+                    if "](" in v.body or "]:" in v.body:
+                        yield v.body, v.path
         for records in (c.theorems, c.slices, c.open_problems, c.operators, c.axioms, c.properties):
             for rec in records.values():
-                yield rec.body, rec.path
+                if "](" in rec.body or "]:" in rec.body:
+                    yield rec.body, rec.path
 
     def _native_links_root(self) -> str | None:
         """The content root as the native reader of links takes it (:data:`_CONTENT_LINKS`); None

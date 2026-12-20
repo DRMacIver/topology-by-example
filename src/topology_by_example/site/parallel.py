@@ -175,10 +175,23 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     return out
 
 
-def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
-    """Consecutive chunks of page indices, small enough to share the work out evenly."""
-    size = max(1, min(256, len(indices) // (jobs * 8)))
-    return [indices[i:i + size] for i in range(0, len(indices), size)]
+_HEAVY_TEMPLATES = frozenset({"slice.html", "family.html", "property.html", "problems.html", "list_spaces.html",
+                              "list_theorems.html", "grid.html", "implications.html"})
+
+
+def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
+    """Chunks of page indices ordered heaviest-first (LPT) so slow pages (studies, families,
+    properties) are distributed across workers instead of clustering on one worker at the tail."""
+    heavy = [i for i in range(stop) if specs[i][1] in _HEAVY_TEMPLATES]
+    light = [i for i in range(stop) if specs[i][1] not in _HEAVY_TEMPLATES]
+    chunks: list[list[int]] = []
+    if heavy:
+        hsize = max(1, min(8, (len(heavy) + jobs * 4 - 1) // (jobs * 4)))
+        chunks.extend(heavy[i:i + hsize] for i in range(0, len(heavy), hsize))
+    if light:
+        lsize = max(1, min(256, max(1, len(light) // (jobs * 8))))
+        chunks.extend(light[i:i + lsize] for i in range(0, len(light), lsize))
+    return chunks
 
 
 def render_pages(site: Site, jobs: int, method: str | None = None,
@@ -210,12 +223,13 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
     ex = site.exclusions
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state,))
+    chunks = _chunks(specs, stop, jobs)
+    timeout = FORCED_FORK_TIMEOUT if method == "fork" and forced_fork() else None
     try:
         with warnings.catch_warnings():
             # (CPython warns of a fork while other threads run: see start_method)
             warnings.simplefilter("ignore", DeprecationWarning)
-            results = pool.map(_render_chunk, _chunks(list(range(stop)), jobs),
-                               timeout=FORCED_FORK_TIMEOUT if method == "fork" and forced_fork() else None)
+            futures = [(idxs, pool.submit(_render_chunk, idxs)) for idxs in chunks]
         later: dict[str, list] = {}
         if meanwhile is not None:
             before = {f.name: len(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
@@ -225,19 +239,25 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                 if len(current) > n:
                     later[name] = current[n:]
                     del current[n:]
-        for chunk in results:
-            for page in chunk:
-                if page.path in scans:
-                    raise SiteError(f"two pages at {page.path}")
-                scans[page.path] = page.scan
-                for name, items in page.exclusions.items():
-                    current = getattr(ex, name)
-                    if name == "links":  # recorded once each (Site.content_url)
-                        for x in items:
-                            if x not in current:
-                                current.append(x)
-                    else:
-                        current.extend(items)
+        ordered: list[RenderedPage | None] = [None] * stop
+        # Collect in serial index order so the first error raised matches the serial build.
+        for idxs, fut in sorted(futures, key=lambda pair: pair[0][0]):
+            chunk = fut.result(timeout=timeout)
+            for idx, page in zip(idxs, chunk):
+                ordered[idx] = page
+        for page in ordered:
+            assert page is not None
+            if page.path in scans:
+                raise SiteError(f"two pages at {page.path}")
+            scans[page.path] = page.scan
+            for name, items in page.exclusions.items():
+                current = getattr(ex, name)
+                if name == "links":  # recorded once each (Site.content_url)
+                    for x in items:
+                        if x not in current:
+                            current.append(x)
+                else:
+                    current.extend(items)
         for name, items in later.items():
             current = getattr(ex, name)
             current.extend(x for x in items if name != "links" or x not in current)
