@@ -18,6 +18,8 @@ use std::sync::RwLock;
 use rustc_hash::{FxHashMap, FxHashSet};
 use tbe_kernels::htmlscan::{vouch_inline, Region};
 
+use crate::engine::{has_math, DirDedup};
+
 /// The values of a cell.
 pub const TRUE: u8 = 0;
 pub const FALSE: u8 = 1;
@@ -183,6 +185,7 @@ pub struct Supplied {
     fixed_values_links: [VouchedLinks; 4],
     fixed_draft_links: VouchedLinks,
     fixed_witness_links: VouchedLinks,
+    any_math: bool,
 }
 
 impl Supplied {
@@ -325,6 +328,10 @@ impl Table {
     /// when a page shows it).
     pub fn start(&self, hows: Vec<[String; 2]>, cell_how: Vec<u32>) {
         let mut supplied = self.supplied.write().unwrap();
+        supplied.any_math = self.fixed.values.iter().any(|s| has_math(s))
+            || has_math(&self.fixed.draft)
+            || has_math(&self.fixed.witness_only)
+            || hows.iter().any(|[a, b]| has_math(a) || has_math(b));
         supplied.how_links = hows
             .iter()
             .map(|[a, b]| [vouch_links(a), vouch_links(b)])
@@ -334,6 +341,12 @@ impl Table {
         supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
         supplied.fixed_draft_links = vouch_links(&self.fixed.draft);
         supplied.fixed_witness_links = vouch_links(&self.fixed.witness_only);
+    }
+
+    /// Whether any fixed string, supplied slot, or supplied reason contains a MathJax class marker.
+    #[inline]
+    pub fn has_math(&self) -> bool {
+        self.supplied.read().unwrap().any_math
     }
 
     pub fn cell_index(&self, space: u32, property: u32) -> u32 {
@@ -396,6 +409,9 @@ impl Table {
         let mut supplied = self.supplied.write().unwrap();
         let supplied = &mut *supplied;
         for (slot, s) in slots {
+            if !supplied.any_math && has_math(&s) {
+                supplied.any_math = true;
+            }
             let v = vouch_slot(slot, &s);
             supplied.slot_links.insert(slot, v);
             supplied.slots.insert(slot, s.into());
@@ -409,6 +425,9 @@ impl Table {
                     let n = match supplied.how_numbers.get(&joined) {
                         Some(&n) => n,
                         None => {
+                            if !supplied.any_math && (has_math(&plain) || has_math(&capital)) {
+                                supplied.any_math = true;
+                            }
                             let n = supplied.hows.len() as u32;
                             supplied.how_links.push([vouch_links(&plain), vouch_links(&capital)]);
                             supplied.hows.push([plain.into(), capital.into()]);
@@ -452,12 +471,26 @@ impl Table {
         out: &mut String,
         regions: &mut Vec<Region>,
     ) -> std::fmt::Result {
+        self.write_noting_dedup(spec, root, out, regions, None)
+    }
+
+    /// Like [`Table::write_noting`], skipping already-seen links per directory when `dedup` is `Some`.
+    pub fn write_noting_dedup(
+        &self,
+        spec: &Spec,
+        root: u8,
+        out: &mut String,
+        regions: &mut Vec<Region>,
+        dedup: Option<&mut DirDedup>,
+    ) -> std::fmt::Result {
         let supplied = self.supplied.read().unwrap();
         let mut n = Noter {
             table: self,
+            table_ptr: self as *const Self as usize,
             supplied: &supplied,
             out,
             regions,
+            dedup,
             open: false,
             item_start: 0,
             item_ok: true,
@@ -817,9 +850,11 @@ impl Table {
 /// [`Table::write`] while building merged [`Region`]s for `htmlscan::scan_with`.
 struct Noter<'a> {
     table: &'a Table,
+    table_ptr: usize,
     supplied: &'a Supplied,
     out: &'a mut String,
     regions: &'a mut Vec<Region>,
+    dedup: Option<&'a mut DirDedup>,
     open: bool,
     item_start: usize,
     item_ok: bool,
@@ -873,8 +908,16 @@ impl<'a> Noter<'a> {
     fn note_vouched(&mut self, base: u32, v: &VouchedLinks) {
         match v {
             Some(links) => {
-                for (h, o) in links.iter() {
-                    self.item_links.push((String::from(&**h), base + *o));
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    for (h, o) in links.iter() {
+                        if d.want_href(h) {
+                            self.item_links.push((String::from(&**h), base + *o));
+                        }
+                    }
+                } else {
+                    for (h, o) in links.iter() {
+                        self.item_links.push((String::from(&**h), base + *o));
+                    }
                 }
             }
             None => self.item_ok = false,
@@ -886,7 +929,31 @@ impl<'a> Noter<'a> {
         if let Some(s) = self.supplied.slots.get(&slot) {
             self.out.push_str(s);
             if let Some(v) = self.supplied.slot_links.get(&slot) {
-                self.note_vouched(base, v);
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    if let Some(links) = v {
+                        if links.is_empty() {
+                            return;
+                        }
+                        if d.slots.contains(&(self.table_ptr, slot.0)) {
+                            return;
+                        }
+                        let all_dedup = links
+                            .iter()
+                            .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'));
+                        if all_dedup {
+                            d.slots.insert((self.table_ptr, slot.0));
+                        }
+                        for (h, o) in links.iter() {
+                            if d.want_href(h) {
+                                self.item_links.push((String::from(&**h), base + *o));
+                            }
+                        }
+                    } else {
+                        self.item_ok = false;
+                    }
+                } else {
+                    self.note_vouched(base, v);
+                }
             } else {
                 self.item_ok = false;
             }
@@ -986,10 +1053,12 @@ impl<'a> Noter<'a> {
                 self.out.push_str("<a href=\"#");
                 self.out.push_str(&self.at_buf);
                 self.out.push_str("\">");
-                let mut href2 = String::with_capacity(self.at_buf.len() + 1);
-                href2.push('#');
-                href2.push_str(&self.at_buf);
-                self.item_links.push((href2, a2));
+                if self.dedup.is_none() {
+                    let mut href2 = String::with_capacity(self.at_buf.len() + 1);
+                    href2.push('#');
+                    href2.push_str(&self.at_buf);
+                    self.item_links.push((href2, a2));
+                }
                 self.how(index, true);
                 self.out.push_str("</a>");
                 if !cell.has(EXPLAINED) {
@@ -1283,10 +1352,34 @@ impl<'a> Noter<'a> {
             self.out.push_str(pid);
             self.out.push_str("\">");
             if let Some(pref) = pref {
-                let mut href = String::with_capacity(pref.len() + pid.len());
-                href.push_str(pref);
-                href.push_str(pid);
-                self.item_links.push((href, a));
+                let mut skip = false;
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    if !pref.is_empty() && !pref.starts_with('#') && !pref.starts_with('?') {
+                        let bits = d
+                            .derived_cells
+                            .entry((self.table_ptr, root))
+                            .or_insert_with(|| vec![0u64; self.table.cells.len().div_ceil(64)]);
+                        let word = (index as usize) >> 6;
+                        let mask = 1u64 << (index & 63);
+                        if bits[word] & mask != 0 {
+                            skip = true;
+                        } else {
+                            bits[word] |= mask;
+                        }
+                    }
+                }
+                if !skip {
+                    let mut href = String::with_capacity(pref.len() + pid.len());
+                    href.push_str(pref);
+                    href.push_str(pid);
+                    let emit = match self.dedup.as_deref_mut() {
+                        Some(d) => d.want_href(&href),
+                        None => true,
+                    };
+                    if emit {
+                        self.item_links.push((href, a));
+                    }
+                }
             }
             self.slot(Slot::new(PRED_IT, 0, p, (cell.value == TRUE) as u32));
             self.out.push_str("</a> ");

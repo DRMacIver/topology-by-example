@@ -44,6 +44,20 @@ fn write_escaped(out: &mut String, s: &str) {
     }
 }
 
+thread_local! {
+    static SKIP_MATH: std::cell::RefCell<Vec<(usize, usize)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+fn clear_skip_math() {
+    SKIP_MATH.with_borrow_mut(|v| v.clear());
+}
+
+fn push_skip_math(start: usize, end: usize) {
+    if end > start {
+        SKIP_MATH.with_borrow_mut(|v| v.push((start, end)));
+    }
+}
+
 fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(), RenderError> {
     if v.is_safe() {
         if let Some(s) = v.as_str() {
@@ -62,11 +76,17 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
         return Ok(());
     }
     if let Some(markup) = v.downcast_object_ref::<crate::examples::Markup>() {
+        let before = out.len();
         let mut runs = Vec::new();
-        markup
-            .table
-            .write_noting(markup.study, markup.root, &markup.list, out, &mut runs)
-            .map_err(|e| RenderError::Site(e.to_string()))?;
+        crate::engine::with_active_dedup(|dedup| {
+            markup
+                .table
+                .write_noting_dedup(markup.study, markup.root, &markup.list, out, &mut runs, dedup)
+        })
+        .map_err(|e| RenderError::Site(e.to_string()))?;
+        if !markup.table.has_math() {
+            push_skip_math(before, out.len());
+        }
         regions.extend(runs.into_iter().map(|(start, end, links)| Region {
             start,
             end,
@@ -78,16 +98,22 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
         return Ok(());
     }
     if let Some(markup) = v.downcast_object_ref::<crate::cells::Markup>() {
+        let before = out.len();
         if matches!(markup.spec, crate::cells::Spec::Proofs { .. }) {
             markup
                 .table
                 .write(&markup.spec, markup.root, out)
                 .map_err(|e| RenderError::Site(e.to_string()))?;
         } else {
-            markup
-                .table
-                .write_noting(&markup.spec, markup.root, out, regions)
-                .map_err(|e| RenderError::Site(e.to_string()))?;
+            crate::engine::with_active_dedup(|dedup| {
+                markup
+                    .table
+                    .write_noting_dedup(&markup.spec, markup.root, out, regions, dedup)
+            })
+            .map_err(|e| RenderError::Site(e.to_string()))?;
+            if !markup.table.has_math() {
+                push_skip_math(before, out.len());
+            }
         }
         return Ok(());
     }
@@ -97,33 +123,36 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
     Ok(())
 }
 
-type NotationCache = std::sync::RwLock<rustc_hash::FxHashMap<String, String>>;
-
 fn write_notation(
     out: &mut String,
     text: &str,
     tables: &Tables,
     lint: &TexLint,
     host: &dyn Host,
-    cache: &NotationCache,
 ) -> Result<(), RenderError> {
     if text.is_empty() {
         return Ok(());
     }
-    if let Ok(guard) = cache.read() {
-        if let Some(hit) = guard.get(text) {
-            out.push_str(hit);
+    if text.len() <= 256 {
+        thread_local! {
+            static NOTATION_TLS: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
+        }
+        let hit = NOTATION_TLS.with_borrow(|m| m.get(text).cloned());
+        if let Some(s) = hit {
+            out.push_str(&s);
             return Ok(());
         }
+        let start = out.len();
+        notation_html_into(tables, text, "text", lint, host, out)?;
+        let rendered = &out[start..];
+        NOTATION_TLS.with_borrow_mut(|m| {
+            if m.len() < 4096 {
+                m.insert(text.to_string(), rendered.to_string());
+            }
+        });
+        return Ok(());
     }
-    let start = out.len();
-    notation_html_into(tables, text, "text", lint, host, out)?;
-    if let Ok(mut guard) = cache.write() {
-        if guard.len() < 8192 {
-            guard.insert(text.to_string(), out[start..].to_string());
-        }
-    }
-    Ok(())
+    notation_html_into(tables, text, "text", lint, host, out)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -139,7 +168,13 @@ fn assemble_page(
 ) -> (String, Vec<Region>) {
     let mut title = String::with_capacity(64);
     write_title(&mut title);
-    let has = nav.has_math || crate::engine::has_math(&title) || crate::engine::has_math(&body);
+    let has = nav.has_math
+        || crate::engine::has_math(&title)
+        || SKIP_MATH.with_borrow_mut(|skip| {
+            let h = crate::engine::has_math_skipping(&body, skip);
+            skip.clear();
+            h
+        });
     let (mj_head, mj_note) = mathjax.head_and_note(root, has);
     let mut out = crate::engine::take_buffer(body.len() + nav.html.len() + mj_head.len() + 1024);
     let mut regions = Vec::with_capacity(body_regions.len() + 3);
@@ -172,13 +207,18 @@ fn assemble_page(
     out.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
     let hdr_end = out.len();
     if title_clean && !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%')) {
+        let mut links = Vec::with_capacity(2);
         let mut brand_href = String::with_capacity(root.len() + 10);
         brand_href.push_str(root);
         brand_href.push_str("index.html");
+        if crate::engine::dedup_want_href(&brand_href) {
+            links.push((brand_href, brand_off));
+        }
+        links.push(("#site-nav".to_string(), menu_off));
         regions.push(Region {
             start: hdr_start,
             end: hdr_end,
-            links: vec![(brand_href, brand_off), ("#site-nav".to_string(), menu_off)],
+            links,
             ids: Vec::new(),
             landmarks: Vec::new(),
             whole: true,
@@ -189,7 +229,7 @@ fn assemble_page(
         out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
     }
     out.push_str("<div class=\"layout\">\n");
-    nav.write_into(&mut out, &mut regions);
+    crate::engine::with_active_dedup(|dedup| nav.write_into_dedup(&mut out, &mut regions, dedup));
     out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
     out.push_str(mj_note);
     out.push('\n');
@@ -218,6 +258,7 @@ fn write_direct_lean_code(
     let got = {
         let chars_guard = chars.read().unwrap();
         SESSION.with_borrow_mut(|session| {
+            crate::engine::with_active_dedup_dir(|d| session.set_dedup_dir(d));
             hl.highlight_links(
                 crate::engine::Code::buffer(),
                 session,
@@ -276,19 +317,23 @@ fn write_base_footer(out: &mut String, regions: &mut Vec<Region>, root: &str) {
     out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>");
     let f_end = out.len();
     if !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%')) {
-        let mut h1 = String::with_capacity(root.len() + 10);
-        h1.push_str(root);
-        h1.push_str("about.html");
-        let mut h2 = String::with_capacity(root.len() + 25);
-        h2.push_str(root);
-        h2.push_str("about.html#pi-base-credit");
-        let mut h3 = String::with_capacity(root.len() + 18);
-        h3.push_str(root);
-        h3.push_str("about.html#pi-base");
+        let mut links = Vec::with_capacity(3);
+        for (suffix, off) in [
+            ("about.html", a1),
+            ("about.html#pi-base-credit", a2),
+            ("about.html#pi-base", a3),
+        ] {
+            let mut h = String::with_capacity(root.len() + suffix.len());
+            h.push_str(root);
+            h.push_str(suffix);
+            if crate::engine::dedup_want_href(&h) {
+                links.push((h, off));
+            }
+        }
         regions.push(Region {
             start: f_start,
             end: f_end,
-            links: vec![(h1, a1), (h2, a2), (h3, a3)],
+            links,
             ids: Vec::new(),
             landmarks: Vec::new(),
             whole: true,
@@ -306,6 +351,7 @@ pub fn render_theorem(
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
+    clear_skip_math();
     let mut out = crate::engine::take_buffer(4096);
     let mut regions = Vec::new();
     let title_text = get(view, "title_text");
@@ -566,9 +612,9 @@ pub fn render_catalogue_problem(
     tables: &Tables,
     lint: &TexLint,
     host: &dyn Host,
-    cache: &NotationCache,
     highlighter: Option<&crate::pages::SharedHighlighter>,
 ) -> Result<(String, Vec<Region>), RenderError> {
+    clear_skip_math();
     let mut out = crate::engine::take_buffer(8192);
     let mut regions = Vec::new();
     let id_val = get(p, "id");
@@ -581,7 +627,7 @@ pub fn render_catalogue_problem(
     let domain_label_val = get(p, "domain_label");
     let domain_label = as_str(&domain_label_val);
     let mut domain_label_html = String::new();
-    write_notation(&mut domain_label_html, domain_label, tables, lint, host, cache)?;
+    write_notation(&mut domain_label_html, domain_label, tables, lint, host)?;
 
     let crumb_start = out.len();
     out.push_str("<nav class=\"crumb\" aria-label=\"Breadcrumb\">\n  ");
@@ -676,7 +722,7 @@ pub fn render_catalogue_problem(
     out.push_str("</span>\n    <span class=\"op-pill op-pill-prov\">");
     write_escaped(&mut out, as_str(&get(p, "provenance_label")));
     out.push_str("</span>\n  </div>\n  <h1>");
-    write_notation(&mut out, as_str(&get(p, "title")), tables, lint, host, cache)?;
+    write_notation(&mut out, as_str(&get(p, "title")), tables, lint, host)?;
     out.push_str("</h1>\n</header>");
     let hdr_end = out.len();
     if root_clean
@@ -716,7 +762,7 @@ pub fn render_catalogue_problem(
             out.push_str("\"><code>");
             write_escaped(&mut out, as_str(&get(&direct, "id")));
             out.push_str("</code>: ");
-            write_notation(&mut out, as_str(&get(&direct, "title")), tables, lint, host, cache)?;
+            write_notation(&mut out, as_str(&get(&direct, "title")), tables, lint, host)?;
             out.push_str("</a>, ");
             write_award_credit(&mut out, &sol);
             out.push_str(" (");
@@ -772,7 +818,7 @@ pub fn render_catalogue_problem(
         let sol_notes = get(&sol, "notes");
         if sol_notes.is_true() {
             out.push_str("<p>");
-            write_notation(&mut out, as_str(&sol_notes), tables, lint, host, cache)?;
+            write_notation(&mut out, as_str(&sol_notes), tables, lint, host)?;
             out.push_str("</p>");
         }
         out.push_str("  <p class=\"muted\">Lean verifies the formal statement below as written; it does not check novelty or guarantee faithfulness to the printed source (see <a href=\"");
@@ -806,7 +852,7 @@ pub fn render_catalogue_problem(
             let anotes = get(a, "notes");
             if anotes.is_true() {
                 out.push_str("<br>");
-                write_notation(&mut out, as_str(&anotes), tables, lint, host, cache)?;
+                write_notation(&mut out, as_str(&anotes), tables, lint, host)?;
             }
             out.push_str("</li>\n");
         }
@@ -833,7 +879,7 @@ pub fn render_catalogue_problem(
                 out.push_str("\"><code>");
                 write_escaped(&mut out, as_str(&get(&m, "id")));
                 out.push_str("</code>: ");
-                write_notation(&mut out, as_str(&get(&m, "title")), tables, lint, host, cache)?;
+                write_notation(&mut out, as_str(&get(&m, "title")), tables, lint, host)?;
                 out.push_str("</a>");
                 if get(&m, "negated").is_true() {
                     out.push_str(" (equivalent to the negation of this problem)");
@@ -885,7 +931,7 @@ pub fn render_catalogue_problem(
             out.push_str("\"><code>");
             write_escaped(&mut out, as_str(&get(fu, "id")));
             out.push_str("</code>: ");
-            write_notation(&mut out, as_str(&get(fu, "title")), tables, lint, host, cache)?;
+            write_notation(&mut out, as_str(&get(fu, "title")), tables, lint, host)?;
             out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
             write_escaped(&mut out, as_str(&get(fu, "status")));
             out.push_str("\">");
@@ -899,7 +945,7 @@ pub fn render_catalogue_problem(
     out.push_str("<section class=\"op-section\" aria-labelledby=\"statement-h\">\n  ");
     let stmt_start = out.len();
     out.push_str("<h2 id=\"statement-h\">Mathematical statement</h2>\n  <p class=\"op-statement-prose\">");
-    write_notation(&mut out, as_str(&get(p, "statement_prose")), tables, lint, host, cache)?;
+    write_notation(&mut out, as_str(&get(p, "statement_prose")), tables, lint, host)?;
     out.push_str("</p>");
     let stmt_end = out.len();
     if !out[stmt_start..stmt_end]
@@ -931,7 +977,7 @@ pub fn render_catalogue_problem(
     let dr = get(p, "difficulty_reason");
     if dr.is_true() {
         out.push_str("    <div><dt>Difficulty estimate</dt><dd>");
-        write_notation(&mut out, as_str(&dr), tables, lint, host, cache)?;
+        write_notation(&mut out, as_str(&dr), tables, lint, host)?;
         out.push_str("</dd></div>\n");
     }
     out.push_str("    <div><dt>Domain</dt><dd><a href=\"");
@@ -945,7 +991,7 @@ pub fn render_catalogue_problem(
     let aofn = get(p, "axioms_or_forcing_note");
     if aofn.is_true() {
         out.push_str(" — ");
-        write_notation(&mut out, as_str(&aofn), tables, lint, host, cache)?;
+        write_notation(&mut out, as_str(&aofn), tables, lint, host)?;
     }
     out.push_str("</dd></div>\n");
     let standing = get(p, "standing_assumptions");
@@ -956,7 +1002,7 @@ pub fn render_catalogue_problem(
                 if i > 0 {
                     out.push_str("; ");
                 }
-                write_notation(&mut out, as_str(&a), tables, lint, host, cache)?;
+                write_notation(&mut out, as_str(&a), tables, lint, host)?;
             }
         }
         out.push_str("</dd></div>\n");
@@ -985,7 +1031,7 @@ pub fn render_catalogue_problem(
         out.push_str("\"><code>");
         write_escaped(&mut out, as_str(&get(&parent_e, "id")));
         out.push_str("</code>: ");
-        write_notation(&mut out, as_str(&get(&parent_e, "title")), tables, lint, host, cache)?;
+        write_notation(&mut out, as_str(&get(&parent_e, "title")), tables, lint, host)?;
         out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
         write_escaped(&mut out, as_str(&get(&parent_e, "status")));
         out.push_str("\">");
@@ -1019,7 +1065,7 @@ pub fn render_catalogue_problem(
                         out.push_str("\">");
                         write_escaped(&mut out, as_str(&get(&other, "id")));
                         out.push_str(" · ");
-                        write_notation(&mut out, as_str(&get(&other, "title")), tables, lint, host, cache)?;
+                        write_notation(&mut out, as_str(&get(&other, "title")), tables, lint, host)?;
                         out.push_str("</a>\n");
                         if equivalent.is_true() {
                             out.push_str("(the converse also holds)");
@@ -1062,9 +1108,9 @@ pub fn render_catalogue_problem(
     out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  ");
     let hist_h2_off = (out.len() - hist_start) as u32;
     out.push_str("<h2 id=\"history-h\">History and significance</h2>\n  <p>");
-    write_notation(&mut out, as_str(&get(&hist, "origin_summary")), tables, lint, host, cache)?;
+    write_notation(&mut out, as_str(&get(&hist, "origin_summary")), tables, lint, host)?;
     out.push_str("</p>\n  <p>");
-    write_notation(&mut out, as_str(&get(&hist, "significance")), tables, lint, host, cache)?;
+    write_notation(&mut out, as_str(&get(&hist, "significance")), tables, lint, host)?;
     out.push_str("</p>\n");
     let status_notes = get(&hist, "status_notes");
     if status_notes.is_true() {
@@ -1075,7 +1121,7 @@ pub fn render_catalogue_problem(
             "Status notes:"
         });
         out.push_str("</strong> ");
-        write_notation(&mut out, as_str(&status_notes), tables, lint, host, cache)?;
+        write_notation(&mut out, as_str(&status_notes), tables, lint, host)?;
         out.push_str("</p>\n");
     }
     if as_str(&get(p, "type_slug")) == "consistency" {
@@ -1256,7 +1302,7 @@ pub fn render_catalogue_problem(
         write_escaped(&mut out, pid);
         out.push_str(": ");
         let t_start = out.len();
-        write_notation(&mut out, as_str(&get(&prev_e, "title")), tables, lint, host, cache)?;
+        write_notation(&mut out, as_str(&get(&prev_e, "title")), tables, lint, host)?;
         pager_clean &= is_clean_attr(pp) && is_clean_attr(pid) && is_clean_plain_html(&out[t_start..]);
         if pager_clean {
             let mut h = String::with_capacity(root.len() + pp.len());
@@ -1281,7 +1327,7 @@ pub fn render_catalogue_problem(
         write_escaped(&mut out, nid);
         out.push_str(": ");
         let t_start = out.len();
-        write_notation(&mut out, as_str(&get(&next_e, "title")), tables, lint, host, cache)?;
+        write_notation(&mut out, as_str(&get(&next_e, "title")), tables, lint, host)?;
         pager_clean &= is_clean_attr(np) && is_clean_attr(nid) && is_clean_plain_html(&out[t_start..]);
         if pager_clean {
             let mut h = String::with_capacity(root.len() + np.len());
@@ -1713,6 +1759,7 @@ pub fn render_space(
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
+    clear_skip_math();
     let mut out = crate::engine::take_buffer(32768);
     let mut regions = Vec::new();
     let title_text_val = get(v, "title_text");
@@ -1741,6 +1788,7 @@ pub fn render_family(
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
+    clear_skip_math();
     let mut out = crate::engine::take_buffer(65536);
     let mut regions = Vec::new();
     let title_text_val = get(view, "title_text");
@@ -2010,6 +2058,7 @@ pub fn render_property(
     nav: &crate::engine::VouchedNav,
     mathjax: &crate::engine::MathJax,
 ) -> Result<(String, Vec<Region>), RenderError> {
+    clear_skip_math();
     let mut out = crate::engine::take_buffer(32768);
     let mut regions = Vec::new();
     let title_text_val = get(view, "title_text");

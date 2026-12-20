@@ -442,6 +442,23 @@ pub fn has_math(html: &str) -> bool {
     })
 }
 
+/// Like [`has_math`], skipping byte ranges known not to contain `"math`.
+pub fn has_math_skipping(html: &str, skip: &[(usize, usize)]) -> bool {
+    if skip.is_empty() {
+        return has_math(html);
+    }
+    let mut pos = 0usize;
+    for &(s, e) in skip {
+        if s > pos && has_math(&html[pos..s]) {
+            return true;
+        }
+        if e > pos {
+            pos = e;
+        }
+    }
+    pos < html.len() && has_math(&html[pos..])
+}
+
 impl MathJax {
     /// The inline `<script>` tags for `<head>` and `<noscript>` note for `<main>` when `has` is true.
     pub fn head_and_note(&self, root: &str, has: bool) -> (String, &'static str) {
@@ -670,6 +687,124 @@ pub struct VouchedNav {
     pub has_math: bool,
 }
 
+/// Per-thread link deduplication state within one output directory (`compact_links == 2 && !check_scan`).
+/// Mirrors `compact_written_links(mode=2)` while avoiding allocating millions of duplicate `String`s
+/// for repeated `examples::Table`, `cells::Table`, navigation, and chrome links.
+#[derive(Default)]
+pub struct DirDedup {
+    pub dir: String,
+    pub hrefs: FxHashSet<String>,
+    /// Example items already noted in this `dir` for `(table_ptr, study, root)`.
+    pub example_items: FxHashMap<(usize, u32, u8), Vec<bool>>,
+    /// Cells `derived` indices already noted in this `dir` for `(table_ptr, root)`.
+    pub derived_cells: FxHashMap<(usize, u8), Vec<u64>>,
+    /// `cells::Table` slots already noted in this `dir` for `(table_ptr, slot)`.
+    pub slots: FxHashSet<(usize, u64)>,
+}
+
+impl DirDedup {
+    /// Switch to `dir`, clearing state only when the directory changes.
+    pub fn switch_dir(&mut self, dir: &str) {
+        if self.dir != dir {
+            self.dir.clear();
+            self.dir.push_str(dir);
+            self.hrefs.clear();
+            self.example_items.clear();
+            self.derived_cells.clear();
+            self.slots.clear();
+        }
+    }
+
+    /// Whether `href` should be emitted into a page's `Region::links`.
+    /// Empty, `#fragment`, and `?query` hrefs are never deduplicated across pages.
+    #[inline]
+    pub fn want_href(&mut self, href: &str) -> bool {
+        if href.is_empty() || href.starts_with('#') || href.starts_with('?') {
+            return true;
+        }
+        if self.hrefs.contains(href) {
+            return false;
+        }
+        self.hrefs.insert(href.to_owned());
+        true
+    }
+}
+
+/// Whether `path` may use per-directory link deduplication under `compact_links == 2`.
+#[inline]
+pub fn can_dedup_dir(path: &str, compact_links: u8, check_scan: bool) -> bool {
+    compact_links == 2
+        && !check_scan
+        && path != "implications/index.html"
+        && !(path.starts_with("properties/") && !path.ends_with("/index.html"))
+}
+
+/// The directory prefix of a page path (empty string for top-level pages).
+#[inline]
+pub fn page_dir(path: &str) -> &str {
+    match path.rfind('/') {
+        Some(k) => &path[..k],
+        None => "",
+    }
+}
+
+thread_local! {
+    static THREAD_DEDUP: std::cell::RefCell<(bool, DirDedup)> = Default::default();
+}
+
+/// Run `f` with this thread's per-directory link deduplicator enabled for `dir` (or disabled if `None`).
+pub fn with_dir_dedup<R>(dir: Option<&str>, f: impl FnOnce() -> R) -> R {
+    struct Reset(bool);
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            let _ = THREAD_DEDUP.try_with(|c| c.borrow_mut().0 = self.0);
+        }
+    }
+    let prev = THREAD_DEDUP.with_borrow_mut(|state| {
+        let prev = state.0;
+        if let Some(d) = dir {
+            state.1.switch_dir(d);
+            state.0 = true;
+        } else {
+            state.0 = false;
+        }
+        prev
+    });
+    let _guard = Reset(prev);
+    f()
+}
+
+/// Call `f` with `Some(&mut DirDedup)` if per-directory deduplication is active on this thread.
+#[inline]
+pub fn with_active_dedup<R>(f: impl FnOnce(Option<&mut DirDedup>) -> R) -> R {
+    THREAD_DEDUP.with_borrow_mut(|state| {
+        if state.0 {
+            f(Some(&mut state.1))
+        } else {
+            f(None)
+        }
+    })
+}
+
+/// Return whether per-directory link dedup is active, and if so filter `href`.
+#[inline]
+pub fn dedup_want_href(href: &str) -> bool {
+    THREAD_DEDUP.with_borrow_mut(|state| if state.0 { state.1.want_href(href) } else { true })
+}
+
+/// Call `f` with the active dedup directory (`Some(&str)`) or `None`.
+#[inline]
+pub fn with_active_dedup_dir<R>(f: impl FnOnce(Option<&str>) -> R) -> R {
+    THREAD_DEDUP.with_borrow(|state| {
+        if state.0 {
+            f(Some(state.1.dir.as_str()))
+        } else {
+            f(None)
+        }
+    })
+}
+
+/// Append this navigation HTML to `out` and record its vouched [`Region`] in `regions`.
 impl VouchedNav {
     pub fn new(html: String) -> Self {
         let trimmed = html.trim_end_matches('\n');
@@ -684,13 +819,32 @@ impl VouchedNav {
 
     /// Append this navigation HTML to `out` and record its vouched [`Region`] in `regions`.
     pub fn write_into(&self, out: &mut String, regions: &mut Vec<Region>) {
+        self.write_into_dedup(out, regions, None);
+    }
+
+    /// Like [`VouchedNav::write_into`], filtering already-seen links through `dedup`.
+    pub fn write_into_dedup(
+        &self,
+        out: &mut String,
+        regions: &mut Vec<Region>,
+        mut dedup: Option<&mut DirDedup>,
+    ) {
         let start = out.len();
         out.push_str(&self.html);
         if let Some((len, block)) = &self.vouched {
+            let links = match dedup.as_deref_mut() {
+                Some(d) => block
+                    .links
+                    .iter()
+                    .filter(|(h, _)| d.want_href(h))
+                    .cloned()
+                    .collect(),
+                None => block.links.clone(),
+            };
             regions.push(Region {
                 start,
                 end: start + *len,
-                links: block.links.clone(),
+                links,
                 ids: block.ids.clone(),
                 landmarks: block.landmarks.clone(),
                 whole: true,

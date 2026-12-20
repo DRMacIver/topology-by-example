@@ -801,7 +801,7 @@ class _SpaceCells:
         """The recorded proof of a value, with its references."""
         site, root = self.site, self.root
         body = site.body(v.body, v.path, root, shift=3 if self.member else 2) if v.body.strip() else ""
-        refs = _proof_references(site, v, root) if v.references else ""
+        refs = _proof_references(site, v, root)
         return f'      <div class="prose">{body}</div>\n      {refs}\n'
 
     def own(self, table: Any) -> list[tuple[int, str | None, str | None]]:

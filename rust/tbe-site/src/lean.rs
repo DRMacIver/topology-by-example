@@ -13,7 +13,11 @@ use serde::Deserialize;
 use tbe_kernels::htmlscan::Region;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
-use crate::engine::{ensure_parent_dirs, escape, escape_into, recycle, write_and_scan_in_dir, Code, MathJax, NavCache, Written};
+use crate::engine::{
+    can_dedup_dir, dedup_want_href, ensure_parent_dirs, escape, escape_into, has_math, page_dir, recycle,
+    with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir, Code, MathJax, NavCache,
+    Written,
+};
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
 
@@ -185,6 +189,7 @@ impl Ctx {
             static SESSION: std::cell::RefCell<leanhl::Session> = Default::default();
         }
         let got = SESSION.with_borrow_mut(|session| {
+            with_active_dedup_dir(|d| session.set_dedup_dir(d));
             self.highlighter
                 .highlight_links(Code::buffer(), session, code, root, ns, opens, self_href, &self.chars)
         });
@@ -253,7 +258,8 @@ impl Ctx {
         m: &ModuleData,
         root: &str,
         nav: &crate::engine::VouchedNav,
-        uses_map: &FxHashMap<(String, String), Vec<(Text, String)>>,
+        mathjax: &MathJax,
+        uses_map: &FxHashMap<String, FxHashMap<String, Vec<(Text, String)>>>,
     ) -> Result<(String, Vec<Region>), RenderError> {
         let title_plain = self.title_plain.get(&m.title).ok_or_else(|| {
             RenderError::Site(format!("{}: lean_doc_plain of an unknown title", m.page))
@@ -268,6 +274,7 @@ impl Ctx {
         } else {
             h_stripped
         };
+        let mut page_has_math = nav.has_math || has_math(title_plain) || has_math(title_inline);
 
         let ep_names: FxHashSet<&str> = m.endpoint_names.iter().map(String::as_str).collect();
         let ep_anchors: FxHashSet<&str> = m.endpoint_anchors.iter().map(String::as_str).collect();
@@ -278,33 +285,8 @@ impl Ctx {
         let has_endpoints = m.compact && m.decls.iter().any(&is_endpoint);
 
         let mut out = crate::engine::take_buffer(8192 + m.decls.len() * 512);
-        let mut regions: Vec<Region> = Vec::new();
-
-        // base.html header
-        out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
-        out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
-        out.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
-        escape_into(&mut out, title_plain);
-        out.push_str(" (Lean) · ");
-        escape_into(&mut out, &self.title);
-        out.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
-        out.push_str("<link rel=\"stylesheet\" href=\"");
-        out.push_str(root);
-        out.push_str("static/style.css\">\n<script src=\"");
-        out.push_str(root);
-        out.push_str("static/site.js\" defer></script>\n<!--MATHJAX-->\n</head>\n");
-        out.push_str("<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
-        out.push_str("<header class=\"site-header\">\n  <a class=\"brand\" href=\"");
-        out.push_str(root);
-        out.push_str("index.html\">");
-        escape_into(&mut out, &self.title);
-        out.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  <a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>\n");
-        if self.drafts {
-            out.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
-        }
-        out.push_str("<div class=\"layout\">\n");
-        nav.write_into(&mut out, &mut regions);
-        out.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n<!--MATHJAX-NOSCRIPT-->\n");
+        let mut body_regions: Vec<Region> = Vec::new();
+        let page_uses = uses_map.get(&m.page);
 
         // lean_module.html main block
         out.push_str("<p class=\"kind\"><a href=\"");
@@ -359,8 +341,8 @@ impl Ctx {
         let mut first_endpoint = false;
         let mut self_href_buf = String::with_capacity(128);
         let mut combined_buf = String::new();
-        let page_key = m.page.clone();
-        let write_uses = |out: &mut String, uses: &[(Text, String)]| {
+        let write_uses = |out: &mut String, uses: &[(Text, String)], page_has_math: &mut bool| {
+            let start = out.len();
             out.push_str("<p class=\"decl-uses\">On this site: ");
             for (idx, (label, href)) in uses.iter().enumerate() {
                 out.push_str("<a href=\"");
@@ -377,13 +359,20 @@ impl Ctx {
                 }
             }
             out.push_str("</p>");
+            if !*page_has_math && has_math(&out[start..]) {
+                *page_has_math = true;
+            }
         };
 
         for item in &m.items {
             if item.kind == "doc" && !first_done {
                 first_done = true;
                 out.push_str("<div class=\"prose lean-doc\">");
-                out.push_str(&self.lean_doc(&item.text, root, "", &[], true)?);
+                let doc_html = self.lean_doc(&item.text, root, "", &[], true)?;
+                if !page_has_math && has_math(&doc_html) {
+                    page_has_math = true;
+                }
+                out.push_str(&doc_html);
                 out.push_str("</div>\n");
                 if !m.imports.is_empty() {
                     out.push_str("<details class=\"lean-imports\"><summary>Imports</summary>\n<ul>");
@@ -396,11 +385,15 @@ impl Ctx {
                 }
             } else if item.kind == "doc" {
                 out.push_str("<div class=\"prose lean-doc lean-section\">");
-                out.push_str(&self.lean_doc(&item.text, root, &item.namespace, &item.opens, false)?);
+                let doc_html = self.lean_doc(&item.text, root, &item.namespace, &item.opens, false)?;
+                if !page_has_math && has_math(&doc_html) {
+                    page_has_math = true;
+                }
+                out.push_str(&doc_html);
                 out.push_str("</div>\n");
             } else if item.kind == "context" && !m.certificate_mode {
                 out.push_str("<pre class=\"lean lean-context\"><code>");
-                self.write_lean_code(&mut out, &mut regions, &item.text, root, &item.namespace, &item.opens, None)?;
+                self.write_lean_code(&mut out, &mut body_regions, &item.text, root, &item.namespace, &item.opens, None)?;
                 out.push_str("</code></pre>\n");
             } else if item.kind == "decl" {
                 let Some(di) = item.decl else { continue };
@@ -431,7 +424,11 @@ impl Ctx {
                 out.push_str("-h\">\n  <h3 id=\"");
                 escape_into(&mut out, &d.anchor);
                 out.push_str("-h\" class=\"decl-head\">");
+                let h_start = out.len();
                 self.decl_heading_data(&mut out, d, root);
+                if !page_has_math && d.heading.is_some() && has_math(&out[h_start..]) {
+                    page_has_math = true;
+                }
                 out.push_str("</h3>\n");
                 if let Some(name) = d.name.as_deref().filter(|n| !n.is_empty()) {
                     if !d.namespace.is_empty() {
@@ -442,7 +439,11 @@ impl Ctx {
                 }
                 if let Some(doc) = d.doc.as_deref().filter(|s| !s.is_empty()) {
                     out.push_str("<div class=\"prose decl-doc\">");
-                    out.push_str(&self.lean_doc(doc, root, &d.namespace, &d.opens, false)?);
+                    let doc_html = self.lean_doc(doc, root, &d.namespace, &d.opens, false)?;
+                    if !page_has_math && has_math(&doc_html) {
+                        page_has_math = true;
+                    }
+                    out.push_str(&doc_html);
                     out.push_str("</div>");
                 }
                 let full = !m.certificate_mode || m.compact;
@@ -459,7 +460,7 @@ impl Ctx {
                     combined_buf.push_str(d.proof.as_deref().unwrap_or(""));
                     self.write_lean_code(
                         &mut out,
-                        &mut regions,
+                        &mut body_regions,
                         &combined_buf,
                         root,
                         &d.namespace,
@@ -469,7 +470,7 @@ impl Ctx {
                 } else {
                     self.write_lean_code(
                         &mut out,
-                        &mut regions,
+                        &mut body_regions,
                         &d.statement,
                         root,
                         &d.namespace,
@@ -494,7 +495,7 @@ impl Ctx {
                     out.push_str("</summary>\n  <pre class=\"lean\"><code>");
                     self.write_lean_code(
                         &mut out,
-                        &mut regions,
+                        &mut body_regions,
                         proof,
                         root,
                         &d.namespace,
@@ -503,8 +504,8 @@ impl Ctx {
                     )?;
                     out.push_str("</code></pre>\n  </details>\n");
                 }
-                if let Some(uses) = uses_map.get(&(page_key.clone(), d.anchor.clone())).filter(|u| !u.is_empty()) {
-                    write_uses(&mut out, uses);
+                if let Some(uses) = page_uses.and_then(|u| u.get(&d.anchor)).filter(|u| !u.is_empty()) {
+                    write_uses(&mut out, uses, &mut page_has_math);
                 }
                 out.push_str("</section>\n");
             }
@@ -516,19 +517,47 @@ impl Ctx {
             out.push_str(root);
             escape_into(&mut out, raw_page);
             out.push_str("\">complete source file</a>.</p>\n<div class=\"table-scroll\" role=\"region\" aria-label=\"Declaration index\" tabindex=\"0\">\n<table class=\"lean lean-declaration-index\">\n<thead><tr><th scope=\"col\">Declaration</th><th scope=\"col\">Kind</th><th scope=\"col\">Source line</th></tr></thead>\n<tbody>\n");
+            let tbody_start = out.len();
+            let mut tbl_links: Vec<(String, u32)> = Vec::new();
+            let mut tbl_ids: Vec<(String, u32)> = Vec::new();
+            let mut tbl_clean = true;
+            let is_clean = |s: &str| {
+                !s.bytes()
+                    .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'))
+            };
             for d in &m.decls {
                 let shown = is_endpoint(d);
+                let tr_off = (out.len() - tbody_start) as u32;
                 out.push_str("<tr");
                 if !shown {
                     out.push_str(" id=\"");
                     escape_into(&mut out, &d.anchor);
                     out.push('"');
+                    if tbl_clean {
+                        if is_clean(&d.anchor) {
+                            tbl_ids.push((d.anchor.clone(), tr_off));
+                        } else {
+                            tbl_clean = false;
+                        }
+                    }
                 }
                 out.push_str("><th scope=\"row\">");
                 if shown {
+                    let a_off = (out.len() - tbody_start) as u32;
+                    let frag = leanhl::fragment(&d.anchor);
                     out.push_str("<a href=\"#");
-                    escape_into(&mut out, &leanhl::fragment(&d.anchor));
+                    escape_into(&mut out, &frag);
                     out.push_str("\">");
+                    if tbl_clean {
+                        if is_clean(&frag) {
+                            let mut h = String::with_capacity(frag.len() + 1);
+                            h.push('#');
+                            h.push_str(&frag);
+                            tbl_links.push((h, a_off));
+                        } else {
+                            tbl_clean = false;
+                        }
+                    }
                 }
                 out.push_str("<code>");
                 let disp = d
@@ -538,30 +567,150 @@ impl Ctx {
                     .or_else(|| d.label.as_deref().filter(|s| !s.is_empty()))
                     .unwrap_or(&d.anchor);
                 escape_into(&mut out, disp);
+                if tbl_clean && !is_clean(disp) {
+                    tbl_clean = false;
+                }
                 out.push_str("</code>");
                 if shown {
                     out.push_str("</a>");
                 }
                 out.push_str("</th><td>");
                 escape_into(&mut out, &d.kind);
+                if tbl_clean && !is_clean(&d.kind) {
+                    tbl_clean = false;
+                }
                 let _ = write!(out, "</td><td>{}</td></tr>\n", d.line);
+            }
+            let tbody_end = out.len().saturating_sub(1); // ends at `>` before trailing `\n`
+            if tbl_clean && tbody_end > tbody_start {
+                body_regions.push(Region {
+                    start: tbody_start,
+                    end: tbody_end,
+                    links: tbl_links,
+                    ids: tbl_ids,
+                    landmarks: Vec::new(),
+                    whole: true,
+                });
             }
             out.push_str("</tbody>\n</table>\n</div>\n");
         }
-        if let Some(uses) = uses_map.get(&(page_key, String::new())).filter(|u| !u.is_empty()) {
-            write_uses(&mut out, uses);
+        if let Some(uses) = page_uses.and_then(|u| u.get("")).filter(|u| !u.is_empty()) {
+            write_uses(&mut out, uses, &mut page_has_math);
         }
 
-        // base.html footer
-        out.push_str("</main>\n<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. <a href=\"");
+        // base.html footer (vouched)
+        out.push_str("</main>\n");
+        let f_start = out.len();
+        out.push_str("<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. ");
+        let a1 = (out.len() - f_start) as u32;
+        out.push_str("<a href=\"");
         out.push_str(root);
-        out.push_str("about.html\">About the project, verification boundaries, and sources</a>.</p>\n  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on <a href=\"");
+        out.push_str("about.html\">About the project, verification boundaries, and sources</a>.</p>\n  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on ");
+        let a2 = (out.len() - f_start) as u32;
+        out.push_str("<a href=\"");
         out.push_str(root);
-        out.push_str("about.html#pi-base-credit\">π-Base</a>, a community database of topological spaces, and includes material from it under <a href=\"");
+        out.push_str("about.html#pi-base-credit\">π-Base</a>, a community database of topological spaces, and includes material from it under ");
+        let a3 = (out.len() - f_start) as u32;
+        out.push_str("<a href=\"");
         out.push_str(root);
-        out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>\n</div>\n</div>\n</body>\n</html>");
+        out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>");
+        let f_end = out.len();
+        let root_clean = !root
+            .bytes()
+            .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'));
+        if root_clean {
+            let mut links = Vec::with_capacity(3);
+            for (suffix, off) in [
+                ("about.html", a1),
+                ("about.html#pi-base-credit", a2),
+                ("about.html#pi-base", a3),
+            ] {
+                let mut h = String::with_capacity(root.len() + suffix.len());
+                h.push_str(root);
+                h.push_str(suffix);
+                if dedup_want_href(&h) {
+                    links.push((h, off));
+                }
+            }
+            body_regions.push(Region {
+                start: f_start,
+                end: f_end,
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+        }
+        out.push_str("\n</div>\n</div>\n</body>\n</html>");
 
-        Ok((out, regions))
+        // Assemble full page once with final MathJax head/note (avoids scanning & shifting 828 MB).
+        let (mj_head, mj_note) = mathjax.head_and_note(root, page_has_math);
+        let mut full = crate::engine::take_buffer(out.len() + nav.html.len() + mj_head.len() + 1024);
+        let mut regions = Vec::with_capacity(body_regions.len() + 2);
+        full.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+        full.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+        full.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
+        escape_into(&mut full, title_plain);
+        full.push_str(" (Lean) · ");
+        escape_into(&mut full, &self.title);
+        full.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
+        full.push_str("<link rel=\"stylesheet\" href=\"");
+        full.push_str(root);
+        full.push_str("static/style.css\">\n<script src=\"");
+        full.push_str(root);
+        full.push_str("static/site.js\" defer></script>\n");
+        full.push_str(&mj_head);
+        full.push_str("\n</head>\n<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
+        let hdr_start = full.len();
+        full.push_str("<header class=\"site-header\">\n  ");
+        let brand_off = (full.len() - hdr_start) as u32;
+        full.push_str("<a class=\"brand\" href=\"");
+        full.push_str(root);
+        full.push_str("index.html\">");
+        let title_start = full.len();
+        escape_into(&mut full, &self.title);
+        let title_clean = !full[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+        full.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
+        let menu_off = (full.len() - hdr_start) as u32;
+        full.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
+        let hdr_end = full.len();
+        if title_clean && root_clean {
+            let mut links = Vec::with_capacity(2);
+            let mut brand_href = String::with_capacity(root.len() + 10);
+            brand_href.push_str(root);
+            brand_href.push_str("index.html");
+            if dedup_want_href(&brand_href) {
+                links.push((brand_href, brand_off));
+            }
+            links.push(("#site-nav".to_string(), menu_off));
+            regions.push(Region {
+                start: hdr_start,
+                end: hdr_end,
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+        }
+        full.push('\n');
+        if self.drafts {
+            full.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
+        }
+        full.push_str("<div class=\"layout\">\n");
+        with_active_dedup(|dedup| nav.write_into_dedup(&mut full, &mut regions, dedup));
+        full.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
+        full.push_str(mj_note);
+        full.push('\n');
+        let prefix_len = full.len();
+        full.push_str(&out);
+        for r in &mut body_regions {
+            r.start += prefix_len;
+            r.end += prefix_len;
+        }
+        regions.extend(body_regions);
+        recycle(out);
+
+        Ok((full, regions))
     }
 
     /// `Site.lean_doc`; `None` where the native port leaves the docstring to Python.
@@ -847,6 +996,20 @@ pub fn render(
     host: Arc<dyn Host>,
     check_scan: bool,
 ) -> Result<Vec<Written>, RenderError> {
+    render_with_compact(site, templates, out, resources, chars, host, check_scan, 0)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn render_with_compact(
+    site: LeanSite,
+    templates: &Path,
+    out: &Path,
+    resources: bool,
+    chars: CharTable,
+    host: Arc<dyn Host>,
+    check_scan: bool,
+    compact_links: u8,
+) -> Result<Vec<Written>, RenderError> {
     let resolver = Resolver {
         decls: site.decls.into_iter().collect(),
         mathlib: site.mathlib_decls.into_iter().collect(),
@@ -891,7 +1054,10 @@ pub fn render(
             })
             .collect::<Vec<_>>(),
     );
-    let uses_map: FxHashMap<(String, String), Vec<(Text, String)>> = site.uses.into_iter().collect();
+    let mut uses_map: FxHashMap<String, FxHashMap<String, Vec<(Text, String)>>> = FxHashMap::default();
+    for ((page, anchor), list) in site.uses {
+        uses_map.entry(page).or_default().insert(anchor, list);
+    }
     let mathjax = MathJax {
         config_script: site.mathjax.config_script,
         src: site.mathjax.src,
@@ -918,12 +1084,14 @@ pub fn render(
     ensure_parent_dirs(out, site.modules.iter().map(|m| m.page.as_str()))?;
     tbe_kernels::par::try_map_owned(site.modules, 0, 8, |m| {
         let page = &m.page;
-        let root = "../".repeat(page.matches('/').count());
-        let (nav, _) = nav_cache.get_or_render_arc(&env, &site_value, &root, page)?;
-        let (html, mut regions) = ctx.render_module_direct(&m, &root, &nav, &uses_map)?;
-        let html = mathjax.apply_to(html, &root, false, &mut regions)?;
-        let written = write_and_scan_in_dir(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
-        recycle(html);
-        written
+        let dedup_dir = can_dedup_dir(page, compact_links, check_scan).then(|| page_dir(page));
+        with_dir_dedup(dedup_dir, || {
+            let root = "../".repeat(page.matches('/').count());
+            let (nav, _) = nav_cache.get_or_render_arc(&env, &site_value, &root, page)?;
+            let (html, mut regions) = ctx.render_module_direct(&m, &root, &nav, &mathjax, &uses_map)?;
+            let written = write_and_scan_in_dir(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
+            recycle(html);
+            written
+        })
     })
 }

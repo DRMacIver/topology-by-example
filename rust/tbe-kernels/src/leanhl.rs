@@ -212,6 +212,8 @@ struct Href {
     /// whether a scan of the page reads the address off the tag as it is here (printable ASCII,
     /// and not the address of a page's landmark)
     plain: bool,
+    /// generation of `Session::dedup_gen` when `raw` was already recorded in `dedup_seen`
+    noted_gen: u32,
 }
 
 /// The links of a highlighted block, noted as they are written: what a scan of the block for
@@ -239,12 +241,41 @@ pub struct Session {
     seen: HashMap<Box<str>, u32>,
     hrefs: Vec<Option<Href>>,
     dots: Vec<usize>,
+    /// optional per-directory link deduplication (`compact_links == 2 && !check_scan`)
+    dedup_active: bool,
+    dedup_dir: String,
+    dedup_gen: u32,
+    dedup_seen: HashSet<Box<str>>,
 }
 
 /// More identifiers than this at one scope and the session starts again (a bound on its memory).
 const SESSION_LIMIT: usize = 1 << 16;
 
 impl Session {
+    /// Enable per-directory link deduplication for `dir`, or disable it with `None`.
+    pub fn set_dedup_dir(&mut self, dir: Option<&str>) {
+        match dir {
+            Some(d) => {
+                if !self.dedup_active || self.dedup_dir != d {
+                    self.dedup_dir.clear();
+                    self.dedup_dir.push_str(d);
+                    self.dedup_seen.clear();
+                    self.dedup_gen = self.dedup_gen.wrapping_add(1);
+                    if self.dedup_gen == 0 {
+                        self.dedup_gen = 1;
+                        for h in self.hrefs.iter_mut().flatten() {
+                            h.noted_gen = 0;
+                        }
+                    }
+                    self.dedup_active = true;
+                }
+            }
+            None => {
+                self.dedup_active = false;
+            }
+        }
+    }
+
     fn enter(&mut self, highlighter: usize, root: &str, namespace: &str, opens: &[String]) {
         if self.scope.is_some()
             && self.highlighter == highlighter
@@ -270,8 +301,8 @@ impl Session {
         self.hrefs.clear();
     }
 
-    /// Where `ident` goes at the session's scope.
-    fn href(&mut self, hl: &Highlighter, ident: &str) -> Option<&Href> {
+    /// Where `ident` goes at the session's scope, returning its index into `self.hrefs` if any.
+    fn href_idx(&mut self, hl: &Highlighter, ident: &str) -> Option<usize> {
         let k = match self.seen.get(ident) {
             Some(&k) => k,
             None => {
@@ -291,15 +322,49 @@ impl Session {
                     escape_into(&mut open, &raw);
                     open.push_str("\">");
                     let plain = raw.bytes().all(|b| (0x20..0x7f).contains(&b)) && &*raw != "#main";
-                    Href { raw, open: open.into(), plain }
+                    Href { raw, open: open.into(), plain, noted_gen: 0 }
                 });
                 let k = self.hrefs.len() as u32;
                 self.hrefs.push(h);
                 self.seen.insert(ident.into(), k);
                 k
             }
-        };
-        self.hrefs[k as usize].as_ref()
+        } as usize;
+        self.hrefs[k].is_some().then_some(k)
+    }
+
+    /// Record link `k` (if not self_href) into `links` (respecting `dedup_active`) and emit `<a href="...">`.
+    #[inline]
+    fn emit_link_open(
+        &mut self,
+        k: usize,
+        self_href: Option<&str>,
+        out: &mut String,
+        links: &mut Option<&mut Links>,
+        block: usize,
+        allow_dedup: bool,
+    ) -> bool {
+        let h = self.hrefs[k].as_mut().unwrap();
+        if Some(&*h.raw) == self_href {
+            return false;
+        }
+        if let Some(links) = links {
+            links.plain &= h.plain;
+            let skip = allow_dedup
+                && self.dedup_active
+                && !h.raw.is_empty()
+                && !h.raw.starts_with('#')
+                && !h.raw.starts_with('?')
+                && (h.noted_gen == self.dedup_gen || {
+                    h.noted_gen = self.dedup_gen;
+                    !self.dedup_seen.insert(h.raw.clone())
+                });
+            if !skip {
+                links.at.push((h.raw.to_string(), (out.len() - block) as u32));
+            }
+        }
+        out.push_str(&h.open);
+        true
     }
 }
 
@@ -374,32 +439,24 @@ fn push_name(out: &mut String, v: &str) {
     }
 }
 
-/// Note the link about to be written at the end of `out`, a block that began at `start`.
-#[inline]
-fn note(links: &mut Option<&mut Links>, h: &Href, out: &str, start: usize) {
-    if let Some(links) = links {
-        links.at.push((h.raw.to_string(), (out.len() - start) as u32));
-        links.plain &= h.plain;
-    }
-}
-
-fn push_link(
+fn push_link_idx(
+    session: &mut Session,
     out: &mut String,
-    href: Option<&Href>,
+    idx: Option<usize>,
     self_href: Option<&str>,
     v: &str,
     links: &mut Option<&mut Links>,
     start: usize,
+    allow_dedup: bool,
 ) {
-    match href {
-        Some(h) if Some(&*h.raw) != self_href => {
-            note(links, h, out, start);
-            out.push_str(&h.open);
+    if let Some(k) = idx {
+        if session.emit_link_open(k, self_href, out, links, start, allow_dedup) {
             push_name(out, v);
             out.push_str("</a>");
+            return;
         }
-        _ => push_name(out, v),
     }
+    push_name(out, v);
 }
 
 enum RunResult {
@@ -1006,8 +1063,8 @@ impl Highlighter {
                             return RunResult::Fallback;
                         }
                     }
-                    let href = session.href(self, v);
-                    push_link(out, href, self_href, v, links, block);
+                    let idx = session.href_idx(self, v);
+                    push_link_idx(session, out, idx, self_href, v, links, block, !force_pygments);
                     continue;
                 }
                 // Check if any segment in the dotted name is a keyword or kw_prefixed.
@@ -1060,58 +1117,60 @@ impl Highlighter {
                     let prefix_v = &v[..dot_pos];
                     dots.retain(|&d| d < dot_pos);
                     if dots.is_empty() {
-                        let href = session.href(self, prefix_v);
-                        push_link(out, href, self_href, prefix_v, links, block);
+                        let idx = session.href_idx(self, prefix_v);
+                        push_link_idx(session, out, idx, self_href, prefix_v, links, block, !force_pygments);
                         continue;
                     }
                     let mut head_len = prefix_v.len();
                     let mut k = session.dots.len() + 1;
-                    let mut found = false;
+                    let mut found: Option<usize> = None;
                     while k >= 1 {
                         head_len = if k > session.dots.len() {
                             prefix_v.len()
                         } else {
                             session.dots[k - 1]
                         };
-                        if session.href(self, &prefix_v[..head_len]).is_some() {
-                            found = true;
+                        if let Some(idx) = session.href_idx(self, &prefix_v[..head_len]) {
+                            found = Some(idx);
                             break;
                         }
                         k -= 1;
                     }
-                    match found.then(|| session.href(self, &prefix_v[..head_len])).flatten() {
-                        Some(h) if Some(&*h.raw) != self_href => {
-                            note(links, h, out, block);
-                            out.push_str(&h.open);
+                    if let Some(idx) = found {
+                        if session.emit_link_open(idx, self_href, out, links, block, !force_pygments) {
                             push_name(out, &prefix_v[..head_len]);
                             out.push_str("</a>");
                             push_name(out, &prefix_v[head_len..]);
+                        } else {
+                            push_name(out, prefix_v);
                         }
-                        _ => push_name(out, prefix_v),
+                    } else {
+                        push_name(out, prefix_v);
                     }
                     continue;
                 }
                 // the longest head of the name that resolves
                 let mut head_len = v.len();
                 let mut k = session.dots.len() + 1;
-                let mut found = false;
+                let mut found: Option<usize> = None;
                 while k >= 1 {
                     head_len = if k > session.dots.len() { v.len() } else { session.dots[k - 1] };
-                    if session.href(self, &v[..head_len]).is_some() {
-                        found = true;
+                    if let Some(idx) = session.href_idx(self, &v[..head_len]) {
+                        found = Some(idx);
                         break;
                     }
                     k -= 1;
                 }
-                match found.then(|| session.href(self, &v[..head_len])).flatten() {
-                    Some(h) if Some(&*h.raw) != self_href => {
-                        note(links, h, out, block);
-                        out.push_str(&h.open);
+                if let Some(idx) = found {
+                    if session.emit_link_open(idx, self_href, out, links, block, !force_pygments) {
                         push_name(out, &v[..head_len]);
                         out.push_str("</a>");
                         push_name(out, &v[head_len..]);
+                    } else {
+                        push_name(out, v);
                     }
-                    _ => push_name(out, v),
+                } else {
+                    push_name(out, v);
                 }
                 continue;
             }
@@ -1219,8 +1278,8 @@ impl Highlighter {
                 let j = self.word_quote_run(code, i + 2, info);
                 if j < n && b[j] == b':' {
                     let v = &code[i..j + 1];
-                    let href = session.href(self, v);
-                    push_link(out, href, self_href, v, links, block);
+                    let idx = session.href_idx(self, v);
+                    push_link_idx(session, out, idx, self_href, v, links, block, !force_pygments);
                     i = j + 1;
                     continue;
                 }

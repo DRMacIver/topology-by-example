@@ -26,9 +26,48 @@ pub struct Tables {
     /// ASCII first-byte mask for `ops`, computed lazily on first use.
     #[serde(skip)]
     op_ascii: std::sync::OnceLock<(u128, bool)>,
+    /// Bitmask of word lengths (<64) per ASCII first byte in `words`, computed lazily.
+    #[serde(skip)]
+    word_lengths: std::sync::OnceLock<[u64; 128]>,
+    /// Bitmask of ASCII bytes in `single`, computed lazily.
+    #[serde(skip)]
+    single_ascii: std::sync::OnceLock<u128>,
 }
 
 impl Tables {
+    #[inline]
+    fn may_match_word_ascii(&self, first: u8, len: usize) -> bool {
+        let table = self.word_lengths.get_or_init(|| {
+            let mut m = [0u64; 128];
+            for w in self.words.keys() {
+                if let Some(&b) = w.as_bytes().first() {
+                    if b < 128 {
+                        if w.len() < 64 {
+                            m[b as usize] |= 1u64 << w.len();
+                        } else {
+                            m[b as usize] = u64::MAX;
+                        }
+                    }
+                }
+            }
+            m
+        });
+        len >= 64 || (table[first as usize] & (1u64 << len)) != 0
+    }
+
+    #[inline]
+    fn is_single_ascii(&self, b: u8) -> bool {
+        let mask = *self.single_ascii.get_or_init(|| {
+            let mut m = 0u128;
+            for c in self.single.chars() {
+                if c.is_ascii() {
+                    m |= 1u128 << (c as u8);
+                }
+            }
+            m
+        });
+        (mask & (1u128 << b)) != 0
+    }
     #[inline]
     fn may_start_op(&self, ch: char) -> bool {
         let &(mask, has_non_ascii) = self.op_ascii.get_or_init(|| {
@@ -407,6 +446,215 @@ pub fn notation_text(t: &Tables, x: &Scripts, text: &str) -> Option<String> {
     Some(crate::mathtext::py_strip(&s).to_string())
 }
 
+/// Fast ASCII-only implementation of `notation_into`: zero `Vec<char>` allocation and
+/// slice-based escaping.
+#[inline]
+fn py_space_ascii(b: u8) -> bool {
+    matches!(b, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c | 0x1c..=0x1f)
+}
+
+fn esc_str_into(out: &mut String, s: &str) {
+    let b = s.as_bytes();
+    let mut from = 0;
+    for (i, &x) in b.iter().enumerate() {
+        let rep = match x {
+            b'&' => "&amp;",
+            b'<' => "&lt;",
+            b'>' => "&gt;",
+            b'"' => "&quot;",
+            _ => continue,
+        };
+        out.push_str(&s[from..i]);
+        out.push_str(rep);
+        from = i + 1;
+    }
+    out.push_str(&s[from..]);
+}
+
+fn arg_ascii(t: &Tables, b: &[u8], i: usize) -> Option<((usize, usize), usize)> {
+    let ch = *b.get(i)?;
+    if ch == b'{' || ch == b'(' {
+        let close = if ch == b'{' { b'}' } else { b')' };
+        let mut depth = 0i32;
+        for j in i..b.len() {
+            depth += (b[j] == ch) as i32 - (b[j] == close) as i32;
+            if depth == 0 {
+                return Some((if ch == b'{' { (i + 1, j) } else { (i, j + 1) }, j + 1));
+            }
+        }
+        return None;
+    }
+    if ch == b'|' {
+        let j = memchr::memchr(b'|', &b[i + 1..]).map(|k| i + 1 + k)?;
+        return (j > i + 1 && memchr::memchr(b' ', &b[i..j]).is_none()).then_some(((i, j + 1), j + 1));
+    }
+    let mut j = i;
+    if ch == b'-' || ch == b'+' {
+        j += 1;
+    }
+    let start = j;
+    while j < b.len() && b[j].is_ascii_alphanumeric() {
+        j += 1;
+    }
+    if j > start {
+        return Some(((i, j), j));
+    }
+    if t.is_single_ascii(ch) {
+        return Some(((i, i + 1), i + 1));
+    }
+    None
+}
+
+fn protect_ascii(s: &str, b: &[u8], i: usize) -> Option<usize> {
+    let n = b.len();
+    let ch = b[i];
+    if ch == b'h' {
+        let rest = &s[i..];
+        let scheme_len = if rest.starts_with("https://") {
+            8
+        } else if rest.starts_with("http://") {
+            7
+        } else {
+            0
+        };
+        if scheme_len > 0 {
+            let start = i + scheme_len;
+            let mut j = start;
+            while j < n && !py_space_ascii(b[j]) {
+                j += 1;
+            }
+            if j > start {
+                return Some(j);
+            }
+        }
+    }
+    if ch.is_ascii_alphabetic() {
+        let mut j = i + 1;
+        while j < n && (b[j].is_ascii_alphanumeric() || b[j] == b'_') {
+            j += 1;
+        }
+        let mut groups = 0;
+        while j + 1 < n && b[j] == b'.' && (b[j + 1].is_ascii_alphabetic() || b[j + 1] == b'_') {
+            j += 2;
+            while j < n && (b[j].is_ascii_alphanumeric() || b[j] == b'_') {
+                j += 1;
+            }
+            groups += 1;
+        }
+        if groups > 0 {
+            return Some(j);
+        }
+    }
+    if ch.is_ascii_lowercase() && !(i > 0 && b[i - 1].is_ascii_alphanumeric()) {
+        let mut j = i + 1;
+        while j < n && (b[j].is_ascii_lowercase() || b[j].is_ascii_digit()) {
+            j += 1;
+        }
+        let mut best: Option<usize> = None;
+        while j + 1 < n && b[j] == b'_' && b[j + 1].is_ascii_lowercase() {
+            j += 2;
+            while j < n && (b[j].is_ascii_lowercase() || b[j].is_ascii_digit()) {
+                j += 1;
+            }
+            if !(j < n && b[j].is_ascii_alphanumeric()) {
+                best = Some(j);
+            }
+        }
+        if let Some(e) = best {
+            return Some(e);
+        }
+    }
+    None
+}
+
+fn protected_ascii(t: &Tables, tok: &str) -> bool {
+    if tok.starts_with("http://") || tok.starts_with("https://") {
+        return true;
+    }
+    if tok.contains('.') {
+        return tok.contains('_') || tok.matches('.').count() >= 2;
+    }
+    tok.split('_').all(|p| p.len() >= 2 && !t.words.contains_key(p))
+}
+
+fn notation_into_ascii(t: &Tables, s: &str, out: &mut String) {
+    let b = s.as_bytes();
+    let n = b.len();
+    let mut i = 0;
+    while i < n {
+        let ch = b[i];
+        let prev = if i > 0 { b[i - 1] } else { b' ' };
+        if ch == b'`' {
+            if let Some(off) = memchr::memchr(b'`', &b[i + 1..]) {
+                let j = i + 1 + off;
+                if j > i + 1 {
+                    notation_into_ascii(t, &s[i + 1..j], out);
+                    i = j + 1;
+                    continue;
+                }
+            }
+        }
+        if (ch == b'_' || ch == b'^') && !py_space_ascii(prev) {
+            if let Some(((a, e), next)) = arg_ascii(t, b, i + 1) {
+                let tag = if ch == b'_' { "sub" } else { "sup" };
+                out.push('<');
+                out.push_str(tag);
+                out.push('>');
+                notation_into_ascii(t, &s[a..e], out);
+                out.push_str("</");
+                out.push_str(tag);
+                out.push('>');
+                i = next;
+                continue;
+            }
+        }
+        if !(prev.is_ascii_alphanumeric() || prev == b'_' || prev == b'.') {
+            if let Some(end) = protect_ascii(s, b, i) {
+                if protected_ascii(t, &s[i..end]) {
+                    esc_str_into(out, &s[i..end]);
+                    i = end;
+                    continue;
+                }
+            }
+        }
+        if t.may_start_op(ch as char) {
+            let rest = &s[i..];
+            if let Some((op, sym)) = t.ops.iter().find(|(op, _)| rest.starts_with(op.as_str())) {
+                out.push_str(sym);
+                i += op.len();
+                continue;
+            }
+        }
+        if ch.is_ascii_alphabetic() && !prev.is_ascii_alphanumeric() {
+            let mut end = i + 1;
+            while end < n && b[end].is_ascii_alphabetic() {
+                end += 1;
+            }
+            let next = if end < n { b[end] } else { b' ' };
+            let word = &s[i..end];
+            let hit = if !next.is_ascii_alphanumeric() && t.may_match_word_ascii(ch, word.len()) {
+                t.words.get(word)
+            } else {
+                None
+            };
+            match hit {
+                Some(sym) => out.push_str(sym),
+                None => out.push_str(word),
+            }
+            i = end;
+            continue;
+        }
+        match ch {
+            b'&' => out.push_str("&amp;"),
+            b'<' => out.push_str("&lt;"),
+            b'>' => out.push_str("&gt;"),
+            b'"' => out.push_str("&quot;"),
+            _ => out.push(ch as char),
+        }
+        i += 1;
+    }
+}
+
 /// `notation_html(text, where)`, appending directly into `out`.
 pub fn notation_html_into(
     t: &Tables,
@@ -417,18 +665,31 @@ pub fn notation_html_into(
     out: &mut String,
 ) -> Result<(), RenderError> {
     if !text.contains('$') {
-        let chars: Vec<char> = text.chars().collect();
-        notation_into(t, &chars, out);
+        if text.is_ascii() {
+            notation_into_ascii(t, text, out);
+        } else {
+            let chars: Vec<char> = text.chars().collect();
+            notation_into(t, &chars, out);
+        }
         return Ok(());
     }
     let (stripped, spans) = extract_math(text, place)?;
-    let chars: Vec<char> = stripped.chars().collect();
     if spans.is_empty() {
-        notation_into(t, &chars, out);
+        if stripped.is_ascii() {
+            notation_into_ascii(t, &stripped, out);
+        } else {
+            let chars: Vec<char> = stripped.chars().collect();
+            notation_into(t, &chars, out);
+        }
         Ok(())
     } else {
         let mut html = String::with_capacity(stripped.len() + 16);
-        notation_into(t, &chars, &mut html);
+        if stripped.is_ascii() {
+            notation_into_ascii(t, &stripped, &mut html);
+        } else {
+            let chars: Vec<char> = stripped.chars().collect();
+            notation_into(t, &chars, &mut html);
+        }
         let restored = restore_math(&html, &spans, place, lint, host)?;
         out.push_str(&restored);
         Ok(())
@@ -471,11 +732,20 @@ mod tests {
 
     #[test]
     fn notation() {
-        assert_eq!(n("2^{aleph_0} <= omega_1"), "2<sup>ℵ<sub>0</sub></sup> ≤ ω<sub>1</sub>");
-        assert_eq!(n("C_p(X) & `X^*`"), "C<sub>p</sub>(X) &amp; X<sup>*</sup>");
-        assert_eq!(n("see foo_bar and Foo.bar.baz_q"), "see foo_bar and Foo.bar.baz_q");
-        assert_eq!(n("omega_x1 omegas"), "ω<sub>x1</sub> omegas");
-        assert_eq!(n("https://a.b/c_d x"), "https://a.b/c_d x");
+        let t = tables();
+        for (inp, exp) in [
+            ("2^{aleph_0} <= omega_1", "2<sup>ℵ<sub>0</sub></sup> ≤ ω<sub>1</sub>"),
+            ("C_p(X) & `X^*`", "C<sub>p</sub>(X) &amp; X<sup>*</sup>"),
+            ("see foo_bar and Foo.bar.baz_q", "see foo_bar and Foo.bar.baz_q"),
+            ("omega_x1 omegas", "ω<sub>x1</sub> omegas"),
+            ("https://a.b/c_d x", "https://a.b/c_d x"),
+            ("a_b^c -> X_{i+1} |X|^(n) \"q\" <y>", "a<sub>b</sub><sup>c</sup> → X<sub>i+1</sub> |X|<sup>(n)</sup> &quot;q&quot; &lt;y&gt;"),
+        ] {
+            assert_eq!(n(inp), exp, "chars path: {inp}");
+            let mut ascii_out = String::new();
+            notation_into_ascii(&t, inp, &mut ascii_out);
+            assert_eq!(ascii_out, exp, "ascii path: {inp}");
+        }
     }
 
     #[test]

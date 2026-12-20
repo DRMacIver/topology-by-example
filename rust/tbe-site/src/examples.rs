@@ -9,9 +9,12 @@
 //! supplied the first time a page at that depth needs it ([`Table::missing`],
 //! [`Table::supply`]).
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
 
 use rustc_hash::FxHashMap;
+
+use crate::engine::{has_math, DirDedup};
 
 /// A study: for each theorem (by its number), the examples that use it, in the study's order.
 #[derive(Default)]
@@ -30,12 +33,16 @@ type Items = Vec<Option<Item>>;
 struct Item {
     html: Box<str>,
     links: Option<Box<[(Box<str>, u32)]>>,
+    /// True when `links` is `Some` and every link can be deduplicated per directory.
+    dedup_safe: bool,
 }
 
 pub struct Table {
     pub studies: Vec<Study>,
     /// by (study, root)
     supplied: RwLock<FxHashMap<(u32, u8), Items>>,
+    /// Whether any supplied item contains a MathJax `class="math"` marker.
+    any_math: AtomicBool,
 }
 
 /// Which examples of a study a list has.
@@ -61,7 +68,13 @@ impl Table {
                 Study { by_theorem, len: examples.len() }
             })
             .collect();
-        Table { studies, supplied: RwLock::default() }
+        Table { studies, supplied: RwLock::default(), any_math: AtomicBool::new(false) }
+    }
+
+    /// Whether any supplied item in this table contains a MathJax class marker.
+    #[inline]
+    pub fn has_math(&self) -> bool {
+        self.any_math.load(Ordering::Relaxed)
     }
 
     /// The examples of a list.
@@ -94,9 +107,16 @@ impl Table {
             .entry((study, root))
             .or_insert_with(|| vec![None; self.studies[study as usize].len]);
         for (k, item) in items {
-            let links = tbe_kernels::htmlscan::vouch(&item)
+            if !self.any_math.load(Ordering::Relaxed) && has_math(&item) {
+                self.any_math.store(true, Ordering::Relaxed);
+            }
+            let links: Option<Box<[(Box<str>, u32)]>> = tbe_kernels::htmlscan::vouch(&item)
                 .map(|links| links.into_iter().map(|(href, at)| (href.into(), at)).collect());
-            held[k as usize] = Some(Item { html: item.into(), links });
+            let dedup_safe = links.as_ref().is_some_and(|ls| {
+                ls.iter()
+                    .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+            });
+            held[k as usize] = Some(Item { html: item.into(), links, dedup_safe });
         }
     }
 
@@ -125,13 +145,69 @@ impl Table {
         out: &mut String,
         runs: &mut Vec<Run>,
     ) -> std::fmt::Result {
+        self.write_noting_dedup(study, root, list, out, runs, None)
+    }
+
+    /// Like [`Table::write_noting`], skipping already-seen links per directory when `dedup` is `Some`.
+    pub fn write_noting_dedup(
+        &self,
+        study: u32,
+        root: u8,
+        list: &List,
+        out: &mut String,
+        runs: &mut Vec<Run>,
+        mut dedup: Option<&mut DirDedup>,
+    ) -> std::fmt::Result {
         let supplied = self.supplied.read().unwrap();
         let examples = self.examples(study, list);
         if examples.is_empty() {
             return Ok(());
         }
         let items = supplied.get(&(study, root)).ok_or(std::fmt::Error)?;
+        let table_ptr = self as *const Self as usize;
+        let study_len = self.studies[study as usize].len;
         let mut open = false;
+        if let Some(d) = dedup.as_deref_mut() {
+            let seen = d
+                .example_items
+                .entry((table_ptr, study, root))
+                .or_insert_with(|| vec![false; study_len]);
+            let hrefs = &mut d.hrefs;
+            for &k in examples {
+                let item = items[k as usize].as_ref().ok_or(std::fmt::Error)?;
+                let at = out.len();
+                out.push_str(&item.html);
+                match &item.links {
+                    Some(found) => {
+                        if !open {
+                            runs.push((at, at, Vec::new()));
+                        }
+                        let run = runs.last_mut().unwrap();
+                        if item.dedup_safe {
+                            let slot = &mut seen[k as usize];
+                            if !*slot {
+                                *slot = true;
+                                let within = (at - run.0) as u32;
+                                for (href, offset) in found.iter() {
+                                    if !hrefs.contains(&**href) {
+                                        let owned = String::from(&**href);
+                                        hrefs.insert(owned.clone());
+                                        run.2.push((owned, within + offset));
+                                    }
+                                }
+                            }
+                        } else {
+                            let within = (at - run.0) as u32;
+                            run.2.extend(found.iter().map(|(href, offset)| (String::from(&**href), within + offset)));
+                        }
+                        run.1 = out.len();
+                        open = true;
+                    }
+                    None => open = false,
+                }
+            }
+            return Ok(());
+        }
         for &k in examples {
             let item = items[k as usize].as_ref().ok_or(std::fmt::Error)?;
             let at = out.len();

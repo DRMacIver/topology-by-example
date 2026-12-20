@@ -382,7 +382,16 @@ impl PyLeanPages {
         });
         let h: Arc<dyn Host> = host.clone();
         let result = py.detach(|| {
-            let mut res = tbe_site::lean::render(site, &templates, &out, resources, chars, h, check_scan);
+            let mut res = tbe_site::lean::render_with_compact(
+                site,
+                &templates,
+                &out,
+                resources,
+                chars,
+                h,
+                check_scan,
+                compact_links,
+            );
             if compact_links > 0 {
                 if let Ok(ref mut written) = res {
                     let mut seen = rustc_hash::FxHashMap::default();
@@ -711,7 +720,7 @@ impl PyPageRenderer {
             pyo3::exceptions::PyRuntimeError::new_err("the batch was rendered already")
         })?;
         let result = py.detach(|| {
-            let mut res = renderer.render(batch, &out, resources, parallel, check_scan);
+            let mut res = renderer.render_with_compact(batch, &out, resources, parallel, check_scan, compact_links);
             if compact_links > 0 {
                 if let Ok(ref mut written) = res {
                     let mut seen = self.compact_seen.lock().unwrap();
