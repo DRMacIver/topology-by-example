@@ -1545,6 +1545,8 @@ public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
 public import TopologyByExample.Theorems.CofiniteContractible
 public import TopologyByExample.Theorems.CofiniteRowCovers
+public import TopologyByExample.Operators.CofiniteLayerMaps
+public import TopologyByExample.Operators.CofiniteLayerTransfers
 public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.DispersionMinimal
@@ -3505,6 +3507,7 @@ public import TopologyByExample.Theorems.ProjectionFilterTrace
 public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionGroups
+public import TopologyByExample.Theorems.ProjectionGroupMatches
 public import TopologyByExample.Theorems.ProjectionHomology
 public import TopologyByExample.Theorems.ProjectionHomologyComb
 public import TopologyByExample.Theorems.ProjectionHomologyDimension
@@ -3655,6 +3658,7 @@ public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottBridge
+public import TopologyByExample.Theorems.ScottRadialTests
 public import TopologyByExample.Theorems.ScottChains
 public import TopologyByExample.Theorems.ScottComponents
 public import TopologyByExample.Theorems.ScottPairs
