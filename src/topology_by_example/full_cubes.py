@@ -9,6 +9,7 @@ and is necessary in the pool. A '?' cannot supply either sign.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from contextlib import ExitStack
 from dataclasses import dataclass
@@ -177,16 +178,67 @@ def contexts(content, theory):
             yield guard, theory.zfc_clauses + tuple(sorted(extra))
 
 
+def _largest_compatible(pending, exclusions):
+    """Maximise axis membership subject to forbidden subsets."""
+    if not exclusions:
+        return list(pending)
+    index = {p: i for i, p in enumerate(pending, 1)}
+    formula = WCNF()
+    for i in index.values():
+        formula.append([i], weight=1)
+    for block in exclusions:
+        formula.append([-index[p] for p in block])
+    with RC2(formula) as solver:
+        chosen = set(solver.compute())
+    return [p for p, i in index.items() if i in chosen]
+
+
+def _missing_projection(theory, clauses, axes):
+    """Find a forbidden signed subassignment, or cover the whole projection.
+
+    Make both polarities of each projected variable independent positive
+    selectors. Disable the false polarity of a fixed axis. On a free axis
+    disable *both*, so a satisfying hidden assignment covers the entire
+    remaining subcube. Otherwise split on a free axis in the UNSAT core.
+    A core with only fixed axes also fails in the original CNF, since the
+    remaining selectors can all be enabled without breaking any clause.
+    """
+    n = theory.nvars
+    projected = {theory.var[p] for p in axes}
+    freq = Counter(abs(x) for clause in clauses for x in clause)
+    encoded = [[n - x if -x in projected else x for x in clause] for clause in clauses]
+    calls = 0
+    with Solver(name="g4", bootstrap_with=encoded) as sat:
+        def visit(free, fixed):
+            nonlocal calls
+            calls += 1
+            disabled = [lit for i in sorted(free) for lit in (-i, -n-i)]
+            if sat.solve(assumptions=fixed + disabled):
+                return None
+            core = sat.get_core() or []
+            choices = free.intersection(-x if -x <= n else -x-n for x in core)
+            if not choices:
+                return {theory.all_props[(-x-1) % n]: -x > n for x in core}
+            i = max(choices, key=lambda j: (freq[j], -j))
+            bad = visit(free - {i}, fixed + [-i])
+            if bad is not None:
+                return bad
+            return visit(free - {i}, fixed + [-n-i])
+
+        return visit(projected, []), calls
+
+
 class Frontier(ExitStack):
     """Test signed rows in separate models and cache inclusion-minimal obstructions."""
 
     def __init__(self, theory: TheoryCNF, regimes):
         super().__init__()
         self.theory = theory
+        self.regimes = [(guard, tuple(clauses)) for guard, clauses in regimes]
         self.solvers = []
         self.cores = {}
         with ExitStack() as stack:
-            for guard, clauses in regimes:
+            for guard, clauses in self.regimes:
                 solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
                 if not solver.solve():
                     raise ValueError(f"inconsistent theory under {guard}")
@@ -219,26 +271,47 @@ class Frontier(ExitStack):
         signed witness, and incomplete sampling can only make the bound looser.
         The MaxSAT variables express membership, not signs of the properties.
         """
-        formula = WCNF()
-        for i in range(len(pending)):
-            formula.append([i + 1], weight=1)
         conflicts = []
         with Frontier(self.theory, [((), self.theory.zfc_clauses)]) as sat:
-            for (i, p), (j, q) in combinations(enumerate(pending, 1), 2):
+            for p, q in combinations(pending, 2):
                 for row in rows:
                     core = next((bad for x, y in product((False, True), repeat=2)
                                  if (bad := sat.obstruction({**row, p: x, q: y}))), None)
                     if core:
                         conflicts.append({"pair": [p, q], **core})
-                        formula.append([-i, -j])
                         break
-        if not conflicts:
-            return len(pending), conflicts
-        with RC2(formula) as solver:
-            solver.compute()
-            return len(pending) - solver.cost, conflicts
+        return len(_largest_compatible(pending, [c["pair"] for c in conflicts])), conflicts
 
-    def probe(self, neutral, *, samples, seed, pairs=False):
+    def exact_bound(self, neutral, pending, conflicts=()):
+        """Maximum extension in the recorded theories, allowing different completions.
+
+        Each failed projection contributes a hard exclusion, rechecked in the
+        original CNF. A passing maximum proves tightness for this SAT problem
+        only. Both the number of exclusions and a projection can be exponential.
+        """
+        blocks = [c["pair"] for c in conflicts]
+        learned = []
+        while True:
+            added = _largest_compatible(pending, blocks)
+            checks = []
+            for guard, clauses in self.regimes:
+                bad, calls = _missing_projection(self.theory, clauses, [*neutral, *added])
+                if bad is not None:
+                    core = self.obstruction(bad)
+                    if core is None:
+                        raise AssertionError("invalid projected obstruction")
+                    block = [p for p in added if p in core["forbidden"]]
+                    if not block:
+                        raise ValueError("obstruction to the starting cube itself")
+                    blocks.append(block)
+                    learned.append(core)
+                    break
+                checks.append({"assumptions": list(guard), "calls": calls})
+            else:
+                return {"dimension": len(neutral) + len(added), "additions": added,
+                        "learned": learned, "checks": checks}
+
+    def probe(self, neutral, *, samples, seed, pairs=False, exact=False):
         """Screen *all* one-coordinate extensions, including non-sum properties.
 
         Try both signs with the same chosen assignments on the old cube.
@@ -270,6 +343,9 @@ class Frontier(ExitStack):
         if pairs:
             limit, conflicts = self.pair_bound(pending, rows)
             result.update(upper_dimension=n + limit, conflicts=conflicts)
+        if exact:
+            projection = self.exact_bound(neutral, pending, result.get("conflicts", ()))
+            result.update(upper_dimension=projection["dimension"], sat_projection=projection)
         return result
 
     def extensions(self, pool, cube, laws, deferred=()):
