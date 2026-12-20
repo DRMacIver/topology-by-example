@@ -1852,6 +1852,7 @@ public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialIntervalBases
+public import TopologyByExample.Spaces.RadialLayers
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
