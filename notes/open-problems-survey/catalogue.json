@@ -13011,7 +13011,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 5.3, p. 119; also encyclopedia-general-topology, g-8, p. 352",
       "axioms_or_forcing_note": "Even relaxing countable width to width ℵ_1, the consistency of an LCS space of height ω_3 remains completely open.",
-      "status_notes": "Open.",
+      "status_notes": "Under GCH the isolated points bound the size of the space by 2^ℵ₁ = ℵ₂. This rules out height ω₃ in that model. The question of consistency of existence remains open.",
       "rank": 351,
       "id": "TBE-OP-0351"
     },
@@ -76636,7 +76636,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 4.2, Sec. 4, p. 6 (also pearl-2007-open-problems-ii, Ch. 9, Problem 4.2, p. 95)",
       "axioms_or_forcing_note": "Conditional on Martin's Axiom; under MA there exist γ-sets S_1(Ω, Γ) of size c, while the Borel version S_1(B_Ω, B_Γ) is open even for uncountable size.",
-      "status_notes": "Open; under CH (hence special case of MA) Borel γ-sets of size c are open or delicately constrained; Pearl 2007 also asks whether MA yields even an uncountable S_1(B_Ω, B_Γ) set.",
+      "status_notes": "Failure of Martin’s axiom for σ-centred orders makes the premise false. To refute the implication in a model one needs Martin’s axiom and the absence of Borel γ-sets of size continuum in the same model.",
       "rank": 2623,
       "id": "TBE-OP-2623"
     },
@@ -108434,7 +108434,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 16 (Gruenhage-Moore), Question 16, p. 155",
       "axioms_or_forcing_note": "Open consistency question even without first-countability.",
-      "status_notes": "Open consistency problem.",
+      "status_notes": "The failure of the pointed ccc is equivalent to the existence of an uncountable weakly separated subspace. TBE-OP-0353 asks the same question in terms of the pointed ccc.",
       "rank": 3762,
       "id": "TBE-OP-3762"
     },
@@ -116615,7 +116615,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 70 (Martínez), Problem 7, p. 745",
       "axioms_or_forcing_note": "Pure ZFC implication connecting the existence of a thin-very-tall space of height ω_2 to all heights δ < ω_3.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under CH a locally compact scattered Hausdorff space with countably many isolated points has size at most ℵ₁, so the premise fails. A countermodel must realize the sequence at height ω₂ and omit it at some other nonzero height below ω₃.",
       "rank": 4054,
       "id": "TBE-OP-4060"
     },
@@ -127204,8 +127204,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
-      "axioms_or_forcing_note": "Open in ZFC; every omega_mu-metrizable space for uncountable regular omega_mu is strongly zero-dimensional, raising the stratifiable analogue.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "The argument uses only the countable intersection case of κ-additivity.",
+      "status_notes": "Every zero set is open, so each finite cozero cover is already a clopen cover. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4430,
       "id": "TBE-OP-4436"
     },
