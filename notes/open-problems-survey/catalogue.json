@@ -80396,7 +80396,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.11 (hereditary case), p. 548",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Hereditary companion to CpOmegaOnePlusOneMetacompact.",
+      "status_notes": "The full function space is metacompact by TBE-OP-0223. After removing the zero function, cover by the sets where a given coordinate is nonzero. In an open refinement, choose finite neighbourhood tests for functions supported at isolated successors, using Δ-systems at each of a sequence of summable heights. A continuous sum of suitably chosen functions belongs to infinitely many distinct members of the refinement.",
       "rank": 2758,
       "id": "TBE-OP-2758"
     },
