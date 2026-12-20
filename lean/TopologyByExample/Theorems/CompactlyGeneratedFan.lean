@@ -10,17 +10,16 @@ import Mathlib.Topology.Ultrafilter
 import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Nat.Pairing
 import all TopologyByExample.Theorems.CoverGames
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.LocalCompactTests
 import TopologyByExample.Cardinals.SpacesCore
 
 /-!
 # Strong fan tightness in compactly generated spaces
 
-An independent family of subsets of the natural numbers gives a family
-of cluster points of a sequence in a compact space. Countable tightness of a
-continuous image allows a single point of the image to be reached along
-infinitely many pairwise disjoint sets of indices.
+For any sequence in a compact space mapping continuously to a countably tight space,
+we find a point of the image approached along infinitely many disjoint sets of indices.
+For a finite set of such points, choose distinct ultrafilters and disjoint supports.
+This lets us replace finite selections by singletons.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.
@@ -336,9 +335,7 @@ end
 /-! ## Testing closedness on compact sets -/
 
 private theorem strong_of_local_test (hf : FanTightness .fin X)
-    (test : ∀ (U : Set X) (D : ℕ → Set X), IsOpen U → (∀ n, IsClosed (D n)) →
-      (∀ L ⊆ U, IsCompact L → {n | (L ∩ D n).Nonempty}.Finite) →
-        IsClosed (Uᶜ ∪ ⋃ n, D n)) : FanTightness .one X := by
+    (test : CompactTests.OnOpens X) : FanTightness .one X := by
   have := hf.countablyTight
   apply strong_of_rich hf
   intro x A ha
@@ -349,13 +346,19 @@ private theorem strong_of_local_test (hf : FanTightness .fin X)
     Set.Finite.isClosed_biUnion (hfin n) fun _ _ ↦ isClosed_closure
   by_contra hn
   have hx : x ∈ Uᶜ ∪ ⋃ n, D n := by
-    refine closure_minimal ?_ (test U D hu hc ?_) hcl
+    refine closure_minimal ?_ (test U (⋃ n, D n) hu ?_) hcl
     · intro a haa
       obtain ⟨i, hi⟩ := mem_iUnion.mp haa
       exact Or.inr (mem_iUnion.mpr ⟨i, mem_iUnion₂.mpr ⟨a, hi, subset_closure rfl⟩⟩)
     intro L hl hlc
-    by_contra hinf
     let J := {n | (L ∩ D n).Nonempty}
+    by_cases hinf : J.Finite
+    · refine ⟨⋃ n ∈ J, D n, hinf.isClosed_biUnion fun n _ ↦ hc n, ?_⟩
+      refine Subset.antisymm (fun y hy ↦ ⟨hy.1, ?_⟩)
+        (inter_subset_inter_right _ (iUnion₂_subset_iUnion _ _))
+      obtain ⟨n, hn⟩ := mem_iUnion.mp hy.2
+      exact mem_iUnion₂.mpr ⟨n, ⟨y, hy.1, hn⟩, hn⟩
+    exfalso
     have : Infinite J := infinite_coe_iff.mpr hinf
     let e := Infinite.natEmbedding J
     let r (k : ℕ) := (e k).val
@@ -377,54 +380,13 @@ private theorem strong_of_local_test (hf : FanTightness .fin X)
 /-- Countable fan tightness implies countable strong fan tightness in a
 compactly generated space. -/
 theorem strong_of_compactlyGenerated [CompactlyGeneratedSpace X] (hf : FanTightness .fin X) :
-    FanTightness .one X := by
-  refine strong_of_local_test hf fun U D hu hd h ↦ CompactlyGeneratedSpace.isClosed'
-    fun K _ _ _ f hf ↦ isClosed_of_closure_subset fun t ht ↦ ?_
-  by_cases htu : f t ∈ U
-  · obtain ⟨L, hn, hc, hl⟩ := exists_mem_nhds_isClosed_subset
-      ((hu.preimage hf).mem_nhds htu)
-    let I := {n | (f '' L ∩ D n).Nonempty}
-    have hfin : I.Finite := h _ (image_subset_iff.mpr hl) (hc.isCompact.image hf)
-    have hcl : IsClosed (⋃ i ∈ I, D i) := hfin.isClosed_biUnion fun i _ ↦ hd i
-    have hft : f t ∈ ⋃ i ∈ I, D i := by
-      have hm : t ∈ closure (f ⁻¹' (Uᶜ ∪ ⋃ n, D n) ∩ L) :=
-        ((mem_closure_iff_frequently.mp ht).and_eventually
-          (show ∀ᶠ z in 𝓝 t, z ∈ L from hn)).mem_closure
-      refine closure_minimal ?_ (hcl.preimage hf) hm
-      rintro z ⟨hz, hzl⟩
-      obtain ⟨i, hi⟩ := mem_iUnion.mp (Or.resolve_left hz (not_not.mpr (hl hzl)))
-      exact mem_iUnion₂.mpr ⟨i, ⟨f z, mem_image_of_mem f hzl, hi⟩, hi⟩
-    exact Or.inr (iUnion₂_subset_iUnion _ _ hft)
-  exact Or.inl htu
+    FanTightness .one X :=
+  strong_of_local_test hf CompactTests.onOpens_of_compactlyGenerated
 
 /-- Countable fan tightness implies countable strong fan tightness in a
 compactly coherent KC space. -/
 theorem strong_of_compactlyCoherent [CompactlyCoherentSpace X] [KCSpace X]
-    (hf : FanTightness .fin X) : FanTightness .one X := by
-  classical
-  refine strong_of_local_test hf fun U D hu hd h ↦
-    (CompactlyCoherentSpace.isClosed_iff _).mpr fun K hk ↦ ?_
-  have hcomp : IsCompact (K ∩ (Uᶜ ∪ ⋃ n, D n)) := by
-    refine isCompact_of_finite_subcover fun V hv hcov ↦ ?_
-    obtain ⟨F, hF⟩ := (hk.inter_right hu.isClosed_compl).elim_finite_subcover V hv
-      (fun _ hx ↦ hcov ⟨hx.1, Or.inl hx.2⟩)
-    let L := K ∩ (⋃ i ∈ F, V i)ᶜ
-    have hl : IsCompact L :=
-      hk.inter_right (isOpen_biUnion fun i _ ↦ hv i).isClosed_compl
-    have hlu : L ⊆ U := fun _ hx ↦ by_contra fun hn ↦ hx.2 (hF ⟨hx.1, hn⟩)
-    let I := {n | (L ∩ D n).Nonempty}
-    have hc : IsClosed (⋃ i ∈ I, D i) := (h L hlu hl).isClosed_biUnion fun i _ ↦ hd i
-    obtain ⟨G, hG⟩ := (hl.inter_right hc).elim_finite_subcover V hv
-      (fun _ hx ↦ hcov ⟨hx.1.1, Or.inr (iUnion₂_subset_iUnion _ _ hx.2)⟩)
-    refine ⟨F ∪ G, fun x hx ↦ ?_⟩
-    by_cases hm : x ∈ ⋃ i ∈ F, V i
-    · obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hm
-      exact mem_iUnion₂.mpr ⟨i, Finset.mem_union_left _ hi, hxi⟩
-    have hxl : x ∈ L := ⟨hx.1, hm⟩
-    obtain ⟨n, hn⟩ := mem_iUnion.mp (hx.2.resolve_left (not_not.mpr (hlu hxl)))
-    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hG ⟨hxl, mem_iUnion₂.mpr ⟨n, ⟨x, hxl, hn⟩, hn⟩⟩)
-    exact mem_iUnion₂.mpr ⟨i, Finset.mem_union_right _ hi, hxi⟩
-  simpa using (KCSpace.isClosed_of_isCompact _ hcomp).preimage
-    (continuous_subtypeVal (p := (· ∈ K)))
+    (hf : FanTightness .fin X) : FanTightness .one X :=
+  strong_of_local_test hf CompactTests.onOpens_of_compactlyCoherent
 
 end TopologyByExample.FanTightness
