@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2992
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenColoringReductions.notDense
+forcing_declaration: TopologyByExample.Forcing.ocaConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  Relative to a supercompact cardinal, OCA yields SOCA, contradicting the second
+  conjunct. The positive side requires dense SOCA together with failure of full SOCA.
