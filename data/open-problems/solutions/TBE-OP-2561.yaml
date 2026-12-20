@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2561
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EqualPowersAtAlephOne.reed
+forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
+points: 30
+notes: >-
+  Equality of 2^ℵ₀ and 2^ℵ₁ rules out the first conjunct. The remaining direction
+  requires the stated example in a model of 2^ℵ₀ < 2^ℵ₁.

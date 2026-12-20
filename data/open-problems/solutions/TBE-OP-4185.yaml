@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4185
+resolution: equivalent
+equivalent_to: TBE-OP-3563
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeGroupDieudonneEquivalence.iff_free_group
+points: 60
+notes: >-
+  The pseudometric extension and universal map extension definitions of
+  Dieudonné completion agree. For the reverse implication, map to the
+  metric completion of each continuous pseudometric and extend that map.
+  After translating the free group universal property, the C-embedding
+  question is the same in both statements. Its answer remains open.

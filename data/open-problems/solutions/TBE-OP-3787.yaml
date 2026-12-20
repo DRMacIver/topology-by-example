@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3787
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstCountableCompactificationCH.firstCountable
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH, the compactification built using a surjection from ℕ* onto the nonempty
+  compactum is a separable first-countable superspace. The opposite side requires an
+  example not admitting such an embedding.

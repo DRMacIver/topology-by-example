@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3690
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.op3690"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  The Model 7a plane over a Q-set is first countable, normal and T₁, and its uncountable closed discrete boundary is not separated. This supplies the conclusion independently of the premise. The consistency of the premise with failure of the conclusion remains open.

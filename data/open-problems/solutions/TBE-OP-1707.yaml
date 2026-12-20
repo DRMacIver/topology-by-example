@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1707
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GalwayDiscretePartition.disproved
+points: 60
+notes: >-
+  As observed in the catalogue, the one-point compactification of an uncountable
+  discrete space refutes the topological conjunct in ZFC. The isolated points
+  have countable character and the remaining singleton is hereditarily separable
+  and hereditarily Lindelöf. The discrete subspace is not Lindelöf. This settles
+  the printed partition condition and makes no claim about stronger hypotheses.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3018
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.noPartition
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  Use balls at even indices to cover a dense set. A Luzin set has only countably many
+  points outside their union, covered using odd indices. Thus Borel’s conjecture
+  excludes a Luzin set, proving the negative direction. The positive direction still
+  requires a Luzin set failing the partition condition.

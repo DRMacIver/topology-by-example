@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4435
+resolution: equivalent
+equivalent_to: TBE-OP-2416
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParatopologicalBoundedProducts.feeble_product_iff
+points: 60
+notes: >-
+  Locally finite sums of bump functions and open superlevel sets identify feeble and functional boundedness on completely regular spaces. Placing both sets on the coordinate axes reduces binary products to squares. Both sides of TBE-OP-2416 remain open.

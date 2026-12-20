@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2593
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadTraceColors.partition
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH assign distinct representatives to pairs of a positive set and a color, using as many
+  colors as the bounding number. Removing a color leaves a family that cannot be maximal on any
+  positive set. Consistent nonexistence of the partition remains open.

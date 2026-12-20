@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2654
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.locallyCompact
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH leaves no uncountable cardinal below the continuum. It remains open whether a locally compact
+  separable metrizable space can consistently have an intermediate number of orbits of countable
+  dense subsets.

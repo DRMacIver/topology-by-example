@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2120
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EuclideanDensityPremises.real
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the real line and its punctured subspace meet every nonempty open set in ℵ₁
+  points, yet no ambient homeomorphism carries one onto the other. Thus the premise
+  fails. The opposite side requires the real-line property together with failure in
+  some higher dimension.

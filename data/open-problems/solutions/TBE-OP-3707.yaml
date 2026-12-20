@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3707
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PearlRcRegularFactors.proved
+points: 60
+notes: >-
+  Restrict a witnessing product embedding to the slices through chosen points.
+  Both factors embed in the same R-closed space. As noted in issue 46, this uses
+  the catalogue definition of RC-regularity, which imposes no density condition.

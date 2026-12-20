@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0592
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CharacterBoundsCH.op0592"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 90
+notes: >-
+  Under CH the closure of a countably infinite subset is an infinite compact Hausdorff space of weight at most ℵ₁. It has a non-isolated point of character at most ℵ₁. Consistency of a counterexample remains open.

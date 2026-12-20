@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1358
+resolution: equivalent
+equivalent_to: TBE-OP-1022
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AbsorbingHomogeneousFactor.absorbing_iff
+points: 60
+notes: >-
+  Given the homogeneous factor B, take the product of countably many copies of B × Y for each eligible Y up to homeomorphism. A basis bounds the underlying cardinalities, so one set of representatives suffices. Shift an extra Y into its corresponding sequence of factors to obtain absorption. Both sides of TBE-OP-1022 remain open.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2164
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.groupable
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  An ω-cover selection has the required grouping into singletons. Conversely, the
+  groupable selection implies Rothberger’s property by grouping the input into blocks.
+  Borel’s conjecture then gives countability and selections of ω-covers. The opposite
+  side requires an example separating the principles.

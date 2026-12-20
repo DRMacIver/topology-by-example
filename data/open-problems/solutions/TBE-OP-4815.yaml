@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4815
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompletelyNormalCompactTriples.not_op4815"
+forcing_declaration: "TopologyByExample.Forcing.sequenceClosureModel"
+points: 10
+notes: >-
+  In Model 12, relative to a supercompact cardinal, every completely normal compact
+  Hausdorff space is sequentially compact. Without nontrivial convergent sequences it
+  must be finite, hence countably tight. Existence in another model remains open.

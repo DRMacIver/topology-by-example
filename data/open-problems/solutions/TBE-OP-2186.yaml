@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2186
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KatetovSquareAndQSets.op2186"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  Model 7a supplies an uncountable real Q-set, hence the first alternative in the conclusion. A model with the proposed compactum and neither a Q-set nor a Luzin set remains open.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2146
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParovicenkoLinkedMatrix.matrix
+points: 30
+notes: At level one of the linked matrix, distinct entries in a column meet only finitely, and every
+  finite pattern across columns has infinite intersection. The corresponding clopens on the remainder
+  transfer under CH by Parovičenko’s characterization. Consistency of failure remains open.
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent

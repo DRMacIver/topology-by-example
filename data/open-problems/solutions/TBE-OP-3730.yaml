@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3730
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenColoringReductions.denseIff
+forcing_declaration: TopologyByExample.Forcing.ocaConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  Relative to a supercompact cardinal, OCA yields an uncountable homogeneous set for
+  either color. Both principles then hold, since the induced relation with the
+  diagonal is universal or diagonal. The remaining direction requires a model
+  separating the two principles.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3673
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderNovakCover.weak
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The remainder has a dense set of size at most continuum, hence a dense union of at
+  most ℵ₁ nowhere dense singletons under CH. Every nonempty Gδ in its square has
+  interior, which rules out a countable family of nowhere dense sets with dense union.
+  The other direction requires a strict drop of the weak Novák number.

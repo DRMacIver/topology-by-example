@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3471
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConnectedQuotientBound.no_quotient
+points: 60
+notes: >-
+  As in Issue 46, every connected locally compact paracompact Hausdorff
+  space is strongly paracompact and Lindelöf, hence sigma-compact.
+  Its quotient images are therefore sigma-compact. The connected metrizable
+  space of real sequences fails this condition and refutes the catalogue statement.

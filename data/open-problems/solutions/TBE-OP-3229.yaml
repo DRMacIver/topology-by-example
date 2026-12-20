@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3229
+resolution: equivalent
+equivalent_to: TBE-OP-2779
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NarrowSemiregularization.target_iff
+points: 60
+notes: >-
+  Semiregularizing the Hausdorff target preserves second countability and Hausdorff separation and yields a regular paratopological group by Ravsky’s theorem. The same bijective homomorphism remains continuous. Both sides of TBE-OP-2779 remain open.

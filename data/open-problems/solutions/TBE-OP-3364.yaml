@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3364
+resolution: equivalent
+equivalent_to: TBE-OP-1633
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PearlEquivalentStatements.curve_iff
+points: 60
+notes: >-
+  As observed in issue 46, the two Jones set function questions differ in
+  the order of the homogeneity and dimension assumptions. Continuity remains open.

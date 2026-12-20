@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3755
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AvoidingMiddlesSingleton.disproved
+points: 60
+notes: >-
+  For κ = 1 and the full Baire space every partition into κ pieces has a dominating piece. The
+  conclusion would imply that the reals are meagre. This refutes the catalogue implication,
+  which allows the number of pieces to vary independently of the family size. TBE-OP-11578
+  asks for the additivity bound using the definition of Shelah and Tsaban.

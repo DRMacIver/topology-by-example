@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4151
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BinaryCpFiniteSupport.disproved
+points: 60
+notes: >-
+  Verifies the one-point compactification example suggested in issue 46.
+  A continuous binary function differs from its value at infinity on a
+  finite set. Fixing those exceptional values and the value at infinity
+  gives point-finite refinements in every subspace. The singleton
+  indicators form an uncountable discrete subspace, ruling out hereditary
+  Lindelöfness. This does not answer TBE-OP-4395 about Lindelöfness itself.

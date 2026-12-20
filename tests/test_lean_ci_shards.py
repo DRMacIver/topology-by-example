@@ -479,11 +479,12 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert len(init_plan["silos"]) == 2
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
-    # Typical heterogeneous speeds (no super-fast VM needed): slower VM takes Vaught,
-    # mid-speed VM takes HSFormal, keeping fastest VMs in the wave pool.
+    # Two speed groups leave headroom for HSFormal to rejoin. With a continuous
+    # spread, small changes to the live tree can put it on a slower worker that
+    # finishes in time for Merge but misses the Wave 6 cutoff.
     speeds = [
-        0.74, 0.78, 0.82, 0.85, 0.88, 0.91, 0.94, 0.97, 1.00,
-        1.03, 1.06, 1.10, 1.14, 1.18, 1.22, 1.26, 1.30,
+        0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90,
+        1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.30,
     ]
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"
@@ -519,7 +520,7 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
-    # Wave 2 rebalance schedules early-finishing silos to rejoin Waves 5-6 deterministically.
+    # Wave 2 rebalance schedules HSFormal to rejoin Wave 6 deterministically.
     for wi in (1, 2):
         for idx, ratio in enumerate(speeds):
             w = f"{idx:02d}"
@@ -532,7 +533,7 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     out2 = tmp_path / "r2.json"
     p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
     rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
-    assert rejoined, "Expected at least one early-finishing silo to rejoin Waves 5-6"
+    assert rejoined == {silo_workers[0]: 6}
     for w, rw in rejoined.items():
         assert rw == 6
         assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0

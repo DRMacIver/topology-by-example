@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2560
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.gap
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  A bounding number different from ℵ₁ falsifies the premise. A model with bounding
+  number ℵ₁ and no such tight gap is still required for the opposite side.

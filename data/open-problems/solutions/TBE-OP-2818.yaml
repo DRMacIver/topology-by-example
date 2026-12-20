@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2818
+resolution: equivalent
+equivalent_to: TBE-OP-1401
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StoneCechBoundedRectangle.projection_iff
+points: 60
+notes: >-
+  The canonical map takes the closure of the rectangle onto the product of closures. Injectivity makes this map a homeomorphism, so truncation and Stone–Čech extension give the required real functions. Conversely, the extension property forces any two points in a fibre to agree on every continuous real function. Both sides of TBE-OP-1401 remain open.

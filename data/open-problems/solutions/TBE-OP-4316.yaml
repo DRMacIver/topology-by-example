@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4316
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.diagonal
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
+  separable via the caliber of open sets. This rules out Souslin lines. A model with a
+  Souslin line hereditarily paracompact off the diagonal remains to be found.

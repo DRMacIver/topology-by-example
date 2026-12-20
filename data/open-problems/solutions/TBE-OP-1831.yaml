@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1831
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoughnutFusion.equality
+points: 30
+notes: Under CH, additivity and covering are both ℵ₁. Fusion preserves finitely many free coordinates
+  at each step while avoiding a countable sequence of null sets. Singletons supply the upper bound. Consistency
+  of strict inequality remains open.
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent

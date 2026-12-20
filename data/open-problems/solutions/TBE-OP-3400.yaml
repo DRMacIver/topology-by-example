@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3400
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoarseAlternatingPaths.comparison
+points: 30
+notes: Given countably many nontrivial cellular finitary entourages, choose vertex-disjoint edges and
+  link each entourage’s sequence of edges into an infinite path by one matching. No member can have a
+  cellular finitary upper bound together with the matching. This uncountable lower bound and the continuum
+  upper bound on the right refute the strict inequality under CH. Consistency of strict inequality remains
+  open.
+side: consistent_not
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent

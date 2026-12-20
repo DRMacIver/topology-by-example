@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3015
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadTraceColors.twoColors
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH every infinite trace of a maximal almost disjoint family has uncountably many members.
+  Distinct representatives for all pairs of a positive set and a color give the required coloring.
+  A consistent counterexample remains open.

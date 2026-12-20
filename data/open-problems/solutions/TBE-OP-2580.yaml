@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2580
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaOneCoverBounds.op2580
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a countable dense set yields a separating family of at most ℵ₁ open sets. The cover hypothesis expresses the complement of each singleton as a countable union from this family, giving the bound even without countable tightness. Consistency of a counterexample remains open.

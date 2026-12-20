@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1508
+resolution: equivalent
+equivalent_to: TBE-OP-1131
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RectifiableRegularity.rectifiable_iff
+points: 60
+notes: >-
+  For any neighbourhood U of x, the rectifying homeomorphism maps X × U over a rectangle V × W about (x,e). Continuity along the diagonal forces the closure of V into U, proving regularity. The topological group representation stays open as TBE-OP-1131.

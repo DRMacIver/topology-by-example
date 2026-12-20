@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1293
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadIdealTests.weakTightness
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH take the strongly MAD family constructed for TBE-OP-0425. A single member lies in the
+  generated ideal and meets every term of a positive sequence infinitely. Consistent nonexistence
+  of weakly tight MAD families remains open.

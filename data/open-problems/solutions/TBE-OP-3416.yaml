@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3416
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.katetov
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH every MAD family has size at least continuum. Consistency of a Katětov-
+  maximal MAD family smaller than the continuum remains open.

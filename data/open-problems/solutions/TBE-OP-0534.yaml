@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0534
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactCountablyCompactSubsets.op0534"
+forcing_declaration: "TopologyByExample.Forcing.weakSeparationModel"
+points: 90
+notes: >-
+  Under PFA with the tower number equal to the continuum, relative to a supercompact cardinal, the closedness of countably compact sets yields countable tightness and hence sequential compactness. The consistency of failure remains open.

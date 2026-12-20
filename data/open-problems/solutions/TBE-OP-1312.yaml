@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1312
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderUniversality.ccc
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH, resolve a compactum of weight at most continuum by a closed subspace of a
+  Cantor cube of weight at most ℵ₁. Parovičenko’s theorem gives a surjection from ℕ*
+  for every nonempty such compactum. The opposite direction requires a hereditarily
+  ccc counterexample.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2592
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinearLindelofUnderCH.not_op2592
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the first-countable linear Lindelöf theorem of TBE-OP-0745 gives Lindelöfness. Regularity gives paracompactness and pseudocompactness then gives compactness. Consistency of the requested example remains open.
