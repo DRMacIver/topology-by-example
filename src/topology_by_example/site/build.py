@@ -1007,7 +1007,7 @@ class Site:
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
-                  "_proofs_aside", "_conditional_proofs", "_links_aside"):
+                  "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
             state.pop(k, None)
         return state
 
@@ -1232,6 +1232,27 @@ class Site:
 
             parts = [list(c.spaces)[k::CASE_PROCESSES] for k in range(CASE_PROCESSES)]
             waits = [_aside(lambda part=part: derived_case_table(c, part)) for part in parts]
+            # Start the native Rust markdown link extractor on a background thread ONLY AFTER
+            # all _aside processes have forked, so it overlaps with meanwhile()/grid()/cardinals.
+            _links_root = self._native_links_root()
+            if _links_root is not None:
+                _bodies = list(self._bodies(c))
+                _texts = [text for text, _ in _bodies]
+                _paths = [str(path) for _, path in _bodies]
+                _links_box: list[Any] = []
+                _links_err: list[BaseException] = []
+
+                def _run_native_links() -> None:
+                    try:
+                        _links_box.append(
+                            _CONTENT_LINKS(_texts, _paths, _links_root, min(LINK_THREADS, os.process_cpu_count() or 1))
+                        )
+                    except BaseException as exc:  # noqa: BLE001
+                        _links_err.append(exc)
+
+                _links_thread = threading.Thread(target=_run_native_links, name="content-links")
+                _links_thread.start()
+                self._links_thread = (_links_thread, _bodies, _links_box, _links_err)
             meanwhile()
             for part, cases_done in zip(parts, waits):
                 done = cases_done()
@@ -1897,9 +1918,17 @@ class Site:
         links = self.renderer.content_links
         root = self._native_links_root()
         if root is not None:
-            bodies = list(self._bodies(self.c))
-            found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
-                                   min(LINK_THREADS, os.process_cpu_count() or 1))
+            bg = self.__dict__.pop("_links_thread", None)
+            if bg is not None:
+                t, bodies, box, errs = bg
+                t.join()
+                if errs:
+                    raise errs[0]
+                found = box[0]
+            else:
+                bodies = list(self._bodies(self.c))
+                found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
+                                       min(LINK_THREADS, os.process_cpu_count() or 1))
             # (by the objects themselves: the places hold the bodies and paths the records do)
             by_object = {(id(text), id(path)): x for (text, path), x in zip(bodies, found) if x is not None}
 
@@ -3780,12 +3809,22 @@ class Site:
         held = self.__dict__.get("_lean_decl_hrefs")
         if held is None:
             pages: dict[int, str] = {}
-            held = {}
-            for name, (m, d) in self.lean_decl.items():
-                page = pages.get(id(m))
-                if page is None:
-                    page = pages[id(m)] = m.page + "#"
-                held[name] = page + fragment(d.anchor)
+            native_fn = getattr(_query, "lean_decl_hrefs", None)
+            if native_fn is not None:
+                items = []
+                for name, (m, d) in self.lean_decl.items():
+                    page = pages.get(id(m))
+                    if page is None:
+                        page = pages[id(m)] = m.page + "#"
+                    items.append((name, page, d.anchor))
+                held = native_fn(items)
+            else:
+                held = {}
+                for name, (m, d) in self.lean_decl.items():
+                    page = pages.get(id(m))
+                    if page is None:
+                        page = pages[id(m)] = m.page + "#"
+                    held[name] = page + fragment(d.anchor)
             self.__dict__["_lean_decl_hrefs"] = held
         return held
 

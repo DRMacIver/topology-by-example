@@ -8,6 +8,7 @@ calculus. The public cardinality is always "size".
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -981,8 +982,9 @@ def _plain_order(paths: dict, before: dict, after: dict) -> Order:
     return new
 
 
-def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]) -> Profile | None:
-    """:func:`deduce` by the Rust kernel, or None where the reference raises."""
+def _prepare_native_job(
+    facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]
+) -> tuple[list, list, list] | None:
     index = _INDEX
     edges: list = []
 
@@ -993,15 +995,15 @@ def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
         unequal, todo = _premise_edges(facts, direct, add)
     except ValueError:
         return None
-    closure = _calculus().close(
+    return (
         edges,
         [(index[a], index[b], _packed(proof)) for a, b, proof in unequal],
         [(index[rule.left], index[rule.right], _packed(proof), [(index[a], index[b]) for a, b in rule.needs])
          for rule, proof in todo],
-        _FUNCTION_KEYS,
     )
-    if closure is None:
-        return None
+
+
+def _profile_from_closure(facts: frozenset[str], closure) -> Profile:
     names = _NAMES
     values = {}
     for key, (lo, hi) in zip(FUNCTIONS, closure.values()):
@@ -1009,6 +1011,17 @@ def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
             Bound(names[lo[0]], lo[1], Trail(*closure.trail(lo[2]))) if lo else None,
             Bound(names[hi[0]], hi[1], Trail(*closure.trail(hi[2]))) if hi else None)
     return Profile(NativeOrder(closure), _domain_values(facts, values))
+
+
+def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]) -> Profile | None:
+    """:func:`deduce` by the Rust kernel, or None where the reference raises."""
+    job = _prepare_native_job(facts, direct)
+    if job is None:
+        return None
+    closure = _calculus().close(job[0], job[1], job[2], _FUNCTION_KEYS)
+    if closure is None:
+        return None
+    return _profile_from_closure(facts, closure)
 
 
 def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
@@ -1023,10 +1036,56 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
     return deduce_reference(facts, direct)
 
 
-@lru_cache(maxsize=512)
+_PROFILE_CACHE: dict[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]], Profile] = {}
+
+
 def profile(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
     """Spaces with identical verified premises share a deduction."""
-    return deduce(facts, direct)
+    key = (facts, direct)
+    hit = _PROFILE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    res = deduce(facts, direct)
+    if len(_PROFILE_CACHE) >= 4096:
+        _PROFILE_CACHE.clear()
+    _PROFILE_CACHE[key] = res
+    return res
+
+
+profile.cache_clear = _PROFILE_CACHE.clear  # type: ignore[attr-defined]
+
+
+def prefetch_profiles(
+    contexts: Iterable[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]]]
+) -> None:
+    """Compute missing cardinal profiles in parallel in Rust and populate :func:`profile`'s cache."""
+    if not NATIVE_CARDINALS or not hasattr(_calculus(), "close_many"):
+        return
+    todo_keys: list[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]]] = []
+    seen: set[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]]] = set()
+    jobs: list[tuple[list, list, list]] = []
+    for key in contexts:
+        if key in _PROFILE_CACHE or key in seen:
+            continue
+        seen.add(key)
+        facts, direct = key
+        if any("~" + pid in facts for pid in facts):
+            continue
+        job = _prepare_native_job(facts, direct)
+        if job is not None:
+            todo_keys.append(key)
+            jobs.append(job)
+    if len(jobs) < 4:
+        return
+    closures = _calculus().close_many(jobs, _FUNCTION_KEYS)
+    if len(_PROFILE_CACHE) + len(todo_keys) >= 4096:
+        _PROFILE_CACHE.clear()
+    for (facts, direct), closure in zip(todo_keys, closures):
+        if closure is not None:
+            _PROFILE_CACHE[(facts, direct)] = _profile_from_closure(facts, closure)
+
+
+_INPUTS_TUPLE = tuple(sorted(INPUTS))
 
 
 def premises(c, sid: str, axioms: tuple[str, ...] = ()) -> frozenset[str]:
@@ -1034,8 +1093,9 @@ def premises(c, sid: str, axioms: tuple[str, ...] = ()) -> frozenset[str]:
 
     row = space_row(c, sid, axioms)
     context = axiom_closure(c, (*axioms, *space_requirements(c, sid)))
-    facts = {pid if d.value else "~" + pid for pid, d in row.derivations.items()
-             if pid in INPUTS and d.status == "lean"}
+    known = row.known_each(_INPUTS_TUPLE)
+    facts = {pid if k[0] else "~" + pid for pid, k in zip(_INPUTS_TUPLE, known)
+             if k is not None and k[1] == "lean"}
     if "ch" in context:
         facts.add("@ch")
     if "~ch" in context:

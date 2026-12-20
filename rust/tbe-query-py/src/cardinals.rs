@@ -70,6 +70,24 @@ impl PyCardinalCalculus {
             .map(|inner| PyCardinalClosure { inner })
     }
 
+    /// Parallel batch version of ``close`` over a list of ``(edges, unequal, todo)`` jobs.
+    fn close_many(
+        &self,
+        py: Python<'_>,
+        jobs: Vec<(Vec<EdgeIn>, Vec<(u16, u16, TrailIn)>, Vec<TodoIn>)>,
+        keys: Vec<u16>,
+    ) -> Vec<Option<PyCardinalClosure>> {
+        let results = py.detach(|| {
+            tbe_kernels::par::map_indexed(&jobs, 0, 8, |(edges, unequal, todo)| {
+                self.inner.close(edges, unequal, todo, &keys).ok()
+            })
+        });
+        results
+            .into_iter()
+            .map(|r| r.map(|inner| PyCardinalClosure { inner }))
+            .collect()
+    }
+
     #[getter]
     fn n_symbols(&self) -> usize {
         self.inner.n_symbols()

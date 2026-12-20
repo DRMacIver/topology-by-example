@@ -69,20 +69,31 @@ class CardinalTables:
         for rule in cf.RULES:
             if rule.needs:
                 self.explanations[cf.NS + rule.theorem] = f"Bound on {cf.SYMBOLS[rule.left]}"
+        from ..content import prefetch_space_rows
+        prefetch_space_rows(published, published.spaces)
+        space_data = []
+        contexts = []
         for sid in published.spaces:
             items = direct.get(sid, ())
             facts = cf.premises(published, sid)
+            only = witness_only(published, sid)
+            gen_facts = None
+            contexts.append((facts, items))
+            if published.spaces[sid].family and (only or items):
+                gen_facts = frozenset(lit for lit in facts if lit.removeprefix("~") not in only)
+                contexts.append((gen_facts, ()))
+            space_data.append((sid, items, facts, only, gen_facts))
+        cf.prefetch_profiles(contexts)
+        for sid, items, facts, only, gen_facts in space_data:
             self.relative[sid] = tuple(item for item in items if not set(item[:3]).intersection(cf.CONSTANTS))
             if "finite" in facts:
                 self.finite.add(sid)
                 self.used.add((sid, "finite"))
             p = cf.profile(facts, items)
-            only = witness_only(published, sid)
-            if published.spaces[sid].family and (only or items):
+            if gen_facts is not None:
                 # Prefer a proof from the hypotheses of the entire family
                 # whenever it yields the same displayed value or bounds.
-                general = cf.profile(frozenset(
-                    lit for lit in facts if lit.removeprefix("~") not in only))
+                general = cf.profile(gen_facts)
                 p = cf.Profile(p.order, {
                     key: general.values[key] if v.label(key) == general.values[key].label(key) else v
                     for key, v in p.values.items()})

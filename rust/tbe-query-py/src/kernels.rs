@@ -1948,3 +1948,29 @@ pub fn compile_frontier_closure<'py>(
         pyo3::types::PyBytes::new(py, &fc.wake_closure),
     ))
 }
+
+/// Fast batch builder for `Site.lean_decl_hrefs`: maps `(name, page_prefix, anchor)` triples
+/// to `{name: page_prefix + fragment(anchor)}` using Rust `leanhl::fragment`.
+#[pyfunction]
+pub fn lean_decl_hrefs<'py>(
+    py: Python<'py>,
+    items: &Bound<'py, pyo3::types::PyList>,
+) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    use pyo3::types::{PyDict, PyString, PyTuple};
+    let out = PyDict::new(py);
+    let mut buf = String::with_capacity(128);
+    for item in items.iter() {
+        let tup = item.cast::<PyTuple>()?;
+        let name = tup.get_item(0)?;
+        let p1 = tup.get_item(1)?;
+        let p2 = tup.get_item(2)?;
+        let page_prefix = p1.cast::<PyString>()?.to_str()?;
+        let anchor = p2.cast::<PyString>()?.to_str()?;
+        buf.clear();
+        buf.push_str(page_prefix);
+        let frag = tbe_kernels::leanhl::fragment(anchor);
+        buf.push_str(&frag);
+        out.set_item(name, PyString::new(py, &buf))?;
+    }
+    Ok(out)
+}

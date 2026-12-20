@@ -355,6 +355,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::compact_closure, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::scan_reference_index_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::compile_frontier_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::lean_decl_hrefs, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;
     m.add_class::<kernels::PySink>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
