@@ -3068,3 +3068,7 @@ the families in ZFC using two labels of a maximal almost-disjoint family.
 monoid from countable fan tightness. `Theorems/PairFanUltrafilter`
 proves the failure of the Pytkeev and Reznichenko properties at
 the point added by an ultrafilter.
+
+`Theorems/PairAlphaGroupable` proves that every ω-cover of a Polish
+space has a groupable ω-subcover by bounding successive hits on Baire
+space.
