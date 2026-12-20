@@ -4720,13 +4720,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         if s.sparse is not None:
-            from .sparse_studies import input_digest, laws_of, proof_problems
+            from .sparse_studies import input_digest, laws_of, prefetch_projections, proof_problems
             if sparse_digest is None:
                 sparse_digest = input_digest(c)
                 try:
                     sparse_laws = laws_of(c, sparse_digest)
                 except (ValueError, IndexError, KeyError, TypeError):
                     sparse_laws = None  # each study then reports what is wrong with them
+                if sparse_laws is not None:
+                    prefetch_projections(c, [sl for sl in c.slices.values() if sl.sparse is not None], sparse_laws)
             problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest, laws=sparse_laws)]
             for entry in s.sparse.conditional_recipes:
                 _axiom_refs(c, entry.axioms, where, problems)
@@ -5301,7 +5303,7 @@ class DerivedCase:
     derivation: Derivation
 
 
-def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
+def _branch_adds_nothing(c: Content, sid: str, lit: str, ac: dict | None = None) -> bool:
     """Is it plain that the row of ``sid`` under the axiom literal ``lit`` decides exactly what its
     row in ZFC decides? A sufficient test, made without deriving the row under ``lit``, for a
     space with no requirements: the same holds of its arguments, none of its independent values
@@ -5311,8 +5313,11 @@ def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
     ``lit``, so the two rows have the same values (their derivations may differ). Every clause of
     such a theorem is tested, whether or not its side conditions are established, and anything
     unusual answers False: the caller then derives the row."""
-    base = space_row(c, sid)
-    ac = _axiom_cache(c)
+    base = c._rows.get((sid, ()))
+    if base is None:
+        base = space_row(c, sid)
+    if ac is None:
+        ac = _axiom_cache(c)
     known = ac.setdefault("adds_nothing", {})
     hit = known.get((sid, lit))
     if hit is not None and hit[0] is base:
@@ -5325,13 +5330,19 @@ def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
 
 def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     sp = c.spaces[sid]
-    if base.contradictions or space_requirements(c, sid) or any(a not in c.spaces or a == sid for a in sp.args):
+    if base.contradictions:
+        return False
+    reqs_cache = ac.setdefault("space_reqs", {})
+    reqs = reqs_cache.get(sid)
+    if reqs is None:
+        reqs = reqs_cache[sid] = space_requirements(c, sid)
+    if reqs or any(a not in c.spaces or a == sid for a in sp.args):
         return False
     extra = ac.setdefault("branch_theorems", {}).get(lit)
     if extra is None:
         allowed = axiom_consequences(c, lit)
-        implications = [(t, ()) for t in c.implications(allowed) if t.axioms]
-        implications += [(x.theorem, x.spaces) for x in induced_clauses(c)
+        implications = [(t.implication_clause(), ()) for t in c.implications(allowed) if t.axioms]
+        implications += [(x.theorem.implication_clause(), x.spaces) for x in induced_clauses(c)
                          if x.theorem.axioms and set(x.theorem.axioms) <= allowed]
         transfers: dict[str, list[Theorem]] = {}
         for t in c.theorems.values():
@@ -5342,35 +5353,55 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     for v in sp.values.values():
         if v.value == "independent" and any(cs.axioms and set(cs.axioms) <= allowed for cs in v.cases):
             return False
-    if not all(_branch_adds_nothing(c, a, lit) for a in sp.args):
+    if not all(_branch_adds_nothing(c, a, lit, ac) for a in sp.args):
         return False
-    rows = {"result": (sid, base.derivations)}
-    for i, a in enumerate(sp.args, start=1):
-        rows[f"arg{i}"] = (a, space_row(c, a).derivations)
-
-    def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
-        """Is some literal of the clause true, or are two of them undecided? (Two roles may be
-        the same space: the literals are counted by space.)"""
-        open_literals = set()
-        for role, p, v in clause:
-            if role not in rows:
-                return False
-            subject, derivations = rows[role]
-            d = derivations.get(p)
-            if d is None:
-                open_literals.add((subject, p, v))
-            elif d.value == v:
-                return True
-        return len(open_literals) >= 2
-
     plain = _COPY_SUFFIX_RE.sub("", sid)
-    for t, spaces in implications:
-        if plain not in spaces and not quiet(("result", p, v) for p, v in t.implication_clause()):
-            return False
-    if sp.operator is not None:
-        for t in transfers.get(sp.operator, ()):
-            if not all(quiet(cl) for cl in t.clauses):
+    base_known = base.known
+    for clause, spaces in implications:
+        if plain not in spaces:
+            open_count = 0
+            sat = False
+            for p, v in clause:
+                k = base_known(p)
+                if k is None:
+                    open_count += 1
+                    if open_count >= 2:
+                        sat = True
+                        break
+                elif k[0] == v:
+                    sat = True
+                    break
+            if not sat:
                 return False
+    if sp.operator is not None:
+        op_transfers = transfers.get(sp.operator)
+        if op_transfers:
+            rows = {"result": (sid, base)}
+            for i, a in enumerate(sp.args, start=1):
+                arow = c._rows.get((a, ()))
+                if arow is None:
+                    arow = space_row(c, a)
+                rows[f"arg{i}"] = (a, arow)
+
+            def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
+                """Is some literal of the clause true, or are two of them undecided? (Two roles may be
+                the same space: the literals are counted by space.)"""
+                open_literals = set()
+                for role, p, v in clause:
+                    entry = rows.get(role)
+                    if entry is None:
+                        return False
+                    subject, r = entry
+                    k = r.known(p)
+                    if k is None:
+                        open_literals.add((subject, p, v))
+                    elif k[0] == v:
+                        return True
+                return len(open_literals) >= 2
+
+            for t in op_transfers:
+                if not all(quiet(cl) for cl in t.clauses):
+                    return False
     return True
 
 
@@ -5456,13 +5487,13 @@ def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[D
     return answer
 
 
-def _branches(c: Content, sid: str, aid: str, branch_rows: dict) -> list[Row] | None:
+def _branches(c: Content, sid: str, aid: str, branch_rows: dict, ac: dict | None = None) -> list[Row] | None:
     """The rows of ``sid`` under the axiom ``aid`` and under its negation, or None where the
     pair decides nothing: kept in ``branch_rows``, the space's (:func:`_case_axioms`)."""
     branches = branch_rows.get(aid, branch_rows)
     if branches is branch_rows:  # not asked yet, for any property of the space
         literals = (aid, '~' + aid)
-        if any(_branch_adds_nothing(c, sid, a) for a in literals):
+        if any(_branch_adds_nothing(c, sid, a, ac) for a in literals):
             branches = None  # (a branch that decides nothing new leaves every property undecided)
         else:
             branches = [space_row(c, sid, (a,)) for a in literals]
@@ -5498,7 +5529,7 @@ def _differing(c: Content, a: Row, b: Row) -> list[str]:
     return out
 
 
-def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase, ...]]:
+def _space_cases(c: Content, sid: str, row: Row, ac: dict | None = None) -> dict[str, tuple[DerivedCase, ...]]:
     """:func:`_row_cases` of every property that ``row``, the row of ``sid`` in ZFC, gives no
     value, the space recording none: those that have cases, in content order. Kept with the
     row's identity (under ``(sid, None)``, with the cases :func:`_row_cases` keeps)."""
@@ -5506,12 +5537,14 @@ def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase,
     hit = cache.get((sid, None))
     if hit is not None and hit[0] is row:
         return hit[1]
-    viable_aids, branch_rows = _case_axioms(c, sid, row)[1:3]
+    if ac is None:
+        ac = _axiom_cache(c)
+    viable_aids, branch_rows = _case_axioms(c, sid, row, ac)[1:3]
     table: dict[str, tuple[DerivedCase, ...]] = {}
     settled: set[str] = set()  # the properties with a pair of cases verified in Lean
     values = c.spaces[sid].values
     for aid in viable_aids:
-        branches = _branches(c, sid, aid, branch_rows)
+        branches = _branches(c, sid, aid, branch_rows, ac)
         if branches is None:
             continue
         literals = (aid, '~' + aid)
@@ -5535,12 +5568,13 @@ def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase,
     return table
 
 
-def _case_axioms(c: Content, sid: str, row: Row) -> tuple:
+def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tuple:
     """``(row, axioms, rows)`` for ``row``, the row of ``sid`` in ZFC: the axioms that, with
     their negations, may decide a property the row leaves open, and for those of them asked
     so far (by :func:`_row_cases`) the rows under the axiom and under its negation, or None
     where the pair decides nothing. Kept with the row's identity, as the cases themselves."""
-    ac = _axiom_cache(c)
+    if ac is None:
+        ac = _axiom_cache(c)
     sp_info = ac["space_info"].get(sid)
     if sp_info is None or sp_info[0] is not row:
         seen = set()
@@ -5700,15 +5734,19 @@ def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
         return
     prefetch_space_rows(c, sids_list)
     known = c.spaces
+    rows_cache = c._rows
+    ac = _axiom_cache(c)
     targets_by_ax: dict[str, list[str]] = {}
     for sid in sids_list:
         if sid not in known:
             continue
-        row = space_row(c, sid)
-        viable_aids = _case_axioms(c, sid, row)[1]
+        row = rows_cache.get((sid, ()))
+        if row is None:
+            row = space_row(c, sid)
+        viable_aids = _case_axioms(c, sid, row, ac)[1]
         for aid in viable_aids:
             literals = (aid, '~' + aid)
-            if any(_branch_adds_nothing(c, sid, a) for a in literals):
+            if any(_branch_adds_nothing(c, sid, a, ac) for a in literals):
                 continue
             for a in literals:
                 targets_by_ax.setdefault(a, []).append(sid)
@@ -5837,12 +5875,13 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     listed = list(c.spaces.items()) if spaces is None else [(sid, c.spaces[sid]) for sid in spaces]
     if NATIVE_GRID:
         prefetch_case_branches(c, [sid for sid, _ in listed])
+        ac = _axiom_cache(c)
         pids, properties = list(main_properties), list(main_properties.values())
         book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
         for sid, sp in listed:
             row = space_row(c, sid)
             made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
-                                    _case_statuses(_space_cases(c, sid, row)), witness_only(c, sid),
+                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
                                     sp.family is not None, False, _VALUE_NAMES)
             # what the sources say, for a space that some source has
             pibase = sp.pibase_ids if refs.pibase is not None else ()

@@ -906,6 +906,58 @@ impl PyProjector {
             Err(Stop::Budget) => Ok(pyo3::types::PyString::new(py, "budget").into_any()),
         }
     }
+
+    /// Like ``project``, accepting signed literals ``±v`` for both ``coords`` and ``units``.
+    fn project_signed<'py>(
+        &self,
+        py: Python<'py>,
+        coords: Vec<i32>,
+        units: Vec<i32>,
+        limit: usize,
+        budget: u64,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        use tbe_kernels::satproject::Stop;
+        if coords
+            .iter()
+            .chain(&units)
+            .any(|&l| l == 0 || l.unsigned_abs() > (i32::MAX / 4) as u32)
+        {
+            return Err(PyValueError::new_err("literals must be nonzero variables"));
+        }
+        match py.detach(|| self.inner.project_signed(&coords, &units, limit, budget)) {
+            Ok(patterns) => Ok(patterns.into_pyobject(py)?.into_any()),
+            Err(Stop::Limit) => Ok(pyo3::types::PyString::new(py, "limit").into_any()),
+            Err(Stop::Budget) => Ok(pyo3::types::PyString::new(py, "budget").into_any()),
+        }
+    }
+
+    /// Run multiple ``(coords, units, limit, budget)`` projections in parallel across threads.
+    fn project_many<'py>(
+        &self,
+        py: Python<'py>,
+        jobs: Vec<(Vec<u32>, Vec<u32>, usize, u64)>,
+    ) -> PyResult<Vec<Bound<'py, PyAny>>> {
+        use tbe_kernels::satproject::Stop;
+        for (coords, units, _, _) in &jobs {
+            if coords.iter().chain(units).any(|&v| v == 0 || v > u32::MAX / 4) {
+                return Err(PyValueError::new_err("variables are numbered from 1"));
+            }
+        }
+        let results = py.detach(|| {
+            tbe_kernels::par::map_indexed(&jobs, 0, 1, |(coords, units, limit, budget)| {
+                self.inner.project(coords, units, *limit, *budget)
+            })
+        });
+        let mut out = Vec::with_capacity(results.len());
+        for res in results {
+            match res {
+                Ok(patterns) => out.push(patterns.into_pyobject(py)?.into_any()),
+                Err(Stop::Limit) => out.push(pyo3::types::PyString::new(py, "limit").into_any()),
+                Err(Stop::Budget) => out.push(pyo3::types::PyString::new(py, "budget").into_any()),
+            }
+        }
+        Ok(out)
+    }
 }
 
 /// A clause set prepared for `tbe_kernels::unitprop`: unit propagation of assumptions, as

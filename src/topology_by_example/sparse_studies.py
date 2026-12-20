@@ -341,10 +341,48 @@ def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
     digest = input_digest(content)
     theory = candidate_theory(content)
     projector = candidate_projector(theory)
+    precomputed: dict[str, list[str]] = {}
+    if projector is not None and hasattr(projector, "project_many") and len(studies) >= 2:
+        var = dict(theory[0])
+        jobs = []
+        for study in studies:
+            for p in (*study.properties, *study.ambient):
+                var.setdefault(p, len(var) + 1)
+            coords = [var[p] for p in study.properties]
+            units = [var[p] for p in study.ambient]
+            jobs.append((coords, units, 100000, _PROJECTION_BUDGET))
+        try:
+            results = projector.project_many(jobs)
+        except (TypeError, ValueError, OverflowError):
+            results = None
+        if results is not None:
+            for study, found in zip(studies, results, strict=True):
+                if found == "limit":
+                    raise ValueError("candidate limit exceeded; projection is not sparse enough")
+                if isinstance(found, list):
+                    found.sort()
+                    precomputed[study.id] = found
     for study in studies:
         config = load_witnesses_config(study.sparse.path, study.properties)
-        study.sparse.manifest = build_manifest(content, study.properties, config, ambient=study.ambient,
-                                               digest=digest, theory=theory, projector=projector)
+        patterns = precomputed.get(study.id)
+        if patterns is not None:
+            properties_list = list(study.properties)
+            ambient_list = list(study.ambient)
+            candidate_set = set(patterns)
+            ordered_witnesses = sorted(config["witnesses"], key=lambda w: word(w["pattern"]))
+            if any(w["pattern"] not in candidate_set for w in ordered_witnesses):
+                raise ValueError("a witness in witnesses.json is absent from the canonical candidate cover")
+            study.sparse.manifest = {
+                "format": FORMAT, "external_sat": True,
+                "properties": properties_list, "ambient": ambient_list,
+                "candidate_patterns": patterns, "witnesses": ordered_witnesses,
+                "candidate_count": len(patterns), "witness_count": len(ordered_witnesses),
+                "unresolved_candidate_count": len(patterns) - len(ordered_witnesses),
+                "input_sha256": digest,
+            }
+        else:
+            study.sparse.manifest = build_manifest(content, study.properties, config, ambient=study.ambient,
+                                                   digest=digest, theory=theory, projector=projector)
     return [study.id for study in studies]
 
 
@@ -395,8 +433,10 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
     def pattern(p):
         return isinstance(p, str) and len(p) == n and not set(p) - {"0", "1"}
     candidates = m.get("candidate_patterns")
-    if (not isinstance(candidates, list) or not candidates or any(not pattern(p) for p in candidates)
-            or candidates != sorted(set(candidates))):
+    if not isinstance(candidates, list) or not candidates or any(not pattern(p) for p in candidates):
+        raise ValueError("sparse candidates must be distinct sorted bit patterns")
+    cand_set = set(candidates)
+    if len(cand_set) != len(candidates) or candidates != sorted(candidates):
         raise ValueError("sparse candidates must be distinct sorted bit patterns")
     witnesses = m.get("witnesses")
     if not isinstance(witnesses, list):
@@ -404,14 +444,15 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
     seen = set()
     for w in witnesses:
         if (not isinstance(w, dict) or set(w) != {"pattern", "recipe"}
-                or not pattern(w["pattern"]) or w["pattern"] not in candidates
+                or not pattern(w["pattern"]) or w["pattern"] not in cand_set
                 or not isinstance(w["recipe"], str) or not w["recipe"].strip()):
             raise ValueError("invalid sparse witness entry")
         solution_ids(w["recipe"])
         if w["pattern"] in seen:
             raise ValueError("duplicate witness pattern")
         seen.add(w["pattern"])
-    if [word(w["pattern"]) for w in witnesses] != sorted(word(w["pattern"]) for w in witnesses):
+    words = [word(w["pattern"]) for w in witnesses]
+    if words != sorted(words):
         raise ValueError("sparse witness order differs from the low-bit-first word order")
     for key, expected in (("candidate_count", len(candidates)), ("witness_count", len(witnesses)),
                           ("unresolved_candidate_count", len(candidates) - len(witnesses))):
@@ -509,6 +550,46 @@ def _laws_projector(laws, min_nvars: int):
         del _LAWS_PROJECTORS[next(iter(_LAWS_PROJECTORS))]
     _LAWS_PROJECTORS[key] = proj
     return proj
+
+
+def prefetch_projections(content, studies, laws) -> None:
+    """Batch-check sparse projections in parallel via Rust threads, populating ``_EXACT``."""
+    if _NATIVE_PROJECTOR is None or len(studies) < 2:
+        return
+    laws = fixed_laws(laws)
+    exact = _EXACT.get(laws)
+    variables = {pid: i for i, pid in enumerate(content.properties, 1)}
+    pending = []
+    for s in studies:
+        data = s.sparse.manifest
+        if data is None:
+            continue
+        try:
+            pats = data["candidate_patterns"]
+            study_key = (tuple(content.properties), tuple(s.properties), tuple(s.ambient), tuple(pats))
+            if exact is not None and study_key in exact:
+                continue
+            columns = [variables[p] for p in s.properties]
+            amb_vars = [variables[p] for p in s.ambient]
+        except (TypeError, KeyError):
+            continue
+        pending.append((study_key, pats, (columns, amb_vars, len(pats) + 1, _PROJECTION_BUDGET)))
+    if len(pending) < 2:
+        return
+    proj = _laws_projector(laws, len(variables))
+    if proj is None or not hasattr(proj, "project_many"):
+        return
+    try:
+        results = proj.project_many([job for _, _, job in pending])
+    except (TypeError, ValueError, OverflowError):
+        return
+    for (study_key, pats, _), found in zip(pending, results, strict=True):
+        if isinstance(found, list) and len(found) == len(pats) and set(found) == set(pats):
+            if exact is None:
+                while len(_EXACT) >= 4:
+                    del _EXACT[next(iter(_EXACT))]
+                exact = _EXACT[laws] = set()
+            exact.add(study_key)
 
 
 def _check_projection(content, properties, ambient, patterns, laws):
@@ -898,6 +979,78 @@ def sparse_status(c, s, report, *, refutations: dict[int, list] | None = None) -
             "conditional_witnesses": conditional}
 
 
+_PIBASE_PROJECTOR_CACHE: dict[int, tuple[Any, dict[str, int], Any]] = {}
+
+
+def _pibase_projector(pibase):
+    """Cached Rust ``Projector`` for a pi-Base snapshot's theorems."""
+    if _NATIVE_PROJECTOR is None or not hasattr(_NATIVE_PROJECTOR, "project_signed"):
+        return None
+    key = id(pibase)
+    hit = _PIBASE_PROJECTOR_CACHE.get(key)
+    if hit is not None and hit[0] is pibase:
+        return hit[1], hit[2]
+    from .pibase import And, Atom, Or
+    prop_var: dict[str, int] = {}
+    formula_lit: dict = {}
+    clauses: list[list[int]] = []
+    top = 0
+
+    def new_var() -> int:
+        nonlocal top
+        top += 1
+        return top
+
+    def var(prop: str) -> int:
+        v = prop_var.get(prop)
+        if v is None:
+            v = prop_var[prop] = new_var()
+        return v
+
+    def lit(f) -> int:
+        if isinstance(f, Atom):
+            v = var(f.property)
+            return v if f.value else -v
+        hit_f = formula_lit.get(f)
+        if hit_f is not None:
+            return hit_f
+        subs = [lit(s) for s in f.subs]
+        if len(subs) == 1:
+            out = subs[0]
+        else:
+            out = new_var()
+            if isinstance(f, And):
+                for s in subs:
+                    clauses.append([-out, s])
+                clauses.append([out] + [-s for s in subs])
+            else:
+                for s in subs:
+                    clauses.append([out, -s])
+                clauses.append([-out] + subs)
+        formula_lit[f] = out
+        return out
+
+    for t in pibase.theorem_list():
+        w_atoms = ([t.when] if isinstance(t.when, Atom)
+                   else list(t.when.subs) if isinstance(t.when, And) and all(isinstance(x, Atom) for x in t.when.subs)
+                   else None)
+        t_atoms = ([t.then] if isinstance(t.then, Atom)
+                   else list(t.then.subs) if isinstance(t.then, Or) and all(isinstance(x, Atom) for x in t.then.subs)
+                   else None)
+        if w_atoms is not None and t_atoms is not None:
+            clauses.append([-lit(x) for x in w_atoms] + [lit(x) for x in t_atoms])
+        else:
+            clauses.append([-lit(t.when), lit(t.then)])
+    try:
+        proj = _NATIVE_PROJECTOR(top, clauses)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if len(_PIBASE_PROJECTOR_CACHE) >= 4:
+        _PIBASE_PROJECTOR_CACHE.clear()
+    _PIBASE_PROJECTOR_CACHE[key] = (pibase, prop_var, proj)
+    return prop_var, proj
+
+
 def source_crosscheck(c, s, refs, *, limit=100000) -> list[dict]:
     """Compare sparse candidate sets using SAT projection, without dense clause minimisation.
 
@@ -914,6 +1067,38 @@ def source_crosscheck(c, s, refs, *, limit=100000) -> list[dict]:
     ambient_literals = [c.properties[p].pibase_literal for p in s.ambient]
     if any(x is None for x in literals) or any(x is None for x in ambient_literals):
         return [diff("columns", "all properties", "some property has no pi-base cross-id")]
+    native = _pibase_projector(refs.pibase)
+    if native is not None:
+        prop_var, proj = native
+        top = len(prop_var)
+        extra_vars: dict[str, int] = {}
+
+        def signed(p: str, v: bool) -> int:
+            nonlocal top
+            num = prop_var.get(p)
+            if num is None:
+                num = extra_vars.get(p)
+                if num is None:
+                    top += 1
+                    num = extra_vars[p] = top
+            return num if v else -num
+
+        coords = [signed(p, v) for p, v in literals]
+        amb_units = [signed(p, v) for p, v in ambient_literals]
+        try:
+            found = proj.project_signed(coords, amb_units, limit, _PROJECTION_BUDGET)
+        except (TypeError, ValueError, OverflowError):
+            found = None
+        if found == "limit":
+            raise ValueError("sparse pi-Base projection limit exceeded; comparison is incomplete")
+        if isinstance(found, list):
+            theirs = {word(pat) for pat in found}
+            ours = set(s.sparse.candidates)
+            if ours == theirs:
+                return []
+            n = len(s.properties)
+            return [diff("consistent-rows", [row_str(r, n) for r in sorted(ours - theirs)],
+                         [row_str(r, n) for r in sorted(theirs - ours)])]
     theory = Theory(refs.pibase.theorem_list())
     try:
         for p, v in ambient_literals:

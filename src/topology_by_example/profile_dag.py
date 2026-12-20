@@ -553,6 +553,7 @@ class OperatorEngine:
         #: the solvers of :func:`verify_symbolic_reduction` and their clauses, by its canonical
         #: operator, ambient and properties (the solvers themselves under ``"solvers"``)
         self._reduction_solvers: dict[tuple, dict[str, Any]] = {}
+        self._shift_cache: dict[tuple[int, int], list[Clause]] = {}
         self._compile_all(only)
 
     def close(self) -> None:
@@ -564,6 +565,7 @@ class OperatorEngine:
             for s in held["solvers"].values():
                 s.delete()
         self._reduction_solvers.clear()
+        self._shift_cache.clear()
 
     def __enter__(self) -> OperatorEngine:
         return self
@@ -1263,7 +1265,17 @@ class SymbolicReduction:
 
 
 def _shift_clauses(clauses: Sequence[Clause], offset: int) -> list[Clause]:
-    return [tuple((l + offset if l > 0 else l - offset) for l in cl) for cl in clauses]
+    return [tuple([l + offset if l > 0 else l - offset for l in cl]) for cl in clauses]
+
+
+def _shift_clauses_cached(engine: OperatorEngine, clauses: Sequence[Clause], offset: int) -> list[Clause]:
+    key = (id(clauses), offset)
+    hit = engine._shift_cache.get(key)
+    if hit is not None:
+        return hit
+    out = _shift_clauses(clauses, offset)
+    engine._shift_cache[key] = out
+    return out
 
 
 def _unary_transfer_clauses(
@@ -1278,18 +1290,15 @@ def _unary_transfer_clauses(
         raise ValueError(f"Expected unary operator, got {op_id} (arity={op.arity})")
     n = op.n_props
     if res_offset - arg_offset == n:  # the same shift of the argument and of the result
-        return list(op.clauses) if arg_offset == 0 else _shift_clauses(op.clauses, arg_offset)
+        return list(op.clauses) if arg_offset == 0 else _shift_clauses_cached(engine, op.clauses, arg_offset)
     out: list[Clause] = []
     for cl in op.clauses:
-        mapped: list[int] = []
-        for l in cl:
-            av = abs(l)
-            sgn = 1 if l > 0 else -1
-            if av <= n:
-                mapped.append(sgn * (arg_offset + av))
-            else:
-                mapped.append(sgn * (res_offset + (av - n)))
-        out.append(tuple(mapped))
+        out.append(tuple([
+            (arg_offset + l if l > 0 else -(arg_offset - l))
+            if -n <= l <= n
+            else (res_offset + (l - n) if l > 0 else -(res_offset + (-l - n)))
+            for l in cl
+        ]))
     return out
 
 
@@ -1333,7 +1342,7 @@ def verify_symbolic_reduction(
         common = list(dict.fromkeys([
             *th.zfc_clauses, *amb_units,
             *_unary_transfer_clauses(engine, canonical_op, 0, n),
-            *_shift_clauses(th.zfc_clauses, 2 * n),
+            *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
         ]))
         state = engine._reduction_solvers[key] = {
             "common": common, "common_set": frozenset(common), "selectors": {}, "extra": {}, "solvers": {},
@@ -1350,7 +1359,7 @@ def verify_symbolic_reduction(
         guard_lit = -selectors[op]
         out = [(*cl, guard_lit) for cl in extra]
         if doubled:
-            out.extend((*cl, guard_lit) for cl in _shift_clauses(extra, 3 * n))
+            out.extend((*cl, guard_lit) for cl in _shift_clauses_cached(engine, extra, 3 * n))
         return out
 
     if inverse_op not in selectors:
@@ -1372,7 +1381,7 @@ def verify_symbolic_reduction(
         if s is None:
             clauses: list[Clause] = list(state["common"])
             if name == "s6":
-                clauses.extend(_shift_clauses(state["common"], 3 * n))
+                clauses.extend(_shift_clauses_cached(engine, state["common"], 3 * n))
                 for tie, tied in ((tie_q, n), (tie_f, 0)):
                     for p in target_props:
                         a, b = th.var[p] + tied, th.var[p] + tied + 3 * n

@@ -49,18 +49,20 @@ pub fn stat_fingerprint(prefix: &str, roots: &[String]) -> Result<String, String
         }
     }
     files.sort();
-    let mut h1 = 0xcbf2_9ce4_8422_2325u64;
-    let mut h2 = 0x8422_2325_cbf2_9ce4u64;
-    fnv1a_update(&mut h1, prefix.as_bytes());
-    fnv1a_update(&mut h2, prefix.as_bytes());
-    for p in &files {
+    let stats: Vec<(u128, u64)> = crate::par::try_map_indexed(&files, 0, 128, |p| -> Result<(u128, u64), String> {
         let meta = fs::metadata(p).map_err(|e| format!("{}: {e}", p.display()))?;
         let mtime_ns = meta
             .modified()
             .ok()
             .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
             .map_or(0u128, |d| d.as_nanos());
-        let len = meta.len();
+        Ok((mtime_ns, meta.len()))
+    })?;
+    let mut h1 = 0xcbf2_9ce4_8422_2325u64;
+    let mut h2 = 0x8422_2325_cbf2_9ce4u64;
+    fnv1a_update(&mut h1, prefix.as_bytes());
+    fnv1a_update(&mut h2, prefix.as_bytes());
+    for (p, &(mtime_ns, len)) in files.iter().zip(&stats) {
         let path_bytes = p.as_os_str().as_encoded_bytes();
         fnv1a_update(&mut h1, path_bytes);
         fnv1a_update(&mut h1, &mtime_ns.to_le_bytes());

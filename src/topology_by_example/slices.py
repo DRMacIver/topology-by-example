@@ -961,6 +961,43 @@ def theory_projection_problems(c: Content, s: Slice) -> list[str]:
     if all(t.properties() <= set(s.properties) for t in implications):
         return []
 
+    # Fast exact check via Rust Projector: when every row allowed by the slice's implications is
+    # also in the full theory's projection (the passing case), no prime-implicant clause synthesis
+    # is needed. On any discrepancy, fall through to ``enumerate.project`` to report the exact
+    # minimal forbidding clauses and theorem ids.
+    from .sparse_studies import _NATIVE_PROJECTOR, _PROJECTION_BUDGET, word as _sparse_word
+    if _NATIVE_PROJECTOR is not None:
+        cache = c.__dict__.get("_theory_proj_cache")
+        key = (len(implications), len(c.properties))
+        if cache is None or cache[0] != key:
+            pvar = {p: i for i, p in enumerate(c.properties, 1)}
+            clauses = []
+            for t in implications:
+                cl = [-(pvar.setdefault(p, len(pvar) + 1)) if v else pvar.setdefault(p, len(pvar) + 1)
+                      for p, v in t.hypotheses]
+                if t.conclusion is not None:
+                    p, v = t.conclusion
+                    cl.append(pvar.setdefault(p, len(pvar) + 1) if v else -(pvar.setdefault(p, len(pvar) + 1)))
+                clauses.append(cl)
+            try:
+                proj_native = _NATIVE_PROJECTOR(len(pvar), clauses)
+            except (TypeError, ValueError, OverflowError):
+                proj_native = None
+            cache = c.__dict__["_theory_proj_cache"] = (key, pvar, proj_native)
+        _, pvar, proj_native = cache
+        if proj_native is not None:
+            coords = [pvar[p] for p in s.properties if p in pvar]
+            if len(coords) == n:
+                slice_rows = set(consistent_rows(c, s))
+                try:
+                    found = proj_native.project(coords, [], len(slice_rows) + 1, _PROJECTION_BUDGET)
+                except (TypeError, ValueError, OverflowError):
+                    found = None
+                if isinstance(found, list):
+                    projected = {_sparse_word(pat) for pat in found}
+                    if not (slice_rows - projected):
+                        return []
+
     def atom(lit: tuple[str, bool]) -> Atom:
         return Atom(lit[0], lit[1])
 

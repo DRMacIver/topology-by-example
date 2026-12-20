@@ -393,17 +393,42 @@ impl Projector {
         limit: usize,
         budget: u64,
     ) -> Result<Vec<String>, Stop> {
+        let sc: Vec<i32> = coords.iter().map(|&v| v as i32).collect();
+        let su: Vec<i32> = units.iter().map(|&v| v as i32).collect();
+        self.project_signed(&sc, &su, limit, budget)
+    }
+
+    /// Like [`Self::project`], accepting signed literals (`±v` for variables `v ≥ 1`) for both
+    /// projected coordinates and unit assumptions. Bit `i` of an emitted string is `'1'` iff
+    /// literal `coords[i]` is true in the model.
+    pub fn project_signed(
+        &self,
+        coords: &[i32],
+        units: &[i32],
+        limit: usize,
+        budget: u64,
+    ) -> Result<Vec<String>, Stop> {
         let mut out = Vec::new();
         if self.empty_clause {
             return Ok(out);
         }
         // a variable of no clause comes after the ones `factor` made
         let shift = (self.n_inner - self.n_vars) as u32;
-        let inner = |v: &u32| if *v as usize > self.n_vars { *v + shift } else { *v };
-        let coords: Vec<u32> = coords.iter().map(inner).collect();
-        let units: Vec<u32> = units.iter().map(inner).collect();
-        let (coords, units) = (&coords[..], &units[..]);
-        let top = coords.iter().chain(units).copied().max().unwrap_or(0) as usize;
+        let inner = |v: u32| if v as usize > self.n_vars { v + shift } else { v };
+        let coords_inner: Vec<(u32, bool)> = coords
+            .iter()
+            .map(|&l| (inner(l.unsigned_abs()), l < 0))
+            .collect();
+        let units_inner: Vec<(u32, bool)> = units
+            .iter()
+            .map(|&l| (inner(l.unsigned_abs()), l < 0))
+            .collect();
+        let top = coords_inner
+            .iter()
+            .chain(&units_inner)
+            .map(|&(v, _)| v)
+            .max()
+            .unwrap_or(0) as usize;
         let n_clauses = self.starts.len() - 1;
         let mut s = Search {
             p: self,
@@ -429,10 +454,11 @@ impl Projector {
             s.counts.push(count);
             s.set_bad(c as u32, count.bad());
         }
-        for &v in units {
+        for &(v, neg) in &units_inner {
+            let want = if neg { -1 } else { 1 };
             match s.value[v as usize] {
-                0 => s.assign(2 * v),
-                1 => {}
+                0 => s.assign(2 * v + u32::from(neg)),
+                x if x == want => {}
                 _ => return Ok(out),
             }
             if s.conflict {
@@ -453,7 +479,7 @@ impl Projector {
                 .map(|l| self.occurrences[l as usize].len() + self.implied_in[l as usize].len())
                 .sum()
         };
-        let mut order: Vec<u32> = coords.to_vec();
+        let mut order: Vec<u32> = coords_inner.iter().map(|&(v, _)| v).collect();
         order.sort_by_key(|&v| std::cmp::Reverse(weight(v)));
         let mut stack: Vec<Decision> = Vec::new();
         let mut steps = 0u64;
@@ -485,7 +511,10 @@ impl Projector {
                 }
                 None => {
                     out.push(
-                        coords.iter().map(|&v| if s.value[v as usize] > 0 { '1' } else { '0' }).collect(),
+                        coords_inner
+                            .iter()
+                            .map(|&(v, neg)| if (s.value[v as usize] > 0) != neg { '1' } else { '0' })
+                            .collect(),
                     );
                     if out.len() > limit {
                         return Err(Stop::Limit);

@@ -950,11 +950,45 @@ def _ordered_targets(
     cpu: dict[str, float],
 ) -> list[str]:
     """Order sink targets longest-in-shard-CP first so Lake starts heavy chains at t=0."""
-    order = _topo_order(nodes, deps)
+    if not nodes:
+        return []
+    # fcp[u] depends only on the DAG, not on which topological order is used, so plain Kahn's
+    # algorithm (no heap) gives the exact same forward critical paths as _topo_order.
+    indeg: dict[str, int] = {}
+    rev: dict[str, list[str]] = {}
+    sinks: list[str] = []
+    for u in nodes:
+        d = 0
+        for v in deps[u]:
+            if v in nodes:
+                d += 1
+                lst = rev.get(v)
+                if lst is None:
+                    rev[v] = [u]
+                else:
+                    lst.append(u)
+        indeg[u] = d
+    order = [u for u, d in indeg.items() if d == 0]
+    for u in order:
+        ch = rev.get(u)
+        if ch:
+            for w in ch:
+                nd = indeg[w] - 1
+                indeg[w] = nd
+                if nd == 0:
+                    order.append(w)
+        else:
+            sinks.append(u)
+    if len(order) != len(nodes):
+        raise ValueError("Cycle detected in Lean module import graph")
     fcp: dict[str, float] = {}
     for u in order:
-        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in fcp), default=0.0)
-    sinks = [u for u in nodes if not (rdeps[u] & nodes)]
+        best = 0.0
+        for v in deps[u]:
+            fv = fcp.get(v)
+            if fv is not None and fv > best:
+                best = fv
+        fcp[u] = cpu[u] + best
     sinks.sort(key=lambda u: (-fcp[u], -cpu[u], u))
     return sinks
 

@@ -120,6 +120,40 @@ impl PartialOrd for SimItem {
     }
 }
 
+/// Reusable scratch buffers for [`ShardGraph::sim_4cpu_with`], avoiding O(n) allocations
+/// on every simulation call inside `pack_wave_cp_first`.
+struct SimScratch {
+    in_nodes: Vec<bool>,
+    indeg: Vec<u32>,
+    left: Vec<u32>,
+    children: Vec<Vec<u32>>,
+    rcp: Vec<f64>,
+    costs: Vec<f64>,
+    heavy_costs: Vec<f64>,
+    order: Vec<u32>,
+    ready: BinaryHeap<SimItem>,
+    running: BinaryHeap<SimItem>,
+    done_now: Vec<u32>,
+}
+
+impl SimScratch {
+    fn new(n: usize) -> Self {
+        Self {
+            in_nodes: vec![false; n],
+            indeg: vec![0; n],
+            left: vec![0; n],
+            children: vec![Vec::new(); n],
+            rcp: vec![0.0; n],
+            costs: Vec::new(),
+            heavy_costs: Vec::new(),
+            order: Vec::new(),
+            ready: BinaryHeap::new(),
+            running: BinaryHeap::new(),
+            done_now: Vec::with_capacity(4),
+        }
+    }
+}
+
 /// Compact integer DAG over `0..n` (module names sorted lexicographically by the caller).
 pub struct ShardGraph {
     pub n: usize,
@@ -178,124 +212,145 @@ impl ShardGraph {
         if nodes.is_empty() {
             return Ok((0.0, 0.0, 0.0));
         }
-        let mut in_nodes = vec![false; self.n];
-        let mut costs = Vec::with_capacity(nodes.len());
-        let mut heavy_costs = Vec::new();
+        let mut scratch = SimScratch::new(self.n);
+        self.sim_4cpu_with(&mut scratch, nodes, topo_rank)
+    }
+
+    /// Reusable-scratch variant of [`Self::sim_4cpu`] with O(|nodes| + |edges|) work per call.
+    fn sim_4cpu_with(
+        &self,
+        sc: &mut SimScratch,
+        nodes: &[u32],
+        topo_rank: Option<&[u32]>,
+    ) -> Result<(f64, f64, f64), String> {
+        if nodes.is_empty() {
+            return Ok((0.0, 0.0, 0.0));
+        }
+        sc.costs.clear();
+        sc.heavy_costs.clear();
         for &u in nodes {
-            in_nodes[u as usize] = true;
-            let c = self.cpu[u as usize];
-            costs.push(c);
+            let uu = u as usize;
+            sc.in_nodes[uu] = true;
+            sc.children[uu].clear();
+            let c = self.cpu[uu];
+            sc.costs.push(c);
             if c >= 25.0 {
-                heavy_costs.push(c);
+                sc.heavy_costs.push(c);
             }
         }
-        let tot = fsum(&costs);
-        let heavy = fsum(&heavy_costs);
+        let tot = fsum(&sc.costs);
+        let heavy = fsum(&sc.heavy_costs);
 
-        let mut indeg = vec![0u32; self.n];
-        let mut children: Vec<Vec<u32>> = vec![Vec::new(); self.n];
         for &u in nodes {
+            let uu = u as usize;
             let mut d = 0u32;
-            for &v in &self.deps[u as usize] {
-                if in_nodes[v as usize] {
+            for &v in &self.deps[uu] {
+                if sc.in_nodes[v as usize] {
                     d += 1;
-                    children[v as usize].push(u);
+                    sc.children[v as usize].push(u);
                 }
             }
-            indeg[u as usize] = d;
+            sc.indeg[uu] = d;
         }
 
-        let order: Vec<u32> = if let Some(tr) = topo_rank {
-            let mut ord = nodes.to_vec();
-            ord.sort_unstable_by_key(|&u| tr[u as usize]);
-            ord
+        sc.order.clear();
+        if let Some(tr) = topo_rank {
+            sc.order.extend_from_slice(nodes);
+            sc.order.sort_unstable_by_key(|&u| tr[u as usize]);
         } else {
-            let mut left = indeg.clone();
-            let mut ord = Vec::with_capacity(nodes.len());
             for &u in nodes {
-                if indeg[u as usize] == 0 {
-                    ord.push(u);
+                let uu = u as usize;
+                let d = sc.indeg[uu];
+                sc.left[uu] = d;
+                if d == 0 {
+                    sc.order.push(u);
                 }
             }
             let mut head = 0usize;
-            while head < ord.len() {
-                let u = ord[head];
+            while head < sc.order.len() {
+                let u = sc.order[head];
                 head += 1;
-                for &w in &children[u as usize] {
-                    left[w as usize] -= 1;
-                    if left[w as usize] == 0 {
-                        ord.push(w);
+                let len = sc.children[u as usize].len();
+                for idx in 0..len {
+                    let w = sc.children[u as usize][idx];
+                    sc.left[w as usize] -= 1;
+                    if sc.left[w as usize] == 0 {
+                        sc.order.push(w);
                     }
                 }
             }
-            if ord.len() != nodes.len() {
+            if sc.order.len() != nodes.len() {
+                for &u in nodes {
+                    sc.in_nodes[u as usize] = false;
+                }
                 return Err("Cycle detected in Lean module import graph".to_string());
             }
-            ord
-        };
+        }
 
-        let mut rcp = vec![0.0f64; self.n];
         let mut mcp = 0.0f64;
-        for &u in order.iter().rev() {
+        for &u in sc.order.iter().rev() {
+            let uu = u as usize;
             let mut best_child = 0.0f64;
-            for &w in &children[u as usize] {
-                if rcp[w as usize] > best_child {
-                    best_child = rcp[w as usize];
+            for &w in &sc.children[uu] {
+                if sc.rcp[w as usize] > best_child {
+                    best_child = sc.rcp[w as usize];
                 }
             }
-            let val = self.cpu[u as usize] + best_child;
-            rcp[u as usize] = val;
+            let val = self.cpu[uu] + best_child;
+            sc.rcp[uu] = val;
             if val > mcp {
                 mcp = val;
             }
         }
 
-        let mut ready: BinaryHeap<SimItem> = BinaryHeap::new();
+        sc.ready.clear();
         for &u in nodes {
-            if indeg[u as usize] == 0 {
-                ready.push(SimItem(OrdF64(-rcp[u as usize]), u));
+            if sc.indeg[u as usize] == 0 {
+                sc.ready.push(SimItem(OrdF64(-sc.rcp[u as usize]), u));
             }
         }
-        let mut running: BinaryHeap<SimItem> = BinaryHeap::new();
+        sc.running.clear();
         let mut t = 0.0f64;
         let mut max_t = 0.0f64;
-        let mut done_now = Vec::with_capacity(4);
 
-        while !ready.is_empty() || !running.is_empty() {
-            while running.len() < 4 {
-                let Some(SimItem(_, u)) = ready.pop() else {
+        while !sc.ready.is_empty() || !sc.running.is_empty() {
+            while sc.running.len() < 4 {
+                let Some(SimItem(_, u)) = sc.ready.pop() else {
                     break;
                 };
                 let fin = t + self.cpu[u as usize];
-                running.push(SimItem(OrdF64(fin), u));
+                sc.running.push(SimItem(OrdF64(fin), u));
                 if fin > max_t {
                     max_t = fin;
                 }
             }
-            let Some(SimItem(OrdF64(nt), u)) = running.pop() else {
+            let Some(SimItem(OrdF64(nt), u)) = sc.running.pop() else {
                 break;
             };
             t = nt;
-            done_now.clear();
-            done_now.push(u);
-            while let Some(&SimItem(OrdF64(ft), u2)) = running.peek() {
+            sc.done_now.clear();
+            sc.done_now.push(u);
+            while let Some(&SimItem(OrdF64(ft), u2)) = sc.running.peek() {
                 if ft <= t + 1e-9 {
-                    running.pop();
-                    done_now.push(u2);
+                    sc.running.pop();
+                    sc.done_now.push(u2);
                 } else {
                     break;
                 }
             }
-            for &du in &done_now {
-                for &w in &children[du as usize] {
-                    indeg[w as usize] -= 1;
-                    if indeg[w as usize] == 0 {
-                        ready.push(SimItem(OrdF64(-rcp[w as usize]), w));
+            for &du in &sc.done_now {
+                for &w in &sc.children[du as usize] {
+                    sc.indeg[w as usize] -= 1;
+                    if sc.indeg[w as usize] == 0 {
+                        sc.ready.push(SimItem(OrdF64(-sc.rcp[w as usize]), w));
                     }
                 }
             }
         }
 
+        for &u in nodes {
+            sc.in_nodes[u as usize] = false;
+        }
         let eff_wall = (tot + 0.18 * heavy) / EFF_CORES_PER_RUNNER;
         let wall = mcp.max(eff_wall).max(max_t);
         Ok((tot, mcp, wall))
@@ -388,6 +443,8 @@ impl ShardGraph {
 
         let mut cand_workers: Vec<usize> = Vec::with_capacity(k);
         let mut req_owners: Vec<usize> = Vec::new();
+        let mut sim_scratch = SimScratch::new(self.n);
+        let mut sim_nodes: Vec<u32> = Vec::new();
 
         while let Some(PackItem(_, _, u)) = pq.pop() {
             let uu = u as usize;
@@ -426,12 +483,13 @@ impl ShardGraph {
                     if ((wcpu[i] + dup_cost + self.cpu[uu]) / EFF_CORES_PER_RUNNER) * speeds[i] > budget {
                         continue;
                     }
-                    let mut sim_nodes = wnodes_list[i].clone();
+                    sim_nodes.clear();
+                    sim_nodes.extend_from_slice(&wnodes_list[i]);
                     sim_nodes.extend_from_slice(&missing);
                     if !wnodes_mask[i][uu] {
                         sim_nodes.push(u);
                     }
-                    let (_, _, est_w_raw) = self.sim_4cpu(&sim_nodes, Some(topo_rank))?;
+                    let (_, _, est_w_raw) = self.sim_4cpu_with(&mut sim_scratch, &sim_nodes, Some(topo_rank))?;
                     let est_w = est_w_raw * speeds[i];
                     if est_w <= budget {
                         let sc = (OrdF64(dup_cost * speeds[i]), OrdF64(est_w), i);
@@ -509,11 +567,12 @@ impl ShardGraph {
                             }
                             let bound = ncp.max(eff).max(ncpu / 4.0 + 0.75 * ncp);
                             if bound * speeds[i] > budget - 1e-6 {
-                                let mut sim_nodes = wnodes_list[i].clone();
+                                sim_nodes.clear();
+                                sim_nodes.extend_from_slice(&wnodes_list[i]);
                                 if !wnodes_mask[i][uu] {
                                     sim_nodes.push(u);
                                 }
-                                let (_, _, sim_w) = self.sim_4cpu(&sim_nodes, Some(topo_rank))?;
+                                let (_, _, sim_w) = self.sim_4cpu_with(&mut sim_scratch, &sim_nodes, Some(topo_rank))?;
                                 if sim_w * speeds[i] > budget {
                                     continue;
                                 }
@@ -670,6 +729,7 @@ impl ShardGraph {
             let mut tot_wall = 0.0f64;
             let mut t_start = elapsed_before_start;
             let mut extra_merge: Vec<u32> = Vec::new();
+            let mut sim_scratch = SimScratch::new(self.n);
 
             for wi in start_wave..max_waves {
                 if rem_count == 0 {
@@ -690,7 +750,7 @@ impl ShardGraph {
                             }
                         }
                     }
-                    let (_, _, mw_cand) = self.sim_4cpu(&cand, None)?;
+                    let (_, _, mw_cand) = self.sim_4cpu_with(&mut sim_scratch, &cand, None)?;
                     if mw_cand <= 14.0f64.max(base_mw + 8.0) {
                         extra_merge = rem_vec;
                         rem_mask.fill(false);
@@ -726,7 +786,7 @@ impl ShardGraph {
                 let mut w_wall = 0.0f64;
                 for i in 0..cur_workers.len() {
                     if !wn[i].is_empty() {
-                        let (_, _, sw) = self.sim_4cpu(&wn[i], None)?;
+                        let (_, _, sw) = self.sim_4cpu_with(&mut sim_scratch, &wn[i], None)?;
                         let wall = cur_speeds[i] * sw;
                         if wall > w_wall {
                             w_wall = wall;
@@ -760,7 +820,7 @@ impl ShardGraph {
                     merge_all.push(u);
                 }
             }
-            let (_, _, mw_tot) = self.sim_4cpu(&merge_all, None)?;
+            let (_, _, mw_tot) = self.sim_4cpu_with(&mut sim_scratch, &merge_all, None)?;
             let extra_mw = (mw_tot - base_mw).max(0.0);
             let score = tot_wall + sync + extra_mw;
             let has_rejoin = !rejoin_map.is_empty();
@@ -781,7 +841,7 @@ impl ShardGraph {
         };
 
         let results: Vec<Result<Option<(f64, PlanResult)>, String>> =
-            crate::par::map_indexed(budgets, 0, 2, |&b| eval_budget(b));
+            crate::par::map_indexed(budgets, 0, 1, |&b| eval_budget(b));
         let mut best: Option<(f64, PlanResult)> = None;
         for r in results {
             if let Some((score, plan)) = r? {
