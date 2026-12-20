@@ -1421,6 +1421,8 @@ public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars
 public import TopologyByExample.Theorems.MarkedSheetsCorollaries
+public import TopologyByExample.Theorems.MarkedGraphTree
+public import TopologyByExample.Spaces.MarkedGraphProfiles
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
@@ -1547,6 +1549,8 @@ public import TopologyByExample.Theorems.CofiniteContractible
 public import TopologyByExample.Theorems.CofiniteRowCovers
 public import TopologyByExample.Operators.CofiniteLayerMaps
 public import TopologyByExample.Operators.CofiniteLayerTransfers
+public import TopologyByExample.Spaces.CofinitePointSwapChains
+public import TopologyByExample.Theorems.EulerCorrection
 public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.DispersionMinimal
@@ -3508,6 +3512,8 @@ public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionGroups
 public import TopologyByExample.Theorems.ProjectionGroupMatches
+public import TopologyByExample.Theorems.ProjectionGroupCompact
+public import TopologyByExample.Theorems.ProjectionGroupReturns
 public import TopologyByExample.Theorems.ProjectionHomology
 public import TopologyByExample.Theorems.ProjectionHomologyComb
 public import TopologyByExample.Theorems.ProjectionHomologyDimension
