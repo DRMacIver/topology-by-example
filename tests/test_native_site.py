@@ -425,24 +425,6 @@ def test_cell_markup_matches_python_builders(tmp_path, drafts):
     assert compared > (60 if drafts else 20)
 
 
-@pytest.mark.integration
-def test_cell_markup_matches_python_builders_on_real_spaces(tmp_path, real_content):
-    """The same on the real content: a sample of its spaces (members of families among them), of
-    its properties and of its theorems."""
-    from topology_by_example.site import SiteConfig, views
-    from topology_by_example.site.build import Site, load_sources
-
-    if not views.NATIVE_CELLS:
-        pytest.skip("the extension has no cell table")
-    site = Site(real_content, tmp_path / "site", SiteConfig(strict=True), load_sources())
-    c = site.c
-    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
-    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
-    properties = list(c.properties)[::9]
-    theorems = list(c.theorems)[::25]
-    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), properties, theorems) > 300
-
-
 def test_live_values_are_pythons():
     """A template that reads the builder itself reads Python's objects as Jinja does: attributes
     before items (items first for a dictionary), methods and keyword arguments, markup kept,

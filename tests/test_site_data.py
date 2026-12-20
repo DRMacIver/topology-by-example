@@ -809,3 +809,22 @@ def test_cardinal_monograph(built):
     html = (built.out / book.page_href).read_text(encoding="utf-8")
     assert 'href="../cardinals/classic-six.html"' in html
     assert 'href="../cardinals/index.html"' in html
+
+
+def test_cell_markup_matches_python_builders(built):
+    """The native cell table's markup is what the Python builders of ``views.py`` make, on a
+    sample of the real spaces (members of families and constructed spaces among them), of the
+    properties and of the theorems. It reads the builder's own site, and runs last: making the
+    reference records links in the site's exclusions."""
+    from test_native_site import _assert_cell_markup_matches
+
+    from topology_by_example.site import views
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    site = built.site
+    c = site.c
+    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
+    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
+                                       list(c.theorems)[::25]) > 300
