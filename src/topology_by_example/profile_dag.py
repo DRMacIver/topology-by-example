@@ -161,21 +161,44 @@ def profile_family_counts(c: Content, target_props: Sequence[str]) -> dict[str, 
     return results
 
 
+_FAMILY_WITNESS_CACHE: dict[int, tuple[ProfileFamily, dict[str, tuple[int, bool]], dict[str | None, list[tuple[str, int]]]]] = {}
+
+
 def family_witness(family: ProfileFamily, requested: Mapping[str, bool],
                    assume: str | None = None) -> tuple[str, ...] | None:
     """Return the proved inputs for an exact or partial request, or None if unavailable."""
-    if not requested.keys() <= dict(family.initial).keys():
-        return None
-    keep, change = set(), set()
-    for i, (pid, initial) in enumerate(family.initial, 1):
-        if pid in requested:
-            (keep if requested[pid] == initial else change).add(i)
+    fid = id(family)
+    cached = _FAMILY_WITNESS_CACHE.get(fid)
+    if cached is None or cached[0] is not family:
+        if len(_FAMILY_WITNESS_CACHE) >= 256:
+            _FAMILY_WITNESS_CACHE.clear()
+        prop_info = {pid: (1 << i, initial) for i, (pid, initial) in enumerate(family.initial, 1)}
+        cached = _FAMILY_WITNESS_CACHE[fid] = (family, prop_info, {})
+    _, prop_info, active_cache = cached
+    keep = 0
+    change = 0
+    for pid, val in requested.items():
+        info = prop_info.get(pid)
+        if info is None:
+            return None
+        bit, initial = info
+        if val == initial:
+            keep |= bit
+        else:
+            change |= bit
     # The largest permitted union covers the request iff any union does.
+    active = active_cache.get(assume)
+    if active is None:
+        active = active_cache[assume] = [
+            (g.lean, sum(1 << b for b in g.changes)) for g in family.active(assume)
+        ]
     selected = []
-    for g in family.active(assume):
-        if keep.isdisjoint(g.changes) and not change.isdisjoint(g.changes):
-            selected.append(g.lean)
-            change.difference_update(g.changes)
+    for lean, gmask in active:
+        if not (keep & gmask) and (change & gmask):
+            selected.append(lean)
+            change &= ~gmask
+            if not change:
+                break
     return None if change else tuple(selected)
 
 

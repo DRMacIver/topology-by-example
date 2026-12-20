@@ -146,9 +146,29 @@ def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
     return _implications_on(c, set(s.properties), zfc)
 
 
+_VIOLATES_MASKS: dict[tuple[int, tuple[str, ...]], tuple[Any, int, int]] = {}
+
+
 def violates(t: Theorem | StudyClause, s: Slice, row: int) -> bool:
-    idx = {p: i for i, p in enumerate(s.properties)}
-    return all(bool(row >> idx[p] & 1) == v for p, v in t.forbidden())
+    props = s.properties
+    if type(props) is not tuple:
+        props = tuple(props)
+    key = (id(t), props)
+    hit = _VIOLATES_MASKS.get(key)
+    if hit is None or hit[0] is not t:
+        idx = {p: i for i, p in enumerate(props)}
+        mask = 0
+        want = 0
+        for p, v in t.forbidden():
+            bit = 1 << idx[p]
+            mask |= bit
+            if v:
+                want |= bit
+        if len(_VIOLATES_MASKS) >= 16384:
+            _VIOLATES_MASKS.clear()
+        _VIOLATES_MASKS[key] = (t, mask, want)
+        return (row & mask) == want
+    return (row & hit[1]) == hit[2]
 
 
 @dataclass(frozen=True)

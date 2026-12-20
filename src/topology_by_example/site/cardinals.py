@@ -152,8 +152,18 @@ class CardinalTables:
         held = self.__dict__.setdefault("_matrices", {})
         hit = held.get(id(p.order))
         if hit is None or hit[0] is not p.order:
-            compare = p.order.compare
-            hit = held[id(p.order)] = (p.order, "".join([compare(a, b) for a in keys for b in keys]))
+            order = p.order
+            closure = getattr(order, "_closure", None)
+            if closure is not None and not getattr(order, "_live", True) and hasattr(closure, "comparison_matrix"):
+                key_idx = self.__dict__.get("_key_indices")
+                if key_idx is None:
+                    from ..cardinals import _INDEX
+                    key_idx = self.__dict__["_key_indices"] = [_INDEX.get(k, -1) for k in keys]
+                mat = closure.comparison_matrix(key_idx)
+            else:
+                compare = order.compare
+                mat = "".join([compare(a, b) for a in keys for b in keys])
+            hit = held[id(order)] = (order, mat)
         matrix = hit[1]
         unknown = {k for k, v in p.values.items() if v.domain}
         if not unknown:
@@ -161,3 +171,8 @@ class CardinalTables:
         bad = [k in unknown for k in keys]
         marks = iter(matrix)
         return "".join(["?" if a or b else x for a in bad for b, x in zip(bad, marks)])
+
+    def warm_matrices(self) -> None:
+        """Pre-populate the order comparison matrix cache once before forking workers."""
+        for sid in self.profiles:
+            self.comparisons(sid)

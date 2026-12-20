@@ -36,6 +36,7 @@ import hashlib
 import heapq
 import io
 import json
+import marshal
 import math
 import os
 from pathlib import Path
@@ -45,6 +46,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import urllib.error
@@ -314,6 +316,63 @@ def _build_graph(
     return reachable, deps, rdeps, {u: lines_map[u] for u in reachable}
 
 
+def _graph_disk_cache_path(cache_key: str) -> Path:
+    h = hashlib.sha256(cache_key.encode("utf-8")).hexdigest()[:16]
+    return Path(tempfile.gettempdir()) / f"tbe-lean-graph-v1-{h}.marshal"
+
+
+def _load_graph_disk_cache(
+    cache_key: str,
+    fp: str,
+) -> tuple[dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]] | None:
+    p = _graph_disk_cache_path(cache_key)
+    try:
+        raw = p.read_bytes()
+        data = marshal.loads(raw)
+        if not isinstance(data, tuple) or len(data) != 7 or data[0] != fp:
+            return None
+        _, m2p_raw, rglobs_raw, reach_raw, deps_raw, rdeps_raw, lmap = data
+        m2p = {k: Path(v) for k, v in m2p_raw.items()}
+        rglobs = set(rglobs_raw)
+        reach = set(reach_raw)
+        deps = {k: set(v) for k, v in deps_raw.items()}
+        rdeps = {k: set(v) for k, v in rdeps_raw.items()}
+        return m2p, rglobs, reach, deps, rdeps, dict(lmap)
+    except Exception:
+        return None
+
+
+def _save_graph_disk_cache(
+    cache_key: str,
+    fp: str,
+    mod_to_path: dict[str, Path],
+    root_globs: set[str],
+    reachable: set[str],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    lines_map: dict[str, int],
+) -> None:
+    p = _graph_disk_cache_path(cache_key)
+    tmp = p.with_suffix(f".marshal.tmp.{os.getpid()}")
+    try:
+        payload = (
+            fp,
+            {k: os.fspath(v) for k, v in mod_to_path.items()},
+            tuple(root_globs),
+            tuple(reachable),
+            {k: tuple(v) for k, v in deps.items()},
+            {k: tuple(v) for k, v in rdeps.items()},
+            dict(lines_map),
+        )
+        tmp.write_bytes(marshal.dumps(payload))
+        os.replace(tmp, p)
+    except Exception:
+        try:
+            tmp.unlink(missing_ok=True)
+        except Exception:
+            pass
+
+
 def _load_graph(
     lean_dir: Path,
     known_timings: dict[str, float] | None = None,
@@ -358,6 +417,34 @@ def _load_graph(
                 rdeps,
                 dict(lmap),
             )
+        disk_hit = _load_graph_disk_cache(cache_key, fp)
+        if disk_hit is not None:
+            m2p, rglobs, reach, deps, rdeps, lmap = disk_hit
+            timings = known_timings or {}
+            missing_lines = [m for m in reach if lmap.get(m, 0) <= 0 and m not in timings]
+            if missing_lines:
+                for m in missing_lines:
+                    _, nl = _file_imports_and_lines(m2p[m])
+                    lmap[m] = nl
+            if len(_GRAPH_CACHE) >= 4:
+                _GRAPH_CACHE.clear()
+            _GRAPH_CACHE[cache_key] = (
+                fp,
+                dict(m2p),
+                set(rglobs),
+                set(reach),
+                deps,
+                rdeps,
+                dict(lmap),
+            )
+            return (
+                dict(m2p),
+                set(rglobs),
+                set(reach),
+                deps,
+                rdeps,
+                dict(lmap),
+            )
     mod_to_path, root_globs = _discover_modules(lean_dir)
     reachable, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, known_timings)
     if fp is not None and len(mod_to_path) >= 100:
@@ -372,6 +459,7 @@ def _load_graph(
             rdeps,
             dict(lines_map),
         )
+        _save_graph_disk_cache(cache_key, fp, mod_to_path, root_globs, reachable, deps, rdeps, lines_map)
     return mod_to_path, root_globs, reachable, deps, rdeps, lines_map
 
 

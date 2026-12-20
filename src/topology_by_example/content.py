@@ -755,10 +755,15 @@ class Theorem:
 
     def forbidden(self) -> frozenset[Literal]:
         """The assignment the implication rules out."""
+        cached = self.__dict__.get("_forbidden")
+        if cached is not None:
+            return cached
         out = set(self.hypotheses)
         if self.conclusion is not None:
             out.add((self.conclusion[0], not self.conclusion[1]))
-        return frozenset(out)
+        res = frozenset(out)
+        self.__dict__["_forbidden"] = res
+        return res
 
     def properties(self) -> set[str]:
         if self.kind == "implication":
@@ -4137,8 +4142,19 @@ def space_requirements(c: Content, sid: str) -> tuple[str, ...]:
     space = spaces.get(sid)
     if space is None:
         return ()
-    if not space.args:
+    args = space.args
+    if not args:
         return tuple(sorted(set(space.requires))) if space.requires else ()
+    if not space.requires:
+        # Fast path for the common case: shallow ZFC constructions with no requirements.
+        simple = True
+        for arg in args:
+            below = spaces.get(arg)
+            if below is not None and (below.args or below.requires):
+                simple = False
+                break
+        if simple:
+            return ()
     # (asked a hundred thousand times in a build: a loop, where a recursive local function
     # would leave a cycle for the collector at every call)
     requirements: set[str] = set()
@@ -4146,13 +4162,14 @@ def space_requirements(c: Content, sid: str) -> tuple[str, ...]:
     todo = [space]
     while todo:
         space = todo.pop()
-        requirements.update(space.requires)
+        if space.requires:
+            requirements.update(space.requires)
         for arg in space.args:
             if arg not in seen:
                 seen.add(arg)
                 if (below := spaces.get(arg)) is not None:
                     todo.append(below)
-    return tuple(sorted(requirements))
+    return tuple(sorted(requirements)) if requirements else ()
 
 
 def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = (),

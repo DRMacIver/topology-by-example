@@ -7892,6 +7892,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site._induced_by_char
             _ = site._space_examples_index
             _ = site._axiom_derived_values
+            if site.cardinals is not None:
+                site.cardinals.warm_matrices()
             ct = views.cell_table(site)
             if ct is None:
                 _ = site._theorem_uses_index

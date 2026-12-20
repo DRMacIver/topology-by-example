@@ -231,7 +231,7 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
 
 
 _SINGLETON_TEMPLATES = frozenset({"index.html", "slice.html", "bibliography.html", "grid.html", "problems.html",
-                                    "problems_resolved.html", "implications.html", "list_spaces.html",
+                                    "implications.html", "list_spaces.html",
                                     "list_theorems.html", "list_glossary.html", "cardinals.html"})
 _HEAVY_TEMPLATES = frozenset({"family.html", "property.html", "glossary.html", "problems_domain.html"})
 _MEDIUM_TEMPLATES = frozenset({"space.html"})
@@ -243,20 +243,21 @@ def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
     singletons = [[i] for i in range(stop) if specs[i][1] in _SINGLETON_TEMPLATES]
     heavy = [i for i in range(stop) if specs[i][1] in _HEAVY_TEMPLATES]
     medium = [i for i in range(stop) if specs[i][1] in _MEDIUM_TEMPLATES]
-    light = [i for i in range(stop)
-             if specs[i][1] not in _SINGLETON_TEMPLATES
-             and specs[i][1] not in _HEAVY_TEMPLATES
-             and specs[i][1] not in _MEDIUM_TEMPLATES]
+    light_by_tmpl: dict[str, list[int]] = {}
+    for i in range(stop):
+        t = specs[i][1]
+        if t not in _SINGLETON_TEMPLATES and t not in _HEAVY_TEMPLATES and t not in _MEDIUM_TEMPLATES:
+            light_by_tmpl.setdefault(t, []).append(i)
     chunks: list[list[int]] = list(singletons)
     if heavy:
         hsize = max(1, min(8, (len(heavy) + jobs * 4 - 1) // (jobs * 4)))
         chunks.extend(heavy[i:i + hsize] for i in range(0, len(heavy), hsize))
     if medium:
-        msize = max(1, min(64, (len(medium) + jobs * 8 - 1) // (jobs * 8)))
+        msize = max(1, min(96, (len(medium) + jobs * 8 - 1) // (jobs * 8)))
         chunks.extend(medium[i:i + msize] for i in range(0, len(medium), msize))
-    if light:
-        lsize = max(1, min(256, max(1, len(light) // (jobs * 8))))
-        chunks.extend(light[i:i + lsize] for i in range(0, len(light), lsize))
+    for group in light_by_tmpl.values():
+        lsize = max(1, min(512, max(64, (len(group) + jobs * 8 - 1) // (jobs * 8))))
+        chunks.extend(group[i:i + lsize] for i in range(0, len(group), lsize))
     return chunks
 
 

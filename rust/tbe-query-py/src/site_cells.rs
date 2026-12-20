@@ -181,74 +181,81 @@ impl PyCellTable {
         Ok(Some((plain, capital)))
     }
 
+    /// Supply all items in `missing` for `root` by querying `self.host`.
+    fn supply_missing(&self, py: Python<'_>, missing: Vec<Missing>, root: &str) -> PyResult<()> {
+        if missing.is_empty() {
+            return Ok(());
+        }
+        let host = self.host.bind(py);
+        let mut slots = Vec::new();
+        let mut reasons = Vec::new();
+        // (the reasons this call has asked for, by what names them for other spaces)
+        let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+        for m in missing {
+            match m {
+                Missing::Slot(slot) => {
+                    let (a, b) = (slot.a() as usize, slot.b());
+                    let (first, second, flag): (&str, &str, bool) = match slot.kind() {
+                        cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
+                        | cells::ARG_LINK => (&self.spaces[a], "", false),
+                        cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                        cells::STEP_HEAD => (&self.theorems[a], "", false),
+                        _ => (&self.properties[a], "", b != 0),
+                    };
+                    let s = host.call_method1(
+                        intern!(py, "supply"),
+                        (slot.kind(), first, second, flag, root),
+                    )?;
+                    slots.push((slot, text(&s)?.to_owned()));
+                }
+                Missing::Reason(cell) => {
+                    let (s, p) = self.table.cell_of(cell);
+                    let c = self.table.cells[cell as usize];
+                    if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                        return Err(PyKeyError::new_err(format!(
+                            "no derived value of {} for {}",
+                            self.properties[p as usize], self.spaces[s as usize]
+                        )));
+                    }
+                    let key = self.table.reason_key(cell);
+                    if let Some(key) = &key {
+                        if let Some(n) = self.table.known_reason(key) {
+                            reasons.push((cell, Ok(n)));
+                            continue;
+                        }
+                        if let Some(&k) = asked.get(key) {
+                            let (_, first): &(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>) = &reasons[k];
+                            let words = match first {
+                                Err((words, _)) => words.clone(),
+                                Ok(_) => unreachable!("a reason asked for in this call"),
+                            };
+                            reasons.push((cell, Err((words, None))));
+                            continue;
+                        }
+                        asked.insert(key.clone(), reasons.len());
+                    }
+                    let (plain, capital): (String, String) = match self.native_reason(host, cell)? {
+                        Some(words) => words,
+                        None => host
+                            .call_method1(
+                                intern!(py, "reason"),
+                                (&self.spaces[s as usize], &self.properties[p as usize]),
+                            )?
+                            .extract()?,
+                    };
+                    reasons.push((cell, Err(([plain, capital], key))));
+                }
+            }
+        }
+        self.table.supply(slots, reasons);
+        Ok(())
+    }
+
     /// Ask the builder for what `spec` needs and has not been supplied, and give its markup.
     fn markup(&self, py: Python<'_>, spec: Spec, root: &str) -> PyResult<PyCellMarkup> {
         let root_number = self.root(root)?;
         let missing = self.table.missing(&spec, root_number);
-        if !missing.is_empty() {
-            let host = self.host.bind(py);
-            let mut slots = Vec::new();
-            let mut reasons = Vec::new();
-            // (the reasons this call has asked for, by what names them for other spaces)
-            let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
-            for m in missing {
-                match m {
-                    Missing::Slot(slot) => {
-                        let (a, b) = (slot.a() as usize, slot.b());
-                        let (first, second, flag): (&str, &str, bool) = match slot.kind() {
-                            cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
-                            | cells::ARG_LINK => (&self.spaces[a], "", false),
-                            cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
-                            cells::STEP_HEAD => (&self.theorems[a], "", false),
-                            _ => (&self.properties[a], "", b != 0),
-                        };
-                        let s = host.call_method1(
-                            intern!(py, "supply"),
-                            (slot.kind(), first, second, flag, root),
-                        )?;
-                        slots.push((slot, text(&s)?.to_owned()));
-                    }
-                    Missing::Reason(cell) => {
-                        let (s, p) = self.table.cell_of(cell);
-                        let c = self.table.cells[cell as usize];
-                        if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
-                            return Err(PyKeyError::new_err(format!(
-                                "no derived value of {} for {}",
-                                self.properties[p as usize], self.spaces[s as usize]
-                            )));
-                        }
-                        let key = self.table.reason_key(cell);
-                        if let Some(key) = &key {
-                            if let Some(n) = self.table.known_reason(key) {
-                                reasons.push((cell, Ok(n)));
-                                continue;
-                            }
-                            if let Some(&k) = asked.get(key) {
-                                let (_, first): &(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>) = &reasons[k];
-                                let words = match first {
-                                    Err((words, _)) => words.clone(),
-                                    Ok(_) => unreachable!("a reason asked for in this call"),
-                                };
-                                reasons.push((cell, Err((words, None))));
-                                continue;
-                            }
-                            asked.insert(key.clone(), reasons.len());
-                        }
-                        let (plain, capital): (String, String) = match self.native_reason(host, cell)? {
-                            Some(words) => words,
-                            None => host
-                                .call_method1(
-                                    intern!(py, "reason"),
-                                    (&self.spaces[s as usize], &self.properties[p as usize]),
-                                )?
-                                .extract()?,
-                        };
-                        reasons.push((cell, Err(([plain, capital], key))));
-                    }
-                }
-            }
-            self.table.supply(slots, reasons);
-        }
+        self.supply_missing(py, missing, root)?;
         Ok(PyCellMarkup {
             value: Value::from_object(cells::Markup { table: self.table.clone(), spec, root: root_number }),
         })

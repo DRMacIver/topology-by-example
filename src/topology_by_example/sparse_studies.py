@@ -255,16 +255,27 @@ except ImportError:  # the extension is not built: the SAT solver enumerates
 _PROJECTION_BUDGET = 2_000_000
 
 
+_PROJECTOR_CACHE: dict[tuple[int, int, int], tuple[Any, Any]] = {}
+
+
 def candidate_projector(theory):
     """``theory`` (:func:`candidate_theory`) prepared for :func:`enumerate_candidates`, for a
     caller that enumerates several studies; ``None`` when the native search cannot be used."""
     if _NATIVE_PROJECTOR is None:
         return None
     var, clauses = theory
+    key = (id(clauses), len(var), len(clauses))
+    hit = _PROJECTOR_CACHE.get(key)
+    if hit is not None and hit[0] is clauses:
+        return hit[1]
     try:
-        return _NATIVE_PROJECTOR(len(var), clauses)
+        proj = _NATIVE_PROJECTOR(len(var), clauses)
     except (TypeError, ValueError, OverflowError):
         return None
+    if len(_PROJECTOR_CACHE) >= 16:
+        _PROJECTOR_CACHE.clear()
+    _PROJECTOR_CACHE[key] = (clauses, proj)
+    return proj
 
 
 def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None,
@@ -736,18 +747,25 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=(), checked=No
     """``checked``: what :func:`prefetch_recipes` returned for this content as it is, if the
     recipe may be among those it checked."""
     from .content import evaluate
-    expression = None if checked is None else checked.get((recipe, tuple(axioms)))
-    if expression is None:
-        expression = recipe_expression(c, recipe, axioms)
-    row = evaluate(c, expression, tuple(axioms))
     from .profile_seeds import witness_values
-    values = witness_values(c, expression, row, (*properties, *ambient))
+    ax = axioms if type(axioms) is tuple else tuple(axioms)
+    expression = None if checked is None else checked.get((recipe, ax))
+    if expression is None:
+        expression = recipe_expression(c, recipe, ax)
+    row = evaluate(c, expression, ax)
+    req = (*properties, *ambient) if ambient else properties
+    values = witness_values(c, expression, row, req)
     for ap in ambient:
         if not values.get(ap):
             raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
-    if not values.keys() >= set(properties):
-        raise ValueError("sparse witness recipe has an unverified or unknown property")
-    return sum(values[p] << i for i, p in enumerate(properties)), expression
+    bits = 0
+    for i, p in enumerate(properties):
+        v = values.get(p)
+        if v is None:
+            raise ValueError("sparse witness recipe has an unverified or unknown property")
+        if v:
+            bits |= 1 << i
+    return bits, expression
 
 
 def conditional_witnesses(c, s, checked=None) -> dict[int, list]:

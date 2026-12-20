@@ -4,27 +4,36 @@ from __future__ import annotations
 
 from graphlib import TopologicalSorter
 
-from .content import Content, Row, evaluate, parse_expr, space_requirements, space_row
+from .content import STATUS_RANK, Content, Row, evaluate, parse_expr, space_requirements, space_row
 from .recipe_validation import validate_unconditional_recipe
 from .reuse_evidence import named_facts, named_support
 
+_LEAN_RANK = STATUS_RANK["lean"]
 
-def verified_values(row: Row) -> dict[str, bool]:
+
+def _verified_values_ro(row: Row) -> dict[str, bool]:
     if row.contradictions:
         raise ValueError(f"contradictory profile: {row.subject}")
     state = row.__dict__
+    cached = state.get("_verified_values")
+    if cached is not None:
+        return cached
     if "derivations" not in state and "_native" in state:
-        from .content import STATUS_RANK
         given, result, _, _ = state["_native"]
-        lean_rank = STATUS_RANK["lean"]
-        out = result.status_values(lean_rank)
+        out = result.status_values(_LEAN_RANK)
         for p, d in given.items():
             if d.status == "lean":
                 out[p] = d.value
             elif p in out:
                 del out[p]
-        return out
-    return {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+    else:
+        out = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+    state["_verified_values"] = out
+    return out
+
+
+def verified_values(row: Row) -> dict[str, bool]:
+    return _verified_values_ro(row).copy()
 
 
 def supplement(values, prop, truth, name):
@@ -34,10 +43,15 @@ def supplement(values, prop, truth, name):
 
 def witness_values(c: Content, expression, row: Row, requested) -> dict[str, bool]:
     """Replay and publication use the same signed evidence for a named witness."""
-    values = verified_values(row)
+    values = _verified_values_ro(row)
     if isinstance(expression, str):
-        for _, prop, truth in named_support(c, expression, set(requested) - values.keys()):
-            supplement(values, prop, truth, expression)
+        missing = [p for p in requested if p not in values]
+        if missing:
+            extra = named_support(c, expression, set(missing))
+            if extra:
+                values = values.copy()
+                for _, prop, truth in extra:
+                    supplement(values, prop, truth, expression)
     return values
 
 

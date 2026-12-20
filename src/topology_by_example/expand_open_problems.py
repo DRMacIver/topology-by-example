@@ -357,22 +357,39 @@ def _read_existing_imports(lean_file: Path, definitions_file: Path | None = None
 # Deduplication against existing FrontierMined modules + catalogue.json
 # ---------------------------------------------------------------------------
 
+_DEF_LINE_RE = re.compile(r"^def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*Prop\s*:=(.*)$")
+_FRONTIER_DEFS_CACHE: dict[tuple[str, int, int], tuple[tuple[str, str], ...]] = {}
+_CATALOGUE_META_CACHE: dict[tuple[str, int, int], tuple[frozenset[str], frozenset[str], frozenset[str]]] = {}
+_HEAD_PATTERN_CACHE: dict[str, re.Pattern[str]] = {}
+_SHARPNESS_NOTE_RE = re.compile(r"Mined sharpness candidate from ([a-z0-9-]+)")
+
+
 def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
     """Extract ``(short_name, body_text)`` for every ``def ... : Prop :=`` in ``lean_file``."""
-    if not lean_file.is_file():
+    sig = _stat_sig(lean_file)
+    if sig is None or not lean_file.is_file():
         return []
+    cached = _FRONTIER_DEFS_CACHE.get(sig)
+    if cached is not None:
+        return list(cached)
     lines = lean_file.read_text(encoding="utf-8").splitlines()
     out: list[tuple[str, str]] = []
     i = 0
-    while i < len(lines):
-        m = re.match(r"^def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*Prop\s*:=(.*)$", lines[i])
+    n = len(lines)
+    match_def = _DEF_LINE_RE.match
+    while i < n:
+        line = lines[i]
+        if not line.startswith("def "):
+            i += 1
+            continue
+        m = match_def(line)
         if not m:
             i += 1
             continue
         name = m.group(1)
         body_lines = [m.group(2)]
         j = i + 1
-        while j < len(lines):
+        while j < n:
             s = lines[j]
             if (
                 s.startswith("/--")
@@ -387,6 +404,9 @@ def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
             j += 1
         out.append((name, "\n".join(body_lines).strip()))
         i = j
+    if len(_FRONTIER_DEFS_CACHE) >= 128:
+        _FRONTIER_DEFS_CACHE.clear()
+    _FRONTIER_DEFS_CACHE[sig] = tuple(out)
     return out
 
 
@@ -441,8 +461,12 @@ def _extract_query_from_lean_body(
             return ("linearly-orderable", not neg)
         # Match property head identifier (possibly qualified)
         for head, pid in prop_head_to_id.items():
-            if re.search(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))", s):
-                return (pid, not neg)
+            if head in s:
+                pat = _HEAD_PATTERN_CACHE.get(head)
+                if pat is None:
+                    pat = _HEAD_PATTERN_CACHE[head] = re.compile(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))")
+                if pat.search(s):
+                    return (pid, not neg)
         return None
 
     if is_exists:
@@ -584,17 +608,36 @@ class ExistingOpenProblemsIndex:
         }
 
         if catalogue_path.is_file():
-            raw = read_catalogue_json(catalogue_path)  # (shared: only read here)
-            for p in raw.get("problems", ()):
-                ln = str(p.get("lean_name") or "")
-                if ln:
-                    self.existing_full_names.add(ln)
-                    if is_frontier_module(p.get("lean_module") or ""):
-                        self.existing_short_names.add(ln.rsplit(".", 1)[-1])
-                notes = str(p.get("status_notes") or "")
-                m_sh = re.search(r"Mined sharpness candidate from ([a-z0-9-]+)", notes)
-                if m_sh:
-                    self.existing_sharpness_keys.add(m_sh.group(1))
+            cat_sig = _stat_sig(catalogue_path)
+            cat_hit = _CATALOGUE_META_CACHE.get(cat_sig) if cat_sig is not None else None
+            if cat_hit is not None:
+                c_full, c_short, c_sharp = cat_hit
+                self.existing_full_names.update(c_full)
+                self.existing_short_names.update(c_short)
+                self.existing_sharpness_keys.update(c_sharp)
+            else:
+                raw = read_catalogue_json(catalogue_path)  # (shared: only read here)
+                c_full_s: set[str] = set()
+                c_short_s: set[str] = set()
+                c_sharp_s: set[str] = set()
+                for p in raw.get("problems", ()):
+                    ln = str(p.get("lean_name") or "")
+                    if ln:
+                        c_full_s.add(ln)
+                        if is_frontier_module(p.get("lean_module") or ""):
+                            c_short_s.add(ln.rsplit(".", 1)[-1])
+                    notes = str(p.get("status_notes") or "")
+                    if "Mined sharpness candidate from " in notes:
+                        m_sh = _SHARPNESS_NOTE_RE.search(notes)
+                        if m_sh:
+                            c_sharp_s.add(m_sh.group(1))
+                self.existing_full_names.update(c_full_s)
+                self.existing_short_names.update(c_short_s)
+                self.existing_sharpness_keys.update(c_sharp_s)
+                if cat_sig is not None:
+                    if len(_CATALOGUE_META_CACHE) >= 32:
+                        _CATALOGUE_META_CACHE.clear()
+                    _CATALOGUE_META_CACHE[cat_sig] = (frozenset(c_full_s), frozenset(c_short_s), frozenset(c_sharp_s))
 
         definitions = list(_frontier_definitions(frontier_lean_path))
         for path in supp_files:
@@ -639,7 +682,8 @@ class ExistingOpenProblemsIndex:
             frozenset(q) for _, q in self.existing_queries
         }
         if cache_key is not None:
-            _EXISTING_INDEX_CACHE.clear()
+            if len(_EXISTING_INDEX_CACHE) >= 8:
+                _EXISTING_INDEX_CACHE.clear()
             _EXISTING_INDEX_CACHE[cache_key] = (
                 frozenset(self.existing_short_names),
                 frozenset(self.existing_full_names),

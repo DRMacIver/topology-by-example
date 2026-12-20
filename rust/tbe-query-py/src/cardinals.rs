@@ -127,6 +127,32 @@ impl PyCardinalClosure {
         PyBytes::new(py, &self.inner.codes())
     }
 
+    /// Row-major ``Order.compare`` string over the given symbol indices (``< 0`` yields ``'?'``).
+    fn comparison_matrix(&self, indices: Vec<i32>) -> String {
+        const REL: [char; 6] = ['?', '<', '\u{2264}', '>', '\u{2265}', '='];
+        let codes = self.inner.codes();
+        let n = self.inner.n;
+        let k = indices.len();
+        let mut out = String::with_capacity(k * k * 2);
+        for &ia in &indices {
+            if ia < 0 || (ia as usize) >= n {
+                for _ in 0..k {
+                    out.push('?');
+                }
+            } else {
+                let row = &codes[(ia as usize) * n..(ia as usize) * n + n];
+                for &ib in &indices {
+                    if ib < 0 || (ib as usize) >= n {
+                        out.push('?');
+                    } else {
+                        out.push(REL[row[ib as usize] as usize]);
+                    }
+                }
+            }
+        }
+        out
+    }
+
     /// Per requested key, the lower and upper bounds as ``(constant, strict, trail)``.
     fn values(&self) -> Values {
         self.inner.values.clone()

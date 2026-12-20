@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 
 from ..content import space_requirements
 from ..content import Content, Expr, evaluate
+from ..profile_seeds import witness_values as _witness_values
 from ..slices import Independent, Open, Refuted, SolutionExpression, Unresolved, Witness
 
 
@@ -186,14 +187,23 @@ class RowClass:
 def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, axioms=()) -> bool:
     """Do the Lean-verified material and listed spaces give ``e`` exactly ``row``, under the
     axioms its spaces require (and ``axioms``, those of a conditional witness)?"""
-    if not all(x in listed for x in expr_leaves(e)):
-        return False
-    axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(pub, x)} | set(axioms))
-    ev = evaluate(pub, e, axioms)
+    if isinstance(e, str):
+        if e not in listed:
+            return False
+        req = space_requirements(pub, e)
+        ax = sorted(set(req) | set(axioms)) if axioms else (sorted(req) if req else ())
+    else:
+        leaves = expr_leaves(e)
+        if not all(x in listed for x in leaves):
+            return False
+        ax_set = {a for x in leaves for a in space_requirements(pub, x)}
+        if axioms:
+            ax_set.update(axioms)
+        ax = sorted(ax_set) if ax_set else ()
+    ev = evaluate(pub, e, ax)
     if ev.contradictions or len(props) != len(row):
         return False
-    from ..profile_seeds import witness_values
-    values = witness_values(pub, e, ev, props)
+    values = _witness_values(pub, e, ev, props)
     return all(values.get(p) == (ch == "1") for p, ch in zip(props, row))
 
 

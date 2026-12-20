@@ -841,6 +841,45 @@ fn propagate_single_space_delta(
 
 /// Get a named space's `(pos_bits, neg_bits, cond_bits)` under `axioms` (overlaying any active
 /// `independent_cases` and propagating axiom-gated implications when needed).
+/// True iff a compiled clause can unit-propagate or trigger a contradiction on `(pos, neg, conds)`:
+/// no literal is already satisfied, and at most one literal is still unknown.
+#[inline]
+fn clause_can_fire_on(
+    clause: &[(usize, bool)],
+    num_props: usize,
+    pos: &[u64],
+    neg: &[u64],
+    conds: u64,
+) -> bool {
+    let mut unknown = 0usize;
+    for &(off, want_pos) in clause {
+        let is_true = if off < num_props {
+            if want_pos { has_bit(pos, off) } else { has_bit(neg, off) }
+        } else {
+            let ci = off - num_props;
+            let has_c = ci < 64 && (conds & (1u64 << ci)) != 0;
+            want_pos && has_c
+        };
+        if is_true {
+            return false;
+        }
+        let is_false = if off < num_props {
+            if want_pos { has_bit(neg, off) } else { has_bit(pos, off) }
+        } else {
+            let ci = off - num_props;
+            let has_c = ci < 64 && (conds & (1u64 << ci)) != 0;
+            !want_pos && has_c
+        };
+        if !is_false {
+            unknown += 1;
+            if unknown > 1 {
+                return false;
+            }
+        }
+    }
+    true
+}
+
 pub fn space_bits_under_axioms(
     kb: &KbIndex,
     si: usize,
@@ -865,13 +904,14 @@ pub fn space_bits_under_axioms(
                 }
             }
         }
-        let has_ax_imp = kb.compiled_axiom_implications.iter().any(|&cidx| {
-            kb.compiled_implications[cidx]
-                .axioms
-                .iter()
-                .all(|a| axioms.contains(a))
-        });
-        if !work_lits.is_empty() || has_ax_imp {
+        let num_props = kb.kb.properties.len();
+        let can_fire_ax_imp = work_lits.is_empty()
+            && kb.compiled_axiom_implications.iter().any(|&cidx| {
+                let imp = &kb.compiled_implications[cidx];
+                imp.axioms.iter().all(|a| axioms.contains(a))
+                    && clause_can_fire_on(&imp.clause, num_props, &pos, &neg, conds)
+            });
+        if !work_lits.is_empty() || can_fire_ax_imp {
             let _ = propagate_single_space_delta(kb, &mut pos, &mut neg, &mut conds, axioms, work_lits);
         }
     }
@@ -2148,10 +2188,18 @@ pub fn backward_search_constructions(
             })
             .collect()
     } else {
-        let has_ax_imp = kb
-            .compiled_implications
+        let num_props = kb.kb.properties.len();
+        let active_ax_imps: Vec<usize> = kb
+            .compiled_axiom_implications
             .iter()
-            .any(|imp| !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a)));
+            .copied()
+            .filter(|&cidx| {
+                kb.compiled_implications[cidx]
+                    .axioms
+                    .iter()
+                    .all(|a| axioms.contains(a))
+            })
+            .collect();
         let mut list: Vec<(usize, Cow<'_, [u64]>, Cow<'_, [u64]>, u64)> = kb
             .kb
             .spaces
@@ -2159,21 +2207,28 @@ pub fn backward_search_constructions(
             .enumerate()
             .filter(|(_, sp)| sp.requires.iter().all(|r| axioms.contains(r)) && sp.lean_type.is_some())
             .map(|(si, sp)| {
-                let needs_ax = has_ax_imp
-                    || sp
-                        .independent_cases
-                        .iter()
-                        .any(|ic| !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)));
+                let pos = kb.space_pos_bits[si].as_slice();
+                let neg = kb.space_neg_bits[si].as_slice();
+                let conds = kb.space_cond_bits[si];
+                let has_ind = sp
+                    .independent_cases
+                    .iter()
+                    .any(|ic| !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)));
+                let needs_ax = has_ind
+                    || active_ax_imps.iter().any(|&cidx| {
+                        clause_can_fire_on(
+                            &kb.compiled_implications[cidx].clause,
+                            num_props,
+                            pos,
+                            neg,
+                            conds,
+                        )
+                    });
                 if needs_ax {
                     let (p, n, c) = space_bits_under_axioms(kb, si, axioms);
                     (si, Cow::Owned(p), Cow::Owned(n), c)
                 } else {
-                    (
-                        si,
-                        Cow::Borrowed(kb.space_pos_bits[si].as_slice()),
-                        Cow::Borrowed(kb.space_neg_bits[si].as_slice()),
-                        kb.space_cond_bits[si],
-                    )
+                    (si, Cow::Borrowed(pos), Cow::Borrowed(neg), conds)
                 }
             })
             .collect();
