@@ -1,29 +1,31 @@
 # How much of the dispersion experiment is proved?
 
-[The Lean constructions](lean/README.md) realise 3,093 assignments without
-extra set-theoretic assumptions. [The lower bound](../../content/theorems/dispersion-profile-bound.md)
-and the three profile families use only these proofs.
-The proposed recipes for 34,476 assignments in the original experiment
-give a research target. Their full mathematical verification remains open.
+[The Lean constructions](lean/README.md) realise **34,959 of the 65,536
+assignments** (53.34%) without extra set-theoretic assumptions.
+The [lower bound](../../content/theorems/dispersion-profile-bound.md)
+counts distinct assignments. All nine catalogue families have Lean proofs.
 
-| Family in the original search | Proposed | With a checked witness | Still to verify |
-|---|---:|---:|---:|
-| [Without a countable dispersion set](lean/prism.md) | 30,720 | 1,941 | 28,779 |
-| [With a countable dispersion set](lean/dispersion.md) | 3,392 | 1,152 | 2,240 |
-| Earlier examples outside both families | 364 | 0 | 364 |
-| **Total** | **34,476** | **3,093** | **31,383** |
+| Source of assignments | Proposed | With a checked witness |
+|---|---:|---:|
+| [Without a countable dispersion set](lean/prism.md) | 30,720 | 30,720 |
+| [With a countable dispersion set](lean/dispersion.md) | 3,392 | 3,392 |
+| Earlier examples outside both families | 364 | 364 |
+| Additional assignments with a countable dispersion set | 0 | 483 |
+| **Total** | **34,476** | **34,959** |
 
-This compares assignments. The proved space can differ from the proposed
-one. The most important gap is proving that several modifications of one
-prism work simultaneously, with the required fixed points, homology and
-fundamental groups. The count of unverified assignments says nothing about
-which of them might be impossible.
+The earlier [3,093 cases](../../content/theorems/dispersion-elementary-profiles.md)
+were a partial formalisation. Proving the effects of iterated point replacements,
+wedges, and the independent algebraic choices closed most of the gap.
+The [ordered spokes](../../content/theorems/ordered-spokes-shift.md) did
+invalidate an argument used in 7,168 cases. All of them have checked
+witnesses using [the finite-support cube with a vertex](../../content/theorems/finite-support-vertex-fixed-point.md).
+The other 24,416 assignments missing from that partial formalisation
+which never used the erroneous argument now have witnesses too.
 
-The [ordered spokes](../../content/theorems/ordered-spokes-shift.md) invalidated
-the original fixed-point argument in 7,168 cases. The revised informal recipes
-use [the finite-support cube with a vertex](../../content/theorems/finite-support-vertex-fixed-point.md).
-There are checked witnesses for 201 of those assignments, leaving 6,967 to
-verify. The other 24,416 unverified assignments never relied on that argument.
+We compare assignments. The spaces used in the proofs can differ from the
+original recipes. In particular the constructions give unconditional witnesses
+for all 178 cases that previously used CH. No claim of impossibility or
+independence is made for any of the remaining 30,577 assignments.
 
 ## Reproduce the comparison
 
@@ -59,7 +61,7 @@ assignments, 186 have an unconditional recipe and 178 use CH.
 [The comparison](verify.py) reads the recipes back using the informal
 rules, checks their combinatorics and compares them with the
 [checked index](lean/checked_rows.py). With the catalogue option it also
-queries all three profile families on all 65,536 assignments. The informal
+queries all nine profile families on all 65,536 assignments. The informal
 scripts and the earlier inputs play no part in the Lean proof.
 
 This exploratory note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

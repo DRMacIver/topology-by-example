@@ -1,8 +1,8 @@
 ---
-name: 'At least 3,093 combinations of sixteen properties including countable dispersion'
+name: 'At least 34,959 combinations of sixteen properties including countable dispersion'
 kind: general
 status: lean
-lean: TopologyByExample.Pilot.slice_card
+lean: TopologyByExample.Pilot.Supplement.slice_card
 concerns:
   properties:
     - alpha-1
@@ -24,7 +24,7 @@ concerns:
 ---
 ## Statement
 
-At least $3\,093$ distinct combinations of truth values occur among
+At least $34\,959$ distinct combinations of truth values occur among
 topological spaces for the following sixteen properties.
 
 * The [$\alpha_1$ property](../properties/alpha-1.md),
@@ -46,231 +46,278 @@ topological spaces for the following sixteen properties.
 
 ## Proof
 
-*Joining spaces by intervals.* Join closed points of two spaces by a
-copy of $[0,1]$ and take its midpoint as a closed point for the next
-join. For each of the first nine properties the joined space has the
-property exactly when both ends do. For the covering properties use
-[star-finite refinements](wedge-strongly-paracompact.md) and
-[sequences of refinements](wedge-subparacompact.md) twice, attaching
-one end of the interval at a time. Conversely pull an open cover back
-along the retraction onto either end, then restrict the refinements to
-that end. Intersections can only disappear and unique coverage persists.
-The argument with two successive wedges also applies to
-[$\alpha_1$](wedge-alpha-1.md), [countable $\pi$-weight](wedge-countable-pi-weight.md)
-and [countable dispersion sets](wedge-has-countable-dispersion-set.md).
-For semilocal contractibility, retract onto either end in one direction.
-In the other, collapse a short collar onto the attachment point before
-contracting the inclusion of its neighbourhood. Baireness can be tested
-on the dense open union of the punctured ends and the open interval,
-restoring isolated attachment points separately. For countable dimension
-combine the countable covers of the three pieces. For weight extend
-basic neighbourhoods of each attachment point by rational collars.
-Both dimension and the weight bound pass to subspaces.
+Write $D$ for the dispersion property, $l,A$ for local and global arc
+connectedness, $m$ for semilocal contractibility, $F$ for the fixed-point
+property and $C$ for the cut point property. Write $s,c$ for strong
+paracompactness and subparacompactness, and $g,t,h$ for finite generation,
+torsion-freeness and vanishing first homology respectively.
 
-The [fixed-point property](bridge-fixed-point.md) also holds exactly
-when both ends have it. Joining connected spaces gives a cut point at
-the midpoint. Include the [Sierpiński space](../spaces/sierpinski-space/index.md)
-as one end. Its two points cannot lie on an embedded arc together since
-their two-point subspace is not Hausdorff. Every neighbourhood of its
-closed point contains both. This forces failure of both arc properties
-throughout the first part of the count.
+**Without countable dispersion.** We realise every assignment with
+$D$ false satisfying
+$$
+l\land m\land F\implies A.
+$$
+There are $15\cdot 2^{11}=30\,720$ such assignments. This implication
+only specifies the range of the construction.
 
-*Independent choices.* Start with one-point spaces and use the following
-substitutions. Each changes just the indicated one of the first nine
-properties.
+Start with connected $T_1$ spaces with a marked $G_\delta$ point.
+Require an open neighbourhood contracting to the marked point while
+fixing it, and connected complements of all other singletons. Identify
+the marked points of finitely many such spaces. The result again has
+these features. In particular the marked point is the only possible
+cut point. The last step will remove this possible cut.
 
-* The [countable star](../spaces/countable-star/index.md) fails $\alpha_1$.
-  Use one sequence tending to the centre on each spoke. A neighbourhood
-  of the centre can omit one chosen noncentral point on every spoke.
-* Use [open extensions](../operators/open-extension.md) of the rationals,
-  the [Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) and a
-  discrete space of size $\mathfrak c$ to lose Baireness, countable
-  dimension and countable $\pi$-weight respectively.
-* For weight use the open extension of a sequence of isolated points
-  with $2^{\mathfrak c}$ distinct limits. Each limit has a neighbourhood
-  base consisting of that limit together with a tail of the sequence.
-  The limits form a discrete subspace while the isolated points still
-  give a countable $\pi$-base.
+The properties other than $C$ combine by conjunction in this wedge.
+For the topology use the closed summands and the
+[wedge laws](wedge-arc-connected.md), including the
+[local arc law](wedge-locally-arc-connected.md). For fixed points,
+if the common point moves into a summand then a fixed point of the
+projected map there is off the common point and hence genuine.
+Conversely each summand is a retract. For two summands enlarge each
+by the contracting neighbourhood in the other. These open sets retract
+by deformation onto their respective summands, with contractible
+intersection. Mayer–Vietoris gives the direct sum in positive degrees
+and a quotient of the direct sum in degree zero. Retractions give
+necessity. Van Kampen gives the free product at the marked point.
+A cyclically reduced word of length at least two has powers of unbounded
+length, so torsion-freeness passes to the free product. The same argument
+works for [joining two spaces by an interval](bridge-fixed-point.md)
+using overlapping open collars. For an interval join, loops based outside
+the path component of the interval stay in one end.
 
-There are three choices for the covering properties. Keep both, or take
-the [closed extension](../operators/closed-extension.md) of a two-point
-discrete space to lose subparacompactness, or of a countably infinite
-discrete space to lose both. All nonempty open sets in such an
-extension contain the added point. A cover by the complements of two
-distinct old points therefore forces multiplicity at least two there in
-every open refinement. A star-finite refinement can only be finite.
-In the infinite case the pairs consisting of the added point and one old
-point form a cover with no finite subcover.
+Here are the pointed pieces. Use a square in place of any optional
+piece that is omitted. The square already prevents a countable dispersion
+set, since a countable deletion leaves a whole horizontal interval.
 
-There are four choices for dispersion and semilocal contractibility.
-A point has both properties. A square has only the second since a
-countable set misses an entire horizontal interval. The
-[closed topologist's sine curve](../spaces/closed-topologists-sine-curve/index.md)
-has only the first. Its two path components are intervals and the limit
-segment is not open, whereas semilocal contractibility makes path components
-open. To obtain a dispersion set remove countably many points dense
-in each interval, including points on the graph with a dense set of
-horizontal coordinates. Horizontal projection of a connected remainder
-must be constant, and each remaining vertical section is totally disconnected.
-Use the plain corner construction below to lose both properties.
+* To choose $(t,h)$ take the product with an interval of an interval,
+  the [real projective plane](../spaces/real-projective-plane/index.md),
+  the [five-sheet presentation complex](../spaces/five-sheet-presentation/index.md)
+  or the complex obtained by gluing the Klein bottle along its infinite
+  homology generator to the Higman complex. Both signs hold for the
+  interval and both fail for the projective plane. The five-sheet complex
+  is acyclic with torsion in its fundamental group. In the last example
+  the amalgamation leaves a torsion-free group and first homology of
+  order two. The four compact CW complexes are rationally acyclic.
+  The products have the same homotopy types, so Lefschetz gives $F$.
+  Thickening removes cut points and the interior of a top-dimensional
+  cell supplies the marked point.
+* To lose $g$ add a countable bouquet of copies of the prism over
+  the suspension of the projective plane. Give the root the same
+  neighbourhood in every copy, using all such uniform choices as a base.
+  Simultaneous pointed contraction gives a contractible neighbourhood.
+  Enlarge each copy by this neighbourhood. A loop lies in a finite union
+  of these open sets, which is simply connected by van Kampen.
+  Projecting onto individual copies separates their order-two classes
+  in degree two. These classes generate a strictly increasing sequence
+  of subgroups, impossible in a finitely generated abelian group.
+  If the root moves, projection onto the target copy gives a genuine
+  fixed point as before.
+* Use the cylinders on the [countable weak star](../spaces/countable-star/index.md)
+  and the compact star consisting of the coordinate axes in $[0,1]^{\mathbb R}$
+  to lose $\alpha_1$ and countable $\pi$-weight respectively. In the second
+  case the punctured arms are disjoint and open. Mark an arm tip at
+  height zero in this cylinder. Each finite star is a
+  retract of a finite cube, by replacing each coordinate by the positive
+  part of its excess over the sum of the others. For the weak star the
+  image of the central interval meets only finitely many punctured arms.
+  Collapse all other arms and apply Brouwer to the finite star cylinder.
+  A fixed point on the central interval is genuine by the choice of arms.
+  For the compact star, Brouwer gives simultaneous equality in the interval
+  coordinate and any finite list of arm coordinates. Compactness gives
+  equality in every coordinate.
+* The [finite-support cube with a vertex](finite-support-vertex-fixed-point.md)
+  loses Baireness. Mark the extra vertex, which stays fixed throughout
+  the contraction. The plane loses $F$ by translation.
+* To lose $m$ use the plain corner cube if $A$ is wanted and the
+  restricted one otherwise. See the
+  [corner constructions](dispersion-elementary-profiles.md) for the
+  obstruction to a local contraction and the distinction between the
+  two arc properties. Mark the corner opposite the origin.
 
-*Counting the joins and sums.* This gives $2^5\cdot3\cdot4=384$
-choices. The pieces used so far have the fixed-point property, finitely
-generated total homology, trivial first homology and torsion-free
-fundamental groups. These algebraic properties persist here. Two open
-collars covering a join have contractible intersection, so Mayer–Vietoris
-gives a direct sum in positive degrees and a quotient of the sum in
-degree zero. The simply connected pieces remain simply connected under
-joining by van Kampen. Include any optional real line before the sine
-curve. Attach the sine curve last at a point of its limit
-segment when required. The graph component stays separate for paths
-and is contractible. The other component is a join ending in an interval.
+**Replacing the common point.** Replace it by a nontrivial contractible
+$T_1$ space. Keep the open sets away from that point. A neighbourhood
+of a point of the inserted fibre contains a neighbourhood there together
+with a whole punctured neighbourhood of the old point. Every choice of
+representative gives a continuous section of the projection. Each section
+is dense, and deleting a point of the fibre still leaves an intact
+connected section. For deletions outside the fibre use the same argument
+over the punctured base. Thus there is no cut point. A $G_\delta$ point
+in the fibre is again $G_\delta$ in the new space, so we can repeat this.
 
-On a finite disjoint sum the first nine properties hold exactly when
-they hold on every clopen summand. For the covering properties combine
-refinements at each index. For the remaining properties use the open
-summands separately and take finite unions of the bases, covers or
-dispersion sets where appropriate. Homology splits as a direct sum and
-each loop and its homotopies lie in one summand.
+A contraction within the fibre extends by the identity, giving a homotopy
+equivalence with the base. Local null homotopies transfer by first
+contracting the fibre and then using a section. For a self-map, if no
+fibre maps into itself, select in every fibre a point whose image leaves
+it. Composing this section with the map and then the projection gives
+a fixed-point-free map of the base. Hence $F$ passes from base and fibre
+to the new space. It passes back to the base by retraction.
 
-For each of the $384$ choices take the following six possibilities.
+The open complement of the fibre is dense, so Baireness and countable
+$\pi$-weight are unchanged. For $\alpha_1$ separate the terms in the
+fibre from those projecting off the site. Amalgamate the former in the
+fibre and the latter in the base. Countable dimension and the weight
+bound also combine by conjunction, using the two subspaces for dimension
+and extending basic open sets in the fibre by basic punctured
+neighbourhoods for weight. An arc meeting the fibre twice must stay in
+it. Otherwise a boundary point of the trace in the arc is approached
+from outside the fibre, and the approaching points converge to every
+point in that trace, contrary to Hausdorffness of the arc. The remaining
+arcs lie in sections. Lifting arcs by sections and using arcs within
+the fibre now gives the conjunction law for both arc signs, using basic
+neighbourhoods for the local version.
 
-* Keep the join, join a real line to lose the fixed-point property,
-  or take the disjoint sum with one point to lose both the fixed-point
-  property and the cut point. Translation on the line has no fixed point.
-  A disconnected space admits a fixed-point-free map interchanging
-  points on the two sides of a separation.
-* Alternatively take the disjoint sum with a circle, with countably infinitely
-  many isolated points, or with both. These give the three other pairs
-  of truth values for finite generation of total homology and vanishing
-  of first homology.
-  The circle contributes $\mathbb Z$ in degree one and the isolated
-  points give infinite rank in degree zero. All three sums are disconnected.
+For $s$, a closed projection with compact fibres lifts star-finite
+refinements by first covering each fibre by finitely many cover members.
+Conversely a noncompact inserted fibre gives a cover with no star-finite
+refinement. Extend a cover without a finite subcover by punctured
+neighbourhoods and add the exterior. All refining sets meeting the
+fibre meet one another since the site is nonisolated. For $c$, the
+exterior is a countable union of closed pieces homeomorphic to closed
+subsets of the base, since the site is $G_\delta$. Use the refinement
+sequences on these pieces and on the closed fibre, extending open sets
+and adding the complement of the piece in question. Conversely use
+the closed fibre and the retraction to a section.
 
-For the $192$ choices without a countable dispersion set, the
-[real projective plane](../spaces/real-projective-plane/index.md) gives
-four more possibilities. It introduces torsion in the fundamental group
-and nontrivial first homology. The plane is a retract after joining,
-so both obstructions persist. It has the
-[fixed-point property](../spaces/real-projective-plane/fixed-point-property.md).
-Join it by an interval, with or without
-the real line, to retain a cut point with either fixed-point behaviour.
-Alternatively take it as a disjoint summand, with or without countably
-infinitely many isolated points, to lose the cut point with either
-finite generation behaviour. These choices give
-$384\cdot6+192\cdot4=3\,072$ distinct combinations.
+Use an interval as the neutral insertion. Instead we can insert the
+Hilbert cube to lose countable dimension, a comb to lose $l$, a compact
+star with $2^{\mathfrak c}$ arms, marked at a tip, to lose the weight bound, or the uniform
+countable bouquet of intervals to lose $s$. The latter is noncompact
+because its tips form an infinite closed discrete set. For failure of
+$c$ use the cone on the double corner cube. Its top is a closed copy of
+that cube. Every map from the cube to an interval is constant, so a
+self-map induces a map of heights. A fixed height gives a fixed point
+by the fixed-point property of the slice.
 
-*Corners and squares.* For the remaining spaces the first five properties,
-strong paracompactness, the three algebraic properties and the fixed-point
-property hold, and there is no countable dispersion set. To avoid overlap
-with the preceding count, retain only spaces that are locally arc connected
-or have no cut point. Indeed the preceding spaces with the fixed-point
-property all have a cut point and fail local arc connectedness.
+When $m$ holds and $A,F$ both fail, insert also an interval with a
+doubled endpoint. It contracts by moving the two origins together along
+the common segment. They have no joining arc, although neighbourhoods
+using just one origin give local arcs. We may append an interval for $C$.
+The remaining case has $m,F$ true and both arc signs false. First build
+with both arc signs true. For $C$ join to the Sierpiński space by an
+interval. Otherwise take the product with the Sierpiński space. The
+vertical pair cannot lie on an embedded arc, and every neighbourhood
+of its bottom point contains both points. To see $F$ for a map
+$f$ on the product, put $p(x)=f_2(x,1)$ with $1$ the open point.
+Monotonicity gives $f_2(x,p(x))=p(x)$. A fixed point of the continuous
+map $x\mapsto f_1(x,p(x))$ suffices.
 
-Use three modifications of the ordinary cube $[0,1]^3$. Keep the ordinary
-open sets subject to a restriction at the origin. An open set containing
-the origin may omit only a subset of finitely many axis-parallel lines
-together with a countable set. This is the plain version. In the restricted
-version require in addition that the omission be countable in some
-ordinary neighbourhood of the opposite corner. In the double version
-impose the plain rule at both opposite corners.
+**With countable dispersion and neither arc property.** First impose
+$$
+(\neg t\implies\neg c)\land
+(\neg h\implies\neg c\lor\neg F)\land
+(\neg C\implies\neg F)
+$$
+and
+$$
+\neg g\implies\neg m\lor
+(\neg F\land(\neg C\lor\neg c\lor\neg h)).
+$$
+Use interval joins with the Sierpiński space and the
+[earlier independent choices](dispersion-elementary-profiles.md)
+for $\alpha_1$, Baireness, countable dimension, countable $\pi$-weight
+and the weight bound. A real line loses $F$, and two minima below a common maximum
+with the upper set topology lose $c$. To vary $s$ independently, replace zero in the interval
+by the uniform countable bouquet of intervals. Delete a countable dense
+set of positive coordinates in the base and similarly in each arm.
+Every remaining connected set projects to a point in the base. In the
+fibre the projections to each arm likewise force a single point.
 
-Each modification has the same convergent sequences as the ordinary
-cube. A subsequence staying away from a proposed limit has a further
-subsequence converging in the ordinary cube to a different point.
-Its range together with that point is a closed countable omission.
-Thus the $\alpha_1$ condition is unchanged. Maps into the cube from metric
-spaces are continuous for the modified topology exactly when ordinarily
-continuous. In particular singular simplices and loops are unchanged,
-and every self-map continuous in the modified topology is ordinarily
-continuous, so Brouwer's theorem applies. The complement of the exceptional
-points is open, dense and locally compact, giving Baireness and a countable
-$\pi$-base. There are at most $\mathfrak c$ ordinary open sets. Compactness
-and connectedness after puncturing follow by coarsening. The ordinary
-part is countable-dimensional and finitely many singletons cover the rest.
-A countable set misses an entire line segment in the cube.
+Use the following further choices, combining their failures by interval
+joins. All leave the six independent choices unchanged.
 
-*The obstruction to local contraction.* In a neighbourhood of the
-origin choose a small ordinary open box in the interior above height
-$1/2$. Consider a homotopy starting with the inclusion. Fix a time $t$ such that the origin
-stays below height $1/2$ on $[0,t]$. Take either horizontal coordinate
-line through a point of the box. This line is closed in the modified topology. By
-compactness of the elapsed time interval, some neighbourhood of the
-origin avoids the line throughout $[0,t]$. Thus the set of points
-mapped to the line at any time in $[0,t]$ lies in an ordinarily closed omission of the
-kind specified above.
+* To lose $t$ give the [77-point order $P$](../spaces/poincare-homology-sphere-minus-open-ball/index.md)
+  the upper set topology. It is acyclic and its fundamental group is
+  binary icosahedral. Its rational acyclicity gives $F$ by the finite
+  Lefschetz theorem. To lose $h$ while retaining $F$ use the
+  [disc face space](../spaces/disc-face-space/index.md), whose
+  fundamental group is infinite cyclic. These two finite spaces fail $c$.
+  Neither has a least point, which would imply contractibility.
+  Connectedness forces two minima with a common upper bound, since
+  otherwise the principal opens of the minima would partition the space.
+  Cover by the complements of those two minima. Every open refinement
+  covers their common upper bound at least twice. When $F$ may
+  fail we can instead use the ordinary circle for failure of $h$.
+* To lose $m$ use the closed sine curve. A shrinking bouquet of copies
+  with the common point on their limit segments also loses $g$.
+  A map moving the root has a fixed point by projection onto the target
+  copy. A countable union of the dispersion sets together with the root
+  suffices. The vertical star and the separate graphs are the path
+  components, each contractible. Thus degree zero has infinite rank.
+* If $m$ is required and $g$ is to fail in a join, we can use the
+  double suspension of a countably infinite antichain when $c$ fails.
+  Add two incomparable points below every old point at each stage,
+  using the upper set topology. The two open caps contract and intersect
+  in the old space. This shifts reduced homology twice and gives simple
+  connectivity at the second stage. Swapping both pairs and shifting
+  the antichain has no fixed point. In every open refinement of the
+  cover by the last two caps the sets covering the two new minima must
+  be distinct, and both contain the antichain. When $h$ fails instead,
+  use the uniform countable bouquet of circles. Collapsing a common
+  small collar of their meeting point gives a homotopy equivalence with
+  the CW bouquet, so the fundamental group is free and first homology
+  has infinite rank.
+* To lose $C$ add a disjoint point, or countably many isolated points
+  if $g$ should also fail. This loses $F$.
 
-The point must stay on its line. Otherwise there is a smaller box about
-it mapped off the line at the chosen time. Slice this box transversely
-to the line, avoiding the finitely many parallel planes where the
-omission can have uncountable trace. In the slice take a small closed
-disc centred on the line whose boundary misses the countable trace.
-Evaluate the homotopy on this disc at a continuously varying time,
-zero on the boundary and the chosen time on the closed trace. Project
-back to the transverse plane. This ordinary continuous map fixes the
-boundary, so it hits the centre by the no-retraction theorem. The point
-giving this hit lies in the trace, where the chosen time was used, a
-contradiction.
+For $c$ true and false respectively there are $18$ and $44$ choices
+of $(g,m,t,h,F,C)$ by the displayed conditions. With the six independent
+signs this gives $64(18+44)=3\,968$.
 
-Applying this to both horizontal directions fixes the entire box. The
-origin itself must stay fixed since every neighbourhood of it meets the
-box, whereas any other point below height $1/2$ has a neighbourhood
-missing the box. By continuity the origin can never reach height $1/2$.
-The inclusion cannot be contracted.
+**Further cases with countable dispersion.** For a compact description
+of the remaining count write $a,b,p,w$ for $\alpha_1$, Baireness,
+countable $\pi$-weight and the weight bound.
 
-*Distinguishing the corners.* Axis-parallel polygonal paths give local
-arc connectedness. In an ordinary open neighbourhood of an exceptional
-point with the allowed omissions, first move each endpoint inside a small
-box to a point with all coordinates outside the countable set of coordinates
-defining the omissions. Change coordinates one at a time between these
-points. The resulting path avoids the omissions since two coordinates
-remain outside that set. Remove loops to obtain a simple polygonal arc.
-Its subspace topology is unchanged, since closed parts of the arc missing
-an exceptional point are allowed omissions there. In the restricted case
-first shrink the neighbourhood of the origin to omit the opposite corner.
-Away from the exceptional points ordinary open boxes suffice. This also
-gives global arcs in the plain and double versions. In the restricted
-version suppose an arc runs from the origin to the opposite corner.
-Every neighbourhood of the origin meets its final half, since only
-countably many points may be omitted near the opposite corner. This
-contradicts embeddedness.
+* Retain $C$, countable dimension, $p,c,t$ and at least one arc
+  property. Use all choices satisfying
+  $F\implies A\land h\land(l\implies b)$,
+  $h\implies g$, $g\implies m$ and
+  $\neg w\implies\neg s\land\neg A$.
+  There are $48,36,40$ assignments for local arcs alone, both signs
+  and global arcs alone respectively. For instance with global arcs
+  alone the chain $F\implies h\implies g\implies m$ gives five
+  choices, with $a,b,s$ free. Use the weak star, the real line, the
+  comb and the interval with a metric star as above. The circle,
+  circle bouquet and [Hawaiian earring](../spaces/hawaiian-earring/index.md)
+  give successively the three cases with $h$ false. The earring has
+  essential loops in every neighbourhood of the common point and the
+  circle retractions detect independent homology classes. Its fundamental
+  groups are [torsion-free by countable dispersion](locally-hausdorff-dispersion-torsion-free.md).
+  For $A$
+  false use the doubled endpoint or, to lose $w$, more than continuum
+  many origins. To lose Baireness use the meagre metric tree formed
+  by the finite-support points of the [rigid dendrite](../spaces/rigid-dendrite/index.md)
+  with countably many nowhere dense edges, or, when $F$ is required, the uniform cone on
+  the rationals. Its open positive cylinder fails Baireness and local
+  path connectedness. The uniform cone over a totally path disconnected
+  space has the [fixed-point property](uniform-cone-fixed-point-property.md).
+* Drop $A,F,C$ in locally arc connected sums, keeping countable
+  dimension and $c,t$. Take the $108$ assignments with
+  $g\implies p$, $\neg m\implies\neg g\land\neg h$ and
+  $p\land s\implies w$. Use the preceding joins, with finite
+  generation sign set to $m$, and add a discrete summand of size
+  $1,\aleph_0,\mathfrak c$ or $2^{\mathfrak c}$ to set $g,p,w$.
+  If $p$ holds but $w$ fails, use the many origins in the join.
+  Here $a,b$ are free and there are $27$ choices of the other six signs.
+* Finally drop $C$. The empty space, a point and the circle give
+  three cases with both arc signs true. For $F$ true and both arc
+  signs false take open extensions of connected joins having $F$, with $a,b,p,w$
+  and countable dimension free, giving $32$ cases. The new point
+  contracts the extension and the open copy preserves these five
+  choices. The closed extensions of the interval and the line lose
+  $c$ and differ in $s$. For either kind of extension, moving the added
+  point forces the image into the old space by specialization. In an
+  open extension use the fixed-point property of the old space. In a
+  closed extension the old space is $T_1$, forcing the map to be constant.
+  Deleting the added point leaves the connected original space, and all
+  other deletions retain the extremal point.
+  The [free ultrafilter space](../spaces/free-ultrafilter-topology/fixed-point-property.md)
+  and the [square of the one-point compactification of the rationals](../spaces/opc-rationals-square/fixed-point-property.md)
+  have $F$. In these countably infinite $T_1$ spaces every path is
+  constant, so $H_0$ has infinite rank. The square is compact. In the
+  noncompact ultrafilter space all nonempty opens intersect, so every
+  star-finite open cover would be finite. This gives
+  $3+32+2+2=39$ further cases.
 
-With just one exceptional corner, a cover member containing it is a
-countable union of closed sets by ordinary metric exhaustion, adjoining
-the corner to each closed set. On the complement use an ordinary finite
-closed refinement, whose members are allowed omissions. For each closed
-piece keep one cover member containing it and delete that piece from the
-others. This gives subparacompactness. In the double cube cover by the
-complements of the two corners. In each refining cover choose one set at
-each corner. The two sets are distinct. Any countable sequence of these
-pairs has a common point on the main diagonal since each misses only
-countably many diagonal points. This precludes subparacompactness.
-
-Thus the plain cube is subparacompact and arc connected. The restricted
-cube loses arc connectedness and the double cube loses subparacompactness.
-This gives three choices. Joining two such cubes gives a cut point and allows both
-properties to vary independently, by choosing the double version at
-one end and the restricted version at the other whenever the respective
-property is to fail. Optionally join the
-[finite-support cube with a vertex](finite-support-vertex-fixed-point.md)
-to lose Baireness, giving $2^3=8$ more choices. Taking the
-product of these joins with the Sierpiński space removes the cut point
-and both arc properties, retaining the two independent choices of
-Baireness and subparacompactness. In these products every self-map
-projects constantly on each vertical pair since the base is $T_1$.
-A fixed point of the induced base map gives an invariant pair, on which
-there is a fixed point. Deleting any point leaves one connected horizontal
-layer intact and meeting every remaining fibre. Thus the corners give $3+8+4=15$.
-
-Finally, write $T$ for the finite-support cube with its added vertex $v$.
-Take a square with a side $J$. Both the square and the space obtained
-by attaching $J\times T$ along $J\times\{v\}$ are semilocally contractible. The first is Baire and the second has a nonempty meagre
-open subspace. Projection to the square is constant on each attached
-fibre after any self-map, since every map from $T$ to a Hausdorff space is constant. Restrict to the square and apply Brouwer
-to find an invariant fibre, which has the fixed-point property.
-Both spaces are subparacompact, arc connected and locally arc
-connected, without cut points. For each keep the space, attach a single
-interval at one point to create a cut point, or take the product with
-the Sierpiński space to lose both arc properties without creating a cut
-point. These six combinations are separated from the corner examples by
-semilocal contractibility. The total is $3\,072+15+6=3\,093$. $\blacksquare$
+These groups are disjoint by the dispersion, arc, cut and fixed-point
+signs, with $g,c$ separating the last three kinds of examples.
+The total is $30\,720+3\,968+124+108+39=34\,959$. $\blacksquare$

@@ -388,9 +388,9 @@ and have a non-Menger square.
 - `../tools/study_inputs.lean` reads the decision procedures for comparison in Python.
 - `../tools/check_awards.lean` checks solution declarations against catalogue statements.
 - [`Slices/Dispersion.lean`](TopologyByExample/Slices/Dispersion.lean) registers the
-  dispersion constructions as three profile families. `Pilot.realize_row` gives
-  witnesses in the slice framework and `Pilot.slice_card` proves a lower bound
-  of 3,093 distinct assignments to sixteen properties. The
+  dispersion constructions as nine profile families. `Pilot.Expanded.realize_row` gives
+  witnesses for the two main families and `Pilot.Supplement.slice_card` proves a lower bound
+  of 34,959 distinct assignments to sixteen properties. The
   [construction guide](../notes/dispersion-pilot/lean/README.md) gives the
   property order, catalogue queries and a recipe for each assignment.
 - `TopologyByExample/Slices/FiniteT0/Profile.lean` defines the 32-coordinate profile

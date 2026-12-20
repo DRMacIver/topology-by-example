@@ -5,7 +5,7 @@ Written by Codex (OpenAI's AI model) working under the direction of David R. Mac
 """
 import argparse
 from collections import Counter
-from lean.checked_rows import accepts, bridge_rows, extra_rows
+from lean.checked_rows import PATTERNS, accepts, rows
 from pilot import ALL, PRIOR, PROPS, bits, construct, compact
 
 # Starting with an all-positive profile, each choice removes the listed signs.
@@ -97,9 +97,10 @@ def readback(ctx, how, recipe):
 def check():
     # Calculate both family sizes independently from their defining sign patterns.
     counts = Counter()
-    checked = {i for i, *_ in (*bridge_rows(), *extra_rows())}
-    assert len(checked) == 3093
-    gaps = Counter()
+    checked = {i for i, *_ in rows()}
+    assert len(checked) == 34959
+    added = Counter()
+    prior = Counter()
     affected = Counter()
     for i in range(65536):
         assert (i in checked) == accepts(i)
@@ -115,24 +116,25 @@ def check():
                          and ('g' in row or 'm' not in row or
                               ('F' not in row and not set('cCh') <= row)))
         assert predicted == bool(r and not r[1].startswith('prior')), compact(row)
-        if i in checked:
-            assert predicted
+        if i in checked and not r:
+            added["D+" if "D" in row else "D-"] += 1
         if r:
-            if i not in checked:
-                gaps[r[1]] += 1
+            assert i in checked, (i, compact(row), r)
+            if r[1].startswith("prior"):
+                prior[r[0]] += 1
             if r[1] == 'prism' and 'F' in row and 'b' not in row:
                 affected['checked' if i in checked else 'outstanding'] += 1
             actual = readback(*r)
             assert actual == row, (i, r, compact(actual), compact(row))
             counts['old only' if not predicted else 'D+' if 'D' in row else 'D-'] += 1
     assert counts == {'D-': 30720, 'D+': 3392, 'old only': 364}
-    assert gaps == {'prism': 28779, 'bridge': 1728, 'sum': 512,
-                    'prior direct': 14, 'prior sum': 172, 'prior bridge': 178}
-    assert affected == {'checked': 201, 'outstanding': 6967}
-    print('Compared all 65,536 assignments. Of 34,476 proposed assignments, 3,093 are checked.')
-    print('Outstanding by informal method', dict(gaps))
-    print('Assignments affected by the original spokes error', dict(affected))
-    print('Outstanding without that error', sum(gaps.values()) - affected['outstanding'])
+    assert prior == {"ZFC": 186, "CH": 178}
+    assert affected == {"checked": 7168}
+    assert added == {"D+": 483}
+    print("Compared all 65,536 assignments. All 34,476 proposed assignments have checked witnesses.")
+    print("Earlier recipes by hypothesis", dict(prior))
+    print("Assignments affected by the original spokes error", dict(affected))
+    print("Additional assignments", dict(added))
     return checked
 
 
@@ -142,13 +144,13 @@ def catalogue(checked):
 
     content = load_content(study_manifests=False)
     assert not content.problems, content.problems
-    families = [content.profile_families['dispersion-' + k] for k in ('bridges', 'corners', 'squares')]
+    families = [content.profile_families['dispersion-' + k] for k in PATTERNS]
     assert all(list(dict(f.initial)) == list(PROPS.values()) for f in families)
     for i in range(65536):
         row = bits(i)
         request = {pid: k in row for k, pid in PROPS.items()}
         assert sum(family_witness(f, request) is not None for f in families) == int(i in checked), i
-    print('The three catalogue families match the checked index on all 65,536 assignments.')
+    print('The nine catalogue families match the checked index on all 65,536 assignments.')
 
 
 if __name__ == '__main__':
