@@ -515,6 +515,7 @@ public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofinitePointCompactTests
 public import TopologyByExample.Operators.CofinitePointEscape
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
@@ -1417,7 +1418,7 @@ public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars
-public import TopologyByExample.Theorems.MarkedSheetsSections
+public import TopologyByExample.Theorems.MarkedSheetsCorollaries
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim

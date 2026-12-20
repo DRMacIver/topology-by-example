@@ -207,9 +207,39 @@ theorem not_fixed_two : ¬ FixedPointProperty (TwoCircles {1}) :=
 theorem not_homeomorphismFixed_two : ¬ HomeomorphismFixedPointProperty (TwoCircles {1}) :=
   fun h ↦ (homeomorphismFixed_iff (finite_singleton _)).mp h (ncard_singleton _)
 
+/-- Swap the circles, squaring on the way back to the singly marked circle. -/
+def swapSquare (x : TwoCircles pair) : TwoCircles pair :=
+  mk (!x.val.1, x.val.2 ^ (if x.val.1 then 2 else 1 : ℕ))
+
+/-- The two marks on the second circle have the same square. -/
+theorem swapSquare_spec : Continuous swapSquare ∧ ∀ x, swapSquare x ≠ x := by
+  let n (b : Bool) : ℕ := if b then 2 else 1
+  let f (p : Bool × Circle) := (!p.1, p.2 ^ n p.1)
+  have hn (b : Bool) : 0 < n b := by cases b <;> decide
+  have hm : MapsTo f (marks (twoMarks pair)) (marks (twoMarks pair)) := by
+    rintro ⟨b, z⟩ h
+    change z ∈ twoMarks pair b at h
+    change z ^ n b ∈ twoMarks pair (!b)
+    cases b
+    · have hz : z = 1 := h
+      simp [hz, twoMarks, pair]
+    · rcases (show z = 1 ∨ z = -1 from h) with rfl | rfl <;> simp [n, twoMarks]
+  refine ⟨continuous_of_mapsTo ?_ hm ?_, fun x hx ↦ ?_⟩
+  · refine continuous_prod_of_discrete_left.mpr fun b ↦ ?_
+    change Continuous (fun z : Circle ↦ (!b, z ^ n b))
+    fun_prop
+  · intro y
+    refine ((finite_iUnion fun b ↦ (finite_power_fibre (hn b) y.2).image (Prod.mk b)).subset
+      ?_).countable
+    exact fun p h ↦ mem_iUnion.mpr ⟨p.1, p.2, congrArg Prod.snd h, rfl⟩
+  · have he : (!x.val.1) = x.val.1 := congrArg (fun y : TwoCircles pair ↦ y.val.1) hx
+    cases h : x.val.1 <;> simp [h] at he
+
 /-- A singleton and an antipodal pair still allow a continuous map without fixed points. -/
-theorem not_fixed_three : ¬ FixedPointProperty (TwoCircles pair) :=
-  fun h ↦ (show pair.Nonempty from ⟨1, Or.inl rfl⟩).ne_empty ((fixed_iff finite_pair).mp h)
+theorem not_fixed_three : ¬ FixedPointProperty (TwoCircles pair) := by
+  intro h
+  obtain ⟨x, hx⟩ := h.out _ swapSquare_spec.1
+  exact swapSquare_spec.2 x hx
 
 /-- A singleton and an antipodal pair force a fixed point for every homeomorphism. -/
 theorem homeomorphismFixed_three : HomeomorphismFixedPointProperty (TwoCircles pair) :=

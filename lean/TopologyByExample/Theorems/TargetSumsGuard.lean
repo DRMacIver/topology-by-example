@@ -301,6 +301,13 @@ theorem frequent_of_shift (h : Rule .point (.bounded .fin) H X)
   exact ⟨n + j, hj, mem_sUnion.mpr ⟨u, mem_iUnion₂.mpr
     ⟨j, hj, by simpa only [Nat.add_sub_cancel] using hu⟩, hxu⟩⟩
 
+/-- A Markov Menger factor preserves every finite-choice point win whose
+observation relation is reflexive and stable under simultaneous shifts. -/
+theorem finite_guard_of_shift (h : Rule .point (.bounded .fin) H X) (hc : ∀ n, H n n)
+    (hs : ∀ n i j, H n i → H (n + j) (i + j)) (hy : Wins .point .fin .current Y) :
+    Rule .point (.bounded .fin) H (X × Y) :=
+  (h.frequent_of_shift hs).guard hc hy (by simp)
+
 /-- All standard memories for finite choices survive multiplication by
 a Markov Menger factor. This includes the last-two rule. -/
 theorem finite_guard {m : Memory} (h : Wins .point .fin m X)
@@ -308,7 +315,7 @@ theorem finite_guard {m : Memory} (h : Wins .point .fin m X)
   have hs (n i j) : m.sees n i → m.sees (n + j) (i + j) := by
     cases m <;> simp [Memory.sees]
     omega
-  exact wins.mp (((wins.mpr h).frequent_of_shift hs).guard m.self hy (by simp))
+  exact wins.mp ((wins.mpr h).finite_guard_of_shift m.self hs hy)
 
 end Rule
 

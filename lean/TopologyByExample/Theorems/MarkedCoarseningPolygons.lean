@@ -81,7 +81,8 @@ theorem finite_marks [Finite ι] {A : ι → Set Circle} (ha : ∀ i, IsPolygon 
   exact (finite_iUnion fun i ↦ (ha i).finite.image (Prod.mk i)).subset
     fun p hp ↦ mem_iUnion.mpr ⟨p.1, p.2, hp, rfl⟩
 
-private theorem finite_power_fibre {n : ℕ} (hn : 0 < n) (w : Circle) :
+/-- Every positive power on the circle has finite fibres. -/
+theorem finite_power_fibre {n : ℕ} (hn : 0 < n) (w : Circle) :
     {z : Circle | z ^ n = w}.Finite := by
   classical
   have h := (Polynomial.nthRootsFinset n (w : ℂ)).finite_toSet
