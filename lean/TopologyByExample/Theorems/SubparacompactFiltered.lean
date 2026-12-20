@@ -31,23 +31,9 @@ variable {X : Type*} [TopologicalSpace X] [UniqueSequentialLimitsSpace X]
 
 /-- A subparacompact space with unique sequential limits is well-filtered
 if each compact subset is sequentially compact. -/
-theorem wellFiltered_of_US_subparacompact (h : ∀ K : Set X, IsCompact K → IsSeqCompact K) :
-    WellFilteredSpace X := by
-  have := t1Space_of_uniqueSequentialLimitsSpace (X := X)
-  refine wellFiltered_of_countable_intersections h fun F _ hh p hp q hq ↦ ?_
-  by_contra hpq
-  refine not_subpara_of_common_point hpq (fun A B ha hb ↦ ?_) hsp
-  let U (n : ℕ) := if n % 2 = 0 then interior (A (n / 2)) else interior (B (n / 2))
-  have ho (n : ℕ) : IsOpen (U n) := by unfold U; split <;> exact isOpen_interior
-  have hm (n : ℕ) : (U n ∩ F).Nonempty := by
-    unfold U
-    split
-    · exact ⟨p, mem_interior_iff_mem_nhds.mpr (ha _), hp⟩
-    · exact ⟨q, mem_interior_iff_mem_nhds.mpr (hb _), hq⟩
-  obtain ⟨x, -, hx⟩ := hh U ho hm
-  refine ⟨x, fun n ↦ ⟨interior_subset ?_, interior_subset ?_⟩⟩
-  · simpa [U] using hx (2 * n)
-  · simpa [U, Nat.add_mod, Nat.mul_add_div] using hx (2 * n + 1)
+theorem wellFiltered_of_US_subparacompact (_h : ∀ K : Set X, IsCompact K → IsSeqCompact K) :
+    WellFilteredSpace X :=
+  UniqueLimits.wellFiltered_of_subparacompact
 
 /-- A subparacompact space of cardinality ℵ₁ with unique sequential limits
 is well-filtered. -/
