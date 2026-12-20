@@ -1,0 +1,22 @@
+id: 2026-12-20-drmaciver-h-spaces-and-dispersion
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-20-compact-pytkeev-36b60382b
+head_snapshot: 2026-12-20-0830-0d8e10467
+delta_bits_mature: 0.0782651386904405
+points: 234
+commit: 0d8e10467
+pr: 1359
+notes: >-
+  The base already contains all the counting inputs of Webster's #1350.
+  The published head combines them with the work on covering properties,
+  H-spaces, finite-dimensional maps, dispersion sets and selection principles
+  from MacIver's branches. Only progress beyond the preceding record pays.
+  Webster's #1351 added standalone solutions and study witnesses. The only
+  content changes were problem pages and the homeomorphism study certificate.
+  Comparing profile_seeds.named_facts and compound_rows at 0dcb19ce8 and
+  9d12f6fc8 gives identical lists of 90 facts and 8,199 compound profiles.
