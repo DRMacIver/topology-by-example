@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4749
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TauDiagonalBounds.noGap
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 10
+notes: >-
+  Taking the complement of each term of each possible diagonal gives a τ-family of size at most
+  continuum with no diagonal. Baire category gives the opposite bound on cov(ℳ) under CH.
+  Consistency of the strict inequality remains open.
