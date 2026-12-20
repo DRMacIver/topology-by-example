@@ -15,9 +15,10 @@ has [at most one point](../properties/subsingleton.md).
 ## Proof
 
 Let $X$ be a σ-compact normal Hausdorff biconnected space. Every compact subset
-$K \subseteq X$ is totally disconnected: any connected subset $C \subseteq K$ is
-compact, Hausdorff, and biconnected (every connected subspace of a biconnected space
-is biconnected), hence has
+$K \subseteq X$ is totally disconnected. Indeed, for any connected subset
+$C \subseteq K$, the closure of $C$ in $K$ is compact, Hausdorff and connected.
+It is biconnected since every connected subspace of a biconnected space is
+biconnected. Thus this closure, and hence $C$, has
 [at most one point](compact-t2-biconnected-implies-subsingleton.md). Writing
 $X = \bigcup_{n \in \mathbb{N}} K_n$ as a countable union of compact subsets, each
 $K_n$ is compact Hausdorff and totally disconnected, so $X$ is a normal connected

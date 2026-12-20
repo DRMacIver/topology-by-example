@@ -89,8 +89,34 @@ def check(content, ranked):
     rows = read_rows("status.csv")
     # Preserve the historical ledger. Check the later resolutions separately
     # against both the catalogue and the now available space facts.
-    later = {"376": "cofinite-descending-circles", "401": "cofinite-descending-circles",
-             "687": "cross-fan"}
+    later = {
+        "30": "scott-tower",
+        "51": "cylinder-heights",
+        "88": "scott-tower",
+        "96": "bounded-prefixes",
+        "138": "two-ended-spines",
+        "147": "duplicate-fan",
+        "168": "bounded-prefixes",
+        "222": "scott-tower",
+        "329": "iterated-bing",
+        "376": "cofinite-descending-circles",
+        "401": "cofinite-descending-circles",
+        "416": "scott-tower",
+        "473": "attached-lines-split-line-fan",
+        "501": "iterated-bing",
+        "511": "uniform-cone-bing-example-h",
+        "565": "closed-extension-sorgenfrey-line",
+        "590": "duplicate-fan",
+        "617": "unit-pseudocircle",
+        "640": "closed-extension-sorgenfrey-line",
+        "687": "cross-fan",
+        "871": "duplicate-fan",
+        "915": "uniform-cone-bing-example-h",
+    }
+    exclusions = {
+        "308": ("omega-rothberger-implies-rothberger",
+                "locally-hausdorff-rothberger-totally-path-disconnected"),
+    }
     if list(map(query, rows)) != list(map(query, ranked)):
         raise ValueError("Signed assignments changed")
     catalogue = load_open_problems_catalogue().by_id
@@ -110,7 +136,7 @@ def check(content, ranked):
             raise ValueError(f"Check assumptions at rank {rank}")
         if status.startswith("conditional") or status == "open":
             if (not pid or catalogue[pid].bounty != int(row["bounty"])
-                    or catalogue[pid].is_resolved != (rank in later)):
+                    or catalogue[pid].is_resolved != (rank in later or rank in exclusions)):
                 raise ValueError(f"Check open problem at rank {rank}")
         elif row["bounty"]:
             raise ValueError(f"Unexpected bounty at rank {rank}")
@@ -125,8 +151,8 @@ def check(content, ranked):
         ])
         for row in rows:
             q = query(row)
-            if row["outcome"] == "impossible":
-                labels = row["evidence"].split()
+            if row["outcome"] == "impossible" or row["rank"] in exclusions:
+                labels = exclusions.get(row["rank"], row["evidence"].split())
                 with closing(pc.Theory(variables, [(k, c) for k, c in rules if k in labels])) as sub:
                     if sub.solver.solve(assumptions=sub.encode(q)):
                         raise ValueError(f"Insufficient exclusion at rank {row['rank']}")

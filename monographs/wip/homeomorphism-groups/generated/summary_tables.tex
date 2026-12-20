@@ -7,48 +7,48 @@
 \toprule
 Category & Profiles & Share of candidates \\
 \midrule
-Candidate cover (after $\ZFC$ exclusion theorems) & 2,999 & 100.0\% \\
-Realised in $\ZFC$ (verified in Lean~4) & 1,019 & 33.98\% \\
-Remaining unresolved candidates & 1,980 & 66.02\% \\
+Candidate cover (after $\ZFC$ exclusion theorems) & 2,962 & 100.0\% \\
+Realised in $\ZFC$ (verified by replay) & 2,065 & 69.72\% \\
+Remaining unresolved candidates & 897 & 30.28\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Per-property distribution across the 2,999 candidates and 1,019 verified $\ZFC$ witnesses.}
+\caption{Per-property distribution across the 2,962 candidates and 2,065 verified $\ZFC$ witnesses.}
 \label{tab:homeo-property-coverage}
 \scriptsize
 \begin{tabular}{@{}l c r r r r@{}}
 \toprule
 Property & Sym. & Cand.\ T & Cand.\ F & $\ZFC$ T & $\ZFC$ F \\
 \midrule
-Rigid & $\mathrm{Rig}$ & 34 & 2,965 & 34 & 985 \\
-Finite homeomorphism group & $\mathrm{FinH}$ & 164 & 2,835 & 116 & 903 \\
-Countable homeomorphism group & $\mathrm{CntH}$ & 985 & 2,014 & 440 & 579 \\
-Abelian homeomorphism group & $\mathrm{AbH}$ & 1,052 & 1,947 & 406 & 613 \\
-Torsion homeomorphism group & $\mathrm{TorH}$ & 1,487 & 1,512 & 466 & 553 \\
-Compact-open topological homeomorphism group & $\mathrm{COGrp}$ & 1,705 & 1,294 & 645 & 374 \\
+Rigid & $\mathrm{Rig}$ & 34 & 2,928 & 34 & 2031 \\
+Finite homeomorphism group & $\mathrm{FinH}$ & 164 & 2,798 & 160 & 1905 \\
+Countable homeomorphism group & $\mathrm{CntH}$ & 985 & 1,977 & 834 & 1231 \\
+Abelian homeomorphism group & $\mathrm{AbH}$ & 1,052 & 1,910 & 841 & 1224 \\
+Torsion homeomorphism group & $\mathrm{TorH}$ & 1,487 & 1,475 & 956 & 1109 \\
+Compact-open topological homeomorphism group & $\mathrm{COGrp}$ & 1,688 & 1,274 & 1213 & 852 \\
 \midrule
-Homogeneous & $\mathrm{Hom}$ & 939 & 2,060 & 177 & 842 \\
-Bihomogeneous & $\mathrm{BiH}$ & 606 & 2,393 & 92 & 927 \\
-Strongly 2-homogeneous & $\mathrm{2Hom}$ & 286 & 2,713 & 29 & 990 \\
-Uniquely homogeneous & $\mathrm{UHom}$ & 130 & 2,869 & 89 & 930 \\
-Finitely many homeomorphism orbits & $\mathrm{FinO}$ & 1,845 & 1,154 & 534 & 485 \\
-Open homeomorphism orbits & $\mathrm{OpO}$ & 1,387 & 1,612 & 387 & 632 \\
-Homeomorphism fixed-point property & $\mathrm{HFPP}$ & 1,334 & 1,665 & 500 & 519 \\
+Homogeneous & $\mathrm{Hom}$ & 902 & 2,060 & 360 & 1705 \\
+Bihomogeneous & $\mathrm{BiH}$ & 590 & 2,372 & 192 & 1873 \\
+Strongly 2-homogeneous & $\mathrm{2Hom}$ & 285 & 2,677 & 50 & 2015 \\
+Uniquely homogeneous & $\mathrm{UHom}$ & 130 & 2,832 & 104 & 1961 \\
+Finitely many homeomorphism orbits & $\mathrm{FinO}$ & 1,808 & 1,154 & 1028 & 1037 \\
+Open homeomorphism orbits & $\mathrm{OpO}$ & 1,350 & 1,612 & 690 & 1375 \\
+Homeomorphism fixed-point property & $\mathrm{HFPP}$ & 1,320 & 1,642 & 880 & 1185 \\
 \midrule
-Strongly locally homogeneous & $\mathrm{SLH}$ & 373 & 2,626 & 77 & 942 \\
-Countable dense homogeneous & $\mathrm{CDH}$ & 1,270 & 1,729 & 383 & 636 \\
-Admits a topological group structure & $\mathrm{Grp}$ & 129 & 2,870 & 30 & 989 \\
+Strongly locally homogeneous & $\mathrm{SLH}$ & 336 & 2,626 & 149 & 1916 \\
+Countable dense homogeneous & $\mathrm{CDH}$ & 1,255 & 1,707 & 880 & 1185 \\
+Admits a topological group structure & $\mathrm{Grp}$ & 127 & 2,835 & 54 & 2011 \\
 \midrule
-T$_1$ & $T_1$ & 2,412 & 587 & 672 & 347 \\
-Hausdorff & $T_2$ & 1,400 & 1,599 & 324 & 695 \\
-Compact & $\mathrm{Cmp}$ & 1,049 & 1,950 & 400 & 619 \\
-Connected & $\mathrm{C}$ & 1,433 & 1,566 & 324 & 695 \\
-Metrizable & $\mathrm{Met}$ & 574 & 2,425 & 107 & 912 \\
-Discrete & $\mathrm{Disc}$ & 5 & 2,994 & 5 & 1014 \\
-Finite & $\mathrm{Fin}$ & 14 & 2,985 & 14 & 1005 \\
+T$_1$ & $T_1$ & 2,375 & 587 & 1499 & 566 \\
+Hausdorff & $T_2$ & 1,363 & 1,599 & 757 & 1308 \\
+Compact & $\mathrm{Cmp}$ & 1,049 & 1,913 & 739 & 1326 \\
+Connected & $\mathrm{C}$ & 1,404 & 1,558 & 855 & 1210 \\
+Metrizable & $\mathrm{Met}$ & 552 & 2,410 & 246 & 1819 \\
+Discrete & $\mathrm{Disc}$ & 5 & 2,957 & 5 & 2060 \\
+Finite & $\mathrm{Fin}$ & 14 & 2,948 & 14 & 2051 \\
 \bottomrule
 \end{tabular}
 \end{table}

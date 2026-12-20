@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from fractions import Fraction
 from functools import cache
-from itertools import product
+from itertools import chain, product
 from pathlib import Path
 from random import SystemRandom
 
@@ -77,14 +77,18 @@ COMBINED = RULES | ELEMENTARY_RULES | FOLLOW_UP | SHATTER_44
 
 # SHA-256 of sorted property names and sorted clauses before the relevant additions.
 SAVED = {
+    "37e230361d8b814f67e2c94e09e553639e8fa3b7332d5a2a456f8fcce4ee4774": "cube-5bd6f4c55.json",
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
     "c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0": "cube-26f2d88f3.json",
     "b6b978742583a1cd140edfff62163ca19f73383632e848185fcec190aa24d0fa": "cube-b3c84db49.json",
     "82b86b2c9d703489fe6d30b67a7b33c9d7751983c5cc05a1d95b6886ba5b631a": "cube-8f80bafb4.json",
+    "2c7aefea2d399b13a6c244135a6b228d0a2f22975a528d0e2e37acea51c8c0a5": "cube-2c7aefea2.json",
     "863dd415ad2cd8f6b9ac39f377cc200b76ffa94b9c8315a619ed8d92366ebe3e": "cube-0bd37990c.json",
     "4ca157e7c282bb47d967742c0a30569af761a7ba2a4699334e346fc364e4dc83": "cube-a258a6c85.json",
     "5f03f9681b5d9c0ecf6b828c0f60c6c0b43d192e678e497e49118409af68e92d": "cube-c0d24a887.json",
+    "fdb92a0b7f599f727ef516b1c72298b02e0fe645d3f84246e8c5cc48bb45ea56": "cube-db92c3930.json",
+    "9e457a5b4e6c1c121ef1a51df29673c25efbe38e8b8f060b7277bdba43547a1b": "cube-5e01a9f93.json",
     "b105eb73786fd6d00d6450e7ad23d2120e12d062b81b53029083d456de16c020": "cube-db944c480.json",
     "42756bf21429cdba466ec30f58965b6a5464294094589cf56276d454bdb8c917": "cube-7f05ba90d.json",
     "e39746cee34d9f89e7aab5f8e3dadd2b0c060484834dc3b91f63f3e5e184175b": "cube-2e4a95a57.json",
@@ -98,6 +102,7 @@ SAVED = {
     "8950d612c0b8ef18dc53f8d4d64b4a663039fe441dd684335b51b1dc3bb41020": "cube-e0ab73627.json",
     "75748f054b49267d293a2ae1c6636bc7b2488ee10f3cc73a0a1ada4a1cad45a9": "cube-b643b7654.json",
     "31dfa8cfe4e56c6cf695b05cb73c1e76562bdfdc3e2df4ea6a69605cf6301b9e": "cube-5d75a8a24.json",
+    "b91c73bf19f6ddbe43e3c20b5ceb3d4c2b3a12c5c445e388dfa64568fcda472a": "cube-d0ae0289b.json",
     "4a7bf59827dcbff0fd21bf432d2da13662a4f58ab4ac46106c9e103c3fbe55d7": "cube-d59f08f0c.json",
     "f9fd3c133a929f193c499282a6f9eba54a1dacbe12138ffa5047c2dfc8918892": "cube-9899fa165.json",
     "a2e0b96dedbe109909cd9007bdb8fded7614890fcaf300d85463d02a8a1e7ccf": "cube-d74915338.json",
@@ -107,6 +112,10 @@ SAVED = {
     "ed2466988874ff752e61bb6966391509628978a9038c3f033fb562f723c2fa5c": "cube-a3ea2d512.json",
     "8b4079cad48952a65d948f6396e4aeb03f255cd1fa30be0ece9556907175527e": "cube-ac778ae5b.json",
     "52fa507d0903c8aa186f88095f029d73b8eb8f5a1a3907f0c367047af2d71a1b": "cube-5876155fd.json",
+    "ef9afff72243777c3af09e8aa6b527bbe920dea31b256fb1dda72a25caae54fc": "cube-96e5e2394.json",
+    "d4d9ce909c39c8dbaa50d7d56e3d70d6dffa6741c546dd0871ffce48770cb726": "cube-31063a49e.json",
+    "fdd033f269ec4b5d8e3abd091b3d7741d6bc9a1c850a5e18c1722b97d6f3b14c": "cube-68881dfba.json",
+    "0fc9c75765dc56cf7fb2276f0e8f4f82c9b6fe553d213357a4f1a10fd3284564": "cube-601316c44.json",
 }
 
 
@@ -421,7 +430,7 @@ def replay(content, theory, after, args):
         for mask in fixed_sets:
             ever_fixed |= mask
         print("Always free:", n - ever_fixed.bit_count() // 2)
-        print("Union before and after:", *union_counts(n, cubes, extra))
+        print("Baseline union before and after applying the clauses:", *union_counts(n, cubes, extra))
     if args.global_count:
         if rules == ELEMENTARY_RULES:
             omit = ELEMENTARY_RULES - FIRST_NINE
@@ -455,6 +464,8 @@ def main():
     mode.add_argument("--combined", dest="rules", action="store_const", const=COMBINED,
                       help="replay all 45 implications together against the same baseline")
     mode.add_argument("--batch", type=Path, help="replay a file of theorem IDs, one per line")
+    mode.add_argument("--current-census", action="store_true",
+                      help="count current maxima and their union without replaying any batch")
     parser.add_argument("--save-maxima", type=Path, metavar="FILE",
                         help="save all current maxima as JSON lines for the next search")
     parser.add_argument("--retirements", type=Path, metavar="FILE",
@@ -468,6 +479,8 @@ def main():
     parser.add_argument("--all-contexts", action="store_true",
                         help="also require the full row to survive each conditional theory")
     args = parser.parse_args()
+    if args.current_census and args.global_count:
+        parser.error("--global-count requires a replay")
     if args.global_count and not has_pyganak():
         parser.error("--global-count requires pyganak")
     content = load_content(study_manifests=False)
@@ -483,7 +496,7 @@ def main():
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
     intact = []
-    if args.rules or args.global_count or (args.census and not args.retirements):
+    if args.rules or args.global_count or (args.census and not args.retirements and not args.current_census):
         intact = replay(content, theory, after, args)
     retired = []
     if args.retirements:
@@ -492,7 +505,8 @@ def main():
         except ValueError as exc:
             parser.error(str(exc))
         print("Active retirements:", len(retired))
-    if intact and not retired:
+    reuse = bool(intact) and not retired
+    if reuse:
         current = map(unpack, intact)
     else:
         current = maxima(theory.nvars, after, retired=retired)
@@ -500,6 +514,9 @@ def main():
     if fixed is None:
         if retired:
             print("No unretired strong cubes remain.")
+            if args.census or args.current_census:
+                print("Unretired maximum cubes: 0")
+                print("Unretired maximum-cube union: 0")
             return
         parser.error("The theory is inconsistent")
     label = "Unretired" if retired else "Current"
@@ -507,15 +524,20 @@ def main():
     if args.draw:
         with args.draw.open("x", encoding="utf-8") as out:
             print(json.dumps(sample_record(theory.all_props, fixed)), file=out)
+    census = args.census or args.current_census
+    rows = chain([fixed], current)
+    if census:
+        # When the dimension falls, the new optima need not be faces of old optima.
+        packed = intact if reuse else list(map(pack, rows))
+        print(f"{label} maximum cubes:", len(packed))
+        print(f"{label} maximum-cube union:", union_counts(theory.nvars, packed, [])[0])
+        rows = map(unpack, packed)
     if args.save_maxima:
         with args.save_maxima.open("x", encoding="utf-8") as out:
-            print(json.dumps(describe(theory.all_props, fixed)), file=out)
-            total = 1
-            for total, cube in enumerate(current, 2):
+            for total, cube in enumerate(rows, 1):
                 print(json.dumps(describe(theory.all_props, cube)), file=out)
-        print(f"{label} maximum cubes:", total)
-    elif args.census:
-        print(f"{label} maximum cubes:", 1 + sum(1 for _ in current))
+        if not census:
+            print(f"{label} maximum cubes:", total)
     print(json.dumps(describe(theory.all_props, fixed), indent=2))
 
 

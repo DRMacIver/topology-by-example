@@ -256,6 +256,50 @@
     {
       "recipe": "cantor-tree-metric-amalgam-rationals-cone-blowup",
       "pattern": "1111110010011100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet(sorgenfrey-plane)",
+      "pattern": "1110010000001100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet(sum(omega-one, sorgenfrey-line))",
+      "pattern": "1111010000001100001"
+    },
+    {
+      "recipe": "sharp-amalgam-bouquet(sum(pol-space, sorgenfrey-line))",
+      "pattern": "1111110000001100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(sorgenfrey-plane)",
+      "pattern": "1110010000000100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(sum(omega-one, sorgenfrey-line))",
+      "pattern": "1111010000000100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(sum(pol-space, sorgenfrey-line))",
+      "pattern": "1111110000000100001"
+    },
+    {
+      "recipe": "sharp-countable-metric-bridge-bouquet(discrete-supercontinuum)",
+      "pattern": "1111110010010100001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(sorgenfrey-plane)",
+      "pattern": "1110010000000000001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(sum(omega-one, sorgenfrey-line))",
+      "pattern": "1111010000000000001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(sum(pol-space, sorgenfrey-line))",
+      "pattern": "1111110000000000001"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet(discrete-supercontinuum)",
+      "pattern": "1111110010010000001"
     }
   ]
 }

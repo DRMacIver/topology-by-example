@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point
-  module: TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
+  module: TopologyByExample.Spaces.RigidGapTorsion
 forms:
   subject: the Hausdorff torsion non-compact-open space
 ---

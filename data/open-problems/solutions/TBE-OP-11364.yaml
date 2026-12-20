@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11364
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedBingSolutions.tbe_op_11364
+points: 10
+notes: >-
+  The iterated Bing space is ultranormal and satisfies the countable chain
+  condition, hence is weakly infinite-dimensional and weakly Lindelöf. Its
+  bottom level witnesses uncountable extent.

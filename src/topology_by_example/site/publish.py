@@ -189,7 +189,11 @@ def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, a
         return False
     axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(pub, x)} | set(axioms))
     ev = evaluate(pub, e, axioms)
-    return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
+    if ev.contradictions or len(props) != len(row):
+        return False
+    from ..profile_seeds import witness_values
+    values = witness_values(pub, e, ev, props)
+    return all(values.get(p) == (ch == "1") for p, ch in zip(props, row))
 
 
 def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> list[tuple[str, str]]:
@@ -237,11 +241,11 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
         return RowClass("expected", "refuted", missing)
     if isinstance(res, Witness):
         if isinstance(res.expression, SolutionExpression):
-            from ..sparse_studies import check_witness, proof_problems, solution_id, word
+            from ..sparse_studies import check_witness, proof_problems, word
             study = full.slices[res.expression.study]
             witness = study.sparse.witnesses.get(word(row)) if study.sparse else None
             if (witness and not res.requires and tuple(props) == tuple(study.properties)
-                    and solution_id(witness["recipe"]) == res.expression.problem_id
+                    and witness["recipe"] == res.expression.recipe
                     and (study.lean or study.sparse.manifest.get("external_sat"))
                     and (study is checked_study or not proof_problems(full, study))):
                 check_witness(pub, study, witness, catalogue=catalogue)

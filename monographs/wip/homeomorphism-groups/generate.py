@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from topology_by_example.content import load_content, parse_expr, space_requirements
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.slices import slice_problems
-from topology_by_example.sparse_studies import solution_id
+from topology_by_example.sparse_studies import solution_id, solution_ids
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "homeomorphism-groups"
@@ -84,6 +85,8 @@ OP_DISPLAY = {
     "wedge": r"\vee",
     "countable-power": r"(-)^{\omega}",
     "closed-extension": r"\mathrm{Ext}_{\mathrm{cl}}",
+    "cofinite-point": r"\mathrm{Cof}_1",
+    "double-cofinite-point": r"\mathrm{Cof}_2",
     "open-extension": r"\mathrm{Ext}_{\mathrm{op}}",
     "one-point-compactification": r"\alpha",
 }
@@ -266,7 +269,8 @@ def generate_meta(m: dict, n_open: int) -> str:
     n_cands = len(m["candidate_patterns"])
     n_zfc = len(m["witnesses"])
     n_unres = n_cands - n_zfc
-    n_solutions = sum(solution_id(w["recipe"]) is not None for w in m["witnesses"])
+    n_direct = sum(solution_id(w["recipe"]) is not None for w in m["witnesses"])
+    n_solutions = sum(bool(solution_ids(w["recipe"])) for w in m["witnesses"])
     return "\n".join([
         "% Auto-generated from monograph.yaml and the projected study",
         f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
@@ -280,6 +284,8 @@ def generate_meta(m: dict, n_open: int) -> str:
         f"\\newcommand{{\\HomeoZfcCount}}{{{n_zfc:,}}}",
         f"\\newcommand{{\\HomeoConstructionCount}}{{{n_zfc - n_solutions:,}}}",
         f"\\newcommand{{\\HomeoSolutionCount}}{{{n_solutions:,}}}",
+        f"\\newcommand{{\\HomeoDirectCount}}{{{n_direct:,}}}",
+        f"\\newcommand{{\\HomeoNestedCount}}{{{n_solutions - n_direct:,}}}",
         f"\\newcommand{{\\HomeoOpenCount}}{{{n_open:,}}}",
         f"\\newcommand{{\\HomeoUnassignedCount}}{{{n_unres - n_open:,}}}",
         f"\\newcommand{{\\HomeoUnresCount}}{{{n_unres:,}}}",
@@ -306,7 +312,7 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
+        f"Realised in $\\ZFC$ (verified by replay) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -593,7 +599,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles in this study. A linked problem number identifies a proved existence statement supplying all the indicated signs. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles in this study. A linked number stands for a space supplied by a proved existence theorem. In a sum or product its properties apply to the indicated factor. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -683,7 +689,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient $T_0$ hypothesis, the canonical Lean~4 implication library restricts all $T_0$ spaces to {len(m['candidate_patterns']):,} candidate combinations by Boolean projection. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary properties such as subsingleton, path connectedness, total disconnectedness, separability, and local compactness).",
+        f"Under the ambient $T_0$ hypothesis, the verified implications and further exclusions restrict all $T_0$ spaces to {len(m['candidate_patterns']):,} candidate combinations after SAT projection. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary properties such as subsingleton, path connectedness, total disconnectedness, separability, and local compactness).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",
@@ -771,6 +777,35 @@ def generate_bib(bib_entries: list[dict]) -> str:
     return "\n".join(out)
 
 
+def generate_questions(study, content, gap: set[str]) -> str:
+    records = json.loads((ROOT / "notes/homeomorphism-groups-study/obstructions.json").read_text())
+    pages = set(slice_problems(content, study))
+    covered = set()
+    counts = []
+    for q in records:
+        pattern = q["pattern"]
+        signed = tuple((p, b == "1") for p, b in zip(study.properties, pattern, strict=True) if b != "?")
+        pages.remove((q["page"], signed))
+        hits = {w for w in gap if all(b == "?" or a == b for a, b in zip(w, pattern))}
+        covered.update(hits)
+        counts.append((q["id"], signed, len(hits)))
+    if pages or covered != gap:
+        raise ValueError("incomplete question index")
+    lines = [
+        r"\begingroup\small",
+        r"\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{8.5cm} r@{}}",
+        r"\toprule",
+        r"Question & Required properties of a $\Tzero$ space & Profiles \\",
+        r"\midrule\endhead",
+        r"\bottomrule\endfoot",
+    ]
+    for pid, signed, number in counts:
+        link = rf"\href{{https://topologybyexample.com/problems/{pid.lower()}.html}}{{{pid}}}"
+        text = ", ".join(PROP_SHORT[p] if v else r"$\neg " + PROP_SHORT[p][1:] for p, v in signed)
+        lines.append(rf"{link} & {text} & {number} \\")
+    return "\n".join([*lines, r"\end{longtable}", r"\endgroup", ""])
+
+
 def build_all() -> dict[str, str]:
     c = load_content()
     m = c.slices[STUDY_ID].sparse.manifest
@@ -791,12 +826,15 @@ def build_all() -> dict[str, str]:
         if not words or words & witnesses:
             raise ValueError(f"question {pid} is excluded or already witnessed")
         opened.update(words)
+    if opened != candidates - witnesses:
+        raise ValueError("unassigned homeomorphism profile")
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {
         "meta.tex": generate_meta(m, len(opened)),
         "summary_tables.tex": generate_summary_tables(c, m),
         "bucket_tables.tex": generate_bucket_tables(c, m),
+        "question_index.tex": generate_questions(study, c, opened),
         "frontier_triage.tex": generate_frontier_triage(m),
         "hasse_diagram.tex": generate_hasse_diagram(),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),

@@ -5,9 +5,9 @@ Each of the \HomeoUnresCount\ profiles below is compatible with the implications
 used in the projection. Some may follow from existing results once the examples
 or implications are worked out in greater detail. The literature and research
 directions in this chapter provide context for the verified tables.
-Of these profiles, \HomeoOpenCount\ bear on the three questions in
-\Cref{sec:homeo-open}. The other \HomeoUnassignedCount\ have no specific
-research question attached to them.
+Each remaining profile contains at least one of the combinations in
+\Cref{sec:homeo-index}. We discuss four of the questions in
+\Cref{sec:homeo-open}.
 
 \section{Disjoint Priority Triage of the Unresolved Frontier}
 
@@ -75,7 +75,7 @@ group on which the compact-open topology fails to be a group topology.
 In the non-$\Tone$ regime, $\R_{\mathrm{ro}}$ and $\Z_{\mathrm{ro}}$ already witness
 $\mathrm{Hom} \land \neg\mathrm{BiH}$. In the compact metrizable regime, however, Knaster's
 problem of whether every homogeneous continuum is bihomogeneous stood open for decades until
-Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990}. The classification here
+Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990-knaster}. The classification here
 also distinguishes transitivity on ordered pairs from the existence of
 homeomorphisms interchanging two points.
 
@@ -102,7 +102,7 @@ $\R_{\mathrm{coc}}$ fails it). Sharpening the $\mathrm{COGrp}$ exclusion and tra
 products and locally compact non-locally-connected spaces is a natural priority for subsequent
 versions of this monograph.
 
-\section{Three existence questions}
+\section{Four reductions}
 \label{sec:homeo-open}
 
 The following questions concern overlapping families of profiles. We give
@@ -175,7 +175,9 @@ are homeomorphisms, so inversion is continuous everywhere.
 
 \subsection{Countably many symmetries}
 
-\noindent\textbf{Question.} Can a strongly locally homogeneous $\Tzero$
+\noindent\textbf{Question
+\href{https://topologybyexample.com/problems/tbe-op-11501.html}{TBE-OP-11501}.}
+Can a strongly locally homogeneous $\Tzero$
 space have countably infinitely many homeomorphisms?
 
 Its open orbits would be finite in number and individually countable.
@@ -233,3 +235,64 @@ and the two orbits prevent bihomogeneity. This reduces the question
 to the existence of the nondiscrete orbit. First-countable Hausdorff
 spaces are ruled out by the finiteness theorem for $\mathrm{SLH}$
 spaces with torsion homeomorphism group.
+
+In particular the question is equivalent to asking for an \emph{infinite}
+$\Tzero$ space with $\mathrm{SLH}$ and $\mathrm{TorH}$. For one direction,
+a finite $\Tone$ space is discrete. For the converse, an infinite discrete
+space admits a permutation of infinite order, so some orbit must be
+nondiscrete and the construction above applies.
+
+\subsection{Countable dense sets in compact metric spaces}
+
+\noindent\textbf{Question
+\href{https://topologybyexample.com/problems/tbe-op-5793.html}{TBE-OP-5793}.}
+Must a compact connected metrizable $\mathrm{CDH}$ space be
+$\mathrm{SLH}$? See \cite{hrusak-van-mill-2018-cdh-open-problems}.
+
+We can drop connectedness without changing the answer. Indeed, the
+orbits of a compact metrizable $\mathrm{CDH}$ space form a finite clopen
+partition into homogeneous $\mathrm{CDH}$ spaces. In a totally disconnected
+orbit, compactness gives a clopen base. Given two distinct points in a
+clopen neighbourhood, restrict a homeomorphism taking the first to the
+second to a smaller clopen set about the first. Choose this set and its
+image disjoint and inside the neighbourhood. Exchanging them moves the
+points while fixing the exterior.
+
+In every other orbit, the open components theorem for second-countable
+homogeneous $\mathrm{CDH}$ spaces gives finitely many clopen components,
+all homeomorphic. To see that a component is $\mathrm{CDH}$, choose
+identifications of all components with it. Given countable dense sets
+$D,E$ in that component, copy $D$ to every component and do the same
+with $E$. A homeomorphism matching the two unions permutes the
+components, so its restriction, followed by the chosen identification,
+matches $D$ to $E$. An affirmative answer therefore gives $\mathrm{SLH}$
+on each component. Local motions within any clopen piece extend by the
+identity. Conversely a connected counterexample already suffices.
+
+\section{Index of minimal questions}
+\label{sec:homeo-index}
+
+Read each line as an existence question. All the indicated conditions
+must hold on the \emph{same} $\Tzero$ space. For the two reformulations
+above, a positive answer to the line for TBE-OP-5091 gives a positive
+answer to that problem, while a positive answer to the line for
+TBE-OP-5793 gives a counterexample. The last column counts extensions
+among the \HomeoOpenCount\ profiles still awaiting a decision. The
+families overlap, so these counts cannot be added.
+
+Minimality here has a concrete meaning. On deleting \emph{any one}
+condition there is a verified example for what remains. For instance,
+in the question asking for $\mathrm{SLH}$ and countably infinitely many
+homeomorphisms, drop infinitude and a point works. Drop countability and
+take an infinite discrete space. Drop $\mathrm{SLH}$ and use the
+countable space with infinite dihedral group above. The same test applies
+to each line, keeping $\Tzero$ throughout.
+
+A negative answer eliminates every extension of that line. A positive
+answer may settle as little as one profile, and may require further
+analysis of the example even for that. In particular, some questions
+call for verification of a proposed construction or a result from the
+literature. The index makes no claim that the mathematical answers are
+unknown.
+
+\input{generated/question_index}

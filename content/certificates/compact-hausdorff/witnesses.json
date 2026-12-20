@@ -716,6 +716,18 @@
     {
       "pattern": "1111111111111001111111111111",
       "recipe": "one-point-space"
+    },
+    {
+      "recipe": "large-gated-continuum",
+      "pattern": "0000001000000010000000000001"
+    },
+    {
+      "recipe": "gated-beta-fan",
+      "pattern": "0001011000000010000000000001"
+    },
+    {
+      "recipe": "double-arrow-square",
+      "pattern": "0011011111111100000010000000"
     }
   ]
 }

@@ -12684,6 +12684,194 @@
     {
       "pattern": "11100000010000001001000000",
       "recipe": "product(cone-lexicographic-square, knaster-non-urysohn-bouquet)"
+    },
+    {
+      "recipe": "wedge(khalimsky-line, open-extension(omega-one-tail-kirch-indiscrete))",
+      "pattern": "00000000011100001011001001"
+    },
+    {
+      "recipe": "product(indiscrete-pair, scattered-omega-one-interval)",
+      "pattern": "00000010010000001000000110"
+    },
+    {
+      "recipe": "wedge(poset-two-zeros, indiscrete-loop-blowup(rudin-bernstein-space))",
+      "pattern": "00000010010100000000000000"
+    },
+    {
+      "recipe": "wedge(closed-long-ray, uniform-cone(omega-one-tail-kirch-indiscrete))",
+      "pattern": "00000010010100000000000110"
+    },
+    {
+      "recipe": "product(omega-one-tail-novak-indiscrete, right-order-reals)",
+      "pattern": "00000010011000000010000001"
+    },
+    {
+      "recipe": "omega-one-tail-novak-indiscrete",
+      "pattern": "00000010011000000010000111"
+    },
+    {
+      "recipe": "omega-one-tail-kirch-indiscrete",
+      "pattern": "00000010011100001010000111"
+    },
+    {
+      "recipe": "omega-one-tail-poset-indiscrete",
+      "pattern": "00000010011110001010000111"
+    },
+    {
+      "recipe": "wedge(sierpinski-space, indiscrete-loop-blowup(bing-h-bernstein-space))",
+      "pattern": "00000011010100000000000000"
+    },
+    {
+      "recipe": "omega-one-tail-rationals-indiscrete",
+      "pattern": "00000011011000001010000111"
+    },
+    {
+      "recipe": "omega-one-tail-bernstein-indiscrete",
+      "pattern": "00000011011100001010000111"
+    },
+    {
+      "recipe": "product(deleted-bernstein-niemytzki-corkscrew, indiscrete-pair)",
+      "pattern": "00001000011110001010000000"
+    },
+    {
+      "recipe": "indiscrete-loop-blowup(wedge(compact-uncountable-star, real-line))",
+      "pattern": "00001111011110000001001001"
+    },
+    {
+      "recipe": "scattered-omega-one-double-top",
+      "pattern": "10000000010000001000000110"
+    },
+    {
+      "recipe": "scattered-omega-one-interval",
+      "pattern": "10000010010000001000000110"
+    },
+    {
+      "recipe": "wedge(poset-two-zeros, rudin-bernstein-space)",
+      "pattern": "10000010010100000000000000"
+    },
+    {
+      "recipe": "omega-one-tail-novak",
+      "pattern": "10000010011000000010000111"
+    },
+    {
+      "recipe": "omega-one-tail-kirch",
+      "pattern": "10000010011100001010000111"
+    },
+    {
+      "recipe": "sum(omega-one-tail-bernstein, omega-one-tail-bernstein)",
+      "pattern": "10000011000100001010000111"
+    },
+    {
+      "recipe": "omega-one-tail-comb",
+      "pattern": "10000011011000001010000111"
+    },
+    {
+      "recipe": "omega-one-tail-bernstein",
+      "pattern": "10000011011100001010000111"
+    },
+    {
+      "recipe": "novak-cofinite-extension",
+      "pattern": "11000000011110000010000100"
+    },
+    {
+      "recipe": "seq-compact-non-urysohn-hausdorff",
+      "pattern": "11100000000001000000000110"
+    },
+    {
+      "recipe": "scott-arens-bernstein-space",
+      "pattern": "11110000010100000011000000"
+    },
+    {
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, sum(butterfly-space, reals-continuum-power))",
+      "pattern": "11111000000110000010000000"
+    },
+    {
+      "recipe": "sum(unit-interval, deleted-bernstein-niemytzki-corkscrew)",
+      "pattern": "11111000000110001010000000"
+    },
+    {
+      "recipe": "sharp-uniform-metric-bridge-bouquet-deleted-rational-bernstein-niemytzki-corkscrew",
+      "pattern": "11111000010000001000000000"
+    },
+    {
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, reals-continuum-power)",
+      "pattern": "11111000011110000010000000"
+    },
+    {
+      "recipe": "bernstein-niemytzki-corkscrew",
+      "pattern": "11111000011110001010000000"
+    },
+    {
+      "recipe": "double-arrow-square",
+      "pattern": "11111110000001111011011111"
+    },
+    {
+      "recipe": "colimit-gated-continuum",
+      "pattern": "11111110010100000011001000"
+    },
+    {
+      "recipe": "chain-gated-continuum",
+      "pattern": "11111110010100000011001001"
+    },
+    {
+      "recipe": "gated-continuum",
+      "pattern": "11111110010100000011011101"
+    },
+    {
+      "recipe": "pathless-diagonal-quotient-product",
+      "pattern": "11111110010100000011011111"
+    },
+    {
+      "recipe": "wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))",
+      "pattern": "11111110010100001000000111"
+    },
+    {
+      "recipe": "punctured-pathless-circle-limit-power",
+      "pattern": "11111110010100001011001001"
+    },
+    {
+      "recipe": "pathless-circle-limit-cube",
+      "pattern": "11111110010100001011011111"
+    },
+    {
+      "recipe": "fuzzy-tower-compactum",
+      "pattern": "11111110011110000011011111"
+    },
+    {
+      "recipe": "sequence-porcupine",
+      "pattern": "11111111011110001001001000"
+    },
+    {
+      "recipe": "connected-eberlein-comb",
+      "pattern": "11111111011110001001011111"
+    },
+    {
+      "recipe": "peng-wu-group",
+      "pattern": "11111111100001110001000000"
+    },
+    {
+      "recipe": "moore-rational-fan",
+      "pattern": "11111111110000000001000000"
+    },
+    {
+      "recipe": "peng-wu-bernstein-space",
+      "pattern": "11111111110100000001000000"
+    },
+    {
+      "recipe": "network-comb",
+      "pattern": "11111111110100000011001000"
+    },
+    {
+      "recipe": "sine-continuum-network",
+      "pattern": "11111111110100001111101000"
+    },
+    {
+      "recipe": "dense-segment-fan",
+      "pattern": "11111111111100001111101000"
+    },
+    {
+      "recipe": "peng-wu-meagre-vector-space",
+      "pattern": "11111111111110000001000000"
     }
   ]
 }

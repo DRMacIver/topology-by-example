@@ -103,11 +103,11 @@ theorem exists_notMem : ∃ y : Model, y ∉ ports := exists_notMem_of_forall_is
 /-! ### The bouquets -/
 
 /-- The product-collar bouquet of copies of the amalgam over `B`, attached at `port`. -/
-abbrev Over (B : Type) := SharpBouquet.Space B port secondPort false
+abbrev Over (B : Type*) := SharpBouquet.Space B port secondPort false
 
 section General
 
-variable (B : Type) [TopologicalSpace B]
+variable (B : Type*) [TopologicalSpace B]
 
 omit [TopologicalSpace B] in
 theorem nontrivial [Nonempty B] : Nontrivial (Over B) := by

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11366
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.noIncoherentGDelta
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH every compact subspace with Gδ points is sequentially compact.
+  With unique sequential limits, intersections of compact sets are then
+  countably compact and hence compact inside the first compact subspace.

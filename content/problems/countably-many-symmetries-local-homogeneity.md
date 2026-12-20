@@ -6,7 +6,7 @@ literature_search: 'We checked the homeomorphism group problem catalogue and the
 studies: [homeomorphism-groups]
 properties: [t0, strongly-locally-homogeneous, countable-homeomorphism-group, finite-homeomorphism-group]
 combinations: [[strongly-locally-homogeneous, countable-homeomorphism-group, ~finite-homeomorphism-group]]
-notes: [notes/homeomorphism-groups-study/research.md]
+notes: [notes/homeomorphism-groups-study/research.md, notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
 
@@ -32,3 +32,7 @@ there are at most countably many. Its orbits are open, hence there is
 only one by connectedness. Transitivity on an infinite set requires
 infinitely many homeomorphisms. Thus it suffices to consider countably
 infinite hyperconnected $T_1$ spaces.
+
+Even this reduction forces an uncountable $\pi$-weight. A countable
+$\pi$-base would allow a [diagonal construction](../theorems/hyperconnected-countable-pi-weight-slh-countable-homeo-implies-finite.md)
+of a homeomorphism different from each member of a proposed enumeration.

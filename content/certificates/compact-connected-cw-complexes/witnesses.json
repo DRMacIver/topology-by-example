@@ -940,6 +940,326 @@
     {
       "pattern": "0010100000100000011",
       "recipe": "circle-wedge-sphere-cross-sphere-stick"
+    },
+    {
+      "pattern": "0000110000000000000",
+      "recipe": "klein-circle-wedge-cross-theta-paired-cylinders"
+    },
+    {
+      "pattern": "0000110000000000010",
+      "recipe": "klein-circle-wedge-cross-theta-prism"
+    },
+    {
+      "pattern": "0000110000000000001",
+      "recipe": "klein-circle-wedge-cross-theta-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100111101000001",
+      "recipe": "higman-order-complex-prism-oscillating-wedge"
+    },
+    {
+      "pattern": "0000110000000000011",
+      "recipe": "klein-circle-wedge-cross-theta-stick"
+    },
+    {
+      "pattern": "0000100111101000011",
+      "recipe": "higman-order-complex"
+    },
+    {
+      "pattern": "0000110111101000001",
+      "recipe": "higman-four-block-complex-prism-oscillating-wedge"
+    },
+    {
+      "pattern": "0000110111101000011",
+      "recipe": "higman-four-block-complex"
+    },
+    {
+      "pattern": "0000110001000000000",
+      "recipe": "perfect-prism-two-degree-pair"
+    },
+    {
+      "pattern": "0000110001100000000",
+      "recipe": "perfect-prism-two-pair"
+    },
+    {
+      "pattern": "0000110001010000000",
+      "recipe": "perfect-prism-three-degree-pair"
+    },
+    {
+      "pattern": "0000110001110000000",
+      "recipe": "perfect-prism-three-pair"
+    },
+    {
+      "pattern": "0000110001000000010",
+      "recipe": "perfect-prism-two-degree-bare"
+    },
+    {
+      "pattern": "0000110001100000010",
+      "recipe": "perfect-prism-two-bare"
+    },
+    {
+      "pattern": "0000110001010000010",
+      "recipe": "perfect-prism-three-degree-bare"
+    },
+    {
+      "pattern": "0000110001110000010",
+      "recipe": "perfect-prism-three-bare"
+    },
+    {
+      "pattern": "0001000000000001010",
+      "recipe": "sphere-cross-dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0001000000010001010",
+      "recipe": "three-sphere-cross-dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0000110001000000001",
+      "recipe": "perfect-prism-two-degree-cylinder"
+    },
+    {
+      "pattern": "0000110001100000001",
+      "recipe": "perfect-prism-two-cylinder"
+    },
+    {
+      "pattern": "0000110001010000001",
+      "recipe": "perfect-prism-three-degree-cylinder"
+    },
+    {
+      "pattern": "0000110001110000001",
+      "recipe": "perfect-prism-three-cylinder"
+    },
+    {
+      "pattern": "0000100000001000001",
+      "recipe": "torsion-prism-plane-oscillating"
+    },
+    {
+      "pattern": "0000100010001000001",
+      "recipe": "torsion-prism-suspension-oscillating"
+    },
+    {
+      "pattern": "0000110010001000001",
+      "recipe": "torsion-prism-klein-oscillating"
+    },
+    {
+      "pattern": "0000110011001000001",
+      "recipe": "torsion-prism-torus-oscillating"
+    },
+    {
+      "pattern": "0000110001000000011",
+      "recipe": "perfect-prism-two-degree-arc"
+    },
+    {
+      "pattern": "0000110001100000011",
+      "recipe": "perfect-prism-two-arc"
+    },
+    {
+      "pattern": "0000110001010000011",
+      "recipe": "perfect-prism-three-degree-arc"
+    },
+    {
+      "pattern": "0000110001110000011",
+      "recipe": "perfect-prism-three-arc"
+    },
+    {
+      "pattern": "0000100000001000011",
+      "recipe": "torsion-prism-plane"
+    },
+    {
+      "pattern": "0000100010001000011",
+      "recipe": "torsion-prism-suspension"
+    },
+    {
+      "pattern": "0000110010001000011",
+      "recipe": "torsion-prism-klein"
+    },
+    {
+      "pattern": "0000110011001000011",
+      "recipe": "torsion-prism-torus"
+    },
+    {
+      "pattern": "0001000000001001011",
+      "recipe": "complex-projective-plane-cross-dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0001000010001001011",
+      "recipe": "dihedral-projective-bundle"
+    },
+    {
+      "pattern": "0010101000010000000",
+      "recipe": "octonion-prism-circle-pair"
+    },
+    {
+      "pattern": "0111101001010000000",
+      "recipe": "octonion-prism-group-pair"
+    },
+    {
+      "pattern": "0010101000010000010",
+      "recipe": "octonion-prism-circle-bare"
+    },
+    {
+      "pattern": "0111101001010000010",
+      "recipe": "octonion-prism-group-bare"
+    },
+    {
+      "pattern": "0000000000000001010",
+      "recipe": "six-square-surface-cross-rp2"
+    },
+    {
+      "pattern": "0010000000000001010",
+      "recipe": "manifold-product-cyclic-r-two"
+    },
+    {
+      "pattern": "0000100000000001010",
+      "recipe": "twisted-six-square-surface-cross-sphere"
+    },
+    {
+      "pattern": "0010100000000001010",
+      "recipe": "manifold-product-cyclic-t-two"
+    },
+    {
+      "pattern": "0000110000000001010",
+      "recipe": "twisted-six-square-surface"
+    },
+    {
+      "pattern": "0000000001000001010",
+      "recipe": "manifold-product-double-t-two"
+    },
+    {
+      "pattern": "0001000001000001010",
+      "recipe": "manifold-product-small-t-two"
+    },
+    {
+      "pattern": "0000100001000001010",
+      "recipe": "manifold-product-large-t-two"
+    },
+    {
+      "pattern": "0111100001000001010",
+      "recipe": "manifold-product-simple-t-two"
+    },
+    {
+      "pattern": "0000000000100001010",
+      "recipe": "manifold-product-mixed-two"
+    },
+    {
+      "pattern": "0000100000100001010",
+      "recipe": "six-square-surface-cross-sphere"
+    },
+    {
+      "pattern": "0010100000100001010",
+      "recipe": "manifold-product-cyclic-two"
+    },
+    {
+      "pattern": "0000110000100001010",
+      "recipe": "six-square-surface"
+    },
+    {
+      "pattern": "0000000001100001010",
+      "recipe": "manifold-product-double-two"
+    },
+    {
+      "pattern": "0001000001100001010",
+      "recipe": "manifold-product-small-two"
+    },
+    {
+      "pattern": "0000100001100001010",
+      "recipe": "manifold-product-large-two"
+    },
+    {
+      "pattern": "0010100000010001010",
+      "recipe": "twisted-two-sphere-bundle"
+    },
+    {
+      "pattern": "0000000001010001010",
+      "recipe": "manifold-product-double-t-three"
+    },
+    {
+      "pattern": "0001000001010001010",
+      "recipe": "manifold-product-small-t-three"
+    },
+    {
+      "pattern": "0000100001010001010",
+      "recipe": "manifold-product-large-t-three"
+    },
+    {
+      "pattern": "0111100001010001010",
+      "recipe": "octonion-automorphism-group-cross-sphere"
+    },
+    {
+      "pattern": "0000000000110001010",
+      "recipe": "manifold-product-mixed-three"
+    },
+    {
+      "pattern": "0000100000110001010",
+      "recipe": "cyclic-three-torus-bundle-cross-sphere"
+    },
+    {
+      "pattern": "0000110000110001010",
+      "recipe": "cyclic-three-torus-bundle"
+    },
+    {
+      "pattern": "0000000001110001010",
+      "recipe": "manifold-product-double-three"
+    },
+    {
+      "pattern": "0001000001110001010",
+      "recipe": "manifold-product-small-three"
+    },
+    {
+      "pattern": "0000100001110001010",
+      "recipe": "manifold-product-large-three"
+    },
+    {
+      "pattern": "0010101000010001110",
+      "recipe": "circle-cross-octonion-automorphism-group"
+    },
+    {
+      "pattern": "0111101001010001110",
+      "recipe": "octonion-automorphism-group"
+    },
+    {
+      "pattern": "0010101000010000001",
+      "recipe": "octonion-prism-circle-cylinder"
+    },
+    {
+      "pattern": "0111101001010000001",
+      "recipe": "octonion-prism-group-cylinder"
+    },
+    {
+      "pattern": "0000110000001000001",
+      "recipe": "square-prism-klein-oscillating"
+    },
+    {
+      "pattern": "0000110001001000001",
+      "recipe": "square-prism-torus-oscillating"
+    },
+    {
+      "pattern": "0000110001101000001",
+      "recipe": "square-prism-plain-oscillating"
+    },
+    {
+      "pattern": "0010101000010000011",
+      "recipe": "octonion-prism-circle-arc"
+    },
+    {
+      "pattern": "0111101001010000011",
+      "recipe": "octonion-prism-group-arc"
+    },
+    {
+      "pattern": "0000110000001000011",
+      "recipe": "square-prism-klein"
+    },
+    {
+      "pattern": "0000110001001000011",
+      "recipe": "square-prism-torus"
+    },
+    {
+      "pattern": "0000110001101000011",
+      "recipe": "square-prism-plain"
+    },
+    {
+      "pattern": "0111100001111000011",
+      "recipe": "four-square-suspension-wedge"
     }
   ]
 }

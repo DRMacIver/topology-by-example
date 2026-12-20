@@ -1144,7 +1144,10 @@ def generate_bib(bib_entries: list[dict]) -> str:
 def build_all() -> dict[str, str]:
     c = load_content()
     sl = c.slices[STUDY_ID]
-    m = c.slices[STUDY_ID].sparse.manifest
+    m = sl.sparse.manifest
+    # Keep the ten constructions in their own section even when the study
+    # independently finds named examples for some of the same profiles.
+    m = dict(m, witnesses=[w for w in m["witnesses"] if w["pattern"] not in EXTRA_ZFC])
     props = m["properties"]
     ambient = tuple(m.get("ambient") or ())
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}

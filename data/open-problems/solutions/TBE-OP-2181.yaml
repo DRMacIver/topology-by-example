@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2181
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op2181_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model the Pytkeev hypothesis forces the real domain to be
+  countable. All finite powers are then countable and Hurewicz.

@@ -269,13 +269,16 @@ def _check_browser_decisions(site):
             assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
             assert len(lookup['answers']) == len(candidates) and lookup['mode'] == 'sparse'
             for r, outcome in site._results[sid].items():
-                actual = got[candidates[r]]['kind']
-                if outcome.kind in ('unresolved', 'open'):
-                    conditional = any(cd.witness_kind == 'witness' for cd in
-                                      site.studies[sid].sparse_conditionals.get(candidates[r], []))
-                    assert actual == ('conditional' if conditional else outcome.kind)
-                else:
-                    assert actual == outcome.kind
+                code = candidates[r]
+                expected = outcome.kind
+                if expected in ('unresolved', 'open'):
+                    # The browser also reports verified one-sided results under extra axioms.
+                    results = site.studies[sid].sparse_conditionals.get(code, [])
+                    if any(cd.witness_kind == 'witness' for cd in results):
+                        expected = 'conditional'
+                    elif any(cd.refutation_kind == 'refuted' for cd in results):
+                        expected = 'conditional-refuted'
+                assert got[code]['kind'] == expected, (sid, code)
             assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
             continue
         got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
@@ -332,6 +335,16 @@ def test_sparse_study_explains_the_verification_boundary(built):
         for i, recipe in enumerate(study.sparse.conditional_recipes):
             assert any(cd.witness == parse_expr(recipe.recipe) and cd.witness_requires == recipe.axioms
                        for group in site.studies[sid].sparse_conditionals.values() for cd in group)
+
+
+@pytest.mark.integration
+def test_sparse_named_witnesses_link_to_their_solution_proofs(built):
+    site = built.site
+    page = (built.out / site.page_path("slice", "homeomorphism-groups")).read_text()
+    for number in (5698, 5700, 5724):
+        key = f"TBE-OP-{number}"
+        entry = site.catalogue.by_id[key]
+        assert f'{entry.page_path}">' in page and f'({key})</a>' in page
 
 
 @pytest.mark.integration
@@ -677,6 +690,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
     assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
     assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)

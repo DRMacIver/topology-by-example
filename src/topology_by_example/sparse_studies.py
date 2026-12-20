@@ -8,22 +8,14 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 import hashlib
 import json
-import re
 from pathlib import Path
 from typing import Any
+
+from .catalogue_recipes import solution_id, solution_ids, substitute, with_carriers
 
 
 FORMAT = "topology-by-example.sparse-study.v1"
 WITNESSES_FORMAT = "topology-by-example.sparse-witnesses.v1"
-
-def solution_id(recipe: str) -> str | None:
-    """A solution is a whole existential witness, never an operator on spaces."""
-    match = re.fullmatch(r"solution\((tbe-op-[0-9]{4,})\)", recipe)
-    if match:
-        return match[1].upper()
-    if recipe.startswith("solution("):
-        raise ValueError(f"invalid solution recipe: {recipe}")
-    return None
 
 
 def solution_literals(properties, pattern, ambient=()):
@@ -32,16 +24,29 @@ def solution_literals(properties, pattern, ambient=()):
     return [(p, True) for p in ambient] + [(p, b == "1") for p, b in zip(properties, pattern)]
 
 
+@dataclass
+class _SolutionBatch:
+    catalogue: tuple
+    carriers: Any
+
+
 def solution_catalogue(content, witnesses):
     """Read the statement and award files once per batch, never across checks."""
-    if any(solution_id(w["recipe"]) for w in witnesses):
-        from .reconstruction import catalogue_rows
-        return catalogue_rows(content)
+    from .reconstruction import catalogue_rows
+
+    recipes = [w["recipe"] for w in witnesses if solution_ids(w["recipe"])]
+    if not recipes:
+        return None
+    catalogue = catalogue_rows(content)
+    ids = {pid for r in recipes if not solution_id(r) for pid in solution_ids(r)}
+    return _SolutionBatch(catalogue, with_carriers(content, catalogue, ids) if ids else None)
 
 
 def check_solution(content, problem_id, properties, pattern, ambient=(), *, catalogue=None):
     from .reconstruction import can_reconstruct
     wanted = solution_literals(properties, pattern, ambient)
+    if isinstance(catalogue, _SolutionBatch):
+        catalogue = catalogue.catalogue
     if not can_reconstruct(content, problem_id, wanted, catalogue=catalogue):
         raise ValueError(f"{problem_id} does not establish the full study pattern and ambient hypotheses")
 
@@ -76,6 +81,12 @@ def input_digest(content) -> str:
     payload = {k: _mathematical(getattr(content, k)) for k in
                ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
                 "families", "property_order", "consistency")}
+    from .profile_clauses import checked_clauses
+    from .reuse_evidence import named_facts
+
+    numbers = {p: i for i, p in enumerate(sorted(content.properties), 1)}
+    payload["profile_clauses"] = list(checked_clauses(content, numbers))
+    payload["named_evidence"] = list(named_facts(content))
     return json_digest(payload)
 
 
@@ -144,7 +155,7 @@ def load_witnesses_config(path: Path, properties) -> dict:
                 or set(w["pattern"]) - {"0", "1"}
                 or not isinstance(w["recipe"], str) or not w["recipe"].strip()):
             raise ValueError(f"invalid witness entry in {path}")
-        solution_id(w["recipe"])
+        solution_ids(w["recipe"])
         if w["pattern"] in seen:
             raise ValueError(f"duplicate witness pattern in {path}: {w['pattern']}")
         seen.add(w["pattern"])
@@ -181,6 +192,8 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
             theory._v(p)
         for p in ambient:
             clauses.append([theory._lit(p, True)])
+        from .profile_clauses import checked_clauses
+        clauses.extend(checked_clauses(content, theory.var))
         coords = [theory.var[p] for p in properties]
     finally:
         theory.close()
@@ -291,7 +304,7 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
                 or not pattern(w["pattern"]) or w["pattern"] not in candidates
                 or not isinstance(w["recipe"], str) or not w["recipe"].strip()):
             raise ValueError("invalid sparse witness entry")
-        solution_id(w["recipe"])
+        solution_ids(w["recipe"])
         if w["pattern"] in seen:
             raise ValueError("duplicate witness pattern")
         seen.add(w["pattern"])
@@ -362,6 +375,9 @@ def projection_laws(c):
         for _, cid in t.conditions:
             premises.append(numbers.setdefault("?" + cid, len(numbers) + 1))
         yield t.id, (premises, literal(*t.conclusion) if t.conclusion else 0)
+    from .profile_clauses import checked_clauses
+    for index, clause in enumerate(checked_clauses(c, numbers)):
+        yield f"profile-clause-{index}", ([-lit for lit in clause], 0)
     for cond in c.conditions.values():
         v = numbers.setdefault("?" + cond.id, len(numbers) + 1)
         for p, sign in cond.implied_by:
@@ -400,16 +416,14 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     if not consistency_covered(c, axioms):
         raise ValueError("recipe axioms have no recorded joint consistency")
     row = evaluate(c, expression, tuple(axioms))
-    if row.contradictions:
-        raise ValueError("contradictory sparse witness recipe")
+    from .profile_seeds import witness_values
+    values = witness_values(c, expression, row, (*properties, *ambient))
     for ap in ambient:
-        ad = row.derivations.get(ap)
-        if ad is None or ad.status != "lean" or not ad.value:
+        if not values.get(ap):
             raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
-    values = [row.derivations.get(p) for p in properties]
-    if any(d is None or d.status != "lean" for d in values):
+    if not values.keys() >= set(properties):
         raise ValueError("sparse witness recipe has an unverified or unknown property")
-    return sum(bool(d.value) << i for i, d in enumerate(values)), expression
+    return sum(values[p] << i for i, p in enumerate(properties)), expression
 
 
 def conditional_witnesses(c, s) -> dict[int, list]:
@@ -426,7 +440,14 @@ def check_witness(c, s, witness, *, catalogue=None):
     recipe, pattern = witness["recipe"], witness["pattern"]
     if problem_id := solution_id(recipe):
         check_solution(c, problem_id, s.properties, pattern, s.ambient, catalogue=catalogue)
-    elif recipe_pattern(c, s.properties, recipe, ambient=s.ambient)[0] != word(pattern):
+        return
+    if ids := solution_ids(recipe):
+        if catalogue is None:
+            catalogue = solution_catalogue(c, [witness])
+        recipe = substitute(c, recipe)
+        c = (catalogue.carriers if isinstance(catalogue, _SolutionBatch)
+             else with_carriers(c, catalogue, ids))
+    if recipe_pattern(c, s.properties, recipe, ambient=s.ambient)[0] != word(pattern):
         raise ValueError("sparse witness pattern does not match its recipe")
 
 
@@ -449,9 +470,9 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
         from .content import parse_expr
         if not checked:
             check_witness(c, s, witness)
-        if problem_id := solution_id(witness["recipe"]):
+        if solution_ids(witness["recipe"]):
             from .slices import SolutionExpression
-            return Witness(SolutionExpression(s.id, problem_id))
+            return Witness(SolutionExpression(s.id, witness["recipe"]))
         return Witness(parse_expr(witness["recipe"]))
     conditional = (conditional_witnesses(c, s) if conditional is None else conditional).get(row, [])
     refutations = (conditional_refutations(c, s) if refutations is None else refutations).get(row, [])
@@ -505,9 +526,10 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
 
 def sparse_spaces(c, s) -> list[str]:
     from .content import parse_expr, expr_spaces
-    recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_id(w["recipe"])]
+    recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]]
     recipes += [w.recipe for w in s.sparse.conditional_recipes]
-    return list(dict.fromkeys(x for recipe in recipes for x in sorted(expr_spaces(parse_expr(recipe)))))
+    return list(dict.fromkeys(x for recipe in recipes for x in sorted(expr_spaces(parse_expr(recipe)))
+                              if x in c.spaces))
 
 
 def conditional_refutations(c, s) -> dict[int, list]:

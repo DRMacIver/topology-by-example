@@ -27,8 +27,8 @@ homeomorphism groups study under the ambient hypothesis $\Tzero$:
     candidate profiles. Key formalised theorems include Arens's compact Hausdorff
     and locally compact locally connected compact-open group theorems \cite{arens-1946}, Ford's
     strong local homogeneity theorem \cite{ford-1954}, the separable $\Tone$ $\mathrm{CDH}$-torsion
-    discreteness theorem, finite-group orbit obstructions, compact Hausdorff countable-group
-    collapse, and subsingleton collapses.
+    discreteness theorem, finite-group orbit obstructions, finiteness of compact Hausdorff homogeneous
+    spaces with countable homeomorphism group, and subsingleton collapses.
   \item \textbf{Witness library (\HomeoZfcCount\ verified $\ZFC$ profiles):} operator transfer
     calculi for disjoint sums (including invariant-summand product decompositions), products,
     countable powers, and closed and open extensions---together with named
@@ -40,8 +40,10 @@ homeomorphism groups study under the ambient hypothesis $\Tzero$:
     separation axes, together with an exact disjoint triage of all \HomeoUnresCount\ unresolved
     candidates, map the connections to de Groot's group-representation theorem \cite{degroot-1959},
     Thornton's finite $\Tzero$ realization theorem \cite{thornton-1972}, Kuperberg's
-    non-bihomogeneous homogeneous continuum \cite{kuperberg-1990}, and Dijkstra's compact-open
-    obstructions \cite{dijkstra-2005}.
+    non-bihomogeneous homogeneous continuum \cite{kuperberg-1990-knaster}, and Dijkstra's compact-open
+    obstructions \cite{dijkstra-2005}. The index in \Cref{sec:homeo-index} assigns
+    each remaining profile at least one necessary existence question.
+    Every proper sublist of its requirements has a verified example.
 \end{itemize}
 \end{summarybox}
 
@@ -52,8 +54,11 @@ the entire list makes the formula unsatisfiable. Satisfying these constraints
 alone gives no existence theorem.
 
 For \HomeoConstructionCount\ profiles we evaluate a space or a construction from
-named spaces. For the other \HomeoSolutionCount\ we start with an existence
-theorem from the problem catalogue. In either case we require all twenty-three
-signs and $\Tzero$ for the same space. Lean checks the original mathematical
+named spaces. In \HomeoDirectCount\ more cases a single existence theorem
+supplies the space. Another \HomeoNestedCount\ use such spaces as ingredients
+in further constructions. Each occurrence of a problem number denotes a
+witness to the corresponding theorem. Only properties of that witness
+proved together can be used in the construction. In all three cases we
+require all twenty-three signs and $\Tzero$ for the same resulting space. Lean checks the original mathematical
 claims. The projection, deductions from those claims and counts are computed
 separately.

@@ -81,9 +81,19 @@ def test_overlapping_conditional_recipes_are_displayed_and_counted_once(tmp_path
     assert len(built.site.studies['toy'].sparse_conditionals['001']) == 2
 
 
-def test_one_sided_conditional_refutation_is_a_known_result(tmp_path, monkeypatch):
+@pytest.mark.parametrize('ambient', [False, True])
+def test_one_sided_conditional_refutation_is_a_known_result(tmp_path, monkeypatch, ambient):
     root, _, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
     add_conditional_refutation(root)
+    if ambient:
+        from study_fixtures import secondary, set_slice
+        secondary(root, 'epsilon', 'Toy.Epsilon X')
+        for sid in ('s001', 's110'):
+            (root / f'spaces/{sid}/epsilon.md').write_text(
+                '---\nvalue: true\nstatus: lean\nlean: Toy.epsilon\n---\nEpsilon holds.\n')
+        set_slice(root, 'sparse:\n', 'ambient: [epsilon]\nsparse:\n')
+        theorem = root / 'theorems/conditional-beta.md'
+        theorem.write_text(theorem.read_text().replace('[~alpha]', '[epsilon, ~alpha]'))
     refresh_bundle(root, tmp_path)
     site = build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False).site
     summary = site.study_summary('toy')
@@ -93,7 +103,10 @@ def test_one_sided_conditional_refutation_is_a_known_result(tmp_path, monkeypatc
     assert summary['checked_resolved'] == 3
     assert summary['without_checked_resolution'] == 3
     assert summary['realised'] == {'min': 1, 'max': 6}
-    answer = site.decide_model('toy', '../')['answers']['000']
+    answers = site.decide_model('toy', '../')['answers']
+    assert answers['001']['kind'] == 'independent'
+    assert 'conditional-beta.html' in answers['001']['html']
+    answer = answers['000']
     assert answer['kind'] == 'conditional-refuted'
     assert 'impossible assuming' in answer['html']
     assert 'conditional-beta.html' in answer['html']

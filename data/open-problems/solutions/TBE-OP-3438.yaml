@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3438
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.not_sOne_gamma_additive"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH both summands admit single selection from open γ-covers to ω-covers
+  by applying finite Borel ω-selection to tail intersections. Their union
+  fails even finite selection. This gives only the negative consistency
+  direction.
