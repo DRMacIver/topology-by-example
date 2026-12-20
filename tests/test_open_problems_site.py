@@ -247,13 +247,18 @@ def test_real_catalogue_and_solutions_load():
             and not cat.by_id[pid].is_model_question}
     assert half == {p.id for p in cat.problems if p.is_half_solved}
     # Four of the five questions reopened on 2026-12-14 now have ZFC answers.
-    # Their original consistency awards stay on the record.
+    # The fifth merged into the Boolean group question. All five retain their
+    # original consistency awards.
     for pid in ("TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269"):
         assert {"consistent_not", "disproved"} <= sides_by_problem[pid]
         assert cat.by_id[pid].is_solved
     assert {"consistent", "proved"} <= sides_by_problem["TBE-OP-0297"]
     assert cat.by_id["TBE-OP-0297"].is_solved
-    assert "TBE-OP-0555" in half
+    assert sides_by_problem["TBE-OP-0555"] == {"consistent", "equivalent"}
+    merged = cat.by_id["TBE-OP-0555"]
+    assert merged.is_merged
+    assert merged.solution.equivalent_to == "TBE-OP-0324"
+    assert "TBE-OP-0324" in half
     assert cat.solved_count == len(solved_ids - half)
     assert cat.open_count == cat.total - cat.solved_count
     assert sum(r.solved for r in cat.contributor_leaderboard()) == cat.solved_count
