@@ -337,12 +337,36 @@ reproduces a Python reference implementation exactly, which stays in the package
 a module flag, and is what the tests compare the kernel with:
 
 - **Derivation propagation** (`content._combine`, flag `content.NATIVE_PROPAGATION`;
-  reference `_unit_propagate` and `_preferred_derivations`). Each `_combine_cache` entry numbers
-  its clauses once into a `_query.ClauseSet` (picklable, for spawned render workers); a call
-  passes the facts and gets back each derived value's status and clause in unit-propagation order,
-  from which Python builds the `Derivation`s of the row. `tests/test_native_propagation.py`
-  compares the two on random clause sets made to tie often, on the toy content and (integration)
-  on every row of the real content.
+  reference `_implication_ground_with_est`, `_transfer_ground_with_est`, `_unit_propagate` and
+  `_preferred_derivations`). `_query.TheoryTable` holds the theorems numbered once.
+  `TheoryTable.ground(operator, argument roles, number of roles, induced)` numbers, for one kind
+  of subject, every clause there can be (`_query.Grounding`, about 20,000 clauses for the real
+  content, 3 ms to make): the clauses of a theorem that applies to every such subject are there
+  always, and those of a theorem with axioms or side conditions, or of an induced implication
+  that lists spaces, are *conditional*, absent unless a row says otherwise.
+  `TheoryTable.present(grounding, axioms, established conditions, subject)` gives the conditional
+  clauses that apply to a subject with their statuses (`_query.Present`, microseconds), and
+  `Grounding.row(..., present=...)` derives a row: the clauses that are absent never take part,
+  so the row is that of the clauses of the reference, in the same order. `_combine` keeps the
+  groundings by kind and, in each, the `Present`s by axioms, established conditions and excluded
+  characterisations. (Before 2026-12-20 a grounding was made for each such combination: the real
+  build asked for 646, of 448 distinct ones that a cache of 64 kept dropping; it now makes 57.)
+  A propagation walks the occurrences of every key that gets a value, which is most of its time:
+  they are kept apart by value (`ClauseSet.occ`), so the clauses the value satisfies are marked
+  and the others counted down with nothing to decide per occurrence. `_query.ClauseSet`
+  (picklable) is the same kernel over clauses numbered by the caller. `tests/test_native_propagation.py`
+  compares kernel and reference on random clause sets made to tie often, on the toy content and
+  (integration) on every row of the real content.
+- **π-Base's deductions** (`PiBase.deduce`, `PiBase.refute`, flag `pibase.NATIVE_PROVER`;
+  reference `pibase.Prover`). `_query.PiProver` (`tbe_kernels::piprover`) holds the theorems of a
+  snapshot with their formulas numbered (`pibase._NativeProver`, made again when the snapshot's
+  prover index is) and applies them as the reference does: the same queue order, forwards and
+  by contraposition, the same supports, the same first contradiction; Python makes the
+  `Deduction` from the steps. The 227 deductions of the grid take 0.07 s instead of 0.42 s.
+  Theorems that share an id go to the reference (its queue takes them for one). The module-level
+  `pibase.deduce`/`refute`, over any list of theorems, are the reference.
+  `tests/test_native_pibase.py` compares the two on random theories and (integration) on the
+  real snapshot.
 - **Cardinal-function deduction** (`cardinals.deduce`, flag `cardinals.NATIVE_CARDINALS`; reference
   `cardinals.deduce_reference`, that is `Order.add` and the fixed point `_close`). Python turns the
   premises into edges (`_premise_edges`, shared by both) and `_query.CardinalCalculus`

@@ -966,21 +966,46 @@ def load_library(lean_dir: Path, repo_root: Path, *,
             raise ValueError("registered certificate modules have no Lean library")
         return out
     jobs: list[tuple[Path, str, str, Collection[str] | None]] = []
-    for path in sorted(root.rglob("*.lean")):
-        rel = path.relative_to(lean_dir)
-        if rel.parts[1:3] == ("Generated", "Recipes"):
-            continue  # Local build inputs generated only for full certificate replay.
-        if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
-            continue
-        name = ".".join(rel.with_suffix("").parts)
+    repo_resolved = repo_root.resolve()
+
+    def repo_relative(path: Path, resolved: Path) -> str:
         try:
-            repo_rel = path.resolve().relative_to(repo_root.resolve()).as_posix()
+            return resolved.relative_to(repo_resolved).as_posix()
         except ValueError:
-            repo_rel = path.as_posix()
-        registered = rel.as_posix() in certificates
+            return path.as_posix()
+
+    # (thousands of files in a few directories: a file that is not a symbolic link is resolved
+    # by its directory, which is resolved once, and the paths are compared as their parts)
+    directories: dict[Path, tuple[Path, str | None]] = {}
+    skip = len(lean_dir.parts)
+    for path in sorted(root.rglob("*.lean")):
+        parts = path.parts[skip:]
+        if parts[1:3] == ("Generated", "Recipes"):
+            continue  # Local build inputs generated only for full certificate replay.
+        if ".lake" in parts or (len(parts) > 2 and parts[1] in HOLDING_DIRS):
+            continue
+        rel = "/".join(parts)
+        name = ".".join((*parts[:-1], PurePosixPath(parts[-1]).stem))
+        if path.is_symlink():
+            repo_rel = repo_relative(path, path.resolve())
+        else:
+            parent = path.parent
+            known = directories.get(parent)
+            if known is None:
+                resolved = parent.resolve()
+                try:
+                    inside = resolved.relative_to(repo_resolved).as_posix()
+                except ValueError:
+                    inside = None
+                known = directories[parent] = (resolved, inside)
+            if known[1] is None:
+                repo_rel = path.as_posix()
+            else:
+                repo_rel = path.name if known[1] == "." else f"{known[1]}/{path.name}"
+        registered = rel in certificates
         if registered:
-            found.add(rel.as_posix())
-        jobs.append((path, name, repo_rel, certificates[rel.as_posix()] if registered else None))
+            found.add(rel)
+        jobs.append((path, name, repo_rel, certificates[rel] if registered else None))
     if not isinstance(parse_cache, Path):
         out = [_load_module(job) for job in jobs]
     else:

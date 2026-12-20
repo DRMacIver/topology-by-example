@@ -32,6 +32,11 @@ import yaml
 from .records import compact
 from .yaml_load import safe_load_yaml
 
+try:  # the compiled kernels, where the extension is built
+    from . import _query
+except ImportError:  # pragma: no cover
+    _query = None  # type: ignore[assignment]
+
 PROPERTIES_FILE = "properties.yaml"
 SPACES_FILE = "spaces.yaml"
 THEOREMS_FILE = "theorems.yaml"
@@ -287,6 +292,8 @@ class PiBase:
     _prover_index: tuple[int, list[PiTheorem], dict[str, list[PiTheorem]]] | None = field(default=None, init=False, repr=False, compare=False)
     #: what the provers of this snapshot's theorems share (``Prover.parts``)
     _prover_parts: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: the Rust prover of the theorems of ``_prover_index`` (:class:`_NativeProver`)
+    _native_prover: Any = field(default=None, init=False, repr=False, compare=False)
 
     def asserted(self, space: str) -> dict[str, bool]:
         """The asserted traits of ``space``: property uid -> value."""
@@ -311,19 +318,26 @@ class PiBase:
     def theorem_list(self) -> list[PiTheorem]:
         return list(self._get_prover_index()[0])
 
+    def _deduce(self, given: Mapping[str, bool]) -> Deduction:
+        """Everything the theorems derive from ``given``, or the first contradiction."""
+        theorems, by_property = self._get_prover_index()
+        if NATIVE_PROVER:
+            native = self._native_prover
+            if native is None or native.theorems is not theorems:
+                native = self._native_prover = _NativeProver(theorems)
+            if native.kernel is not None:
+                return native.run(given)
+        return Prover(theorems, given, by_property=by_property, parts=self._prover_parts).run()
+
     def deduce(self, space: str) -> Deduction:
         """Deduce every trait of ``space`` (cached)."""
         if space not in self._deductions:
-            theorems, by_property = self._get_prover_index()
-            self._deductions[space] = Prover(theorems, self.asserted(space), by_property=by_property,
-                                             parts=self._prover_parts).run()
+            self._deductions[space] = self._deduce(self.asserted(space))
         return self._deductions[space]
 
     def refute(self, literals: Mapping[str, bool]) -> Proof | None:
         """If the theorems refute the conjunction ``literals``, the proof; else None."""
-        theorems, by_property = self._get_prover_index()
-        return Prover(theorems, literals, by_property=by_property,
-                      parts=self._prover_parts).run().contradiction_proof()
+        return self._deduce(literals).contradiction_proof()
 
 
 # ---------------------------------------------------------------------------
@@ -746,6 +760,55 @@ class Prover:
             if unknown is None:
                 raise _Contradicted(Contradiction(uid, tuple(dict.fromkeys(support + false_props))))
             self._force(uid, unknown, support + false_props)
+
+
+#: Whether :meth:`PiBase.deduce` and :meth:`PiBase.refute` run the Rust kernel
+#: (``_query.PiProver``) rather than :class:`Prover`, its reference implementation. The two give
+#: the same deductions (``tests/test_native_pibase.py``).
+NATIVE_PROVER = hasattr(_query, "PiProver")
+
+
+class _NativeProver:
+    """The theorems numbered for the Rust kernel, which derives what :class:`Prover` does: the
+    same values and derivations in the same order, and the same contradiction."""
+
+    def __init__(self, theorems: list[PiTheorem]):
+        self.theorems = theorems
+        self.uids = [t.uid for t in theorems]
+        self.index: dict[str, int] = {}
+        self.names: list[str] = []
+        #: (None where two theorems have one id: the reference takes them for one in its queue)
+        self.kernel = (_query.PiProver([(self._formula(t.when), self._formula(t.then)) for t in theorems])
+                       if len(set(self.uids)) == len(self.uids) else None)
+
+    def __reduce__(self) -> tuple:
+        return type(self), (self.theorems,)  # (the kernel is in Rust's memory: made again)
+
+    def _number(self, prop: str) -> int:
+        k = self.index.get(prop)
+        if k is None:
+            k = self.index[prop] = len(self.names)
+            self.names.append(prop)
+        return k
+
+    def _formula(self, f: Formula) -> tuple:
+        if isinstance(f, Atom):
+            return (self._number(f.property), bool(f.value))
+        return ("and" if isinstance(f, And) else "or", [self._formula(s) for s in f.subs])
+
+    def run(self, given: Mapping[str, bool]) -> Deduction:
+        derived, contradiction = self.kernel.run([(self._number(p), bool(v)) for p, v in given.items()])
+        names, uids = self.names, self.uids
+        values = dict(given)
+        derivations = {p: Derivation(p, v, None) for p, v in given.items()}
+        for k, value, t, support in derived:
+            p = names[k]
+            values[p] = value
+            derivations[p] = Derivation(p, value, uids[t], tuple([names[q] for q in support]))
+        if contradiction is None:
+            return Deduction(values, derivations)
+        t, props = contradiction
+        return Deduction(values, derivations, Contradiction(uids[t], tuple([names[q] for q in props])))
 
 
 def deduce(theorems: Iterable[PiTheorem], given: Mapping[str, bool]) -> Deduction:

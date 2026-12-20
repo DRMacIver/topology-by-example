@@ -205,16 +205,23 @@ rendering process (`_memo`). A helper may be given
 
 A content of `VALIDATE_ASIDE_MIN_SPACES` spaces or more is validated in a forked process while
 the model is computed (`_validate_aside`); a failure of either reports the validation problems
-first, as before.
+first, as before. `build_site` tells the model so (`Site(..., validated=True)`): the model then
+leaves to the validation what that checks of the same content, namely the certificate of each
+sparse study (`sparse_studies.proof_problems`: freshness, selections and the SAT projection of
+the candidates), which was otherwise run twice. A `Site` made without it checks them itself.
 
 **Forked parts of the model.** In the same builds (`Site(..., aside=True)`) the model computes its
 independent parts in forked processes (`_aside`: fork, pickle the result back; a part whose
 process fails is computed in the parent, which then fails with its error): every study's
 combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets), the cardinal tables,
 and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
-with `adopt_derived_cases`), while the parent derives the rows in ZFC and then loads the Lean
-library (the `meanwhile` of `_compute`: work the other processes do not read). A part may be moved
-to a process only if nothing computed before it joins reads what it sets. A build given `jobs=1`
+with `adopt_derived_cases`), while the parent loads the Lean library (the `meanwhile` of
+`_compute`: work the other processes do not read). The rows in ZFC of every space are derived
+before any of these processes starts (`build_site`, before it forks the validation; `_compute`
+for a `Site` made otherwise): validation, the studies, the cardinal tables and the cases all read
+them, and each process derived them again when the parent derived them meanwhile (four copies of
+about a second each). A part may be moved to a process only if nothing computed before it joins
+reads what it sets; what several parts read is computed before the first is started. A build given `jobs=1`
 computes everything in order in one process. Processes are forked when no other thread runs
 (`parallel.start_method`), or, with `TBX_SITE_FORK=1`, whatever threads run: a part of the model
 lives a few seconds and writes only to its pipe, a rendering worker renders its pages one by one
@@ -246,6 +253,19 @@ the same unless the change is meant.
 (`_query.check_links`; the Python loop of `_check_site` is its reference and still words every
 problem it reports). `tests/test_site_scan.py` compares each with its reference on random inputs.
 
+**The model's CPU time** (measured 2026-12-20, real content, `time.process_time` of the parent
+plus `RUSAGE_CHILDREN`; the machine was shared, so read them to half a second): a build in one
+process, validation and model, 12.7 s (15.3 s before the changes of that day); a build with
+processes aside 15.9 s over the parent (5.4 s) and its seven children (26 s before, of which the
+rows in ZFC derived five times, 646 groundings of the theory and the sparse certificates checked
+twice were about 9 s). What is left is mostly the rows of the studies' examples (about 7,000
+expression rows, 0.35 ms each in the kernel: 0.25 ms of propagation over some 100,000 literal
+occurrences, twice, and 0.1 ms making the row's 270 derivations), then the grid and facts, the
+citations, the Lean library (a second, most of it unpickling the parsed modules and hashing the
+sources) and the open-problems catalogue (7,000 solution files). Profile with `cProfile` around
+`Site(...)` with `aside=False`; with `aside=True` wrap `build._aside` to profile each child (a
+profiler active in the parent makes the children fail).
+
 **Where the time goes.** `TBX_SITE_TIMING=1` prints the seconds each phase of a build takes
 (load, model, render, write, check). On four cores a cold build of the real site takes about a
 minute (measured 2026-12-19: load 5 s, model 21 s, render 31 s, check 2 s); making the views of
@@ -261,10 +281,13 @@ each spawned render worker holds a copy. What keeps it there:
 - *Rows of expressions are not kept.* `Content._rows` is a `RowCache`: rows of spaces stay, rows
   of expressions (one per example of every study) are trimmed after each study is computed and
   capped at `EXPRESSION_ROWS_KEPT` afterwards. Rendering derives again the few it shows.
-- *Grounded clauses are pooled.* The entries of `Content._combine_cache` differ in a few clauses
-  only, so they share their clauses through `Content._combine_pool`. Each entry also holds the
-  clauses numbered for the Rust propagation kernel (`_query.ClauseSet`, in Rust's memory; see
-  "Rust kernels" in `docs/agents/tools.md`).
+- *Grounded clauses are shared.* The Rust propagation kernel grounds the theory once for each
+  kind of subject (an operator with the roles of its arguments: a few dozen `_query.Grounding`s,
+  a few megabytes each in Rust's memory, at most `content._GROUNDINGS_KEPT`), and what the
+  axioms, the side conditions and the subject change is a short list of the conditional clauses
+  that apply (`_query.Present`); see "Rust kernels" in `docs/agents/tools.md`. The reference
+  implementation's entries of `Content._combine_cache` differ in a few clauses only, so they
+  share their clauses through `Content._combine_pool`.
 - *Lean sources are read again, not held.* A module read from a file keeps its path and SHA-256,
   not its bytes; the download of a certificate module is copied from the file, which must still
   have that digest (`Module.raw_bytes`). After the site is computed each ordinary module releases

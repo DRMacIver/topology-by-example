@@ -12,6 +12,7 @@ import collections
 import functools
 import json
 import math
+import os
 import random
 import re
 from dataclasses import dataclass, field, replace
@@ -891,7 +892,12 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     if not path.is_dir():
         raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
-    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+    # (thousands of files: one directory scan says which are files, and names sort as paths do)
+    with os.scandir(path) as entries:
+        names = sorted(e.name for e in entries
+                       if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    for name in names:
+        f = path / name
         raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         if raw is None:
             raise ValueError(f"{f}: empty solution file")
@@ -945,7 +951,12 @@ def load_bonuses(path: Path | None) -> list[BonusEvent]:
     if path is None or not path.is_dir():
         return []
     out = []
-    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+    # (thousands of files: one directory scan says which are files, and names sort as paths do)
+    with os.scandir(path) as entries:
+        names = sorted(e.name for e in entries
+                       if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    for name in names:
+        f = path / name
         raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         out.append(parse_bonus(raw, source=str(f), expected_id=f.stem))
     return out

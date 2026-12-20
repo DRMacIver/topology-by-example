@@ -3164,26 +3164,35 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         groundings = c._combine_cache.get("groundings")
         if groundings is None:
             groundings = c._combine_cache["groundings"] = {}
-        entry = groundings.pop(cache_key, None)
+        # one grounding serves every subject of a kind (operator, roles of the arguments); what
+        # the axioms, the side conditions and the subject change is which of its conditional
+        # clauses are there (``present``)
+        kind = cache_key[:2] + (operator, cache_key[4], induced)
+        entry = groundings.pop(kind, None)
         if entry is None:
             if len(groundings) >= _GROUNDINGS_KEPT:
                 del groundings[next(iter(groundings))]  # the least recently used
             table, prop_index = _theory_table(c, induced)
             roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
             role_index = {r: i for i, r in enumerate(roles)}
+            grounding = table.ground(operator, [role_index[r] for r in arg_roles], len(roles), induced)
+            entry = (grounding, roles, role_index, prop_index, table, {})
+        groundings[kind] = entry
+        grounding, roles, role_index, prop_index, table, presents = entry
+        present_key = (axioms, est_r_key, est_args_key, excluded)
+        present = presents.get(present_key)
+        if present is None:
             established = [
                 None if (est := est_by_role.get(r)) is None else {cid: STATUS_RANK[st] for cid, st in est.items()}
                 for r in roles
             ]
-            grounding = table.ground(list(axioms), operator, [role_index[r] for r in arg_roles], established,
-                                     induced, _COPY_SUFFIX_RE.sub("", subject))
-            entry = (grounding, roles, role_index, prop_index)
-        groundings[cache_key] = entry
+            present = presents[present_key] = table.present(grounding, list(axioms), established,
+                                                            _COPY_SUFFIX_RE.sub("", subject))
         arg_rows = None
         if rows_apart and args:
-            role_index = entry[2]
             arg_rows = list({tag: (role_index[tag], a.derivations) for a, tag in zip(args, arg_roles)}.values())
-        return _combine_native(subject, facts, subj_of, *entry, arg_rows=arg_rows)
+        return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
+                               arg_rows=arg_rows)
     cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
@@ -3247,7 +3256,8 @@ def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozen
 
 
 #: how many grounded theories :func:`_combine` keeps (each is a few megabytes, and grounding one
-#: takes milliseconds; a build asks for hundreds, mostly in runs of the same one)
+#: takes milliseconds): one for each kind of subject, an operator with the roles of its
+#: arguments, of which a content has a few dozen
 _GROUNDINGS_KEPT = 64
 
 
@@ -3299,13 +3309,16 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
                 for x in clauses
             ])
             entry[2] = clauses
+            if (groundings := c._combine_cache.get("groundings")) is not None:
+                groundings.clear()  # (they are of the table as it was)
     return table, prop_index
 
 
 def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], subj_of: Mapping[str, str],
                     grounding: Any, roles: tuple[str, ...], role_index: Mapping[str, int],
-                    prop_index: Mapping[str, int], arg_rows: list | None = None) -> Row:
+                    prop_index: Mapping[str, int], present: Any = None, arg_rows: list | None = None) -> Row:
     """The row :func:`_combine` derives, by the Rust kernel (same values, derivations and order).
+    ``present`` says which of the grounding's conditional clauses apply (``TheoryTable.present``).
     ``arg_rows`` holds the arguments' rows, as (index of the role, derivations), where ``facts``
     leaves them out."""
     fact_roles: list[int] = []
@@ -3328,7 +3341,7 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
     derived, violations = grounding.row([subj_of[r] for r in roles], fact_roles, fact_props, fact_vals,
                                         fact_status, Derivation, STATUSES, _DERIVATION_FIELDS,
                                         arg_rows, prop_index if arg_rows else None,
-                                        STATUS_RANK if arg_rows else None)
+                                        STATUS_RANK if arg_rows else None, present)
     derivations.update(derived)
     problems: list[str] = []
     for tid, lits in violations:
@@ -4042,7 +4055,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                                         f"theorems: {msg}")
 
     # slices
-    sparse_digest = None  # input_digest(c), for every sparse study
+    sparse_digest = sparse_laws = None  # input_digest(c) and its projection laws, for every sparse study
     for slid, s in c.slices.items():
         where = rel(s.path)
         for pid in s.ambient:
@@ -4061,10 +4074,14 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         if s.sparse is not None:
-            from .sparse_studies import input_digest, proof_problems
+            from .sparse_studies import input_digest, projection_laws, proof_problems
             if sparse_digest is None:
                 sparse_digest = input_digest(c)
-            problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest)]
+                try:
+                    sparse_laws = list(projection_laws(c))
+                except (ValueError, IndexError, KeyError, TypeError):
+                    sparse_laws = None  # each study then reports what is wrong with them
+            problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest, laws=sparse_laws)]
             for entry in s.sparse.conditional_recipes:
                 _axiom_refs(c, entry.axioms, where, problems)
                 if not consistency_covered(c, entry.axioms):

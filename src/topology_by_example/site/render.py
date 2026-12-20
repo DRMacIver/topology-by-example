@@ -20,9 +20,11 @@ unterminated math span or a formula that fails the lint.
 
 from __future__ import annotations
 
+import functools
 import os
 import posixpath
 import re
+import stat
 from pathlib import Path
 from typing import Callable, Iterable
 from xml.etree import ElementTree as ET
@@ -367,6 +369,23 @@ _INLINE_LINK_RE = re.compile(
 _URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 
+@functools.lru_cache(maxsize=4096)
+def _resolved_directory(directory: str) -> Path:
+    return Path(directory).resolve()
+
+
+def _resolved_parent(path: Path) -> Path:
+    """``path.resolve().parent``. A build asks it of every body with a link, tens of thousands
+    of files in a few hundred directories: where the file is not itself a symbolic link, its
+    directory is resolved (once) instead."""
+    try:
+        if not stat.S_ISLNK(os.lstat(path).st_mode):
+            return _resolved_directory(str(path.parent))
+    except OSError:
+        pass
+    return path.resolve().parent
+
+
 class Renderer:
     """Renders content bodies for pages.
 
@@ -467,7 +486,7 @@ class Renderer:
         if "](" not in text and "]:" not in text:
             return []
         where = str(source_file)
-        base = source_file.resolve().parent
+        base = _resolved_parent(source_file)
         root = Path(self.content_root)
 
         def relative(href: str) -> str | None:

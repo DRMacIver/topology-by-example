@@ -1,17 +1,26 @@
 //! The theorems of a content, numbered once, and their grounding for one kind of subject.
 //!
-//! This is the part of `content._combine` that used to run in Python for every new combination
-//! of axioms, operator, argument roles and established side conditions: choosing the theorems
-//! that apply (`Content.implications`, `induced_implications`, `Content.transfers`), turning them
-//! into ground clauses (`_implication_ground_with_est`, `_transfer_ground_with_est`) and numbering
-//! those for [`crate::propagate::ClauseSet`]. The clauses come out in the same order as there:
-//! the implications in content order, the induced implications, then the operator's transfer
-//! theorems.
+//! This is the part of `content._combine` that the Python reference does for every new
+//! combination of axioms, operator, argument roles and established side conditions: choosing the
+//! theorems that apply (`Content.implications`, `induced_implications`, `Content.transfers`),
+//! turning them into ground clauses (`_implication_ground_with_est`,
+//! `_transfer_ground_with_est`) and numbering those for [`crate::propagate::ClauseSet`].
+//!
+//! Here it is done in two steps, because those combinations are many (hundreds in a build) and
+//! differ in a few clauses of some twenty thousand. [`Theory::ground`] numbers, once for each
+//! kind of subject (an operator and the roles of its arguments), every clause there can be, in
+//! the reference's order: the implications in content order, the induced implications, then the
+//! operator's transfer theorems. The clauses of a theorem with axioms or side conditions, and of
+//! an induced implication that lists spaces, are *conditional*: absent unless a propagation is
+//! told they are there. [`Theory::present`] says, for the axioms in force, the side conditions
+//! established and the subject, which of them are there and with which statuses; the propagation
+//! ([`ClauseSet::propagate_with`]) then gives what the reference's clauses give, since an absent
+//! clause takes no part and the others keep their order.
 //!
 //! Statuses are ranks as in [`crate::propagate`]; a negative rank is a status outside the known
 //! ones.
 
-use crate::propagate::ClauseSet;
+use crate::propagate::{ClauseSet, ABSENT};
 use rustc_hash::FxHashMap;
 
 /// An implication: a clause about one space, with its side conditions.
@@ -66,22 +75,30 @@ pub struct Theory {
     pub implications: Vec<Implication>,
     pub induced: Vec<Implication>,
     pub transfers: Vec<Transfer>,
+    /// changed whenever the theorems are (a [`Grounding`] indexes them)
+    pub generation: u64,
 }
 
-/// What [`Theory::ground`] is asked for.
+/// What [`Theory::ground`] is asked for: the kind of subject, as far as it decides which
+/// clauses there can be and what they are about.
 pub struct GroundRequest<'a> {
-    /// the axiom literals in force (already closed under axiom implications)
-    pub axioms: &'a [String],
     pub operator: Option<&'a str>,
     /// per argument: the index of its role in `roles` (role 0 is the result)
     pub arg_roles: &'a [u32],
     /// how many roles there are (the result and the distinct arguments)
     pub n_roles: usize,
+    /// whether the induced implications apply
+    pub induced: bool,
+}
+
+/// What [`Theory::present`] is asked for: what decides which of a grounding's conditional
+/// clauses apply to a subject, and with which statuses.
+pub struct PresentRequest<'a> {
+    /// the axiom literals in force (already closed under axiom implications)
+    pub axioms: &'a [String],
     /// per role: the side conditions established for its subject, with status ranks; `None` if
     /// the role has none to consult (an argument when there is no operator)
     pub established: &'a [Option<FxHashMap<String, i8>>],
-    /// whether the induced implications apply
-    pub induced: bool,
     /// the subject, when it is a space id: induced implications listing it are left out
     pub base: Option<&'a str>,
 }
@@ -93,7 +110,23 @@ pub struct GroundClause {
     pub lits: Vec<(u32, u32, bool)>,
 }
 
-/// The clauses of one kind of subject, numbered for propagation.
+/// Where a conditional clause comes from.
+#[derive(Clone, Copy, Debug)]
+pub enum Source {
+    /// an implication (index into [`Theory::implications`])
+    Implication(u32),
+    /// an induced implication (index into [`Theory::induced`])
+    Induced(u32),
+    /// a clause of a transfer theorem (index into [`Theory::transfers`]) and whether the clause
+    /// needs the theorem's side conditions
+    Transfer(u32, bool),
+}
+
+/// The clauses of one kind of subject, numbered for propagation. Those of a theorem that
+/// applies to every such subject with the same status are there always; the others (of a
+/// theorem with axioms or side conditions, of an induced implication that lists spaces) are
+/// `conditional`: absent ([`crate::propagate::ABSENT`]) unless a propagation is told otherwise
+/// ([`Theory::present`], [`ClauseSet::propagate_with`]).
 #[derive(Clone, Debug)]
 pub struct Grounding {
     pub clause_set: ClauseSet,
@@ -103,6 +136,13 @@ pub struct Grounding {
     /// per `role * n_props + property`: its key, or `u32::MAX`
     pub key_of: Vec<u32>,
     pub n_props: usize,
+    /// the conditional clauses, in clause order, with their sources (`u32::MAX` for one that is
+    /// never there: its theorem's status is still checked where it would apply)
+    pub conditional: Vec<(u32, Source)>,
+    /// per argument: the index of its role
+    pub arg_roles: Vec<u32>,
+    /// [`Theory::generation`] when the grounding was made
+    pub generation: u64,
 }
 
 /// A status rank outside the known statuses was needed to weaken a clause's status.
@@ -150,8 +190,9 @@ impl Theory {
         Ok(Some(weakest.map_or(t.status, |w| w.min(t.status))))
     }
 
-    /// The clauses that apply, numbered.
-    pub fn ground(&self, req: &GroundRequest<'_>) -> Result<Grounding, UnknownTheoremStatus> {
+    /// The clauses there can be for such a subject, numbered: the implications in content
+    /// order, the induced implications, then the operator's transfer theorems.
+    pub fn ground(&self, req: &GroundRequest<'_>) -> Grounding {
         let n_props = self.n_props;
         let mut key_of = vec![u32::MAX; req.n_roles * n_props];
         let mut keys: Vec<(u32, u32)> = Vec::new();
@@ -162,8 +203,14 @@ impl Theory {
         let mut clause_tid_rank: Vec<u32> = Vec::new();
         let mut clause_deferred: Vec<bool> = Vec::new();
         let mut clauses: Vec<GroundClause> = Vec::new();
+        let mut conditional: Vec<(u32, Source)> = Vec::new();
 
-        let mut push = |tid: u32, status: i8, lits: Vec<(u32, u32, bool)>| {
+        let mut push = |tid: u32, status: i8, lits: Option<Vec<(u32, u32, bool)>>, source: Option<Source>| {
+            let Some(lits) = lits else {
+                // a clause that is never there, but whose theorem is still looked at
+                conditional.push((u32::MAX, source.expect("only a conditional clause is left out")));
+                return;
+            };
             for &(role, prop, value) in &lits {
                 let at = role as usize * n_props + prop as usize;
                 let mut k = key_of[at];
@@ -176,92 +223,57 @@ impl Theory {
                 lit_val.push(value);
             }
             clause_start.push(lit_key.len() as u32);
-            clause_status.push(status);
+            if let Some(source) = source {
+                conditional.push((clauses.len() as u32, source));
+            }
+            clause_status.push(if source.is_some() { ABSENT } else { status });
             clause_tid_rank.push(self.tid_rank[tid as usize]);
             clause_deferred.push(self.tid_deferred[tid as usize]);
             clauses.push(GroundClause { tid, lits });
         };
 
-        let empty = FxHashMap::default();
-        let est_r = req.established.first().and_then(|e| e.as_ref()).unwrap_or(&empty);
         let induced: &[Implication] = if req.induced { &self.induced } else { &[] };
-        for (t, is_induced) in self
+        for (i, t, is_induced) in self
             .implications
             .iter()
-            .map(|t| (t, false))
-            .chain(induced.iter().map(|t| (t, true)))
+            .enumerate()
+            .map(|(i, t)| (i, t, false))
+            .chain(induced.iter().enumerate().map(|(i, t)| (i, t, true)))
         {
-            if !subset(&t.axioms, req.axioms) {
-                continue;
-            }
-            if is_induced {
-                if let Some(base) = req.base {
-                    if t.spaces.iter().any(|s| s == base) {
-                        continue;
-                    }
-                }
-            }
-            if let Some(status) = self.implication_status(t, est_r)? {
-                push(t.tid, status, t.lits.iter().map(|&(p, v)| (0, p, v)).collect());
-            }
+            // (a theorem of unknown status is an error where it applies: see `present`)
+            let always = t.axioms.is_empty()
+                && t.conditions.is_empty()
+                && t.status >= 0
+                && !(is_induced && !t.spaces.is_empty());
+            let source = if always {
+                None
+            } else if is_induced {
+                Some(Source::Induced(i as u32))
+            } else {
+                Some(Source::Implication(i as u32))
+            };
+            push(t.tid, t.status, Some(t.lits.iter().map(|&(p, v)| (0, p, v)).collect()), source);
         }
         if let Some(op) = req.operator {
-            for t in &self.transfers {
-                if t.operator != op || !subset(&t.axioms, req.axioms) {
+            for (i, t) in self.transfers.iter().enumerate() {
+                if t.operator != op {
                     continue;
                 }
-                // the weakest status of the theorem's side conditions, if all are established
-                let mut cs: Option<i8> = Some(i8::MAX);
-                for (role, cid) in &t.conditions {
-                    let role_idx = match role.as_deref() {
-                        Some("result") => Some(0u32),
-                        Some(r) => r
-                            .strip_prefix("arg")
-                            .and_then(|k| k.parse::<usize>().ok())
-                            .and_then(|k| k.checked_sub(1))
-                            .and_then(|k| req.arg_roles.get(k).copied()),
-                        None => None,
-                    };
-                    let st = role_idx
-                        .and_then(|r| req.established.get(r as usize))
-                        .and_then(|e| e.as_ref())
-                        .and_then(|e| e.get(cid).copied());
-                    match (st, cs) {
-                        (Some(st), Some(w)) => cs = Some(w.min(st)),
-                        _ => {
-                            cs = None;
-                            break;
-                        }
+                for cl in &t.clauses {
+                    let source = (cl.needs_conditions || !t.axioms.is_empty())
+                        .then_some(Source::Transfer(i as u32, cl.needs_conditions));
+                    // a clause naming an argument the construction does not have is left out
+                    let lits: Option<Vec<_>> = cl
+                        .lits
+                        .iter()
+                        .map(|&(role, prop, value)| match role {
+                            0 => Some((0, prop, value)),
+                            _ => req.arg_roles.get(role as usize - 1).map(|&r| (r, prop, value)),
+                        })
+                        .collect();
+                    if lits.is_some() || cl.needs_conditions {
+                        push(t.tid, t.status, lits, source);
                     }
-                }
-                'clause: for cl in &t.clauses {
-                    let status = if !cl.needs_conditions {
-                        t.status
-                    } else {
-                        match cs {
-                            None => continue,
-                            Some(w) => {
-                                if t.status < 0 {
-                                    return Err(UnknownTheoremStatus(
-                                        self.tids[t.tid as usize].clone(),
-                                    ));
-                                }
-                                w.min(t.status)
-                            }
-                        }
-                    };
-                    let mut lits = Vec::with_capacity(cl.lits.len());
-                    for &(role, prop, value) in &cl.lits {
-                        if role == 0 {
-                            lits.push((0, prop, value));
-                        } else {
-                            match req.arg_roles.get(role as usize - 1) {
-                                Some(&r) => lits.push((r, prop, value)),
-                                None => continue 'clause,
-                            }
-                        }
-                    }
-                    push(t.tid, status, lits);
                 }
             }
         }
@@ -280,13 +292,106 @@ impl Theory {
             self.has_deferred,
         )
         .expect("the clauses are numbered consistently");
-        Ok(Grounding {
+        Grounding {
             clause_set,
             clauses,
             keys,
             key_of,
             n_props,
-        })
+            conditional,
+            arg_roles: req.arg_roles.to_vec(),
+            generation: self.generation,
+        }
+    }
+
+    /// The conditional clauses of `g` (a grounding of this theory as it is now) that apply to a
+    /// subject, with their statuses, in clause order: what [`ClauseSet::propagate_with`] takes.
+    pub fn present(
+        &self,
+        g: &Grounding,
+        req: &PresentRequest<'_>,
+    ) -> Result<Vec<(u32, i8)>, UnknownTheoremStatus> {
+        assert_eq!(g.generation, self.generation, "the grounding is of another theory");
+        let empty = FxHashMap::default();
+        let est_r = req.established.first().and_then(|e| e.as_ref()).unwrap_or(&empty);
+        let mut out = Vec::new();
+        // (the clauses of a transfer theorem are together: its side conditions are read once)
+        let mut transfer: Option<(u32, Option<i8>)> = None;
+        for &(j, source) in &g.conditional {
+            match source {
+                Source::Implication(i) | Source::Induced(i) => {
+                    let is_induced = matches!(source, Source::Induced(_));
+                    let t = if is_induced { &self.induced[i as usize] } else { &self.implications[i as usize] };
+                    if !subset(&t.axioms, req.axioms) {
+                        continue;
+                    }
+                    if is_induced {
+                        if let Some(base) = req.base {
+                            if t.spaces.iter().any(|s| s == base) {
+                                continue;
+                            }
+                        }
+                    }
+                    if let Some(status) = self.implication_status(t, est_r)? {
+                        out.push((j, status));
+                    }
+                }
+                Source::Transfer(i, needs_conditions) => {
+                    let t = &self.transfers[i as usize];
+                    if !subset(&t.axioms, req.axioms) {
+                        continue;
+                    }
+                    if !needs_conditions {
+                        out.push((j, t.status));
+                        continue;
+                    }
+                    let cs = match transfer {
+                        Some((at, cs)) if at == i => cs,
+                        _ => {
+                            let cs = self.transfer_conditions(t, &g.arg_roles, req.established);
+                            transfer = Some((i, cs));
+                            cs
+                        }
+                    };
+                    if let Some(w) = cs {
+                        if t.status < 0 {
+                            return Err(UnknownTheoremStatus(self.tids[t.tid as usize].clone()));
+                        }
+                        if j != u32::MAX {
+                            out.push((j, w.min(t.status)));
+                        }
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+
+    /// The weakest status of a transfer theorem's side conditions, if all are established.
+    fn transfer_conditions(
+        &self,
+        t: &Transfer,
+        arg_roles: &[u32],
+        established: &[Option<FxHashMap<String, i8>>],
+    ) -> Option<i8> {
+        let mut cs = i8::MAX;
+        for (role, cid) in &t.conditions {
+            let role_idx = match role.as_deref() {
+                Some("result") => Some(0u32),
+                Some(r) => r
+                    .strip_prefix("arg")
+                    .and_then(|k| k.parse::<usize>().ok())
+                    .and_then(|k| k.checked_sub(1))
+                    .and_then(|k| arg_roles.get(k).copied()),
+                None => None,
+            };
+            let st = role_idx
+                .and_then(|r| established.get(r as usize))
+                .and_then(|e| e.as_ref())
+                .and_then(|e| e.get(cid).copied())?;
+            cs = cs.min(st);
+        }
+        Some(cs)
     }
 }
 
@@ -333,6 +438,7 @@ mod tests {
                 lits: vec![(2, false), (0, true)],
                 spaces: vec!["s".into()],
             }],
+            generation: 0,
             transfers: vec![Transfer {
                 tid: 2,
                 operator: "product".into(),
@@ -359,42 +465,40 @@ mod tests {
         assert_eq!(Theory::rank(&ids), vec![1, 0, 1, 2]);
     }
 
+    /// The theorems of the clauses that are there for a subject, in order.
+    fn applied(th: &Theory, g: &Grounding, req: &PresentRequest<'_>) -> Vec<u32> {
+        let present = th.present(g, req).unwrap();
+        (0..g.clauses.len() as u32)
+            .filter(|&j| {
+                g.conditional.iter().all(|&(c, _)| c != j) || present.iter().any(|&(c, _)| c == j)
+            })
+            .map(|j| g.clauses[j as usize].tid)
+            .collect()
+    }
+
     #[test]
     fn selects_by_axioms_conditions_and_subject() {
         let th = theory();
         let none: Vec<Option<FxHashMap<String, i8>>> = vec![Some(FxHashMap::default())];
-        let g = th
-            .ground(&GroundRequest {
-                axioms: &[],
-                operator: None,
-                arg_roles: &[],
-                n_roles: 1,
-                established: &none,
-                induced: true,
-                base: Some("s"),
-            })
-            .unwrap();
+        let g = th.ground(&GroundRequest { operator: None, arg_roles: &[], n_roles: 1, induced: true });
         // only the unconditional ZFC implication: the induced one lists the subject
-        assert_eq!(g.clauses.len(), 1);
+        let req = PresentRequest { axioms: &[], established: &none, base: Some("s") };
+        assert_eq!(applied(&th, &g, &req), vec![0]);
+        let p = g.clause_set.propagate(&[(g.key_of[0], true, 2), (g.key_of[2], true, 2)], &[0]).unwrap();
+        assert_eq!(p.derived.len(), 1);
         let mut est = FxHashMap::default();
         est.insert("c".to_string(), 1i8);
         let with = vec![Some(est)];
         let ax = vec!["ch".to_string()];
-        let g = th
-            .ground(&GroundRequest {
-                axioms: &ax,
-                operator: None,
-                arg_roles: &[],
-                n_roles: 1,
-                established: &with,
-                induced: true,
-                base: Some("other"),
-            })
-            .unwrap();
-        assert_eq!(g.clauses.iter().map(|c| c.tid).collect::<Vec<_>>(), vec![0, 1, 3]);
+        let req = PresentRequest { axioms: &ax, established: &with, base: Some("other") };
+        assert_eq!(applied(&th, &g, &req), vec![0, 1, 3]);
         // the conditional implication takes the weaker status of its condition
-        let p = g.clause_set.propagate(&[(g.key_of[1], true, 2)], &[0]).unwrap();
+        let present = th.present(&g, &req).unwrap();
+        let p = g.clause_set.propagate_with(&[(g.key_of[1], true, 2)], &[0], &present).unwrap();
         assert!(p.derived.iter().any(|&(k, v, st, _)| g.keys[k as usize] == (0, 2) && v && st == 1));
+        // ... and without it, it is not there
+        let p = g.clause_set.propagate(&[(g.key_of[1], true, 2)], &[0]).unwrap();
+        assert!(p.derived.is_empty());
     }
 
     #[test]
@@ -403,44 +507,16 @@ mod tests {
         let mut est = FxHashMap::default();
         est.insert("c".to_string(), 2i8);
         let established = vec![Some(FxHashMap::default()), Some(FxHashMap::default()), Some(est)];
-        let g = th
-            .ground(&GroundRequest {
-                axioms: &[],
-                operator: Some("product"),
-                arg_roles: &[1, 2],
-                n_roles: 3,
-                established: &established,
-                induced: false,
-                base: None,
-            })
-            .unwrap();
-        assert_eq!(g.clauses.len(), 3);
+        let g = th.ground(&GroundRequest { operator: Some("product"), arg_roles: &[1, 2], n_roles: 3, induced: false });
+        let req = PresentRequest { axioms: &[], established: &established, base: None };
+        assert_eq!(applied(&th, &g, &req).len(), 3);
         // without the condition on the second argument, the conditional clause is left out
         let bare = vec![Some(FxHashMap::default()), Some(FxHashMap::default()), Some(FxHashMap::default())];
-        let g = th
-            .ground(&GroundRequest {
-                axioms: &[],
-                operator: Some("product"),
-                arg_roles: &[1, 2],
-                n_roles: 3,
-                established: &bare,
-                induced: false,
-                base: None,
-            })
-            .unwrap();
-        assert_eq!(g.clauses.len(), 2);
+        let req = PresentRequest { axioms: &[], established: &bare, base: None };
+        assert_eq!(applied(&th, &g, &req).len(), 2);
         // a clause naming an argument the construction does not have is left out
-        let g = th
-            .ground(&GroundRequest {
-                axioms: &[],
-                operator: Some("product"),
-                arg_roles: &[1],
-                n_roles: 2,
-                established: &bare[..2],
-                induced: false,
-                base: None,
-            })
-            .unwrap();
-        assert_eq!(g.clauses.len(), 1);
+        let g = th.ground(&GroundRequest { operator: Some("product"), arg_roles: &[1], n_roles: 2, induced: false });
+        let req = PresentRequest { axioms: &[], established: &bare[..2], base: None };
+        assert_eq!(applied(&th, &g, &req).len(), 1);
     }
 }

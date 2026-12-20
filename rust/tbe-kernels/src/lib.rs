@@ -14,6 +14,7 @@ pub mod propagate;
 pub mod readertext;
 pub mod satproject;
 pub mod notation;
+pub mod piprover;
 pub mod texlint;
 pub mod theory;
 pub mod yamlsubset;

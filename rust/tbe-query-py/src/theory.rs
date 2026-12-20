@@ -1,6 +1,7 @@
 //! Python bindings for `tbe_kernels::theory`: the grounding of a content's theorems and the rows
 //! derived from them (`content._combine`).
 
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
 use pyo3::exceptions::{PyKeyError, PyValueError};
@@ -8,7 +9,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyString, PyTuple};
 use rustc_hash::FxHashMap;
 use tbe_kernels::theory::{
-    GroundRequest, Grounding, Implication, Theory, Transfer, TransferClause,
+    GroundRequest, Grounding, Implication, PresentRequest, Theory, Transfer, TransferClause,
 };
 
 type Conditions = Vec<(Option<String>, String)>;
@@ -130,38 +131,72 @@ impl PyTheoryTable {
             out.push(self.implication(py, (id, axioms, status, conditions, lits), spaces)?);
         }
         self.inner.induced = out;
+        self.inner.generation += 1;
         Ok(())
     }
 
-    /// The clauses for one kind of subject (see `tbe_kernels::theory::GroundRequest`).
-    /// ``established`` has, per role, the side conditions established with their status ranks.
-    #[pyo3(signature = (axioms, operator, arg_roles, established, induced, base))]
+    /// The clauses there can be for one kind of subject (see
+    /// `tbe_kernels::theory::GroundRequest`): ``n_roles`` roles, the result first, and the role
+    /// of each argument. Those of theorems with axioms or side conditions are there for a row
+    /// when it is given what :meth:`present` says.
+    #[pyo3(signature = (operator, arg_roles, n_roles, induced))]
     fn ground(
         &self,
-        axioms: Vec<String>,
         operator: Option<String>,
         arg_roles: Vec<u32>,
-        established: Vec<Option<FxHashMap<String, i8>>>,
+        n_roles: usize,
         induced: bool,
-        base: Option<String>,
     ) -> PyResult<PyGrounding> {
-        let n_roles = established.len();
         if n_roles == 0 || arg_roles.iter().any(|&r| r as usize >= n_roles) {
             return Err(PyValueError::new_err("an argument names a role out of range"));
         }
-        let inner = self
+        let inner = self.inner.ground(&GroundRequest {
+            operator: operator.as_deref(),
+            arg_roles: &arg_roles,
+            n_roles,
+            induced,
+        });
+        Ok(PyGrounding { inner, n_roles, names: self.names.clone(), id: GROUNDINGS.fetch_add(1, Ordering::Relaxed) })
+    }
+
+    /// The conditional clauses of ``grounding`` that apply to a subject, for its rows
+    /// (:meth:`Grounding.row`): under the axiom literals ``axioms``, with, per role, the side
+    /// conditions established with their status ranks; ``base`` is the subject when it is a
+    /// space (the induced implications that list it do not apply to it).
+    #[pyo3(signature = (grounding, axioms, established, base))]
+    fn present(
+        &self,
+        grounding: &PyGrounding,
+        axioms: Vec<String>,
+        established: Vec<Option<FxHashMap<String, i8>>>,
+        base: Option<String>,
+    ) -> PyResult<PyPresent> {
+        if grounding.inner.generation != self.inner.generation || !Arc::ptr_eq(&grounding.names, &self.names) {
+            return Err(PyValueError::new_err("the grounding is not of this table as it is now"));
+        }
+        if established.len() != grounding.n_roles {
+            return Err(PyValueError::new_err("one set of established conditions is needed per role"));
+        }
+        let clauses = self
             .inner
-            .ground(&GroundRequest {
-                axioms: &axioms,
-                operator: operator.as_deref(),
-                arg_roles: &arg_roles,
-                n_roles,
-                established: &established,
-                induced,
-                base: base.as_deref(),
-            })
+            .present(&grounding.inner, &PresentRequest { axioms: &axioms, established: &established, base: base.as_deref() })
             .map_err(|e| PyKeyError::new_err(format!("theorem {} has a status outside content.STATUSES", e.0)))?;
-        Ok(PyGrounding { inner, n_roles, names: self.names.clone() })
+        Ok(PyPresent { clauses, grounding: grounding.id })
+    }
+}
+
+/// The conditional clauses that apply to one subject (`TheoryTable.present`).
+#[pyclass(name = "Present", module = "topology_by_example._query", frozen)]
+pub struct PyPresent {
+    clauses: Vec<(u32, i8)>,
+    /// the grounding whose clauses these are
+    grounding: u64,
+}
+
+#[pymethods]
+impl PyPresent {
+    fn __len__(&self) -> usize {
+        self.clauses.len()
     }
 }
 
@@ -171,15 +206,26 @@ pub struct PyGrounding {
     inner: Grounding,
     n_roles: usize,
     names: Arc<Names>,
+    id: u64,
 }
+
+/// How many groundings were made (each has its number: a `Present` is of one of them).
+static GROUNDINGS: AtomicU64 = AtomicU64::new(0);
 
 type Violation = (Py<PyString>, Vec<(Py<PyAny>, Py<PyString>, bool)>);
 
 #[pymethods]
 impl PyGrounding {
+    /// How many clauses there can be (the conditional ones included).
     #[getter]
     fn n_clauses(&self) -> usize {
         self.inner.clauses.len()
+    }
+
+    /// How many of the clauses are conditional.
+    #[getter]
+    fn n_conditional(&self) -> usize {
+        self.inner.conditional.len()
     }
 
     /// Derive the row of the result from facts given as parallel lists (role, property, value,
@@ -197,8 +243,11 @@ impl PyGrounding {
     /// derivations by property id, read with ``prop_index`` (property id to index) and
     /// ``status_rank`` (status to rank; a status it lacks has rank -1). A fact about a role and
     /// property that an earlier fact is about is ignored, as ``dict.setdefault`` would.
+    ///
+    /// ``present`` (``TheoryTable.present`` of this grounding) says which conditional clauses
+    /// are there; without it, none is.
     #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, make, statuses, fields=None,
-                        arg_rows=None, prop_index=None, status_rank=None))]
+                        arg_rows=None, prop_index=None, status_rank=None, present=None))]
     #[allow(clippy::too_many_arguments)]
     fn row<'py>(
         &self,
@@ -214,7 +263,16 @@ impl PyGrounding {
         arg_rows: Option<Vec<(usize, Bound<'py, PyDict>)>>,
         prop_index: Option<Bound<'py, PyDict>>,
         status_rank: Option<Bound<'py, PyDict>>,
+        present: Option<PyRef<'py, PyPresent>>,
     ) -> PyResult<(Vec<(Py<PyString>, Bound<'py, PyAny>)>, Vec<Violation>)> {
+        let g = &self.inner;
+        let present: &[(u32, i8)] = match &present {
+            Some(p) if p.grounding != self.id => {
+                return Err(PyValueError::new_err("present is not of this grounding"));
+            }
+            Some(p) => &p.clauses,
+            None => &[],
+        };
         let blank = match &fields {
             Some((names, rest)) if names.len() == 4 + rest.len() => {
                 Some(make.getattr(pyo3::intern!(py, "__new__"))?)
@@ -222,7 +280,6 @@ impl PyGrounding {
             Some(_) => return Err(PyValueError::new_err("fields: four names and one for each other value")),
             None => None,
         };
-        let g = &self.inner;
         if subjects.len() != self.n_roles {
             return Err(PyValueError::new_err("one subject is needed per role"));
         }
@@ -277,7 +334,7 @@ impl PyGrounding {
         let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
         let role_rank = Theory::rank(&names);
         let res = py
-            .detach(|| g.clause_set.propagate(&facts, &role_rank))
+            .detach(|| g.clause_set.propagate_with(&facts, &role_rank, present))
             .map_err(|_| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
         let mut derived = Vec::new();
         for &(k, value, status, j) in &res.derived {

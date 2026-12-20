@@ -464,9 +464,11 @@ def projection_laws(c):
                 yield cond.id, ([literal(p, sign)], v)
 
 
-def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None) -> list[str]:
+def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None,
+                   laws: list | None = None) -> list[str]:
     """Check freshness and the proof interface, never trusting a manifest status string.
-    ``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
+    ``digest``: :func:`input_digest` of ``c``, and ``laws``: the list of :func:`projection_laws`
+    of ``c``, when the caller has them (checking several studies)."""
     data = s.sparse.manifest
     problems = []
     if (digest if digest is not None else input_digest(c)) != data["input_sha256"]:
@@ -477,7 +479,8 @@ def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None
         if sorted(config["witnesses"], key=lambda w: w["pattern"]) != sorted(
                 data["witnesses"], key=lambda w: w["pattern"]):
             raise ValueError("selections differ from the tracked inventory")
-        check_projection(c, s.properties, s.ambient, data["candidate_patterns"], projection_laws(c))
+        check_projection(c, s.properties, s.ambient, data["candidate_patterns"],
+                         projection_laws(c) if laws is None else laws)
     except (OSError, ValueError, IndexError, KeyError, TypeError) as exc:
         problems.append(f"sparse study verification: {exc}")
     return problems

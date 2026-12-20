@@ -2,6 +2,7 @@
 
 mod cardinals;
 mod kernels;
+mod piprover;
 mod site;
 mod theory;
 
@@ -301,8 +302,10 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyClauseSet>()?;
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;
+    m.add_class::<theory::PyPresent>()?;
     m.add_class::<cardinals::PyCardinalCalculus>()?;
     m.add_class::<cardinals::PyCardinalClosure>()?;
+    m.add_class::<piprover::PyPiProver>()?;
     m.add_function(wrap_pyfunction!(kernels::scan_html, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::fast_unescape, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::escape_out, m)?)?;

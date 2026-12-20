@@ -20,6 +20,12 @@ pub const N_STATUS: usize = 3;
 const DONE: u16 = 1 << 15;
 const COUNT: u32 = (DONE - 1) as u32;
 
+/// The status of a clause that is not there unless a propagation says so
+/// ([`ClauseSet::propagate_with`]): one set of clauses then serves many theories that differ in
+/// a few clauses (those of theorems with axioms or side conditions), which take one another's
+/// place in the same order.
+pub const ABSENT: i8 = i8::MIN;
+
 /// A set of ground clauses, prepared once and propagated from many sets of facts.
 #[derive(Clone, Debug)]
 pub struct ClauseSet {
@@ -44,9 +50,11 @@ pub struct ClauseSet {
     clause_deferred: Vec<bool>,
     /// whether the content has any deferred theorem at all (the second phase runs only then)
     has_deferred: bool,
-    /// per key: its occurrences (clause, value), in clause order, one per occurrence
+    /// per key and value (at `2 * key + value`): the clauses where the key occurs with that
+    /// value, in clause order, one per occurrence. A propagation walks the occurrences of every
+    /// key that gets a value, which is most of its time: those of the value given are satisfied,
+    /// the others have a literal less, and apart there is nothing to decide per occurrence.
     occ_start: Vec<u32>,
-    /// (each occurrence as twice its clause, plus one where the literal is positive)
     occ: Vec<u32>,
     /// per clause: its number of literals (the state every propagation starts from)
     len_state: Vec<u16>,
@@ -131,11 +139,11 @@ impl ClauseSet {
             return Err("a literal names a key out of range".into());
         }
         // occurrences, in clause order and literal order within a clause
-        let mut counts = vec![0u32; n_keys + 1];
-        for &k in &lit_key {
-            counts[k as usize + 1] += 1;
+        let mut counts = vec![0u32; 2 * n_keys + 1];
+        for (&k, &v) in lit_key.iter().zip(&lit_val) {
+            counts[2 * k as usize + v as usize + 1] += 1;
         }
-        for i in 0..n_keys {
+        for i in 0..2 * n_keys {
             counts[i + 1] += counts[i];
         }
         let occ_start = counts.clone();
@@ -146,14 +154,17 @@ impl ClauseSet {
         let mut occ = vec![0u32; lit_key.len()];
         for j in 0..n_clauses {
             for l in clause_start[j] as usize..clause_start[j + 1] as usize {
-                let k = lit_key[l] as usize;
+                let k = 2 * lit_key[l] as usize + lit_val[l] as usize;
                 let at = fill[k] as usize;
-                occ[at] = (j as u32) << 1 | lit_val[l] as u32;
+                occ[at] = j as u32;
                 fill[k] += 1;
             }
         }
         let len_state: Vec<u16> = (0..n_clauses)
-            .map(|j| (clause_start[j + 1] - clause_start[j]) as u16)
+            .map(|j| {
+                (clause_start[j + 1] - clause_start[j]) as u16
+                    | if clause_status[j] == ABSENT { DONE } else { 0 }
+            })
             .collect();
         let mut phase_state = Vec::with_capacity(N_STATUS * 2);
         for level in 0..N_STATUS {
@@ -165,7 +176,7 @@ impl ClauseSet {
                             let open = st >= 0
                                 && st as usize >= level
                                 && (phase == 1 || !clause_deferred[j]);
-                            len_state[j] | if open { 0 } else { DONE }
+                            (len_state[j] & !DONE) | if open { 0 } else { DONE }
                         })
                         .collect(),
                 );
@@ -239,8 +250,9 @@ impl ClauseSet {
     }
 
     #[inline]
-    fn occurs(&self, k: usize) -> std::ops::Range<usize> {
-        self.occ_start[k] as usize..self.occ_start[k + 1] as usize
+    fn occurs(&self, k: usize, value: bool) -> &[u32] {
+        let at = 2 * k + value as usize;
+        &self.occ[self.occ_start[at] as usize..self.occ_start[at + 1] as usize]
     }
 
     /// Propagate from the given facts (key, value, status rank); a key may be given once only.
@@ -251,11 +263,32 @@ impl ClauseSet {
         facts: &[(u32, bool, i8)],
         role_rank: &[u32],
     ) -> Result<Propagation, UnknownStatus> {
+        self.propagate_with(facts, role_rank, &[])
+    }
+
+    /// [`ClauseSet::propagate`] with the clauses `present` (clause, status rank) taking these
+    /// statuses: the [`ABSENT`] clauses that are there this time. A clause may be given once
+    /// only. The result is that of a set with the clauses that are there alone, its clauses
+    /// numbered as here.
+    pub fn propagate_with(
+        &self,
+        facts: &[(u32, bool, i8)],
+        role_rank: &[u32],
+        present: &[(u32, i8)],
+    ) -> Result<Propagation, UnknownStatus> {
+        let patched: Option<Vec<i8>> = (!present.is_empty()).then(|| {
+            let mut status = self.clause_status.clone();
+            for &(j, st) in present {
+                status[j as usize] = st;
+            }
+            status
+        });
+        let clause_status: &[i8] = patched.as_deref().unwrap_or(&self.clause_status);
         let mut known: Vec<Option<Known>> = vec![None; self.n_keys];
         for &(k, value, status) in facts {
             known[k as usize] = Some(Known { value, status });
         }
-        let (order, violations) = self.unit_propagate(&mut known)?;
+        let (order, violations) = self.unit_propagate(&mut known, clause_status, present)?;
         // the values unit propagation derived (the facts aside): the preferred derivations' targets
         let mut target: Vec<Option<bool>> = vec![None; self.n_keys];
         for &(k, _) in &order {
@@ -265,7 +298,7 @@ impl ClauseSet {
         for &(k, value, status) in facts {
             best_known[k as usize] = Some(Known { value, status });
         }
-        let best = self.preferred(&mut best_known, &target, order.len(), role_rank)?;
+        let best = self.preferred(&mut best_known, &target, order.len(), role_rank, clause_status, present)?;
         let derived = order
             .iter()
             .map(|&(k, j)| match best[k as usize] {
@@ -286,20 +319,23 @@ impl ClauseSet {
     fn unit_propagate(
         &self,
         known: &mut [Option<Known>],
+        clause_status: &[i8],
+        present: &[(u32, i8)],
     ) -> Result<(Vec<(u32, u32)>, Vec<u32>), UnknownStatus> {
         let n = self.n_clauses();
         // per clause: how many of its literals are not known false, and `DONE` once it is
         // satisfied (or has given its value)
         let mut state = self.len_state.clone();
+        for &(j, _) in present {
+            state[j as usize] &= !DONE;
+        }
         for k in 0..self.n_keys {
             if let Some(d) = known[k] {
-                for &e in &self.occ[self.occurs(k)] {
-                    let j = (e >> 1) as usize;
-                    if d.value == (e & 1 == 1) {
-                        state[j] |= DONE;
-                    } else {
-                        state[j] -= 1;
-                    }
+                for &j in self.occurs(k, d.value) {
+                    state[j as usize] |= DONE;
+                }
+                for &j in self.occurs(k, !d.value) {
+                    state[j as usize] -= 1;
                 }
             }
         }
@@ -357,7 +393,7 @@ impl ClauseSet {
                 } else if n_open == 1 {
                     state[j] |= DONE;
                     let (ok, ov) = (self.lit_key[open], self.lit_val[open]);
-                    let mut st = self.clause_status[j];
+                    let mut st = clause_status[j];
                     for l in self.lits(j) {
                         if self.lit_key[l] == ok && self.lit_val[l] == ov {
                             continue;
@@ -372,17 +408,15 @@ impl ClauseSet {
                         status: st,
                     });
                     order.push((ok, j as u32));
-                    for &e in &self.occ[self.occurs(ok as usize)] {
-                        let q = (e >> 1) as usize;
+                    for &q in self.occurs(ok as usize, ov) {
+                        state[q as usize] |= DONE;
+                    }
+                    for &q in self.occurs(ok as usize, !ov) {
+                        let q = q as usize;
                         let st = state[q];
-                        if st & DONE != 0 {
-                            continue;
-                        }
-                        if (e & 1 == 1) == ov {
-                            state[q] = st | DONE;
-                            continue;
-                        }
-                        state[q] = st - 1;
+                        // (a clause that is done keeps its count; one that is not has a
+                        // literal left, this one, so its count is not zero)
+                        state[q] = st - (st & DONE == 0) as u16;
                         if st <= 2 {
                             if q <= j {
                                 later[q / 64] |= 1 << (q % 64);
@@ -460,6 +494,8 @@ impl ClauseSet {
         target: &[Option<bool>],
         n_targets: usize,
         role_rank: &[u32],
+        clause_status: &[i8],
+        present: &[(u32, i8)],
     ) -> Result<Vec<Option<(Known, u32)>>, UnknownStatus> {
         let n = self.n_clauses();
         let mut result: Vec<Option<(Known, u32)>> = vec![None; self.n_keys];
@@ -483,19 +519,21 @@ impl ClauseSet {
                 let threshold = level as i8;
                 // per clause: its literals not known false, and `DONE` when it is blocked
                 let mut state = self.phase_state[level * 2 + phase].clone();
+                for &(j, st) in present {
+                    let j = j as usize;
+                    let open = st >= threshold && (phase == 1 || !self.clause_deferred[j]);
+                    state[j] = (self.len_state[j] & !DONE) | if open { 0 } else { DONE };
+                }
                 for &k in &known_keys {
                     let d = known[k as usize].unwrap();
                     let low = d.status < threshold;
-                    for &e in &self.occ[self.occurs(k as usize)] {
-                        let j = (e >> 1) as usize;
+                    for &j in self.occurs(k as usize, d.value) {
+                        state[j as usize] |= DONE;
+                    }
+                    for &j in self.occurs(k as usize, !d.value) {
+                        let j = j as usize;
                         let st = state[j];
-                        if st & DONE == 0 {
-                            if low || d.value == (e & 1 == 1) {
-                                state[j] = st | DONE;
-                            } else {
-                                state[j] = st - 1;
-                            }
-                        }
+                        state[j] = if low { st | DONE } else { st - (st & DONE == 0) as u16 };
                     }
                 }
                 // `best` and `first` are empty here: every phase starts afresh
@@ -549,7 +587,7 @@ impl ClauseSet {
                         Some(old) => self.cmp_steps(&step, old, role_rank) == Ordering::Less,
                     };
                     if better {
-                        let mut st = self.clause_status[j];
+                        let mut st = clause_status[j];
                         for l in self.lits(j) {
                             if self.lit_key[l] as usize == tk && self.lit_val[l] == tv {
                                 continue;
@@ -607,17 +645,18 @@ impl ClauseSet {
                         result[k] = Some((d, s.clause));
                         remaining -= 1;
                         let low = d.status < threshold;
-                        for &e in &self.occ[self.occurs(k)] {
-                            let j = (e >> 1) as usize;
+                        for &j in self.occurs(k, d.value) {
+                            state[j as usize] |= DONE;
+                        }
+                        for &j in self.occurs(k, !d.value) {
+                            let j = j as usize;
                             let st = state[j];
-                            if st & DONE == 0 {
-                                if low || d.value == (e & 1 == 1) {
-                                    state[j] = st | DONE;
-                                } else {
-                                    state[j] = st - 1;
-                                    if st == 2 {
-                                        ready.push(j);
-                                    }
+                            if low {
+                                state[j] = st | DONE;
+                            } else {
+                                state[j] = st - (st & DONE == 0) as u16;
+                                if st == 2 {
+                                    ready.push(j);
                                 }
                             }
                         }
@@ -675,6 +714,38 @@ mod tests {
         let p = chain()
             .propagate(&[(0, true, 2), (1, false, 2)], &[0])
             .unwrap();
+        assert_eq!(p.violations, vec![0]);
+    }
+
+    #[test]
+    fn an_absent_clause_takes_no_part_unless_present() {
+        // a -> b (absent), b -> c
+        let set = ClauseSet::new(
+            3,
+            vec![false; 3],
+            vec![0, 1, 2],
+            vec![0, 1, 2],
+            vec![0; 3],
+            vec![0, 2, 4],
+            vec![0, 1, 1, 2],
+            vec![false, true, false, true],
+            vec![ABSENT, 1],
+            vec![0, 1],
+            vec![false, false],
+            false,
+        )
+        .unwrap();
+        let p = set.propagate(&[(0, true, 2)], &[0]).unwrap();
+        assert!(p.derived.is_empty() && p.violations.is_empty());
+        // (not violated either, with both its literals false)
+        let p = set.propagate(&[(0, true, 2), (1, false, 2)], &[0]).unwrap();
+        assert!(p.violations.is_empty());
+        // present, it is the clause of `chain`, with the status given
+        let p = set.propagate_with(&[(0, true, 2)], &[0], &[(0, 2)]).unwrap();
+        assert_eq!(p, chain().propagate(&[(0, true, 2)], &[0]).unwrap());
+        let p = set.propagate_with(&[(0, true, 2)], &[0], &[(0, 0)]).unwrap();
+        assert_eq!(p.derived, vec![(1, true, 0, 0), (2, true, 0, 1)]);
+        let p = set.propagate_with(&[(0, true, 2), (1, false, 2)], &[0], &[(0, 2)]).unwrap();
         assert_eq!(p.violations, vec![0]);
     }
 
