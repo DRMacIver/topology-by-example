@@ -1,0 +1,32 @@
+id: 2026-12-21-drmaciver-private-leaves-and-sequentiality
+date: '2026-12-21'
+scope: all
+base_snapshot: 2026-12-21-1302-932f13d83
+head_snapshot: 2026-12-21-1344-5aa574793
+delta_bits_mature: 0.05433509095384892
+points: 163
+steps:
+- number: 1458
+  createdAt: '2026-12-21T12:57:37Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  after:
+    commit: e4904bce9
+    n_props: 312
+    u_zfc: 6499343868239225394
+    u_cons: 1601467620835421588
+    l_zfc: 348480442843
+    l_cons: 451079617919
+  points: 118
+- number: 1460
+  createdAt: '2026-12-21T13:12:51Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini
+  points: 45
+notes: 'The measurement at e4904bce9 includes the branched integer spine, private leaves and transfer
+  theorems from #1458. The three implications on sequentiality and strongly KC spaces in #1460 account
+  for the remaining change. The Lean module in #1457 and the earlier ledger award in #1459 did not change
+  the counting inputs.'
