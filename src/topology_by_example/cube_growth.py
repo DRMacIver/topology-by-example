@@ -33,6 +33,24 @@ def _first(mask):
     return (mask & -mask).bit_length() - 1
 
 
+def _blocking_face(mask, cuts):
+    """Find the first contained cut, keeping the catalogue's priority on ties."""
+    # Early layers have few subfaces but can already have thousands of
+    # unrelated gaps. Membership tests avoid scanning them for each face.
+    if 1 << mask.bit_count() < len(cuts):
+        hit = None
+        face = mask
+        while True:
+            if face in cuts:
+                if hit is not None:
+                    break
+                hit = face
+            if not face:
+                return hit
+            face = (face - 1) & mask
+    return next((cut for cut in cuts if mask & cut == cut), None)
+
+
 @dataclass
 class Sums:
     pool: Pool
@@ -403,8 +421,8 @@ class Growth:
             for a, b in combinations(_bits(mask), 2):
                 if conflict := self.thirds.get(a | b, 0) & mask:
                     return a | b | (conflict & -conflict)
-        for cut in (self.other, self.parked, self.gaps):
-            if block := next((c for c in cut if mask & c == c), None):
+        for cuts in (self.other, self.parked, self.gaps):
+            if block := _blocking_face(mask, cuts):
                 return block
         if proof := self.w.compressed(self.names(mask)):
             self._accept(mask, proof)
@@ -611,7 +629,7 @@ class Growth:
                     continue
                 # Test smaller obligations first. A missing face, even a
                 # very frequent one, never creates an exclusion.
-                gap = next((m for m in self.gaps if m & child == m), None)
+                gap = _blocking_face(child, self.gaps)
                 if gap or (gap := self._extend_one(parent, bit)):
                     blocked[child] = gap
         extra = {"joins": self._layer_joins(sums, joins)} if pairs else {}

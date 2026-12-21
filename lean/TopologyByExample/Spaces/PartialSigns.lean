@@ -47,14 +47,7 @@ theorem nonempty : Nonempty Space := pathConnected.nonempty
 theorem path_connected : PathPreconnectedSpace Space := ⟨pathConnected.joined⟩
 
 /-- Two label tests at each position give a countable subbasis upstairs. -/
-theorem secondCountable : SecondCountableTopology Space := by
-  let G := Multiplicative (ZMod 2)
-  have : SecondCountableTopology (Total G) := by
-    refine ⟨⟨{U | ∃ n a, U = slice n a}, ?_, rfl⟩⟩
-    apply (countable_range fun i : ℕ × G ↦ slice i.1 i.2).mono
-    rintro _ ⟨n, a, rfl⟩
-    exact ⟨(n, a), rfl⟩
-  exact (quotient_covering (G := G)).isOpenQuotientMap.secondCountableTopology
+theorem secondCountable : SecondCountableTopology Space := PartialLabels.secondCountable
 
 /-- Open principal upper sets form a basis. -/
 theorem bSpace : BSpace Space := PartialLabels.bSpace

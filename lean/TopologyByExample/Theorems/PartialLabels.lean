@@ -112,6 +112,15 @@ theorem quotient_covering : IsQuotientCoveringMap (project (G := G)) G where
     change (g • y).val n = some a at hg
     simpa [smul_val, hy] using hg
 
+/-- A countable group gives countably many tests, and the orbit map is open. -/
+theorem secondCountable [Countable G] : SecondCountableTopology (Space G) := by
+  have : SecondCountableTopology (Total G) := by
+    refine ⟨⟨{U | ∃ n a, U = slice n a}, ?_, rfl⟩⟩
+    apply (countable_range fun i : ℕ × G ↦ slice i.1 i.2).mono
+    rintro _ ⟨n, a, rfl⟩
+    exact ⟨(n, a), rfl⟩
+  exact (quotient_covering (G := G)).isOpenQuotientMap.secondCountableTopology
+
 open LabelCover (cut cut_pos cut_lt_one)
 
 private theorem cut_succ_lt (n : ℕ) : cut (n + 1) < cut n := by

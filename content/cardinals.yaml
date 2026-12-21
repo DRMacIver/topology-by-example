@@ -5,6 +5,7 @@
 - [four-point-crown, size, '=', '4', TopologyByExample.Cardinals.Sizes.fourPointCrown]
 - [indiscrete-three-closed-extension, size, '=', '4', TopologyByExample.Cardinals.Sizes.indiscreteThreeClosedExtension]
 - [indiscrete-three-open-extension, size, '=', '4', TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension]
+- [marked-higman-order, size, '=', '13202', TopologyByExample.MarkedHigman.size]
 - [marked-sign-triples, size, '=', '377', TopologyByExample.MarkedSheet.size]
 - [nonzero-sign-triples, size, '=', '26', TopologyByExample.Cardinals.Unfloored.SignRanks.sheet_size]
 - [one-point-open-extension, size, '=', '2', TopologyByExample.Cardinals.Sizes.onePointOpenExtension]

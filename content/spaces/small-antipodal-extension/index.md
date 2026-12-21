@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.SmallAntipodal.nonempty}
 lean:
   type: TopologyByExample.SmallAntipodal.Space
-  module: TopologyByExample.Spaces.SmallAntipodal
+  module: TopologyByExample.Spaces.SmallLocal
 forms:
   subject: the closed discrete extension of the antipodal sequence space
 ---

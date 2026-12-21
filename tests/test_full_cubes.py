@@ -465,10 +465,12 @@ def test_aspherical_euler_corrections(real_content):
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("dimension,diagonal", [(27, "alpha-3"), (28, "alpha-1")])
-def test_aspherical_cubes_with_torsion(real_content, dimension, diagonal):
+@pytest.mark.parametrize("name,dimension,diagonal", [
+    ("labelled27", 27, "alpha-3"), ("labelled28", 28, "alpha-1"), ("alternating28", 28, "alpha-3"),
+])
+def test_aspherical_cubes_with_torsion(real_content, name, dimension, diagonal):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    sample = json.loads((directory / f"labelled{dimension}.json").read_text())
+    sample = json.loads((directory / f"{name}.json").read_text())
     choices = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
     variants = []
     for alpha, extent in product(choices[choices.index(diagonal):],
@@ -481,15 +483,17 @@ def test_aspherical_cubes_with_torsion(real_content, dimension, diagonal):
         variants.append(dict(sample, changes=changes))
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         cubes = list(replay_many(engine, variants))
-        assert len({frozenset(c) for c in cubes}) == (4 if dimension == 27 else 10)
+        assert len({frozenset(c) for c in cubes}) == (4 if diagonal == "alpha-3" else 10)
         for cube in cubes:
             assert len(cube) == dimension
             assert all(cube[p] for p in ("aspherical", "torsion-free-fundamental-group",
                                          "trivial-first-homology", "weakly-locally-compact",
                                          "weakly-locally-simply-connected",
                                          "semilocally-contractible", EULER, HFPP))
-            if dimension == 27:
+            if diagonal == "alpha-3":
                 assert cube["pseudoradial"] and cube["countable-tightness"]
+                if name == "alternating28":
+                    assert cube["coherent"] and cube["finitely-generated-fundamental-group"]
             else:
                 assert cube["countably-metacompact"] and cube["countable-dimensional"]
 
@@ -532,6 +536,21 @@ def test_aspherical_faces_over_the_twenty_h_space_cubes(real_content, size, file
             for signs in product((False, True), repeat=size):
                 assignment = dict(zip(axes, signs, strict=True))
                 assert witnesses.row(assignment) is not None, assignment
+
+
+@pytest.mark.integration
+def test_aspherical_five_property_witnesses(real_content):
+    names = ("block-alternating-labels", "product(circle-tower,higman-four-block-complex)",
+             "product(open-extension(countable-bouquet-of-circles),marked-higman-order)")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        blocks, tower, marked = (r for _, r, _ in additional_suppliers(engine, names))
+    assert blocks.items() >= {"aspherical": True, "torsion-free-fundamental-group": False,
+                              "finite-dimensional": True, "weakly-locally-compact": True,
+                              "trivial-first-homology": True}.items()
+    assert tower.items() >= {"aspherical": True, "h-space": False, EULER: True,
+                             FG: False, "torsion-free-homology": True}.items()
+    assert marked.items() >= {"aspherical": True, "h-space": False, "alpha-1": False,
+                              COMPACT_OPEN: True, "trivial-first-homology": True}.items()
 
 
 @pytest.mark.integration
@@ -727,7 +746,7 @@ def test_marked_euler_count(real_content):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
-        assert axis == "h-space" and inputs == 1180
+        assert axis == "h-space" and inputs == 1187
         assert len(neutral) == 283 and len(changed) == 602
         assert "0" * 99 in neutral & changed
         # On a common set of coordinates the two faces agree with a direct
@@ -746,7 +765,7 @@ def test_marked_euler_count(real_content):
         assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
         joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
         terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_789_312
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_920_320
 
 
 @pytest.mark.integration

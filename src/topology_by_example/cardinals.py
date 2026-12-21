@@ -65,7 +65,7 @@ FUNCTIONS = {
 }
 NS = "TopologyByExample.Cardinals."
 SMALL = ("zero", "one", "2", "3", "4", "5", "6", "7", "8", "10", "12", "13", "15", "26", "31", "84", "93",
-         "377", "676", "2197")
+         "377", "676", "2197", "13202")
 CONSTANTS = {
     "zero": "0", "one": "1", **{k: k for k in SMALL[2:]},
     "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "c": "𝔠", "succC": "𝔠⁺",
