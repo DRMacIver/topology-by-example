@@ -33,18 +33,20 @@ variable {ι : Type*} (p : SumCoordinates ι) (t : Finset ι)
 
 private theorem correction {z : ℤ} (hz : z ≠ 1) (ht : z < 0 ∨ 2 ≤ z)
     (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
-      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X],
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X]
+      [FinitelyManyOrbitsSpace X],
       p.admissible X ∧ p.Fits t X) :
     ∃ (X : Type) (_ : TopologicalSpace X), Nonempty X ∧ p.admissible X ∧ p.Fits t X ∧
       MarkerAvoids M X ∧ HasEuler X z := by
-  have h : ∃ (X : Type) (_ : TopologicalSpace X), CWComplexSpace X ∧ CompactSpace X ∧
+  have h : ∃ (X : Type) (_ : TopologicalSpace X), FinitelyManyOrbitsSpace X ∧
+      CWComplexSpace X ∧ CompactSpace X ∧
       SimplyConnectedSpace X ∧ TorsionFreeHomologySpace X ∧ HasEuler X z := by
     rcases ht with h | h
     · simpa only [show -(((-z - 1).toNat : ℕ) : ℤ) - 1 = z by omega] using
-        negative_cw (-z - 1).toNat
+        negative_cw_orbits (-z - 1).toNat
     · simpa only [show (((z - 2).toNat : ℕ) : ℤ) + 2 = z by omega] using
-        positive_cw (z - 2).toNat
-  obtain ⟨X, tx, cw, k, sc, tf, he⟩ := h
+        positive_cw_orbits (z - 2).toNat
+  obtain ⟨X, tx, orb, cw, k, sc, tf, he⟩ := h
   have : Nontrivial X := by
     rcases subsingleton_or_nontrivial X with hs | hn
     · have : ContractibleSpace X := nonempty_subsingleton_contractible
@@ -60,7 +62,8 @@ private theorem correction {z : ℤ} (hz : z ≠ 1) (ht : z < 0 ∨ 2 ≤ z)
 private theorem adjust [Nontrivial M] [HomeomorphismFixedPointProperty M]
     (hm : p.admissible M) (fit : p.Fits t M)
     (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
-      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X],
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X]
+      [FinitelyManyOrbitsSpace X],
       p.admissible X ∧ p.Fits t X)
     (supply : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
       Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧
@@ -111,7 +114,8 @@ characteristic independently of all the sum coordinates. -/
 theorem realise_marked_euler [Nontrivial M] [HomeomorphismFixedPointProperty M]
     (hm : p.admissible M) (fit : p.Fits t M)
     (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
-      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X],
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X]
+      [FinitelyManyOrbitsSpace X],
       p.admissible X ∧ p.Fits t X)
     (supply : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
       Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧

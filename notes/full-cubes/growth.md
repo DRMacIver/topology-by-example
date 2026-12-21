@@ -4,8 +4,9 @@ The [two-wing construction](wings32.json) gives a full **32-cube**.
 There are [ten choices of coordinates](#growing-the-31-dimensional-layer)
 at this dimension, the maximum for the indexed constructions.
 The global interval over the 312 properties is **32 through 42**.
-The joint count on 45 coordinates gives at least **18,359,738,112**
-distinct profiles.
+The [marked sums on 101 properties](#counting-the-marked-sums-on-101-properties)
+give at least **141,791,672,068** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **198,619,395,764**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -47,7 +48,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
-            doubled30 ray31 wings32; do
+            doubled30 ray31 wings32 orbit-euler23; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1444,6 +1445,141 @@ $$
 =18{,}359{,}738{,}112
 $$
 distinct profiles.
+
+### Extending the ten 32-cubes
+
+The first missing face depends on the order in which the deletions are
+tried. To see all the small gaps involving one addition, take all the
+pending children for that addition and form the union of their faces
+containing it, one dimension at a time. Try common faces first. Keep
+one list of assignments for each missing face and record how many
+children require it. Count supersets still waiting on that face separately.
+A new obstruction removes all affected children from subsequent layers.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 31 --layer-joins --extension-faces 4 \
+    --addition finitely-many-orbits --state work/wing-extensions.json
+uv run pytest -n 0 tests/test_full_cubes.py -k 'orbit_triples or nested_extension or marked_euler_count'
+~~~
+
+The small conflict budget here enables triple propagation. For the
+global upper bound of 42 use the separate 96-pattern computation above.
+
+The [orbit condition](../../content/properties/finitely-many-orbits.md)
+now works with both switches. Suppose a compact Hausdorff space has
+finitely many orbits. In its suspension the two tips and one copy of
+the orbit representatives on the equator suffice. Lift a base homeomorphism and reparametrise the
+height by a homeomorphism fixing its endpoints. Starting with finite
+sets proves the condition for the iterated suspensions used in the
+[Euler corrections](../../lean/TopologyByExample/Theorems/MarkedEuler.lean).
+This makes the orbit condition a two-sided coordinate on the pool
+requiring finitely many clopen subsets in each summand.
+
+Here are four constructions singled out by missing assignments.
+
+* The [84-point order](../../content/spaces/acyclic-higman-order/index.md)
+  is acyclic with nonabelian fundamental group. Its
+  [star](../../content/operators/point-star.md) is acyclic but its
+  fundamental group is not finitely generated. Permuting the copies of
+  each marked branch gives finitely many orbits. The star is locally
+  finite, hence coherent with continuous compact-open group operations.
+* Taking the [private extension](../../content/operators/private-extension.md)
+  adds semiregularity and preserves finite orbits and
+  [homotopy type](../../content/theorems/private-extension-acyclic.md).
+  In the Alexandrov case it also gives a
+  [compact-open topological homeomorphism group](../../content/theorems/private-extension-alexandrov-compact-open.md).
+  Apply this to the right order topology on the integers or to its open
+  extension, according to the sign needed for countable metacompactness.
+* The [pinched earring over the circle](../../content/spaces/pinched-circle/index.md)
+  is semilocally contractible and has finitely many orbits. The pinch has
+  no simply connected neighbourhood. The deformation onto the circle
+  gives finitely generated torsion-free integral homology.
+* In the [rooted fork](../../content/spaces/rooted-fork/index.md) the
+  shared vertices can be permuted arbitrarily. The product with the
+  interval still has finitely many orbits and fails coherence.
+
+The enlarged pool gives a [23-cube](orbit-euler23.json) with finite orbits,
+compact-open group operations, both local homotopy properties, the
+homeomorphism fixed point property and vanishing Euler characteristic
+all independent. Over the ten choices of 32 coordinates, the orbit
+addition has 37 distinct two-property faces and 655 triples.
+All have witnesses. The triple test reconstructs every sum certificate
+from just [79 inputs](rows/orbit-triples.json).
+
+Of the 7,405 distinct four-property faces, 7,353 have constructions.
+Each remaining face lacks exactly one assignment. Of these 52 gaps,
+48 occur on all ten branches and four occur on five branches each.
+For example, one missing space has finitely many orbits and continuous
+compact-open group operations, lacks isolated points and fails compact
+generation. The star of the antipodal sign triples supplies two other
+faces requiring pseudocompactness and infinitely generated homology.
+
+The two relaxations now use 65,064 signatures on 232 coordinates and
+10,704 on 174 respectively. Each stops at 30 before the switches. The
+32-cubes remain optimal in this catalogue. Of their 2,775 one-step
+extensions, the theory excludes 2,715. The others wait on 18 distinct
+first gaps. All six additions listed above remain under consideration.
+
+We also tested pairs of additions from the 423 witnessed 31-cubes.
+For each old change and for the marker, the two new neutral signs must
+hold on a **single** available witness. The input for each old change
+may be reselected. For pruning only, test every sign pattern on the
+two additions and the two switches with the remaining coordinates
+neutral. A joint construction still requires both intervening 32-cubes
+and all other immediate faces. This test covers only pairs retaining
+the old constructions in this sense.
+
+There are 65 distinct joint candidates. The theory excludes 55. The ten
+remaining cases replace radiality by pseudoradiality and containing
+a copy of $\beta\mathbb N$. Each requires a pseudoradial space containing
+such a copy and satisfying $\alpha_4$, since every stronger diagonal
+condition used here implies $\alpha_4$. This would settle TBE-OP-11337.
+The [reviewed deferrals](deferred/alpha.json) can put those cases aside
+in the working search. They remain possible in the global bound.
+
+### Counting the marked sums on 101 properties
+
+The [input list](covers/orbit101.json) specifies the closed square and
+544 other recipes, with 99 sum coordinates. The square is a nontrivial
+connected rationally acyclic marker, neutral on every coordinate.
+Check each recipe from its named inputs and apply the same finiteness,
+marker avoidance and sum tests as for the cubes.
+
+~~~sh
+uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit101.json \
+    --save work/orbit101.matrix
+g++ -O3 -std=c++20 src/topology_by_example/finite_sums.cpp -o work/count-sums
+work/count-sums <work/orbit101.matrix
+work/count-sums --adaptive <work/orbit101.matrix
+~~~
+
+For a prescribed set of changes, each required coordinate needs one
+summand witnessing its change, neutral outside that set. Unknown
+signs are allowed only inside the change set. The empty set uses the
+marker alone before correction. Every resulting assignment admits
+the four combinations of the two switches. The Python command includes
+the factor of four. The two standalone commands count before the switches.
+
+Requiring all signs on this fixed projection gives 35,447,918,017
+assignments before the switches and **141,791,672,068** after them.
+The adaptive counter can additionally forget a coordinate while it
+is still undecided. For example, if no remaining summand can supply
+a change there, dropping it makes summands with unknown sign there
+available for other changes. Two different leaves disagree at their
+first branching coordinate, which is retained by both. Thus we can
+count all leaves, even when different leaves specify different subsets
+of the 99 coordinates.
+
+The Rust counter gives 45,774,101,614 leaves, or **183,096,406,456**
+profiles. The C++ fallback changes its branching heuristic at 96
+remaining terms compared with 24 for Rust. It gives 49,654,848,941
+leaves, or **198,619,395,764** profiles. Both agree on the fixed
+projection. Without either native counter the portable calculation
+uses the fixed projection alone. These are alternative lower bounds
+on the same family. The overlap with the wider project count has
+not been computed.
 
 ### A consistent obstruction found by growing another family
 

@@ -51,6 +51,7 @@ public import TopologyByExample.Cardinals.ForcingBaseTwin006
 public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.GchSpaces
+public import TopologyByExample.Cardinals.HigmanProfile
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.LargeContinuumBernstein
 public import TopologyByExample.Cardinals.LargePowerBranchClassification
@@ -1842,6 +1843,9 @@ public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PlaneApex
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.StarBasic
+public import TopologyByExample.Spaces.StarFirst
+public import TopologyByExample.Spaces.EarringTorus.PinchedCircle
 public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.PointedTelescope
 public import TopologyByExample.Spaces.PolLocalMetric
@@ -1995,6 +1999,7 @@ public import TopologyByExample.Spaces.RigidTreeWithApex
 public import TopologyByExample.Spaces.RigidWellOrderForest
 public import TopologyByExample.Spaces.RootLayer
 public import TopologyByExample.Spaces.RootedFork
+public import TopologyByExample.Spaces.RootedOrbits
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
@@ -2859,7 +2864,10 @@ public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.PrivateAlex
 public import TopologyByExample.Theorems.PrivateBaire
+public import TopologyByExample.Theorems.PrivateCompactOpen
 public import TopologyByExample.Theorems.PrivateGroup
+public import TopologyByExample.Theorems.PrivateHomotopy
+public import TopologyByExample.Theorems.PrivateOrbits
 public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
@@ -2938,6 +2946,7 @@ public import TopologyByExample.Theorems.SmallCompactSelections
 public import TopologyByExample.Theorems.SmallCoverStrategies
 public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
+public import TopologyByExample.Theorems.StarOrbits
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.StrategicCompactBounds

@@ -553,6 +553,31 @@ namespace RigidRetraction
 
 open Space
 
+/-- Pull a basis back along the collapse and add the tails of the attached chains. -/
+theorem secondCountable {X : Type*} [TopologicalSpace X] [Nonempty X] [SeparableSpace X]
+    [SecondCountableTopology X] : SecondCountableTopology (Space X) := by
+  let tails : Set (Set (Space X)) :=
+    ⋃ n : ℕ, Set.range fun i : Fin (n + 1) ↦ (node n : Fin (n + 1) → Space X) '' Ici i
+  let B := (fun U : Set X ↦ (retract (X := X)) ⁻¹' U) '' countableBasis X ∪ tails
+  have hc : B.Countable :=
+    ((countable_countableBasis X).image _).union (countable_iUnion fun _ ↦ countable_range _)
+  refine IsTopologicalBasis.secondCountableTopology ?_ hc
+  apply isTopologicalBasis_of_isOpen_of_nhds
+  · rintro _ (⟨U, hU, rfl⟩ | ht)
+    · exact ((isBasis_countableBasis X).isOpen hU).preimage continuous_retract
+    · obtain ⟨n, i, rfl⟩ := mem_iUnion.mp ht
+      exact open_tail n i
+  rintro (x | ⟨n, i⟩) U hx ho
+  · obtain ⟨V, hv, hxv, hs⟩ := (isBasis_countableBasis X).exists_subset_of_mem_open
+      (show x ∈ includeBase ⁻¹' U from hx) ho.1
+    refine ⟨_, Or.inl ⟨V, hv, rfl⟩, hxv, ?_⟩
+    rintro (y | ⟨m, j⟩) hy
+    · exact hs hy
+    · exact ho.2.2 m (hs hy) j
+  · refine ⟨_, Or.inr (mem_iUnion.mpr ⟨n, i, rfl⟩), ⟨i, Set.self_mem_Ici, rfl⟩, ?_⟩
+    rintro _ ⟨j, hj, rfl⟩
+    exact ho.2.1 n i j hj hx
+
 /-- Any cozero complement over a single attachment point must contain that point. -/
 theorem isolated_of_cozero {X : Type*} [TopologicalSpace X] [Nonempty X] [SeparableSpace X]
     [PerfectlyNormalSpace X] [T1Space X] (h : CozeroComplementedSpace (Space X)) :
@@ -595,6 +620,10 @@ abbrev Space := RigidRetraction.Space ℚ
 
 /-- Attaching distinct finite chains forces rigidity. -/
 theorem rigid : RigidSpace Space := RigidRetraction.rigid
+
+/-- The attached finite chains preserve second countability. -/
+theorem secondCountable : SecondCountableTopology Space :=
+  RigidRetraction.secondCountable
 
 /-- No point of the rational line is isolated. -/
 theorem not_cozero : ¬ CozeroComplementedSpace Space :=
