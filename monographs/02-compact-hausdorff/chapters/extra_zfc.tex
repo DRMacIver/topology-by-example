@@ -1,4 +1,4 @@
-\section{Ten further unconditional witnesses}
+\section{Thirteen further unconditional witnesses}
 \label{sec:extra-zfc}
 
 \begin{theorem}\label{thm:oscillation}
@@ -223,4 +223,73 @@ With the first coordinate in the least significant bit, the respective
 words are $16488$, $16456$, $16448$, $1064940$, $201539468$, $201539340$,
 $201539328$, $134234216$, $134234184$ and $134234176$. Direct comparison with
 the $179$ earlier words proves distinctness.
+\end{proof}
+
+\subsection*{Replacing the Suslin tree by a slalom compactum}
+
+\begin{proposition}
+The profiles of constructions $3$, $4$ and $16$ of
+\cref{app:conditional} have unconditional witnesses. Thus at least
+$192$ of the $598$ profiles are realised in $\ZFC$.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be the slalom compactum and $R$ the one-point compactification
+of the Franklin--Rajagopalan space. The two factors play different roles.
+$K$ is nonseparable and $\mathrm{ccc}$, while $R$ is separable and
+nonradial. Both are zero-dimensional, sequentially compact and of size
+at most $\cont$.
+
+Here are the features of the slalom construction that give these
+properties. A slalom $B$ has $B(n)\subseteq\N$ with $|B(n)|\le n$.
+Call it small if $|B(n)|/n\to 0$. Fix a well-ordered chain of small
+slaloms $A_\alpha$ under eventual inclusion with no slalom as an eventual
+upper bound. For the construction of the chain see
+\href{https://topologybyexample.com/spaces/slalom-compactum.html}{the slalom compactum}.
+Form $K$ by closing the binary codes of all small $B$ in the product
+cube. The bits record $i\in B(n)$ and $A_\alpha\subseteq B$, the latter
+meaning inclusion at every coordinate.
+
+In a basic open set choose a code and a threshold $N$ beyond all
+specified membership coordinates and one witness to each failed
+inclusion. Increase $N$ so that $2|B(n)|\le n$ for $n\ge N$.
+Two such neighbourhoods with the same $N$ and the same initial segment
+of $B$ meet at the code of the pointwise union. This gives the countable
+chain condition. The membership bits of any point still specify a
+slalom. For countably many points one can choose $\alpha$ so large
+that $A_\alpha$ escapes each of their slaloms infinitely often. Indeed,
+the chain has uncountable cofinality, since countably many small slaloms
+are eventually bounded by a slalom by diagonalisation. The positive
+$\alpha$-test then gives a nonempty open set missing all the points.
+
+For fixed membership bits call a test eligible if the indicated
+inclusion holds. Only eligible tests can be positive, and the positive
+ones form an initial segment among the eligible ones. For two eligible
+tests $\alpha<\beta$, the finitely many entries of $A_\alpha$ outside
+$A_\beta$, together with a positive $\beta$-test, force a positive
+$\alpha$-test. Thus the membership bits and one cut determine the point,
+giving $|K|\le\cont$ since the chain has size at most $\cont$.
+From a sequence take a subsequence converging on the membership bits.
+Among its cluster points, the earliest eligible negative test, if any,
+isolates one cluster point. If there is none the cluster point is unique.
+Restricting to the corresponding clopen neighbourhood now gives a
+convergent subsequence by compactness.
+
+Put $P=K\times R$. It is $\mathrm{ccc}$ by separability of $R$, and
+nonseparable by projection onto $K$. It inherits the size bound,
+zero-dimensionality and sequential compactness. Its closed copy of $R$
+rules out radiality and countable tightness. Since $R$ fails perfect
+normality and $K$ contains a nontrivial convergent sequence, the product
+obstruction to complete normality applies. The other coordinates follow
+from the implications and transfer laws of the preceding chapters.
+In particular a dyadic compactum of weight at most $\cont$ is separable,
+and the size bound excludes a copy of $\beta\N$.
+
+The sum $P\oplus[0,1]$ loses zero-dimensionality. The uniform cone
+over $P$ is also connected. In both cases the copy of $P$ preserves
+the hereditary obstructions, and nonseparability follows from the open
+summand or the open product away from the cone point. The words for
+$P\oplus[0,1]$, $P$ and the cone are respectively $12364$, $1060940$
+and $134230092$. They agree with constructions $3$, $4$ and $16$ and
+are distinct from the preceding $189$ words.
 \end{proof}
