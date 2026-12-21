@@ -2158,6 +2158,34 @@ torsion in at least one of them. One asks for finitely generated total
 homology and the other for torsion-free integral homology. These are gaps
 in the constructions. They contribute no exclusions to the upper bound.
 
+### All quadruples for the asphericity extension
+
+The [shift label space](../../content/spaces/shift-labels/index.md)
+supplies both outstanding assignments. Its fundamental group has three
+generators, one of order two. The shift gives infinite cyclic first
+homology. The [higher homology vanishes](../../content/spaces/shift-labels/results/homology.md).
+Conjugation at a fresh position gives two commuting copies of the
+subgroup acting below it, with the diagonal conjugate to the original.
+The filling argument uses a stronger induction hypothesis. In each
+positive degree, for each stage there is a single later stage in which
+all cycles from the given stage bound. This lets the equivariant chain
+homotopy use a larger subgroup of relations at each step.
+
+The [184 inputs](rows/aspherical-quadruples.json) suffice to replay all
+**9,444 quadruples**, including all **151,104 assignments**. Choose any
+three axes from one of the twenty 34-cubes and add asphericity. Count
+common faces only once. Each assignment uses a single input or a sum,
+with the marked and Euler constructions available. The signed corrections
+allow positive asphericity, whereas the suspension corrections require
+negative asphericity.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_faces_over
+~~~
+
+These are projections. To add asphericity to a whole 34-cube one must
+still supply compatible values on all its axes at once.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
