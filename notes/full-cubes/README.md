@@ -1,21 +1,20 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-There are [thirty choices of 32 coordinates](growth.md#two-ways-to-reach-32).
-Each gives **4,294,967,296** distinct assignments. The
+There are [twenty choices of 33 coordinates](growth.md#joining-the-two-32-cubes).
+Each gives **8,589,934,592** distinct assignments. The
 [marked sums](growth.md#counting-the-marked-sums-on-101-properties)
-give **159,366,555,944** profiles on a fixed set of 101 properties and
-at least **220,787,991,988** when different branches may use different
+give **160,571,510,400** profiles on a fixed set of 101 properties and
+at least **223,085,595,216** when different branches may use different
 subsets. The global maximum over the 312 properties lies
-between **32 and 42**. Dimension 32 is optimal for the indexed constructions.
+between **33 and 42**. Dimension 33 is optimal for the indexed constructions.
 
-The [finite-orbit search](growth.md#two-ways-to-reach-32)
-gives a [32-cube](orbit-euler32.json) with both local homotopy conditions.
-It exchanges finite generation of homology for finitely many orbits.
-The [combined projection](covers/orbit33.json) has witnesses for
-**6,708,789,280** of the **8,589,934,592** assignments on 33 properties.
-Both properties vary independently in a [27-cube](orbit-generation27.json)
-which also varies finite generation of the fundamental group.
+The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
+by adding finite generation of homology. The
+[dyadic chain of suspended circles](../../content/spaces/dyadic-circle-chain/index.md)
+supplies the missing sign after adjoining private leaves and multiplying
+by an indiscrete pair. Both generation properties, both local homotopy
+conditions and the orbit property now vary independently.
 
 Deleting pseudocompactness from the [32-cube](wings32.json) gives
 the coordinates of the [31-cube](ray31.json) with both weak

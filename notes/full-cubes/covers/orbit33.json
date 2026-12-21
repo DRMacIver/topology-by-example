@@ -60,6 +60,7 @@
     "product(private-extension(aspherical-higman-chain),indiscrete-pair)",
     "product(private-extension(branched-integer-spine),indiscrete-pair)",
     "product(private-extension(closed-extension(opc-discrete-naturals)),indiscrete-pair)",
+    "product(private-extension(dyadic-circle-chain),indiscrete-pair)",
     "product(private-extension(open-extension(right-order-integers)),unit-interval)",
     "product(private-extension(plane-chain),indiscrete-pair)",
     "product(private-extension(two-pole-extension(plane-chain)),indiscrete-pair)",
