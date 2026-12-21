@@ -3,14 +3,13 @@ name: Maps into a cocountable coarsening from sequential spaces
 kind: general
 concerns:
   operators: [cocountable-coarsening]
-  properties: [compact, metrizable, sequential]
+  properties: [metrizable, sequential]
 status: lean
 lean: TopologyByExample.CocountableAt.continuous_iff
 ---
 ## Statement
 
-Let $X$ be [compact](../properties/compact.md) and
-[metrizable](../properties/metrizable.md), and let $Y$ be
+Let $X$ be [metrizable](../properties/metrizable.md), and let $Y$ be
 [sequential](../properties/sequential.md).
 A map $Y\to X$ is continuous if and only if the same map into the
 [cocountable coarsening](../operators/cocountable-coarsening.md)
