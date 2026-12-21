@@ -5944,6 +5944,38 @@
     {
       "pattern": "11001000000110010000001",
       "recipe": "cofinite-layer(compact-lift-hull)"
+    },
+    {
+      "pattern": "00001000100000010000100",
+      "recipe": "sum(support-scott, discrete-reals)"
+    },
+    {
+      "pattern": "00001000100010010000100",
+      "recipe": "open-extension(sum(support-scott, discrete-reals))"
+    },
+    {
+      "pattern": "00001000100000010000110",
+      "recipe": "sum(support-scott, discrete-naturals)"
+    },
+    {
+      "pattern": "00001000100010010000110",
+      "recipe": "open-extension(sum(support-scott, discrete-naturals))"
+    },
+    {
+      "pattern": "00001000100000010000101",
+      "recipe": "closed-extension(sum(support-scott, discrete-reals))"
+    },
+    {
+      "pattern": "00001000100010010000101",
+      "recipe": "open-extension(closed-extension(sum(support-scott, discrete-reals)))"
+    },
+    {
+      "pattern": "00001000100000010000111",
+      "recipe": "closed-extension(sum(support-scott, discrete-naturals))"
+    },
+    {
+      "pattern": "00001000100010010000111",
+      "recipe": "open-extension(closed-extension(sum(support-scott, discrete-naturals)))"
     }
   ]
 }

@@ -2118,6 +2118,7 @@ public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.Strands
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.SupportScott
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SuslinProperties

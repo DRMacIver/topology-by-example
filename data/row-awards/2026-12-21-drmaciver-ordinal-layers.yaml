@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-ordinal-layers
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-20-2340-d47da058f
+head_snapshot: 2026-12-21-0024-3b446207e
+delta_bits_mature: 0.00444684618948088
+points: 13
+commit: 3b446207e
+pr: 1393
+notes: >-
+  David R. MacIver directed the ordinal interval constructions and closed
+  extension theorem in #1393. The only other change since the preceding
+  measurement was the snapshot recording it. The coherent trees in #1395
+  landed after this measurement.
