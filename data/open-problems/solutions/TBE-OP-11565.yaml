@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11565
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DoubleTransitiveCube.op11565"
+points: 10
+notes: >-
+  The Boolean cube indexed by a free ultrafilter is compact and totally
+  separated. Permuting the values in each coordinate gives homogeneity,
+  and clopen swaps give double transitivity. The two countable dense sets
+  from TBE-OP-5061 rule out countable dense homogeneity.

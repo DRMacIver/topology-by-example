@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PartialLabels
+public import TopologyByExample.Theorems.PartialGroup
+public import TopologyByExample.Theorems.PartialBaire
+public import TopologyByExample.Theorems.PartialSober
+public import TopologyByExample.Theorems.PartialCoherent
 public import TopologyByExample.Theorems.LabelQuotient
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
@@ -26,7 +29,7 @@ public section
 
 namespace TopologyByExample.PartialAlternating
 
-open PartialLabels
+open PartialLabels TopologicalSpace
 
 /-- Nonempty partial sequences of labels in A₅ modulo simultaneous left translation. -/
 abbrev Space := PartialLabels.Space (alternatingGroup (Fin 5))
@@ -41,6 +44,27 @@ theorem nonempty : Nonempty Space := pathConnected.nonempty
 
 /-- Any two orbits can be joined by a path. -/
 theorem path_connected : PathPreconnectedSpace Space := ⟨pathConnected.joined⟩
+
+/-- There are countably many label tests. -/
+theorem secondCountable : SecondCountableTopology Space := PartialLabels.secondCountable
+
+/-- Finite prescriptions generate a basis of principal opens. -/
+theorem bSpace : BSpace Space := PartialLabels.bSpace
+
+/-- Everywhere defined sequences form a dense Baire subspace upstairs. -/
+theorem baire : BaireSpace Space := PartialLabels.baire
+
+/-- The label tests distinguish the points of each sheet. -/
+theorem t0 : T0Space Space := PartialLabels.t0
+
+/-- Unions of irreducible families give generic points upstairs. -/
+theorem quasiSober : QuasiSober Space := PartialLabels.quasiSober
+
+/-- The covering has finitely many sheets. -/
+theorem coherent : CoherentSpace Space := PartialLabels.coherent
+
+/-- Finite prescriptions have only finitely many restrictions. -/
+theorem compactOpen : CompactOpenHomeoGroup Space := PartialLabels.compactOpen
 
 /-- The covering by a contractible space gives vanishing higher homotopy groups. -/
 theorem aspherical : AsphericalSpace Space :=
@@ -61,21 +85,27 @@ theorem finitelyGeneratedFundamentalGroup : FinitelyGeneratedFundamentalGroupSpa
   have := finiteFundamentalGroup
   exact CWComplexes.finiteFundamentalGroup_finitelyGeneratedFundamentalGroup
 
-/-- Every nonidentity element of the fundamental group witnesses torsion. -/
-theorem not_torsionFreeFundamentalGroup : ¬TorsionFreeFundamentalGroupSpace Space := by
+section
+
+variable {X : Type} [TopologicalSpace X] [PathConnectedSpace X]
+  (e₅ : ∀ x : X, Nonempty (FundamentalGroup X x ≃* alternatingGroup (Fin 5)))
+
+include e₅
+
+/-- Every nonidentity element of a fundamental group isomorphic to A₅ has torsion. -/
+theorem torsion_of_equiv : ¬TorsionFreeFundamentalGroupSpace X := by
   intro h
-  obtain ⟨x⟩ := nonempty
-  obtain ⟨e⟩ := fundamentalGroup x
-  have : Finite (FundamentalGroup Space x) := finiteFundamentalGroup.out x
-  have : Nontrivial (FundamentalGroup Space x) := e.symm.injective.nontrivial
-  obtain ⟨g, hg⟩ := exists_ne (1 : FundamentalGroup Space x)
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
+  obtain ⟨e⟩ := e₅ x
+  have : Finite (FundamentalGroup X x) := Finite.of_equiv _ e.symm.toEquiv
+  have : Nontrivial (FundamentalGroup X x) := e.symm.injective.nontrivial
+  obtain ⟨g, hg⟩ := exists_ne (1 : FundamentalGroup X x)
   exact hg (h.out x g (orderOf g) (orderOf_pos g).ne' (pow_orderOf_eq_one g))
 
 /-- The Hurewicz map kills the whole fundamental group because A₅ is perfect. -/
-theorem trivialFirst : TrivialFirstHomologySpace Space := by
-  have := pathConnected
-  obtain ⟨x⟩ := nonempty
-  obtain ⟨e⟩ := fundamentalGroup x
+theorem trivialFirst_of_equiv : TrivialFirstHomologySpace X := by
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
+  obtain ⟨e⟩ := e₅ x
   let f := (hurewiczH1 x).toMonoidHom.comp (Group.Abelianization.of.comp e.symm.toMonoidHom)
   have hs : Function.Surjective f :=
     (hurewiczH1 x).surjective.comp ((Group.Abelianization.surjective_of _).comp e.symm.surjective)
@@ -89,5 +119,16 @@ theorem trivialFirst : TrivialFirstHomologySpace Space := by
   obtain ⟨g, hg⟩ := hs (Multiplicative.ofAdd a)
   obtain ⟨k, hk'⟩ := hs (Multiplicative.ofAdd b)
   rw [← hg, ← hk', hk, hk]
+
+end
+
+attribute [local instance] pathConnected
+
+/-- The group at each orbit has nontrivial torsion. -/
+theorem not_torsionFreeFundamentalGroup : ¬TorsionFreeFundamentalGroupSpace Space :=
+  torsion_of_equiv fundamentalGroup
+
+/-- The perfect fundamental group gives trivial first homology. -/
+theorem trivialFirst : TrivialFirstHomologySpace Space := trivialFirst_of_equiv fundamentalGroup
 
 end TopologyByExample.PartialAlternating

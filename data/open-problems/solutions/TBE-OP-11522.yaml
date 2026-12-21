@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11522
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseOpenApexActions.op11522
+points: 10
+notes: >-
+  Take two copies of the Hausdorff example from TBE-OP-6234 and adjoin
+  a point whose neighbourhoods contain dense open subsets of the sum.
+  Every homeomorphism fixes this point. The two compact tests keep the
+  group discrete. The interchange does not commute with a motion on a
+  single copy. Nonseparability gives countable dense homogeneity vacuously.
