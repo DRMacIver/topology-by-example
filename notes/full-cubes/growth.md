@@ -50,7 +50,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
             orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
-            orbit-h34 aspherical32 labelled27 labelled28 alternating28; do
+            orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1809,11 +1809,11 @@ we can sometimes use a chain of projective plane orders or a product
 using the circle tower. The count at that point was **6,708,789,280**
 assignments on the fixed projection. With the additional weak local
 simple connectivity signs, replaying the same family without the
-dyadic chain gave **6,708,789,312**. Adding the local properties of
-the tower raises this to **6,708,920,320**. This counts each assignment once,
+dyadic chain gave **6,708,789,312**. Adding the local and separation properties of
+the tower raises this to **6,710,099,968**. This counts each assignment once,
 even if several constructions work.
 
-To reproduce the 6,708,920,320 assignments, omit the dyadic supplier from a copy of
+To reproduce the 6,710,099,968 assignments, omit the dyadic supplier from a copy of
 the current input list.
 
 ~~~sh
@@ -1863,7 +1863,7 @@ the same change of pseudocompactness supplier as in dimension 32.
 certificates. Independently, the 37 labelled inputs in the
 [combined projection](covers/orbit33.json) now give **8,589,934,592**
 assignments. With the current signs the dyadic supplier adds
-**1,881,014,272** assignments on this projection.
+**1,879,834,624** assignments on this projection.
 
 ~~~sh
 uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
@@ -2235,10 +2235,29 @@ uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --euler-layer 33 --layer-joins --extension-faces 5
 ~~~
 
-With these inputs the search validates **83,495 of 83,700** distinct
-five-property faces containing asphericity. Each remaining face lacks
-one assignment. Of the 205 gaps, 150 require torsion in a fundamental
-group. The other possible direct addition, torsion of the homeomorphism
+The first pass validated **83,495 of 83,700** distinct five-property
+faces containing asphericity. Each remaining face lacked one assignment.
+Of the 205 gaps, 150 required torsion in a fundamental group.
+
+### Asphericity with infinitely generated homology
+
+The [zigzag of circles](../../content/spaces/zigzag-of-circles/index.md)
+retains the homology of the circle tower. Folding a finite stretch to a
+single vertex circle also gives asphericity. The zigzag
+has a generic point in every irreducible closed set. A private extension
+followed by multiplication by the indiscrete pair supplies the change of
+finite generation in [a 31-cube](zigzag31.json). Start with the coordinates
+of [the aspherical 32-cube](aspherical32.json), delete triviality of first
+homology and finite generation of the fundamental group, and add finite
+generation of homology. The marker and several summands change as well.
+The same five diagonal choices, two order choices and two extent choices
+give twenty variants, replayed in `test_aspherical_euler_corrections`.
+
+With this construction, the additional tower signs and the coherence
+and quasi-sobriety of the block quotient, the command above validates
+**83,555 of 83,700** faces. The 145 remaining assignments include 125
+requiring torsion in a fundamental group. The other possible direct
+addition, torsion of the homeomorphism
 group, still has 108 missing triples. Neither collection of missing
 assignments supplies a mathematical obstruction. The optimum for this
 sum catalogue remains 34.

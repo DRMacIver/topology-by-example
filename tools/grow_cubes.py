@@ -60,6 +60,7 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "product(scott-leaves,indiscrete-pair)",
               "product(private-extension(branched-integer-spine),indiscrete-pair)",
               "product(private-extension(dyadic-circle-chain),indiscrete-pair)",
+              "product(private-extension(zigzag-of-circles),indiscrete-pair)",
               "product(private-extension(closed-extension(opc-discrete-naturals)),indiscrete-pair)",
               "product(acyclic-higman-order,shared-fortissimo-interval)",
               "product(acyclic-higman-order,nat-upper-alexandrov)",
@@ -110,6 +111,7 @@ ADDITIONAL += tuple(f"product({x},higman-four-block-complex)" for x in (
     "open-extension(countable-bouquet-of-circles)", "open-extension(countable-metric-hedgehog)",
     "open-extension(countable-power-circle)", "open-extension(saturated-rational-grid)",
     "open-extension(shared-fortissimo-interval)", "private-extension(upper-signs)",
+    "private-extension(zigzag-of-circles)",
     "product(scott-leaves,indiscrete-pair)", "wedge-cylinder",
 ))
 # The finite Higman order has distinct multiplicities. On these faces the
@@ -119,13 +121,14 @@ ADDITIONAL += tuple(f"product({x},marked-higman-order)" for x in (
     "double-ray", "indiscrete-supercontinuum", "open-extension(closed-long-ray)",
     "open-extension(countable-bouquet-of-circles)", "open-extension(shared-fortissimo-interval)",
     "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
-    "private-extension(branched-integer-spine)", "product(rooted-fork,unit-interval)",
+    "private-extension(branched-integer-spine)", "private-extension(zigzag-of-circles)",
+    "product(rooted-fork,unit-interval)",
     "product(private-extension(open-extension(right-order-integers)),unit-interval)",
 ))
 ADDITIONAL += tuple(f"private-extension({x})" for x in (
     "block-alternating-labels", "circle-tower", "eventual-permutation-labels", "eventual-signs",
     "marked-higman-order", "partial-alternating-labels", "repeated-signs", "shift-labels",
-    "upper-signs",
+    "upper-signs", "zigzag-of-circles",
 )) + ("product(private-extension(antipodal-sequences-with-cocountable-point),indiscrete-pair)",)
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
