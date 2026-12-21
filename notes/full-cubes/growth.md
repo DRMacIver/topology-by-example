@@ -1,13 +1,12 @@
 # Bottom-up growth of full cubes
 
-The [two-wing construction](wings32.json) and the
-[finite-orbit construction](orbit-euler32.json) give full **32-cubes**.
-There are [thirty choices of coordinates](#two-ways-to-reach-32)
+The [dyadic chain construction](orbit-euler33.json) gives a full **33-cube**.
+There are [twenty choices of coordinates](#joining-the-two-32-cubes)
 at this dimension, the maximum for the indexed constructions.
-The global interval over the 312 properties is **32 through 42**.
+The global interval over the 312 properties is **33 through 42**.
 The [marked sums on 101 properties](#counting-the-marked-sums-on-101-properties)
-give at least **159,366,555,944** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **220,787,991,988**.
+give at least **160,571,510,400** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **223,085,595,216**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -50,7 +49,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
-            orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27; do
+            orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1800,7 +1799,7 @@ now covers 60,123 candidates. The remaining 52 have one missing assignment
 each, always requiring finitely many orbits and failure of finite
 generation of homology.
 
-We can already measure partial coverage on the union of a matched pair.
+Before adding the dyadic chain we measured partial coverage on the union of a matched pair.
 On the [33 properties](covers/orbit33.json), each sum coordinate other
 than finite generation of homology has a summand changing only that
 coordinate. For failure of finite generation we can use the telescope
@@ -1814,10 +1813,80 @@ assignment once, even if several constructions work.
 uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
 ~~~
 
+### Joining the two 32-cubes
+
+The [dyadic chain](../../content/spaces/dyadic-circle-chain/index.md)
+settles all 52 of those missing assignments with one construction.
+Link successive vertex circles along the integers using an open circle
+with the identity and squaring as its attaching maps. Each cycle can be
+pushed into a single vertex circle. A comparison to the
+[circle tower](../../content/spaces/circle-tower/index.md) detects which
+cycles bound. Adjoin a pair of poles throughout the chain twice, keeping
+the poles fixed in the attaching maps. This gives simple connectedness
+and moves the infinitely generated, torsion-free first homology group
+to degree three. The Euler characteristic stays zero. Compatible rotations
+and translations give finitely many orbits.
+
+For the compact-open group, each individual circle and each singleton
+pole has open stabiliser. Any convergent ultrafilter contains one such
+piece. Its limit there specialises to every other limit, so we can
+[control inverse evaluation](../../content/spaces/dyadic-circle-chain/compact-open-homeo-group.md)
+on that piece. The same argument with limits gives coherence and
+quasi-sobriety. Adjoin private leaves for semiregularity, then take the
+product with an indiscrete pair for collectionwise Hausdorffness and
+absence of isolated points. The result changes only finite generation
+of homology among the 31 sum coordinates.
+
+Add this one change to the [orbit parent](orbit-euler32.json), keeping
+all other suppliers, the marker and both switches. This gives the
+[33-cube](orbit-euler33.json). There are five diagonal properties, two
+choices of quasi-sobriety or well-filteredness and two choices of
+countable extent or limit point compactness. The last exchange uses
+the same change of pseudocompactness supplier as in dimension 32.
+`test_private_leaves_and_weak_local_compactness` replays all twenty
+certificates. Independently, the 37 labelled inputs in the
+[combined projection](covers/orbit33.json) now give **8,589,934,592**
+assignments, a gain of 1,881,145,312 on this projection.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 32 --layer-joins --state work/dyadic.state >work/dyadic.json
+uv run python tools/grow_cubes.py --no-seeds --steps 0 --catalogue-bound \
+    --euler-maxima --extend-maxima --extension-faces 4 \
+    --state work/dyadic.state >work/dyadic-faces.json
+~~~
+
+At `e2a4735a6` the run starts without seed certificates. It constructs
+39,865 pairs, excludes 8,526 and leaves 125 unanswered. The ordinary
+relaxation has 66,510 signatures on 232 coordinates. The Euler-zero
+relaxation has 11,171 on 174. Both stop at 31, giving an upper bound
+of 33 for the indexed constructions after switches. The twenty ties
+in the Euler-zero relaxation all replay. The global upper bound of
+42 uses the separate [necessary row test](#testing-necessary-rows).
+
+Of 5,520 distinct extensions to 34 coordinates, 5,460 are excluded.
+All three remaining additions have all 39 pairs witnessed. The smaller
+faces involving each addition give the following counts. A quadruple
+waits if any triple is still missing.
+
+| Addition | Full triples of 729 | Full quadruples of 8,715 | Waiting | Four-property gaps |
+| --- | ---: | ---: | ---: | ---: |
+| Aspherical | 715 | 7,924 | 427 | 364 |
+| H-space | 729 | 8,156 | 0 | 559 |
+| Torsion homeomorphism group | 608 | 5,098 | 3,037 | 580 |
+
+The layer search constructs 684 parents of size 32 in 12,907 nodes.
+Among the 140 joint candidates retaining all old changes on a common
+choice of suppliers it excludes 120. The remaining twenty replace
+radiality by pseudoradiality and containing a copy of $\beta\mathbb N$.
+All still need a witness to TBE-OP-11337 in ZFC. Neither this gap nor
+any other missing construction is used for global pruning.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
-544 other recipes, with 99 sum coordinates. The square is a nontrivial
+545 other recipes, with 99 sum coordinates. The square is a nontrivial
 connected rationally acyclic marker, neutral on every coordinate.
 Check each recipe from its named inputs and apply the same finiteness,
 marker avoidance and sum tests as for the cubes.
@@ -1872,6 +1941,13 @@ At `1849d6dcf` the two additional orbit signs leave 535 distinct terms.
 The fixed projection gives 39,841,638,986 assignments before switches,
 or **159,366,555,944** afterwards. Adaptive counting gives **206,444,245,968**
 with Rust and **220,787,991,988** with C++ (55,196,997,997 before switches).
+
+At `e2a4735a6` adding the product built from the dyadic chain gives
+536 distinct terms. The fixed projection gives 40,142,877,600 before
+switches and **160,571,510,400** afterwards. Adaptive counting gives
+**208,407,865,316** with Rust and **223,085,595,216** with C++
+(55,771,398,804 before switches). These counts can overlap other
+families, so they cannot simply be added to the project total.
 
 ### A consistent obstruction found by growing another family
 

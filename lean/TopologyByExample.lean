@@ -176,6 +176,7 @@ public import TopologyByExample.Forcing.Constructible.DiamondStat
 public import TopologyByExample.Forcing.Examples.BucketDGCH
 public import TopologyByExample.Forcing.Examples.CichonCohen
 public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
@@ -197,6 +198,7 @@ public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.Examples.PFAModelCore
 public import TopologyByExample.Forcing.Examples.PFAModelOCA
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
+public import TopologyByExample.Forcing.Examples.RandomCichonBase
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 public import TopologyByExample.Forcing.Internal.DependentChoice
