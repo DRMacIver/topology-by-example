@@ -229,7 +229,7 @@ class SolutionRecord:
         return self.model or self.agent or "Unspecified"
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class BonusEvent:
     """A discrete leaderboard bonus from ``data/open-problems/bonuses/<ID>.yaml``.
 

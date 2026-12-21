@@ -3757,6 +3757,9 @@ class Site:
         if ctx_cache is None:
             ctx_cache = sub_cache[(axioms, root)] = {}
 
+        esc_root = escape(root)
+        theorems = self.c.theorems
+
         def proof(space, prop, seen):
             key = (space, prop)
             if key in seen:
@@ -3769,16 +3772,18 @@ class Site:
             assertion = (f'{escape(self.arg_subject_link(space, root))} '
                          f'{escape(self.predicate(prop, d.value, subject=""))}')
             if d.asserted:
-                out = (f'{assertion} (<a href="{escape(root)}{escape(self.href("space", space, "p-" + prop))}">'
+                out = (f'{assertion} (<a href="{esc_root}{escape(self.href("space", space, "p-" + prop))}">'
                        f'the proof</a>)')
                 ctx_cache[key] = out
                 return out
             next_seen = seen | {key}
             steps = [f"<li>{proof(subj, p, next_seen)}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
-            branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
-                               d, False, {}, [])
-            for subj, cid in self.step_conditions(branch_cell):
-                steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
+            thm = theorems.get(d.theorem)
+            if thm is not None and thm.conditions:
+                branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
+                                   d, False, {}, [])
+                for subj, cid in self.step_conditions(branch_cell):
+                    steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
             out = (f'{assertion} by “{escape(self.link("theorem", d.theorem, root))}”'
                    f'<ul>{"".join(steps)}</ul>')
             ctx_cache[key] = out

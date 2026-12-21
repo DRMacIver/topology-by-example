@@ -714,6 +714,8 @@ _NOTATION_SINGLE = set("*+•∞#∘′'")
 _NOTATION_PROTECT = re.compile(
     r"https?://\S+|[A-Za-z]\w*(?:\.[A-Za-z_]\w*)+\b|(?<![^\W_])[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)+(?![^\W_])")
 _NOTATION_WORD = re.compile(r"[A-Za-z]+")
+_NOTATION_ARG_WORD = re.compile(r"[-+−]?[^\W_]+")
+_NOTATION_ESC_CH = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}
 
 
 def _protected(token: str) -> bool:
@@ -732,20 +734,24 @@ def _notation_arg(s: str, i: int) -> tuple[str, int] | None:
     if i >= len(s):
         return None
     ch = s[i]
-    if ch in "{(":
+    if ch == "{" or ch == "(":
         close = "}" if ch == "{" else ")"
         depth = 0
         for j in range(i, len(s)):
-            depth += (s[j] == ch) - (s[j] == close)
-            if depth == 0:
-                return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
+            c = s[j]
+            if c == ch:
+                depth += 1
+            elif c == close:
+                depth -= 1
+                if depth == 0:
+                    return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
         return None
     if ch == "|":
         j = s.find("|", i + 1)
         return (s[i:j + 1], j + 1) if j > i + 1 and " " not in s[i:j] else None
-    m = re.match(r"[-+−]?[^\W_]+", s[i:])
-    if m:
-        return m.group(0), i + m.end()
+    m = _NOTATION_ARG_WORD.match(s, i)
+    if m is not None:
+        return m.group(0), m.end()
     if ch in _NOTATION_SINGLE:
         return ch, i + 1
     return None
@@ -757,46 +763,62 @@ for _op in _NOTATION_OPS:
     _NOTATION_OPS_BY_CH[_op[0][0]] += (_op,)
 
 
+def _esc_html_str(t: str) -> str:
+    if "&" in t:
+        t = t.replace("&", "&amp;")
+    if "<" in t:
+        t = t.replace("<", "&lt;")
+    if ">" in t:
+        t = t.replace(">", "&gt;")
+    if '"' in t:
+        t = t.replace('"', "&quot;")
+    return t
+
+
 def _notation(s: str, html: bool) -> str:
     out: list[str] = []
+    out_append = out.append
     i, n = 0, len(s)
-    esc = (lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")) \
-        if html else (lambda t: t)
     ops_by_ch = _NOTATION_OPS_BY_CH
+    words = _NOTATION_WORDS
+    protect_match = _NOTATION_PROTECT.match
+    word_match = _NOTATION_WORD.match
+    esc_ch = _NOTATION_ESC_CH.get
     while i < n:
         ch = s[i]
         prev = s[i - 1] if i else " "
         if ch == "`":
             j = s.find("`", i + 1)
             if j > i + 1:
-                out.append(_notation(s[i + 1:j], html))
+                out_append(_notation(s[i + 1:j], html))
                 i = j + 1
                 continue
-        if ch in "_^" and not prev.isspace():
+        if (ch == "_" or ch == "^") and not prev.isspace():
             arg = _notation_arg(s, i + 1)
             if arg is not None:
                 inner = _notation(arg[0], html)
                 if html:
                     tag = "sub" if ch == "_" else "sup"
-                    out.append(f"<{tag}>{inner}</{tag}>")
+                    out_append(f"<{tag}>{inner}</{tag}>")
                 else:
                     table = _SUB if ch == "_" else _SUP
                     if inner and all(c in table for c in inner):
-                        out.append("".join(table[c] for c in inner))
+                        out_append("".join(table[c] for c in inner))
                     elif ch == "_" and (len(inner) == 1 or inner.isalnum()):
-                        out.append(inner)
+                        out_append(inner)
                     elif ch == "_":
-                        out.append(f"_({inner})")
+                        out_append(f"_({inner})")
                     elif len(inner) == 1 or (inner[0] + inner[-1]) in ("()", "||"):
-                        out.append("^" + inner)
+                        out_append("^" + inner)
                     else:
-                        out.append(f"^({inner})")
+                        out_append(f"^({inner})")
                 i = arg[1]
                 continue
-        if not (prev.isalnum() or prev in "_."):
-            m = _NOTATION_PROTECT.match(s, i)
-            if m and _protected(m.group(0)):
-                out.append(esc(m.group(0)))
+        if ("A" <= ch <= "Z" or "a" <= ch <= "z") and not (prev.isalnum() or prev == "_" or prev == "."):
+            m = protect_match(s, i)
+            if m is not None and _protected(m.group(0)):
+                tok = m.group(0)
+                out_append(_esc_html_str(tok) if html else tok)
                 i = m.end()
                 continue
         cands = ops_by_ch.get(ch)
@@ -807,18 +829,19 @@ def _notation(s: str, html: bool) -> str:
                     matched_op = o
                     break
             if matched_op is not None:
-                out.append(matched_op[1])
+                out_append(matched_op[1])
                 i += len(matched_op[0])
                 continue
-        if ch.isalpha() and not prev.isalnum():
-            m = _NOTATION_WORD.match(s, i)
-            if m:
+        if ("A" <= ch <= "Z" or "a" <= ch <= "z") and not prev.isalnum():
+            m = word_match(s, i)
+            if m is not None:
                 word = m.group(0)
-                nxt = s[m.end()] if m.end() < n else " "
-                out.append(_NOTATION_WORDS[word] if word in _NOTATION_WORDS and not nxt.isalnum() else esc(word))
-                i = m.end()
+                end = m.end()
+                nxt = s[end] if end < n else " "
+                out_append(words[word] if word in words and not nxt.isalnum() else word)
+                i = end
                 continue
-        out.append(esc(ch))
+        out_append(esc_ch(ch, ch) if html else ch)
         i += 1
     return "".join(out)
 

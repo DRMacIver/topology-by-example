@@ -219,7 +219,7 @@ class Theory:
         for p in c.properties:
             self._v(p)
         self.theorems: list[str] = []
-        self.solver = Solver(name="g4")
+        clauses: list[list[int]] = []
         from .content import induced_implications
 
         # the content's implications, and the clauses its characterisations induce
@@ -228,13 +228,21 @@ class Theory:
                 continue
             lits = [self._lit(p, v) for p, v in t.implication_clause()]
             lits += [-self._v("?" + cid) for _role, cid in t.conditions]
-            self.solver.add_clause(lits)
+            clauses.append(lits)
             self.theorems.append(t.id)
         # A condition's implied_by literals each imply it (Lean-verified by the generated check).
         for cond in c.conditions.values():
             for p, v in cond.implied_by:
                 if p in c.properties:
-                    self.solver.add_clause([-self._lit(p, v), self._v("?" + cond.id)])
+                    clauses.append([-self._lit(p, v), self._v("?" + cond.id)])
+        try:
+            from ._query import SatSolver as _NativeSat
+        except ImportError:
+            _NativeSat = None
+        if _NativeSat is not None:
+            self.solver = _NativeSat(clauses)
+        else:
+            self.solver = Solver(name="g4", bootstrap_with=clauses)
         self.calls = 0
 
     def _v(self, name: str) -> int:

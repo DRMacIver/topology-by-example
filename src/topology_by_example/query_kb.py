@@ -969,6 +969,8 @@ def _make_mod_resolver():
             fast_plain.append(plain_memo)
 
             def _resolve_native(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+                if extra and not any(extra):
+                    extra = ()
                 if not extra:
                     hit = plain_memo.get(text)
                     if hit is not None:
@@ -1001,7 +1003,7 @@ def _make_mod_resolver():
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
         if not text and not extra:
             return []
-        if not extra and fast_plain:
+        if (not extra or not any(extra)) and fast_plain:
             hit = fast_plain[0].get(text)
             if hit is not None:
                 return hit

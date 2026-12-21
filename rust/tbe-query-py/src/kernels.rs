@@ -3586,7 +3586,7 @@ fn shift_dimacs(l: i32, offset: i32) -> i32 {
 
 /// Incremental pure-Rust CDCL SAT solver wrapping `tbe_query_core::sat::SatSolver` for
 /// `profile_dag.py` (`verify_symbolic_reduction`, `_check_conditional_exclusions`).
-#[pyclass(name = "SatSolver", module = "topology_by_example._query")]
+#[pyclass(name = "SatSolver", module = "topology_by_example._query", dict)]
 pub struct PySatSolver {
     inner: tbe_query_core::sat::SatSolver,
     last_core: Option<Vec<i32>>,
@@ -3730,6 +3730,88 @@ impl PySatSolver {
                 })
                 .collect()
         })
+    }
+
+    /// Compute the exact SAT backbone among `probe_vars` (1-based DIMACS variable ids) under
+    /// `assumptions` (signed DIMACS literals). Returns `None` if UNSAT, else signed DIMACS
+    /// literals for every forced variable in `probe_vars`.
+    fn forced_literals(
+        &mut self,
+        py: Python<'_>,
+        assumptions: Vec<i32>,
+        probe_vars: Vec<i32>,
+    ) -> Option<Vec<i32>> {
+        let assumps: Vec<_> = assumptions.into_iter().map(dimacs_to_lit).collect();
+        let vars: Vec<usize> = probe_vars.into_iter().map(|v| (v - 1) as usize).collect();
+        let inner = &mut self.inner;
+        py.detach(|| match inner.forced_literals(&assumps, &vars) {
+            Ok(forced) => Some(
+                forced
+                    .into_iter()
+                    .map(|(v, pos)| {
+                        let d = (v + 1) as i32;
+                        if pos { d } else { -d }
+                    })
+                    .collect(),
+            ),
+            Err(_) => None,
+        })
+    }
+
+    /// Enumerate all satisfying projected bitmasks over `target_vars` (at most 64 1-based DIMACS
+    /// variable ids), up to optional `limit`. Returns `(profiles, truncated)`.
+    #[pyo3(signature = (target_vars, limit=None))]
+    fn enumerate_projected_u64(
+        &mut self,
+        py: Python<'_>,
+        target_vars: Vec<i32>,
+        limit: Option<usize>,
+    ) -> PyResult<(Vec<u64>, bool)> {
+        if target_vars.len() > 64 {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "enumerate_projected_u64 supports at most 64 target variables",
+            ));
+        }
+        let vars: Vec<usize> = target_vars.into_iter().map(|v| (v - 1) as usize).collect();
+        let inner = &mut self.inner;
+        Ok(py.detach(|| {
+            let mut profiles: Vec<u64> = Vec::new();
+            let mut truncated = false;
+            let mut block: Vec<tbe_query_core::sat::Lit> = Vec::with_capacity(vars.len());
+            loop {
+                match inner.solve(&[]) {
+                    tbe_query_core::sat::SolveResult::Unsat(_) => break,
+                    tbe_query_core::sat::SolveResult::Sat => {
+                        let mut bits: u64 = 0;
+                        block.clear();
+                        for (i, &v) in vars.iter().enumerate() {
+                            if inner.model_value(v).unwrap_or(false) {
+                                bits |= 1u64 << i;
+                                block.push(tbe_query_core::sat::Lit::neg(v));
+                            } else {
+                                block.push(tbe_query_core::sat::Lit::pos(v));
+                            }
+                        }
+                        profiles.push(bits);
+                        inner.add_clause(block.clone());
+                        if let Some(lim) = limit {
+                            if profiles.len() >= lim {
+                                if matches!(inner.solve(&[]), tbe_query_core::sat::SolveResult::Sat) {
+                                    truncated = true;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            (profiles, truncated)
+        }))
+    }
+
+    /// Number of variables currently allocated in the solver (PySAT-compatible).
+    fn nof_vars(&self) -> usize {
+        self.inner.num_vars()
     }
 
     fn delete(&mut self) {}

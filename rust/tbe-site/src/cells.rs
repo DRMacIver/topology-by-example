@@ -587,6 +587,17 @@ impl Table {
         dedup: Option<&mut DirDedup>,
     ) -> Result<bool, std::fmt::Error> {
         let supplied = self.supplied.read().unwrap();
+        let mut wrote_math = supplied.fixed_has_math;
+        if let Spec::Proofs { own, .. } = spec {
+            if !wrote_math {
+                for (_, how, body) in own {
+                    if how.as_deref().is_some_and(has_math) || body.as_deref().is_some_and(has_math) {
+                        wrote_math = true;
+                        break;
+                    }
+                }
+            }
+        }
         let mut n = Noter {
             table: self,
             table_ptr: self as *const Self as usize,
@@ -600,7 +611,7 @@ impl Table {
             item_links: Vec::new(),
             item_ids: Vec::new(),
             at_buf: String::with_capacity(64),
-            wrote_math: supplied.fixed_has_math,
+            wrote_math,
         };
         match spec {
             Spec::Rows { space } => n.rows(*space),
@@ -1324,7 +1335,9 @@ impl<'a> Noter<'a> {
                     let mut href = String::with_capacity(pref.len() + pid.len());
                     href.push_str(pref);
                     href.push_str(pid);
-                    self.item_links.push((href, a));
+                    if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                        self.item_links.push((href, a));
+                    }
                 }
                 self.slot(Slot::new(PRED_BARE, 0, x.property, x.value as u32));
             }

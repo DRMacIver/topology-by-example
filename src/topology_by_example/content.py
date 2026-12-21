@@ -4122,22 +4122,41 @@ def _char_dep_space_ids(c: Content) -> tuple[str, ...]:
     return tuple(seen)
 
 
-def _char_dep_snapshot(c: Content, dep_ids: tuple[str, ...]) -> tuple[tuple[str, Any, int], ...]:
+def _char_dep_snapshot(c: Content, dep_ids: tuple[str, ...]) -> tuple:
     return tuple(
-        (sid, sp, len(sp.values) if sp is not None else -1)
+        (
+            sid,
+            sp,
+            dict(sp.values) if sp is not None else None,
+            dict(sp.conditions) if sp is not None else None,
+            sp.operator if sp is not None else None,
+            sp.args if sp is not None else None,
+            sp.family if sp is not None else None,
+            sp.requires if sp is not None else None,
+        )
         for sid in dep_ids
         for sp in (c.spaces.get(sid),)
     )
 
 
-def _char_dep_matches(c: Content, snap: tuple[tuple[str, Any, int], ...]) -> bool:
-    for sid, sp, n_vals in snap:
+def _char_dep_matches(c: Content, snap: tuple) -> bool:
+    for sid, sp, vals, conds, op, args, fam, reqs in snap:
         cur = c.spaces.get(sid)
-        if cur is not sp:
+        if cur is sp:
+            if cur is not None and (len(cur.values) != len(vals) or cur.values != vals
+                                    or len(cur.conditions) != len(conds) or cur.conditions != conds):
+                return False
+            continue
+        if cur is None or sp is None or fam is not None or cur.family is not None:
             return False
-        if cur is not None and len(cur.values) != n_vals:
+        if (cur.operator != op or cur.args != args or cur.requires != reqs
+                or cur.values != vals or cur.conditions != conds):
             return False
     return True
+
+
+def _dict_same_entries(a: Mapping, b: Mapping) -> bool:
+    return a is b or (len(a) == len(b) and a == b)
 
 
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
@@ -4148,16 +4167,16 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
         raise AssertionError("the propagation kernel assumes three statuses")
     key = ("table", len(c.theorems), len(c.properties))
     entry = c._combine_cache.get(key)
-    base_key = (
-        id(c.theorems), len(c.theorems),
-        id(c.properties), len(c.properties),
-        id(c.property_order), len(c.property_order),
-    )
+    size_key = (len(c.theorems), len(c.properties), len(c.property_order))
     if entry is None and induced:
-        ihit = _THEORY_TABLE_INDUCED_CACHE.get(base_key)
-        if (ihit is not None and ihit[0] is c.theorems and ihit[1] is c.properties
-                and ihit[2] is c.property_order and _char_dep_matches(c, ihit[3])):
-            _, _, _, _, ind_clauses, ind_table, prop_index, shared_groundings = ihit
+        ihit = _THEORY_TABLE_INDUCED_CACHE.get(size_key)
+        if (ihit is not None and _dict_same_entries(c.theorems, ihit[0])
+                and _dict_same_entries(c.properties, ihit[1])
+                and c.property_order == ihit[2]
+                and _dict_same_entries(c.axioms, ihit[8])
+                and _dict_same_entries(c.operators, ihit[9])
+                and _char_dep_matches(c, ihit[3])):
+            ind_clauses, ind_table, prop_index, shared_groundings = ihit[4], ihit[5], ihit[6], ihit[7]
             if c._induced is None:
                 c._induced = ind_clauses
             if c._induced is ind_clauses:
@@ -4166,9 +4185,10 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
                     c._combine_cache["groundings"] = dict(shared_groundings)
                 return ind_table, prop_index
     if entry is None:
-        hit = _THEORY_TABLE_BASE_CACHE.get(base_key)
-        if (hit is not None and hit[0] is c.theorems and hit[1] is c.properties
-                and hit[2] is c.property_order and hasattr(hit[3], "clone_base")):
+        hit = _THEORY_TABLE_BASE_CACHE.get(size_key)
+        if (hit is not None and _dict_same_entries(c.theorems, hit[0])
+                and _dict_same_entries(c.properties, hit[1])
+                and c.property_order == hit[2] and hasattr(hit[3], "clone_base")):
             table = hit[3].clone_base()
             prop_index = hit[4]
         else:
@@ -4201,17 +4221,21 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
             if len(c.theorems) >= 100 and hasattr(table, "clone_base"):
                 if len(_THEORY_TABLE_BASE_CACHE) >= 8:
                     _THEORY_TABLE_BASE_CACHE.clear()
-                _THEORY_TABLE_BASE_CACHE[base_key] = (
-                    c.theorems, c.properties, c.property_order, table.clone_base(), prop_index
+                _THEORY_TABLE_BASE_CACHE[size_key] = (
+                    dict(c.theorems), dict(c.properties), tuple(c.property_order), table.clone_base(), prop_index
                 )
         entry = c._combine_cache[key] = [table, prop_index, None]
     table, prop_index, has_induced = entry
     if induced:
         clauses = induced_clauses(c)  # (derives rows without the induced implications)
         if has_induced is not clauses:
-            ihit = _THEORY_TABLE_INDUCED_CACHE.get(base_key)
-            if (ihit is not None and ihit[0] is c.theorems and ihit[1] is c.properties
-                    and ihit[2] is c.property_order and ihit[4] is clauses
+            ihit = _THEORY_TABLE_INDUCED_CACHE.get(size_key)
+            if (ihit is not None and _dict_same_entries(c.theorems, ihit[0])
+                    and _dict_same_entries(c.properties, ihit[1])
+                    and c.property_order == ihit[2]
+                    and _dict_same_entries(c.axioms, ihit[8])
+                    and _dict_same_entries(c.operators, ihit[9])
+                    and ihit[4] is clauses
                     and _char_dep_matches(c, ihit[3])):
                 table = ihit[5]
                 entry[0] = table
@@ -4235,8 +4259,9 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
                 if len(_THEORY_TABLE_INDUCED_CACHE) >= 8:
                     _THEORY_TABLE_INDUCED_CACHE.clear()
                 g_dict = c._combine_cache.setdefault("groundings", {})
-                _THEORY_TABLE_INDUCED_CACHE[base_key] = (
-                    c.theorems, c.properties, c.property_order, snap, clauses, table, prop_index, g_dict
+                _THEORY_TABLE_INDUCED_CACHE[size_key] = (
+                    dict(c.theorems), dict(c.properties), tuple(c.property_order), snap, clauses, table, prop_index,
+                    g_dict, dict(c.axioms), dict(c.operators),
                 )
     return table, prop_index
 

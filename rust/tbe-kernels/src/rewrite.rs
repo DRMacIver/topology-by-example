@@ -151,25 +151,25 @@ impl RewriteTrie {
         Ok(())
     }
 
-    /// The normal form of `after + word`, writing into caller-provided scratch buffers.
+    /// The normal form of `after + word`, writing into caller-provided scratch buffers,
+    /// without re-checking that all letters are `< self.alphabet`.
     #[inline]
-    pub fn normal_form_into(
+    fn normal_form_unchecked(
         &self,
         word: &[u32],
         after: &[u32],
         out: &mut Vec<u32>,
         todo: &mut Vec<u32>,
-    ) -> Result<(), Refused> {
-        self.letters(word)?;
-        self.letters(after)?;
+    ) {
         let a = self.alphabet;
+        let nodes = self.nodes.as_slice();
         out.clear();
         out.extend_from_slice(after);
         todo.clear();
         todo.extend(word.iter().rev().copied());
         while let Some(x) = todo.pop() {
             out.push(x);
-            let mut entry = self.nodes[x as usize];
+            let mut entry = nodes[x as usize];
             if entry == 0 {
                 continue;
             }
@@ -184,12 +184,26 @@ impl RewriteTrie {
                     break;
                 }
                 i -= 1;
-                entry = self.nodes[entry as usize * a + out[i] as usize];
+                entry = nodes[entry as usize * a + out[i] as usize];
                 if entry == 0 {
                     break;
                 }
             }
         }
+    }
+
+    /// The normal form of `after + word`, writing into caller-provided scratch buffers.
+    #[inline]
+    pub fn normal_form_into(
+        &self,
+        word: &[u32],
+        after: &[u32],
+        out: &mut Vec<u32>,
+        todo: &mut Vec<u32>,
+    ) -> Result<(), Refused> {
+        self.letters(word)?;
+        self.letters(after)?;
+        self.normal_form_unchecked(word, after, out, todo);
         Ok(())
     }
 
@@ -258,15 +272,7 @@ impl RewriteTrie {
     }
 }
 
-#[inline]
-fn hash_slice_u32(xs: &[u32]) -> u64 {
-    let mut h: u64 = 0xcbf29ce484222325;
-    for &x in xs {
-        h ^= x as u64;
-        h = h.wrapping_mul(0x100000001b3);
-    }
-    h
-}
+const KB_HASH_BASE: u64 = 0x9e3779b97f4a7c15;
 
 /// Proof-free Knuth-Bendix completion (`tools/finite_t0_group_certificates.py::KnuthBendix.complete`
 /// with `proofs=False`), running entirely inside Rust without Python↔Rust per-word crossings.
@@ -307,13 +313,18 @@ pub fn kb_complete(
     }
 
     let alpha = 2 * gens;
+    for r in rels {
+        if !r.iter().all(|&x| (x as usize) < alpha) {
+            return Err("nf: Letter".to_string());
+        }
+    }
     let mut trie = RewriteTrie::new(alpha);
     // Append-only slots preserve exact Python dict insertion order; `alive` marks active rules.
     let mut slots: Vec<RuleSlot> = Vec::new();
     let mut live_ids: Vec<usize> = Vec::new();
     let mut active_count = 0usize;
     let mut peak_rules = 0usize;
-    // Hash-indexed prefix/suffix tables over active rule slots (zero Box<[u32]> heap allocs).
+    // Polynomial rolling-hash prefix/suffix tables over active rule slots (O(L) both directions).
     let mut by_prefix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
     let mut by_suffix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
 
@@ -329,14 +340,16 @@ pub fn kb_complete(
         trie.set(&lhs, &rhs).map_err(|e| format!("trie set: {e:?}"))?;
         let id = slots.len();
         let l = lhs.len();
-        let mut hp: u64 = 0xcbf29ce484222325;
+        let mut hp: u64 = 0;
         for &x in &lhs[..l.saturating_sub(1)] {
-            hp ^= x as u64;
-            hp = hp.wrapping_mul(0x100000001b3);
+            hp = hp.wrapping_mul(KB_HASH_BASE).wrapping_add(x as u64 + 1);
             by_prefix.entry(hp).or_default().push(id);
         }
-        for ov in 1..l {
-            let hs = hash_slice_u32(&lhs[l - ov..]);
+        let mut hs: u64 = 0;
+        let mut pow: u64 = 1;
+        for &x in lhs[1..].iter().rev() {
+            hs = hs.wrapping_add((x as u64 + 1).wrapping_mul(pow));
+            pow = pow.wrapping_mul(KB_HASH_BASE);
             by_suffix.entry(hs).or_default().push(id);
         }
         slots.push(RuleSlot { lhs, rhs, alive: true });
@@ -404,10 +417,8 @@ pub fn kb_complete(
         if active_count > max_rules {
             return Err("Knuth-Bendix: too many rules".to_string());
         }
-        trie.normal_form_into(&u, &[], &mut out1, &mut todo)
-            .map_err(|e| format!("nf: {e:?}"))?;
-        trie.normal_form_into(&v, &[], &mut out2, &mut todo)
-            .map_err(|e| format!("nf: {e:?}"))?;
+        trie.normal_form_unchecked(&u, &[], &mut out1, &mut todo);
+        trie.normal_form_unchecked(&v, &[], &mut out2, &mut todo);
         if out1 == out2 {
             continue;
         }
@@ -455,8 +466,7 @@ pub fn kb_complete(
             };
             if needs {
                 let orhs = slots[id].rhs.clone();
-                trie.normal_form_into(&orhs, &[], &mut out1, &mut todo)
-                    .map_err(|e| format!("nf: {e:?}"))?;
+                trie.normal_form_unchecked(&orhs, &[], &mut out1, &mut todo);
                 trie.set(&slots[id].lhs, &out1)
                     .map_err(|e| format!("trie set: {e:?}"))?;
                 slots[id].rhs.clear();
@@ -469,30 +479,48 @@ pub fn kb_complete(
         // then `other+lhs` shortest ov first.
         matches.clear();
         let lhs_len = slots[new_id].lhs.len();
-        let mut hp: u64 = 0xcbf29ce484222325;
+        let mut hp: u64 = 0;
+        let mut hs: u64 = 0;
+        let mut pow: u64 = 1;
         for ov in 1..lhs_len {
             let suf = &slots[new_id].lhs[lhs_len - ov..];
-            let hs = hash_slice_u32(suf);
+            hs = hs.wrapping_add((slots[new_id].lhs[lhs_len - ov] as u64 + 1).wrapping_mul(pow));
+            pow = pow.wrapping_mul(KB_HASH_BASE);
             if let Some(bucket) = by_prefix.get_mut(&hs) {
-                bucket.retain(|&oid| slots[oid].alive);
+                let mut dead = 0usize;
                 for &oid in bucket.iter() {
+                    if !slots[oid].alive {
+                        dead += 1;
+                        continue;
+                    }
                     let other_lhs = &slots[oid].lhs;
                     if other_lhs.len() > ov && &other_lhs[..ov] == suf {
                         matches.push((oid, 0, ov));
                     }
                 }
+                if dead > 4 && dead * 2 >= bucket.len() {
+                    bucket.retain(|&oid| slots[oid].alive);
+                }
             }
-            hp ^= slots[new_id].lhs[ov - 1] as u64;
-            hp = hp.wrapping_mul(0x100000001b3);
+            hp = hp
+                .wrapping_mul(KB_HASH_BASE)
+                .wrapping_add(slots[new_id].lhs[ov - 1] as u64 + 1);
             let pre = &slots[new_id].lhs[..ov];
             if let Some(bucket) = by_suffix.get_mut(&hp) {
-                bucket.retain(|&oid| slots[oid].alive);
+                let mut dead = 0usize;
                 for &oid in bucket.iter() {
+                    if !slots[oid].alive {
+                        dead += 1;
+                        continue;
+                    }
                     let other_lhs = &slots[oid].lhs;
                     let ol = other_lhs.len();
                     if ol > ov && &other_lhs[ol - ov..] == pre {
                         matches.push((oid, 1, ov));
                     }
+                }
+                if dead > 4 && dead * 2 >= bucket.len() {
+                    bucket.retain(|&oid| slots[oid].alive);
                 }
             }
         }
@@ -505,10 +533,8 @@ pub fn kb_complete(
                 let z = &slots[oid].lhs[ov..];
                 let r_lhs = &slots[new_id].rhs;
                 let r_other = &slots[oid].rhs;
-                trie.normal_form_into(z, r_lhs, &mut out1, &mut todo)
-                    .map_err(|e| format!("nf: {e:?}"))?;
-                trie.normal_form_into(r_other, x, &mut out2, &mut todo)
-                    .map_err(|e| format!("nf: {e:?}"))?;
+                trie.normal_form_unchecked(z, r_lhs, &mut out1, &mut todo);
+                trie.normal_form_unchecked(r_other, x, &mut out2, &mut todo);
             } else {
                 // other then lhs
                 let other_len = slots[oid].lhs.len();
@@ -516,10 +542,8 @@ pub fn kb_complete(
                 let z = &slots[new_id].lhs[ov..];
                 let r_other = &slots[oid].rhs;
                 let r_lhs = &slots[new_id].rhs;
-                trie.normal_form_into(z, r_other, &mut out1, &mut todo)
-                    .map_err(|e| format!("nf: {e:?}"))?;
-                trie.normal_form_into(r_lhs, x, &mut out2, &mut todo)
-                    .map_err(|e| format!("nf: {e:?}"))?;
+                trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
+                trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
             }
             if out1 != out2 {
                 push_eq(out1.clone(), out2.clone(), &mut pending, &mut seq);

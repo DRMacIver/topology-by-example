@@ -125,9 +125,52 @@ def comment_lines(front: list[str]) -> list[str]:
 
 
 _BASE_LOADER = getattr(yaml, "CBaseLoader", yaml.BaseLoader)
+_SIMPLE_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*$")
+_YAML_SPECIAL_FIRST = frozenset("'\"[{|>&*!%@`?-:#")
+
+
+def _try_fast_front(front: list[str]) -> dict[str, str] | None:
+    """Fast path for simple flat ``key: plain_scalar`` front matter matching YAML BaseLoader."""
+    out: dict[str, str] = {}
+    for line in front:
+        s = line.rstrip("\r")
+        if not s:
+            continue
+        c0 = s[0]
+        if c0 == " " or c0 == "\t":
+            return None
+        if c0 == "#":
+            continue
+        colon = s.find(":")
+        if colon <= 0:
+            return None
+        key = s[:colon]
+        if not _SIMPLE_KEY_RE.match(key):
+            return None
+        rest = s[colon + 1 :]
+        if not rest:
+            out[key] = ""
+            continue
+        if rest[0] != " ":
+            return None
+        val = rest.lstrip(" ")
+        if not val or val[0] == "#":
+            out[key] = ""
+            continue
+        if val[0] in _YAML_SPECIAL_FIRST or "\t" in val:
+            return None
+        if ": " in val or val.endswith(":"):
+            return None
+        if " #" in val:
+            return None
+        out[key] = val.rstrip(" ")
+    return out
 
 
 def load_front(front: list[str], where: str) -> dict:
+    fast = _try_fast_front(front)
+    if fast is not None:
+        return fast
     try:
         data = yaml.load("\n".join(front), Loader=_BASE_LOADER)  # noqa: S506 - BaseLoader builds no objects
     except yaml.YAMLError as exc:

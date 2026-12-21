@@ -700,15 +700,14 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
         }
         // _Resources (the same for a self-closing tag)
         if self.resources {
-            let line = self.line_at(at);
-            self.resource_tag(&tag, attrs, line);
+            self.resource_tag(&tag, attrs, at);
         }
         if !selfclosing && !is_void(&tag) {
             self.stack.push((tag, at));
         }
     }
 
-    fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, line: u32) {
+    fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, at: usize) {
         if !attrs.is_empty() {
             let res_keys = resource_attrs(tag);
             if res_keys.is_some() || tag == "script" {
@@ -727,6 +726,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     for k in keys {
                         if let Some(v) = attr_str(attrs, k) {
                             if !v.is_empty() && !rels_not_loaded {
+                                let line = self.line_at(at);
                                 self.scan.resources.push(Resource::Url {
                                     line,
                                     url: v.to_string(),
@@ -737,6 +737,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     }
                 }
                 if let Some(style) = attr_str(attrs, "style").filter(|s| !s.is_empty()) {
+                    let line = self.line_at(at);
                     self.scan.resources.push(Resource::Css {
                         line,
                         css: style.to_string(),
@@ -753,6 +754,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                 return;
             }
             if let Some(style) = attr_str(attrs, "style").filter(|s| !s.is_empty()) {
+                let line = self.line_at(at);
                 self.scan.resources.push(Resource::Css {
                     line,
                     css: style.to_string(),
@@ -834,16 +836,11 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                         || self.scan.unrendered
                         || (!self.text_open && self.text_last != '{' && self.text_last != '%'));
                 if ((unread && !self.regions[k].whole) || whole) && end > i && end <= n && src.is_char_boundary(end) {
-                    // its ids and links, each at its line; the rest of it changes nothing
-                    let start_line = self.line_at(i);
+                    // its ids, landmarks and links, each at its line; lines are counted lazily
                     if !self.regions[k].ids.is_empty() {
-                        let mut id_line = start_line;
-                        let mut id_at = i;
                         for (id, offset) in self.regions[k].ids.drain(..) {
-                            let tag = i + offset as usize;
-                            id_line += memchr::memchr_iter(b'\n', &b[id_at..tag]).count() as u32;
-                            id_at = tag;
                             if !self.seen_ids.insert(id.clone()) {
+                                let id_line = 1 + memchr::memchr_iter(b'\n', &b[..i + offset as usize]).count() as u32;
                                 self.scan.problems.push(Problem::DuplicateId {
                                     line: id_line,
                                     id: id.clone(),
@@ -855,16 +852,18 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     if !self.regions[k].landmarks.is_empty() {
                         self.scan.landmarks.extend(self.regions[k].landmarks.drain(..));
                     }
-                    let mut line = start_line;
-                    let mut at = i;
-                    for (href, offset) in self.regions[k].links.drain(..) {
-                        let tag = i + offset as usize;
-                        line += memchr::memchr_iter(b'\n', &b[at..tag]).count() as u32;
-                        at = tag;
-                        self.scan.links.push((href, line));
+                    if !self.regions[k].links.is_empty() {
+                        let mut line = self.line_at(i);
+                        let mut at = i;
+                        for (href, offset) in self.regions[k].links.drain(..) {
+                            let tag = i + offset as usize;
+                            line += memchr::memchr_iter(b'\n', &b[at..tag]).count() as u32;
+                            at = tag;
+                            self.scan.links.push((href, line));
+                        }
+                        self.line = line;
+                        self.pos_line_at = at;
                     }
-                    self.line = line + memchr::memchr_iter(b'\n', &b[at..end]).count() as u32;
-                    self.pos_line_at = end;
                     i = end;
                     continue;
                 }
@@ -1045,6 +1044,18 @@ pub fn scan_with<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
     if memchr::memchr(b'\r', src.as_bytes()).is_some() {
         return None;
     }
+    scan_with_no_cr(src, resources, unescape, unescape_attr, regions)
+}
+
+/// Like [`scan_with`], when the caller has already guaranteed `src` contains no `\r`.
+pub fn scan_with_no_cr<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
+    src: &str,
+    resources: bool,
+    unescape: U,
+    unescape_attr: A,
+    regions: &mut [Region],
+) -> Option<Scan> {
+    debug_assert!(memchr::memchr(b'\r', src.as_bytes()).is_none());
     Scanner {
         src,
         bytes: src.as_bytes(),

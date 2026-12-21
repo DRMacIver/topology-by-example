@@ -605,7 +605,25 @@ fn write_and_scan_file(
     std::fs::write(p, html).map_err(|e| RenderError::Site(format!("{}: {e}", p.display())))?;
     let normalised;
     let mut regions = regions;
-    let text = if memchr::memchr(b'\r', html.as_bytes()).is_some() {
+    let has_cr = if check || regions.is_empty() {
+        memchr::memchr(b'\r', html.as_bytes()).is_some()
+    } else {
+        // `whole: true` regions are vouched to contain no `\r`; scan only gaps between them.
+        let bytes = html.as_bytes();
+        let mut pos = 0usize;
+        let mut found = false;
+        for r in regions.iter() {
+            if r.whole && r.start >= pos && r.end <= bytes.len() {
+                if r.start > pos && memchr::memchr(b'\r', &bytes[pos..r.start]).is_some() {
+                    found = true;
+                    break;
+                }
+                pos = r.end;
+            }
+        }
+        found || (pos < bytes.len() && memchr::memchr(b'\r', &bytes[pos..]).is_some())
+    };
+    let text = if has_cr {
         normalised = html.replace("\r\n", "\n").replace('\r', "\n");
         regions = &mut []; // (which were of the page as written)
         normalised.as_str()
@@ -630,7 +648,7 @@ fn write_and_scan_file(
     } else {
         None
     };
-    let scan = tbe_kernels::htmlscan::scan_with(text, resources, |s| un(s, false), |s| un(s, true), regions);
+    let scan = tbe_kernels::htmlscan::scan_with_no_cr(text, resources, |s| un(s, false), |s| un(s, true), regions);
     if let Some(e) = err.into_inner() {
         return Err(RenderError::Host(e));
     }

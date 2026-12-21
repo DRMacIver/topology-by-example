@@ -478,18 +478,22 @@ def theorem_pages(site: Site) -> Any:
     statement_overrides: dict[str, str] = {}
     consequences_by_id: dict[str, str] = {}
     references_by_id: dict[str, list[str]] = {}
+    lean_links_get = site.lean_links.get
     for tid, t in c.theorems.items():
-        h = site.lean_href("theorem", tid, root)
-        if h is not None:
-            see_lean_hrefs[tid] = h
-        if "$" in t.name or "*" in t.name or "_" in t.name:
+        loc = lean_links_get(("theorem", tid))
+        if loc is not None:
+            page, anchor = loc
+            see_lean_hrefs[tid] = root + page + (f"#{fragment(anchor)}" if anchor else "")
+        tname = t.name
+        if "$" in tname or "*" in tname or "_" in tname:
             title_overrides[tid] = site.plain("theorem", tid)
-        if t.kind == "characterisation":
+        tkind = t.kind
+        if tkind == "characterisation":
             statement_overrides[tid] = str(site.statement_html(t, root))
             ch = site.characterisation_consequences(tid, root)
             if ch:
                 consequences_by_id[tid] = str(ch)
-        elif t.kind == "transfer" and t.forward_lean is not None and t.conditions:
+        elif tkind == "transfer" and t.forward_lean is not None and t.conditions:
             statement_overrides[tid] = str(site.statement_html(t, root))
         if t.references or getattr(t, "sources", ()) or getattr(t, "cross_ids", None):
             refs = site.references(t)
@@ -525,7 +529,13 @@ def theorem_pages(site: Site) -> Any:
             impossible_by_id[tid] = out_groups
 
     cited_by_id: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {}
-    _esc_str = lambda s: s if isinstance(s, Markup) else (s if (not any(ch in s for ch in '&<>"\'')) else str(html_escape(s)))  # noqa: E731
+
+    def _esc_str(s: Any) -> str:
+        if isinstance(s, Markup):
+            return str(s)
+        if "&" not in s and "<" not in s and ">" not in s and '"' not in s and "'" not in s:
+            return s
+        return str(html_escape(s))
     for (kind, tid), _places in site._citations.items():
         if kind != "theorem" or tid not in c.theorems:
             continue
@@ -613,10 +623,14 @@ def space_pages(site: Site) -> Any:
     # Precompute special _how HTML only for the ~145 independent/case cells
     special_by_space: dict[str, dict[str, str]] = {}
     cell_map = site.cell
+    last_sc_sid: str | None = None
+    last_sc: Any = None
     for sid, pid in cells.special_how_cells(standalone_ids):
         sp = c.spaces[sid]
-        sc = views._SpaceCells(site, sid, root)
-        how = sc._how(cell_map[(sid, pid)], sp.values.get(pid))
+        if sid != last_sc_sid:
+            last_sc_sid = sid
+            last_sc = views._SpaceCells(site, sid, root)
+        how = last_sc._how(cell_map[(sid, pid)], sp.values.get(pid))
         if how is not None:
             special_by_space.setdefault(sid, {})[pid] = how
 
@@ -634,6 +648,20 @@ def space_pages(site: Site) -> Any:
         return str(x) if isinstance(x, Markup) else str(html_escape(x))
 
     link, inline, draft = site.link, site.renderer.inline, site.draft_html
+    space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
+    slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
+    lean_links_get = site.lean_links.get
+    if ct is not None:
+        ct_unfloored = ct.unfloored
+        ct_used = ct.used
+        ct_profiles = ct.profiles
+        ct_ch = ct.ch
+        ct_witness = ct.witness
+        ct_relative = ct.relative
+        ct_finite = ct.finite
+        ct_questions = ct.questions
+        card_tails = views._CARDINAL_TAILS
+        card_rows_fast = views.CARDINAL_ROWS
     space_meta: list[tuple[Any, ...]] = []
     for sp in standalone:
         sid = sp.id
@@ -646,48 +674,48 @@ def space_pages(site: Site) -> Any:
             else None
         )
         requirements = list(site.space_requirements(sid))
-        sl_href = site.lean_href("space", sid, root)
-        see_lean_html = str(site.see_lean("space", sid, root)) if sl_href else None
+        see_lean_html = str(site.see_lean("space", sid, root)) if lean_links_get(("space", sid)) is not None else None
 
         card_tuple: tuple[bool, list[int], str | None] | None = None
         if ct is not None:
-            raw = ct.unfloored.get(sid)
-            t1 = (sid, "t1") in ct.used
+            raw = ct_unfloored.get(sid)
+            raw_vals = raw.values if raw is not None else None
+            t1 = (sid, "t1") in ct_used
             rids: list[int] = []
-            for k, value in ct.profiles[sid].values.items():
+            for k, value in ct_profiles[sid].values.items():
                 key = (
                     k,
                     value,
                     raw is not None,
-                    raw.values[k] if raw else None,
-                    (sid, k) in ct.ch,
-                    (sid, k) in ct.witness,
+                    raw_vals[k] if raw_vals is not None else None,
+                    (sid, k) in ct_ch,
+                    (sid, k) in ct_witness,
                     bool(value.domain) and t1,
                 )
                 idx = cardinal_row_map.get(key)
                 if idx is None:
                     idx = len(cardinal_rows)
                     cardinal_row_map[key] = idx
-                    if views.CARDINAL_ROWS:
+                    if card_rows_fast:
                         cardinal_rows.append(views._cardinal_row(site, sid, "", k, value, raw, root))
                     else:
                         if card_macros is None:
                             card_macros = views.macros(site, "_cardinal_macros.html", root)
                         cardinal_rows.append(str(card_macros.value_row(sid, "", k, value, raw)))
                 rids.append(idx)
-            if views.CARDINAL_ROWS and not (
-                ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)
+            if card_rows_fast and not (
+                ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
             ):
                 tail_override = None
             else:
                 if card_macros is None:
                     card_macros = views.macros(site, "_cardinal_macros.html", root)
                 tail_override = str(card_macros.values_tail(sid, False, "", raw))
-            card_tuple = (bool(raw), rids, tail_override)
+            card_tuple = (raw is not None, rids, tail_override)
 
         chars_html = [
             f'{sentence} ({link("theorem", tid, root, text="theorem")}'
-            + (f'; {site.see_lean("theorem", tid, root)}' if site.lean_href("theorem", tid, root) else "")
+            + (f'; {site.see_lean("theorem", tid, root)}' if lean_links_get(("theorem", tid)) is not None else "")
             + ")"
             for tid, sentence in site.characterisations_of(sid, root)
         ]
@@ -695,7 +723,7 @@ def space_pages(site: Site) -> Any:
         results_meta: list[tuple[Any, ...]] = []
         if sp.results:
             for r in sp.results.values():
-                r_sl = str(site.see_lean("result", r.key, root)) if site.lean_href("result", r.key, root) else None
+                r_sl = str(site.see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
                 cits = site.citations("result", r.key)
                 used_html = str(general.used_in(cits, sid)) if cits else ""
                 results_meta.append((
@@ -720,8 +748,8 @@ def space_pages(site: Site) -> Any:
         uses = site.space_uses(sid)
         uses_tuple: tuple[list[str], list[str], list[tuple[str, int, str, str, list[int]]]] | None = None
         if uses["slices"] or uses["built"] or uses["examples"]:
-            u_slices = [_html_s(link("slice", s, root)) for s in uses["slices"]]
-            u_built = [_html_s(link("space", b, root)) for b in uses["built"]]
+            u_slices = [slice_links[s] for s in uses["slices"]]
+            u_built = [space_links[b] for b in uses["built"]]
             u_examples: list[tuple[str, int, str, str, list[int]]] = []
             for x, os_list in uses["examples"]:
                 place = ex_places.get(x)
@@ -730,14 +758,14 @@ def space_pages(site: Site) -> Any:
                 u_examples.append((
                     _html_s(site.combine_words(x)["part"]),
                     len(os_list),
-                    _html_s(link("slice", x, root)),
+                    slice_links[x],
                     x,
                     [place[id(o)] for o in os_list],
                 ))
             uses_tuple = (u_slices, u_built, u_examples)
 
         similar_html = [
-            f'{link("space", o, root)}: {site.difference_html(diff, root)}'
+            f'{space_links[o]}: {site.difference_html(diff, root)}'
             for o, diff in site.similar_spaces(sid)
         ]
         if sp.references or getattr(sp, "sources", ()) or getattr(sp, "cross_ids", None):

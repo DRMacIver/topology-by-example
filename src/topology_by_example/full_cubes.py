@@ -384,9 +384,16 @@ class Frontier(ExitStack):
         self.regimes = [(guard, tuple(clauses)) for guard, clauses in regimes]
         self.solvers = []
         self.cores = {}
+        try:
+            from ._query import SatSolver as _NativeSat
+        except ImportError:
+            _NativeSat = None
         with ExitStack() as stack:
             for guard, clauses in self.regimes:
-                solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
+                if _NativeSat is not None:
+                    solver = stack.enter_context(_NativeSat([list(c) for c in clauses]))
+                else:
+                    solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
                 if not solver.solve():
                     raise ValueError(f"inconsistent theory under {guard}")
                 self.solvers.append((guard, solver))

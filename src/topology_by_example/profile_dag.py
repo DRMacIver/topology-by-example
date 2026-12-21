@@ -219,6 +219,7 @@ class TheoryCNF:
     #: Mapping from each conditional axiom tuple (e.g. ``('ch',)``) to its extra clauses.
     conditional_clauses: Mapping[tuple[str, ...], tuple[Clause, ...]]
     _native_zfc_counter: Any = field(default=None, init=False, repr=False, compare=False)
+    _native_zfc_sat: Any = field(default=None, init=False, repr=False, compare=False)
 
     def _get_native_zfc_counter(self):
         if _NATIVE_MODEL_COUNTER is None:
@@ -228,6 +229,15 @@ class TheoryCNF:
             cnt = _NATIVE_MODEL_COUNTER(self.nvars, [list(c) for c in self.zfc_clauses])
             object.__setattr__(self, "_native_zfc_counter", cnt)
         return cnt
+
+    def _get_native_zfc_sat(self):
+        if _NATIVE_SAT is None:
+            return None
+        sat = self._native_zfc_sat
+        if sat is None:
+            sat = _NATIVE_SAT([list(c) for c in self.zfc_clauses])
+            object.__setattr__(self, "_native_zfc_sat", sat)
+        return sat
 
     @property
     def nvars(self) -> int:
@@ -317,21 +327,31 @@ class TheoryCNF:
                 excluded: set[ProfileBits] = set()
                 if rows and allowed_map:
                     amb_units = self.ambient_units(ambient)
-                    base_with_extra = list(self.zfc_clauses) + amb_units + list(extra_clauses)
-                    for extra_cls in allowed_map.values():
-                        with Solver(
-                            name="g4",
-                            bootstrap_with=[list(cl) for cl in (*base_with_extra, *extra_cls)],
-                        ) as solver:
-                            for bits in rows:
-                                if bits in excluded:
-                                    continue
-                                assumps = [
-                                    proj[i] if ((bits >> i) & 1) else -proj[i]
-                                    for i in range(len(proj))
-                                ]
-                                if not solver.solve(assumptions=assumps):
-                                    excluded.add(bits)
+                    base_extra = [*amb_units, *extra_clauses]
+                    if _NATIVE_COND_EXCL is not None:
+                        nb = max(1, (len(proj) + 7) // 8)
+                        row_bytes = [bits.to_bytes(nb, "little") for bits in rows]
+                        ctx_list = [list(extra_cls) for extra_cls in allowed_map.values()]
+                        bad_indices = _NATIVE_COND_EXCL(
+                            list(self.zfc_clauses), base_extra, ctx_list, proj, row_bytes
+                        )
+                        excluded = {rows[i] for i in bad_indices}
+                    else:
+                        base_with_extra = list(self.zfc_clauses) + base_extra
+                        for extra_cls in allowed_map.values():
+                            with Solver(
+                                name="g4",
+                                bootstrap_with=[list(cl) for cl in (*base_with_extra, *extra_cls)],
+                            ) as solver:
+                                for bits in rows:
+                                    if bits in excluded:
+                                        continue
+                                    assumps = [
+                                        proj[i] if ((bits >> i) & 1) else -proj[i]
+                                        for i in range(len(proj))
+                                    ]
+                                    if not solver.solve(assumptions=assumps):
+                                        excluded.add(bits)
                 return len(rows) - len(excluded), "exact-enum"
 
         # A pure auxiliary can be set to satisfy all its occurrences. Recompute
@@ -406,6 +426,13 @@ class TheoryCNF:
         ``target_props[i]``.
         """
         t_vars = [self.var[p] for p in target_props]
+        base_sat = self._get_native_zfc_sat()
+        if base_sat is not None and len(t_vars) <= 64 and hasattr(base_sat, "enumerate_projected_u64"):
+            s = base_sat.clone_solver()
+            extra = [list(c) for c in self.ambient_units(ambient)] + [list(c) for c in extra_clauses]
+            if extra:
+                s.add_clauses(extra)
+            return s.enumerate_projected_u64(t_vars, limit)
         clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         profiles: list[ProfileBits] = []
         truncated = False
@@ -806,11 +833,23 @@ class OperatorEngine:
                     theorem_count=used,
                 )
 
-    def _solver(self, op_id: str) -> Solver:
+    def _theory_solver(self, arity: int) -> Any:
+        solvers = self.__dict__.setdefault("_theory_solvers", {})
+        s = solvers.get(arity)
+        if s is None:
+            s = solvers[arity] = _NATIVE_SAT([list(cl) for cl in self._theory_copies[arity]])
+        return s
+
+    def _solver(self, op_id: str) -> Any:
         s = self._solvers.get(op_id)
         if s is None:
             op = self.operators[op_id]
-            s = Solver(name="g4", bootstrap_with=op.clauses)
+            if _NATIVE_SAT is not None:
+                s = self._theory_solver(op.arity).clone_solver()
+                if op.own_clauses:
+                    s.add_clauses([list(cl) for cl in op.own_clauses])
+            else:
+                s = Solver(name="g4", bootstrap_with=op.clauses)
             self._solvers[op_id] = s
         return s
 
@@ -1059,11 +1098,24 @@ class OperatorEngine:
             return forced
 
         solver = self._solver(op_id)
+        res_off = op.result_offset
+        if full_sat_backbone and hasattr(solver, "forced_literals"):
+            var = self.theory.var
+            all_props = self.theory.all_props
+            targets = all_props if check_props is None else check_props
+            probe_vars = [res_off + var[p] for p in targets]
+            res = solver.forced_literals(assumps, probe_vars)
+            if res is None:
+                return None
+            return {
+                all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
+                for l in res
+            }
+
         ok, prop_lits = solver.propagate(assumptions=assumps)
         if not ok:
             return None
 
-        res_off = op.result_offset
         n = op.n_props
         forced: dict[str, bool] = {}
         all_props = self.theory.all_props

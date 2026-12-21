@@ -124,40 +124,56 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         if key not in cache:
             pending.append((key, row))
     if pending:
-        import weakref
-
-        solver = theory.__dict__.get("_forced_rows_solver")
-        if solver is None:
-            solver = Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses))
-            solver.add_clause([nvars, -nvars])
-            theory.__dict__["_forced_rows_solver"] = solver
-            weakref.finalize(theory, solver.delete)
-        for key, row in pending:
-            known = sorted(key)
-            ok, prop_lits = solver.propagate(assumptions=known)
-            if not ok:
-                raise ValueError(f"inconsistent sum input: {row}")
-            result = dict(row)
-            for l in prop_lits:
-                idx = l if l > 0 else -l
-                if idx <= nvars:
+        base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
+        if base_sat is not None and hasattr(base_sat, "forced_literals"):
+            probe_vars = list(range(1, nvars + 1))
+            for key, row in pending:
+                known = sorted(key)
+                res = base_sat.forced_literals(known, probe_vars)
+                if res is None:
+                    raise ValueError(f"inconsistent sum input: {row}")
+                result = dict(row)
+                for l in res:
+                    idx = l if l > 0 else -l
                     p = all_props[idx - 1]
                     if p not in result:
                         result[p] = l > 0
-                        known.append(l)
-            if not solver.solve(assumptions=known):
-                raise ValueError(f"inconsistent sum input: {row}")
-            model = solver.get_model()
-            rest = {model[i - 1] for p, i in var.items() if p not in result}
-            while rest:
-                lit = rest.pop()
-                if solver.solve(assumptions=known + [-lit]):
-                    # Disagreements between two models cannot be forced.
-                    rest.intersection_update(solver.get_model())
-                else:
-                    known.append(lit)
-                    result[all_props[abs(lit) - 1]] = lit > 0
-            cache[key] = result
+                cache[key] = result
+        else:
+            import weakref
+
+            solver = theory.__dict__.get("_forced_rows_solver")
+            if solver is None:
+                solver = Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses))
+                solver.add_clause([nvars, -nvars])
+                theory.__dict__["_forced_rows_solver"] = solver
+                weakref.finalize(theory, solver.delete)
+            for key, row in pending:
+                known = sorted(key)
+                ok, prop_lits = solver.propagate(assumptions=known)
+                if not ok:
+                    raise ValueError(f"inconsistent sum input: {row}")
+                result = dict(row)
+                for l in prop_lits:
+                    idx = l if l > 0 else -l
+                    if idx <= nvars:
+                        p = all_props[idx - 1]
+                        if p not in result:
+                            result[p] = l > 0
+                            known.append(l)
+                if not solver.solve(assumptions=known):
+                    raise ValueError(f"inconsistent sum input: {row}")
+                model = solver.get_model()
+                rest = {model[i - 1] for p, i in var.items() if p not in result}
+                while rest:
+                    lit = rest.pop()
+                    if solver.solve(assumptions=known + [-lit]):
+                        # Disagreements between two models cannot be forced.
+                        rest.intersection_update(solver.get_model())
+                    else:
+                        known.append(lit)
+                        result[all_props[abs(lit) - 1]] = lit > 0
+                cache[key] = result
     for key in ordered_keys:
         yield dict(cache[key])
 
