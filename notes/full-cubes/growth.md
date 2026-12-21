@@ -1,7 +1,12 @@
 # Bottom-up growth of full cubes
 
-The largest replayed cubes have dimension **29**. The current global
-interval over the 312 properties is **29 through 42**. Examples
+The [30-cube](window30.json) and its [43 variants](#the-30-cube) reach
+the maximum for the indexed constructions. The current global interval
+over the 312 properties is **30 through 42**. The remaining gap on one
+31-coordinate projection is exactly one eighth of its assignments for
+the union described below.
+
+Earlier 29-dimensional examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
 and [Euler with the cylinder](euler-grown29.json). A
 [fourth cube](extent29.json) keeps countable extent true.
@@ -36,7 +41,7 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29 star29; do
+            prefix-graph10 presentation8 extent29 star29 window30; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -176,10 +181,10 @@ uses a model to choose a large set of coordinates.
   with full sign closure plus the repeatable product of the discrete naturals
   and the real line. Give a neutral base for free, ignore clopen restrictions
   and include the compact-open coordinate. The optimum of this relaxation is
-  27. A homeomorphism fixed point marker adds at most one. For the separate
+  28 on 12,732 inputs. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 27 on the 9,880 inputs including the incidence star and its product.
+  optimum is 28 on 9,888 inputs.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -191,11 +196,11 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,075 signatures and 173
-  columns gives 27, to which we add at most two for the switches.
+  use direct rows. Otherwise the singleton test on 8,095 signatures and 173
+  columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
-  The maximum across these cases is 29. Each of the five examples
-  attains this bound.
+  The maximum across these cases is 30. The window cone attains it
+  together with the other summands in the certificate.
 
 Both bounds are specific to their inputs and rules. Adding a theorem,
 a supplier or a new way of combining spaces can change them.
@@ -215,7 +220,7 @@ raises the total to 41,155. The graph and transfer rules below give
 41,181 signatures on 228 columns. With the homology of the closed long ray
 the total is 41,190. The product with the binary tree and the presentation
 extension bring it to 41,212. The incidence star and its interval product
-bring it to 41,291.
+bring it to 41,291. With the window cone there are 41,337.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -521,11 +526,11 @@ also gives well-filteredness. To remove isolated points, take its
 Exchanging collectionwise Hausdorffness for countable extent now gives
 the [fifth cube](star29.json).
 
-One four-coordinate test still has 15 of 16 assignments. It asks for
+At this stage one four-coordinate test had 15 of 16 assignments. It asked for
 collectionwise Hausdorffness, weak local compactness, vanishing Euler
 characteristic and uncountable extent simultaneously. The star fails
 because the centre and a leaf are closed points with no disjoint
-neighbourhoods. This is a gap in the available constructions.
+neighbourhoods. The window cone below fills this gap.
 
 Now also allow a copy of $\beta\mathbb N$. Replay the following union.
 
@@ -560,6 +565,74 @@ coordinates, counting a row only once however many choices work.
 These four disjoint sets give **1,501,560,832** distinct profiles on the
 projection, leaving **645,922,816** assignments outside this union.
 This is a lower bound on coverage. Fullness on 31 coordinates remains open.
+
+### The 30-cube
+
+The [cone with open windows](../../content/spaces/aronszajn-window-cone/index.md)
+changes the base of the failed long-ray construction. Inside an ordered
+continuum, the complement of the closure of any countable subset is now
+a countable union of open convex sets. Retain uncountably many disjoint
+open intervals at height one. Pick one point from each to obtain a closed
+discrete set. A closed discrete set outside the window cylinders is
+countable, by compactness of the lower bands. Its horizontal projection
+misses every window. The countable cover of the complement of its closure
+allows the two parts of a closed discrete set to be separated. See the
+[separation proof](../../content/spaces/aronszajn-window-cone/collectionwise-hausdorff.md).
+
+The space is contractible, so has Euler characteristic one. Use the
+Euler correction on the sum to obtain the missing zero sign. This fills
+the four-coordinate gap. The same space supplies uncountable extent with
+all other sum coordinates neutral in [the certificate](window30.json).
+The full 30-cube gives $2^{30}=1{,}073{,}741{,}824$ distinct profiles.
+
+To reproduce the growth from the empty cube, start with a fresh checkpoint.
+The first command uses only the list of coordinates from the certificate,
+with no supplied cube as a witness. The second searches the wider sum
+pool starting with the three sum coordinates of the missing face and the
+compact-open group property. The last two commands check the union and
+the alternative 30-cubes.
+
+```sh
+axes=$(uv run python -c 'import json; print(*json.load(open("notes/full-cubes/window30.json"))["changes"])')
+uv run python tools/grow_cubes.py --no-seeds --steps 200 --state work/from-empty.json \
+    --first collectionwise-hausdorff weakly-locally-compact euler-characteristic-zero countable-extent \
+    --within $axes euler-characteristic-zero homeomorphism-fixed-point-property
+uv run python tools/full_cubes.py --grow --expanded --marked --euler \
+    --require countable-extent collectionwise-hausdorff weakly-locally-compact compact-open-homeo-group
+uv run python tools/full_cubes.py --replay notes/full-cubes/window30.json \
+    --cover 'open-extension(stone-cech-extension-cylinder)' 'open-extension(tagged-ordinal-forest)'
+uv run pytest -n 0 tests/test_full_cubes.py -k window_exchanges
+```
+
+The first run validated all 435 pairs and reached dimension 30 in 30
+steps. Every prefix of size at least three had a sum certificate. No
+gaps or untried prefixes remained within those coordinates. Growth in the
+larger pool found another 30-cube using $\alpha_{1.5}$ and
+meta-Lindelöfness. For the mixed catalogue bound, a 10,000-step run
+over all 312 properties reached 30 when the largest seed had size 29.
+
+For 44 distinct choices of coordinates, keep 26 fixed and choose
+the remaining four as follows.
+
+* Choose weak Lindelöfness or meta-Lindelöfness. The long line supplies
+  the change in either case.
+* Choose well-filteredness or quasi-sobriety. The product of the chain
+  with two tops and the interval supplies either change.
+* Choose pseudoradiality together with containing a copy of
+  $\beta\mathbb N$, or either one together with one of
+  $\alpha_1,\alpha_{1.5},\alpha_2,\alpha_3,\alpha_4$.
+  These are eleven choices. The supplier for each change is specified
+  in [the exchange test](../../tests/test_full_cubes.py).
+
+Replay verifies $2\cdot2\cdot11=44$ full cubes. Their counts cannot simply
+be added. On the 31 coordinates of the preceding table, use the corrected
+30-cube and the cylinder or forest as before. The covered profiles are
+all those with no copy of $\beta\mathbb N$ and those with a copy where
+pseudoradiality or $\alpha_3$ fails. This gives
+$7\cdot2^{28}=1{,}879{,}048{,}192$ distinct profiles, leaving
+$2^{28}=268{,}435{,}456$ outside the union. A full cube on exactly these
+coordinates would solve [TBE-OP-11337](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean#L596).
+This observation gives no obstruction to other choices of 31 properties.
 
 ## Following the missing faces
 
