@@ -348,9 +348,9 @@ fn simulate_consequences(
             .iter()
             .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
             .collect();
-        // Lazily populate a 128-model ZFC bank once per `KbIndex` so pure-ZFC exclusion queries
-        // skip >99% of open problems in O(1) bitwise ANDs without calling SAT!
-        let bank_opt = if axioms.is_empty() && kb.unresolved_profile_problems.len() >= 32 {
+        // Lazily populate a 128-model ZFC bank once per `KbIndex` so exclusion queries (both ZFC
+        // and axiom-extended) skip >99% of open problems in O(1) bitwise ANDs without calling SAT!
+        let bank_opt = if kb.unresolved_profile_problems.len() >= 32 {
             let bank = kb.zfc_impact_models.get_or_init(|| {
                 let mut zfc_sat = kb.zfc_implication_sat.clone();
                 let mut mpos = vec![[0u64; 2]; num_props];
@@ -418,6 +418,53 @@ fn simulate_consequences(
                     problem_sat_mask,
                 }
             });
+            // Restrict to ZFC models that also satisfy every active axiom-gated implication.
+            let mut valid0 = u64::MAX;
+            let mut valid1 = u64::MAX;
+            if !axioms.is_empty() {
+                for &imp_i in &kb.axiom_gated_implications {
+                    let imp = &kb.kb.implications[imp_i];
+                    if !imp.axioms.iter().all(|a| axioms.contains(a)) {
+                        continue;
+                    }
+                    let mut s0 = 0u64;
+                    let mut s1 = 0u64;
+                    let mut ok = true;
+                    for (p, pos) in &imp.hypotheses {
+                        if let Some(&pi) = kb.prop_idx.get(p) {
+                            if *pos {
+                                s0 |= bank.model_neg[pi][0];
+                                s1 |= bank.model_neg[pi][1];
+                            } else {
+                                s0 |= bank.model_pos[pi][0];
+                                s1 |= bank.model_pos[pi][1];
+                            }
+                        } else {
+                            ok = false;
+                            break;
+                        }
+                    }
+                    if ok {
+                        if let Some((cp, cpos)) = &imp.conclusion {
+                            if let Some(&pi) = kb.prop_idx.get(cp) {
+                                if *cpos {
+                                    s0 |= bank.model_pos[pi][0];
+                                    s1 |= bank.model_pos[pi][1];
+                                } else {
+                                    s0 |= bank.model_neg[pi][0];
+                                    s1 |= bank.model_neg[pi][1];
+                                }
+                            } else {
+                                ok = false;
+                            }
+                        }
+                    }
+                    if ok && imp.conditions.iter().all(|cid| kb.cond_idx.contains_key(cid)) {
+                        valid0 &= s0;
+                        valid1 &= s1;
+                    }
+                }
+            }
             let mut e0 = 0u64;
             let mut e1 = 0u64;
             for &lit in &excl {
@@ -432,7 +479,7 @@ fn simulate_consequences(
                     }
                 }
             }
-            Some((bank, e0, e1))
+            Some((bank, e0 & valid0, e1 & valid1))
         } else {
             None
         };
