@@ -50,7 +50,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
             orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
-            orbit-h34 aspherical32 labelled27 labelled28; do
+            orbit-h34 aspherical32 labelled27 labelled28 alternating28; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -2185,6 +2185,48 @@ uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_faces_over
 
 These are projections. To add asphericity to a whole 34-cube one must
 still supply compatible values on all its axes at once.
+
+### Five-property faces for asphericity
+
+The first pass found 593 missing assignments on 581 distinct faces.
+One recurring requirement was a locally compact aspherical space of
+finite covering dimension with torsion in its fundamental group.
+Use [blocks of alternating group labels](../../content/spaces/block-alternating-labels/index.md).
+A positive label test bounds the level. Each level has an auxiliary
+compact topology, and any compact subset upstairs contracts using one
+spare position and two extra exceptional pairs. The quotient has
+fundamental group $A_5$. Two orbits always specialise to a common
+tail, so each finite open cover contains the whole space.
+
+The [partial labellings](../../content/spaces/partial-alternating-labels/index.md)
+by the same group supply a different [28-cube](alternating28.json).
+Relative to the [earlier 27-cube](labelled27.json), omit torsion-free
+homology and add coherence and finite generation of the fundamental
+groups. This retains pseudoradiality and semilocal contractibility.
+There are four choices from varying the diagonal and extent coordinates.
+
+For assignments requiring failure of the H-space property, use the
+[finite order with distinct multiplicities](../../content/spaces/marked-higman-order/index.md)
+or the [four-block complex](../../content/spaces/higman-four-block-complex/index.md).
+The [projection isomorphism](../../content/theorems/product-of-acyclic-spaces.md)
+allows multiplication by these acyclic factors without changing integral
+or rational homology. For example, the product of the circle tower and
+the complex is aspherical with nonabelian fundamental group, Euler
+characteristic zero and torsion-free, infinitely generated homology.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 33 --layer-joins --extension-faces 5
+~~~
+
+With these inputs the search validates **83,495 of 83,700** distinct
+five-property faces containing asphericity. Each remaining face lacks
+one assignment. Of the 205 gaps, 150 require torsion in a fundamental
+group. The other possible direct addition, torsion of the homeomorphism
+group, still has 108 missing triples. Neither collection of missing
+assignments supplies a mathematical obstruction. The optimum for this
+sum catalogue remains 34.
 
 ### Counting the marked sums on 101 properties
 
