@@ -1970,6 +1970,79 @@ construction. The search at size 33 gives 704 parents. Joining two
 additions with common suppliers again leaves 20 of 140 candidates,
 each requiring TBE-OP-11337. No witness gap enters the global bound.
 
+### All triples for the asphericity extension
+
+The [cocountable point](../../content/spaces/antipodal-sequences-with-cocountable-point/index.md)
+fills the first of the four asphericity gaps. A set covering the new point
+leaves a countable closed set in the original normal space. Refine the
+cover disjointly there and keep the set containing the new point. This
+bounds the covering dimension by one. Paths cannot cross to the new
+point. This uses a separate new point, while the earlier solution of
+TBE-OP-11398 by Deklan Webster coarsens at an existing point.
+
+For the other three gaps use the
+[permutation label space](../../content/spaces/permutation-label-space/index.md).
+Sequences with infinitely many labels and infinitely many blanks give
+a contractible covering space. The group of countably supported permutations
+of the reals acts by simultaneous left multiplication. A transposition gives
+an element of order two in the fundamental group. For every finitely
+generated subgroup one can put its action in row zero of an array and
+act on all positive rows with a commuting copy of the entire group.
+Shifting the countably many affected columns conjugates the copy of the
+subgroup to its diagonal. The [chain argument](../../content/spaces/permutation-label-space/acyclic.md)
+then gives integral acyclicity, supplying all three homology signs together.
+The space is also homogeneous, first countable and locally contractible.
+
+The [54 inputs](rows/aspherical-triples.json) suffice for all 6,144
+assignments on the 768 triples. The test checks each assignment using
+direct witnesses, sums and marked sums. Euler corrections can be used
+only when the requested asphericity sign is negative. The same input
+can serve many different faces.
+
+On the other branch, the product of the incidence fan with marked sign
+triples fails both the H-space and diagonal properties and has torsion
+homeomorphism group. To get semiregularity take the private extension.
+A power of any homeomorphism fixes the original points, and its square
+then fixes every leaf. The original fan embeds, so failure of the five
+diagonal properties persists.
+
+Two additional constructions arose from the 33-dimensional layer.
+[Finite modifications of ultrafilter labels](../../content/spaces/finite-modifications-of-ultrafilter-labels/index.md)
+give a homogeneous space containing a copy of $\beta\mathbb N$ with
+no nontrivial convergent sequences. Taking the product of the closed
+extension of $\beta\mathbb N$ with marked sign triples yields a locally
+connected, weakly locally compact, weakly locally simply connected
+space containing that copy, failing pseudoradiality and the H-space
+property. Neither result settles TBE-OP-11337.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'aspherical_triples or faces_beyond'
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 33 --layer-joins --extension-faces 4 \
+    --state work/labels.state >work/labels.json
+~~~
+
+With the inputs of 52388c90f the two relaxations have 67,181 and
+11,507 signatures. Both still stop at 32 sum coordinates. The same
+twenty 34-cubes are witnessed, with 40 remaining direct extensions
+of 5,500. Here are the counts after retesting all faces through size
+four. Waiting means that a smaller face still needs a construction.
+
+| Addition | Full triples of 768 | Full quadruples of 9,444 | Waiting | Four-property gaps |
+| --- | ---: | ---: | ---: | ---: |
+| Aspherical | 768 | 8,884 | 0 | 560 |
+| Torsion homeomorphism group | 660 | 5,736 | 2,815 | 893 |
+
+Of the 560 asphericity gaps, 378 involve Euler characteristic zero and
+206 involve torsion-freeness of the fundamental group. These counts
+overlap. A next assignment asks for an aspherical, weakly locally
+compact, weakly locally simply connected space with fundamental group
+containing torsion. The new examples establish the smaller faces.
+The global interval remains **34 through 42**. The independent bound
+run with 160 necessary rows and a 1,200,000-conflict budget on the
+earlier search state also returned 42, with no deferrals.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and

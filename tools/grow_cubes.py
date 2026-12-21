@@ -21,6 +21,8 @@ REPEAT = "product(discrete-naturals,real-line)"
 ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "open-extension(closed-extension(ordinal-layers))",
               "private-extension(nat-upper-alexandrov)",
+              "private-extension(incidence-fan)",
+              "product(private-extension(incidence-fan),indiscrete-pair)",
               "product(private-extension(nat-upper-alexandrov),unit-interval)",
               "open-extension(shared-fortissimo-interval)",
               "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
@@ -67,7 +69,8 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
 # or when the first factor has doubled points.
 SIGN_FACTORS = (
     "open-extension(countable-bouquet-of-circles)", "open-extension(saturated-rational-grid)",
-    "indiscrete-supercontinuum", "product(rooted-fork,unit-interval)",
+    "incidence-fan", "indiscrete-supercontinuum", "product(rooted-fork,unit-interval)",
+    "private-extension(incidence-fan)", "closed-extension(stone-cech-naturals)",
     "open-extension(countable-metric-hedgehog)", "open-extension(countable-power-circle)",
     "open-extension(closed-long-ray)", "scott-leaves", "wedge-cylinder",
     "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
