@@ -13,7 +13,12 @@ The [34-cube](orbit-h34.json) adds the H-space property. The
 [33-cube with asphericity](aspherical-h33.json) extends the
 [32-cube](aspherical32.json) by varying the H-space property as well.
 Its [twenty variants](growth.md#varying-asphericity-and-the-h-space-property-together)
-each realise all 8,589,934,592 assignments. A
+each realise all 8,589,934,592 assignments.
+The [dyadic 30-cube](dyadic30.json) and [dyadic 28-cube](dyadic28.json)
+vary asphericity, the H-space property, finite generation and torsion
+freeness of the fundamental group, and the same two homology properties.
+The latter also varies pseudoradiality and semilocal contractibility.
+A separate
 [28-cube](labelled28.json) varies asphericity and torsion-freeness of
 the fundamental group together. Every
 [four-property face adding asphericity](growth.md#all-quadruples-for-the-asphericity-extension)

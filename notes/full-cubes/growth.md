@@ -51,7 +51,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
             orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
             orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31 stage29 stage30 \
-            induced30 induced31 aspherical-h33; do
+            induced30 induced31 aspherical-h33 dyadic28 dyadic30; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -2471,6 +2471,48 @@ generation of homology, and 69 also require Euler characteristic zero.
 
 ~~~sh
 uv run pytest -n 0 tests/test_full_cubes.py -k dyadic_double_signed_corrections
+~~~
+
+### Transferring the dyadic group to other spaces
+
+The fundamental group of the double is countable since it is finitely
+generated. Use it in three label constructions. Each gives an aspherical
+space with the same group, so comparison of marked resolutions preserves
+integral homology. Localisation gives the same rational Betti numbers.
+
+The following choices cover the preceding 74 missing assignments,
+using the same marker and the signed Euler corrections throughout.
+Where two spaces work, the table counts the first one.
+
+| Summand | Assignments |
+| --- | ---: |
+| [Step functions](../../content/spaces/step-dyadic-labels/index.md) | 52 |
+| [Step functions with a cocountable point](../../content/spaces/step-dyadic-tip/index.md) | 5 |
+| [Eventually constant labels](../../content/spaces/eventual-dyadic-labels/index.md) | 8 |
+| [Blocks with distinct multiplicities](../../content/spaces/numbered-dyadic-labels/index.md) | 8 |
+| Private extension of the step functions | 1 |
+
+The extra point contributes one more generator in degree zero. It
+raises the Euler characteristic to three without changing positive
+homology. The private extension preserves the homotopy type, which
+also suffices to transfer finite total rational homology.
+
+All **495,291** six-property faces now have witnesses. Of the
+2,615,249 seven-property faces containing finite generation of homology,
+those omitting asphericity project from the twenty full 34-cubes.
+Of the 428,330 containing both, 206 still lack witnesses, with 207
+missing assignments. None of these gaps gives an upper bound.
+
+The [30-cube](dyadic30.json) uses the step quotient to vary finite
+generation of homology. It simultaneously varies asphericity, the
+H-space property, torsion freeness of homology, trivial first homology,
+finite generation and torsion freeness of the fundamental group,
+radiality and semilocal contractibility. A [28-cube](dyadic28.json)
+retains these choices with pseudoradiality in place of radiality.
+Both admit five choices of diagonal property and two of order property.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'dyadic_signed_faces or dyadic_cubes'
 ~~~
 
 ### Counting the marked sums on 101 properties
