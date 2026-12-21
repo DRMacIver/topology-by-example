@@ -742,6 +742,15 @@ def test_unordered_pairs_locally_compact_faces(real_content):
 
 
 @pytest.mark.integration
+def test_countable_subsets_simply_connected_neighbourhoods(real_content):
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        _, row, _ = next(additional_suppliers(engine, ["hilbert-cube-pairs-countable-subsets"]))
+    assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+    assert row["countably-metacompact"] and row["finite-dimensional"]
+    assert row["weakly-locally-simply-connected"]
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:

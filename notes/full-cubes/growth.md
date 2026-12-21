@@ -2600,6 +2600,26 @@ The same bottom-up replay now verifies **83,698 of 83,700** faces.
 The two countably metacompact assignments remain. The twenty full
 34-cubes and their forty pending extensions are unchanged.
 
+### Simply connected neighbourhoods with countable metacompactness
+
+In the [extension indexed by countable subsets](../../content/spaces/hilbert-cube-pairs-countable-subsets/index.md)
+every countable open cover has a member containing all the added
+points. Each countable collection of pairs lies in a contractible
+open chart, obtained by sorting them by one continuous affine function.
+The projection to the original space is continuous on maps from
+sequential spaces. This suffices for simply connected neighbourhoods,
+vanishing higher homotopy groups and injectivity on fundamental groups.
+
+The replay validates **83,699 of 83,700** faces. The one missing
+assignment requires semilocal contractibility, countable metacompactness,
+finite dimension, asphericity and torsion in a fundamental group.
+Contracting each individual sphere gives no contraction of the
+neighbourhood as a whole.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k countable_subsets_simply_connected_neighbourhoods
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
