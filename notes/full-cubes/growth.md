@@ -1883,6 +1883,93 @@ radiality by pseudoradiality and containing a copy of $\beta\mathbb N$.
 All still need a witness to TBE-OP-11337 in ZFC. Neither this gap nor
 any other missing construction is used for global pruning.
 
+### The H-space extension to 34
+
+All 643 missing assignments on the 559 H-space quadruples required the
+negative sign. The old marker, the closed square, would make every sum
+an H-space. Use the complex projective plane instead. It has the
+homeomorphism fixed point property, has Euler characteristic three and
+is neutral for the disjunctive H-space law. The closed square now
+supplies the H-space change.
+
+The [Euler correction](../../lean/TopologyByExample/Theorems/MarkedEuler.lean)
+works with a marker of any Euler characteristic $m$ provided its total
+rational homology is finite dimensional. Start the other summands with
+a correction of characteristic $\min(m,0)-1$. If their total is $a$
+and we want $z$ overall, take
+$$
+ b=\max(m,0)+\max(z-m-a-\min(m,0),0)+2.
+$$
+The final two corrections have characteristics $b$ and $z-m-a-b$.
+All three avoid $m$, so cannot be copies of the marker. They also
+avoid zero and one. A connected compact CW H-space has Euler
+characteristic zero or one, so these corrections preserve the new
+coordinate as well.
+
+To keep the other changes separate, take products with the finite
+[marked](../../content/spaces/marked-sign-triples/index.md) and
+[pointed](../../content/spaces/pointed-sign-triples/index.md) sign spaces.
+Neither admits an H-space structure. Both have the homotopy type of
+the nonzero sign triples. The [product calculation](../../content/theorems/product-sign-triples-homology.md)
+gives two copies of the homology of the first factor, with the second
+copy shifted up by two degrees. In particular we can still use the
+dyadic circle chain with private leaves. The zero Euler characteristic
+is preserved even though the integral homology fails finite generation.
+Distinct fibre sizes control the compact-open group. Having one closed
+point allows a closed slice to witness uncountable extent. Having none
+allows the closed half-plane product to retain limit point compactness.
+
+After reaching 29 with the H-space coordinate, the remaining extensions
+were checked in this order.
+
+| Dimension | Added property | First factor | Sign space |
+| --- | --- | --- | --- |
+| 30 | Countable extent | Paired fan wings | Pointed |
+| 31 | Weak Lindelöfness | Doubled star | Marked |
+| 32 | Semilocal contractibility | Twin cones | Marked |
+| 33 | Meta-Lindelöfness | Double ray | Pointed |
+| 34 | Finite generation of homology | Dyadic circle chain with private leaves | Marked |
+
+The [certificate](orbit-h34.json) gives **17,179,869,184** assignments.
+The same five diagonal choices, two order choices and two choices of
+extent or limit point compactness as for the dyadic parent all replay.
+The count is for one cube. The twenty projections can overlap.
+
+~~~sh
+uv run python tools/full_cubes.py --replay notes/full-cubes/orbit-h34.json
+uv run pytest -n 0 tests/test_full_cubes.py -k 'private_leaves or homology_product_guards'
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 33 --layer-joins --extension-faces 4 \
+    --state work/sign.state >work/sign.json
+~~~
+
+Starting without seeds gives 39,865 witnessed pairs, 8,526 exclusions
+and 125 unresolved pairs. Both relaxations stop at 32 sum coordinates,
+with 66,987 signatures on 232 coordinates in the ordinary case and
+11,467 on 175 on the Euler-zero face. The twenty maxima on that face
+all admit both switches. Thus **34 is optimal in this catalogue**.
+The global interval is **34 through 42**, using the earlier
+[necessary row test](#testing-necessary-rows) for the upper endpoint.
+
+Of 5,500 distinct extensions of these 34-cubes, 5,460 are excluded.
+Both remaining additions have all 40 pairs. Here are the smaller
+faces involving each proposed addition, counting shared faces once.
+
+| Addition | Full triples of 768 | Full quadruples of 9,444 | Waiting | Four-property gaps |
+| --- | ---: | ---: | ---: | ---: |
+| Aspherical | 764 | 8,811 | 146 | 487 |
+| Torsion homeomorphism group | 634 | 5,312 | 3,475 | 657 |
+
+The four asphericity gaps require torsion in the fundamental group
+together with one of finite covering dimension, finitely generated
+homology, torsion-free homology or trivial first homology. On the
+other branch even the combination of a torsion homeomorphism group
+with failure of both the H-space and diagonal properties needs a
+construction. The search at size 33 gives 704 parents. Joining two
+additions with common suppliers again leaves 20 of 140 candidates,
+each requiring TBE-OP-11337. No witness gap enters the global bound.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
@@ -1948,6 +2035,48 @@ switches and **160,571,510,400** afterwards. Adaptive counting gives
 **208,407,865,316** with Rust and **223,085,595,216** with C++
 (55,771,398,804 before switches). These counts can overlap other
 families, so they cannot simply be added to the project total.
+
+### Counting separately by the H-space property
+
+Use the 99 sum coordinates of the previous calculation together with the
+H-space coordinate. The marker is the complex projective plane. Pool the
+old suppliers and marker, the new cube changes, and products of the old
+suppliers with each of the two finite sign spaces. Check every expression
+before counting. There are 1,179 distinct input signatures including the
+marker eligibility bit.
+
+Keep the H-space coordinate until the first split. On the negative side,
+admit only summands known to lack an H-space structure. On the positive
+side, include the closed square, which gives exactly this change on all
+100 coordinates. Any additional summands may now have either sign or
+an unknown sign there. Compress the remaining columns separately in the
+two cases. The counts add because every witness on one side differs from
+every witness on the other, even after adaptive counting.
+
+~~~sh
+uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit101.json \
+    --split-with notes/full-cubes/orbit-h34.json \
+    --factor marked-sign-triples --factor pointed-sign-triples --save work/split.matrix
+g++ -O3 -std=c++20 src/topology_by_example/finite_sums.cpp -o work/count-sums
+work/count-sums <work/split.matrix
+work/count-sums --adaptive <work/split.matrix
+~~~
+
+| H-space | Terms | Fixed before switches | Adaptive C++ before switches |
+| --- | ---: | ---: | ---: |
+| No | 283 | 9,403,652,172 | 15,676,545,096 |
+| Yes | 602 | 55,554,969,106 | 75,989,714,689 |
+
+Multiplying the sums by four gives **259,834,485,112** on the fixed
+projection and **366,665,039,140** adaptively. The Rust adaptive
+heuristic gives **336,229,470,900** including switches. These are
+alternative bounds. No disjointness from the broader project count
+is assumed.
+
+The new quasi-sobriety rule also supplies a negative sign on the product
+of the countable Scott lattice with an indiscrete pair. Repeating the
+two earlier calculations with overlap in the doubled star test now gives
+12,076,670,976 and 18,559,775,488 respectively.
 
 ### A consistent obstruction found by growing another family
 

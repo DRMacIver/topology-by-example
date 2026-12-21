@@ -62,6 +62,28 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "private-extension(open-extension(right-order-integers))",
               "product(private-extension(open-extension(right-order-integers)),unit-interval)",
               "product(fortissimo-graph,binary-prefix)")
+# Products needed on faces where an H-space summand would change the sign.
+# Use the pointed version when a closed slice is needed to reflect extent
+# or when the first factor has doubled points.
+SIGN_FACTORS = (
+    "open-extension(countable-bouquet-of-circles)", "open-extension(saturated-rational-grid)",
+    "indiscrete-supercontinuum", "product(rooted-fork,unit-interval)",
+    "open-extension(countable-metric-hedgehog)", "open-extension(countable-power-circle)",
+    "open-extension(closed-long-ray)", "scott-leaves", "wedge-cylinder",
+    "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "private-extension(closed-extension(opc-discrete-naturals))",
+    "private-extension(dyadic-circle-chain)", "open-extension(shared-fortissimo-interval)",
+    "closed-infinite-broom", "closed-half-plane",
+    "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+    "open-extension(product(long-circle,unit-interval))", "twin-cones",
+    "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "doubled-star", "private-extension(branched-integer-spine)",
+)
+ADDITIONAL += tuple(f"product({x},marked-sign-triples)" for x in SIGN_FACTORS) + (
+    "product(double-ray,pointed-sign-triples)", "product(paired-fan-wings,pointed-sign-triples)",
+    "product(nonzero-sign-triples,unit-interval)",
+    "product(nonzero-sign-triples,private-extension(indiscrete-pair))",
+)
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),

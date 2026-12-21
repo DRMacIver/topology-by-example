@@ -24,7 +24,7 @@
 #define MAX_PROPS N_PROPS
 #define W (2 * N_PROPS)
 /* Number of 64-bit words holding the W literals, and total words in State
-   (reserving bits 60..63 of w[NW - 1] for the 4-bit condition mask). */
+   (reserving bits 60..63 of w[NW - 1] for the condition set index). */
 #define NW_LITS ((W + 63) / 64)
 #define NW ((W + 67) / 64)
 #define LIT_LAST_BITS (W - 64 * (NW_LITS - 1))
@@ -38,6 +38,10 @@
 #endif
 
 typedef struct { uint64_t w[NW]; } State;
+
+/* A state and the dispatch table use indices. Dominance and population
+   counts must use the underlying sets, even for nonconsecutive masks. */
+static uint64_t condition_sets[16];
 
 static inline uint32_t state_cm(const State *s) { return (uint32_t)((s->w[NW - 1] >> 60) & 15ULL); }
 static inline void state_set_cm(State *s, uint32_t cm) {
@@ -57,7 +61,7 @@ static inline int state_eq_lits(const State *a, const State *b) {
 static inline int state_dominates_full(const State *a, const State *b) {
     for (int k = 0; k < NW - 1; k++) if ((a->w[k] & b->w[k]) != b->w[k]) return 0;
     if (((a->w[NW - 1] & b->w[NW - 1]) & LAST_MASK) != (b->w[NW - 1] & LAST_MASK)) return 0;
-    uint32_t ca = state_cm(a), cb = state_cm(b);
+    uint64_t ca = condition_sets[state_cm(a)], cb = condition_sets[state_cm(b)];
     return (ca & cb) == cb;
 }
 static inline int state_dominates_fast(const State *a, const State *b) {
@@ -86,7 +90,7 @@ static inline int state_popcnt(const State *s) {
     int c = 0;
     for (int k = 0; k < NW - 1; k++) c += __builtin_popcountll(s->w[k]);
     c += __builtin_popcountll(s->w[NW - 1] & LAST_MASK);
-    c += __builtin_popcount(state_cm(s));
+    c += __builtin_popcountll(condition_sets[state_cm(s)]);
     return c;
 }
 
@@ -124,16 +128,24 @@ static void load_data(const char *path) {
         fprintf(stderr, "Mismatch: n_props=%u (expected %d), NW=%u (expected %d)\n", n_props, MAX_PROPS, nw_file, NW);
         exit(1);
     }
-    if (n_conds > 4) { fprintf(stderr, "Too many conditions\n"); exit(1); }
-    n_masks = 1U << (n_conds < 2 ? 2 : n_conds);
     base_states = calloc(n_base, sizeof(State));
     for (uint32_t i = 0; i < n_base; i++) {
         uint64_t w[NW]; uint32_t cm;
         if (fread(w, sizeof(uint64_t), NW, f) != NW) exit(1);
         if (fread(&cm, sizeof(uint32_t), 1, f) != 1) exit(1);
+        if (cm >= 16) exit(1);
         memcpy(base_states[i].w, w, sizeof(w));
         state_set_cm(&base_states[i], cm);
     }
+    if (n_conds <= 4) {
+        n_masks = 1U << (n_conds < 2 ? 2 : n_conds);
+        for (uint32_t i = 0; i < n_masks; i++) condition_sets[i] = i;
+    } else {
+        if (n_conds > 64 || fread(&n_masks, sizeof(uint32_t), 1, f) != 1 ||
+            n_masks == 0 || n_masks > 16 ||
+            fread(condition_sets, sizeof(uint64_t), n_masks, f) != n_masks) exit(1);
+    }
+    for (uint32_t i = 0; i < n_base; i++) if (state_cm(&base_states[i]) >= n_masks) exit(1);
     ops = calloc(n_ops, sizeof(Op));
     for (uint32_t i = 0; i < n_ops; i++) {
         if (fread(&ops[i].arity, sizeof(uint32_t), 1, f) != 1) exit(1);
@@ -145,6 +157,7 @@ static void load_data(const char *path) {
         uint32_t ph[6];
         if (fread(ph, sizeof(uint32_t), 6, f) != 6) exit(1);
         p->arity = ph[0]; p->res_cm = ph[1]; p->n_lits = ph[2]; p->n_long = ph[3];
+        if (p->res_cm >= n_masks) exit(1);
         p->n_lit_words = ph[4]; p->n_clause_words = ph[5];
         if (p->n_lit_words > MAX_LIT_WORDS || p->n_clause_words > MAX_CLAUSE_WORDS) {
             fprintf(stderr, "Overflow: lw=%u cw=%u\n", p->n_lit_words, p->n_clause_words);
