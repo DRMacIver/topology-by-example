@@ -221,8 +221,53 @@ fn is_ascii_word_non_dot(b: u8) -> bool {
     is_ascii_word_byte(b) && b != b'.'
 }
 
+struct NonAsciiFilter {
+    any: bool,
+    lead_mask: [bool; 128],
+    chars: FxHashSet<char>,
+}
+
+impl NonAsciiFilter {
+    fn from_names(names: &FxHashSet<String>) -> Self {
+        let mut lead_mask = [false; 128];
+        let mut chars = FxHashSet::default();
+        for n in names {
+            if !n.is_ascii() {
+                for ch in n.chars() {
+                    if !ch.is_ascii() {
+                        let mut buf = [0u8; 4];
+                        let s = ch.encode_utf8(&mut buf);
+                        lead_mask[(s.as_bytes()[0] - 0x80) as usize] = true;
+                        chars.insert(ch);
+                    }
+                }
+            }
+        }
+        Self {
+            any: !chars.is_empty(),
+            lead_mask,
+            chars,
+        }
+    }
+
+    #[inline]
+    fn matches_at(&self, bytes: &[u8]) -> Option<usize> {
+        let b0 = bytes[0];
+        if !self.lead_mask[(b0 - 0x80) as usize] {
+            return None;
+        }
+        let s = std::str::from_utf8(bytes).ok()?;
+        let ch = s.chars().next()?;
+        if self.chars.contains(&ch) {
+            Some(ch.len_utf8())
+        } else {
+            None
+        }
+    }
+}
+
 #[inline]
-fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool, eff_min_len: usize) -> bool {
+fn seg_has_any_trigger_or_non_ascii(tb: &[u8], naf: &NonAsciiFilter, eff_min_len: usize) -> bool {
     let len = tb.len();
     let mut prev = 0u8;
     let mut word_len = 0usize;
@@ -230,21 +275,42 @@ fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool, eff_mi
     let mut i = 0;
     while i < len {
         let b = tb[i];
+        // Ultra-fast path for lowercase ASCII letters and spaces (>85% of reader text).
+        if b.wrapping_sub(b'a') < 26 {
+            word_len += 1;
+            if word_trig && word_len >= eff_min_len {
+                return true;
+            }
+            prev = b;
+            i += 1;
+            continue;
+        }
+        if b == b' ' {
+            prev = 0;
+            word_len = 0;
+            word_trig = false;
+            i += 1;
+            continue;
+        }
         if b >= 0x80 {
-            if has_non_ascii_names
-                || (b == 0xC3
-                    && i + 5 <= len
-                    && tb[i + 1] == 0x97
-                    && tb[i + 2] == 0xE2
-                    && tb[i + 3] == 0x82
-                    && tb[i + 4] == 0x97)
+            if b == 0xC3
+                && i + 5 <= len
+                && tb[i + 1] == 0x97
+                && tb[i + 2] == 0xE2
+                && tb[i + 3] == 0x82
+                && tb[i + 4] == 0x97
             {
+                return true;
+            }
+            if naf.any && naf.matches_at(&tb[i..]).is_some() {
                 return true;
             }
             prev = 0;
             word_len = 0;
             word_trig = false;
-            i += 1;
+            // Advance past this UTF-8 char
+            let step = if b < 0xE0 { 2 } else if b < 0xF0 { 3 } else { 4 };
+            i = (i + step).min(len);
             continue;
         }
         if is_ascii_word_byte(b) {
@@ -255,7 +321,7 @@ fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool, eff_mi
                     || (b == b'.'
                         && is_ascii_word_non_dot(prev)
                         && i + 1 < len
-                        && (if has_non_ascii_names {
+                        && (if naf.any {
                             tb[i + 1] >= 0x80 || is_ascii_word_non_dot(tb[i + 1])
                         } else {
                             is_ascii_word_non_dot(tb[i + 1])
@@ -283,11 +349,12 @@ fn scan_segment(
     seg: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     found: &mut Vec<String>,
     rule_hit: &mut bool,
+    already_checked: bool,
 ) {
     let tb = seg.as_bytes();
     let len = tb.len();
@@ -302,7 +369,7 @@ fn scan_segment(
         }
         return;
     }
-    if all_triggered && !seg_has_any_trigger_or_non_ascii(tb, has_non_ascii_names, min_len.min(16)) {
+    if !already_checked && all_triggered && !seg_has_any_trigger_or_non_ascii(tb, naf, min_len.min(16)) {
         return;
     }
     let mut i = 0;
@@ -365,7 +432,7 @@ fn scan_segment(
                     *rule_hit = true;
                 }
             }
-            if i - start >= min_len && (!has_non_ascii || has_non_ascii_names) {
+            if i - start >= min_len && (!has_non_ascii || naf.any) {
                 if !all_triggered || has_trigger || has_dot {
                     let w = if has_dot {
                         seg[start..i].trim_matches('.')
@@ -390,7 +457,7 @@ fn findings_slow(
     after: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     text: &mut String,
@@ -398,7 +465,7 @@ fn findings_slow(
     reader_text_into(main, text);
     let mut found: Vec<String> = Vec::new();
     let mut _rule_hit = false;
-    scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut _rule_hit);
+    scan_segment(text, names, all_triggered, naf, min_len, finders, &mut found, &mut _rule_hit, false);
     found.sort();
     found.dedup();
     Findings {
@@ -414,7 +481,7 @@ fn findings_bytes_with_buf(
     path: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     text: &mut String,
@@ -433,7 +500,7 @@ fn findings_bytes_with_buf(
         path,
         names,
         all_triggered,
-        has_non_ascii_names,
+        naf,
         min_len,
         finders,
         text,
@@ -446,7 +513,7 @@ fn scan_segment_bytes(
     path: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     text: &mut String,
@@ -465,15 +532,15 @@ fn scan_segment_bytes(
         return Ok(());
     }
     if memchr::memchr(b'&', seg).is_none() {
-        if all_triggered && !seg_has_any_trigger_or_non_ascii(seg, has_non_ascii_names, min_len.min(16)) {
+        if all_triggered && !seg_has_any_trigger_or_non_ascii(seg, naf, min_len.min(16)) {
             return Ok(());
         }
         let s = std::str::from_utf8(seg).map_err(|e| format!("{path}: {e}"))?;
-        scan_segment(s, names, all_triggered, has_non_ascii_names, min_len, finders, found, rule_hit);
+        scan_segment(s, names, all_triggered, naf, min_len, finders, found, rule_hit, true);
     } else {
         let s = std::str::from_utf8(seg).map_err(|e| format!("{path}: {e}"))?;
         decode_entities_into(s, text);
-        scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, found, rule_hit);
+        scan_segment(text, names, all_triggered, naf, min_len, finders, found, rule_hit, false);
     }
     Ok(())
 }
@@ -485,7 +552,7 @@ fn findings_in_main_bytes(
     path: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     text: &mut String,
@@ -499,7 +566,7 @@ fn findings_in_main_bytes(
         let seg = &rest[..i];
         if seg.len() >= seg_min {
             scan_segment_bytes(
-                seg, path, names, all_triggered, has_non_ascii_names, min_len, finders, text, &mut found, &mut rule_hit,
+                seg, path, names, all_triggered, naf, min_len, finders, text, &mut found, &mut rule_hit,
             )?;
         }
         let rb = &rest[i..];
@@ -557,7 +624,7 @@ fn findings_in_main_bytes(
                     let main_s = std::str::from_utf8(main).map_err(|e| format!("{path}: {e}"))?;
                     let after_s = std::str::from_utf8(after).map_err(|e| format!("{path}: {e}"))?;
                     return Ok(findings_slow(
-                        main_s, after_s, names, all_triggered, has_non_ascii_names, min_len, finders, text,
+                        main_s, after_s, names, all_triggered, naf, min_len, finders, text,
                     ));
                 }
             }
@@ -577,7 +644,7 @@ fn findings_in_main_bytes(
     }
     if rest.len() >= seg_min {
         scan_segment_bytes(
-            rest, path, names, all_triggered, has_non_ascii_names, min_len, finders, text, &mut found, &mut rule_hit,
+            rest, path, names, all_triggered, naf, min_len, finders, text, &mut found, &mut rule_hit,
         )?;
     }
     if !has_code && after.len() > main.len() {
@@ -604,7 +671,7 @@ fn findings_with_buf(
     html: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     text: &mut String,
@@ -615,7 +682,7 @@ fn findings_with_buf(
         Some(end) => &after[..end],
         None => after,
     };
-    Some(findings_in_main(main, after, names, all_triggered, has_non_ascii_names, min_len, finders, text))
+    Some(findings_in_main(main, after, names, all_triggered, naf, min_len, finders, text))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -624,7 +691,7 @@ fn findings_in_main(
     after: &str,
     names: &FxHashSet<String>,
     all_triggered: bool,
-    has_non_ascii_names: bool,
+    naf: &NonAsciiFilter,
     min_len: usize,
     finders: &Finders,
     text: &mut String,
@@ -641,10 +708,10 @@ fn findings_in_main(
         let seg = &rest[..i];
         if seg.len() >= seg_min {
             if memchr::memchr(b'&', seg.as_bytes()).is_none() {
-                scan_segment(seg, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
+                scan_segment(seg, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
             } else {
                 decode_entities_into(seg, text);
-                scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
+                scan_segment(text, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
             }
         }
         rest = &rest[i..];
@@ -682,7 +749,7 @@ fn findings_in_main(
             rest = &rest[skip_len..];
             let ends_word = !seg.is_empty() && seg.chars().next_back().is_some_and(word_char);
             if ends_word && rest.chars().next().is_some_and(word_char) {
-                return findings_slow(main, after, names, all_triggered, has_non_ascii_names, min_len, finders, text);
+                return findings_slow(main, after, names, all_triggered, naf, min_len, finders, text);
             }
             continue;
         }
@@ -700,10 +767,10 @@ fn findings_in_main(
     }
     if rest.len() >= seg_min {
         if memchr::memchr(b'&', rest.as_bytes()).is_none() {
-            scan_segment(rest, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
+            scan_segment(rest, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
         } else {
             decode_entities_into(rest, text);
-            scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, &mut found, &mut rule_hit);
+            scan_segment(text, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
         }
     }
     if !has_code && after.len() > main.len() {
@@ -727,18 +794,18 @@ fn findings_in_main(
 /// What the page shows of Lean: None for a page without the main element.
 pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
-    let has_non_ascii_names = names.iter().any(|n| !n.is_ascii());
+    let naf = NonAsciiFilter::from_names(names);
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
     let finders = Finders::new();
     let mut buf = String::new();
-    findings_with_buf(html, names, all_triggered, has_non_ascii_names, min_len, &finders, &mut buf)
+    findings_with_buf(html, names, all_triggered, &naf, min_len, &finders, &mut buf)
 }
 
 /// [`findings`] of each file, read in parallel (fork-safe scoped threads with dynamic
 /// work-stealing so large space pages balance evenly with small theorem pages).
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
-    let has_non_ascii_names = names.iter().any(|n| !n.is_ascii());
+    let naf = NonAsciiFilter::from_names(names);
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
     let finders = Finders::new();
     let nthreads = crate::par::thread_count(paths.len(), 0, 16);
@@ -751,7 +818,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
             let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
             std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
             out.push(findings_bytes_with_buf(
-                &html_buf, p, names, all_triggered, has_non_ascii_names, min_len, &finders, &mut buf,
+                &html_buf, p, names, all_triggered, &naf, min_len, &finders, &mut buf,
             )?);
         }
         return Ok(out);
@@ -759,6 +826,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
     let next = std::sync::atomic::AtomicUsize::new(0);
     let batch = 32usize;
     let finders_ref = &finders;
+    let naf_ref = &naf;
     let per_thread: Vec<Result<Vec<(usize, Option<Findings>)>, String>> = std::thread::scope(|scope| {
         let next_ref = &next;
         let handles: Vec<_> = (0..nthreads)
@@ -781,7 +849,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
                             local.push((
                                 start + idx,
                                 findings_bytes_with_buf(
-                                    &html_buf, p, names, all_triggered, has_non_ascii_names, min_len, finders_ref, &mut buf,
+                                    &html_buf, p, names, all_triggered, naf_ref, min_len, finders_ref, &mut buf,
                                 )?,
                             ));
                         }
@@ -1209,10 +1277,22 @@ fn read_and_inspect_references(
                 if rf.refs_open_rev.rfind(html_buf.as_slice()).is_some() {
                     return references_inspect_bytes(html_buf.as_slice(), p, openings, rf);
                 }
-                if rf.ul_end_sec.find(html_buf.as_slice()).is_none()
-                    && rf.refs_h.find(html_buf.as_slice()).is_none()
-                {
-                    return Ok((None, Vec::new()));
+                let tail = html_buf.as_slice();
+                if rf.refs_h.find(tail).is_none() {
+                    let ul_pos = rf.ul_end_sec.find(tail);
+                    let no_refs = match ul_pos {
+                        None => true,
+                        Some(pos) => {
+                            // If a non-references `<section ` opens before `</ul>\n</section>`,
+                            // or `</details>` closes the last section, the references section
+                            // cannot be spanning the tail.
+                            memchr::memmem::find(&tail[..pos], b"<section ").is_some()
+                                || memchr::memmem::rfind(tail, b"</details>\n</section>").is_some()
+                        }
+                    };
+                    if no_refs {
+                        return Ok((None, Vec::new()));
+                    }
                 }
                 html_buf.clear();
                 f.seek(SeekFrom::Start(0)).map_err(|e| format!("{p}: {e}"))?;

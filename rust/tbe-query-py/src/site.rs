@@ -608,7 +608,7 @@ impl PyLeanPages {
     /// order of the modules. `site_error` is the build's error class, raised with the native
     /// message. With `check_scan`, each page is scanned twice, from what the renderer noted of
     /// its code as it wrote it and whole, and it is an error for the two scans to differ.
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -620,6 +620,7 @@ impl PyLeanPages {
         site_error: Bound<'_, PyAny>,
         check_scan: bool,
         compact_links: u8,
+        max_threads: usize,
     ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
@@ -635,7 +636,7 @@ impl PyLeanPages {
         });
         let h: Arc<dyn Host> = host.clone();
         let result = py.detach(|| {
-            tbe_site::lean::render_with_compact(
+            tbe_site::lean::render_with_opts(
                 site,
                 &templates,
                 &out,
@@ -644,6 +645,7 @@ impl PyLeanPages {
                 h,
                 check_scan,
                 compact_links,
+                max_threads,
             )
             .map(|written| compact_and_pack_written(written, compact_links, None))
         });
@@ -1127,7 +1129,7 @@ impl PyCataloguePages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -1139,6 +1141,7 @@ impl PyCataloguePages {
         site_error: Bound<'_, PyAny>,
         check_scan: bool,
         compact_links: u8,
+        max_threads: usize,
     ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the catalogue pages were rendered already")
@@ -1149,7 +1152,7 @@ impl PyCataloguePages {
             error: Mutex::new(None),
         };
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links)
+            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
                 .map(|written| compact_and_pack_written(written, compact_links, None))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
@@ -1571,7 +1574,7 @@ impl PyTheoremPages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -1583,6 +1586,7 @@ impl PyTheoremPages {
         site_error: Bound<'_, PyAny>,
         check_scan: bool,
         compact_links: u8,
+        max_threads: usize,
     ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the theorem pages were rendered already")
@@ -1593,7 +1597,7 @@ impl PyTheoremPages {
             error: Mutex::new(None),
         };
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links)
+            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
                 .map(|(written, excluded)| {
                     (compact_and_pack_written(written, compact_links, None), excluded)
                 })
@@ -2015,7 +2019,7 @@ impl PySpacePages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -2027,6 +2031,7 @@ impl PySpacePages {
         site_error: Bound<'_, PyAny>,
         check_scan: bool,
         compact_links: u8,
+        max_threads: usize,
     ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the space pages were rendered already")
@@ -2037,7 +2042,7 @@ impl PySpacePages {
             error: Mutex::new(None),
         };
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links)
+            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
                 .map(|(written, excluded)| {
                     (compact_and_pack_written(written, compact_links, None), excluded)
                 })

@@ -1543,11 +1543,171 @@ impl DpllEnv {
     }
 
     /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals, returning
-    /// per-space known-true property bitsets (zero `HashSet<String>` allocations).
+    /// per-space known-true and known-false property bitsets (zero `HashSet<String>` allocations).
     pub fn check_consistency_known(
         &mut self,
         kb: &KbIndex,
     ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>), Contradiction> {
+        self.check_consistency_known_inner(kb, false)
+            .map(|(kt, kf, _)| (kt, kf))
+    }
+
+    /// Like `check_consistency_known`, and additionally verifies a complete SAT model against
+    /// `self.cards` and `self.rels` so pure-implication axiom-sweep regimes can soundly prune
+    /// atoms whose ZFC model already satisfies every delta implication.
+    pub(crate) fn check_consistency_known_with_model(
+        &mut self,
+        kb: &KbIndex,
+    ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>, Option<Vec<(Vec<u64>, Vec<u64>)>>), Contradiction> {
+        self.check_consistency_known_inner(kb, true)
+    }
+
+    fn verify_sat_model_bits(
+        &self,
+        kb: &KbIndex,
+        model_assigns: &[crate::sat::Val],
+    ) -> Option<Vec<(Vec<u64>, Vec<u64>)>> {
+        #[inline]
+        fn has_bit(bits: &[u64], pi: usize) -> bool {
+            (bits[pi / 64] >> (pi % 64)) & 1 != 0
+        }
+        let pw = kb.prop_words;
+        let n_spaces = self.spaces.len();
+        if n_spaces == 0 {
+            return Some(Vec::new());
+        }
+        for (sid, node) in self.spaces.iter().enumerate() {
+            if let Some((ref op, _)) = node.op {
+                if op == "product" {
+                    return None;
+                }
+            }
+            if matches!(&node.expr, SpaceExpr::Power { .. })
+                && !self.wired_power_nonzero.contains(&sid)
+            {
+                return None;
+            }
+        }
+        let mut m_true: Vec<Vec<u64>> = vec![vec![0u64; pw]; n_spaces];
+        let mut m_false: Vec<Vec<u64>> = vec![vec![0u64; pw]; n_spaces];
+        for sid in 0..n_spaces {
+            let base = self.spaces[sid].sat_base;
+            if base + self.num_props > model_assigns.len() {
+                return None;
+            }
+            for pi in 0..self.num_props {
+                match model_assigns[base + pi] {
+                    crate::sat::Val::True => m_true[sid][pi / 64] |= 1u64 << (pi % 64),
+                    crate::sat::Val::False => m_false[sid][pi / 64] |= 1u64 << (pi % 64),
+                    crate::sat::Val::Unassigned => {}
+                }
+            }
+        }
+        let mut rels = self.rels.clone();
+        if rels.close_bits(&m_true, kb.prop_compact, kb.prop_t2) {
+            return None;
+        }
+        let mut cards = self.cards.clone();
+        for sid in 0..n_spaces {
+            for (bi, cb) in kb.compiled_cardinal_bridges.iter().enumerate() {
+                let Some(prop_pi) = cb.prop_pi else { continue };
+                if let Some(dom_pi) = cb.domain_pi {
+                    if !has_bit(&m_true[sid], dom_pi) {
+                        continue;
+                    }
+                } else if cb.has_unknown_domain {
+                    continue;
+                }
+                let val = if has_bit(&m_true[sid], prop_pi) {
+                    true
+                } else if has_bit(&m_false[sid], prop_pi) {
+                    false
+                } else {
+                    continue;
+                };
+                let nl = cards.resolve_sym(sid, &cb.left);
+                let nr = cards.resolve_sym(sid, &cb.right);
+                let eff_op = if val { cb.op } else { cb.op.negate() };
+                if cards.check_cmp(nl, eff_op, nr) != Some(true) {
+                    let b = &kb.kb.cardinal_bridges[bi];
+                    if cards
+                        .add_cmp(
+                            nl,
+                            eff_op,
+                            nr,
+                            CardReason::Bridge {
+                                space_id: sid,
+                                space_name: None,
+                                property: b.property.clone(),
+                                positive: val,
+                                lean: b.lean.clone(),
+                            },
+                        )
+                        .is_err()
+                    {
+                        return None;
+                    }
+                }
+            }
+            if cards.propagate_space_rules_bits(sid, kb, &m_true[sid]).is_err() {
+                return None;
+            }
+            if let Some((ref op_id, ref arg_ids)) = self.spaces[sid].op {
+                for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
+                    if law.operator != *op_id
+                        || self.applied_construction_laws.contains(&(sid, law_idx))
+                    {
+                        continue;
+                    }
+                    let cl = &kb.compiled_constr_card_laws[law_idx];
+                    if !cl.valid {
+                        continue;
+                    }
+                    let guards_ok = cl.guards.iter().all(|&(role, pi, positive)| {
+                        let target_sid = match role {
+                            None => Some(sid),
+                            Some(i) => arg_ids.get(i).copied(),
+                        };
+                        target_sid.is_some_and(|ts| {
+                            if positive {
+                                has_bit(&m_true[ts], pi)
+                            } else {
+                                has_bit(&m_false[ts], pi)
+                            }
+                        })
+                    });
+                    if guards_ok {
+                        return None;
+                    }
+                }
+            }
+        }
+        if rels.propagate_cardinals_bits(&mut cards, &m_true, kb).is_err() {
+            return None;
+        }
+        if cards.close_powers_and_unequals().is_err() {
+            return None;
+        }
+        for sid in 0..n_spaces {
+            for (_, pi, val) in cards.implied_bridges_bits(sid, kb, &m_true[sid]) {
+                let agrees = if val {
+                    has_bit(&m_true[sid], pi)
+                } else {
+                    has_bit(&m_false[sid], pi)
+                };
+                if !agrees {
+                    return None;
+                }
+            }
+        }
+        Some(m_true.into_iter().zip(m_false).collect())
+    }
+
+    fn check_consistency_known_inner(
+        &mut self,
+        kb: &KbIndex,
+        capture_model: bool,
+    ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>, Option<Vec<(Vec<u64>, Vec<u64>)>>), Contradiction> {
         #[inline]
         fn has_bit(bits: &[u64], pi: usize) -> bool {
             (bits[pi / 64] >> (pi % 64)) & 1 != 0
@@ -1579,6 +1739,7 @@ impl DpllEnv {
 
         let mut sat_verified = false;
         let mut probe_vars = Vec::new();
+        let mut last_model: Option<Vec<crate::sat::Val>> = None;
         for _round in 0..16 {
             let mut changed = false;
 
@@ -1907,7 +2068,17 @@ impl DpllEnv {
                 }
             }
             if !probe_vars.is_empty() {
-                match self.sat.forced_literals(&self.selectors, &probe_vars) {
+                let probe_res = if capture_model {
+                    self.sat
+                        .forced_literals_with_model(&self.selectors, &probe_vars)
+                        .map(|(f, m)| {
+                            last_model = Some(m);
+                            f
+                        })
+                } else {
+                    self.sat.forced_literals(&self.selectors, &probe_vars)
+                };
+                match probe_res {
                     Err(core) => {
                         let min_core = self.minimize_core_preferring_facts(core);
                         let labels: Vec<ClauseLabel> = min_core
@@ -1942,20 +2113,29 @@ impl DpllEnv {
                         }
                     }
                 }
-            } else if let SolveResult::Unsat(core) = self.sat.solve(&self.selectors) {
-                let min_core = self.minimize_core_preferring_facts(core);
-                let labels: Vec<ClauseLabel> = min_core
-                    .iter()
-                    .filter_map(|l| self.label_for(*l))
-                    .collect();
-                let summary =
-                    format!("propositional/topological contradiction ({} rules)", labels.len());
-                return Err(Contradiction {
-                    labels,
-                    space_exprs: self.space_exprs_vec(),
-                    cardinal_conflict: None,
-                    summary,
-                });
+            } else {
+                match self.sat.solve(&self.selectors) {
+                    SolveResult::Unsat(core) => {
+                        let min_core = self.minimize_core_preferring_facts(core);
+                        let labels: Vec<ClauseLabel> = min_core
+                            .iter()
+                            .filter_map(|l| self.label_for(*l))
+                            .collect();
+                        let summary =
+                            format!("propositional/topological contradiction ({} rules)", labels.len());
+                        return Err(Contradiction {
+                            labels,
+                            space_exprs: self.space_exprs_vec(),
+                            cardinal_conflict: None,
+                            summary,
+                        });
+                    }
+                    SolveResult::Sat => {
+                        if capture_model {
+                            last_model = Some(self.sat.assigns_snapshot());
+                        }
+                    }
+                }
             }
             sat_verified = true;
             if !changed {
@@ -1963,7 +2143,14 @@ impl DpllEnv {
             }
         }
 
-        Ok((known_true, known_false))
+        let verified_model = if capture_model {
+            last_model
+                .as_deref()
+                .and_then(|m| self.verify_sat_model_bits(kb, m))
+        } else {
+            None
+        };
+        Ok((known_true, known_false, verified_model))
     }
 
     pub fn check_consistency_bits(&mut self, kb: &KbIndex) -> Result<Vec<Vec<u64>>, Contradiction> {

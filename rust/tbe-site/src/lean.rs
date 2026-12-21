@@ -175,17 +175,17 @@ impl Ctx {
         }
     }
 
-    /// Write highlighted code directly into `out` and record its vouched `Region` (when plain).
-    fn write_lean_code(
+    /// Write highlighted code directly into `out`; returns `Some(links)` (offsets relative to the
+    /// start of the code block) when native highlighting succeeded and `links.plain` is true.
+    fn write_lean_code_links(
         &self,
         out: &mut String,
-        regions: &mut Vec<Region>,
         code: &str,
         root: &str,
         ns: &str,
         opens: &[String],
         self_href: Option<&str>,
-    ) -> Result<(), RenderError> {
+    ) -> Result<Option<Vec<(String, u32)>>, RenderError> {
         thread_local! {
             static SESSION: std::cell::RefCell<leanhl::Session> = Default::default();
         }
@@ -211,21 +211,40 @@ impl Ctx {
         if ok {
             let end = out.len();
             if end > start && links.plain {
-                regions.push(Region {
-                    start,
-                    end,
-                    links: links.at,
-                    ids: Vec::new(),
-                    landmarks: Vec::new(),
-                    whole: false,
-                });
+                return Ok(Some(links.at));
             }
-        } else {
-            let html = self
-                .host
-                .highlight(code, root, ns, opens, self_href)
-                .map_err(RenderError::Host)?;
-            out.push_str(&html);
+            return Ok(None);
+        }
+        let html = self
+            .host
+            .highlight(code, root, ns, opens, self_href)
+            .map_err(RenderError::Host)?;
+        out.push_str(&html);
+        Ok(None)
+    }
+
+    /// Write highlighted code directly into `out` and record its vouched `Region` (when plain).
+    fn write_lean_code(
+        &self,
+        out: &mut String,
+        regions: &mut Vec<Region>,
+        code: &str,
+        root: &str,
+        ns: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+    ) -> Result<(), RenderError> {
+        let start = out.len();
+        if let Some(links) = self.write_lean_code_links(out, code, root, ns, opens, self_href)? {
+            let end = out.len();
+            regions.push(Region {
+                start,
+                end,
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: false,
+            });
         }
         Ok(())
     }
@@ -446,15 +465,37 @@ impl Ctx {
                 self_href_buf.push('#');
                 self_href_buf.push_str(&leanhl::fragment(&d.anchor));
 
+                let full = !m.certificate_mode || m.compact;
+                let uses_opt = page_uses.and_then(|u| u.get(&d.anchor)).filter(|u| !u.is_empty());
+                let is_clean_attr = |s: &str| {
+                    !s.is_empty()
+                        && !s.bytes().any(|b| {
+                            matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%')
+                        })
+                };
+                let is_clean_text = |s: &str| {
+                    !s.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+                };
+                let mut can_vouch_decl = d.heading.is_none()
+                    && d.doc.is_none()
+                    && full
+                    && uses_opt.is_none()
+                    && is_clean_attr(&d.anchor);
+                let sec_start = out.len();
                 out.push_str("<section class=\"lean-decl\" id=\"");
                 escape_into(&mut out, &d.anchor);
                 out.push_str("\" aria-labelledby=\"");
                 escape_into(&mut out, &d.anchor);
-                out.push_str("-h\">\n  <h3 id=\"");
+                out.push_str("-h\">\n  ");
+                let h3_off = (out.len() - sec_start) as u32;
+                out.push_str("<h3 id=\"");
                 escape_into(&mut out, &d.anchor);
                 out.push_str("-h\" class=\"decl-head\">");
                 let h_start = out.len();
                 self.decl_heading_data(&mut out, d, root);
+                if can_vouch_decl && !is_clean_text(&out[h_start..]) {
+                    can_vouch_decl = false;
+                }
                 if !page_has_math && d.heading.is_some() && has_math(&out[h_start..]) {
                     page_has_math = true;
                 }
@@ -462,7 +503,11 @@ impl Ctx {
                 if let Some(name) = d.name.as_deref().filter(|n| !n.is_empty()) {
                     if !d.namespace.is_empty() {
                         out.push_str("<p class=\"decl-fullname\">");
+                        let fn_start = out.len();
                         escape_into(&mut out, name);
+                        if can_vouch_decl && !is_clean_text(&out[fn_start..]) {
+                            can_vouch_decl = false;
+                        }
                         out.push_str("</p>");
                     }
                 }
@@ -475,7 +520,6 @@ impl Ctx {
                     out.push_str(&doc_html);
                     out.push_str("</div>");
                 }
-                let full = !m.certificate_mode || m.compact;
                 let has_proof = d.proof.as_deref().is_some_and(|p| !p.is_empty());
                 let inline = full
                     && has_proof
@@ -483,31 +527,32 @@ impl Ctx {
                     && memchr::memchr_iter(b'\n', d.proof.as_deref().unwrap_or("").as_bytes()).count() <= 3;
 
                 out.push_str("  <pre class=\"lean lean-statement\"><code>");
-                if inline {
+                let stmt_start = out.len();
+                let stmt_links = if inline {
                     combined_buf.clear();
                     combined_buf.push_str(&d.statement);
                     combined_buf.push_str(d.proof.as_deref().unwrap_or(""));
-                    self.write_lean_code(
+                    self.write_lean_code_links(
                         &mut out,
-                        &mut body_regions,
                         &combined_buf,
                         root,
                         &d.namespace,
                         &d.opens,
                         Some(&self_href_buf),
-                    )?;
+                    )?
                 } else {
-                    self.write_lean_code(
+                    self.write_lean_code_links(
                         &mut out,
-                        &mut body_regions,
                         &d.statement,
                         root,
                         &d.namespace,
                         &d.opens,
                         Some(&self_href_buf),
-                    )?;
-                }
+                    )?
+                };
+                let stmt_end = out.len();
                 out.push_str("</code></pre>\n");
+                let mut proof_span: Option<(usize, usize, Option<Vec<(String, u32)>>)> = None;
                 if !full {
                     let raw_page = m.raw_page.as_deref().unwrap_or("");
                     let _ = write!(out, "  <p class=\"decl-uses\">Source line {} · <a href=\"{}", d.line, root);
@@ -522,21 +567,73 @@ impl Ctx {
                         "Proof"
                     });
                     out.push_str("</summary>\n  <pre class=\"lean\"><code>");
-                    self.write_lean_code(
+                    let p_start = out.len();
+                    let p_links = self.write_lean_code_links(
                         &mut out,
-                        &mut body_regions,
                         proof,
                         root,
                         &d.namespace,
                         &d.opens,
                         Some(&self_href_buf),
                     )?;
+                    let p_end = out.len();
+                    proof_span = Some((p_start, p_end, p_links));
                     out.push_str("</code></pre>\n  </details>\n");
                 }
-                if let Some(uses) = page_uses.and_then(|u| u.get(&d.anchor)).filter(|u| !u.is_empty()) {
+                if let Some(uses) = uses_opt {
                     write_uses(&mut out, uses, &mut page_has_math);
                 }
-                out.push_str("</section>\n");
+                out.push_str("</section>");
+                let sec_end = out.len();
+                out.push('\n');
+
+                let proof_plain = proof_span.as_ref().map_or(true, |(_, _, pl)| pl.is_some());
+                if can_vouch_decl && stmt_links.is_some() && proof_plain {
+                    let mut decl_links = stmt_links.unwrap();
+                    let stmt_delta = (stmt_start - sec_start) as u32;
+                    for (_, off) in &mut decl_links {
+                        *off += stmt_delta;
+                    }
+                    if let Some((p_start, _, Some(mut pl))) = proof_span {
+                        let p_delta = (p_start - sec_start) as u32;
+                        decl_links.reserve(pl.len());
+                        for (h, off) in pl.drain(..) {
+                            decl_links.push((h, off + p_delta));
+                        }
+                    }
+                    let mut h3_id = String::with_capacity(d.anchor.len() + 2);
+                    h3_id.push_str(&d.anchor);
+                    h3_id.push_str("-h");
+                    body_regions.push(Region {
+                        start: sec_start,
+                        end: sec_end,
+                        links: decl_links,
+                        ids: vec![(d.anchor.clone(), 0), (h3_id, h3_off)],
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                } else {
+                    if let Some(sl) = stmt_links {
+                        body_regions.push(Region {
+                            start: stmt_start,
+                            end: stmt_end,
+                            links: sl,
+                            ids: Vec::new(),
+                            landmarks: Vec::new(),
+                            whole: false,
+                        });
+                    }
+                    if let Some((p_start, p_end, Some(pl))) = proof_span {
+                        body_regions.push(Region {
+                            start: p_start,
+                            end: p_end,
+                            links: pl,
+                            ids: Vec::new(),
+                            landmarks: Vec::new(),
+                            whole: false,
+                        });
+                    }
+                }
             }
         }
 
@@ -1025,6 +1122,21 @@ pub fn render_with_compact(
     check_scan: bool,
     compact_links: u8,
 ) -> Result<Vec<Written>, RenderError> {
+    render_with_opts(site, templates, out, resources, chars, host, check_scan, compact_links, 0)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn render_with_opts(
+    site: LeanSite,
+    templates: &Path,
+    out: &Path,
+    resources: bool,
+    chars: CharTable,
+    host: Arc<dyn Host>,
+    check_scan: bool,
+    compact_links: u8,
+    max_threads: usize,
+) -> Result<Vec<Written>, RenderError> {
     let resolver = Resolver {
         decls: site.decls.into_iter().collect(),
         mathlib: site.mathlib_decls.into_iter().collect(),
@@ -1110,7 +1222,8 @@ pub fn render_with_compact(
         }
     }
     let lean_nav_ref = &lean_nav_by_depth;
-    tbe_kernels::par::try_map_owned(site.modules, 0, 8, |m| {
+    let max_t = if max_threads == 0 { 8 } else { max_threads };
+    tbe_kernels::par::try_map_owned(site.modules, 0, max_t, |m| {
         let page = &m.page;
         let dedup_dir = can_dedup_dir(page, compact_links, check_scan).then(|| page_dir(page));
         with_dir_dedup(dedup_dir, || {

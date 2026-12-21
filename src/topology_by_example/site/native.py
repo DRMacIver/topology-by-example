@@ -887,20 +887,21 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     threads: list[threading.Thread] = []
     results: list[dict[str, Any]] = []
 
-    def launch(name: str, obj: Any, prev: threading.Thread | None, *, has_excluded: bool = False) -> threading.Thread:
+    def launch(name: str, obj: Any, wait_for: list[threading.Thread], *,
+               has_excluded: bool = False, max_threads: int = 0) -> threading.Thread:
         box: dict[str, Any] = {}
         results.append(box)
 
         def run() -> None:
-            if prev is not None:
+            for prev in wait_for:
                 prev.join()
             try:
                 if has_excluded:
-                    w, ex = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact)
+                    w, ex = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
                     box["written"] = w
                     box["excluded_links"] = ex
                 else:
-                    box["written"] = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact)
+                    box["written"] = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
             except BaseException as e:  # raised again by ``finish``, in the thread that waits
                 box["error"] = e
 
@@ -909,33 +910,35 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         threads.append(t)
         return t
 
-    serialize_pools = (os.cpu_count() or 4) <= 6
-    prev: threading.Thread | None = None
+    # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 pools concurrently across distinct
+    # directories (lean + catalogue, then theorem + space) at 2 threads each (<= 4 total) to avoid
+    # both 12-thread oversubscription and 4-way ext4 directory inode contention on problems/theorems.
+    cpus = os.cpu_count() or 4
+    paired_pools = cpus <= 6
+    per_pool = max(1, cpus // 2) if paired_pools else 0
+    wave1: list[threading.Thread] = []
     if include_lean:
         proofs = site.__dict__.get("_native_lean_proofs")
         if proofs is None:
             raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-        t = launch("lean-pages", lean_pages(site, proofs), prev)
-        if serialize_pools:
-            prev = t
+        t = launch("lean-pages", lean_pages(site, proofs), [], max_threads=per_pool)
+        if paired_pools:
+            wave1.append(t)
     if include_catalogue:
         with HOST_LOCK:
             cat_obj = catalogue_pages(site)
-        t = launch("catalogue-pages", cat_obj, prev)
-        if serialize_pools:
-            prev = t
+        t = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
+        if paired_pools:
+            wave1.append(t)
+    wave2_wait = list(wave1) if paired_pools else []
     if include_theorems:
         with HOST_LOCK:
             thm_obj = theorem_pages(site)
-        t = launch("theorem-pages", thm_obj, prev, has_excluded=True)
-        if serialize_pools:
-            prev = t
+        launch("theorem-pages", thm_obj, wave2_wait, has_excluded=True, max_threads=per_pool)
     if include_spaces:
         with HOST_LOCK:
             sp_obj = space_pages(site)
-        t = launch("space-pages", sp_obj, prev, has_excluded=True)
-        if serialize_pools:
-            prev = t
+        launch("space-pages", sp_obj, wave2_wait, has_excluded=True, max_threads=per_pool)
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:

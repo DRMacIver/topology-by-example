@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex};
 
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
-use tbe_kernels::htmlscan::Region;
+use tbe_kernels::htmlscan::{vouch_block, Region, VouchedBlock};
 
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
@@ -22,8 +22,9 @@ use crate::direct::{
     write_base_footer, write_escaped,
 };
 use crate::engine::{
-    can_dedup_dir, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
-    write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
+    can_dedup_dir, ensure_parent_dirs_fds, has_math as html_has_math, page_dir, recycle,
+    with_active_dedup, with_dir_dedup, write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav,
+    Written,
 };
 use crate::examples::{self, List as ExampleList};
 use crate::pages::MathJaxData;
@@ -141,11 +142,63 @@ pub struct SpaceSite {
     pub spaces: Vec<SpaceRecord>,
 }
 
+struct PreVouched {
+    html: String,
+    vouched: Option<(usize, VouchedBlock)>, // (trimmed_end_len, block)
+    has_math: bool,
+}
+
+impl PreVouched {
+    fn new(html: String) -> Self {
+        let trimmed = html.trim_end_matches('\n');
+        let vouched = if !trimmed.is_empty() {
+            vouch_block(trimmed).map(|vb| (trimmed.len(), vb))
+        } else {
+            None
+        };
+        let has_math = html_has_math(&html);
+        Self { html, vouched, has_math }
+    }
+
+    #[inline]
+    fn write_into(&self, out: &mut String, regions: &mut Vec<Region>) {
+        let start = out.len();
+        out.push_str(&self.html);
+        if self.has_math {
+            mark_direct_has_math();
+        } else {
+            push_skip_math(start, out.len());
+        }
+        if let Some((vlen, ref vb)) = self.vouched {
+            let links = with_active_dedup(|dedup| match dedup {
+                Some(d) => vb
+                    .links
+                    .iter()
+                    .filter(|(h, _)| d.want_href(h))
+                    .cloned()
+                    .collect(),
+                None => vb.links.clone(),
+            });
+            regions.push(Region {
+                start,
+                end: start + vlen,
+                links,
+                ids: vb.ids.clone(),
+                landmarks: vb.landmarks.clone(),
+                whole: true,
+            });
+        }
+    }
+}
+
 impl SpaceSite {
     fn render_one(
         &self,
         sp: &SpaceRecord,
         nav: &VouchedNav,
+        vouched_rows: &[PreVouched],
+        vouched_legend: &PreVouched,
+        vouched_tail: &PreVouched,
         host: &dyn Host,
     ) -> Result<(String, usize, Vec<Region>, Vec<(String, String)>), RenderError> {
         clear_skip_math();
@@ -245,14 +298,14 @@ impl SpaceSite {
             }
             out.push_str("      <th scope=\"col\">Justification</th></tr></thead>\n    <tbody>\n");
             for &rid in &card.row_ids {
-                if let Some(row) = self.cardinal_rows.get(rid as usize) {
-                    out.push_str(row);
+                if let Some(row) = vouched_rows.get(rid as usize) {
+                    row.write_into(&mut out, &mut regions);
                 }
             }
             out.push_str("    </tbody>\n  </table>\n  </div>\n");
             match &card.tail {
                 Some(t) => out.push_str(t),
-                None => out.push_str(&self.default_cardinal_tail),
+                None => vouched_tail.write_into(&mut out, &mut regions),
             }
             out.push_str("</section>");
         }
@@ -359,7 +412,7 @@ impl SpaceSite {
 
         // Row table (member = false)
         out.push_str("<section aria-labelledby=\"row-h\">\n  <h2 id=\"row-h\">Properties</h2>\n  ");
-        out.push_str(&self.legend_html);
+        vouched_legend.write_into(&mut out, &mut regions);
         out.push_str(
             "\n  <div class=\"table-scroll\" role=\"region\" aria-labelledby=\"row-cap\" tabindex=\"0\">\n  \
              <table class=\"detail\">\n    <caption id=\"row-cap\" class=\"sr-only\">",
@@ -578,6 +631,7 @@ impl SpaceSite {
         Ok((html, has_math, regions, excluded))
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn render(
         self,
         templates: &Path,
@@ -586,6 +640,7 @@ impl SpaceSite {
         host: &dyn Host,
         check_scan: bool,
         compact_links: u8,
+        max_threads: usize,
     ) -> Result<(Vec<Written>, Vec<(String, String)>), RenderError> {
         let total = self.spaces.len();
         if total == 0 {
@@ -623,12 +678,27 @@ impl SpaceSite {
             .map_err(|e| RenderError::Site(format!("{first_path}: {e}")))?
             .0;
 
+        let vouched_rows: Vec<PreVouched> = self
+            .cardinal_rows
+            .iter()
+            .map(|r| PreVouched::new(r.clone()))
+            .collect();
+        let vouched_legend = PreVouched::new(self.legend_html.clone());
+        let vouched_tail = PreVouched::new(self.default_cardinal_tail.clone());
+
         let render_idx = |i: usize| -> Result<(Written, Vec<(String, String)>), RenderError> {
             let sp = &self.spaces[i];
             let dir = can_dedup_dir(&sp.page_path, compact_links, check_scan)
                 .then(|| page_dir(&sp.page_path));
             with_dir_dedup(dir, || {
-                let (buf, buf_start, mut regions, excluded) = self.render_one(sp, &nav, host)?;
+                let (buf, buf_start, mut regions, excluded) = self.render_one(
+                    sp,
+                    &nav,
+                    &vouched_rows,
+                    &vouched_legend,
+                    &vouched_tail,
+                    host,
+                )?;
                 let w = write_and_scan_in_dir_fd(
                     &dir_fds,
                     out,
@@ -644,12 +714,13 @@ impl SpaceSite {
             })
         };
 
+        let cap = if max_threads == 0 { 4 } else { max_threads };
         let threads = if total < 64 {
             1
         } else {
             std::thread::available_parallelism()
                 .map_or(1, |n| n.get())
-                .min(4)
+                .min(cap)
                 .min(total)
         };
         if threads <= 1 {

@@ -1180,6 +1180,7 @@ impl TheoremSite {
 
     /// Render, write, and scan all theorem pages in parallel threads.
     /// Returns `(written_pages, excluded_links)` in deterministic theorem order.
+    #[allow(clippy::too_many_arguments)]
     pub fn render(
         &self,
         templates: &Path,
@@ -1188,6 +1189,7 @@ impl TheoremSite {
         host: &dyn Host,
         check_scan: bool,
         compact_links: u8,
+        max_threads: usize,
     ) -> Result<(Vec<Written>, Vec<(String, String)>), RenderError> {
         let total = self.theorems.len();
         if total == 0 {
@@ -1263,12 +1265,13 @@ impl TheoremSite {
             })
         };
 
+        let cap = if max_threads == 0 { 4 } else { max_threads };
         let threads = if total < 64 {
             1
         } else {
             std::thread::available_parallelism()
                 .map_or(1, |n| n.get())
-                .min(4)
+                .min(cap)
                 .min(total)
         };
         if threads <= 1 {

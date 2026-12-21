@@ -52,7 +52,7 @@ impl Lit {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Val {
+pub(crate) enum Val {
     Unassigned,
     True,
     False,
@@ -935,7 +935,34 @@ impl SatSolver {
     /// Compute the exact set of forced literals among `probe_vars` under `assumptions`.
     /// Uses fast model-guided filtering plus persistent level-1 assumptions so the selector
     /// vector is propagated once instead of on every probe.
-    pub fn forced_literals(&mut self, assumptions: &[Lit], probe_vars: &[usize]) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
+    pub(crate) fn assigns_snapshot(&self) -> Vec<Val> {
+        self.assigns.clone()
+    }
+
+    pub fn forced_literals(
+        &mut self,
+        assumptions: &[Lit],
+        probe_vars: &[usize],
+    ) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
+        self.forced_literals_inner(assumptions, probe_vars, None)
+    }
+
+    pub(crate) fn forced_literals_with_model(
+        &mut self,
+        assumptions: &[Lit],
+        probe_vars: &[usize],
+    ) -> Result<(Vec<(usize, bool)>, Vec<Val>), Vec<Lit>> {
+        let mut model = Vec::new();
+        let forced = self.forced_literals_inner(assumptions, probe_vars, Some(&mut model))?;
+        Ok((forced, model))
+    }
+
+    fn forced_literals_inner(
+        &mut self,
+        assumptions: &[Lit],
+        probe_vars: &[usize],
+        model_out: Option<&mut Vec<Val>>,
+    ) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
         self.backtrack(0);
         if !self.ok {
             return Err(Vec::new());
@@ -954,6 +981,9 @@ impl SatSolver {
             };
         }
         // Initial model from the first SAT call (negative-polarity default).
+        if let Some(out) = model_out {
+            *out = self.assigns.clone();
+        }
         let mut candidate: Vec<(usize, bool)> = probe_vars
             .iter()
             .filter_map(|&v| self.model_value(v).map(|val| (v, val)))

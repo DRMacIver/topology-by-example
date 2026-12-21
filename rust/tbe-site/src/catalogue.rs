@@ -1412,6 +1412,7 @@ impl CatalogueSite {
         ))
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn render(
         &self,
         templates: &Path,
@@ -1420,6 +1421,7 @@ impl CatalogueSite {
         host: &dyn Host,
         check: bool,
         compact: u8,
+        max_threads: usize,
     ) -> Result<Vec<Written>, RenderError> {
         if self.problems.is_empty() {
             return Ok(Vec::new());
@@ -1503,9 +1505,10 @@ impl CatalogueSite {
         };
 
         let n = self.problems.len();
+        let cap = if max_threads == 0 { 4 } else { max_threads };
         let threads = std::thread::available_parallelism()
             .map_or(1, |k| k.get())
-            .min(4);
+            .min(cap);
         if threads <= 1 || n < 64 {
             let mut out_vec = Vec::with_capacity(n);
             for i in 0..n {

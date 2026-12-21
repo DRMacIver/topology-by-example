@@ -97,17 +97,14 @@ type CompiledDeltaImp = (usize, Vec<(usize, bool)>, Option<(usize, bool)>);
 struct BaseForcedModel {
     named_spaces: Vec<usize>,
     space_bits: Vec<(Vec<u64>, Vec<u64>)>,
+    verified_model: Option<Vec<(Vec<u64>, Vec<u64>)>>,
 }
 
-fn delta_imps_satisfied_by_forced(
-    bm: &BaseForcedModel,
+fn bits_satisfy_delta_imps(
+    space_bits: &[(Vec<u64>, Vec<u64>)],
     delta_imps: &[CompiledDeltaImp],
-    changed_spaces: &HashSet<usize>,
 ) -> bool {
-    if bm.named_spaces.iter().any(|si| changed_spaces.contains(si)) {
-        return false;
-    }
-    for (kt, kf) in &bm.space_bits {
+    for (kt, kf) in space_bits {
         for &(_, ref hyps, concl) in delta_imps {
             let mut satisfied = false;
             for &(pi, hv) in hyps {
@@ -133,6 +130,22 @@ fn delta_imps_satisfied_by_forced(
         }
     }
     true
+}
+
+fn delta_imps_satisfied_by_forced(
+    bm: &BaseForcedModel,
+    delta_imps: &[CompiledDeltaImp],
+    changed_spaces: &HashSet<usize>,
+) -> bool {
+    if bm.named_spaces.iter().any(|si| changed_spaces.contains(si)) {
+        return false;
+    }
+    if bits_satisfy_delta_imps(&bm.space_bits, delta_imps) {
+        return true;
+    }
+    bm.verified_model
+        .as_ref()
+        .is_some_and(|m| bits_satisfy_delta_imps(m, delta_imps))
 }
 
 struct ProverState<'a> {
@@ -1080,9 +1093,9 @@ impl<'a> ProverState<'a> {
         let neg = goal.negate_nnf();
         check.assert_qf_nnf(&neg, self.kb, true);
         if record {
-            match check.check_consistency_known(self.kb) {
+            match check.check_consistency_known_with_model(self.kb) {
                 Err(c) => (Some(proof_from_contradiction(goal.to_string(), &c, self.kb)), None),
-                Ok((kt, kf)) => {
+                Ok((kt, kf, verified_model)) => {
                     let mut named_spaces = Vec::new();
                     for node in &check.spaces {
                         if let Some(ref sid) = node.named_id {
@@ -1094,6 +1107,7 @@ impl<'a> ProverState<'a> {
                     let bm = BaseForcedModel {
                         named_spaces,
                         space_bits: kt.into_iter().zip(kf).collect(),
+                        verified_model,
                     };
                     (None, Some(bm))
                 }
@@ -3943,7 +3957,7 @@ pub fn evaluate_query(
                 continue;
             }
             let only_imps_changed = sig.2 == base_sig.2 && sig.4 == base_sig.4 && sig.5 == base_sig.5;
-            let compiled_delta = if only_imps_changed && ((try_pos && new_pos_th && pos_has_exists) || (try_neg && new_neg_th && neg_has_exists)) {
+            let compiled_delta = if only_imps_changed && ((try_pos && new_pos_th) || (try_neg && new_neg_th)) {
                 let delta_indices: Vec<usize> = sig
                     .1
                     .iter()
