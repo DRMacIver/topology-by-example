@@ -21,8 +21,8 @@ use crate::direct::{
     write_escaped, write_notation_with,
 };
 use crate::engine::{
-    can_dedup_dir, dedup_want_href, ensure_parent_dirs, page_dir, recycle, with_dir_dedup,
-    write_and_scan_in_dir, MathJax, NavCache, VouchedNav, Written,
+    can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
+    write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
 };
 use crate::mathtext::TexLint;
 use crate::notation::{notation_html_into_with, notation_text_with, Scripts, Tables};
@@ -1450,7 +1450,7 @@ impl CatalogueSite {
         let nav_cache = NavCache::from_items(nav_items.into_iter());
         let lint = TexLint::default();
 
-        ensure_parent_dirs(out, self.problems.iter().map(|p| p.page_path.as_str()))
+        let dir_fds = ensure_parent_dirs_fds(out, self.problems.iter().map(|p| p.page_path.as_str()))
             .map_err(|e| RenderError::Site(e.to_string()))?;
 
         // Pre-warm the common nav ("problems/...") once before spawning threads.
@@ -1487,7 +1487,8 @@ impl CatalogueSite {
             with_dir_dedup(dir, || {
                 let (html, start, mut regions) =
                     self.render_one(idx, root_ref, nav_ref, &lint, not_chars_ref, hl_chars_ref, host)?;
-                let written = write_and_scan_in_dir(
+                let written = write_and_scan_in_dir_fd(
+                    &dir_fds,
                     out,
                     &p.page_path,
                     &html[start..],

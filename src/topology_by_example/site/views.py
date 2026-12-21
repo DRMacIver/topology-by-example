@@ -459,41 +459,44 @@ _SLOTS: tuple[Any, ...] = (
 def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
     """The side conditions of the last step of a derived value, as items (:func:`_conditions`):
     an item is the same wherever what it is made from is, so each is made once."""
+    cell = site.cell[(sid, pid)]
+    d = cell.derivation
+    if d is None or d.asserted:
+        return ""
     sd = site.__dict__
+    no_conds = sd.get("_view_no_cond_thms")
+    if no_conds is None:
+        no_conds = sd["_view_no_cond_thms"] = {
+            tid for tid, th in site.full.theorems.items()
+            if not th.conditions and (th.kind != "transfer" or th.forward_lean is None)
+        }
+    tid = d.theorem
+    if tid in no_conds:
+        return ""
+    thm_cache = sd.get("_view_cond_thm")
+    if thm_cache is None:
+        thm_cache = sd["_view_cond_thm"] = {}
+    thm_key = (sid, tid, root)
+    hit = thm_cache.get(thm_key)
+    if hit is not None:
+        return hit
+    full = site.full
+    t = full.theorems[tid]
+    if t.kind != "transfer" or t.forward_lean is None:
+        t_conds = t.conditions
+        if not t_conds:
+            thm_cache[thm_key] = ""
+            return ""
+    else:
+        t_conds = site._step_theorem_conditions(cell)
+        if not t_conds:
+            return ""
     held = sd.get("_view_conditions")
     if held is None:
         held = sd["_view_conditions"] = {}
     how_cache = sd.get("_view_cond_how")
     if how_cache is None:
         how_cache = sd["_view_cond_how"] = {}
-    cell = site.cell[(sid, pid)]
-    d = cell.derivation
-    if d is None or d.asserted:
-        return ""
-    full = site.full
-    t = full.theorems[d.theorem]
-    if t.kind != "transfer" or t.forward_lean is None:
-        t_conds = t.conditions
-        if not t_conds:
-            return ""
-        thm_cache = sd.get("_view_cond_thm")
-        if thm_cache is None:
-            thm_cache = sd["_view_cond_thm"] = {}
-        thm_key = (sid, d.theorem, root)
-        hit = thm_cache.get(thm_key)
-        if hit is not None:
-            return hit
-    else:
-        t_conds = site._step_theorem_conditions(cell)
-        if not t_conds:
-            return ""
-        thm_cache = sd.get("_view_cond_thm")
-        if thm_cache is None:
-            thm_cache = sd["_view_cond_thm"] = {}
-        thm_key = (sid, d.theorem, root)
-        hit = thm_cache.get(thm_key)
-        if hit is not None:
-            return hit
     sp = full.spaces[sid]
     drafts = bool(site.drafts)
     out = []

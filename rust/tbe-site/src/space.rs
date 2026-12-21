@@ -22,8 +22,8 @@ use crate::direct::{
     write_base_footer, write_escaped,
 };
 use crate::engine::{
-    can_dedup_dir, ensure_parent_dirs, page_dir, recycle, with_dir_dedup, write_and_scan_in_dir,
-    MathJax, NavCache, VouchedNav, Written,
+    can_dedup_dir, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
+    write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
 };
 use crate::examples::{self, List as ExampleList};
 use crate::pages::MathJaxData;
@@ -616,7 +616,7 @@ impl SpaceSite {
             })
             .collect();
         let nav_cache = NavCache::from_items(nav_items.into_iter());
-        ensure_parent_dirs(out, self.spaces.iter().map(|s| s.page_path.as_str()))?;
+        let dir_fds = ensure_parent_dirs_fds(out, self.spaces.iter().map(|s| s.page_path.as_str()))?;
         let first_path = &self.spaces[0].page_path;
         let nav = nav_cache
             .get_or_render_arc(&env, &site_val, "../", first_path)
@@ -629,7 +629,8 @@ impl SpaceSite {
                 .then(|| page_dir(&sp.page_path));
             with_dir_dedup(dir, || {
                 let (buf, buf_start, mut regions, excluded) = self.render_one(sp, &nav, host)?;
-                let w = write_and_scan_in_dir(
+                let w = write_and_scan_in_dir_fd(
+                    &dir_fds,
                     out,
                     &sp.page_path,
                     &buf[buf_start..],

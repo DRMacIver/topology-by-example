@@ -20,7 +20,10 @@ from .content import Content, Literal
 from .expand_open_problems import (
     MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
 )
-from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions, read_catalogue_json
+from .open_problems import (
+    DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions,
+    read_catalogue_json, read_catalogue_target_stubs_fast,
+)
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
                          if module.endswith("Profiles")) + ("Curated100Frontier", "RankedTriple")
@@ -310,7 +313,9 @@ def catalogue_targets(content):
         res = _CATALOGUE_TARGETS_CACHE[key]
         content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
         return res
-    problems = read_catalogue_json(DEFAULT_CATALOGUE_PATH)['problems']
+    problems = read_catalogue_target_stubs_fast(DEFAULT_CATALOGUE_PATH)
+    if problems is None:
+        problems = read_catalogue_json(DEFAULT_CATALOGUE_PATH)['problems']
     rows, cells, skipped = generated_targets(content, problems)
     # Half awards (one direction consistent) leave a problem open.
     records = ({r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}

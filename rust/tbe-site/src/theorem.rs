@@ -22,8 +22,8 @@ use crate::direct::{
     take_body_buffer, write_base_footer, write_escaped,
 };
 use crate::engine::{
-    can_dedup_dir, dedup_want_href, ensure_parent_dirs, page_dir, recycle, with_dir_dedup,
-    write_and_scan_in_dir, MathJax, NavCache, VouchedNav, Written,
+    can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
+    write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
 };
 use crate::examples::{self, List as ExampleList};
 use crate::mathtext::{extract_math, plain_tokens, restore_math_with};
@@ -1217,7 +1217,7 @@ impl TheoremSite {
             })
             .collect();
         let nav_cache = NavCache::from_items(nav_items.into_iter());
-        ensure_parent_dirs(out, self.theorems.iter().map(|t| t.page_path.as_str()))?;
+        let dir_fds = ensure_parent_dirs_fds(out, self.theorems.iter().map(|t| t.page_path.as_str()))?;
         let first_path = &self.theorems[0].page_path;
         let first_root = "../".repeat(first_path.bytes().filter(|&b| b == b'/').count());
         let default_nav = nav_cache
@@ -1248,7 +1248,8 @@ impl TheoremSite {
                 .then(|| page_dir(&t.page_path));
             with_dir_dedup(dir, || {
                 let (buf, buf_start, mut regions, excluded) = self.render_one(t, nav_ref, host)?;
-                let w = write_and_scan_in_dir(
+                let w = write_and_scan_in_dir_fd(
+                    &dir_fds,
                     out,
                     &t.page_path,
                     &buf[buf_start..],

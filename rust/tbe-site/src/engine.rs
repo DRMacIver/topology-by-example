@@ -572,6 +572,96 @@ pub struct Written {
     pub scan: Option<tbe_kernels::htmlscan::Scan>,
 }
 
+/// Pre-opened directory descriptors for `openat` fast file writes on Unix (falls back cleanly
+/// to `std::fs::write` for paths not in the map or on non-Unix platforms).
+pub struct DirFds {
+    #[cfg(unix)]
+    fds: FxHashMap<String, std::os::fd::RawFd>,
+}
+
+#[cfg(unix)]
+impl Drop for DirFds {
+    fn drop(&mut self) {
+        for &fd in self.fds.values() {
+            unsafe {
+                libc::close(fd);
+            }
+        }
+    }
+}
+
+impl DirFds {
+    #[cfg(unix)]
+    fn open_dir(dir: &Path) -> Option<std::os::fd::RawFd> {
+        use std::ffi::CString;
+        use std::os::unix::ffi::OsStrExt;
+        let c = CString::new(dir.as_os_str().as_bytes()).ok()?;
+        let fd = unsafe { libc::open(c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_CLOEXEC) };
+        if fd >= 0 { Some(fd) } else { None }
+    }
+
+    #[cfg(unix)]
+    fn write_file(&self, out: &Path, path: &str, data: &[u8]) -> std::io::Result<()> {
+        let (parent, name) = match path.rsplit_once('/') {
+            Some((p, n)) => (p, n),
+            None => ("", path),
+        };
+        if let Some(&dirfd) = self.fds.get(parent) {
+            let nb = name.as_bytes();
+            if !nb.is_empty() && nb.len() < 255 && !nb.contains(&0) {
+                let mut buf = [0u8; 256];
+                buf[..nb.len()].copy_from_slice(nb);
+                buf[nb.len()] = 0;
+                let fd = unsafe {
+                    libc::openat(
+                        dirfd,
+                        buf.as_ptr() as *const libc::c_char,
+                        libc::O_WRONLY | libc::O_CREAT | libc::O_TRUNC | libc::O_CLOEXEC,
+                        0o666 as libc::c_uint,
+                    )
+                };
+                if fd < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                let mut written = 0usize;
+                let mut err: Option<std::io::Error> = None;
+                while written < data.len() {
+                    let n = unsafe {
+                        libc::write(
+                            fd,
+                            data.as_ptr().add(written) as *const libc::c_void,
+                            data.len() - written,
+                        )
+                    };
+                    if n < 0 {
+                        let e = std::io::Error::last_os_error();
+                        if e.kind() == std::io::ErrorKind::Interrupted {
+                            continue;
+                        }
+                        err = Some(e);
+                        break;
+                    }
+                    written += n as usize;
+                }
+                let close_rc = unsafe { libc::close(fd) };
+                if let Some(e) = err {
+                    return Err(e);
+                }
+                if close_rc < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                return Ok(());
+            }
+        }
+        std::fs::write(out.join(path), data)
+    }
+
+    #[cfg(not(unix))]
+    fn write_file(&self, out: &Path, path: &str, data: &[u8]) -> std::io::Result<()> {
+        std::fs::write(out.join(path), data)
+    }
+}
+
 /// Pre-create every unique parent directory for `paths` below `out`.
 pub fn ensure_parent_dirs<'a>(out: &Path, paths: impl Iterator<Item = &'a str>) -> Result<(), RenderError> {
     let mut created: rustc_hash::FxHashSet<&'a str> = rustc_hash::FxHashSet::default();
@@ -585,6 +675,45 @@ pub fn ensure_parent_dirs<'a>(out: &Path, paths: impl Iterator<Item = &'a str>) 
         }
     }
     Ok(())
+}
+
+/// Like [`ensure_parent_dirs`], also returning pre-opened directory file descriptors (up to 128
+/// directories on Unix) so workers can write pages with `openat` without repeated full-path walks.
+pub fn ensure_parent_dirs_fds<'a>(
+    out: &Path,
+    paths: impl Iterator<Item = &'a str>,
+) -> Result<DirFds, RenderError> {
+    let mut created: rustc_hash::FxHashSet<&'a str> = rustc_hash::FxHashSet::default();
+    #[cfg(unix)]
+    let mut fds: FxHashMap<String, std::os::fd::RawFd> = FxHashMap::default();
+    #[cfg(unix)]
+    const MAX_FDS: usize = 128;
+    for path in paths {
+        if let Some((parent, _)) = path.rsplit_once('/') {
+            if created.insert(parent) {
+                let dir = out.join(parent);
+                std::fs::create_dir_all(&dir)
+                    .map_err(|e| RenderError::Site(format!("{}: {e}", dir.display())))?;
+                #[cfg(unix)]
+                if fds.len() < MAX_FDS {
+                    if let Some(fd) = DirFds::open_dir(&dir) {
+                        fds.insert(parent.to_owned(), fd);
+                    }
+                }
+            }
+        } else {
+            #[cfg(unix)]
+            if created.insert("") && fds.len() < MAX_FDS {
+                if let Some(fd) = DirFds::open_dir(out) {
+                    fds.insert(String::new(), fd);
+                }
+            }
+        }
+    }
+    Ok(DirFds {
+        #[cfg(unix)]
+        fds,
+    })
 }
 
 /// Write a page below `out` and scan it as `check.scan_text` does. The page's renderer vouches
@@ -621,6 +750,23 @@ pub fn write_and_scan_in_dir(
     write_and_scan_file(&p, path, html, resources, host, regions, check)
 }
 
+/// Like [`write_and_scan_in_dir`], using pre-opened directory descriptors from [`ensure_parent_dirs_fds`].
+#[allow(clippy::too_many_arguments)]
+pub fn write_and_scan_in_dir_fd(
+    fds: &DirFds,
+    out: &Path,
+    path: &str,
+    html: &str,
+    resources: bool,
+    host: &dyn Host,
+    regions: &mut [Region],
+    check: bool,
+) -> Result<Written, RenderError> {
+    fds.write_file(out, path, html.as_bytes())
+        .map_err(|e| RenderError::Site(format!("{}: {e}", out.join(path).display())))?;
+    scan_written_html(path, html, resources, host, regions, check)
+}
+
 fn write_and_scan_file(
     p: &Path,
     path: &str,
@@ -631,6 +777,17 @@ fn write_and_scan_file(
     check: bool,
 ) -> Result<Written, RenderError> {
     std::fs::write(p, html).map_err(|e| RenderError::Site(format!("{}: {e}", p.display())))?;
+    scan_written_html(path, html, resources, host, regions, check)
+}
+
+fn scan_written_html(
+    path: &str,
+    html: &str,
+    resources: bool,
+    host: &dyn Host,
+    regions: &mut [Region],
+    check: bool,
+) -> Result<Written, RenderError> {
     let normalised;
     let mut regions = regions;
     let has_cr = if check || regions.is_empty() {

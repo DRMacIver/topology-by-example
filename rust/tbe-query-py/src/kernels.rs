@@ -4817,3 +4817,68 @@ pub fn parse_lean_def_bodies(
     })
     .map_err(pyo3::exceptions::PyOSError::new_err)
 }
+
+/// Parallel extractor for `query_kb._catalogue_bodies`: given `repo_root` and a list of
+/// `(rel_path, [(qid, lean_line), ...])`, reads each file in parallel and returns `(qid, body)`
+/// pairs matching Python's `:=` slice and whitespace compaction.
+#[pyfunction]
+pub fn extract_catalogue_bodies(
+    py: Python<'_>,
+    repo_root: String,
+    file_jobs: Vec<(String, Vec<(String, usize)>)>,
+) -> PyResult<Vec<(String, String)>> {
+    let root = std::path::PathBuf::from(repo_root);
+    let chunks = py.detach(|| {
+        tbe_kernels::par::map_indexed(&file_jobs, 0, 2, |(rel, items)| {
+            let path = root.join(rel);
+            let Ok(text) = std::fs::read_to_string(&path) else {
+                return Vec::new();
+            };
+            let lines: Vec<&str> = text.lines().collect();
+            if lines.is_empty() {
+                return Vec::new();
+            }
+            let mut out = Vec::with_capacity(items.len());
+            let mut joined = String::with_capacity(512);
+            for (qid, lean_line) in items {
+                let ln = lean_line.saturating_sub(1);
+                let end = lines.len().min(ln + 25);
+                joined.clear();
+                for (k, &line) in lines[ln..end].iter().enumerate() {
+                    if k > 0
+                        && (line.starts_with("def ")
+                            || line.starts_with("theorem ")
+                            || line.starts_with("/--")
+                            || line.starts_with("end ")
+                            || line.starts_with("section ")
+                            || line.starts_with("noncomputable def "))
+                    {
+                        break;
+                    }
+                    if k > 0 {
+                        joined.push('\n');
+                    }
+                    joined.push_str(line);
+                }
+                if let Some(pos) = joined.find(":=") {
+                    let tail = &joined[pos + 2..];
+                    let mut compacted = String::with_capacity(tail.len());
+                    for tok in tail.split_whitespace() {
+                        if !compacted.is_empty() {
+                            compacted.push(' ');
+                        }
+                        compacted.push_str(tok);
+                    }
+                    out.push((qid.clone(), compacted));
+                }
+            }
+            out
+        })
+    });
+    let total: usize = chunks.iter().map(Vec::len).sum();
+    let mut flat = Vec::with_capacity(total);
+    for c in chunks {
+        flat.extend(c);
+    }
+    Ok(flat)
+}

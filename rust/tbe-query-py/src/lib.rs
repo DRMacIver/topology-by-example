@@ -338,6 +338,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::load_solutions_dir, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_catalogue_json_bytes, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_lean_def_bodies, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::extract_catalogue_bodies, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::shift_clauses, m)?)?;

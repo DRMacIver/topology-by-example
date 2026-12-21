@@ -1325,6 +1325,69 @@ def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) ->
     return _parsed_catalogue(content, digest), digest
 
 
+def _get_parsed_catalogue_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[tuple[Any, ...], bytes] | None:
+    if _PARSE_CATALOGUE_JSON_BYTES is None:
+        return None
+    stat = _stat_key(catalogue_path)
+    known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
+    fast = None
+    digest = None
+    if stat is not None and known is not None and known[0] == stat:
+        digest = known[1]
+        fast = _PARSED_CATALOGUES_FAST.get(digest)
+    if fast is None:
+        content = catalogue_path.read_bytes()
+        digest = hashlib.blake2b(content, digest_size=20).digest()
+        if stat is not None:
+            if len(_CATALOGUE_FILES) >= 64:
+                _CATALOGUE_FILES.clear()
+            _CATALOGUE_FILES[stat[0]] = (stat, digest)
+        fast = _PARSED_CATALOGUES_FAST.get(digest)
+        if fast is None:
+            fast = _PARSE_CATALOGUE_JSON_BYTES(content)
+            if fast is None:
+                return None
+            if len(_PARSED_CATALOGUES_FAST) >= 16:
+                del _PARSED_CATALOGUES_FAST[next(iter(_PARSED_CATALOGUES_FAST))]
+            _PARSED_CATALOGUES_FAST[digest] = fast
+    return fast, digest
+
+
+def read_catalogue_meta_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[dict[str, dict[str, Any]], bytes] | None:
+    """Fast path for ``query_kb._catalogue_meta`` reusing Rust-parsed catalogue tuples without
+    running Python ``json.loads`` over the 17 MB catalogue file."""
+    got = _get_parsed_catalogue_fast(catalogue_path)
+    if got is None:
+        return None
+    fast, digest = got
+    raw_tuples = fast[5]
+    meta_by_id = {
+        t[0]: {
+            "id": t[0],
+            "title": t[3],
+            "domain": t[4],
+            "tier": t[10],
+            "lean_file": t[20],
+            "lean_line": t[21],
+        }
+        for t in raw_tuples
+    }
+    return meta_by_id, digest
+
+
+def read_catalogue_target_stubs_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> list[dict[str, str]] | None:
+    """Fast path for ``reconstruction.catalogue_targets`` reusing Rust-parsed catalogue tuples
+    without running Python ``json.loads`` over the 17 MB catalogue file."""
+    got = _get_parsed_catalogue_fast(catalogue_path)
+    if got is None:
+        return None
+    raw_tuples = got[0][5]
+    return [
+        {"id": t[0], "locator": t[15], "lean_name": t[18], "lean_module": t[19]}
+        for t in raw_tuples
+    ]
+
+
 def _build_catalogue_fast(
     fast: tuple[Any, ...],
     solutions_list: list[SolutionRecord],

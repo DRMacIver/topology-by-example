@@ -343,13 +343,18 @@ def _catalogue_meta(catalogue_path: Path) -> dict[str, dict[str, Any]]:
         return known[1]
     meta_by_id: dict[str, dict[str, Any]] = {}
     try:
-        # (the parse the site's own catalogue was built from, where this process made it)
-        from .open_problems import read_catalogue_json_digest
+        from .content_lean import kb_reference
+        from .open_problems import read_catalogue_json_digest, read_catalogue_meta_fast
 
-        cat, digest = read_catalogue_json_digest(catalogue_path)
-        for item in cat.get("problems", ()):
-            meta_by_id[item["id"]] = item
-        _READ["catalogue-digest"] = (meta_by_id, digest)
+        fast_res = None if kb_reference() else read_catalogue_meta_fast(catalogue_path)
+        if fast_res is not None:
+            meta_by_id, digest = fast_res
+            _READ["catalogue-digest"] = (meta_by_id, digest)
+        else:
+            cat, digest = read_catalogue_json_digest(catalogue_path)
+            for item in cat.get("problems", ()):
+                meta_by_id[item["id"]] = item
+            _READ["catalogue-digest"] = (meta_by_id, digest)
     except Exception:
         pass
     _READ["catalogue"] = (signature, meta_by_id)
@@ -368,6 +373,22 @@ def _statement_files(meta_by_id: dict[str, dict[str, Any]]) -> list[str]:
 def _catalogue_bodies(meta_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
     """The right-hand side of each catalogue problem's Lean statement, on one line, by problem id
     (the problems whose statement is not found are left out)."""
+    from .content_lean import kb_reference
+
+    if not kb_reference():
+        try:
+            from ._query import extract_catalogue_bodies
+        except ImportError:
+            extract_catalogue_bodies = None
+        if extract_catalogue_bodies is not None:
+            by_file: dict[str, list[tuple[str, int]]] = {}
+            for qid, meta in meta_by_id.items():
+                lf = meta.get("lean_file")
+                if lf:
+                    by_file.setdefault(lf, []).append((qid, int(meta.get("lean_line", 1))))
+            if not by_file:
+                return {}
+            return dict(extract_catalogue_bodies(str(REPO_ROOT), list(by_file.items())))
     file_cache: dict[str, list[str]] = {}
     bodies: dict[str, str] = {}
     for qid, meta in meta_by_id.items():

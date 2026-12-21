@@ -698,6 +698,7 @@ def space_pages(site: Site) -> Any:
         ct_questions = ct.questions
         card_tails = views._CARDINAL_TAILS
         card_rows_fast = views.CARDINAL_ROWS
+        card_profile_rids: dict[Any, list[int]] = {}
     space_meta: list[tuple[Any, ...]] = []
     for sp in standalone:
         sid = sp.id
@@ -721,33 +722,43 @@ def space_pages(site: Site) -> Any:
         card_tuple: tuple[bool, list[int], str | None] | None = None
         if ct is not None:
             raw = ct_unfloored.get(sid)
-            raw_vals = raw.values if raw is not None else None
             t1 = (sid, "t1") in ct_used
             has_ch = sid in ct_ch_spaces
             has_wit = sid in ct_witness_spaces
-            has_raw = raw is not None
-            rids: list[int] = []
-            for k, value in ct_profiles[sid].values.items():
-                key = (
-                    k,
-                    value,
-                    has_raw,
-                    raw_vals[k] if has_raw else None,
-                    has_ch and (sid, k) in ct_ch,
-                    has_wit and (sid, k) in ct_witness,
-                    bool(value.domain) and t1,
-                )
-                idx = cardinal_row_map.get(key)
-                if idx is None:
-                    idx = len(cardinal_rows)
-                    cardinal_row_map[key] = idx
-                    if card_rows_fast:
-                        cardinal_rows.append(views._cardinal_row(site, sid, "", k, value, raw, root))
-                    else:
-                        if card_macros is None:
-                            card_macros = views.macros(site, "_cardinal_macros.html", root)
-                        cardinal_rows.append(str(card_macros.value_row(sid, "", k, value, raw)))
-                rids.append(idx)
+            prof = ct_profiles[sid]
+            rids: list[int] | None = None
+            if not has_ch and not has_wit:
+                pkey = (id(prof), id(raw) if raw is not None else 0, t1)
+                rids = card_profile_rids.get(pkey)
+            else:
+                pkey = None
+            if rids is None:
+                raw_vals = raw.values if raw is not None else None
+                has_raw = raw is not None
+                rids = []
+                for k, value in prof.values.items():
+                    key = (
+                        k,
+                        value,
+                        has_raw,
+                        raw_vals[k] if has_raw else None,
+                        has_ch and (sid, k) in ct_ch,
+                        has_wit and (sid, k) in ct_witness,
+                        bool(value.domain) and t1,
+                    )
+                    idx = cardinal_row_map.get(key)
+                    if idx is None:
+                        idx = len(cardinal_rows)
+                        cardinal_row_map[key] = idx
+                        if card_rows_fast:
+                            cardinal_rows.append(views._cardinal_row(site, sid, "", k, value, raw, root))
+                        else:
+                            if card_macros is None:
+                                card_macros = views.macros(site, "_cardinal_macros.html", root)
+                            cardinal_rows.append(str(card_macros.value_row(sid, "", k, value, raw)))
+                    rids.append(idx)
+                if pkey is not None:
+                    card_profile_rids[pkey] = rids
             if card_rows_fast and not (
                 ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
             ):

@@ -15,9 +15,9 @@ use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
 use crate::direct::write_base_footer;
 use crate::engine::{
-    can_dedup_dir, ensure_parent_dirs, escape, escape_into, has_math, page_dir, recycle,
-    with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir, MathJax, NavCache,
-    VouchedNav, Written,
+    can_dedup_dir, ensure_parent_dirs_fds, escape, escape_into, has_math, page_dir, recycle,
+    with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir_fd, MathJax,
+    NavCache, VouchedNav, Written,
 };
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
@@ -1096,7 +1096,7 @@ pub fn render_with_compact(
     });
     let env: Environment<'static> = crate::engine::environment(templates.to_path_buf());
     let site_value = Value::from_object(SiteObj(ctx.clone()));
-    ensure_parent_dirs(out, site.modules.iter().map(|m| m.page.as_str()))?;
+    let dir_fds = ensure_parent_dirs_fds(out, site.modules.iter().map(|m| m.page.as_str()))?;
     // Pre-render the shared Lean nav for every `lean/...` depth seen so threads do zero NavCache locking.
     let mut lean_nav_by_depth: [Option<(String, Arc<VouchedNav>)>; 8] = Default::default();
     for m in &site.modules {
@@ -1133,7 +1133,8 @@ pub fn render_with_compact(
             };
             let (html, start, mut regions) =
                 ctx.render_module_direct(&m, root, nav, &mathjax, &uses_map)?;
-            let written = write_and_scan_in_dir(
+            let written = write_and_scan_in_dir_fd(
+                &dir_fds,
                 out,
                 page,
                 &html[start..],

@@ -163,13 +163,14 @@ impl RewriteTrie {
     ) {
         let a = self.alphabet;
         let nodes = self.nodes.as_slice();
+        let rev_rhs = self.reversed_rhs.as_slice();
         out.clear();
         out.extend_from_slice(after);
         todo.clear();
         todo.extend(word.iter().rev().copied());
         while let Some(x) = todo.pop() {
             out.push(x);
-            let mut entry = nodes[x as usize];
+            let mut entry = unsafe { *nodes.get_unchecked(x as usize) };
             if entry == 0 {
                 continue;
             }
@@ -177,14 +178,16 @@ impl RewriteTrie {
             loop {
                 if entry < 0 {
                     out.truncate(i);
-                    todo.extend_from_slice(&self.reversed_rhs[(-entry - 1) as usize]);
+                    let rhs = unsafe { rev_rhs.get_unchecked((-entry - 1) as usize) };
+                    todo.extend_from_slice(rhs);
                     break;
                 }
                 if i == 0 {
                     break;
                 }
                 i -= 1;
-                entry = nodes[entry as usize * a + out[i] as usize];
+                let prev = unsafe { *out.get_unchecked(i) };
+                entry = unsafe { *nodes.get_unchecked(entry as usize * a + prev as usize) };
                 if entry == 0 {
                     break;
                 }
@@ -289,10 +292,12 @@ pub fn kb_complete(
 
     #[derive(Eq, PartialEq)]
     struct Item {
-        max_len: usize,
+        max_len: u32,
         seq: u64,
-        u: Vec<u32>,
-        v: Vec<u32>,
+        u_off: u32,
+        u_len: u16,
+        v_off: u32,
+        v_len: u16,
     }
     impl Ord for Item {
         fn cmp(&self, other: &Self) -> Ordering {
@@ -304,6 +309,15 @@ pub fn kb_complete(
         fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
             Some(self.cmp(other))
         }
+    }
+
+    #[inline]
+    fn hash_word(w: &[u32]) -> u64 {
+        let mut h: u64 = (w.len() as u64).wrapping_mul(KB_HASH_BASE);
+        for &x in w {
+            h = h.wrapping_mul(KB_HASH_BASE).wrapping_add(x as u64 + 1);
+        }
+        h ^ (h >> 33)
     }
 
     struct RuleSlot {
@@ -372,16 +386,45 @@ pub fn kb_complete(
     }
 
     let mut pending: BinaryHeap<Item> = BinaryHeap::new();
+    let mut arena: Vec<u32> = Vec::with_capacity(4096);
+    // Exact unordered-pair deduplication against `arena`: once `(u, v)` has been queued,
+    // any later identical `(u, v)` or `(v, u)` has a larger `seq` and the same `max_len`, so
+    // it is popped after congruence `u == v` already holds and would always reduce to `out1 == out2`.
+    let mut seen_pairs: FxHashMap<u64, Vec<(u32, u16, u32, u16)>> = FxHashMap::default();
     let mut seq = 0u64;
-    let push_eq = |u: Vec<u32>, v: Vec<u32>, heap: &mut BinaryHeap<Item>, seq: &mut u64| {
-        let max_len = u.len().max(v.len());
+    let push_eq = |u: &[u32],
+                   v: &[u32],
+                   arena: &mut Vec<u32>,
+                   seen: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
+                   heap: &mut BinaryHeap<Item>,
+                   seq: &mut u64| {
+        let (a, b) = if (u.len(), u) <= (v.len(), v) { (u, v) } else { (v, u) };
+        let h = hash_word(a).rotate_left(17) ^ hash_word(b);
+        let bucket = seen.entry(h).or_default();
+        for &(ao, al, bo, bl) in bucket.iter() {
+            if al as usize == a.len()
+                && bl as usize == b.len()
+                && &arena[ao as usize..ao as usize + al as usize] == a
+                && &arena[bo as usize..bo as usize + bl as usize] == b
+            {
+                return;
+            }
+        }
+        let u_off = arena.len() as u32;
+        arena.extend_from_slice(a);
+        let v_off = arena.len() as u32;
+        arena.extend_from_slice(b);
+        let u_len = a.len() as u16;
+        let v_len = b.len() as u16;
+        bucket.push((u_off, u_len, v_off, v_len));
+        let max_len = a.len().max(b.len()) as u32;
         let s = *seq;
         *seq += 1;
-        heap.push(Item { max_len, seq: s, u, v });
+        heap.push(Item { max_len, seq: s, u_off, u_len, v_off, v_len });
     };
 
     for r in rels {
-        push_eq(r.clone(), Vec::new(), &mut pending, &mut seq);
+        push_eq(r, &[], &mut arena, &mut seen_pairs, &mut pending, &mut seq);
     }
 
     #[inline]
@@ -410,15 +453,17 @@ pub fn kb_complete(
     let mut todo: Vec<u32> = Vec::with_capacity(64);
     let mut matches: Vec<(usize, u8, usize)> = Vec::new(); // (other_id, dir 0=lhs+other / 1=other+lhs, ov)
 
-    while let Some(Item { u, v, .. }) = pending.pop() {
+    while let Some(Item { u_off, u_len, v_off, v_len, .. }) = pending.pop() {
         if active_count > peak_rules {
             peak_rules = active_count;
         }
         if active_count > max_rules {
             return Err("Knuth-Bendix: too many rules".to_string());
         }
-        trie.normal_form_unchecked(&u, &[], &mut out1, &mut todo);
-        trie.normal_form_unchecked(&v, &[], &mut out2, &mut todo);
+        let u = &arena[u_off as usize..u_off as usize + u_len as usize];
+        let v = &arena[v_off as usize..v_off as usize + v_len as usize];
+        trie.normal_form_unchecked(u, &[], &mut out1, &mut todo);
+        trie.normal_form_unchecked(v, &[], &mut out2, &mut todo);
         if out1 == out2 {
             continue;
         }
@@ -443,8 +488,11 @@ pub fn kb_complete(
                 true
             }
         });
-        for (other_lhs, other_rhs) in removed {
-            push_eq(other_lhs, other_rhs, &mut pending, &mut seq);
+        if !removed.is_empty() {
+            seen_pairs.clear();
+            for (other_lhs, other_rhs) in removed {
+                push_eq(&other_lhs, &other_rhs, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+            }
         }
 
         let new_id = add_rule(
@@ -546,7 +594,7 @@ pub fn kb_complete(
                 trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
             }
             if out1 != out2 {
-                push_eq(out1.clone(), out2.clone(), &mut pending, &mut seq);
+                push_eq(&out1, &out2, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
             }
         }
     }
