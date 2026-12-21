@@ -13,10 +13,10 @@ import all TopologyByExample.Theorems.PrivateOrbits
 # Testing homeomorphisms by finitely many fixed points
 
 Every isolated leaf determines its projection to a Kolmogorov base.
-If fixing finitely many points controls the images of a neighbourhood,
-a family with locally constant leaf images acts continuously on the base.
-The compact-open topology on the homeomorphisms of the private extension
-then makes both group operations continuous.
+If fixing finitely many points controls each compact-open condition,
+a family with locally constant leaf images restricts to a continuous
+family in the compact-open topology on the base. Both group operations
+are then continuous on the homeomorphisms of the private extension.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -45,9 +45,8 @@ private theorem project_restrict (e : Y ≃ₜ Y) (z : Y) :
   rw [Homeomorph.apply_symm_apply] at back
   exact inseparable_iff_eq.mp ((step e z).antisymm back)
 
-variable (h : ∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →
-  ∃ F : Set X, F.Finite ∧ ∃ V : Set X, IsOpen V ∧ x ∈ V ∧
-    ∀ e : X ≃ₜ X, (∀ z ∈ F, e z = z) → MapsTo e V U)
+variable (h : ∀ K : Set X, IsCompact K → ∀ U : Set X, IsOpen U → K ⊆ U →
+  ∃ F : Set X, F.Finite ∧ ∀ e : X ≃ₜ X, (∀ z ∈ F, e z = z) → MapsTo e K U)
 
 include h
 
@@ -62,25 +61,22 @@ private theorem continuous_of_leaves {T : Type} [TopologicalSpace T] {f : T → 
     exact he
   refine continuous_of_restrict ?_ hl
   rw [continuous_induced_rng]
-  apply ContinuousMap.continuous_of_continuous_uncurry
-  change Continuous (fun p : T × X ↦ g p.1 p.2)
-  rw [continuous_def]
-  intro U ho
-  apply isOpen_iff_mem_nhds.mpr
-  rintro ⟨t, x⟩ hx
-  obtain ⟨F, hF, V, hV, hxV, htest⟩ := h x ((g t) ⁻¹' U) (ho.preimage (g t).continuous) hx
+  rw [continuous_iff_continuousAt]
+  intro t
+  apply ContinuousMap.tendsto_nhds_compactOpen.mpr
+  intro K hk U ho hx
+  obtain ⟨F, hF, htest⟩ := h K hk ((g t) ⁻¹' U) (ho.preimage (g t).continuous) hx
   have he := (eventually_all_finite hF).mpr fun z _ ↦ hg t z
-  filter_upwards [(continuous_fst.continuousAt (x := (t, x))).tendsto he,
-    (continuous_snd.continuousAt (x := (t, x))).tendsto (hV.mem_nhds hxV)] with p hp hv
-  have hfix (z : X) (hz : z ∈ F) : ((g p.1).trans (g t).symm) z = z :=
+  filter_upwards [he] with s hp
+  have hfix (z : X) (hz : z ∈ F) : ((g s).trans (g t).symm) z = z :=
     (g t).symm_apply_eq.mpr (hp z hz)
-  have hu : g t ((g t).symm (g p.1 p.2)) ∈ U := htest _ hfix hv
+  intro x hx
+  have hu : g t ((g t).symm (g s x)) ∈ U := htest _ hfix hx
   rwa [Homeomorph.apply_symm_apply] at hu
 
-/-- If a finite point stabiliser sends a neighbourhood of each point into
-any prescribed open neighbourhood, the private extension has continuous
-composition and inversion in the compact-open topology. -/
-public theorem compactOpen_of_finite_tests : CompactOpenHomeoGroup (PrivateExtension X) := by
+/-- A finite point stabiliser inside each compact-open test at the identity
+suffices for the private extension. -/
+public theorem compactOpen_of_compact_tests : CompactOpenHomeoGroup (PrivateExtension X) := by
   constructor
   · apply continuous_of_leaves h
     rintro ⟨f, g⟩ z hz
@@ -98,5 +94,22 @@ public theorem compactOpen_of_finite_tests : CompactOpenHomeoGroup (PrivateExten
       exact hz
     filter_upwards [eventually_fixed f (f.symm z) ho] with g hg
     exact g.symm_apply_eq.mpr (by simpa using hg.symm)
+
+omit h in
+/-- It suffices to control the images of neighbourhoods by finite point stabilisers. -/
+public theorem compactOpen_of_finite_tests
+    (ht : ∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →
+      ∃ F : Set X, F.Finite ∧ ∃ V : Set X, IsOpen V ∧ x ∈ V ∧
+        ∀ e : X ≃ₜ X, (∀ z ∈ F, e z = z) → MapsTo e V U) :
+    CompactOpenHomeoGroup (PrivateExtension X) := by
+  apply compactOpen_of_compact_tests
+  intro K hk U ho hku
+  choose F hf V hv hx hm using fun x : K ↦ ht x U ho (hku x.property)
+  obtain ⟨s, hs⟩ := hk.elim_finite_subcover V hv
+    (fun x h ↦ mem_iUnion.mpr ⟨⟨x, h⟩, hx _⟩)
+  refine ⟨⋃ i ∈ s, F i, s.finite_toSet.biUnion fun i _ ↦ hf i, ?_⟩
+  intro e he x hx
+  obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hs hx)
+  exact hm i e (fun z hz ↦ he z (mem_iUnion₂.mpr ⟨i, hi, hz⟩)) hxi
 
 end TopologyByExample.PrivateExtension
