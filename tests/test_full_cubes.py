@@ -331,6 +331,32 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
+def test_rigid_retractions_and_local_contractions(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        recipes = json.loads((directory / "rows/retractions.json").read_text())
+        rows = list(additional_suppliers(engine, recipes))
+        lc = "locally-connected"
+        stabilizers = "nontrivial-point-stabilizers"
+        for axes in (
+            ("aspherical", lc, stabilizers),
+            ("alpha-1", "finitely-generated-homology", lc, stabilizers),
+            ("alpha-1", EULER, "injectively-path-connected"),
+            ("alpha-1-5", EULER, "injectively-path-connected"),
+        ):
+            observed = {tuple(v[p] for p in axes) for _, v, _ in rows if set(axes) <= v.keys()}
+            assert observed == set(product((False, True), repeat=len(axes))), axes
+        for name, size, properties in (
+            ("telescope13", 13, ("pseudocompact", "finitely-generated-homology",
+                                 "trivial-first-homology")),
+            ("wedge28", 28, ("cozero-complemented", "finite-dimensional", "semiregular")),
+        ):
+            axes = replay(engine, json.loads((directory / f"{name}.json").read_text()))
+            assert len(axes) == size and not axes["has-isolated-point"]
+            assert all(axes[p] for p in (*properties, "semilocally-contractible", HFPP, EULER))
+
+
+@pytest.mark.integration
 def test_tagged_fan_and_telescope(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     alphas = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
