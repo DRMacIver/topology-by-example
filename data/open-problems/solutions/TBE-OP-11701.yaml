@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11701
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CountablyCompactJones.op11701"
+points: 20
+notes: >-
+  Use a double Jones space built from two closed sets without disjoint neighbourhoods.
+  Vaughan's space gives first countable levels. The corkscrew is regular and sequentially compact.
+  Recording a continuous real function on all levels at once maps the gluing sets to compact
+  sets in a countable product of lines. The images must meet. The alternating identifications
+  then force equal values at the two ends, precluding complete regularity.
