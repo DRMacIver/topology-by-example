@@ -474,6 +474,9 @@ class Growth:
                 if block := self._extend_one(parent, b):
                     blocked[child] = block
 
+        return self._extension_report(len(parents), children, blocked)
+
+    def _extension_report(self, parents, children, blocked):
         # Later calls can learn a smaller cut covering an earlier gap.
         hits = Counter()
         pending = Counter()
@@ -487,12 +490,57 @@ class Growth:
                 else:
                     hits[blocked[child]] += 1
                     pending.update(self.names(sum(additions)))
-        return {"parents": len(parents), "children": len(children),
+        return {"parents": parents, "children": len(children),
                 "excluded": len(children) - len(deferred) - len(solved) - hits.total(),
                 "validated": solved, "deferred": deferred, "pending": hits.total(),
                 "pending_by_addition": dict(pending.most_common()),
                 "gaps": [{"axes": self.names(m), "children": n, **self.gaps[m]}
                          for m, n in hits.most_common()]}
+
+    def euler_layer(self, sums, size):
+        """Grow a witnessed layer, prioritising children missing just one input.
+
+        Retain the marker and all previous single changes. Their witnesses
+        may be replaced, but each must allow the new coordinate to stay
+        neutral. The new change may require a different construction or a
+        row-by-row proof. Skipping other children here leaves them in the
+        unrestricted branch-and-bound search.
+        """
+        if (sums not in self.w.sums or not sums.euler or sums.must_change
+                or not {EULER, HFPP} <= self.bit.keys()):
+            raise ValueError("expected a two-sided Euler pool with both switches")
+        pool = sums.pool
+        if size < 3 or not set(pool.properties) <= self.bit.keys():
+            raise ValueError("expected a nonempty projection in the search vocabulary")
+        layer, nodes = pool.layer(size - 2)
+        children, blocked = {}, {}
+        switches = self.bit[EULER] | self.bit[HFPP]
+        columns = self.mask(pool.properties)
+        for axes in layer:
+            parent = self.mask(axes) | switches
+            cube = pool.build(axes)
+            if parent not in self.valid:
+                # The simultaneous family discharges every deletion.
+                proof = cube.certificate(sums.labels, marked=True)
+                self._accept(parent, {"sum": {**proof, "euler": True}})
+            options = self.candidates(parent, columns)
+            if options is None:
+                raise ValueError("a validated parent contradicts the theory")
+            for bit in _bits(options):
+                p = self.props[_first(bit)]
+                if not all(w & pool.neutral[p] for w in cube.witnesses):
+                    continue
+                child = parent | bit
+                additions = children.setdefault(child, [])
+                additions.append(bit)
+                if len(additions) > 1 or child in self.valid:
+                    continue
+                # Test smaller obligations first. A missing face, even a
+                # very frequent one, never creates an exclusion.
+                gap = next((m for m in self.gaps if m & child == m), None)
+                if gap or (gap := self._extend_one(parent, bit)):
+                    blocked[child] = gap
+        return {"nodes": nodes, **self._extension_report(len(layer), children, blocked)}
 
     def greedy(self, restarts=16):
         """Improve the incumbent by constructive walks before exhaustive branching.

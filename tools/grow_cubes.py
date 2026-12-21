@@ -109,6 +109,8 @@ def main():
                         help="list all ties in the Euler-zero catalogue bound and check their witnesses")
     parser.add_argument("--extend-maxima", action="store_true",
                         help="grow all verified Euler ties by one axis across the search vocabulary")
+    parser.add_argument("--euler-layer", type=int, metavar="N",
+                        help="grow the full marked Euler layer of size N, retaining old changes")
     parser.add_argument("--triple-bound", type=int, metavar="CONFLICTS",
                         help="propagate witnessed pairs and cap decisions at this many conflicts each")
     parser.add_argument("--bound-rows", type=int, default=0, metavar="N",
@@ -133,6 +135,8 @@ def main():
         parser.error("--euler-maxima requires --catalogue-bound and a growth search")
     if args.extend_maxima and not args.euler_maxima:
         parser.error("--extend-maxima requires --euler-maxima")
+    if args.euler_layer is not None and (args.euler_layer < 3 or args.sum_bounds):
+        parser.error("--euler-layer needs a growth search and at least three axes")
     if args.greedy < 0 or (args.greedy and args.sum_bounds):
         parser.error("--greedy needs a positive budget and a growth search")
     if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
@@ -194,6 +198,12 @@ def main():
                         raise ValueError("a verified sum contradicts a previous decision")
                 parents.append(mask)
             extra["extensions"] = search.extend(parents)
+        if args.euler_layer is not None:
+            pools = [s for s in w.sums if s.euler and not s.must_change]
+            if not pools or not {EULER, HFPP} <= search.bit.keys():
+                parser.error("--euler-layer needs both switches and a two-sided Euler pool")
+            pool = max(pools, key=lambda s: len(s.laws))
+            extra["layer"] = search.euler_layer(pool, args.euler_layer)
         if args.state:
             search.save(args.state)
         report = {"resumed": resumed, **search.report(), **extra}
