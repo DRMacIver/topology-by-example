@@ -3,15 +3,27 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 
 from . import REPO_ROOT
+try:
+    from ._query import UnitPropagator as _NATIVE_UNIT_PROP
+    from ._query import parse_lean_def_bodies as _NATIVE_PARSE_DEF_BODIES
+    from ._query import stat_fingerprint as _NATIVE_STAT_FP
+except ImportError:
+    _NATIVE_UNIT_PROP = None
+    _NATIVE_PARSE_DEF_BODIES = None
+    _NATIVE_STAT_FP = None
 from .content import Content, Literal
 from .expand_open_problems import (
     MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
 )
-from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
+from .open_problems import (
+    DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions,
+    read_catalogue_json, read_catalogue_target_stubs_fast,
+)
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
                          if module.endswith("Profiles")) + ("Curated100Frontier", "RankedTriple")
@@ -21,6 +33,27 @@ EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
 
 def compact(text):
     return " ".join(text.split())
+
+
+_DEF_BODY_RE = re.compile(r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", re.M | re.S)
+_PARSED_BODIES_CACHE: dict[tuple[str, int, int], dict[str, str]] = {}
+
+
+def _parse_bodies(source: str) -> dict[str, str]:
+    return {name: compact(body) for name, body in _DEF_BODY_RE.findall(source)}
+
+
+def _read_bodies_cached(path: Path) -> dict[str, str]:
+    st = os.stat(path)
+    key = (str(path), st.st_mtime_ns, st.st_size)
+    hit = _PARSED_BODIES_CACHE.get(key)
+    if hit is not None:
+        return hit
+    bodies = _parse_bodies(path.read_text())
+    if len(_PARSED_BODIES_CACHE) >= 256:
+        _PARSED_BODIES_CACHE.clear()
+    _PARSED_BODIES_CACHE[key] = bodies
+    return bodies
 
 
 def _literal_tokens(content):
@@ -33,18 +66,25 @@ def _literal_tokens(content):
                 literals[lit.removeprefix(EXISTS)] = (pid, sign)
     # The ccc predicate itself contains a conjunction. Consume entire generated
     # literals instead of splitting those predicates at their internal connective.
-    token = re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True)))
-                       + r")(?= ∧ |$)")
-    return literals, token
+    compound = tuple(k for k in literals if " ∧ " in k)
+    token = (
+        re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True))) + r")(?= ∧ |$)")
+        if compound else None
+    )
+    return literals, token, compound
 
 
-def targets(content, problems, source, tokens=None):
+def targets(content, problems, source, tokens=None, *, _bodies=None):
     """Match whole generated propositions, including ambient study hypotheses.
 
     ``tokens`` is ``_literal_tokens(content)``, for a caller that reads several sources."""
-    bodies = {name: compact(body) for name, body in re.findall(
-        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
-    literals, token = tokens or _literal_tokens(content)
+    bodies = _bodies if _bodies is not None else _parse_bodies(source)
+    tok = tokens or _literal_tokens(content)
+    if len(tok) == 2:
+        literals, token = tok
+        compound = tuple(k for k in literals if " ∧ " in k)
+    else:
+        literals, token, compound = tok
     rows, cells, skipped = {}, {}, []
     for item in problems:
         name = item["lean_name"].split(".")[-1]
@@ -56,10 +96,17 @@ def targets(content, problems, source, tokens=None):
                 cells[pid] = (sid, prop)
                 continue
         elif "RowMUA" in name or name.startswith(PROFILE_PREFIXES):
-            parts = token.findall(body)
-            if parts and body == EXISTS + " ∧ ".join(parts):
-                rows[pid] = [literals[p] for p in parts]
-                continue
+            if body.startswith(EXISTS):
+                raw_parts = body[len(EXISTS):].split(" ∧ ")
+                mapped = [literals.get(p) for p in raw_parts]
+                if mapped and all(m is not None for m in mapped):
+                    rows[pid] = mapped
+                    continue
+                if token is not None and any(c in body for c in compound):
+                    parts = token.findall(body)
+                    if parts and body == EXISTS + " ∧ ".join(parts):
+                        rows[pid] = [literals[p] for p in parts]
+                        continue
         else:
             continue
         skipped.append(pid)
@@ -193,27 +240,93 @@ def failed_literal(content, seed, goal, extra):
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
+    by_mod: dict[str, list] = {}
+    for p in problems:
+        by_mod.setdefault(p["lean_module"], []).append(p)
     paths = sorted((directory / "FrontierMined").glob("*.lean"))
     paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
-    tokens = None
+    needed: list[tuple[Path, list]] = []
     for path in paths:
         module = ".".join(path.relative_to(directory).with_suffix("").parts)
-        subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
+        subset = by_mod.get(f"TopologyByExample.OpenProblems.{module}")
         if subset:
-            tokens = tokens or _literal_tokens(content)
-            found, named, rest = targets(content, subset, path.read_text(), tokens)
-            rows.update(found)
-            cells.update(named)
-            skipped.extend(rest)
+            needed.append((path, subset))
+    if not needed:
+        return rows, cells, skipped
+    if _NATIVE_PARSE_DEF_BODIES is not None:
+        to_read: list[tuple[str, tuple[str, int, int]]] = []
+        for path, _ in needed:
+            st = os.stat(path)
+            key = (str(path), st.st_mtime_ns, st.st_size)
+            if key not in _PARSED_BODIES_CACHE:
+                to_read.append((str(path), key))
+        if to_read:
+            parsed_all = _NATIVE_PARSE_DEF_BODIES([p for p, _ in to_read])
+            if len(_PARSED_BODIES_CACHE) + len(to_read) >= 256:
+                _PARSED_BODIES_CACHE.clear()
+            for (_, key), pairs in zip(to_read, parsed_all):
+                _PARSED_BODIES_CACHE[key] = dict(pairs)
+    tokens = _literal_tokens(content)
+    for path, subset in needed:
+        found, named, rest = targets(content, subset, "", tokens, _bodies=_read_bodies_cached(path))
+        rows.update(found)
+        cells.update(named)
+        skipped.extend(rest)
     return rows, cells, skipped
 
 
+_CATALOGUE_TARGETS_CACHE: dict[tuple, tuple] = {}
+
+
 def catalogue_targets(content):
-    problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
+    roots = [
+        str(DEFAULT_CATALOGUE_PATH),
+        str(DEFAULT_SOLUTIONS_PATH),
+        str(REPO_ROOT / "lean/TopologyByExample/OpenProblems/FrontierMined"),
+        *(str(REPO_ROOT / "lean/TopologyByExample/OpenProblems" / f"{name}.lean") for name in MINED_SUPPLEMENTS),
+    ]
+    # Fast per-content memo keyed by root mtimes/sizes so repeated calls across studies on
+    # the same Content object don't re-stat 7,000+ solution files 30 times.
+    fast_stamp = []
+    for r in roots:
+        try:
+            st = os.stat(r)
+            fast_stamp.append((r, st.st_mtime_ns, st.st_size))
+        except OSError:
+            pass
+    fast_key = (tuple(fast_stamp), len(content.properties), len(content.spaces))
+    local_hit = content.__dict__.get("_recon_catalogue_targets")
+    if local_hit is not None and local_hit[0] == fast_key:
+        return local_hit[1]
+    fp = None
+    if _NATIVE_STAT_FP is not None:
+        try:
+            fp = _NATIVE_STAT_FP("recon-cat", [r for r in roots if os.path.exists(r)])
+        except OSError:
+            fp = None
+    key = (
+        fp,
+        tuple(sorted((pid, prop.lean) for pid, prop in content.properties.items() if prop.lean)),
+        tuple(sorted((sid, repr(sp.lean)) for sid, sp in content.spaces.items() if sp.lean)),
+    ) if fp is not None else None
+    if key is not None and key in _CATALOGUE_TARGETS_CACHE:
+        res = _CATALOGUE_TARGETS_CACHE[key]
+        content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
+        return res
+    problems = read_catalogue_target_stubs_fast(DEFAULT_CATALOGUE_PATH)
+    if problems is None:
+        problems = read_catalogue_json(DEFAULT_CATALOGUE_PATH)['problems']
     rows, cells, skipped = generated_targets(content, problems)
     # Half awards (one direction consistent) leave a problem open.
-    records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}
-    return rows, cells, records, skipped
+    records = ({r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}
+               if (rows or cells) else {})
+    res = (rows, cells, records, skipped)
+    if key is not None:
+        if len(_CATALOGUE_TARGETS_CACHE) >= 8:
+            _CATALOGUE_TARGETS_CACHE.clear()
+        _CATALOGUE_TARGETS_CACHE[key] = res
+    content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
+    return res
 
 
 def catalogue_rows(content):
@@ -233,8 +346,68 @@ def existence_profile(content: Content, problem_id: str) -> list[Literal]:
     return _solution(content, problem_id)[0]
 
 
+def _canonical_unit_propagator(content):
+    """Cached native UnitPropagator + variable map for canonical_rules(content)."""
+    if _NATIVE_UNIT_PROP is None:
+        return None
+    cached = content.__dict__.get("_recon_unit_prop")
+    if cached is not None and cached[0] is content.theorems and cached[1] == len(content.theorems):
+        return cached[2]
+    var: dict[str, int] = {}
+    clauses: list[list[int]] = []
+    has_unit = False
+    for r in canonical_rules(content):
+        forb = r.forbidden
+        if len(forb) <= 1:
+            has_unit = True
+        cl = []
+        for p, sign in forb:
+            v = var.get(p)
+            if v is None:
+                v = len(var) + 1
+                var[p] = v
+            # forbidden literal (p, sign) means clause contains opposite(p, sign)
+            cl.append(-v if sign else v)
+        clauses.append(cl)
+    if has_unit:
+        # Rare edge case with root units: fall back to exact Python propagate.
+        entry = None
+    else:
+        entry = (_NATIVE_UNIT_PROP(clauses), var)
+    content.__dict__["_recon_unit_prop"] = (content.theorems, len(content.theorems), entry)
+    return entry
+
+
 def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
     seed, _ = _solution(content, problem_id, catalogue)
+    fast = _canonical_unit_propagator(content)
+    if fast is not None:
+        prop, var = fast
+        seed_set = set(seed)
+        if any((p, not s) in seed_set for p, s in seed_set):
+            raise ValueError('Contradictory seed')
+        assumptions = []
+        untracked = set()
+        for p, s in seed_set:
+            v = var.get(p)
+            if v is not None:
+                assumptions.append(v if s else -v)
+            else:
+                untracked.add((p, s))
+        ok, derived = prop.propagate(assumptions)
+        if not ok:
+            # Raise exact UnitConflict via reference propagate.
+            return set(wanted) <= propagate(canonical_rules(content), seed).keys()
+        derived_set = set(derived)
+        for p, s in wanted:
+            v = var.get(p)
+            if v is None:
+                if (p, s) not in untracked:
+                    return False
+            else:
+                if (v if s else -v) not in derived_set:
+                    return False
+        return True
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
 
 

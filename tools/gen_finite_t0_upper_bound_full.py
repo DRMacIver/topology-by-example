@@ -290,56 +290,59 @@ def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int =
     # rows a clause excludes, not on their order, so the rows of a later round take the next bits
     # and the masks are extended, not rebuilt.
     rows = sorted(sample)
-    masks = column_masks(rows)
     costs = [cost(c) for c in candidates]
+    try:
+        from topology_by_example._query import lazy_cover_round as _native_cover_round
+    except ImportError:
+        _native_cover_round = None
+    cand_tuples = [[(i, bool(p)) for i, p in c] for c in candidates] if _native_cover_round is not None else None
+    masks = None if _native_cover_round is not None else column_masks(rows)
     while True:
         rounds += 1
-        full = (1 << len(rows)) - 1
-        false_of = {}
-        for i, m in enumerate(masks):
-            false_of[(i, True)] = full ^ m
-            false_of[(i, False)] = m
+        if _native_cover_round is not None:
+            picked = _native_cover_round(rows, cand_tuples, costs, N)
+        else:
+            full = (1 << len(rows)) - 1
+            false_of = {}
+            for i, m in enumerate(masks):
+                false_of[(i, True)] = full ^ m
+                false_of[(i, False)] = m
 
-        def excl(clause: Clause, full: int = full, false_of: dict = false_of) -> int:
-            m = full
-            for lit in clause:
-                m &= false_of[lit]
-            return m
+            def excl(clause: Clause, full: int = full, false_of: dict = false_of) -> int:
+                m = full
+                for lit in clause:
+                    m &= false_of[lit]
+                return m
 
-        ex = [excl(c) for c in candidates]
-        rem = full
-        picked: list[int] = []
-        # Each step picks the clause with the greatest gain / cost over the rows still to exclude,
-        # the earliest among equals. A clause's gain only falls as rows are excluded, so the heap
-        # holds for each clause its score when last computed, an upper bound: when the top entry's
-        # score is still exact it is the greatest, and the earliest such (entries are ordered by
-        # score, then index), without computing the scores of the others.
-        heap = [(-(m.bit_count() / costs[j]), j) for j, m in enumerate(ex) if m]
-        heap = [entry for entry in heap if entry[0] < 0]
-        heapq.heapify(heap)
-        while rem:
-            while heap:
-                stale, best = heap[0]
-                gain = (ex[best] & rem).bit_count()
-                if not gain:
-                    heapq.heappop(heap)
-                elif -(gain / costs[best]) == stale:
-                    break
+            ex = [excl(c) for c in candidates]
+            rem = full
+            picked = []
+            heap = [(-(m.bit_count() / costs[j]), j) for j, m in enumerate(ex) if m]
+            heap = [entry for entry in heap if entry[0] < 0]
+            heapq.heapify(heap)
+            while rem:
+                while heap:
+                    stale, best = heap[0]
+                    gain = (ex[best] & rem).bit_count()
+                    if not gain:
+                        heapq.heappop(heap)
+                    elif -(gain / costs[best]) == stale:
+                        break
+                    else:
+                        heapq.heapreplace(heap, (-(gain / costs[best]), best))
                 else:
-                    heapq.heapreplace(heap, (-(gain / costs[best]), best))
-            else:
-                raise ValueError("a sampled row is excluded by no candidate clause; "
-                                 "raise --max-length")
-            heapq.heappop(heap)
-            picked.append(best)
-            rem &= ~ex[best]
-        for j in sorted(picked, key=lambda j: -costs[j]):
-            others = [k for k in picked if k != j]
-            m = 0
-            for k in others:
-                m |= ex[k]
-            if m == full:
-                picked = others
+                    raise ValueError("a sampled row is excluded by no candidate clause; "
+                                     "raise --max-length")
+                heapq.heappop(heap)
+                picked.append(best)
+                rem &= ~ex[best]
+            for j in sorted(picked, key=lambda j: -costs[j]):
+                others = [k for k in picked if k != j]
+                m = 0
+                for k in others:
+                    m |= ex[k]
+                if m == full:
+                    picked = others
         chosen = [candidates[j] for j in picked]
         extra = outside_models(chosen, tset, batch)
         log(f"  round {rounds}: sample {len(rows)}, cover {len(chosen)}, "
@@ -348,8 +351,9 @@ def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int =
             break
         new = sorted(set(extra) - sample)
         sample.update(new)
-        for i, m in enumerate(column_masks(new)):
-            masks[i] |= m << len(rows)
+        if _native_cover_round is None:
+            for i, m in enumerate(column_masks(new)):
+                masks[i] |= m << len(rows)
         rows += new
     # Reverse delete against every row, by SAT.
     for clause in sorted(chosen, key=lambda c: -cost(c)):

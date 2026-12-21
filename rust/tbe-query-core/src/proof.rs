@@ -348,7 +348,8 @@ pub fn proof_from_contradiction(
                         "have _imp_gen{k} : ∀ (X : Type _) [TopologicalSpace X], {} := by",
                         arrow_parts.join(" → ")
                     ));
-                    lean_lines.push(format!("  intro X _ {}", intro_names.join(" ")));
+                    // Catalogue proof terms can name the topology explicitly as `t`.
+                    lean_lines.push(format!("  intro X t {}", intro_names.join(" ")));
                     for li in &let_insts {
                         lean_lines.push(format!("  let := {li}"));
                     }

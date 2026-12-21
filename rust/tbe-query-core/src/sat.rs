@@ -52,7 +52,7 @@ impl Lit {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Val {
+pub(crate) enum Val {
     Unassigned,
     True,
     False,
@@ -65,6 +65,40 @@ pub enum SolveResult {
     Unsat(Vec<Lit>),
 }
 
+/// Inline small-vector watch list: ~94% of literals in `KbIndex::zfc_space0_sat` (all ~4,800
+/// clause selector variables) have 0 or 1 watcher, so keeping up to 2 watchers inline eliminates
+/// ~9,600 heap allocations per `SatSolver::clone()` and `append_shifted_template()`.
+#[derive(Clone, Default)]
+enum WatchList {
+    #[default]
+    Empty,
+    One(usize),
+    Two(usize, usize),
+    Many(Vec<usize>),
+}
+
+impl WatchList {
+    #[inline]
+    fn push(&mut self, cid: usize) {
+        match self {
+            WatchList::Empty => *self = WatchList::One(cid),
+            WatchList::One(a) => *self = WatchList::Two(*a, cid),
+            WatchList::Two(a, b) => *self = WatchList::Many(vec![*a, *b, cid]),
+            WatchList::Many(v) => v.push(cid),
+        }
+    }
+
+    #[inline]
+    fn shifted(&self, delta: usize) -> Self {
+        match self {
+            WatchList::Empty => WatchList::Empty,
+            WatchList::One(a) => WatchList::One(*a + delta),
+            WatchList::Two(a, b) => WatchList::Two(*a + delta, *b + delta),
+            WatchList::Many(v) => WatchList::Many(v.iter().map(|&cid| cid + delta).collect()),
+        }
+    }
+}
+
 /// Incremental CDCL SAT solver with 2-watched-literals, 1-UIP learning, and UNSAT cores.
 #[derive(Clone)]
 pub struct SatSolver {
@@ -73,7 +107,7 @@ pub struct SatSolver {
     /// not one per clause); clause `cid` is `lits[starts[cid]..starts[cid + 1]]`.
     lits: Vec<Lit>,
     starts: Vec<u32>,
-    watches: Vec<Vec<usize>>, // indexed by Lit.0
+    watches: Vec<WatchList>, // indexed by Lit.0
     assigns: Vec<Val>,
     level: Vec<usize>,
     reason: Vec<Option<usize>>,
@@ -141,8 +175,8 @@ impl SatSolver {
     fn alloc_var(&mut self, is_decision: bool) -> usize {
         let v = self.num_vars;
         self.num_vars += 1;
-        self.watches.push(Vec::new());
-        self.watches.push(Vec::new());
+        self.watches.push(WatchList::Empty);
+        self.watches.push(WatchList::Empty);
         self.assigns.push(Val::Unassigned);
         self.level.push(0);
         self.reason.push(None);
@@ -160,14 +194,64 @@ impl SatSolver {
         self.alloc_var(true)
     }
 
+    pub fn reserve_vars(&mut self, extra: usize) {
+        self.watches.reserve(extra * 2);
+        self.assigns.reserve(extra);
+        self.level.reserve(extra);
+        self.reason.reserve(extra);
+        self.activity.reserve(extra);
+        self.decision_place.reserve(extra);
+    }
+
     pub fn ensure_vars(&mut self, count: usize) {
-        while self.num_vars < count {
-            self.new_var();
+        if count > self.num_vars {
+            let extra = count - self.num_vars;
+            self.reserve_vars(extra);
+            self.decision_vars.reserve(extra);
+            while self.num_vars < count {
+                self.new_var();
+            }
         }
     }
 
     pub fn num_vars(&self) -> usize {
         self.num_vars
+    }
+
+    /// Append a disjoint copy of a clean guarded-clause template (`tpl.trail.is_empty()`),
+    /// shifting all variable indices by `self.num_vars`. Returns the `var_offset` used.
+    pub fn append_shifted_template(&mut self, tpl: &SatSolver) -> usize {
+        debug_assert!(tpl.trail.is_empty() && tpl.ok);
+        let var_offset = self.num_vars;
+        let lit_delta = (var_offset as u32) * 2;
+        let lits_base = self.lits.len() as u32;
+        let clause_base = self.starts.len() - 1;
+        let dec_base = self.decision_vars.len() as u32;
+
+        self.num_vars += tpl.num_vars;
+        self.lits.reserve(tpl.lits.len());
+        self.lits.extend(tpl.lits.iter().map(|&l| Lit(l.0 + lit_delta)));
+        self.starts.reserve(tpl.starts.len() - 1);
+        self.starts.extend(tpl.starts[1..].iter().map(|&s| s + lits_base));
+        self.watches.reserve(tpl.watches.len());
+        for ws in &tpl.watches {
+            self.watches.push(ws.shifted(clause_base));
+        }
+        self.assigns.resize(self.num_vars, Val::Unassigned);
+        self.level.resize(self.num_vars, 0);
+        self.reason.resize(self.num_vars, None);
+        self.activity.resize(self.num_vars, 0.0);
+        self.decision_vars.reserve(tpl.decision_vars.len());
+        self.decision_vars.extend(tpl.decision_vars.iter().map(|&v| v + var_offset));
+        self.decision_place.reserve(tpl.decision_place.len());
+        self.decision_place.extend(tpl.decision_place.iter().map(|&p| {
+            if p == u32::MAX {
+                u32::MAX
+            } else {
+                p + dec_base
+            }
+        }));
+        var_offset
     }
 
     #[inline]
@@ -185,6 +269,34 @@ impl SatSolver {
             Val::False => Some(false),
             Val::Unassigned => None,
         }
+    }
+
+    /// Snapshot the truth assignments of variables `0..count` (`0=Unassigned, 1=True, 2=False`).
+    pub fn snapshot_model(&self, count: usize) -> Vec<u8> {
+        let n = count.min(self.assigns.len());
+        let mut out = Vec::with_capacity(n);
+        for &v in &self.assigns[..n] {
+            out.push(match v {
+                Val::Unassigned => 0,
+                Val::True => 1,
+                Val::False => 2,
+            });
+        }
+        out
+    }
+
+    /// Whether a model snapshot from [`Self::snapshot_model`] satisfies every literal in `lits`.
+    #[inline]
+    pub fn snapshot_satisfies(snapshot: &[u8], lits: &[Lit]) -> bool {
+        for &lit in lits {
+            let v = lit.var();
+            let got = snapshot.get(v).copied().unwrap_or(0);
+            let want = if lit.is_pos() { 1 } else { 2 };
+            if got != want {
+                return false;
+            }
+        }
+        true
     }
 
     fn decision_level(&self) -> usize {
@@ -282,66 +394,169 @@ impl SatSolver {
         sel
     }
 
+    /// Add a guarded clause from a slice without allocating a new `Vec` per call, reusing `buf`.
+    pub fn add_guarded_clause_buf(&mut self, src: &[Lit], buf: &mut Vec<Lit>) -> Lit {
+        let sel = Lit::pos(self.alloc_var(false));
+        buf.clear();
+        buf.extend_from_slice(src);
+        buf.push(sel.not());
+        self.add_clause_in_place(buf);
+        sel
+    }
+
+    /// Like `add_clause`, operating in-place on a caller-owned scratch `Vec<Lit>`.
+    fn add_clause_in_place(&mut self, lits: &mut Vec<Lit>) -> bool {
+        self.backtrack(0);
+        if !self.ok {
+            return false;
+        }
+        lits.sort_unstable();
+        lits.dedup();
+        for i in 0..lits.len() {
+            if i + 1 < lits.len() && lits[i] == lits[i + 1].not() {
+                return true;
+            }
+            let v = lits[i].var();
+            if v >= self.num_vars {
+                self.ensure_vars(v + 1);
+            }
+        }
+        let mut kept = 0;
+        for i in 0..lits.len() {
+            match self.lit_val(lits[i]) {
+                Val::True => return true,
+                Val::False => {}
+                Val::Unassigned => {
+                    lits[kept] = lits[i];
+                    kept += 1;
+                }
+            }
+        }
+        lits.truncate(kept);
+        match lits.len() {
+            0 => {
+                self.ok = false;
+                false
+            }
+            1 => {
+                self.enqueue(lits[0], None);
+                if self.propagate().is_some() {
+                    self.ok = false;
+                    return false;
+                }
+                true
+            }
+            _ => {
+                let l0 = lits[0];
+                let l1 = lits[1];
+                let cid = self.push_clause(lits);
+                self.watches[l0.not().0 as usize].push(cid);
+                self.watches[l1.not().0 as usize].push(cid);
+                true
+            }
+        }
+    }
+
+    /// Inspect a single watched clause `cid` for falsified literal `false_lit`.
+    /// Returns `(keep_watching, conflict_cid)`.
+    #[inline]
+    fn check_watch(&mut self, cid: usize, false_lit: Lit) -> (bool, Option<usize>) {
+        let at = self.starts[cid] as usize;
+        if self.lits[at] == false_lit {
+            self.lits.swap(at, at + 1);
+        }
+        let first = self.lits[at];
+        if self.lit_val(first) == Val::True {
+            return (true, None);
+        }
+        let len = self.starts[cid + 1] as usize - at;
+        for k in 2..len {
+            let lk = self.lits[at + k];
+            if self.lit_val(lk) != Val::False {
+                self.lits.swap(at + 1, at + k);
+                self.watches[lk.not().0 as usize].push(cid);
+                return (false, None);
+            }
+        }
+        if self.lit_val(first) == Val::False {
+            (true, Some(cid))
+        } else {
+            self.enqueue(first, Some(cid));
+            (true, None)
+        }
+    }
+
     fn propagate(&mut self) -> Option<usize> {
         while self.qhead < self.trail.len() {
             let p = self.trail[self.qhead];
             self.qhead += 1;
+            let false_lit = p.not();
 
-            let mut ws = std::mem::take(&mut self.watches[p.0 as usize]);
-            let mut i = 0;
-            let mut j = 0;
-            let mut conflict = None;
-
-            while i < ws.len() {
-                let cid = ws[i];
-                i += 1;
-                let false_lit = p.not();
-                let at = self.starts[cid] as usize;
-                if self.lits[at] == false_lit {
-                    self.lits.swap(at, at + 1);
-                }
-                let first = self.lits[at];
-                if self.lit_val(first) == Val::True {
-                    ws[j] = cid;
-                    j += 1;
-                    continue;
-                }
-                // Try to find a replacement watched literal.
-                let mut found = false;
-                let len = self.starts[cid + 1] as usize - at;
-                for k in 2..len {
-                    let lk = self.lits[at + k];
-                    if self.lit_val(lk) != Val::False {
-                        self.lits.swap(at + 1, at + k);
-                        self.watches[lk.not().0 as usize].push(cid);
-                        found = true;
-                        break;
+            match std::mem::take(&mut self.watches[p.0 as usize]) {
+                WatchList::Empty => {}
+                WatchList::One(cid) => {
+                    let (keep, conflict) = self.check_watch(cid, false_lit);
+                    if keep {
+                        self.watches[p.0 as usize] = WatchList::One(cid);
+                    }
+                    if conflict.is_some() {
+                        self.qhead = self.trail.len();
+                        return conflict;
                     }
                 }
-                if found {
-                    continue;
+                WatchList::Two(c0, c1) => {
+                    let (k0, conf0) = self.check_watch(c0, false_lit);
+                    if conf0.is_some() {
+                        self.watches[p.0 as usize] = WatchList::Two(c0, c1);
+                        self.qhead = self.trail.len();
+                        return conf0;
+                    }
+                    let (k1, conf1) = self.check_watch(c1, false_lit);
+                    self.watches[p.0 as usize] = match (k0, k1) {
+                        (true, true) => WatchList::Two(c0, c1),
+                        (true, false) => WatchList::One(c0),
+                        (false, true) => WatchList::One(c1),
+                        (false, false) => WatchList::Empty,
+                    };
+                    if conf1.is_some() {
+                        self.qhead = self.trail.len();
+                        return conf1;
+                    }
                 }
-                // Keep watching `false_lit`.
-                ws[j] = cid;
-                j += 1;
-                if self.lit_val(first) == Val::False {
-                    conflict = Some(cid);
-                    // Copy remaining watches untouched.
+                WatchList::Many(mut ws) => {
+                    let mut i = 0;
+                    let mut j = 0;
+                    let mut conflict = None;
                     while i < ws.len() {
-                        ws[j] = ws[i];
-                        j += 1;
+                        let cid = ws[i];
                         i += 1;
+                        let (keep, conf) = self.check_watch(cid, false_lit);
+                        if keep {
+                            ws[j] = cid;
+                            j += 1;
+                        }
+                        if conf.is_some() {
+                            conflict = conf;
+                            while i < ws.len() {
+                                ws[j] = ws[i];
+                                j += 1;
+                                i += 1;
+                            }
+                            self.qhead = self.trail.len();
+                            break;
+                        }
                     }
-                    self.qhead = self.trail.len();
-                    break;
-                } else {
-                    self.enqueue(first, Some(cid));
+                    ws.truncate(j);
+                    self.watches[p.0 as usize] = match ws.len() {
+                        0 => WatchList::Empty,
+                        1 => WatchList::One(ws[0]),
+                        2 => WatchList::Two(ws[0], ws[1]),
+                        _ => WatchList::Many(ws),
+                    };
+                    if conflict.is_some() {
+                        return conflict;
+                    }
                 }
-            }
-            ws.truncate(j);
-            self.watches[p.0 as usize] = ws;
-            if conflict.is_some() {
-                return conflict;
             }
         }
         None
@@ -627,6 +842,35 @@ impl SatSolver {
         Ok(out)
     }
 
+    /// PySAT/Glucose-compatible unit propagation under `assumptions`: propagates any pending
+    /// level-0 units first, then returns only literals set above decision level 0 (or `Err(())`
+    /// on conflict).
+    pub fn unit_propagate_above_root(&mut self, assumptions: &[Lit]) -> Result<Vec<(usize, bool)>, ()> {
+        self.backtrack(0);
+        if !self.ok {
+            return Err(());
+        }
+        if self.propagate().is_some() {
+            self.ok = false;
+            return Err(());
+        }
+        for &a in assumptions {
+            if a.var() >= self.num_vars {
+                self.ensure_vars(a.var() + 1);
+            }
+        }
+        let root = self.trail.len();
+        if !self.enter_level1_assumptions(assumptions) {
+            return Err(());
+        }
+        let out: Vec<(usize, bool)> = self.trail[root..]
+            .iter()
+            .map(|l| (l.var(), l.is_pos()))
+            .collect();
+        self.backtrack(0);
+        Ok(out)
+    }
+
     /// Helper for `forced_literals`: push all `assumptions` together at decision level 1 and propagate once.
     /// Returns `false` if propagation conflicts (impossible when `assumptions` is already known SAT).
     fn enter_level1_assumptions(&mut self, assumptions: &[Lit]) -> bool {
@@ -720,7 +964,34 @@ impl SatSolver {
     /// Compute the exact set of forced literals among `probe_vars` under `assumptions`.
     /// Uses fast model-guided filtering plus persistent level-1 assumptions so the selector
     /// vector is propagated once instead of on every probe.
-    pub fn forced_literals(&mut self, assumptions: &[Lit], probe_vars: &[usize]) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
+    pub(crate) fn assigns_snapshot(&self) -> Vec<Val> {
+        self.assigns.clone()
+    }
+
+    pub fn forced_literals(
+        &mut self,
+        assumptions: &[Lit],
+        probe_vars: &[usize],
+    ) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
+        self.forced_literals_inner(assumptions, probe_vars, None)
+    }
+
+    pub(crate) fn forced_literals_with_model(
+        &mut self,
+        assumptions: &[Lit],
+        probe_vars: &[usize],
+    ) -> Result<(Vec<(usize, bool)>, Vec<Val>), Vec<Lit>> {
+        let mut model = Vec::new();
+        let forced = self.forced_literals_inner(assumptions, probe_vars, Some(&mut model))?;
+        Ok((forced, model))
+    }
+
+    fn forced_literals_inner(
+        &mut self,
+        assumptions: &[Lit],
+        probe_vars: &[usize],
+        model_out: Option<&mut Vec<Val>>,
+    ) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
         self.backtrack(0);
         if !self.ok {
             return Err(Vec::new());
@@ -739,6 +1010,9 @@ impl SatSolver {
             };
         }
         // Initial model from the first SAT call (negative-polarity default).
+        if let Some(out) = model_out {
+            *out = self.assigns.clone();
+        }
         let mut candidate: Vec<(usize, bool)> = probe_vars
             .iter()
             .filter_map(|&v| self.model_value(v).map(|val| (v, val)))
@@ -769,6 +1043,11 @@ impl SatSolver {
         let mut i = 0;
         while i < candidate.len() {
             let (v, val) = candidate[i];
+            if self.assigns[v] != Val::Unassigned {
+                forced.push((v, self.assigns[v] == Val::True));
+                i += 1;
+                continue;
+            }
             if self.solve_under_level1(assumptions, Some(Lit::from_signed(v, !val))) {
                 // Any remaining candidate whose value flipped in this model is also NOT forced!
                 let mut j = i + 1;
@@ -795,6 +1074,56 @@ impl SatSolver {
         }
         self.backtrack(0);
         Ok(forced)
+    }
+
+    /// Compute the irredundant prefix of `clauses` (sorted by `(len, clause)`), omitting any
+    /// clause already implied by earlier retained clauses. Matches `profile_clauses.irredundant_prefix`.
+    pub fn irredundant_prefix(mut clauses: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+        clauses.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+        let max_var = clauses
+            .iter()
+            .flat_map(|c| c.iter())
+            .map(|&l| l.unsigned_abs() as usize)
+            .max()
+            .unwrap_or(0);
+        let mut solver = SatSolver::new();
+        solver.ensure_vars(max_var);
+        let mut kept: Vec<Vec<i32>> = Vec::new();
+        let mut neg_buf: Vec<Lit> = Vec::new();
+        for clause in clauses {
+            solver.backtrack(0);
+            if !solver.ok {
+                continue;
+            }
+            neg_buf.clear();
+            neg_buf.reserve(clause.len());
+            let mut valid = true;
+            for &l in &clause {
+                if l == 0 {
+                    valid = false;
+                    break;
+                }
+                let v = (l.unsigned_abs() - 1) as usize;
+                neg_buf.push(Lit::from_signed(v, l < 0));
+            }
+            if !valid {
+                continue;
+            }
+            // Fast unit-propagation-only conflict check (avoids full CDCL search on implied clauses).
+            if !solver.enter_level1_assumptions(&neg_buf) {
+                continue;
+            }
+            solver.backtrack(0);
+            if matches!(solver.solve(&neg_buf), SolveResult::Sat) {
+                let pos: Vec<Lit> = clause
+                    .iter()
+                    .map(|&l| Lit::from_signed((l.unsigned_abs() - 1) as usize, l > 0))
+                    .collect();
+                solver.add_clause(pos);
+                kept.push(clause);
+            }
+        }
+        kept
     }
 }
 
@@ -840,5 +1169,24 @@ mod tests {
         assert!(forced.contains(&(a, true)));
         assert!(forced.contains(&(b, true)));
         assert!(!forced.iter().any(|&(v, _)| v == c));
+    }
+
+    #[test]
+    fn test_unit_propagate_above_root_omits_level0_units() {
+        let mut s = SatSolver::new();
+        let a = s.new_var();
+        let b = s.new_var();
+        let c = s.new_var();
+        let d = s.new_var();
+        s.add_clause(vec![Lit::pos(a)]);
+        s.add_clause(vec![Lit::neg(a), Lit::pos(b)]);
+        s.add_clause(vec![Lit::neg(c), Lit::pos(d)]);
+        assert_eq!(s.unit_propagate_above_root(&[]), Ok(vec![]));
+        assert_eq!(s.unit_propagate_above_root(&[Lit::pos(a)]), Ok(vec![]));
+        assert_eq!(s.unit_propagate_above_root(&[Lit::neg(a)]), Err(()));
+        assert_eq!(
+            s.unit_propagate_above_root(&[Lit::pos(a), Lit::pos(c)]),
+            Ok(vec![(c, true), (d, true)])
+        );
     }
 }

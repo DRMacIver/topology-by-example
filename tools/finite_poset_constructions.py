@@ -158,6 +158,12 @@ def reverse_inclusion(masks: Iterable[int]) -> Order:
 
 
 def is_rigid(order: Order) -> bool:
+    try:
+        from topology_by_example._query import poset_is_rigid as _native_is_rigid
+    except ImportError:
+        _native_is_rigid = None
+    if _native_is_rigid is not None:
+        return bool(_native_is_rigid(len(order), order, upper_sets(order)))
     identity = tuple(range(len(order)))
     return all(g == identity for g in automorphisms(order, upper_sets(order)))
 
@@ -958,6 +964,22 @@ def integral_homology(simplices: set[int]) -> Homology:
     A diagonal form of a boundary matrix presents its cokernel as the direct sum of
     the cyclic groups of the diagonal entries, so no divisibility is needed.
     """
+    if simplices:
+        try:
+            from topology_by_example import _query
+            fn = getattr(_query, "simplices_reduced_homology", None)
+        except ImportError:
+            fn = None
+        if fn is not None and max(simplices).bit_length() <= 128:
+            res = fn(list(simplices))
+            if res is not None:
+                reduced = res[1:]
+                groups = []
+                for deg, (r, tors) in enumerate(reduced):
+                    b = int(r) + (1 if deg == 0 else 0)
+                    t = tuple(sorted(q for d in tors for q in _primary(int(d))))
+                    groups.append((b, t))
+                return _trim(groups)
     dimension = max(s.bit_count() for s in simplices) - 1
     chains = [sorted(s for s in simplices if s.bit_count() == d + 1) for d in range(dimension + 1)]
     ranks, torsion = [0], []

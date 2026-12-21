@@ -451,6 +451,12 @@ def ups_of(downs: Order) -> Order:
 def dismantle(downs: Order) -> tuple[list[tuple[int, int]], int]:
     """Remove beat points in label order until none is left; the steps `(x, y)` name the
     greatest point below (`y < x`) or the least point above (`y > x`) the removed point."""
+    try:
+        from topology_by_example._query import poset_dismantle as _native_dismantle
+    except ImportError:
+        _native_dismantle = None
+    if _native_dismantle is not None and len(downs) > 0:
+        return _native_dismantle(len(downs), downs)
     ups = ups_of(downs)
     s = (1 << len(downs)) - 1
     steps = []
@@ -580,6 +586,12 @@ def isomorphism(a: Order, b: Order) -> list[int] | None:
 
 def euler(downs: Order) -> int:
     """The Euler characteristic of the order complex (alternating count of chains)."""
+    try:
+        from topology_by_example._query import poset_euler as _native_euler
+    except ImportError:
+        _native_euler = None
+    if _native_euler is not None and downs:
+        return _native_euler(len(downs), downs)
     n = len(downs)
     # chains[k][x]: number of chains with k + 1 points whose top is x
     total = 0

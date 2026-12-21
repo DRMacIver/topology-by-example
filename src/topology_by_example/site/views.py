@@ -82,7 +82,7 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
         answers=[[positive, [[_problem_link(other), negative, equivalent, [list(step) for step in steps]]
                              for other, negative, equivalent, steps in targets]]
                  for positive, targets in site.catalogue_consequences(p.id, root)],
-        lean_html=site.catalogue_lean_html(p, root),
+        lean_html=site.catalogue_lean_code(p, root),
         prompt=site.catalogue_prompt(p),
     )
     if p.solution is not None and p.is_merged:
@@ -90,6 +90,28 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
         view["direct"] = _problem_link(cat.by_id[p.merged_into])
         view["survivor_sides_text"] = "; ".join(SIDE_LABELS.get(s, s) for s in p.survivor_sides)
     return view
+
+
+class LeanCode:
+    """Lazy Lean syntax-highlighted code for a view: Jinja calls :meth:`__html__`, while the
+    native renderer highlights directly in Rust and vouches its HTML scan region."""
+
+    __slots__ = ("site", "code", "root", "namespace", "opens", "self_href")
+
+    def __init__(self, site: Site, code: str, root: str, namespace: str,
+                 opens: tuple[str, ...], self_href: str | None = None) -> None:
+        self.site = site
+        self.code = code
+        self.root = root
+        self.namespace = namespace
+        self.opens = opens
+        self.self_href = self_href
+
+    def __html__(self) -> str:
+        return str(self.site.lean_code(self.code, self.root, self.namespace, self.opens, self.self_href))
+
+    def __bool__(self) -> bool:
+        return bool(self.code)
 
 
 class Pieces:
@@ -437,16 +459,74 @@ _SLOTS: tuple[Any, ...] = (
 def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
     """The side conditions of the last step of a derived value, as items (:func:`_conditions`):
     an item is the same wherever what it is made from is, so each is made once."""
-    held = site.__dict__.get("_view_conditions")
+    cell = site.cell[(sid, pid)]
+    d = cell.derivation
+    if d is None or d.asserted:
+        return ""
+    sd = site.__dict__
+    no_conds = sd.get("_view_no_cond_thms")
+    if no_conds is None:
+        no_conds = sd["_view_no_cond_thms"] = {
+            tid for tid, th in site.full.theorems.items()
+            if not th.conditions and (th.kind != "transfer" or th.forward_lean is None)
+        }
+    tid = d.theorem
+    if tid in no_conds:
+        return ""
+    thm_cache = sd.get("_view_cond_thm")
+    if thm_cache is None:
+        thm_cache = sd["_view_cond_thm"] = {}
+    thm_key = (sid, tid, root)
+    hit = thm_cache.get(thm_key)
+    if hit is not None:
+        return hit
+    full = site.full
+    t = full.theorems[tid]
+    if t.kind != "transfer" or t.forward_lean is None:
+        t_conds = t.conditions
+        if not t_conds:
+            thm_cache[thm_key] = ""
+            return ""
+    else:
+        t_conds = site._step_theorem_conditions(cell)
+        if not t_conds:
+            return ""
+    held = sd.get("_view_conditions")
     if held is None:
-        held = site.__dict__["_view_conditions"] = {}
+        held = sd["_view_conditions"] = {}
+    how_cache = sd.get("_view_cond_how")
+    if how_cache is None:
+        how_cache = sd["_view_cond_how"] = {}
+    sp = full.spaces[sid]
+    drafts = bool(site.drafts)
     out = []
-    for key, make in _conditions(site, site.cell[(sid, pid)], root, bool(site.drafts)):
+    seen_sc: set[tuple[str, str]] | None = set() if len(t_conds) > 1 else None
+    for role, cid in t_conds:
+        subj = sid if role in (None, "result") else sp.args[int(role[3:]) - 1]
+        if seen_sc is not None:
+            pair = (subj, cid)
+            if pair in seen_sc:
+                continue
+            seen_sc.add(pair)
+        info = how_cache.get((subj, cid))
+        if info is None:
+            how = ("proved directly" if cid in full.spaces[subj].conditions
+                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
+            status = site.condition_status(subj, cid) if drafts else "lean"
+            info = how_cache[(subj, cid)] = (how, status)
+        else:
+            how, status = info
+        key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
         item = held.get(key)
         if item is None:
-            item = held[key] = make()
+            who = "this space" if subj == sid else site.arg_subject_link(subj, root)
+            item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
+                                f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
         out.append(item)
-    return "".join(out)
+    res = out[0] if len(out) == 1 else "".join(out)
+    if thm_cache is not None:
+        thm_cache[thm_key] = res
+    return res
 
 
 class _CellHost:
@@ -458,6 +538,11 @@ class _CellHost:
 
     def supply(self, kind: int, a: str, b: str, flag: bool, root: str) -> str:
         return str(_SLOTS[kind](self.site, a, b, flag, root))
+
+    def supply_batch(self, items: list[tuple[int, str, str, bool]], root: str) -> list[str]:
+        site = self.site
+        slots = _SLOTS
+        return [str(slots[kind](site, a, b, flag, root)) for kind, a, b, flag in items]
 
     def reason(self, sid: str, pid: str) -> tuple[str, str]:
         """Why a derived value holds: inside a sentence, and with a capital."""
@@ -759,18 +844,28 @@ class _SpaceCells:
         if lean:
             lean = f" {lean}"
         if d.family:
+            cache = site.__dict__.get("_view_family_how")
+            if cache is None:
+                cache = site.__dict__["_view_family_how"] = {}
+            key = (d.family, root, lean)
+            hit = cache.get(key)
+            if hit is not None:
+                return hit
             fv = site.family_of_value(d.family)
             when = f" when {site.when_html(fv.family, fv.when)}" if fv.when else ""
             target = site.href("family", fv.family, site.family_value_anchor(fv.id))
-            return (f'      <p class="how">Proved for every space of the family{when}: '
-                    f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
+            out = (f'      <p class="how">Proved for every space of the family{when}: '
+                   f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
+            cache[key] = out
+            return out
         return f'      <p class="how">{escape(site.how_word(cell))} for this space.{lean}</p>\n'
 
     def _recorded(self, v: Any) -> str:
         """The recorded proof of a value, with its references."""
         site, root = self.site, self.root
-        return (f'      <div class="prose">{site.body(v.body, v.path, root, shift=3 if self.member else 2)}</div>\n'
-                f'      {_proof_references(site, v, root)}\n')
+        body = site.body(v.body, v.path, root, shift=3 if self.member else 2) if v.body.strip() else ""
+        refs = _proof_references(site, v, root)
+        return f'      <div class="prose">{body}</div>\n      {refs}\n'
 
     def own(self, table: Any) -> list[tuple[int, str | None, str | None]]:
         """What the native cell table does not make of the sections of the space's proofs: for
@@ -1155,11 +1250,19 @@ def property_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         "main": bool(p.main),
     }
     if p.main:
+        from .build import EXAMPLES_MAX
+
+        table = cell_table(site)
         examples = []
         for value in (True, False):
-            xs, total = site.property_examples(rid, value)
+            if table is not None:
+                sids, total = table.property_examples(rid, value, EXAMPLES_MAX)
+                spaces_html = [link("space", sid, root) for sid in sids]
+            else:
+                xs, total = site.property_examples(rid, value)
+                spaces_html = [link("space", x.space, root) for x in xs]
             examples.append({"predicate": site.predicate(rid, value, form="plural"), "total": total,
-                             "spaces": [link("space", x.space, root) for x in xs], "more": total - len(xs)})
+                             "spaces": spaces_html, "more": total - len(spaces_html)})
         view["examples"] = examples
     ts = site.theorems_for_property(rid)
     view["theorems"] = None

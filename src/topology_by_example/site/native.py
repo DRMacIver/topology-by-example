@@ -35,7 +35,7 @@ from .. import _query
 from .check import PageScan, _UNESCAPE_ATTR, native_page
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
 from .render import SiteError, lint_tex
-from .views import Pieces
+from .views import LeanCode, Pieces
 
 if TYPE_CHECKING:
     from .build import Site
@@ -96,6 +96,16 @@ class _Host:
     def unescape_attr(s: str) -> str:
         return _UNESCAPE_ATTR(s)
 
+    def content_body(self, text: str, path: str, root: str, shift: int = 0) -> tuple[str, list[tuple[str, str]]]:
+        with HOST_LOCK:
+            ex = self.site.exclusions.links
+            before = len(ex)
+            html = str(self.site.body(text, Path(path), root, shift=shift))
+            added = list(ex[before:])
+            if len(ex) > before:
+                del ex[before:]
+            return html, added
+
 
 def lean_proofs(site: Site) -> list[list[str | None]]:
     """Each module's declarations' proofs, before :meth:`.Module.release_proofs` drops them."""
@@ -127,8 +137,28 @@ def lean_data(site: Site) -> str:
         })
     source_rel = {}
     if not cfg.source_base_url:
+        out_str = str(site.out)
+        root_dir = site.repo_root
+        dir_rel: dict[str, str] = {}
         for m in site.lean_modules:
-            source_rel[m.path] = Path(os.path.relpath(site.repo_root / m.path, site.out)).as_posix()
+            p = m.path
+            slash = p.rfind("/")
+            parent = p[:slash] if slash >= 0 else ""
+            base = p[slash + 1:] if slash >= 0 else p
+            rel_parent = dir_rel.get(parent)
+            if rel_parent is None:
+                rel_parent = Path(os.path.relpath(root_dir / parent if parent else root_dir, out_str)).as_posix()
+                dir_rel[parent] = rel_parent
+            source_rel[p] = base if rel_parent == "." else f"{rel_parent}/{base}"
+    title_plain = {}
+    for m in site.lean_modules:
+        t = m.title
+        if t not in title_plain:
+            title_plain[t] = (
+                t.strip()
+                if ("$" not in t and "`" not in t and "*" not in t and "_" not in t and "\t" not in t and "  " not in t)
+                else site.lean_doc_plain(t)
+            )
     data = {
         "title": cfg.title,
         "source_base_url": cfg.source_base_url or None,
@@ -147,18 +177,21 @@ def lean_data(site: Site) -> str:
         "mathlib_decls": mathlib,
         "uses": [[[page, anchor], [[_text(label), href] for label, href in uses]]
                  for (page, anchor), uses in site.decl_uses.items()],
-        "title_plain": {m.title: site.lean_doc_plain(m.title) for m in site.lean_modules},
+        "title_plain": title_plain,
         "modules": modules,
     }
-    return json.dumps(data)
+    dumped = _query.json_dumps(data, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    return dumped if dumped is not None else json.dumps(data)
 
 
-def lean_pages(site: Site, proofs: list[list[str | None]]) -> Any:
+def lean_pages(site: Site, proofs: list[list[str | None]] | bool) -> Any:
     """The native renderer's copy of what the Lean module pages read (``_query.LeanPages``)."""
     def heading(m: Any, d: Any) -> str:
         return str(site.decl_heading(m, d, ROOT_SENTINEL))
 
-    return _query.LeanPages(lean_data(site), site.lean_modules, proofs, site.lean_decl_hrefs, heading)
+    return _query.LeanPages(
+        lean_data(site), site.lean_modules, None if proofs is True else proofs, site._native_decls_arg(), heading
+    )
 
 
 def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dict[str, PageScan | None]]:
@@ -175,7 +208,8 @@ def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dic
 
     def run() -> None:
         try:
-            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS)
+            compact = getattr(site, "_compact_links_mode", 0)
+            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact)
         except BaseException as e:  # raised again by ``finish``, in the thread that waits
             result["error"] = e
 
@@ -194,6 +228,734 @@ def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dic
 def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageScan | None]:
     """Render, write (below ``out``) and scan every Lean module page (:func:`start_lean_pages`)."""
     return start_lean_pages(site, out, resources)()
+
+
+def catalogue_pages(site: Site) -> Any:
+    """The native renderer's copy of what the catalogue problem pages read (``_query.CataloguePages``)."""
+    from markupsafe import escape as html_escape
+
+    from ..open_problems import (
+        PROVENANCE_LABELS,
+        SIDE_LABELS,
+        STATE_LABELS,
+        TIER_DESCRIPTIONS,
+        TYPE_SLUGS,
+        extract_lean_declaration_source,
+    )
+    from ..scoring import POINTS_PER_BIT
+    from .build import NATIVE_HIGHLIGHT, _is_url, mathjax_config
+    from .render import _NOTATION_OPS, _NOTATION_SINGLE, _NOTATION_WORDS, _SUB, _SUP, notation_html, notation_text
+
+    cat = site.catalogue
+    assert cat is not None
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+
+    sources_map: dict[str, dict[str, Any]] = {}
+    for p in cat.problems:
+        sid = p.source_id
+        if sid in sources_map:
+            continue
+        cit = cat.source_citation(sid)
+        base_plain = cit.formatted("")
+        if site.bib_entry(sid) is not None:
+            bib_href = f"../bibliography.html#bib-{sid}"
+            head_html = f'<a href="../bibliography.html#bib-{html_escape(sid)}">{notation_html(base_plain, p.id)}</a>'
+        else:
+            bib_href = None
+            head_html = str(notation_html(base_plain, p.id))
+        sources_map[sid] = {"base_plain": base_plain, "head_html": head_html, "bib_href": bib_href}
+
+    head = json.dumps({
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "notation": {"words": _NOTATION_WORDS, "ops": _NOTATION_OPS, "single": "".join(sorted(_NOTATION_SINGLE))},
+        "scripts": {"sub": _SUB, "sup": _SUP},
+        "points_per_bit": POINTS_PER_BIT,
+        "tier_descriptions": TIER_DESCRIPTIONS,
+        "side_labels": SIDE_LABELS,
+        "state_labels": STATE_LABELS,
+        "type_slugs": TYPE_SLUGS,
+        "provenance_labels": PROVENANCE_LABELS,
+        "sources": sources_map,
+    })
+
+    bonuses_by_id: dict[str, list[Any]] = {}
+    for b in cat.bonuses:
+        for pid in b.problem_ids:
+            bonuses_by_id.setdefault(pid, []).append(b)
+
+    consequences_by_id: dict[str, list[Any]] = {}
+    if site.answer_paths:
+        seen_pids: set[str] = set()
+        for seed in site.answer_paths:
+            pid = seed.lstrip("~")
+            if pid in seen_pids or pid not in cat.by_id:
+                continue
+            seen_pids.add(pid)
+            p = cat.by_id[pid]
+            root = "../" * p.page_path.count("/")
+            groups = site.catalogue_consequences(pid, root)
+            if groups:
+                consequences_by_id[pid] = [
+                    (positive, [(other.id, negative, equivalent, steps) for other, negative, equivalent, steps in targets])
+                    for positive, targets in groups
+                ]
+
+    lean_lib = getattr(site.lean_decl, "_lib", None)
+    module_pages = [m.page for m in site.lean_decl._modules] if lean_lib is not None else None
+
+    def lean_decl_lookup(lean_name: str, root: str):
+        target = site.lean_decl.get(lean_name)
+        if target is None:
+            return None
+        m, d = target
+        return (d.statement + (d.proof or ""), d.namespace, list(d.opens), root + m.page + "#" + fragment(d.anchor))
+
+    def sol_href_lookup(sol: Any, root: str):
+        return site.catalogue_solution_lean_href(sol, root)
+
+    def fallback_lean_src(entry: Any) -> str:
+        return extract_lean_declaration_source(entry, site.repo_root)
+
+    hl = site._native_highlighter if (NATIVE_HIGHLIGHT and site.lean_dir is not None) else None
+    return _query.CataloguePages(
+        head,
+        cat.problems,
+        bonuses_by_id,
+        consequences_by_id,
+        lean_lib,
+        module_pages,
+        lean_decl_lookup,
+        sol_href_lookup,
+        fallback_lean_src,
+        notation_text,
+        hl,
+    )
+
+
+def _native_content_url(site: Site) -> dict[str, str | None]:
+    """Cached content-relative path -> output page URL (or ``None`` if excluded), shared by
+    :func:`theorem_pages` and :func:`space_pages`."""
+    cached = site.__dict__.get("_native_content_url")
+    if cached is not None:
+        return cached
+    from .build import KIND_DIRS, KIND_INDEX_PAGES
+
+    c = site.c
+    content_url: dict[str, str | None] = {
+        f"{KIND_DIRS[k]}/index.md": page for k, page in KIND_INDEX_PAGES.items()
+    }
+    for kind, table_name in (
+        ("property", "properties"),
+        ("operator", "operators"),
+        ("axiom", "axioms"),
+        ("slice", "slices"),
+        ("problem", "open_problems"),
+        ("glossary", "glossary"),
+    ):
+        kdir = KIND_DIRS[kind]
+        listed = getattr(c, table_name)
+        for rid in listed:
+            content_url[f"{kdir}/{rid}.md"] = site.href(kind, rid)
+        for rid in getattr(site.all, table_name):
+            if rid not in listed:
+                content_url[f"{kdir}/{rid}.md"] = None
+    for tid in c.theorems:
+        content_url[f"theorems/{tid}.md"] = f"theorems/{tid}.html"
+    for tid in site.all.theorems:
+        if tid not in c.theorems:
+            content_url[f"theorems/{tid}.md"] = None
+    for fid, f in c.families.items():
+        content_url[f"families/{fid}/index.md"] = site.href("family", fid)
+        for vid in f.values:
+            content_url[f"families/{fid}/values/{vid}.md"] = site.href("family", fid, site.family_value_anchor(vid))
+        for rid in f.results:
+            content_url[f"families/{fid}/results/{rid}.md"] = site.href("family", fid, site.result_anchor(rid))
+    for sid, sp in c.spaces.items():
+        content_url[f"spaces/{sid}/index.md"] = site.href("space", sid)
+        for pid in sp.values:
+            content_url[f"spaces/{sid}/{pid}.md"] = site.href("space", sid, f"p-{pid}")
+        for rid in sp.results:
+            content_url[f"spaces/{sid}/results/{rid}.md"] = site.href("space", sid, site.result_anchor(rid))
+    for sid, sp in site.all.spaces.items():
+        if sid not in c.spaces:
+            content_url[f"spaces/{sid}/index.md"] = None
+            for pid in sp.values:
+                content_url[f"spaces/{sid}/{pid}.md"] = None
+            for rid in sp.results:
+                content_url[f"spaces/{sid}/results/{rid}.md"] = None
+        else:
+            listed_sp = c.spaces[sid]
+            for pid in sp.values:
+                if pid not in listed_sp.values:
+                    content_url[f"spaces/{sid}/{pid}.md"] = None
+            for rid in sp.results:
+                if rid not in listed_sp.results:
+                    content_url[f"spaces/{sid}/results/{rid}.md"] = None
+    site.__dict__["_native_content_url"] = content_url
+    return content_url
+
+
+def theorem_pages(site: Site) -> Any:
+    """The native renderer's copy of what the theorem pages read (``_query.TheoremPages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import _is_url, _variables, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    def words_for(kind: str, rid: str, link_root: str | None) -> dict[str, Any]:
+        item = site._item(kind, rid, True)
+        forms = item[0]
+        fmt = lambda text: str(site._form_html(item, text, link_root))  # noqa: E731
+        return {
+            "adjective": "" if forms.adjective is None else fmt(forms.adjective),
+            "copular": [forms.copular_for(False), forms.copular_for(True)],
+            "verb": [
+                [fmt(forms.verb(False, False)), fmt(forms.verb(False, True))],
+                [fmt(forms.verb(True, False)), fmt(forms.verb(True, True))],
+            ],
+            "negative": [
+                " not " in f" {forms.verb(False, False)} ",
+                " not " in f" {forms.verb(False, True)} ",
+            ],
+        }
+
+    axiom_keys = set(c.axioms)
+    for t in c.theorems.values():
+        axiom_keys.update(t.axioms)
+    axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
+
+    operators_map = {
+        oid: {
+            "link_html": str(site.link("operator", oid, root)),
+            "arity": op.arity,
+            "formula_html": str(site.operator_formula(oid, _variables(op.arity))),
+        }
+        for oid, op in c.operators.items()
+    }
+    prop_ids = list(c.properties)
+    for pid in site.full.properties:
+        if pid not in c.properties:
+            prop_ids.append(pid)
+    properties_list = [
+        {
+            "id": pid,
+            "link_html": str(site.link("property", pid, root)) if pid in c.properties else "",
+            "words_linked": words_for("property", pid, root),
+            "words_plain": words_for("property", pid, None),
+        }
+        for pid in prop_ids
+    ]
+    conditions_list = [
+        {"id": cid, "words": words_for("condition", cid, None)}
+        for cid in site.full.conditions
+    ]
+    slices_map = {sid: str(site.link("slice", sid, root)) for sid in c.slices}
+    statuses = {t.status for t in c.theorems.values()}
+    draft_map = {st: str(site.draft_html(st)) for st in statuses}
+
+    content_url = _native_content_url(site)
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "axioms": axioms_map,
+        "operators": operators_map,
+        "properties": properties_list,
+        "conditions": conditions_list,
+        "slices": slices_map,
+        "draft_html": draft_map,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    cells = views.cell_table(site)
+    examples = views.example_table(site)
+    listed_ops = {o for o in c.operators if site.listed("operator", o)}
+
+    see_lean_hrefs: dict[str, str] = {}
+    title_overrides: dict[str, str] = {}
+    statement_overrides: dict[str, str] = {}
+    consequences_by_id: dict[str, str] = {}
+    references_by_id: dict[str, list[str]] = {}
+    lean_links_get = site.lean_links.get
+    for tid, t in c.theorems.items():
+        loc = lean_links_get(("theorem", tid))
+        if loc is not None:
+            page, anchor = loc
+            see_lean_hrefs[tid] = root + page + (f"#{fragment(anchor)}" if anchor else "")
+        tname = t.name
+        if "$" in tname or "*" in tname or "_" in tname:
+            title_overrides[tid] = site.plain("theorem", tid)
+        tkind = t.kind
+        if tkind == "characterisation":
+            statement_overrides[tid] = str(site.statement_html(t, root))
+            ch = site.characterisation_consequences(tid, root)
+            if ch:
+                consequences_by_id[tid] = str(ch)
+        elif tkind == "transfer" and t.forward_lean is not None and t.conditions:
+            statement_overrides[tid] = str(site.statement_html(t, root))
+        if t.references or getattr(t, "sources", ()) or getattr(t, "cross_ids", None):
+            refs = site.references(t)
+            if refs:
+                references_by_id[tid] = [str(site.reference_html(r, root)) for r in refs]
+
+    impossible_by_id: dict[str, list[tuple[str, list[str]]]] = {}
+    axiom_fn = site.axiom_literal_html
+    for tid, groups in site._theorem_impossible_index.items():
+        if tid not in c.theorems:
+            continue
+        out_groups: list[tuple[str, list[str]]] = []
+        for sid, xs in groups:
+            study = site.studies[sid]
+            entries: list[str] = []
+            for x in xs:
+                phrase = site.combination_phrase(x.literals, initial=False)
+                if x.entry.axioms:
+                    head_s = f'{phrase}, assuming {" and ".join(str(axiom_fn(a, root)) for a in x.entry.axioms)}'
+                else:
+                    target = html_escape(root) + html_escape(site.href("slice", sid, f"x-{sid}-{x.key}"))
+                    head_s = f'<a href="{target}">{phrase}</a>'
+                together = ""
+                if len(x.theorems) > 1:
+                    others = ", ".join(str(site.theorem_ref(u, root, lean=False)) for u in x.theorems if u != tid)
+                    together = f" (together with {others})"
+                entries.append(
+                    f"{head_s}{together}. That rules out {2 ** (study.n - len(x.literals))} of the "
+                    f"{study.total} combinations of its properties."
+                )
+            out_groups.append((str(site.link("slice", sid, root)), entries))
+        if out_groups:
+            impossible_by_id[tid] = out_groups
+
+    cited_by_id: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {}
+
+    def _esc_str(s: Any) -> str:
+        if isinstance(s, Markup):
+            return str(s)
+        if "&" not in s and "<" not in s and ">" not in s and '"' not in s and "'" not in s:
+            return s
+        return str(html_escape(s))
+    for (kind, tid), _places in site._citations.items():
+        if kind != "theorem" or tid not in c.theorems:
+            continue
+        derived_hrefs = (
+            views._derived_cited(site, cells, tid)
+            if cells is not None
+            else site.theorem_uses(tid)["derived_hrefs"]
+        )
+        groups = [
+            (views._CITED_HEADINGS[g], [(_esc_str(x.href), _esc_str(x.label)) for x in xs])
+            for g, xs in site.citations("theorem", tid, skip=derived_hrefs)
+        ]
+        if groups:
+            cited_by_id[tid] = groups
+
+    return _query.TheoremPages(
+        head,
+        list(c.theorems.values()),
+        str(site.full.root),
+        listed_ops,
+        see_lean_hrefs,
+        title_overrides,
+        statement_overrides,
+        consequences_by_id,
+        impossible_by_id,
+        cited_by_id,
+        references_by_id,
+        cells,
+        examples,
+    )
+
+
+def space_pages(site: Site) -> Any:
+    """Prepare the native Rust renderer for all standalone space pages (``_query.SpacePages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import SIMILAR_MAX, SIMILAR_MAX_DIFF, _is_url, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    standalone = [sp for sp in c.spaces.values() if sp.family is None]
+    standalone_ids = [sp.id for sp in standalone]
+
+    cells = views.cell_table(site)
+    examples = views.example_table(site)
+    assert cells is not None, "SpacePages requires native CellTable"
+
+    general = views.macros(site, "_macros.html", root)
+    legend_html = str(views._legend(site, general, False, 2, root))
+
+    axiom_keys = set(c.axioms)
+    for sp in standalone:
+        axiom_keys.update(site.space_requirements(sp.id))
+        for r in sp.results.values():
+            axiom_keys.update(r.axioms)
+    axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
+
+    content_url = _native_content_url(site)
+
+    # Pre-build deduplicated cardinal rows & tails
+    ct = site.cardinals
+    cardinal_rows: list[str] = []
+    cardinal_row_map: dict[Any, int] = {}
+    default_cardinal_tail = ""
+    if ct is not None:
+        card_macros = None
+        for sp in standalone:
+            sid = sp.id
+            if not (ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)):
+                default_cardinal_tail = str(
+                    views._held(
+                        site,
+                        ("cardinal-tail", root),
+                        lambda sid=sid: views.macros(site, "_cardinal_macros.html", root).values_tail(sid, False, "", None),
+                    )
+                )
+                break
+
+    # Precompute special _how HTML only for the ~145 independent/case cells
+    special_by_space: dict[str, dict[str, str]] = {}
+    cell_map = site.cell
+    last_sc_sid: str | None = None
+    last_sc: Any = None
+    for sid, pid in cells.special_how_cells(standalone_ids):
+        sp = c.spaces[sid]
+        if sid != last_sc_sid:
+            last_sc_sid = sid
+            last_sc = views._SpaceCells(site, sid, root)
+        how = last_sc._how(cell_map[(sid, pid)], sp.values.get(pid))
+        if how is not None:
+            special_by_space.setdefault(sid, {})[pid] = how
+
+    # Map "sid/pid" -> "../lean/...#..." for value Lean links
+    value_lean_hrefs = {
+        rid: root + page + (f"#{fragment(anchor)}" if anchor else "")
+        for (kind, rid), (page, anchor) in site.lean_links.items()
+        if kind == "value"
+    }
+
+    ex_holder = site.__dict__.get("_example_table")[1] if examples is not None else None
+    ex_places: dict[str, dict[int, int]] = {}
+
+    def _html_s(x: Any) -> str:
+        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+
+    link, inline, draft = site.link, site.renderer.inline, site.draft_html
+    space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
+    slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
+    lean_links_get = site.lean_links.get
+    diff_html = site.difference_html
+    site_plain = site.plain
+    site_name = site.name
+    site_reqs = site.space_requirements
+    site_chars = site.characterisations_of
+    site_uses = site.space_uses
+    site_see_lean = site.see_lean
+    site_refs = site.references
+    site_ref_html = site.reference_html
+    proof_refs = views._proof_references
+    similar_map = (
+        cells.similar_spaces_batch(
+            [(sid, sp.family) for sid, sp in c.spaces.items()],
+            SIMILAR_MAX_DIFF,
+            SIMILAR_MAX,
+        )
+        if hasattr(cells, "similar_spaces_batch")
+        else None
+    )
+    if ct is not None:
+        ct_unfloored = ct.unfloored
+        ct_used = ct.used
+        ct_profiles = ct.profiles
+        ct_ch = ct.ch
+        ct_ch_spaces = {s for s, _ in ct_ch}
+        ct_witness = ct.witness
+        ct_witness_spaces = {s for s, _ in ct_witness}
+        ct_relative = ct.relative
+        ct_finite = ct.finite
+        ct_questions = ct.questions
+        card_tails = views._CARDINAL_TAILS
+        card_rows_fast = views.CARDINAL_ROWS
+        card_profile_rids: dict[Any, list[int]] = {}
+    space_meta: list[tuple[Any, ...]] = []
+    for sp in standalone:
+        sid = sp.id
+        title_text = site_plain("space", sid)
+        name_html = _html_s(site_name("space", sid))
+        aliases_html = [_html_s(inline(x, sid)) for x in site.shown_aliases(sp.name, sp.aliases)] if sp.aliases else []
+        construction_html = (
+            _html_s(site.construction_html(sp.operator, sp.args, root, initial=True))
+            if sp.operator
+            else None
+        )
+        requirements = list(site_reqs(sid))
+        sp_lean = lean_links_get(("space", sid))
+        if sp_lean is not None:
+            sp_page, sp_anchor = sp_lean
+            sp_href = root + sp_page + (f"#{fragment(sp_anchor)}" if sp_anchor else "")
+            see_lean_html = f'<a class="see-lean" href="{html_escape(sp_href)}">See it in Lean</a>'
+        else:
+            see_lean_html = None
+
+        card_tuple: tuple[bool, list[int], str | None] | None = None
+        if ct is not None:
+            raw = ct_unfloored.get(sid)
+            t1 = (sid, "t1") in ct_used
+            has_ch = sid in ct_ch_spaces
+            has_wit = sid in ct_witness_spaces
+            prof = ct_profiles[sid]
+            rids: list[int] | None = None
+            if not has_ch and not has_wit:
+                pkey = (id(prof), id(raw) if raw is not None else 0, t1)
+                rids = card_profile_rids.get(pkey)
+            else:
+                pkey = None
+            if rids is None:
+                raw_vals = raw.values if raw is not None else None
+                has_raw = raw is not None
+                rids = []
+                for k, value in prof.values.items():
+                    key = (
+                        k,
+                        value,
+                        has_raw,
+                        raw_vals[k] if has_raw else None,
+                        has_ch and (sid, k) in ct_ch,
+                        has_wit and (sid, k) in ct_witness,
+                        bool(value.domain) and t1,
+                    )
+                    idx = cardinal_row_map.get(key)
+                    if idx is None:
+                        idx = len(cardinal_rows)
+                        cardinal_row_map[key] = idx
+                        if card_rows_fast:
+                            cardinal_rows.append(views._cardinal_row(site, sid, "", k, value, raw, root))
+                        else:
+                            if card_macros is None:
+                                card_macros = views.macros(site, "_cardinal_macros.html", root)
+                            cardinal_rows.append(str(card_macros.value_row(sid, "", k, value, raw)))
+                    rids.append(idx)
+                if pkey is not None:
+                    card_profile_rids[pkey] = rids
+            if card_rows_fast and not (
+                ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
+            ):
+                tail_override = None
+            else:
+                if card_macros is None:
+                    card_macros = views.macros(site, "_cardinal_macros.html", root)
+                tail_override = str(card_macros.values_tail(sid, False, "", raw))
+            card_tuple = (raw is not None, rids, tail_override)
+
+        chars_html = [
+            f'{sentence} ({link("theorem", tid, root, text="theorem")}'
+            + (f'; {site_see_lean("theorem", tid, root)}' if lean_links_get(("theorem", tid)) is not None else "")
+            + ")"
+            for tid, sentence in site_chars(sid, root)
+        ]
+
+        results_meta: list[tuple[Any, ...]] = []
+        if sp.results:
+            for r in sp.results.values():
+                r_sl = str(site_see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
+                cits = site.citations("result", r.key)
+                used_html = str(general.used_in(cits, sid)) if cits else ""
+                results_meta.append((
+                    site.result_anchor(r.id),
+                    _html_s(site.result_name(r)),
+                    _html_s(draft(r.status)),
+                    list(r.axioms),
+                    r_sl,
+                    used_html,
+                    proof_refs(site, r, root),
+                ))
+
+        value_refs: dict[str, str] | None = None
+        for pid, v in sp.values.items():
+            if v.references or getattr(v, "sources", ()) or getattr(v, "cross_ids", None):
+                pr = proof_refs(site, v, root)
+                if pr:
+                    if value_refs is None:
+                        value_refs = {}
+                    value_refs[pid] = pr
+
+        uses = site_uses(sid)
+        uses_tuple: tuple[list[str], list[str], list[tuple[str, int, str, str, list[int]]]] | None = None
+        if uses["slices"] or uses["built"] or uses["examples"]:
+            u_slices = [slice_links[s] for s in uses["slices"]]
+            u_built = [space_links[b] for b in uses["built"]]
+            u_examples: list[tuple[str, int, str, str, list[int]]] = []
+            for x, os_list in uses["examples"]:
+                place = ex_places.get(x)
+                if place is None:
+                    place = ex_places[x] = ex_holder.place(x)
+                u_examples.append((
+                    _html_s(site.combine_words(x)["part"]),
+                    len(os_list),
+                    slice_links[x],
+                    x,
+                    [place[id(o)] for o in os_list],
+                ))
+            uses_tuple = (u_slices, u_built, u_examples)
+
+        sim_entries = similar_map.get(sid, ()) if similar_map is not None else site.similar_spaces(sid)
+        similar_html = [
+            f'{space_links[o]}: {diff_html(diff, root)}'
+            for o, diff in sim_entries
+        ]
+        if sp.references or getattr(sp, "sources", ()) or getattr(sp, "cross_ids", None):
+            references_html = [str(site_ref_html(r, root)) for r in site_refs(sp)]
+        else:
+            references_html = []
+
+        space_meta.append((
+            title_text,
+            name_html,
+            aliases_html,
+            construction_html,
+            requirements,
+            see_lean_html,
+            card_tuple,
+            chars_html,
+            results_meta,
+            special_by_space.get(sid),
+            value_refs,
+            uses_tuple,
+            similar_html,
+            references_html,
+        ))
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "legend_html": legend_html,
+        "default_cardinal_tail": default_cardinal_tail,
+        "axioms": axioms_map,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    return _query.SpacePages(
+        head,
+        standalone,
+        space_meta,
+        cardinal_rows,
+        value_lean_hrefs,
+        str(site.full.root),
+        cells,
+        examples,
+    )
+
+
+def start_native_pages(site: Site, out: Path, resources: bool, *,
+                       include_lean: bool, include_catalogue: bool,
+                       include_theorems: bool = False,
+                       include_spaces: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
+    """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
+    pages, open-problem catalogue pages, and/or theorem pages) in background threads.
+
+    Overlaps Python preparation of group N+1 with Rust rendering of group N, while ensuring at
+    most one Rust thread pool renders at a time (avoiding 12+ thread oversubscription on 4-vCPU CI)."""
+    host = _Host(site)
+    compact = getattr(site, "_compact_links_mode", 0)
+    threads: list[threading.Thread] = []
+    results: list[dict[str, Any]] = []
+
+    def launch(name: str, obj: Any, wait_for: list[threading.Thread], *,
+               has_excluded: bool = False, max_threads: int = 0) -> threading.Thread:
+        box: dict[str, Any] = {}
+        results.append(box)
+
+        def run() -> None:
+            for prev in wait_for:
+                prev.join()
+            try:
+                if has_excluded:
+                    w, ex = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
+                    box["written"] = w
+                    box["excluded_links"] = ex
+                else:
+                    box["written"] = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
+            except BaseException as e:  # raised again by ``finish``, in the thread that waits
+                box["error"] = e
+
+        t = threading.Thread(target=run, name=name)
+        t.start()
+        threads.append(t)
+        return t
+
+    # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 pools concurrently across distinct
+    # directories (lean + catalogue, then theorem + space) at 2 threads each (<= 4 total) to avoid
+    # both 12-thread oversubscription and 4-way ext4 directory inode contention on problems/theorems.
+    cpus = os.cpu_count() or 4
+    paired_pools = cpus <= 6
+    per_pool = max(1, cpus // 2) if paired_pools else 0
+    wave1: list[threading.Thread] = []
+    if include_lean:
+        proofs = site.__dict__.get("_native_lean_proofs")
+        if proofs is None:
+            raise SiteError("the Lean modules' proofs were released before the native renderer had them")
+        t = launch("lean-pages", lean_pages(site, proofs), [], max_threads=per_pool)
+        if paired_pools:
+            wave1.append(t)
+    if include_catalogue:
+        with HOST_LOCK:
+            cat_obj = catalogue_pages(site)
+        t = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
+        if paired_pools:
+            wave1.append(t)
+    wave2_wait = list(wave1) if paired_pools else []
+    if include_theorems:
+        with HOST_LOCK:
+            thm_obj = theorem_pages(site)
+        launch("theorem-pages", thm_obj, wave2_wait, has_excluded=True, max_threads=per_pool)
+    if include_spaces:
+        with HOST_LOCK:
+            sp_obj = space_pages(site)
+        launch("space-pages", sp_obj, wave2_wait, has_excluded=True, max_threads=per_pool)
+
+    def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
+        for t in threads:
+            t.join()
+        for box in results:
+            if "error" in box:
+                raise box["error"]
+        scans: dict[str, PageScan | None] = {}
+        excluded_links: list[tuple[str, str]] = []
+        for box in results:
+            for path, scan in box["written"]:
+                scans[path] = None if scan is None else PageScan.of(native_page(scan))
+            if "excluded_links" in box:
+                excluded_links.extend(box["excluded_links"])
+        return scans, excluded_links
+
+    return finish
 
 
 # ----- pages rendered from views (:mod:`.views`)
@@ -240,7 +1002,7 @@ def _jsonable(x: Any) -> Any:
 
 def view_renderer(site: Site) -> Any:
     """The native renderer of this build's view pages (one for each process that renders)."""
-    from .build import _is_url, mathjax_config
+    from .build import SIMILAR_MAX, SIMILAR_MAX_DIFF, _is_url, mathjax_config
     from .render import _NOTATION_OPS, _NOTATION_SINGLE, _NOTATION_WORDS
 
     key = "_view_renderer"
@@ -257,7 +1019,9 @@ def view_renderer(site: Site) -> Any:
                     "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
         "notation": {"words": _NOTATION_WORDS, "ops": _NOTATION_OPS, "single": "".join(sorted(_NOTATION_SINGLE))},
     })
-    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site), Markup, Pieces)
+    from .build import NATIVE_HIGHLIGHT
+    hl = site._native_highlighter if (NATIVE_HIGHLIGHT and site.lean_dir is not None) else None
+    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site), Markup, Pieces, LeanCode if hl is not None else None, hl)
     site.__dict__[key] = (os.getpid(), renderer)
     return renderer
 
@@ -283,7 +1047,8 @@ def start_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], o
     batch = renderer.prepare(pages)
 
     def render() -> list[tuple[str, PageScan | None]]:
-        written = renderer.render(batch, out, resources, parallel, SiteError, CHECK_SCANS)
+        compact = getattr(site, "_compact_links_mode", 0)
+        written = renderer.render(batch, out, resources, parallel, SiteError, CHECK_SCANS, compact)
         return [(path, None if scan is None else PageScan.of(native_page(scan))) for path, scan in written]
 
     return render
@@ -310,6 +1075,16 @@ def live_html(site: Site, path: str, template: str, context: dict[str, Any]) -> 
     MathJax's markers are replaced."""
     root = "../" * path.count("/")
     return live_renderer(site).render_live(path, template, {"root": root, "page_path": path, **context}, SiteError)
+
+
+def write_live_page(site: Site, path: str, template: str, context: dict[str, Any], out: Path,
+                    resources: bool, force_math: bool) -> PageScan | None:
+    """Render, apply MathJax, write to ``out / path``, and scan a live page in one Rust call."""
+    root = "../" * path.count("/")
+    scan = live_renderer(site).write_live(
+        path, template, {"root": root, "page_path": path, **context}, out, resources, force_math, SiteError
+    )
+    return None if scan is None else PageScan.of(native_page(scan))
 
 
 def live_renderer(site: Site) -> Any:

@@ -37,8 +37,8 @@ if TYPE_CHECKING:
 
 #: environment variable giving the default number of processes for a site build
 JOBS_ENV = "TBX_SITE_JOBS"
-#: the most processes a build uses by default (beyond this the serial work dominates)
-MAX_DEFAULT_JOBS = 12
+#: the most processes a build uses by default (beyond this fork/IPC overhead outweighs gains)
+MAX_DEFAULT_JOBS = 4
 #: a build with fewer pages renders them in its own process unless a number of jobs is given
 PARALLEL_MIN_PAGES = 200
 
@@ -124,6 +124,50 @@ class RenderedPage:
 _WORKER: dict[str, Any] = {}
 
 
+class _GuardedList(list):
+    """A ``list`` that remembers if any operation other than appending touched it, so
+    ``_render_chunk`` can verify unchanged exclusion lists in O(1) instead of copying and
+    comparing tens of thousands of items on every page."""
+
+    __slots__ = ("_dirty",)
+
+    def __init__(self, items):
+        super().__init__(items)
+        self._dirty = False
+
+    def __setitem__(self, index, value):
+        self._dirty = True
+        return super().__setitem__(index, value)
+
+    def __delitem__(self, index):
+        self._dirty = True
+        return super().__delitem__(index)
+
+    def clear(self):
+        self._dirty = True
+        return super().clear()
+
+    def insert(self, index, obj):
+        self._dirty = True
+        return super().insert(index, obj)
+
+    def pop(self, index=-1):
+        self._dirty = True
+        return super().pop(index)
+
+    def remove(self, value):
+        self._dirty = True
+        return super().remove(value)
+
+    def reverse(self):
+        self._dirty = True
+        return super().reverse()
+
+    def sort(self, *args, **kwargs):
+        self._dirty = True
+        return super().sort(*args, **kwargs)
+
+
 def _init_worker(site: Site | bytes) -> None:
     die_with_parent()
     if isinstance(site, bytes):
@@ -136,34 +180,48 @@ def _init_worker(site: Site | bytes) -> None:
     # The site is read, never freed: keep the collector from walking it again and again.
     gc.freeze()
     ex = site.exclusions
-    _WORKER.update(site=site, specs=site.python_page_specs(),
-                   base={f.name: list(getattr(ex, f.name)) for f in dataclasses.fields(ex)})
+    base = {f.name: list(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
+    for name, items in base.items():
+        setattr(ex, name, _GuardedList(items))
+    _WORKER.update(site=site, specs=site.python_page_specs(), base=base)
 
 
 def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     site, specs, base = _WORKER["site"], _WORKER["specs"], _WORKER["base"]
     ex = site.exclusions
+    base_items = tuple(base.items())
     out: list[RenderedPage] = []
     views: list[tuple[int, tuple[str, str, dict]]] = []  # (place in out, page rendered from its view)
     for i in indices:
         path, template, args = specs[i]
         # every page starts from the state the parent had before rendering, so that what a page
         # records does not depend on which pages this worker rendered before it
-        for name, items in base.items():
-            setattr(ex, name, list(items))
+        for name, items in base_items:
+            cur = getattr(ex, name)
+            n_base = len(items)
+            if type(cur) is not _GuardedList or cur._dirty:
+                setattr(ex, name, _GuardedList(items))
+            elif len(cur) != n_base:
+                del cur[n_base:]
+                cur._dirty = False
         if site.is_view_page(template):
             # what the page records, it records while its view is made
             views.append((len(out), (path, template, args())))
             scan = None
         else:
-            scan = site.write_page(path, site.render_html(path, template, **args()))
+            scan = site.render_and_write(path, template, args())
         added = {}
-        for name, items in base.items():
+        for name, items in base_items:
             now = getattr(ex, name)
-            if now[:len(items)] != items:
-                raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
-            if len(now) > len(items):
-                added[name] = now[len(items):]
+            n_base = len(items)
+            dirty = type(now) is not _GuardedList or now._dirty
+            if dirty or len(now) != n_base:
+                if dirty and now[:n_base] != items:
+                    raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
+                if len(now) > n_base:
+                    added[name] = now[n_base:]
+                elif len(now) < n_base:
+                    raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
         out.append(RenderedPage(path, scan, added))
     if views:
         # a forked process has no thread pool: the worker's pages are rendered one by one
@@ -172,10 +230,35 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     return out
 
 
-def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
-    """Consecutive chunks of page indices, small enough to share the work out evenly."""
-    size = max(1, min(16, len(indices) // (jobs * 8)))
-    return [indices[i:i + size] for i in range(0, len(indices), size)]
+_SINGLETON_TEMPLATES = frozenset({"index.html", "slice.html", "bibliography.html", "grid.html", "problems.html",
+                                    "implications.html", "list_spaces.html",
+                                    "list_theorems.html", "list_glossary.html", "cardinals.html"})
+_HEAVY_TEMPLATES = frozenset({"family.html", "property.html", "glossary.html", "problems_domain.html"})
+_MEDIUM_TEMPLATES = frozenset({"space.html"})
+
+
+def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
+    """Chunks of page indices ordered heaviest-first (LPT) so slow pages (studies, families,
+    properties, spaces) are distributed across workers instead of clustering on one worker at the tail."""
+    singletons = [[i] for i in range(stop) if specs[i][1] in _SINGLETON_TEMPLATES]
+    heavy = [i for i in range(stop) if specs[i][1] in _HEAVY_TEMPLATES]
+    medium = [i for i in range(stop) if specs[i][1] in _MEDIUM_TEMPLATES]
+    light_by_tmpl: dict[str, list[int]] = {}
+    for i in range(stop):
+        t = specs[i][1]
+        if t not in _SINGLETON_TEMPLATES and t not in _HEAVY_TEMPLATES and t not in _MEDIUM_TEMPLATES:
+            light_by_tmpl.setdefault(t, []).append(i)
+    chunks: list[list[int]] = list(singletons)
+    if heavy:
+        hsize = max(1, min(8, (len(heavy) + jobs * 4 - 1) // (jobs * 4)))
+        chunks.extend(heavy[i:i + hsize] for i in range(0, len(heavy), hsize))
+    if medium:
+        msize = max(1, min(96, (len(medium) + jobs * 8 - 1) // (jobs * 8)))
+        chunks.extend(medium[i:i + msize] for i in range(0, len(medium), msize))
+    for group in light_by_tmpl.values():
+        lsize = max(1, min(512, max(64, (len(group) + jobs * 8 - 1) // (jobs * 8))))
+        chunks.extend(group[i:i + lsize] for i in range(0, len(group), lsize))
+    return chunks
 
 
 def render_pages(site: Site, jobs: int, method: str | None = None,
@@ -207,12 +290,13 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
     ex = site.exclusions
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state,))
+    chunks = _chunks(specs, stop, jobs)
+    timeout = FORCED_FORK_TIMEOUT if method == "fork" and forced_fork() else None
     try:
         with warnings.catch_warnings():
             # (CPython warns of a fork while other threads run: see start_method)
             warnings.simplefilter("ignore", DeprecationWarning)
-            results = pool.map(_render_chunk, _chunks(list(range(stop)), jobs),
-                               timeout=FORCED_FORK_TIMEOUT if method == "fork" and forced_fork() else None)
+            futures = [(idxs, pool.submit(_render_chunk, idxs)) for idxs in chunks]
         later: dict[str, list] = {}
         if meanwhile is not None:
             before = {f.name: len(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
@@ -222,19 +306,25 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                 if len(current) > n:
                     later[name] = current[n:]
                     del current[n:]
-        for chunk in results:
-            for page in chunk:
-                if page.path in scans:
-                    raise SiteError(f"two pages at {page.path}")
-                scans[page.path] = page.scan
-                for name, items in page.exclusions.items():
-                    current = getattr(ex, name)
-                    if name == "links":  # recorded once each (Site.content_url)
-                        for x in items:
-                            if x not in current:
-                                current.append(x)
-                    else:
-                        current.extend(items)
+        ordered: list[RenderedPage | None] = [None] * stop
+        # Collect in serial index order so the first error raised matches the serial build.
+        for idxs, fut in sorted(futures, key=lambda pair: pair[0][0]):
+            chunk = fut.result(timeout=timeout)
+            for idx, page in zip(idxs, chunk):
+                ordered[idx] = page
+        for page in ordered:
+            assert page is not None
+            if page.path in scans:
+                raise SiteError(f"two pages at {page.path}")
+            scans[page.path] = page.scan
+            for name, items in page.exclusions.items():
+                current = getattr(ex, name)
+                if name == "links":  # recorded once each (Site.content_url)
+                    for x in items:
+                        if x not in current:
+                            current.append(x)
+                else:
+                    current.extend(items)
         for name, items in later.items():
             current = getattr(ex, name)
             current.extend(x for x in items if name != "links" or x not in current)

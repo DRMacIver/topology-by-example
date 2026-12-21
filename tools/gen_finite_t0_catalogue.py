@@ -128,6 +128,9 @@ def distinct_sum(x: int, y: int) -> int | None:
     return (x & y & (compact.unions.BOTH | (1 << 31))) | ((x | y) & compact.unions.EITHER)
 
 
+_SMALLER_PLAN_CACHE: list[tuple[compact.Plan, tuple[compact.Plan, dict[int, tuple[int, int]]]]] = []
+
+
 def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, int]]]:
     """Find short derivations with known point and maximum counts.
 
@@ -135,6 +138,10 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     model. Caps and rigid completions use the maximum count, so retain
     it alongside the size. This is a heuristic for choosing witnesses.
     """
+    for cached_in, (res_plan, res_costs) in _SMALLER_PLAN_CACHE:
+        if cached_in == p:
+            return compact.Plan(**{k: v.copy() for k, v in vars(res_plan).items()}), dict(res_costs)
+    in_snap = compact.Plan(**{k: v.copy() for k, v in vars(p).items()})
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     sources = {w: p.direct[w] for w in sorted(roots)}
     codes = compact.unions.codes(sources, projected=True)
@@ -147,6 +154,8 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             below |= mask & ~(1 << i)
         costs[w] = len(down), len(down) - below.bit_count()
 
+    ds_index = None
+
     def offer(w: int | None, n: int, m: int, edges: dict,
               source: int | tuple[int, int] | compact.doubles.Source) -> None:
         if w is None or w in roots or n > LIMIT or (n, m) >= costs.get(w, (LIMIT + 1, 0)):
@@ -156,6 +165,8 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             group.pop(w, None)
         edges[w] = source
         costs[w] = n, m
+        if ds_index is not None:
+            ds_index.note_cost(w, n, m)
         queue.append(w)
 
     allowed = p.words()
@@ -185,6 +196,22 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     connected: dict[int, tuple[int, int, int]] = {}
     partners: dict[int, tuple[int, int, int]] = {}
     relevant = compact.unions.BOTH | compact.unions.EITHER | (1 << 28) | (1 << 31)
+    try:
+        from topology_by_example._query import DistinctSumIndex as _NativeDistinctSumIndex
+    except ImportError:
+        _NativeDistinctSumIndex = None
+    ds_index = (
+        _NativeDistinctSumIndex(
+            relevant, RETRACT_MASK, compact.unions.BOTH, compact.unions.EITHER, LIMIT
+        )
+        if _NativeDistinctSumIndex is not None
+        else None
+    )
+    if ds_index is not None:
+        for w, (cn, cm) in costs.items():
+            ds_index.note_cost(w, cn, cm)
+        for r in roots:
+            ds_index.note_cost(r, 0, 0)
 
     def combine(a: int, b: int) -> None:
         w = distinct_sum(a, b)
@@ -198,16 +225,20 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             a, b = costs[left]
             offer(w, n + a - 1, m + b - 1, result.direct, p.direct[w])
         if not x & 1:
-            key = x & relevant
-            candidate = n, m, x
-            if x & 8192 and (key not in connected or candidate < connected[key]):
-                connected[key] = candidate
-                for _, _, y in partners.values():
-                    combine(x, y)
-            if key not in partners or candidate < partners[key]:
-                partners[key] = candidate
-                for _, _, y in connected.values():
-                    combine(y, x)
+            if ds_index is not None:
+                for w, ns, ms, a, b in ds_index.update(x, n, m):
+                    offer(w, ns, ms, result.pairs, (a, b))
+            else:
+                key = x & relevant
+                candidate = n, m, x
+                if x & 8192 and (key not in connected or candidate < connected[key]):
+                    connected[key] = candidate
+                    for _, _, y in partners.values():
+                        combine(x, y)
+                if key not in partners or candidate < partners[key]:
+                    partners[key] = candidate
+                    for _, _, y in connected.values():
+                        combine(y, x)
         for w in compact.unions.caps({x}):
             if x & 64 and not x & 4096:
                 offer(w, n + 1, m, result.fans, (x, 1))
@@ -250,6 +281,9 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
                         offer(w, 2 * f * n - 2 * m, f * n, edges, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
+    if len(_SMALLER_PLAN_CACHE) >= 4:
+        _SMALLER_PLAN_CACHE.pop(0)
+    _SMALLER_PLAN_CACHE.append((in_snap, (compact.Plan(**{k: v.copy() for k, v in vars(result).items()}), dict(costs))))
     return result, costs
 
 

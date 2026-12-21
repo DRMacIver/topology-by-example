@@ -155,6 +155,56 @@ pub fn analyze_impact(
         return OpenProblemImpact::default();
     };
 
+    #[cfg(not(target_arch = "wasm32"))]
+    match pattern {
+        SingleSpacePattern::Existence(lits) => std::thread::scope(|scope| {
+            let lits_ref = &lits;
+            let h_no = scope.spawn(move || {
+                simulate_consequences(kb, axioms, None, Some(lits_ref), None, deadline)
+            });
+            let if_yes = simulate_consequences(kb, axioms, Some(lits_ref), None, None, deadline);
+            let if_no = h_no.join().expect("impact worker panicked");
+            OpenProblemImpact { if_yes, if_no }
+        }),
+        SingleSpacePattern::UniversalExclusion(lits) => std::thread::scope(|scope| {
+            let lits_ref = &lits;
+            let h_no = scope.spawn(move || {
+                simulate_consequences(kb, axioms, Some(lits_ref), None, None, deadline)
+            });
+            let if_yes = simulate_consequences(kb, axioms, None, Some(lits_ref), None, deadline);
+            let if_no = h_no.join().expect("impact worker panicked");
+            OpenProblemImpact { if_yes, if_no }
+        }),
+        SingleSpacePattern::GroundCell {
+            space_id,
+            prop_idx,
+            positive,
+        } => std::thread::scope(|scope| {
+            let sid_ref = space_id.as_str();
+            let h_no = scope.spawn(move || {
+                simulate_consequences(
+                    kb,
+                    axioms,
+                    None,
+                    None,
+                    Some((sid_ref, prop_idx, !positive)),
+                    deadline,
+                )
+            });
+            let if_yes = simulate_consequences(
+                kb,
+                axioms,
+                None,
+                None,
+                Some((sid_ref, prop_idx, positive)),
+                deadline,
+            );
+            let if_no = h_no.join().expect("impact worker panicked");
+            OpenProblemImpact { if_yes, if_no }
+        }),
+    }
+
+    #[cfg(target_arch = "wasm32")]
     match pattern {
         SingleSpacePattern::Existence(lits) => OpenProblemImpact {
             if_yes: simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
@@ -246,19 +296,28 @@ fn simulate_consequences(
             .iter()
             .map(|&(pi, pos)| Lit::from_signed(pi, pos))
             .collect();
-        let probe: Vec<usize> = (0..num_props).collect();
-        if let Ok(forced) = sat.forced_literals(&assump, &probe) {
-            let forced_set: HashSet<(usize, bool)> = forced.into_iter().collect();
-            for p in &kb.kb.open_problems {
-                if p.resolved.is_some() || p.necessary_only || p.facts.is_empty() || p.carrier.is_some() {
+        if let Ok(forced) = sat.forced_literals(&assump, &kb.open_problem_probe_vars) {
+            let mut forced_pos = vec![false; num_props];
+            let mut forced_neg = vec![false; num_props];
+            for (pi, val) in forced {
+                if pi < num_props {
+                    if val {
+                        forced_pos[pi] = true;
+                    } else {
+                        forced_neg[pi] = true;
+                    }
+                }
+            }
+            for &(p_idx, necessary_only, ref p_lits) in &kb.unresolved_profile_problems {
+                if necessary_only {
                     continue;
                 }
-                let matched = p.facts.iter().all(|(pid, pos)| {
-                    kb.prop_idx
-                        .get(pid)
-                        .is_some_and(|&pi| forced_set.contains(&(pi, *pos)))
+                let matched = p_lits.iter().all(|lit| {
+                    let v = lit.var();
+                    if lit.is_pos() { forced_pos[v] } else { forced_neg[v] }
                 });
                 if matched {
+                    let p = &kb.kb.open_problems[p_idx];
                     let proved = !p.counterexample;
                     let signed = if proved {
                         p.id.clone()
@@ -289,42 +348,214 @@ fn simulate_consequences(
             .iter()
             .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
             .collect();
-        sat.add_clause(excl);
-        for (p_idx, p) in kb.kb.open_problems.iter().enumerate() {
-            if p_idx % 32 == 0 && deadline.is_expired() {
-                break;
-            }
-            if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
-                continue;
-            }
-            let mut assump = Vec::new();
-            let mut ok = true;
-            for (pid, pos) in &p.facts {
-                if let Some(&pi) = kb.prop_idx.get(pid) {
-                    assump.push(Lit::from_signed(pi, *pos));
-                } else {
-                    ok = false;
-                    break;
+        // Lazily populate a 128-model ZFC bank once per `KbIndex` so exclusion queries (both ZFC
+        // and axiom-extended) skip >99% of open problems in O(1) bitwise ANDs without calling SAT!
+        let bank_opt = if kb.unresolved_profile_problems.len() >= 32 {
+            let bank = kb.zfc_impact_models.get_or_init(|| {
+                let mut zfc_sat = kb.zfc_implication_sat.clone();
+                let mut mpos = vec![[0u64; 2]; num_props];
+                let mut mneg = vec![[0u64; 2]; num_props];
+                let mut filled = [0u64; 2];
+                let mut slot = 0usize;
+                for &(_, _, ref p_lits) in &kb.unresolved_profile_problems {
+                    if slot >= 128 {
+                        break;
+                    }
+                    let mut a0 = filled[0];
+                    let mut a1 = filled[1];
+                    for &lit in p_lits {
+                        let v = lit.var();
+                        if lit.is_pos() {
+                            a0 &= mpos[v][0];
+                            a1 &= mpos[v][1];
+                        } else {
+                            a0 &= mneg[v][0];
+                            a1 &= mneg[v][1];
+                        }
+                        if (a0 | a1) == 0 {
+                            break;
+                        }
+                    }
+                    if (a0 | a1) != 0 {
+                        continue;
+                    }
+                    if matches!(zfc_sat.solve(p_lits), SolveResult::Sat) {
+                        let w = slot / 64;
+                        let bit = 1u64 << (slot % 64);
+                        slot += 1;
+                        filled[w] |= bit;
+                        for v in 0..num_props {
+                            match zfc_sat.model_value(v) {
+                                Some(true) => mpos[v][w] |= bit,
+                                Some(false) => mneg[v][w] |= bit,
+                                None => {}
+                            }
+                        }
+                    }
+                }
+                let mut problem_sat_mask = Vec::with_capacity(kb.unresolved_profile_problems.len());
+                for &(_, _, ref p_lits) in &kb.unresolved_profile_problems {
+                    let mut a0 = filled[0];
+                    let mut a1 = filled[1];
+                    for &lit in p_lits {
+                        let v = lit.var();
+                        if lit.is_pos() {
+                            a0 &= mpos[v][0];
+                            a1 &= mpos[v][1];
+                        } else {
+                            a0 &= mneg[v][0];
+                            a1 &= mneg[v][1];
+                        }
+                        if (a0 | a1) == 0 {
+                            break;
+                        }
+                    }
+                    problem_sat_mask.push([a0, a1]);
+                }
+                crate::kb::ZfcImpactModels {
+                    model_pos: mpos,
+                    model_neg: mneg,
+                    problem_sat_mask,
+                }
+            });
+            // Restrict to ZFC models that also satisfy every active axiom-gated implication.
+            let mut valid0 = u64::MAX;
+            let mut valid1 = u64::MAX;
+            if !axioms.is_empty() {
+                for &imp_i in &kb.axiom_gated_implications {
+                    let imp = &kb.kb.implications[imp_i];
+                    if !imp.axioms.iter().all(|a| axioms.contains(a)) {
+                        continue;
+                    }
+                    let mut s0 = 0u64;
+                    let mut s1 = 0u64;
+                    let mut ok = true;
+                    for (p, pos) in &imp.hypotheses {
+                        if let Some(&pi) = kb.prop_idx.get(p) {
+                            if *pos {
+                                s0 |= bank.model_neg[pi][0];
+                                s1 |= bank.model_neg[pi][1];
+                            } else {
+                                s0 |= bank.model_pos[pi][0];
+                                s1 |= bank.model_pos[pi][1];
+                            }
+                        } else {
+                            ok = false;
+                            break;
+                        }
+                    }
+                    if ok {
+                        if let Some((cp, cpos)) = &imp.conclusion {
+                            if let Some(&pi) = kb.prop_idx.get(cp) {
+                                if *cpos {
+                                    s0 |= bank.model_pos[pi][0];
+                                    s1 |= bank.model_pos[pi][1];
+                                } else {
+                                    s0 |= bank.model_neg[pi][0];
+                                    s1 |= bank.model_neg[pi][1];
+                                }
+                            } else {
+                                ok = false;
+                            }
+                        }
+                    }
+                    if ok && imp.conditions.iter().all(|cid| kb.cond_idx.contains_key(cid)) {
+                        valid0 &= s0;
+                        valid1 &= s1;
+                    }
                 }
             }
-            if ok && matches!(sat.solve(&assump), SolveResult::Unsat(_)) {
-                let proved = p.counterexample;
-                let signed = if proved {
-                    p.id.clone()
-                } else {
-                    format!("~{}", p.id)
-                };
-                if newly_settled
-                    .insert(
-                        p.id.clone(),
-                        (
-                            proved,
-                            "exclusion rules out this problem's target profile".to_string(),
-                        ),
-                    )
-                    .is_none()
-                {
-                    queue.push_back(signed);
+            let mut e0 = 0u64;
+            let mut e1 = 0u64;
+            for &lit in &excl {
+                let v = lit.var();
+                if v < num_props {
+                    if lit.is_pos() {
+                        e0 |= bank.model_pos[v][0];
+                        e1 |= bank.model_pos[v][1];
+                    } else {
+                        e0 |= bank.model_neg[v][0];
+                        e1 |= bank.model_neg[v][1];
+                    }
+                }
+            }
+            Some((bank, e0 & valid0, e1 & valid1))
+        } else {
+            None
+        };
+        sat.add_clause(excl);
+        // Remember up to 64 recent SAT models in transposed u64 bitsets: checking whether ANY
+        // of the 64 models satisfies an open problem's literals is a ~3ns bitwise AND loop.
+        let mut model_pos = vec![0u64; num_props];
+        let mut model_neg = vec![0u64; num_props];
+        let mut all_models_mask = 0u64;
+        let mut model_slot = 0usize;
+        for (k, &(p_idx, _, ref p_lits)) in kb.unresolved_profile_problems.iter().enumerate() {
+            if k % 64 == 0 && deadline.is_expired() {
+                break;
+            }
+            if let Some((bank, e0, e1)) = bank_opt {
+                let pm = bank.problem_sat_mask[k];
+                if ((e0 & pm[0]) | (e1 & pm[1])) != 0 {
+                    continue;
+                }
+            }
+            if all_models_mask != 0 {
+                let mut alive = all_models_mask;
+                for &lit in p_lits {
+                    let v = lit.var();
+                    alive &= if lit.is_pos() { model_pos[v] } else { model_neg[v] };
+                    if alive == 0 {
+                        break;
+                    }
+                }
+                if alive != 0 {
+                    continue;
+                }
+            }
+            match sat.solve(p_lits) {
+                SolveResult::Sat => {
+                    let bit = 1u64 << (model_slot & 63);
+                    model_slot += 1;
+                    all_models_mask |= bit;
+                    let inv = !bit;
+                    for v in 0..num_props {
+                        match sat.model_value(v) {
+                            Some(true) => {
+                                model_pos[v] |= bit;
+                                model_neg[v] &= inv;
+                            }
+                            Some(false) => {
+                                model_neg[v] |= bit;
+                                model_pos[v] &= inv;
+                            }
+                            None => {
+                                model_pos[v] &= inv;
+                                model_neg[v] &= inv;
+                            }
+                        }
+                    }
+                }
+                SolveResult::Unsat(_) => {
+                    let p = &kb.kb.open_problems[p_idx];
+                    let proved = p.counterexample;
+                    let signed = if proved {
+                        p.id.clone()
+                    } else {
+                        format!("~{}", p.id)
+                    };
+                    if newly_settled
+                        .insert(
+                            p.id.clone(),
+                            (
+                                proved,
+                                "exclusion rules out this problem's target profile".to_string(),
+                            ),
+                        )
+                        .is_none()
+                    {
+                        queue.push_back(signed);
+                    }
                 }
             }
         }

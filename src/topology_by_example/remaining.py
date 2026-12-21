@@ -65,6 +65,11 @@ from .content import (
 )
 from .frontier import Sources, load_sources
 
+try:
+    from ._query import UnitPropagator as _NATIVE_UNIT_PROP
+except ImportError:  # pragma: no cover
+    _NATIVE_UNIT_PROP = None
+
 Literal = tuple[str, bool]
 
 #: The side conditions a space not yet in the content is assumed to have (every source space but
@@ -137,11 +142,63 @@ class SpaceTheory:
                 self.occ[p].append((i, v))
         self.lens = [len(lits) for _, lits in self.clauses]
         self.units = [i for i, n in enumerate(self.lens) if n <= 1]
+        self._native = None
+        self._prop_to_var: dict[str, int] = {}
+        self._var_to_prop: list[str] = [""]
+        self._base_vals: dict[str, bool] = {}
+        if _NATIVE_UNIT_PROP is not None and self.clauses and all(n > 0 for n in self.lens):
+            p2v: dict[str, int] = {}
+            v2p: list[str] = [""]
+            int_clauses: list[list[int]] = []
+            for _, lits in self.clauses:
+                c_lits: list[int] = []
+                for p, v in lits:
+                    vi = p2v.get(p)
+                    if vi is None:
+                        vi = len(v2p)
+                        p2v[p] = vi
+                        v2p.append(p)
+                    c_lits.append(vi if v else -vi)
+                int_clauses.append(c_lits)
+            native = _NATIVE_UNIT_PROP(int_clauses)
+            # Determine base unit-clause consequences once so propagate() matches SpaceTheory.
+            base_vals: dict[str, bool] = {}
+            ok = True
+            if self.units:
+                base_vals, bad = self._closure_python({}, ())
+                ok = bad is None
+            if ok:
+                self._native = native
+                self._prop_to_var = p2v
+                self._var_to_prop = v2p
+                self._base_vals = base_vals
 
     def closure(self, given: Mapping[str, bool], extra: Sequence[tuple[str, Sequence[Literal]]] = ()
                 ) -> tuple[dict[str, bool], str | None]:
         """Everything unit propagation derives from ``given`` (with the clauses ``extra`` added),
         and the id of a violated clause (then the values are partial), or None."""
+        if not extra and self._native is not None:
+            p2v = self._prop_to_var
+            assumps: list[int] = []
+            for p, val in given.items():
+                vi = p2v.get(p)
+                if vi is not None:
+                    assumps.append(vi if val else -vi)
+            ok, lits = self._native.propagate(assumps)
+            if ok:
+                vals = dict(self._base_vals)
+                vals.update(given)
+                v2p = self._var_to_prop
+                for lit in lits:
+                    if lit > 0:
+                        vals[v2p[lit]] = True
+                    else:
+                        vals[v2p[-lit]] = False
+                return vals, None
+        return self._closure_python(given, extra)
+
+    def _closure_python(self, given: Mapping[str, bool], extra: Sequence[tuple[str, Sequence[Literal]]] = ()
+                        ) -> tuple[dict[str, bool], str | None]:
         vals = dict(given)
         remaining = list(self.lens)
         done = bytearray(len(self.clauses))
@@ -1124,14 +1181,34 @@ def _overlay_content(src: Path, dst: Path, written_rels: set[Path], copy_conditi
     populate(src, dst, Path("."))
 
 
-def _load_with_staged_theory(content: Path, staging: Path, tmp: Path) -> Content:
+def _load_with_staged_theory(content: Path, staging: Path, tmp: Path, *, base: Content | None = None) -> Content:
     """The content with the staged general theory (``staging/theory/*/``) added, as the staging check
-    sees it: a symlink overlay in ``tmp`` when there is any, else the content itself."""
+    sees it: a symlink overlay in ``tmp`` when there is any, else the content itself.
+
+    When ``base`` is provided (an already-loaded ``Content`` for ``content``), only the staged
+    theory files are loaded and merged onto a fresh copy of ``base`` in memory."""
     from .staging import add_staged_theory, staged_theory
 
     theory = staged_theory(staging, content)
     if not (theory.records or theory.conditions):
-        return load_content(content)
+        return base.scratch_copy() if base is not None else load_content(content)
+    if base is not None:
+        staged_dir = tmp / "staged_only"
+        staged_dir.mkdir(parents=True, exist_ok=True)
+        cond_src = content / "conditions.yaml"
+        if theory.conditions and cond_src.is_file():
+            shutil.copyfile(cond_src, staged_dir / "conditions.yaml")
+        add_staged_theory(staged_dir, theory)
+        print(f"note: staged theory from staging/theory/ ({', '.join(theory.parcels)}) loaded on top of the content",
+              file=sys.stderr)
+        delta = load_content(staged_dir, study_manifests=False)
+        out = base.scratch_copy()
+        out.properties = dict(sorted({**out.properties, **delta.properties}.items()))
+        out.operators = dict(sorted({**out.operators, **delta.operators}.items()))
+        out.theorems = dict(sorted({**out.theorems, **delta.theorems}.items()))
+        if theory.conditions:
+            out.conditions = dict(delta.conditions)
+        return out
     root = tmp / "content"
     _overlay_content(content, root, {Path(rel) for rel in theory.records}, bool(theory.conditions))
     add_staged_theory(root, theory)

@@ -40,27 +40,60 @@ fn collect_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
 /// Fast stat-based fingerprint over a list of files and directories.
 pub fn stat_fingerprint(prefix: &str, roots: &[String]) -> Result<String, String> {
     let mut files: Vec<PathBuf> = Vec::new();
+    let mut subdirs: Vec<PathBuf> = Vec::new();
     for root in roots {
         let p = Path::new(root);
         if p.is_file() {
             files.push(p.to_path_buf());
         } else if p.is_dir() {
-            collect_files(p, &mut files)?;
+            let entries = fs::read_dir(p).map_err(|e| format!("{}: {e}", p.display()))?;
+            for entry in entries {
+                let entry = entry.map_err(|e| format!("{}: {e}", p.display()))?;
+                let path = entry.path();
+                let ft = entry
+                    .file_type()
+                    .map_err(|e| format!("{}: {e}", path.display()))?;
+                if ft.is_dir() {
+                    subdirs.push(path);
+                } else if ft.is_file() {
+                    files.push(path);
+                }
+            }
         }
     }
-    files.sort();
-    let mut h1 = 0xcbf2_9ce4_8422_2325u64;
-    let mut h2 = 0x8422_2325_cbf2_9ce4u64;
-    fnv1a_update(&mut h1, prefix.as_bytes());
-    fnv1a_update(&mut h2, prefix.as_bytes());
-    for p in &files {
+    if subdirs.len() >= 8 {
+        let per_dir: Vec<Vec<PathBuf>> = crate::par::try_map_indexed(&subdirs, 0, 2, |d| {
+            let mut local = Vec::new();
+            collect_files(d, &mut local)?;
+            Ok::<_, String>(local)
+        })?;
+        for v in per_dir {
+            files.extend(v);
+        }
+    } else {
+        for d in &subdirs {
+            collect_files(d, &mut files)?;
+        }
+    }
+    files.sort_unstable_by(|a, b| {
+        a.as_os_str()
+            .as_encoded_bytes()
+            .cmp(b.as_os_str().as_encoded_bytes())
+    });
+    let stats: Vec<(u128, u64)> = crate::par::try_map_indexed(&files, 0, 128, |p| -> Result<(u128, u64), String> {
         let meta = fs::metadata(p).map_err(|e| format!("{}: {e}", p.display()))?;
         let mtime_ns = meta
             .modified()
             .ok()
             .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
             .map_or(0u128, |d| d.as_nanos());
-        let len = meta.len();
+        Ok((mtime_ns, meta.len()))
+    })?;
+    let mut h1 = 0xcbf2_9ce4_8422_2325u64;
+    let mut h2 = 0x8422_2325_cbf2_9ce4u64;
+    fnv1a_update(&mut h1, prefix.as_bytes());
+    fnv1a_update(&mut h2, prefix.as_bytes());
+    for (p, &(mtime_ns, len)) in files.iter().zip(&stats) {
         let path_bytes = p.as_os_str().as_encoded_bytes();
         fnv1a_update(&mut h1, path_bytes);
         fnv1a_update(&mut h1, &mtime_ns.to_le_bytes());
@@ -188,230 +221,251 @@ fn normalize_ws(parts: &[&str]) -> String {
     out
 }
 
-/// Index all declarations, imports, instances, and theorem/lemma signatures across `modules`.
-pub fn index_lean_modules(lean_dir: &str, modules: &[String]) -> Result<LeanIndexOutput, String> {
-    let base = Path::new(lean_dir);
-    let mut decl_to_mods: FxHashMap<String, FxHashSet<String>> = FxHashMap::default();
-    let mut mod_imports: Vec<(String, Vec<String>)> = Vec::with_capacity(modules.len());
-    let mut has_instance: Vec<String> = Vec::new();
-    let mut decl_sigs: Vec<(String, String, String)> = Vec::new();
-    let mut seen_sigs: FxHashSet<(String, String)> = FxHashSet::default();
+struct ModuleScan {
+    mod_name: String,
+    decls: Vec<String>,
+    imps: Vec<String>,
+    has_inst: bool,
+    sigs: Vec<(String, String)>,
+}
 
-    for mod_name in modules {
-        let mut path = base.to_path_buf();
-        for seg in mod_name.split('.') {
-            path.push(seg);
+fn scan_one_lean_module(base: &Path, mod_name: &str) -> Result<ModuleScan, String> {
+    let mut path = base.to_path_buf();
+    for seg in mod_name.split('.') {
+        path.push(seg);
+    }
+    path.set_extension("lean");
+    let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let lines: Vec<&str> = text.lines().collect();
+    let mut imps: FxHashSet<String> = FxHashSet::default();
+    let mut decls: FxHashSet<String> = FxHashSet::default();
+    let mut sigs: Vec<(String, String)> = Vec::new();
+    let mut seen_sigs: FxHashSet<String> = FxHashSet::default();
+    let mut stack: Vec<(bool, Option<String>)> = Vec::new();
+    let mut mod_has_inst = false;
+
+    for (idx, &raw_line) in lines.iter().enumerate() {
+        let s = raw_line.trim();
+        if s.is_empty() {
+            continue;
         }
-        path.set_extension("lean");
-        let text = fs::read_to_string(&path)
-            .map_err(|e| format!("{}: {e}", path.display()))?;
-        let lines: Vec<&str> = text.lines().collect();
-        let mut imps: FxHashSet<String> = FxHashSet::default();
-        let mut stack: Vec<(bool, Option<String>)> = Vec::new();
-        let mut mod_has_inst = false;
+        let b0 = s.as_bytes()[0];
+        if !matches!(
+            b0,
+            b'@' | b'p' | b'm' | b'i' | b'n' | b's' | b'e' | b'l' | b'u' | b'd' | b'a' | b't' | b'c' | b'o'
+        ) {
+            continue;
+        }
 
-        for (idx, &raw_line) in lines.iter().enumerate() {
-            let s = raw_line.trim();
-            if s.is_empty() {
+        if let Some(imp) = parse_import(s) {
+            imps.insert(imp.to_string());
+            continue;
+        }
+
+        if let Some(rest) = strip_word(s, "namespace") {
+            let bytes = rest.as_bytes();
+            let mut end = 0;
+            while end < bytes.len() && is_ns_ident_char(bytes[end]) {
+                end += 1;
+            }
+            if end > 0 {
+                for seg in rest[..end].split('.') {
+                    stack.push((true, Some(seg.to_string())));
+                }
                 continue;
             }
-            // Fast lead-byte filter matching `_COMMAND_LEAD_RE`.
-            let b0 = s.as_bytes()[0];
-            if !matches!(
-                b0,
-                b'@' | b'p' | b'm' | b'i' | b'n' | b's' | b'e' | b'l' | b'u' | b'd' | b'a' | b't' | b'c' | b'o'
-            ) {
-                continue;
-            }
+        }
 
-            if let Some(imp) = parse_import(s) {
-                imps.insert(imp.to_string());
-                continue;
-            }
-
-            if let Some(rest) = strip_word(s, "namespace") {
-                let bytes = rest.as_bytes();
-                let mut end = 0;
-                while end < bytes.len() && is_ns_ident_char(bytes[end]) {
-                    end += 1;
-                }
-                if end > 0 {
-                    for seg in rest[..end].split('.') {
-                        stack.push((true, Some(seg.to_string())));
-                    }
-                    continue;
-                }
-            }
-
-            // `section [name]` (with optional attrs / public / noncomputable)
-            {
-                let mut cur = skip_attrs(s);
-                loop {
-                    if let Some(r) = strip_word(cur, "public") {
-                        cur = r;
-                    } else if let Some(r) = strip_word(cur, "noncomputable") {
-                        cur = r;
-                    } else {
-                        break;
-                    }
-                }
-                if let Some(rest) = strip_word(cur, "section") {
-                    if rest.is_empty() {
-                        stack.push((false, None));
-                        continue;
-                    } else if rest.as_bytes().iter().all(|&b| is_ns_ident_char(b)) {
-                        stack.push((false, Some(rest.to_string())));
-                        continue;
-                    }
-                }
-            }
-
-            // `end [name]`
-            if let Some(rest) = strip_word(s, "end") {
-                if rest.is_empty() || rest.as_bytes().iter().all(|&b| is_ns_ident_char(b)) {
-                    if !stack.is_empty() {
-                        if rest.is_empty() {
-                            stack.pop();
-                        } else {
-                            for seg in rest.split('.').rev() {
-                                while let Some((_, nm)) = stack.pop() {
-                                    if nm.as_deref() == Some(seg) {
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    continue;
-                }
-            }
-
-            // Declaration or instance
+        // `section [name]` (with optional attrs / public / noncomputable)
+        {
             let mut cur = skip_attrs(s);
-            let mut has_local = false;
-            let mut has_unsafe = false;
             loop {
-                if let Some(r) = strip_word(cur, "public")
-                    .or_else(|| strip_word(cur, "private"))
-                    .or_else(|| strip_word(cur, "protected"))
-                    .or_else(|| strip_word(cur, "noncomputable"))
-                    .or_else(|| strip_word(cur, "scoped"))
-                {
+                if let Some(r) = strip_word(cur, "public") {
                     cur = r;
-                } else if let Some(r) = strip_word(cur, "local") {
-                    has_local = true;
-                    cur = r;
-                } else if let Some(r) = strip_word(cur, "unsafe") {
-                    has_unsafe = true;
+                } else if let Some(r) = strip_word(cur, "noncomputable") {
                     cur = r;
                 } else {
                     break;
                 }
             }
-
-            // Match `def|abbrev|theorem|lemma|structure|inductive|class|opaque <name>`
-            let decl_kw = [
-                "def",
-                "abbrev",
-                "theorem",
-                "lemma",
-                "structure",
-                "inductive",
-                "class",
-                "opaque",
-            ]
-            .iter()
-            .find_map(|&kw| strip_word(cur, kw).map(|r| (kw, r)));
-
-            if let Some((kw, rest)) = decl_kw {
-                let bytes = rest.as_bytes();
-                let mut end = 0;
-                while end < bytes.len() && is_ident_char(bytes[end]) {
-                    end += 1;
+            if let Some(rest) = strip_word(cur, "section") {
+                if rest.is_empty() {
+                    stack.push((false, None));
+                    continue;
+                } else if rest.as_bytes().iter().all(|&b| is_ns_ident_char(b)) {
+                    stack.push((false, Some(rest.to_string())));
+                    continue;
                 }
-                if end > 0 {
-                    let name = &rest[..end];
-                    let full = qualified_name(&stack, name);
-                    decl_to_mods
-                        .entry(full.clone())
-                        .or_default()
-                        .insert(mod_name.clone());
+            }
+        }
 
-                    if (kw == "theorem" || kw == "lemma")
-                        && !has_unsafe
-                        && seen_sigs.insert((mod_name.clone(), full.clone()))
-                    {
-                        let mut chunk: Vec<&str> = Vec::with_capacity(16);
-                        chunk.push(&rest[end..]);
-                        let mut joined = normalize_ws(&chunk);
-                        if !joined.contains(" :=")
-                            && !joined.ends_with(":=")
-                            && !joined.contains(" where")
-                        {
-                            let limit = (idx + 16).min(lines.len());
-                            for &next_line in &lines[idx + 1..limit] {
-                                chunk.push(next_line);
-                                joined = normalize_ws(&chunk);
-                                if joined.contains(" :=")
-                                    || joined.ends_with(":=")
-                                    || joined.contains(" where")
-                                {
+        // `end [name]`
+        if let Some(rest) = strip_word(s, "end") {
+            if rest.is_empty() || rest.as_bytes().iter().all(|&b| is_ns_ident_char(b)) {
+                if !stack.is_empty() {
+                    if rest.is_empty() {
+                        stack.pop();
+                    } else {
+                        for seg in rest.split('.').rev() {
+                            while let Some((_, nm)) = stack.pop() {
+                                if nm.as_deref() == Some(seg) {
                                     break;
                                 }
                             }
                         }
-                        let sig = if let Some(pos) = find_sig_stop(&joined) {
-                            joined[..pos].trim().to_string()
-                        } else {
-                            joined
-                        };
-                        decl_sigs.push((mod_name.clone(), full, sig));
                     }
-                    continue;
                 }
+                continue;
             }
+        }
 
-            // Match `instance ...`
-            if !has_unsafe {
-                if let Some(after_inst) = cur.strip_prefix("instance") {
-                    let boundary = after_inst.is_empty()
-                        || !is_word_char(after_inst.as_bytes()[0]);
-                    if boundary {
-                        if has_local {
-                            continue;
-                        }
-                        mod_has_inst = true;
-                        let mut rest = after_inst.trim();
-                        if let Some(after_p) = rest.strip_prefix("(priority") {
-                            if let Some(close) = after_p.find(')') {
-                                rest = after_p[close + 1..].trim_start();
+        // Declaration or instance
+        let mut cur = skip_attrs(s);
+        let mut has_local = false;
+        let mut has_unsafe = false;
+        loop {
+            if let Some(r) = strip_word(cur, "public")
+                .or_else(|| strip_word(cur, "private"))
+                .or_else(|| strip_word(cur, "protected"))
+                .or_else(|| strip_word(cur, "noncomputable"))
+                .or_else(|| strip_word(cur, "scoped"))
+            {
+                cur = r;
+            } else if let Some(r) = strip_word(cur, "local") {
+                has_local = true;
+                cur = r;
+            } else if let Some(r) = strip_word(cur, "unsafe") {
+                has_unsafe = true;
+                cur = r;
+            } else {
+                break;
+            }
+        }
+
+        // Match `def|abbrev|theorem|lemma|structure|inductive|class|opaque <name>`
+        let decl_kw = [
+            "def",
+            "abbrev",
+            "theorem",
+            "lemma",
+            "structure",
+            "inductive",
+            "class",
+            "opaque",
+        ]
+        .iter()
+        .find_map(|&kw| strip_word(cur, kw).map(|r| (kw, r)));
+
+        if let Some((kw, rest)) = decl_kw {
+            let bytes = rest.as_bytes();
+            let mut end = 0;
+            while end < bytes.len() && is_ident_char(bytes[end]) {
+                end += 1;
+            }
+            if end > 0 {
+                let name = &rest[..end];
+                let full = qualified_name(&stack, name);
+                decls.insert(full.clone());
+
+                if (kw == "theorem" || kw == "lemma")
+                    && !has_unsafe
+                    && seen_sigs.insert(full.clone())
+                {
+                    let mut chunk: Vec<&str> = Vec::with_capacity(16);
+                    chunk.push(&rest[end..]);
+                    let mut joined = normalize_ws(&chunk);
+                    if !joined.contains(" :=")
+                        && !joined.ends_with(":=")
+                        && !joined.contains(" where")
+                    {
+                        let limit = (idx + 16).min(lines.len());
+                        for &next_line in &lines[idx + 1..limit] {
+                            chunk.push(next_line);
+                            joined = normalize_ws(&chunk);
+                            if joined.contains(" :=")
+                                || joined.ends_with(":=")
+                                || joined.contains(" where")
+                            {
+                                break;
                             }
                         }
-                        let bytes = rest.as_bytes();
-                        if !bytes.is_empty() && (bytes[0].is_ascii_alphabetic() || bytes[0] == b'_') {
-                            let mut end = 1;
-                            while end < bytes.len() && is_ident_char(bytes[end]) {
-                                end += 1;
-                            }
-                            let iname = &rest[..end];
-                            let next_ok = end == bytes.len() || !is_word_char(bytes[end]);
-                            if next_ok && iname != "where" && iname != "by" {
-                                let full = qualified_name(&stack, iname);
-                                decl_to_mods
-                                    .entry(full)
-                                    .or_default()
-                                    .insert(mod_name.clone());
-                            }
+                    }
+                    let sig = if let Some(pos) = find_sig_stop(&joined) {
+                        joined[..pos].trim().to_string()
+                    } else {
+                        joined
+                    };
+                    sigs.push((full, sig));
+                }
+                continue;
+            }
+        }
+
+        // Match `instance ...`
+        if !has_unsafe {
+            if let Some(after_inst) = cur.strip_prefix("instance") {
+                let boundary = after_inst.is_empty()
+                    || !is_word_char(after_inst.as_bytes()[0]);
+                if boundary {
+                    if has_local {
+                        continue;
+                    }
+                    mod_has_inst = true;
+                    let mut rest = after_inst.trim();
+                    if let Some(after_p) = rest.strip_prefix("(priority") {
+                        if let Some(close) = after_p.find(')') {
+                            rest = after_p[close + 1..].trim_start();
+                        }
+                    }
+                    let bytes = rest.as_bytes();
+                    if !bytes.is_empty() && (bytes[0].is_ascii_alphabetic() || bytes[0] == b'_') {
+                        let mut end = 1;
+                        while end < bytes.len() && is_ident_char(bytes[end]) {
+                            end += 1;
+                        }
+                        let iname = &rest[..end];
+                        let next_ok = end == bytes.len() || !is_word_char(bytes[end]);
+                        if next_ok && iname != "where" && iname != "by" {
+                            let full = qualified_name(&stack, iname);
+                            decls.insert(full);
                         }
                     }
                 }
             }
         }
+    }
 
-        if mod_has_inst {
-            has_instance.push(mod_name.clone());
+    Ok(ModuleScan {
+        mod_name: mod_name.to_string(),
+        decls: decls.into_iter().collect(),
+        imps: imps.into_iter().collect(),
+        has_inst: mod_has_inst,
+        sigs,
+    })
+}
+
+/// Index all declarations, imports, instances, and theorem/lemma signatures across `modules`.
+pub fn index_lean_modules(lean_dir: &str, modules: &[String]) -> Result<LeanIndexOutput, String> {
+    let base = Path::new(lean_dir);
+    let scanned = crate::par::try_map_indexed(modules, 0, 16, |mod_name| {
+        scan_one_lean_module(base, mod_name)
+    })?;
+    let mut decl_to_mods: FxHashMap<String, FxHashSet<String>> = FxHashMap::default();
+    let mut mod_imports: Vec<(String, Vec<String>)> = Vec::with_capacity(scanned.len());
+    let mut has_instance: Vec<String> = Vec::new();
+    let mut decl_sigs: Vec<(String, String, String)> = Vec::new();
+
+    for m in scanned {
+        for d in m.decls {
+            decl_to_mods.entry(d).or_default().insert(m.mod_name.clone());
         }
-        mod_imports.push((mod_name.clone(), imps.into_iter().collect()));
+        for (full, sig) in m.sigs {
+            decl_sigs.push((m.mod_name.clone(), full, sig));
+        }
+        if m.has_inst {
+            has_instance.push(m.mod_name.clone());
+        }
+        mod_imports.push((m.mod_name, m.imps));
     }
 
     let decl_vec = decl_to_mods

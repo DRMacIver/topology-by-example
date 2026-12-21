@@ -281,9 +281,9 @@ enum Run {
     Ambiguous,
 }
 
-fn classify(token: u8, prev: Option<u8>, next: Option<u8>, at_end: bool) -> Option<Run> {
-    let space = |c: u8| c.is_ascii_whitespace() || c == 0x0b;
-    let next_ok = matches!(next, Some(c) if !space(c) && c != token) && !at_end;
+fn classify(token: u8, prev: Option<char>, next: Option<char>, at_end: bool) -> Option<Run> {
+    let space = |c: char| c.is_ascii_whitespace() || c == '\x0b';
+    let next_ok = matches!(next, Some(c) if !space(c) && c != token as char) && !at_end;
     let prev_nonspace = matches!(prev, Some(c) if !space(c));
     if token == b'*' {
         // dumb: `ambiguous`, then `end`, then `start`
@@ -295,11 +295,8 @@ fn classify(token: u8, prev: Option<u8>, next: Option<u8>, at_end: bool) -> Opti
         }
         return Some(if next_ok { Run::Start } else { Run::Inert });
     }
-    // `_`, smart: no run may open next to a word character
-    if prev.is_some_and(|c| c >= 0x80) || next.is_some_and(|c| c >= 0x80) {
-        return None;
-    }
-    let word = |c: u8| c.is_ascii_alphanumeric() || c == b'_';
+    // `_`, smart: no run may open next to a word character (including Unicode alphanumerics)
+    let word = |c: char| c.is_alphanumeric() || c == '_';
     let xstart = !prev.is_some_and(word);
     let xend = !next.is_some_and(word);
     if (prev_nonspace && xstart && xend && next_ok) || (xstart && next_ok) {
@@ -341,16 +338,16 @@ fn emphasis(segs: Vec<Inline<'_>>) -> Option<Vec<Inline<'_>>> {
             }
             // a code span stands next to a segment's ends (the first and last excepted)
             let prev = if i > 0 {
-                Some(b[i - 1])
+                s[..i].chars().next_back()
             } else if k > 0 {
-                Some(2)
+                Some('\x02')
             } else {
                 None
             };
             let next = if e < b.len() {
-                Some(b[e])
+                s[e..].chars().next()
             } else if k + 1 < n {
-                Some(2)
+                Some('\x02')
             } else {
                 None
             };
@@ -384,9 +381,8 @@ fn emphasis(segs: Vec<Inline<'_>>) -> Option<Vec<Inline<'_>>> {
             _ => return None,
         }
     }
-    if open.is_some() {
-        return None;
-    }
+    // Any remaining unclosed run of `*` had no following `*` run at all, so Python-Markdown leaves
+    // it literal.
     if pairs.is_empty() {
         return Some(segs);
     }
@@ -431,7 +427,48 @@ fn plain(s: &str, last: bool) -> bool {
     let b = s.as_bytes();
     for (i, &c) in b.iter().enumerate() {
         match c {
-            b'\\' | b'&' => return false,
+            b'\\' => {
+                // Python-Markdown only escapes its 16 ESCAPED_CHARS; any other following byte
+                // (e.g. space in `βℕ \ ℕ` or `"` in `Erd\"os`) leaves the backslash literal.
+                let ok = match b.get(i + 1) {
+                    None => last,
+                    Some(&next) => !matches!(
+                        next,
+                        b'\\'
+                            | b'`'
+                            | b'*'
+                            | b'_'
+                            | b'{'
+                            | b'}'
+                            | b'['
+                            | b']'
+                            | b'('
+                            | b')'
+                            | b'>'
+                            | b'#'
+                            | b'+'
+                            | b'-'
+                            | b'.'
+                            | b'!'
+                            | b'\n'
+                            | b'\r'
+                    ),
+                };
+                if !ok {
+                    return false;
+                }
+            }
+            b'&' => {
+                // Bare `&` followed by space/newline (or end of paragraph) is never an entity.
+                let ok = match b.get(i + 1) {
+                    None => last,
+                    Some(b' ' | b'\n') => true,
+                    _ => false,
+                };
+                if !ok {
+                    return false;
+                }
+            }
             b'<' => {
                 // raw HTML, an autolink or an automail (`<([^<> !]+@[^@<> ]+)>`, which may span
                 // code spans and mathematics) could start here unless a space or the end follows
@@ -745,17 +782,35 @@ fn push_para<'a>(out: &mut Vec<Block<'a>>, block: &'a str) {
     }
 }
 
-/// `]`, then spaces, then `:` (a reference definition may start at the bracket's line).
-fn has_reference_colon(b: &[u8]) -> bool {
-    b.iter().enumerate().any(|(i, &c)| {
-        c == b']' && {
-            let mut j = i + 1;
-            while j < b.len() && b[j] == b' ' {
-                j += 1;
+/// A line that could start a Python-Markdown reference definition
+/// (`^[ ]{0,3}\[([^\[\]]*)\]:[ ]*(?:\n[ ]*)?([^\s]+)[ ]*(?:\n[ ]*)?((["'])(.*)\4[ ]*|\((.*)\)[ ]*)?$`).
+fn has_reference_colon(src: &str) -> bool {
+    for line in src.split('\n') {
+        let trimmed = line.trim_start_matches(' ');
+        if line.len() - trimmed.len() <= 3 && trimmed.starts_with('[') {
+            if let Some(close) = trimmed[1..].find(']') {
+                let after = trimmed[1 + close + 1..].trim_start_matches(' ');
+                if let Some(rest) = after.strip_prefix(':') {
+                    // Python-Markdown only accepts `[id]: url` with optional `"title"`, `'title'`,
+                    // or `(title)`. Ordinary prose `[ref, p. 52]: if a space ...` has a second
+                    // unquoted non-parenthesized word on the same line and never matches.
+                    let rest = rest.trim_start_matches(' ');
+                    if rest.is_empty() {
+                        return true;
+                    }
+                    let after_url = rest
+                        .trim_start_matches(|c: char| !c.is_ascii_whitespace())
+                        .trim_start_matches(' ');
+                    if after_url.is_empty()
+                        || matches!(after_url.as_bytes()[0], b'"' | b'\'' | b'(')
+                    {
+                        return true;
+                    }
+                }
             }
-            b.get(j) == Some(&b':')
         }
-    })
+    }
+    false
 }
 
 /// How [`convert_links`] writes a link: `LINK_OPEN target LINK_SEP text LINK_OPEN LINK_SEP` (a
@@ -790,7 +845,7 @@ fn convert_with(src: &str, shift: usize, links: bool) -> Option<String> {
         return None;
     }
     // links and reference definitions; with neither, brackets are literal text
-    if (!links && raw.windows(2).any(|w| w == b"](")) || has_reference_colon(raw) {
+    if (!links && raw.windows(2).any(|w| w == b"](")) || has_reference_colon(src) {
         return None;
     }
     let doc = normalise(src)?;
@@ -855,6 +910,13 @@ mod tests {
             "<p><em>a</em> and <strong>b <code>c</code></strong></p>"
         );
         assert_eq!(convert("[a] x_y * z", 0).unwrap(), "<p>[a] x_y * z</p>");
+        assert_eq!(
+            convert("[ref, p. 52]: if a space is compact", 0).unwrap(),
+            "<p>[ref, p. 52]: if a space is compact</p>"
+        );
+        assert!(convert("[ref]: https://example.com", 0).is_none());
+        assert!(convert("[ref]: https://example.com \"title\"", 0).is_none());
+        assert!(convert("[ref]:\n  https://example.com", 0).is_none());
         assert!(convert("*a **b** c*", 0).is_none());
         assert!(convert("[a](b)", 0).is_none());
         assert_eq!(convert("- a\n- b `c`", 0).unwrap(), "<ul>\n<li>a</li>\n<li>b <code>c</code></li>\n</ul>");
@@ -864,7 +926,9 @@ mod tests {
         assert!(convert("2. a", 0).is_none());
         assert!(convert("1. a\n- b", 0).is_none());
         assert_eq!(convert("*a*, b*c*d", 0).unwrap(), "<p><em>a</em>, b<em>c</em>d</p>");
-        assert!(convert("a*b", 0).is_none());
+        assert_eq!(convert("a*b", 0).unwrap(), "<p>a*b</p>");
+        assert_eq!(convert("βℕ \\ ℕ and Erd\\\"os", 0).unwrap(), "<p>βℕ \\ ℕ and Erd\\\"os</p>");
+        assert!(convert("a\\*b", 0).is_none());
         assert_eq!(
             super::convert_links("see [the `x` line](../a/b.md), *ok* [0,1]", 0).unwrap(),
             "<p>see \u{2}../a/b.md\u{3}the <code>x</code> line\u{2}\u{3}, <em>ok</em> [0,1]</p>"

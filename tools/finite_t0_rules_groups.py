@@ -656,10 +656,37 @@ def star_graph(rels: Sequence[Word]) -> list[tuple[int, int, int, int]]:
     return out
 
 
+try:
+    from topology_by_example._query import lp_feasible as _native_lp_feasible
+except ImportError:
+    _native_lp_feasible = None
+
+
 def lp_feasible(A_le: list[list[Fraction]], b_le: list[Fraction], A_ge: list[list[Fraction]],
                 b_ge: list[Fraction], m: int) -> list[Fraction] | None:
     """An exact point x ≥ 0 with A_le x ≤ b_le (b_le ≥ 0) and A_ge x ≥ b_ge (b_ge ≥ 0), by the
     two-phase simplex method over the rationals with Bland's rule; None if infeasible."""
+    if _native_lp_feasible is not None:
+        try:
+            def _to_pair(v) -> tuple[int, int]:
+                if isinstance(v, Fraction):
+                    return (v.numerator, v.denominator)
+                if isinstance(v, int):
+                    return (v, 1)
+                f = Fraction(v)
+                return (f.numerator, f.denominator)
+
+            res = _native_lp_feasible(
+                [[_to_pair(v) for v in row] for row in A_le],
+                [_to_pair(v) for v in b_le],
+                [[_to_pair(v) for v in row] for row in A_ge],
+                [_to_pair(v) for v in b_ge],
+                m,
+            )
+        except OverflowError:
+            res = "overflow"
+        if res != "overflow":
+            return None if res is None else [Fraction(n, d) for n, d in res]
     rows = []      # each row: coefficients over all columns, rhs
     nle, nge = len(A_le), len(A_ge)
     # columns: x (m), slack for ≤ (nle), surplus for ≥ (nge), artificial for ≥ (nge)

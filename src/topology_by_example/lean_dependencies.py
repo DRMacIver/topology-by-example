@@ -58,6 +58,22 @@ def imports(source):
 
 
 def graph(lean=Path("lean")):
+    try:
+        from ._query import scan_lean_dir_imports as _native_scan
+    except ImportError:
+        _native_scan = None
+    if _native_scan is not None:
+        edges = {}
+        root_file = lean / f"{ROOT}.lean"
+        if root_file.is_file():
+            edges[ROOT] = set(imports(root_file.read_text()))
+        sub_root = lean / ROOT
+        if sub_root.is_dir():
+            prefix = ROOT + "."
+            for rel, imps in _native_scan(str(sub_root), [], ["Wip"]):
+                mod = ROOT + "." + rel.removesuffix(".lean").replace("/", ".")
+                edges[mod] = {imp for imp in imps if imp == ROOT or imp.startswith(prefix)}
+        return edges
     files = [lean / f"{ROOT}.lean", *(lean / ROOT).rglob("*.lean")]
     return {
         ".".join(p.relative_to(lean).with_suffix("").parts): set(imports(p.read_text()))

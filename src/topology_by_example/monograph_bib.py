@@ -22,7 +22,9 @@ class BibliographyError(Exception):
 
 
 def strip_tex_comments(text: str) -> str:
-    return _COMMENT_RE.sub(r"\1", text)
+    if "%" not in text:
+        return text
+    return "\n".join(_COMMENT_RE.sub(r"\1", line) if "%" in line else line for line in text.split("\n"))
 
 
 def cited_keys(texts: list[str]) -> set[str]:

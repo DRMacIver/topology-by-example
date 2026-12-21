@@ -108,88 +108,35 @@ def display_space_name(sid: str, fallback: str) -> str:
     return SPACE_NAME_OVERRIDES.get(sid, fallback)
 
 
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {'–': '--', '—': '---', '’': "'", '‘': '`', '“': '``', '”': "''", 'é': "\\'e", 'è': '\\`e', 'á': "\\'a", 'í': "\\'\\i{}", 'ó': "\\'o", 'ö': '\\"o', 'ő': '\\H{o}', 'ü': '\\"u', 'ä': '\\"a', 'č': '\\v{c}', 'Č': '\\v{C}', 'ć': "\\'c", 'ł': '\\l{}', 'ś': "\\'s", 'ń': "\\'n", 'ż': '\\.z', 'ã': '\\~a', '×': '$\\times$', 'ℕ': '$\\mathbb{N}$', 'ℝ': '$\\mathbb{R}$', 'ℚ': '$\\mathbb{Q}$', 'ℤ': '$\\mathbb{Z}$', 'ω': '$\\omega$', 'σ': '$\\sigma$', 'π': '$\\pi$', 'α': '$\\alpha$', 'β': '$\\beta$', 'ℵ': '$\\aleph$', '₁': '$_1$', '₀': '$_0$', '≤': '$\\le$', '≥': '$\\ge$', '≠': '$\\ne$', '∞': '$\\infty$', '◇': '$\\diamondsuit$', 'Λ': '$\\Lambda$', 'Ψ': '$\\Psi$', 'κ': '$\\kappa$', 'δ': '$\\delta$', 'ě': '\\v{e}', 'š': '\\v{s}', 'ž': '\\v{z}', 'ř': '\\v{r}', 'ů': '\\r{u}', 'ᵒ': '$^{o}$', 'ᵈ': '$^{d}$', '⊤': '$\\top$', '⊥': '$\\bot$', '→': '$\\to$', '⊕': '$\\oplus$', '₂': '$_2$', '₃': '$_3$', '₄': '$_4$', '₅': '$_5$', '₆': '$_6$', '∈': '$\\in$', '∅': '$\\emptyset$', '·': '$\\cdot$'}
+_TEX_MULTI_REPLACE = [('⁻¹', '$^{-1}$')]
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+
+
 def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+        for u, rep in _TEX_MULTI_REPLACE:
+            if u in res:
+                res = res.replace(u, rep)
+        assert res.isascii(), f"Non-ASCII remained after tex_escape: {res!r}"
+        return res
+    parts = _TEX_MATH_SPLIT_RE.split(text)
     out = []
-    unicode_map = {
-        "–": "--",
-        "—": "---",
-        "’": "'",
-        "‘": "`",
-        "“": "``",
-        "”": "''",
-        "é": r"\'e",
-        "è": r"\`e",
-        "á": r"\'a",
-        "í": r"\'\i{}",
-        "ó": r"\'o",
-        "ö": r'\"o',
-        "ő": r"\H{o}",
-        "ü": r'\"u',
-        "ä": r'\"a',
-        "č": r"\v{c}",
-        "Č": r"\v{C}",
-        "ć": r"\'c",
-        "ł": r"\l{}",
-        "ś": r"\'s",
-        "ń": r"\'n",
-        "ż": r"\.z",
-        "ã": r"\~a",
-        "×": r"$\times$",
-        "ℕ": r"$\mathbb{N}$",
-        "ℝ": r"$\mathbb{R}$",
-        "ℚ": r"$\mathbb{Q}$",
-        "ℤ": r"$\mathbb{Z}$",
-        "ω": r"$\omega$",
-        "σ": r"$\sigma$",
-        "π": r"$\pi$",
-        "α": r"$\alpha$",
-        "β": r"$\beta$",
-        "ℵ": r"$\aleph$",
-        "₁": r"$_1$",
-        "₀": r"$_0$",
-        "≤": r"$\le$",
-        "≥": r"$\ge$",
-        "≠": r"$\ne$",
-        "∞": r"$\infty$",
-        "◇": r"$\diamondsuit$",
-        "Λ": r"$\Lambda$",
-        "Ψ": r"$\Psi$",
-        "κ": r"$\kappa$",
-        "δ": r"$\delta$",
-        "ě": r"\v{e}",
-        "š": r"\v{s}",
-        "ž": r"\v{z}",
-        "ř": r"\v{r}",
-        "ů": r"\r{u}",
-        "ᵒ": "$^{o}$",
-        "ᵈ": "$^{d}$",
-        "⊤": r"$\top$",
-        "⊥": r"$\bot$",
-        "→": r"$\to$",
-        "⊕": r"$\oplus$",
-        "₂": "$_2$",
-        "₃": "$_3$",
-        "₄": "$_4$",
-        "₅": "$_5$",
-        "₆": "$_6$",
-        "∈": r"$\in$",
-        "∅": r"$\emptyset$",
-        "⁻¹": "$^{-1}$",
-        "·": r"$\cdot$",
-    }
     for i, part in enumerate(parts):
-        if i % 2 == 1:
+        if i & 1:
             out.append(part)
             continue
-        p = part.replace("\\", r"\textbackslash{}")
-        for ch, rep in [
-            ("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"),
-            ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}"),
-        ]:
-            p = p.replace(ch, rep)
-        for u, rep in unicode_map.items():
-            p = p.replace(u, rep)
+        p = part.translate(_TEX_TEXT_TRANS)
+        for u, rep in _TEX_MULTI_REPLACE:
+            if u in p:
+                p = p.replace(u, rep)
         assert p.isascii(), f"Non-ASCII remained after tex_escape: {p!r}"
         out.append(p)
     return "".join(out)

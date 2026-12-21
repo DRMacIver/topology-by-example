@@ -409,11 +409,9 @@ def test_unified_model_leaderboard_aggregates_row_awards():
 
 
 @pytest.mark.integration
-def test_repository_scoring_data_integrity():
+def test_repository_scoring_data_integrity(real_content):
     """Validate tracked bounds snapshots, obstruction bounties, and row awards against content/."""
-    # (only the property and study records are read below, so the sparse studies' candidate
-    # projections, which this test never looks at, are not computed)
-    c = load_content(study_manifests=False)
+    c = real_content
     cat = load_open_problems_catalogue(
         Path("notes/open-problems-survey/catalogue.json"),
         Path("data/open-problems/solutions"),
@@ -445,7 +443,7 @@ def test_repository_scoring_data_integrity():
 
 
 @pytest.mark.integration
-def test_study_row_cap_exceeds_every_study_upper_bound():
+def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
     """A bounds snapshot enumerates each study's candidate rows up to ``STUDY_ROW_CAP``.
 
     If a study's U exceeded the cap, the enumeration would be truncated and the snapshot would
@@ -454,7 +452,7 @@ def test_study_row_cap_exceeds_every_study_upper_bound():
     what this test measures against on such code (it then fails on the studies above 2500).
     """
     cap = getattr(scoring, "STUDY_ROW_CAP", 2500)
-    c = load_content()
+    c = real_content
     th = extract_theory_cnf(c)
     over = {}
     for sid, s in sorted(c.slices.items()):

@@ -244,6 +244,257 @@ pub fn coset_table(
     Ok(Some(out))
 }
 
+/// Generate all permutations of `0..k` in exact Python `itertools.permutations` lexicographic order.
+fn all_permutations(k: usize) -> Vec<Vec<u8>> {
+    let mut cur: Vec<u8> = (0..k as u8).collect();
+    let mut out = Vec::new();
+    loop {
+        out.push(cur.clone());
+        // Next lexicographic permutation
+        if k < 2 {
+            break;
+        }
+        let mut i = k - 2;
+        while cur[i] >= cur[i + 1] {
+            if i == 0 {
+                return out;
+            }
+            i -= 1;
+        }
+        let mut j = k - 1;
+        while cur[j] <= cur[i] {
+            j -= 1;
+        }
+        cur.swap(i, j);
+        cur[i + 1..].reverse();
+    }
+    out
+}
+
+fn invert_perm(p: &[u8]) -> Vec<u8> {
+    let mut inv = vec![0u8; p.len()];
+    for (i, &v) in p.iter().enumerate() {
+        inv[v as usize] = i as u8;
+    }
+    inv
+}
+
+fn cycle_type(p: &[u8]) -> Vec<u8> {
+    let k = p.len();
+    let mut seen = 0u64;
+    let mut cyc = Vec::new();
+    for i in 0..k {
+        if (seen >> i) & 1 == 0 {
+            let mut j = i;
+            let mut len = 0u8;
+            while (seen >> j) & 1 == 0 {
+                seen |= 1u64 << j;
+                j = p[j] as usize;
+                len += 1;
+            }
+            cyc.push(len);
+        }
+    }
+    cyc.sort_unstable();
+    cyc
+}
+
+/// Exhaustive search for transitive homomorphisms `G -> S_k` over `degrees` up to `max_checks`
+/// checks (exact port of the exhaustive loop in `tools/finite_t0_rules_finite.py::transitive_reps`).
+pub fn transitive_reps(
+    gens: usize,
+    rels: &[Vec<u32>],
+    degrees: &[usize],
+    max_checks: usize,
+) -> Vec<Vec<Vec<u8>>> {
+    if gens == 0 {
+        return Vec::new();
+    }
+    let mut found: Vec<Vec<Vec<u8>>> = Vec::new();
+    let mut checks = 0usize;
+
+    for &k in degrees {
+        if k == 0 || k > 12 {
+            continue;
+        }
+        let group = all_permutations(k);
+        let invs: Vec<Vec<u8>> = group.iter().map(|p| invert_perm(p)).collect();
+        let mut seen_cyc: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+        let mut first_indices: Vec<usize> = Vec::new();
+        for (idx, p) in group.iter().enumerate() {
+            if seen_cyc.insert(cycle_type(p)) {
+                first_indices.push(idx);
+            }
+        }
+        let g_len = group.len();
+        let full_mask = (1u64 << k) - 1;
+        let mut choice = vec![0usize; gens];
+        let mut fi = 0usize;
+        let mut perms_ref: Vec<&[u8]> = vec![&[]; 2 * gens];
+
+        while fi < first_indices.len() {
+            choice[0] = first_indices[fi];
+            // Iterate choice[1..gens] over 0..g_len in lexicographic product order.
+            for c in choice.iter_mut().skip(1) {
+                *c = 0;
+            }
+            loop {
+                checks += 1;
+                if checks > max_checks {
+                    return found;
+                }
+                for g in 0..gens {
+                    let idx = choice[g];
+                    perms_ref[2 * g] = &group[idx];
+                    perms_ref[2 * g + 1] = &invs[idx];
+                }
+                let mut rels_ok = true;
+                'rel_check: for w in rels {
+                    for start in 0..k {
+                        let mut cur = start;
+                        for &letter in w {
+                            cur = perms_ref[letter as usize][cur] as usize;
+                        }
+                        if cur != start {
+                            rels_ok = false;
+                            break 'rel_check;
+                        }
+                    }
+                }
+                if rels_ok {
+                    // Check transitivity from 0 using bitmask BFS.
+                    let mut seen = 1u64;
+                    let mut frontier = 1u64;
+                    while frontier != 0 && seen != full_mask {
+                        let mut next = 0u64;
+                        let mut f = frontier;
+                        while f != 0 {
+                            let i = f.trailing_zeros() as usize;
+                            f &= f - 1;
+                            for p in &perms_ref {
+                                let dst = p[i] as usize;
+                                let bit = 1u64 << dst;
+                                if (seen & bit) == 0 {
+                                    seen |= bit;
+                                    next |= bit;
+                                }
+                            }
+                        }
+                        frontier = next;
+                    }
+                    if seen == full_mask {
+                        found.push(perms_ref.iter().map(|s| s.to_vec()).collect());
+                    }
+                }
+                // Increment odometer on choice[1..gens]
+                let mut pos = gens - 1;
+                let mut carried = true;
+                while pos >= 1 {
+                    choice[pos] += 1;
+                    if choice[pos] < g_len {
+                        carried = false;
+                        break;
+                    }
+                    choice[pos] = 0;
+                    pos -= 1;
+                }
+                if carried {
+                    break;
+                }
+            }
+            fi += 1;
+        }
+    }
+    found
+}
+
+/// Random transitive permutation representations into `S_k` for `k in degrees`
+/// (`tools/finite_t0_rules_finite.py::transitive_reps` random phase).
+pub fn random_transitive_reps(
+    gens: usize,
+    rels: &[Vec<u32>],
+    degrees: &[usize],
+    tries: usize,
+    seed: u64,
+) -> Vec<Vec<Vec<u8>>> {
+    if gens == 0 || degrees.is_empty() || tries == 0 {
+        return Vec::new();
+    }
+    let mut state = if seed == 0 { 0x9e37_79b9_7f4a_7c15u64 } else { seed };
+    let mut next_u64 = || -> u64 {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        state
+    };
+    let mut found = Vec::new();
+    let max_k = degrees.iter().copied().max().unwrap_or(0);
+    let mut perms: Vec<Vec<u8>> = (0..2 * gens).map(|_| vec![0u8; max_k]).collect();
+    for _ in 0..tries {
+        let k = degrees[(next_u64() as usize) % degrees.len()];
+        if k == 0 || k > 64 {
+            continue;
+        }
+        for g in 0..gens {
+            let p = &mut perms[2 * g];
+            for i in 0..k {
+                p[i] = i as u8;
+            }
+            for i in (1..k).rev() {
+                let j = (next_u64() as usize) % (i + 1);
+                p.swap(i, j);
+            }
+            // Compute inverse in perms[2*g + 1]
+            let (lo, hi) = perms.split_at_mut(2 * g + 1);
+            let fwd = &lo[2 * g];
+            let inv = &mut hi[0];
+            for i in 0..k {
+                inv[fwd[i] as usize] = i as u8;
+            }
+        }
+        let mut ok = true;
+        'rel: for w in rels {
+            for start in 0..k {
+                let mut cur = start;
+                for &letter in w {
+                    cur = perms[letter as usize][cur] as usize;
+                }
+                if cur != start {
+                    ok = false;
+                    break 'rel;
+                }
+            }
+        }
+        if !ok {
+            continue;
+        }
+        let full_mask: u64 = if k == 64 { !0u64 } else { (1u64 << k) - 1 };
+        let mut seen = 1u64;
+        let mut frontier = 1u64;
+        while frontier != 0 && seen != full_mask {
+            let mut next = 0u64;
+            let mut f = frontier;
+            while f != 0 {
+                let i = f.trailing_zeros() as usize;
+                f &= f - 1;
+                for p in &perms {
+                    let dst = p[i] as usize;
+                    let bit = 1u64 << dst;
+                    if (seen & bit) == 0 {
+                        seen |= bit;
+                        next |= bit;
+                    }
+                }
+            }
+            frontier = next;
+        }
+        if seen == full_mask {
+            found.push(perms.iter().map(|p| p[..k].to_vec()).collect());
+        }
+    }
+    found
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

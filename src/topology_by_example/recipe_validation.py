@@ -17,9 +17,15 @@ def validate_recipe(content: Content, expr: Expr, assume=()) -> None:
     Named constructions are expanded for validation, including their transitive axiom
     requirements. This validates existence of the recipe, not completeness of its row.
     """
+    axioms = axiom_closure(content, assume) if assume else frozenset()
+    if isinstance(expr, str):
+        sp = content.spaces.get(expr)
+        if sp is not None and sp.operator is None:
+            if not sp.requires or set(sp.requires) <= axioms:
+                return
+            raise ConditionalRecipe(f"conditional seed: {expr}")
     visiting = set()
     done = set()
-    axioms = axiom_closure(content, assume)
 
     def visit(e):
         if isinstance(e, str):

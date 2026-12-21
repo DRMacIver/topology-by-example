@@ -4,15 +4,36 @@ from __future__ import annotations
 
 from graphlib import TopologicalSorter
 
-from .content import Content, Row, evaluate, parse_expr, space_requirements, space_row
+from .content import STATUS_RANK, Content, Row, evaluate, parse_expr, space_requirements, space_row
 from .recipe_validation import validate_unconditional_recipe
 from .reuse_evidence import named_facts, named_support
 
+_LEAN_RANK = STATUS_RANK["lean"]
 
-def verified_values(row: Row) -> dict[str, bool]:
+
+def _verified_values_ro(row: Row) -> dict[str, bool]:
     if row.contradictions:
         raise ValueError(f"contradictory profile: {row.subject}")
-    return {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+    state = row.__dict__
+    cached = state.get("_verified_values")
+    if cached is not None:
+        return cached
+    if "derivations" not in state and "_native" in state:
+        given, result, _, _ = state["_native"]
+        out = result.status_values(_LEAN_RANK)
+        for p, d in given.items():
+            if d.status == "lean":
+                out[p] = d.value
+            elif p in out:
+                del out[p]
+    else:
+        out = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+    state["_verified_values"] = out
+    return out
+
+
+def verified_values(row: Row) -> dict[str, bool]:
+    return _verified_values_ro(row).copy()
 
 
 def supplement(values, prop, truth, name):
@@ -22,10 +43,15 @@ def supplement(values, prop, truth, name):
 
 def witness_values(c: Content, expression, row: Row, requested) -> dict[str, bool]:
     """Replay and publication use the same signed evidence for a named witness."""
-    values = verified_values(row)
+    values = _verified_values_ro(row)
     if isinstance(expression, str):
-        for _, prop, truth in named_support(c, expression, set(requested) - values.keys()):
-            supplement(values, prop, truth, expression)
+        missing = [p for p in requested if p not in values]
+        if missing:
+            extra = named_support(c, expression, set(missing))
+            if extra:
+                values = values.copy()
+                for _, prop, truth in extra:
+                    supplement(values, prop, truth, expression)
     return values
 
 
@@ -43,10 +69,14 @@ def formal_carriers(c: Content) -> set[str]:
 
 def named_rows(c: Content):
     """Named inputs with independently checked answers to named-space questions."""
+    from .content import prefetch_space_rows
+
     by_space = {}
     for sid, prop, truth in named_facts(c):
         by_space.setdefault(sid, []).append((prop, truth))
-    for sid in sorted(formal_carriers(c)):
+    carriers = sorted(formal_carriers(c))
+    prefetch_space_rows(c, carriers)
+    for sid in carriers:
         values = verified_values(space_row(c, sid))
         for prop, truth in by_space.get(sid, ()):
             supplement(values, prop, truth, sid)

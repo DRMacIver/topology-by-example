@@ -144,9 +144,24 @@ def sweep(p: Poset, domains: list[int], strict: bool, stats: Stats) -> list[int]
     return strict_step(p, d) if strict else d
 
 
+def _never_stop(d: list[int]) -> bool:
+    return False
+
+
+try:
+    from topology_by_example._query import poset_propagate as _NATIVE_POSET_PROPAGATE
+except ImportError:
+    _NATIVE_POSET_PROPAGATE = None
+
+
 def propagate(p: Poset, domains: list[int], strict: bool, stats: Stats,
-              stop=lambda d: False) -> list[int]:
+              stop=_never_stop) -> list[int]:
     """Lean: `Problem.propagate`; `stop` is the leaf condition."""
+    if _NATIVE_POSET_PROPAGATE is not None and stop is _never_stop and p.n > 0:
+        out, sweeps, ops = _NATIVE_POSET_PROPAGATE(p.n, p.downs, p.ups, domains, strict, FUEL, False)
+        stats.sweeps += sweeps
+        stats.ops += ops
+        return out
     for _ in range(FUEL):
         if stop(domains):
             return domains

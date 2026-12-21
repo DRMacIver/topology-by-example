@@ -20,6 +20,7 @@ by :func:`check_counterexamples_source` instead.
 
 from __future__ import annotations
 
+import functools
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -657,8 +658,15 @@ def check_counterexamples_source(cw: MathlibCrosswalk, mathlib_root: Path) -> li
                             problems.append(f"spaces.yaml #{n}: no declaration {d.name} in {d.module}")
     return problems
 
+_SUB_X_RE = re.compile(r"(?<![\w.'])X(?![\w'])")
+
+
+@functools.lru_cache(maxsize=4096)
 def _substitute_x(expr: str, term: str) -> str:
-    return re.sub(r"(?<![\w.'])X(?![\w'])", lambda _: _wrap(term), expr)
+    wrapped = _wrap(term)
+    if wrapped == "X" or "X" not in expr:
+        return expr
+    return _SUB_X_RE.sub(lambda _: wrapped, expr)
 
 
 def _all_decls(cw: MathlibCrosswalk) -> dict[str, Decl]:

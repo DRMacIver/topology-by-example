@@ -201,13 +201,16 @@ def math_html(latex: str, display: bool, where: str) -> str:
     return f'<span class="math">\\({tex}\\)</span>'
 
 
+_DISPLAY_P_RE = re.compile(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>")
+
+
 def restore_math(html: str, spans: list[tuple[str, bool]], where: str) -> str:
     def sub(m: re.Match) -> str:
         latex, display = spans[int(m.group(1))]
         return math_html(latex, display, where)
 
     # a display formula alone in a paragraph: drop the paragraph so the block is not inside <p>
-    html = re.sub(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>", r"\1", html)
+    html = _DISPLAY_P_RE.sub(r"\1", html)
     return _TOKEN_RE.sub(sub, html)
 
 
@@ -315,13 +318,28 @@ def tex_to_text(latex: str, where: str = "math") -> str:
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
 
+_PLAIN_EMPH_RE = re.compile(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)")
+_PLAIN_SPACE_RE = re.compile(r"[ \t]+")
+
+
 def plain_text(text: str, where: str = "text") -> str:
     """A one-line string with inline TeX (a record's name) as plain text: each ``$…$`` span by
     :func:`tex_to_text`, the rest as written (Markdown emphasis markers dropped)."""
+    if "$" not in text and "*" not in text and "_" not in text:
+        if "\t" not in text and "  " not in text:
+            return text.strip()
+        return _PLAIN_SPACE_RE.sub(" ", text).strip()
     stripped, spans = extract_math(text, where)
-    stripped = re.sub(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)", r"\1", stripped)
-    out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
-    return re.sub(r"[ \t]+", " ", out).strip()
+    if "*" in stripped or "_" in stripped:
+        stripped = _PLAIN_EMPH_RE.sub(r"\1", stripped)
+    out = (
+        _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
+        if spans
+        else stripped
+    )
+    if "\t" not in out and "  " not in out:
+        return out.strip()
+    return _PLAIN_SPACE_RE.sub(" ", out).strip()
 
 
 _ABSOLUTE_URL = re.compile(r"^[a-z][a-z0-9+.-]*:")
@@ -373,12 +391,19 @@ _INLINE_LINK_RE = re.compile(
 _URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 
-@functools.lru_cache(maxsize=4096)
+@functools.lru_cache(maxsize=None)
 def _resolved_directory(directory: str) -> Path:
+    parent, name = os.path.split(directory)
+    if parent and parent != directory and name and name not in (".", ".."):
+        try:
+            if not stat.S_ISLNK(os.lstat(directory).st_mode):
+                return _resolved_directory(parent) / name
+        except OSError:
+            pass
     return Path(directory).resolve()
 
 
-@functools.lru_cache(maxsize=4096)
+@functools.lru_cache(maxsize=None)
 def _plain_files(directory: str) -> frozenset[str]:
     """The names in ``directory`` that are not symbolic links (one reading of the directory, for
     all its files)."""
@@ -413,11 +438,19 @@ class Renderer:
     """
 
     def __init__(self, content_root: Path, repo_root: Path,
-                 content_url: Callable[[str], str | None], source_url: Callable[[str, str], str]):
+                 content_url: Callable[[str], str | None], source_url: Callable[[str, str], str],
+                 *, symlink_free_root: Path | None = None):
         self.content_root = content_root.resolve()
         self.repo_root = repo_root.resolve()
         self.content_url = content_url
         self.source_url = source_url
+        self._symlink_free_root = symlink_free_root
+        self._raw_content_prefix = (
+            str(content_root).rstrip("/") + "/" if symlink_free_root is not None else ""
+        )
+        self._resolved_content_prefix = (
+            str(self.content_root).rstrip("/") + "/" if symlink_free_root is not None else ""
+        )
         self._link_proc = _LinkAndHeading(None, lambda h: h, 0)
         self._md_body = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", _Ext(self._link_proc)])
         self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
@@ -428,6 +461,20 @@ class Renderer:
         bases = self.__dict__.setdefault("_bases", {})
         base = bases.get(where)
         if base is None:
+            sfr = self.__dict__.get("_symlink_free_root")
+            if sfr is not None:
+                s = str(source_file)
+                if ".." not in s:
+                    if s.startswith(self._resolved_content_prefix):
+                        base = bases[where] = source_file.parent
+                        return base
+                    if s.startswith(self._raw_content_prefix):
+                        rel = s[len(self._raw_content_prefix):]
+                        slash = rel.rfind("/")
+                        base = bases[where] = (
+                            self.content_root / rel[:slash] if slash >= 0 else self.content_root
+                        )
+                        return base
             base = bases[where] = _resolved_parent(source_file)
         return base
 
@@ -439,15 +486,29 @@ class Renderer:
         target is asked again by each body, which records it; any other resolves the same for
         every body of the directory."""
         base = self._base(source_file, where)
+        cur_where = self.__dict__.get("_cur_where")
+        if cur_where is None:
+            cur_where = self.__dict__["_cur_where"] = [where]
+        else:
+            cur_where[0] = where
+        links_cache = self.__dict__.setdefault("_links_tuples", {})
+        cached = links_cache.get((base, root))
+        if cached is not None:
+            return cached
         known = self.__dict__.setdefault("_link_starts", {}).setdefault((base, root), {})
         # ... and those resolved for any body on pages at this depth, by the content file they
         # lead to (its path below the content root): the native conversion works out where a
         # link of another directory leads and finds it here
         pages = self.__dict__.setdefault("_page_starts", {}).setdefault(root, {})
         targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
-        resolve = self._resolver(source_file, root, where)
+        content_root = str(self.content_root)
+        inside = self.__dict__.get("_inside")
+        if inside is None:
+            inside = self.__dict__["_inside"] = content_root.rstrip("/") + "/"
+        base_str = str(base)
 
         def start(href: str) -> str | None:
+            resolve = self._resolver(source_file, root, cur_where[0])
             target = resolve(href)
             if target is EXCLUDED:
                 return None
@@ -460,10 +521,9 @@ class Renderer:
                         pages[hit[1]] = out
             return out
 
-        inside = self.__dict__.get("_inside")
-        if inside is None:
-            inside = self.__dict__["_inside"] = str(self.content_root).rstrip("/") + "/"
-        return known, start, str(base), inside, pages
+        tup = (known, start, base_str, inside, pages)
+        links_cache[(base, root)] = tup
+        return tup
 
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
         base = self._base(source_file, where)
@@ -654,6 +714,8 @@ _NOTATION_SINGLE = set("*+•∞#∘′'")
 _NOTATION_PROTECT = re.compile(
     r"https?://\S+|[A-Za-z]\w*(?:\.[A-Za-z_]\w*)+\b|(?<![^\W_])[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)+(?![^\W_])")
 _NOTATION_WORD = re.compile(r"[A-Za-z]+")
+_NOTATION_ARG_WORD = re.compile(r"[-+−]?[^\W_]+")
+_NOTATION_ESC_CH = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}
 
 
 def _protected(token: str) -> bool:
@@ -672,80 +734,114 @@ def _notation_arg(s: str, i: int) -> tuple[str, int] | None:
     if i >= len(s):
         return None
     ch = s[i]
-    if ch in "{(":
+    if ch == "{" or ch == "(":
         close = "}" if ch == "{" else ")"
         depth = 0
         for j in range(i, len(s)):
-            depth += (s[j] == ch) - (s[j] == close)
-            if depth == 0:
-                return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
+            c = s[j]
+            if c == ch:
+                depth += 1
+            elif c == close:
+                depth -= 1
+                if depth == 0:
+                    return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
         return None
     if ch == "|":
         j = s.find("|", i + 1)
         return (s[i:j + 1], j + 1) if j > i + 1 and " " not in s[i:j] else None
-    m = re.match(r"[-+−]?[^\W_]+", s[i:])
-    if m:
-        return m.group(0), i + m.end()
+    m = _NOTATION_ARG_WORD.match(s, i)
+    if m is not None:
+        return m.group(0), m.end()
     if ch in _NOTATION_SINGLE:
         return ch, i + 1
     return None
 
 
+_NOTATION_OPS_BY_CH: dict[str, tuple[tuple[str, str], ...]] = {}
+for _op in _NOTATION_OPS:
+    _NOTATION_OPS_BY_CH.setdefault(_op[0][0], ())
+    _NOTATION_OPS_BY_CH[_op[0][0]] += (_op,)
+
+
+def _esc_html_str(t: str) -> str:
+    if "&" in t:
+        t = t.replace("&", "&amp;")
+    if "<" in t:
+        t = t.replace("<", "&lt;")
+    if ">" in t:
+        t = t.replace(">", "&gt;")
+    if '"' in t:
+        t = t.replace('"', "&quot;")
+    return t
+
+
 def _notation(s: str, html: bool) -> str:
     out: list[str] = []
+    out_append = out.append
     i, n = 0, len(s)
-    esc = (lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")) \
-        if html else (lambda t: t)
+    ops_by_ch = _NOTATION_OPS_BY_CH
+    words = _NOTATION_WORDS
+    protect_match = _NOTATION_PROTECT.match
+    word_match = _NOTATION_WORD.match
+    esc_ch = _NOTATION_ESC_CH.get
     while i < n:
         ch = s[i]
         prev = s[i - 1] if i else " "
         if ch == "`":
             j = s.find("`", i + 1)
             if j > i + 1:
-                out.append(_notation(s[i + 1:j], html))
+                out_append(_notation(s[i + 1:j], html))
                 i = j + 1
                 continue
-        if ch in "_^" and not prev.isspace():
+        if (ch == "_" or ch == "^") and not prev.isspace():
             arg = _notation_arg(s, i + 1)
             if arg is not None:
                 inner = _notation(arg[0], html)
                 if html:
                     tag = "sub" if ch == "_" else "sup"
-                    out.append(f"<{tag}>{inner}</{tag}>")
+                    out_append(f"<{tag}>{inner}</{tag}>")
                 else:
                     table = _SUB if ch == "_" else _SUP
                     if inner and all(c in table for c in inner):
-                        out.append("".join(table[c] for c in inner))
+                        out_append("".join(table[c] for c in inner))
                     elif ch == "_" and (len(inner) == 1 or inner.isalnum()):
-                        out.append(inner)
+                        out_append(inner)
                     elif ch == "_":
-                        out.append(f"_({inner})")
+                        out_append(f"_({inner})")
                     elif len(inner) == 1 or (inner[0] + inner[-1]) in ("()", "||"):
-                        out.append("^" + inner)
+                        out_append("^" + inner)
                     else:
-                        out.append(f"^({inner})")
+                        out_append(f"^({inner})")
                 i = arg[1]
                 continue
-        if not (prev.isalnum() or prev in "_."):
-            m = _NOTATION_PROTECT.match(s, i)
-            if m and _protected(m.group(0)):
-                out.append(esc(m.group(0)))
+        if ("A" <= ch <= "Z" or "a" <= ch <= "z") and not (prev.isalnum() or prev == "_" or prev == "."):
+            m = protect_match(s, i)
+            if m is not None and _protected(m.group(0)):
+                tok = m.group(0)
+                out_append(_esc_html_str(tok) if html else tok)
                 i = m.end()
                 continue
-        op = next((o for o in _NOTATION_OPS if s.startswith(o[0], i)), None)
-        if op is not None:
-            out.append(op[1])
-            i += len(op[0])
-            continue
-        if ch.isalpha() and not prev.isalnum():
-            m = _NOTATION_WORD.match(s, i)
-            if m:
+        cands = ops_by_ch.get(ch)
+        if cands is not None:
+            matched_op = None
+            for o in cands:
+                if s.startswith(o[0], i):
+                    matched_op = o
+                    break
+            if matched_op is not None:
+                out_append(matched_op[1])
+                i += len(matched_op[0])
+                continue
+        if ("A" <= ch <= "Z" or "a" <= ch <= "z") and not prev.isalnum():
+            m = word_match(s, i)
+            if m is not None:
                 word = m.group(0)
-                nxt = s[m.end()] if m.end() < n else " "
-                out.append(_NOTATION_WORDS[word] if word in _NOTATION_WORDS and not nxt.isalnum() else esc(word))
-                i = m.end()
+                end = m.end()
+                nxt = s[end] if end < n else " "
+                out_append(words[word] if word in words and not nxt.isalnum() else word)
+                i = end
                 continue
-        out.append(esc(ch))
+        out_append(esc_ch(ch, ch) if html else ch)
         i += 1
     return "".join(out)
 

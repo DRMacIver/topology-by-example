@@ -152,14 +152,18 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
                 assert copied is not original, f.name
     # A new memo or stateful attribute must be added here deliberately, after deciding what
     # scratch_copy should do with it: these are left empty on the copy and recomputed.
-    # (``_front`` holds files read ahead while the content loads, and is empty afterwards;
-    # ``_projection_laws`` holds the laws of the sparse studies' check with the digest of the
-    # content they were made of, so a copy that is then edited makes its own)
+    # (``_front`` and ``_dirs`` hold files/listings read ahead while the content loads, and are
+    # empty afterwards; ``_symlink_free_root`` records that the loaded tree had no symlinks and
+    # is cleared on scratch copies in case a test edits files; ``_projection_laws`` holds the
+    # laws of the sparse studies' check with the digest of the content they were made of, so a
+    # copy that is then edited makes its own)
     assert {f.name for f in fields if not f.init} == {
-        "_induced", "_combine_cache", "_char_by_space", "_front",
-        "_projection_laws"}
+        "_induced", "_combine_cache", "_char_by_space", "_front", "_dirs",
+        "_symlink_free_root", "_projection_laws"}
     assert scratch._projection_laws is None
     assert toy._front == {} == scratch._front
+    assert toy._dirs == {} == scratch._dirs
+    assert scratch._symlink_free_root is None
     memos = set(vars(toy)) - {f.name for f in fields}
     assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache", "_axiom_cache"}
     assert scratch._induced is None
@@ -1734,7 +1738,7 @@ def test_slice_theorems_are_the_implications_over_the_slice(toy):
 
 
 def _cell_tuples(cells):
-    return [dataclasses.astuple(x) for x in cells]
+    return list(cells)
 
 
 def _cells_both_ways(monkeypatch, c, ask):
@@ -1777,7 +1781,7 @@ def test_native_cells_agree_on_real_content(real_content, monkeypatch):
 
     native, reference = _cells_both_ways(monkeypatch, c, ask)
     assert native == reference
-    assert native[3] and any(x[2] == "independent" for x in native[0])
+    assert native[3] and any(x.value == "independent" for x in native[0])
 
 
 @pytest.mark.skipif(not hasattr(_query, "fact_closure"), reason="the extension has no fact_closure")
@@ -1798,6 +1802,15 @@ def test_fact_closure_follows_the_premises(toy):
     found: set = set()
     _query.fact_closure(list(cells), found, cell, secondary)
     assert found == shown
+
+
+@pytest.mark.skipif(not hasattr(_query, "compute_facts"), reason="the extension has no compute_facts")
+def test_compute_facts_checks_premise_shape():
+    from types import SimpleNamespace
+
+    derivation = SimpleNamespace(theorem="example", premises=(("space",),))
+    with pytest.raises(IndexError):
+        _query.compute_facts([], [SimpleNamespace(derivation=derivation)], {}, [], set(), [])
 
 
 def _prefetched_and_not(monkeypatch, make, expressions):

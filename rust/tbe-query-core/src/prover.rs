@@ -91,6 +91,63 @@ pub enum QueryResult {
     },
 }
 
+type CompiledDeltaImp = (usize, Vec<(usize, bool)>, Option<(usize, bool)>);
+
+#[derive(Clone)]
+struct BaseForcedModel {
+    named_spaces: Vec<usize>,
+    space_bits: Vec<(Vec<u64>, Vec<u64>)>,
+    verified_model: Option<Vec<(Vec<u64>, Vec<u64>)>>,
+}
+
+fn bits_satisfy_delta_imps(
+    space_bits: &[(Vec<u64>, Vec<u64>)],
+    delta_imps: &[CompiledDeltaImp],
+) -> bool {
+    for (kt, kf) in space_bits {
+        for &(_, ref hyps, concl) in delta_imps {
+            let mut satisfied = false;
+            for &(pi, hv) in hyps {
+                let w = pi / 64;
+                let b = 1u64 << (pi % 64);
+                if (hv && (kf[w] & b) != 0) || (!hv && (kt[w] & b) != 0) {
+                    satisfied = true;
+                    break;
+                }
+            }
+            if !satisfied {
+                if let Some((pi, cv)) = concl {
+                    let w = pi / 64;
+                    let b = 1u64 << (pi % 64);
+                    if (cv && (kt[w] & b) != 0) || (!cv && (kf[w] & b) != 0) {
+                        satisfied = true;
+                    }
+                }
+            }
+            if !satisfied {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+fn delta_imps_satisfied_by_forced(
+    bm: &BaseForcedModel,
+    delta_imps: &[CompiledDeltaImp],
+    changed_spaces: &HashSet<usize>,
+) -> bool {
+    if bm.named_spaces.iter().any(|si| changed_spaces.contains(si)) {
+        return false;
+    }
+    if bits_satisfy_delta_imps(&bm.space_bits, delta_imps) {
+        return true;
+    }
+    bm.verified_model
+        .as_ref()
+        .is_some_and(|m| bits_satisfy_delta_imps(m, delta_imps))
+}
+
 struct ProverState<'a> {
     kb: &'a KbIndex,
     budget: SearchBudget,
@@ -106,6 +163,16 @@ struct ProverState<'a> {
     /// Optional whitelist of named spaces (used in axiom-sweep regimes without new theorems
     /// so we never re-test ZFC spaces that already failed under the base axioms).
     allowed_named_spaces: Option<HashSet<String>>,
+    /// When set during base prove, records forced `(known_true, known_false)` bitsets for failed
+    /// context-free atomic checks so `only_imps_changed` sweep regimes can skip unaffected atoms.
+    record_forced: Option<&'a mut std::collections::HashMap<(Atom, bool), BaseForcedModel>>,
+    /// When set during an `only_imps_changed` sweep regime, skips context-free atoms whose base
+    /// forced bitsets already satisfy every delta implication.
+    delta_prune: Option<(
+        &'a std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+        &'a [CompiledDeltaImp],
+        &'a HashSet<usize>,
+    )>,
 }
 
 impl<'a> ProverState<'a> {
@@ -119,11 +186,31 @@ impl<'a> ProverState<'a> {
             space_env_cache: std::collections::HashMap::new(),
             base_axiom_count: None,
             allowed_named_spaces: None,
+            record_forced: None,
+            delta_prune: None,
         }
     }
 
     fn with_allowed_spaces(mut self, allowed: HashSet<String>) -> Self {
         self.allowed_named_spaces = Some(allowed);
+        self
+    }
+
+    fn with_record_forced(
+        mut self,
+        sink: &'a mut std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+    ) -> Self {
+        self.record_forced = Some(sink);
+        self
+    }
+
+    fn with_delta_prune(
+        mut self,
+        base_models: &'a std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+        delta_imps: &'a [CompiledDeltaImp],
+        changed_spaces: &'a HashSet<usize>,
+    ) -> Self {
+        self.delta_prune = Some((base_models, delta_imps, changed_spaces));
         self
     }
 
@@ -147,7 +234,7 @@ impl<'a> ProverState<'a> {
             Formula::True => Ok(Some(ProofNode::Trivial)),
             Formula::False => {
                 let mut check = env.clone();
-                if let Err(c) = check.check_consistency(self.kb) {
+                if let Err(c) = check.check_consistency_ok(self.kb) {
                     Ok(Some(proof_from_contradiction("false".to_string(), &c, self.kb)))
                 } else {
                     Ok(None)
@@ -231,7 +318,7 @@ impl<'a> ProverState<'a> {
                             let mut extended = env.clone();
                             let neg_g = items[guard_idx].negate_nnf();
                             extended.assert_qf_nnf(&neg_g, self.kb, false);
-                            if let Err(c) = extended.check_consistency(self.kb) {
+                            if let Err(c) = extended.check_consistency_ok(self.kb) {
                                 return Ok(Some(proof_from_contradiction(
                                     goal.to_string(),
                                     &c,
@@ -996,14 +1083,45 @@ impl<'a> ProverState<'a> {
         }
     }
 
-    fn prove_qf_by_dpll(&self, env: &DpllEnv, goal: &Formula) -> Option<ProofNode> {
+    fn prove_qf_by_dpll_recording(
+        &self,
+        env: &DpllEnv,
+        goal: &Formula,
+        record: bool,
+    ) -> (Option<ProofNode>, Option<BaseForcedModel>) {
         let mut check = env.clone();
         let neg = goal.negate_nnf();
         check.assert_qf_nnf(&neg, self.kb, true);
-        match check.check_consistency(self.kb) {
-            Err(c) => Some(proof_from_contradiction(goal.to_string(), &c, self.kb)),
-            Ok(_) => None,
+        if record {
+            match check.check_consistency_known_with_model(self.kb) {
+                Err(c) => (Some(proof_from_contradiction(goal.to_string(), &c, self.kb)), None),
+                Ok((kt, kf, verified_model)) => {
+                    let mut named_spaces = Vec::new();
+                    for node in &check.spaces {
+                        if let Some(ref sid) = node.named_id {
+                            if let Some(&si) = self.kb.space_idx.get(sid) {
+                                named_spaces.push(si);
+                            }
+                        }
+                    }
+                    let bm = BaseForcedModel {
+                        named_spaces,
+                        space_bits: kt.into_iter().zip(kf).collect(),
+                        verified_model,
+                    };
+                    (None, Some(bm))
+                }
+            }
+        } else {
+            match check.check_consistency_ok(self.kb) {
+                Err(c) => (Some(proof_from_contradiction(goal.to_string(), &c, self.kb)), None),
+                Ok(_) => (None, None),
+            }
         }
+    }
+
+    fn prove_qf_by_dpll(&self, env: &DpllEnv, goal: &Formula) -> Option<ProofNode> {
+        self.prove_qf_by_dpll_recording(env, goal, false).0
     }
 
     fn prove_signed_atom_cached(
@@ -1020,24 +1138,100 @@ impl<'a> ProverState<'a> {
             if let Some(cached) = self.atom_cache.get(&key) {
                 return cached.clone();
             }
+            if let Some((base_models, delta_imps, changed_spaces)) = self.delta_prune {
+                if let Some(bm) = base_models.get(&key) {
+                    if delta_imps_satisfied_by_forced(bm, delta_imps, changed_spaces) {
+                        self.atom_cache.insert(key, None);
+                        return None;
+                    }
+                }
+            }
             // Reuse a pre-interned DpllEnv for single-space property/cond atoms so checking
             // 6 properties of a constructed space (e.g. `franklin-rajagopalan-power`) builds
             // the SAT solver ONCE instead of 6 times!
-            let res = match atom {
-                Atom::Prop { space, .. } | Atom::Cond { space, .. } => {
-                    let cached_env = self
-                        .space_env_cache
-                        .entry(space.clone())
-                        .or_insert_with(|| {
+            let do_record = self.record_forced.is_some();
+            let (res, recorded_bm) = match atom {
+                Atom::Prop { prop, space } => {
+                    if let Some(direct) = self.try_direct_space_fact(env, prop, space, positive, atom) {
+                        (Some(direct), None)
+                    } else {
+                        self.space_env_cache.entry(space.clone()).or_insert_with(|| {
                             let mut e = env.clone();
                             e.intern_space(space, self.kb);
                             e
-                        })
-                        .clone();
-                    self.prove_signed_atom(&cached_env, atom, positive)
+                        });
+                        let cached_env = &self.space_env_cache[space];
+                        self.prove_signed_atom_with_record(cached_env, atom, positive, do_record)
+                    }
                 }
-                _ => self.prove_signed_atom(env, atom, positive),
+                Atom::Cond { space, .. } => {
+                    self.space_env_cache.entry(space.clone()).or_insert_with(|| {
+                        let mut e = env.clone();
+                        e.intern_space(space, self.kb);
+                        e
+                    });
+                    let cached_env = &self.space_env_cache[space];
+                    self.prove_signed_atom_with_record(cached_env, atom, positive, do_record)
+                }
+                Atom::CardCmp { left, right, .. } => {
+                    let mut single_space: Option<&SpaceExpr> = None;
+                    let mut only_one = true;
+                    fn visit_card<'a>(
+                        e: &'a CardExpr,
+                        slot: &mut Option<&'a SpaceExpr>,
+                        ok: &mut bool,
+                    ) {
+                        match e {
+                            CardExpr::Func { space, .. } => {
+                                if let Some(prev) = *slot {
+                                    if *prev != **space {
+                                        *ok = false;
+                                    }
+                                } else {
+                                    *slot = Some(space);
+                                }
+                            }
+                            CardExpr::Pow { base, exp } => {
+                                visit_card(base, slot, ok);
+                                visit_card(exp, slot, ok);
+                            }
+                            CardExpr::Mul { left, right }
+                            | CardExpr::Max { left, right }
+                            | CardExpr::Min { left, right } => {
+                                visit_card(left, slot, ok);
+                                visit_card(right, slot, ok);
+                            }
+                            CardExpr::Succ { inner } => {
+                                visit_card(inner, slot, ok);
+                            }
+                            CardExpr::Const { .. } | CardExpr::Var { .. } | CardExpr::Nat { .. } => {}
+                        }
+                    }
+                    visit_card(left, &mut single_space, &mut only_one);
+                    visit_card(right, &mut single_space, &mut only_one);
+                    if only_one {
+                        if let Some(space) = single_space {
+                            self.space_env_cache.entry(space.clone()).or_insert_with(|| {
+                                let mut e = env.clone();
+                                e.intern_space(space, self.kb);
+                                e
+                            });
+                            let cached_env = &self.space_env_cache[space];
+                            self.prove_signed_atom_with_record(cached_env, atom, positive, do_record)
+                        } else {
+                            self.prove_signed_atom_with_record(env, atom, positive, do_record)
+                        }
+                    } else {
+                        self.prove_signed_atom_with_record(env, atom, positive, do_record)
+                    }
+                }
+                _ => self.prove_signed_atom_with_record(env, atom, positive, do_record),
             };
+            if let (None, Some(bm)) = (&res, recorded_bm) {
+                if let Some(ref mut sink) = self.record_forced {
+                    sink.insert(key.clone(), bm);
+                }
+            }
             self.atom_cache.insert(key, res.clone());
             res
         } else {
@@ -1045,34 +1239,92 @@ impl<'a> ProverState<'a> {
         }
     }
 
+    fn try_direct_space_fact(
+        &self,
+        env: &DpllEnv,
+        prop: &str,
+        space: &SpaceExpr,
+        positive: bool,
+        atom: &Atom,
+    ) -> Option<ProofNode> {
+        let SpaceExpr::Named { id } = space else {
+            return None;
+        };
+        let &si = self.kb.space_idx.get(id)?;
+        let sp = &self.kb.kb.spaces[si];
+        if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+            return None;
+        }
+        let fact = sp
+            .facts
+            .iter()
+            .find(|f| f.property == *prop && f.value == positive)?;
+        let raw = fact
+            .lean_expr
+            .as_ref()
+            .or(fact.lean_proof.as_ref())
+            .or(fact.lean.as_ref())?;
+        let lean_term = if raw == "instance" {
+            "inferInstance".to_string()
+        } else {
+            raw.clone()
+        };
+        let mut imports = sp.lean_modules.clone();
+        imports.extend(fact.lean_modules.iter().cloned());
+        if let Some(ref m) = sp.lean_module {
+            imports.push(m.clone());
+        }
+        if let Some(&pi) = self.kb.prop_idx.get(prop) {
+            imports.extend(self.kb.kb.properties[pi].lean_modules.iter().cloned());
+        }
+        Some(ProofNode::DirectAtom {
+            atom: atom.to_string(),
+            english: format!(
+                "{} {}.",
+                space_subject(self.kb, id),
+                property_phrase(self.kb, prop, positive)
+            ),
+            lean_term,
+            imports,
+            cited_theorems: Vec::new(),
+            cited_spaces: vec![id.clone()],
+        })
+    }
+
     fn prove_signed_atom(&self, env: &DpllEnv, atom: &Atom, positive: bool) -> Option<ProofNode> {
+        self.prove_signed_atom_with_record(env, atom, positive, false).0
+    }
+
+    /// Fast direct/bailout rules for `prove_signed_atom_with_record`.
+    /// Returns `Some(res)` if decided without running general DPLL(T), or `None` to run DPLL(T).
+    fn prove_signed_atom_fast(&self, env: &DpllEnv, atom: &Atom, positive: bool) -> Option<Option<ProofNode>> {
         // 0. Fast reflexivity / irreflexivity shortcut for `CardCmp` with identical sides.
         if let Atom::CardCmp { left, op, right } = atom {
             if left == right {
                 let eff = if positive { *op } else { op.negate() };
                 match eff {
                     CmpOp::Eq => {
-                        return Some(ProofNode::DirectAtom {
+                        return Some(Some(ProofNode::DirectAtom {
                             atom: format!("{left} = {right}"),
                             english: format!("{left} = {right} holds by reflexivity."),
                             lean_term: "rfl".to_string(),
                             imports: Vec::new(),
                             cited_theorems: Vec::new(),
                             cited_spaces: Vec::new(),
-                        });
+                        }));
                     }
                     CmpOp::Le | CmpOp::Ge => {
-                        return Some(ProofNode::DirectAtom {
+                        return Some(Some(ProofNode::DirectAtom {
                             atom: format!("{left} {} {right}", eff.symbol()),
                             english: format!("{left} {} {right} holds by reflexivity.", eff.symbol()),
                             lean_term: "le_rfl".to_string(),
                             imports: Vec::new(),
                             cited_theorems: Vec::new(),
                             cited_spaces: Vec::new(),
-                        });
+                        }));
                     }
                     CmpOp::Lt | CmpOp::Gt | CmpOp::Ne if !env.has_query_assumptions => {
-                        return None;
+                        return Some(None);
                     }
                     _ => {}
                 }
@@ -1092,7 +1344,7 @@ impl<'a> ProverState<'a> {
                 if self.kb.prop_idx.contains_key("empty-space-property") {
                     if let Some(proof) = self.prove_qf_by_dpll(env, &nonempty) {
                         let ty = render_space_lean(target, self.kb);
-                        return Some(ProofNode::WithLemmas {
+                        return Some(Some(ProofNode::WithLemmas {
                             lemmas: vec![LocalLemma { formula: nonempty, is_class: false, proof }],
                             body: Box::new(ProofNode::DirectAtom {
                                 atom: format!("~({atom})"),
@@ -1100,7 +1352,7 @@ impl<'a> ProverState<'a> {
                                 lean_term: format!("by\nrintro ⟨f, _, hs⟩\nhave : IsEmpty ({ty}) := ⟨fun y ↦ isEmptyElim (hs y).choose⟩\ncontradiction"),
                                 imports: vec![], cited_theorems: vec![], cited_spaces: vec![],
                             }),
-                        });
+                        }));
                     }
                 }
             }
@@ -1115,7 +1367,7 @@ impl<'a> ProverState<'a> {
                     conditions,
                 } => {
                     if let Some(p) = self.prove_in_family(space, family, conditions) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Embeds {
@@ -1124,7 +1376,7 @@ impl<'a> ProverState<'a> {
                     quals,
                 } => {
                     if let Some(p) = self.prove_embeds(env, source, target, *quals) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Surjects {
@@ -1133,83 +1385,41 @@ impl<'a> ProverState<'a> {
                     quals,
                 } => {
                     if let Some(p) = self.prove_surjects(env, source, target, *quals) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Homeo { left, right } => {
                     if let Some(p) = self.prove_homeo(env, left, right, atom) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::NatCmp { left, op, right } => {
                     if let Some(p) = self.prove_nat_cmp(env, left, *op, right) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Axiom { id } => {
                     if let Some(p) = self.prove_axiom_lit(env, id, true) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 _ => {}
             }
         } else if let Atom::NatCmp { left, op, right } = atom {
             if let Some(p) = self.prove_nat_cmp(env, left, op.negate(), right) {
-                return Some(p);
+                return Some(Some(p));
             }
         } else if let Atom::Axiom { id } = atom {
             if let Some(p) = self.prove_axiom_lit(env, id, false) {
-                return Some(p);
+                return Some(Some(p));
             }
         }
 
         // 2. Direct single-space fact shortcut ONLY when an actual direct Lean proof is recorded
         //    on the space (derived facts fall through to DPLL so they get full Lean derivations!).
         if let Atom::Prop { prop, space } = atom {
-            if let SpaceExpr::Named { id } = space {
-                if let Some(&si) = self.kb.space_idx.get(id) {
-                    let sp = &self.kb.kb.spaces[si];
-                    if sp.requires.iter().all(|r| env.axioms.contains(r)) {
-                        if let Some(fact) = sp
-                            .facts
-                            .iter()
-                            .find(|f| f.property == *prop && f.value == positive)
-                        {
-                            if let Some(raw) = fact
-                                .lean_expr
-                                .as_ref()
-                                .or(fact.lean_proof.as_ref())
-                                .or(fact.lean.as_ref())
-                            {
-                                let lean_term = if raw == "instance" {
-                                    "inferInstance".to_string()
-                                } else {
-                                    raw.clone()
-                                };
-                                let mut imports = sp.lean_modules.clone();
-                                imports.extend(fact.lean_modules.iter().cloned());
-                                if let Some(ref m) = sp.lean_module {
-                                    imports.push(m.clone());
-                                }
-                                if let Some(&pi) = self.kb.prop_idx.get(prop) {
-                                    imports.extend(self.kb.kb.properties[pi].lean_modules.iter().cloned());
-                                }
-                                return Some(ProofNode::DirectAtom {
-                                    atom: atom.to_string(),
-                                    english: format!(
-                                        "{} {}.",
-                                        space_subject(self.kb, id),
-                                        property_phrase(self.kb, prop, positive)
-                                    ),
-                                    lean_term,
-                                    imports,
-                                    cited_theorems: Vec::new(),
-                                    cited_spaces: vec![id.clone()],
-                                });
-                            }
-                        }
-                    }
-                }
+            if let Some(direct) = self.try_direct_space_fact(env, prop, space, positive, atom) {
+                return Some(Some(direct));
             }
         }
 
@@ -1225,9 +1435,21 @@ impl<'a> ProverState<'a> {
             )
             && !env.has_query_assumptions
         {
-            return None;
+            return Some(None);
         }
+        None
+    }
 
+    fn prove_signed_atom_with_record(
+        &self,
+        env: &DpllEnv,
+        atom: &Atom,
+        positive: bool,
+        record: bool,
+    ) -> (Option<ProofNode>, Option<BaseForcedModel>) {
+        if let Some(decided) = self.prove_signed_atom_fast(env, atom, positive) {
+            return (decided, None);
+        }
         // 4. General DPLL(T) check (`env ∧ ¬(signed atom) ⊢ False`):
         //    Handles derived facts, operator transfers, relational transfers, cardinal bounds,
         //    and negated relations (e.g. `~(omega_1 embeds in metrizable)` via hereditary metrizability!).
@@ -1236,7 +1458,7 @@ impl<'a> ProverState<'a> {
         } else {
             Formula::Not(Box::new(Formula::Atom(atom.clone())))
         };
-        self.prove_qf_by_dpll(env, &goal_f)
+        self.prove_qf_by_dpll_recording(env, &goal_f, record)
     }
 
     /// Prove a natural-number / covering-dimension comparison `left op right`.
@@ -1529,10 +1751,15 @@ impl<'a> ProverState<'a> {
 
             let mut probe = env.clone();
             let t_id = probe.intern_space(target_expr, self.kb);
-            let Ok(known) = probe.check_consistency(self.kb) else {
+            let Ok(known) = probe.check_consistency_bits(self.kb) else {
                 continue;
             };
-            if !law.required_props.iter().all(|p| known[t_id].contains(p)) {
+            if !law.required_props.iter().all(|p| {
+                self.kb
+                    .prop_idx
+                    .get(p)
+                    .is_some_and(|&pi| (known[t_id][pi / 64] >> (pi % 64)) & 1 != 0)
+            }) {
                 continue;
             }
 
@@ -2051,13 +2278,13 @@ impl<'a> ProverState<'a> {
         // 2. Empty space embeds (clopen) into every space (except dense unless target is empty).
         if matches!(source, SpaceExpr::Named { id } if id == "empty-space") && !quals.dense {
             let lean = if quals.closed && quals.open {
-                "⟨Empty.elim, isClosedEmbedding_of_isEmpty, isOpenEmbedding_of_isEmpty⟩"
+                "⟨Empty.elim, ⟨Topology.IsEmbedding.of_subsingleton _, by rw [Set.range_eq_empty]; exact isClosed_empty⟩, Topology.IsOpenEmbedding.of_isEmpty _⟩"
             } else if quals.closed {
-                "⟨Empty.elim, isClosedEmbedding_of_isEmpty⟩"
+                "⟨Empty.elim, ⟨Topology.IsEmbedding.of_subsingleton _, by rw [Set.range_eq_empty]; exact isClosed_empty⟩⟩"
             } else if quals.open {
-                "⟨Empty.elim, isOpenEmbedding_of_isEmpty⟩"
+                "⟨Empty.elim, Topology.IsOpenEmbedding.of_isEmpty _⟩"
             } else {
-                "⟨Empty.elim, Topology.IsEmbedding.of_subsingleton⟩"
+                "⟨Empty.elim, Topology.IsEmbedding.of_subsingleton _⟩"
             };
             return Some(ProofNode::DirectAtom {
                 atom: format!("{source} embeds in {target}"),
@@ -2167,7 +2394,7 @@ impl<'a> ProverState<'a> {
             if !has_product && !probe.rels.embeds.contains_key(&(s_id, t_id)) {
                 return None;
             }
-            if let Ok(_) = probe.check_consistency(self.kb) {
+            if probe.check_consistency_ok(self.kb).is_ok() {
                 if let Some(edge) = probe.rels.embeds.get(&(s_id, t_id)) {
                     if edge.quals.entails(quals) {
                         let (eng, lean) = match &edge.prov {
@@ -2468,6 +2695,7 @@ fn solve_in_context(
     kb: &KbIndex,
     budget: SearchBudget,
     deadline: Deadline,
+    mut record_forced: Option<&mut std::collections::HashMap<(Atom, bool), BaseForcedModel>>,
 ) -> Result<Option<(bool, ProofNode)>, String> {
     deadline.check()?;
     let pos_nnf = formula.to_nnf();
@@ -2481,20 +2709,32 @@ fn solve_in_context(
     let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
     if !neg_has_exists && pos_has_exists {
-        let mut p_neg = ProverState::new(kb, budget, deadline);
+        let mut p_neg = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
-        let mut p_pos = ProverState::new(kb, budget, deadline);
+        let mut p_pos = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
     } else {
-        let mut p_pos = ProverState::new(kb, budget, deadline);
+        let mut p_pos = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
-        let mut p_neg = ProverState::new(kb, budget, deadline);
+        let mut p_neg = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
@@ -2634,6 +2874,56 @@ fn has_quantifier(f: &Formula, q: Quantifier) -> bool {
     }
 }
 
+/// Return true if `c` mentions any small cardinal characteristic constant (`b`, `s`, `t`, `p`).
+fn card_expr_uses_small_chars(c: &CardExpr) -> bool {
+    match c {
+        CardExpr::Const { id } => matches!(
+            id.as_str(),
+            "bounding" | "splitting" | "tower" | "pseudoIntersection"
+        ),
+        CardExpr::Succ { inner } => card_expr_uses_small_chars(inner),
+        CardExpr::Pow { base, exp }
+        | CardExpr::Max { left: base, right: exp }
+        | CardExpr::Min { left: base, right: exp }
+        | CardExpr::Mul { left: base, right: exp } => {
+            card_expr_uses_small_chars(base) || card_expr_uses_small_chars(exp)
+        }
+        CardExpr::Func { .. } | CardExpr::Nat { .. } | CardExpr::Var { .. } => false,
+    }
+}
+
+fn formula_uses_small_chars(f: &Formula) -> bool {
+    match f {
+        Formula::True | Formula::False => false,
+        Formula::Not(a) => formula_uses_small_chars(a),
+        Formula::And(fs) | Formula::Or(fs) => fs.iter().any(formula_uses_small_chars),
+        Formula::Implies(a, b) | Formula::Iff(a, b) => {
+            formula_uses_small_chars(a) || formula_uses_small_chars(b)
+        }
+        Formula::Quant { body, .. } | Formula::MemberQuant { body, .. } => {
+            formula_uses_small_chars(body)
+        }
+        Formula::Atom(Atom::CardCmp { left, right, .. }) => {
+            card_expr_uses_small_chars(left) || card_expr_uses_small_chars(right)
+        }
+        Formula::Atom(_) => false,
+    }
+}
+
+fn kb_spaces_use_small_chars(kb: &KbIndex) -> bool {
+    let is_small = |s: &str| {
+        matches!(
+            s,
+            "bounding" | "splitting" | "tower" | "pseudoIntersection"
+        )
+    };
+    kb.kb.spaces.iter().any(|sp| {
+        sp.cardinals
+            .iter()
+            .any(|cf| is_small(&cf.left) || is_small(&cf.right))
+    })
+}
+
 /// Compute the exact set of axiom-gated KB items activated by `closed` axioms
 /// (plus the truth values of any axioms directly referenced in the query formula).
 fn effective_theory_signature(
@@ -2641,6 +2931,7 @@ fn effective_theory_signature(
     closed: &HashSet<String>,
     query_axioms: &HashSet<String>,
     include_card_axioms: bool,
+    include_small_card_axioms: bool,
     query_ops: Option<&HashSet<String>>,
 ) -> (
     Vec<usize>,
@@ -2684,7 +2975,17 @@ fn effective_theory_signature(
         })
         .collect();
     let card_ax: Vec<usize> = if include_card_axioms {
-        let card_ax_names = [
+        const BASE_CARD_AX: [&str; 8] = [
+            "ch",
+            "~ch",
+            "continuum-aleph-two",
+            "continuum-above-aleph-two",
+            "continuum-at-least-aleph-omega",
+            "~continuum-at-least-aleph-omega",
+            "continuum-power-aleph-one",
+            "power-continuum-at-least-aleph-omega",
+        ];
+        const ALL_CARD_AX: [&str; 18] = [
             "ch",
             "~ch",
             "continuum-aleph-two",
@@ -2704,7 +3005,12 @@ fn effective_theory_signature(
             "pseudo-intersection-number-continuum",
             "~pseudo-intersection-number-continuum",
         ];
-        card_ax_names
+        let names: &[&str] = if include_small_card_axioms {
+            &ALL_CARD_AX
+        } else {
+            &BASE_CARD_AX
+        };
+        names
             .iter()
             .enumerate()
             .filter(|(_, name)| closed.contains(**name))
@@ -2758,9 +3064,16 @@ fn collect_space_expr_ops(e: &SpaceExpr, out: &mut HashSet<String>) {
                 collect_space_expr_ops(a, out);
             }
         }
-        SpaceExpr::Power { base, .. } => collect_space_expr_ops(base, out),
-        SpaceExpr::IndexedProd { .. }
-        | SpaceExpr::Named { .. }
+        SpaceExpr::Power { base, .. } => {
+            out.insert("power".to_string());
+            collect_space_expr_ops(base, out);
+        }
+        SpaceExpr::IndexedProd { .. } => {
+            out.insert("product".to_string());
+            out.insert("countable-power".to_string());
+            out.insert("power".to_string());
+        }
+        SpaceExpr::Named { .. }
         | SpaceExpr::Var { .. }
         | SpaceExpr::Family { .. } => {}
     }
@@ -3101,72 +3414,39 @@ fn candidate_extensions(
     card_assumptions: &[(CardExpr, CmpOp, CardExpr)],
     query_axioms: &HashSet<String>,
     include_card_axioms: bool,
+    include_small_card_axioms: bool,
 ) -> Vec<(Vec<String>, HashSet<String>, bool)> {
-    let mut raw: Vec<(Vec<String>, HashSet<String>, bool)> = Vec::new();
-    let mut seen_closed: HashSet<Vec<String>> = HashSet::new();
-
-    // 1. Single certified-consistent axiom literals whose closure implies `base_closed` and `card_assumptions`.
-    for ax in &kb.kb.axioms {
-        let large = ax.id == "pfa" || ax.id == "oca";
-        for (lit, ok) in [
-            (ax.id.clone(), ax.consistent_pos),
-            (format!("~{}", ax.id), ax.consistent_neg),
-        ] {
-            if !ok || base_closed.contains(&lit) || base_closed.contains(&negate_lit(&lit)) {
-                continue;
-            }
-            if let Ok(closed) = close_axioms(kb, std::slice::from_ref(&lit)) {
-                if !base_closed.is_subset(&closed)
-                    || !axioms_imply_card_assumptions(&closed, card_assumptions, kb)
-                {
-                    continue;
-                }
-                let mut key: Vec<String> = closed.iter().cloned().collect();
-                key.sort();
-                if seen_closed.insert(key) {
-                    raw.push((vec![lit], closed, large));
-                }
-            }
-        }
-    }
-
-    // 2. Recorded joint-consistency regimes from `consistency.yaml` whose closure implies `base_closed` and `card_assumptions`.
-    for reg in &kb.kb.consistency_regimes {
-        if let Ok(closed) = close_axioms(kb, &reg.axioms) {
-            if !base_closed.is_subset(&closed)
-                || !axioms_imply_card_assumptions(&closed, card_assumptions, kb)
-            {
-                continue;
-            }
-            let mut key: Vec<String> = closed.iter().cloned().collect();
-            key.sort();
-            if seen_closed.insert(key) {
-                raw.push((reg.axioms.clone(), closed, reg.large_cardinal));
-            }
-        }
-    }
-
-    // Sort: non-large-cardinal first, then fewest extra axioms, then canonical order.
-    raw.sort_by(|a, b| {
-        a.2.cmp(&b.2)
-            .then_with(|| a.0.len().cmp(&b.0.len()))
-            .then_with(|| a.0.cmp(&b.0))
-    });
-
-    // Keep only regimes with strictly new effective KB items (deduplicated by signature).
     let mut seen_sigs = HashSet::new();
     seen_sigs.insert(effective_theory_signature(
         kb,
         base_closed,
         query_axioms,
         include_card_axioms,
+        include_small_card_axioms,
         None,
     ));
     let mut regimes = Vec::new();
-    for (lits, closed, large) in raw {
-        let sig = effective_theory_signature(kb, &closed, query_axioms, include_card_axioms, None);
+    for (lits, closed, large) in &kb.precomputed_extensions {
+        if lits.len() == 1
+            && (base_closed.contains(&lits[0]) || base_closed.contains(&negate_lit(&lits[0])))
+        {
+            continue;
+        }
+        if !base_closed.is_subset(closed)
+            || !axioms_imply_card_assumptions(closed, card_assumptions, kb)
+        {
+            continue;
+        }
+        let sig = effective_theory_signature(
+            kb,
+            closed,
+            query_axioms,
+            include_card_axioms,
+            include_small_card_axioms,
+            None,
+        );
         if seen_sigs.insert(sig) {
-            regimes.push((lits, closed, large));
+            regimes.push((lits.clone(), closed.clone(), *large));
         }
     }
     regimes
@@ -3189,6 +3469,8 @@ pub fn evaluate_query(
         base_display.push(format!("{l} {} {r}", op.symbol()));
     }
 
+    let mut base_forced_models: std::collections::HashMap<(Atom, bool), BaseForcedModel> =
+        std::collections::HashMap::new();
     if let Some((is_yes, proof_node)) = solve_in_context(
         &query.formula,
         &base_closed,
@@ -3196,6 +3478,11 @@ pub fn evaluate_query(
         kb,
         budget,
         deadline,
+        if sweep_axioms {
+            Some(&mut base_forced_models)
+        } else {
+            None
+        },
     )? {
         let proof = render_proof(
             &proof_node,
@@ -3285,8 +3572,212 @@ pub fn evaluate_query(
         let pos_has_exists = has_quantifier(&pos_nnf, Quantifier::Exists);
         let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
+        /// Analyze an NNF formula to prune axiom-gated spaces that cannot witness it when no
+        /// new implications/theorems are unlocked beyond the base theory.
+        /// Returns `(has_space_exists, has_family_exists, space_var_reqs)`:
+        /// - If `!has_space_exists`, only spaces belonging to a family can matter.
+        /// - If `has_space_exists && !has_family_exists && !space_var_reqs.is_empty()`, every
+        ///   existential space quantifier is a top-level conjunction with required ZFC bits, so
+        ///   a space contradicting all of them in ZFC can never witness the formula.
+        fn sweep_space_filter(
+            kb: &KbIndex,
+            f: &Formula,
+        ) -> (bool, bool, Vec<(Vec<u64>, Vec<u64>)>) {
+            fn scan_quants(f: &Formula, sp: &mut bool, fam: &mut bool) {
+                match f {
+                    Formula::Quant { quant, sort, body, .. } => {
+                        if *quant == Quantifier::Exists {
+                            match sort {
+                                Sort::Space => *sp = true,
+                                Sort::Family => *fam = true,
+                                _ => {}
+                            }
+                        }
+                        scan_quants(body, sp, fam);
+                    }
+                    Formula::MemberQuant { quant, body, .. } => {
+                        if *quant == Quantifier::Exists {
+                            *fam = true;
+                        }
+                        scan_quants(body, sp, fam);
+                    }
+                    Formula::Not(inner) => scan_quants(inner, sp, fam),
+                    Formula::And(items) | Formula::Or(items) => {
+                        for it in items {
+                            scan_quants(it, sp, fam);
+                        }
+                    }
+                    Formula::Implies(a, b) | Formula::Iff(a, b) => {
+                        scan_quants(a, sp, fam);
+                        scan_quants(b, sp, fam);
+                    }
+                    Formula::True | Formula::False | Formula::Atom(_) => {}
+                }
+            }
+            let (mut has_sp, mut has_fam) = (false, false);
+            scan_quants(f, &mut has_sp, &mut has_fam);
+            if !has_sp {
+                if has_fam {
+                    if let Formula::Quant {
+                        quant: Quantifier::Exists,
+                        sort: Sort::Family,
+                        var,
+                        body,
+                    } = f
+                    {
+                        if let Some((mem_var, mem_body)) = find_member_forall_body(body, var) {
+                            let mut rp = vec![0u64; kb.prop_words];
+                            let mut rn = vec![0u64; kb.prop_words];
+                            fn collect_mem_reqs(
+                                kb: &KbIndex,
+                                f: &Formula,
+                                var: &str,
+                                rp: &mut [u64],
+                                rn: &mut [u64],
+                            ) {
+                                match f {
+                                    Formula::And(items) => {
+                                        for it in items {
+                                            collect_mem_reqs(kb, it, var, rp, rn);
+                                        }
+                                    }
+                                    Formula::Atom(Atom::Prop {
+                                        prop,
+                                        space: SpaceExpr::Var { name },
+                                    }) if name == var => {
+                                        if let Some(&pi) = kb.prop_idx.get(prop) {
+                                            rp[pi / 64] |= 1u64 << (pi % 64);
+                                        }
+                                    }
+                                    Formula::Not(inner) => {
+                                        if let Formula::Atom(Atom::Prop {
+                                            prop,
+                                            space: SpaceExpr::Var { name },
+                                        }) = inner.as_ref()
+                                        {
+                                            if name == var {
+                                                if let Some(&pi) = kb.prop_idx.get(prop) {
+                                                    rn[pi / 64] |= 1u64 << (pi % 64);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    _ => {}
+                                }
+                            }
+                            collect_mem_reqs(kb, mem_body, mem_var, &mut rp, &mut rn);
+                            if rp.iter().any(|&w| w != 0) || rn.iter().any(|&w| w != 0) {
+                                return (true, true, vec![(rp, rn)]);
+                            }
+                        }
+                    }
+                }
+                return (has_sp, has_fam, Vec::new());
+            }
+            if has_fam {
+                return (has_sp, has_fam, Vec::new());
+            }
+            // Extract top-level chain of `exists(x: space, ...)` and collect direct conjunct
+            // property constraints on each bound space variable (only if no nested `Exists` remains).
+            let mut vars: Vec<String> = Vec::new();
+            let mut cur = f;
+            while let Formula::Quant {
+                quant: Quantifier::Exists,
+                sort: Sort::Space,
+                var,
+                body,
+            } = cur
+            {
+                vars.push(var.clone());
+                cur = body;
+            }
+            if vars.is_empty() || has_quantifier(cur, Quantifier::Exists) {
+                return (has_sp, has_fam, Vec::new());
+            }
+            let mut reqs: Vec<(Vec<u64>, Vec<u64>)> = vars
+                .iter()
+                .map(|_| (vec![0u64; kb.prop_words], vec![0u64; kb.prop_words]))
+                .collect();
+            fn collect_conjuncts(
+                kb: &KbIndex,
+                f: &Formula,
+                vars: &[String],
+                reqs: &mut [(Vec<u64>, Vec<u64>)],
+            ) {
+                match f {
+                    Formula::And(items) => {
+                        for it in items {
+                            collect_conjuncts(kb, it, vars, reqs);
+                        }
+                    }
+                    Formula::Atom(Atom::Prop { prop, space: SpaceExpr::Var { name } }) => {
+                        if let (Some(vi), Some(&pi)) = (
+                            vars.iter().position(|v| v == name),
+                            kb.prop_idx.get(prop),
+                        ) {
+                            reqs[vi].0[pi / 64] |= 1u64 << (pi % 64);
+                        }
+                    }
+                    Formula::Not(inner) => {
+                        if let Formula::Atom(Atom::Prop {
+                            prop,
+                            space: SpaceExpr::Var { name },
+                        }) = inner.as_ref()
+                        {
+                            if let (Some(vi), Some(&pi)) = (
+                                vars.iter().position(|v| v == name),
+                                kb.prop_idx.get(prop),
+                            ) {
+                                reqs[vi].1[pi / 64] |= 1u64 << (pi % 64);
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            collect_conjuncts(kb, cur, &vars, &mut reqs);
+            // If any existential variable has zero property constraints, any space matches it,
+            // so we cannot filter out spaces by property bits.
+            if reqs
+                .iter()
+                .any(|(rp, rn)| rp.iter().all(|&w| w == 0) && rn.iter().all(|&w| w == 0))
+            {
+                return (has_sp, has_fam, Vec::new());
+            }
+            (has_sp, has_fam, reqs)
+        }
+
+        fn space_passes_filter(
+            kb: &KbIndex,
+            si: usize,
+            has_sp: bool,
+            var_reqs: &[(Vec<u64>, Vec<u64>)],
+        ) -> bool {
+            if !has_sp {
+                return kb.kb.spaces[si].family.is_some();
+            }
+            if var_reqs.is_empty() {
+                return true;
+            }
+            let sp = &kb.space_pos_bits[si];
+            let sn = &kb.space_neg_bits[si];
+            var_reqs.iter().any(|(rp, rn)| {
+                (0..kb.prop_words).all(|w| (sp[w] & rn[w]) == 0 && (sn[w] & rp[w]) == 0)
+            })
+        }
+
+        let (pos_has_sp, pos_has_fam, pos_var_reqs) = sweep_space_filter(kb, &pos_nnf);
+        let (neg_has_sp, neg_has_fam, neg_var_reqs) = sweep_space_filter(kb, &neg_nnf);
+
         let include_card_ax =
             !query.card_assumptions.is_empty() || formula_has_card_or_bridge(&query.formula, kb);
+        let include_small_card_ax = include_card_ax
+            && (formula_uses_small_chars(&query.formula)
+                || query
+                    .card_assumptions
+                    .iter()
+                    .any(|(l, _, r)| card_expr_uses_small_chars(l) || card_expr_uses_small_chars(r))
+                || kb_spaces_use_small_chars(kb));
         let mut query_ops = HashSet::new();
         collect_formula_ops(&query.formula, &mut query_ops);
         let base_sig = effective_theory_signature(
@@ -3294,14 +3785,18 @@ pub fn evaluate_query(
             &base_closed,
             &query_axioms,
             include_card_ax,
+            include_small_card_ax,
             Some(&query_ops),
         );
         let base_space_set: HashSet<usize> = base_sig.0.iter().copied().collect();
+        let base_imp_set: HashSet<usize> = base_sig.1.iter().copied().collect();
         let base_ind_set: HashSet<(usize, usize)> = base_sig.3.iter().copied().collect();
         let mut seen_pos_th = HashSet::new();
         let mut seen_neg_th = HashSet::new();
         let mut seen_pos_sp: HashSet<(usize, Vec<usize>)> = HashSet::new();
         let mut seen_neg_sp: HashSet<(usize, Vec<usize>)> = HashSet::new();
+        let mut seen_pos_zfc_delta: HashSet<(usize, Vec<usize>)> = HashSet::new();
+        let mut seen_neg_zfc_delta: HashSet<(usize, Vec<usize>)> = HashSet::new();
         seen_pos_th.insert((
             base_sig.1.clone(),
             base_sig.2.clone(),
@@ -3315,21 +3810,95 @@ pub fn evaluate_query(
             base_sig.5.clone(),
         ));
 
+        // Exact propositional clause-satisfaction check: a ZFC-available space `si` whose
+        // ZFC forced bits already satisfy EVERY clause in `delta_imps` has the exact same
+        // SAT models under `ZFC ∪ delta_imps` as under `ZFC`.
+        let compile_delta_imps = |delta_indices: &[usize]| -> Vec<(usize, Vec<(usize, bool)>, Option<(usize, bool)>)> {
+            delta_indices
+                .iter()
+                .map(|&imp_i| {
+                    let imp = &kb.kb.implications[imp_i];
+                    let hyps: Vec<(usize, bool)> = imp
+                        .hypotheses
+                        .iter()
+                        .filter_map(|(p, v)| kb.prop_idx.get(p).map(|&pi| (pi, *v)))
+                        .collect();
+                    let concl = imp
+                        .conclusion
+                        .as_ref()
+                        .and_then(|(p, v)| kb.prop_idx.get(p).map(|&pi| (pi, *v)));
+                    (imp_i, hyps, concl)
+                })
+                .collect()
+        };
+        let space_unsat_delta_imps = |si: usize,
+                                      compiled: &[(usize, Vec<(usize, bool)>, Option<(usize, bool)>)]|
+         -> Vec<usize> {
+            let sp = &kb.space_pos_bits[si];
+            let sn = &kb.space_neg_bits[si];
+            let mut out = Vec::new();
+            for (imp_i, hyps, concl) in compiled {
+                let mut satisfied = false;
+                for &(pi, v) in hyps {
+                    let w = pi / 64;
+                    let b = 1u64 << (pi % 64);
+                    // Hypothesis `(pi, v)` is falsified => clause literal `~(pi, v)` is TRUE.
+                    if (v && (sn[w] & b) != 0) || (!v && (sp[w] & b) != 0) {
+                        satisfied = true;
+                        break;
+                    }
+                }
+                if !satisfied {
+                    if let Some((cpi, cv)) = *concl {
+                        let w = cpi / 64;
+                        let b = 1u64 << (cpi % 64);
+                        if (cv && (sp[w] & b) != 0) || (!cv && (sn[w] & b) != 0) {
+                            satisfied = true;
+                        }
+                    }
+                }
+                if !satisfied {
+                    out.push(*imp_i);
+                }
+            }
+            out
+        };
+
+        struct SweepJob {
+            extra_lits: Vec<String>,
+            ext_closed: HashSet<String>,
+            large_cardinal: bool,
+            try_pos: bool,
+            try_neg: bool,
+            pos_allowed: Option<HashSet<String>>,
+            neg_allowed: Option<HashSet<String>>,
+            delta_imps: Option<Vec<CompiledDeltaImp>>,
+            changed_spaces: HashSet<usize>,
+        }
+
+        let query_ops_inert = query_ops.iter().all(|op| {
+            !kb.kb.transfers.iter().any(|t| t.operator == *op)
+                && !kb
+                    .kb
+                    .spaces
+                    .iter()
+                    .any(|s| s.construction.as_ref().is_some_and(|c| c.operator == *op))
+        });
+        let mut jobs: Vec<SweepJob> = Vec::new();
         for (extra_lits, ext_closed, large_cardinal) in candidate_extensions(
             kb,
             &base_closed,
             &query.card_assumptions,
             &query_axioms,
             include_card_ax,
+            include_small_card_ax,
         ) {
-            if sweep_deadline.is_expired() || (yes_branch.is_some() && no_branch.is_some()) {
-                break;
-            }
             let sig = effective_theory_signature(
                 kb,
                 &ext_closed,
                 &query_axioms,
                 include_card_ax,
+                include_small_card_ax,
                 Some(&query_ops),
             );
             let th_sig = (
@@ -3359,12 +3928,18 @@ pub fn evaluate_query(
             }
             let unseen_pos_keys: Vec<(usize, Vec<usize>)> = new_space_keys
                 .iter()
-                .filter(|k| !seen_pos_sp.contains(*k))
+                .filter(|k| {
+                    !seen_pos_sp.contains(*k)
+                        && space_passes_filter(kb, k.0, pos_has_sp, &pos_var_reqs)
+                })
                 .cloned()
                 .collect();
             let unseen_neg_keys: Vec<(usize, Vec<usize>)> = new_space_keys
                 .iter()
-                .filter(|k| !seen_neg_sp.contains(*k))
+                .filter(|k| {
+                    !seen_neg_sp.contains(*k)
+                        && space_passes_filter(kb, k.0, neg_has_sp, &neg_var_reqs)
+                })
                 .cloned()
                 .collect();
             let unseen_pos_sp: HashSet<String> = unseen_pos_keys
@@ -3376,60 +3951,294 @@ pub fn evaluate_query(
                 .map(|(si, _)| kb.kb.spaces[*si].id.clone())
                 .collect();
 
-            let try_pos =
-                yes_branch.is_none() && (new_pos_th || (pos_has_exists && !unseen_pos_sp.is_empty()));
-            let try_neg =
-                no_branch.is_none() && (new_neg_th || (neg_has_exists && !unseen_neg_sp.is_empty()));
+            let mut try_pos = new_pos_th || (pos_has_exists && !unseen_pos_sp.is_empty());
+            let mut try_neg = new_neg_th || (neg_has_exists && !unseen_neg_sp.is_empty());
             if !try_pos && !try_neg {
                 continue;
             }
+            let only_imps_changed = sig.2 == base_sig.2 && sig.4 == base_sig.4 && sig.5 == base_sig.5;
+            let compiled_delta = if only_imps_changed && ((try_pos && new_pos_th) || (try_neg && new_neg_th)) {
+                let delta_indices: Vec<usize> = sig
+                    .1
+                    .iter()
+                    .copied()
+                    .filter(|i| !base_imp_set.contains(i))
+                    .collect();
+                Some(compile_delta_imps(&delta_indices))
+            } else {
+                None
+            };
+            let pos_allowed = if try_pos && !new_pos_th && pos_has_exists {
+                seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
+                Some(unseen_pos_sp)
+            } else if try_pos
+                && new_pos_th
+                && pos_has_exists
+                && only_imps_changed
+                && query_ops_inert
+                && !pos_has_fam
+            {
+                let mut allowed = unseen_pos_sp;
+                seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
+                if let Some(ref cdelta) = compiled_delta {
+                    if !cdelta.is_empty() {
+                        for &si in &base_space_set {
+                            if !space_passes_filter(kb, si, pos_has_sp, &pos_var_reqs) {
+                                continue;
+                            }
+                            let unsat = space_unsat_delta_imps(si, cdelta);
+                            if !unsat.is_empty() && seen_pos_zfc_delta.insert((si, unsat)) {
+                                allowed.insert(kb.kb.spaces[si].id.clone());
+                            }
+                        }
+                    }
+                }
+                if allowed.is_empty() {
+                    try_pos = false;
+                    None
+                } else {
+                    Some(allowed)
+                }
+            } else {
+                None
+            };
+            let neg_allowed = if try_neg && !new_neg_th && neg_has_exists {
+                seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
+                Some(unseen_neg_sp)
+            } else if try_neg
+                && new_neg_th
+                && neg_has_exists
+                && only_imps_changed
+                && query_ops_inert
+                && !neg_has_fam
+            {
+                let mut allowed = unseen_neg_sp;
+                seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
+                if let Some(ref cdelta) = compiled_delta {
+                    if !cdelta.is_empty() {
+                        for &si in &base_space_set {
+                            if !space_passes_filter(kb, si, neg_has_sp, &neg_var_reqs) {
+                                continue;
+                            }
+                            let unsat = space_unsat_delta_imps(si, cdelta);
+                            if !unsat.is_empty() && seen_neg_zfc_delta.insert((si, unsat)) {
+                                allowed.insert(kb.kb.spaces[si].id.clone());
+                            }
+                        }
+                    }
+                }
+                if allowed.is_empty() {
+                    try_neg = false;
+                    None
+                } else {
+                    Some(allowed)
+                }
+            } else {
+                None
+            };
+            if !try_pos && !try_neg {
+                continue;
+            }
+            let changed_spaces: HashSet<usize> = if only_imps_changed && !base_forced_models.is_empty() {
+                new_space_keys.iter().map(|(si, _)| *si).collect()
+            } else {
+                HashSet::new()
+            };
+            jobs.push(SweepJob {
+                extra_lits,
+                ext_closed,
+                large_cardinal,
+                try_pos,
+                try_neg,
+                pos_allowed,
+                neg_allowed,
+                delta_imps: if only_imps_changed && !base_forced_models.is_empty() {
+                    compiled_delta
+                } else {
+                    None
+                },
+                changed_spaces,
+            });
+        }
 
-            let mut base_env = DpllEnv::new(kb, ext_closed.clone());
+        let eval_job = |job: &SweepJob, need_yes: bool, need_no: bool| -> Option<(bool, ProofNode)> {
+            if sweep_deadline.is_expired() {
+                return None;
+            }
+            let try_pos = need_yes && job.try_pos;
+            let try_neg = need_no && job.try_neg;
+            if !try_pos && !try_neg {
+                return None;
+            }
+            let mut base_env = DpllEnv::new(kb, job.ext_closed.clone());
             if base_env
                 .assert_card_assumptions(&query.card_assumptions, kb)
                 .is_err()
             {
-                continue;
+                return None;
             }
-            let mut found: Option<(bool, ProofNode)> = None;
             if try_neg && !neg_has_exists {
                 let mut p_neg = ProverState::new(kb, sweep_budget, sweep_deadline);
-                match p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
-                    Ok(Some(proof)) => found = Some((false, proof)),
-                    Ok(None) => {}
-                    Err(_) => break,
+                if let Some(ref di) = job.delta_imps {
+                    p_neg = p_neg.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
+                }
+                if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
+                    return Some((false, proof));
                 }
             }
-            if found.is_none() && try_pos {
-                let mut p_pos = if !new_pos_th && pos_has_exists {
-                    seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
-                    ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(unseen_pos_sp)
-                } else {
-                    ProverState::new(kb, sweep_budget, sweep_deadline)
+            if try_pos {
+                let mut p_pos = match &job.pos_allowed {
+                    Some(allowed) => {
+                        ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(allowed.clone())
+                    }
+                    None => ProverState::new(kb, sweep_budget, sweep_deadline),
                 };
-                match p_pos.prove(&base_env, &pos_nnf, &[], &[]) {
-                    Ok(Some(proof)) => found = Some((true, proof)),
-                    Ok(None) => {}
-                    Err(_) => break,
+                if let Some(ref di) = job.delta_imps {
+                    p_pos = p_pos.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
+                }
+                if let Ok(Some(proof)) = p_pos.prove(&base_env, &pos_nnf, &[], &[]) {
+                    return Some((true, proof));
                 }
             }
-            if found.is_none() && try_neg && neg_has_exists {
-                let mut p_neg = if !new_neg_th {
-                    seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
-                    ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(unseen_neg_sp)
-                } else {
-                    ProverState::new(kb, sweep_budget, sweep_deadline)
+            if try_neg && neg_has_exists {
+                let mut p_neg = match &job.neg_allowed {
+                    Some(allowed) => {
+                        ProverState::new(kb, sweep_budget, sweep_deadline).with_allowed_spaces(allowed.clone())
+                    }
+                    None => ProverState::new(kb, sweep_budget, sweep_deadline),
                 };
-                match p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
-                    Ok(Some(proof)) => found = Some((false, proof)),
-                    Ok(None) => {}
-                    Err(_) => break,
+                if let Some(ref di) = job.delta_imps {
+                    p_neg = p_neg.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
+                }
+                if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
+                    return Some((false, proof));
                 }
             }
+            None
+        };
 
+        #[cfg(not(target_arch = "wasm32"))]
+        let job_results: Vec<Option<(bool, ProofNode)>> = {
+            use std::sync::atomic::{AtomicUsize, Ordering};
+            let n = jobs.len();
+            let threads = if n >= 2 {
+                std::thread::available_parallelism()
+                    .map_or(1, |c| c.get())
+                    .min(n)
+                    .min(8)
+            } else {
+                1
+            };
+            if threads <= 1 {
+                let mut out = Vec::with_capacity(n);
+                let mut has_yes = false;
+                let mut has_no = false;
+                for job in &jobs {
+                    if sweep_deadline.is_expired() || (has_yes && has_no) {
+                        out.push(None);
+                        continue;
+                    }
+                    let res = eval_job(job, !has_yes, !has_no);
+                    if let Some((is_yes, _)) = &res {
+                        if *is_yes {
+                            has_yes = true;
+                        } else {
+                            has_no = true;
+                        }
+                    }
+                    out.push(res);
+                }
+                out
+            } else {
+                let next = AtomicUsize::new(0);
+                // Track earliest job index that already proved yes / no so later jobs skip that side.
+                let best_yes = AtomicUsize::new(usize::MAX);
+                let best_no = AtomicUsize::new(usize::MAX);
+                let parts: Vec<Vec<(usize, Option<(bool, ProofNode)>)>> =
+                    std::thread::scope(|scope| {
+                        let jobs_ref = &jobs;
+                        let eval_ref = &eval_job;
+                        let next_ref = &next;
+                        let by_ref = &best_yes;
+                        let bn_ref = &best_no;
+                        let handles: Vec<_> = (0..threads)
+                            .map(|_| {
+                                scope.spawn(move || {
+                                    crate::research::with_parallel_sweep_guard(|| {
+                                        let mut local = Vec::new();
+                                        loop {
+                                            let i = next_ref.fetch_add(1, Ordering::Relaxed);
+                                            if i >= n || sweep_deadline.is_expired() {
+                                                break;
+                                            }
+                                            let need_yes = i < by_ref.load(Ordering::Relaxed);
+                                            let need_no = i < bn_ref.load(Ordering::Relaxed);
+                                            if !need_yes && !need_no {
+                                                break;
+                                            }
+                                            let res = eval_ref(&jobs_ref[i], need_yes, need_no);
+                                            if let Some((is_yes, _)) = &res {
+                                                if *is_yes {
+                                                    by_ref.fetch_min(i, Ordering::Relaxed);
+                                                } else {
+                                                    bn_ref.fetch_min(i, Ordering::Relaxed);
+                                                }
+                                            }
+                                            local.push((i, res));
+                                        }
+                                        local
+                                    })
+                                })
+                            })
+                            .collect();
+                        handles
+                            .into_iter()
+                            .map(|h| h.join().expect("sweep worker panicked"))
+                            .collect()
+                    });
+                let mut slots: Vec<Option<(bool, ProofNode)>> = (0..n).map(|_| None).collect();
+                for part in parts {
+                    for (i, r) in part {
+                        slots[i] = r;
+                    }
+                }
+                slots
+            }
+        };
+
+        #[cfg(target_arch = "wasm32")]
+        let job_results: Vec<Option<(bool, ProofNode)>> = {
+            let mut out = Vec::with_capacity(jobs.len());
+            let mut has_yes = false;
+            let mut has_no = false;
+            for job in &jobs {
+                if sweep_deadline.is_expired() || (has_yes && has_no) {
+                    out.push(None);
+                    continue;
+                }
+                let res = eval_job(job, !has_yes, !has_no);
+                if let Some((is_yes, _)) = &res {
+                    if *is_yes {
+                        has_yes = true;
+                    } else {
+                        has_no = true;
+                    }
+                }
+                out.push(res);
+            }
+            out
+        };
+
+        for (job, found) in jobs.into_iter().zip(job_results.into_iter()) {
+            if yes_branch.is_some() && no_branch.is_some() {
+                break;
+            }
             if let Some((is_yes, proof_node)) = found {
+                if (is_yes && yes_branch.is_some()) || (!is_yes && no_branch.is_some()) {
+                    continue;
+                }
                 let mut full_axioms = base_lits.clone();
-                for l in &extra_lits {
+                for l in &job.extra_lits {
                     if !full_axioms.contains(l) {
                         full_axioms.push(l.clone());
                     }
@@ -3448,7 +4257,7 @@ pub fn evaluate_query(
                 }
                 let ans = ConditionalAnswer {
                     axioms: display_axioms,
-                    large_cardinal,
+                    large_cardinal: job.large_cardinal,
                     answer: if is_yes { "yes".to_string() } else { "no".to_string() },
                     proof,
                 };
@@ -3741,6 +4550,15 @@ fn collect_matches_for_formula(
     }
 
     let mut extra_evals = 0usize;
+    let mut base_sp_env: Option<Result<DpllEnv, ()>> = None;
+
+    struct ExtraCand {
+        si: usize,
+        extra_axioms: Vec<String>,
+        sp_axioms_owned: Option<HashSet<String>>,
+        unknown_labels: Vec<String>,
+    }
+    let mut extra_cands: Vec<ExtraCand> = Vec::new();
 
     for si in space_order {
         if !extra_conjuncts.is_empty() && (soft_deadline.is_expired() || extra_evals >= 120) {
@@ -3885,58 +4703,20 @@ fn collect_matches_for_formula(
             }
         }
 
-        // Evaluate any non-property / non-bridged conjuncts (e.g. `|x| > aleph_1`, `x embeds in ...`).
+        // Defer non-property / non-bridged conjuncts (e.g. `|x| > aleph_1`, `x embeds in ...`)
+        // to batch evaluation across threads below.
         if !extra_conjuncts.is_empty() {
-            // Skip expensive general prover checks on spaces already missing many properties or once capped.
             if !extra_axioms.is_empty() && !unknown_labels.is_empty() {
                 continue;
             }
-            if unknown_labels.is_empty()
-                && extra_axioms.is_empty()
-                && out.matches.len() >= max_w
-                && !budget.include_partial
-            {
-                continue;
-            }
             extra_evals += 1;
-            let mut sp_env = DpllEnv::new(kb, sp_axioms.clone());
-            if sp_env.assert_card_assumptions(card_assumptions, kb).is_err() {
-                continue;
-            }
-            let sp_expr = SpaceExpr::Named { id: sp.id.clone() };
-            let mut p = ProverState::new(kb, check_budget, soft_deadline);
-            let mut timed_out = false;
-            for (conj, label) in &extra_conjuncts {
-                let sub = subst_space_formula(conj, var, &sp_expr);
-                match p.prove(&sp_env, &sub, &[], &[]) {
-                    Ok(Some(_)) => {}
-                    Ok(None) => {
-                        let neg_sub = sub.negate_nnf();
-                        match p.prove(&sp_env, &neg_sub, &[], &[]) {
-                            Ok(Some(_)) => {
-                                contradicted = true;
-                                break;
-                            }
-                            Ok(None) => {
-                                if !unknown_labels.contains(label) {
-                                    unknown_labels.push(label.clone());
-                                }
-                            }
-                            Err(_) => {
-                                timed_out = true;
-                                break;
-                            }
-                        }
-                    }
-                    Err(_) => {
-                        timed_out = true;
-                        break;
-                    }
-                }
-            }
-            if timed_out || contradicted {
-                continue;
-            }
+            extra_cands.push(ExtraCand {
+                si,
+                extra_axioms,
+                sp_axioms_owned,
+                unknown_labels,
+            });
+            continue;
         }
 
         if unknown_labels.is_empty() {
@@ -3972,6 +4752,138 @@ fn collect_matches_for_formula(
                     unknown: unknown_labels,
                 },
             ));
+        }
+    }
+
+    if !extra_cands.is_empty() {
+        let base_ok = base_sp_env.get_or_insert_with(|| {
+            let mut e = DpllEnv::new(kb, base_closed.clone());
+            if e.assert_card_assumptions(card_assumptions, kb).is_err() {
+                Err(())
+            } else {
+                Ok(e)
+            }
+        });
+        let base_env_ref: Option<&DpllEnv> = base_ok.as_ref().ok();
+        let eval_cand = |cand: &ExtraCand| -> Option<Vec<String>> {
+            if soft_deadline.is_expired() {
+                return None;
+            }
+            let owned_env: DpllEnv;
+            let sp_env: &DpllEnv = if cand.extra_axioms.is_empty() {
+                base_env_ref?
+            } else {
+                let mut e = DpllEnv::new(
+                    kb,
+                    cand.sp_axioms_owned
+                        .as_ref()
+                        .unwrap_or(base_closed)
+                        .clone(),
+                );
+                if e.assert_card_assumptions(card_assumptions, kb).is_err() {
+                    return None;
+                }
+                owned_env = e;
+                &owned_env
+            };
+            let sp = &kb.kb.spaces[cand.si];
+            let sp_expr = SpaceExpr::Named { id: sp.id.clone() };
+            let mut p = ProverState::new(kb, check_budget, soft_deadline);
+            let mut unknown_labels = cand.unknown_labels.clone();
+            for (conj, label) in &extra_conjuncts {
+                let sub = subst_space_formula(conj, var, &sp_expr);
+                match p.prove(sp_env, &sub, &[], &[]) {
+                    Ok(Some(_)) => {}
+                    Ok(None) => {
+                        let neg_sub = sub.negate_nnf();
+                        match p.prove(sp_env, &neg_sub, &[], &[]) {
+                            Ok(Some(_)) => return None,
+                            Ok(None) => {
+                                if !unknown_labels.contains(label) {
+                                    unknown_labels.push(label.clone());
+                                }
+                            }
+                            Err(_) => return None,
+                        }
+                    }
+                    Err(_) => return None,
+                }
+            }
+            Some(unknown_labels)
+        };
+
+        #[cfg(not(target_arch = "wasm32"))]
+        let outcomes: Vec<Option<Vec<String>>> = {
+            let n = extra_cands.len();
+            let threads = if n >= 4 {
+                std::thread::available_parallelism()
+                    .map_or(1, |c| c.get())
+                    .min(8)
+                    .min(n / 2)
+                    .max(1)
+            } else {
+                1
+            };
+            if threads <= 1 {
+                extra_cands.iter().map(eval_cand).collect()
+            } else {
+                let chunk_size = n.div_ceil(threads);
+                let eval_ref = &eval_cand;
+                std::thread::scope(|scope| {
+                    let handles: Vec<_> = extra_cands
+                        .chunks(chunk_size)
+                        .map(|chunk| scope.spawn(move || chunk.iter().map(eval_ref).collect::<Vec<_>>()))
+                        .collect();
+                    handles
+                        .into_iter()
+                        .flat_map(|h| h.join().expect("match collector panicked"))
+                        .collect()
+                })
+            }
+        };
+
+        #[cfg(target_arch = "wasm32")]
+        let outcomes: Vec<Option<Vec<String>>> = extra_cands.iter().map(eval_cand).collect();
+
+        for (mut cand, outcome) in extra_cands.into_iter().zip(outcomes) {
+            let Some(unknown_labels) = outcome else {
+                continue;
+            };
+            let sp = &kb.kb.spaces[cand.si];
+            if unknown_labels.is_empty() {
+                if cand.extra_axioms.is_empty() {
+                    if out.matches.len() < max_w && seen_zfc.insert(sp.id.clone()) {
+                        out.matches.push(WitnessMatch {
+                            assignments: vec![(var.clone(), sp.id.clone())],
+                            axioms: Vec::new(),
+                            unknown: Vec::new(),
+                        });
+                    }
+                } else if seen_cond.insert(sp.id.clone()) {
+                    cand.extra_axioms.sort();
+                    cond_ranked.push((
+                        cand.extra_axioms.len(),
+                        sp.simplicity_rank,
+                        cand.si,
+                        WitnessMatch {
+                            assignments: vec![(var.clone(), sp.id.clone())],
+                            axioms: cand.extra_axioms,
+                            unknown: Vec::new(),
+                        },
+                    ));
+                }
+            } else if budget.include_partial && cand.extra_axioms.is_empty() {
+                partial_ranked.push((
+                    unknown_labels.len(),
+                    sp.simplicity_rank,
+                    cand.si,
+                    WitnessMatch {
+                        assignments: vec![(var.clone(), sp.id.clone())],
+                        axioms: Vec::new(),
+                        unknown: unknown_labels,
+                    },
+                ));
+            }
         }
     }
 

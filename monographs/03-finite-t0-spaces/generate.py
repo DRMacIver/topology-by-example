@@ -232,26 +232,25 @@ REGIME_SPECS = (
 
 def _format_bitcode(word: int) -> str:
     return r"\,".join(
-        "".join("1" if ((word >> i) & 1) else "0" for i in block)
+        "".join("1" if (word & (1 << i)) else "0" for i in block)
         for block in DISPLAY_BLOCKS
     )
 
 
 def _regime_id(w: int) -> str:
-    bit = lambda i: bool((w >> i) & 1)
-    if bit(0) or bit(1):
+    if w & 0x3:
         return "R0"
-    if bit(8) or bit(11):
+    if w & 0x900:
         return "R1"
-    if not bit(13):
+    if not (w & 0x2000):
         return "R2"
-    if bit(12):
+    if w & 0x1000:
         return "R3"
-    if bit(22):
+    if w & 0x400000:
         return "R4"
-    if bit(23):
+    if w & 0x800000:
         return "R5"
-    if bit(25):
+    if w & 0x2000000:
         return "R6"
     return "R7"
 
