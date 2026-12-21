@@ -1021,6 +1021,8 @@ and have a non-Menger square.
     `UpperChain/TaggedForest.lean` combines this with the compact-open group construction.
   - `SeparableExtension/` forces continuous real functions to be constant while preserving
     singular homology and fundamental groups. `PseudoRay.lean` applies this to the Higman ray.
+  - `DyadicTelescope/` embeds the telescope of a degree-two map on the five-sphere in
+    Euclidean space. Compact supports detect the strict growth of integral homology.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,

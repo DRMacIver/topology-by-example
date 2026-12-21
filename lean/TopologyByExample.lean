@@ -951,6 +951,12 @@ public import TopologyByExample.Spaces.DyadicL2GroupDimension
 public import TopologyByExample.Spaces.DyadicRefinement
 public import TopologyByExample.Spaces.DyadicRegular
 public import TopologyByExample.Spaces.DyadicSequences
+public import TopologyByExample.Spaces.DyadicTelescope.Base
+public import TopologyByExample.Spaces.DyadicTelescope.Euler
+public import TopologyByExample.Spaces.DyadicTelescope.Integral
+public import TopologyByExample.Spaces.DyadicTelescope.Local
+public import TopologyByExample.Spaces.DyadicTelescope.Push
+public import TopologyByExample.Spaces.DyadicTelescope.Stages
 public import TopologyByExample.Spaces.DyadicTree
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.Ellentuck
