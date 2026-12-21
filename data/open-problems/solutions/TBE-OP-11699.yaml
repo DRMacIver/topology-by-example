@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11699
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LongSquareCorkscrew.op11699"
+points: 20
+notes: >-
+  Use the deleted square of the closed long ray in the double Jones construction.
+  These connected locally connected levels are sequentially compact by decomposition
+  into the open square and the two edges. The corkscrew is regular, locally connected
+  and sequentially compact. Applying the ordinal longitude map to both coordinates
+  transfers the failure of real functions to separate its two ends. Regularity and T₁ imply Urysohn separation.
