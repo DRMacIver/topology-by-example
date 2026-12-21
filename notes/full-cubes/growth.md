@@ -1468,9 +1468,9 @@ The small conflict budget here enables triple propagation. For the
 global upper bound of 42 use the separate 96-pattern computation above.
 
 The [orbit condition](../../content/properties/finitely-many-orbits.md)
-now works with both switches. In a suspension of a compact Hausdorff
-space the two tips and one copy of a finite set of orbit representatives
-on the equator suffice. Lift a base homeomorphism and reparametrise the
+now works with both switches. Suppose a compact Hausdorff space has
+finitely many orbits. In its suspension the two tips and one copy of
+the orbit representatives on the equator suffice. Lift a base homeomorphism and reparametrise the
 height by a homeomorphism fixing its endpoints. Starting with finite
 sets proves the condition for the iterated suspensions used in the
 [Euler corrections](../../lean/TopologyByExample/Theorems/MarkedEuler.lean).
@@ -1497,8 +1497,8 @@ Here are four constructions singled out by missing assignments.
   no simply connected neighbourhood. The deformation onto the circle
   gives finitely generated torsion-free integral homology.
 * In the [rooted fork](../../content/spaces/rooted-fork/index.md) the
-  shared vertices can be permuted arbitrarily. Its product with the
-  interval changes coherence while preserving finite orbits.
+  shared vertices can be permuted arbitrarily. The product with the
+  interval still has finitely many orbits and fails coherence.
 
 The enlarged pool gives a [23-cube](orbit-euler23.json) with finite orbits,
 compact-open group operations, both local homotopy properties, the
