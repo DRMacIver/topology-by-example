@@ -13,6 +13,21 @@ Assume the [Proper Forcing Axiom](../axioms/pfa.md) and [$\mathfrak t=\mathfrak 
 
 ## Proof
 
-Let $q : X \to Q$ be the Kolmogorov quotient of $X$, identifying topologically indistinguishable points. Because $X$ is $R_1$, the quotient $Q$ is Hausdorff and hence has KC square. Countable tightness passes to $Q$. Compact generation also descends to $Q$: if $A \subseteq Q$ has closed preimage under every continuous map from a compact Hausdorff space $K$ to $Q$, then $q^{-1}(A)$ has closed preimage under every continuous map $f : K \to X$ (by composing with $q$), so $q^{-1}(A)$ is closed in $X$ and therefore $A$ is closed in $Q$.
+Let $q : X \to Q$ be the Kolmogorov quotient, identifying topologically
+indistinguishable points. Since $X$ is $R_1$, the quotient $Q$ is
+[Hausdorff](kolmogorov-quotient-r1.md). It also
+[inherits countable tightness](kolmogorov-quotient-countable-tightness.md).
 
-Under the Proper Forcing Axiom and $\mathfrak t = \mathfrak c$, every countably tight compactly generated space with KC square is sequential, so $Q$ is sequential. Because $q$ is a quotient map whose topology is induced by $q$, sequentiality lifts back to $X$. $\blacksquare$
+To see that $Q$ is compactly generated, suppose $A \subseteq Q$ has closed
+preimage under every continuous map from a compact Hausdorff space to $Q$.
+For any such space $K$ and any continuous $f : K \to X$, the preimage of
+$q^{-1}(A)$ under $f$ is closed by applying the hypothesis to $q \circ f$.
+Compact generation of $X$ gives closedness of $q^{-1}(A)$, so $A$ is closed
+by the quotient topology.
+
+As a Hausdorff compactly generated space, $Q$ is a
+[$k_3$-space](locally-hausdorff-k2-space-implies-k3-space.md). Under the
+stated axioms it is therefore
+[sequential](pfa-tower-k3-space-countable-tightness-sequential.md).
+[Sequentiality lifts from the Kolmogorov quotient](kolmogorov-quotient-sequential.md)
+to $X$. $\blacksquare$

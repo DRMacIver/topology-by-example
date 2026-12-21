@@ -1,0 +1,46 @@
+id: 2026-12-21-drmaciver-orbits-and-separation
+date: '2026-12-21'
+scope: all
+base_snapshot: 2026-12-21-1216-a38a1421a
+head_snapshot: 2026-12-21-1302-932f13d83
+delta_bits_mature: 0.2123003087116615
+points: 636
+steps:
+- number: 1450
+  createdAt: '2026-12-21T11:52:58Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+- number: 1452
+  createdAt: '2026-12-21T12:15:00Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+- number: 1454
+  createdAt: '2026-12-21T12:24:20Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  depends_on:
+  - 1450
+  - 1452
+  after:
+    commit: 47f65526d
+    n_props: 312
+    u_zfc: 6509239198202831331
+    u_cons: 1603259810775886305
+    l_zfc: 338082304722
+    l_cons: 439940363554
+  points: 629
+- number: 1455
+  createdAt: '2026-12-21T12:34:48Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini
+  depends_on:
+  - 1452
+  points: 7
+notes: 'The cumulative measurement at 47f65526d includes the finite-orbit constructions in #1450 and #1454
+  and the new space profiles in #1452. It excludes the seven implications in #1455, which opened last
+  but landed before #1454. The forcing module in #1453 did not change the counting inputs.'

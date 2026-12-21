@@ -422,7 +422,11 @@ def test_private_leaves_and_weak_local_compactness(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     parent = json.loads((directory / "orbit-euler26.json").read_text())
     proof = json.loads((directory / "orbit-euler30.json").read_text())
+    edge = json.loads((directory / "orbit-euler31.json").read_text())
+    twin = json.loads((directory / "orbit-euler32.json").read_text())
+    wings = json.loads((directory / "wings32.json").read_text())
     generation = json.loads((directory / "orbit-generation23.json").read_text())
+    both = json.loads((directory / "orbit-generation27.json").read_text())
     weak = "weakly-locally-compact"
     larger = dict(generation, changes=generation["changes"] | {
         "countably-metacompact": "scott-leaves",
@@ -431,19 +435,44 @@ def test_private_leaves_and_weak_local_compactness(real_content):
     })
     # The ten choices keep both local homotopy conditions. The summands can change
     # between dimensions, but the axes and their neutral signs must extend the parent.
-    changes = proof["changes"].copy()
-    diagonal = changes.pop("alpha-1")
-    order = changes.pop("quasi-sober")
-    variants = [dict(proof, changes=changes | {p: diagonal, q: order})
+    def variants(recipe):
+        changes = recipe["changes"].copy()
+        diagonal = changes.pop("alpha-1")
+        order = changes.pop("quasi-sober")
+        return [dict(recipe, changes=changes | {p: diagonal, q: order})
                 for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
                 for q in ("quasi-sober", "well-filtered")]
+
+    assert edge["changes"]["weakly-locally-simply-connected"] == "earring-torus"
+    alternate = edge["changes"].copy()
+    alternate["cozero-complemented"] = alternate.pop("semilocally-contractible")
+    assert twin["changes"] == edge["changes"] | {
+        "semilocally-contractible": "twin-cones", "cozero-complemented": "wedge-cylinder"}
+    limit = twin["changes"].copy()
+    limit["limit-point-compact"] = limit.pop("countable-extent")
+    limit["pseudocompact"] = "double-pointed-reals"
+    recipes = [proof, edge, dict(edge, changes=alternate), twin, dict(twin, changes=limit)]
+    all_variants = [v for r in recipes for v in variants(r)]
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
-        a, b, c, *ties = replay_many(engine, [parent, generation, larger, *variants])
+        samples = [parent, generation, larger, both, wings, *all_variants]
+        a, b, c, d, original, *ties = replay_many(engine, samples)
         assert len(c) == 25 and c == b | {"countable-extent": True, weak: True}
+        assert len(d) == 27 and d == c | {"trivial-first-homology": True,
+                                         "semilocally-contractible": True}
         assert ties[0] == a | {"countable-extent": True, "finite-dimensional": True,
                               "semiregular": True, weak: True}
-        assert len({frozenset(row) for row in ties}) == 10
-        assert all(len(row) == 30 for row in ties)
+        assert len({frozenset(row) for row in ties}) == 50
+        for base, extended, swapped, joint, compact in zip(
+                ties[:10], ties[10:20], ties[20:30], ties[30:40], ties[40:], strict=True):
+            assert len(base) == 30
+            assert extended == base | {"trivial-first-homology": True}
+            assert len(swapped) == 31 and len(joint) == 32
+            assert joint == swapped | {"semilocally-contractible": True}
+            assert joint == extended | {"cozero-complemented": True}
+            assert len(compact) == 32
+            assert compact | {"countable-extent": True} == joint | {"limit-point-compact": True}
+        assert any(row | {FG: True} == original | {"finitely-many-orbits": True}
+                   for row in ties[30:40])
 
 
 @pytest.mark.integration
@@ -486,7 +515,12 @@ def test_marked_euler_count(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        assert inputs == 545 and len(terms) == 536 and "0" * 99 in terms
+        assert inputs == 545 and len(terms) == 535 and "0" * 99 in terms
+        joint = json.loads((directory / "covers/orbit33.json").read_text())
+        parent = json.loads((directory / "orbit-euler32.json").read_text())
+        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_789_280
 
 
 @pytest.mark.integration
