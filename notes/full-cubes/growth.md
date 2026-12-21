@@ -2586,6 +2586,20 @@ simple connectedness. None gives a proven exclusion.
 uv run pytest -n 0 tests/test_full_cubes.py -k 'private_aspherical_homeomorphism_faces or unordered_pairs_locally_compact_faces'
 ~~~
 
+### Three points at infinity
+
+The [three-point extension](../../content/spaces/hilbert-cube-pairs-three-points/index.md)
+settles the weak local compactness assignment. Two points cover the
+tails of a height function between them. Each omits arbitrarily high
+levels, so paths cannot approach it from the original space. The
+third point has cocountable neighbourhoods, which bound the covering
+dimension by three. Compactly supported motions extend and are
+transitive on the original path component.
+
+The same bottom-up replay now verifies **83,698 of 83,700** faces.
+The two countably metacompact assignments remain. The twenty full
+34-cubes and their forty pending extensions are unchanged.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
