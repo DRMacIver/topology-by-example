@@ -7,14 +7,17 @@ module
 
 public import TopologyByExample.Theorems.CopyResolution
 import TopologyByExample.Theorems.CopyOrbits
+import TopologyByExample.Theorems.ShiftTransport
 
 /-!
-# Comparing augmented chain maps modulo subgroup relations
+# Comparing augmented chain maps modulo normalised subgroups
 
-Lifting on orbit representatives yields a strictly equivariant homotopy
-even when the two maps intertwine the actions only modulo relations.
+The twisted action preserves the subgroup relations by conjugation.
+This lets us choose fillings on free orbit representatives and extend
+them equivariantly while increasing the subgroup at each step.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
 -/
 
 public section
@@ -27,16 +30,9 @@ universe u
 
 variable {G : Type u} [Group G]
 
-private theorem translate_rels {S : Type u} [MulAction G S] {K : Subgroup G} {g : G}
-    (hc : ∀ k ∈ K, Commute g k) {z : S →₀ ℤ} (hz : z ∈ rels K S) :
-    translate g z ∈ rels K S := by
-  refine map_relations K K K.subtype (fun k ↦ k.property) (translate g) ?_ hz
-  intro k x
-  change translate g (translate (k : G) x) = translate (k : G) (translate g x)
-  rw [← translate_mul, ← translate_mul, (hc k k.property).eq]
-
-private theorem lift_mod {S T : Type u} [MulAction G S] [MulAction G T] [IsCancelSMul G S]
-    {H K : Subgroup G} {t : H →* G} (hc : ∀ h : H, ∀ k ∈ K, Commute (t h) k)
+private theorem lift_mod_of_normalizes {S T : Type u} [MulAction G S] [MulAction G T]
+    [IsCancelSMul G S] {H K : Subgroup G} {t : H →* G}
+    (hc : ∀ h : H, ∀ k ∈ K, t h * k * (t h)⁻¹ ∈ K)
     (d : (T →₀ ℤ) →ₗ[ℤ] (S →₀ ℤ)) (r : (S →₀ ℤ) →ₗ[ℤ] (S →₀ ℤ))
     (de : ∀ (g : G) z, d (translate g z) = translate g (d z))
     (he : ∀ (h : H) z, r (translate (h : G) z) - translate (t h) (r z) ∈ rels K S)
@@ -59,7 +55,7 @@ private theorem lift_mod {S T : Type u} [MulAction G S] [MulAction G T] [IsCance
         Finsupp.smul_single, smul_eq_mul, mul_one]
     rw [hval, hs, map_smul, map_smul, de, ← smul_sub]
     apply (rels K S).smul_mem
-    have hm := add_mem (he h (Finsupp.single b 1)) (translate_rels (hc h) (hv b))
+    have hm := add_mem (he h (Finsupp.single b 1)) (transport (hc h) (hv b))
     rwa [map_sub (translate (t h)), sub_add_sub_cancel] at hm
 
 variable (A : ℕ → Type u) [∀ n, MulAction G (A n)] [∀ n, IsCancelSMul G (A n)]
@@ -68,13 +64,12 @@ variable (A : ℕ → Type u) [∀ n, MulAction G (A n)] [∀ n, IsCancelSMul G 
     (de : ∀ n (g : G) z, d n (translate g z) = translate g (d n z))
     (h0 : ∀ z, z ∈ LinearMap.range (d 0) ↔ augmentation (A 0) z = 0)
 
-include dd de h0
-
-/-- A filling in degree `m+1` can use the larger subgroup `K (m+1)`.
-The correction remains strictly twisted-equivariant at every step. -/
-theorem increasing_homotopy (H : Subgroup G) (K : ℕ → Subgroup G) (t : H →* G)
+include dd de h0 in
+/-- Compare augmented chain maps by strictly equivariant corrections,
+allowing a larger normalised subgroup of relations in each degree. -/
+theorem increasing_homotopy_of_normalizes (H : Subgroup G) (K : ℕ → Subgroup G) (t : H →* G)
     (mono : Monotone K) (n : ℕ)
-    (hc : ∀ h : H, ∀ k ∈ K n, Commute (t h) k) (f g : ChainMap A d)
+    (hc : ∀ m ≤ n, ∀ h : H, ∀ k ∈ K m, t h * k * (t h)⁻¹ ∈ K m) (f g : ChainMap A d)
     (hf : ∀ m (h : H) z,
       f.app m (translate (h : G) z) - translate (t h) (f.app m z) ∈ rels (K 0) (A m))
     (hg : ∀ m (h : H) z,
@@ -96,11 +91,11 @@ theorem increasing_homotopy (H : Subgroup G) (K : ℕ → Subgroup G) (t : H →
         rw [h0, LinearMap.sub_apply, map_sub, f.aug, g.aug, sub_self]
       obtain ⟨w, hw⟩ := hm
       exact ⟨w, by rw [hw, sub_self]; exact zero_mem _⟩
-    obtain ⟨P, hp, hP⟩ := lift_mod hc _ _ (de 0) (he 0) hr
+    obtain ⟨P, hp, hP⟩ := lift_mod_of_normalizes (hc 0 le_rfl) _ _ (de 0) (he 0) hr
     refine ⟨P, hp, fun z ↦ ?_⟩
     simpa only [map_sub, f.comm, g.comm, LinearMap.sub_apply] using hP (d 0 z)
   | succ n step =>
-    obtain ⟨P, hp, hP⟩ := step (fun h k hk ↦ hc h k (mono (Nat.le_succ n) hk))
+    obtain ⟨P, hp, hP⟩ := step (fun m hm ↦ hc m (hm.trans (Nat.le_succ n)))
       (fun m hm ↦ ih m (Nat.lt_succ_of_lt hm))
     let r := f.app (n + 1) - g.app (n + 1) - P.comp (d n)
     have hr (z) : ∃ w, r z - d (n + 1) w ∈ rels (K (n + 1)) (A (n + 1)) :=
@@ -109,10 +104,31 @@ theorem increasing_homotopy (H : Subgroup G) (K : ℕ → Subgroup G) (t : H →
         r (translate (h : G) z) - translate (t h) (r z) ∈ rels (K (n + 1)) (A (n + 1)) := by
       simpa only [r, LinearMap.sub_apply, LinearMap.comp_apply, map_sub, de, hp,
         sub_sub_sub_cancel_right] using he (n + 1) h z
-    obtain ⟨Q, hq, hQ⟩ := lift_mod hc _ _ (de (n + 1)) he' hr
+    obtain ⟨Q, hq, hQ⟩ := lift_mod_of_normalizes (hc _ le_rfl) _ _ (de (n + 1)) he' hr
     refine ⟨Q, hq, fun z ↦ ?_⟩
     simpa only [r, LinearMap.sub_apply, LinearMap.comp_apply, dd, map_zero, sub_zero,
       map_sub, f.comm, g.comm] using hQ (d (n + 1) z)
+
+include dd de h0
+
+/-- A filling in degree `m+1` can use the larger subgroup `K (m+1)`.
+The correction remains strictly twisted-equivariant at every step. -/
+theorem increasing_homotopy (H : Subgroup G) (K : ℕ → Subgroup G) (t : H →* G)
+    (mono : Monotone K) (n : ℕ)
+    (hc : ∀ h : H, ∀ k ∈ K n, Commute (t h) k) (f g : ChainMap A d)
+    (hf : ∀ m (h : H) z,
+      f.app m (translate (h : G) z) - translate (t h) (f.app m z) ∈ rels (K 0) (A m))
+    (hg : ∀ m (h : H) z,
+      g.app m (translate (h : G) z) - translate (t h) (g.app m z) ∈ rels (K 0) (A m))
+    (ih : ∀ m < n, ∀ z, d m z ∈ rels (K m) (A m) →
+      ∃ w, z - d (m + 1) w ∈ rels (K (m + 1)) (A (m + 1))) :
+    ∃ P : (A n →₀ ℤ) →ₗ[ℤ] (A (n + 1) →₀ ℤ),
+      (∀ (h : H) z, P (translate (h : G) z) = translate (t h) (P z)) ∧
+      ∀ z, d n (f.app (n + 1) z - g.app (n + 1) z - P (d n z)) ∈ rels (K n) (A n) := by
+  refine increasing_homotopy_of_normalizes A d dd de h0 H K t mono n ?_ f g hf hg ih
+  intro m hm h k hk
+  rw [(hc h k (mono hm hk)).eq, mul_inv_cancel_right]
+  exact hk
 
 /-- The constant sequence recovers the comparison modulo a fixed subgroup. -/
 theorem homotopy (H K : Subgroup G) (t : H →* G) (hc : ∀ h : H, ∀ k ∈ K, Commute (t h) k)

@@ -61,6 +61,7 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "product(private-extension(branched-integer-spine),indiscrete-pair)",
               "product(private-extension(dyadic-circle-chain),indiscrete-pair)",
               "product(private-extension(zigzag-of-circles),indiscrete-pair)",
+              "product(private-extension(stage-shift-labels),indiscrete-pair)",
               "product(private-extension(closed-extension(opc-discrete-naturals)),indiscrete-pair)",
               "product(acyclic-higman-order,shared-fortissimo-interval)",
               "product(acyclic-higman-order,nat-upper-alexandrov)",
@@ -128,7 +129,7 @@ ADDITIONAL += tuple(f"product({x},marked-higman-order)" for x in (
 ADDITIONAL += tuple(f"private-extension({x})" for x in (
     "block-alternating-labels", "circle-tower", "eventual-permutation-labels", "eventual-signs",
     "marked-higman-order", "partial-alternating-labels", "repeated-signs", "shift-labels",
-    "upper-signs", "zigzag-of-circles",
+    "stage-shift-labels", "upper-signs", "zigzag-of-circles",
 )) + ("product(private-extension(antipodal-sequences-with-cocountable-point),indiscrete-pair)",)
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),

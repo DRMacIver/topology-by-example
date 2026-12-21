@@ -50,7 +50,8 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
             orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
-            orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31; do
+            orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31 stage29 stage30 \
+            induced30 induced31; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -2261,6 +2262,74 @@ addition, torsion of the homeomorphism
 group, still has 108 missing triples. Neither collection of missing
 assignments supplies a mathematical obstruction. The optimum for this
 sum catalogue remains 34.
+
+### Countable groups on blocks and along a ray
+
+To keep local compactness for the [shift group](../../content/spaces/shift-labels/index.md),
+bound the ratios of labels at each level by a finite set. In the
+[block construction](../../content/spaces/block-shift-labels/index.md)
+prescribing one label now bounds both the level and the entire alphabet.
+The quotient is coherent and quasi-sober. For metacompactness one can
+instead use [finite domains](../../content/spaces/finite-shift-labels/index.md).
+These models and the extra properties of the [upper topology on signs](../../content/spaces/upper-signs/index.md)
+reduce the five-property gaps from 145 to 113.
+
+For both requirements at once, place successively larger sets of
+finite labellings at the vertices and edges of an incidence ray.
+The [shift group](../../content/spaces/stage-shift-labels/index.md)
+and [alternating group](../../content/spaces/stage-alternating-labels/index.md)
+versions have finite open neighbourhoods and finite point closures.
+The first gives torsion in the fundamental group with integral homology
+of a circle. The second gives torsion with trivial first homology.
+Replaying the five-property search with the ray models validates
+**83,607 of 83,700** faces. Of the 93 missing assignments, 74 require
+torsion in a fundamental group. All twenty 34-cubes survive. The sum
+catalogue still has maximum dimension 34, with 40 direct extensions
+left open by the obstruction checks.
+
+* The [29-cube](stage29.json) varies pseudoradiality, semilocal
+  contractibility, asphericity, finite generation of the fundamental
+  group and torsion freeness of both the fundamental group and homology.
+  Choosing either α₃ or α₄, either order property and either extent
+  property gives eight variants.
+* The [30-cube](stage30.json) uses the shift model with private leaves
+  and the zigzag of circles. Both torsion freeness coordinates remain,
+  together with asphericity and finite generation of homology. All five
+  diagonal choices work here, giving twenty variants.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_stage_cubes
+~~~
+
+### Making first homology trivial without losing the involution
+
+One missing five-property face asked for asphericity, torsion in a
+finitely generated fundamental group, trivial first homology and
+torsion-free integral homology. The shift supplies an infinite cyclic
+first homology group. Keep its kernel and induce the shift action along
+an infinite cyclic subgroup of Higman's group. The restricted direct
+product of the kernel copies still admits the conjugations used to fill
+cycles, and the quotient now has an acyclic classifying space.
+The [split extension proof](../../content/spaces/stage-induced-labels/acyclic.md)
+shows that all positive homology vanishes. Conjugating two generators
+at a single coset by the four-generator acting group generates the
+whole kernel.
+
+Use the [incidence ray](../../content/spaces/stage-induced-labels/index.md)
+and [eventual labels](../../content/spaces/eventual-induced-labels/index.md)
+for the same group. Both are countable and the latter is homogeneous.
+The ray, multiplied by the indiscrete pair, supplies the torsion switch
+for the [30-cube](induced30.json). With private leaves first, it does
+the same for the [31-cube](induced31.json). Both cubes vary asphericity,
+semilocal contractibility, finite generation and torsion freeness of
+the fundamental group, trivial first homology and torsion freeness of
+homology. The former also varies pseudoradiality and containment of
+βℕ. The latter varies radiality and a diagonal property.
+
+The stage replay above checks all four choices of order and extent
+in the first family and all twenty choices of diagonal, order and
+extent in the second. The families change several coordinates at
+once from the preceding examples. Neither extends a full 34-cube.
 
 ### Counting the marked sums on 101 properties
 

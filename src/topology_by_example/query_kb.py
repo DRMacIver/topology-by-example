@@ -2235,7 +2235,8 @@ def compile_kb(
                         })
 
         sp_cards = [
-            {"left": a, "op": "<=" if op == "≤" else op, "right": b, "lean": decl}
+            {"left": a, "op": "<=" if op == "≤" else op, "right": b, "lean": decl,
+             "lean_modules": _mods_for(decl)}
             for (a, op, b, decl) in cardinal_computations.get(sid, ())
         ]
 
