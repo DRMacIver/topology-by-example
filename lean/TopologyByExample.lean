@@ -2132,6 +2132,7 @@ public import TopologyByExample.Spaces.SuslinProperties
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
+public import TopologyByExample.Spaces.TaggedTightSigma
 public import TopologyByExample.Spaces.TallFortRigid
 public import TopologyByExample.Spaces.TameDispersion
 public import TopologyByExample.Spaces.TameDispersionGraph
