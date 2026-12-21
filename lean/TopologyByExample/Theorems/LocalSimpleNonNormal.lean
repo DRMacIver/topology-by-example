@@ -224,6 +224,15 @@ private theorem localSimple_of_quotient (h : LocalHomotopy.LocalSimple (Separati
     (preimage_mono hVU).trans (hU_sat.subset.trans hUW), ?_⟩
   exact (preimage_homotopyEquiv V).some.simplyConnectedSpace_iff.mpr hVsc
 
+/-- If the Kolmogorov quotient is weak Hausdorff and has covering dimension at most
+one, then local path connectedness and semilocal simple connectivity imply local
+simple connectivity. -/
+theorem of_quotient_weakHausdorff_dimOne [WeakHausdorffSpace (SeparationQuotient X)]
+    [DimAtMostOneSpace (SeparationQuotient X)] [LocallyPathConnectedSpace X]
+    (h : LocalHomotopy.SemiSimple X) : LocalHomotopy.LocalSimple X := by
+  have := locallyPathConnected_quotient (X := X)
+  exact localSimple_of_quotient (of_weakHausdorff_dimOne (semiSimple_quotient h))
+
 /-- In a preregular space of covering dimension at most one, local path
 connectedness and semilocal simple connectivity imply local simple
 connectivity. -/
@@ -231,8 +240,7 @@ theorem of_r1_dimOne [R1Space X] [DimAtMostOneSpace X] [LocallyPathConnectedSpac
     (h : LocalHomotopy.SemiSimple X) : LocalHomotopy.LocalSimple X := by
   have := KolmogorovQuotient.quotient_weak (X := X)
   have := KolmogorovQuotient.quotient_dim (X := X)
-  have := locallyPathConnected_quotient (X := X)
-  exact localSimple_of_quotient (of_weakHausdorff_dimOne (semiSimple_quotient h))
+  exact of_quotient_weakHausdorff_dimOne h
 
 /-- In a preregular space with a countable dispersion set, local path
 connectedness and semilocal simple connectivity imply local simple

@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_growth import Sums
+from topology_by_example.cube_growth import Sums, Witnesses
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
     matrix, replay, replay_cover, replay_euler_matrix, replay_many,
@@ -344,20 +344,23 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
-def test_orbit_triples_over_all_ten_wings(real_content):
+@pytest.mark.parametrize("size, filename, total", [
+    (3, "orbit-triples", 655), (4, "orbit-quadruples", 7405),
+])
+def test_orbit_triples_and_quadruples_over_all_ten_wings(real_content, size, filename, total):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    names = json.loads((directory / "rows/orbit-triples.json").read_text())
+    names = json.loads((directory / f"rows/{filename}.json").read_text())
     sample = json.loads((directory / "wings32.json").read_text())
     orbit = "finitely-many-orbits"
     common = (set(sample["changes"]) - {"alpha-4", "quasi-sober"}) | {EULER, HFPP}
-    triples = {tuple(sorted((orbit, p, q)))
-               for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
-               for order in ("well-filtered", "quasi-sober")
-               for p, q in combinations(common | {alpha, order}, 2)}
-    assert len(triples) == 655
+    faces = {tuple(sorted((orbit, *face)))
+             for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+             for order in ("well-filtered", "quasi-sober")
+             for face in combinations(common | {alpha, order}, size - 1)}
+    assert len(faces) == total
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         sources = list(additional_suppliers(engine, names))
-        props = set().union(*triples) - {EULER, HFPP}
+        props = set().union(*faces) - {EULER, HFPP}
         laws = sum_laws(engine, sorted(props)) | {COMPACT_OPEN: True, orbit: True}
         assert correction_laws(engine, laws) == laws
         pools = []
@@ -365,23 +368,27 @@ def test_orbit_triples_over_all_ten_wings(real_content):
             rows, labels = matrix(engine, laws, marked=marked, expanded=True, euler=euler,
                                   sources=sources)
             pools.append(Sums(Pool(tuple(laws), rows, marked=marked), labels, laws, euler))
-        proofs = []
-        for axes in sorted(triples):
+        witnesses = Witnesses(sorted(props | {EULER, HFPP}),
+                              [(n, row) for n, row, _ in sources], sums=pools)
+        proofs = {}
+        for axes in sorted(faces):
             proof = next((c for s in pools if (c := s.cube(axes))), None)
-            assert proof, axes
-            proofs.append(proof)
-        for axes, result in zip(sorted(triples), replay_many(engine, proofs), strict=True):
+            if proof:
+                proofs[axes] = proof
+            else:
+                # Different assignments on a face may need distinct constructions.
+                assert size == 4
+                for signs in product((False, True), repeat=size):
+                    row = dict(zip(axes, signs, strict=True))
+                    assert witnesses.row(row) is not None, row
+        for axes, result in zip(proofs, replay_many(engine, proofs.values()), strict=True):
             assert set(axes) <= result.keys()
-        joint = json.loads((directory / "orbit-euler23.json").read_text())
-        signs = replay(engine, joint)
-        assert len(signs) == 23 and {orbit, EULER, HFPP, COMPACT_OPEN} <= signs.keys()
-        assert joint["changes"]["weakly-locally-simply-connected"] == "pinched-circle"
-        assert signs["semilocally-contractible"] and signs["coherent"]
 
 
 @pytest.mark.integration
 def test_finite_orbits_and_independent_generation(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
+    joint = json.loads((directory / "orbit-euler23.json").read_text())
     local = json.loads((directory / "orbit-euler26.json").read_text())
     generation = json.loads((directory / "orbit-generation23.json").read_text())
     pi = "finitely-generated-fundamental-group"
@@ -389,8 +396,15 @@ def test_finite_orbits_and_independent_generation(real_content):
     torsion = "torsion-free-fundamental-group"
     weak = "weakly-locally-simply-connected"
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
-        a, b = replay_many(engine, [local, generation])
+        extended = [dict(c, changes=c["changes"] | {"countable-extent": "paired-fan-wings"})
+                    for c in (local, generation)]
+        signs, a, b, larger_a, larger_b = replay_many(engine, [joint, local, generation, *extended])
+        assert len(signs) == 23 and {orbit, EULER, HFPP, COMPACT_OPEN} <= signs.keys()
+        assert joint["changes"][weak] == "pinched-circle"
+        assert signs["semilocally-contractible"] and signs["coherent"]
         assert (len(a), len(b)) == (26, 23)
+        assert larger_a == a | {"countable-extent": True}
+        assert larger_b == b | {"countable-extent": True}
         assert {orbit, pi, torsion, EULER, HFPP, COMPACT_OPEN, weak} <= a.keys() & b.keys()
         assert {"semilocally-contractible", "torsion-free-homology"} <= a.keys()
         assert local["changes"][pi] == "product(aspherical-higman-chain,indiscrete-pair)"
@@ -401,6 +415,69 @@ def test_finite_orbits_and_independent_generation(real_content):
         chain, earring = map(rows.get, names)
         assert chain[EULER] and chain[orbit] and chain[torsion] and not chain[pi]
         assert earring[EULER] and not earring["h-space"] and not earring[weak]
+
+
+@pytest.mark.integration
+def test_private_leaves_and_weak_local_compactness(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    parent = json.loads((directory / "orbit-euler26.json").read_text())
+    proof = json.loads((directory / "orbit-euler30.json").read_text())
+    edge = json.loads((directory / "orbit-euler31.json").read_text())
+    twin = json.loads((directory / "orbit-euler32.json").read_text())
+    dyadic = json.loads((directory / "orbit-euler33.json").read_text())
+    wings = json.loads((directory / "wings32.json").read_text())
+    generation = json.loads((directory / "orbit-generation23.json").read_text())
+    both = json.loads((directory / "orbit-generation27.json").read_text())
+    weak = "weakly-locally-compact"
+    larger = dict(generation, changes=generation["changes"] | {
+        "countably-metacompact": "scott-leaves",
+        "countable-extent": "paired-fan-wings",
+        weak: "branched-integer-spine",
+    })
+    # The ten choices keep both local homotopy conditions. The summands can change
+    # between dimensions, but the axes and their neutral signs must extend the parent.
+    def variants(recipe):
+        changes = recipe["changes"].copy()
+        diagonal = changes.pop("alpha-1")
+        order = changes.pop("quasi-sober")
+        return [dict(recipe, changes=changes | {p: diagonal, q: order})
+                for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+                for q in ("quasi-sober", "well-filtered")]
+
+    assert edge["changes"]["weakly-locally-simply-connected"] == "earring-torus"
+    alternate = edge["changes"].copy()
+    alternate["cozero-complemented"] = alternate.pop("semilocally-contractible")
+    assert twin["changes"] == edge["changes"] | {
+        "semilocally-contractible": "twin-cones", "cozero-complemented": "wedge-cylinder"}
+    limit = twin["changes"].copy()
+    limit["limit-point-compact"] = limit.pop("countable-extent")
+    limit["pseudocompact"] = "double-pointed-reals"
+    change = {FG: "product(private-extension(dyadic-circle-chain),indiscrete-pair)"}
+    assert dyadic["changes"] == twin["changes"] | change
+    recipes = [proof, edge, dict(edge, changes=alternate), twin, dict(twin, changes=limit),
+               dyadic, dict(dyadic, changes=limit | change)]
+    all_variants = [v for r in recipes for v in variants(r)]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        samples = [parent, generation, larger, both, wings, *all_variants]
+        a, b, c, d, original, *ties = replay_many(engine, samples)
+        assert len(c) == 25 and c == b | {"countable-extent": True, weak: True}
+        assert len(d) == 27 and d == c | {"trivial-first-homology": True,
+                                         "semilocally-contractible": True}
+        assert ties[0] == a | {"countable-extent": True, "finite-dimensional": True,
+                              "semiregular": True, weak: True}
+        assert len({frozenset(row) for row in ties}) == 70
+        for base, extended, swapped, joint, compact, full, other in zip(
+                *(ties[i:i + 10] for i in range(0, len(ties), 10)), strict=True):
+            assert len(base) == 30
+            assert extended == base | {"trivial-first-homology": True}
+            assert len(swapped) == 31 and len(joint) == 32
+            assert joint == swapped | {"semilocally-contractible": True}
+            assert joint == extended | {"cozero-complemented": True}
+            assert len(compact) == 32
+            assert compact | {"countable-extent": True} == joint | {"limit-point-compact": True}
+            assert full == joint | {FG: True}
+            assert other == compact | {FG: True}
+        assert original | {"finitely-many-orbits": True} in ties[50:60]
 
 
 @pytest.mark.integration
@@ -443,7 +520,15 @@ def test_marked_euler_count(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        assert inputs == 545 and len(terms) == 536 and "0" * 99 in terms
+        assert inputs == 546 and len(terms) == 536 and "0" * 99 in terms
+        joint = json.loads((directory / "covers/orbit33.json").read_text())
+        parent = json.loads((directory / "orbit-euler32.json").read_text())
+        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
+        joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_789_280
 
 
 @pytest.mark.integration
@@ -464,7 +549,7 @@ def test_doubled_star_refinements_and_maxima(real_content):
         maxima, _ = pool.maxima(restarts=2, swaps=4)
         proofs = [dict(pool.build(ps).certificate(labels, marked=True), euler=True) for ps in maxima]
         verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
-        assert len(verified) == len(maxima) == 256
+        assert len(verified) == len(maxima) == 260
         assert all(len(ps) == 30 for ps in verified)
         assert sum("semiregular" in ps for ps in verified) == 120
         new = [ps for ps in verified if ps.intersection({"metacompact", "submetacompact"})]
@@ -508,8 +593,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_845_351_936, 10_996_137_984, 9_896_988_672)
-        assert coarse_count + fine_count - overlap == 11_944_501_248
+        assert (coarse_count, fine_count, overlap) == (10_858_852_352, 11_012_308_992, 9_910_489_088)
+        assert coarse_count + fine_count - overlap == 11_960_672_256
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -541,8 +626,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (15_945_627_648, 18_326_251_264, 15_912_140_800)
-        assert coarse_count + fine_count - overlap == 18_359_738_112
+        assert (coarse_count, fine_count, overlap) == (15_960_160_256, 18_343_669_504, 15_926_673_408)
+        assert coarse_count + fine_count - overlap == 18_377_156_352
 
 
 @pytest.mark.integration

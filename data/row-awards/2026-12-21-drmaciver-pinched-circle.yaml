@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-pinched-circle
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1130-24ab85d4a
+head_snapshot: 2026-12-21-1216-a38a1421a
+delta_bits_mature: 0.018714673072125265
+points: 56
+commit: a38a1421a
+pr: 1447
+notes: >-
+  The pinched circle, additional space profiles and transfer theorems
+  for point stars and private extensions in #1447 supplied the only
+  changes to the global counting inputs between these measurements.
+  The award included in #1449 covered an earlier interval.

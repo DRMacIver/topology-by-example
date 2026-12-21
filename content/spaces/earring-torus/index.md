@@ -15,11 +15,16 @@ forms:
 ## Definition
 
 Let $K$ be the [four-block Higman complex](../higman-four-block-complex/index.md).
-Choose a loop $a$ in $K$ representing a nonidentity element of its
-[fundamental group](../higman-four-block-complex/abelian-fundamental-group.md).
+Put $I=[0,1]$. Choose a loop $a:I\to K$ representing a nonidentity
+element of its [fundamental group](../higman-four-block-complex/abelian-fundamental-group.md)
+with the following symmetry. Each homeomorphism $g$ preserving every
+open simplex setwise admits a homeomorphism $k$ of $I$ fixing both
+ends with $a\circ k=g\circ a$. The changes of parameter $k$ arising
+this way have finitely many orbits on $I$. One can take an
+[edge loop](finitely-many-orbits.md).
 Let $E$ be the [Hawaiian earring](../hawaiian-earring/index.md) with common point $o$.
 
-Put $I=[0,1]$. Form the quotient $X$ of
+Form the quotient $X$ of
 $$
 K\sqcup (I\times I)\sqcup (I\times E).
 $$
