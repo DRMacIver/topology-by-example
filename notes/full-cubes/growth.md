@@ -2363,6 +2363,42 @@ leaves the corresponding branch open.
 uv run pytest -n 0 tests/test_full_cubes.py -k 'finite_dimensional_aspherical_torsion_faces or rigid_bouquet_fundamental_group'
 ~~~
 
+### Homogeneous metric quotients and a cocountable point
+
+Twenty of these fifty remaining assignments require both torsion in
+the fundamental group and finitely many homeomorphism orbits. Use
+the [finite step functions](../../content/spaces/step-induced-labels/index.md)
+with values in the induced group. Constant left translations give a
+covering action. Right translations descend to a transitive action, and
+cutting off functions at a moving endpoint contracts the covering space.
+The quotient inherits countable dimension from the covering space via
+a countable family of charts. This gives fourteen of the twenty
+assignments, including the three that require countable dimension.
+
+Another eleven assignments require torsion in the fundamental group
+together with countable metacompactness and finite covering dimension.
+The [cocountable point](../../content/spaces/step-induced-tip/index.md)
+brings covering dimension down to at most one while preserving
+metacompactness. No path reaches the new point from the original space,
+so the singular chain complex splits. This time the zeroth homology
+has rank two and all positive homology still vanishes.
+To control the compact-open topology, give the new point and the
+members of a countable dense subset of the original space
+[distinct multiplicities](../../content/spaces/marked-step-induced-tip/index.md).
+All other points have just one copy. The restriction of the induced
+homeomorphism to the original Hausdorff component is determined on
+the dense subset.
+
+These two extensions supply six more assignments. The remaining
+thirty five-property faces are still open for the construction search.
+They split into thirteen asking for torsion in the fundamental group,
+thirteen excluding H-space structures, and four requiring vanishing
+Euler characteristic with failure of finite generation of homology.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k step_function_torsion_faces
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
