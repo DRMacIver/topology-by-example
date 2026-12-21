@@ -1,0 +1,156 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Specialization
+public import Mathlib.Topology.Compactness.Compact
+
+/-!
+# Two open copies of a space with a pair of poles on each side
+
+Each base point forces its two copies into every neighbourhood. The
+two poles of either side have the whole side as their least neighbourhood.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public section
+
+open Set Topology TopologicalSpace
+
+namespace TopologyByExample.DoubleRay
+
+/-- The closed base, its two open copies and four poles. -/
+inductive Space (X : Type)
+  /-- A point of the base. -/
+  | base (x : X)
+  /-- A point on one of the open sides. -/
+  | wing (b : Bool) (x : X)
+  /-- One of the two poles on a side. -/
+  | pole (b i : Bool)
+
+open Space
+
+variable {X : Type}
+
+instance : Nonempty (Space X) := ⟨pole false false⟩
+
+/-- All points of a given side, including the poles. -/
+def cap (b : Bool) : Set (Space X) := range (wing b) ∪ range (pole b)
+
+/-- A subset of the base together with its two copies. -/
+def band (U : Set X) : Set (Space X) := base '' U ∪ ⋃ b, wing b '' U
+
+@[simp] theorem base_notMem_cap {b : Bool} {x : X} : base x ∉ cap b := by simp [cap]
+
+@[simp] theorem wing_mem_cap {a b : Bool} {x : X} : wing a x ∈ cap b ↔ a = b := by
+  simp [cap, eq_comm]
+
+@[simp] theorem pole_mem_cap {a b i : Bool} : pole a i ∈ cap (X := X) b ↔ a = b := by
+  cases i <;> simp [cap, eq_comm]
+
+@[simp] theorem base_mem_band {U : Set X} {x : X} : base x ∈ band U ↔ x ∈ U := by
+  simp [band]
+
+@[simp] theorem wing_mem_band {U : Set X} {x : X} {b : Bool} :
+    wing b x ∈ band U ↔ x ∈ U := by simp [band]
+
+@[simp] theorem pole_notMem_band {U : Set X} {b i : Bool} : pole b i ∉ band U := by
+  simp [band]
+
+variable [TopologicalSpace X]
+
+instance : TopologicalSpace (Space X) where
+  IsOpen U := IsOpen (base ⁻¹' U) ∧ (∀ b, IsOpen (wing b ⁻¹' U)) ∧
+    (∀ x, base x ∈ U → ∀ b, wing b x ∈ U) ∧ (∀ b i, pole b i ∈ U → cap b ⊆ U)
+  isOpen_univ := ⟨isOpen_univ, fun _ ↦ isOpen_univ, fun _ _ _ ↦ trivial,
+    fun _ _ _ ↦ subset_univ _⟩
+  isOpen_inter _ _ hu hv := ⟨hu.1.inter hv.1, fun b ↦ (hu.2.1 b).inter (hv.2.1 b),
+    fun x h b ↦ ⟨hu.2.2.1 x h.1 b, hv.2.2.1 x h.2 b⟩,
+    fun b i h ↦ subset_inter (hu.2.2.2 b i h.1) (hv.2.2.2 b i h.2)⟩
+  isOpen_sUnion s hs := by
+    refine ⟨?_, fun b ↦ ?_, ?_, ?_⟩
+    · rw [preimage_sUnion]
+      exact isOpen_biUnion fun U h ↦ (hs U h).1
+    · rw [preimage_sUnion]
+      exact isOpen_biUnion fun U h ↦ (hs U h).2.1 b
+    · rintro x ⟨U, h, hx⟩ b
+      exact ⟨U, h, (hs U h).2.2.1 x hx b⟩
+    · rintro b i ⟨U, h, hp⟩
+      exact ((hs U h).2.2.2 b i hp).trans (subset_sUnion_of_mem h)
+
+theorem base_cont : Continuous (base : X → Space X) := continuous_def.mpr fun _ h ↦ h.1
+
+theorem wing_cont (b : Bool) : Continuous (wing b : X → Space X) :=
+  continuous_def.mpr fun _ h ↦ h.2.1 b
+
+theorem cap_open (b : Bool) : IsOpen (cap (X := X) b) := by
+  refine ⟨?_, fun a ↦ ?_, fun _ h ↦ (base_notMem_cap h).elim, fun a i h ↦ ?_⟩
+  · simp [cap, preimage]
+  · by_cases ha : a = b <;> simp [preimage, ha]
+  · rw [pole_mem_cap.mp h]
+
+theorem band_open {U : Set X} (hu : IsOpen U) : IsOpen (band U) := by
+  refine ⟨?_, fun _ ↦ ?_, fun _ h _ ↦ wing_mem_band.mpr (base_mem_band.mp h),
+    fun _ _ h ↦ (pole_notMem_band h).elim⟩
+  · simpa [preimage] using hu
+  · simpa [preimage] using hu
+
+theorem wing_open (b : Bool) : IsOpenMap (wing b : X → Space X) := by
+  intro U hu
+  refine ⟨?_, fun a ↦ ?_, ?_, ?_⟩
+  · simp [preimage]
+  · by_cases h : b = a <;> simp [preimage, h, hu]
+  · simp
+  · simp
+
+theorem base_emb : IsClosedEmbedding (base : X → Space X) := by
+  have emb : IsEmbedding (base : X → Space X) := by
+    refine ⟨⟨TopologicalSpace.ext (funext fun U ↦ propext ?_)⟩, fun _ _ h ↦ base.inj h⟩
+    rw [isOpen_induced_iff]
+    refine ⟨fun h ↦ ⟨band U, band_open h, ?_⟩, ?_⟩
+    · ext
+      simp
+    · rintro ⟨V, hv, rfl⟩
+      exact hv.preimage base_cont
+  refine ⟨emb, isOpen_compl_iff.mp ?_⟩
+  have e : (range (base : X → Space X))ᶜ = ⋃ b, cap b := by
+    ext z
+    cases z <;> simp
+  rw [e]
+  exact isOpen_iUnion cap_open
+
+theorem wing_emb (b : Bool) : IsOpenEmbedding (wing b : X → Space X) :=
+  .of_continuous_injective_isOpenMap (wing_cont b)
+    (fun _ _ h ↦ (wing.inj h).2) (wing_open b)
+
+theorem cap_sub {V : Set (Space X)} (hv : IsOpen V) {b i : Bool} (h : pole b i ∈ V) :
+    cap b ⊆ V := hv.2.2.2 b i h
+
+theorem band_sub {V : Set (Space X)} (hv : IsOpen V) :
+    band (base ⁻¹' V) ⊆ V := by
+  rintro _ (⟨x, hx, rfl⟩ | h)
+  · exact hx
+  obtain ⟨b, x, hx, rfl⟩ := mem_iUnion.mp h
+  exact hv.2.2.1 x hx b
+
+theorem wing_base (b : Bool) (x : X) : wing b x ⤳ base x :=
+  specializes_iff_forall_open.mpr fun _ h hx ↦ h.2.2.1 x hx b
+
+theorem spec_pole {b : Bool} {z : Space X} (h : z ∈ cap b) (i : Bool) : z ⤳ pole b i :=
+  specializes_iff_forall_open.mpr fun _ ho hp ↦ cap_sub ho hp h
+
+theorem cap_compact (b : Bool) : IsCompact (cap (X := X) b) := by
+  have e : cap (X := X) b = nhdsKer {pole b false} := by
+    refine Subset.antisymm (fun z hz ↦ ?_)
+      ((cap_open b).nhdsKer_subset.mpr (by simp))
+    exact mem_nhdsKer_iff_specializes.mpr ⟨_, rfl, spec_pole hz false⟩
+  rw [e]
+  exact isCompact_singleton.nhdsKer
+
+end TopologyByExample.DoubleRay
