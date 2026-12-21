@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11594
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ErdosPunctiformProducts.op11594
+notes: >-
+  The wedge of two squares of the complete Erdős dispersion space is connected and
+  punctiform. Neither summand has a countable dispersion set. The wedge point is a
+  cut point, while puncturing a square leaves it connected. This rules out homogeneity
+  and hence countable dense homogeneity.
