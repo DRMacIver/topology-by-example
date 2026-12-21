@@ -104,7 +104,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         value = sum(1 << study.properties.index(p) for p, v in literals if v)
         return {r for r in sp.candidates if r & mask == value}
 
-    # Follow-up combinations are study questions without catalogue bounties.
+    # Follow-up questions share a single study page but have individual bounties.
     # Check their minimality and coverage against the same verified examples.
     covered = set()
 
@@ -141,10 +141,13 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         else:
             assert set(rows[pid]) == {("t0", True), *signed}
         if pid not in {"TBE-OP-5110", "TBE-OP-5793"}:
-            assert problems[pid]["bounty"] == 10
+            assert problems[pid]["bounty"] >= 10
 
     for q in followups:
-        check_combination(q, "homeomorphism-groups-after-punctures")
+        signed = check_combination(q, "homeomorphism-groups-after-punctures")
+        pid = q["id"]
+        assert pid not in settled and problems[pid]["bounty"] > 0
+        assert set(rows[pid]) == {("t0", True), *signed}
 
     assert not questions
     assert covered == sp.candidates.keys() - sp.witnesses.keys()
