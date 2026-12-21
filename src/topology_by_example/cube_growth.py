@@ -402,6 +402,82 @@ class Growth:
             else:
                 self._rows(mask)
 
+    def _forced_extension(self, axes, p):
+        """Use the constant rows and single changes on a witnessed parent.
+
+        Only a forced sign can exclude an addition. A satisfiable call
+        gives no evidence for the construction of any new face.
+        """
+        for flip in (None, *axes):
+            for sign in (True, False):
+                row = {q: sign != (q == flip) for q in axes}
+                cut = (self.sat.obstruction({**row, p: True}) or
+                       self.sat.obstruction({**row, p: False}))
+                if cut:
+                    if p not in cut["forbidden"]:
+                        raise ValueError("an obstruction contradicts the parent")
+                    return self._learn(cut)
+        return None
+
+    def _extend_one(self, parent, bit):
+        """Check the new singleton, pairs and triples before going deeper."""
+        for n in range(3):
+            for face in combinations(_bits(parent), n):
+                if block := self.require(bit | sum(face)):
+                    return block
+        return self.require(parent | bit)
+
+    def extend(self, parents):
+        """Try each distinct one-axis extension of the given witnessed cubes.
+
+        Keep the global queue intact. Several parents may lead to the same
+        child, so count children separately from parent/axis choices. Inspect
+        the small faces involving the added axis first, sharing the answers
+        across parents. Every positive result still goes through require().
+        """
+        parents = sorted(set(parents))
+        if any(p not in self.valid for p in parents):
+            raise ValueError("extensions need validated parents")
+        children = {}
+        for parent in parents:
+            for bit in _bits(self.universe ^ parent):
+                children.setdefault(parent | bit, []).append(bit)
+
+        blocked = {}
+        for parent in parents:
+            options = self.candidates(parent, self.universe)
+            if options is None:
+                raise ValueError("a validated parent contradicts the theory")
+            axes = self.names(parent)
+            for b in _bits(options):
+                child = parent | b
+                if b != children[child][0] or child in self.valid:
+                    continue
+                if self._forced_extension(axes, self.props[_first(b)]):
+                    continue
+                if block := self._extend_one(parent, b):
+                    blocked[child] = block
+
+        # Later calls can learn a smaller cut covering an earlier gap.
+        hits = Counter()
+        pending = Counter()
+        solved, deferred = [], []
+        for child, additions in children.items():
+            if child in self.valid:
+                solved.append(self.names(child))
+            elif child in blocked and self.candidates(child, 0) is not None:
+                if self.candidates(child, 0, working=True) is None:
+                    deferred.append(self.names(child))
+                else:
+                    hits[blocked[child]] += 1
+                    pending.update(self.names(sum(additions)))
+        return {"parents": len(parents), "children": len(children),
+                "excluded": len(children) - len(deferred) - len(solved) - hits.total(),
+                "validated": solved, "deferred": deferred, "pending": hits.total(),
+                "pending_by_addition": dict(pending.most_common()),
+                "gaps": [{"axes": self.names(m), "children": n, **self.gaps[m]}
+                         for m, n in hits.most_common()]}
+
     def greedy(self, restarts=16):
         """Improve the incumbent by constructive walks before exhaustive branching.
 
