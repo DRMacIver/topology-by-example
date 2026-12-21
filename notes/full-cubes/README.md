@@ -4,8 +4,8 @@ A set of properties is **full** if every assignment on it has a ZFC witness.
 There are [twenty choices of 34 coordinates](growth.md#the-h-space-extension-to-34).
 Each gives **17,179,869,184** distinct assignments. The
 [marked sums split by the H-space property](growth.md#counting-separately-by-the-h-space-property)
-give **259,834,485,112** profiles on a fixed set of 102 properties and
-at least **366,665,039,140** when different branches may use different
+give **267,525,722,456** profiles on a fixed set of 102 properties and
+at least **371,523,880,024** when different branches may use different
 subsets. The global maximum over the 312 properties lies
 between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
 

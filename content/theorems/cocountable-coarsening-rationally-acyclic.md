@@ -3,16 +3,15 @@ name: Rational acyclicity of a cocountable coarsening
 kind: transfer
 operator: cocountable-coarsening
 clauses:
-  - [~arg1.compact, ~arg1.metrizable, ~arg1.rationally-acyclic, result.rationally-acyclic]
-  - [~arg1.compact, ~arg1.metrizable, ~result.rationally-acyclic, arg1.rationally-acyclic]
+  - [~arg1.metrizable, ~arg1.rationally-acyclic, result.rationally-acyclic]
+  - [~arg1.metrizable, ~result.rationally-acyclic, arg1.rationally-acyclic]
 status: lean
 lean: TopologyByExample.CocountableAt.rational_iff
-lean_proof: "⟨fun hc hm h ↦ by let := hc; let := hm; exact (TopologyByExample.CocountableAt.rational_iff (p := Classical.choice)).mpr h, fun hc hm h ↦ by let := hc; let := hm; exact (TopologyByExample.CocountableAt.rational_iff (p := Classical.choice)).mp h⟩"
+lean_proof: "⟨fun hm h ↦ by let := hm; exact (TopologyByExample.CocountableAt.rational_iff (p := Classical.choice)).mpr h, fun hm h ↦ by let := hm; exact (TopologyByExample.CocountableAt.rational_iff (p := Classical.choice)).mp h⟩"
 ---
 ## Statement
 
-Let $X$ be [compact](../properties/compact.md) and
-[metrizable](../properties/metrizable.md). Its
+Let $X$ be [metrizable](../properties/metrizable.md). Its
 [cocountable coarsening](../operators/cocountable-coarsening.md)
 $\mathcal{C}(X)$ is [rationally acyclic](../properties/rationally-acyclic.md) if and only if $X$ is.
 

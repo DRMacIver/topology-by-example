@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.CircleTower.pathConnected, lean_proof: "TopologyByExample.CircleTower.pathConnected.nonempty"}
 lean:
   type: TopologyByExample.CircleTower.Space
-  module: TopologyByExample.Spaces.CircleTowerEuler
+  module: TopologyByExample.Spaces.TowerHomotopy
 forms:
   subject: the two-sided tower of circles
 ---
