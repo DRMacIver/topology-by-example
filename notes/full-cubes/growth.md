@@ -1,8 +1,11 @@
 # Bottom-up growth of full cubes
 
-The largest replayed cubes have dimension **28**. In particular,
-[grown28](grown28.json) has both weak infinite dimensionality and torsion
-freeness of the fundamental group. There is no proof here of a global maximum.
+The largest replayed cubes have dimension **28**. The current global
+interval over the 312 properties is **28 through 47**. The [forest
+cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
+countable dimension, coherence and the compact-open group property.
+[Another 28-cube](grown28.json) has both weak infinite dimensionality and
+torsion freeness of the fundamental group.
 The bound on the current stock of recipes below tells us when we need new
 mathematics to make progress.
 
@@ -14,8 +17,11 @@ From the repository root with an empty checkpoint path, run
 mkdir -p work
 uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catalogue-bound
 uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
+uv run python tools/grow_cubes.py --state work/triples.json --steps 10000 --triple-bound 250000
+uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple-bound 250000 \
+    --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --sum-bounds
-for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27; do
+for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -67,6 +73,39 @@ check informally that the proposed examples cover a full face, then verify
 the new inputs and replay. Use `--first` to explore another order without
 restricting the universe. The `--within` option changes the universe itself.
 
+## A global upper bound from witnessed pairs
+
+With `--triple-bound`, propagate each of the four assignments to each
+validated pair using the unconditional clauses. If setting $p$ and $q$
+forces a sign of $r$, the opposite sign cannot occur on that row. Keep
+the triple only if all three pairs already have witnesses. Group the
+forbidden conclusions of each signed pair into two masks according to
+their polarity. Index every such triple by all three of its pairs to
+update the candidates of any extension immediately.
+
+For the root bound use one Boolean variable per property. A forbidden
+support rules out selecting all its properties. This holds also for a
+support forbidden under a certified additional assumption, since a ZFC
+construction would have to work under that assumption. The reduction
+forgets the signs only after deriving each obstruction in its own regime.
+
+Partition the properties into 81 classes of pairwise conflicts. An
+indicator for a class implies that at least one property from the class
+is selected. Any full cube of size $k$ gives a solution with $k$ indicators
+true, since its coordinates belong to distinct classes. A negative
+decision for a threshold therefore bounds every branch, including
+suspended and unvisited ones. A positive or interrupted decision stops
+the tightening. No solver model supplies a candidate cube. The argument
+does not require exhausting the construction catalogue.
+
+At this checkpoint the pair pass gave 556,032 distinct forbidden triples
+by propagation. Requiring at least 48 occupied classes was unsatisfiable.
+The result was cross-checked with CaDiCaL on the original clause sets,
+rechecking the learned signed rows and all propagated triples and then
+the occupancy bound. This is a computational upper bound using the
+checked theory. The solver budget can affect the last threshold ruled
+out. With no deferrals the two reported upper bounds are both 47.
+
 ## What the finite bounds mean
 
 For a fixed pool of summands, write the conjunction coordinates with true
@@ -114,7 +153,8 @@ are unresolved. After 10,000 child attempts there are 25 untried prefixes.
 The coarse bound from the remaining branches is 81 with or without
 deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
 signatures before adding ordinal intervals, then 33,105 signatures with
-the additional spaces, including the tagged chain, and nested extension.
+the additional spaces, including the tagged chain, and nested extension,
+and 33,117 with the two forest examples.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -168,6 +208,41 @@ leaves missing suppliers. After another 10,000 steps from the root the
 most frequent gap is the original triple together with coherence, with
 308 branches waiting for the all-positive assignment.
 
+The [forest construction](../../content/spaces/ordinal-forest-chain/index.md)
+fills that assignment. Each child belongs to a single parent, making
+each copy Hausdorff. Clopen tests let us separate the trace of a compact
+saturated set from any missing original point. After covering the common
+trace of two such sets, a choice of one uncovered point from each
+remaining copy is closed and discrete, hence finite. This gives
+[coherence](../../content/spaces/ordinal-forest-chain/coherent.md) and
+a [second 27-cube](forest27.json).
+
+The next 308 branches needed the same four properties together with the
+compact-open group property. All 31 other assignments had witnesses.
+Encode the well-order using [one point for each comparison](../../content/spaces/tagged-ordinal-forest/index.md).
+It forces just two tags into its neighbourhoods. A compact set has only
+finitely many points in the new layers, so coherence is preserved.
+This gives the [28-cube](forest28.json) and covers another $2^{25}$
+assignments on the [combined 29 coordinates](README.md#counting-on-all-29-coordinates).
+
+With both forests in the catalogue and triple propagation enabled, the
+first 10,000 steps left 26 untried prefixes and 901 distinct missing
+faces on improving branches. The most frequent has 555 branches waiting
+on the all-positive assignment to $\alpha_3$, pseudoradiality and
+containing $\beta\mathbb N$. All three pairs and the other seven
+assignments have constructions. Neither countable dimension nor coherence
+is needed for that first question.
+
+A witness for this row would also settle
+[TBE-OP-11337](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean#L596)
+by [the implication from $\alpha_3$ to $\alpha_4$](../../content/theorems/alpha-3-implies-alpha-4.md).
+The [optional deferrals](deferred/alpha.json) set aside those two signed
+questions in the working search. The rigorous search retains them as
+unresolved. Both upper bounds remain 47. With the deferrals, the most
+frequent gap after 10,000 steps is a pseudocompact space with finitely
+generated homology and a fundamental group that is not finitely
+generated (208 branches). Only this assignment is missing on that triple.
+
 ## Following the missing faces
 
 The positive signs of containing a copy of $\beta\mathbb N$, pseudoradiality
@@ -199,6 +274,13 @@ uv run python tools/full_cubes.py --grow --expanded --marked \
 uv run python tools/full_cubes.py --grow --expanded --marked \
     --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
               has-isolated-point cardinality-at-most-2-to-c compact-open-homeo-group \
+    --repeat 'product(discrete-naturals,real-line)'
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c coherent
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c coherent compact-open-homeo-group \
     --repeat 'product(discrete-naturals,real-line)'
 uv run python tools/full_cubes.py --grow --expanded --marked --restarts 8 --swaps 60 \
     --require compact-open-homeo-group --repeat 'product(discrete-naturals,real-line)'

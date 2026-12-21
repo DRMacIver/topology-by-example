@@ -140,6 +140,14 @@ def test_full_and_incomplete_catalogues_against_brute_force():
                     assert r["lower"] <= expected <= r["rigorous_upper"]
                 if inputs is rows:
                     assert r["lower"] == r["rigorous_upper"]
+                g = Growth(Witnesses(axes, enumerate(inputs)), f)
+                g.pairs()
+                g.strengthen(1000)
+                g.advance(80)
+                r = g.report()
+                assert r["lower"] <= expected <= r["rigorous_upper"]
+                if inputs is rows:
+                    assert r["lower"] == r["rigorous_upper"]
 
 
 def test_complete_pair_layer_and_checkpoint(tmp_path):
@@ -181,3 +189,47 @@ def test_guarded_pair_exclusions_survive_resume(tmp_path):
         assert h.resume(path)
         assert h.candidates(1, 2) == 0
         assert h.report()["rigorous_upper"] == 1
+
+
+def test_root_bound_propagates_only_constructed_pairs(tmp_path):
+    # ab forces the hidden variable d, which in turn rules out c.
+    rows = assignments("abc")[:-1]
+    w = Witnesses("abc", enumerate(rows))
+    with frontier("abcd", [(-1, -2, 4), (-4, -3)]) as f:
+        g = Growth(w, f)
+        g.pairs()
+        assert g.report()["rigorous_upper"] == 3
+        with pytest.raises(ValueError, match="budget"):
+            g.strengthen(0)
+        g.strengthen(100)
+        assert g.report()["propagated_triples"] == 1
+        assert g.implications == [[1, 2, g.mask("c"), 0]]
+        assert g.report()["rigorous_upper"] == 2
+        assert g.require(7) == 7 and not g.gaps
+        for pair in combinations("abc", 2):
+            assert g.candidates(g.mask(pair), 7) == 0
+        path = tmp_path / "triples"
+        g.save(path)
+        h = Growth(w, f)
+        assert h.resume(path)
+        h.strengthen(100)
+        assert h.report() == g.report() and h.thirds == g.thirds
+        h.advance(100)
+        assert h.report()["steps"] == 0
+        # Remove every witness for a and c together. Skip the triple
+        # until the missing pair is constructed.
+        partial = Witnesses("abc", enumerate([r for r in rows if not (r["a"] and r["c"])]))
+        k = Growth(partial, f)
+        k.pairs()
+        k.strengthen(100)
+        assert not k.implications and k.report()["rigorous_upper"] == 3
+
+
+def test_pair_bound_tracks_polarities_and_noncontiguous_axes():
+    with frontier("abcde", [(2, -3, 4), (-4, 5)]) as f:
+        rows = [r for r in assignments("ecb") if r["b"] or not r["c"] or r["e"]]
+        g = Growth(Witnesses("ecb", enumerate(rows)), f)
+        g.pairs()
+        g.strengthen(100)
+        assert g.implications == [[-2, 3, 0, g.mask("e")]]
+        assert g.report()["rigorous_upper"] == 2
