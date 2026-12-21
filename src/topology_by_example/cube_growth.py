@@ -39,15 +39,20 @@ class Sums:
     labels: tuple
     laws: dict
     euler: bool = False
+    # The correction spaces can change these signs. They are usable only
+    # for rows requesting the change, never as a free cube coordinate.
+    must_change: frozenset[str] = frozenset()
 
     def __post_init__(self):
         if self.euler and not self.pool.marked:
             raise ValueError("Euler correction requires a marked pool")
+        if self.must_change and (not self.euler or not self.must_change <= self.laws.keys()):
+            raise ValueError("expected one-sided Euler coordinates from the sum laws")
 
     def cube(self, axes):
         """A simultaneous proof for all faces, including the empty one."""
         props = [p for p in axes if not (p == HFPP and self.pool.marked or p == EULER and self.euler)]
-        if not props or any(p not in self.laws for p in props):
+        if not props or any(p not in self.laws or p in self.must_change for p in props):
             return None
         cube = self.pool.root
         for p in props:
@@ -69,6 +74,8 @@ class Sums:
             if p not in self.laws:
                 return None
             if value == self.laws[p]:
+                if p in self.must_change:
+                    return None
                 eligible &= self.pool.neutral[p]
             else:
                 changes.append(p)
@@ -130,7 +137,7 @@ class Witnesses:
                 return witness
         return None
 
-    def catalogue_bound(self):
+    def catalogue_bound(self, *, extensions=None):
         """Bound all mixtures of these row algorithms, ignoring the enumeration limit.
 
         Outside the sum laws and independent switches, only direct rows or
@@ -139,29 +146,40 @@ class Witnesses:
         Drop all restrictions on the base, markers and mixing between pools.
         For a cube containing Euler, restrict to the Euler-zero face. Only
         direct witnesses with that sign and corrected sums can supply it.
+        Pass a frontier to enumerate ties on this face and screen the
+        extensions possible with one more signature.
         """
         bound = max((len(set(self.props).intersection(s)) for s in self.seeds.values()), default=0)
         direct = max(0, len(self.names).bit_length() - 1)
         ordinary = self._singleton_bound(False)
         upper = max(bound, direct, ordinary["relaxed_dimension"] + int(HFPP in self.props))
         if EULER in self.props and any(s.euler for s in self.sums):
-            corrected = self._singleton_bound(True)
+            corrected = self._singleton_bound(True, extensions=extensions)
             ordinary["euler_zero_face"] = corrected
             # Outside the corrected laws the entire positive face needs
-            # distinct direct inputs, even if the opposite face uses sums.
+            # distinct direct inputs. A one-sided law only requires them
+            # on its neutral half, with both Euler and that sign fixed.
             count = self.masks[EULER, True].bit_count()
             corrected["direct_upper"] = max(0, count.bit_length() - 1)
+            for s in self.sums:
+                for p in s.must_change:
+                    neutral = self.masks[EULER, True] & self.masks[p, s.laws[p]]
+                    corrected["direct_upper"] = max(corrected["direct_upper"],
+                                                    neutral.bit_count().bit_length())
             upper = max(upper, corrected["direct_upper"] + 1,
                         corrected["relaxed_dimension"] + 1 + int(HFPP in self.props))
         return {**ordinary, "direct_upper": direct, "seed_upper": bound, "upper_dimension": upper}
 
-    def _singleton_bound(self, euler):
+    def _singleton_bound(self, euler, *, extensions=None):
         pools = [s for s in self.sums if not euler or s.euler]
+        conventions = {}
         laws = {}
         for s in pools:
             for p, v in s.laws.items():
-                if p in (HFPP, EULER) or laws.setdefault(p, v) != v:
+                if p in (HFPP, EULER) or conventions.setdefault(p, v) != v:
                     raise ValueError("incompatible sum conventions")
+                if not euler or p not in s.must_change:
+                    laws[p] = v
         if not laws:
             return {"relaxed_dimension": 0}
         rows = {"0" * len(laws)}
@@ -183,10 +201,48 @@ class Witnesses:
                 {p: self.masks[p, not v] & allowed for p, v in laws.items()})
         for s in pools:
             include(len(s.labels), s.pool.neutral, s.pool.changed)
-        cube, nodes, complete = Pool(tuple(laws), sorted(rows)).grow(restarts=8, swaps=60)
+        pool = Pool(tuple(laws), sorted(rows))
+        report = {"columns": len(laws), "inputs": len(rows)}
+        if extensions is not None:
+            axes, nodes = pool.maxima(restarts=8, swaps=60)
+            # Ties in the relaxation need not have any actual witnesses.
+            # Recheck all switches and marker restrictions in the original pools.
+            switches = [p for p in (HFPP, EULER) if p in self.props]
+            verified = sum(self.compressed((*ps, *switches)) is not None for ps in axes)
+            return {**report, "nodes": nodes, "relaxed_dimension": len(axes[0]),
+                    "relaxed_maxima": axes, "verified_with_switches": verified,
+                    "one_signature": self._extensions(pool, laws, axes, extensions)}
+        cube, nodes, complete = pool.grow(restarts=8, swaps=60)
         assert complete
-        return {"columns": len(laws), "inputs": len(rows), "nodes": nodes,
-                "relaxed_dimension": len(cube.properties)}
+        return {**report, "nodes": nodes, "relaxed_dimension": len(cube.properties)}
+
+    def _extensions(self, pool, laws, maxima, frontier):
+        """Necessary conditions for adding one column with one new Euler-zero input.
+
+        An input cannot supply two different singleton changes on the same
+        projection. Delete the change it supplies. All other singletons must
+        already exist and must be neutral in the deleted column. The neutral
+        row itself is free in the relaxation.
+        """
+        excluded, pending = [], []
+        for index, props in enumerate(maxima):
+            cube = pool.build(props)
+            for p in pool.properties:
+                if p in props or not all(m & pool.neutral[p] for m in cube.witnesses[1:]):
+                    continue
+                row = {q: laws[q] for q in props}
+                row.update({p: not laws[p], EULER: True})
+                if HFPP in self.props:
+                    obstruction = (frontier.obstruction({**row, HFPP: True}) or
+                                   frontier.obstruction({**row, HFPP: False}))
+                else:
+                    obstruction = frontier.obstruction(row)
+                entry = {"maximum_index": index, "change": p}
+                if obstruction:
+                    excluded.append({**entry, **obstruction})
+                else:
+                    pending.append({**entry, "required": row})
+        return {"excluded": excluded, "pending": pending}
 
     def fingerprint(self):
         h = sha256()
@@ -194,7 +250,7 @@ class Witnesses:
         for mask in self.masks.values():
             h.update(mask.to_bytes((len(self.names) + 7) // 8))
         for s in self.sums:
-            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler)).encode())
+            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler, sorted(s.must_change))).encode())
             for m in (s.pool.root.witnesses[0], *s.pool.neutral.values(), *s.pool.changed.values()):
                 h.update(m.to_bytes((len(s.labels) + 7) // 8))
         return h.hexdigest()
@@ -250,6 +306,7 @@ class Growth:
         self.implications = []
         self.cap = len(self.props)
         self.bound_budget = 0
+        self.bound_rows = 0
         self.steps = 0
         self.best = 0
         for name, axes in witnesses.seeds.items():
@@ -361,6 +418,111 @@ class Growth:
             else:
                 self._rows(mask)
 
+    def _forced_extension(self, axes, p):
+        """Use the constant rows and single changes on a witnessed parent.
+
+        Only a forced sign can exclude an addition. A satisfiable call
+        gives no evidence for the construction of any new face.
+        """
+        for flip in (None, *axes):
+            for sign in (True, False):
+                row = {q: sign != (q == flip) for q in axes}
+                cut = (self.sat.obstruction({**row, p: True}) or
+                       self.sat.obstruction({**row, p: False}))
+                if cut:
+                    if p not in cut["forbidden"]:
+                        raise ValueError("an obstruction contradicts the parent")
+                    return self._learn(cut)
+        return None
+
+    def _extend_one(self, parent, bit):
+        """Check the new singleton, pairs and triples before going deeper."""
+        for n in range(3):
+            for face in combinations(_bits(parent), n):
+                if block := self.require(bit | sum(face)):
+                    return block
+        return self.require(parent | bit)
+
+    def extend(self, parents):
+        """Try each distinct one-axis extension of the given witnessed cubes.
+
+        Keep the global queue intact. Several parents may lead to the same
+        child, so count children separately from parent/axis choices. Inspect
+        the small faces involving the added axis first, sharing the answers
+        across parents. Every positive result still goes through require().
+        """
+        parents = sorted(set(parents))
+        if any(p not in self.valid for p in parents):
+            raise ValueError("extensions need validated parents")
+        children = {}
+        for parent in parents:
+            for bit in _bits(self.universe ^ parent):
+                children.setdefault(parent | bit, []).append(bit)
+
+        blocked = {}
+        for parent in parents:
+            options = self.candidates(parent, self.universe)
+            if options is None:
+                raise ValueError("a validated parent contradicts the theory")
+            axes = self.names(parent)
+            for b in _bits(options):
+                child = parent | b
+                if b != children[child][0] or child in self.valid:
+                    continue
+                if self._forced_extension(axes, self.props[_first(b)]):
+                    continue
+                if block := self._extend_one(parent, b):
+                    blocked[child] = block
+
+        # Later calls can learn a smaller cut covering an earlier gap.
+        hits = Counter()
+        pending = Counter()
+        solved, deferred = [], []
+        for child, additions in children.items():
+            if child in self.valid:
+                solved.append(self.names(child))
+            elif child in blocked and self.candidates(child, 0) is not None:
+                if self.candidates(child, 0, working=True) is None:
+                    deferred.append(self.names(child))
+                else:
+                    hits[blocked[child]] += 1
+                    pending.update(self.names(sum(additions)))
+        return {"parents": len(parents), "children": len(children),
+                "excluded": len(children) - len(deferred) - len(solved) - hits.total(),
+                "validated": solved, "deferred": deferred, "pending": hits.total(),
+                "pending_by_addition": dict(pending.most_common()),
+                "gaps": [{"axes": self.names(m), "children": n, **self.gaps[m]}
+                         for m, n in hits.most_common()]}
+
+    def greedy(self, restarts=16):
+        """Improve the incumbent by constructive walks before exhaustive branching.
+
+        Each pool adds one axis at a time while retaining simultaneous
+        witnesses. Recheck the resulting prefixes through the normal face
+        validator. No pool-specific conflict affects the global queue.
+        """
+        if restarts < 1:
+            raise ValueError("greedy growth needs a positive restart count")
+        for sums in self.w.sums:
+            if sums.must_change:
+                # The ordinary corrected pools already search the two-sided laws.
+                continue
+            cube, _, _ = sums.pool.search(restarts=restarts, swaps=100)
+            axes = [p for p in cube.properties if p in self.bit]
+            if not axes:
+                continue
+            if sums.pool.marked and HFPP in self.bit:
+                axes.append(HFPP)
+            if sums.euler and EULER in self.bit:
+                axes.append(EULER)
+            if len(axes) <= self.best.bit_count():
+                continue
+            mask = 0
+            for p in axes:
+                mask |= self.bit[p]
+                if self.require(mask) is not None:
+                    break
+
     def _partition(self):
         """Disjoint pair-conflict cliques. At most one axis per class."""
         conflicts = self.edges
@@ -422,16 +584,36 @@ class Growth:
                         self.thirds[a | b] = self.thirds.get(a | b, 0) | yes | no
                         self.implications.append([x, y, yes, no])
 
-    def strengthen(self, conflicts):
+    def _pattern_constraints(self, sat, ids, top, count):
+        """Every full cube realises the restriction of each fixed ambient pattern.
+
+        Use separate variables for every profile, including its unselected
+        coordinates. Two rows may need different completions even on a
+        property outside the search vocabulary.
+        """
+        rng = Random(0)
+        theory = self.sat.theory
+        for row in range(count):
+            for clause in theory.zfc_clauses:
+                sat.add_clause([i + top if i > 0 else i - top for i in clause])
+            for i in sorted(ids.values()):
+                positive = row == 0 if row < 2 else rng.random() < 0.5
+                sat.add_clause([-i, top + i if positive else -top - i])
+            top += theory.nvars
+        return top
+
+    def strengthen(self, conflicts, *, rows=0):
         """Tighten the root bound using only negative decisions on occupied classes.
 
         No model is read. A satisfiable or interrupted call leaves the last
         proved bound in force. A deferral or missing witness never yields a clause.
         """
-        if conflicts <= 0:
-            raise ValueError("expected a positive conflict budget")
-        if conflicts <= self.bound_budget:
+        if conflicts <= 0 or rows < 0:
+            raise ValueError("expected a positive conflict budget and nonnegative row count")
+        if conflicts <= self.bound_budget and rows <= self.bound_rows:
             return
+        conflicts = max(conflicts, self.bound_budget)
+        rows = max(rows, self.bound_rows)
         if not self.bound_budget:
             self._triples()
             for mask in self.valid:
@@ -450,7 +632,7 @@ class Growth:
                 for b in _bits(yes | no):
                     sat.add_clause([-abs(x), -abs(y), -ids[b]])
             self.cap = min(self.cap, len(flags))
-            top = start + len(flags)
+            top = self._pattern_constraints(sat, ids, start + len(flags), rows)
             while self.cap > self.best.bit_count():
                 # An extension of this size must occupy at least this many
                 # disjoint classes. Activate just the current threshold.
@@ -463,6 +645,7 @@ class Growth:
                     break
                 self.cap -= 1
         self.bound_budget = conflicts
+        self.bound_rows = rows
 
     def _forbidden_thirds(self, mask):
         excluded = 0
@@ -561,6 +744,7 @@ class Growth:
             "axes": self.names(self.best), "certificate": self.valid[self.best],
             "rigorous_upper": rigorous, "working_upper": working,
             "propagated_triples": sum((yes | no).bit_count() for _, _, yes, no in self.implications),
+            "bound_rows": self.bound_rows,
             "untried_prefixes": len(self.stack), "learned": len(self.learned),
             "pairs": dict(pairs),
             "gaps": [{"axes": self.names(mask), "branches": count, **self.gaps[mask]}
@@ -568,14 +752,14 @@ class Growth:
         }
 
     def _key(self):
-        return sha256(repr((3, self.w.fingerprint(), self.sat.regimes, self.parked,
+        return sha256(repr((4, self.w.fingerprint(), self.sat.regimes, self.parked,
                             self.limit, self.samples)).encode()).hexdigest()
 
     def save(self, path):
         """Atomic local checkpoint. The evidence and queues have the same input key."""
         data = {k: getattr(self, k) for k in ("steps", "best", "stack", "suspended", "learned",
                                              "valid", "gaps", "waiting", "cap", "bound_budget",
-                                             "thirds", "implications")}
+                                             "thirds", "implications", "bound_rows")}
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps({"inputs": self._key(), "order": self.props, **data}) + "\n")
         tmp.replace(path)
@@ -585,7 +769,8 @@ class Growth:
         state = json.loads(path.read_text())
         if state["inputs"] != self._key():
             return False
-        for k in ("steps", "best", "stack", "suspended", "cap", "bound_budget", "implications"):
+        for k in ("steps", "best", "stack", "suspended", "cap", "bound_budget", "implications",
+                  "bound_rows"):
             setattr(self, k, state[k])
         for k in ("learned", "valid", "gaps", "waiting", "thirds"):
             setattr(self, k, {int(i): v for i, v in state[k].items()})

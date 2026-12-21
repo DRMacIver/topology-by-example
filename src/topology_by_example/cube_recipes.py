@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
-from functools import cache
+from functools import cache, cached_property
 
 from .content import parse_expr, space_requirements, space_row
-from .finite_sums import EMPTY, EULER, FG, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
+from .finite_sums import (
+    EMPTY, EULER, FG, GROUP_SIZES, GROUPS, HFPP, _finite_clopens, _moves_clopens, forced_rows,
+    sum_laws,
+)
 from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
 from .recipe_validation import validate_unconditional_recipe
 from .reuse_evidence import named_facts
 
 COMPACT_OPEN = "compact-open-homeo-group"
+# ProjectionGroups and ProjectionGroupSizes give conjunction on finite-clopen
+# summands. Only the compact-open law admits the extra repeated summand.
+CLOPEN_AXES = GROUPS + GROUP_SIZES
 GROUP_AXES = {
     "finite-homeomorphism-group": "finite",
     "countable-homeomorphism-group": "countable",
@@ -30,11 +36,15 @@ def _finite_rational(row):
     return row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
 
 
-def correction_laws(engine, laws):
-    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
+def _correction_row(engine):
     hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
                   "torsion-free-homology": True, "subsingleton": False}
-    row = next(forced_rows(engine.theory, [hypotheses]))
+    return next(forced_rows(engine.theory, [hypotheses]))
+
+
+def correction_laws(engine, laws):
+    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
+    row = _correction_row(engine)
     return {p: b for p, b in laws.items() if row.get(p) == b}
 
 
@@ -202,7 +212,8 @@ def replay(engine, certificate):
     of the marker. For a connected supplier the changed sign separates
     the two spaces. For a product we can also use a factor moving clopens.
 
-    The compact-open group property is conjunctive on sums of spaces
+    The orbit and group size laws require finitely many clopens on every
+    input. The compact-open group property is conjunctive on sums of spaces
     with finitely many clopens and copies of a single space D satisfying
     D + D ≅ D. See SumGroupAdmissible. An infinite discrete first factor
     certifies this condition on a product.
@@ -212,7 +223,50 @@ def replay(engine, certificate):
     return _replay_sum(engine, certificate, ())[0]
 
 
-def _replay_sum(engine, certificate, extras):
+class _Evidence:
+    """Facts independent of the chosen axes, scoped to one replay batch."""
+
+    def __init__(self, engine):
+        self.engine = engine
+        self.laws = {}
+        self.inputs = {}
+
+    @cached_property
+    def correction(self):
+        return _correction_row(self.engine)
+
+    def sum_laws(self, props):
+        missing = set(props) - self.laws.keys()
+        if missing:
+            self.laws.update(sum_laws(self.engine, sorted(missing)))
+        # Restricted group laws are local to each certificate.
+        return {p: self.laws[p] for p in props if p in self.laws}
+
+    def prepare(self, recipes):
+        missing = dict.fromkeys(r for r in recipes if r not in self.inputs)
+        if missing:
+            named = _inputs(self.engine, missing)
+            for recipe in missing:
+                expr = parse_expr(recipe)
+                self.inputs[recipe] = expr, _evaluate(self.engine, named, expr)
+
+
+def replay_many(engine, certificates):
+    """Replay a batch against one theory, evaluating each sum input once.
+
+    Share the facts about spaces and the unconditional sum laws. Recheck
+    all required signs, marker requirements and repeated-factor restrictions
+    for every certificate.
+    """
+    evidence = _Evidence(engine)
+    for certificate in certificates:
+        if "group_axes" in certificate:
+            yield _replay_groups(engine, certificate)
+        else:
+            yield _replay_sum(engine, certificate, (), evidence)[0]
+
+
+def _replay_sum(engine, certificate, extras, evidence=None):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
     euler = "euler" in certificate
@@ -227,31 +281,34 @@ def _replay_sum(engine, certificate, extras):
     if not isinstance(preserve, list) or set(preserve).intersection(certificate["changes"]):
         raise ValueError("preserved properties must be separate from the changes")
     props = (*certificate["changes"], *preserve)
-    laws = sum_laws(engine, props)
-    restricted = COMPACT_OPEN in props and COMPACT_OPEN not in laws
+    if evidence is None:
+        evidence = _Evidence(engine)
+    laws = evidence.sum_laws(props)
+    restricted = set(props).intersection(CLOPEN_AXES) - laws.keys()
     if restricted:
         _operator(engine, "sum")
-        laws[COMPACT_OPEN] = True
+        laws.update(dict.fromkeys(restricted, True))
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
-    if euler and (EULER in props or correction_laws(engine, laws) != laws):
+    if euler and (EULER in props or any(evidence.correction.get(p) != v for p, v in laws.items())):
         raise ValueError("Euler corrections must be neutral on every sum coordinate")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
-    if extras and len(preserve) != 1:
-        raise ValueError("extra suppliers require exactly one preserved coordinate")
-    named = _inputs(engine, [certificate[base], *certificate["changes"].values(), *extras])
+    if extras and (not preserve or len(set(preserve)) != len(preserve)):
+        raise ValueError("extra suppliers require distinct preserved coordinates")
+    evidence.prepare([certificate[base], *certificate["changes"].values(), *extras])
 
     repeated = None
 
     def checked_row(recipe, *, marker=False):
         nonlocal repeated
-        expr = parse_expr(recipe)
-        row, moves, absorbs_double = _evaluate(engine, named, expr)
+        expr, (row, moves, absorbs_double) = evidence.inputs[recipe]
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")
         if restricted and not _finite_clopens(row):
+            if restricted != {COMPACT_OPEN}:
+                raise ValueError(f"missing finite clopen evidence: {recipe}")
             if not absorbs_double or (repeated is not None and expr != repeated):
                 raise ValueError(f"missing compact-open sum evidence: {recipe}")
             repeated = expr
@@ -269,12 +326,13 @@ def _replay_sum(engine, certificate, extras):
     costs = {}
     for recipe in extras:
         row = checked_row(recipe)
-        axis = preserve[0]
-        if row.get(axis) != (not laws[axis]):
-            raise ValueError(f"{recipe} does not change {axis}")
+        flips = [p for p in preserve if row.get(p) != laws[p]]
+        if len(flips) != 1 or flips[0] not in row:
+            raise ValueError(f"{recipe} must switch one preserved coordinate and preserve the rest")
         # An unknown sign is safe only on the changed side. Include the
         # ordinary supplier as well, so it forces that sign on the sum.
-        costs[recipe] = frozenset(p for p in certificate["changes"] if row.get(p) != laws[p])
+        needed = frozenset(p for p in certificate["changes"] if row.get(p) != laws[p])
+        costs[recipe] = flips[0], needed
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
@@ -298,25 +356,53 @@ def _upward_count(dimension, costs):
     return visit(dimension, frozenset(costs))
 
 
-def replay_cover(engine, certificate, extras):
-    """Check the part of the opposite face reached by extra summands.
+def _face_counts(dimension, suppliers):
+    """For each set of flipped axes, count the union of ways to supply it.
 
-    Each extra changes the preserved sign. On any axis where it lacks
-    evidence of neutrality, include the ordinary singleton supplier for
-    that change. This counts a certified union even with partial profiles.
-    HFPP remains free by the same marker argument on both faces.
+    We need one supplier per flip. A choice contributes on every row
+    containing the union of its required changes. The empty face is the
+    entire original cube. Different faces have disjoint projections.
+    """
+    faces = {(): {frozenset()}}
+    for axis, costs in suppliers.items():
+        if not costs:
+            continue
+        faces.update({
+            (*flips, axis): {a | b for a in choices for b in costs}
+            for flips, choices in faces.items()
+        })
+    return {flips: _upward_count(dimension, costs) for flips, costs in faces.items()}
+
+
+def replay_cover(engine, certificate, extras):
+    """Count a union over one or more preserved axes.
+
+    Each extra reverses one preserved sign and is neutral on the others.
+    Whenever it lacks evidence of neutrality on a free sum axis, also
+    include the ordinary singleton supplier for that change. The marker
+    and Euler switches, when present, remain free on every face.
     """
     if not extras or "group_axes" in certificate:
         raise ValueError("expected extra suppliers for a sum certificate")
     neutral, costs = _replay_sum(engine, certificate, extras)
-    size = 1 << len(neutral)
-    gain = _upward_count(len(neutral), costs.values())
-    return neutral, {
-        "axis": certificate["preserve"][0],
-        "required_changes": {recipe: sorted(cost) for recipe, cost in costs.items()},
-        "covered": size + gain,
-        "uncovered": size - gain,
+    axes = certificate["preserve"]
+    suppliers = {p: set() for p in axes}
+    for axis, cost in costs.values():
+        suppliers[axis].add(cost)
+    faces = _face_counts(len(neutral), suppliers)
+    covered = sum(faces.values())
+    report = {
+        "required_changes": {r: sorted(cost) for r, (_, cost) in costs.items()},
+        "covered": covered,
+        "uncovered": (1 << (len(neutral) + len(axes))) - covered,
     }
+    if len(axes) == 1:
+        report["axis"] = axes[0]
+    else:
+        report["axes"] = axes
+        report["switches"] = {r: p for r, (p, _) in costs.items()}
+        report["faces"] = [{"flipped": list(k), "covered": n} for k, n in faces.items()]
+    return neutral, report
 
 
 def _close(theory, inputs):
@@ -429,10 +515,11 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         raise ValueError("Euler correction needs the fixed point marker construction")
 
     def eligible():
-        restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
+        restricted = set(CLOPEN_AXES).intersection(laws.keys() | (preserve or {}).keys())
         if repeat:
-            if not restricted:
-                raise ValueError("a repeated summand needs the compact-open coordinate")
+            if restricted != {COMPACT_OPEN}:
+                raise ValueError("a repeated summand needs the compact-open coordinate alone "
+                                 "among restricted group laws")
             expr = parse_expr(repeat)
             row, moves, absorbs_double = _evaluate(engine, _inputs(engine, [repeat]), expr)
             if not absorbs_double:

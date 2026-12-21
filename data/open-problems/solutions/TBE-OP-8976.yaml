@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8976
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideFibers.sub
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH replace each point of the wide row space by the sequences eventually equal to its real code. The first projection is open onto the row space, so the weight stays large. The second is injective into a metric space. Hereditary Lindelöfness follows from the ambient product. The ZFC question remains open.

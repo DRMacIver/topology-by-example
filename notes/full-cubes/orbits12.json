@@ -1,0 +1,16 @@
+{
+  "marker": "circle-cross-sphere-stick",
+  "changes": {
+    "abelian-fundamental-group": "circle-cross-tailed-figure-eight",
+    "aleph-space": "cofinite-double-power-set-reals",
+    "alpha-1": "countable-star",
+    "baire": "cp-rationals",
+    "closed-discrete-continuum": "l1-supercontinuum",
+    "finitely-generated-fundamental-group": "countable-power-circle",
+    "finitely-many-orbits": "circle-cross-sphere-oscillating-wedge",
+    "has-isolated-point": "discrete-three",
+    "locally-connected": "closed-infinite-broom",
+    "open-path-components": "van-mill-boolean-group",
+    "torsion-free-homology": "circle-cross-octonion-automorphism-group"
+  }
+}

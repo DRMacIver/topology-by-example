@@ -1,0 +1,30 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-1": "countable-star",
+    "aspherical": "complex-projective-plane",
+    "baire": "open-extension(bernstein-connected-set)",
+    "cardinality-at-most-2-to-c": "open-extension(product(closed-extension-discrete-supercontinuum,unit-interval))",
+    "coherent": "open-extension(circle-two-origins)",
+    "contains-beta-nat": "open-extension(stone-cech-extension-cylinder)",
+    "countable-dimensional": "open-extension(countable-power-circle)",
+    "countable-extent": "radial-metric",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-paracompact": "extended-comb-product",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "product(discrete-naturals,real-line)",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(tree-layer-extension-cylinder)",
+    "locally-connected": "closed-infinite-broom",
+    "para-lindelof": "long-line",
+    "semilocally-contractible": "long-ray-interval-tip",
+    "sober": "product(closed-ray-bounded-rationals,unit-interval)",
+    "t-d": "right-order-bounded-real",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle",
+    "weakly-infinite-dimensional": "product(four-point-y-poset,unit-interval)"
+  }
+}

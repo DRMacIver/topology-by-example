@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11400
+resolution: proved
+date: '2026-12-21'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.markedBaloghTriple
+points: 10
+notes: >-
+  The marked Balogh space is a D-space and fails countable metacompactness.
+  Its countably many discrete layers give weak infinite dimension by the
+  countable cover theorem for completely normal spaces.

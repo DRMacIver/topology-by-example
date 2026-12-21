@@ -48,6 +48,44 @@ def test_demand_stops_at_first_missing_projection():
         assert not g.learned
 
 
+def test_extend_validated_cubes_shares_faces_and_keeps_global_queue(tmp_path):
+    with frontier("abcd") as f:
+        w = Witnesses("abcd", enumerate(assignments("abc")[:-1]),
+                      seeds={"ab": "ab", "bc": "bc"})
+        g = Growth(w, f)
+        with pytest.raises(ValueError, match="validated"):
+            g.extend([g.mask("ac")])
+        g.pairs()
+        parents = [g.mask(s) for s in ("ab", "bc", "ab")]
+        r = g.extend(parents)
+        assert (r["parents"], r["children"], r["pending"]) == (2, 3, 3)
+        assert r["pending_by_addition"] == {"a": 1, "c": 1, "d": 2}
+        assert {tuple(gap["axes"]): gap["children"] for gap in r["gaps"]} == {
+            ("a", "b", "c"): 1, ("d",): 2}
+        assert all(g.mask(pair) in g.valid for pair in ("ab", "ac", "bc"))
+        assert g.stack == [[0, g.universe]] and g.report()["rigorous_upper"] == 4
+        path = tmp_path / "extend"
+        g.save(path)
+        h = Growth(w, f)
+        assert h.resume(path) and h.extend(parents) == r
+
+
+def test_extension_screen_learns_only_obstructions_and_accepts_mixed_rows():
+    # abc forces a hidden variable and d forbids it in one certified regime.
+    with frontier("abcdefg", guards=[(("ch",), [(-1, -2, -3, 7), (-4, -7)])]) as f:
+        w = Witnesses("abcdef", enumerate(assignments("abce")), seeds={"one": "abc"})
+        deferred = [{"row": {"f": True}, "reason": "unresolved"}]
+        g = Growth(w, f, deferred=deferred)
+        g.pairs()
+        r = g.extend([g.mask("abc")])
+        assert r["excluded"] == 1 and r["pending"] == 0
+        assert r["deferred"] == [list("abcf")] and r["validated"] == [list("abce")]
+        assert g.learned == {g.mask("abcd"): {
+            "assumptions": ["ch"], "forbidden": dict.fromkeys("abcd", True)}}
+        assert g.report()["lower"] == 4
+        assert len(g.valid[g.mask("abce")]["rows"]) == 16
+
+
 def test_mixing_recipes_and_sums():
     sums = Sums(Pool("ab", ["00", "11"]), ("neutral", "both"), dict.fromkeys("ab", False))
     w = Witnesses("ab", [("left", {"a": True, "b": False}), ("right", {"a": False, "b": True})],
@@ -56,6 +94,8 @@ def test_mixing_recipes_and_sums():
     assert w.catalogue_bound()["upper_dimension"] == 2
     with frontier("ab") as f:
         g = Growth(w, f)
+        g.greedy(1)
+        assert g.best.bit_count() == 1
         g.advance(10)
         assert g.report()["lower"] == 2
         rows = g.valid[3]["rows"]
@@ -84,6 +124,33 @@ def test_catalogue_bound_counts_markers_seeds_and_direct_only_coordinates():
         Witnesses("ab", [], sums=[s, partial]).catalogue_bound()
 
 
+def test_one_sided_euler_rows_and_direct_face_bound():
+    props = ("a", "b", HFPP, EULER)
+    partial = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+                   ("m", "x", "y"), {"a": True, "b": False}, euler=True,
+                   must_change=frozenset("b"))
+    assert partial.row({"a": False, "b": True, EULER: True}) == {
+        "summands": ["m", "x", "y"], "marked": True, "double": False, "euler_zero": True}
+    assert partial.row({"b": False, EULER: True}) is None
+    assert partial.cube(("a", "b", EULER)) is None
+    # Even if corrections are allowed to change b, an actual supplier
+    # is required. The correction might leave it unchanged.
+    missing = Sums(Pool("ab", ["001", "100"], marked=True),
+                   ("m", "x"), partial.laws, True, partial.must_change)
+    assert missing.row({"b": True, EULER: True}) is None
+    assert Witnesses(props, [], sums=[partial]).catalogue_bound()["upper_dimension"] == 3
+    # Exactly half of the Euler-zero face needs direct witnesses.
+    rows = [{"b": False, **r} for r in assignments(("a", HFPP, EULER))]
+    w = Witnesses(props, enumerate(rows), sums=[partial])
+    assert w.catalogue_bound()["upper_dimension"] == 4
+    assert not w.compressed(props)
+    with frontier(props) as sat:
+        g = Growth(w, sat)
+        assert g.require(g.mask(props)) is None
+    with pytest.raises(ValueError, match="one-sided"):
+        Sums(partial.pool, partial.labels, partial.laws, must_change=frozenset("b"))
+
+
 def test_euler_and_marker_switches_require_correction_suppliers():
     props = ("a", "b", HFPP, EULER)
     corrected = Sums(Pool("a", ["01", "10"], marked=True), ("m", "x"), {"a": True}, euler=True)
@@ -99,6 +166,13 @@ def test_euler_and_marker_switches_require_correction_suppliers():
     assert not w.row({"b": False, EULER: True})
     assert w.catalogue_bound()["upper_dimension"] == 3
     with frontier(props) as sat:
+        face = w.catalogue_bound(extensions=sat)["euler_zero_face"]
+        assert face["relaxed_maxima"] == [("a",)] and face["verified_with_switches"] == 1
+        # The only neutral supplier lacks permission to serve as a marker.
+        invalid = Sums(Pool("a", ["00", "11"], marked=True), ("x", "m"), {"a": True}, euler=True)
+        bad = Witnesses(props, [], sums=[invalid])
+        face = bad.catalogue_bound(extensions=sat)["euler_zero_face"]
+        assert face["relaxed_maxima"] == [("a",)] and face["verified_with_switches"] == 0
         search = Growth(w, sat)
         search.pairs()
         search.advance(100)
@@ -170,11 +244,53 @@ def test_full_and_incomplete_catalogues_against_brute_force():
                 g = Growth(Witnesses(axes, enumerate(inputs)), f)
                 g.pairs()
                 g.strengthen(1000)
+                g.strengthen(1000, rows=8)
                 g.advance(80)
                 r = g.report()
                 assert r["lower"] <= expected <= r["rigorous_upper"]
                 if inputs is rows:
                     assert r["lower"] == r["rigorous_upper"]
+
+
+def test_one_more_signature_requires_neutral_old_witnesses_and_both_switches():
+    props = (*"abcde", HFPP, EULER)
+    pool = Pool("abcde", ["000001", "100?00", "010000"], marked=True)
+    sums = Sums(pool, ("m", "x", "y"), dict.fromkeys("abcde", True), euler=True)
+    w = Witnesses(props, [], sums=[sums])
+    # d lacks a neutral a-supplier. Changing e is impossible only with
+    # Euler zero, HFPP false and the additional assumption.
+    with frontier(props, guards=[(("H",), [(5, 6, -7)])]) as sat:
+        face = w.catalogue_bound(extensions=sat)["euler_zero_face"]
+    assert face["relaxed_maxima"] == [("a", "b")]
+    assert face["one_signature"] == {
+        "pending": [{"maximum_index": 0, "change": "c",
+                     "required": {"a": True, "b": True, "c": False, EULER: True}}],
+        "excluded": [{"maximum_index": 0, "change": "e", "assumptions": ["H"],
+                      "forbidden": {"e": False, HFPP: False, EULER: True}}],
+    }
+
+
+def test_greedy_witnessed_prefixes_without_seeds(tmp_path):
+    axes = ("a", "b", HFPP, EULER)
+    sums = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+                ("marker", "a", "b"), dict.fromkeys("ab", True), euler=True)
+    w = Witnesses(axes, [], sums=[sums])
+    with frontier(axes) as f:
+        g = Growth(w, f)
+        g.pairs()
+        with pytest.raises(ValueError):
+            g.greedy(0)
+        g.greedy(1)
+        assert g.steps == 0 and g.best == 15
+        assert all(mask in g.valid for mask in (3, 7, 15))
+        assert g.valid[15]["sum"] == {"marker": "marker", "changes": {"a": "a", "b": "b"},
+                                      "euler": True}
+        path = tmp_path / "state"
+        g.save(path)
+        other = Growth(w, f)
+        assert other.resume(path)
+        other.advance(1)
+        assert other.report()["lower"] == other.report()["rigorous_upper"] == 4
 
 
 def test_complete_pair_layer_and_checkpoint(tmp_path):
@@ -260,3 +376,38 @@ def test_pair_bound_tracks_polarities_and_noncontiguous_axes():
         g.strengthen(100)
         assert g.implications == [[-2, 3, 0, g.mask("e")]]
         assert g.report()["rigorous_upper"] == 2
+
+
+def test_bound_rows_combine_disjoint_pairs_without_growing_them(tmp_path):
+    # a,b true requires x. c,d true requires its negation. Each triple works.
+    with frontier("axbcd", [(-1, -3, 2), (-4, -5, -2)]) as f:
+        w = Witnesses("abcd", enumerate(assignments("abcd")[:-1]))
+        g = Growth(w, f)
+        g.pairs()
+        g.strengthen(500)
+        assert g.cap == 4
+        with pytest.raises(ValueError, match="row count"):
+            g.strengthen(500, rows=-1)
+        g.strengthen(500, rows=2)
+        assert g.cap == 3 and g.report()["bound_rows"] == 2
+        assert g.best.bit_count() == 2 and not g.gaps
+        g.save(tmp_path / "rows")
+        resumed = Growth(w, f)
+        assert resumed.resume(tmp_path / "rows")
+        resumed.strengthen(100)
+        assert resumed.report() == g.report()
+        resumed.advance(100)
+        assert resumed.best.bit_count() == 3
+
+
+def test_bound_rows_keep_completions_independent_and_gaps_live():
+    # The hidden variable x must follow a. The two constant rows need
+    # different values, even though x is outside the search vocabulary.
+    with frontier("abxc", [(-1, 3), (1, -3)]) as f:
+        w = Witnesses("cba", enumerate(assignments("cba")[:-1]))
+        g = Growth(w, f)
+        g.pairs()
+        g.strengthen(500, rows=16)
+        g.advance(100)
+        assert g.cap == 3 and g.best.bit_count() == 2
+        assert g.report()["gaps"][0]["missing"] == [dict.fromkeys("abc", True)]

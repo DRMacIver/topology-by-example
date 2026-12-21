@@ -8,8 +8,8 @@ from pathlib import Path
 from topology_by_example.content import load_content
 from topology_by_example.cube_growth import Growth, Sums, Witnesses
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix, relaxed_matrices, replay,
-    suppliers,
+    CLOPEN_AXES, COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix,
+    relaxed_matrices, replay_many, suppliers,
 )
 from topology_by_example.finite_sums import EULER, HFPP, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
@@ -18,8 +18,17 @@ from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "notes/full-cubes"
 REPEAT = "product(discrete-naturals,real-line)"
-LAYERS = ("open-extension(closed-extension(radial-layers))",
-          "open-extension(closed-extension(ordinal-layers))")
+ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
+              "open-extension(closed-extension(ordinal-layers))",
+              "private-extension(nat-upper-alexandrov)",
+              "product(private-extension(nat-upper-alexandrov),unit-interval)",
+              "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
+              "sum(tagged-rational-fan,rigid-cardinal-tree-dense-point-extension)",
+              "sum(rigid-hilbert-cube,rigid-cardinal-tree-dense-point-extension)",
+              "sum(rigid-bouquet-plane,rigid-cardinal-tree-dense-point-extension)",
+              "sum(rigid-compact-comb-attachment,open-extension(tagged-rational-fan))",
+              "sum(circle-extension(tagged-rational-fan),rigid-six-point-order)",
+              "product(fortissimo-graph,binary-prefix)")
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),
@@ -44,11 +53,17 @@ def sum_bounds(engine):
 def catalogue(engine, props, seeds, recipes):
     laws = sum_laws(engine, props)
     sources = list(suppliers(engine, expanded=True, extra=EXTRA))
-    sources.extend(additional_suppliers(engine, [*LAYERS, *recipes]))
+    sources.extend(additional_suppliers(engine, [*ADDITIONAL, *recipes]))
     pools = []
-    for restricted in (False, True):
-        if restricted and COMPACT_OPEN not in props:
-            continue
+    # Keep the repeated product available when using only the compact-open
+    # law. The other group laws require finite clopens on every summand.
+    variants = [((), None)]
+    if COMPACT_OPEN in props:
+        variants.append(((COMPACT_OPEN,), REPEAT))
+    groups = tuple(p for p in CLOPEN_AXES if p in props)
+    if set(groups) - {COMPACT_OPEN}:
+        variants.append((groups, None))
+    for axes, repeat in variants:
         for marked, euler in ((False, False), (True, False), (True, True)):
             if marked and not euler and HFPP not in props:
                 continue
@@ -56,13 +71,27 @@ def catalogue(engine, props, seeds, recipes):
                 continue
             usable = {p: b for p, b in laws.items()
                       if not marked or engine.content.properties[p].lean_invariant}
-            if restricted:
-                usable[COMPACT_OPEN] = True
+            usable.update({p: True for p in axes
+                           if not marked or engine.content.properties[p].lean_invariant})
             if euler:
-                usable = correction_laws(engine, usable)
+                both = correction_laws(engine, usable)
+                # SumCoordinates.Fits permits arbitrary correction signs
+                # inside the requested set of changes. Keep these extra
+                # columns for individual rows only. A separate summand
+                # must still witness each requested change.
+                if one_sided := usable.keys() - both.keys():
+                    rows, labels = matrix(engine, usable, marked=True, expanded=True,
+                                          repeat=repeat, sources=sources, euler=True)
+                    pools.append(Sums(Pool(tuple(usable), rows, marked=True), labels, usable,
+                                      euler=True, must_change=frozenset(one_sided)))
+                if set(axes) - {COMPACT_OPEN}:
+                    # Without these coordinates the compact-open pool
+                    # already allows all these finite-clopen summands.
+                    continue
+                usable = both
             if usable:
                 rows, labels = matrix(engine, usable, marked=marked, expanded=True,
-                                      repeat=REPEAT if restricted else None, sources=sources,
+                                      repeat=repeat, sources=sources,
                                       euler=euler)
                 pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable, euler))
     direct = [(name, r) for name, r, _ in sources]
@@ -75,11 +104,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sum-bounds", action="store_true", help="only bound the supplier pools")
     parser.add_argument("--catalogue-bound", action="store_true", help="also bound mixed row witnesses")
+    parser.add_argument("--euler-maxima", action="store_true",
+                        help="list all ties in the Euler-zero catalogue bound and check their witnesses")
+    parser.add_argument("--extend-maxima", action="store_true",
+                        help="grow all verified Euler ties by one axis across the search vocabulary")
     parser.add_argument("--triple-bound", type=int, metavar="CONFLICTS",
                         help="propagate witnessed pairs and cap decisions at this many conflicts each")
+    parser.add_argument("--bound-rows", type=int, default=0, metavar="N",
+                        help="add N necessary row tests to the triple bound (constant signs first)")
     parser.add_argument("--within", nargs="+", help="restrict the property universe")
     parser.add_argument("--first", nargs="+", default=[], help="order branches without requiring axes")
     parser.add_argument("--seed", type=Path, action="append", default=[], help="extra cube to replay")
+    parser.add_argument("--no-seeds", action="store_true",
+                        help="start from the empty cube without replaying existing certificates")
+    parser.add_argument("--greedy", type=int, default=0, metavar="RESTARTS",
+                        help="run constructive walks in each pool before branching")
     parser.add_argument("--supplier", action="append", default=[], help="extra nonempty recipe")
     parser.add_argument("--defer", type=Path, help="JSON list of signed rows with reasons")
     parser.add_argument("--state", type=Path, help="resume and save a local checkpoint")
@@ -87,6 +126,16 @@ def main():
     parser.add_argument("--limit", type=int, default=10, help="enumerate rows through this dimension")
     parser.add_argument("--samples", type=int, default=16)
     args = parser.parse_args()
+    if args.no_seeds and (args.seed or args.sum_bounds):
+        parser.error("--no-seeds cannot be combined with --seed or --sum-bounds")
+    if args.euler_maxima and (not args.catalogue_bound or args.sum_bounds):
+        parser.error("--euler-maxima requires --catalogue-bound and a growth search")
+    if args.extend_maxima and not args.euler_maxima:
+        parser.error("--extend-maxima requires --euler-maxima")
+    if args.greedy < 0 or (args.greedy and args.sum_bounds):
+        parser.error("--greedy needs a positive budget and a growth search")
+    if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
+        parser.error("--bound-rows requires --triple-bound and a nonnegative count")
     c = load_content(study_manifests=False)
     if c.problems:
         raise ValueError(c.problems)
@@ -99,14 +148,17 @@ def main():
                 parser.error("the supplier bound is always over all coordinates")
             print(json.dumps({"sum_bounds": sum_bounds(engine)}, indent=2))
             return
-        seeds = {}
-        for path in [*sorted(DIRECTORY.glob("*.json")), *args.seed]:
+        certificates = {}
+        paths = [] if args.no_seeds else [*sorted(DIRECTORY.glob("*.json")), *args.seed]
+        for path in paths:
             label = str(path.relative_to(DIRECTORY)) if path.is_relative_to(DIRECTORY) else str(path)
-            seeds[label] = sorted(replay(engine, json.loads(path.read_text())))
+            certificates[label] = json.loads(path.read_text())
+        verified = replay_many(engine, certificates.values())
+        seeds = {label: sorted(axes) for label, axes in zip(certificates, verified, strict=True)}
     universe = args.within or theory.all_props
     if not set(args.first) <= set(universe) <= theory.var.keys():
         parser.error("unknown or out-of-scope axis")
-    start = max(seeds.values(), key=lambda axes: len(set(axes).intersection(universe)))
+    start = max(seeds.values(), key=lambda axes: len(set(axes).intersection(universe)), default=())
     props = tuple(dict.fromkeys(p for p in [*args.first, *start, *universe] if p in universe))
     # Keep learned clauses from replay out of the partial propagation used
     # in the supplier index. They can depend on the order of assumptions.
@@ -118,14 +170,32 @@ def main():
         resumed = bool(args.state and args.state.exists() and search.resume(args.state))
         if not resumed:
             search.pairs()
+        if args.greedy:
+            search.greedy(args.greedy)
         if args.triple_bound is not None:
-            search.strengthen(args.triple_bound)
+            search.strengthen(args.triple_bound, rows=args.bound_rows)
         search.advance(args.steps)
+        extra = {}
+        if args.catalogue_bound:
+            extra["catalogue"] = w.catalogue_bound(extensions=sat if args.euler_maxima else None)
+        if args.extend_maxima:
+            ties = extra["catalogue"].get("euler_zero_face", {}).get("relaxed_maxima", ())
+            switches = [p for p in (HFPP, EULER) if p in search.bit]
+            parents = []
+            for axes in ties:
+                cube = (*axes, *switches)
+                if w.compressed(cube) is None:
+                    continue
+                mask = 0
+                for p in cube:
+                    mask |= search.bit[p]
+                    if search.require(mask) is not None:
+                        raise ValueError("a verified sum contradicts a previous decision")
+                parents.append(mask)
+            extra["extensions"] = search.extend(parents)
         if args.state:
             search.save(args.state)
-        report = {"resumed": resumed, **search.report()}
-        if args.catalogue_bound:
-            report["catalogue"] = w.catalogue_bound()
+        report = {"resumed": resumed, **search.report(), **extra}
         print(json.dumps(report, indent=2))
 
 

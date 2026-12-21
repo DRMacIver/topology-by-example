@@ -1,0 +1,19 @@
+{
+  "marker": "excluded-point-countable",
+  "changes": {
+    "alpha-4": "open-extension(tagged-rational-fan)",
+    "cardinality-at-most-2-to-c": "open-extension(rigid-ordered-tree)",
+    "coherent": "open-extension(cofinite-point-rigid-slots-three)",
+    "compact-open-homeo-group": "open-extension(t2-torsion-non-compact-open-double)",
+    "countably-paracompact": "right-order-reverse-naturals",
+    "finite-dimensional": "rigid-hilbert-cube",
+    "finite-fundamental-group": "disc-face-space",
+    "limit-point-compact": "chain-hedgehog",
+    "pseudoradial": "open-extension-large-rigid-tree",
+    "quasi-sober": "closed-ray-omega-one",
+    "sigma-compact": "left-ray-omega-one",
+    "t0": "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "torsion-free-fundamental-group": "antipodal-sign-triples",
+    "torsion-homeomorphism-group": "closed-long-ray"
+  }
+}

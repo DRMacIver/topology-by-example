@@ -8,10 +8,11 @@ from random import Random
 import pytest
 
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _upward_count, group_laws, matrix, replay, replay_cover,
+    COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
+    matrix, replay, replay_cover, replay_many,
 )
-from topology_by_example.finite_sums import EULER, FG, HFPP
-from topology_by_example.full_cubes import Frontier, Pool
+from topology_by_example.finite_sums import EULER, FG, GROUP_SIZES, HFPP, count_cnf, sum_laws
+from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
 
 
@@ -26,6 +27,18 @@ def test_opposite_face_overlap():
     for family in subsets(supports):
         expected = sum(any(s <= row for s in family) for row in supports)
         assert _upward_count(5, family) == 4 * expected
+
+
+def test_joint_faces_match_direct_enumeration():
+    rng = Random(70)
+    supports = [frozenset(s) for s in subsets(range(4))]
+    for _ in range(100):
+        suppliers = {p: rng.sample(supports, rng.randrange(6)) for p in "abc"}
+        faces = _face_counts(4, suppliers)
+        for flips in subsets(suppliers):
+            expected = sum(all(any(c <= row for c in suppliers[p]) for p in flips)
+                           for row in supports)
+            assert faces.get(flips, 0) == expected
 
 
 def brute(rows, indices):
@@ -54,6 +67,8 @@ def test_search_and_bound_agree_with_all_sums():
         cube, _, done = pool.grow(restarts=1, swaps=0)
         assert done and len(cube.properties) == best
         assert brute(rows, cube.properties)
+        ties, _ = pool.maxima(restarts=1, swaps=0)
+        assert ties == [s for s in subsets(props) if len(s) == best and brute(rows, s)]
 
 
 def test_branch_visits_only_constructible_prefixes():
@@ -70,6 +85,7 @@ def test_branch_visits_only_constructible_prefixes():
     assert not pool.grow(nodes=0, restarts=1, swaps=0)[2]
     cube, visited, complete = pool.grow(restarts=1, swaps=0)
     assert visited and complete and len(cube.properties) == 3
+    assert pool.maxima()[0] == list(combinations("abcd", 3))
 
 
 def test_growth_respects_required_axes_and_a_common_marker():
@@ -87,6 +103,8 @@ def test_growth_respects_required_axes_and_a_common_marker():
         cube, _, done = pool.grow(required=required, restarts=1, swaps=0)
         assert done and len(cube.properties) == best
         assert set(required) <= set(cube.properties) and all(cube.witnesses)
+        ties, _ = pool.maxima(required=required, restarts=1, swaps=0)
+        assert ties == [s for s in feasible if len(s) == best and set(required) <= set(s)]
 
 
 def test_swaps_markers_and_required_properties():
@@ -129,6 +147,11 @@ def test_compact_open_search_needs_a_common_admissible_class(monkeypatch):
         ("0", "1"), ("connected", "finite"))
     with pytest.raises(ValueError, match="compact-open coordinate"):
         matrix(None, {"a": True}, marked=False, expanded=False, repeat="unused")
+    for axis in ("finitely-many-orbits", *GROUP_SIZES):
+        assert matrix(None, {axis: True}, marked=False, expanded=False) == (("?",), ("connected",))
+        with pytest.raises(ValueError, match="among restricted group laws"):
+            matrix(None, {COMPACT_OPEN: True}, marked=False, expanded=False,
+                   repeat="unused", preserve={axis: True})
 
 
 def test_group_search_requires_connected_suppliers_preserving_all_axes(monkeypatch):
@@ -242,10 +265,261 @@ def test_only_the_last_corner_of_a_triple_is_missing():
 
 
 @pytest.mark.integration
+def test_small_cover_obstruction_in_its_own_consistency_regime(real_content):
+    th = extract_theory_cnf(real_content)
+    common = {"weakly-locally-compact": True, "density-at-most-c": True,
+              "meta-lindelof": True, "collectionwise-hausdorff": False}
+    guard = "diamond-for-stationary-systems"
+    guarded = [(g, clauses) for g, clauses in contexts(real_content, th) if guard in g]
+    with Frontier(th, guarded) as sat:
+        for p in ("normal", "weakly-infinite-dimensional"):
+            row = common | {p: True}
+            obstruction = sat.obstruction(row)
+            assert obstruction and guard in obstruction["assumptions"]
+            assert obstruction["forbidden"].items() <= row.items()
+
+
+@pytest.mark.integration
+def test_sequential_retraction_excludes_five_additions(real_content):
+    th = extract_theory_cnf(real_content)
+    common = dict.fromkeys((
+        "t0", "collectionwise-hausdorff", "countable-dimensional", "countably-metacompact",
+        "radial", "countable-tightness", "weakly-locally-compact", "has-isolated-point",
+        "cozero-complemented", "semilocally-contractible",
+    ), True)
+    with Frontier(th, contexts(real_content, th)) as sat:
+        assert sat.obstruction(common | {EULER: True}) is None
+        for p in ("connected", "path-connected", "sigma-connected", "has-cut-point", "h-space"):
+            row = common | ({p: False} if p == "h-space" else {p: True, EULER: True})
+            obstruction = sat.obstruction(row)
+            assert obstruction and not obstruction["assumptions"]
+            assert obstruction["forbidden"].items() <= row.items()
+
+
+@pytest.mark.integration
+def test_private_extension_faces(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        name = "private-extension(nat-upper-alexandrov)"
+        _, row, _ = next(additional_suppliers(engine, [name]))
+        assert row["baire"] and row["semiregular"] and row[COMPACT_OPEN]
+        assert not row["d-space"] and not row["well-filtered"] and not row["quasi-sober"]
+        for size, coord in ((27, "baire"), (24, COMPACT_OPEN)):
+            proof = json.loads((directory / f"leaves{size}.json").read_text())
+            changes = proof["changes"].copy()
+            leaves = changes.pop("quasi-sober")
+            for p in ("well-filtered", "quasi-sober"):
+                axes = replay(engine, dict(proof, changes=changes | {p: leaves}))
+                assert len(axes) == size and axes[p] and axes["semiregular"] and axes[coord]
+
+
+@pytest.mark.integration
+def test_eighteen_direct_group_triples(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/rows/extension-triples.json"
+    alpha = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    size = "cardinality-at-most-2-to-c"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = list(additional_suppliers(engine, json.loads(path.read_text())))
+        for p, q, others in (
+            ("abelian-homeomorphism-group", size, (*alpha, "countable-dimensional")),
+            ("countable-homeomorphism-group", EULER, (*alpha, size)),
+            ("finitely-many-orbits", EULER, (*alpha, size)),
+        ):
+            for r in others:
+                observed = {(v[p], v[q], v[r]) for _, v, _ in rows if {p, q, r} <= v.keys()}
+                assert observed == set(product((False, True), repeat=3)), (p, q, r)
+
+
+@pytest.mark.integration
+def test_connected_sheets_and_telescope_covers(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    sheets = {"alpha-4", "baire", COMPACT_OPEN, "countable-dimensional", "countable-pi-character",
+              "collectionwise-hausdorff", "finite-dimensional", "semilocally-contractible",
+              "semiregular", "weakly-locally-compact"}
+    telescope = {"finitely-generated-homology", "pseudocompact", "torsion-free-homology",
+                 "weakly-locally-simply-connected"}
+    faces = [
+        ("sheets-radial28", 28, sheets | {"density-at-most-c", "radial"}),
+        ("sheets-local28", 28, sheets | {"locally-connected"}),
+        ("telescope-meta15", 15, telescope | {"meta-lindelof"}),
+        ("telescope-weak16", 16, telescope | {"weakly-lindelof"}),
+    ]
+    proofs = [json.loads((directory / f"{name}.json").read_text()) for name, _, _ in faces]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for axes, (name, size, face) in zip(replay_many(engine, proofs), faces, strict=True):
+            assert len(axes) == size and face | {HFPP, EULER} <= axes.keys(), name
+
+
+@pytest.mark.integration
+def test_shared_intervals_and_telescope(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    faces = [
+        ("fork26", 26, {"cardinality-at-most-2-to-c", "coherent", COMPACT_OPEN, "semiregular"}),
+        ("private27", 27, {"alpha-1", "baire", "has-isolated-point", "k2-space", "quasi-sober",
+                           "semiregular"}),
+        ("shared20", 20, {"density-at-most-c", "k2-space", "locally-connected", "radial",
+                          "semilocally-contractible", "semiregular"}),
+        ("shared23", 23, {"cardinality-at-most-2-to-c", "countable-pi-character",
+                          "density-at-most-c", "semiregular", "t0"}),
+        ("shared-beta23", 23, {"contains-beta-nat", "countable-pi-character", "locally-connected",
+                               "semiregular"}),
+    ]
+    proofs = [json.loads((directory / f"{name}.json").read_text()) for name, _, _ in faces]
+    telescope = json.loads((directory / "telescope14.json").read_text())
+    for q in ("quasi-sober", "well-filtered"):
+        changes = telescope["changes"].copy()
+        changes[q] = changes.pop("quasi-sober")
+        proofs.append(dict(telescope, changes=changes))
+        faces.append(("telescope14", 14, {q, "finitely-generated-homology", "pseudocompact",
+                                          "trivial-first-homology", "weakly-locally-simply-connected"}))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for axes, (name, size, face) in zip(replay_many(engine, proofs), faces, strict=True):
+            assert len(axes) == size and face | {HFPP, EULER} <= axes.keys(), name
+
+
+@pytest.mark.integration
+def test_rigid_retractions_and_local_contractions(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        recipes = json.loads((directory / "rows/retractions.json").read_text())
+        rows = list(additional_suppliers(engine, recipes))
+        lc = "locally-connected"
+        stabilizers = "nontrivial-point-stabilizers"
+        for axes in (
+            ("aspherical", lc, stabilizers),
+            ("alpha-1", "finitely-generated-homology", lc, stabilizers),
+            ("alpha-1", EULER, "injectively-path-connected"),
+            ("alpha-1-5", EULER, "injectively-path-connected"),
+        ):
+            observed = {tuple(v[p] for p in axes) for _, v, _ in rows if set(axes) <= v.keys()}
+            assert observed == set(product((False, True), repeat=len(axes))), axes
+        for name, size, properties in (
+            ("telescope13", 13, ("pseudocompact", "finitely-generated-homology",
+                                 "trivial-first-homology")),
+            ("wedge28", 28, ("cozero-complemented", "finite-dimensional", "semiregular")),
+        ):
+            axes = replay(engine, json.loads((directory / f"{name}.json").read_text()))
+            assert len(axes) == size and not axes["has-isolated-point"]
+            assert all(axes[p] for p in (*properties, "semilocally-contractible", HFPP, EULER))
+
+
+@pytest.mark.integration
+def test_tagged_fan_and_telescope(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    alphas = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    examples = (
+        "opc-rationals", "tagged-rational-fan", "affine-order",
+        "asymmetric-suspension-of-boolean-incidence-sum-plus-gap-grid", "cantor-cube-continuum",
+        "closed-extension(rigid-fan-earring-extension)", "alexandroff-duplicate-cantor",
+        "asymmetric-suspension-of-van-mill-boolean-group",
+    )
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        # These rows need no group law for sums.
+        direct = list(additional_suppliers(engine, examples))
+        triples = []
+        for p in alphas:
+            assert {(r[p], r["baire"], r["abelian-homeomorphism-group"])
+                    for _, r, _ in direct} == set(product((False, True), repeat=3))
+            change = {p: "open-extension(tagged-rational-fan)"}
+            for other in (
+                {"coherent": "open-extension(rigid-branch-line)",
+                 "countable-homeomorphism-group": "branching-rational-ray"},
+                {"cardinality-at-most-2-to-c": "rigid-cardinal-tree-dense-point-extension",
+                 "torsion-homeomorphism-group": "affine-order"},
+            ):
+                triples.append({"base": "antipodal-sign-triples", "changes": change | other})
+        assert [len(r) for r in replay_many(engine, triples)] == [3] * 10
+        for size, group in ((15, "torsion-homeomorphism-group"), (17, "countable-homeomorphism-group")):
+            proof = json.loads((directory / f"rigid{size}.json").read_text())
+            axes = replay(engine, proof)
+            assert len(axes) == size and axes[group] and axes["alpha-4"]
+        for filename, coord in (("telescope12.json", "countable-extent"), ("telescope-t0-12.json", "t0")):
+            axes = replay(engine, json.loads((directory / filename).read_text()))
+            assert len(axes) == 12 and all(axes[p] for p in (
+                EULER, "pseudocompact", "finitely-generated-homology", "torsion-free-homology",
+                "weakly-locally-simply-connected", "trivial-first-homology", coord,
+            ))
+
+
+@pytest.mark.integration
+def test_incidence_faces(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/incidence9.json"
+    proof = json.loads(path.read_text())
+    core = proof["changes"].copy()
+    supplier = core.pop("perfectly-normal-t1")
+    assert supplier == "product(incidence-chain,real-line)"
+    certificates = []
+    props = ("shrinking", "normal", "realcompact", "metacompact", "normal-hausdorff",
+             "pseudonormal", "perfectly-normal", "perfectly-normal-t1")
+    for p in props:
+        certificates.append({"marker": proof["marker"], "changes": {
+            "aleph-space": core["aleph-space"], p: "incidence-chain"}})
+        certificates.append({"marker": proof["marker"], "changes": core | {p: supplier}})
+    with OperatorEngine(real_content, extract_theory_cnf(real_content), only={"sum", "product"}) as e:
+        axes = iter(replay_many(e, certificates))
+        for p in props:
+            assert next(axes) == {"aleph-space": True, p: True, HFPP: True}
+            large = next(axes)
+            assert len(large) == 9 and {k for k, v in large.items() if not v} == {"has-isolated-point"}
+
+
+@pytest.mark.integration
 def test_catalogue_cube_replays(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     operators = {"sum", "product", "open-extension", "closed-extension", "countable-power"}
     with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        plank = json.loads((directory / "plank20.json").read_text())
+        axes = replay(engine, plank)
+        assert len(axes) == 20 and plank["changes"]["countable-extent"] == "fort-ultrafilter-plank"
+        assert all(axes[p] for p in ("countable-extent", "collectionwise-hausdorff", "pseudocompact",
+                                    "countable-dimensional", "weakly-lindelof",
+                                    "countably-metacompact"))
+        for name, dimension in (("marked15", "weakly-infinite-dimensional"),
+                                ("bing15", "finite-dimensional")):
+            proof = json.loads((directory / f"{name}.json").read_text())
+            axes = replay(engine, proof)
+            assert len(axes) == 15
+            assert all(axes[p] for p in (dimension, "van-douwen-d-space", "meta-lindelof"))
+            assert proof["changes"]["meta-lindelof"] == "bing-example-g"
+            if name == "marked15":
+                assert axes["countably-metacompact"]
+                assert proof["changes"]["countably-metacompact"] == "marked-balogh"
+        for separation in ("well-filtered", "quasi-sober"):
+            proof = json.loads((directory / f"graph-{separation}9.json").read_text())
+            axes = replay(engine, proof)
+            assert len(axes) == 9 and proof["changes"]["k2-space"] == "fortissimo-graph"
+            assert all(axes[p] for p in ("k2-space", "locally-connected", "pseudoradial",
+                                         "semiregular", separation))
+        triple = {"base": "antipodal-sign-triples", "changes": {
+            "pseudoradial": "reals-continuum-power-times-sphere",
+            "semilocally-contractible": "countable-power-figure-eight",
+            "h-space": "alexandroff-duplicate-odd-even",
+        }}
+        assert replay(engine, triple) == {
+            "pseudoradial": True, "semilocally-contractible": True, "h-space": False,
+        }
+        ray = json.loads((directory / "closed-ray25.json").read_text())
+        axes = replay(engine, ray)
+        assert len(axes) == 25 and ray["changes"]["semilocally-contractible"] == "closed-long-ray"
+        assert all(axes[p] for p in ("cozero-complemented", FG, "locally-connected",
+                                     "semilocally-contractible", "t-d"))
+        interval = json.loads((directory / "interval-tip26.json").read_text())
+        extension = replay(engine, interval)
+        assert len(extension) == 26 and extension["countable-pi-character"]
+        assert interval["changes"]["semilocally-contractible"] == "long-ray-interval-tip"
+        assert all(extension[p] for p in ("cozero-complemented", FG, "locally-connected",
+                                          "semilocally-contractible", "t-d"))
+        graph = json.loads((directory / "prefix-graph10.json").read_text())
+        signs = replay(engine, graph)
+        assert len(signs) == 10 and not signs["has-isolated-point"]
+        assert all(signs[p] for p in ("k2-space", "locally-connected", "pseudoradial",
+                                      "semiregular", "t0", "density-at-most-c"))
+        assert graph["changes"]["k2-space"] == "product(fortissimo-graph,binary-prefix)"
+        presentation = json.loads((directory / "presentation8.json").read_text())
+        signs = replay(engine, presentation)
+        torsion = "torsion-free-fundamental-group"
+        assert len(signs) == 8 and presentation["changes"][torsion] == "pseudocompact-presentation"
+        assert all(signs[p] for p in (torsion, "trivial-first-homology", "strongly-zero-dimensional"))
         for name in ("cube24", "ray24"):
             certificate = json.loads((directory / f"{name}.json").read_text())
             neutral = replay(engine, certificate)
@@ -362,10 +636,37 @@ def test_catalogue_cube_replays(real_content):
             "required_changes": {cylinder: ["pseudoradial"], tree: ["alpha-3"]},
             "covered": 14 * 2**25, "uncovered": 2 * 2**25,
         }
-        with pytest.raises(ValueError, match="does not change contains-beta-nat"):
+        extent = json.loads((directory / "extent29.json").read_text())
+        star = "incidence-star-times-interval"
+        free, joint = replay_cover(engine, extent, [
+            cylinder, tree, star, "radial-interval", "radial-metric",
+        ])
+        assert len(free) == 29 and joint["axes"] == ["contains-beta-nat", "countable-extent"]
+        assert joint["required_changes"][star] == ["collectionwise-hausdorff"]
+        assert [f["covered"] for f in joint["faces"]] == [
+            536870912, 402653184, 318767104, 243269632,
+        ]
+        assert joint["covered"] == 1501560832
+        assert joint["uncovered"] == 2**31 - joint["covered"]
+        fifth = json.loads((directory / "star29.json").read_text())
+        assert replay(engine, fifth) == {
+            p: v for p, v in free.items() if p != "collectionwise-hausdorff"
+        } | {"countable-extent": True}
+        window = json.loads((directory / "window30.json").read_text())
+        larger, almost = replay_cover(engine, window, [cylinder, tree])
+        assert larger == free | {"countable-extent": True}
+        assert window["changes"] == extent["changes"] | {"countable-extent": "aronszajn-window-cone"}
+        assert almost == {
+            "axis": "contains-beta-nat",
+            "required_changes": {cylinder: ["pseudoradial"], tree: ["alpha-3"]},
+            "covered": 7 * 2**28, "uncovered": 2**28,
+        }
+        with pytest.raises(ValueError, match="must switch one"):
             replay_cover(engine, radial, ["closed-square"])
-        with pytest.raises(ValueError, match="exactly one preserved"):
+        with pytest.raises(ValueError, match="distinct preserved"):
             replay_cover(engine, semilocal, [power])
+        with pytest.raises(ValueError, match="distinct preserved"):
+            replay_cover(engine, dict(radial, preserve=radial["preserve"] * 2), [power])
         # The proof requires an infinite discrete *first* factor. The swapped
         # product has the same signs but lacks this particular evidence.
         extended["changes"]["finitely-generated-homology"] = "product(real-line,discrete-naturals)"
@@ -376,6 +677,129 @@ def test_catalogue_cube_replays(real_content):
             replay(engine, full)
         with pytest.raises(ValueError, match="sign"):
             replay(engine, {"base": "circle", "changes": {"finite-fundamental-group": "circle"}})
+
+
+@pytest.mark.integration
+def test_finite_clopen_orbit_cubes(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/orbits12.json"
+    template = json.loads(path.read_text())
+    standard = template["changes"].copy()
+    star = standard.pop("alpha-1")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content),
+                        only={"sum", "product"}) as engine:
+        for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+            axes = replay(engine, dict(template, changes=standard | {alpha: star}))
+            assert len(axes) == 12
+            assert all(axes[p] for p in (alpha, "aleph-space", "finitely-many-orbits", HFPP))
+        for axis in GROUP_SIZES:
+            proof = {"base": "antipodal-sign-triples", "changes": {axis: "circle"}}
+            assert replay(engine, proof) == {axis: True}
+            with pytest.raises(ValueError, match="finite clopen"):
+                replay(engine, dict(proof, base="product(discrete-naturals,real-line)"))
+        with pytest.raises(ValueError, match="missing disjoint sum law"):
+            replay(engine, {"base": "point", "changes": {"abelian-homeomorphism-group": "circle"}})
+
+
+@pytest.mark.integration
+def test_window_exchanges(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/window30.json"
+    window = json.loads(path.read_text())
+    core = window["changes"].copy()
+    alpha = core.pop("alpha-3")
+    split = core.pop("pseudoradial")
+    line = core.pop("weakly-lindelof")
+    tops = core.pop("well-filtered")
+    cylinder = "open-extension(stone-cech-extension-cylinder)"
+    forest = "open-extension(tagged-ordinal-forest)"
+    choices = [{"pseudoradial": split, "contains-beta-nat": forest}]
+    diagonals = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    for p in diagonals:
+        choices.append({p: alpha, "contains-beta-nat": cylinder})
+        choices.append({p: alpha, "pseudoradial": split if p in ("alpha-3", "alpha-4") else cylinder})
+    proofs, extensions = [], []
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for pair, cover, sober in product(choices, ("weakly-lindelof", "meta-lindelof"),
+                                         ("well-filtered", "quasi-sober")):
+            changes = core | pair | {cover: line, sober: tops}
+            proofs.append({"changes": changes, "marker": window["marker"], "euler": True})
+            # With normality or weak infinite dimension, either covering
+            # coordinate can be added separately. See the small cover test
+            # for the obstruction to adjoining both together with CWH.
+            smaller = changes.copy()
+            del smaller["collectionwise-hausdorff"]
+            cone = smaller.pop("countable-extent")
+            for p in ("normal", "weakly-infinite-dimensional"):
+                extensions.append({"changes": smaller | {p: cone},
+                                   "marker": window["marker"], "euler": True})
+        verified = list(replay_many(engine, proofs + extensions))
+        seen = {frozenset(axes) for axes in verified[:len(proofs)]}
+        assert len(seen) == 44 and all(len(axes) == 30 for axes in seen)
+        tight = json.loads((path.parent / "tight29.json").read_text())
+        changes = tight["changes"].copy()
+        changes["pseudoradial"] = changes.pop("k2-space")
+        changes["countable-tightness"] = "open-extension(fortissimo-chain)"
+        triple = json.loads((path.parent / "triple29.json").read_text())
+        left, right, both = replay_many(engine, [tight, dict(tight, changes=changes), triple])
+        assert len(left) == len(right) == len(both) == 29
+        assert left.keys() ^ right.keys() == {"k2-space", "pseudoradial"}
+        assert both.keys() == (left.keys() | right.keys()) - {"countable-dimensional"}
+        assert triple["changes"]["pseudoradial"] == "open-extension(tagged-negative-split)"
+        assert triple["changes"]["k2-space"] == "open-extension(tagged-cocountable-point)"
+        assert tight["changes"]["countable-pi-character"] == "open-extension(tagged-tight-sigma)"
+        union = set.union(set(), *seen)
+        assert (left.keys() | right.keys()) - union == {"countable-tightness"}
+        twin = json.loads((path.parent / "twin30.json").read_text())
+        extra = {"semilocally-contractible": "twin-cones"}
+        assert twin["changes"] == triple["changes"] | extra
+        assert len(replay(engine, twin)) == 30
+        wide = union | left.keys()
+        near = set(twin["changes"]) | {"countable-dimensional"}
+        assert len(near) == 29
+        for filename, projection, expected in (
+            ("window37.json", union, 2_940_272_640),
+            ("tight38.json", wide, 4_256_366_592),
+            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_665_404_416),
+        ):
+            joint = json.loads((path.parent / "covers" / filename).read_text())
+            axes = joint["axes"]
+            assert len(axes) == len(projection) - 2
+            assert set(axes) | {HFPP, EULER} == projection
+            laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
+            assert set(axes) == laws.keys()
+            assert all(real_content.properties[p].lean_invariant for p in axes)
+            names = [joint["marker"], *joint["suppliers"]]
+            sources = additional_suppliers(engine, names)
+            rows, labels = matrix(engine, laws, marked=True, expanded=True, sources=sources,
+                                  euler=True)
+            # Use the same neutral marker for every output. Count each set of
+            # changes once, then use both independent switches on each set.
+            assert list(labels) == names
+            assert rows[0] == "0" * len(axes) + "1"
+            assert 4 * count_cnf({row[:-1] for row in rows}, 0) == expected
+            if projection == wide:
+                indices = [i for i, p in enumerate(laws) if p in near]
+                restricted = {"".join(row[i] for i in indices) for row in rows}
+                assert 4 * count_cnf(restricted, 0) == 15 * 2**27
+            if filename == "twin40.json":
+                pool = Pool(tuple(laws), rows, marked=True)
+                maxima, _ = pool.maxima(restarts=2, swaps=4)
+                # Independently check each coordinate set with both switches
+                # and a concrete recipe for its marker and every change.
+                tied = [dict(pool.build(ps).certificate(labels, marked=True), euler=True)
+                        for ps in maxima]
+                largest = {frozenset(axes) for axes in replay_many(engine, tied)}
+                assert len(largest) == len(tied) == 136
+                assert seen <= largest
+                assert all(len(ps) == 30 for ps in largest)
+                assert sum("countable-tightness" in ps for ps in largest) == 68
+                assert set.union(set(), *largest) == projection
+        sides = {frozenset(axes) for axes in verified[len(proofs):]}
+        assert len(sides) == 88 and all(len(axes) == 29 for axes in sides)
+        assert len({s - {"weakly-lindelof", "meta-lindelof"} for s in sides}) == 44
+        # Reusing a recipe under another label must recheck its signs.
+        bad = dict(window, changes=window["changes"] | {"alpha-3": line})
+        with pytest.raises(ValueError, match="sign"):
+            list(replay_many(engine, [window, bad]))
 
 
 @pytest.mark.integration

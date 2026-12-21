@@ -1,0 +1,12 @@
+{
+  "marker": "binary-prefix",
+  "changes": {
+    "connected-quasicomponents": "column-limit-grid",
+    "cozero-complemented": "alexandroff-duplicate-cantor",
+    "pseudocompact": "appert-space",
+    "strongly-zero-dimensional": "arcless-frame",
+    "torsion-free-fundamental-group": "pseudocompact-presentation",
+    "torsion-free-homology": "two-pole-antipodal-sign-triples",
+    "trivial-first-homology": "disc-face-space"
+  }
+}

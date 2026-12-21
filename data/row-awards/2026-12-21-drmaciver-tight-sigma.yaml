@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-tight-sigma
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0448-3db51e18e
+head_snapshot: 2026-12-21-0552-fb8646f6f
+delta_bits_mature: 0.002610182941744199
+points: 7
+commit: fb8646f6f
+pr: 1419
+notes: >-
+  David R. MacIver directed the tagged tight Sigma space in #1419, the
+  only change to the global counting inputs in this interval. The cube
+  search in #1416 concerns local projections. #1418 recorded an earlier
+  award, and the negative split in #1421 landed after the measurement.

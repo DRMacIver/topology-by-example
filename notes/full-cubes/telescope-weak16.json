@@ -1,0 +1,20 @@
+{
+  "marker": "closed-infinite-broom",
+  "changes": {
+    "closed-discrete-continuum": "incidence-star-times-interval",
+    "cozero-complemented": "wedge-cylinder",
+    "finitely-generated-homology": "product(pseudocompact-dyadic-telescope,unit-interval)",
+    "has-isolated-point": "closed-extension-descending-comb",
+    "k1-space": "tree-layer-extension-cylinder",
+    "pseudocompact": "chain-hedgehog",
+    "quasi-sober": "binary-prefix",
+    "semilocally-contractible": "pinched-long-strip",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "long-line",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}

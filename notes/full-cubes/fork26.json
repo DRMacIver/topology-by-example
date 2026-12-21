@@ -1,0 +1,30 @@
+{
+  "marker": "closed-infinite-broom",
+  "changes": {
+    "alpha-2": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(saturated-rational-grid)",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "coherent": "rooted-fork",
+    "collectionwise-hausdorff": "khalimsky-line",
+    "compact-open-homeo-group": "sorgenfrey-plane-open-extension",
+    "contains-beta-nat": "open-extension(stone-cech-naturals)",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "descending-comb",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(cantor-set-plus-discrete-power-set-reals)",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "k2-space": "open-extension(appert-space)",
+    "semilocally-contractible": "twin-cones",
+    "semiregular": "five-point-diamond-with-leaf",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "long-line",
+    "weakly-locally-compact": "rigid-real-power",
+    "weakly-locally-simply-connected": "earring-torus",
+    "well-filtered": "private-extension(nat-upper-alexandrov)"
+  },
+  "euler": true
+}

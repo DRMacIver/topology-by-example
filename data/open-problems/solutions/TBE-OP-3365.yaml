@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3365
+resolution: equivalent
+equivalent_to: TBE-OP-0922
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PlaneContinuumEquivalences.cook"
+points: 60
+notes: >-
+  Components of a simple closed curve’s complement are open. A norm bound is equivalent to containment in a compact set in the plane. The span witnesses agree after swapping the curves.

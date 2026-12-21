@@ -1,0 +1,13 @@
+{
+  "marker": "bucket-handle",
+  "changes": {
+    "aleph-space": "double-arrow",
+    "aspherical": "complex-projective-plane",
+    "baire": "arcless-dense-comb",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "has-isolated-point": "appert-space",
+    "perfectly-normal-t1": "product(incidence-chain,real-line)",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle"
+  }
+}

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6082
+resolution: equivalent
+equivalent_to: TBE-OP-6078
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.AbelianProfileFixedPoints.op6082_iff_op6078"
+notes: "Select a nonmetrizable connected component retaining separability status. It admits a fixed-point-free homeomorphism by density of its orbits and commutativity. Adjoin one or two isolated points to choose the fixed-point condition. Existence remains open."
+points: 60

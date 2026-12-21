@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10359
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactRowsBeta.curated100Frontier10359"
+points: 10
+notes: >-
+  In the Stone–Čech compactification of the natural numbers, arrange the principal
+  ultrafilters in rows. Retain only those nonempty open sets containing all but
+  finitely many points of each sufficiently late row, together with the empty set.
+  Compactness survives, and every convergent sequence still converges in the original
+  topology. The principal row tails are dense open sets with empty intersection.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6559
+resolution: equivalent
+equivalent_to: TBE-OP-6548
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PolishTree.op6559"
+points: 60
+notes: >-
+  Place the clopen sheets of a rigid marked tree densely along a totally
+  disconnected closed subspace retaining the required dimension. Clopen
+  partial rigidity fixes the dense sheets, and dense Erdős branches give
+  the fixed-point property at infinity. A self-wedge followed by a wedge
+  with the oscillating fan gives the converse.

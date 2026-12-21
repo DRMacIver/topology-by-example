@@ -1,14 +1,33 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
+There are now [136 choices of 30 coordinates](growth.md#counting-all-maximum-coordinate-sets-in-the-catalogue).
+Each gives **1,073,741,824** distinct assignments. On the 40 properties
+in their union the [joint count](growth.md#two-cones-and-countable-tightness)
+gives **6,665,404,416** distinct profiles. The global maximum over the
+312 properties lies between **30 and 42**. Dimension 30 is optimal
+for the indexed constructions.
+
+The [window cone](../../content/spaces/aronszajn-window-cone/index.md)
+gave the [first full 30-cube](window30.json).
+The [two cones on a disk of approach directions](../../content/spaces/twin-cones/index.md)
+give a [30-cube with countable tightness](twin30.json), keeping
+compact generation, pseudoradiality and semilocal contractibility.
+Adding countable dimension to this list gives a 31-coordinate
+projection with **2,013,265,920** assignments covered, or **15/16**.
+
 The [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
 gives three full 29-cubes, each with **536,870,912** assignments.
 The [first](euler29.json) includes pseudoradiality and $\alpha_3$,
 the [second](euler-forest29.json) includes pseudoradiality and containing
 a copy of $\beta\mathbb N$, and the [third](euler-grown29.json) includes
 $\alpha_3$ and containing that copy. All retain semilocal contractibility.
-Dimension 29 is optimal for the indexed constructions. The global upper
-bound is 47. See [bottom-up growth](growth.md) for both calculations.
+A [fourth](extent29.json) keeps countable extent true, and a
+[fifth](star29.json) varies it independently. On the combined 31 coordinates
+of the last two together with containing a copy of $\beta\mathbb N$,
+the [joint count](growth.md#counting-on-31-coordinates) gives
+**1,501,560,832** distinct assignments.
+This earlier union is contained in the one obtained using the new cone.
 
 The earlier cubes use different coordinates.
 The [27-cube](cube27.json) extends the [26-cube](cube26.json) by the

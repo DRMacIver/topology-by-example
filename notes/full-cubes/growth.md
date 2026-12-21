@@ -1,9 +1,18 @@
 # Bottom-up growth of full cubes
 
-The largest replayed cubes have dimension **29**. The current global
-interval over the 312 properties is **29 through 47**. Three examples
+The [window cone](window30.json) and [two joined cones](twin30.json)
+give examples of full 30-cubes. The maximum for the indexed constructions
+is 30, with [136 choices of coordinates](#counting-all-maximum-coordinate-sets-in-the-catalogue).
+The global interval over the 312 properties is **30 through 42**.
+The [joint count](#two-cones-and-countable-tightness) on the union of
+the 136 sets gives **6,665,404,416** distinct profiles. On a fixed
+31-coordinate projection we cover **15/16** of the assignments.
+
+Earlier 29-dimensional examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
-and [Euler with the cylinder](euler-grown29.json). All three have the
+and [Euler with the cylinder](euler-grown29.json). A
+[fourth cube](extent29.json) keeps countable extent true.
+A [fifth cube](star29.json) varies countable extent. All five have the
 homeomorphism fixed point and compact-open group coordinates.
 The [forest
 cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
@@ -24,11 +33,17 @@ mkdir -p work
 uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catalogue-bound
 uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
 uv run python tools/grow_cubes.py --state work/triples.json --steps 10000 --triple-bound 250000
+uv run python tools/grow_cubes.py --state work/rows.json --steps 10000 \
+    --triple-bound 900000 --bound-rows 32 --defer notes/full-cubes/deferred/alpha.json
+uv run python tools/grow_cubes.py --state work/rows.json --steps 10000 \
+    --triple-bound 900000 --bound-rows 96 --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple-bound 250000 \
     --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
-            euler28 euler-forest28 euler29 euler-forest29 euler-grown29; do
+            euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
+            graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
+            prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -56,8 +71,8 @@ certificates from the original claims independently of this cache.
    summand may supply several changes. Each unchanged coordinate must be
    neutral on every summand. A marked sum needs an admissible neutral marker
    and the changed signs distinguish its connected suppliers from the marker.
-   The compact-open group coordinate uses the same clopen restrictions as
-   the replay checker.
+   Use the same restrictions on clopen subsets for the group coordinates
+   as in the replay checker.
 5. Try the constant patterns, one-bit changes, complements and a reproducible
    random sample. Enumerate the remaining patterns through `--limit` (default
    10). A successful sample in higher dimensions leaves a pending obligation.
@@ -105,13 +120,46 @@ suspended and unvisited ones. A positive or interrupted decision stops
 the tightening. No solver model supplies a candidate cube. The argument
 does not require exhausting the construction catalogue.
 
-At this checkpoint the pair pass gave 556,032 distinct forbidden triples
+The pair pass gave 556,032 distinct forbidden triples
 by propagation. Requiring at least 48 occupied classes was unsatisfiable.
 The result was cross-checked with CaDiCaL on the original clause sets,
 rechecking the learned signed rows and all propagated triples and then
 the occupancy bound. This is a computational upper bound using the
 checked theory. The solver budget can affect the last threshold ruled
-out. With no deferrals the two reported upper bounds are both 47.
+out. This first bound gave 47.
+
+### Testing necessary rows
+
+The same selection must admit every assignment. Even two pairs of
+coordinates with witnesses can force opposite signs of a property
+outside the selection. We can test many such conflicts together.
+Fix several assignments $r$ on the entire vocabulary before testing
+the bound. For each $r$ take a fresh copy of the unconditional theory,
+and for each property $p$ add
+
+$$
+  p\text{ selected} \ \Longrightarrow\ p\text{ has sign }r(p)
+  \text{ in this copy}.
+$$
+
+Any full cube passes. For each $r$, take the profile of a witness
+for the restriction of $r$ to the cube. A property outside the cube
+may have a different sign in every copy. The random choices affect
+the strength of this test alone. A satisfying decision supplies no
+witness and never adds a cube to the search.
+
+With the two constant patterns and 14 reproducible random ones,
+45 occupied classes were impossible. Increasing to 32 patterns ruled
+out 44. With 96 patterns we could rule out 43, giving the upper bound
+**42**. The last two decisions used the theory at commit
+`367fcbcf3`. The optional deferrals affect the order in which the
+construction search encounters gaps. None enter the upper bound.
+
+A separate check with CaDiCaL rechecked the learned rows and all
+556,032 triples against the original clauses, verified the pair
+conflicts in the partition and ruled out 44 with 32 patterns.
+It also ruled out 43 with the 96 patterns.
+The numerical bounds come from external solver decisions.
 
 ## What the finite bounds mean
 
@@ -135,10 +183,10 @@ uses a model to choose a large set of coordinates.
   with full sign closure plus the repeatable product of the discrete naturals
   and the real line. Give a neutral base for free, ignore clopen restrictions
   and include the compact-open coordinate. The optimum of this relaxation is
-  27. A homeomorphism fixed point marker adds at most one. For the separate
+  28 on 12,786 inputs. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 27 on the 9,849 inputs including the telescope.
+  optimum is 28 on 9,932 inputs.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -149,20 +197,23 @@ uses a model to choose a large set of coordinates.
   row must pass the singleton test in this larger pool. Without Euler, add
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
-  face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,021 signatures and 170
-  columns gives 27, to which we add at most two for the switches.
+  face. Outside the sum laws and the marker the whole face must
+  use direct rows. A law usable on just the changed side still requires
+  direct rows on its neutral half. Count the direct inputs with both
+  signs fixed and allow two extra dimensions in this case.
+  Otherwise the singleton test on 8,232 signatures and 173
+  columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
-  The maximum across these cases is 29. Each of the three examples
-  attains this bound.
+  The maximum across these cases is 30. The window cone attains it
+  together with the other summands in the certificate.
 
 Both bounds are specific to their inputs and rules. Adding a theorem,
 a supplier or a new way of combining spaces can change them.
 
 ## Checkpoints over 312 properties
 
-Of 48,516 pairs, 39,862 have witnesses, 8,526 are excluded and 128
-are unresolved. After 10,000 child attempts there are 27 untried prefixes.
+Of 48,516 pairs, 39,865 have witnesses, 8,526 are excluded and 125
+are unresolved after adding the product and sum rules below.
 The coarse bound from the remaining branches is 81 with or without
 deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
 signatures before adding ordinal intervals, then 33,105 signatures with
@@ -170,7 +221,20 @@ the additional spaces, including the tagged chain, and nested extension,
 and 33,117 with the two forest examples. The pseudocompact extension below
 brings this to 33,133, and indexing the restricted sets of signs for
 Euler corrections gives 41,121 signatures. Including the dyadic telescope
-raises the total to 41,155.
+raises the total to 41,155. The graph and transfer rules below give
+41,181 signatures on 228 columns. With the homology of the closed long ray
+the total is 41,190. The product with the binary tree and the presentation
+extension bring it to 41,212. The incidence star and its interval product
+bring it to 41,291. With the window cone there are 41,337 and the two
+D-space faces below bring the count to 41,338. The product rule for
+$\aleph$-spaces and the scatteredness of the incidence chain give 41,339.
+Adding the four group coordinates under the finite clopen hypothesis
+brings the ordinary relaxation to 61,577 signatures on 232 columns.
+The tagged subspace of the $\Sigma$-product gives 61,617 signatures.
+The splitting compactum with negative tests and the three related spaces
+bring this to 61,785. With the two joined cones there are 61,842.
+The punctured product below brings the total to 61,880.
+The maximum there is still 28 before adding the marker.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -254,7 +318,7 @@ A witness for this row would also settle
 by [the implication from $\alpha_3$ to $\alpha_4$](../../content/theorems/alpha-3-implies-alpha-4.md).
 The [optional deferrals](deferred/alpha.json) set aside those two signed
 questions in the working search. The rigorous search retains them as
-unresolved. Both upper bounds remain 47. With the deferrals, the most
+unresolved. Both upper bounds at that stage were 47. With the deferrals, the most
 frequent gap after 10,000 steps was a pseudocompact space with finitely
 generated homology and a fundamental group that is not finitely
 generated (208 branches). Only this assignment was missing on that triple.
@@ -349,6 +413,876 @@ a semiregular, well-filtered, locally connected pseudoradial space failing
 the $k_2$ property. A further question is whether a meta-Lindelöf, weakly
 locally compact example can supply uncountable extent while preserving
 the other signs of the first 29-cube.
+
+### An obstruction to adjoining the H-space coordinate
+
+The first 29-cube cannot extend by this coordinate. Require an isolated
+point, cozero complementation, collectionwise normality, countable
+paracompactness, meta-Lindelöfness and semilocal contractibility.
+The path components are open. The isolated point has compact closure,
+and all continuous real functions are constant on its path component.
+The [homotopy unit criterion](../../content/theorems/isolated-cozero-meta-h-space.md)
+forces the positive sign. The same argument applies under
+[submetacompactness](../../content/theorems/isolated-cozero-submetacompact-h-space.md)
+or [local relative compactness](../../content/theorems/isolated-cozero-locally-relatively-compact-h-space.md)
+in place of the two covering assumptions. These are signed obstructions
+in the theory, independent of the witness catalogue.
+
+### Semiregularity and compact generation
+
+At 20,000 attempts, 462 branches each were waiting on two five-property
+cubes. Each had all 31 other assignments and all its four-property
+projections covered. The missing space had to be locally connected,
+pseudoradial and semiregular, fail compact generation and be well-filtered
+in one case or quasi-sober in the other.
+
+The [complete directed graph on the Fortissimo space](../../content/spaces/fortissimo-graph/index.md)
+does both jobs. A neighbourhood of a vertex contains all incident edges.
+The loops keep the open stars regular open. Every two vertices in an
+open star are joined through an edge. The closed vertex subspace still
+prevents compact generation. Starting with the two completed faces
+gives [one nine-cube](graph-well-filtered9.json) and
+[another](graph-quasi-sober9.json).
+
+~~~sh
+for p in well-filtered quasi-sober; do
+    uv run python tools/grow_cubes.py --steps 100 --within k2-space locally-connected \
+        pseudoradial semiregular "$p"
+    uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+        --require k2-space locally-connected pseudoradial semiregular "$p"
+done
+~~~
+
+In the next search 204 branches lacked a semilocally contractible space
+that was neither pseudoradial nor an H-space. The
+[product rule](../../content/theorems/product-semilocally-contractible.md)
+supplies this sign on the product of a continuum power of the reals and
+the two-sphere. The three signs vary independently by sums. The sum rules
+for $\alpha_{1.5}$, $\alpha_2$ and $\alpha_4$ also give three more full pairs.
+
+Then 235 branches lacked the failure of semilocal contractibility with
+cozero complementation, finitely generated homology, local connectedness
+and $T_D$. The [closed long ray](../../content/spaces/closed-long-ray/index.md)
+has two path components, one of which is the nonisolated last point.
+Recording its [homology](../../content/spaces/closed-long-ray/finitely-generated-homology.md)
+completes all 32 assignments. The resulting five-cube extends to a
+[25-cube](closed-ray25.json).
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require cozero-complemented finitely-generated-homology locally-connected \
+    semilocally-contractible t-d
+~~~
+
+### Extending the completed faces
+
+Adding countable $\pi$-character to the last five-cube left 63 of 64
+assignments covered. The [ray with an interval at its tip](../../content/spaces/long-ray-interval-tip/index.md)
+is $T_D$ because its two Hausdorff pieces are locally closed. It fills
+the last gap and leads to a [26-cube](interval-tip26.json).
+
+On another 192 branches the graph needed to have no isolated points and
+retain the $T_0$ property. Multiply it by the [binary prefix tree](../../content/spaces/binary-prefix/index.md).
+The [product is well-based](../../content/theorems/product-alexandrov-well-based.md),
+and compact generation would pass to the graph. The graph has just
+$\aleph_1$ points, so the product also has density at most $\mathfrak c$.
+This gives a [ten-cube](prefix-graph10.json).
+
+The next 164 branches lacked a strongly zero-dimensional space with trivial
+first homology and torsion in the fundamental group. The
+[extension of the acyclic presentation complex](../../content/spaces/pseudocompact-presentation/index.md)
+has only constant real functions and retains the torsion. This completes
+the three-cube and gives an [eight-cube](presentation8.json).
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require countable-pi-character cozero-complemented finitely-generated-homology \
+    locally-connected semilocally-contractible t-d
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require has-isolated-point k2-space locally-connected pseudoradial t0 semiregular \
+    density-at-most-c --supplier 'product(fortissimo-graph,binary-prefix)'
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require torsion-free-fundamental-group trivial-first-homology strongly-zero-dimensional
+~~~
+
+### A fourth 29-cube with a possible extension
+
+Exchange collectionwise normality, countable paracompactness and
+meta-Lindelöfness in the first Euler cube for collectionwise Hausdorffness,
+countable metacompactness and weak Lindelöfness. Every supplier in the
+[result](extent29.json) has countable extent. One connected space of
+uncountable extent with finite rational homology and all the other sum
+coordinates neutral would give a 30-cube.
+
+Here is a trap in trying to supply it. Take the cone on the closed long
+ray, with the apex at height zero. At height one retain only the interiors
+of the unit intervals, one for each countable ordinal. The midpoints
+at height one form an uncountable closed discrete set. Adjoin to this set
+the points on the long edge at heights $1-1/n$ for $n\ge 2$. The combined
+set is still closed discrete since its potential new limits at height one
+are absent. Yet it cannot be separated by pairwise disjoint open sets.
+For each $n$ a neighbourhood at the long edge contains a final segment
+of the horizontal ray at that height. The countably many starting points
+have a common upper bound. Beyond that bound every neighbourhood of a
+retained midpoint meets one of the chosen neighbourhoods. This rules out
+this example and any extension keeping it as a closed subspace.
+
+### Counting on 31 coordinates
+
+Start with the fourth cube and add countable extent to the search.
+All 435 pairs have witnesses. One missing assignment required finite
+dimension, weak local compactness, Euler characteristic zero and
+uncountable extent. The [incidence star](../../content/spaces/incidence-star/index.md)
+has compact minimal neighbourhoods and a closed discrete set of continuum
+many leaves. It is contractible, so the Euler correction applies. The star
+also gives well-filteredness. To remove isolated points, take its
+[product with the interval](../../content/spaces/incidence-star-times-interval/index.md).
+Exchanging collectionwise Hausdorffness for countable extent now gives
+the [fifth cube](star29.json).
+
+At this stage one four-coordinate test had 15 of 16 assignments. It asked for
+collectionwise Hausdorffness, weak local compactness, vanishing Euler
+characteristic and uncountable extent simultaneously. The star fails
+because the centre and a leaf are closed points with no disjoint
+neighbourhoods. The window cone below fills this gap.
+
+Now also allow a copy of $\beta\mathbb N$. Replay the following union.
+
+```sh
+uv run python tools/full_cubes.py --replay notes/full-cubes/extent29.json \
+    --cover 'open-extension(stone-cech-extension-cylinder)' \
+    'open-extension(tagged-ordinal-forest)' incidence-star-times-interval \
+    radial-interval radial-metric
+```
+
+Each extra supplier reverses one preserved sign. If its sign on an
+ordinary coordinate is unknown or opposite to the neutral sign, require
+the ordinary change there and include its usual supplier as well.
+The cylinder and forest allow a copy of $\beta\mathbb N$ when
+pseudoradiality or $\alpha_3$ fails. The interval product allows
+uncountable extent when collectionwise Hausdorffness fails. The two
+radial examples also allow uncountable extent when weak Lindelöfness
+and weak local compactness both fail and at least one of $\alpha_3$
+and the compact-open group property fails.
+
+For both reversals combine one choice from each list. Count the union
+of the resulting sets of assignments by splitting on the required
+coordinates, counting a row only once however many choices work.
+
+| Contains $\beta\mathbb N$ | Countable extent | Assignments covered |
+| --- | --- | ---: |
+| No | Yes | 536,870,912 |
+| Yes | Yes | 402,653,184 |
+| No | No | 318,767,104 |
+| Yes | No | 243,269,632 |
+
+These four disjoint sets give **1,501,560,832** distinct profiles on the
+projection, leaving **645,922,816** assignments outside this union.
+This is a lower bound on coverage. Fullness on 31 coordinates remains open.
+
+### The 30-cube
+
+The [cone with open windows](../../content/spaces/aronszajn-window-cone/index.md)
+changes the base of the failed long-ray construction. Inside an ordered
+continuum, the complement of the closure of any countable subset is now
+a countable union of open convex sets. Retain uncountably many disjoint
+open intervals at height one. Pick one point from each to obtain a closed
+discrete set. A closed discrete set outside the window cylinders is
+countable, by compactness of the lower bands. Its horizontal projection
+misses every window. The countable cover of the complement of its closure
+allows the two parts of a closed discrete set to be separated. See the
+[separation proof](../../content/spaces/aronszajn-window-cone/collectionwise-hausdorff.md).
+
+The space is contractible, so has Euler characteristic one. Use the
+Euler correction on the sum to obtain the missing zero sign. This fills
+the four-coordinate gap. The same space supplies uncountable extent with
+all other sum coordinates neutral in [the certificate](window30.json).
+The full 30-cube gives $2^{30}=1{,}073{,}741{,}824$ distinct profiles.
+
+To reproduce the growth from the empty cube, start with a fresh checkpoint.
+The first command uses only the list of coordinates from the certificate,
+with no supplied cube as a witness. The second searches the wider sum
+pool starting with the three sum coordinates of the missing face and the
+compact-open group property. The last two commands check the union and
+the alternative 30-cubes.
+
+```sh
+axes=$(uv run python -c 'import json; print(*json.load(open("notes/full-cubes/window30.json"))["changes"])')
+uv run python tools/grow_cubes.py --no-seeds --steps 200 --state work/from-empty.json \
+    --first collectionwise-hausdorff weakly-locally-compact euler-characteristic-zero countable-extent \
+    --within $axes euler-characteristic-zero homeomorphism-fixed-point-property
+uv run python tools/full_cubes.py --grow --expanded --marked --euler \
+    --require countable-extent collectionwise-hausdorff weakly-locally-compact compact-open-homeo-group
+uv run python tools/full_cubes.py --replay notes/full-cubes/window30.json \
+    --cover 'open-extension(stone-cech-extension-cylinder)' 'open-extension(tagged-ordinal-forest)'
+uv run pytest -n 0 tests/test_full_cubes.py -k window_exchanges
+```
+
+The first run validated all 435 pairs and reached dimension 30 in 30
+steps. Every prefix of size at least three had a sum certificate. No
+gaps or untried prefixes remained within those coordinates. Growth in the
+larger pool found another 30-cube using $\alpha_{1.5}$ and
+meta-Lindelöfness. For the mixed catalogue bound, a 10,000-step run
+over all 312 properties reached 30 when the largest seed had size 29.
+
+For 44 distinct choices of coordinates, keep 26 fixed and choose
+the remaining four as follows.
+
+* Choose weak Lindelöfness or meta-Lindelöfness. The long line supplies
+  the change in either case.
+* Choose well-filteredness or quasi-sobriety. The product of the chain
+  with two tops and the interval supplies either change.
+* Choose pseudoradiality together with containing a copy of
+  $\beta\mathbb N$, or either one together with one of
+  $\alpha_1,\alpha_{1.5},\alpha_2,\alpha_3,\alpha_4$.
+  These are eleven choices. The supplier for each change is specified
+  in [the exchange test](../../tests/test_full_cubes.py).
+
+Replay verifies $2\cdot2\cdot11=44$ full cubes. Their counts cannot simply
+be added. On the 31 coordinates of the preceding table, use the corrected
+30-cube and the cylinder or forest as before. The covered profiles are
+all those with no copy of $\beta\mathbb N$ and those with a copy where
+pseudoradiality or $\alpha_3$ fails. This gives
+$7\cdot2^{28}=1{,}879{,}048{,}192$ distinct profiles, leaving
+$2^{28}=268{,}435{,}456$ outside the union. A full cube on exactly these
+coordinates would solve [TBE-OP-11337](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean#L596).
+This observation gives no obstruction to other choices of 31 properties.
+
+### Counting on the union of the 44 coordinate sets
+
+The union has 37 coordinates, including the two independent switches.
+Use the closed square as a neutral marker on the other 35 coordinates.
+The [list of 57 further inputs](covers/window37.json) lets us count
+distinct outputs even when several sums give the same assignment.
+
+For each input let $S$ be the coordinates with a known change and $R$
+all coordinates on which neutrality has not been proved. Thus
+$S\subseteq R$. To realise a set $D$ of changes, we can use this input
+if $R\subseteq D$. For every $i\in D$ require some such input with
+$i\in S$. Choose one for each $i$. Together these summands supply every
+change in $D$ and preserve all signs outside it. In particular an unknown
+sign is harmless only if another summand supplies the required change.
+
+The [replay test](../../tests/test_full_cubes.py) checks the marker,
+admissibility of all inputs, and neutrality of the Euler corrections.
+For each input the counting formula makes an auxiliary variable
+equivalent to $R\subseteq D$. These variables are determined by $D$,
+so the count does not multiply by the number of choices of witnesses.
+There are 735,068,160 sets $D$. The two switches give four profiles
+for each, or 2,940,272,640 in total. This exceeds $2^{31}$ while
+leaving the question of a full 31-cube open.
+
+### Countable tightness
+
+Start with countable tightness and countable $\pi$-character. Adjoining
+the compact-open group property, well-filteredness and the Baire property
+produced a face with 31 of its 32 assignments covered. Every deletion
+already had witnesses. The missing assignment required all five properties
+except countable $\pi$-character, which had to fail.
+
+The [tagged subspace of the $\Sigma$-product](../../content/spaces/tagged-tight-sigma/index.md)
+fills that gap. Countable support lets us choose sequences while any
+countable family of basic open sets still leaves a free coordinate.
+Restricting the number of coordinates in two dense families of cuts
+gives a cover by two zero-dimensional subspaces. One coordinate can
+still vary continuously at a time. Comparison tags encode a well-order,
+and the resulting space is rigid. Use its open extension as the supplier
+for failure of countable $\pi$-character.
+
+Continuing from that face gives a [29-cube](tight29.json). A second
+29-cube replaces compact generation by pseudoradiality. Keep the same
+supplier for the exchanged coordinate and use the open extension of
+the Fortissimo chain in place of that of the long circle for failure
+of countable tightness. Both cubes use $\alpha_4$. The [replay
+test](../../tests/test_full_cubes.py) checks both constructions.
+
+### Compact generation together with pseudoradiality and countable tightness
+
+Trying both exchanged coordinates together exposed a triple with seven
+assignments covered. The missing case was a countably tight compactly
+generated space failing pseudoradiality. On the
+[splitting compactum](../../content/spaces/split-compactum/index.md)
+keep the isolated points and use only
+[negative coordinate tests](../../content/spaces/negative-split/index.md)
+at the remaining points. The first coordinate at which a point fails
+a test gives a way to select countably many witnesses to closure.
+Testing on the original compact Hausdorff space and on convergent
+sequences suffices for compact generation. The isolated points are
+dense but contain all their transfinite limits.
+
+Starting from this triple, the search reached 27. A five-property
+face required the same signs together with local connectedness and
+no isolated points. Putting a [Scott chain above the space](../../content/spaces/negative-split-chain/index.md)
+supplies these signs and the search reached 28. Adjoining the
+compact-open group coordinate exposed a four-property face with
+14 assignments. Both missing assignments needed countable tightness
+and a topological compact-open homeomorphism group. One required
+compact generation and failure of pseudoradiality, the other the
+reverse. Use incidence tags before adjoining the chain, starting with
+the [negative tests](../../content/spaces/tagged-negative-split/index.md)
+and the [real line with a cocountable point](../../content/spaces/tagged-cocountable-point/index.md)
+respectively. At each step all the immediate deletions of the missing
+face already had witnesses.
+
+This gives a [third 29-cube](triple29.json) by keeping both coordinates
+and omitting countable dimension. Trying to restore countable dimension
+leaves 15 of 16 assignments on its union with the initial triple.
+We need a countable-dimensional countably tight compactly generated
+space failing pseudoradiality. Trying semilocal contractibility exposed
+a six-property face with 63 assignments covered. Its missing case needs
+countable tightness, local connectedness, torsion-free homology, weak
+local compactness and weak local simple connectivity together with
+failure of semilocal contractibility.
+
+### Two cones and countable tightness
+
+The [joined cones](../../content/spaces/twin-cones/index.md) fill the last
+gap. Replace each nonzero interior point of a closed disk by a circle
+of directions. Every connected second-countable space mapping to the
+resulting disk and meeting the unsplit centre maps constantly. Indeed
+the image visits only countably many split fibres. Form two cones on
+the disk and identify their base centres. Each sphere map contracts,
+but a contraction of a neighbourhood at the meeting point would have
+to send nearby points through two different tips.
+
+The [new 30-cube](twin30.json) grows from the [third 29-cube](triple29.json)
+by adding semilocal contractibility. Starting instead at countable
+tightness and semilocal contractibility, the six-property face above
+now succeeds. The same 30 coordinates grow from there.
+
+Restore countable dimension. In the sum calculation only one pattern
+on four coordinates remains uncovered. To see this, collect inputs for
+which all the other sum signs are neutral. Changes to countable
+dimension, countable tightness and compact generation are available
+separately. The change to pseudoradiality is available whenever at least
+one of the other three changes is requested. Use the open extension
+of the tagged negative splitting space, the splitting compactum under
+a chain, or the tree layer extension cylinder, respectively. The
+remaining 25 sum signs can change singly while preserving all four,
+and both switches are free. Thus $15\cdot2^{27}=2{,}013{,}265{,}920$
+assignments on these 31 properties have witnesses. The uncovered
+$2^{27}$ share the four signs already missing in the small search.
+
+On the union of the earlier 37 coordinates with countable tightness,
+the [closed square and 62 additional inputs](covers/tight38.json)
+give **4,256,366,592** distinct profiles, up from 3,830,720,000
+before the joined cones. Adding radiality and the strong Choquet
+property gives the union of all 136 maximum coordinate sets. With
+[82 additional inputs beside the square](covers/twin40.json) the same
+calculation gives 1,666,351,104 sets of changes, or **6,665,404,416**
+profiles after restoring both switches. This is a single lower bound.
+The counts on smaller projections may overlap it.
+
+### Starting without a preferred set of coordinates
+
+The search can rediscover dimension 30 with the entire vocabulary in
+its original order. Start with a fresh state file.
+
+~~~sh
+uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --greedy 16 --steps 0
+uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --steps 10000 \
+    --catalogue-bound --euler-maxima
+~~~
+
+After the singleton and pair passes, each greedy walk starts with the
+empty cube in one sum pool. An addition must preserve a neutral witness
+and every previous single change and supply the new change. A walk can
+drop one to four coordinates and grow again. Whenever a walk improves
+the incumbent, replay its prefixes with the usual validator, including
+the two switches where available. The greedy walks reached 30 with $\alpha_4$,
+countable tightness and radiality. The second
+continues the general search with the improved lower bound. The step
+budget counts only trials from that search. Failure to extend a walk
+in any one pool eliminates no branch from it.
+
+### Counting all maximum coordinate sets in the catalogue
+
+Without seeds, reaching 30 requires both switches and 28 columns of
+the Euler-zero relaxation. Otherwise the bounds above give at most 29.
+To enumerate every tie, retain branches whose upper bound equals the
+incumbent. Each branch still grows one column at a time with witnesses
+for the neutral row and every single change in this relaxation. Keep all
+ties at the current best dimension and discard them whenever it increases.
+
+The search finds exactly 136 sets of 28 columns and verifies all of
+them against the original sum pools with both switches restored. The
+[exchange test](../../tests/test_full_cubes.py) independently finds and
+replays the same number with just the 83 inputs above. This exhausts
+the coordinate sets even if the indexed row methods may be mixed freely.
+There can be many choices of witnesses for each.
+
+The 136 sets share 23 coordinates, counting both switches. Each chooses
+one of weak Lindelöfness and meta-Lindelöfness, and one of
+well-filteredness and quasi-sobriety. The remaining five coordinates
+have 34 possibilities. In this table an $\alpha$ property means one of
+$\alpha_1,\alpha_{1.5},\alpha_2,\alpha_3,\alpha_4$.
+
+| Fixed signs to vary | Further choices | Count |
+| --- | --- | ---: |
+| Baire, countable dimension and an $\alpha$ property | Compact generation with one of containing $\beta\mathbb N$, countable tightness, pseudoradiality or radiality | 20 |
+| Baire, countable dimension, countable tightness and an $\alpha$ property | Pseudoradiality or radiality | 10 |
+| Baire, countable tightness, compact generation and pseudoradiality | $\alpha_3$ or $\alpha_4$ | 2 |
+| Countable dimension, compact generation, pseudoradiality and containing $\beta\mathbb N$ | Baire or strongly Choquet | 2 |
+
+### What one more input can do
+
+Keep the columns, transfer rules and old signatures fixed. Suppose we
+add at most one ternary row to each of the two relaxed matrices. One
+new row cannot supply two distinct singleton changes on the same
+projection. Deleting the coordinate it changes therefore leaves all
+the other singleton witnesses in the old matrix. The relaxation gives
+the neutral row for free. In particular, each relaxed dimension can
+grow by at most one. The ordinary case, even with the marker, can then
+reach at most 30. The small direct-only bounds also stay below 31.
+
+For 31 we therefore need the two switches and 29 Euler-zero columns.
+Deleting the change supplied by the new row leaves one of the 136 maxima
+just enumerated. For each of its original 28 changes we need some old
+supplier that is also neutral on the added column. The search retains
+all the old witnesses for each change when applying this test.
+
+Exactly 792 pairs of a maximum and an added column pass. For the new
+singleton change, require the other 28 signs to be neutral, the Euler
+characteristic to vanish and each fixed point sign to be possible.
+The recorded obstructions exclude 776 pairs.
+
+| Added column | Existing column in the obstruction | Pairs |
+| --- | --- | ---: |
+| Connected quasicomponents | Vanishing Euler characteristic | 136 |
+| Open components | Semilocal contractibility | 136 |
+| Open path components | Semilocal contractibility | 136 |
+| Semilocal simple connectivity | Semilocal contractibility | 136 |
+| $k_1$ | $k_2$ | 96 |
+| $k_1$ | Weak local compactness | 40 |
+| Containing $\beta\mathbb N$ | Countable tightness | 68 |
+| Containing $\beta\mathbb N$ | Radiality | 20 |
+| Pseudoradiality | Radiality | 8 |
+
+Eight surviving requests add a copy of $\beta\mathbb N$ in the presence
+of pseudoradiality and $\alpha_3$ or $\alpha_4$. These would solve
+TBE-OP-11337. The other eight need failure of pseudoradiality in a
+countable-dimensional countably tight compactly generated space. Each
+group has the four choices of covering and sobriety coordinates for
+each choice of $\alpha$ property. The Euler-zero report records all
+requests and obstructions under `one_signature`. This argument leaves
+open the effect of a new operator or a single space supplying several
+signatures through existing operators.
+
+### Trying all additions to the witnessed 30-cubes
+
+The `--extend-maxima` pass uses the original construction rules to
+verify the ties with both switches restored. It grows each verified
+parent one axis at a time. From these parents it considers every
+one-property addition in the search vocabulary, including properties
+outside the sum laws. Reaching a child by several deletions counts
+once. In `pending_by_addition` each possible last axis counts separately.
+
+First update the admissible additions using the clauses and forced
+signs on the parent's two constant rows and their single changes.
+For each remaining addition check the new singleton, its pairs and
+its triples. Continue through the usual deletion checks. A common
+missing face suspends all the extensions waiting on it. A later
+obstruction can remove earlier suspensions from the report. The
+global search stack is retained and the new facts enter its checkpoint.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --catalogue-bound --euler-maxima --extend-maxima --triple-bound 1 \
+    --state work/extend.json > work/extensions.json
+~~~
+
+The small conflict budget here enables propagation on witnessed pairs.
+For the stronger global bound use the separate budget and pattern
+count above. At the punctured product checkpoint, the 136 parents gave
+37,760 distinct proposals. The theory excluded 36,568. The other 1,192
+were waiting on 88 faces, ranked by the number of children waiting on
+each. No research deferrals were used. Even excluding every one of
+these children would leave open branches that contain none of the
+136 known 30-cubes.
+
+### A punctured product on the pseudocompact branch
+
+When trying pseudocompactness, 128 parents containing countable
+dimensionality exposed the same four-property face in a walk that
+added the old properties in alphabetical order. Every deletion and
+15 assignments were covered. The missing space had to be
+countable-dimensional, pseudocompact and collectionwise Hausdorff with
+uncountable extent.
+
+Take the [punctured product](../../content/spaces/fort-ultrafilter-plank/index.md)
+of a Fort space with the space of ultrafilters on the naturals.
+The punctured edge is closed and discrete. Off it every sequence has
+a cluster point there, since otherwise its second coordinates would
+converge to the deleted free ultrafilter while avoiding that point.
+This part is dense, giving pseudocompactness. The disjoint columns
+separate the points of the edge and every closed discrete set has
+only finitely many other points.
+
+The resulting [20-cube](plank20.json) also varies weak Lindelöfness
+and countable metacompactness. In the all-additions pass, checking
+triples first exposed a different missing case on all 136 extensions
+by pseudocompactness. It requires vanishing Euler characteristic
+and failure of finite generation of integral homology.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k catalogue_cube_replays
+~~~
+
+### Closed points on the sequential branches
+
+Ten of the parents choose countable dimension, countable tightness,
+radiality and weak Lindelöfness. Radiality and countable tightness
+give sequentiality. Together with $T_0$, countable metacompactness,
+collectionwise Hausdorffness and weak local compactness this gives
+[compact neighbourhood closures](../../content/theorems/sequential-closed-points-compact-closures.md).
+The key is that taking the unique closed specialisation of each point
+is continuous. To check preimages of closed sets it suffices to test
+convergent sequences. The closure of the range together with the
+limit is countably compact, so the closed specialisations of the terms
+have a cluster point there.
+
+Request cozero complementation and an isolated point. With semilocal
+contractibility the path components are open. This forces an
+[H-space structure](../../content/theorems/isolated-retraction-h-space.md),
+eliminating the negative sign. If we additionally require connectedness
+we obtain path connectedness and hence a
+[focal point](../../content/theorems/isolated-retraction-focal.md).
+This conflicts with vanishing Euler characteristic. The same row
+works for path connectedness, σ-connectedness or having a cut point.
+The five exclusions on ten parents give 50 further exclusions in ZFC.
+
+### Filling the first missing triples
+
+The [pseudocompact extension of the dyadic telescope](../../content/spaces/pseudocompact-dyadic-telescope/index.md)
+has vanishing Euler characteristic and infinitely generated integral
+homology. The finer topology used to retract onto the telescope has
+exactly the same singular simplices. This fills the triple on which
+all 136 pseudocompact extensions were waiting. It grows to a
+[12-cube](telescope12.json) including torsion freeness of homology
+and weak local simple connectivity.
+
+The [tagged sum of the rationals and the sequential fan](../../content/spaces/tagged-rational-fan/index.md)
+is rigid. The open summands witness failure of the Baire property
+and of $\alpha_4$. For each of the five diagonal properties it fills
+the negative sign on three triples. The table gives the other two
+signs needed in each case. The growth column is for $\alpha_4$.
+
+| Group condition | Other sign | Witnessed dimension |
+| --- | --- | ---: |
+| Abelian | Failure of Baire | 3 |
+| Countable | Coherent | [17](rigid17.json) |
+| Torsion | Cardinality at most $2^{\mathfrak c}$ | [15](rigid15.json) |
+
+The first line uses eight direct recipes. The others use sums with
+finitely many clopens in each summand. Together the 15 triples were
+the first gaps on 384 proposed extensions.
+
+The [private extension](../../content/operators/private-extension.md)
+of the upper-set naturals is semiregular and
+[Baire](../../content/theorems/private-extension-baire.md).
+It [cannot be a $d$-space](../../content/theorems/private-extension-d-space.md)
+since the original chain has no supremum. It is $T_0$, so both
+quasi-sobriety and well-filteredness fail. This fills the two triples
+blocking 64 proposals. Using the same rules with the private extension
+of the binary tree with a generic tip yields a [27-cube](leaves27.json)
+for either choice of the last property.
+
+Repeating the all-additions pass on these inputs still gives 136
+parents and 37,760 children. There are now 36,618 exclusions and
+1,142 pending children. The 18 filled triples had been the first
+gaps for 584 children. The new list has 96 distinct first gaps.
+For instance, the pseudocompact case has advanced to five properties,
+adding the requirements of $T_0$, trivial first homology and weak
+local simple connectivity to pseudocompactness and failure of finite
+generation. The Euler sign is free on this particular face.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'tagged_fan or private_extension or sequential_retraction'
+~~~
+
+### Correcting individual rows and extending rigid spaces
+
+The Euler correction in
+[the marked sum theorem](../../lean/TopologyByExample/Theorems/MarkedEuler.lean)
+only needs to be neutral outside the set of requested changes.
+If a correction summand might have infinitely many orbits, for example,
+we can still use it in a row that asks for infinitely many orbits.
+The search keeps a separate pool for such rows. A supplier must still
+witness each change, the marker must be neutral on all the selected sum
+coordinates, and the restrictions on clopens still apply. The extra
+coordinates cannot be used as free switches. This worked for six
+triples involving finitely many orbits and vanishing Euler characteristic
+before the following direct witnesses became available.
+
+The [extension by an asymmetric suspension](../../content/operators/circle-extension.md)
+embeds any nonempty rigid space in a rigid space of Euler characteristic
+zero. Apply it to the tagged rational fan and to the large rigid ordered
+tree. This gives the required failures of the diagonal properties and
+of the cardinal bound while the homeomorphism group is countable and
+there are infinitely many orbits. For the abelian group triples, take
+the sum of the rigid cardinal tree with a dense point and either the
+tagged rational fan or the rigid Hilbert cube.
+
+The [direct recipes](rows/extension-triples.json) now cover all eight
+rows of each of the following 18 triples. Each line allows any of the
+five diagonal properties or the indicated alternative.
+
+| Group condition | Second property | Alternative to a diagonal property | Children waiting |
+| --- | --- | --- | ---: |
+| Abelian | Cardinality at most $2^{\mathfrak c}$ | Countable-dimensional | 132 |
+| Countable | Vanishing Euler characteristic | Cardinality at most $2^{\mathfrak c}$ | 112 |
+| Finitely many orbits | Vanishing Euler characteristic | Cardinality at most $2^{\mathfrak c}$ | 116 |
+
+The private extension of the upper-set naturals has a
+[compact-open topological group](../../content/theorems/private-extension-rigid-compact-open.md).
+This gives a [24-cube](leaves24.json) with semiregularity and either
+quasi-sobriety or well-filteredness, clearing two triples for 68
+children. The $T_0$ proof for the pseudocompact telescope gives a
+[12-cube](telescope-t0-12.json) containing the five properties needed
+by the 136 pseudocompact children.
+
+Repeating the all-additions pass clears the first gap for 564 children.
+All 1,142 pending children still need work, now on 92 distinct faces.
+The most frequent missing row asks for a pseudocompact semilocally
+contractible space with trivial first homology and infinitely generated
+integral homology. The restricted catalogue maximum is still 30.
+
+### Local contractions and rigid retractions
+
+The [pointed contraction](../../content/spaces/pseudocompact-dyadic-telescope/semilocally-contractible.md)
+at the foot of the telescope supplies the missing row for the
+pseudocompact branch. The initial half-cylinder has local coordinates
+in which the contraction fixes the south pole. At other points we
+can omit the pole entirely. This lets us hold the added points fixed
+during the homotopy. The completed four-property cube extends to a
+[13-cube](telescope13.json).
+
+Another 60 children needed a semiregular finite-dimensional space
+with no isolated points, semilocally contractible but not cozero
+complemented. The [wedge of the interval and Sierpiński space](../../content/spaces/unit-interval-sierpinski-wedge/semiregular.md)
+is semiregular because the attachment point is nonisolated in the
+interval. Multiplication by an interval removes the isolated point.
+This fills the five-property face and yields a [28-cube](wedge28.json).
+The all-additions pass now has 97 distinct missing faces among the
+same 1,142 children. The pseudocompact branch has split into two
+questions involving quasi-sobriety and well-filteredness respectively.
+
+The unrestricted search also grew from the bottom. At 10,000 steps
+its most frequent gap was the triple of asphericity, local connectedness
+and nontrivial point stabilizers, holding up 52 branches. On attaching
+distinct finite chains to a dense sequence, connected open sets lift
+to connected open sets, and collapsing the chains is a homotopy
+equivalence. The [rigid extension of the figure-eight and projective plane](../../content/spaces/rigid-bouquet-plane/locally-connected.md)
+is locally connected and nonaspherical. Taking its sum with the rigid
+cardinal tree with a dense point supplies the other missing sign.
+The [rigid extension of the countable bouquet](../../content/spaces/rigid-countable-bouquet/index.md)
+instead fails both finite generation of homology and $\alpha_4$.
+The [direct recipes](rows/retractions.json) cover all assignments on
+these three- and four-property faces, and on the triples of vanishing
+Euler characteristic, injective path connectedness and either
+$\alpha_1$ or $\alpha_{1.5}$.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k rigid_retractions
+~~~
+
+### Two spaces with a shared interval
+
+Continue the five-property semiregular face one property at a time.
+The four gaps below had every proper face covered.
+
+| Required witness | Construction | Dimension reached |
+| --- | --- | ---: |
+| Semiregular, incoherent, compact-open group, cardinality at most $2^{\mathfrak c}$ | [Rooted fork](../../content/spaces/rooted-fork/compact-open-homeo-group.md) | [26](fork26.json) |
+| Semiregular Baire $\alpha_1$ space without isolated points, compactly generated but not quasi-sober | Private extension of the upper-set naturals times the interval | [27](private27.json) |
+| Semiregular locally connected radial space of density at most $\mathfrak c$, semilocally contractible but not compactly generated | [Fortissimo space with a shared interval](../../content/spaces/shared-fortissimo-interval/index.md) | [20](shared20.json) |
+| Semiregular $T_0$ space with countable π-character and density at most $\mathfrak c$, cardinality greater than $2^{\mathfrak c}$ | [Ultrafilter space with a shared interval](../../content/spaces/shared-ultrafilter-interval/index.md) | [23](shared23.json) |
+
+In the last two examples the common interval connects the lifted
+basic neighbourhoods. The private intervals detect the exterior of
+each regular open set in the original space. The construction preserves
+a closed copy of the original space. In the ultrafilter case this
+includes a copy of $\beta\mathbb N$, giving a
+[second 23-cube](shared-beta23.json).
+
+A nonempty irreducible closed subset of the pseudocompact telescope
+either contains an isolated point or lies in the original Hausdorff
+space. This proves [quasi-sobriety](../../content/spaces/pseudocompact-dyadic-telescope/quasi-sober.md)
+and hence well-filteredness. The [14-cube](telescope14.json) works
+for either choice of coordinate. In the all-additions pass this
+and the ultrafilter example clear the first gap for 156 children.
+The 1,142 pending extensions now have 98 distinct first gaps.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k shared_intervals
+~~~
+
+### Open sheets and a compact cover of the telescope
+
+On four further faces the compact-open group property and
+semiregularity occur together. Each proper face already had a
+construction. The first three need failure of the Baire property in
+a countable-dimensional space, respectively with countable
+π-character, local connectedness, or radiality and density at most
+$\mathfrak c$. The fourth needs failure of weak local compactness
+with $\alpha_4$, finite dimension and semilocal contractibility.
+
+Give each member of a countable connected base a different finite
+number of [open sheets](../../content/families/connected-sheets/index.md).
+The number determines the open set and forces homeomorphisms to fix
+the original points. The [rational grid](../../content/spaces/sheet-grid/index.md)
+and the [metric hedgehog](../../content/spaces/sheet-hedgehog/index.md)
+give the two failures. Normality also gives the separation needed for
+the next face with collectionwise Hausdorffness. The
+[radial 28-cube](sheets-radial28.json) and the
+[locally connected 28-cube](sheets-local28.json) between them
+cover all four faces.
+
+The [compact cover](../../content/spaces/pseudocompact-dyadic-telescope/sigma-compact.md)
+of the pseudocompact telescope fills two further gaps, each with
+pseudocompactness, torsion-free homology, weak local simple connectivity
+and failure of finite generation of homology. The remaining coordinate
+is [meta-Lindelöfness in dimension 15](telescope-meta15.json)
+or [weak Lindelöfness in dimension 16](telescope-weak16.json).
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k connected_sheets
+~~~
+
+### A consistent obstruction found by growing another family
+
+There is another way to get 44 starting sets of 28 coordinates.
+From the [window exchanges](#the-30-cube) remove countable extent,
+collectionwise Hausdorffness and the choice of covering property.
+Add either normality or weak infinite dimensionality, using the
+window cone to change that sign. Each of these 28-cubes grows to 29
+by adding either meta-Lindelöfness or weak Lindelöfness, with the
+long line changing that sign. The replay test checks all 88 results.
+
+To reach 31 by this route we would need all three of collectionwise
+Hausdorffness, meta-Lindelöfness and weak Lindelöfness. Trying the
+collectionwise Hausdorff coordinate already exposed a missing triple
+with normality and weak local compactness. Two of the available
+coordinates allow a more specific obstruction. Under
+[diamond for stationary systems](../../content/axioms/diamond-for-stationary-systems.md)
+we have the [implication](../../content/theorems/diamond-stat-small-cover-collectionwise-hausdorff.md)
+
+$$
+\begin{aligned}
+&\text{normal, weakly locally compact, meta-Lindelöf, }d(X)\le\mathfrak c\\
+&\qquad\Longrightarrow\text{collectionwise Hausdorff}.
+\end{aligned}
+$$
+
+The point-countable refinement gives a cover of size at most
+$\aleph_1$ whose members have closures meeting the given closed discrete
+set in at most one point. Compact neighbourhoods allow enlargement of
+the points to a discrete family of closed sets of outer character at
+most $\aleph_1$. This works without a Hausdorff hypothesis on the
+ambient space.
+
+The forbidden assignment uses only five signs. Weak infinite
+dimensionality implies normality, so the implication rules out all
+44 of the proposed extensions in the ZFC search. It already prevents
+adding collectionwise Hausdorffness to the 44 sides with
+meta-Lindelöfness. At this checkpoint the unconditional clauses alone
+admit the assignment. The obstruction enters the search only under
+the indicated consistency assumption.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'small_cover_obstruction or window_exchanges'
+~~~
+
+### Two D-space faces
+
+The search found two triples with seven witnessed assignments each.
+For the first it needed a weakly infinite-dimensional D-space that fails
+countable metacompactness. The horizontal layers of the
+[marked Balogh space](../../content/spaces/marked-balogh/weakly-infinite-dimensional.md)
+are discrete, so the countable cover theorem supplies the dimension
+condition. This resolves [TBE-OP-11400](../../data/open-problems/solutions/TBE-OP-11400.yaml).
+The second needed a finite-dimensional D-space that fails
+meta-Lindelöfness. In [Bing's Example G](../../content/spaces/bing-example-g/index.md)
+the principal points form a closed discrete set and all remaining
+points are isolated. The principal points together with the points
+missed by their assigned neighbourhoods give a closed discrete kernel.
+The spike argument from Example H rules out a point-countable refinement
+of the cover separating the principal points.
+
+Both triples now grow to dimension 15 in the ordinary expanded pool.
+The [first certificate](marked15.json) also uses Example G, so the
+two covering properties vary independently there. The
+[second certificate](bing15.json) varies finite dimensionality.
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --require van-douwen-d-space \
+    meta-lindelof weakly-infinite-dimensional countably-metacompact
+uv run python tools/full_cubes.py --grow --expanded --require van-douwen-d-space \
+    meta-lindelof finite-dimensional
+~~~
+
+### Eight choices of a covering or separation property
+
+After 10,000 steps starting without seeds at commit 6c43b231e, 1,110
+branches were waiting on eight triples. Each involved the $\aleph$-space
+and homeomorphism fixed point properties. The third coordinate ranged
+over shrinking, realcompactness, metacompactness, pseudonormality,
+normality, normal Hausdorffness and both conventions for perfect normality.
+
+The [incidence chain](../../content/spaces/incidence-chain/scattered.md)
+is scattered and $T_1$, hence totally disconnected. This allows it to
+change the third coordinate while leaving a nontrivial connected marker
+distinguished. The next eight gaps required an $\aleph$-space without
+isolated points failing the same respective properties. Use the
+[product theorem](../../content/theorems/product-aleph-space.md) with
+the real line. Translation in the real coordinate acts without fixed
+points on every nonempty clopen part of this product.
+
+In the resulting [9-cube](incidence9.json), the double arrow changes
+the $\aleph$-space coordinate, Appert's space supplies isolated points,
+and the bucket handle is the marker. The same recipes work for all eight
+choices. The test below replays both sizes for each choice.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k incidence_faces
+~~~
+
+### Orbits and sizes of homeomorphism groups
+
+The two most frequent missing faces after the small-cover result were
+triples with the $\aleph$-space property and finitely many homeomorphism
+orbits. The third coordinate was $\alpha_1$ or $\alpha_{1.5}$.
+The missing assignment required an $\aleph$-space with infinitely many
+orbits failing the indicated diagonal property.
+
+Use a disjoint sum of spaces with finitely many clopen subsets each.
+This hypothesis is closed under finite sums. On these inputs the
+[orbit law](../../lean/TopologyByExample/Theorems/ProjectionGroups.lean)
+and the [three group laws](../../lean/TopologyByExample/Theorems/ProjectionGroupSizes.lean)
+are conjunctions. They test finitely many orbits, finiteness of the
+homeomorphism group, countability of the group and whether every element
+has finite order. Abelian groups still need the separate test that
+controls permutations of summands. The repeated product used for the
+compact-open law is ineligible here.
+
+For the two triples, start with the circle. The upper-set space of a
+rational affine group changes the
+$\aleph$-space sign, the countable bouquet of circles changes the
+diagonal sign, and the Cayley network for the Boolean sequence group changes the
+orbit sign. Testing the new sums against the 10,000-step checkpoint
+from 47e88bf3f fills 40 previously missing faces on which 301 branches
+were waiting. This count refers to the first outstanding obligation of
+each branch. Further extensions can have additional gaps.
+
+With a different choice of summands each triple grows to a
+[12-cube](orbits12.json). The countable star changes the diagonal
+property, and the same construction works for $\alpha_2,\alpha_3$
+and $\alpha_4$. The test replays all five choices, including the
+independent homeomorphism fixed point coordinate.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k finite_clopen_orbit
+~~~
 
 ## Following the missing faces
 

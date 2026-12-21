@@ -29,6 +29,16 @@ namespace TopologyByExample.IntervalTip
 
 open Space
 
+/-- The ray is closed and the interval is open. Singletons in either
+piece are therefore locally closed in the union. -/
+theorem td : TDSpace Space := by
+  constructor
+  rintro (x | t)
+  · simpa only [image_singleton] using
+      (closed_base.isClosedMap _ (isClosed_singleton (x := x))).isLocallyClosed
+  · simpa only [image_singleton] using (isClosed_singleton (x := t)).isLocallyClosed.image
+      open_tip.isInducing open_tip.isOpen_range.isLocallyClosed
+
 /-- Disjoint closed sets can be separated by pulling back a separation on the ray. -/
 theorem normalSpace : NormalSpace Space where
   normal A B ha hb hd := by

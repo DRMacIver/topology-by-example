@@ -1,0 +1,16 @@
+{
+  "marker": "binary-prefix",
+  "changes": {
+    "abelian-fundamental-group": "five-sheet-presentation",
+    "countable-extent": "incidence-star-times-interval",
+    "cozero-complemented": "long-circle",
+    "finitely-generated-homology": "product(pseudocompact-dyadic-telescope,indiscrete-pair)",
+    "has-isolated-point": "branch-tip-private",
+    "pseudocompact": "closed-half-plane",
+    "torsion-free-homology": "manifold-product-simple-t-two",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "fork-power",
+    "weakly-locally-simply-connected": "closed-long-ray"
+  },
+  "euler": true
+}

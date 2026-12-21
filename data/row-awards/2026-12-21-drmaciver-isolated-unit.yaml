@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-isolated-unit
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0155-e5b863ffa
+head_snapshot: 2026-12-21-0230-fffc5dffc
+delta_bits_mature: 0.00043155709384734564
+points: 1
+commit: fffc5dffc
+pr: 1401
+notes: >-
+  David R. MacIver directed the isolated-point obstructions for H-spaces
+  in #1401. The only other changes between measurements were the earlier
+  award in #1400 and publication of the preceding snapshot. The Fortissimo
+  graph in #1402 landed after the measurement.

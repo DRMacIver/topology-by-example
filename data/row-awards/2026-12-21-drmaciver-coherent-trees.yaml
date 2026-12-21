@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-coherent-trees
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0024-3b446207e
+head_snapshot: 2026-12-21-0115-370a748d9
+delta_bits_mature: 0.00396456617180263
+points: 11
+commit: 370a748d9
+pr: 1395
+notes: >-
+  David R. MacIver directed the coherent ordinal forests and incidence
+  tags in #1395. The other changes in this interval recorded an earlier
+  award in #1394 and published the preceding snapshot. The Scott and
+  Euler constructions in #1396 and #1397 landed after the measurement.
