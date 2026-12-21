@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11696
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LocallyCompactCombWedges.circle"
+points: 20
+notes: >-
+  The wedge of the long circle, the compact comb and the real line is completely
+  normal and path connected. The three summands obstruct first countability, local
+  connectedness and compactness respectively.

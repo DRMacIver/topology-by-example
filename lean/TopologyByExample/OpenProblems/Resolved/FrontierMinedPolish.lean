@@ -1318,6 +1318,12 @@ theorem solution :
   ⟨KinSpace, inferInstance, kinSpace_compact, kinSpace_completelyMetrizable,
     kinSpace_contractible, kinSpace_not_fixedPointProperty, kinSpace_separable⟩
 
+/- Codex (OpenAI's AI model) added the following theorem under the direction of Deklan Webster. -/
+/-- Kinoshita's witness can be taken inside Euclidean three-space. -/
+theorem exists_subspace :
+    ∃ S : Set (ℝ × ℝ × ℝ), CompactSpace S ∧ ContractibleSpace S ∧ ¬FixedPointProperty S :=
+  ⟨kinSet, kinSpace_compact, kinSpace_contractible, kinSpace_not_fixedPointProperty⟩
+
 end
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5386

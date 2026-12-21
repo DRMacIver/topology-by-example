@@ -1,0 +1,29 @@
+problem_id: TBE-OP-11689
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.PerfectlyNormalSequentialSum.op11689"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under diamond, sum a nonseparable compact Suslin interval with
+      Ostaszewski's perfectly normal sequentially compact noncompact space.
+      A σ-compact Ostaszewski summand would be Lindelöf and thus compact.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.PerfectlyNormalSequentialSum.not_op11689"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 30
+    notes: >-
+      Under Martin's axiom at ℵ₁ every perfectly normal sequentially compact
+      space is σ-compact by Weiss's theorem, so a witness cannot exist.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10259
+resolution: equivalent
+equivalent_to: TBE-OP-9191
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialDiscretenessQuotient.op10259
+points: 10
+notes: >-
+  The Kolmogorov quotient preserves perfect normality and failure of zero dimensionality, and a section lifts any injective convergent sequence. In the resulting T₁ space the absence of such sequences gives sequential discreteness. Conversely sequential discreteness excludes injective convergent sequences. Existence remains open.

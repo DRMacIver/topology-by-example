@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11707
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalLongWedges.character"
+points: 20
+notes: >-
+  Wedge the closed long ray, the Sierpiński square and the real line. The ray fails
+  path connectedness and first countability. The square is normal but not regular, and
+  the real line fails countable compactness.

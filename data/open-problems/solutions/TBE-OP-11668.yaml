@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11668
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SineNetworkWedges.op11668"
+points: 20
+notes: >-
+  The sine continuum network is a connected and locally connected separable σ-compact
+  metric space with only constant paths. Wedge it with the Sierpiński space. The latter is normal and
+  nonregular, and the resulting space is still not path connected.

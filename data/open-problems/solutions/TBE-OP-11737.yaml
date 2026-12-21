@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11737
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CWPerfectEulerZero.op11737"
+points: 60
+notes: >-
+  Wedge the simply connected four-square suspension wedge with the acyclic
+  wedge of two binary icosahedral complexes. The Euler characteristic stays
+  zero and the fixed-point property passes to the wedge. First homology
+  vanishes by Mayer–Vietoris, while the second summand is a retract with
+  infinite fundamental group.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11712
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PathConnectedNormalWedge.wedge"
+points: 10
+notes: >-
+  Wedge the long circle, the long ray, the cone on the lexicographic square and the
+  line. The circle fails first countability and local path connectedness, the long ray
+  fails σ-compactness, the cone fails complete normality and the line fails sequential
+  compactness.

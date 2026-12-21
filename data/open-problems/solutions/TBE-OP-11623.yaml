@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11623
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableTorusProducts.op11623
+notes: >-
+  The countable torus times the two-sphere contains a closed Hilbert cube and
+  is strongly locally homogeneous. The sphere factor rules out contractibility
+  and H-space structures, so there is no compatible group law.

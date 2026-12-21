@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11638
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CWEulerGroupAttachments.op11638"
+points: 60
+notes: >-
+  Wedge the real projective plane with the simply connected four-square
+  suspension wedge. The sum has Euler characteristic zero and the
+  fixed-point property. The open cover by enlarged summands shows that
+  the fundamental group injects into that of the projective plane,
+  while the retraction preserves nonzero first homology.
