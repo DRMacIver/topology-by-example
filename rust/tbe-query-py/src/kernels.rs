@@ -816,10 +816,10 @@ impl PySink {
     }
 }
 
-fn yaml_node_interned<'py>(
+fn yaml_node_interned<'a, 'py>(
     py: Python<'py>,
-    node: &tbe_kernels::yamlsubset::Node,
-    keys: &mut rustc_hash::FxHashMap<String, Py<pyo3::types::PyString>>,
+    node: &'a tbe_kernels::yamlsubset::Node,
+    keys: &mut rustc_hash::FxHashMap<&'a str, Py<pyo3::types::PyString>>,
     is_key: bool,
 ) -> PyResult<Bound<'py, PyAny>> {
     use tbe_kernels::yamlsubset::Node;
@@ -833,19 +833,23 @@ fn yaml_node_interned<'py>(
         }
         Node::Float(f) => f.into_pyobject(py)?.into_any(),
         Node::Str(s) => {
-            if (is_key && s.len() <= 48) || (s.len() <= 32 && s.is_ascii()) {
-                if let Some(cached) = keys.get(s.as_str()) {
+            let slice = s.as_str();
+            if (is_key && slice.len() <= 48) || (slice.len() <= 32 && slice.is_ascii()) {
+                if let Some(cached) = keys.get(slice) {
                     return Ok(cached.bind(py).clone().into_any());
                 }
                 if is_key || keys.len() < 8192 {
-                    let ps = pyo3::types::PyString::intern(py, s);
-                    keys.insert(s.clone(), ps.clone().unbind());
+                    let ps = pyo3::types::PyString::intern(py, slice);
+                    keys.insert(slice, ps.clone().unbind());
                     return Ok(ps.into_any());
                 }
             }
-            pyo3::types::PyString::new(py, s).into_any()
+            pyo3::types::PyString::new(py, slice).into_any()
         }
         Node::Seq(items) => {
+            if items.is_empty() {
+                return Ok(pyo3::types::PyList::empty(py).into_any());
+            }
             let mut vals = Vec::with_capacity(items.len());
             for item in items {
                 vals.push(yaml_node_interned(py, item, keys, false)?);
@@ -896,11 +900,14 @@ fn build_front_matter_dict<'py>(
 ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     let out = pyo3::types::PyDict::new(py);
     let empty_body = pyo3::types::PyString::intern(py, "\n");
+    let blank_body = pyo3::types::PyString::intern(py, "");
     let mut keys = rustc_hash::FxHashMap::default();
     for (path, node, body) in files {
         let py_node = yaml_node_interned(py, node, &mut keys, false)?;
         let py_body = if body == "\n" {
             empty_body.clone()
+        } else if body.is_empty() {
+            blank_body.clone()
         } else {
             pyo3::types::PyString::new(py, body)
         };
@@ -2325,21 +2332,21 @@ pub fn read_yaml_dir<'py>(
         .map_err(PyValueError::new_err)?;
     let mut out = Vec::with_capacity(entries.len());
     let mut keys = rustc_hash::FxHashMap::default();
-    for e in entries {
+    for e in &entries {
         let hash_py = PyBytes::new(py, &e.hash);
         let obj: Py<PyAny> = match &e.node {
             Some(n) => yaml_node_interned(py, n, &mut keys, false)?.unbind(),
             None => py.None(),
         };
         let tup = (
-            e.name,
+            e.name.as_str(),
             e.mtime_ns,
             e.size,
             hash_py,
             e.closes,
             e.cached,
             obj,
-            e.raw_text,
+            e.raw_text.as_deref(),
         );
         out.push(tup.into_pyobject(py)?.into_any().unbind());
     }
@@ -2576,7 +2583,7 @@ pub fn load_solutions_dir<'py>(
         pystr
     };
 
-    for (e, parsed) in processed {
+    for (e, parsed) in &processed {
         let hash_py = PyBytes::new(py, &e.hash);
         let (recs_py, fallback_py): (Py<PyAny>, Py<PyAny>) = if e.cached {
             (py.None(), py.None())
@@ -2612,7 +2619,7 @@ pub fn load_solutions_dir<'py>(
             (py.None(), fb)
         };
         let tup = (
-            e.name,
+            e.name.as_str(),
             e.mtime_ns,
             e.size,
             hash_py,
@@ -2620,7 +2627,7 @@ pub fn load_solutions_dir<'py>(
             e.cached,
             recs_py,
             fallback_py,
-            e.raw_text,
+            e.raw_text.as_deref(),
         );
         out.push(tup.into_pyobject(py)?.into_any().unbind());
     }

@@ -462,11 +462,19 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
     held = site.__dict__.get("_view_conditions")
     if held is None:
         held = site.__dict__["_view_conditions"] = {}
+    cell = site.cell[(sid, pid)]
+    drafts = bool(site.drafts)
     out = []
-    for key, make in _conditions(site, site.cell[(sid, pid)], root, bool(site.drafts)):
+    for subj, cid in site.step_conditions(cell):
+        how = ("proved directly" if site.condition_recorded(subj, cid)
+               else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
+        status = site.condition_status(subj, cid) if drafts else "lean"
+        key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
         item = held.get(key)
         if item is None:
-            item = held[key] = make()
+            who = "this space" if subj == sid else site.arg_subject_link(subj, root)
+            item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
+                                f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
         out.append(item)
     return "".join(out)
 
@@ -480,6 +488,11 @@ class _CellHost:
 
     def supply(self, kind: int, a: str, b: str, flag: bool, root: str) -> str:
         return str(_SLOTS[kind](self.site, a, b, flag, root))
+
+    def supply_batch(self, items: list[tuple[int, str, str, bool]], root: str) -> list[str]:
+        site = self.site
+        slots = _SLOTS
+        return [str(slots[kind](site, a, b, flag, root)) for kind, a, b, flag in items]
 
     def reason(self, sid: str, pid: str) -> tuple[str, str]:
         """Why a derived value holds: inside a sentence, and with a capital."""

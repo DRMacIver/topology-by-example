@@ -198,14 +198,20 @@ impl PyCellTable {
         let host = self.host.bind(py);
         let supply_attr = intern!(py, "supply");
         let reason_attr = intern!(py, "reason");
-        let mut slots = Vec::new();
-        let mut reasons: Vec<(u32, cells::ReasonSupply)> = Vec::new();
-        // (the reasons this call has asked for, by what names them for other spaces)
-        let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
-        let mut lexicon = self.lexicon.lock().unwrap();
+        let mut slot_reqs: Vec<cells::Slot> = Vec::new();
+        let mut reason_cells: Vec<u32> = Vec::new();
         for m in missing {
             match m {
-                Missing::Slot(slot) => {
+                Missing::Slot(slot) => slot_reqs.push(slot),
+                Missing::Reason(cell) => reason_cells.push(cell),
+            }
+        }
+
+        let mut slots = Vec::with_capacity(slot_reqs.len());
+        if slot_reqs.len() >= 16 && host.hasattr(intern!(py, "supply_batch"))? {
+            let args: Vec<(u8, &str, &str, bool)> = slot_reqs
+                .iter()
+                .map(|slot| {
                     let (a, b) = (slot.a() as usize, slot.b());
                     let (first, second, flag): (&str, &str, bool) = match slot.kind() {
                         cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
@@ -214,45 +220,65 @@ impl PyCellTable {
                         cells::STEP_HEAD => (&self.theorems[a], "", false),
                         _ => (&self.properties[a], "", b != 0),
                     };
-                    let s = host.call_method1(
-                        supply_attr,
-                        (slot.kind(), first, second, flag, root),
-                    )?;
-                    slots.push((slot, text(&s)?.to_owned()));
-                }
-                Missing::Reason(cell) => {
-                    let (s, p) = self.table.cell_of(cell);
-                    let c = self.table.cells[cell as usize];
-                    if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
-                        return Err(PyKeyError::new_err(format!(
-                            "no derived value of {} for {}",
-                            self.properties[p as usize], self.spaces[s as usize]
-                        )));
-                    }
-                    let key = self.table.reason_key(cell);
-                    if let Some(key) = &key {
-                        if let Some(&k) = asked.get(key) {
-                            reasons.push((cell, cells::ReasonSupply::Alias(k)));
-                            continue;
-                        }
-                        if let Some(n) = self.table.known_reason(key) {
-                            reasons.push((cell, cells::ReasonSupply::Known(n)));
-                            continue;
-                        }
-                        asked.insert(key.clone(), reasons.len());
-                    }
-                    let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
-                        Some(words) => words,
-                        None => host
-                            .call_method1(
-                                reason_attr,
-                                (&self.spaces[s as usize], &self.properties[p as usize]),
-                            )?
-                            .extract()?,
-                    };
-                    reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
-                }
+                    (slot.kind(), first, second, flag)
+                })
+                .collect();
+            let batch_out: Vec<String> = host
+                .call_method1(intern!(py, "supply_batch"), (args, root))?
+                .extract()?;
+            for (slot, s) in slot_reqs.into_iter().zip(batch_out) {
+                slots.push((slot, s));
             }
+        } else {
+            for slot in slot_reqs {
+                let (a, b) = (slot.a() as usize, slot.b());
+                let (first, second, flag): (&str, &str, bool) = match slot.kind() {
+                    cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
+                    | cells::ARG_LINK => (&self.spaces[a], "", false),
+                    cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                    cells::STEP_HEAD => (&self.theorems[a], "", false),
+                    _ => (&self.properties[a], "", b != 0),
+                };
+                let s = host.call_method1(supply_attr, (slot.kind(), first, second, flag, root))?;
+                slots.push((slot, text(&s)?.to_owned()));
+            }
+        }
+
+        let mut reasons: Vec<(u32, cells::ReasonSupply)> = Vec::with_capacity(reason_cells.len());
+        // (the reasons this call has asked for, by what names them for other spaces)
+        let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+        let mut lexicon = self.lexicon.lock().unwrap();
+        for cell in reason_cells {
+            let (s, p) = self.table.cell_of(cell);
+            let c = self.table.cells[cell as usize];
+            if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                return Err(PyKeyError::new_err(format!(
+                    "no derived value of {} for {}",
+                    self.properties[p as usize], self.spaces[s as usize]
+                )));
+            }
+            let key = self.table.reason_key(cell);
+            if let Some(key) = &key {
+                if let Some(&k) = asked.get(key) {
+                    reasons.push((cell, cells::ReasonSupply::Alias(k)));
+                    continue;
+                }
+                if let Some(n) = self.table.known_reason(key) {
+                    reasons.push((cell, cells::ReasonSupply::Known(n)));
+                    continue;
+                }
+                asked.insert(key.clone(), reasons.len());
+            }
+            let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
+                Some(words) => words,
+                None => host
+                    .call_method1(
+                        reason_attr,
+                        (&self.spaces[s as usize], &self.properties[p as usize]),
+                    )?
+                    .extract()?,
+            };
+            reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
         }
         drop(lexicon);
         self.table.supply_with_aliases(slots, reasons);

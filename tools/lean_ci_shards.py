@@ -65,9 +65,20 @@ _NATIVE_PACK_WAVE = getattr(_NATIVE_QUERY, "pack_ci_wave", None)
 _NATIVE_TOPO_ORDER = getattr(_NATIVE_QUERY, "topo_order_ci", None)
 _NATIVE_WAVE_RECORDS = getattr(_NATIVE_QUERY, "wave_records_ci", None)
 _NATIVE_STAT_FP = getattr(_NATIVE_QUERY, "stat_fingerprint", None)
-_GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = {}
-_GRAPH_INDEX_CACHE: dict[int, tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]] = {}
-_TOPO_CACHE: dict[tuple[int, int], list[str]] = {}
+_SHARED_STATE = sys.modules.get("_tbx_lean_ci_shards_state")
+if _SHARED_STATE is None:
+    import types as _types
+
+    _SHARED_STATE = _types.ModuleType("_tbx_lean_ci_shards_state")
+    _SHARED_STATE.graph_cache = {}
+    _SHARED_STATE.graph_index_cache = {}
+    _SHARED_STATE.topo_cache = {}
+    _SHARED_STATE.file_scans = {}
+    sys.modules["_tbx_lean_ci_shards_state"] = _SHARED_STATE
+
+_GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = _SHARED_STATE.graph_cache
+_GRAPH_INDEX_CACHE: dict[int, tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]] = _SHARED_STATE.graph_index_cache
+_TOPO_CACHE: dict[tuple[int, int], list[str]] = _SHARED_STATE.topo_cache
 
 IMPORT_LINE_RE = re.compile(
     rb"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)"
@@ -245,7 +256,7 @@ def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
 
 #: path -> (its modification time and size, its imports, its line count): a file read once is
 #: not read again by a later plan of the same process while it is unchanged
-_FILE_SCANS: dict[str, tuple[tuple[int, int], frozenset[str], int]] = {}
+_FILE_SCANS: dict[str, tuple[tuple[int, int], frozenset[str], int]] = _SHARED_STATE.file_scans
 
 
 def _file_imports_and_lines(p: Path) -> tuple[frozenset[str], int]:

@@ -8063,7 +8063,12 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                             + "\n  ".join(site.exclusions.lines()))
         if jobs is None:
-            jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
+            if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES:
+                jobs = parallel.default_jobs()
+                if not os.environ.get(parallel.JOBS_ENV, "").strip() and len(site.python_page_specs()) <= 1500:
+                    jobs = min(jobs, 2)
+            else:
+                jobs = 1
     except BaseException:
         gc.unfreeze()
         raise
@@ -8074,8 +8079,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         site.prepare_output(scan_resources)
         # Compact duplicate links in Rust before IPC/check_output: mode 2 (per-dir + self-link
         # verification) for non-cached full builds, mode 1 (per-page dedup) for incremental cache.
-        if jobs != 1:
-            site._compact_links_mode = 1 if use_cache else 2
+        site._compact_links_mode = 1 if use_cache else 2
         if jobs != 1 and parallel.start_method() == "fork":
             # Warm read-only caches once before forking so every rendering worker shares them via
             # copy-on-write instead of rebuilding Lean decl hrefs, near-space rows, implications,

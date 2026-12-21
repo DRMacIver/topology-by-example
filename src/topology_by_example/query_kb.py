@@ -387,9 +387,10 @@ def _catalogue_bodies(meta_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
             if i > ln and line.startswith(("def ", "theorem ", "/--", "end ", "section ", "noncomputable def ")):
                 break
             out_lines.append(line)
-        m_body = re.search(r":=\s*(.*)", "\n".join(out_lines), re.S)
-        if m_body:
-            bodies[qid] = " ".join(m_body.group(1).split())
+        joined = "\n".join(out_lines)
+        pos = joined.find(":=")
+        if pos >= 0:
+            bodies[qid] = " ".join(joined[pos + 2:].split())
     return bodies
 
 
@@ -861,24 +862,44 @@ class _DeclSignatures:
 
 def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     """The reference for ``LeanIndex.resolve``: the modules a Lean expression needs."""
+    plain_memo: dict[str, list[str]] = {}
+    extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+    tbe_findall = _TBE_REF_RE.findall
+    dotted_findall = _DOTTED_REF_RE.findall
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+        if not extra:
+            hit = plain_memo.get(text)
+            if hit is not None:
+                return hit
+        else:
+            key = (text, extra)
+            hit = extra_memo.get(key)
+            if hit is not None:
+                return hit
         selected: set[str] = {m for m in extra if m}
         if text:
-            for ref in _TBE_REF_RE.findall(text):
-                parts = ref.split(".")
-                for k in range(len(parts), 1, -1):
-                    pref = ".".join(parts[:k])
-                    if pref in decl_to_mods:
-                        selected.update(decl_to_mods[pref])
-                        break
-            for ref in _DOTTED_REF_RE.findall(text):
-                if ref in decl_to_mods:
-                    selected.update(decl_to_mods[ref])
+            if "TopologyByExample." in text:
+                for ref in tbe_findall(text):
+                    parts = ref.split(".")
+                    for k in range(len(parts), 1, -1):
+                        pref = ".".join(parts[:k])
+                        if pref in decl_to_mods:
+                            selected.update(decl_to_mods[pref])
+                            break
+            if "." in text:
+                for ref in dotted_findall(text):
+                    if ref in decl_to_mods:
+                        selected.update(decl_to_mods[ref])
         for mod in list(selected):
             if mod in space_ext:
                 selected.update(space_ext[mod])
-        return sorted(selected)
+        out = sorted(selected)
+        if not extra:
+            plain_memo[text] = out
+        else:
+            extra_memo[(text, extra)] = out
+        return out
 
     return resolve
 

@@ -159,12 +159,38 @@ impl PyTheoryTable {
     /// The ids of the theorems of a set of bits (``RowResult.theorem_bits``), sorted; a theorem
     /// whose id is empty is left out.
     fn theorem_ids<'py>(&self, py: Python<'py>, bits: &[u8]) -> PyResult<Vec<Bound<'py, PyString>>> {
-        if bits.len() != self.inner.tids.len().div_ceil(8) {
+        let n_tids = self.inner.tids.len();
+        if bits.len() != n_tids.div_ceil(8) {
             return Err(PyValueError::new_err("the bits are not of this table's theorems"));
         }
-        let mut tids: Vec<usize> = (0..self.inner.tids.len())
-            .filter(|&t| bits[t / 8] >> (t % 8) & 1 != 0 && !self.inner.tids[t].is_empty())
-            .collect();
+        let mut tids: Vec<usize> = Vec::new();
+        let mut base = 0usize;
+        let chunks = bits.chunks_exact(8);
+        let rem = chunks.remainder();
+        for chunk in chunks {
+            let mut w = u64::from_le_bytes(chunk.try_into().unwrap());
+            while w != 0 {
+                let bit = w.trailing_zeros() as usize;
+                let t = base + bit;
+                if t < n_tids && !self.inner.tids[t].is_empty() {
+                    tids.push(t);
+                }
+                w &= w - 1;
+            }
+            base += 64;
+        }
+        for &byte in rem {
+            let mut b = byte;
+            while b != 0 {
+                let bit = b.trailing_zeros() as usize;
+                let t = base + bit;
+                if t < n_tids && !self.inner.tids[t].is_empty() {
+                    tids.push(t);
+                }
+                b &= b - 1;
+            }
+            base += 8;
+        }
         tids.sort_by(|&a, &b| self.inner.tids[a].cmp(&self.inner.tids[b]));
         Ok(tids.into_iter().map(|t| self.names.tids[t].bind(py).clone()).collect())
     }

@@ -199,8 +199,37 @@ pub fn compute_facts<'py>(
     let listed_facts = PyDict::new(py);
     let shown = pyo3::types::PySet::empty(py)?;
     let listed_keys = pyo3::types::PySet::empty(py)?;
-    for sid in spaces.iter() {
-        listed_facts.set_item(&sid, PyList::empty(py))?;
+    let n_spaces = spaces.len();
+    let mut listed_by_ptr: rustc_hash::FxHashMap<usize, Bound<'py, PyList>> =
+        rustc_hash::FxHashMap::with_capacity_and_hasher(n_spaces, Default::default());
+    let mut space_idx_by_ptr: rustc_hash::FxHashMap<usize, usize> =
+        rustc_hash::FxHashMap::with_capacity_and_hasher(n_spaces, Default::default());
+    let mut space_idx_by_str: rustc_hash::FxHashMap<String, usize> =
+        rustc_hash::FxHashMap::with_capacity_and_hasher(n_spaces, Default::default());
+    for (idx, sid) in spaces.iter().enumerate() {
+        let lst = PyList::empty(py);
+        listed_facts.set_item(&sid, &lst)?;
+        listed_by_ptr.insert(sid.as_ptr() as usize, lst);
+        space_idx_by_ptr.insert(sid.as_ptr() as usize, idx);
+        if let Ok(s) = sid.cast::<PyString>() {
+            if let Ok(st) = s.to_str() {
+                space_idx_by_str.insert(st.to_owned(), idx);
+            }
+        }
+    }
+
+    let n_sec = secondary.len();
+    let mut sec_ptrs: rustc_hash::FxHashSet<usize> =
+        rustc_hash::FxHashSet::with_capacity_and_hasher(n_sec, Default::default());
+    let mut sec_strs: rustc_hash::FxHashSet<String> =
+        rustc_hash::FxHashSet::with_capacity_and_hasher(n_sec, Default::default());
+    for p in secondary.iter() {
+        sec_ptrs.insert(p.as_ptr() as usize);
+        if let Ok(s) = p.cast::<PyString>() {
+            if let Ok(st) = s.to_str() {
+                sec_strs.insert(st.to_owned());
+            }
+        }
     }
 
     let mut todo: Vec<Bound<'py, PyAny>> = Vec::with_capacity(cells.len() + fact_cells.len() / 8);
@@ -210,10 +239,10 @@ pub fn compute_facts<'py>(
 
     for x in fact_cells.iter() {
         let val = x.getattr(value_attr)?;
-        let is_listed = if val.is(s_true) || val.is(s_ind) {
-            true
-        } else if val.is(s_unk) {
+        let is_listed = if val.is(s_unk) {
             x.getattr(rec_unk_attr)?.is_truthy()? && !x.getattr(problem_attr)?.is_none()
+        } else if val.is(s_true) || val.is(s_ind) {
+            true
         } else if val.is(s_false) {
             let d = x.getattr(derivation_attr)?;
             !d.is_none() && d.getattr(theorem_attr)?.is_none()
@@ -233,7 +262,9 @@ pub fn compute_facts<'py>(
         if is_listed {
             let sid = x.getattr(space_attr)?;
             let pid = x.getattr(prop_attr)?;
-            if let Some(lst) = listed_facts.get_item(&sid)? {
+            if let Some(lst) = listed_by_ptr.get(&(sid.as_ptr() as usize)) {
+                lst.append(&x)?;
+            } else if let Some(lst) = listed_facts.get_item(&sid)? {
                 lst.cast_into::<PyList>()?.append(&x)?;
             }
             let key = PyTuple::new(py, [&sid, &pid])?;
@@ -259,7 +290,15 @@ pub fn compute_facts<'py>(
         }
         for premise in d.getattr(premises_attr)?.try_iter()? {
             let premise = premise?.cast_into::<PyTuple>()?;
-            if !secondary.contains(premise.get_item(1)?)? {
+            let p_obj = premise.get_item(1)?;
+            let is_sec = if sec_ptrs.contains(&(p_obj.as_ptr() as usize)) {
+                true
+            } else if let Ok(ps) = p_obj.cast::<PyString>() {
+                ps.to_str().is_ok_and(|s| sec_strs.contains(s))
+            } else {
+                secondary.contains(&p_obj)?
+            };
+            if !is_sec {
                 continue;
             }
             let key = premise.get_slice(0, 2);
@@ -275,6 +314,7 @@ pub fn compute_facts<'py>(
     let more = PyDict::new(py);
     let rest = PyDict::new(py);
     let mut has_more = false;
+    let mut more_sids: Vec<Bound<'py, PyAny>> = Vec::new();
     for key in shown.iter() {
         if !listed_keys.contains(&key)? {
             let tup = key.cast_into::<PyTuple>()?;
@@ -287,6 +327,7 @@ pub fn compute_facts<'py>(
                     set.add(&pid)?;
                     more.set_item(&sid, set)?;
                     rest.set_item(&sid, PyList::empty(py))?;
+                    more_sids.push(sid);
                     has_more = true;
                 }
             }
@@ -294,12 +335,63 @@ pub fn compute_facts<'py>(
     }
 
     if has_more {
-        for x in fact_cells.iter() {
-            let sid = x.getattr(space_attr)?;
-            if let Some(pids) = more.get_item(&sid)? {
-                if pids.cast_into::<pyo3::types::PySet>()?.contains(x.getattr(prop_attr)?)? {
-                    if let Some(lst) = rest.get_item(&sid)? {
-                        lst.cast_into::<PyList>()?.append(&x)?;
+        // Fast path: `all_facts(c)` lays out `fact_cells` as `n_spaces` contiguous blocks of
+        // `n_sec` cells in `spaces` order. Verify each needed space's block boundaries; fall back
+        // to scanning all `fact_cells` if the layout differs.
+        let mut fast_ok = n_sec > 0 && fact_cells.len() == n_spaces * n_sec;
+        if fast_ok {
+            for sid in &more_sids {
+                let s_idx = space_idx_by_ptr.get(&(sid.as_ptr() as usize)).copied().or_else(|| {
+                    sid.cast::<PyString>()
+                        .ok()
+                        .and_then(|s| s.to_str().ok())
+                        .and_then(|st| space_idx_by_str.get(st).copied())
+                });
+                let Some(s_idx) = s_idx else {
+                    fast_ok = false;
+                    break;
+                };
+                let start = s_idx * n_sec;
+                let end = start + n_sec;
+                let first_s = fact_cells.get_item(start)?.getattr(space_attr)?;
+                let last_s = fact_cells.get_item(end - 1)?.getattr(space_attr)?;
+                if !first_s.eq(sid)? || !last_s.eq(sid)? {
+                    fast_ok = false;
+                    break;
+                }
+                let pids = more.get_item(sid)?.unwrap().cast_into::<pyo3::types::PySet>()?;
+                let lst = rest.get_item(sid)?.unwrap().cast_into::<PyList>()?;
+                let mut found_in_block = 0usize;
+                let want = pids.len();
+                for i in start..end {
+                    let x = fact_cells.get_item(i)?;
+                    let x_sid = x.getattr(space_attr)?;
+                    if !x_sid.is(sid) && !x_sid.eq(sid)? {
+                        fast_ok = false;
+                        break;
+                    }
+                    if pids.contains(x.getattr(prop_attr)?)? {
+                        lst.append(&x)?;
+                        found_in_block += 1;
+                    }
+                }
+                if !fast_ok || found_in_block != want {
+                    fast_ok = false;
+                    break;
+                }
+            }
+        }
+        if !fast_ok {
+            for sid in &more_sids {
+                rest.set_item(sid, PyList::empty(py))?;
+            }
+            for x in fact_cells.iter() {
+                let sid = x.getattr(space_attr)?;
+                if let Some(pids) = more.get_item(&sid)? {
+                    if pids.cast_into::<pyo3::types::PySet>()?.contains(x.getattr(prop_attr)?)? {
+                        if let Some(lst) = rest.get_item(&sid)? {
+                            lst.cast_into::<PyList>()?.append(&x)?;
+                        }
                     }
                 }
             }
