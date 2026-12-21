@@ -565,21 +565,36 @@ def test_window_exchanges(real_content):
         verified = list(replay_many(engine, proofs + extensions))
         seen = {frozenset(axes) for axes in verified[:len(proofs)]}
         assert len(seen) == 44 and all(len(axes) == 30 for axes in seen)
-        joint = json.loads((path.parent / "covers/window37.json").read_text())
-        axes = joint["axes"]
-        assert len(axes) == 35
-        assert set(axes) | {HFPP, EULER} == set.union(set(), *seen)
-        laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
-        assert set(axes) == laws.keys()
-        assert all(real_content.properties[p].lean_invariant for p in axes)
-        names = [joint["marker"], *joint["suppliers"]]
-        sources = additional_suppliers(engine, names)
-        rows, labels = matrix(engine, laws, marked=True, expanded=True, sources=sources, euler=True)
-        # Use the same neutral marker for every output. Count each set of
-        # changes once, then use both independent switches on each set.
-        assert list(labels) == names
-        assert rows[0] == "0" * len(axes) + "1"
-        assert 4 * count_cnf({row[:-1] for row in rows}, 0) == 2_940_272_640
+        tight = json.loads((path.parent / "tight29.json").read_text())
+        changes = tight["changes"].copy()
+        changes["pseudoradial"] = changes.pop("k2-space")
+        changes["countable-tightness"] = "open-extension(fortissimo-chain)"
+        left, right = replay_many(engine, [tight, dict(tight, changes=changes)])
+        assert len(left) == len(right) == 29
+        assert left.keys() ^ right.keys() == {"k2-space", "pseudoradial"}
+        assert tight["changes"]["countable-pi-character"] == "open-extension(tagged-tight-sigma)"
+        union = set.union(set(), *seen)
+        assert (left.keys() | right.keys()) - union == {"countable-tightness"}
+        for filename, projection, expected in (
+            ("window37.json", union, 2_940_272_640),
+            ("tight38.json", union | left.keys(), 3_601_802_240),
+        ):
+            joint = json.loads((path.parent / "covers" / filename).read_text())
+            axes = joint["axes"]
+            assert len(axes) == len(projection) - 2
+            assert set(axes) | {HFPP, EULER} == projection
+            laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
+            assert set(axes) == laws.keys()
+            assert all(real_content.properties[p].lean_invariant for p in axes)
+            names = [joint["marker"], *joint["suppliers"]]
+            sources = additional_suppliers(engine, names)
+            rows, labels = matrix(engine, laws, marked=True, expanded=True, sources=sources,
+                                  euler=True)
+            # Use the same neutral marker for every output. Count each set of
+            # changes once, then use both independent switches on each set.
+            assert list(labels) == names
+            assert rows[0] == "0" * len(axes) + "1"
+            assert 4 * count_cnf({row[:-1] for row in rows}, 0) == expected
         sides = {frozenset(axes) for axes in verified[len(proofs):]}
         assert len(sides) == 88 and all(len(axes) == 29 for axes in sides)
         assert len({s - {"weakly-lindelof", "meta-lindelof"} for s in sides}) == 44
