@@ -450,6 +450,63 @@ def test_dyadic_double_signed_corrections(real_content, monkeypatch):
 
 
 @pytest.mark.integration
+def test_dyadic_signed_faces(real_content):
+    # Each assignment covers several of the six-property faces by projection.
+    extra = {
+        "step-dyadic-labels": (
+            "cardinality-at-most-2-to-c", "coherent", "collectionwise-hausdorff",
+            "countable-dimensional", "countable-pi-character", "countably-metacompact",
+            "finitely-many-orbits", "semiregular", "cozero-complemented", "density-at-most-c",
+            "has-isolated-point", "k2-space", "meta-lindelof", "radial", "weakly-lindelof",
+            "countable-extent", "quasi-sober", "well-filtered", "alpha-1", "alpha-1-5",
+            "alpha-2", "alpha-3", "alpha-4"),
+        "step-dyadic-tip": ("countably-metacompact", "finite-dimensional", "finitely-many-orbits"),
+        "eventual-dyadic-labels": ("pseudocompact", "semilocally-contractible",
+                                   "weakly-locally-simply-connected", "limit-point-compact"),
+        "numbered-dyadic-labels": ("baire", COMPACT_OPEN, "finite-dimensional",
+                                   "weakly-locally-compact", "h-space"),
+        "private-extension(step-dyadic-labels)": ("baire", "finitely-many-orbits"),
+    }
+    shared = {"aspherical", "trivial-first-homology", "finitely-generated-fundamental-group",
+              "torsion-free-homology", FG}
+    marker = "perfect-prism-three-arc"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for name, axes in extra.items():
+            props = shared.union(axes)
+            laws = sum_laws(engine, props)
+            laws.update(dict.fromkeys({COMPACT_OPEN, "finitely-many-orbits"} & props, True))
+            assert correction_laws(engine, laws, signed=True).keys() == props
+            rows, labels = matrix(engine, laws, marked=True, expanded=False, euler=True, signed=True,
+                                  sources=additional_suppliers(engine, [marker, name]))
+            sums = Sums(Pool(tuple(laws), rows, marked=True), labels, laws, euler=True, signed=True)
+            proof = sums.row(laws | {FG: False, EULER: True})
+            assert proof and proof["summands"] == [marker, name] and proof["corrections"] == "signed"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("size", [28, 30])
+def test_dyadic_cubes(real_content, size):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    base = json.loads((directory / f"dyadic{size}.json").read_text())
+    variants = []
+    for diagonal, order in product(("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"),
+                                   ("quasi-sober", "well-filtered")):
+        changes = base["changes"].copy()
+        changes[diagonal] = changes.pop("alpha-1")
+        changes[order] = changes.pop("quasi-sober")
+        variants.append(dict(base, changes=changes))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        cubes = list(replay_many(engine, variants))
+    assert len({frozenset(cube) for cube in cubes}) == 10
+    for cube in cubes:
+        assert len(cube) == size and not cube["h-space"]
+        assert all(cube[p] for p in (
+            "aspherical", FG, "finitely-generated-fundamental-group", "trivial-first-homology",
+            "torsion-free-homology", "torsion-free-fundamental-group", "semilocally-contractible",
+            "pseudoradial" if size == 28 else "radial", EULER, HFPP))
+
+
+@pytest.mark.integration
 def test_aspherical_euler_corrections(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     sample = json.loads((directory / "aspherical32.json").read_text())

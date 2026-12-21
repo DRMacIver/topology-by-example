@@ -1,0 +1,32 @@
+{
+  "marker": "perfect-prism-three-arc",
+  "changes": {
+    "alpha-1": "product(countable-star,higman-four-block-complex)",
+    "aspherical": "complex-projective-plane",
+    "cardinality-at-most-2-to-c": "product(indiscrete-supercontinuum,higman-four-block-complex)",
+    "coherent": "product(product(rooted-fork,unit-interval),marked-higman-order)",
+    "collectionwise-hausdorff": "product(private-extension(four-point-y-poset),higman-four-block-complex)",
+    "countable-dimensional": "product(open-extension(countable-power-circle),higman-four-block-complex)",
+    "countable-extent": "product(paired-fan-wings,pointed-higman-order)",
+    "countable-pi-character": "product(open-extension(closed-long-ray),marked-higman-order)",
+    "countably-metacompact": "product(higman-four-block-complex,descending-comb)",
+    "cozero-complemented": "product(wedge-cylinder,higman-four-block-complex)",
+    "density-at-most-c": "product(open-extension(product(circle-plus-discrete-power-set-reals,unit-interval)),higman-four-block-complex)",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "step-dyadic-labels",
+    "h-space": "closed-half-plane",
+    "has-isolated-point": "private-extension(marked-higman-order)",
+    "k2-space": "product(open-extension(shared-fortissimo-interval),marked-higman-order)",
+    "locally-connected": "product(closed-infinite-broom,higman-four-block-complex)",
+    "meta-lindelof": "product(double-ray,marked-higman-order)",
+    "pseudoradial": "product(closed-extension(stone-cech-naturals),marked-higman-order)",
+    "quasi-sober": "product(product(private-extension(open-extension(right-order-integers)),unit-interval),marked-higman-order)",
+    "semilocally-contractible": "product(twin-cones,pointed-higman-order)",
+    "torsion-free-fundamental-group": "step-induced-labels",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle-cross-tailed-figure-eight",
+    "weakly-lindelof": "product(doubled-star,higman-four-block-complex)",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": "signed"
+}
