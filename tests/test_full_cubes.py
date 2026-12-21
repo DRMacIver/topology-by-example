@@ -331,6 +331,26 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
+def test_connected_sheets_and_telescope_covers(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    sheets = {"alpha-4", "baire", COMPACT_OPEN, "countable-dimensional", "countable-pi-character",
+              "collectionwise-hausdorff", "finite-dimensional", "semilocally-contractible",
+              "semiregular", "weakly-locally-compact"}
+    telescope = {"finitely-generated-homology", "pseudocompact", "torsion-free-homology",
+                 "weakly-locally-simply-connected"}
+    faces = [
+        ("sheets-radial28", 28, sheets | {"density-at-most-c", "radial"}),
+        ("sheets-local28", 28, sheets | {"locally-connected"}),
+        ("telescope-meta15", 15, telescope | {"meta-lindelof"}),
+        ("telescope-weak16", 16, telescope | {"weakly-lindelof"}),
+    ]
+    proofs = [json.loads((directory / f"{name}.json").read_text()) for name, _, _ in faces]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for axes, (name, size, face) in zip(replay_many(engine, proofs), faces, strict=True):
+            assert len(axes) == size and face | {HFPP, EULER} <= axes.keys(), name
+
+
+@pytest.mark.integration
 def test_shared_intervals_and_telescope(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     faces = [

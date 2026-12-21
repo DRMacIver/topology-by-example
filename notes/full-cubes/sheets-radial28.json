@@ -1,0 +1,32 @@
+{
+  "marker": "closed-infinite-broom",
+  "changes": {
+    "alpha-4": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(sheet-grid)",
+    "coherent": "rooted-fork",
+    "collectionwise-hausdorff": "khalimsky-line",
+    "compact-open-homeo-group": "sorgenfrey-plane-open-extension",
+    "countable-dimensional": "open-extension(arcless-pol-compactum)",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "descending-comb",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(cantor-set-plus-discrete-power-set-reals)",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "k2-space": "open-extension(fortissimo-sierpinski)",
+    "meta-lindelof": "long-line",
+    "radial": "open-extension(franklin-compact)",
+    "semilocally-contractible": "twin-cones",
+    "semiregular": "five-point-diamond-with-leaf",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "sheet-hedgehog",
+    "weakly-locally-simply-connected": "earring-torus",
+    "well-filtered": "private-extension(nat-upper-alexandrov)"
+  },
+  "euler": true
+}

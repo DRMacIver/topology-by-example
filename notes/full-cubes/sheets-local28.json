@@ -1,0 +1,32 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-4": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(sheet-grid)",
+    "cardinality-at-most-c": "open-extension(circle-plus-discrete-power-set-reals)",
+    "coherent": "rooted-fork",
+    "collectionwise-hausdorff": "khalimsky-line",
+    "compact-open-homeo-group": "open-extension(countable-metric-hedgehog)",
+    "countable-dimensional": "open-extension(countable-power-circle)",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "descending-comb",
+    "cozero-complemented": "wedge-cylinder",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "k2-space": "open-extension(ultrafilter-faces)",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "long-line",
+    "quasi-sober": "private-extension(nat-upper-alexandrov)",
+    "semilocally-contractible": "twin-cones",
+    "semiregular": "five-point-diamond-with-leaf",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "sheet-hedgehog",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}
