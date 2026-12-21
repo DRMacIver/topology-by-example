@@ -198,7 +198,7 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,168 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,172 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -230,6 +230,7 @@ brings the ordinary relaxation to 61,577 signatures on 232 columns.
 The tagged subspace of the $\Sigma$-product gives 61,617 signatures.
 The splitting compactum with negative tests and the three related spaces
 bring this to 61,785. With the two joined cones there are 61,842.
+The punctured product below brings the total to 61,880.
 The maximum there is still 28 before adding the marker.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
@@ -863,6 +864,66 @@ each choice of $\alpha$ property. The Euler-zero report records all
 requests and obstructions under `one_signature`. This argument leaves
 open the effect of a new operator or a single space supplying several
 signatures through existing operators.
+
+### Trying all additions to the witnessed 30-cubes
+
+The `--extend-maxima` pass uses the original construction rules to
+verify the ties with both switches restored. It grows each verified
+parent one axis at a time. From these parents it considers every
+one-property addition in the search vocabulary, including properties
+outside the sum laws. Reaching a child by several deletions counts
+once. In `pending_by_addition` each possible last axis counts separately.
+
+First update the admissible additions using the clauses and forced
+signs on the parent's two constant rows and their single changes.
+For each remaining addition check the new singleton, its pairs and
+its triples. Continue through the usual deletion checks. A common
+missing face suspends all the extensions waiting on it. A later
+obstruction can remove earlier suspensions from the report. The
+global search stack is retained and the new facts enter its checkpoint.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --catalogue-bound --euler-maxima --extend-maxima --triple-bound 1 \
+    --state work/extend.json > work/extensions.json
+~~~
+
+The small conflict budget here enables propagation on witnessed pairs.
+For the stronger global bound use the separate budget and pattern
+count above. At the punctured product checkpoint, the 136 parents gave
+37,760 distinct proposals. The theory excluded 36,568. The other 1,192
+were waiting on 88 faces, ranked by the number of children waiting on
+each. No research deferrals were used. Even excluding every one of
+these children would leave open branches that contain none of the
+136 known 30-cubes.
+
+### A punctured product on the pseudocompact branch
+
+When trying pseudocompactness, 128 parents containing countable
+dimensionality exposed the same four-property face in a walk that
+added the old properties in alphabetical order. Every deletion and
+15 assignments were covered. The missing space had to be
+countable-dimensional, pseudocompact and collectionwise Hausdorff with
+uncountable extent.
+
+Take the [punctured product](../../content/spaces/fort-ultrafilter-plank/index.md)
+of a Fort space with the space of ultrafilters on the naturals.
+The punctured edge is closed and discrete. Off it every sequence has
+a cluster point there, since otherwise its second coordinates would
+converge to the deleted free ultrafilter while avoiding that point.
+This part is dense, giving pseudocompactness. The disjoint columns
+separate the points of the edge and every closed discrete set has
+only finitely many other points.
+
+The resulting [20-cube](plank20.json) also varies weak Lindelöfness
+and countable metacompactness. In the all-additions pass, checking
+triples first exposed a different missing case on all 136 extensions
+by pseudocompactness. It requires vanishing Euler characteristic
+and failure of finite generation of integral homology.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k catalogue_cube_replays
+~~~
 
 ### A consistent obstruction found by growing another family
 

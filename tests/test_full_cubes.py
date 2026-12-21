@@ -306,6 +306,12 @@ def test_catalogue_cube_replays(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     operators = {"sum", "product", "open-extension", "closed-extension", "countable-power"}
     with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        plank = json.loads((directory / "plank20.json").read_text())
+        axes = replay(engine, plank)
+        assert len(axes) == 20 and plank["changes"]["countable-extent"] == "fort-ultrafilter-plank"
+        assert all(axes[p] for p in ("countable-extent", "collectionwise-hausdorff", "pseudocompact",
+                                    "countable-dimensional", "weakly-lindelof",
+                                    "countably-metacompact"))
         for name, dimension in (("marked15", "weakly-infinite-dimensional"),
                                 ("bing15", "finite-dimensional")):
             proof = json.loads((directory / f"{name}.json").read_text())

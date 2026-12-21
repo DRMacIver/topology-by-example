@@ -48,6 +48,44 @@ def test_demand_stops_at_first_missing_projection():
         assert not g.learned
 
 
+def test_extend_validated_cubes_shares_faces_and_keeps_global_queue(tmp_path):
+    with frontier("abcd") as f:
+        w = Witnesses("abcd", enumerate(assignments("abc")[:-1]),
+                      seeds={"ab": "ab", "bc": "bc"})
+        g = Growth(w, f)
+        with pytest.raises(ValueError, match="validated"):
+            g.extend([g.mask("ac")])
+        g.pairs()
+        parents = [g.mask(s) for s in ("ab", "bc", "ab")]
+        r = g.extend(parents)
+        assert (r["parents"], r["children"], r["pending"]) == (2, 3, 3)
+        assert r["pending_by_addition"] == {"a": 1, "c": 1, "d": 2}
+        assert {tuple(gap["axes"]): gap["children"] for gap in r["gaps"]} == {
+            ("a", "b", "c"): 1, ("d",): 2}
+        assert all(g.mask(pair) in g.valid for pair in ("ab", "ac", "bc"))
+        assert g.stack == [[0, g.universe]] and g.report()["rigorous_upper"] == 4
+        path = tmp_path / "extend"
+        g.save(path)
+        h = Growth(w, f)
+        assert h.resume(path) and h.extend(parents) == r
+
+
+def test_extension_screen_learns_only_obstructions_and_accepts_mixed_rows():
+    # abc forces a hidden variable and d forbids it in one certified regime.
+    with frontier("abcdefg", guards=[(("ch",), [(-1, -2, -3, 7), (-4, -7)])]) as f:
+        w = Witnesses("abcdef", enumerate(assignments("abce")), seeds={"one": "abc"})
+        deferred = [{"row": {"f": True}, "reason": "unresolved"}]
+        g = Growth(w, f, deferred=deferred)
+        g.pairs()
+        r = g.extend([g.mask("abc")])
+        assert r["excluded"] == 1 and r["pending"] == 0
+        assert r["deferred"] == [list("abcf")] and r["validated"] == [list("abce")]
+        assert g.learned == {g.mask("abcd"): {
+            "assumptions": ["ch"], "forbidden": dict.fromkeys("abcd", True)}}
+        assert g.report()["lower"] == 4
+        assert len(g.valid[g.mask("abce")]["rows"]) == 16
+
+
 def test_mixing_recipes_and_sums():
     sums = Sums(Pool("ab", ["00", "11"]), ("neutral", "both"), dict.fromkeys("ab", False))
     w = Witnesses("ab", [("left", {"a": True, "b": False}), ("right", {"a": False, "b": True})],
