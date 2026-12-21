@@ -51,6 +51,7 @@ public import TopologyByExample.Cardinals.ForcingBaseTwin006
 public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.GchSpaces
+public import TopologyByExample.Cardinals.HigmanProfile
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.LargeContinuumBernstein
 public import TopologyByExample.Cardinals.LargePowerBranchClassification

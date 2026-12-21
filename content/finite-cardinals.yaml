@@ -1,4 +1,5 @@
 # Space, weight, density, Lindelöf degree, spread, extent, Lean profile.
+- [acyclic-higman-order, 84, 8, 25, 37, 25, TopologyByExample.FinitePoset.Pi1Cert.Examples.acyclic84_finiteProfile]
 - [antipodal-sign-triples, 13, 4, 3, 6, 3, TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal]
 - [disc-face-space, 84, 27, 15, 42, 15, TopologyByExample.FaceDisc.finiteProfile]
 - [discrete-three, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.discreteThree]
