@@ -720,7 +720,7 @@ def test_marked_euler_count(real_content):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
-        assert axis == "h-space" and inputs == 1179
+        assert axis == "h-space" and inputs == 1180
         assert len(neutral) == 283 and len(changed) == 602
         assert "0" * 99 in neutral & changed
         # On a common set of coordinates the two faces agree with a direct

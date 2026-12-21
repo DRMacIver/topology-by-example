@@ -5,8 +5,8 @@ There are [twenty choices of coordinates](#the-h-space-extension-to-34)
 at this dimension, the maximum for the indexed constructions.
 The global interval over the 312 properties is **34 through 42**.
 The [marked sums on 102 properties](#counting-separately-by-the-h-space-property)
-give at least **259,834,485,112** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **366,665,039,140**.
+give at least **267,525,722,456** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **371,523,880,024**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -2228,7 +2228,7 @@ Use the 99 sum coordinates of the previous calculation together with the
 H-space coordinate. The marker is the complex projective plane. Pool the
 old suppliers and marker, the new cube changes, and products of the old
 suppliers with each of the two finite sign spaces. Check every expression
-before counting. There are 1,179 distinct input signatures including the
+before counting. There are 1,180 distinct input signatures including the
 marker eligibility bit.
 
 Keep the H-space coordinate until the first split. On the negative side,
@@ -2250,12 +2250,12 @@ work/count-sums --adaptive <work/split.matrix
 
 | H-space | Terms | Fixed before switches | Adaptive C++ before switches |
 | --- | ---: | ---: | ---: |
-| No | 283 | 9,403,652,172 | 15,676,545,096 |
-| Yes | 602 | 55,554,969,106 | 75,989,714,689 |
+| No | 283 | 10,248,429,528 | 15,784,073,896 |
+| Yes | 602 | 56,633,001,086 | 77,096,896,110 |
 
-Multiplying the sums by four gives **259,834,485,112** on the fixed
-projection and **366,665,039,140** adaptively. The Rust adaptive
-heuristic gives **336,229,470,900** including switches. These are
+Multiplying the sums by four gives **267,525,722,456** on the fixed
+projection and **371,523,880,024** adaptively. The Rust adaptive
+heuristic gives **341,471,271,516** including switches. These are
 alternative bounds. No disjointness from the broader project count
 is assumed.
 
