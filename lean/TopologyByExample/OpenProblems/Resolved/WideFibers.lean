@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
+public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 import TopologyByExample.Spaces.WideLindelof
 import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Theorems.LeafBundle009
@@ -82,5 +83,10 @@ theorem sub (ch : continuum.{0} = ℵ₁) : FrontierMined.Curated100Frontier8976
   refine ⟨carrier e, inferInstance, inferInstance, submetric e, fun h ↦ ?_⟩
   obtain ⟨B, hb, hc⟩ := h.out
   exact WideLindelof.large ch ⟨_, (project e).isTopologicalBasis hb, mk_image_le.trans hc⟩
+
+/-- TBE-OP-10104. The hereditarily Lindelöf example is in particular Lindelöf. -/
+public theorem lindelof (ch : continuum.{0} = ℵ₁) : FrontierMined.Curated100Frontier10104 := by
+  obtain ⟨X, t, hl, hs, hw⟩ := sub ch
+  exact ⟨X, t, inferInstance, hs, hw⟩
 
 end TopologyByExample.OpenProblems.Resolved.WideFibers
