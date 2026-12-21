@@ -33,7 +33,8 @@ the sets $w_i(N(x))$ at $w_i(x)$ and the caps $C_i$ at the poles of $P_i$.
 ## Description
 
 The [closed discrete set of endpoints](countable-extent.md) in the
-base has cardinality continuum. Yet [at most two members of any open cover
-have dense union](weakly-lindelof.md). The space is
+base has cardinality continuum. Yet every open cover contains
+[a subfamily of at most two sets whose union is dense](weakly-lindelof.md).
+The space is
 [contractible](contractible.md) and has
 [finitely many homeomorphism orbits](finitely-many-orbits.md).
