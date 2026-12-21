@@ -49,11 +49,8 @@
     "closed-extension(free-ultrafilter-topology)",
     "closed-extension(long-lexicographic-ray)",
     "closed-infinite-broom",
-    "closed-topologists-sine-curve",
     "countable-power(left-ray-omega-one)",
-    "countable-power(warsaw-circle)",
     "countable-power-indiscrete-pair",
-    "countable-power-long-ray",
     "countable-scott-lattice",
     "cube-bouquet",
     "discrete-reals-open-extension",
@@ -92,7 +89,6 @@
     "open-extension(tree-layer-extension-cylinder)",
     "open-extension(van-douwen-space)",
     "opposite-ordinal-product",
-    "pinched-long-strip",
     "product(countable-scott-lattice,unit-interval)",
     "product(discrete-reals-closed-extension,unit-interval)",
     "product(four-point-y-poset,unit-interval)",
@@ -101,9 +97,9 @@
     "product(niemytzki-plane,descending-comb)",
     "product(omega-one-closed-extension,unit-interval)",
     "product(radial-metric,descending-comb)",
-    "pseudocircle-cofinite-extension",
     "radial-interval",
     "radial-metric",
+    "twin-cones",
     "wedge-cylinder"
   ]
 }

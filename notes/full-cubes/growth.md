@@ -1,11 +1,12 @@
 # Bottom-up growth of full cubes
 
-The [30-cube](window30.json) and its [43 variants](#the-30-cube) reach
-the maximum for the indexed constructions. The current global interval
-over the 312 properties is **30 through 42**. Adding countable tightness
-to the union of the 44 coordinate sets gives a [joint count](#countable-tightness)
-of at least **3,830,720,000** distinct profiles. On one 31-coordinate
-projection the constructions below miss one eighth of the assignments.
+The [window cone](window30.json) and [two joined cones](twin30.json)
+give examples of full 30-cubes. The maximum for the indexed constructions
+is 30, with [136 choices of coordinates](#counting-all-maximum-coordinate-sets-in-the-catalogue).
+The global interval over the 312 properties is **30 through 42**.
+The [joint count](#two-cones-and-countable-tightness) on the union of
+the 136 sets gives **6,665,404,416** distinct profiles. On a fixed
+31-coordinate projection we cover **15/16** of the assignments.
 
 Earlier 29-dimensional examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
@@ -42,7 +43,7 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 marked15 bing15 incidence9; do
+            prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -182,10 +183,10 @@ uses a model to choose a large set of coordinates.
   with full sign closure plus the repeatable product of the discrete naturals
   and the real line. Give a neutral base for free, ignore clopen restrictions
   and include the compact-open coordinate. The optimum of this relaxation is
-  28 on 12,779 inputs. A homeomorphism fixed point marker adds at most one. For the separate
+  28 on 12,786 inputs. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 28 on 9,925 inputs.
+  optimum is 28 on 9,932 inputs.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -197,7 +198,7 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,150 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,168 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -228,7 +229,8 @@ Adding the four group coordinates under the finite clopen hypothesis
 brings the ordinary relaxation to 61,577 signatures on 232 columns.
 The tagged subspace of the $\Sigma$-product gives 61,617 signatures.
 The splitting compactum with negative tests and the three related spaces
-bring this to 61,785. The maximum there is still 28 before adding the marker.
+bring this to 61,785. With the two joined cones there are 61,842.
+The maximum there is still 28 before adding the marker.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -726,15 +728,45 @@ space failing pseudoradiality. Trying semilocal contractibility exposed
 a six-property face with 63 assignments covered. Its missing case needs
 countable tightness, local connectedness, torsion-free homology, weak
 local compactness and weak local simple connectivity together with
-failure of semilocal contractibility. Both gaps concern the current
-constructions.
+failure of semilocal contractibility.
+
+### Two cones and countable tightness
+
+The [joined cones](../../content/spaces/twin-cones/index.md) fill the last
+gap. Replace each nonzero interior point of a closed disk by a circle
+of directions. Every connected second-countable space mapping to the
+resulting disk and meeting the unsplit centre maps constantly. Indeed
+the image visits only countably many split fibres. Form two cones on
+the disk and identify their base centres. Each sphere map contracts,
+but a contraction of a neighbourhood at the meeting point would have
+to send nearby points through two different tips.
+
+The [new 30-cube](twin30.json) grows from the [third 29-cube](triple29.json)
+by adding semilocal contractibility. Starting instead at countable
+tightness and semilocal contractibility, the six-property face above
+now succeeds. The same 30 coordinates grow from there.
+
+Restore countable dimension. In the sum calculation only one pattern
+on four coordinates remains uncovered. To see this, collect inputs for
+which all the other sum signs are neutral. Changes to countable
+dimension, countable tightness and compact generation are available
+separately. The change to pseudoradiality is available whenever at least
+one of the other three changes is requested. Use the open extension
+of the tagged negative splitting space, the splitting compactum under
+a chain, or the tree layer extension cylinder, respectively. The
+remaining 25 sum signs can change singly while preserving all four,
+and both switches are free. Thus $15\cdot2^{27}=2{,}013{,}265{,}920$
+assignments on these 31 properties have witnesses. The uncovered
+$2^{27}$ share the four signs already missing in the small search.
 
 On the union of the earlier 37 coordinates with countable tightness,
-the [closed square and 66 additional inputs](covers/tight38.json)
-give 957,680,000 sets of changes by the same count as above. Restoring
-the two switches gives **3,830,720,000** distinct profiles, an increase
-of 228,917,760 over the 63-input calculation with the tagged
-$\Sigma$-product. This is a single lower bound over the 38 coordinates.
+the [closed square and 62 additional inputs](covers/tight38.json)
+give **4,256,366,592** distinct profiles, up from 3,830,720,000
+before the joined cones. Adding radiality and the strong Choquet
+property gives the union of all 136 maximum coordinate sets. With
+[82 additional inputs beside the square](covers/twin40.json) the same
+calculation gives 1,666,351,104 sets of changes, or **6,665,404,416**
+profiles after restoring both switches. This is a single lower bound.
 The counts on smaller projections may overlap it.
 
 ### Starting without a preferred set of coordinates
@@ -753,8 +785,8 @@ empty cube in one sum pool. An addition must preserve a neutral witness
 and every previous single change and supply the new change. A walk can
 drop one to four coordinates and grow again. Whenever a walk improves
 the incumbent, replay its prefixes with the usual validator, including
-the two switches where available. The first command reached 30 using
-$\alpha_2$ and containing a copy of $\beta\mathbb N$. The second
+the two switches where available. The greedy walks reached 30 with $\alpha_4$,
+countable tightness and radiality. The second
 continues the general search with the improved lower bound. The step
 budget counts only trials from that search. Failure to extend a walk
 in any one pool eliminates no branch from it.
@@ -768,11 +800,25 @@ incumbent. Each branch still grows one column at a time with witnesses
 for the neutral row and every single change in this relaxation. Keep all
 ties at the current best dimension and discard them whenever it increases.
 
-This gives exactly 44 sets of 28 columns. The search checks each against
-the original sum pools with the two switches restored. All 44 work, and
-the exchange test independently replays them. Thus the list is exhaustive
-even if the indexed row methods may be mixed freely. It counts sets of
-coordinates, not choices of spaces witnessing them.
+The search finds exactly 136 sets of 28 columns and verifies all of
+them against the original sum pools with both switches restored. The
+[exchange test](../../tests/test_full_cubes.py) independently finds and
+replays the same number with just the 83 inputs above. This exhausts
+the coordinate sets even if the indexed row methods may be mixed freely.
+There can be many choices of witnesses for each.
+
+The 136 sets share 23 coordinates, counting both switches. Each chooses
+one of weak Lindelöfness and meta-Lindelöfness, and one of
+well-filteredness and quasi-sobriety. The remaining five coordinates
+have 34 possibilities. In this table an $\alpha$ property means one of
+$\alpha_1,\alpha_{1.5},\alpha_2,\alpha_3,\alpha_4$.
+
+| Fixed signs to vary | Further choices | Count |
+| --- | --- | ---: |
+| Baire, countable dimension and an $\alpha$ property | Compact generation with one of containing $\beta\mathbb N$, countable tightness, pseudoradiality or radiality | 20 |
+| Baire, countable dimension, countable tightness and an $\alpha$ property | Pseudoradiality or radiality | 10 |
+| Baire, countable tightness, compact generation and pseudoradiality | $\alpha_3$ or $\alpha_4$ | 2 |
+| Countable dimension, compact generation, pseudoradiality and containing $\beta\mathbb N$ | Baire or strongly Choquet | 2 |
 
 ### What one more input can do
 
@@ -786,32 +832,37 @@ grow by at most one. The ordinary case, even with the marker, can then
 reach at most 30. The small direct-only bounds also stay below 31.
 
 For 31 we therefore need the two switches and 29 Euler-zero columns.
-Deleting the change supplied by the new row leaves one of the 44 maxima
+Deleting the change supplied by the new row leaves one of the 136 maxima
 just enumerated. For each of its original 28 changes we need some old
 supplier that is also neutral on the added column. The search retains
 all the old witnesses for each change when applying this test.
 
-Exactly 228 pairs of a maximum and an added column pass. For the new
+Exactly 792 pairs of a maximum and an added column pass. For the new
 singleton change, require the other 28 signs to be neutral, the Euler
-characteristic to vanish and each of the two fixed point signs to be
-possible. Five obstructions each exclude 44 pairs.
+characteristic to vanish and each fixed point sign to be possible.
+The recorded obstructions exclude 776 pairs.
 
-| Added column | Existing column in the obstruction |
-| --- | --- |
-| Connected quasicomponents | Vanishing Euler characteristic |
-| Open components | Vanishing Euler characteristic |
-| Open path components | Semilocal contractibility |
-| Semilocal simple connectivity | Semilocal contractibility |
-| $k_1$ | $k_2$ |
+| Added column | Existing column in the obstruction | Pairs |
+| --- | --- | ---: |
+| Connected quasicomponents | Vanishing Euler characteristic | 136 |
+| Open components | Semilocal contractibility | 136 |
+| Open path components | Semilocal contractibility | 136 |
+| Semilocal simple connectivity | Semilocal contractibility | 136 |
+| $k_1$ | $k_2$ | 96 |
+| $k_1$ | Weak local compactness | 40 |
+| Containing $\beta\mathbb N$ | Countable tightness | 68 |
+| Containing $\beta\mathbb N$ | Radiality | 20 |
+| Pseudoradiality | Radiality | 8 |
 
-The remaining eight all add a copy of $\beta\mathbb N$. Their old
-coordinates include pseudoradiality and either $\alpha_3$ or $\alpha_4$,
-with all four choices for the two other exchanges. Thus success by
-adding a single signature would solve TBE-OP-11337. In the search
-report, the Euler-zero face records each signed obstruction and the
-eight remaining requests under `one_signature`. This argument does not
-bound the gain from a new operator or even from one space that supplies
-several distinct signatures through existing operators.
+Eight surviving requests add a copy of $\beta\mathbb N$ in the presence
+of pseudoradiality and $\alpha_3$ or $\alpha_4$. These would solve
+TBE-OP-11337. The other eight need failure of pseudoradiality in a
+countable-dimensional countably tight compactly generated space. Each
+group has the four choices of covering and sobriety coordinates for
+each choice of $\alpha$ property. The Euler-zero report records all
+requests and obstructions under `one_signature`. This argument leaves
+open the effect of a new operator or a single space supplying several
+signatures through existing operators.
 
 ### A consistent obstruction found by growing another family
 
