@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11610
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeletedEuclideanSum.op11610
+points: 180
+notes: >-
+  Take the sum of Euclidean spaces of dimensions at least two, deleting a
+  countable dense set from each. Two-colour matching gives countable dense
+  homogeneity. Every compact subset has empty interior. The sum is countable
+  dimensional and contains cubes of arbitrarily large dimension.
