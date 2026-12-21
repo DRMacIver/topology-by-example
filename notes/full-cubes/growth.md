@@ -1812,8 +1812,20 @@ simple connectivity signs, replaying the same family without the
 dyadic chain gives **6,708,789,312**. This counts each assignment once,
 even if several constructions work.
 
+To reproduce the 6,708,789,312 assignments, omit the dyadic supplier from a copy of
+the current input list.
+
 ~~~sh
-uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
+mkdir -p work
+uv run python - <<'PY'
+import json
+from pathlib import Path
+
+family = json.loads(Path("notes/full-cubes/covers/orbit33.json").read_text())
+family["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
+Path("work/orbit33-before.json").write_text(json.dumps(family))
+PY
+uv run python tools/full_cubes.py --count-euler work/orbit33-before.json
 ~~~
 
 ### Joining the two 32-cubes
@@ -1849,9 +1861,11 @@ the same change of pseudocompactness supplier as in dimension 32.
 `test_private_leaves_and_weak_local_compactness` replays all twenty
 certificates. Independently, the 37 labelled inputs in the
 [combined projection](covers/orbit33.json) now give **8,589,934,592**
-assignments, a gain of 1,881,145,312 on this projection.
+assignments. With the current signs the dyadic supplier adds
+**1,881,145,280** assignments on this projection.
 
 ~~~sh
+uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
 uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
     --euler-layer 32 --layer-joins --state work/dyadic.state >work/dyadic.json
