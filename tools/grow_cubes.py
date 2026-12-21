@@ -21,6 +21,9 @@ REPEAT = "product(discrete-naturals,real-line)"
 ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "open-extension(closed-extension(ordinal-layers))",
               "private-extension(nat-upper-alexandrov)",
+              "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
+              "sum(tagged-rational-fan,rigid-cardinal-tree-dense-point-extension)",
+              "sum(rigid-hilbert-cube,rigid-cardinal-tree-dense-point-extension)",
               "product(fortissimo-graph,binary-prefix)")
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
@@ -60,16 +63,28 @@ def catalogue(engine, props, seeds, recipes):
         for marked, euler in ((False, False), (True, False), (True, True)):
             if marked and not euler and HFPP not in props:
                 continue
-            # The Euler corrections guarantee only the compact-open law
-            # among the restricted group coordinates.
-            if euler and (EULER not in props or set(axes) - {COMPACT_OPEN}):
+            if euler and EULER not in props:
                 continue
             usable = {p: b for p, b in laws.items()
                       if not marked or engine.content.properties[p].lean_invariant}
             usable.update({p: True for p in axes
                            if not marked or engine.content.properties[p].lean_invariant})
             if euler:
-                usable = correction_laws(engine, usable)
+                both = correction_laws(engine, usable)
+                # SumCoordinates.Fits permits arbitrary correction signs
+                # inside the requested set of changes. Keep these extra
+                # columns for individual rows only. A separate summand
+                # must still witness each requested change.
+                if one_sided := usable.keys() - both.keys():
+                    rows, labels = matrix(engine, usable, marked=True, expanded=True,
+                                          repeat=repeat, sources=sources, euler=True)
+                    pools.append(Sums(Pool(tuple(usable), rows, marked=True), labels, usable,
+                                      euler=True, must_change=frozenset(one_sided)))
+                if set(axes) - {COMPACT_OPEN}:
+                    # Without these coordinates the compact-open pool
+                    # already allows all these finite-clopen summands.
+                    continue
+                usable = both
             if usable:
                 rows, labels = matrix(engine, usable, marked=marked, expanded=True,
                                       repeat=repeat, sources=sources,

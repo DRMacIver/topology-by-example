@@ -39,15 +39,20 @@ class Sums:
     labels: tuple
     laws: dict
     euler: bool = False
+    # The correction spaces can change these signs. They are usable only
+    # for rows requesting the change, never as a free cube coordinate.
+    must_change: frozenset[str] = frozenset()
 
     def __post_init__(self):
         if self.euler and not self.pool.marked:
             raise ValueError("Euler correction requires a marked pool")
+        if self.must_change and (not self.euler or not self.must_change <= self.laws.keys()):
+            raise ValueError("expected one-sided Euler coordinates from the sum laws")
 
     def cube(self, axes):
         """A simultaneous proof for all faces, including the empty one."""
         props = [p for p in axes if not (p == HFPP and self.pool.marked or p == EULER and self.euler)]
-        if not props or any(p not in self.laws for p in props):
+        if not props or any(p not in self.laws or p in self.must_change for p in props):
             return None
         cube = self.pool.root
         for p in props:
@@ -69,6 +74,8 @@ class Sums:
             if p not in self.laws:
                 return None
             if value == self.laws[p]:
+                if p in self.must_change:
+                    return None
                 eligible &= self.pool.neutral[p]
             else:
                 changes.append(p)
@@ -150,20 +157,29 @@ class Witnesses:
             corrected = self._singleton_bound(True, extensions=extensions)
             ordinary["euler_zero_face"] = corrected
             # Outside the corrected laws the entire positive face needs
-            # distinct direct inputs, even if the opposite face uses sums.
+            # distinct direct inputs. A one-sided law only requires them
+            # on its neutral half, with both Euler and that sign fixed.
             count = self.masks[EULER, True].bit_count()
             corrected["direct_upper"] = max(0, count.bit_length() - 1)
+            for s in self.sums:
+                for p in s.must_change:
+                    neutral = self.masks[EULER, True] & self.masks[p, s.laws[p]]
+                    corrected["direct_upper"] = max(corrected["direct_upper"],
+                                                    neutral.bit_count().bit_length())
             upper = max(upper, corrected["direct_upper"] + 1,
                         corrected["relaxed_dimension"] + 1 + int(HFPP in self.props))
         return {**ordinary, "direct_upper": direct, "seed_upper": bound, "upper_dimension": upper}
 
     def _singleton_bound(self, euler, *, extensions=None):
         pools = [s for s in self.sums if not euler or s.euler]
+        conventions = {}
         laws = {}
         for s in pools:
             for p, v in s.laws.items():
-                if p in (HFPP, EULER) or laws.setdefault(p, v) != v:
+                if p in (HFPP, EULER) or conventions.setdefault(p, v) != v:
                     raise ValueError("incompatible sum conventions")
+                if not euler or p not in s.must_change:
+                    laws[p] = v
         if not laws:
             return {"relaxed_dimension": 0}
         rows = {"0" * len(laws)}
@@ -234,7 +250,7 @@ class Witnesses:
         for mask in self.masks.values():
             h.update(mask.to_bytes((len(self.names) + 7) // 8))
         for s in self.sums:
-            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler)).encode())
+            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler, sorted(s.must_change))).encode())
             for m in (s.pool.root.witnesses[0], *s.pool.neutral.values(), *s.pool.changed.values()):
                 h.update(m.to_bytes((len(s.labels) + 7) // 8))
         return h.hexdigest()
@@ -488,6 +504,9 @@ class Growth:
         if restarts < 1:
             raise ValueError("greedy growth needs a positive restart count")
         for sums in self.w.sums:
+            if sums.must_change:
+                # The ordinary corrected pools already search the two-sided laws.
+                continue
             cube, _, _ = sums.pool.search(restarts=restarts, swaps=100)
             axes = [p for p in cube.properties if p in self.bit]
             if not axes:
