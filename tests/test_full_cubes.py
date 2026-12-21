@@ -297,6 +297,60 @@ def test_sequential_retraction_excludes_five_additions(real_content):
 
 
 @pytest.mark.integration
+def test_private_extension_faces(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        name = "private-extension(nat-upper-alexandrov)"
+        _, row, _ = next(additional_suppliers(engine, [name]))
+        assert row["baire"] and row["semiregular"]
+        assert not row["d-space"] and not row["well-filtered"] and not row["quasi-sober"]
+        proof = json.loads((directory / "leaves27.json").read_text())
+        changes = proof["changes"].copy()
+        leaves = changes.pop("quasi-sober")
+        for p in ("well-filtered", "quasi-sober"):
+            axes = replay(engine, dict(proof, changes=changes | {p: leaves}))
+            assert len(axes) == 27 and axes[p] and axes["semiregular"] and axes["baire"]
+
+
+@pytest.mark.integration
+def test_tagged_fan_and_telescope(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    alphas = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    examples = (
+        "opc-rationals", "tagged-rational-fan", "affine-order",
+        "asymmetric-suspension-of-boolean-incidence-sum-plus-gap-grid", "cantor-cube-continuum",
+        "closed-extension(rigid-fan-earring-extension)", "alexandroff-duplicate-cantor",
+        "asymmetric-suspension-of-van-mill-boolean-group",
+    )
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        # These rows need no group law for sums.
+        direct = list(additional_suppliers(engine, examples))
+        triples = []
+        for p in alphas:
+            assert {(r[p], r["baire"], r["abelian-homeomorphism-group"])
+                    for _, r, _ in direct} == set(product((False, True), repeat=3))
+            change = {p: "open-extension(tagged-rational-fan)"}
+            for other in (
+                {"coherent": "open-extension(rigid-branch-line)",
+                 "countable-homeomorphism-group": "branching-rational-ray"},
+                {"cardinality-at-most-2-to-c": "rigid-cardinal-tree-dense-point-extension",
+                 "torsion-homeomorphism-group": "affine-order"},
+            ):
+                triples.append({"base": "antipodal-sign-triples", "changes": change | other})
+        assert [len(r) for r in replay_many(engine, triples)] == [3] * 10
+        for size, group in ((15, "torsion-homeomorphism-group"), (17, "countable-homeomorphism-group")):
+            proof = json.loads((directory / f"rigid{size}.json").read_text())
+            axes = replay(engine, proof)
+            assert len(axes) == size and axes[group] and axes["alpha-4"]
+        telescope = json.loads((directory / "telescope12.json").read_text())
+        axes = replay(engine, telescope)
+        assert len(axes) == 12 and all(axes[p] for p in (
+            EULER, "pseudocompact", "finitely-generated-homology", "torsion-free-homology",
+            "weakly-locally-simply-connected",
+        ))
+
+
+@pytest.mark.integration
 def test_incidence_faces(real_content):
     path = Path(__file__).parents[1] / "notes/full-cubes/incidence9.json"
     proof = json.loads(path.read_text())
