@@ -739,6 +739,7 @@ def test_unordered_pairs_locally_compact_faces(real_content):
         assert example["weakly-locally-compact"] and example["finitely-many-orbits"]
     assert row["quasi-sober"] and row["well-filtered"] and row["countably-metacompact"]
     assert tips["finite-dimensional"] and tips["compact"] and tips["t1"]
+    assert tips["baire"] and tips["countable-pi-weight"] and tips["alpha-1"]
 
 
 @pytest.mark.integration
@@ -749,7 +750,9 @@ def test_countable_subsets_local_homotopy_faces(real_content):
     for row in (anchored, cone):
         assert row["aspherical"] and not row["torsion-free-fundamental-group"]
         assert row["countably-metacompact"] and row["finite-dimensional"]
-    assert anchored["weakly-locally-simply-connected"]
+        assert row["weakly-locally-simply-connected"] and row["strongly-connected"]
+        assert row["alpha-1"] and row["alpha-4"] and row["cardinality-at-most-c"]
+        assert row["countable-pi-weight"] and row["baire"] and not row["finitely-many-orbits"]
     assert cone["semilocally-contractible"]
 
 

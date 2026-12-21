@@ -2649,6 +2649,23 @@ uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --euler-layer 33 --layer-joins --extension-faces 6 --addition aspherical
 ~~~
 
+### Further properties of the three extensions
+
+All three extensions of the unordered pairs satisfy $\alpha_1$.
+At each point there are countably many sets refining its neighbourhoods
+and containing all but finitely many points of each set converging
+there. This suffices for the diagonal selection. The extensions are
+Baire with countable $\pi$-weight and cardinality at most the continuum.
+The extension indexed by countable subsets and the cone are strongly
+connected and have infinitely many homeomorphism orbits. In the cone,
+thickening simply connected neighbourhoods in the base gives simply
+connected neighbourhoods at its points.
+
+Replaying the same search validates **569,820 of 570,276** six-property
+faces. The additional proofs supply 47 assignments and complete 34
+faces. All 519 outstanding assignments still require asphericity
+and torsion in a fundamental group.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
