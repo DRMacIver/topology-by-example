@@ -23,6 +23,10 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "private-extension(nat-upper-alexandrov)",
               "private-extension(incidence-fan)",
               "product(private-extension(incidence-fan),indiscrete-pair)",
+              "product(private-extension(four-point-y-poset),unit-interval)",
+              "private-extension(permutation-label-space)",
+              "private-extension(compact-antipodal-sequences)",
+              "private-extension(antipodal-sequences-with-cocountable-point)",
               "product(private-extension(nat-upper-alexandrov),unit-interval)",
               "open-extension(shared-fortissimo-interval)",
               "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
@@ -87,6 +91,14 @@ ADDITIONAL += tuple(f"product({x},marked-sign-triples)" for x in SIGN_FACTORS) +
     "product(nonzero-sign-triples,unit-interval)",
     "product(nonzero-sign-triples,private-extension(indiscrete-pair))",
 )
+# On aspherical faces the Higman complex forces failure of the H-space
+# property while keeping trivial first homology.
+ADDITIONAL += tuple(f"product({x},higman-four-block-complex)" for x in (
+    "product(rooted-fork,unit-interval)", "paired-fan-wings",
+    "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+))
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),
@@ -122,7 +134,8 @@ def catalogue(engine, props, seeds, recipes):
     if set(groups) - {COMPACT_OPEN}:
         variants.append((groups, None))
     for axes, repeat in variants:
-        for marked, euler in ((False, False), (True, False), (True, True)):
+        for marked, euler, signed in ((False, False, False), (True, False, False),
+                                      (True, True, False), (True, True, True)):
             if marked and not euler and HFPP not in props:
                 continue
             if euler and EULER not in props:
@@ -132,16 +145,16 @@ def catalogue(engine, props, seeds, recipes):
             usable.update({p: True for p in axes
                            if not marked or engine.content.properties[p].lean_invariant})
             if euler:
-                both = correction_laws(engine, usable)
+                both = correction_laws(engine, usable, signed=signed)
                 # SumCoordinates.Fits permits arbitrary correction signs
                 # inside the requested set of changes. Keep these extra
                 # columns for individual rows only. A separate summand
                 # must still witness each requested change.
                 if one_sided := usable.keys() - both.keys():
                     rows, labels = matrix(engine, usable, marked=True, expanded=True,
-                                          repeat=repeat, sources=sources, euler=True)
+                                          repeat=repeat, sources=sources, euler=True, signed=signed)
                     pools.append(Sums(Pool(tuple(usable), rows, marked=True), labels, usable,
-                                      euler=True, must_change=frozenset(one_sided)))
+                                      euler=True, must_change=frozenset(one_sided), signed=signed))
                 if set(axes) - {COMPACT_OPEN} and "finitely-many-orbits" not in both:
                     # If all extra coordinates disappeared, the compact-open
                     # pool already allows all these finite-clopen summands.
@@ -150,8 +163,9 @@ def catalogue(engine, props, seeds, recipes):
             if usable:
                 rows, labels = matrix(engine, usable, marked=marked, expanded=True,
                                       repeat=repeat, sources=sources,
-                                      euler=euler)
-                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable, euler))
+                                      euler=euler, signed=signed)
+                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable,
+                                  euler=euler, signed=signed))
     direct = [(name, r) for name, r, _ in sources]
     direct.extend(_inputs(engine, ["empty-space"]).items())
     direct.extend((n, r) for n, r, _ in additional_suppliers(engine, [REPEAT]))
@@ -276,6 +290,7 @@ def main():
                 parser.error("--euler-layer needs both switches and a two-sided Euler pool")
             pool = max(pools, key=lambda s: len(s.laws))
             extra["layer"] = search.euler_layer(pool, args.euler_layer, pairs=args.layer_joins)
+            extra["layer"]["corrections"] = "signed" if pool.signed else "suspensions"
         if args.state:
             search.save(args.state)
         report = {"resumed": resumed, **search.report(), **extra}
