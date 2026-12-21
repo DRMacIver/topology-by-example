@@ -1,0 +1,31 @@
+{
+  "marker": "perfect-prism-three-arc",
+  "changes": {
+    "alpha-3": "open-extension(countable-bouquet-of-circles)",
+    "aspherical": "complex-projective-plane",
+    "baire": "open-extension(chain-grid)",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "collectionwise-hausdorff": "prime-ideal-topology",
+    "compact-open-homeo-group": "open-extension(countable-metric-hedgehog)",
+    "countable-pi-character": "open-extension(tagged-tight-sigma)",
+    "countable-tightness": "open-extension(long-circle)",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(compact-supercontinuum-star)",
+    "has-isolated-point": "closed-extension-descending-comb",
+    "k2-space": "open-extension(tagged-cocountable-point)",
+    "limit-point-compact": "paired-fan-wings",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "double-ray",
+    "pseudocompact": "double-pointed-reals",
+    "pseudoradial": "open-extension(tagged-negative-split)",
+    "quasi-sober": "closed-ray-omega-one",
+    "semilocally-contractible": "twin-cones",
+    "torsion-free-fundamental-group": "product(partial-permutation-labels,indiscrete-pair)",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "doubled-star",
+    "weakly-locally-compact": "product(branched-integer-spine,indiscrete-pair)",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": "signed"
+}

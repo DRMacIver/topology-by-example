@@ -465,6 +465,36 @@ def test_aspherical_euler_corrections(real_content):
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("dimension,diagonal", [(27, "alpha-3"), (28, "alpha-1")])
+def test_aspherical_cubes_with_torsion(real_content, dimension, diagonal):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    sample = json.loads((directory / f"labelled{dimension}.json").read_text())
+    choices = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    variants = []
+    for alpha, extent in product(choices[choices.index(diagonal):],
+                                 ("countable-extent", "limit-point-compact")):
+        changes = sample["changes"].copy()
+        changes[alpha] = changes.pop(diagonal)
+        changes[extent] = changes.pop("limit-point-compact")
+        if extent == "countable-extent":
+            changes["pseudocompact"] = "closed-half-plane"
+        variants.append(dict(sample, changes=changes))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        cubes = list(replay_many(engine, variants))
+        assert len({frozenset(c) for c in cubes}) == (4 if dimension == 27 else 10)
+        for cube in cubes:
+            assert len(cube) == dimension
+            assert all(cube[p] for p in ("aspherical", "torsion-free-fundamental-group",
+                                         "trivial-first-homology", "weakly-locally-compact",
+                                         "weakly-locally-simply-connected",
+                                         "semilocally-contractible", EULER, HFPP))
+            if dimension == 27:
+                assert cube["pseudoradial"] and cube["countable-tightness"]
+            else:
+                assert cube["countably-metacompact"] and cube["countable-dimensional"]
+
+
+@pytest.mark.integration
 def test_aspherical_triples_over_the_twenty_h_space_cubes(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     names = json.loads((directory / "rows/aspherical-triples.json").read_text())
