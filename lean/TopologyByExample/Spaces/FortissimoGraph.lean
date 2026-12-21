@@ -41,6 +41,19 @@ open Point
 
 instance : Nonempty Point := ⟨vertex Fortissimo.point⟩
 
+open Cardinal in
+/-- The graph has one edge for every ordered pair of vertices. -/
+theorem cardinal : #Point = ℵ₁ := by
+  let e : F ⊕ (F × F) ≃ Point :=
+    { toFun := Sum.elim vertex (Function.uncurry edge)
+      invFun := fun z ↦ match z with
+        | vertex x => .inl x
+        | edge x y => .inr (x, y)
+      left_inv := by rintro (x | ⟨x, y⟩) <;> rfl
+      right_inv := by rintro (x | ⟨x, y⟩) <;> rfl }
+  rw [← mk_congr e, mk_sum, mk_prod, FortissimoCardinalities.alephOne_cardinal]
+  simp only [lift_id, mul_eq_self (aleph0_le_aleph 1), add_eq_self (aleph0_le_aleph 1)]
+
 instance : TopologicalSpace Point where
   IsOpen U := IsOpen (vertex ⁻¹' U) ∧
     ∀ x y, vertex x ∈ U ∨ vertex y ∈ U → edge x y ∈ U
@@ -73,6 +86,10 @@ private theorem star_sub {V : Set F} {U : Set Point} (hu : IsOpen U)
 private theorem edge_open (x y : F) : IsOpen ({edge x y} : Set Point) :=
   ⟨by simp [show vertex ⁻¹' {edge x y} = ∅ by ext; simp], by simp⟩
 
+/-- The loop at the distinguished point is isolated. -/
+theorem isolated : HasIsolatedPoint Point :=
+  ⟨_, edge_open Fortissimo.point Fortissimo.point⟩
+
 /-- The vertex space is closed and has its original topology. -/
 theorem embedding : IsClosedEmbedding vertex := by
   refine IsClosedEmbedding.of_continuous_injective_isClosedMap
@@ -82,6 +99,14 @@ theorem embedding : IsClosedEmbedding vertex := by
   rw [preimage_compl, preimage_image_eq _ (show Function.Injective vertex from
     fun _ _ h ↦ vertex.inj h)]
   exact hv.isOpen_compl
+
+/-- Vertex singletons are closed and edge singletons are open. -/
+theorem td : TDSpace Point := by
+  constructor
+  rintro (x | ⟨x, y⟩)
+  · simpa only [image_singleton] using
+      (embedding.isClosedMap _ (isClosed_singleton (x := x))).isLocallyClosed
+  · exact (edge_open x y).isLocallyClosed
 
 private theorem incident (x y : F) : edge x y ⤳ vertex x ∧ edge x y ⤳ vertex y :=
   ⟨specializes_iff_forall_open.mpr fun _ hu h ↦ hu.2 x y (.inl h),
