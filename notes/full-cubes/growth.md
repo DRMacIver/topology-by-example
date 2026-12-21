@@ -4,7 +4,7 @@ The [30-cube](window30.json) and its [43 variants](#the-30-cube) reach
 the maximum for the indexed constructions. The current global interval
 over the 312 properties is **30 through 42**. Adding countable tightness
 to the union of the 44 coordinate sets gives a [joint count](#countable-tightness)
-of at least **3,601,802,240** distinct profiles. On one 31-coordinate
+of at least **3,830,720,000** distinct profiles. On one 31-coordinate
 projection the constructions below miss one eighth of the assignments.
 
 Earlier 29-dimensional examples
@@ -42,7 +42,7 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29 star29 window30 tight29 marked15 bing15 incidence9; do
+            prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 marked15 bing15 incidence9; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -182,10 +182,10 @@ uses a model to choose a large set of coordinates.
   with full sign closure plus the repeatable product of the discrete naturals
   and the real line. Give a neutral base for free, ignore clopen restrictions
   and include the compact-open coordinate. The optimum of this relaxation is
-  28 on 12,745 inputs. A homeomorphism fixed point marker adds at most one. For the separate
+  28 on 12,779 inputs. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 28 on 9,896 inputs.
+  optimum is 28 on 9,925 inputs.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -197,7 +197,7 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,098 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,150 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -227,7 +227,8 @@ $\aleph$-spaces and the scatteredness of the incidence chain give 41,339.
 Adding the four group coordinates under the finite clopen hypothesis
 brings the ordinary relaxation to 61,577 signatures on 232 columns.
 The tagged subspace of the $\Sigma$-product gives 61,617 signatures.
-The maximum there is still 28 before adding the marker.
+The splitting compactum with negative tests and the three related spaces
+bring this to 61,785. The maximum there is still 28 before adding the marker.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -689,21 +690,52 @@ the Fortissimo chain in place of that of the long circle for failure
 of countable tightness. Both cubes use $\alpha_4$. The [replay
 test](../../tests/test_full_cubes.py) checks both constructions.
 
+### Compact generation together with pseudoradiality and countable tightness
+
 Trying both exchanged coordinates together exposed a triple with seven
 assignments covered. The missing case was a countably tight compactly
-generated space failing pseudoradiality. Trying semilocal contractibility
-instead exposed a six-property face with 63 assignments covered. Its
-missing case needs countable tightness, local connectedness, torsion-free
-homology, weak local compactness and weak local simple connectivity
-together with failure of semilocal contractibility. These are gaps in
-the constructions at this checkpoint.
+generated space failing pseudoradiality. On the
+[splitting compactum](../../content/spaces/split-compactum/index.md)
+keep the isolated points and use only
+[negative coordinate tests](../../content/spaces/negative-split/index.md)
+at the remaining points. The first coordinate at which a point fails
+a test gives a way to select countably many witnesses to closure.
+Testing on the original compact Hausdorff space and on convergent
+sequences suffices for compact generation. The isolated points are
+dense but contain all their transfinite limits.
+
+Starting from this triple, the search reached 27. A five-property
+face required the same signs together with local connectedness and
+no isolated points. Putting a [Scott chain above the space](../../content/spaces/negative-split-chain/index.md)
+supplies these signs and the search reached 28. Adjoining the
+compact-open group coordinate exposed a four-property face with
+14 assignments. Both missing assignments needed countable tightness
+and a topological compact-open homeomorphism group. One required
+compact generation and failure of pseudoradiality, the other the
+reverse. Use incidence tags before adjoining the chain, starting with
+the [negative tests](../../content/spaces/tagged-negative-split/index.md)
+and the [real line with a cocountable point](../../content/spaces/tagged-cocountable-point/index.md)
+respectively. At each step all the immediate deletions of the missing
+face already had witnesses.
+
+This gives a [third 29-cube](triple29.json) by keeping both coordinates
+and omitting countable dimension. Trying to restore countable dimension
+leaves 15 of 16 assignments on its union with the initial triple.
+We need a countable-dimensional countably tight compactly generated
+space failing pseudoradiality. Trying semilocal contractibility exposed
+a six-property face with 63 assignments covered. Its missing case needs
+countable tightness, local connectedness, torsion-free homology, weak
+local compactness and weak local simple connectivity together with
+failure of semilocal contractibility. Both gaps concern the current
+constructions.
 
 On the union of the earlier 37 coordinates with countable tightness,
-the [closed square and 63 additional inputs](covers/tight38.json)
-give 900,450,560 sets of changes by the same count as above. Restoring
-the two switches gives **3,601,802,240** distinct profiles. This is a
-single lower bound over the 38 coordinates. The counts on smaller
-projections may overlap it.
+the [closed square and 66 additional inputs](covers/tight38.json)
+give 957,680,000 sets of changes by the same count as above. Restoring
+the two switches gives **3,830,720,000** distinct profiles, an increase
+of 228,917,760 over the 63-input calculation with the tagged
+$\Sigma$-product. This is a single lower bound over the 38 coordinates.
+The counts on smaller projections may overlap it.
 
 ### Starting without a preferred set of coordinates
 
