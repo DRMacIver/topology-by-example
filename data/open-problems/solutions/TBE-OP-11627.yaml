@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11627
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FactorialWindingGroup.op11627"
+notes: >-
+  The uniform closure of the winding r ↦ (r/n! mod 1) is a connected Polish
+  group of dimension at most one that fails σ-compactness. On a sufficiently
+  small connected open neighbourhood one could lift the first coordinate and
+  subtract the corresponding winding. The residual map into a zero-dimensional
+  subspace would be constant. Density would then make the winding surjective,
+  contradicting failure of σ-compactness.
+points: 180

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11532
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseOpenApexActions.op11532
+points: 10
+notes: >-
+  Adjoin a point to the example from TBE-OP-6234 with neighbourhoods
+  containing dense open sets. The point is fixed, giving a second orbit.
+  The full group remains abelian and periodic. Compactness would force
+  regularity of the original space by compactness of its closed nowhere
+  dense sets. Countable dense homogeneity holds vacuously by nonseparability.

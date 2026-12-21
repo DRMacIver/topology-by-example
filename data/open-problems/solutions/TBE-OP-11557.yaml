@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11557
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IncidenceAxes.op11557
+points: 10
+notes: >-
+  Take the square of the countable ternary incidence space. Keep the empty
+  set and the product opens whose complements lie on finitely many coordinate
+  lines. The lines remain embedded and hyperconnected, forcing all homeomorphisms
+  to act coordinatewise up to swapping the factors. The action is countable
+  and periodic. The swap fixes the diagonal, and an interchange on diagonal
+  points would give an interchange on the incidence space.

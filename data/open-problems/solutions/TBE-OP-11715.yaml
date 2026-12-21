@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11715
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FranklinColumnPoles.op11715"
+points: 60
+notes: >-
+  Take the product of the Franklin–Rajagopalan space with the one-point
+  compactification of two discrete columns. Add two poles with separate
+  neighbourhoods along the two columns outside compact subsets of the base.
+  The poles have no neighbourhoods with disjoint closures, so no clopen
+  set separates them. Compact clopen neighbourhoods in the product ensure
+  total disconnectedness. Separability and countable compactness survive
+  the finite extension. This proves existence in ZFC, excluding the proposed
+  model of nonexistence.
