@@ -1843,6 +1843,8 @@ public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PlaneApex
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.StarBasic
+public import TopologyByExample.Spaces.StarFirst
 public import TopologyByExample.Spaces.EarringTorus.PinchedCircle
 public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.PointedTelescope
@@ -1997,6 +1999,7 @@ public import TopologyByExample.Spaces.RigidTreeWithApex
 public import TopologyByExample.Spaces.RigidWellOrderForest
 public import TopologyByExample.Spaces.RootLayer
 public import TopologyByExample.Spaces.RootedFork
+public import TopologyByExample.Spaces.RootedOrbits
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
@@ -2861,7 +2864,9 @@ public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.PrivateAlex
 public import TopologyByExample.Theorems.PrivateBaire
+public import TopologyByExample.Theorems.PrivateCompactOpen
 public import TopologyByExample.Theorems.PrivateGroup
+public import TopologyByExample.Theorems.PrivateHomotopy
 public import TopologyByExample.Theorems.PrivateOrbits
 public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup

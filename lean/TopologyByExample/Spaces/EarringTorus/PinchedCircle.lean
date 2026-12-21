@@ -88,6 +88,16 @@ theorem finiteDimensional : FiniteDimensionalSpace PinchedCircle :=
 /-- The fundamental group remains finitely generated. -/
 theorem fg : FinitelyGeneratedFundamentalGroupSpace PinchedCircle := EarringTorus.fg circleLoop
 
+/-- Integral homology is finitely generated, as for the circle. -/
+theorem fgHomology : FinitelyGeneratedHomologySpace PinchedCircle :=
+  (finitelyGeneratedHomologySpace_iff_of_homotopyEquiv (equiv circleLoop)).mpr
+    CWManifolds.circle_finitelyGeneratedHomology
+
+/-- The deformation onto the circle also rules out torsion in homology. -/
+theorem torsionFreeHomology : TorsionFreeHomologySpace PinchedCircle :=
+  (torsionFreeHomologySpace_iff_of_homotopyEquiv (equiv circleLoop)).mpr
+    CWManifolds.circle_torsionFreeHomology
+
 /-- Path connectedness passes from the circle. -/
 theorem pathConnected : PathConnectedSpace PinchedCircle :=
   pathConnectedSpace_of_homotopyEquiv (equiv circleLoop)
