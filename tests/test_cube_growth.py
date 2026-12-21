@@ -86,6 +86,36 @@ def test_extension_screen_learns_only_obstructions_and_accepts_mixed_rows():
         assert len(g.valid[g.mask("abce")]["rows"]) == 16
 
 
+def test_witnessed_layer_keeps_every_old_change_and_uses_other_recipes(tmp_path):
+    props = (*"abcd", EULER, HFPP)
+    # The marker and the a and b suppliers all allow c to stay neutral.
+    # The a supplier has unknown d, so only b can grow towards d here.
+    sums = Sums(Pool("abcd", ["00001", "100?0", "01000"], marked=True),
+                ("marker", "a", "b"), dict.fromkeys("abcd", False), euler=True)
+    with frontier(props) as f:
+        rows = [r for r in assignments(props) if r["c"] and not r["d"]]
+        w = Witnesses(props, enumerate(rows), sums=[sums])
+        g = Growth(w, f)
+        g.pairs()
+        with pytest.raises(ValueError, match="nonempty"):
+            g.euler_layer(sums, 2)
+        with pytest.raises(ValueError, match="two-sided"):
+            g.euler_layer(Sums(sums.pool, sums.labels, sums.laws), 3)
+        report = g.euler_layer(sums, 3)
+        assert report["parents"] == 2 and report["children"] == 4
+        assert report["pending_by_addition"] == {"d": 1}
+        assert report["gaps"][0]["axes"] == ["d"]
+        assert {tuple(axes[:2]) for axes in report["validated"]} == {
+            ("a", "b"), ("a", "c"), ("b", "c")}
+        assert len(g.valid[g.mask(("a", "c", EULER, HFPP))]["rows"]) == 16
+        assert g.stack == [[0, g.universe]] and g.report()["rigorous_upper"] == 6
+        assert not g.learned
+        path = tmp_path / "layer"
+        g.save(path)
+        h = Growth(w, f)
+        assert h.resume(path) and h.euler_layer(sums, 3) == report
+
+
 def test_mixing_recipes_and_sums():
     sums = Sums(Pool("ab", ["00", "11"]), ("neutral", "both"), dict.fromkeys("ab", False))
     w = Witnesses("ab", [("left", {"a": True, "b": False}), ("right", {"a": False, "b": True})],

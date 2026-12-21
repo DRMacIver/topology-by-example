@@ -3,10 +3,10 @@
 The [window cone](window30.json), [two joined cones](twin30.json) and
 [interval extensions](intervals30.json) give examples of full 30-cubes.
 The maximum for the indexed constructions is 30, with
-[236 choices of coordinates](#descending-and-fortissimo-intervals).
+[256 choices of coordinates](#growing-the-29-dimensional-layer).
 The global interval over the 312 properties is **30 through 42**.
-The [joint count](#counting-two-cardinality-refinements) on the union of
-the 236 sets gives at least **9,669,583,872** distinct profiles. On a fixed
+The [joint count](#growing-the-29-dimensional-layer) on the union of
+the 256 sets gives at least **11,311,210,496** distinct profiles. On a fixed
 31-coordinate projection we cover **7,761/8,192** of the assignments.
 
 Earlier 29-dimensional examples
@@ -1190,7 +1190,7 @@ pair in the following list.
 
 This gives $5\cdot 2\cdot 2\cdot 5=100$. All use the fixed point
 marker and Euler correction. The [replay test](../../tests/test_full_cubes.py)
-reconstructs the full family of 236 cubes from the listed inputs.
+reconstructs these cubes along with the later additions.
 
 ### Counting two cardinality refinements
 
@@ -1214,6 +1214,72 @@ $$
 All three counts include the two independent switches. Restricting
 the inputs instead to the 30 interval coordinates and the property
 $|X|\le 2^{\mathfrak c}$ gives 2,034,499,584 assignments.
+
+### Growing the 29-dimensional layer
+
+The search can stop at a prescribed dimension on every branch. Retain
+ties and apply the upper bound to the target dimension even when a
+larger cube is known. This keeps smaller cubes which cannot grow any
+further within the current pool. To look for the next construction,
+keep each proposed addition for which the marker and every old
+singleton change still have witnesses neutral on the new coordinate.
+All choices of these witnesses are retained. Try the addition with
+the full witness index, checking the smaller faces first. This is a
+priority rule for finding missing inputs. It leaves the unrestricted
+search queue intact.
+
+Two initial obligations on branches through the 29-dimensional
+layer were as follows.
+
+* On finite dimension, submetacompactness and meta-Lindelöfness the
+  missing assignment asked for the first two without the third.
+  [Bing's Example H](../../content/spaces/bing-example-h/finite-dimensional.md)
+  has a disjoint open shrinking for every finite open cover.
+* On submetacompactness, finite generation of homology, weak local
+  compactness and weak Lindelöfness the first three were needed without
+  the fourth. Add a private terminal at each leaf of the star, then
+  [double each position](../../content/spaces/doubled-star/index.md).
+  A cover by vertex stars has no countable part with dense union.
+  The space remains contractible and metacompact.
+
+This gives [a 30-cube](doubled30.json) with weak Lindelöfness,
+submetacompactness and semiregularity. The five choices of diagonal
+property, two of quasi-sobriety or well-filteredness and two of
+metacompactness or submetacompactness give twenty more cubes.
+
+With distinct empty checkpoint paths, run
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --euler-layer 29 --state work/layer29.json
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --state work/doubled.json
+uv run pytest -n 0 tests/test_full_cubes.py -k doubled_star
+~~~
+
+The first run visits 361,866 nodes to find 20,334 full 29-cubes.
+After the initial exclusions and the neutrality test there are 8,341
+distinct children. Three more are excluded, 256 are witnessed and
+8,082 await one of 70 smaller faces. The second run independently
+matches the 256 with the Euler relaxation and considers all 71,060
+distinct one-coordinate extensions. Of these 68,718 are excluded
+and 2,342 wait on 128 distinct faces. The small conflict budget here
+enables triple propagation. It does not reproduce the stronger
+[global bound](#a-global-upper-bound-from-witnessed-pairs).
+
+The [147 listed inputs](covers/doubled45.json) give 10,362,847,232
+fully certified assignments on the union of the 45 coordinates.
+Omitting the same two cardinality coordinates as above gives
+10,311,217,152 assignments, of which 9,362,853,888 occur as
+projections of fully certified assignments. As before we can
+choose one more witness per remaining coarse assignment. Hence
+we have at least
+$$
+10{,}362{,}847{,}232+10{,}311{,}217{,}152-9{,}362{,}853{,}888
+=11{,}311{,}210{,}496
+$$
+distinct profiles.
 
 ### A consistent obstruction found by growing another family
 

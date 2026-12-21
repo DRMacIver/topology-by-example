@@ -177,18 +177,39 @@ class Pool:
         assert complete
         return sorted(ties), visited
 
-    def _grow(self, required, seed, restarts, swaps, nodes, ties):
+    def layer(self, size, *, required=()):
+        """Enumerate all witnessed sets at one dimension, including nonmaximal faces.
+
+        Size counts the columns of the pool, excluding independent switches.
+        Stop each branch on first reaching this layer. A larger incumbent
+        elsewhere must never hide a smaller branch that can still reach it.
+        """
+        required = tuple(required)
+        if size < len(required):
+            raise ValueError("layer size is smaller than the required projection")
+        found = set()
+        _, visited, complete = self._grow(required, 0, 0, 0, None, found, layer=size)
+        assert complete
+        return sorted(found), visited
+
+    def _grow(self, required, seed, restarts, swaps, nodes, ties, *, layer=None):
         if nodes is not None and nodes < 0:
             raise ValueError("invalid search budget")
         required = tuple(required)
-        best, _, _ = self.search(required=required, seed=seed, restarts=restarts, swaps=swaps)
-        if ties is not None:
+        root = self.build(required)
+        if not all(root.witnesses):
+            raise ValueError("required projection is missing witnesses")
+        best = root
+        if layer is None:
+            best, _, _ = self.search(required=required, seed=seed, restarts=restarts, swaps=swaps)
+        if ties is not None and (layer is None or layer == len(required)):
             ties.add(tuple(sorted(best.properties)))
+        if layer == len(required):
+            return root, 0, True
 
         def target():
-            return len(best.properties) + int(ties is None)
+            return layer if layer is not None else len(best.properties) + int(ties is None)
 
-        root = self.build(required)
         axes = self.candidates(root, self.properties)
         if not axes or len(root.properties) + len(axes) < target():
             return best, 0, True
@@ -238,12 +259,16 @@ class Pool:
             def visit(cube, chosen, remaining):
                 nonlocal visited, best
                 size = len(cube.properties)
+                if layer == size:
+                    ties.add(tuple(sorted(cube.properties)))
+                    return True
                 if size > len(best.properties):
                     best = cube
-                    improve()
-                    if ties is not None:
-                        ties.clear()
-                if ties is not None and size == len(best.properties):
+                    if layer is None:
+                        improve()
+                        if ties is not None:
+                            ties.clear()
+                if layer is None and ties is not None and size == len(best.properties):
                     ties.add(tuple(sorted(cube.properties)))
                 if not remaining or size + len(remaining) < target():
                     return True
