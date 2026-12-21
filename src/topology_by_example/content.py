@@ -5007,10 +5007,28 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]],
     depth_of: dict[tuple, int] = {}
     order: list[tuple] = []  # the nodes to derive: (key, expression, axioms, keys of the arguments)
     levels: list[list[int]] = []  # per depth: the indices of its nodes in ``order``
+    zfc_leaves: list[str] = []
+    zfc_leaves_seen: set[str] = set()
+    ax_leaves: dict[str, list[str]] = {}
+    other_leaves: list[tuple[str, tuple[str, ...]]] = []
+    other_leaves_seen: set[tuple[str, tuple[str, ...]]] = set()
+    known_spaces = c.spaces
 
     def visit(e: Expr, axioms: tuple[str, ...]) -> tuple[int, tuple | None]:
         if isinstance(e, str):
-            space_row(c, e, axioms)
+            if e in known_spaces:
+                if not axioms:
+                    if e not in zfc_leaves_seen:
+                        zfc_leaves_seen.add(e)
+                        if (e, (), True) not in rows:
+                            zfc_leaves.append(e)
+                elif len(axioms) == 1:
+                    ax_leaves.setdefault(axioms[0], []).append(e)
+                else:
+                    lk = (e, axioms)
+                    if lk not in other_leaves_seen:
+                        other_leaves_seen.add(lk)
+                        other_leaves.append(lk)
             return 0, None
         key = _evaluation_key(c, e, axioms, memo)
         axioms = key[1]
@@ -5032,6 +5050,15 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]],
         try:
             visit(e, tuple(axioms))
         except Exception:  # noqa: BLE001 (evaluate raises it where it is asked for the row)
+            continue
+    if zfc_leaves:
+        prefetch_space_rows(c, zfc_leaves)
+    if ax_leaves:
+        prefetch_axiom_rows(c, ax_leaves)
+    for sid, ax in other_leaves:
+        try:
+            space_row(c, sid, ax)
+        except Exception:  # noqa: BLE001
             continue
     done: dict[tuple, Row] = {}
     if threads is None:

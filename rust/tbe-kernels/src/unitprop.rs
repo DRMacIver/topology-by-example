@@ -272,6 +272,26 @@ impl UnitPropagator {
         true
     }
 
+    /// Like [`Self::assume`], but places all non-conflicting literals in `assumptions` on the
+    /// trail first and runs unit propagation once at the end. Produces the identical fixpoint
+    /// assignment (unit propagation is confluent) with far fewer redundant watch-list moves when
+    /// `assumptions` is a large profile.
+    fn assume_batch(&mut self, assumptions: &[i32]) -> bool {
+        if !self.ok {
+            return false;
+        }
+        let mut head = self.trail.len();
+        for &l in assumptions {
+            let lit = code(l);
+            match self.value(lit) {
+                1 => {}
+                -1 => return false,
+                _ => self.set(lit),
+            }
+        }
+        self.run(&mut head)
+    }
+
     fn undo(&mut self) {
         self.undo_to(self.root);
     }
@@ -335,12 +355,12 @@ impl UnitPropagator {
         if !self.grow(given) || !self.grow(assumptions) {
             return Err(());
         }
-        if !self.assume(given) {
+        if !self.assume_batch(given) {
             self.undo();
             return Ok(None);
         }
         let mark = self.trail.len();
-        if !self.assume(assumptions) {
+        if !self.assume_batch(assumptions) {
             self.undo();
             return Ok(None);
         }
@@ -443,20 +463,20 @@ impl UnitPropagator {
             return Err(());
         }
         let mut out = vec![None; each.len()];
-        if self.assume(given) {
+        if self.assume_batch(given) {
             let mark = self.trail.len();
-            if self.assume(shared) {
+            if self.assume_batch(shared) {
                 let kept = self.trail.len();
                 let nthreads = if each.len() >= 512 {
                     crate::par::thread_count(each.len(), 0, 128)
                 } else {
                     1
                 };
-                if each.len() >= 1000 {
+                if each.len() >= 128 {
                     let mut compact = self.compact_at_mark();
                     if nthreads <= 1 {
                         for (slot, assumptions) in out.iter_mut().zip(each) {
-                            if compact.assume(assumptions) {
+                            if compact.assume_batch(assumptions) {
                                 *slot = compact.read_edge(mark, offset, ambient, targets);
                             }
                             compact.undo_to(kept);
@@ -469,7 +489,7 @@ impl UnitPropagator {
                                 scope.spawn(move || {
                                     let mut local = base.clone();
                                     for (slot, assumptions) in out_chunk.iter_mut().zip(in_chunk) {
-                                        if local.assume(assumptions) {
+                                        if local.assume_batch(assumptions) {
                                             *slot = local.read_edge(mark, offset, ambient, targets);
                                         }
                                         local.undo_to(kept);
@@ -480,7 +500,7 @@ impl UnitPropagator {
                     }
                 } else {
                     for (slot, assumptions) in out.iter_mut().zip(each) {
-                        if self.assume(assumptions) {
+                        if self.assume_batch(assumptions) {
                             *slot = self.read_edge(mark, offset, ambient, targets);
                         }
                         self.undo_to(kept);
@@ -599,7 +619,7 @@ impl UnitPropagator {
         if shared_list.is_empty() || each.is_empty() {
             return Ok(Vec::new());
         }
-        if !self.assume(given) {
+        if !self.assume_batch(given) {
             self.undo();
             return Ok(Vec::new());
         }
@@ -616,7 +636,7 @@ impl UnitPropagator {
         } else {
             1
         };
-        let mut compact = if total_work >= 1000 {
+        let mut compact = if total_work >= 256 {
             Some(self.compact_at_mark())
         } else {
             None
@@ -626,10 +646,10 @@ impl UnitPropagator {
             let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
             if nthreads <= 1 {
                 for shared in shared_list {
-                    if work_prop.assume(shared) {
+                    if work_prop.assume_batch(shared) {
                         let kept = work_prop.trail.len();
                         for assumptions in each {
-                            if work_prop.assume(assumptions) {
+                            if work_prop.assume_batch(assumptions) {
                                 if let Some(bits) = work_prop.read_edge_u64(&amb_checks, &tgt_vars) {
                                     found.insert(bits);
                                 }
@@ -653,10 +673,10 @@ impl UnitPropagator {
                                 let mut local_found: rustc_hash::FxHashSet<u64> =
                                     rustc_hash::FxHashSet::default();
                                 for shared in chunk {
-                                    if local.assume(shared) {
+                                    if local.assume_batch(shared) {
                                         let kept = local.trail.len();
                                         for assumptions in each {
-                                            if local.assume(assumptions) {
+                                            if local.assume_batch(assumptions) {
                                                 if let Some(bits) =
                                                     local.read_edge_u64(amb_ref, tgt_ref)
                                                 {
@@ -690,10 +710,10 @@ impl UnitPropagator {
             if nthreads <= 1 {
                 let mut buf = vec![0u8; n_bytes];
                 for shared in shared_list {
-                    if work_prop.assume(shared) {
+                    if work_prop.assume_batch(shared) {
                         let kept = work_prop.trail.len();
                         for assumptions in each {
-                            if work_prop.assume(assumptions)
+                            if work_prop.assume_batch(assumptions)
                                 && work_prop.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
                                 && !found.contains(buf.as_slice())
                             {
@@ -719,10 +739,10 @@ impl UnitPropagator {
                                     rustc_hash::FxHashSet::default();
                                 let mut buf = vec![0u8; n_bytes];
                                 for shared in chunk {
-                                    if local.assume(shared) {
+                                    if local.assume_batch(shared) {
                                         let kept = local.trail.len();
                                         for assumptions in each {
-                                            if local.assume(assumptions)
+                                            if local.assume_batch(assumptions)
                                                 && local.read_edge_buf(amb_ref, tgt_ref, &mut buf)
                                                 && !local_found.contains(buf.as_slice())
                                             {
@@ -782,19 +802,19 @@ impl UnitPropagator {
             let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
             if nthreads <= 1 {
                 for given in givens {
-                    if self.assume(given) {
+                    if self.assume_batch(given) {
                         if let Some((amb_checks, tgt_vars)) =
                             self.prepare_edge_checks(offset, ambient, targets)
                         {
                             let mark = self.trail.len();
-                            let mut sub = if each.len() >= 1000 {
+                            let mut sub = if each.len() >= 64 {
                                 Some(self.compact_at_mark())
                             } else {
                                 None
                             };
                             let w = sub.as_mut().unwrap_or(self);
                             for assumptions in each {
-                                if w.assume(assumptions) {
+                                if w.assume_batch(assumptions) {
                                     if let Some(bits) = w.read_edge_u64(&amb_checks, &tgt_vars) {
                                         found.insert(bits);
                                     }
@@ -817,19 +837,19 @@ impl UnitPropagator {
                                 let mut local_found: rustc_hash::FxHashSet<u64> =
                                     rustc_hash::FxHashSet::default();
                                 for given in chunk {
-                                    if local.assume(given) {
+                                    if local.assume_batch(given) {
                                         if let Some((amb_checks, tgt_vars)) =
                                             local.prepare_edge_checks(offset, ambient, targets)
                                         {
                                             let mark = local.trail.len();
-                                            let mut sub = if each.len() >= 1000 {
+                                            let mut sub = if each.len() >= 64 {
                                                 Some(local.compact_at_mark())
                                             } else {
                                                 None
                                             };
                                             let w = sub.as_mut().unwrap_or(&mut local);
                                             for assumptions in each {
-                                                if w.assume(assumptions) {
+                                                if w.assume_batch(assumptions) {
                                                     if let Some(bits) =
                                                         w.read_edge_u64(&amb_checks, &tgt_vars)
                                                     {
@@ -864,19 +884,25 @@ impl UnitPropagator {
             if nthreads <= 1 {
                 let mut buf = vec![0u8; n_bytes];
                 for given in givens {
-                    if self.assume(given) {
+                    if self.assume_batch(given) {
                         if let Some((amb_checks, tgt_vars)) =
                             self.prepare_edge_checks(offset, ambient, targets)
                         {
                             let mark = self.trail.len();
+                            let mut sub = if each.len() >= 64 {
+                                Some(self.compact_at_mark())
+                            } else {
+                                None
+                            };
+                            let w = sub.as_mut().unwrap_or(self);
                             for assumptions in each {
-                                if self.assume(assumptions)
-                                    && self.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
+                                if w.assume_batch(assumptions)
+                                    && w.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
                                     && !found.contains(buf.as_slice())
                                 {
                                     found.insert(buf.clone());
                                 }
-                                self.undo_to(mark);
+                                w.undo_to(mark);
                             }
                         }
                     }
@@ -895,19 +921,19 @@ impl UnitPropagator {
                                     rustc_hash::FxHashSet::default();
                                 let mut buf = vec![0u8; n_bytes];
                                 for given in chunk {
-                                    if local.assume(given) {
+                                    if local.assume_batch(given) {
                                         if let Some((amb_checks, tgt_vars)) =
                                             local.prepare_edge_checks(offset, ambient, targets)
                                         {
                                             let mark = local.trail.len();
-                                            let mut sub = if each.len() >= 1000 {
+                                            let mut sub = if each.len() >= 64 {
                                                 Some(local.compact_at_mark())
                                             } else {
                                                 None
                                             };
                                             let w = sub.as_mut().unwrap_or(&mut local);
                                             for assumptions in each {
-                                                if w.assume(assumptions)
+                                                if w.assume_batch(assumptions)
                                                     && w.read_edge_buf(
                                                         &amb_checks,
                                                         &tgt_vars,
@@ -965,7 +991,7 @@ impl UnitPropagator {
         if shared_list.is_empty() || each.is_empty() {
             return Ok(out);
         }
-        if !self.assume(given) {
+        if !self.assume_batch(given) {
             self.undo();
             return Ok(out);
         }
@@ -976,7 +1002,7 @@ impl UnitPropagator {
         } else {
             1
         };
-        let mut compact = if total_work >= 1000 {
+        let mut compact = if total_work >= 256 {
             Some(self.compact_at_mark())
         } else {
             None
@@ -984,10 +1010,10 @@ impl UnitPropagator {
         let work_prop: &mut UnitPropagator = compact.as_mut().unwrap_or(self);
         if nthreads <= 1 {
             for (row_out, shared) in out.iter_mut().zip(shared_list) {
-                if work_prop.assume(shared) {
+                if work_prop.assume_batch(shared) {
                     let kept = work_prop.trail.len();
                     for (slot, assumptions) in row_out.iter_mut().zip(each) {
-                        if work_prop.assume(assumptions) {
+                        if work_prop.assume_batch(assumptions) {
                             *slot = work_prop.read_edge(mark, offset, ambient, targets);
                         }
                         work_prop.undo_to(kept);
@@ -1005,10 +1031,10 @@ impl UnitPropagator {
                     scope.spawn(move || {
                         let mut local = base.clone();
                         for (row_out, shared) in out_chunk.iter_mut().zip(sh_chunk) {
-                            if local.assume(shared) {
+                            if local.assume_batch(shared) {
                                 let kept = local.trail.len();
                                 for (slot, assumptions) in row_out.iter_mut().zip(each) {
-                                    if local.assume(assumptions) {
+                                    if local.assume_batch(assumptions) {
                                         *slot = local.read_edge(mark, offset, ambient, targets);
                                     }
                                     local.undo_to(kept);

@@ -1288,7 +1288,21 @@ class Site:
         names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
         all_sids = sorted(self.full.slices)
         from .parallel import default_jobs
-        n_workers = min(4, max(2, default_jobs()), max(1, len(all_sids)))
+        cpus = os.process_cpu_count() or 1
+        # Pre-warm catalogue_rows once before forking so study workers share it via copy-on-write
+        # instead of each re-computing reconstruction targets.
+        if any(self.full.slices[sid].sparse is not None for sid in all_sids):
+            try:
+                from ..reconstruction import catalogue_rows
+                catalogue_rows(self.pub)
+                if self.pub is not self.full and not self._pub_matches_full:
+                    catalogue_rows(self.full)
+            except Exception:  # noqa: BLE001
+                pass
+        # On 4-vCPU CI runners, cap study workers at 2 so 2 study workers + 1 case worker + parent
+        # fill all 4 cores cleanly without 8-way oversubscription.
+        max_study_workers = 2 if cpus <= 4 else 4
+        n_workers = min(max_study_workers, max(2, default_jobs()), max(1, len(all_sids)))
         if n_workers <= 1 or len(all_sids) <= 4:
             buckets = [all_sids]
         else:

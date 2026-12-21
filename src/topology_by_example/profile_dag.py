@@ -475,6 +475,12 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
 
     zfc_set: set[Clause] = set()
     cond_sets: dict[tuple[str, ...], set[Clause]] = defaultdict(set)
+    var_get = var.get
+    side_get = SIDE_CONDITION_LITERAL.get
+    # Induced clauses (tens of thousands) share ~150 distinct (hypotheses, conditions) prefixes;
+    # cache normalized sorted literal tuples + tautology flag per prefix to skip redundant sorting.
+    prefix_cache: dict[tuple, tuple[int, ...] | None] = {}
+    ax_cache: dict[tuple[str, ...], tuple[str, ...]] = {}
 
     theorems: list[Theorem] = list(c.theorems.values())
     if include_induced:
@@ -483,52 +489,103 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     for t in theorems:
         if t.kind != "implication" or t.status != "lean":
             continue
-        lits: list[int] = []
-        ok = True
-        for p, val in t.hypotheses:
-            if p not in var:
-                ok = False
-                break
-            lits.append(lit(p, not val))
-        for _target, cond_name in (t.conditions or ()):
-            if cond_name in SIDE_CONDITION_LITERAL:
-                cp, cval = SIDE_CONDITION_LITERAL[cond_name]
-                if cp not in var:
+        conds = t.conditions or ()
+        hyps = t.hypotheses
+        pkey = (hyps, conds)
+        pref = prefix_cache.get(pkey, False)
+        if pref is False:
+            lits_p: list[int] = []
+            ok = True
+            for p, val in hyps:
+                v = var_get(p)
+                if v is None:
                     ok = False
                     break
-                lits.append(lit(cp, not cval))
-            elif cond_name in var:
-                lits.append(lit(cond_name, False))
+                lits_p.append(-v if val else v)
+            if ok and conds:
+                for _target, cond_name in conds:
+                    sc = side_get(cond_name)
+                    if sc is not None:
+                        cp, cval = sc
+                        v = var_get(cp)
+                        if v is None:
+                            ok = False
+                            break
+                        lits_p.append(-v if cval else v)
+                    else:
+                        v = var_get(cond_name)
+                        if v is None:
+                            ok = False
+                            break
+                        lits_p.append(-v)
+            if not ok:
+                pref = None
             else:
-                ok = False
-                break
-        if not ok:
+                nl = len(lits_p)
+                if nl <= 1:
+                    pref = tuple(lits_p)
+                elif nl == 2:
+                    a, b = lits_p
+                    if a == -b:
+                        pref = None
+                    elif a == b:
+                        pref = (a,)
+                    else:
+                        pref = (a, b) if abs(a) < abs(b) else (b, a)
+                else:
+                    s = set(lits_p)
+                    if any(-x in s for x in s):
+                        pref = None
+                    else:
+                        pref = tuple(sorted(s, key=abs))
+            prefix_cache[pkey] = pref
+        if pref is None:
             continue
-        if t.conclusion is not None:
-            cp, cval = t.conclusion
-            if cp not in var:
+        concl = t.conclusion
+        if concl is None:
+            if not pref:
                 continue
-            lits.append(lit(cp, cval))
-        nl = len(lits)
-        if nl == 2:
-            a, b = lits
-            if a == -b:
-                continue
-            if a == b:
-                cl: Clause = (a,)
-            else:
-                cl = (a, b) if abs(a) < abs(b) else (b, a)
-        elif nl == 1:
-            cl = (lits[0],)
-        elif nl == 0:
-            continue
+            cl: Clause = pref
         else:
-            s = set(lits)
-            if any(-x in s for x in s):
+            cv = var_get(concl[0])
+            if cv is None:
                 continue
-            cl = tuple(sorted(s, key=abs))
-        if t.axioms:
-            ctx = tuple(sorted(t.axioms))
+            c_lit = cv if concl[1] else -cv
+            if not pref:
+                cl = (c_lit,)
+            elif len(pref) == 1:
+                a = pref[0]
+                if a == -c_lit:
+                    continue
+                if a == c_lit:
+                    cl = (a,)
+                else:
+                    cl = (a, c_lit) if abs(a) < cv else (c_lit, a)
+            else:
+                # Insert c_lit into already-sorted deduplicated `pref` in O(len(pref)).
+                # Reject tautology (-c_lit in pref) or keep `pref` unchanged if c_lit already present.
+                taut = False
+                dup = False
+                pos = len(pref)
+                for idx_l, x in enumerate(pref):
+                    ax = x if x > 0 else -x
+                    if ax == cv:
+                        if x == -c_lit:
+                            taut = True
+                        else:
+                            dup = True
+                        break
+                    if ax > cv:
+                        pos = idx_l
+                        break
+                if taut:
+                    continue
+                cl = pref if dup else (*pref[:pos], c_lit, *pref[pos:])
+        tax = t.axioms
+        if tax:
+            ctx = ax_cache.get(tax)
+            if ctx is None:
+                ctx = ax_cache[tax] = tuple(sorted(tax))
             cond_sets[ctx].add(cl)
         else:
             zfc_set.add(cl)
