@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.HigmanAspherical
 public import TopologyByExample.Theorems.PaintedClasses
 public import TopologyByExample.Theorems.PaintedTransfer
 public import TopologyByExample.Theorems.PrivateHomotopy
+public import TopologyByExample.Theorems.PrivateAddresses
 public import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Spaces.BeadHigman
 import TopologyByExample.Spaces.HigmanDismantling
@@ -38,15 +39,8 @@ open CWComplexes FinitePoset.HigmanAspherical
 /-- The private extension of the opposite four-block order. -/
 abbrev Base := PrivateExtension hopCode.Space
 
-theorem finiteBase : Finite Base := by
-  let f (p : hopCode.Space × Option Bool) : Base := match p.2 with
-    | none => .base p.1
-    | some b => .leaf p.1 b
-  apply Finite.of_surjective f
-  intro z
-  cases z with
-  | base x => exact ⟨(x, none), rfl⟩
-  | leaf x b => exact ⟨(x, some b), rfl⟩
+theorem finiteBase : Finite Base :=
+  Finite.of_injective _ (Cardinals.Unfloored.privateAddresses hopCode.Space).injective
 
 theorem closed_point : ∃ x : hopCode.Space, IsClosed ({x} : Set hopCode.Space) := by
   have : Nonempty hopCode.Space := ⟨hopPoint⟩
@@ -60,28 +54,25 @@ theorem closed_origin : IsClosed ({origin} : Set Base) := by
     PrivateExtension.embedding.isClosedMap _ closed_point.choose_spec
 
 attribute [local instance] finiteBase
+/-- The finite type used to number the points of the private extension. -/
+local instance : Fintype Base := Fintype.ofFinite Base
 
-/-- Give the origin no extra copies and use distinct positive even counts elsewhere. -/
-def extra (y : Base) : ℕ := by
+/-- Number the private extension from zero, with the chosen closed point first. -/
+def number : Base ≃ Fin (Fintype.card Base) := by
   classical
-  exact if y = origin then 0 else 2 * ((Countable.exists_injective_nat Base).choose y + 1)
+  let e := Fintype.equivFin Base
+  exact (Equiv.swap origin (e.symm ⟨0, Fintype.card_pos_iff.mpr ⟨origin⟩⟩)).trans e
 
-private theorem extra_zero {y : Base} : extra y = 0 ↔ y = origin := by
-  unfold extra
-  split <;> simp_all
+/-- The class over label i has 2i extra copies. -/
+def extra (y : Base) : ℕ := 2 * (number y).val
 
 theorem injective : Function.Injective extra := by
   intro x y h
-  unfold extra at h
-  by_cases hx : x = origin
-  · rw [ite_eq_left hx] at h
-    exact hx.trans (extra_zero.mp h.symm).symm
-  by_cases hy : y = origin
-  · rw [ite_eq_left hy] at h
-    exact (extra_zero.mp h).trans hy.symm
-  rw [ite_eq_right hx, ite_eq_right hy] at h
-  apply (Countable.exists_injective_nat Base).choose_spec
-  omega
+  exact number.injective (Fin.ext (Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) h))
+
+private theorem extra_zero {y : Base} : extra y = 0 ↔ y = origin := by
+  have h : extra origin = 0 := by simp [extra, number]
+  exact ⟨fun hy ↦ injective (hy.trans h.symm), fun hy ↦ hy.symm ▸ h⟩
 
 /-- The space with the prescribed multiplicities. -/
 abbrev Space := PaintedCopies.Space extra
@@ -97,10 +88,7 @@ theorem distinct : ClassSize.Distinct Space := PaintedCopies.distinct injective
 
 theorem odd (x : Space) : Odd (Nat.card ↥{z : Space | Inseparable z x}) := by
   rw [PaintedCopies.class_card]
-  unfold extra
-  split
-  · exact ⟨0, rfl⟩
-  · exact ⟨_, rfl⟩
+  exact ⟨(number (project x)).val, rfl⟩
 
 theorem semiregular : SemiregularSpace Space := PaintedCopies.semiregular
 

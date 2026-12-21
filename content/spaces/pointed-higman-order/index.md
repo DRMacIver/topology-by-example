@@ -21,7 +21,7 @@ the resulting order $P$ its upper set topology. Let $B$ be its
 two isolated leaves above each original point.
 
 Choose a minimal point of $P$. Label it $0$ and assign distinct
-positive integers to all other points of $B$. For each point labelled
+integers from $1$ through $482$ to the other points of $B$. For each point labelled
 $i$ take $2i+1$ copies. Give the resulting set $Z$ the topology
 induced by the map $q:Z\to B$ forgetting the copy index.
 
