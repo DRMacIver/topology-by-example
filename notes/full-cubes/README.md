@@ -20,9 +20,11 @@ freeness of the fundamental group, and the same two homology properties.
 The latter also varies pseudoradiality and semilocal contractibility.
 A separate
 [28-cube](labelled28.json) varies asphericity and torsion-freeness of
-the fundamental group together. Every
-[four-property face adding asphericity](growth.md#all-quadruples-for-the-asphericity-extension)
-to three coordinates of any of the twenty 34-cubes has been constructed.
+the fundamental group together.
+
+Across the twenty 34-cubes, adjoining asphericity to each choice
+of four coordinates gives [83,700 distinct five-property faces](growth.md#all-five-property-faces-for-asphericity).
+Every assignment on each of these faces has a witness.
 
 The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
 by adding finite generation of homology. The
