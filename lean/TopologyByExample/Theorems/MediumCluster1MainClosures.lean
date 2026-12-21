@@ -254,6 +254,14 @@ private theorem isOpen_Ici_rightOrder (x : TopologyByExample.RightOrderIntegers)
   rw [heq]
   exact isClosed_Iic.isOpen_compl
 
+/-- The principal upper set at each integer is its least open neighbourhood. -/
+theorem alexandrov : AlexandrovDiscrete TopologyByExample.RightOrderIntegers := by
+  constructor
+  intro S hs
+  refine isOpen_iff_mem_nhds.mpr fun x hx ↦ ?_
+  apply mem_of_superset ((isOpen_Ici_rightOrder x).mem_nhds self_mem_Ici)
+  exact fun _ hy U hu ↦ Topology.IsUpper.isUpperSet_of_isOpen (hs U hu) hy (hx U hu)
+
 private theorem isCompact_Ici_rightOrder (x : TopologyByExample.RightOrderIntegers) :
     IsCompact (Ici x) := by
   rw [isCompact_iff_finite_subcover]

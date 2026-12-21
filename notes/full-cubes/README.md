@@ -2,9 +2,11 @@
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
 There are [ten choices of 32 coordinates](growth.md#growing-the-31-dimensional-layer).
-Each gives **4,294,967,296** distinct assignments. Counting their
-constructions together with earlier ones gives **at least 18,359,738,112**
-distinct profiles. The global maximum over the 312 properties lies
+Each gives **4,294,967,296** distinct assignments. The
+[marked sums](growth.md#counting-the-marked-sums-on-101-properties)
+give **141,791,672,068** profiles on a fixed set of 101 properties and
+at least **198,619,395,764** when different branches may use different
+subsets. The global maximum over the 312 properties lies
 between **32 and 42**. Dimension 32 is optimal for the indexed constructions.
 
 Deleting pseudocompactness from the [32-cube](wings32.json) gives

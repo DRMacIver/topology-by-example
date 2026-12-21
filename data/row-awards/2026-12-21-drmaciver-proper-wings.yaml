@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-proper-wings
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1008-dbfad2f41
+head_snapshot: 2026-12-21-1041-e0594b83c
+delta_bits_mature: 0.03373524378223891
+points: 101
+commit: e0594b83c
+pr: 1445
+notes: >-
+  David R. MacIver directed the two-wing constructions over the dyadic
+  telescope, Higman ray, window cone and hedgehog with sheets in #1445.
+  These were the only changes to the global counting inputs in this
+  interval. The award included in #1446 covered an earlier measurement.
