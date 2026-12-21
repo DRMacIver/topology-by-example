@@ -528,6 +528,28 @@ def test_aspherical_triples_over_the_twenty_h_space_cubes(real_content):
 
 
 @pytest.mark.integration
+def test_aspherical_torsion_faces(real_content):
+    names = ("eventual-signs", "eventual-permutation-labels", "upper-signs", "repeated-signs",
+             "small-antipodal-extension", "antipodal-sequences-with-cocountable-point",
+             "partial-alternating-labels")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = [row for _, row, _ in additional_suppliers(engine, names)]
+    torsion = {"aspherical": True, "torsion-free-fundamental-group": False}
+    finite = "finite-dimensional"
+    orbits = "finitely-many-orbits"
+    generated = "finitely-generated-fundamental-group"
+    for p, q in (
+        (finite, COMPACT_OPEN), (finite, "weakly-locally-compact"),
+        (finite, "countably-metacompact"), (finite, "alpha-1"),
+        (finite, "torsion-free-homology"), (finite, FG), (finite, generated),
+        (orbits, COMPACT_OPEN), (orbits, "weakly-locally-compact"),
+        (generated, "trivial-first-homology"),
+    ):
+        need = torsion | {p: True, q: True}
+        assert any(row.items() >= need.items() for row in rows), need
+
+
+@pytest.mark.integration
 def test_faces_beyond_the_h_space_cube(real_content):
     # Every sign pattern uses a single checked input, without Euler corrections.
     names = (

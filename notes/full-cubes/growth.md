@@ -2134,6 +2134,28 @@ coordinates. The asphericity extension has 9,405 of 9,444 quadruples
 constructed, up from 9,269. Of the 39 gaps, 30 involve torsion-freeness
 of the fundamental group and 22 involve finite covering dimension.
 
+### Asphericity in finite covering dimension
+
+In [eventual permutation labels](../../content/spaces/eventual-permutation-labels/index.md)
+any two orbits have a common specialisation obtained from a common
+tail. Thus every finite open cover contains the whole space.
+[Repeating points](../../content/spaces/repeated-signs/index.md)
+of the analogous sign quotient with distinct finite multiplicities
+makes the compact-open topology of the homeomorphism group indiscrete.
+The [closed discrete extension](../../content/spaces/small-antipodal-extension/index.md)
+of the antipodal sequence space gives compactness and covering
+dimension at most two while preserving the original path component.
+For homogeneity together with local compactness use
+[partial signs with the upper topology](../../content/spaces/upper-signs/index.md).
+
+The search with `--extension-faces 4` now validates 9,442 of the 9,444
+asphericity quadruples over the twenty full 34-cubes, including every
+quadruple involving finite covering dimension. Both outstanding assignments
+require an aspherical space with finitely generated fundamental groups and
+torsion in at least one of them. One asks for finitely generated total
+homology and the other for torsion-free integral homology. These are gaps
+in the constructions. They contribute no exclusions to the upper bound.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
