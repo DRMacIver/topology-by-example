@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11104
+resolution: equivalent
+equivalent_to: TBE-OP-5798
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactCorsonFormulation.op11104_iff_op5798"
+points: 10
+notes: >-
+  Corson compactness supplies the two ambient assumptions of TBE-OP-4813,
+  so its equivalence with TBE-OP-5798 applies here as well. The underlying
+  existence question remains open.

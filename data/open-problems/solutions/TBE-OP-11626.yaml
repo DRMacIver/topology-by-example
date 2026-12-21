@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11626
+resolution: proved
+points: 180
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ErdosBaireSum.op11626"
+notes: >-
+  Take the suggested sum of complete Erdős space and Baire space. The Boolean model
+  of complete Erdős space gives countable dense homogeneity there. Both summands
+  allow matching countable dense sets, so their sum does too. Homogeneity would
+  transport clopen neighbourhood bases from Baire space to every point of complete
+  Erdős space, contradicting positive dimension.

@@ -1,13 +1,27 @@
 problem_id: TBE-OP-4840
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.EberleinCompactTriple.not_op4840"
-forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
-points: 10
-notes: >-
-  Under diamond for stationary systems, every completely normal Eberlein compactum is hereditarily paracompact by the corresponding result for Corson compacta. Consistency of a counterexample remains open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.EberleinCompactTriple.not_op4840"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 10
+    notes: >-
+      Under diamond for stationary systems, every completely normal Eberlein compactum is hereditarily paracompact by the corresponding result for Corson compacta. Consistency of a counterexample remains open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-5800
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactStarEquivalences.op4840_iff_op5800"
+    points: 10
+    notes: >-
+      Adjoining two disjoint copies of a completely normal Eberlein star
+      gives the large disconnected profile while preserving a nonparacompact
+      subspace. The existence of either space remains open.

@@ -83,7 +83,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
 
     from topology_by_example.reconstruction import catalogue_rows
     from topology_by_example.slices import slice_problems
-    from topology_by_example.sparse_studies import check_witness, solution_catalogue
+    from topology_by_example.sparse_studies import check_solution, check_witness, solution_catalogue
 
     study = sparse_content.slices["homeomorphism-groups"]
     sp = study.sparse
@@ -115,6 +115,11 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         questions.remove((page, signed))
         hit = matching(signed)
         assert hit and hit.isdisjoint(sp.witnesses), (page, pattern)
+        # A witness for a subproblem can leave the full profiles undecided.
+        # Replay its signed conditions without counting it as a full witness.
+        if q["id"] in settled:
+            check_solution(sparse_content, q["id"], [p for p, _ in signed],
+                           pattern.replace("?", ""), study.ambient, catalogue=(rows, settled))
         covered.update(hit)
         assert len(signed) == len(q["deletions"])
         for i, example in enumerate(q["deletions"]):
@@ -131,7 +136,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
 
     for q in records:
         pid = q["id"]
-        assert pid in problems and pid not in settled
+        assert pid in problems
         signed = check_combination(q, q["page"])
         # This equivalence, explained in the study note, may change the space.
         if pid == "TBE-OP-5793":
@@ -146,7 +151,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
     for q in followups:
         signed = check_combination(q, "homeomorphism-groups-after-punctures")
         pid = q["id"]
-        assert pid not in settled and problems[pid]["bounty"] > 0
+        assert problems[pid]["bounty"] > 0
         assert set(rows[pid]) == {("t0", True), *signed}
 
     assert not questions

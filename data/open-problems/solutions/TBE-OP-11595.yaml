@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11595
+resolution: literature_resolution
+side: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LelekFixedPoints.proved
+points: 360
+notes: >-
+  Adaptation of A. Lelek, Colloquium Mathematicum 24 (1972), 163–168,
+  https://doi.org/10.4064/cm-24-2-163-168. A single planar pseudo-arc with
+  nested charts supplies arcs accumulating on that pseudo-arc near the omitted
+  endpoint. Additional coordinates distinguish arc interiors. Paths avoiding
+  the common vertex cannot change branches. Restrict a self-map to the branch
+  containing the image of the vertex and apply the interval fixed-point theorem
+  up to the first return to the vertex.

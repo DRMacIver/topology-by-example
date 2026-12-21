@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11723
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LocallyCompactCombWedges.plank"
+points: 10
+notes: >-
+  Wedge the product of the long ray and the long circle with the real line. The
+  product has a closed nonnormal plank and fails local path connectedness. The line
+  rules out countable compactness.

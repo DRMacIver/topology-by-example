@@ -480,6 +480,12 @@ def _check_snapshot_history(
     return errors
 
 
+def _problem_order(pid: str) -> tuple[str, int]:
+    """Compare the numerical suffix even when two IDs have different widths."""
+    prefix = pid.rstrip("0123456789")
+    return prefix, int(pid[len(prefix):] or "0")
+
+
 def _check_equivalence(stem, label, award, base_records, base_catalogue, base_rating) -> list[str]:
     errors = []
     target = str(award.get("equivalent_to") or "").strip()
@@ -488,7 +494,7 @@ def _check_equivalence(stem, label, award, base_records, base_catalogue, base_ra
         return [f"{label}: equivalent_to {target!r} is not in the base catalogue"]
     if state_of(awards_of(base_records.get(target))) in ("solved", "merged"):
         errors.append(f"{label}: {target} is already closed at the base; record an ordinary solution instead")
-    if ours is not None and (ours > theirs or (ours == theirs and stem < target)):
+    if ours is not None and (ours > theirs or (ours == theirs and _problem_order(stem) < _problem_order(target))):
         errors.append(
             f"{label}: an equivalence merges the lower-rated problem (on a tie, the later-numbered); "
             f"{stem} is rated {ours} and {target} {theirs}, so record it on {target}"

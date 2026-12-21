@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11607
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RigidRailwayProductAndSum.punctiform_product"
+points: 180
+notes: >-
+  Multiply the marked railway tree over the natural numbers by its connected
+  one-point extension. Both factors are rigid and punctiform. Homeomorphisms
+  permute the connected components, which are the fibres over the tree.
+  The induced homeomorphism of the tree fixes every point, and rigidity
+  of each fibre forces the original map to be the identity. No countable
+  set meets every connected fibre.

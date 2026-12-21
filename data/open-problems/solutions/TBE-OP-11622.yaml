@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11622
+resolution: disproved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ContractibleCurveFixedPoints.disproved
+points: 600
+notes: >-
+  Every contractible compact metric space of covering dimension at most one has
+  the fixed-point property. Extension and lifting of circle maps force hereditary
+  unicoherence. In the nondegenerate case the space is a dendroid, so all its
+  subcontinua are arc connected. A fixed-point-free map would require a
+  nondegenerate indecomposable subcontinuum by the criterion of TBE-OP-0250.

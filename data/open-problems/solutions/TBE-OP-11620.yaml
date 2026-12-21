@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11620
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectivePseudoArc.op11620
+points: 240
+notes: >-
+  The product of the pseudo-arc and the real projective plane is homogeneous
+  and compact Polish. Its path components are the projective fibres. Apply
+  the fixed-point property of the base to find an invariant fibre, then
+  apply the fixed-point property of the fibre. Adding a singleton on a new
+  fibre changes the orbit of a countable dense grid.

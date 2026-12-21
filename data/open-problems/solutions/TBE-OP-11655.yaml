@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11655
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectiveRefinements.op11655
+points: 60
+notes: >-
+  The cocountable refinement of the projective plane retains double
+  transitivity, fixed points and an element of infinite order. No nonidentity
+  homeomorphism can be supported off an ordinary dense set.

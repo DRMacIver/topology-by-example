@@ -4,6 +4,7 @@ equivalence merges (survivor choice, chains, cycles) and the bonus ledger."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,8 @@ from topology_by_example.open_problems import (
     half_points,
     load_open_problems_catalogue,
     problem_points,
+    read_catalogue_json_digest,
+    read_catalogue_meta_fast,
 )
 
 
@@ -86,6 +89,25 @@ def test_half_award_leaves_the_problem_open_and_pays_half(tmp_path):
     assert (row.solved, row.half, row.points) == (0, 1, 30)
     [agent] = cat.agent_leaderboard()
     assert (agent.agent, agent.half, agent.points) == ("M1", 1, 30)
+
+
+def test_catalogue_edit_with_unchanged_size_and_timestamp(tmp_path):
+    pid = "TBE-OP-0001"
+    fx = Fixture(tmp_path, [_problem(pid)])
+    fx.rate(pid, "B", "D1")
+    before = fx.cat.stat()
+    assert fx.load().by_id[pid].rating == 15
+    _, old_digest = read_catalogue_json_digest(fx.cat)
+
+    fx.rate(pid, "B", "D2")
+    os.utime(fx.cat, ns=(before.st_atime_ns, before.st_mtime_ns))
+    assert fx.cat.stat().st_size == before.st_size
+    assert fx.load().by_id[pid].rating == 30
+    data, digest = read_catalogue_json_digest(fx.cat)
+    assert digest != old_digest and data["problems"][0]["difficulty"] == "D2"
+    fast = read_catalogue_meta_fast(fx.cat)
+    if fast is not None:
+        assert fast[1] == digest
 
 
 def test_rerating_between_halves_and_the_remainder_lint(tmp_path):

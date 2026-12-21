@@ -1191,6 +1191,13 @@ def _flip(side: str, negated: bool) -> str:
     return NEGATED_SIDE.get(side, side) if negated else side
 
 
+def _catalogue_stat_key(path: Path) -> tuple[str, int, int, int] | None:
+    # Only the repository catalogue is assumed stable during a build. Callers
+    # can rewrite other catalogues in place within a single filesystem tick.
+    # Hash their bytes on each read and still reuse the parsed data by digest.
+    return _stat_key(path) if path == DEFAULT_CATALOGUE_PATH else None
+
+
 def load_open_problems_catalogue(
     catalogue_path: Path = DEFAULT_CATALOGUE_PATH,
     solutions_path: Path | None = DEFAULT_SOLUTIONS_PATH,
@@ -1199,7 +1206,7 @@ def load_open_problems_catalogue(
 ) -> OpenProblemsCatalogue:
     """Load the open-problems catalogue JSON, verified awards, and the bonus ledger
     (``bonuses_path="auto"``: the ``bonuses`` directory beside ``solutions_path``)."""
-    stat = _stat_key(catalogue_path)
+    stat = _catalogue_stat_key(catalogue_path)
     known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
     content: bytes | None = None
     if stat is not None and known is not None and known[0] == stat and (
@@ -1307,10 +1314,11 @@ _CATALOGUE_FILES: dict[str, tuple[tuple[str, int, int, int], bytes]] = {}
 
 
 def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[Any, bytes]:
-    """:func:`read_catalogue_json` of a catalogue file with the digest of its bytes. A file
-    that this process has read and that is as it was (the same time, size and inode) is not read
-    again: the query data is compiled after the catalogue has been loaded from the same 17 MB."""
-    stat = _stat_key(catalogue_path)
+    """:func:`read_catalogue_json` of a catalogue file with the digest of its bytes.
+
+    Reuse the digest of the repository catalogue while its file metadata is unchanged.
+    """
+    stat = _catalogue_stat_key(catalogue_path)
     known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
     if stat is not None and known is not None and known[0] == stat:
         data = _PARSED_CATALOGUES.get(known[1])
@@ -1328,7 +1336,7 @@ def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) ->
 def _get_parsed_catalogue_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[tuple[Any, ...], bytes] | None:
     if _PARSE_CATALOGUE_JSON_BYTES is None:
         return None
-    stat = _stat_key(catalogue_path)
+    stat = _catalogue_stat_key(catalogue_path)
     known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
     fast = None
     digest = None

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11694
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalTailExamples.op11694
+notes: >-
+  Attach a left-ray ordinal tail to a connected locally connected Bernstein subset of the plane. The core obstructs path connectedness, and the tail obstructs regularity and Lindelöfness.
