@@ -1,0 +1,31 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "aspherical": "complex-projective-plane",
+    "baire": "open-extension(bernstein-connected-set)",
+    "cardinality-at-most-2-to-c": "open-extension(product(closed-extension-discrete-supercontinuum,unit-interval))",
+    "coherent": "open-extension(circle-two-origins)",
+    "collectionwise-normal": "product(four-point-y-poset,unit-interval)",
+    "contains-beta-nat": "open-extension(ordinal-forest-chain)",
+    "countable-dimensional": "power-nat-scott",
+    "countable-pi-character": "open-extension-many-chains-top-scott",
+    "countably-paracompact": "extended-comb-product",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "product(discrete-naturals,real-line)",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(fortissimo-chain)",
+    "locally-connected": "closed-infinite-broom",
+    "para-lindelof": "long-line",
+    "pseudoradial": "open-extension(split-chain)",
+    "quasi-sober": "right-order-rational-unit-interval",
+    "semilocally-contractible": "pinched-long-strip",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "chain-hedgehog",
+    "weakly-locally-simply-connected": "earring-torus"
+  }
+}

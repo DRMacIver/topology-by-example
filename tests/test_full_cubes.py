@@ -295,6 +295,12 @@ def test_catalogue_cube_replays(real_content):
         assert axes[COMPACT_OPEN] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
         assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
         assert tagged["changes"]["contains-beta-nat"] == "open-extension(tagged-ordinal-chain)"
+        forest = json.loads((directory / "forest27.json").read_text())
+        axes = replay(engine, forest)
+        assert len(axes) == 27 and core <= axes.keys()
+        assert axes["coherent"] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert forest["changes"]["contains-beta-nat"] == "open-extension(ordinal-forest-chain)"
         semilocal = json.loads((directory / "cube28.json").read_text())
         assert replay(engine, semilocal) == neutral | {
             COMPACT_OPEN: True, "semilocally-contractible": True,
