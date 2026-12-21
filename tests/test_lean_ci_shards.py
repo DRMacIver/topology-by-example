@@ -508,12 +508,12 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert len(init_plan["silos"]) == 2
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
-    # Two speed groups leave headroom for HSFormal to rejoin. With a continuous
-    # spread, small changes to the live tree can put it on a slower worker that
-    # finishes in time for Merge but misses the Wave 6 cutoff.
+    # Keep a wide gap between the two groups. As the live tree grows, a worker
+    # at 1.23 can finish HSFormal before Merge but miss the Wave 6 cutoff.
+    # The slower group can still take the lighter Vaught build.
     speeds = [
-        0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90,
-        1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.30,
+        0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
+        1.54, 1.56, 1.58, 1.60, 1.62,
     ]
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"
