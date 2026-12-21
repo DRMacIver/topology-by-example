@@ -418,6 +418,35 @@ def test_finite_orbits_and_independent_generation(real_content):
 
 
 @pytest.mark.integration
+def test_private_leaves_and_weak_local_compactness(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    parent = json.loads((directory / "orbit-euler26.json").read_text())
+    proof = json.loads((directory / "orbit-euler30.json").read_text())
+    generation = json.loads((directory / "orbit-generation23.json").read_text())
+    weak = "weakly-locally-compact"
+    larger = dict(generation, changes=generation["changes"] | {
+        "countably-metacompact": "scott-leaves",
+        "countable-extent": "paired-fan-wings",
+        weak: "branched-integer-spine",
+    })
+    # The ten choices keep both local homotopy conditions. The summands can change
+    # between dimensions, but the axes and their neutral signs must extend the parent.
+    changes = proof["changes"].copy()
+    diagonal = changes.pop("alpha-1")
+    order = changes.pop("quasi-sober")
+    variants = [dict(proof, changes=changes | {p: diagonal, q: order})
+                for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+                for q in ("quasi-sober", "well-filtered")]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        a, b, c, *ties = replay_many(engine, [parent, generation, larger, *variants])
+        assert len(c) == 25 and c == b | {"countable-extent": True, weak: True}
+        assert ties[0] == a | {"countable-extent": True, "finite-dimensional": True,
+                              "semiregular": True, weak: True}
+        assert len({frozenset(row) for row in ties}) == 10
+        assert all(len(row) == 30 for row in ties)
+
+
+@pytest.mark.integration
 def test_nested_extension_witnesses(real_content):
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         star = "point-star(acyclic-higman-order)"
