@@ -202,6 +202,7 @@ impl<'a> Parser<'a> {
         }
         // whether there is an atom to take a script, and the scripts it has
         let (mut atom, mut sub, mut sup) = (false, false, false);
+        let mut primes = 0;
         let mut atoms = 0usize;
         loop {
             if self.i >= self.b.len() {
@@ -219,10 +220,16 @@ impl<'a> Parser<'a> {
                 if !atom || sup {
                     return false;
                 }
+                primes += 1;
                 self.i += 1;
                 continue;
             }
             if c == b'_' || c == b'^' {
+                // The reference parser accepts x'^2 but treats the second
+                // prime in x''^2 as an existing superscript.
+                if c == b'^' && primes >= 2 {
+                    return false;
+                }
                 let used = if c == b'_' { &mut sub } else { &mut sup };
                 if !atom || *used {
                     return false;
@@ -249,6 +256,7 @@ impl<'a> Parser<'a> {
                 return false;
             }
             atoms += 1;
+            primes = 0;
             (atom, sub, sup) = (true, false, false);
         }
     }
@@ -285,6 +293,7 @@ mod tests {
             assert!(plain_tex(yes), "{yes}");
         }
         for no in [
+            "x''^2", "x''' ^a", "O''^\\in \\mathcal{O}",
             "", "x_1_2", "x^1^2", "^2", "x_", "{", "}", "{}", "\\left( x \\right)", "x^2'", "\\frac{1}", "\\sqrt[3]{x}",
             "\\unknown", "\\begin{cases} a \\end{cases}", "a & b", "x^\\mathbb{R}", "\\mathbb 2", "\\not\\in", "é",
             "\\text{a_b}", "\\operatorname{a b}", "x_{}", "a % b", "\\",
