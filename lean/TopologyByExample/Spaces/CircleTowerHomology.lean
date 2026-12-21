@@ -76,7 +76,8 @@ private theorem iter_inj (n : ℕ) (x : SingularHomology ℤ Circle 1)
     rw [map_zsmul, zsmul_eq_mul, map_zero] at hz
     exact (mul_eq_zero.mp hz).resolve_left (by decide)
 
-private theorem survives (m : ℕ) (x : SingularHomology ℤ Circle 1)
+/-- The map on first homology from each nonnegative level is injective. -/
+theorem survives (m : ℕ) (x : SingularHomology ℤ Circle 1)
     (h : singularHomologyMap ℤ (level m) 1 x = 0) : x = 0 := by
   obtain ⟨K, hk, g, hg, hz⟩ := compact_boundary_support _ _ _ h
   obtain ⟨n, hn⟩ := bounded _ hk
@@ -107,7 +108,8 @@ theorem torsionFree : TorsionFreeHomologySpace Space := by
     rw [e.map_eq_zero_iff.mp he', map_zero]
   exact (vanish ℤ d (by omega)).elim _ _
 
-private theorem doubles (n : ℕ) (x : SingularHomology ℤ Circle 1) :
+/-- A class at one level represents twice the same class one level higher. -/
+theorem doubles (n : ℕ) (x : SingularHomology ℤ Circle 1) :
     singularHomologyMap ℤ (level n) 1 x =
       singularHomologyMap ℤ (level (n + 1)) 1 ((2 : ℤ) • x) := by
   have h : (level n).Homotopic ((level (n + 1)).comp circleSq) :=
