@@ -136,12 +136,8 @@ def display_space_name(sid: str, fallback: str) -> str:
     return SPACE_NAME_OVERRIDES.get(sid, fallback)
 
 
-def tex_escape(text: str) -> str:
-    """Escape plain prose/identifiers for LaTeX outside math mode."""
-    # Preserve inline $...$ segments untouched
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {
         "–": "--",
         "—": "---",
         "’": "'",
@@ -189,19 +185,26 @@ def tex_escape(text: str) -> str:
         "≥": r"$\ge$",
         "≠": r"$\ne$",
     }
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+
+
+def tex_escape(text: str) -> str:
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+        return res
+    parts = _TEX_MATH_SPLIT_RE.split(text)
+    out = []
     for i, part in enumerate(parts):
-        if i % 2 == 1:
+        if i & 1:
             out.append(part)
             continue
-        s = part
-        s = s.replace("\\", r"\textbackslash{}")
-        for ch, rep in [("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"),
-                        ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"),
-                        ("^", r"\textasciicircum{}")]:
-            s = s.replace(ch, rep)
-        for ch, rep in unicode_map.items():
-            s = s.replace(ch, rep)
-        out.append(s)
+        p = part.translate(_TEX_TEXT_TRANS)
+        out.append(p)
     return "".join(out)
 
 

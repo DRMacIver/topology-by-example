@@ -45,7 +45,14 @@ os.environ.setdefault("TBX_SITE_SYMLINK_VENDOR", "1")
 if os.environ.get("CI"):
     os.environ.setdefault("TBX_SITE_CACHE", "0")
 
-gc.set_threshold(2_000_000, 200, 100)
+# In a single-process serial run (such as CI), reference counting frees acyclic garbage
+# immediately while disabling cyclic GC avoids multi-second stop-the-world pauses over the
+# millions of long-lived objects held by session fixtures. Under xdist, keep cyclic GC with
+# a raised threshold so multiple workers stay within runner RAM.
+if os.environ.get("PYTEST_XDIST_WORKER"):
+    gc.set_threshold(100_000, 20, 100)
+else:
+    gc.disable()
 
 
 def pytest_sessionfinish(session, exitstatus):

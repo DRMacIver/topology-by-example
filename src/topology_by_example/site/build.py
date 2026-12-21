@@ -3098,6 +3098,45 @@ class Site:
         """Display assumptions inherited through named constructions as well as direct ones."""
         return space_requirements(self.full, sid)
 
+    def _construction_template(self, op: str, is_square: bool, root: str | None, initial: bool) -> tuple:
+        """Compiled operator construction template: a tuple of ``(arg_idx, first)`` or ``(None, html_str)``.
+        When ``root is None``, omits the operator's link (for :meth:`expr_text`)."""
+        tcache = self._memo_table("construction_tmpl")
+        tkey = (op, is_square, root, initial)
+        hit = tcache.get(tkey)
+        if hit is not None:
+            return hit
+        rec = self.full.operators[op]
+        template = SQUARE_OPERATORS[op] if is_square else rec.phrase_template()
+        parts = _ARG_SPLIT.split(template)
+        compiled: list[tuple[int | None, Any]] = []
+
+        def inline(text: str) -> str:
+            lead, core, trail = _STRIP_WS.fullmatch(text).groups()
+            inner = self.renderer.inline(core, f"operator {op}") if core else ""
+            return f"{escape(lead)}{inner}{escape(trail)}"
+
+        for chunk in parts:
+            m = _ARG_NUM.fullmatch(chunk)
+            if m:
+                compiled.append((int(m.group(1)) - 1, initial and not compiled))
+                continue
+            if not chunk:
+                continue
+            text = _cap(chunk) if initial and not compiled else chunk
+            lm = _OP_NOUN.fullmatch(text) if not compiled else None
+            if lm and op in self.c.operators:
+                art = escape(lm.group(1)) if lm.group(1) else ""
+                if root is not None:
+                    piece = f"{art}{self.link('operator', op, root, text=Markup(inline(lm.group(2))))}{inline(lm.group(3))}"
+                else:
+                    piece = f"{art}{inline(lm.group(2))}{inline(lm.group(3))}"
+                compiled.append((None, piece))
+            else:
+                compiled.append((None, inline(text)))
+        res = tcache[tkey] = tuple(compiled)
+        return res
+
     def construction_html(self, op: str, args, root: str, initial: bool = False) -> Markup:
         """A construction in words, from the operator's ``phrase`` (or "the <name> of ..."), its
         arguments named as arguments (:meth:`arg_subject_link`, or a nested expression), and the
@@ -3109,36 +3148,39 @@ class Site:
         hit = cache.get(key)
         if hit is not None:
             return hit
-        rec = self.full.operators[op]
-        template = rec.phrase_template()
-        if op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]:
-            template = SQUARE_OPERATORS[op]  # "the square of X", not "the product of X and X"
-        parts = _ARG_SPLIT.split(template)
+        is_square = op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]
+        compiled = self._construction_template(op, is_square, root, initial)
         out: list[str] = []
-
-        def inline(text: str) -> str:  # the renderer trims; the spaces between the parts are kept
-            lead, core, trail = _STRIP_WS.fullmatch(text).groups()
-            inner = self.renderer.inline(core, f"operator {op}") if core else ""
-            return f"{escape(lead)}{inner}{escape(trail)}"
-
-        for chunk in parts:
-            m = _ARG_NUM.fullmatch(chunk)
-            if m:
-                a = args[int(m.group(1)) - 1]
-                first = initial and not out
-                out.append(str(self.arg_subject_link(a, root, first) if isinstance(a, str)
-                               else self.expr_html(a, root, top=False, arg=True)))
-                continue
-            if not chunk:
-                continue
-            text = _cap(chunk) if initial and not out else chunk
-            lm = _OP_NOUN.fullmatch(text) if not out else None
-            if lm and op in self.c.operators:
-                art = escape(lm.group(1)) if lm.group(1) else ""
-                out.append(f"{art}{self.link('operator', op, root, text=Markup(inline(lm.group(2))))}{inline(lm.group(3))}")
+        for idx, val in compiled:
+            if idx is None:
+                out.append(val)
             else:
-                out.append(inline(text))
+                a = args[idx]
+                out.append(str(self.arg_subject_link(a, root, val) if isinstance(a, str)
+                               else self.expr_html(a, root, top=False, arg=True)))
         res = cache[key] = Markup("".join(out))
+        return res
+
+    def _construction_text(self, op: str, args, initial: bool = False) -> str:
+        """Like :meth:`construction_html`, without any ``<a>`` links (for :meth:`expr_text`)."""
+        cache = self._memo_table("construction_text")
+        key = (op, tuple(args), initial)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
+        is_square = op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]
+        compiled = self._construction_template(op, is_square, None, initial)
+        out: list[str] = []
+        for idx, val in compiled:
+            if idx is None:
+                out.append(val)
+            else:
+                a = args[idx]
+                if isinstance(a, str):
+                    out.append(str(self.arg_subject(a, val)))
+                else:
+                    out.append(self._expr_text_inner(a, top=False, arg=True))
+        res = cache[key] = "".join(out)
         return res
 
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
@@ -3689,13 +3731,38 @@ class Site:
         words = self.construction_html(op, args, root, initial=top)
         return words if top else Markup(f"({words})")
 
+    def _expr_text_inner(self, e: Expr, top: bool = True, arg: bool = False) -> str:
+        if isinstance(e, SolutionExpression):
+            from ..content import parse_expr
+            e = parse_expr(e.recipe)
+        if isinstance(e, tuple) and e[0] == "solution":
+            pid = e[1][0].upper()
+            return f"the witness for {escape(pid)}"
+        if isinstance(e, str):
+            label = self.arg_name(e) if arg else None
+            if e in self.c.spaces:
+                return str(label if label is not None else self.name("space", e))
+            return str(label if label is not None else self.full_name("space", e))
+        op, args = e
+        if op in INFIX:
+            parts = []
+            for a in args:
+                if not isinstance(a, str) and a[0] == op and op in ASSOCIATIVE:
+                    parts.append(self._expr_text_inner(a, top=True, arg=True))
+                else:
+                    parts.append(self._expr_text_inner(a, top=False, arg=True))
+            inner = f" {INFIX[op]} ".join(parts)
+            return inner if top else f"({inner})"
+        words = self._construction_text(op, args, initial=top)
+        return words if top else f"({words})"
+
     def expr_text(self, e: Expr) -> Markup:
         """An expression without its links (for use as the text of one link), mathematics kept."""
         cache = self.__dict__.setdefault("_expr_text_cache", {})
         hit = cache.get(e)
         if hit is not None:
             return hit
-        out = cache[e] = Markup(_STRIP_ANCHOR_RE.sub("", str(self.expr_html(e, ""))))
+        out = cache[e] = Markup(self._expr_text_inner(e, top=True, arg=False))
         return out
 
     def witnessed_items_html(self, sid: str, occurring: list[OccurringView], root: str) -> Markup:

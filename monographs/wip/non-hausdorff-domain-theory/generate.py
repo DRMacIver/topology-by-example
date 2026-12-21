@@ -95,10 +95,8 @@ HEADLINE_LAYERS = [
 ]
 
 
-def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {
         "\u2013": "--", "\u2014": "---", "\u2019": "'", "\u2018": "`",
         "\u201c": "``", "\u201d": "''", "\u00e9": r"\'e", "\u00e8": r"\`e",
         "\u00e1": r"\'a", "\u00ed": r"\'\i{}", "\u00f3": r"\'o", "\u00fa": r"\'u",
@@ -131,22 +129,24 @@ def tex_escape(text: str) -> str:
         "\u2191": r"$\uparrow$", "\u2193": r"$\downarrow$", "\u226a": r"$\ll$",
         "\u25bd": r"$^\triangledown$",
     }
-    for i, part in enumerate(parts):
-        if i % 2 == 1:
-            for u, rep in unicode_map.items():
-                if u in part:
-                    part = part.replace(u, rep.strip("$"))
-            out.append(part)
-        else:
-            s = part
-            s = s.replace("\\", r"\textbackslash{}")
-            s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")
-            s = s.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
-            s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
-            for u, rep in unicode_map.items():
-                s = s.replace(u, rep)
-            out.append(s)
-    res = "".join(out)
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+_TEX_MATH_TRANS = str.maketrans({u: rep.strip("$") for u, rep in _TEX_UNICODE_MAP.items()})
+
+
+def tex_escape(text: str) -> str:
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+    else:
+        parts = _TEX_MATH_SPLIT_RE.split(text)
+        res = "".join(
+            part.translate(_TEX_MATH_TRANS if i & 1 else _TEX_TEXT_TRANS)
+            for i, part in enumerate(parts)
+        )
     res = res.replace("$$", "")
     assert res.isascii(), f"Non-ASCII remained in tex_escape: {res!r}"
     return res

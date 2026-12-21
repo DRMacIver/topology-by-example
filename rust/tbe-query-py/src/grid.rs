@@ -235,6 +235,8 @@ pub fn compute_facts<'py>(
     }
 
     let mut todo: Vec<*mut pyo3::ffi::PyObject> = Vec::with_capacity(cells.len() + fact_cells.len() / 8);
+    let mut shown_ptrs: rustc_hash::FxHashSet<(usize, usize)> =
+        rustc_hash::FxHashSet::with_capacity_and_hasher(fact_cells.len() / 2, Default::default());
     // Owned refs for items not kept alive by `cells` / `fact_cells` (only those fetched from `cell`).
     let mut owned_todo: Vec<Bound<'py, PyAny>> = Vec::new();
     let cells_ptr = cells.as_ptr();
@@ -337,6 +339,7 @@ pub fn compute_facts<'py>(
             let key = PyTuple::new(py, [&sid, &pid])?;
             shown.add(&key)?;
             listed_keys.add(&key)?;
+            shown_ptrs.insert((sid.as_ptr() as usize, pid.as_ptr() as usize));
             todo.push(xptr);
         }
     }
@@ -406,6 +409,10 @@ pub fn compute_facts<'py>(
                     continue;
                 }
                 let s_ptr = unsafe { pyo3::ffi::PyTuple_GET_ITEM(prem_p, 0) };
+                let pair_ptr = (s_ptr as usize, p_ptr as usize);
+                if shown_ptrs.contains(&pair_ptr) {
+                    continue;
+                }
                 let key_p = unsafe {
                     let kp = pyo3::ffi::PyTuple_New(2);
                     if kp.is_null() {
@@ -430,6 +437,7 @@ pub fn compute_facts<'py>(
                         if rc < 0 {
                             return Err(PyErr::fetch(py));
                         }
+                        shown_ptrs.insert(pair_ptr);
                         let found = unsafe { Bound::from_borrowed_ptr(py, found_p) }.to_owned();
                         todo.push(found.as_ptr());
                         owned_todo.push(found);
@@ -441,6 +449,7 @@ pub fn compute_facts<'py>(
                         }
                     }
                 } else {
+                    shown_ptrs.insert(pair_ptr);
                     unsafe { pyo3::ffi::Py_DECREF(key_p) };
                 }
             }

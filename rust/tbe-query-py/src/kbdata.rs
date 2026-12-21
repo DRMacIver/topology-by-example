@@ -699,12 +699,42 @@ pub fn json_dumps<'py>(
     Ok(Some(PyString::new(py, &text)))
 }
 
+fn fast_sha256_hex(py: Python<'_>, data: &[u8]) -> PyResult<String> {
+    if data.len() < 4096 {
+        return Ok(tbe_kernels::leanparse::sha256_hex(data));
+    }
+    static SHA256_FN: std::sync::OnceLock<Py<PyAny>> = std::sync::OnceLock::new();
+    let sha256 = if let Some(f) = SHA256_FN.get() {
+        f.bind(py)
+    } else {
+        let m = py.import("hashlib")?;
+        let f = m.getattr("sha256")?.unbind();
+        let _ = SHA256_FN.set(f);
+        SHA256_FN.get().unwrap().bind(py)
+    };
+    // Zero-copy read-only memoryview over `data` (drops before `data` does).
+    let mv_ptr = unsafe {
+        pyo3::ffi::PyMemoryView_FromMemory(
+            data.as_ptr() as *mut std::ffi::c_char,
+            data.len() as pyo3::ffi::Py_ssize_t,
+            pyo3::ffi::PyBUF_READ,
+        )
+    };
+    if mv_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let mv = unsafe { Bound::from_owned_ptr(py, mv_ptr) };
+    let hex: String = sha256.call1((&mv,))?.call_method0("hexdigest")?.extract()?;
+    Ok(hex)
+}
+
 /// SHA-256 hex digest of ``json_dumps(value, ...).encode("utf-8")`` without allocating a Python
 /// string or bytes buffer for the serialized JSON. Returns None if `value` contains an
 /// unsupported type (caller falls back to Python `json.dumps`).
 #[pyfunction]
 #[pyo3(signature = (value, *, sort_keys=false, ensure_ascii=true, compact=false, script=false))]
 pub fn json_sha256(
+    py: Python<'_>,
     value: &Bound<'_, PyAny>,
     sort_keys: bool,
     ensure_ascii: bool,
@@ -724,7 +754,7 @@ pub fn json_sha256(
         Err(JsonError::Unsupported) => return Ok(None),
         Err(JsonError::Python(e)) => return Err(e),
     }
-    Ok(Some(tbe_kernels::leanparse::sha256_hex(&out)))
+    Ok(Some(fast_sha256_hex(py, &out)?))
 }
 
 /// Serialize a top-level dict once with `sort_keys=true`, compute the SHA-256 hex digest of those
@@ -808,7 +838,7 @@ pub fn json_dumps_fingerprinted<'py>(
     }
     out.push(b'}');
 
-    let full_hex = py.detach(|| tbe_kernels::leanparse::sha256_hex(&out));
+    let full_hex = fast_sha256_hex(py, &out)?;
     let digest = full_hex[..fp_len.min(full_hex.len())].to_string();
 
     let final_out = if let Some(val_pos) = fp_val_pos {

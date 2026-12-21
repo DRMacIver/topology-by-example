@@ -11,8 +11,8 @@ use pyo3::prelude::*;
 use pyo3::types::{PyBool, PyDict, PyFloat, PyInt, PyList, PyString, PyTuple};
 use tbe_site::{Host, RenderError};
 
-use crate::kernels::{learn_chars, scan_to_py};
-use crate::site_check::{pack_ids, PackedScan};
+use crate::kernels::learn_chars;
+use crate::site_check::PackedScan;
 
 #[path = "site_live.rs"]
 mod live;
@@ -92,71 +92,307 @@ impl Host for PyHost {
     }
 }
 
-/// Compact `written`'s links in Rust before converting to Python strings:
-/// - `mode == 1`: per-page unique href deduplication (incremental-cache safe).
-/// - `mode == 2`: per-directory deduplication across pages rendered by this worker + inline
-///   verification of pure `#fragment` self-links against each page's own `ids` (keeping broken
-///   self-links for `check_output`, and keeping per-page unique hrefs on `implications/index.html`
-///   and `properties/*.html`).
-fn compact_written_links(
-    written: &mut [tbe_site::engine::Written],
-    mode: u8,
-    seen_by_dir: &mut rustc_hash::FxHashMap<String, rustc_hash::FxHashSet<String>>,
-) {
-    use rustc_hash::FxHashSet;
-    if mode == 0 {
-        return;
+enum PrePackedIds {
+    Str(String),
+    List(Vec<String>),
+}
+
+enum PrePackedLinks {
+    Str(String),
+    List(Vec<(String, u32)>),
+}
+
+struct PrePackedScan {
+    ids: PrePackedIds,
+    links: PrePackedLinks,
+    problems: Vec<tbe_kernels::htmlscan::Problem>,
+    landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+    unrendered: bool,
+    resources: Vec<tbe_kernels::htmlscan::Resource>,
+}
+
+fn pack_links_str(links: &[(String, u32)]) -> PrePackedLinks {
+    if links.iter().any(|(h, _)| h.contains('\0')) {
+        return PrePackedLinks::List(links.to_vec());
     }
-    for w in written.iter_mut() {
-        let Some(scan) = w.scan.as_mut() else { continue };
-        if scan.links.is_empty() {
-            continue;
+    let mut packed = String::with_capacity(links.iter().map(|(h, _)| h.len() + 6).sum());
+    let mut buf = [0u8; 10];
+    for (k, (href, line)) in links.iter().enumerate() {
+        if k > 0 {
+            packed.push('\0');
         }
-        let preserve_page = mode == 1
-            || w.path == "implications/index.html"
-            || (w.path.starts_with("properties/") && !w.path.ends_with("/index.html"));
-        if preserve_page {
-            let mut page_seen: FxHashSet<String> = FxHashSet::default();
+        let mut n = *line;
+        let mut pos = buf.len();
+        if n == 0 {
+            pos -= 1;
+            buf[pos] = b'0';
+        } else {
+            while n > 0 {
+                pos -= 1;
+                buf[pos] = b'0' + (n % 10) as u8;
+                n /= 10;
+            }
+        }
+        // SAFETY: buf[pos..] contains only ASCII digits '0'..='9'.
+        packed.push_str(unsafe { std::str::from_utf8_unchecked(&buf[pos..]) });
+        packed.push('\0');
+        packed.push_str(href);
+    }
+    PrePackedLinks::Str(packed)
+}
+
+fn pack_ids_str(ids: Vec<String>) -> PrePackedIds {
+    if ids.iter().any(|i| i.is_empty() || i.contains('\0')) {
+        PrePackedIds::List(ids)
+    } else {
+        PrePackedIds::Str(ids.join("\0"))
+    }
+}
+
+/// Compact links (in parallel per-page for self-links/mode 1, then directory dedup for mode 2)
+/// and pack `ids` and `links` strings in parallel outside the GIL.
+fn compact_and_pack_written(
+    mut written: Vec<tbe_site::engine::Written>,
+    mode: u8,
+    seen_by_dir: Option<&mut rustc_hash::FxHashMap<String, rustc_hash::FxHashSet<String>>>,
+) -> Vec<(String, Option<PrePackedScan>)> {
+    use rustc_hash::FxHashSet;
+    let n = written.len();
+    // Phase 1 (parallel): per-page self-link verification (mode 2) or per-page dedup (mode 1),
+    // and pack `ids` while each page's `ids` vector is hot in cache.
+    let mut packed_ids_all: Vec<Option<PrePackedIds>> = if n >= 128 {
+        let mut out: Vec<Option<PrePackedIds>> = (0..n).map(|_| None).collect();
+        let threads = tbe_kernels::par::thread_count(n, 0, 64);
+        let chunk = n.div_ceil(threads);
+        std::thread::scope(|scope| {
+            let mut w_chunks = written.chunks_mut(chunk);
+            let mut o_chunks = out.chunks_mut(chunk);
+            let mut handles = Vec::with_capacity(threads);
+            while let (Some(wc), Some(oc)) = (w_chunks.next(), o_chunks.next()) {
+                handles.push(scope.spawn(move || {
+                    for (w, slot) in wc.iter_mut().zip(oc.iter_mut()) {
+                        let Some(scan) = w.scan.as_mut() else { continue };
+                        if mode > 0 && !scan.links.is_empty() {
+                            let preserve_page = mode == 1
+                                || w.path == "implications/index.html"
+                                || (w.path.starts_with("properties/") && !w.path.ends_with("/index.html"));
+                            if preserve_page {
+                                let mut page_seen: FxHashSet<String> = FxHashSet::default();
+                                scan.links.retain(|(href, _)| {
+                                    if page_seen.contains(href.as_str()) {
+                                        false
+                                    } else {
+                                        page_seen.insert(href.clone());
+                                        true
+                                    }
+                                });
+                            } else if scan.links.iter().any(|(h, _)| h.starts_with('#')) {
+                                let mut own_ids: Option<FxHashSet<&str>> = None;
+                                let ids_ref = &scan.ids;
+                                scan.links.retain(|(href, _)| {
+                                    if let Some(frag) = href.strip_prefix('#') {
+                                        if !frag.is_empty() && !frag.contains([':', '?', '%']) {
+                                            let set = own_ids.get_or_insert_with(|| {
+                                                ids_ref.iter().map(String::as_str).collect()
+                                            });
+                                            return !set.contains(frag);
+                                        }
+                                    }
+                                    true
+                                });
+                            }
+                        }
+                        *slot = Some(pack_ids_str(std::mem::take(&mut scan.ids)));
+                    }
+                }));
+            }
+            for h in handles {
+                h.join().expect("pack worker does not panic");
+            }
+        });
+        out
+    } else {
+        written
+            .iter_mut()
+            .map(|w| {
+                let scan = w.scan.as_mut()?;
+                if mode > 0 && !scan.links.is_empty() {
+                    let preserve_page = mode == 1
+                        || w.path == "implications/index.html"
+                        || (w.path.starts_with("properties/") && !w.path.ends_with("/index.html"));
+                    if preserve_page {
+                        let mut page_seen: FxHashSet<String> = FxHashSet::default();
+                        scan.links.retain(|(href, _)| {
+                            if page_seen.contains(href.as_str()) {
+                                false
+                            } else {
+                                page_seen.insert(href.clone());
+                                true
+                            }
+                        });
+                    } else if scan.links.iter().any(|(h, _)| h.starts_with('#')) {
+                        let mut own_ids: Option<FxHashSet<&str>> = None;
+                        let ids_ref = &scan.ids;
+                        scan.links.retain(|(href, _)| {
+                            if let Some(frag) = href.strip_prefix('#') {
+                                if !frag.is_empty() && !frag.contains([':', '?', '%']) {
+                                    let set = own_ids.get_or_insert_with(|| {
+                                        ids_ref.iter().map(String::as_str).collect()
+                                    });
+                                    return !set.contains(frag);
+                                }
+                            }
+                            true
+                        });
+                    }
+                }
+                Some(pack_ids_str(std::mem::take(&mut scan.ids)))
+            })
+            .collect()
+    };
+
+    // Phase 2 (serial, fast): cross-page per-directory link deduplication for mode 2.
+    if mode == 2 {
+        let mut local_seen = rustc_hash::FxHashMap::default();
+        let seen_by_dir = seen_by_dir.unwrap_or(&mut local_seen);
+        for w in written.iter_mut() {
+            let Some(scan) = w.scan.as_mut() else { continue };
+            if scan.links.is_empty() {
+                continue;
+            }
+            if w.path == "implications/index.html"
+                || (w.path.starts_with("properties/") && !w.path.ends_with("/index.html"))
+            {
+                continue;
+            }
+            let dir = match w.path.rfind('/') {
+                Some(k) => &w.path[..k],
+                None => "",
+            };
+            let dir_set = match seen_by_dir.get_mut(dir) {
+                Some(s) => s,
+                None => seen_by_dir.entry(dir.to_owned()).or_default(),
+            };
             scan.links.retain(|(href, _)| {
-                if page_seen.contains(href.as_str()) {
+                if href.is_empty() || href.starts_with('#') || href.starts_with('?') {
+                    return true;
+                }
+                if dir_set.contains(href.as_str()) {
                     false
                 } else {
-                    page_seen.insert(href.clone());
+                    dir_set.insert(href.clone());
                     true
                 }
             });
-            continue;
         }
-        let dir = match w.path.rfind('/') {
-            Some(k) => &w.path[..k],
-            None => "",
-        };
-        let dir_set = match seen_by_dir.get_mut(dir) {
-            Some(s) => s,
-            None => seen_by_dir.entry(dir.to_owned()).or_default(),
-        };
-        let mut own_ids: Option<FxHashSet<&str>> = None;
-        let ids_ref = &scan.ids;
-        scan.links.retain(|(href, _)| {
-            if let Some(frag) = href.strip_prefix('#') {
-                if !frag.is_empty() && !frag.contains([':', '?', '%']) {
-                    let set = own_ids
-                        .get_or_insert_with(|| ids_ref.iter().map(String::as_str).collect());
-                    return !set.contains(frag);
-                }
-                return true;
-            }
-            if href.is_empty() || href.starts_with('?') {
-                return true;
-            }
-            if dir_set.contains(href.as_str()) {
-                false
-            } else {
-                dir_set.insert(href.clone());
-                true
-            }
-        });
     }
+
+    // Phase 3 (parallel when large): pack remaining links into NUL-delimited strings.
+    let mut packed_links_all: Vec<Option<PrePackedLinks>> = if n >= 128 {
+        tbe_kernels::par::map_indexed(&written, 0, 64, |w| {
+            w.scan.as_ref().map(|s| pack_links_str(&s.links))
+        })
+    } else {
+        written
+            .iter()
+            .map(|w| w.scan.as_ref().map(|s| pack_links_str(&s.links)))
+            .collect()
+    };
+
+    written
+        .into_iter()
+        .zip(packed_ids_all.drain(..))
+        .zip(packed_links_all.drain(..))
+        .map(|((w, pids), plinks)| {
+            let scan = w.scan.map(|s| PrePackedScan {
+                ids: pids.unwrap_or(PrePackedIds::Str(String::new())),
+                links: plinks.unwrap_or(PrePackedLinks::Str(String::new())),
+                problems: s.problems,
+                landmarks: s.landmarks,
+                unrendered: s.unrendered,
+                resources: s.resources,
+            });
+            (w.path, scan)
+        })
+        .collect()
+}
+
+fn prepacked_to_py(py: Python<'_>, sc: PrePackedScan) -> PyResult<PackedScan> {
+    use tbe_kernels::htmlscan::{Problem, Resource};
+    let ids = match sc.ids {
+        PrePackedIds::Str(s) => PyString::new(py, &s).into_any().unbind(),
+        PrePackedIds::List(v) => v.into_pyobject(py)?.into_any().unbind(),
+    };
+    let links = match sc.links {
+        PrePackedLinks::Str(s) => PyString::new(py, &s).into_any().unbind(),
+        PrePackedLinks::List(v) => v.into_pyobject(py)?.into_any().unbind(),
+    };
+    let problems = if sc.problems.is_empty() {
+        Vec::new()
+    } else {
+        sc.problems
+            .into_iter()
+            .map(|p| -> PyResult<Py<PyAny>> {
+                Ok(match p {
+                    Problem::DuplicateId { line, id } => ("duplicate", line, id)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                    Problem::NothingOpen { line, tag } => ("nothing-open", line, tag)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                    Problem::Mismatch {
+                        line,
+                        tag,
+                        top,
+                        top_line,
+                    } => ("mismatch", line, tag, top, top_line)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                    Problem::NeverClosed { line, tag } => ("never-closed", line, tag)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                })
+            })
+            .collect::<PyResult<Vec<_>>>()?
+    };
+    let resources = if sc.resources.is_empty() {
+        Vec::new()
+    } else {
+        sc.resources
+            .into_iter()
+            .map(|r| -> PyResult<Py<PyAny>> {
+                Ok(match r {
+                    Resource::Url { line, url, what } => ("url", line, url, what)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                    Resource::Css { line, css, what } => ("css", line, css, what)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                    Resource::Script { line, text } => ("script", line, text)
+                        .into_pyobject(py)?
+                        .into_any()
+                        .unbind(),
+                })
+            })
+            .collect::<PyResult<Vec<_>>>()?
+    };
+    Ok((ids, links, problems, sc.landmarks, sc.unrendered, resources))
+}
+
+fn prepacked_pages_to_py(
+    py: Python<'_>,
+    pages: Vec<(String, Option<PrePackedScan>)>,
+) -> PyResult<Vec<(String, Option<PackedScan>)>> {
+    pages
+        .into_iter()
+        .map(|(path, scan)| Ok((path, scan.map(|s| prepacked_to_py(py, s)).transpose()?)))
+        .collect()
 }
 
 /// The Lean module pages' data (`LeanPages(data, modules, proofs, decls, heading)`): the
@@ -399,7 +635,7 @@ impl PyLeanPages {
         });
         let h: Arc<dyn Host> = host.clone();
         let result = py.detach(|| {
-            let mut res = tbe_site::lean::render_with_compact(
+            tbe_site::lean::render_with_compact(
                 site,
                 &templates,
                 &out,
@@ -408,23 +644,14 @@ impl PyLeanPages {
                 h,
                 check_scan,
                 compact_links,
-            );
-            if compact_links > 0 {
-                if let Ok(ref mut written) = res {
-                    let mut seen = rustc_hash::FxHashMap::default();
-                    compact_written_links(written, compact_links, &mut seen);
-                }
-            }
-            res
+            )
+            .map(|written| compact_and_pack_written(written, compact_links, None))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
         match result {
-            Ok(written) => written
-                .into_iter()
-                .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
-                .collect(),
+            Ok(pages) => prepacked_pages_to_py(py, pages),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -922,23 +1149,14 @@ impl PyCataloguePages {
             error: Mutex::new(None),
         };
         let result = py.detach(|| {
-            let mut res = site.render(&templates, &out, resources, &host, check_scan, compact_links);
-            if compact_links > 0 {
-                if let Ok(ref mut written) = res {
-                    let mut seen = rustc_hash::FxHashMap::default();
-                    compact_written_links(written, compact_links, &mut seen);
-                }
-            }
-            res
+            site.render(&templates, &out, resources, &host, check_scan, compact_links)
+                .map(|written| compact_and_pack_written(written, compact_links, None))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
         match result {
-            Ok(written) => written
-                .into_iter()
-                .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
-                .collect(),
+            Ok(pages) => prepacked_pages_to_py(py, pages),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -1375,26 +1593,16 @@ impl PyTheoremPages {
             error: Mutex::new(None),
         };
         let result = py.detach(|| {
-            let mut res = site.render(&templates, &out, resources, &host, check_scan, compact_links);
-            if compact_links > 0 {
-                if let Ok((ref mut written, _)) = res {
-                    let mut seen = rustc_hash::FxHashMap::default();
-                    compact_written_links(written, compact_links, &mut seen);
-                }
-            }
-            res
+            site.render(&templates, &out, resources, &host, check_scan, compact_links)
+                .map(|(written, excluded)| {
+                    (compact_and_pack_written(written, compact_links, None), excluded)
+                })
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
         match result {
-            Ok((written, excluded)) => {
-                let pages = written
-                    .into_iter()
-                    .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
-                    .collect::<PyResult<Vec<_>>>()?;
-                Ok((pages, excluded))
-            }
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -1829,26 +2037,16 @@ impl PySpacePages {
             error: Mutex::new(None),
         };
         let result = py.detach(|| {
-            let mut res = site.render(&templates, &out, resources, &host, check_scan, compact_links);
-            if compact_links > 0 {
-                if let Ok((ref mut written, _)) = res {
-                    let mut seen = rustc_hash::FxHashMap::default();
-                    compact_written_links(written, compact_links, &mut seen);
-                }
-            }
-            res
+            site.render(&templates, &out, resources, &host, check_scan, compact_links)
+                .map(|(written, excluded)| {
+                    (compact_and_pack_written(written, compact_links, None), excluded)
+                })
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
         match result {
-            Ok((written, excluded)) => {
-                let pages = written
-                    .into_iter()
-                    .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
-                    .collect::<PyResult<Vec<_>>>()?;
-                Ok((pages, excluded))
-            }
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -2153,23 +2351,22 @@ impl PyPageRenderer {
             pyo3::exceptions::PyRuntimeError::new_err("the batch was rendered already")
         })?;
         let result = py.detach(|| {
-            let mut res = renderer.render_with_compact(batch, &out, resources, parallel, check_scan, compact_links);
-            if compact_links > 0 {
-                if let Ok(ref mut written) = res {
-                    let mut seen = self.compact_seen.lock().unwrap();
-                    compact_written_links(written, compact_links, &mut seen);
-                }
-            }
-            res
+            renderer
+                .render_with_compact(batch, &out, resources, parallel, check_scan, compact_links)
+                .map(|written| {
+                    if compact_links == 2 {
+                        let mut seen = self.compact_seen.lock().unwrap();
+                        compact_and_pack_written(written, compact_links, Some(&mut seen))
+                    } else {
+                        compact_and_pack_written(written, compact_links, None)
+                    }
+                })
         });
         if let Some(e) = self.host.error.lock().unwrap().take() {
             return Err(e);
         }
         match result {
-            Ok(written) => written
-                .into_iter()
-                .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
-                .collect(),
+            Ok(pages) => prepacked_pages_to_py(py, pages),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }

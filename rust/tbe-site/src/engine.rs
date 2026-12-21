@@ -740,6 +740,8 @@ pub struct VouchedNav {
 pub struct DirDedup {
     pub dir: String,
     pub hrefs: FxHashSet<String>,
+    /// Page-local `#fragment` hrefs already noted on the current page (cleared per page).
+    pub page_hrefs: FxHashSet<String>,
     /// Example items already noted in this `dir` for `(table_ptr, study, root)`.
     pub example_items: FxHashMap<(usize, u32, u8), Vec<bool>>,
     /// Cells `derived` indices already noted in this `dir` for `(table_ptr, root)`.
@@ -749,8 +751,10 @@ pub struct DirDedup {
 }
 
 impl DirDedup {
-    /// Switch to `dir`, clearing state only when the directory changes.
+    /// Switch to `dir`, clearing directory-scoped state only when the directory changes,
+    /// and always clearing page-local `#fragment` state.
     pub fn switch_dir(&mut self, dir: &str) {
+        self.page_hrefs.clear();
         if self.dir != dir {
             self.dir.clear();
             self.dir.push_str(dir);
@@ -762,10 +766,18 @@ impl DirDedup {
     }
 
     /// Whether `href` should be emitted into a page's `Region::links`.
-    /// Empty, `#fragment`, and `?query` hrefs are never deduplicated across pages.
+    /// Empty and `?query` hrefs are never deduplicated; `#fragment` hrefs are deduplicated within
+    /// the current page; other hrefs are deduplicated across pages in the same directory.
     #[inline]
     pub fn want_href(&mut self, href: &str) -> bool {
-        if href.is_empty() || href.starts_with('#') || href.starts_with('?') {
+        if href.is_empty() || href.starts_with('?') {
+            return true;
+        }
+        if href.starts_with('#') {
+            if self.page_hrefs.contains(href) {
+                return false;
+            }
+            self.page_hrefs.insert(href.to_owned());
             return true;
         }
         if self.hrefs.contains(href) {
