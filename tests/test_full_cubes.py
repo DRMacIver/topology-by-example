@@ -731,11 +731,14 @@ def test_step_function_torsion_faces(real_content):
 
 @pytest.mark.integration
 def test_unordered_pairs_locally_compact_faces(real_content):
+    names = ("hilbert-cube-pairs", "hilbert-cube-pairs-three-points")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
-        _, row, _ = next(additional_suppliers(engine, ["hilbert-cube-pairs"]))
-    assert row["aspherical"] and not row["torsion-free-fundamental-group"]
-    assert row["weakly-locally-compact"] and row["finitely-many-orbits"]
+        row, tips = (r for _, r, _ in additional_suppliers(engine, names))
+    for example in (row, tips):
+        assert example["aspherical"] and not example["torsion-free-fundamental-group"]
+        assert example["weakly-locally-compact"] and example["finitely-many-orbits"]
     assert row["quasi-sober"] and row["well-filtered"] and row["countably-metacompact"]
+    assert tips["finite-dimensional"] and tips["compact"] and tips["t1"]
 
 
 @pytest.mark.integration
