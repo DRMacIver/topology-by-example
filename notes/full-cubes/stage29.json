@@ -1,0 +1,33 @@
+{
+  "marker": "circle-cross-tailed-figure-eight-oscillating-wedge",
+  "changes": {
+    "alpha-4": "open-extension(countable-bouquet-of-circles)",
+    "aspherical": "circle-cross-sphere",
+    "baire": "open-extension(chain-grid)",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "coherent": "open-extension(circle-two-origins)",
+    "collectionwise-hausdorff": "prime-ideal-topology",
+    "compact-open-homeo-group": "open-extension(countable-metric-hedgehog)",
+    "countable-dimensional": "hilbert-cube",
+    "countable-extent": "paired-fan-wings",
+    "countable-pi-character": "open-extension(tagged-tight-sigma)",
+    "countable-tightness": "open-extension(fortissimo-chain)",
+    "countably-metacompact": "descending-intervals",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finitely-generated-fundamental-group": "product(aspherical-higman-chain,indiscrete-pair)",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "double-ray",
+    "pseudocompact": "closed-half-plane",
+    "pseudoradial": "open-extension(tree-layer-extension-cylinder)",
+    "quasi-sober": "product(private-extension(nat-upper-alexandrov),unit-interval)",
+    "semilocally-contractible": "twin-cones",
+    "torsion-free-fundamental-group": "product(stage-shift-labels,indiscrete-pair)",
+    "torsion-free-homology": "klein-bottle",
+    "weakly-lindelof": "doubled-star",
+    "weakly-locally-compact": "product(private-extension(branched-integer-spine),indiscrete-pair)",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": "signed"
+}

@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ShiftGroup
-public import TopologyByExample.Theorems.ShiftHomology
+public import TopologyByExample.Theorems.ShiftClassifying
 public import TopologyByExample.Theorems.EventualCount
 public import TopologyByExample.Theorems.EventualOrder
 public import TopologyByExample.Theorems.EventualMotion
 public import TopologyByExample.Theorems.EventualLocal
 public import TopologyByExample.Theorems.LabelQuotient
-import TopologyByExample.Theorems.TinyBundle071
 
 /-!
 # A countable aspherical space with the homology of a circle and torsion in π₁
@@ -37,18 +35,14 @@ abbrev Space := EventualLabels.Space G
 /-- The identity label gives a point. -/
 theorem nonempty : Nonempty Space := ⟨project (first G)⟩
 
-private theorem labels_countable : Countable G := by
-  unfold G
-  exact (SatD.countable_closure_subgroup (by simp)).to_subtype
-
 /-- Each representative is specified by a finite prefix and a final label. -/
 theorem countable : Countable Space := by
-  have := labels_countable
+  have := Gates.countable
   exact EventualLabels.countable
 
 /-- There are only countably many single-entry tests. -/
 theorem secondCountable : SecondCountableTopology Space := by
-  have := labels_countable
+  have := Gates.countable
   exact EventualLabels.secondCountable
 
 /-- Normalise the eventual label and truncate to a common tail. -/
@@ -78,44 +72,33 @@ theorem fundamentalGroup (x : Space) : Nonempty (G ≃* FundamentalGroup Space x
   LabelCover.group_of_cover quotient_covering contractible x
 
 /-- The shift and two conditional permutations suffice. -/
-theorem finitelyGeneratedFundamentalGroup : FinitelyGeneratedFundamentalGroupSpace Space := by
-  have := Gates.fg
-  constructor
-  intro x
-  obtain ⟨e⟩ := fundamentalGroup x
-  exact Group.fg_of_surjective (f := e.toMonoidHom) e.surjective
+theorem finitelyGeneratedFundamentalGroup : FinitelyGeneratedFundamentalGroupSpace Space :=
+  Gates.fg_fundamentalGroup fundamentalGroup
 
 /-- The conditional involution survives in the fundamental group. -/
 theorem not_torsionFreeFundamentalGroup : ¬TorsionFreeFundamentalGroupSpace Space := by
-  intro h
-  obtain ⟨x⟩ := nonempty
-  obtain ⟨e⟩ := fundamentalGroup x
-  obtain ⟨g, hg, hs⟩ := Gates.torsion
-  apply hg
-  apply e.injective
-  rw [map_one]
-  apply h.out _ _ 2 (by decide)
-  rw [← map_pow, sq, hs, map_one]
+  have := nonempty
+  exact Gates.not_torsionFree fundamentalGroup
 
 attribute [local instance] pathConnected aspherical
 
 /-- The shift generates the first homology, and higher homology vanishes. -/
 theorem homology : Nonempty (SingularHomology ℤ Space 1 ≃ₗ[ℤ] ℤ) ∧
-    ∀ n, Subsingleton (SingularHomology ℤ Space (n + 2)) := by
-  obtain ⟨x⟩ := nonempty
-  obtain ⟨e⟩ := fundamentalGroup x
-  exact ⟨shift_first x e extension, shift_higher x e extension⟩
+    ∀ n, Subsingleton (SingularHomology ℤ Space (n + 2)) :=
+  Gates.circle_homology fundamentalGroup
 
 private theorem properties : FinitelyGeneratedHomologySpace Space ∧
-    TorsionFreeHomologySpace Space := by
-  obtain ⟨x⟩ := nonempty
-  obtain ⟨e⟩ := fundamentalGroup x
-  exact shift_homology x e extension
+    TorsionFreeHomologySpace Space :=
+  Gates.homology_properties fundamentalGroup
 
 /-- Only degrees zero and one contribute, each with a single generator. -/
 theorem finitelyGeneratedHomology : FinitelyGeneratedHomologySpace Space := properties.1
 
 /-- All integral homology groups are free abelian. -/
 theorem torsionFreeHomology : TorsionFreeHomologySpace Space := properties.2
+
+/-- The only nonzero Betti numbers are those in degrees zero and one. -/
+theorem eulerZero : EulerCharacteristicZeroSpace Space :=
+  CWComplexes.euler_of_circle_homology homology
 
 end TopologyByExample.ShiftLabels
