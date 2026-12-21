@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.PartialAlternating
 public import TopologyByExample.Theorems.BlockContraction
 public import TopologyByExample.Theorems.BlockCount
-public import TopologyByExample.Theorems.CompactLevels
+public import TopologyByExample.Theorems.BlockSober
 import TopologyByExample.Theorems.UpperHomotopy
 import TopologyByExample.Theorems.CWComplexExclusionsBase
 import Mathlib.Algebra.Group.Equiv.Opposite
@@ -79,6 +79,12 @@ theorem locallyCompact : LocallyCompactSpace Space := CompactBlocks.locallyCompa
 
 /-- The orbits specialise to common tails. -/
 theorem ultraconnected : UltraconnectedSpace Space := CompactBlocks.ultraconnected
+
+/-- The orbit projection is proper and the space upstairs is coherent. -/
+theorem coherent : CoherentSpace Space := CompactBlocks.coherent
+
+/-- The greatest ultrafilter limit criterion applies in each covering chart. -/
+theorem quasiSober : QuasiSober Space := CompactBlocks.quasiSober
 
 /-- Any two orbits can be joined by a path. -/
 theorem path_connected : PathPreconnectedSpace Space := ⟨CompactBlocks.pathConnected.joined⟩
