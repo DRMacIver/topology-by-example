@@ -27,17 +27,20 @@ open Set
 
 namespace TopologyByExample.CountableTip
 
-/-- Adjoining the tip to a normal space gives covering dimension at most one. -/
-theorem dimension {X : Type} [TopologicalSpace X] [NormalSpace X] :
-    DimAtMostOneSpace (Space X) := by
+/-- One point whose neighbourhoods have countable complement suffices if the
+remaining open subspace is normal. -/
+theorem dimension_of_openEmbedding {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [NormalSpace X] {old : X → Y} (emb : Topology.IsOpenEmbedding old) (p₀ : Y)
+    (hr : (range old)ᶜ = {p₀}) (small : ∀ U : Set Y, IsOpen U → p₀ ∈ U → (old ⁻¹' U)ᶜ.Countable) :
+    DimAtMostOneSpace Y := by
   refine ⟨fun m U ho hc ↦ ?_⟩
-  obtain ⟨k, hk⟩ := mem_iUnion.mp (show tip ∈ ⋃ i, U i by rw [hc]; trivial)
+  obtain ⟨k, hk⟩ := mem_iUnion.mp (show p₀ ∈ ⋃ i, U i by rw [hc]; trivial)
   let T (i : Fin m) := old ⁻¹' U i
-  have hto (i) : IsOpen (T i) := (isOpen_iff.mp (ho i)).1
+  have hto (i) : IsOpen (T i) := (ho i).preimage emb.continuous
   have htc : (⋃ i, T i) = univ := by
     unfold T
     rw [← preimage_iUnion, hc, preimage_univ]
-  have hf : (T k)ᶜ.Countable := (isOpen_iff.mp (ho k)).2 hk
+  have hf : (T k)ᶜ.Countable := small _ (ho k) hk
   obtain ⟨W, hwo, hsub, hwc, hdis⟩ := disjoint_on_countable T hto htc _ hf
   let V (i : Fin m) := if i = k then U i else old '' W i
   have hW (i) : old '' W i ⊆ U i := image_subset_iff.mpr (hsub i)
@@ -45,7 +48,7 @@ theorem dimension {X : Type} [TopologicalSpace X] [NormalSpace X] :
   · unfold V
     split
     · exact ho i
-    · exact old_embedding.isOpenMap _ (hwo i)
+    · exact emb.isOpenMap _ (hwo i)
   · unfold V
     split
     · exact subset_rfl
@@ -54,9 +57,10 @@ theorem dimension {X : Type} [TopologicalSpace X] [NormalSpace X] :
     by_cases hp : p ∈ U k
     · exact mem_iUnion.mpr ⟨k, by simpa only [V, ↓reduceIte] using hp⟩
     obtain ⟨x, rfl⟩ : ∃ x, old x = p := by
-      cases p with
-      | none => exact (hp hk).elim
-      | some x => exact ⟨x, rfl⟩
+      by_contra hn
+      have h : p ∈ (range old)ᶜ := hn
+      rw [hr, mem_singleton_iff] at h
+      exact hp (h.symm ▸ hk)
     obtain ⟨i, hi⟩ := mem_iUnion.mp (hwc (show x ∈ (T k)ᶜ from hp))
     refine mem_iUnion.mpr ⟨i, ?_⟩
     unfold V
@@ -66,7 +70,7 @@ theorem dimension {X : Type} [TopologicalSpace X] [NormalSpace X] :
   let A := {i | p ∈ old '' W i}
   have ha : A.Subsingleton := by
     rintro i ⟨x, hx, rfl⟩ j ⟨y, hy, he⟩
-    obtain rfl := old_injective he
+    obtain rfl := emb.injective he
     by_contra hij
     exact disjoint_left.mp (hdis hij) hx hy
   have hle : {i | p ∈ V i} ⊆ insert k A := by
@@ -79,5 +83,10 @@ theorem dimension {X : Type} [TopologicalSpace X] [NormalSpace X] :
     exact Or.inr hi
   exact (ncard_le_ncard hle).trans ((ncard_insert_le k A).trans
     (Nat.add_le_add_right (ncard_le_one_iff_subsingleton.mpr ha) 1))
+
+/-- Adjoining the tip to a normal space gives covering dimension at most one. -/
+theorem dimension {X : Type} [TopologicalSpace X] [NormalSpace X] :
+    DimAtMostOneSpace (Space X) :=
+  dimension_of_openEmbedding old_embedding tip compl_range_old fun _ ho ↦ (isOpen_iff.mp ho).2
 
 end TopologyByExample.CountableTip

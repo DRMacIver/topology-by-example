@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.StepDyadic
 public import TopologyByExample.Spaces.StepTip
 public import TopologyByExample.Theorems.TipGroup
 public import TopologyByExample.Theorems.TipRational
+import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.CompactDispersionRemainder
 import TopologyByExample.Theorems.CWComplexExclusionsBase
 
@@ -27,6 +28,19 @@ public section
 
 open Set Topology
 
+namespace TopologyByExample.StepDyadic
+
+theorem nontrivial : Nontrivial Space :=
+  not_subsingleton_iff_nontrivial.mp fun _ ↦
+    infinite CWComplexes.subsingleton_finitelyGeneratedHomology
+
+open LocalHomotopy in
+theorem locallyConnected : LocallyConnectedSpace Space := by
+  have := local_of_one (one_of_simple (simple_of_local localContractible))
+  infer_instance
+
+end TopologyByExample.StepDyadic
+
 namespace TopologyByExample.DyadicTip
 
 /-- Adjoin a cocountable point to the quotient of finite step functions. -/
@@ -36,22 +50,15 @@ attribute [local instance] StepDyadic.metrizable StepDyadic.secondCountable
   StepDyadic.homogeneous StepDyadic.pathConnected StepDyadic.countableDimensional
   StepDyadic.aspherical StepDyadic.trivialFirst StepDyadic.torsionFreeHomology
   StepDyadic.finitelyGeneratedFundamentalGroup StepDyadic.torsionFreeFundamentalGroup
+  StepDyadic.nontrivial StepDyadic.locallyConnected
 
 theorem t1 : T1Space Space := inferInstance
 
-theorem connected : PreconnectedSpace Space := by
-  refine (CountableTip.dense_old ?_).preconnectedSpace CountableTip.old_embedding.continuous
-  intro hc
-  let _ := TopologicalSpace.metrizableSpaceMetric StepDyadic.Space
-  have : Subsingleton StepDyadic.Space := by
-    constructor
-    intro x y
-    have he : dist x x = dist x y :=
-      (countable_range (dist x)).isTotallyDisconnected _ subset_rfl
-        (isPreconnected_range (continuous_const.dist continuous_id))
-        (mem_range_self x) (mem_range_self y)
-    exact dist_eq_zero.mp (he.symm.trans (dist_self x))
-  exact StepDyadic.infinite CWComplexes.subsingleton_finitelyGeneratedHomology
+theorem connected : PreconnectedSpace Space :=
+  connected_of_countable_remainder CountableTip.old_embedding CountableTip.tip
+    CountableTip.compl_range_old fun _ ho ↦ (CountableTip.isOpen_iff.mp ho).2
+
+theorem locallyConnected : LocallyConnectedSpace Space := CountableTip.locallyConnected
 
 theorem dimension : DimAtMostOneSpace Space := CountableTip.dimension
 

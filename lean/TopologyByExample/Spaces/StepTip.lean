@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Spaces.StepInduced
 public import TopologyByExample.Spaces.CountableTipMeta
 public import TopologyByExample.Theorems.TipHomology
+public import TopologyByExample.Theorems.TipConnected
+import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.CompactDispersionRemainder
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
@@ -59,7 +61,26 @@ theorem dense_old (h : ¬Countable X) : DenseRange (old (X := X)) := by
     exact he ⟨old x, hx, mem_range_self x⟩
   · exact subset_closure (mem_range_self x)
 
+/-- All open neighbourhoods of the tip are connected. -/
+theorem locallyConnected [TopologicalSpace.MetrizableSpace X] [ConnectedSpace X]
+    [Nontrivial X] [LocallyConnectedSpace X] : LocallyConnectedSpace (Space X) :=
+  locallyConnected_of_countable_remainder old_embedding tip compl_range_old
+    fun _ ho ↦ (isOpen_iff.mp ho).2
+
 end TopologyByExample.CountableTip
+
+namespace TopologyByExample.StepInduced
+
+theorem nontrivial : Nontrivial Space :=
+  not_subsingleton_iff_nontrivial.mp fun _ ↦
+    not_torsionFreeFundamentalGroup CWComplexes.subsingleton_torsionFreeFundamentalGroup
+
+open LocalHomotopy in
+theorem locallyConnected : LocallyConnectedSpace Space := by
+  have := local_of_one (one_of_simple (simple_of_local localContractible))
+  infer_instance
+
+end TopologyByExample.StepInduced
 
 namespace TopologyByExample.StepTip
 
@@ -69,23 +90,15 @@ abbrev Space := CountableTip.Space StepInduced.Space
 attribute [local instance] StepInduced.metrizable StepInduced.secondCountable
   StepInduced.homogeneous StepInduced.pathConnected StepInduced.countableDimensional
   StepInduced.aspherical StepInduced.acyclic
+  StepInduced.nontrivial StepInduced.locallyConnected
 
 theorem t1 : T1Space Space := inferInstance
 
-theorem connected : PreconnectedSpace Space := by
-  refine (CountableTip.dense_old ?_).preconnectedSpace CountableTip.old_embedding.continuous
-  intro hc
-  let _ := TopologicalSpace.metrizableSpaceMetric StepInduced.Space
-  have : Subsingleton StepInduced.Space := by
-    constructor
-    intro x y
-    have he : dist x x = dist x y :=
-      (countable_range (dist x)).isTotallyDisconnected _ subset_rfl
-        (isPreconnected_range (continuous_const.dist continuous_id))
-        (mem_range_self x) (mem_range_self y)
-    exact dist_eq_zero.mp (he.symm.trans (dist_self x))
-  exact StepInduced.not_torsionFreeFundamentalGroup
-    CWComplexes.subsingleton_torsionFreeFundamentalGroup
+theorem connected : PreconnectedSpace Space :=
+  connected_of_countable_remainder CountableTip.old_embedding CountableTip.tip
+    CountableTip.compl_range_old fun _ ho ↦ (CountableTip.isOpen_iff.mp ho).2
+
+theorem locallyConnected : LocallyConnectedSpace Space := CountableTip.locallyConnected
 
 theorem dimension : DimAtMostOneSpace Space := CountableTip.dimension
 
