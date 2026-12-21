@@ -21,3 +21,20 @@ awards:
       side of the plain statement. The Lean proof of the implication is
       TopologyByExample.SquareSequence.not_forall_topTightness_fan_sq_eq_aleph_one
       (TopologyByExample/Theorems/SquareSequence/FanTightness.lean).
+  - resolution: equivalent
+    equivalent_to: TBE-OP-1284
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FanSquare.equivalent
+    points: 60
+    notes: >-
+      Distinct binary codes on uncountably many spines give a set accumulating
+      at the pair of vertices with no countable subset doing so. Thus tightness
+      is at least aleph one. Relabeling spines gives a homeomorphism, so a
+      strict bound below aleph two for one index set is equivalent to equality
+      at aleph one for every such set. This merges the plain statements.
+      The positive consistency direction and the question under the P-ideal
+      dichotomy remain open.
