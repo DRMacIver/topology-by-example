@@ -230,15 +230,59 @@ coherent Scott dcpos gives a common point in $A$. This is an upper bound
 of the chosen pair. Thus $A$ is directed and is the closure of its
 supremum.
 
+\subsection{A coherent Scott dcpo with a countable base}
+
+The failure of core compactness allows a different construction.
+In the Scott space of trees with nested supports a sequence of distinct
+maximal points converges to every point. Maximality makes each tail
+saturated. Each tail is compact because it contains a limit of the
+sequence. The tails decrease to the empty set, contradicting
+well-filteredness.
+
+Here is how the construction combines coherence with the Scott topology.
+Each point $x$ has a support $S(x)$ consisting of the points above it
+and an auxiliary symbol $o$ common to all supports. At depth $m$, a
+finite-valued observation $c_m$ gives a finite set
+$A_m(x)=\{c_m(u):u\in S(x)\}$. The basic neighbourhoods of $x$ are
+the sets of $y$ with $A_m(y)\subseteq A_m(x)$. The observations
+distinguish all trees, including $o$, and $c_{m+1}(x)$ records both
+$c_m(x)$ and $A_m(x)$.
+
+Two features of the trees are essential. First, whenever $z_j$ converges
+to $p$, the space contains an increasing chain $g_j$ with supremum $p$
+and $g_j\le z_j$. Thus a Scott open set containing $p$ contains all
+sufficiently late $z_j$. The countable neighbourhood bases then give
+openness. Conversely, a directed set without a greatest element contains
+a cofinal subsequence of such a chain converging to its supremum.
+
+Second, every ultrafilter converging to $x$ has a limit $r$ in $S(x)$
+for the finite observations. This means that for each $m$ the observation
+$c_m$ agrees with $c_m(r)$ on a member of the ultrafilter.
+Consider an ultrafilter containing the intersection of compact upper
+sets $K$ and $H$. It converges to some $x\in K$ and $y\in H$.
+Uniqueness of the limit for the observations puts $r$ in both supports.
+If $r\ne o$, it belongs to both upper sets and is a topological limit
+by the definition of $c_{m+1}$. If $r=o$, its support is $\{o\}$, so
+every point is a topological limit. In either case the ultrafilter
+converges to a point of $K\cap H$, proving coherence.
+
+The sets defined by $A_m(x)=\{c_m(o)\}$ are open and contain tails of
+the sequence of maximal points. They are therefore dense, but their
+intersection is empty. The space fails the Baire property. Taking a sum
+with an infinite discrete space ensures noncompactness, and choosing that
+summand countable or uncountable determines second countability.
+Adjoining an isolated greatest point gives the Baire property when
+desired. Finally, adjoining a least point gives compactness when desired.
+This realises all eight combinations.
+
+\subsection{Three comparisons between existence questions}
+
 All \DTNumUnresolved{} remaining cases ask for Scott dcpos failing
-well-filteredness. Eight are coherent and first countable but fail
-core-compactness. Four are coherent and core-compact but fail local
+well-filteredness. Four are coherent and core-compact but fail local
 compactness. Of the eight locally compact cases, four require coherence
 without first countability and four require first countability without
-coherence. He's example has neither property. The argument above
+coherence. He's example has neither property. The sobriety argument above
 excludes their conjunction.
-
-\subsection{Four comparisons between existence questions}
 
 Each remaining question comes in a compact and a noncompact version.
 These versions are equivalent. Adjoining a least point whose only
@@ -247,32 +291,17 @@ reverse implication take the sum with a countably infinite discrete
 space. Both operations preserve the other required signs in these
 cases. Thus we can work throughout with noncompact examples.
 
-In the eight cases without core-compactness we can also prescribe the
-Baire property. To obtain a Baire space, add a greatest point whose
-singleton is open. This is the closed extension. The new point belongs
-to every nonempty open set and hence to every dense open set. To force
-failure of the Baire property, add the Smyth powerdomain of the rationals
-as a disjoint summand. This is a second-countable coherent Scott dcpo
-which fails to be Baire. The sum retains failure of well-filteredness
-and of core-compactness from the original space. There are consequently
-two questions here, distinguished by second countability.
-
-The twelve other cases give three pairs of questions, one pair for
-each of the following requirements.
+This leaves three pairs of questions, one pair for each of the following
+requirements.
 \begin{enumerate}
 \item Coherence and core-compactness without local compactness.
 \item Local compactness and first countability without coherence.
 \item Local compactness and coherence without first countability.
 \end{enumerate}
 In each pair the two requirements on the Baire property are opposite.
-
-We can compare the two questions in each of the four pairs.
-In the first pair a second-countable example gives a first-countable
-example without a countable base. Take a disjoint sum with an
-uncountable discrete space. This summand is itself a first-countable
-coherent Scott dcpo and has no countable base. In each of the other
-three pairs the closed extension turns any non-Baire example into a
-Baire one. It preserves the Scott topology of a dcpo and preserves
-and reflects first countability, coherence, core-compactness, local
-compactness and well-filteredness. None of these implications asserts
-that either example exists.
+The closed extension turns any non-Baire example into a Baire one.
+The added greatest point is open and lies in every nonempty open set.
+It therefore belongs to every dense open set. The extension preserves
+the Scott topology of a dcpo and preserves and reflects first
+countability, coherence, core-compactness, local compactness and
+well-filteredness.
