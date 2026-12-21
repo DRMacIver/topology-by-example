@@ -211,6 +211,11 @@ theorem second_countable : SecondCountableTopology Space := by
   have := polish
   exact quotient_covering.isOpenQuotientMap.secondCountableTopology
 
+/-- The quotient inherits the Baire property of the punctured product. -/
+theorem baire : BaireSpace Space := by
+  have := polish
+  exact quotient_covering.isOpenQuotientMap.baireSpace
+
 /-- The universal cover is contractible, so all higher homotopy groups vanish. -/
 theorem aspherical : AsphericalSpace Space := by
   have := punctured_contractible

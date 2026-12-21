@@ -1842,6 +1842,7 @@ public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PlaneApex
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.EarringTorus.PinchedCircle
 public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.PointedTelescope
 public import TopologyByExample.Spaces.PolLocalMetric
@@ -2860,6 +2861,7 @@ public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.PrivateAlex
 public import TopologyByExample.Theorems.PrivateBaire
 public import TopologyByExample.Theorems.PrivateGroup
+public import TopologyByExample.Theorems.PrivateOrbits
 public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
@@ -2938,6 +2940,7 @@ public import TopologyByExample.Theorems.SmallCompactSelections
 public import TopologyByExample.Theorems.SmallCoverStrategies
 public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
+public import TopologyByExample.Theorems.StarOrbits
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.StrategicCompactBounds
