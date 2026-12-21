@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
 import TopologyByExample.Spaces.RSWPol
-import TopologyByExample.Theorems.DenseGraph
+public import TopologyByExample.Theorems.DenseGraph
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.SparseTwin007
 import TopologyByExample.Theorems.SparseTwin053
@@ -33,7 +33,8 @@ open DenseGraph
 
 variable {X : Type} [TopologicalSpace X] (S : Set X)
 
-private theorem countable_basis [SecondCountableTopology X] [Countable S] :
+/-- Adding edges indexed by a countable set preserves second countability. -/
+public theorem countable_basis [SecondCountableTopology X] [Countable S] :
     SecondCountableTopology (DenseGraph S) := by
   obtain ⟨B, hb⟩ := exists_seq_basis X
   obtain ⟨J, hj⟩ := exists_seq_basis ℝ
