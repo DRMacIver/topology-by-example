@@ -5,7 +5,7 @@ interval over the 312 properties is **29 through 42**. Examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
 and [Euler with the cylinder](euler-grown29.json). A
 [fourth cube](extent29.json) keeps countable extent true.
-All four have the
+A [fifth cube](star29.json) varies countable extent. All five have the
 homeomorphism fixed point and compact-open group coordinates.
 The [forest
 cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
@@ -36,7 +36,7 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29; do
+            prefix-graph10 presentation8 extent29 star29; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -179,7 +179,7 @@ uses a model to choose a large set of coordinates.
   27. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 27 on the 9,865 inputs including the presentation extension.
+  optimum is 27 on the 9,880 inputs including the incidence star and its product.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -191,10 +191,10 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,041 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,075 signatures and 173
   columns gives 27, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
-  The maximum across these cases is 29. Each of the four examples
+  The maximum across these cases is 29. Each of the five examples
   attains this bound.
 
 Both bounds are specific to their inputs and rules. Adding a theorem,
@@ -214,7 +214,8 @@ Euler corrections gives 41,121 signatures. Including the dyadic telescope
 raises the total to 41,155. The graph and transfer rules below give
 41,181 signatures on 228 columns. With the homology of the closed long ray
 the total is 41,190. The product with the binary tree and the presentation
-extension bring it to 41,212.
+extension bring it to 41,212. The incidence star and its interval product
+bring it to 41,291.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -506,6 +507,59 @@ of the horizontal ray at that height. The countably many starting points
 have a common upper bound. Beyond that bound every neighbourhood of a
 retained midpoint meets one of the chosen neighbourhoods. This rules out
 this example and any extension keeping it as a closed subspace.
+
+### Counting on 31 coordinates
+
+Start with the fourth cube and add countable extent to the search.
+All 435 pairs have witnesses. One missing assignment required finite
+dimension, weak local compactness, Euler characteristic zero and
+uncountable extent. The [incidence star](../../content/spaces/incidence-star/index.md)
+has compact minimal neighbourhoods and a closed discrete set of continuum
+many leaves. It is contractible, so the Euler correction applies. The star
+also gives well-filteredness. To remove isolated points, take its
+[product with the interval](../../content/spaces/incidence-star-times-interval/index.md).
+Exchanging collectionwise Hausdorffness for countable extent now gives
+the [fifth cube](star29.json).
+
+One four-coordinate test still has 15 of 16 assignments. It asks for
+collectionwise Hausdorffness, weak local compactness, vanishing Euler
+characteristic and uncountable extent simultaneously. The star fails
+because the centre and a leaf are closed points with no disjoint
+neighbourhoods. This is a gap in the available constructions.
+
+Now also allow a copy of $\beta\mathbb N$. Replay the following union.
+
+```sh
+uv run python tools/full_cubes.py --replay notes/full-cubes/extent29.json \
+    --cover 'open-extension(stone-cech-extension-cylinder)' \
+    'open-extension(tagged-ordinal-forest)' incidence-star-times-interval \
+    radial-interval radial-metric
+```
+
+Each extra supplier reverses one preserved sign. If its sign on an
+ordinary coordinate is unknown or opposite to the neutral sign, require
+the ordinary change there and include its usual supplier as well.
+The cylinder and forest allow a copy of $\beta\mathbb N$ when
+pseudoradiality or $\alpha_3$ fails. The interval product allows
+uncountable extent when collectionwise Hausdorffness fails. The two
+radial examples also allow uncountable extent when weak Lindelöfness
+and weak local compactness both fail and at least one of $\alpha_3$
+and the compact-open group property fails.
+
+For both reversals combine one choice from each list. Count the union
+of the resulting sets of assignments by splitting on the required
+coordinates, counting a row only once however many choices work.
+
+| Contains $\beta\mathbb N$ | Countable extent | Assignments covered |
+| --- | --- | ---: |
+| No | Yes | 536,870,912 |
+| Yes | Yes | 402,653,184 |
+| No | No | 318,767,104 |
+| Yes | No | 243,269,632 |
+
+These four disjoint sets give **1,501,560,832** distinct profiles on the
+projection, leaving **645,922,816** assignments outside this union.
+This is a lower bound on coverage. Fullness on 31 coordinates remains open.
 
 ## Following the missing faces
 

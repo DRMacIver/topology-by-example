@@ -189,8 +189,8 @@ def _replay_sum(engine, certificate, extras):
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
-    if extras and len(preserve) != 1:
-        raise ValueError("extra suppliers require exactly one preserved coordinate")
+    if extras and (not preserve or len(set(preserve)) != len(preserve)):
+        raise ValueError("extra suppliers require distinct preserved coordinates")
     named = _inputs(engine, [certificate[base], *certificate["changes"].values(), *extras])
 
     repeated = None
@@ -219,12 +219,13 @@ def _replay_sum(engine, certificate, extras):
     costs = {}
     for recipe in extras:
         row = checked_row(recipe)
-        axis = preserve[0]
-        if row.get(axis) != (not laws[axis]):
-            raise ValueError(f"{recipe} does not change {axis}")
+        flips = [p for p in preserve if row.get(p) != laws[p]]
+        if len(flips) != 1 or flips[0] not in row:
+            raise ValueError(f"{recipe} must switch one preserved coordinate and preserve the rest")
         # An unknown sign is safe only on the changed side. Include the
         # ordinary supplier as well, so it forces that sign on the sum.
-        costs[recipe] = frozenset(p for p in certificate["changes"] if row.get(p) != laws[p])
+        needed = frozenset(p for p in certificate["changes"] if row.get(p) != laws[p])
+        costs[recipe] = flips[0], needed
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
@@ -248,25 +249,53 @@ def _upward_count(dimension, costs):
     return visit(dimension, frozenset(costs))
 
 
-def replay_cover(engine, certificate, extras):
-    """Check the part of the opposite face reached by extra summands.
+def _face_counts(dimension, suppliers):
+    """For each set of flipped axes, count the union of ways to supply it.
 
-    Each extra changes the preserved sign. On any axis where it lacks
-    evidence of neutrality, include the ordinary singleton supplier for
-    that change. This counts a certified union even with partial profiles.
-    HFPP remains free by the same marker argument on both faces.
+    We need one supplier per flip. A choice contributes on every row
+    containing the union of its required changes. The empty face is the
+    entire original cube. Different faces have disjoint projections.
+    """
+    faces = {(): {frozenset()}}
+    for axis, costs in suppliers.items():
+        if not costs:
+            continue
+        faces.update({
+            (*flips, axis): {a | b for a in choices for b in costs}
+            for flips, choices in faces.items()
+        })
+    return {flips: _upward_count(dimension, costs) for flips, costs in faces.items()}
+
+
+def replay_cover(engine, certificate, extras):
+    """Count a union over one or more preserved axes.
+
+    Each extra reverses one preserved sign and is neutral on the others.
+    Whenever it lacks evidence of neutrality on a free sum axis, also
+    include the ordinary singleton supplier for that change. The marker
+    and Euler switches, when present, remain free on every face.
     """
     if not extras or "group_axes" in certificate:
         raise ValueError("expected extra suppliers for a sum certificate")
     neutral, costs = _replay_sum(engine, certificate, extras)
-    size = 1 << len(neutral)
-    gain = _upward_count(len(neutral), costs.values())
-    return neutral, {
-        "axis": certificate["preserve"][0],
-        "required_changes": {recipe: sorted(cost) for recipe, cost in costs.items()},
-        "covered": size + gain,
-        "uncovered": size - gain,
+    axes = certificate["preserve"]
+    suppliers = {p: set() for p in axes}
+    for axis, cost in costs.values():
+        suppliers[axis].add(cost)
+    faces = _face_counts(len(neutral), suppliers)
+    covered = sum(faces.values())
+    report = {
+        "required_changes": {r: sorted(cost) for r, (_, cost) in costs.items()},
+        "covered": covered,
+        "uncovered": (1 << (len(neutral) + len(axes))) - covered,
     }
+    if len(axes) == 1:
+        report["axis"] = axes[0]
+    else:
+        report["axes"] = axes
+        report["switches"] = {r: p for r, (p, _) in costs.items()}
+        report["faces"] = [{"flipped": list(k), "covered": n} for k, n in faces.items()]
+    return neutral, report
 
 
 def _close(theory, inputs):
