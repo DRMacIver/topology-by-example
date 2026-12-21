@@ -2586,6 +2586,40 @@ simple connectedness. None gives a proven exclusion.
 uv run pytest -n 0 tests/test_full_cubes.py -k 'private_aspherical_homeomorphism_faces or unordered_pairs_locally_compact_faces'
 ~~~
 
+### Three points at infinity
+
+The [three-point extension](../../content/spaces/hilbert-cube-pairs-three-points/index.md)
+settles the weak local compactness assignment. Two points cover the
+tails of a height function between them. Each omits arbitrarily high
+levels, so paths cannot approach it from the original space. The
+third point has cocountable neighbourhoods, which bound the covering
+dimension by three. Compactly supported motions extend and are
+transitive on the original path component.
+
+The same bottom-up replay now verifies **83,698 of 83,700** faces.
+The two countably metacompact assignments remain. The twenty full
+34-cubes and their forty pending extensions are unchanged.
+
+### Simply connected neighbourhoods with countable metacompactness
+
+In the [extension indexed by countable subsets](../../content/spaces/hilbert-cube-pairs-countable-subsets/index.md)
+every countable open cover has a member containing all the added
+points. Each countable collection of pairs lies in a contractible
+open chart, obtained by sorting them by one continuous affine function.
+The projection to the original space is continuous on maps from
+sequential spaces. This suffices for simply connected neighbourhoods,
+vanishing higher homotopy groups and injectivity on fundamental groups.
+
+The replay validates **83,699 of 83,700** faces. The one missing
+assignment requires semilocal contractibility, countable metacompactness,
+finite dimension, asphericity and torsion in a fundamental group.
+Contracting each individual sphere gives no contraction of the
+neighbourhood as a whole.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k countable_subsets_simply_connected_neighbourhoods
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
