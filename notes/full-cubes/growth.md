@@ -1806,9 +1806,11 @@ than finite generation of homology has a summand changing only that
 coordinate. For failure of finite generation we can use the telescope
 with wings when the orbit property must fail. With finitely many orbits
 we can sometimes use a chain of projective plane orders or a product
-using the circle tower. The same counting rule as below yields
-**6,708,789,280** assignments on the fixed projection. This counts each
-assignment once, even if several constructions work.
+using the circle tower. The count at that point was **6,708,789,280**
+assignments on the fixed projection. With the additional weak local
+simple connectivity signs, replaying the same family without the
+dyadic chain gives **6,708,789,312**. This counts each assignment once,
+even if several constructions work.
 
 ~~~sh
 uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
