@@ -370,6 +370,31 @@ def test_doubled_star_refinements_and_maxima(real_content):
         assert frozenset(replay(engine, sample)) in new
         assert set.union(set(), *verified) == set(axes) | {HFPP, EULER}
 
+        parents = verified
+        additions = ["double-ray", "tail-limits"]
+        more, tags = matrix(engine, laws, marked=True, expanded=True, euler=True,
+                            sources=additional_suppliers(engine, [joint["marker"], *additions]))
+        assert list(tags) == [joint["marker"], *additions] and more[0] == rows[0]
+        rows = [*rows, *more[1:]]
+        pool = Pool(tuple(laws), rows, marked=True)
+        maxima, _ = pool.maxima(restarts=2, swaps=4)
+        proofs = [dict(pool.build(ps).certificate([*names, *additions], marked=True), euler=True)
+                  for ps in maxima]
+        verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
+        assert len(verified) == len(maxima) == 10
+        ray = json.loads((directory / "ray31.json").read_text())
+        assert ray["changes"]["meta-lindelof"] == "double-ray"
+        assert ray["changes"]["weakly-lindelof"] == "doubled-star"
+        base = frozenset(replay(engine, ray)) - {"alpha-4", "quasi-sober"}
+        assert len(base) == 29
+        assert verified == {base | {diagonal, order}
+                            for diagonal in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+                            for order in ("quasi-sober", "well-filtered")}
+        for face in verified:
+            assert len(face) == 31
+            assert face - {"meta-lindelof"} in parents
+            assert face - {"weakly-lindelof"} in parents
+
         # Count every fine output and one witness for each coarse
         # assignment not already represented by a fine output.
         extra = {"cardinality-at-most-c", "cardinality-less-than-2-to-c"}
@@ -379,8 +404,32 @@ def test_doubled_star_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_311_217_152, 10_362_847_232, 9_362_853_888)
-        assert coarse_count + fine_count - overlap == 11_311_210_496
+        assert (coarse_count, fine_count, overlap) == (10_845_351_936, 10_996_137_984, 9_896_988_672)
+        assert coarse_count + fine_count - overlap == 11_944_501_248
+
+
+@pytest.mark.integration
+def test_five_coordinate_covering_gaps(real_content):
+    # Two bottlenecks in the 29-dimensional pass. Each individual
+    # construction below covers all 32 rows by selecting summands.
+    covers = [
+        {"base": "binary-prefix", "changes": {
+            "closed-discrete-continuum": "incidence-star-times-interval",
+            "finitely-generated-homology": "almost-disjoint-noetherian-nat",
+            "has-isolated-point": "antipodal-sign-triples",
+            "meta-lindelof": "gap-grid-plus-open-long-ray",
+            "weakly-locally-compact": "chain-hedgehog",
+        }},
+        {"base": "alexandroff-duplicate-odd-even", "changes": {
+            "meta-lindelof": "tail-limits",
+            "submetacompact": "closed-extension-descending-comb",
+            "trivial-first-homology": "antipodal-sign-triples",
+            "weakly-locally-compact": "chain-hedgehog",
+            "weakly-locally-simply-connected": "alexandroff-duplicate-cantor",
+        }},
+    ]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        assert [len(ps) for ps in replay_many(engine, covers)] == [5, 5]
 
 
 @pytest.mark.integration
