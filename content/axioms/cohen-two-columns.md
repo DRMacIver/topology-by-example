@@ -1,10 +1,12 @@
 ---
 name: Two-column principle with coded initial families
 abbreviation: '$\mathsf{D}_2$ with coding'
+negation: '$\mathsf{D}_2$ with coding fails'
 lean: TopologyByExample.CompactHausdorff.Cohen.Hypothesis
-consistency: 'Adding $\aleph_2$ Cohen reals over a model of GCH gives the two-column principle and the coding bound.'
+consistency: 'Adding $\aleph_2$ Cohen reals over a model of GCH gives the two-column principle and the coding bound; its negation follows from $\diamondsuit$ via Fedorchuk’s compactum.'
 references:
   - {source: juhasz-soukup-szentmiklossy-1996-cohen, locator: 'Definition 2.6, Theorems 2.7 and 3.9, and §4', note: 'consistency of the matrix principle in Cohen extensions and its use with the cardinal arithmetic of this model'}
+  - {source: jensen-1972-fine-structure, locator: 'Lemma 6.5, pp. 293–294', note: 'consistency of the negation: diamond holds in the constructible universe and refutes the principle via Fedorchuk’s compactum'}
 ---
 ## Statement
 
