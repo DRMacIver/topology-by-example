@@ -149,9 +149,16 @@ def _conditional_result(engine, op, args, operands, row):
     subjects = {f"arg{i}": established_conditions(engine.content, name)
                 for i, name in enumerate(args, 1) if isinstance(name, str)}
     known = {f"arg{i}": r for i, r in enumerate(operands, 1)}
+
+    def established(role, condition):
+        if condition in SIDE_CONDITION_LITERAL:
+            p, v = SIDE_CONDITION_LITERAL[condition]
+            return known.get(role, {}).get(p) == v
+        return subjects.get(role, {}).get(condition) == "lean"
+
     extra = {}
     for rule in rules[op]:
-        if not all(subjects.get(role, {}).get(c) == "lean" for role, c in rule.conditions):
+        if not all(established(role, c) for role, c in rule.conditions):
             continue
         for clause in rule.clauses:
             outputs = [(p, v) for role, p, v in clause if role == "result"]
@@ -467,7 +474,7 @@ def additional_suppliers(engine, recipes):
             yield name, row, moves
 
 
-def replay_euler_matrix(engine, certificate):
+def _euler_rows(engine, certificate):
     """Recover a ternary matrix of marked sums with both independent switches.
 
     The same marker works at every leaf, including the all-neutral one.
@@ -475,8 +482,6 @@ def replay_euler_matrix(engine, certificate):
     invariant, so the usual marker avoidance argument applies even when
     different leaves observe different coordinates.
     """
-    from .finite_sums import _compact
-
     if set(certificate) != {"marker", "axes", "suppliers"}:
         raise ValueError("expected a marker, axes and suppliers")
     _operator(engine, "sum")
@@ -495,7 +500,45 @@ def replay_euler_matrix(engine, certificate):
                           euler=True, sources=additional_suppliers(engine, names))
     if not rows or labels[0] != names[0] or rows[0] != "0" * len(axes) + "1":
         raise ValueError("expected a neutral marker with finite rational homology")
-    return _compact({r[:-1] for r in rows}), len(rows)
+    return {r[:-1] for r in rows}, len(rows)
+
+
+def replay_euler_matrix(engine, certificate):
+    """Compress the verified rows after removing the marker eligibility bit."""
+    from .finite_sums import _compact
+
+    rows, inputs = _euler_rows(engine, certificate)
+    return _compact(rows), inputs
+
+
+def replay_euler_split(engine, family, cube, factors=()):
+    """Extend a family with the suppliers and marker of a cube adding one axis.
+
+    On the neutral side every summand must preserve the extra coordinate.
+    On the changed side a singleton change supplies it unconditionally. Other
+    summands may have either sign or an unknown there. Drop the coordinate
+    only after separating the two sides, so adaptive counting cannot forget
+    the distinction between their leaves.
+    """
+    from .finite_sums import _compact
+
+    if set(cube) != {"marker", "changes", "euler"}:
+        raise ValueError("expected a marked Euler cube")
+    replay(engine, cube)
+    additions = cube["changes"].keys() - set(family["axes"])
+    if len(additions) != 1:
+        raise ValueError("expected one new sum coordinate")
+    axis, = additions
+    names = [*cube["changes"].values(), family["marker"], *family["suppliers"]]
+    names.extend(f"product({s},{f})" for s in family["suppliers"] for f in factors)
+    axes = [*family["axes"], axis]
+    rows, inputs = _euler_rows(engine, {"marker": cube["marker"], "axes": axes,
+                                       "suppliers": list(dict.fromkeys(names))})
+    if "0" * (len(axes) - 1) + "1" not in rows:
+        raise ValueError(f"no singleton change of {axis} on the whole family")
+    neutral = _compact({r[:-1] for r in rows if r[-1] == "0"})
+    changed = _compact({r[:-1] for r in rows})
+    return axis, (neutral, changed), inputs
 
 
 def suppliers(engine, expanded, *, exact=False, extra=()):
