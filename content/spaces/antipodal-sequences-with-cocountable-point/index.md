@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AntipodalTip.Space
-  module: TopologyByExample.Spaces.AntipodalTip
+  module: TopologyByExample.Spaces.AntipodalTipProfile
 forms:
   subject: the space of antipodal sequences with a cocountable point
 ---
