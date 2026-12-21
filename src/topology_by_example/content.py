@@ -2608,6 +2608,15 @@ class RowCache(dict):
             self._expressions -= 1
 
     def update(self, *args, **kwargs) -> None:
+        if len(args) == 1 and not kwargs and isinstance(args[0], RowCache):
+            other = args[0]
+            if not self:
+                super().update(other)
+                self._expressions = other._expressions
+                return
+            if other._expressions == 0:
+                super().update(other)
+                return
         super().update(*args, **kwargs)
         self._expressions = sum(1 for k in self if _expression_key(k))
 
@@ -2621,6 +2630,39 @@ class RowCache(dict):
         keys = [k for k in self if _expression_key(k)]
         for k in keys[:max(0, len(keys) - keep)]:
             del self[k]
+
+
+_SENTINEL = object()
+
+
+class _OverlayRowCache(RowCache):
+    """Read-through overlay over a parent ``_RowCache``: writes stay local and never copy or
+    mutate the parent cache (used by ``catalogue_recipes.with_carriers``)."""
+
+    def __init__(self, parent: Mapping[Any, Any]):
+        super().__init__()
+        self._parent = parent
+
+    def __contains__(self, key: object) -> bool:
+        return super().__contains__(key) or key in self._parent
+
+    def __getitem__(self, key: Any) -> Any:
+        try:
+            return super().__getitem__(key)
+        except KeyError:
+            return self._parent[key]
+
+    def get(self, key: Any, default: Any = None) -> Any:
+        hit = super().get(key, _SENTINEL)
+        if hit is not _SENTINEL:
+            return hit
+        return self._parent.get(key, default)
+
+    def __bool__(self) -> bool:
+        return super().__len__() > 0 or bool(self._parent)
+
+    def clear_local(self) -> None:
+        super().clear()
 
 
 def _expression_key(key) -> bool:

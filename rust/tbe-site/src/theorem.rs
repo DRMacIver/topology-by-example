@@ -1285,14 +1285,23 @@ impl TheoremSite {
             return Ok((out_written, out_excluded));
         }
 
-        // Schedule heaviest theorems first (LPT) with small chunks to eliminate tail stragglers.
+        // Schedule heaviest theorems first (LPT) by exact derived-cell + example + body weight.
         let mut order: Vec<usize> = (0..total).collect();
         order.sort_unstable_by_key(|&i| {
             let t = &self.theorems[i];
-            let weight = (t.derived_thm_idx.is_some() as usize) * 8192
-                + (t.example_thm_idx.is_some() as usize) * 4096
-                + t.body.len()
-                + t.cited.len() * 64;
+            let derived_n = match (t.derived_thm_idx, &self.cell_table) {
+                (Some(idx), Some(ct)) => ct.derived.get(idx as usize).map_or(0, Vec::len),
+                _ => 0,
+            };
+            let example_n: usize = match (t.example_thm_idx, &self.example_table) {
+                (Some(idx), Some(et)) => et
+                    .studies
+                    .iter()
+                    .map(|st| st.by_theorem.get(&idx).map_or(0, Vec::len))
+                    .sum(),
+                _ => 0,
+            };
+            let weight = derived_n * 320 + example_n * 120 + t.body.len() + t.cited.len() * 64;
             std::cmp::Reverse(weight)
         });
         let order_ref = &order;

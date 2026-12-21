@@ -10,7 +10,7 @@ use tbe_kernels::htmlscan::Region;
 
 use crate::engine::{escape_into, format_value, needs_escape};
 use crate::mathtext::TexLint;
-use crate::notation::{notation_html_into, Tables};
+use crate::notation::{notation_html_into, notation_html_into_with, Tables};
 use crate::pages::Pieces;
 use crate::{Host, RenderError};
 
@@ -148,7 +148,7 @@ pub(crate) fn write_notation(
     if text.is_empty() {
         return Ok(());
     }
-    if text.len() <= 256 {
+    if text.len() <= 1024 {
         thread_local! {
             static NOTATION_TLS: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
         }
@@ -167,13 +167,52 @@ pub(crate) fn write_notation(
         notation_html_into(tables, text, "text", lint, host, out)?;
         let rendered = &out[start..];
         NOTATION_TLS.with_borrow_mut(|m| {
-            if m.len() < 4096 {
+            if m.len() < 8192 {
                 m.insert(text.to_string(), rendered.to_string());
             }
         });
         return Ok(());
     }
     notation_html_into(tables, text, "text", lint, host, out)
+}
+
+pub(crate) fn write_notation_with(
+    out: &mut String,
+    text: &str,
+    tables: &Tables,
+    chars: &rustc_hash::FxHashMap<char, u8>,
+    lint: &TexLint,
+    host: &dyn Host,
+) -> Result<(), RenderError> {
+    if text.is_empty() {
+        return Ok(());
+    }
+    if text.len() <= 1024 {
+        thread_local! {
+            static NOTATION_TLS_W: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
+        }
+        let found = NOTATION_TLS_W.with_borrow(|m| {
+            if let Some(s) = m.get(text) {
+                out.push_str(s);
+                true
+            } else {
+                false
+            }
+        });
+        if found {
+            return Ok(());
+        }
+        let start = out.len();
+        notation_html_into_with(tables, chars, text, "text", lint, host, out)?;
+        let rendered = &out[start..];
+        NOTATION_TLS_W.with_borrow_mut(|m| {
+            if m.len() < 8192 {
+                m.insert(text.to_string(), rendered.to_string());
+            }
+        });
+        return Ok(());
+    }
+    notation_html_into_with(tables, chars, text, "text", lint, host, out)
 }
 
 pub(crate) fn take_body_buffer(min_body: usize, nav: &crate::engine::VouchedNav, site_title: &str) -> (String, usize) {
@@ -307,7 +346,7 @@ pub(crate) fn assemble_page(
 }
 
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn write_direct_lean_code_parts(
+pub(crate) fn write_direct_lean_code_locked(
     out: &mut String,
     regions: &mut Vec<Region>,
     code: &str,
@@ -316,28 +355,25 @@ pub(crate) fn write_direct_lean_code_parts(
     opens: &[String],
     self_href: Option<&str>,
     hl: &tbe_kernels::leanhl::Highlighter,
-    chars: &std::sync::RwLock<tbe_kernels::leanhl::CharTable>,
+    chars: &tbe_kernels::leanhl::CharTable,
     host: &dyn Host,
 ) -> Result<(), RenderError> {
     thread_local! {
         static SESSION: std::cell::RefCell<tbe_kernels::leanhl::Session> = Default::default();
     }
-    let got = {
-        let chars_guard = chars.read().unwrap();
-        SESSION.with_borrow_mut(|session| {
-            crate::engine::with_active_dedup_dir(|d| session.set_dedup_dir(d));
-            hl.highlight_links(
-                crate::engine::Code::buffer(),
-                session,
-                code,
-                root,
-                namespace,
-                opens,
-                self_href,
-                &*chars_guard,
-            )
-        })
-    };
+    let got = SESSION.with_borrow_mut(|session| {
+        crate::engine::with_active_dedup_dir(|d| session.set_dedup_dir(d));
+        hl.highlight_links(
+            crate::engine::Code::buffer(),
+            session,
+            code,
+            root,
+            namespace,
+            opens,
+            self_href,
+            chars,
+        )
+    });
     let (html, links) = match got {
         Ok((html, links)) => (html, links.plain.then_some(links.at)),
         Err(buffer) => {
@@ -364,6 +400,23 @@ pub(crate) fn write_direct_lean_code_parts(
     }
     drop(crate::engine::Code::new(html, None));
     Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn write_direct_lean_code_parts(
+    out: &mut String,
+    regions: &mut Vec<Region>,
+    code: &str,
+    root: &str,
+    namespace: &str,
+    opens: &[String],
+    self_href: Option<&str>,
+    hl: &tbe_kernels::leanhl::Highlighter,
+    chars: &std::sync::RwLock<tbe_kernels::leanhl::CharTable>,
+    host: &dyn Host,
+) -> Result<(), RenderError> {
+    let chars_guard = chars.read().unwrap();
+    write_direct_lean_code_locked(out, regions, code, root, namespace, opens, self_href, hl, &chars_guard, host)
 }
 
 fn write_direct_lean_code(

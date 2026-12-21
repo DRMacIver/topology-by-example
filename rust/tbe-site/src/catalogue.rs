@@ -5,6 +5,7 @@
 //! history/significance/agent prompts/notation/Lean highlighting directly in parallel threads,
 //! writes each page, and returns its HTML scan.
 
+use std::borrow::Cow;
 use std::fmt::Write as _;
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -16,15 +17,15 @@ use tbe_kernels::htmlscan::Region;
 
 use crate::direct::{
     assemble_page, clear_skip_math, is_clean_attr, is_clean_plain_html, push_skip_math,
-    take_body_buffer, write_base_footer, write_direct_lean_code_parts, write_escaped,
-    write_notation,
+    take_body_buffer, write_base_footer, write_direct_lean_code_locked, write_escaped,
+    write_notation_with,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs, page_dir, recycle, with_dir_dedup,
     write_and_scan_in_dir, MathJax, NavCache, VouchedNav, Written,
 };
 use crate::mathtext::TexLint;
-use crate::notation::{notation_html_into, notation_text, Scripts, Tables};
+use crate::notation::{notation_html_into_with, notation_text_with, Scripts, Tables};
 use crate::pages::{MathJaxData, SharedHighlighter};
 use crate::{Host, RenderError};
 
@@ -279,35 +280,35 @@ impl CatalogueSite {
         }
     }
 
-    fn history(&self, p: &CatProblem) -> (String, String) {
+    fn history<'a>(&self, p: &'a CatProblem) -> (Cow<'a, str>, Cow<'a, str>) {
         let loc = p.locator.as_str();
-        let loc_low = loc.to_lowercase();
-        let title_low = p.title.to_lowercase();
         match p.provenance.as_str() {
             "classification" => (
-                format!("This problem arose in the study of {loc}."),
-                p.literature_search.clone(),
+                Cow::Owned(format!("This problem arose in the study of {loc}.")),
+                Cow::Borrowed(p.literature_search.as_str()),
             ),
             "frontier-mined" => {
-                let method = if loc_low.contains("compact hausdorff") || title_low.contains("compact hausdorff") {
-                    "Generated automatically by Topology by Example\u{2019}s sparse-study frontier analyzer on the Compact Hausdorff monograph: this property combination is a minimal unresolved witness candidate under the standing precondition of compact Hausdorff spaces.".to_string()
+                let loc_low = loc.to_lowercase();
+                let title_low = p.title.to_lowercase();
+                let method: Cow<'a, str> = if loc_low.contains("compact hausdorff") || title_low.contains("compact hausdorff") {
+                    Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s sparse-study frontier analyzer on the Compact Hausdorff monograph: this property combination is a minimal unresolved witness candidate under the standing precondition of compact Hausdorff spaces.")
                 } else if loc_low.contains("study") || loc_low.contains("boundary") || loc_low.contains("tuple") || loc_low.contains("frontier") {
-                    let precond = if p.standing_assumptions.is_empty() {
-                        String::new()
+                    if p.standing_assumptions.is_empty() {
+                        Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s systematic frontier enumeration: this statement captures a minimal unresolved property combination that is neither realized by any verified example in our library nor ruled out by any verified implication theorem.")
                     } else {
-                        format!(" under the standing precondition ({})", p.standing_assumptions.join("; "))
-                    };
-                    format!(
-                        "Generated automatically by Topology by Example\u{2019}s systematic frontier enumeration: this statement captures a minimal unresolved property combination{precond} that is neither realized by any verified example in our library nor ruled out by any verified implication theorem."
-                    )
+                        Cow::Owned(format!(
+                            "Generated automatically by Topology by Example\u{2019}s systematic frontier enumeration: this statement captures a minimal unresolved property combination under the standing precondition ({}) that is neither realized by any verified example in our library nor ruled out by any verified implication theorem.",
+                            p.standing_assumptions.join("; ")
+                        ))
+                    }
                 } else if loc_low.contains("sharpness") || loc_low.contains("redundant") || title_low.contains("sharp") {
-                    "Generated automatically by Topology by Example\u{2019}s theorem-sharpness miner (tools/sharpness.py), which drops individual hypotheses from Lean-verified implication theorems and searches for minimal counterexamples or missing theorems.".to_string()
+                    Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s theorem-sharpness miner (tools/sharpness.py), which drops individual hypotheses from Lean-verified implication theorems and searches for minimal counterexamples or missing theorems.")
                 } else if loc_low.contains("transfer") || loc_low.contains("operator") || loc_low.contains("conjecture") {
-                    "Generated automatically by Topology by Example\u{2019}s conjecture miner (tools/mine_conjectures.py), which tests candidate operator-transfer and implication statements against all verified spaces in the repository.".to_string()
+                    Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s conjecture miner (tools/mine_conjectures.py), which tests candidate operator-transfer and implication statements against all verified spaces in the repository.")
                 } else {
-                    "Generated automatically by Topology by Example\u{2019}s dataset frontier pipeline from minimal unresolved property combinations and conjecture mining over the Lean-verified space × property matrix.".to_string()
+                    Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s dataset frontier pipeline from minimal unresolved property combinations and conjecture mining over the Lean-verified space × property matrix.")
                 };
-                let significance = "Resolving this problem directly narrows the classification frontier of Topology by Example: an example space realizes the minimal witness tuple (and closes every extension that inherits it), while a proof of impossibility yields a new general theorem eliminating an entire family of candidate rows.".to_string();
+                let significance = Cow::Borrowed("Resolving this problem directly narrows the classification frontier of Topology by Example: an example space realizes the minimal witness tuple (and closes every extension that inherits it), while a proof of impossibility yields a new general theorem eliminating an entire family of candidate rows.");
                 (method, significance)
             }
             "literature-and-frontier" => {
@@ -321,7 +322,7 @@ impl CatalogueSite {
                     "Tier {} in {}. Resolving it both settles a literature open question and directly completes part of Topology by Example\u{2019}s formal classification.",
                     p.tier, p.domain_label
                 );
-                (parts.join(" "), significance)
+                (Cow::Owned(parts.join(" ")), Cow::Owned(significance))
             }
             _ => {
                 let mut parts = Vec::with_capacity(2);
@@ -335,7 +336,7 @@ impl CatalogueSite {
                     .map(String::as_str)
                     .unwrap_or("");
                 let significance = format!("Tier {} in {}. {}", p.tier, p.domain_label, tier_note);
-                (parts.join(" "), significance)
+                (Cow::Owned(parts.join(" ")), Cow::Owned(significance))
             }
         }
     }
@@ -491,6 +492,8 @@ impl CatalogueSite {
         root: &str,
         nav: &VouchedNav,
         lint: &TexLint,
+        not_chars: &FxHashMap<char, u8>,
+        hl_chars: Option<&tbe_kernels::leanhl::CharTable>,
         host: &dyn Host,
     ) -> Result<(String, usize, Vec<Region>), RenderError> {
         clear_skip_math();
@@ -508,7 +511,7 @@ impl CatalogueSite {
         let short_name = p.lean_name.rsplit('.').next().unwrap_or(&p.lean_name);
 
         let mut domain_label_html = String::new();
-        write_notation(&mut domain_label_html, &p.domain_label, &self.tables, lint, host)?;
+        write_notation_with(&mut domain_label_html, &p.domain_label, &self.tables, not_chars, lint, host)?;
 
         let root_clean = is_clean_attr(root);
 
@@ -604,7 +607,7 @@ impl CatalogueSite {
         out.push_str("</span>\n    <span class=\"op-pill op-pill-prov\">");
         write_escaped(&mut out, provenance_label);
         out.push_str("</span>\n  </div>\n  <h1>");
-        write_notation(&mut out, &p.title, &self.tables, lint, host)?;
+        write_notation_with(&mut out, &p.title, &self.tables, not_chars, lint, host)?;
         out.push_str("</h1>\n</header>");
         let hdr_end = out.len();
         if root_clean
@@ -650,7 +653,7 @@ impl CatalogueSite {
                 out.push_str("\"><code>");
                 write_escaped(&mut out, &direct.id);
                 out.push_str("</code>: ");
-                write_notation(&mut out, &direct.title, &self.tables, lint, host)?;
+                write_notation_with(&mut out, &direct.title, &self.tables, not_chars, lint, host)?;
                 out.push_str("</a>, ");
                 write_award_credit(&mut out, sol);
                 out.push_str(" (");
@@ -710,7 +713,7 @@ impl CatalogueSite {
             }
             if !sol.notes.is_empty() {
                 out.push_str("<p>");
-                write_notation(&mut out, &sol.notes, &self.tables, lint, host)?;
+                write_notation_with(&mut out, &sol.notes, &self.tables, not_chars, lint, host)?;
                 out.push_str("</p>");
             }
             out.push_str("  <p class=\"muted\">Lean verifies the formal statement below as written; it does not check novelty or guarantee faithfulness to the printed source (see <a href=\"");
@@ -742,7 +745,7 @@ impl CatalogueSite {
                 write_award_lean(&mut out, a);
                 if !a.notes.is_empty() {
                     out.push_str("<br>");
-                    write_notation(&mut out, &a.notes, &self.tables, lint, host)?;
+                    write_notation_with(&mut out, &a.notes, &self.tables, not_chars, lint, host)?;
                 }
                 out.push_str("</li>\n");
             }
@@ -774,7 +777,7 @@ impl CatalogueSite {
                     out.push_str("\"><code>");
                     write_escaped(&mut out, &m.id);
                     out.push_str("</code>: ");
-                    write_notation(&mut out, &m.title, &self.tables, lint, host)?;
+                    write_notation_with(&mut out, &m.title, &self.tables, not_chars, lint, host)?;
                     out.push_str("</a>");
                     if negated {
                         out.push_str(" (equivalent to the negation of this problem)");
@@ -825,7 +828,7 @@ impl CatalogueSite {
                     out.push_str("\"><code>");
                     write_escaped(&mut out, &fu.id);
                     out.push_str("</code>: ");
-                    write_notation(&mut out, &fu.title, &self.tables, lint, host)?;
+                    write_notation_with(&mut out, &fu.title, &self.tables, not_chars, lint, host)?;
                     out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
                     write_escaped(&mut out, &fu.state);
                     out.push_str("\">");
@@ -841,7 +844,7 @@ impl CatalogueSite {
         out.push_str("<section class=\"op-section\" aria-labelledby=\"statement-h\">\n  ");
         let stmt_start = out.len();
         out.push_str("<h2 id=\"statement-h\">Mathematical statement</h2>\n  <p class=\"op-statement-prose\">");
-        write_notation(&mut out, &p.statement_prose, &self.tables, lint, host)?;
+        write_notation_with(&mut out, &p.statement_prose, &self.tables, not_chars, lint, host)?;
         out.push_str("</p>");
         let stmt_end = out.len();
         if !out[stmt_start..stmt_end]
@@ -875,7 +878,7 @@ impl CatalogueSite {
         out.push_str("  <dl class=\"facts\">\n");
         if !p.difficulty_reason.is_empty() {
             out.push_str("    <div><dt>Difficulty estimate</dt><dd>");
-            write_notation(&mut out, &p.difficulty_reason, &self.tables, lint, host)?;
+            write_notation_with(&mut out, &p.difficulty_reason, &self.tables, not_chars, lint, host)?;
             out.push_str("</dd></div>\n");
         }
         out.push_str("    <div><dt>Domain</dt><dd>");
@@ -901,7 +904,7 @@ impl CatalogueSite {
         write_escaped(&mut out, &p.logical_type);
         if !p.axioms_or_forcing_note.is_empty() {
             out.push_str(" — ");
-            write_notation(&mut out, &p.axioms_or_forcing_note, &self.tables, lint, host)?;
+            write_notation_with(&mut out, &p.axioms_or_forcing_note, &self.tables, not_chars, lint, host)?;
         }
         out.push_str("</dd></div>\n");
         if !p.standing_assumptions.is_empty() {
@@ -910,7 +913,7 @@ impl CatalogueSite {
                 if i > 0 {
                     out.push_str("; ");
                 }
-                write_notation(&mut out, a, &self.tables, lint, host)?;
+                write_notation_with(&mut out, a, &self.tables, not_chars, lint, host)?;
             }
             out.push_str("</dd></div>\n");
         }
@@ -947,19 +950,19 @@ impl CatalogueSite {
                     out.push_str("bibliography.html#bib-");
                     write_escaped(&mut out, &p.source_id);
                     out.push_str("\">");
-                    notation_html_into(&self.tables, &src.base_plain, &p.id, lint, host, &mut out)?;
+                    notation_html_into_with(&self.tables, not_chars, &src.base_plain, &p.id, lint, host, &mut out)?;
                     out.push_str("</a>");
                 } else {
-                    notation_html_into(&self.tables, &src.base_plain, &p.id, lint, host, &mut out)?;
+                    notation_html_into_with(&self.tables, not_chars, &src.base_plain, &p.id, lint, host, &mut out)?;
                 }
             }
         } else {
             dl_clean = false;
-            notation_html_into(&self.tables, &p.source_id, &p.id, lint, host, &mut out)?;
+            notation_html_into_with(&self.tables, not_chars, &p.source_id, &p.id, lint, host, &mut out)?;
         }
         if !p.locator.is_empty() {
             out.push_str(", ");
-            notation_html_into(&self.tables, &p.locator, &p.id, lint, host, &mut out)?;
+            notation_html_into_with(&self.tables, not_chars, &p.locator, &p.id, lint, host, &mut out)?;
         }
         out.push_str("</dd></div>\n");
         if let Some(pidx) = p.parent_idx {
@@ -972,7 +975,7 @@ impl CatalogueSite {
             out.push_str("\"><code>");
             write_escaped(&mut out, &parent_e.id);
             out.push_str("</code>: ");
-            write_notation(&mut out, &parent_e.title, &self.tables, lint, host)?;
+            write_notation_with(&mut out, &parent_e.title, &self.tables, not_chars, lint, host)?;
             out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
             write_escaped(&mut out, &parent_e.state);
             out.push_str("\">");
@@ -1025,7 +1028,7 @@ impl CatalogueSite {
                         out.push_str("\">");
                         write_escaped(&mut out, &other.id);
                         out.push_str(" · ");
-                        write_notation(&mut out, &other.title, &self.tables, lint, host)?;
+                        write_notation_with(&mut out, &other.title, &self.tables, not_chars, lint, host)?;
                         out.push_str("</a>\n");
                         if tgt.equivalent {
                             out.push_str("(the converse also holds)");
@@ -1063,9 +1066,9 @@ impl CatalogueSite {
         out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  ");
         let hist_h2_off = (out.len() - hist_start) as u32;
         out.push_str("<h2 id=\"history-h\">History and significance</h2>\n  <p>");
-        write_notation(&mut out, &origin_summary, &self.tables, lint, host)?;
+        write_notation_with(&mut out, &origin_summary, &self.tables, not_chars, lint, host)?;
         out.push_str("</p>\n  <p>");
-        write_notation(&mut out, &significance, &self.tables, lint, host)?;
+        write_notation_with(&mut out, &significance, &self.tables, not_chars, lint, host)?;
         out.push_str("</p>\n");
         if !p.status_notes.is_empty() {
             out.push_str("  <p class=\"op-status-notes\"><strong>");
@@ -1075,7 +1078,7 @@ impl CatalogueSite {
                 "Status notes:"
             });
             out.push_str("</strong> ");
-            write_notation(&mut out, &p.status_notes, &self.tables, lint, host)?;
+            write_notation_with(&mut out, &p.status_notes, &self.tables, not_chars, lint, host)?;
             out.push_str("</p>\n");
         }
         if type_slug == "consistency" {
@@ -1141,8 +1144,8 @@ impl CatalogueSite {
         }
         out.push_str("\n  <pre class=\"lean-code\"><code>");
         let lc_start = out.len();
-        if let Some((hl, chars)) = &self.highlighter {
-            write_direct_lean_code_parts(
+        if let (Some((hl, _)), Some(chars)) = (&self.highlighter, hl_chars) {
+            write_direct_lean_code_locked(
                 &mut out,
                 &mut regions,
                 &p.lean_code,
@@ -1291,7 +1294,7 @@ impl CatalogueSite {
             write_escaped(&mut out, &prev_e.id);
             out.push_str(": ");
             let t_start = out.len();
-            write_notation(&mut out, &prev_e.title, &self.tables, lint, host)?;
+            write_notation_with(&mut out, &prev_e.title, &self.tables, not_chars, lint, host)?;
             pager_clean &= is_clean_attr(&prev_e.page_path)
                 && is_clean_attr(&prev_e.id)
                 && is_clean_plain_html(&out[t_start..]);
@@ -1316,7 +1319,7 @@ impl CatalogueSite {
             write_escaped(&mut out, &next_e.id);
             out.push_str(": ");
             let t_start = out.len();
-            write_notation(&mut out, &next_e.title, &self.tables, lint, host)?;
+            write_notation_with(&mut out, &next_e.title, &self.tables, not_chars, lint, host)?;
             pager_clean &= is_clean_attr(&next_e.page_path)
                 && is_clean_attr(&next_e.id)
                 && is_clean_plain_html(&out[t_start..]);
@@ -1353,7 +1356,7 @@ impl CatalogueSite {
         let title_text = if let Some(ref ov) = p.title_text_override {
             ov.clone()
         } else {
-            notation_text(&self.tables, &self.scripts, &p.title).unwrap_or_else(|| p.title.clone())
+            notation_text_with(&self.tables, not_chars, &self.scripts, &p.title).unwrap_or_else(|| p.title.clone())
         };
 
         Ok(assemble_page(
@@ -1422,6 +1425,11 @@ impl CatalogueSite {
             .map_err(|e| RenderError::Site(format!("{first_path}: {e}")))?
             .0;
 
+        let not_chars_guard = self.tables.chars.read().unwrap();
+        let not_chars_ref: &FxHashMap<char, u8> = &not_chars_guard;
+        let hl_chars_guard = self.highlighter.as_ref().map(|(_, c)| c.read().unwrap());
+        let hl_chars_ref: Option<&tbe_kernels::leanhl::CharTable> = hl_chars_guard.as_deref();
+
         let render_idx = |idx: usize| -> Result<Written, RenderError> {
             let p = &self.problems[idx];
             let slashes = p.page_path.bytes().filter(|&b| b == b'/').count();
@@ -1441,7 +1449,8 @@ impl CatalogueSite {
             let dir = can_dedup_dir(&p.page_path, compact, check)
                 .then(|| page_dir(&p.page_path));
             with_dir_dedup(dir, || {
-                let (html, start, mut regions) = self.render_one(idx, root_ref, nav_ref, &lint, host)?;
+                let (html, start, mut regions) =
+                    self.render_one(idx, root_ref, nav_ref, &lint, not_chars_ref, hl_chars_ref, host)?;
                 let written = write_and_scan_in_dir(
                     out,
                     &p.page_path,

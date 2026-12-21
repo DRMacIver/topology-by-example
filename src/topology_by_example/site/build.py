@@ -3396,14 +3396,23 @@ class Site:
     def _characterisations(self) -> list[Theorem]:
         return [t for t in self.sorted_theorems() if t.kind == "characterisation"]
 
+    @functools.cached_property
+    def _characterisations_by_space(self) -> dict[str, list[Theorem]]:
+        by: dict[str, list[Theorem]] = {}
+        for t in self._characterisations:
+            for sid in t.spaces:
+                by.setdefault(sid, []).append(t)
+        return by
+
     def characterisations_of(self, sid: str, root: str) -> list[tuple[str, Markup]]:
         """The characterisations this build shows that list the space, each as (theorem id, a
         sentence: "Every space that has at most one point is homeomorphic to this space or to the
         empty space")."""
+        ts = self._characterisations_by_space.get(sid)
+        if not ts:
+            return []
         out = []
-        for t in self._characterisations:
-            if sid not in t.spaces:
-                continue
+        for t in ts:
             others = [Markup("this space")] + [self.space_subject_link(s, root) for s in t.spaces if s != sid]
             out.append((t.id, _mf("Every space that {} is homeomorphic to {}.",
                 self.predicates(self._hypothesis_items(t), root=root), _or_to_list(others))))

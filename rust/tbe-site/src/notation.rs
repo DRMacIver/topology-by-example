@@ -9,9 +9,8 @@ use serde::Deserialize;
 use crate::mathtext::{extract_math, py_space, restore_math, TexLint};
 use crate::{Host, RenderError};
 
-/// `str.isalnum` and `str.isalpha` of a character, as Python answers.
+/// `str.isalnum` of a character, as Python answers.
 const ALNUM: u8 = 1;
-const ALPHA: u8 = 2;
 
 /// The builder's tables (`render._NOTATION_WORDS`, `_NOTATION_OPS`, `_NOTATION_SINGLE`) and, for
 /// each non-ASCII character of the texts, Python's `isalnum` (1) and `isalpha` (2).
@@ -90,31 +89,21 @@ impl Tables {
             has_non_ascii
         }
     }
-    fn alnum(&self, c: char) -> bool {
+    #[inline]
+    fn alnum_with(&self, c: char, chars: &FxHashMap<char, u8>) -> bool {
         if c.is_ascii() {
             c.is_ascii_alphanumeric()
         } else {
-            match self.chars.read().unwrap().get(&c) {
+            match chars.get(&c) {
                 Some(f) => f & ALNUM != 0,
                 None => c.is_alphanumeric(),
             }
         }
     }
 
-    fn alpha(&self, c: char) -> bool {
-        if c.is_ascii() {
-            c.is_ascii_alphabetic()
-        } else {
-            match self.chars.read().unwrap().get(&c) {
-                Some(f) => f & ALPHA != 0,
-                None => c.is_alphabetic(),
-            }
-        }
-    }
-
-    /// `\w` of Python's `re` on a string.
-    fn word(&self, c: char) -> bool {
-        c == '_' || self.alnum(c)
+    #[inline]
+    fn word_with(&self, c: char, chars: &FxHashMap<char, u8>) -> bool {
+        c == '_' || self.alnum_with(c, chars)
     }
 }
 
@@ -146,7 +135,7 @@ fn starts_with(s: &[char], i: usize, pat: &str) -> bool {
 }
 
 /// `_notation_arg(s, i)`: the argument (as a range of `s`) and the index after it.
-fn arg(t: &Tables, s: &[char], i: usize) -> Option<((usize, usize), usize)> {
+fn arg(t: &Tables, chars: &FxHashMap<char, u8>, s: &[char], i: usize) -> Option<((usize, usize), usize)> {
     let ch = *s.get(i)?;
     if ch == '{' || ch == '(' {
         let close = if ch == '{' { '}' } else { ')' };
@@ -169,7 +158,7 @@ fn arg(t: &Tables, s: &[char], i: usize) -> Option<((usize, usize), usize)> {
         j += 1;
     }
     let start = j;
-    while j < s.len() && t.alnum(s[j]) {
+    while j < s.len() && t.alnum_with(s[j], chars) {
         j += 1;
     }
     if j > start {
@@ -182,31 +171,33 @@ fn arg(t: &Tables, s: &[char], i: usize) -> Option<((usize, usize), usize)> {
 }
 
 /// The end of a match of `_NOTATION_PROTECT` at `i`, if any.
-fn protect(t: &Tables, s: &[char], i: usize) -> Option<usize> {
+fn protect(t: &Tables, chars: &FxHashMap<char, u8>, s: &[char], i: usize) -> Option<usize> {
     let n = s.len();
     // https?://\S+
-    for scheme in ["http://", "https://"] {
-        if starts_with(s, i, scheme) {
-            let start = i + scheme.len();
-            let mut j = start;
-            while j < n && !py_space(s[j]) {
-                j += 1;
-            }
-            if j > start {
-                return Some(j);
+    if s[i] == 'h' {
+        for scheme in ["http://", "https://"] {
+            if starts_with(s, i, scheme) {
+                let start = i + scheme.len();
+                let mut j = start;
+                while j < n && !py_space(s[j]) {
+                    j += 1;
+                }
+                if j > start {
+                    return Some(j);
+                }
             }
         }
     }
     // [A-Za-z]\w*(?:\.[A-Za-z_]\w*)+\b
     if s[i].is_ascii_alphabetic() {
         let mut j = i + 1;
-        while j < n && t.word(s[j]) {
+        while j < n && t.word_with(s[j], chars) {
             j += 1;
         }
         let mut groups = 0;
         while j + 1 < n && s[j] == '.' && (s[j + 1].is_ascii_alphabetic() || s[j + 1] == '_') {
             j += 2;
-            while j < n && t.word(s[j]) {
+            while j < n && t.word_with(s[j], chars) {
                 j += 1;
             }
             groups += 1;
@@ -216,7 +207,7 @@ fn protect(t: &Tables, s: &[char], i: usize) -> Option<usize> {
         }
     }
     // (?<![^\W_])[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)+(?![^\W_])
-    if s[i].is_ascii_lowercase() && !(i > 0 && t.alnum(s[i - 1])) {
+    if s[i].is_ascii_lowercase() && !(i > 0 && t.alnum_with(s[i - 1], chars)) {
         let run = |mut j: usize| {
             while j < n && (s[j].is_ascii_lowercase() || s[j].is_ascii_digit()) {
                 j += 1;
@@ -227,7 +218,7 @@ fn protect(t: &Tables, s: &[char], i: usize) -> Option<usize> {
         let mut best: Option<usize> = None;
         while j + 1 < n && s[j] == '_' && s[j + 1].is_ascii_lowercase() {
             j = run(j + 2);
-            if !(j < n && t.alnum(s[j])) {
+            if !(j < n && t.alnum_with(s[j], chars)) {
                 best = Some(j);
             }
         }
@@ -251,7 +242,7 @@ fn protected(t: &Tables, token: &[char]) -> bool {
 }
 
 /// `_notation(s, html=True)`.
-fn notation_into(t: &Tables, s: &[char], out: &mut String) {
+fn notation_into(t: &Tables, chars: &FxHashMap<char, u8>, s: &[char], out: &mut String) {
     let n = s.len();
     let mut i = 0;
     while i < n {
@@ -260,19 +251,19 @@ fn notation_into(t: &Tables, s: &[char], out: &mut String) {
         if ch == '`' {
             if let Some(j) = find(s, '`', i + 1) {
                 if j > i + 1 {
-                    notation_into(t, &s[i + 1..j], out);
+                    notation_into(t, chars, &s[i + 1..j], out);
                     i = j + 1;
                     continue;
                 }
             }
         }
         if (ch == '_' || ch == '^') && !py_space(prev) {
-            if let Some(((a, b), next)) = arg(t, s, i + 1) {
+            if let Some(((a, b), next)) = arg(t, chars, s, i + 1) {
                 let tag = if ch == '_' { "sub" } else { "sup" };
                 out.push('<');
                 out.push_str(tag);
                 out.push('>');
-                notation_into(t, &s[a..b], out);
+                notation_into(t, chars, &s[a..b], out);
                 out.push_str("</");
                 out.push_str(tag);
                 out.push('>');
@@ -280,8 +271,8 @@ fn notation_into(t: &Tables, s: &[char], out: &mut String) {
                 continue;
             }
         }
-        if !(t.alnum(prev) || prev == '_' || prev == '.') {
-            if let Some(end) = protect(t, s, i) {
+        if !(t.alnum_with(prev, chars) || prev == '_' || prev == '.') {
+            if let Some(end) = protect(t, chars, s, i) {
                 if protected(t, &s[i..end]) {
                     esc_into(out, &s[i..end]);
                     i = end;
@@ -296,14 +287,14 @@ fn notation_into(t: &Tables, s: &[char], out: &mut String) {
                 continue;
             }
         }
-        if ch.is_ascii_alphabetic() && !t.alnum(prev) {
+        if ch.is_ascii_alphabetic() && !t.alnum_with(prev, chars) {
             let mut end = i + 1;
             while end < n && s[end].is_ascii_alphabetic() {
                 end += 1;
             }
             let next = if end < n { s[end] } else { ' ' };
             let len = end - i;
-            let hit = if !t.alnum(next) {
+            let hit = if !t.alnum_with(next, chars) && t.may_match_word_ascii(ch as u8, len) {
                 if len <= 64 {
                     let mut buf = [0u8; 64];
                     for (k, &c) in s[i..end].iter().enumerate() {
@@ -341,9 +332,9 @@ pub struct Scripts {
 }
 
 /// `_notation(s, html=False)`, added to `out`; `None` where Python raises (an empty
-/// superscript). `t.chars` must hold Python's answer for every character outside ASCII of `s`
+/// superscript). `chars` must hold Python's answer for every character outside ASCII of `s`
 /// and of the tables.
-fn text_into(t: &Tables, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option<()> {
+fn text_into(t: &Tables, chars: &FxHashMap<char, u8>, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option<()> {
     let n = s.len();
     let mut i = 0;
     while i < n {
@@ -352,21 +343,21 @@ fn text_into(t: &Tables, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option
         if ch == '`' {
             if let Some(j) = find(s, '`', i + 1) {
                 if j > i + 1 {
-                    text_into(t, x, &s[i + 1..j], out)?;
+                    text_into(t, chars, x, &s[i + 1..j], out)?;
                     i = j + 1;
                     continue;
                 }
             }
         }
         if (ch == '_' || ch == '^') && !py_space(prev) {
-            if let Some(((a, b), next)) = arg(t, s, i + 1) {
+            if let Some(((a, b), next)) = arg(t, chars, s, i + 1) {
                 let mut inner = Vec::with_capacity(b - a);
-                text_into(t, x, &s[a..b], &mut inner)?;
+                text_into(t, chars, x, &s[a..b], &mut inner)?;
                 let table = if ch == '_' { &x.sub } else { &x.sup };
                 if !inner.is_empty() && inner.iter().all(|c| table.contains_key(c)) {
                     out.extend(inner.iter().map(|c| table[c]));
                 } else if ch == '_' {
-                    if inner.len() == 1 || (!inner.is_empty() && inner.iter().all(|&c| t.alnum(c))) {
+                    if inner.len() == 1 || (!inner.is_empty() && inner.iter().all(|&c| t.alnum_with(c, chars))) {
                         out.extend(inner);
                     } else {
                         out.extend(['_', '(']);
@@ -388,8 +379,8 @@ fn text_into(t: &Tables, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option
                 continue;
             }
         }
-        if !(t.alnum(prev) || prev == '_' || prev == '.') {
-            if let Some(end) = protect(t, s, i) {
+        if !(t.alnum_with(prev, chars) || prev == '_' || prev == '.') {
+            if let Some(end) = protect(t, chars, s, i) {
                 if protected(t, &s[i..end]) {
                     out.extend_from_slice(&s[i..end]);
                     i = end;
@@ -397,21 +388,39 @@ fn text_into(t: &Tables, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option
                 }
             }
         }
-        if let Some((op, sym)) = t.ops.iter().find(|(op, _)| starts_with(s, i, op)) {
-            out.extend(sym.chars());
-            i += op.chars().count();
-            continue;
+        if t.may_start_op(ch) {
+            if let Some((op, sym)) = t.ops.iter().find(|(op, _)| starts_with(s, i, op)) {
+                out.extend(sym.chars());
+                i += op.chars().count();
+                continue;
+            }
         }
-        if t.alpha(ch) && !t.alnum(prev) && ch.is_ascii_alphabetic() {
-            let mut end = i;
+        if ch.is_ascii_alphabetic() && !t.alnum_with(prev, chars) {
+            let mut end = i + 1;
             while end < n && s[end].is_ascii_alphabetic() {
                 end += 1;
             }
-            let word: String = s[i..end].iter().collect();
             let next = if end < n { s[end] } else { ' ' };
-            match t.words.get(&word) {
-                Some(sym) if !t.alnum(next) => out.extend(sym.chars()),
-                _ => out.extend_from_slice(&s[i..end]),
+            let len = end - i;
+            let hit = if !t.alnum_with(next, chars) && t.may_match_word_ascii(ch as u8, len) {
+                if len <= 64 {
+                    let mut buf = [0u8; 64];
+                    for (k, &c) in s[i..end].iter().enumerate() {
+                        buf[k] = c as u8;
+                    }
+                    // SAFETY: all bytes are ASCII alphabetic
+                    let w = unsafe { std::str::from_utf8_unchecked(&buf[..len]) };
+                    t.words.get(w)
+                } else {
+                    let word: String = s[i..end].iter().collect();
+                    t.words.get(&word)
+                }
+            } else {
+                None
+            };
+            match hit {
+                Some(sym) => out.extend(sym.chars()),
+                None => out.extend_from_slice(&s[i..end]),
             }
             i = end;
             continue;
@@ -422,12 +431,129 @@ fn text_into(t: &Tables, x: &Scripts, s: &[char], out: &mut Vec<char>) -> Option
     Some(())
 }
 
-/// `notation_text(text)` for a text without mathematics (no `$`): the notation as plain text,
-/// runs of spaces and tabs as one space, stripped. `None` where Python raises.
-pub fn notation_text(t: &Tables, x: &Scripts, text: &str) -> Option<String> {
-    let chars: Vec<char> = text.chars().collect();
-    let mut out = Vec::with_capacity(chars.len());
-    text_into(t, x, &chars, &mut out)?;
+/// Fast ASCII-only implementation of `text_into`: zero `Vec<char>` allocation.
+fn text_into_ascii(t: &Tables, chars: &FxHashMap<char, u8>, x: &Scripts, s: &str, out: &mut String) -> Option<()> {
+    let b = s.as_bytes();
+    let n = b.len();
+    let mut i = 0;
+    while i < n {
+        let ch = b[i];
+        let prev = if i > 0 { b[i - 1] } else { b' ' };
+        if ch == b'`' {
+            if let Some(off) = memchr::memchr(b'`', &b[i + 1..]) {
+                let j = i + 1 + off;
+                if j > i + 1 {
+                    text_into_ascii(t, chars, x, &s[i + 1..j], out)?;
+                    i = j + 1;
+                    continue;
+                }
+            }
+        }
+        if (ch == b'_' || ch == b'^') && !py_space_ascii(prev) {
+            if let Some(((a, e), next)) = arg_ascii(t, b, i + 1) {
+                let mut inner = String::with_capacity(e - a);
+                text_into_ascii(t, chars, x, &s[a..e], &mut inner)?;
+                let table = if ch == b'_' { &x.sub } else { &x.sup };
+                if !inner.is_empty() && inner.chars().all(|c| table.contains_key(&c)) {
+                    for c in inner.chars() {
+                        out.push(table[&c]);
+                    }
+                } else if ch == b'_' {
+                    let mut it = inner.chars();
+                    let is_single = it.next().is_some() && it.next().is_none();
+                    if is_single || (!inner.is_empty() && inner.chars().all(|c| t.alnum_with(c, chars))) {
+                        out.push_str(&inner);
+                    } else {
+                        out.push_str("_(");
+                        out.push_str(&inner);
+                        out.push(')');
+                    }
+                } else {
+                    let first = inner.chars().next()?;
+                    let last = inner.chars().next_back()?;
+                    let mut it = inner.chars();
+                    let is_single = it.next().is_some() && it.next().is_none();
+                    out.push('^');
+                    if is_single || (first == '(' && last == ')') || (first == '|' && last == '|') {
+                        out.push_str(&inner);
+                    } else {
+                        out.push('(');
+                        out.push_str(&inner);
+                        out.push(')');
+                    }
+                }
+                i = next;
+                continue;
+            }
+        }
+        if !(prev.is_ascii_alphanumeric() || prev == b'_' || prev == b'.') {
+            if let Some(end) = protect_ascii(s, b, i) {
+                if protected_ascii(t, &s[i..end]) {
+                    out.push_str(&s[i..end]);
+                    i = end;
+                    continue;
+                }
+            }
+        }
+        if t.may_start_op(ch as char) {
+            let rest = &s[i..];
+            if let Some((op, sym)) = t.ops.iter().find(|(op, _)| rest.starts_with(op.as_str())) {
+                out.push_str(sym);
+                i += op.len();
+                continue;
+            }
+        }
+        if ch.is_ascii_alphabetic() && !prev.is_ascii_alphanumeric() {
+            let mut end = i + 1;
+            while end < n && b[end].is_ascii_alphabetic() {
+                end += 1;
+            }
+            let next = if end < n { b[end] } else { b' ' };
+            let word = &s[i..end];
+            let hit = if !next.is_ascii_alphanumeric() && t.may_match_word_ascii(ch, word.len()) {
+                t.words.get(word)
+            } else {
+                None
+            };
+            match hit {
+                Some(sym) => out.push_str(sym),
+                None => out.push_str(word),
+            }
+            i = end;
+            continue;
+        }
+        out.push(ch as char);
+        i += 1;
+    }
+    Some(())
+}
+
+/// `notation_text(text)` with a pre-acquired `chars` map.
+pub fn notation_text_with(t: &Tables, chars: &FxHashMap<char, u8>, x: &Scripts, text: &str) -> Option<String> {
+    if text.is_ascii() {
+        let mut raw = String::with_capacity(text.len() + 8);
+        text_into_ascii(t, chars, x, text, &mut raw)?;
+        let mut s = String::with_capacity(raw.len());
+        let mut blank = false;
+        for c in raw.chars() {
+            if c == ' ' || c == '\t' {
+                blank = true;
+                continue;
+            }
+            if blank {
+                s.push(' ');
+                blank = false;
+            }
+            s.push(c);
+        }
+        if blank {
+            s.push(' ');
+        }
+        return Some(crate::mathtext::py_strip(&s).to_string());
+    }
+    let chs: Vec<char> = text.chars().collect();
+    let mut out = Vec::with_capacity(chs.len());
+    text_into(t, chars, x, &chs, &mut out)?;
     let mut s = String::with_capacity(text.len());
     let mut blank = false;
     for c in out {
@@ -445,6 +571,13 @@ pub fn notation_text(t: &Tables, x: &Scripts, text: &str) -> Option<String> {
         s.push(' ');
     }
     Some(crate::mathtext::py_strip(&s).to_string())
+}
+
+/// `notation_text(text)` for a text without mathematics (no `$`): the notation as plain text,
+/// runs of spaces and tabs as one space, stripped. `None` where Python raises.
+pub fn notation_text(t: &Tables, x: &Scripts, text: &str) -> Option<String> {
+    let chars = t.chars.read().unwrap();
+    notation_text_with(t, &chars, x, text)
 }
 
 /// Fast ASCII-only implementation of `notation_into`: zero `Vec<char>` allocation and
@@ -656,9 +789,10 @@ fn notation_into_ascii(t: &Tables, s: &str, out: &mut String) {
     }
 }
 
-/// `notation_html(text, where)`, appending directly into `out`.
-pub fn notation_html_into(
+/// `notation_html(text, where)` with a pre-acquired `chars` map, appending directly into `out`.
+pub fn notation_html_into_with(
     t: &Tables,
+    chars: &FxHashMap<char, u8>,
     text: &str,
     place: &str,
     lint: &TexLint,
@@ -669,8 +803,8 @@ pub fn notation_html_into(
         if text.is_ascii() {
             notation_into_ascii(t, text, out);
         } else {
-            let chars: Vec<char> = text.chars().collect();
-            notation_into(t, &chars, out);
+            let chs: Vec<char> = text.chars().collect();
+            notation_into(t, chars, &chs, out);
         }
         return Ok(());
     }
@@ -679,8 +813,8 @@ pub fn notation_html_into(
         if stripped.is_ascii() {
             notation_into_ascii(t, &stripped, out);
         } else {
-            let chars: Vec<char> = stripped.chars().collect();
-            notation_into(t, &chars, out);
+            let chs: Vec<char> = stripped.chars().collect();
+            notation_into(t, chars, &chs, out);
         }
         Ok(())
     } else {
@@ -688,13 +822,30 @@ pub fn notation_html_into(
         if stripped.is_ascii() {
             notation_into_ascii(t, &stripped, &mut html);
         } else {
-            let chars: Vec<char> = stripped.chars().collect();
-            notation_into(t, &chars, &mut html);
+            let chs: Vec<char> = stripped.chars().collect();
+            notation_into(t, chars, &chs, &mut html);
         }
         let restored = restore_math(&html, &spans, place, lint, host)?;
         out.push_str(&restored);
         Ok(())
     }
+}
+
+/// `notation_html(text, where)`, appending directly into `out`.
+pub fn notation_html_into(
+    t: &Tables,
+    text: &str,
+    place: &str,
+    lint: &TexLint,
+    host: &dyn Host,
+    out: &mut String,
+) -> Result<(), RenderError> {
+    if !text.contains('$') && text.is_ascii() {
+        notation_into_ascii(t, text, out);
+        return Ok(());
+    }
+    let chars = t.chars.read().unwrap();
+    notation_html_into_with(t, &chars, text, place, lint, host, out)
 }
 
 /// `notation_html(text, where)`.
@@ -727,7 +878,9 @@ mod tests {
     fn n(s: &str) -> String {
         let chars: Vec<char> = s.chars().collect();
         let mut out = String::new();
-        notation_into(&tables(), &chars, &mut out);
+        let t = tables();
+        let empty = FxHashMap::default();
+        notation_into(&t, &empty, &chars, &mut out);
         out
     }
 

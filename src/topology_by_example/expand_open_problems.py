@@ -361,6 +361,7 @@ _DEF_LINE_RE = re.compile(r"^def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*Prop\s*:=(.*)
 _FRONTIER_DEFS_CACHE: dict[tuple[str, int, int], tuple[tuple[str, str], ...]] = {}
 _CATALOGUE_META_CACHE: dict[tuple[str, int, int], tuple[frozenset[str], frozenset[str], frozenset[str]]] = {}
 _HEAD_PATTERN_CACHE: dict[str, re.Pattern[str]] = {}
+_HEAD_TOKEN_RE = re.compile(r"[A-Za-z_][\w.']*")
 _SHARPNESS_NOTE_RE = re.compile(r"Mined sharpness candidate from ([a-z0-9-]+)")
 
 
@@ -459,14 +460,20 @@ def _extract_query_from_lean_body(
             return ("countable-chain-condition", not neg)
         if "OrderTopology" in s and "LinearOrder" in s:
             return ("linearly-orderable", not neg)
-        # Match property head identifier (possibly qualified)
-        for head, pid in prop_head_to_id.items():
-            if head in s:
-                pat = _HEAD_PATTERN_CACHE.get(head)
-                if pat is None:
-                    pat = _HEAD_PATTERN_CACHE[head] = re.compile(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))")
-                if pat.search(s):
-                    return (pid, not neg)
+        # Match property head identifier (possibly qualified) via O(1) token lookup
+        # instead of scanning all ~300 property heads per unseen atom.
+        toks = _HEAD_TOKEN_RE.findall(s)
+        for tok in toks:
+            pid = prop_head_to_id.get(tok)
+            if pid is not None:
+                return (pid, not neg)
+            if "." in tok:
+                # Qualified heads may match a suffix or prefix registered in prop_head_to_id
+                parts = tok.split(".")
+                for i in range(1, len(parts)):
+                    pid = prop_head_to_id.get(".".join(parts[i:]))
+                    if pid is not None:
+                        return (pid, not neg)
         return None
 
     if is_exists:

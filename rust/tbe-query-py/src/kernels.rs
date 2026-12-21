@@ -2634,6 +2634,32 @@ pub fn load_solutions_dir<'py>(
     Ok(out)
 }
 
+/// Shift every literal in `clauses` by `offset` for each copy `1..=copies`, returning the
+/// original `clauses` followed by the shifted copies as a list of Python tuples.
+#[pyfunction]
+pub fn shift_clauses<'py>(
+    py: Python<'py>,
+    clauses: Vec<Vec<i32>>,
+    offset: i32,
+    copies: usize,
+) -> PyResult<Bound<'py, pyo3::types::PyList>> {
+    let total = clauses.len() * (1 + copies);
+    let mut out: Vec<Bound<'py, PyTuple>> = Vec::with_capacity(total);
+    for cl in &clauses {
+        out.push(PyTuple::new(py, cl.iter().copied())?);
+    }
+    let mut buf: Vec<i32> = Vec::with_capacity(8);
+    for c in 1..=copies {
+        let off = offset * (c as i32);
+        for cl in &clauses {
+            buf.clear();
+            buf.extend(cl.iter().map(|&l| if l > 0 { l + off } else { l - off }));
+            out.push(PyTuple::new(py, buf.iter().copied())?);
+        }
+    }
+    pyo3::types::PyList::new(py, out)
+}
+
 /// Fast fork-safe parallel directory copy (`site.build.write_data`, test fixtures).
 #[pyfunction]
 pub fn copy_tree(py: Python<'_>, src: &str, dst: &str) -> PyResult<()> {

@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 import re
 
-from .content import Space, SpaceCondition, Value, evaluate, expr_str, parse_expr
+from .content import Space, SpaceCondition, Value, _OverlayRowCache, evaluate, expr_str, parse_expr
 
 
 def solution_id(recipe: str) -> str | None:
@@ -97,7 +97,8 @@ def with_carriers(content, catalogue, problem_ids):
         if "groundings" in content._combine_cache:
             initial._combine_cache["groundings"] = dict(content._combine_cache["groundings"])
     if content._rows:
-        initial._rows.update(content._rows)
+        initial._rows = _OverlayRowCache(content._rows)
+    any_cond_added = False
     for key_sp, space in spaces.items():
         row = evaluate(initial, key_sp)
         if row.contradictions:
@@ -108,13 +109,12 @@ def with_carriers(content, catalogue, problem_ids):
                 for p, v in rule.implied_by
             ):
                 space.conditions[cid] = SpaceCondition(cid, "lean")
-    out = replace(content, spaces={**content.spaces, **spaces})
-    init_entry = initial._combine_cache.get(key)
-    if initial._induced is not None and init_entry is not None and init_entry[2] is initial._induced:
-        out._induced = initial._induced
-        out._combine_cache[key] = init_entry
-        if "groundings" in initial._combine_cache:
-            out._combine_cache["groundings"] = dict(initial._combine_cache["groundings"])
-    if content._rows:
-        out._rows.update(content._rows)
-    return out
+                any_cond_added = True
+    if any_cond_added:
+        if isinstance(initial._rows, _OverlayRowCache):
+            initial._rows.clear_local()
+        else:
+            initial._rows.clear()
+            if content._rows:
+                initial._rows = _OverlayRowCache(content._rows)
+    return initial

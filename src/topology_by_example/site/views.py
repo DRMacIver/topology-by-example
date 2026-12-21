@@ -459,16 +459,44 @@ _SLOTS: tuple[Any, ...] = (
 def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
     """The side conditions of the last step of a derived value, as items (:func:`_conditions`):
     an item is the same wherever what it is made from is, so each is made once."""
-    held = site.__dict__.get("_view_conditions")
+    sd = site.__dict__
+    held = sd.get("_view_conditions")
     if held is None:
-        held = site.__dict__["_view_conditions"] = {}
+        held = sd["_view_conditions"] = {}
+    how_cache = sd.get("_view_cond_how")
+    if how_cache is None:
+        how_cache = sd["_view_cond_how"] = {}
     cell = site.cell[(sid, pid)]
+    d = cell.derivation
+    if d is None or d.asserted:
+        return ""
+    full = site.full
+    t = full.theorems[d.theorem]
+    if t.kind != "transfer" or t.forward_lean is None:
+        t_conds = t.conditions
+    else:
+        t_conds = site._step_theorem_conditions(cell)
+    if not t_conds:
+        return ""
+    sp = full.spaces[sid]
     drafts = bool(site.drafts)
     out = []
-    for subj, cid in site.step_conditions(cell):
-        how = ("proved directly" if site.condition_recorded(subj, cid)
-               else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
-        status = site.condition_status(subj, cid) if drafts else "lean"
+    seen_sc: set[tuple[str, str]] | None = set() if len(t_conds) > 1 else None
+    for role, cid in t_conds:
+        subj = sid if role in (None, "result") else sp.args[int(role[3:]) - 1]
+        if seen_sc is not None:
+            pair = (subj, cid)
+            if pair in seen_sc:
+                continue
+            seen_sc.add(pair)
+        info = how_cache.get((subj, cid))
+        if info is None:
+            how = ("proved directly" if cid in full.spaces[subj].conditions
+                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
+            status = site.condition_status(subj, cid) if drafts else "lean"
+            info = how_cache[(subj, cid)] = (how, status)
+        else:
+            how, status = info
         key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
         item = held.get(key)
         if item is None:
@@ -476,7 +504,7 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
             item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
                                 f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
         out.append(item)
-    return "".join(out)
+    return out[0] if len(out) == 1 else "".join(out)
 
 
 class _CellHost:

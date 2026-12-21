@@ -124,34 +124,40 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         if key not in cache:
             pending.append((key, row))
     if pending:
-        with Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses)) as solver:
+        import weakref
+
+        solver = theory.__dict__.get("_forced_rows_solver")
+        if solver is None:
+            solver = Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses))
             solver.add_clause([nvars, -nvars])
-            for key, row in pending:
-                known = sorted(key)
-                ok, prop_lits = solver.propagate(assumptions=known)
-                if not ok:
-                    raise ValueError(f"inconsistent sum input: {row}")
-                result = dict(row)
-                for l in prop_lits:
-                    idx = l if l > 0 else -l
-                    if idx <= nvars:
-                        p = all_props[idx - 1]
-                        if p not in result:
-                            result[p] = l > 0
-                            known.append(l)
-                if not solver.solve(assumptions=known):
-                    raise ValueError(f"inconsistent sum input: {row}")
-                model = solver.get_model()
-                rest = {model[i - 1] for p, i in var.items() if p not in result}
-                while rest:
-                    lit = rest.pop()
-                    if solver.solve(assumptions=known + [-lit]):
-                        # Disagreements between two models cannot be forced.
-                        rest.intersection_update(solver.get_model())
-                    else:
-                        known.append(lit)
-                        result[all_props[abs(lit) - 1]] = lit > 0
-                cache[key] = result
+            theory.__dict__["_forced_rows_solver"] = solver
+            weakref.finalize(theory, solver.delete)
+        for key, row in pending:
+            known = sorted(key)
+            ok, prop_lits = solver.propagate(assumptions=known)
+            if not ok:
+                raise ValueError(f"inconsistent sum input: {row}")
+            result = dict(row)
+            for l in prop_lits:
+                idx = l if l > 0 else -l
+                if idx <= nvars:
+                    p = all_props[idx - 1]
+                    if p not in result:
+                        result[p] = l > 0
+                        known.append(l)
+            if not solver.solve(assumptions=known):
+                raise ValueError(f"inconsistent sum input: {row}")
+            model = solver.get_model()
+            rest = {model[i - 1] for p, i in var.items() if p not in result}
+            while rest:
+                lit = rest.pop()
+                if solver.solve(assumptions=known + [-lit]):
+                    # Disagreements between two models cannot be forced.
+                    rest.intersection_update(solver.get_model())
+                else:
+                    known.append(lit)
+                    result[all_props[abs(lit) - 1]] = lit > 0
+            cache[key] = result
     for key in ordered_keys:
         yield dict(cache[key])
 

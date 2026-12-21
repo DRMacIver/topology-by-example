@@ -333,12 +333,64 @@ def catalogue_pages(site: Site) -> Any:
     )
 
 
+def _native_content_url(site: Site) -> dict[str, str | None]:
+    """Cached content-relative path -> output page URL (or ``None`` if excluded), shared by
+    :func:`theorem_pages` and :func:`space_pages`."""
+    cached = site.__dict__.get("_native_content_url")
+    if cached is not None:
+        return cached
+    from .build import KIND_DIRS, KIND_INDEX_PAGES
+
+    c = site.c
+    content_url: dict[str, str | None] = {
+        f"{KIND_DIRS[k]}/index.md": page for k, page in KIND_INDEX_PAGES.items()
+    }
+    for kind, table_name in (
+        ("property", "properties"),
+        ("operator", "operators"),
+        ("axiom", "axioms"),
+        ("slice", "slices"),
+        ("problem", "open_problems"),
+        ("glossary", "glossary"),
+    ):
+        kdir = KIND_DIRS[kind]
+        listed = getattr(c, table_name)
+        for rid in listed:
+            content_url[f"{kdir}/{rid}.md"] = site.href(kind, rid)
+        for rid in getattr(site.all, table_name):
+            if rid not in listed:
+                content_url[f"{kdir}/{rid}.md"] = None
+    for tid in c.theorems:
+        content_url[f"theorems/{tid}.md"] = f"theorems/{tid}.html"
+    for tid in site.all.theorems:
+        if tid not in c.theorems:
+            content_url[f"theorems/{tid}.md"] = None
+    for fid, f in c.families.items():
+        content_url[f"families/{fid}/index.md"] = site.href("family", fid)
+        for vid in f.values:
+            content_url[f"families/{fid}/values/{vid}.md"] = site.href("family", fid, site.family_value_anchor(vid))
+        for rid in f.results:
+            content_url[f"families/{fid}/results/{rid}.md"] = site.href("family", fid, site.result_anchor(rid))
+    for sid, sp in c.spaces.items():
+        content_url[f"spaces/{sid}/index.md"] = site.href("space", sid)
+        if sp.family is not None:
+            for pid in sp.values:
+                content_url[f"spaces/{sid}/{pid}.md"] = site.href("space", sid, f"p-{pid}")
+            for rid in sp.results:
+                content_url[f"spaces/{sid}/results/{rid}.md"] = site.href("space", sid, site.result_anchor(rid))
+    for sid in site.all.spaces:
+        if sid not in c.spaces:
+            content_url[f"spaces/{sid}/index.md"] = None
+    site.__dict__["_native_content_url"] = content_url
+    return content_url
+
+
 def theorem_pages(site: Site) -> Any:
     """The native renderer's copy of what the theorem pages read (``_query.TheoremPages``)."""
     from markupsafe import escape as html_escape
 
     from . import views
-    from .build import KIND_DIRS, KIND_INDEX_PAGES, _is_url, _variables, mathjax_config
+    from .build import _is_url, _variables, mathjax_config
     from .render import _VALID_TEX
 
     c = site.c
@@ -398,24 +450,7 @@ def theorem_pages(site: Site) -> Any:
     statuses = {t.status for t in c.theorems.values()}
     draft_map = {st: str(site.draft_html(st)) for st in statuses}
 
-    content_url: dict[str, str | None] = {
-        f"{KIND_DIRS[k]}/index.md": page for k, page in KIND_INDEX_PAGES.items()
-    }
-    for kind, table_name in (
-        ("property", "properties"),
-        ("operator", "operators"),
-        ("axiom", "axioms"),
-        ("slice", "slices"),
-        ("problem", "open_problems"),
-        ("glossary", "glossary"),
-    ):
-        kdir = KIND_DIRS[kind]
-        for rid in getattr(c, table_name):
-            content_url[f"{kdir}/{rid}.md"] = site.href(kind, rid)
-    for sid in c.spaces:
-        content_url[f"spaces/{sid}/index.md"] = site.href("space", sid)
-    for fid in c.families:
-        content_url[f"families/{fid}/index.md"] = site.href("family", fid)
+    content_url = _native_content_url(site)
 
     head_obj = {
         "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
@@ -528,7 +563,7 @@ def space_pages(site: Site) -> Any:
     from markupsafe import escape as html_escape
 
     from . import views
-    from .build import KIND_DIRS, KIND_INDEX_PAGES, _is_url, mathjax_config
+    from .build import _is_url, mathjax_config
     from .render import _VALID_TEX
 
     c = site.c
@@ -554,45 +589,7 @@ def space_pages(site: Site) -> Any:
             axiom_keys.update(r.axioms)
     axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
 
-    content_url: dict[str, str | None] = {
-        f"{KIND_DIRS[k]}/index.md": page for k, page in KIND_INDEX_PAGES.items()
-    }
-    for kind, table_name in (
-        ("property", "properties"),
-        ("operator", "operators"),
-        ("axiom", "axioms"),
-        ("slice", "slices"),
-        ("problem", "open_problems"),
-        ("glossary", "glossary"),
-    ):
-        kdir = KIND_DIRS[kind]
-        listed = getattr(c, table_name)
-        for rid in listed:
-            content_url[f"{kdir}/{rid}.md"] = site.href(kind, rid)
-        for rid in getattr(site.all, table_name):
-            if rid not in listed:
-                content_url[f"{kdir}/{rid}.md"] = None
-    for tid in c.theorems:
-        content_url[f"theorems/{tid}.md"] = f"theorems/{tid}.html"
-    for tid in site.all.theorems:
-        if tid not in c.theorems:
-            content_url[f"theorems/{tid}.md"] = None
-    for fid, f in c.families.items():
-        content_url[f"families/{fid}/index.md"] = site.href("family", fid)
-        for vid in f.values:
-            content_url[f"families/{fid}/values/{vid}.md"] = site.href("family", fid, site.family_value_anchor(vid))
-        for rid in f.results:
-            content_url[f"families/{fid}/results/{rid}.md"] = site.href("family", fid, site.result_anchor(rid))
-    for sid, sp in c.spaces.items():
-        if sp.family is not None:
-            content_url[f"spaces/{sid}/index.md"] = site.href("space", sid)
-            for pid in sp.values:
-                content_url[f"spaces/{sid}/{pid}.md"] = site.href("space", sid, f"p-{pid}")
-            for rid in sp.results:
-                content_url[f"spaces/{sid}/results/{rid}.md"] = site.href("space", sid, site.result_anchor(rid))
-    for sid in site.all.spaces:
-        if sid not in c.spaces:
-            content_url[f"spaces/{sid}/index.md"] = None
+    content_url = _native_content_url(site)
 
     # Pre-build deduplicated cardinal rows & tails
     ct = site.cardinals
@@ -699,13 +696,15 @@ def space_pages(site: Site) -> Any:
         if sp.results:
             for r in sp.results.values():
                 r_sl = str(site.see_lean("result", r.key, root)) if site.lean_href("result", r.key, root) else None
+                cits = site.citations("result", r.key)
+                used_html = str(general.used_in(cits, sid)) if cits else ""
                 results_meta.append((
                     site.result_anchor(r.id),
                     _html_s(site.result_name(r)),
                     _html_s(draft(r.status)),
                     list(r.axioms),
                     r_sl,
-                    str(general.used_in(site.citations("result", r.key), sid)),
+                    used_html,
                     views._proof_references(site, r, root),
                 ))
 

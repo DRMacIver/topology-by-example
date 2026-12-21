@@ -58,8 +58,10 @@ from .modelcount import count_models as _fallback_count_models
 
 try:  # the Rust unit propagation of ``OperatorEngine.evaluate_edge_literals``
     from ._query import UnitPropagator as _NATIVE_UNIT
+    from ._query import shift_clauses as _NATIVE_SHIFT_CLAUSES
 except ImportError:  # no extension, or one built before the kernel
     _NATIVE_UNIT = None
+    _NATIVE_SHIFT_CLAUSES = None
 
 try:
     from ._query import ModelCounter as _NATIVE_MODEL_COUNTER
@@ -655,29 +657,32 @@ class OperatorEngine:
                     # [2n+1..3n] are pairwise disjoint, so shifted copies never collide and
                     # need no 75k-element set/sort.
                     zfc_set = frozenset(zfc)
-                    s_list: list[Clause] = list(zfc)
-                    s_extend = s_list.extend
-                    offsets = (n, 2 * n) if arity == 2 else (n,)
-                    for offset in offsets:
-                        shifted: list[Clause] = []
-                        s_add = shifted.append
-                        for cl in zfc:
-                            k = len(cl)
-                            if k == 2:
-                                a, b = cl
-                                s_add((a + offset if a > 0 else a - offset,
-                                       b + offset if b > 0 else b - offset))
-                            elif k == 3:
-                                a, b, c_ = cl
-                                s_add((a + offset if a > 0 else a - offset,
-                                       b + offset if b > 0 else b - offset,
-                                       c_ + offset if c_ > 0 else c_ - offset))
-                            elif k == 1:
-                                a = cl[0]
-                                s_add((a + offset if a > 0 else a - offset,))
-                            else:
-                                s_add(tuple(l + offset if l > 0 else l - offset for l in cl))
-                        s_extend(shifted)
+                    if _NATIVE_SHIFT_CLAUSES is not None:
+                        s_list = _NATIVE_SHIFT_CLAUSES(zfc, n, 2 if arity == 2 else 1)
+                    else:
+                        s_list = list(zfc)
+                        s_extend = s_list.extend
+                        offsets = (n, 2 * n) if arity == 2 else (n,)
+                        for offset in offsets:
+                            shifted: list[Clause] = []
+                            s_add = shifted.append
+                            for cl in zfc:
+                                k = len(cl)
+                                if k == 2:
+                                    a, b = cl
+                                    s_add((a + offset if a > 0 else a - offset,
+                                           b + offset if b > 0 else b - offset))
+                                elif k == 3:
+                                    a, b, c_ = cl
+                                    s_add((a + offset if a > 0 else a - offset,
+                                           b + offset if b > 0 else b - offset,
+                                           c_ + offset if c_ > 0 else c_ - offset))
+                                elif k == 1:
+                                    a = cl[0]
+                                    s_add((a + offset if a > 0 else a - offset,))
+                                else:
+                                    s_add(tuple(l + offset if l > 0 else l - offset for l in cl))
+                            s_extend(shifted)
                     if len(_THEORY_COPIES_CACHE) > 8:
                         _THEORY_COPIES_CACHE.clear()
                     _THEORY_COPIES_CACHE[ckey] = (zfc, zfc_set, s_list)
@@ -1016,12 +1021,44 @@ class OperatorEngine:
         propagation (and optionally exact SAT backbone checks).
         """
         op = self.operators[op_id]
-        solver = self._solver(op_id)
         assumps = self.arg_literals(arg1_vals, op.arg1_offset)
         if arg2_vals is not None:
             assert op.arg2_offset is not None
             assumps += self.arg_literals(arg2_vals, op.arg2_offset)
 
+        if not full_sat_backbone and _NATIVE_UNIT is not None and op_id not in self._solvers:
+            prop, op_given = self._propagator(op.arity)
+            # Base unit clauses of zfc_clauses (if any) are omitted from UnitPropagator.propagate;
+            # compute them lazily once per theory.
+            base_units = self.theory.__dict__.get("_zfc_unit_lits")
+            if base_units is None:
+                base_units = tuple(cl[0] for cl in self.theory.zfc_clauses if len(cl) == 1)
+                self.theory.__dict__["_zfc_unit_lits"] = base_units
+            ok, prop_lits = prop.propagate([*op_given[op_id], *assumps])
+            if not ok:
+                return None
+            res_off = op.result_offset
+            n = op.n_props
+            forced: dict[str, bool] = {}
+            all_props = self.theory.all_props
+            top = res_off + n
+            for l in base_units:
+                if l > 0:
+                    forced[all_props[l - 1]] = True
+                else:
+                    forced[all_props[-l - 1]] = False
+            for l in prop_lits:
+                if l > res_off:
+                    if l <= top:
+                        forced[all_props[l - res_off - 1]] = True
+                elif l < -res_off and l >= -top:
+                    forced[all_props[-l - res_off - 1]] = False
+            if check_props is not None:
+                allowed = set(check_props)
+                return {p: v for p, v in forced.items() if p in allowed}
+            return forced
+
+        solver = self._solver(op_id)
         ok, prop_lits = solver.propagate(assumptions=assumps)
         if not ok:
             return None

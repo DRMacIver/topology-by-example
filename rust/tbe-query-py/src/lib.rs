@@ -338,6 +338,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::load_solutions_dir, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_files, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::shift_clauses, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::front_matter_tree_with_dirs, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;
