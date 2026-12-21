@@ -211,7 +211,7 @@ def load_witnesses_config(path: Path, properties) -> dict:
         stat_key = (str(path), st.st_mtime_ns, st.st_size, st.st_ino, n)
         cached = _WITNESSES_CONFIG_CACHE.get(stat_key)
         if cached is not None:
-            return {"format": cached["format"], "witnesses": list(cached["witnesses"])}
+            return {"format": cached["format"], "witnesses": [dict(w) for w in cached["witnesses"]]}
     except OSError:
         pass
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -236,7 +236,7 @@ def load_witnesses_config(path: Path, properties) -> dict:
     if stat_key is not None:
         if len(_WITNESSES_CONFIG_CACHE) >= 64:
             _WITNESSES_CONFIG_CACHE.clear()
-        _WITNESSES_CONFIG_CACHE[stat_key] = {"format": data["format"], "witnesses": list(raw_witnesses)}
+        _WITNESSES_CONFIG_CACHE[stat_key] = {"format": data["format"], "witnesses": [dict(w) for w in raw_witnesses]}
     return data
 
 
