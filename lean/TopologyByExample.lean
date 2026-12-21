@@ -505,6 +505,7 @@ public import TopologyByExample.Forcing.TreeIteration.ScheduleFusion
 public import TopologyByExample.Forcing.TreeIteration.ScheduleHistory
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ClosedExtensionK
+public import TopologyByExample.Operators.ClosedExtensionLimits
 public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
@@ -1784,9 +1785,11 @@ public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.OrderedRigidity
+public import TopologyByExample.Spaces.OrderedTags
 public import TopologyByExample.Spaces.OrderedTree
 public import TopologyByExample.Spaces.OrdinalBernsteinGraph
 public import TopologyByExample.Spaces.OrdinalFan
+public import TopologyByExample.Spaces.OrdinalLayers
 public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins
 public import TopologyByExample.Spaces.OscillatingSupports
@@ -1852,6 +1855,7 @@ public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialIntervalBases
+public import TopologyByExample.Spaces.RadialLayers
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
@@ -2637,6 +2641,8 @@ public import TopologyByExample.Spaces.UniformSpikesOrbits
 public import TopologyByExample.Spaces.UniformSpikesPoles
 public import TopologyByExample.Spaces.UniformSpikesRigid
 public import TopologyByExample.Spaces.UniformSpikesSquare
+public import TopologyByExample.Spaces.UpperChain.OrdinalLayers
+public import TopologyByExample.Spaces.UpperChain.Tagged
 public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint
@@ -2995,6 +3001,7 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FilteredCoincidences
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteComponentRange
+public import TopologyByExample.Theorems.ParaLindelofComponents
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteLocalCover

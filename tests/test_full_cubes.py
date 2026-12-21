@@ -7,7 +7,9 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_recipes import matrix, replay
+from topology_by_example.cube_recipes import (
+    COMPACT_OPEN, _upward_count, group_laws, matrix, replay, replay_cover,
+)
 from topology_by_example.finite_sums import HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
@@ -16,6 +18,14 @@ from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_t
 def subsets(items):
     for i in range(len(items) + 1):
         yield from combinations(items, i)
+
+
+def test_opposite_face_overlap():
+    # Every family on three axes, with another two axes always free.
+    supports = [frozenset(s) for s in subsets(range(3))]
+    for family in subsets(supports):
+        expected = sum(any(s <= row for s in family) for row in supports)
+        assert _upward_count(5, family) == 4 * expected
 
 
 def brute(rows, indices):
@@ -41,6 +51,42 @@ def test_search_and_bound_agree_with_all_sums():
         cube, _, done = pool.search(restarts=1, swaps=0, nodes=1000)
         assert done and len(cube.properties) == best
         assert not pool.candidates(cube, props)
+        cube, _, done = pool.grow(restarts=1, swaps=0)
+        assert done and len(cube.properties) == best
+        assert brute(rows, cube.properties)
+
+
+def test_branch_visits_only_constructible_prefixes():
+    class CheckedPool(Pool):
+        def append(self, cube, p):
+            assert all(cube.witnesses)
+            return super().append(cube, p)
+
+    # Every triple works. The a-supplier has to change one other bit.
+    rows = ["0000", "1100", "1010", "1001", "0100", "0010", "0001"]
+    pool = CheckedPool("abcd", rows)
+    with pytest.raises(ValueError, match="budget"):
+        pool.grow(nodes=-1)
+    assert not pool.grow(nodes=0, restarts=1, swaps=0)[2]
+    cube, visited, complete = pool.grow(restarts=1, swaps=0)
+    assert visited and complete and len(cube.properties) == 3
+
+
+def test_growth_respects_required_axes_and_a_common_marker():
+    rng = Random(372)
+    for _ in range(80):
+        props = tuple(range(7))
+        rows = ["00000001"] + [
+            "".join(rng.choices("01?", weights=(5, 3, 1), k=7)) + rng.choice("01")
+            for _ in range(15)
+        ]
+        pool = Pool(props, rows, marked=True)
+        feasible = [s for s in subsets(props) if all(pool.build(s).witnesses)]
+        required = rng.choice(feasible)
+        best = max(len(s) for s in feasible if set(required) <= set(s))
+        cube, _, done = pool.grow(required=required, restarts=1, swaps=0)
+        assert done and len(cube.properties) == best
+        assert set(required) <= set(cube.properties) and all(cube.witnesses)
 
 
 def test_swaps_markers_and_required_properties():
@@ -72,6 +118,26 @@ def test_holding_a_future_coordinate_neutral_filters_even_unknowns(monkeypatch):
     monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
     assert matrix(None, {"a": True}, marked=False, expanded=False,
                   preserve={"b": False}) == (("0",), ("usable",))
+
+
+def test_compact_open_search_needs_a_common_admissible_class(monkeypatch):
+    row = {"empty-space-property": False, COMPACT_OPEN: True}
+    seeds = [("unchecked", row, False), ("connected", row | {"connected": True}, False),
+             ("finite", row | {"finite": True, COMPACT_OPEN: False}, False)]
+    monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
+    assert matrix(None, {COMPACT_OPEN: True}, marked=False, expanded=False) == (
+        ("0", "1"), ("connected", "finite"))
+    with pytest.raises(ValueError, match="compact-open coordinate"):
+        matrix(None, {"a": True}, marked=False, expanded=False, repeat="unused")
+
+
+def test_group_search_requires_connected_suppliers_preserving_all_axes(monkeypatch):
+    row = {"empty-space-property": False, "connected": True, COMPACT_OPEN: True, "a": False}
+    seeds = [("disconnected", row | {"connected": False}, False),
+             ("changes two", row | {COMPACT_OPEN: False}, False), ("usable", row, False)]
+    monkeypatch.setattr("topology_by_example.cube_recipes.suppliers", lambda *_: seeds)
+    assert matrix(None, {"a": True}, marked=False, expanded=False, groups=[COMPACT_OPEN]) == (
+        ("0", "1"), (None, "usable"))
 
 
 def theory(*props):
@@ -121,6 +187,49 @@ def test_conflicts_bound_joint_extensions_and_keep_the_old_coordinates():
         assert sat.pair_bound([], [{}]) == (0, [])
 
 
+def test_exact_extension_allows_hidden_choices_and_finds_higher_arity_conflicts():
+    # h must track a in one regime and its complement in the other.
+    # Only a joint request for b, c and d can detect the last clause.
+    th = theory("a", "b", "c", "d", "h")
+    left = ((-1, 5), (1, -5))
+    right = ((1, 5), (-1, -5), (-2, -3, -4))
+    with Frontier(th, [(("left",), left), (("right",), right)]) as sat:
+        result = sat.probe({"a": True}, samples=0, seed=0, pairs=True, exact=True)
+        assert result["conflicts"] == [] and result["pending"] == ["b", "c", "d"]
+        projection = result["sat_projection"]
+        assert projection["dimension"] == result["upper_dimension"] == 3
+        assert len(projection["additions"]) == 2
+        assert projection["learned"] == [
+            {"assumptions": ["right"], "forbidden": dict.fromkeys("bcd", True)}]
+        assert [c["calls"] for c in projection["checks"]] == [3, 3]
+        with pytest.raises(ValueError, match="starting cube"):
+            sat.exact_bound({"a": True, "h": False}, [])
+
+
+def test_exact_projections_match_explicit_completions():
+    rng = Random(533)
+    th = theory("a", "b", "c", "d", "e")
+    for _ in range(30):
+        regimes = []
+        completions = []
+        for name in ("left", "right"):
+            clauses = []
+            for _ in range(7):
+                i, j, k = rng.sample(range(1, 6), 3)
+                clauses.append((-i, rng.choice([j, -j]), rng.choice([k, -k])))
+            regimes.append(((name,), clauses))
+            completions.append([bits for bits in product((False, True), repeat=5)
+                                if all(any(bits[abs(x)-1] == (x > 0) for x in clause)
+                                       for clause in clauses)])
+        full = [axes for axes in subsets(th.all_props)
+                if all(len({tuple(bits[th.var[p]-1] for p in axes) for bits in rows})
+                       == 2 ** len(axes) for rows in completions)]
+        with Frontier(th, regimes) as sat:
+            result = sat.exact_bound({}, th.all_props)
+        assert tuple(result["additions"]) in full
+        assert result["dimension"] == max(map(len, full))
+
+
 def test_only_the_last_corner_of_a_triple_is_missing():
     pool = Pool(("a", "b", "c"), ["000", "100", "010", "101", "011"])
     cube = pool.build(["a", "b"])
@@ -149,14 +258,93 @@ def test_catalogue_cube_replays(real_content):
         assert set(local["changes"]) | set(local["preserve"]) == (
             set(certificate["changes"]) | {"locally-connected", "finitely-generated-fundamental-group"}
         )
-        # The proposed beta-N supplier has two remaining informal signs.
-        # Check every other sign in the reduced certificate.
-        local["preserve"].remove("contains-beta-nat")
-        for p in ("coherent", "k2-space"):
-            del local["changes"][p]
-        local["changes"]["contains-beta-nat"] = (
-            "open-extension(product(closed-extension(stone-cech-naturals),unit-interval))"
-        )
-        assert replay(engine, local)["contains-beta-nat"] is False
+        full = json.loads((directory / "cube26.json").read_text())
+        assert set(full["changes"]) == set(local["changes"]) | set(local["preserve"])
+        neutral = replay(engine, full)
+        assert len(neutral) == 26 and neutral[HFPP]
+        assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
+        extended = json.loads((directory / "cube27.json").read_text())
+        assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
+        grown = json.loads((directory / "grown28.json").read_text())
+        assert len(replay(engine, grown)) == 28
+        assert {"weakly-infinite-dimensional", "torsion-free-fundamental-group"} <= grown["changes"].keys()
+        layers = json.loads((directory / "layers19.json").read_text())
+        axes = replay(engine, layers)
+        assert len(axes) == 19
+        assert {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "t0", "quasi-sober", "locally-connected"} <= axes.keys()
+        assert layers["changes"]["contains-beta-nat"] == "closed-extension(radial-layers)"
+        nested = json.loads((directory / "layers23.json").read_text())
+        assert len(replay(engine, nested)) == 23
+        assert nested["changes"]["contains-beta-nat"] == "open-extension(closed-extension(radial-layers))"
+        ordinal = json.loads((directory / "ordinal24.json").read_text())
+        chain = json.loads((directory / "ordinal25.json").read_text())
+        core = {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "k2-space", "quasi-sober"}
+        small = replay(engine, ordinal)
+        large = replay(engine, chain)
+        assert len(small) == 24 and core <= small.keys()
+        assert len(large) == 25 and core | {"has-isolated-point"} <= large.keys()
+        assert not large["has-isolated-point"]
+        assert chain["changes"]["contains-beta-nat"] == "open-extension(ordinal-layer-chain)"
+        limited = json.loads((directory / "ordinal26.json").read_text())
+        assert replay(engine, limited) == large | {"cardinality-at-most-2-to-c": True}
+        tagged = json.loads((directory / "ordinal27.json").read_text())
+        axes = replay(engine, tagged)
+        assert len(axes) == 27 and core <= axes.keys()
+        assert axes[COMPACT_OPEN] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert tagged["changes"]["contains-beta-nat"] == "open-extension(tagged-ordinal-chain)"
+        semilocal = json.loads((directory / "cube28.json").read_text())
+        assert replay(engine, semilocal) == neutral | {
+            COMPACT_OPEN: True, "semilocally-contractible": True,
+        }
+        radial = json.loads((directory / "radial28.json").read_text())
+        cylinder = semilocal["changes"]["contains-beta-nat"]
+        power = "open-extension(scott-power-chain)"
+        free, cover = replay_cover(engine, radial, [cylinder, power])
+        expected = neutral | {
+            COMPACT_OPEN: True, "pseudoradial": True, "semilocally-contractible": True,
+        }
+        del expected["contains-beta-nat"]
+        assert free == expected
+        assert cover == {
+            "axis": "contains-beta-nat",
+            "required_changes": {
+                cylinder: ["pseudoradial"], power: ["alpha-3", "countable-dimensional"],
+            },
+            "covered": 13 * 2**25, "uncovered": 3 * 2**25,
+        }
+        with pytest.raises(ValueError, match="does not change contains-beta-nat"):
+            replay_cover(engine, radial, ["closed-square"])
+        with pytest.raises(ValueError, match="exactly one preserved"):
+            replay_cover(engine, semilocal, [power])
+        # The proof requires an infinite discrete *first* factor. The swapped
+        # product has the same signs but lacks this particular evidence.
+        extended["changes"]["finitely-generated-homology"] = "product(real-line,discrete-naturals)"
+        with pytest.raises(ValueError, match="compact-open sum evidence"):
+            replay(engine, extended)
+        full["changes"]["weakly-locally-simply-connected"] = "closed-square"
+        with pytest.raises(ValueError, match="sign for weakly-locally-simply-connected"):
+            replay(engine, full)
         with pytest.raises(ValueError, match="sign"):
             replay(engine, {"base": "circle", "changes": {"finite-fundamental-group": "circle"}})
+
+
+@pytest.mark.integration
+def test_group_markers_cover_every_combination(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    original = json.loads((directory / "cube26.json").read_text())
+    operators = {"sum", "open-extension", "closed-extension"}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        for dimension in (14, 16):
+            proof = json.loads((directory / f"group{dimension}.json").read_text())
+            assert len(replay(engine, proof)) == dimension
+            assert len(proof["group_axes"]) == 4
+            assert "cardinality-at-most-2-to-c" in proof["changes"]
+            if dimension == 16:
+                assert proof["changes"].keys() <= original["changes"].keys()
+                assert proof["changes"].keys() <= group_laws(engine, proof, original["changes"]).keys()
+        proof["markers"][1] = proof["markers"][0]
+        with pytest.raises(ValueError, match="duplicate group assignment"):
+            replay(engine, proof)

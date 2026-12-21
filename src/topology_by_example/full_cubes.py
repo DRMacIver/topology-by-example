@@ -9,12 +9,14 @@ and is necessary in the pool. A '?' cannot supply either sign.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from contextlib import ExitStack
 from dataclasses import dataclass
 from itertools import combinations, product
 from random import Random
 
+from pysat.card import CardEnc
 from pysat.examples.rc2 import RC2
 from pysat.formula import WCNF
 from pysat.solvers import Solver
@@ -159,6 +161,152 @@ class Pool:
             best = grow(best)
         return self.build(sorted(best.properties)), visited, complete
 
+    def grow(self, *, required=(), seed=0, restarts=8, swaps=40, nodes=None):
+        """Grow certified prefixes, using a SAT decision only to prune branches.
+
+        Start with greedy one-axis walks. Each recursive step keeps all
+        suppliers of every face, so the marker and the old witnesses may
+        change. A missing supplier excludes a set only in this pool.
+        """
+        if nodes is not None and nodes < 0:
+            raise ValueError("invalid search budget")
+        required = tuple(required)
+        best, _, _ = self.search(required=required, seed=seed, restarts=restarts, swaps=swaps)
+        root = self.build(required)
+        axes = self.candidates(root, self.properties)
+        if len(root.properties) + len(axes) <= len(best.properties):
+            return best, 0, True
+        common = self.suppliers
+        for p in required:
+            common &= self.neutral[p]
+        neutral = [self.neutral[p] for p in axes]
+        changes = [self.changed[p] & common for p in axes]
+        visited = 0
+        with Solver(name="cadical195") as sat:
+            # Layer one is axes. Only try triples with three validated pairs.
+            conflicts = [set() for _ in axes]
+            for cut in _small_conflicts(root.witnesses, neutral, changes):
+                sat.add_clause([-i - 1 for i in cut])
+                if len(cut) == 2:
+                    i, j = cut
+                    conflicts[i].add(j)
+                    conflicts[j].add(i)
+            bins = _partition(conflicts)
+            indicators = list(range(len(axes) + 1, len(axes) + len(bins) + 1))
+            for flag, group in zip(indicators, bins):
+                sat.add_clause([-flag, *(i + 1 for i in group)])
+
+            def improve():
+                need = len(best.properties) + 1 - len(required)
+                if need > len(bins):
+                    sat.add_clause([])
+                else:
+                    sat.append_formula(CardEnc.atleast(indicators, bound=need,
+                                                       top_id=sat.nof_vars()).clauses)
+
+            def learn(indices, witnesses):
+                # Each failure is a witness set with empty intersection
+                # against the new neutrality constraints. Shrink that set
+                # only, independently of any other failed obligation.
+                for j, mask in enumerate(witnesses):
+                    if mask:
+                        continue
+                    if j < len(root.witnesses):
+                        cut = _empty_intersection(root.witnesses[j], indices, neutral)
+                    else:
+                        others = list(indices)
+                        i = others.pop(j - len(root.witnesses))
+                        cut = [i, *_empty_intersection(changes[i], others, neutral)]
+                    sat.add_clause([-i - 1 for i in cut])
+
+            def visit(cube, chosen, remaining):
+                nonlocal visited, best
+                size = len(cube.properties)
+                if size > len(best.properties):
+                    best = cube
+                    improve()
+                if size + len(remaining) <= len(best.properties):
+                    return True
+                if visited == nodes:
+                    return False
+                visited += 1
+                children = []
+                for i in remaining:
+                    child = self.append(cube, axes[i])
+                    if all(child.witnesses):
+                        children.append(i)
+                    else:
+                        learn((*chosen, i), child.witnesses)
+                # Every descendant must use a subset of these validated
+                # children. Never read a model or expand an unverified set.
+                assumptions = [i + 1 for i in chosen]
+                assumptions.extend(-i - 1 for i in set(range(len(axes))).difference(chosen, children))
+                while size + len(children) > len(best.properties):
+                    if not sat.solve(assumptions=assumptions):
+                        break
+                    i = children.pop()
+                    if not visit(self.append(cube, axes[i]), (*chosen, i), children):
+                        return False
+                    assumptions.append(-i - 1)
+                return True
+
+            improve()
+            order = sorted(range(len(axes)), key=lambda i: -len(conflicts[i]))
+            complete = visit(root, (), order[::-1])
+        return self.build(sorted(best.properties)), visited, complete
+
+
+def _partition(conflicts):
+    """Partition the remaining axes into cliques of pairwise incompatibility."""
+    left = set(range(len(conflicts)))
+    groups = []
+    while left:
+        choices = left.copy()
+        group = []
+        while choices:
+            i = min(choices, key=lambda j: len(conflicts[j] & choices))
+            group.append(i)
+            left.remove(i)
+            choices &= conflicts[i]
+        groups.append(group)
+    return groups
+
+
+def _empty_intersection(source, indices, neutral):
+    """Shrink an empty intersection by deletion, caching each prefix."""
+    prefixes = [source]
+    for i in indices:
+        prefixes.append(prefixes[-1] & neutral[i])
+    kept = []
+    suffix = source
+    for i, before in zip(reversed(indices), reversed(prefixes[:-1])):
+        if before & suffix:
+            kept.append(i)
+            suffix &= neutral[i]
+    return kept
+
+
+def _small_conflicts(bases, neutral, changes):
+    """Seed the optimisation with the minimal failures of size two and three."""
+    neighbours = [set() for _ in neutral]
+    for i, j in combinations(range(len(neutral)), 2):
+        common = neutral[i] & neutral[j]
+        if (changes[i] & neutral[j] and changes[j] & neutral[i]
+                and all(common & w for w in bases)):
+            neighbours[i].add(j)
+        else:
+            yield i, j
+    for i, later in enumerate(neighbours):
+        for j in sorted(later):
+            common = neutral[i] & neutral[j]
+            left, right = changes[i] & neutral[j], changes[j] & neutral[i]
+            old = [common & w for w in bases]
+            for k in sorted(later & neighbours[j]):
+                nk = neutral[k]
+                if not (common & changes[k] and left & nk and right & nk
+                        and all(nk & w for w in old)):
+                    yield i, j, k
+
 
 def contexts(content, theory):
     """Distinct applicable clause sets, one per jointly supported assumption set."""
@@ -177,16 +325,67 @@ def contexts(content, theory):
             yield guard, theory.zfc_clauses + tuple(sorted(extra))
 
 
+def _largest_compatible(pending, exclusions):
+    """Maximise axis membership subject to forbidden subsets."""
+    if not exclusions:
+        return list(pending)
+    index = {p: i for i, p in enumerate(pending, 1)}
+    formula = WCNF()
+    for i in index.values():
+        formula.append([i], weight=1)
+    for block in exclusions:
+        formula.append([-index[p] for p in block])
+    with RC2(formula) as solver:
+        chosen = set(solver.compute())
+    return [p for p, i in index.items() if i in chosen]
+
+
+def _missing_projection(theory, clauses, axes):
+    """Find a forbidden signed subassignment, or cover the whole projection.
+
+    Make both polarities of each projected variable independent positive
+    selectors. Disable the false polarity of a fixed axis. On a free axis
+    disable *both*, so a satisfying hidden assignment covers the entire
+    remaining subcube. Otherwise split on a free axis in the UNSAT core.
+    A core with only fixed axes also fails in the original CNF, since the
+    remaining selectors can all be enabled without breaking any clause.
+    """
+    n = theory.nvars
+    projected = {theory.var[p] for p in axes}
+    freq = Counter(abs(x) for clause in clauses for x in clause)
+    encoded = [[n - x if -x in projected else x for x in clause] for clause in clauses]
+    calls = 0
+    with Solver(name="g4", bootstrap_with=encoded) as sat:
+        def visit(free, fixed):
+            nonlocal calls
+            calls += 1
+            disabled = [lit for i in sorted(free) for lit in (-i, -n-i)]
+            if sat.solve(assumptions=fixed + disabled):
+                return None
+            core = sat.get_core() or []
+            choices = free.intersection(-x if -x <= n else -x-n for x in core)
+            if not choices:
+                return {theory.all_props[(-x-1) % n]: -x > n for x in core}
+            i = max(choices, key=lambda j: (freq[j], -j))
+            bad = visit(free - {i}, fixed + [-i])
+            if bad is not None:
+                return bad
+            return visit(free - {i}, fixed + [-n-i])
+
+        return visit(projected, []), calls
+
+
 class Frontier(ExitStack):
     """Test signed rows in separate models and cache inclusion-minimal obstructions."""
 
     def __init__(self, theory: TheoryCNF, regimes):
         super().__init__()
         self.theory = theory
+        self.regimes = [(guard, tuple(clauses)) for guard, clauses in regimes]
         self.solvers = []
         self.cores = {}
         with ExitStack() as stack:
-            for guard, clauses in regimes:
+            for guard, clauses in self.regimes:
                 solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
                 if not solver.solve():
                     raise ValueError(f"inconsistent theory under {guard}")
@@ -195,9 +394,15 @@ class Frontier(ExitStack):
 
     def obstruction(self, row: Mapping[str, bool]):
         lits = frozenset(self.theory.lit(p, v) for p, v in row.items())
-        for core, result in self.cores.items():
-            if core <= lits:
-                return result
+        if len(self.cores) > 1 << len(lits):
+            for n in range(1, len(lits) + 1):
+                for subset in combinations(lits, n):
+                    if result := self.cores.get(frozenset(subset)):
+                        return result
+        else:
+            for core, result in self.cores.items():
+                if core <= lits:
+                    return result
         for guard, solver in self.solvers:
             if solver.solve(assumptions=sorted(lits, key=abs)):
                 continue
@@ -219,26 +424,47 @@ class Frontier(ExitStack):
         signed witness, and incomplete sampling can only make the bound looser.
         The MaxSAT variables express membership, not signs of the properties.
         """
-        formula = WCNF()
-        for i in range(len(pending)):
-            formula.append([i + 1], weight=1)
         conflicts = []
         with Frontier(self.theory, [((), self.theory.zfc_clauses)]) as sat:
-            for (i, p), (j, q) in combinations(enumerate(pending, 1), 2):
+            for p, q in combinations(pending, 2):
                 for row in rows:
                     core = next((bad for x, y in product((False, True), repeat=2)
                                  if (bad := sat.obstruction({**row, p: x, q: y}))), None)
                     if core:
                         conflicts.append({"pair": [p, q], **core})
-                        formula.append([-i, -j])
                         break
-        if not conflicts:
-            return len(pending), conflicts
-        with RC2(formula) as solver:
-            solver.compute()
-            return len(pending) - solver.cost, conflicts
+        return len(_largest_compatible(pending, [c["pair"] for c in conflicts])), conflicts
 
-    def probe(self, neutral, *, samples, seed, pairs=False):
+    def exact_bound(self, neutral, pending, conflicts=()):
+        """Maximum extension in the recorded theories, allowing different completions.
+
+        Each failed projection contributes a hard exclusion, rechecked in the
+        original CNF. A passing maximum proves tightness for this SAT problem
+        only. Both the number of exclusions and a projection can be exponential.
+        """
+        blocks = [c["pair"] for c in conflicts]
+        learned = []
+        while True:
+            added = _largest_compatible(pending, blocks)
+            checks = []
+            for guard, clauses in self.regimes:
+                bad, calls = _missing_projection(self.theory, clauses, [*neutral, *added])
+                if bad is not None:
+                    core = self.obstruction(bad)
+                    if core is None:
+                        raise AssertionError("invalid projected obstruction")
+                    block = [p for p in added if p in core["forbidden"]]
+                    if not block:
+                        raise ValueError("obstruction to the starting cube itself")
+                    blocks.append(block)
+                    learned.append(core)
+                    break
+                checks.append({"assumptions": list(guard), "calls": calls})
+            else:
+                return {"dimension": len(neutral) + len(added), "additions": added,
+                        "learned": learned, "checks": checks}
+
+    def probe(self, neutral, *, samples, seed, pairs=False, exact=False):
         """Screen *all* one-coordinate extensions, including non-sum properties.
 
         Try both signs with the same chosen assignments on the old cube.
@@ -270,6 +496,9 @@ class Frontier(ExitStack):
         if pairs:
             limit, conflicts = self.pair_bound(pending, rows)
             result.update(upper_dimension=n + limit, conflicts=conflicts)
+        if exact:
+            projection = self.exact_bound(neutral, pending, result.get("conflicts", ()))
+            result.update(upper_dimension=projection["dimension"], sat_projection=projection)
         return result
 
     def extensions(self, pool, cube, laws, deferred=()):

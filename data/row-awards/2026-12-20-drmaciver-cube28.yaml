@@ -1,0 +1,18 @@
+id: 2026-12-20-drmaciver-cube28
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-20-2055-418be0587
+head_snapshot: 2026-12-20-2215-686ace1e0
+delta_bits_mature: 0.29681465376643956
+points: 890
+commit: 686ace1e0
+pr: 1390
+notes: >-
+  David R. MacIver directed the new spaces and theorems in #1389,
+  integrated through #1390. The published global count incorporates the
+  resulting bounds on all 312 properties, including overlaps between
+  constructions. The intervening commit 82a2077ed recorded the previous
+  snapshot. The award in #1390 paid only for the preceding interval.

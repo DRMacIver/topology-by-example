@@ -133,9 +133,14 @@ def direct(c):
 
 def finite_sum_claims(c):
     """Bind the selection lemmas to the predicates and construction used in scoring."""
+    from .cube_recipes import GROUP_AXES
+
     projection = "TopologyByExample.IndependentProjection."
     for name in ("finiteClopens_of_preconnected", "finiteClopens_of_finite", "finiteClopens_sum",
-                 "finitelyManyOrbits_sum_iff", "compactOpenHomeoGroup_sum_iff"):
+                 "finiteClopens_of_fg", "finiteClopens_of_euler", "finiteClopens_of_noetherian",
+                 "finiteClopens_of_pseudocompact_openComponents", "finitelyManyOrbits_sum_iff",
+                 "compactOpenHomeoGroup_sum_iff", "Admissible.self", "Admissible.sum",
+                 "Admissible.compactOpenHomeoGroup_sum_iff", "discreteProdSum"):
         yield declaration(projection + name)
     hfpp = "TopologyByExample.HomeomorphismFixedPointProperty"
     for side, factor in (("left", "X"), ("right", "Y")):
@@ -149,12 +154,25 @@ def finite_sum_claims(c):
         ]
         yield claim(name, binders, projection + "MarkerAvoids M (X × Y)", name, ["h"])
     namespace = projection + "SumCoordinates."
-    for name in ("realise_without_hfpp", "realise_with_hfpp"):
+    yield declaration("TopologyByExample.HomeoGroups.GroupAxis.Free.card_le_four")
+    yield declaration("TopologyByExample.HomeoGroups.GroupAxis.extension_le_thirty")
+    for pid, axis in GROUP_AXES.items():
+        holds = f"TopologyByExample.HomeoGroups.GroupAxis.holds X .{axis}"
+        yield claim(f"group-axis/{pid}", spaces(level="Type"),
+                    ["iff", c.properties[pid].lean, holds], "Iff.rfl")
+    for name in ("realise_without_hfpp", "realise_with_hfpp",
+                 "markedProfiles_eq_univ", "ncard_markedProfiles", "realise_group_profile"):
         yield declaration(namespace + name)
     for pid, meaning in (
         ("empty-space-property", "IsEmpty X"),
         ("subsingleton", "Subsingleton X"),
         ("finite", "Finite X"),
+        ("discrete", "DiscreteTopology X"),
+        ("finitely-generated-homology", "TopologyByExample.FinitelyGeneratedHomologySpace X"),
+        ("euler-characteristic-zero", "TopologyByExample.EulerCharacteristicZeroSpace X"),
+        ("noetherian", "TopologicalSpace.NoetherianSpace X"),
+        ("pseudocompact", "TopologyByExample.PseudocompactSpace X"),
+        ("open-components", "TopologyByExample.LocalHomotopy.OpenComponents X"),
         ("finitely-many-orbits", "TopologyByExample.FinitelyManyOrbitsSpace X"),
         ("compact-open-homeo-group", "TopologyByExample.CompactOpenHomeoGroup X"),
         ("connected", "PreconnectedSpace X"),

@@ -1007,6 +1007,12 @@ and have a non-Menger square.
     disc topology. `DeletedDiscs.lean` (discs with part of a horizontal diameter deleted),
     `DeletedDiameter.lean`, `DeletedRadius.lean`: the deleted diameter and deleted radius
     topologies. `HalfDisc.lean`: the half-disc topology. `RadialPlane.lean`: the radial plane.
+  - `RadialLayers.lean` embeds a zero-dimensional space in a countable-dimensional pseudoradial
+    extension and applies the construction to the Stone–Čech compactification of the naturals.
+    `OrdinalLayers.lean` uses ordinal intervals in the layers to obtain compact generation too.
+    `UpperChain/OrdinalLayers.lean` removes isolated points by placing a Scott chain above them.
+    `OrderedTags.lean` makes a space rigid with two discrete layers.
+    `UpperChain/Tagged.lean` uses this construction below the chain for the compact-open group.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,

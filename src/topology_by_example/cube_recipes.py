@@ -2,10 +2,22 @@
 
 from __future__ import annotations
 
+from functools import cache
+
 from .content import parse_expr
-from .finite_sums import EMPTY, HFPP, _moves_clopens, forced_rows, sum_laws
+from .finite_sums import EMPTY, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
 from .profile_seeds import named_rows
 from .recipe_validation import validate_unconditional_recipe
+
+COMPACT_OPEN = "compact-open-homeo-group"
+GROUP_AXES = {
+    "finite-homeomorphism-group": "finite",
+    "countable-homeomorphism-group": "countable",
+    "torsion-homeomorphism-group": "torsion",
+    "abelian-homeomorphism-group": "abelian",
+    COMPACT_OPEN: "compactOpen",
+    "finitely-many-orbits": "orbits",
+}
 
 
 def _marker(row):
@@ -20,10 +32,104 @@ def _named(engine):
     return {n: r for n, zfc, r in named_rows(engine.content) if zfc}
 
 
+def _inputs(engine, recipes):
+    """Close all leaves in one solver, preserving names with identical rows."""
+    def leaves(expr):
+        if isinstance(expr, str):
+            yield expr
+        else:
+            for arg in expr[1]:
+                yield from leaves(arg)
+
+    named = _named(engine)
+    keys = {}
+    for recipe in recipes:
+        expr = parse_expr(recipe)
+        validate_unconditional_recipe(engine.content, expr)
+        for name in leaves(expr):
+            if name not in named:
+                raise ValueError(f"no unconditional formal carrier for {name}")
+            keys[name] = frozenset(named[name].items())
+    unique = dict.fromkeys(keys.values())
+    closed = dict(zip(unique, forced_rows(engine.theory, map(dict, unique)), strict=True))
+    return {name: closed[key] for name, key in keys.items()}
+
+
 def _operator(engine, name):
     op = engine.content.operators[name]
     if not op.lean or op.stub or name not in engine.operators:
         raise ValueError(f"no verified transfer for {name}")
+
+
+def _evaluate(engine, named, expr):
+    if isinstance(expr, str):
+        return named[expr], False, False
+    op, args = expr
+    _operator(engine, op)
+    operands = [_evaluate(engine, named, a)[0] for a in args]
+    row = engine.forced_result_literals(op, *operands, full_sat_backbone=True)
+    if row is None:
+        raise ValueError(f"inconsistent transfer for {expr}")
+    moves = op == "product" and any(_moves_clopens(x) for x in operands)
+    absorbs_double = (op == "product" and operands[0].get("discrete") is True
+                      and operands[0].get("finite") is False)
+    return row, moves, absorbs_double
+
+
+def _group_markers(engine, axes, markers):
+    """One connected starting space per assignment on the selected group axes."""
+    if (not isinstance(axes, list) or not axes or len(set(axes)) != len(axes)
+            or not set(axes) <= GROUP_AXES.keys()):
+        raise ValueError("expected distinct homeomorphism group axes")
+    if not isinstance(markers, list) or len(markers) != 1 << len(axes):
+        raise ValueError("expected one marker per group assignment")
+    named = _inputs(engine, markers)
+    rows = {}
+    for recipe in markers:
+        row = _evaluate(engine, named, parse_expr(recipe))[0]
+        if (row.get(EMPTY) is not False or not row.get("connected")
+                or any(p not in row for p in axes)):
+            raise ValueError(f"missing group marker evidence: {recipe}")
+        bits = tuple(row[p] for p in axes)
+        if bits in rows:
+            raise ValueError(f"duplicate group assignment: {recipe}")
+        rows[bits] = row
+    return rows.values()
+
+
+def group_laws(engine, template, properties):
+    """Sum coordinates on which all the group markers are neutral."""
+    axes = template["group_axes"]
+    rows = _group_markers(engine, axes, template["markers"])
+    return {p: b for p, b in sum_laws(engine, properties).items()
+            if p not in axes and engine.content.properties[p].lean_invariant
+            and all(row.get(p) == b for row in rows)}
+
+
+def _replay_groups(engine, certificate):
+    """Apply SumCoordinates.realise_group_profile, without doubling."""
+    if set(certificate) != {"group_axes", "markers", "changes"}:
+        raise ValueError("expected group axes, markers and changes")
+    axes, changes = certificate["group_axes"], certificate["changes"]
+    markers = _group_markers(engine, axes, certificate["markers"])
+    if not isinstance(changes, dict) or set(axes).intersection(changes):
+        raise ValueError("group axes must be separate from the changes")
+    laws = sum_laws(engine, changes)
+    if (laws.keys() != changes.keys()
+            or any(not engine.content.properties[p].lean_invariant for p in changes)):
+        raise ValueError("group suppliers require invariant sum coordinates")
+    if any(r.get(p) != b for r in markers for p, b in laws.items()):
+        raise ValueError("non-neutral group marker")
+    named = _inputs(engine, changes.values())
+    for change, recipe in changes.items():
+        row = _evaluate(engine, named, parse_expr(recipe))[0]
+        if (row.get(EMPTY) is not False or not row.get("connected")
+                or not all(row.get(p) for p in axes)):
+            raise ValueError(f"missing group supplier evidence: {recipe}")
+        for p, neutral in laws.items():
+            if row.get(p) != (neutral != (p == change)):
+                raise ValueError(f"missing or incorrect sign for {p} in {recipe}")
+    return laws | dict.fromkeys(axes, True)
 
 
 def replay(engine, certificate):
@@ -32,7 +138,18 @@ def replay(engine, certificate):
     With a marker, every change has a supplier avoiding clopen copies
     of the marker. For a connected supplier the changed sign separates
     the two spaces. For a product we can also use a factor moving clopens.
+
+    The compact-open group property is conjunctive on sums of spaces
+    with finitely many clopens and copies of a single space D satisfying
+    D + D ≅ D. See SumGroupAdmissible. An infinite discrete first factor
+    certifies this condition on a product.
     """
+    if "group_axes" in certificate:
+        return _replay_groups(engine, certificate)
+    return _replay_sum(engine, certificate, ())[0]
+
+
+def _replay_sum(engine, certificate, extras):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
     if set(certificate) - {"preserve"} != {base, "changes"} or not isinstance(certificate["changes"], dict):
@@ -44,42 +161,89 @@ def replay(engine, certificate):
         raise ValueError("preserved properties must be separate from the changes")
     props = (*certificate["changes"], *preserve)
     laws = sum_laws(engine, props)
+    restricted = COMPACT_OPEN in props and COMPACT_OPEN not in laws
+    if restricted:
+        _operator(engine, "sum")
+        laws[COMPACT_OPEN] = True
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
-    named = _named(engine)
+    if extras and len(preserve) != 1:
+        raise ValueError("extra suppliers require exactly one preserved coordinate")
+    named = _inputs(engine, [certificate[base], *certificate["changes"].values(), *extras])
 
-    def evaluate(expr):
-        if isinstance(expr, str):
-            if expr not in named:
-                raise ValueError(f"no unconditional formal carrier for {expr}")
-            return next(forced_rows(engine.theory, [named[expr]])), False
-        op, args = expr
-        _operator(engine, op)
-        operands = [evaluate(a)[0] for a in args]
-        row = engine.forced_result_literals(op, *operands, full_sat_backbone=True)
-        if row is None:
-            raise ValueError(f"inconsistent transfer for {expr}")
-        moves = op == "product" and any(_moves_clopens(x) for x in operands)
-        return row, moves
+    repeated = None
 
-    for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
+    def checked_row(recipe, *, marker=False):
+        nonlocal repeated
         expr = parse_expr(recipe)
-        validate_unconditional_recipe(engine.content, expr)
-        row, moves = evaluate(expr)
+        row, moves, absorbs_double = _evaluate(engine, named, expr)
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")
-        if marked and not (_marker(row) if change is None else _usable(row, moves)):
+        if restricted and not _finite_clopens(row):
+            if not absorbs_double or (repeated is not None and expr != repeated):
+                raise ValueError(f"missing compact-open sum evidence: {recipe}")
+            repeated = expr
+        if marked and not (_marker(row) if marker else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
+        return row
+
+    for change, recipe in [(None, certificate[base]), *certificate["changes"].items()]:
+        row = checked_row(recipe, marker=change is None)
         for p, neutral in laws.items():
             if row.get(p) != (neutral != (p == change)):
                 raise ValueError(f"missing or incorrect sign for {p} in {recipe}")
+    costs = {}
+    for recipe in extras:
+        row = checked_row(recipe)
+        if not laws.keys() <= row.keys():
+            raise ValueError(f"incomplete signs for {recipe}")
+        axis = preserve[0]
+        if row[axis] == laws[axis]:
+            raise ValueError(f"{recipe} does not change {axis}")
+        costs[recipe] = frozenset(p for p in certificate["changes"] if row[p] != laws[p])
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
-    return result
+    return result, costs
+
+
+def _upward_count(dimension, costs):
+    """Count subsets containing at least one required set, splitting only on its support."""
+    @cache
+    def visit(n, family):
+        if not family:
+            return 0
+        if frozenset() in family:
+            return 1 << n
+        p = next(iter(next(iter(family))))
+        return (visit(n - 1, frozenset(s for s in family if p not in s))
+                + visit(n - 1, frozenset(s - {p} for s in family)))
+
+    return visit(dimension, frozenset(costs))
+
+
+def replay_cover(engine, certificate, extras):
+    """Check the part of the opposite face reached by extra summands.
+
+    Each extra changes the preserved sign. Its other changes are compulsory,
+    and the original singleton suppliers add any further changes. Taking
+    multiple extras cannot reach anything beyond this union. HFPP, when
+    present, remains free by the same marker argument on both faces.
+    """
+    if not extras or "group_axes" in certificate:
+        raise ValueError("expected extra suppliers for a sum certificate")
+    neutral, costs = _replay_sum(engine, certificate, extras)
+    size = 1 << len(neutral)
+    gain = _upward_count(len(neutral), costs.values())
+    return neutral, {
+        "axis": certificate["preserve"][0],
+        "required_changes": {recipe: sorted(cost) for recipe, cost in costs.items()},
+        "covered": size + gain,
+        "uncovered": size - gain,
+    }
 
 
 def _close(theory, inputs):
@@ -91,8 +255,19 @@ def _close(theory, inputs):
     return {n: v for n, v in zip(names.values(), closed, strict=True) if v.get(EMPTY) is False}
 
 
-def suppliers(engine, expanded):
-    """Short labelled recipes. Preserve the operator order and each fixed factor."""
+def additional_suppliers(engine, recipes):
+    """Replay selected nested expressions before admitting their signs to the index."""
+    if recipes:
+        named = _inputs(engine, recipes)
+        for name in recipes:
+            row, moves, _ = _evaluate(engine, named, parse_expr(name))
+            if row.get(EMPTY) is not False:
+                raise ValueError(f"unconfirmed nonempty supplier: {name}")
+            yield name, row, moves
+
+
+def suppliers(engine, expanded, *, exact=False, extra=()):
+    """Short labelled recipes. Optionally compute the full backbone at every step."""
     original = _named(engine)
     named = _close(engine.theory, original.items())
     for name, row in named.items():
@@ -106,7 +281,7 @@ def suppliers(engine, expanded):
         # therefore have been removed by _close.
         right = None
         if partner:
-            right = next(forced_rows(engine.theory, [original[partner]]))
+            right = dict(sorted(next(forced_rows(engine.theory, [original[partner]])).items()))
             if right.get(EMPTY) is not False:
                 raise ValueError(f"unconfirmed nonempty partner: {partner}")
         # Solver propagation omits level-zero literals. They are common
@@ -115,11 +290,12 @@ def suppliers(engine, expanded):
         if fixed is None:
             raise ValueError(f"inconsistent operator {op}")
         for name, left in inputs.items():
-            row = engine.forced_result_literals(op, left, right)
+            left = dict(sorted(left.items()))
+            row = engine.forced_result_literals(op, left, right, full_sat_backbone=exact)
             if row is None or any(row.get(p, v) != v for p, v in fixed.items()):
                 raise ValueError(f"inconsistent {op} for {name}")
             args = name if partner is None else f"{name},{partner}"
-            moves = partner is not None and (_moves_clopens(left) or _moves_clopens(right))
+            moves = op == "product" and (_moves_clopens(left) or _moves_clopens(right))
             yield f"{op}({args})", row | fixed, moves
 
     for op, partner in (("open-extension", None), ("closed-extension", None),
@@ -130,13 +306,72 @@ def suppliers(engine, expanded):
         if op == "countable-power" or partner == "unit-interval":
             prefix = _close(engine.theory, ((name, row) for name, row, _ in batch))
             yield from apply("open-extension", prefix)
+    for op, partner in extra:
+        yield from apply(op, named, partner)
 
 
-def matrix(engine, laws, *, marked, expanded, preserve=None):
+def relaxed_matrices(engine):
+    """Upper bounds only. Give each marker construction every neutral marker for free.
+
+    In the ordinary matrix allow the compact-open column even without
+    checking the clopen restrictions, and allow every supplier regardless
+    of marker compatibility. HFPP can contribute at most one more axis.
+    In the group matrix, selecting any group column requires its positive
+    sign on all the connected suppliers. Artificial singleton rows let the
+    marker change each group sign independently. No marker from either
+    relaxation is evidence for the actual existence of a space.
+    """
+    laws = sum_laws(engine, engine.theory.all_props)
+    if HFPP in laws or laws.keys() & GROUP_AXES.keys():
+        raise ValueError("review marker bounds after changes to the sum laws")
+    width = len(laws)
+    ordinary = {"0" * (width + 1)}
+    groups = {"0" * (width + len(GROUP_AXES))}
+    for i in range(len(GROUP_AXES)):
+        groups.add("0" * (width + i) + "1" + "0" * (len(GROUP_AXES) - i - 1))
+
+    def record(row):
+        if row.get(EMPTY) is not False:
+            return
+        bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
+                       for p, v in laws.items())
+        ordinary.add(bits + ("?" if COMPACT_OPEN not in row else "0" if row[COMPACT_OPEN] else "1"))
+        if row.get("connected"):
+            groups.add(bits + "".join("0" if row.get(p) else "?" for p in GROUP_AXES))
+
+    for _, row, _ in suppliers(engine, expanded=True, exact=True):
+        record(row)
+    repeat = "product(discrete-naturals,real-line)"
+    record(_evaluate(engine, _inputs(engine, [repeat]), parse_expr(repeat))[0])
+    return {
+        "ordinary": ((*laws, COMPACT_OPEN), sorted(ordinary)),
+        "groups": ((*laws, *GROUP_AXES), sorted(groups)),
+    }
+
+
+def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=(), sources=None):
     """Keep the first recipe per row with the requested fixed neutral signs."""
-    labels = {}
-    for name, row, moves in suppliers(engine, expanded):
+    def eligible():
+        restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
+        if repeat:
+            if not restricted:
+                raise ValueError("a repeated summand needs the compact-open coordinate")
+            expr = parse_expr(repeat)
+            row, moves, absorbs_double = _evaluate(engine, _inputs(engine, [repeat]), expr)
+            if not absorbs_double:
+                raise ValueError("expected a product with an infinite discrete first factor")
+            yield repeat, row, moves
+        for name, row, moves in (suppliers(engine, expanded) if sources is None else sources):
+            if not restricted or _finite_clopens(row):
+                yield name, row, moves
+
+    # The zero row represents all the group markers, already checked by
+    # group_laws. A singleton supplier must preserve every group sign.
+    labels = {"0" * len(laws): None} if groups else {}
+    for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
+            continue
+        if groups and (not row.get("connected") or not all(row.get(p) for p in groups)):
             continue
         if preserve and any(row.get(p) != v for p, v in preserve.items()):
             continue
