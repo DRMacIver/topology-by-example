@@ -1,0 +1,10 @@
+problem_id: TBE-OP-6272
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PeriodicBooleanGraph.op6272"
+notes: "Take a graph over a periodic Boolean group with values in a connected Boolean plane. Every clopen set descends to the original group, preserving periodicity while preventing a clopen basis. Prescribe values on independent vectors realizing every countable coordinate pattern, keeping the countable dense core in the kernel. Countably many translates of this core are dense in the graph, so periodicity rules out countable dense homogeneity."
+points: 120
