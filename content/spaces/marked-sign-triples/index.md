@@ -4,6 +4,7 @@ construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.MarkedSheet.nonempty}
   - {condition: distinct-class-sizes, status: lean, lean: TopologyByExample.MarkedSheet.distinct}
+  - {condition: sign-triple-type, status: lean, lean: TopologyByExample.MarkedSheet.equiv, lean_proof: "⟨TopologyByExample.MarkedSheet.equiv⟩"}
 lean:
   type: TopologyByExample.MarkedSheet.Space
   module: TopologyByExample.Spaces.MarkedSheet

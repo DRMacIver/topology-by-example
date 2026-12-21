@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.ClassSize
 public import TopologyByExample.Theorems.ClassSplit
+public import TopologyByExample.Theorems.ClassOdd
+public import TopologyByExample.Theorems.HasClosedPoint
 import all TopologyByExample.Theorems.HomeomorphismGroupProperties
 import TopologyByExample.Theorems.CountableActionsReflection
 
@@ -29,7 +31,7 @@ universe u v
 /-- If every homeomorphism acts as a change of the first coordinate up to
 inseparability, the compact-open group property passes to the product. -/
 public theorem compactOpen {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
-    [T0Space X] [Nonempty Y] [CompactOpenHomeoGroup X]
+    [Nonempty Y] [CompactOpenHomeoGroup X]
     (h : ∀ e : X × Y ≃ₜ X × Y, ∃ f : X ≃ₜ X, ∀ p : X × Y,
       Inseparable (e p) (f p.1, p.2)) : CompactOpenHomeoGroup (X × Y) := by
   let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
@@ -49,7 +51,9 @@ public theorem compactOpen {X : Type u} {Y : Type v} [TopologicalSpace X] [Topol
       (ContinuousMap.continuous_postcomp π).comp
         ((ContinuousMap.continuous_precomp i).comp continuous_induced_dom)
     apply continuous_induced_rng.mpr
-    exact hu.congr fun e ↦ ContinuousMap.ext fun x ↦ ((hf e (x, b)).map continuous_fst).eq
+    refine (continuous_congr_of_inseparable ?_).mp hu
+    exact fun e ↦ ContinuousMap.inseparable_coe.mp
+      (inseparable_pi.mpr fun x ↦ (hf e (x, b)).map continuous_fst)
   have test {T : Type (max u v)} [TopologicalSpace T] {u : T → X × Y ≃ₜ X × Y}
       (r : T → X ≃ₜ X) (hr : Continuous r)
       (he : ∀ t p, Inseparable (u t p) (L (r t) p)) : Continuous u := by
@@ -78,5 +82,16 @@ public theorem compactOpen_prod {X : Type*} {Y : Type*} [TopologicalSpace X] [To
   intro e
   obtain ⟨f, hf⟩ := split (snd h) e
   exact ⟨f, fun p ↦ (inseparable_iff_eq.mpr (hf p)).prod (snd h e p)⟩
+
+/-- A closed point supplies an invariant layer even if the first factor
+has pairs of indistinguishable points. Odd sizes distinguish the layers
+when the classes of the first factor have at most two points. -/
+public theorem compactOpen_odd {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [CompactOpenHomeoGroup X] [Finite Y] [ConnectedSpace Y] [HasClosedPoint Y]
+    (hx : Few X) (hy : Distinct Y) (ho : ∀ y : Y, Odd (Nat.card ↥{z : Y | Inseparable z y})) :
+    CompactOpenHomeoGroup (X × Y) := by
+  obtain ⟨y, h⟩ := HasClosedPoint.exists_isClosed (X := Y)
+  exact compactOpen (split_layer ⟨y, fun _ hz ↦ (hz.mem_closed_iff h).mpr rfl⟩
+    (snd_odd hx hy ho))
 
 end TopologyByExample.ClassSize
