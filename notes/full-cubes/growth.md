@@ -2365,14 +2365,14 @@ uv run pytest -n 0 tests/test_full_cubes.py -k 'finite_dimensional_aspherical_to
 
 ### Homogeneous metric quotients and a cocountable point
 
-Twenty of these fifty remaining assignments require both torsion in
+Twenty-two of these fifty remaining assignments require both torsion in
 the fundamental group and finitely many homeomorphism orbits. Use
 the [finite step functions](../../content/spaces/step-induced-labels/index.md)
 with values in the induced group. Constant left translations give a
 covering action. Right translations descend to a transitive action, and
 cutting off functions at a moving endpoint contracts the covering space.
 The quotient inherits countable dimension from the covering space via
-a countable family of charts. This gives fourteen of the twenty
+a countable family of charts. This gives fourteen of the twenty-two
 assignments, including the three that require countable dimension.
 
 Another eleven assignments require torsion in the fundamental group
@@ -2389,8 +2389,14 @@ All other points have just one copy. The restriction of the induced
 homeomorphism to the original Hausdorff component is determined on
 the dense subset.
 
-These two extensions supply six more assignments. The remaining
-thirty five-property faces are still open for the construction search.
+The cocountable extension directly supplies four more assignments
+and the marked extension supplies one. For the sixth, requiring
+Euler characteristic zero, use a marked sum of the cocountable
+extension and the [circle product](../../content/spaces/circle-cross-tailed-figure-eight-oscillating-wedge/index.md)
+with signed Euler corrections.
+
+The search now validates 83,670 of the 83,700 five-property faces.
+The remaining thirty each lack one assignment.
 They split into thirteen asking for torsion in the fundamental group,
 thirteen excluding H-space structures, and four requiring vanishing
 Euler characteristic with failure of finite generation of homology.
