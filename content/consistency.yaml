@@ -133,3 +133,8 @@
   references:
   - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
   note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$. Martin’s axiom for $\aleph_1$ dense sets then gives $\aleph_1<\mathfrak p\le\mathfrak t\le\mathfrak c$.'
+- axioms: [bounding-number-aleph-one, '~meagre-covering-aleph-one']
+  references:
+  - {source: kunen-1980-independence-proofs, locator: 'Chapter VII, §5–§6'}
+  - {source: blass-2003-combinatorial-cardinal, locator: '§5 and §11'}
+  note: 'Adding $\aleph_2$ Cohen reals to a model of CH preserves an unbounded ground-model family of size $\aleph_1$ while raising the covering number of category to $\aleph_2$, giving $\mathfrak{b} = \aleph_1 < \mathrm{cov}(\mathcal{M})$.'
