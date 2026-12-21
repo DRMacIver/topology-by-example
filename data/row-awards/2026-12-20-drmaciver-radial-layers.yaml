@@ -1,0 +1,17 @@
+id: 2026-12-20-drmaciver-radial-layers
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-20-2215-686ace1e0
+head_snapshot: 2026-12-20-2340-d47da058f
+delta_bits_mature: 0.015010193077515055
+points: 45
+commit: d47da058f
+pr: 1392
+notes: >-
+  David R. MacIver directed the pseudoradial extensions, closed extension
+  rules and path component results in #1392. The intervening snapshot
+  and the award in #1391 recorded the previous interval. The ordinal
+  constructions in #1393 arrived after this measurement.
