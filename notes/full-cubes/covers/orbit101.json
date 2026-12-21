@@ -577,6 +577,7 @@
     "product(particular-point-countable,indiscrete-pair)",
     "product(particular-point-countable,unit-interval)",
     "product(prime-ideal-topology,descending-comb)",
+    "product(private-extension(dyadic-circle-chain),indiscrete-pair)",
     "product(private-extension(open-extension(right-order-integers)),unit-interval)",
     "product(projective-plane-star-plus-figure-eight,indiscrete-pair)",
     "product(projective-plane-star-plus-figure-eight,real-line)",
