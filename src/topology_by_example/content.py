@@ -4934,10 +4934,22 @@ def prefetch_space_rows(c: Content, spaces: Iterable[str], *, induced: bool = Tr
         return
     rows = c._rows
     known = c.spaces
+    # Fast-skip spaces already derived under their zero-axiom key (the 99% case on repeat calls
+    # such as build_profile_dag / CardinalTables / Site._compute).
+    pending: list[str] = []
+    for start in spaces:
+        sp = known.get(start)
+        if sp is None:
+            continue
+        if (start, (), induced) in rows and not sp.requires and not space_requirements(c, start):
+            continue
+        pending.append(start)
+    if not pending:
+        return
     # the spaces by depth: a space after those it is built from (one in a cycle, or built
     # from a space the content lacks a row for, is left out)
     depth: dict[str, int] = {}
-    for start in spaces:
+    for start in pending:
         if start in depth or start not in known:
             continue
         stack = [(start, iter(known[start].args))]
