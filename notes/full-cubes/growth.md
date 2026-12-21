@@ -2754,6 +2754,52 @@ Of the latter, 1,348 await a smaller face and 1,351 have passed the
 face check but still lack witnesses. The [search notes](frontier.md)
 record all remaining triple assignments and the commands for replay.
 
+### Products with a rigid Higman order
+
+Let $F$ be the [84-point order](../../content/spaces/acyclic-higman-order/index.md)
+with Higman's group as its fundamental group. It is path connected, and it is
+[rigid](../../content/spaces/acyclic-higman-order/rigid.md) since its points
+start different numbers of three-step walks in the comparability relation.
+The fundamental group of a path connected H-space is abelian, so $F$ admits
+no H-space structure. Neither does $F\times Y$ for any nonempty $Y$, since
+an H-space structure on a product [passes to the factors](../../content/theorems/product-h-space.md).
+
+Suppose that $Y$ is also $T_1$. Every continuous map $F\to Y$ is constant.
+Hence every homeomorphism of $F\times Y$ has the form $(x,y)\mapsto(x,g(y))$
+for a [homeomorphism $g$ of $Y$](../../content/theorems/product-rigid-alexandrov.md).
+In particular the homeomorphism group of $F\times Y$ is torsion exactly when
+that of $Y$ is. Each of the nine properties below fails in $F\times Y$ if it
+fails in $Y$. The cardinality bound passes to subspaces, while
+[density](../../content/theorems/product-density-at-most-c-second-factor.md) and
+[weak Lindelöfness](../../content/theorems/weakly-lindelof-product-factors.md)
+pass to $Y$ by projection. The compact-open condition passes to $Y$ by
+[embedding its homeomorphism group](../../content/theorems/product-compact-open-homeo-group-second-factor.md).
+The other five properties pass to closed subspaces, and a closed point of $F$
+gives a closed copy of $Y$ in the product.
+
+| Factor $Y$ | Properties failing in $F\times Y$ |
+| --- | --- |
+| [Nonseparable rigid CW complex](../../content/spaces/nonseparable-rigid-cw-complex/index.md) | Cardinality at most $2^{\mathfrak c}$, density at most $\mathfrak c$, weakly Lindelöf, countable extent |
+| [Hausdorff torsion space](../../content/spaces/t2-torsion-non-compact-open-space/index.md) | Compact-open topological homeomorphism group |
+| [Rigid Dowker space](../../content/spaces/rigid-dowker/index.md) | Countably metacompact |
+| [Rigid rational sequence space](../../content/spaces/rigid-rational-sequence-space/index.md) | Meta-Lindelöf |
+| [Boolean incidence space](../../content/spaces/incidence-boolean/index.md) | Quasi-sober, well-filtered |
+
+These products fill all nine missing triples with a torsion homeomorphism
+group and no H-space structure.
+
+The $T_1$ condition can be weakened by changing the finite factor. If
+the classes of topologically indistinguishable points in a finite space have
+distinct sizes, its product with any $T_0$ space with a torsion
+homeomorphism group [again has a torsion homeomorphism group](../../content/theorems/product-distinct-class-sizes-torsion.md).
+The [pointed](../../content/spaces/pointed-higman-order/index.md) and
+[closed-point-free](../../content/spaces/odd-higman-order/index.md) versions
+of the [four-block order](../../content/spaces/higman-four-block-complex/index.md)
+are of this kind. Their fundamental groups are nonabelian, so they also have
+no H-space structure.
+
+@@RESULT@@
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and

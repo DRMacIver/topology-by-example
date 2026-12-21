@@ -156,7 +156,7 @@ ADDITIONAL += tuple(f"sum({x},two-pole-three-point-discrete)" for x in (
 ADDITIONAL += tuple(f"product(acyclic-higman-order,{x})" for x in (
     "nonseparable-rigid-cw-complex", "t2-torsion-non-compact-open-space", "rigid-dowker",
     "rigid-rational-sequence-space", "incidence-boolean", "hg-sum-84acc75699",
-    "open-rigid-dendrite", "sum(one-point-space,rigid-square-bouquet)",
+    "open-rigid-dendrite", "sum(one-point-space,rigid-square-bouquet)", "boolean-incidence-sum",
 ))
 # Distinct multiplicities allow any T0 first factor with a torsion homeomorphism
 # group. Use the pointed version where extent has to pass to the product.
@@ -178,10 +178,12 @@ ADDITIONAL += tuple(f"product({x},odd-higman-order)" for x in (
     "sum(chain-hedgehog,two-pole-three-point-discrete)",
     "sum(opposite-ordinal-product,two-pole-three-point-discrete)",
     "sum(private-extension(rigid-square),two-pole-three-point-discrete)",
+    "opposite-ordinal-product", "rigid-dowker", "torsion-homeo-non-compact-open-space",
 ))
 ADDITIONAL += tuple(f"product({x},pointed-higman-order)" for x in (
     "closed-extension(large-rigid-tree-2-to-2-to-c)",
     "sum(closed-extension(hg-sum-0753e9e332),two-pole-three-point-discrete)",
+    "large-rigid-tree-2-to-c",
 ))
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
