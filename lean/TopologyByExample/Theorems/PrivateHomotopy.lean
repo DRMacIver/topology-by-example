@@ -47,6 +47,10 @@ variable {X : Type*} [TopologicalSpace X]
 theorem contractible_iff : ContractibleSpace (PrivateExtension X) ↔ ContractibleSpace X :=
   contractibleSpace_iff_of_homotopyEquiv (homotopyEquiv X)
 
+/-- Projection induces isomorphisms on all higher homotopy groups. -/
+theorem aspherical_iff : AsphericalSpace (PrivateExtension X) ↔ AsphericalSpace X :=
+  asphericalSpace_iff_of_homotopyEquiv (homotopyEquiv X)
+
 /-- The private extension preserves and reflects torsion-freeness of all fundamental groups. -/
 theorem torsionFreeFundamentalGroup_iff :
     TorsionFreeFundamentalGroupSpace (PrivateExtension X) ↔ TorsionFreeFundamentalGroupSpace X :=

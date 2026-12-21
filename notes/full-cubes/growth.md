@@ -1,12 +1,12 @@
 # Bottom-up growth of full cubes
 
-The [dyadic chain construction](orbit-euler33.json) gives a full **33-cube**.
-There are [twenty choices of coordinates](#joining-the-two-32-cubes)
+The [H-space construction](orbit-h34.json) gives a full **34-cube**.
+There are [twenty choices of coordinates](#the-h-space-extension-to-34)
 at this dimension, the maximum for the indexed constructions.
-The global interval over the 312 properties is **33 through 42**.
-The [marked sums on 101 properties](#counting-the-marked-sums-on-101-properties)
-give at least **160,571,510,400** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **223,085,595,216**.
+The global interval over the 312 properties is **34 through 42**.
+The [marked sums on 102 properties](#counting-separately-by-the-h-space-property)
+give at least **267,525,722,456** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **371,523,880,024**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -49,7 +49,8 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
-            orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33; do
+            orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
+            orbit-h34 aspherical32 labelled27 labelled28; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1805,12 +1806,26 @@ than finite generation of homology has a summand changing only that
 coordinate. For failure of finite generation we can use the telescope
 with wings when the orbit property must fail. With finitely many orbits
 we can sometimes use a chain of projective plane orders or a product
-using the circle tower. The same counting rule as below yields
-**6,708,789,280** assignments on the fixed projection. This counts each
-assignment once, even if several constructions work.
+using the circle tower. The count at that point was **6,708,789,280**
+assignments on the fixed projection. With the additional weak local
+simple connectivity signs, replaying the same family without the
+dyadic chain gives **6,708,789,312**. This counts each assignment once,
+even if several constructions work.
+
+To reproduce the 6,708,789,312 assignments, omit the dyadic supplier from a copy of
+the current input list.
 
 ~~~sh
-uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
+mkdir -p work
+uv run python - <<'PY'
+import json
+from pathlib import Path
+
+family = json.loads(Path("notes/full-cubes/covers/orbit33.json").read_text())
+family["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
+Path("work/orbit33-before.json").write_text(json.dumps(family))
+PY
+uv run python tools/full_cubes.py --count-euler work/orbit33-before.json
 ~~~
 
 ### Joining the two 32-cubes
@@ -1846,9 +1861,11 @@ the same change of pseudocompactness supplier as in dimension 32.
 `test_private_leaves_and_weak_local_compactness` replays all twenty
 certificates. Independently, the 37 labelled inputs in the
 [combined projection](covers/orbit33.json) now give **8,589,934,592**
-assignments, a gain of 1,881,145,312 on this projection.
+assignments. With the current signs the dyadic supplier adds
+**1,881,145,280** assignments on this projection.
 
 ~~~sh
+uv run python tools/full_cubes.py --count-euler notes/full-cubes/covers/orbit33.json
 uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
     --euler-layer 32 --layer-joins --state work/dyadic.state >work/dyadic.json
@@ -2043,6 +2060,118 @@ The global interval remains **34 through 42**. The independent bound
 run with 160 necessary rows and a 1,200,000-conflict budget on the
 earlier search state also returned 42, with no deferrals.
 
+### Aspherical Euler corrections
+
+The Euler coordinate accounts for 378 of the 560 missing quadruples.
+To keep an aspherical row aspherical, take the Higman complex for a
+correction of $+1$. For $-1$ take the order complex of two copies of
+the finite model of an aspherical homology three-sphere joined at a
+maximal point. The two open pieces have contractible intersection.
+The resulting complex is aspherical with two copies of $\mathbb Z$
+in degree three and zero homology in all other positive degrees.
+Both corrections have trivial first homology, nonabelian fundamental
+group and finitely many homeomorphism orbits.
+
+Use a marker of Euler characteristic zero. Neither correction can be
+homeomorphic to the marker. Positive multiplicities of both corrections
+can give any prescribed integer difference.
+The signed construction checks the hypotheses for **both** corrections
+on each row. An input must still supply each requested change, even
+when a correction could also supply it.
+
+[The 32-cube](aspherical32.json) trades the H-space property, finite
+generation of homology and torsion-freeness of the fundamental group
+for asphericity in the 34-cube. It uses a private extension of the
+four-point Y order times an interval for failure of collectionwise
+Hausdorffness. The five diagonal choices, two order choices and two
+extent choices give twenty versions.
+
+~~~sh
+uv run python tools/full_cubes.py --replay notes/full-cubes/aspherical32.json
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_euler_corrections
+~~~
+
+Use `--marked --euler --signed` for a fresh search with these corrections.
+Repeating the growth command above with both correction methods gives
+78,519 ordinary signatures and 34,116 signatures on the zero-Euler face.
+The catalogue optimum stays at 34. The enumerated layer of 704 parents
+uses the suspension corrections alone. The row checks combine methods.
+They validate 9,269 of 9,444 asphericity quadruples, with all smaller
+faces constructed. Of the remaining 175, 161 involve torsion-freeness
+of the fundamental group and 12 involve Euler characteristic zero.
+The counts for the torsion homeomorphism group are unchanged.
+
+### Torsion in locally compact aspherical spaces
+
+The next missing assignment after the signed corrections asks for
+asphericity, torsion in the fundamental group, weak local compactness
+and weak local simple connectedness. A nonempty finite prescription
+of labels has a least extension if we allow the prescription itself.
+It then defines a compact contractible open set.
+
+* [Partial permutation labels](../../content/spaces/partial-permutation-labels/index.md)
+  allow every nonempty support. Copying each label one position to
+  the right before erasing it gives a contraction upstairs. The
+  quotient is acyclic and sober. The one-coordinate cover witnesses
+  failure of countable metacompactness.
+* [Partial signs](../../content/spaces/partial-signs/index.md) use
+  the two-element group. The quotient is coherent because the
+  projection is proper. The fundamental group is finite.
+* [Finite permutation labellings](../../content/spaces/finite-permutation-labels/index.md)
+  keep only finite nonempty supports. The contraction still works and
+  the one-coordinate cover becomes point finite. Each point has
+  finite closure. Grouping points by the size of that closure gives
+  countably many discrete subspaces.
+* [Restriction neighbourhoods](../../content/spaces/dual-permutation-labels/index.md)
+  reverse the order on the same finite prescriptions. Now the basic
+  neighbourhood is the finite set of nonempty restrictions. Closed
+  time intervals for each contribution give continuity of the shift
+  in this topology. The quotient is locally finite and coherent.
+
+For the [27-cube](labelled27.json), multiply the first example by
+an indiscrete pair. This lets torsion-freeness of the fundamental group
+vary alongside asphericity, pseudoradiality, countable tightness and
+semilocal contractibility. Either of the last two diagonal properties
+and either extent choice work, giving four versions.
+
+For the [28-cube](labelled28.json), take the private extension of
+the finite-support example before multiplying by an indiscrete pair.
+Countable dimension, countable metacompactness and semiregularity
+now vary together. All five diagonal and both extent choices work.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_cubes_with_torsion
+~~~
+
+At 4ad7a2a27, before adding the private products to the search
+inputs, the growth run above finds 78,791 ordinary signatures and
+34,310 on the zero-Euler face. The twenty maxima still have 34
+coordinates. The asphericity extension has 9,405 of 9,444 quadruples
+constructed, up from 9,269. Of the 39 gaps, 30 involve torsion-freeness
+of the fundamental group and 22 involve finite covering dimension.
+
+### Asphericity in finite covering dimension
+
+In [eventual permutation labels](../../content/spaces/eventual-permutation-labels/index.md)
+any two orbits have a common specialisation obtained from a common
+tail. Thus every finite open cover contains the whole space.
+[Repeating points](../../content/spaces/repeated-signs/index.md)
+of the analogous sign quotient with distinct finite multiplicities
+makes the compact-open topology of the homeomorphism group indiscrete.
+The [closed discrete extension](../../content/spaces/small-antipodal-extension/index.md)
+of the antipodal sequence space gives compactness and covering
+dimension at most two while preserving the original path component.
+For homogeneity together with local compactness use
+[partial signs with the upper topology](../../content/spaces/upper-signs/index.md).
+
+The search with `--extension-faces 4` now validates 9,442 of the 9,444
+asphericity quadruples over the twenty full 34-cubes, including every
+quadruple involving finite covering dimension. Both outstanding assignments
+require an aspherical space with finitely generated fundamental groups and
+torsion in at least one of them. One asks for finitely generated total
+homology and the other for torsion-free integral homology. These are gaps
+in the constructions. They contribute no exclusions to the upper bound.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
@@ -2115,7 +2244,7 @@ Use the 99 sum coordinates of the previous calculation together with the
 H-space coordinate. The marker is the complex projective plane. Pool the
 old suppliers and marker, the new cube changes, and products of the old
 suppliers with each of the two finite sign spaces. Check every expression
-before counting. There are 1,179 distinct input signatures including the
+before counting. There are 1,180 distinct input signatures including the
 marker eligibility bit.
 
 Keep the H-space coordinate until the first split. On the negative side,
@@ -2137,12 +2266,12 @@ work/count-sums --adaptive <work/split.matrix
 
 | H-space | Terms | Fixed before switches | Adaptive C++ before switches |
 | --- | ---: | ---: | ---: |
-| No | 283 | 9,403,652,172 | 15,676,545,096 |
-| Yes | 602 | 55,554,969,106 | 75,989,714,689 |
+| No | 283 | 10,248,429,528 | 15,784,073,896 |
+| Yes | 602 | 56,633,001,086 | 77,096,896,110 |
 
-Multiplying the sums by four gives **259,834,485,112** on the fixed
-projection and **366,665,039,140** adaptively. The Rust adaptive
-heuristic gives **336,229,470,900** including switches. These are
+Multiplying the sums by four gives **267,525,722,456** on the fixed
+projection and **371,523,880,024** adaptively. The Rust adaptive
+heuristic gives **341,471,271,516** including switches. These are
 alternative bounds. No disjointness from the broader project count
 is assumed.
 

@@ -54,26 +54,29 @@ end CountablePermutations
 
 namespace LabelCover
 
-variable {G : Type} [Group G]
+variable {G X Y : Type}
 
-/-- The orbit space is a quotient of a subset of the countable power of the label alphabet. -/
-theorem size (hg : #G ≤ 𝔠) : #(Space G) ≤ 𝔠 := by
-  have hval : Function.Injective (Total.val (G := G)) := fun _ _ h ↦ Total.ext h
-  refine (mk_le_of_surjective (quotient_covering (G := G)).surjective).trans
+/-- Countably many labels suffice to encode a lift. -/
+theorem size_of_labels {p : X → Y} (hp : Function.Surjective p)
+    {v : X → ℕ → Option G} (hval : Function.Injective v) (hg : #G ≤ 𝔠) : #Y ≤ 𝔠 := by
+  refine (mk_le_of_surjective hp).trans
     ((mk_le_of_injective hval).trans ?_)
   rw [mk_arrow, lift_id, lift_id, mk_nat, mk_option]
   have h : #G + 1 ≤ 𝔠 := (add_le_add_left hg 1).trans_eq (add_one_eq aleph0_le_continuum)
   exact (power_le_power_right h).trans_eq continuum_power_aleph0
 
 /-- Images of finite intersections of coordinate slices form a basis of size at most continuum. -/
-theorem weight (hg : #G ≤ 𝔠) : WeightAtMostContinuum (Space G) := by
-  let S : Set (Set (Total G)) := {U | ∃ n a, U = slice n a}
-  have hB := isTopologicalBasis_of_subbasis (s := S) rfl
-  refine ⟨_, (quotient_covering (G := G)).isOpenQuotientMap.isTopologicalBasis hB,
+theorem weight_of_labels [Nonempty G] [t : TopologicalSpace X] [TopologicalSpace Y] {p : X → Y}
+    (hp : IsOpenQuotientMap p) (s : ℕ → G → Set X)
+    (ht : t = generateFrom {U | ∃ n a, U = s n a}) (hg : #G ≤ 𝔠) :
+    WeightAtMostContinuum Y := by
+  let S : Set (Set X) := {U | ∃ n a, U = s n a}
+  have hB := isTopologicalBasis_of_subbasis (s := S) ht
+  refine ⟨_, hp.isTopologicalBasis hB,
     mk_image_le.trans (mk_image_le.trans ?_)⟩
-  let basic (i : ℕ × G) := slice i.1 i.2
+  let basic (i : ℕ × G) := s i.1 i.2
   let family (s : Finset (ℕ × G)) := basic '' (s : Set (ℕ × G))
-  have sub : {f : Set (Set (Total G)) | f.Finite ∧ f ⊆ S} ⊆ range family := by
+  have sub : {f : Set (Set X) | f.Finite ∧ f ⊆ S} ⊆ range family := by
     rintro f ⟨hf, hsub⟩
     have hi : f ⊆ basic '' univ := by
       intro U hU
@@ -85,6 +88,16 @@ theorem weight (hg : #G ≤ 𝔠) : WeightAtMostContinuum (Space G) := by
   refine (mk_le_mk_of_subset sub).trans (mk_range_le.trans ?_)
   rw [mk_finset_of_infinite, mk_prod, lift_id, lift_id, mk_nat]
   exact (mul_le_mul_right hg ℵ₀).trans_eq aleph0_mul_continuum
+
+variable [Group G]
+
+/-- The orbit space is a quotient of a subset of the countable power of the label alphabet. -/
+theorem size (hg : #G ≤ 𝔠) : #(Space G) ≤ 𝔠 :=
+  size_of_labels quotient_covering.surjective (v := Total.val) (fun _ _ h ↦ Total.ext h) hg
+
+/-- Finite coordinate conditions give the weight bound for the orbit space. -/
+theorem weight (hg : #G ≤ 𝔠) : WeightAtMostContinuum (Space G) :=
+  weight_of_labels quotient_covering.isOpenQuotientMap slice rfl hg
 
 end LabelCover
 

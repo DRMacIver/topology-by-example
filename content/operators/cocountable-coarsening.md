@@ -19,9 +19,8 @@ union of countable sets. The empty set and the whole space satisfy the rule.
 
 ## Notes
 
-For [compact](../properties/compact.md)
-[metrizable](../properties/metrizable.md) $X$, the coarsening has
-[dimension at most one](../theorems/cocountable-coarsening-dim-at-most-one.md).
+For [metrizable](../properties/metrizable.md) $X$, the coarsening has
+[dimension at most one](../theorems/cocountable-coarsening-regular-dimension.md).
 It retains the [convergent sequences and their limits](../theorems/cocountable-coarsening-sequences.md),
 the [homotopy groups](../theorems/cocountable-coarsening-homotopy-groups.md)
 and the [singular homology](../theorems/cocountable-coarsening-homology.md).

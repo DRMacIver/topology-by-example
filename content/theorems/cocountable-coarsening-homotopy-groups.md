@@ -3,14 +3,13 @@ name: Homotopy groups of a cocountable coarsening
 kind: general
 concerns:
   operators: [cocountable-coarsening]
-  properties: [compact, metrizable, aspherical, finite-fundamental-group, torsion-free-fundamental-group]
+  properties: [metrizable, aspherical, finite-fundamental-group, torsion-free-fundamental-group]
 status: lean
 lean: TopologyByExample.CocountableAt.homotopyMulEquiv
 ---
 ## Statement
 
-Let $X$ be [compact](../properties/compact.md) and
-[metrizable](../properties/metrizable.md). For every $x\in X$ and every
+Let $X$ be [metrizable](../properties/metrizable.md). For every $x\in X$ and every
 $n\ge 1$, the identity to the
 [cocountable coarsening](../operators/cocountable-coarsening.md)
 induces an isomorphism

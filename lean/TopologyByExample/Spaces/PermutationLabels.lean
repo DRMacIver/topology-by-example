@@ -27,6 +27,35 @@ namespace TopologyByExample.PermutationLabels
 
 open CountablePermutations
 
+section Covers
+
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [MulAction G X]
+  {p : X → Y} (hp : IsQuotientCoveringMap p G) (hc : ContractibleSpace X)
+
+include hp hc
+
+/-- A transposition gives torsion for every contractible covering by this group. -/
+theorem torsion_of_cover : ¬TorsionFreeFundamentalGroupSpace Y := by
+  intro h
+  obtain ⟨g, hg, hs⟩ := torsion
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
+  obtain ⟨e⟩ := LabelCover.group_of_cover hp hc (p x)
+  apply hg
+  apply e.injective
+  rw [map_one]
+  apply h.out _ _ 2 (by decide)
+  rw [← map_pow, hs, map_one]
+
+/-- Commuting copies give integral acyclicity independently of the model of the cover. -/
+theorem acyclic_of_cover : AcyclicSpace Y := by
+  have : PathConnectedSpace Y := hp.surjective.pathConnectedSpace hp.continuous
+  have : AsphericalSpace Y := LabelCover.aspherical_of_cover hp hc
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
+  obtain ⟨e⟩ := LabelCover.group_of_cover hp hc (p x)
+  exact Copies.acyclic_of_hasCopies (p x) e copies
+
+end Covers
+
 /-- Labelled sequences modulo simultaneous left multiplication. -/
 abbrev Space := LabelCover.Space G
 
@@ -57,16 +86,11 @@ theorem fundamentalGroup (x : Space) : Nonempty (G ≃* FundamentalGroup Space x
   LabelCover.fundamentalGroup x
 
 /-- A transposition has order two. -/
-theorem not_torsionFreeFundamentalGroup : ¬TorsionFreeFundamentalGroupSpace Space := by
-  obtain ⟨_, hg, hs⟩ := torsion
-  exact LabelCover.not_torsionFreeFundamentalGroup hg hs
+theorem not_torsionFreeFundamentalGroup : ¬TorsionFreeFundamentalGroupSpace Space :=
+  torsion_of_cover LabelCover.quotient_covering LabelCover.contractible
 
 /-- Commuting copies in the permutation group make positive-degree homology vanish. -/
-theorem acyclic : AcyclicSpace Space := by
-  have : PathConnectedSpace Space := LabelCover.pathConnected
-  have : AsphericalSpace Space := aspherical
-  let x := LabelCover.project (LabelCover.first G)
-  obtain ⟨e⟩ := fundamentalGroup x
-  exact Copies.acyclic_of_hasCopies x e copies
+theorem acyclic : AcyclicSpace Space :=
+  acyclic_of_cover LabelCover.quotient_covering LabelCover.contractible
 
 end TopologyByExample.PermutationLabels
