@@ -86,8 +86,9 @@ impl Host for PyHost {
         text: &str,
         path: &str,
         root: &str,
+        shift: usize,
     ) -> Result<(String, Vec<(String, String)>), String> {
-        self.call(|o| o.call_method1("content_body", (text, path, root)))
+        self.call(|o| o.call_method1("content_body", (text, path, root, shift)))
     }
 }
 
@@ -1047,13 +1048,14 @@ impl PyTheoremPages {
 
             let path_obj = t.getattr(intern!(py, "path"))?;
             let path: String = path_obj.str()?.extract()?;
-            let base_rel = if let Some(rest) = path.strip_prefix(&root_prefix) {
-                match rest.rfind('/') {
+            let (body_name, base_rel) = if let Some(rest) = path.strip_prefix(&root_prefix) {
+                let base = match rest.rfind('/') {
                     Some(k) => rest[..k].to_string(),
                     None => String::new(),
-                }
+                };
+                (rest.to_string(), base)
             } else {
-                "theorems".to_string()
+                (path.clone(), "theorems".to_string())
             };
 
             let name_raw: String = t.getattr(intern!(py, "name"))?.extract()?;
@@ -1208,6 +1210,7 @@ impl PyTheoremPages {
                 page_path,
                 kind,
                 path,
+                body_name,
                 base_rel,
                 name_raw,
                 title_text_override,
@@ -1285,6 +1288,400 @@ impl PyTheoremPages {
     ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the theorem pages were rendered already")
+        })?;
+        let host = PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        };
+        let result = py.detach(|| {
+            let mut res = site.render(&templates, &out, resources, &host, check_scan, compact_links);
+            if compact_links > 0 {
+                if let Ok((ref mut written, _)) = res {
+                    let mut seen = rustc_hash::FxHashMap::default();
+                    compact_written_links(written, compact_links, &mut seen);
+                }
+            }
+            res
+        });
+        if let Some(e) = host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok((written, excluded)) => {
+                let pages = written
+                    .into_iter()
+                    .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
+                    .collect::<PyResult<Vec<_>>>()?;
+                Ok((pages, excluded))
+            }
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
+    }
+}
+
+/// Native parallel renderer for standalone space pages (`tbe_site::space::SpaceSite`).
+#[pyclass(name = "SpacePages", module = "topology_by_example._query")]
+pub struct PySpacePages {
+    site: Mutex<Option<tbe_site::space::SpaceSite>>,
+}
+
+#[pymethods]
+impl PySpacePages {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        head: &str,
+        spaces: &Bound<'_, PyAny>,
+        space_meta: &Bound<'_, PyList>,
+        cardinal_rows: Vec<String>,
+        value_lean_hrefs: &Bound<'_, PyDict>,
+        content_root: &str,
+        cell_table: PyRef<'_, crate::site_cells::PyCellTable>,
+        example_table: Option<PyRef<'_, crate::site_cells::PyExampleTable>>,
+    ) -> PyResult<Self> {
+        use pyo3::exceptions::PyValueError;
+        use pyo3::intern;
+        use rustc_hash::FxHashSet;
+        use tbe_site::cells;
+        use tbe_site::space::{
+            SpaceCardinals, SpaceHead, SpaceHow, SpaceOwnEntry, SpaceRecord, SpaceResult,
+            SpaceSite, SpaceUseExample, SpaceUses, SpaceValueBody,
+        };
+
+        let parsed_head: SpaceHead = serde_json::from_str(head)
+            .map_err(|e| PyValueError::new_err(format!("invalid SpacePages head JSON: {e}")))?;
+
+        let site_title = parsed_head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = parsed_head
+            .site
+            .get("drafts")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+
+        let ct_arc = cell_table.table();
+        let (et_arc, et_root) = match &example_table {
+            Some(et) => {
+                let root_num = et.warm_root(py, "../")?;
+                (Some(et.table()), root_num)
+            }
+            None => (None, 0),
+        };
+
+        let root_prefix = format!("{}/", content_root.trim_end_matches('/'));
+        let rel_paths = |path: &str, fallback_base: &str| -> (String, String) {
+            if let Some(rest) = path.strip_prefix(&root_prefix) {
+                let base = match rest.rfind('/') {
+                    Some(k) => rest[..k].to_string(),
+                    None => String::new(),
+                };
+                (rest.to_string(), base)
+            } else {
+                (path.to_string(), fallback_base.to_string())
+            }
+        };
+
+        let mut content_url = parsed_head.content_url;
+        let count = space_meta.len();
+        let mut records: Vec<SpaceRecord> = Vec::with_capacity(count);
+        let mut warm_specs: Vec<(u32, Vec<u32>)> = Vec::with_capacity(count);
+
+        let id_attr = intern!(py, "id");
+        let path_attr = intern!(py, "path");
+        let body_attr = intern!(py, "body");
+        let values_attr = intern!(py, "values");
+        let results_attr = intern!(py, "results");
+
+        let mut key_buf = String::with_capacity(96);
+
+        for (sp_obj, meta_obj) in spaces.try_iter()?.zip(space_meta.iter()) {
+            let sp = sp_obj?;
+            let meta = meta_obj.cast::<PyTuple>()?;
+
+            let id: String = sp.getattr(id_attr)?.extract()?;
+            let page_path = format!("spaces/{id}.html");
+            content_url.insert(format!("spaces/{id}/index.md"), Some(page_path.clone()));
+
+            let space_idx = cell_table
+                .space_idx(&id)
+                .ok_or_else(|| PyValueError::new_err(format!("space {id} not in CellTable")))?;
+
+            let sp_path: String = sp.getattr(path_attr)?.str()?.extract()?;
+            let (sp_body_name, sp_base_rel) = rel_paths(&sp_path, "spaces");
+            let sp_body: String = sp.getattr(body_attr)?.extract()?;
+
+            let title_text: String = meta.get_item(0)?.extract()?;
+            let name_html: String = meta.get_item(1)?.extract()?;
+            let aliases_html: Vec<String> = meta.get_item(2)?.extract()?;
+            let construction_html: Option<String> = meta.get_item(3)?.extract()?;
+            let requirements: Vec<String> = meta.get_item(4)?.extract()?;
+            let see_lean_html: Option<String> = meta.get_item(5)?.extract()?;
+
+            let cardinals: Option<SpaceCardinals> = {
+                let c_obj = meta.get_item(6)?;
+                if c_obj.is_none() {
+                    None
+                } else {
+                    let (raw, row_ids, tail): (bool, Vec<u32>, Option<String>) = c_obj.extract()?;
+                    Some(SpaceCardinals { raw, row_ids, tail })
+                }
+            };
+
+            let chars_html: Vec<String> = meta.get_item(7)?.extract()?;
+
+            // Results
+            let sp_results_obj = sp.getattr(results_attr)?;
+            let sp_results_dict = sp_results_obj.cast::<PyDict>()?;
+            let results_meta_obj = meta.get_item(8)?;
+            let results_meta_list = results_meta_obj.cast::<PyList>()?;
+            let mut results: Vec<SpaceResult> = Vec::with_capacity(results_meta_list.len());
+            if !results_meta_list.is_empty() {
+                for ((rk, rv), rm) in sp_results_dict.iter().zip(results_meta_list.iter()) {
+                    let rid: String = rk.extract()?;
+                    let (anchor, r_name, r_status, r_axioms, r_lean, r_used, r_refs): (
+                        String,
+                        String,
+                        String,
+                        Vec<String>,
+                        Option<String>,
+                        String,
+                        String,
+                    ) = rm.extract()?;
+                    content_url.insert(
+                        format!("spaces/{id}/results/{rid}.md"),
+                        Some(format!("{page_path}#{anchor}")),
+                    );
+                    let r_path: String = rv.getattr(path_attr)?.str()?.extract()?;
+                    let (r_body_name, r_base_rel) = rel_paths(&r_path, "spaces");
+                    let r_body: String = rv.getattr(body_attr)?.extract()?;
+                    results.push(SpaceResult {
+                        anchor,
+                        name_html: r_name,
+                        status_html: r_status,
+                        axioms: r_axioms,
+                        see_lean_html: r_lean,
+                        body: r_body,
+                        path: r_path,
+                        body_name: r_body_name,
+                        base_rel: r_base_rel,
+                        used_in_html: r_used,
+                        references_html: r_refs,
+                    });
+                }
+            }
+
+            // Values + own proof sections
+            let sp_values_obj = sp.getattr(values_attr)?;
+            let sp_values_dict = sp_values_obj.cast::<PyDict>()?;
+            for (vk, _) in sp_values_dict.iter() {
+                let pid = vk.cast::<PyString>()?.to_str()?;
+                content_url.insert(
+                    format!("spaces/{id}/{pid}.md"),
+                    Some(format!("{page_path}#p-{pid}")),
+                );
+            }
+
+            let special_hows_obj = meta.get_item(9)?;
+            let special_hows: Option<&Bound<'_, PyDict>> = if special_hows_obj.is_none() {
+                None
+            } else {
+                Some(special_hows_obj.cast::<PyDict>()?)
+            };
+            let value_refs_obj = meta.get_item(10)?;
+            let value_refs: Option<&Bound<'_, PyDict>> = if value_refs_obj.is_none() {
+                None
+            } else {
+                Some(value_refs_obj.cast::<PyDict>()?)
+            };
+
+            let mut own: Vec<SpaceOwnEntry> = Vec::new();
+            let mut how_places: Vec<u32> = Vec::new();
+            for (place, p) in ct_arc.sections(space_idx).enumerate() {
+                let cell = ct_arc.cell(space_idx, p);
+                let prop_id = cell_table.property_name(p);
+                let how = if let Some(sh) = special_hows {
+                    if let Some(html) = sh.get_item(prop_id)? {
+                        SpaceHow::Custom(html.extract()?)
+                    } else if cell.flags & cells::ASSERTED != 0 {
+                        key_buf.clear();
+                        key_buf.push_str(&id);
+                        key_buf.push('/');
+                        key_buf.push_str(prop_id);
+                        let lean_href: Option<String> = value_lean_hrefs
+                            .get_item(&key_buf)?
+                            .map(|v| v.extract())
+                            .transpose()?;
+                        SpaceHow::Direct { lean_href }
+                    } else {
+                        SpaceHow::None
+                    }
+                } else if cell.flags & cells::ASSERTED != 0 {
+                    key_buf.clear();
+                    key_buf.push_str(&id);
+                    key_buf.push('/');
+                    key_buf.push_str(prop_id);
+                    let lean_href: Option<String> = value_lean_hrefs
+                        .get_item(&key_buf)?
+                        .map(|v| v.extract())
+                        .transpose()?;
+                    SpaceHow::Direct { lean_href }
+                } else {
+                    SpaceHow::None
+                };
+
+                let value_body = if let Some(v_obj) = sp_values_dict.get_item(prop_id)? {
+                    let v_path: String = v_obj.getattr(path_attr)?.str()?.extract()?;
+                    let (v_body_name, v_base_rel) = rel_paths(&v_path, "spaces");
+                    let v_body: String = v_obj.getattr(body_attr)?.extract()?;
+                    let refs_html: String = match value_refs {
+                        Some(vr) => match vr.get_item(prop_id)? {
+                            Some(s) => s.extract()?,
+                            None => String::new(),
+                        },
+                        None => String::new(),
+                    };
+                    Some(SpaceValueBody {
+                        body: v_body,
+                        path: v_path,
+                        body_name: v_body_name,
+                        base_rel: v_base_rel,
+                        refs_html,
+                    })
+                } else {
+                    None
+                };
+
+                if !matches!(how, SpaceHow::None) {
+                    how_places.push(place as u32);
+                }
+                if !matches!(how, SpaceHow::None) || value_body.is_some() {
+                    own.push(SpaceOwnEntry {
+                        place: place as u32,
+                        how,
+                        value_body,
+                    });
+                }
+            }
+            warm_specs.push((space_idx, how_places));
+
+            // Uses
+            let uses: Option<SpaceUses> = {
+                let u_obj = meta.get_item(11)?;
+                if u_obj.is_none() {
+                    None
+                } else {
+                    let (slices, built, ex_raw): (
+                        Vec<String>,
+                        Vec<String>,
+                        Vec<(String, usize, String, String, Vec<u32>)>,
+                    ) = u_obj.extract()?;
+                    let mut examples = Vec::with_capacity(ex_raw.len());
+                    for (part_html, cnt, slice_html, study_id, ex_ids) in ex_raw {
+                        let study_idx = example_table
+                            .as_ref()
+                            .and_then(|et| et.study_idx(&study_id))
+                            .ok_or_else(|| {
+                                PyValueError::new_err(format!("study {study_id} not in ExampleTable"))
+                            })?;
+                        examples.push(SpaceUseExample {
+                            part_html,
+                            count: cnt,
+                            slice_html,
+                            study_idx,
+                            examples: ex_ids,
+                        });
+                    }
+                    Some(SpaceUses {
+                        slices,
+                        built,
+                        examples,
+                    })
+                }
+            };
+
+            let similar_html: Vec<String> = meta.get_item(12)?.extract()?;
+            let references_html: Vec<String> = meta.get_item(13)?.extract()?;
+            let has_facts = !ct_arc.listed[space_idx as usize].is_empty();
+
+            records.push(SpaceRecord {
+                id,
+                page_path,
+                space_idx,
+                title_text,
+                name_html,
+                aliases_html,
+                construction_html,
+                requirements,
+                see_lean_html,
+                body: sp_body,
+                path: sp_path,
+                body_name: sp_body_name,
+                base_rel: sp_base_rel,
+                cardinals,
+                has_facts,
+                chars_html,
+                results,
+                own,
+                uses,
+                similar_html,
+                references_html,
+            });
+        }
+
+        let ct_root = cell_table.warm_spaces_root(py, "../", &warm_specs)?;
+        let valid_tex: FxHashSet<String> = parsed_head.valid_tex.into_iter().collect();
+
+        let site = SpaceSite {
+            site_title,
+            drafts,
+            site_json: parsed_head.site,
+            mathjax: tbe_site::engine::MathJax {
+                config_script: parsed_head.mathjax.config_script,
+                src: parsed_head.mathjax.src,
+                vendored: parsed_head.mathjax.vendored,
+                sri: parsed_head.mathjax.sri,
+            },
+            legend_html: parsed_head.legend_html,
+            default_cardinal_tail: parsed_head.default_cardinal_tail,
+            cardinal_rows,
+            axioms: parsed_head.axioms,
+            content_url,
+            valid_tex,
+            cell_table: ct_arc,
+            cell_root: ct_root,
+            example_table: et_arc,
+            example_root: et_root,
+            spaces: records,
+        };
+
+        Ok(PySpacePages {
+            site: Mutex::new(Some(site)),
+        })
+    }
+
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[allow(clippy::too_many_arguments)]
+    fn render(
+        &self,
+        py: Python<'_>,
+        templates: PathBuf,
+        out: PathBuf,
+        resources: bool,
+        host: Py<PyAny>,
+        site_error: Bound<'_, PyAny>,
+        check_scan: bool,
+        compact_links: u8,
+    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the space pages were rendered already")
         })?;
         let host = PyHost {
             obj: host,

@@ -132,7 +132,12 @@ impl PyCellTable {
 
     /// The reason of the derived value of `cell`, inside a sentence and with a capital, made
     /// here of the builder's words (`tbe_site::reasons`); `None` where the builder words it.
-    fn native_reason(&self, host: &Bound<'_, PyAny>, cell: u32) -> PyResult<Option<(String, String)>> {
+    fn native_reason_locked(
+        &self,
+        host: &Bound<'_, PyAny>,
+        cell: u32,
+        lexicon: &mut Lexicon,
+    ) -> PyResult<Option<(String, String)>> {
         let Some(held) = self.reasons.get() else {
             return Ok(None);
         };
@@ -142,7 +147,6 @@ impl PyCellTable {
         let py = host.py();
         let (space, _) = self.table.cell_of(cell);
         let theorem = self.table.cells[cell as usize].theorem;
-        let mut lexicon = self.lexicon.lock().unwrap();
         if !lexicon.theorems.contains_key(&theorem) {
             let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
             lexicon.theorems.insert(theorem, text(&name)?.to_owned());
@@ -181,16 +185,24 @@ impl PyCellTable {
         Ok(Some((plain, capital)))
     }
 
+    fn native_reason(&self, host: &Bound<'_, PyAny>, cell: u32) -> PyResult<Option<(String, String)>> {
+        let mut lexicon = self.lexicon.lock().unwrap();
+        self.native_reason_locked(host, cell, &mut lexicon)
+    }
+
     /// Supply all items in `missing` for `root` by querying `self.host`.
     fn supply_missing(&self, py: Python<'_>, missing: Vec<Missing>, root: &str) -> PyResult<()> {
         if missing.is_empty() {
             return Ok(());
         }
         let host = self.host.bind(py);
+        let supply_attr = intern!(py, "supply");
+        let reason_attr = intern!(py, "reason");
         let mut slots = Vec::new();
-        let mut reasons = Vec::new();
+        let mut reasons: Vec<(u32, cells::ReasonSupply)> = Vec::new();
         // (the reasons this call has asked for, by what names them for other spaces)
         let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+        let mut lexicon = self.lexicon.lock().unwrap();
         for m in missing {
             match m {
                 Missing::Slot(slot) => {
@@ -203,7 +215,7 @@ impl PyCellTable {
                         _ => (&self.properties[a], "", b != 0),
                     };
                     let s = host.call_method1(
-                        intern!(py, "supply"),
+                        supply_attr,
                         (slot.kind(), first, second, flag, root),
                     )?;
                     slots.push((slot, text(&s)?.to_owned()));
@@ -219,35 +231,31 @@ impl PyCellTable {
                     }
                     let key = self.table.reason_key(cell);
                     if let Some(key) = &key {
-                        if let Some(n) = self.table.known_reason(key) {
-                            reasons.push((cell, Ok(n)));
+                        if let Some(&k) = asked.get(key) {
+                            reasons.push((cell, cells::ReasonSupply::Alias(k)));
                             continue;
                         }
-                        if let Some(&k) = asked.get(key) {
-                            let (_, first): &(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>) = &reasons[k];
-                            let words = match first {
-                                Err((words, _)) => words.clone(),
-                                Ok(_) => unreachable!("a reason asked for in this call"),
-                            };
-                            reasons.push((cell, Err((words, None))));
+                        if let Some(n) = self.table.known_reason(key) {
+                            reasons.push((cell, cells::ReasonSupply::Known(n)));
                             continue;
                         }
                         asked.insert(key.clone(), reasons.len());
                     }
-                    let (plain, capital): (String, String) = match self.native_reason(host, cell)? {
+                    let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
                         Some(words) => words,
                         None => host
                             .call_method1(
-                                intern!(py, "reason"),
+                                reason_attr,
                                 (&self.spaces[s as usize], &self.properties[p as usize]),
                             )?
                             .extract()?,
                     };
-                    reasons.push((cell, Err(([plain, capital], key))));
+                    reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
                 }
             }
         }
-        self.table.supply(slots, reasons);
+        drop(lexicon);
+        self.table.supply_with_aliases(slots, reasons);
         Ok(())
     }
 
@@ -265,6 +273,38 @@ impl PyCellTable {
         self.table.clone()
     }
 
+    pub(crate) fn space_idx(&self, space: &str) -> Option<u32> {
+        self.space_index.get(space).copied()
+    }
+
+    pub(crate) fn property_name(&self, p: u32) -> &str {
+        &self.properties[p as usize]
+    }
+
+    pub(crate) fn warm_spaces_root(
+        &self,
+        py: Python<'_>,
+        root: &str,
+        space_specs: &[(u32, Vec<u32>)],
+    ) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let mut specs = Vec::with_capacity(space_specs.len() * 3);
+        for (s, how_places) in space_specs {
+            specs.push(Spec::Rows { space: *s });
+            if !self.table.listed[*s as usize].is_empty() {
+                specs.push(Spec::Facts { space: *s });
+            }
+            let own: Vec<(u32, Option<String>, Option<String>)> = how_places
+                .iter()
+                .map(|&pl| (pl, Some(String::new()), None))
+                .collect();
+            specs.push(Spec::Proofs { space: *s, own });
+        }
+        let missing = self.table.missing_batch(&specs, root_number);
+        self.supply_missing(py, missing, root)?;
+        Ok(root_number)
+    }
+
     pub(crate) fn derived_theorem_idx(&self, theorem: &str) -> Option<u32> {
         match self.theorem_index.get(theorem) {
             Some(&t) if !self.table.derived[t as usize].is_empty() => Some(t),
@@ -274,21 +314,11 @@ impl PyCellTable {
 
     pub(crate) fn warm_derived_root(&self, py: Python<'_>, root: &str) -> PyResult<u8> {
         let root_number = self.root(root)?;
-        let mut missing = Vec::new();
-        let mut seen = rustc_hash::FxHashSet::default();
-        for t in 0..self.table.derived.len() {
-            if !self.table.derived[t].is_empty() {
-                for m in self.table.missing(&Spec::Derived { theorem: t as u32 }, root_number) {
-                    if let Missing::Slot(slot) = m {
-                        if seen.insert(slot) {
-                            missing.push(Missing::Slot(slot));
-                        }
-                    } else {
-                        missing.push(m);
-                    }
-                }
-            }
-        }
+        let specs: Vec<Spec> = (0..self.table.derived.len())
+            .filter(|&t| !self.table.derived[t].is_empty())
+            .map(|t| Spec::Derived { theorem: t as u32 })
+            .collect();
+        let missing = self.table.missing_batch(&specs, root_number);
         self.supply_missing(py, missing, root)?;
         Ok(root_number)
     }
@@ -695,6 +725,24 @@ impl PyCellTable {
             .collect()
     }
 
+    /// Return `(space_id, property_id)` for every sectioned cell of `spaces` that has cases or
+    /// is independent (where `SpacePages` needs Python's `_how` HTML).
+    fn special_how_cells(&self, spaces: Vec<String>) -> Vec<(String, String)> {
+        let mut out = Vec::new();
+        for sid in spaces {
+            let Some(&s) = self.space_index.get(&sid) else {
+                continue;
+            };
+            for p in self.table.sections(s) {
+                let c = self.table.cell(s, p);
+                if c.flags & cells::CASES != 0 || c.value == cells::INDEPENDENT {
+                    out.push((sid.clone(), self.properties[p as usize].clone()));
+                }
+            }
+        }
+        out
+    }
+
     /// How many reasons the builder has been asked for, and how many slots (for measuring).
     fn asked(&self) -> (usize, usize) {
         let supplied = self.table.supplied.read().unwrap();
@@ -760,6 +808,10 @@ impl PyExampleTable {
 
     pub(crate) fn theorem_idx(&self, theorem: &str) -> Option<u32> {
         self.theorem_index.get(theorem).copied()
+    }
+
+    pub(crate) fn study_idx(&self, study: &str) -> Option<u32> {
+        self.study_index.get(study).copied()
     }
 
     pub(crate) fn warm_root(&self, py: Python<'_>, root: &str) -> PyResult<u8> {

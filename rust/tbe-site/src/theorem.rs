@@ -114,6 +114,8 @@ pub struct ThmRecord {
     pub page_path: String,
     pub kind: ThmKind,
     pub path: String,
+    /// Content-relative path (e.g. `"theorems/foo.md"`), recorded as source of excluded links.
+    pub body_name: String,
     /// Content-relative parent directory (almost always `"theorems"`).
     pub base_rel: String,
     pub name_raw: String,
@@ -585,7 +587,7 @@ fn is_abs_url(href: &str) -> bool {
     false
 }
 
-fn escape_attr_into(out: &mut String, s: &str) {
+pub(crate) fn escape_attr_into(out: &mut String, s: &str) {
     for ch in s.chars() {
         match ch {
             '&' => out.push_str("&amp;"),
@@ -616,6 +618,119 @@ fn plain_title_fast(name: &str) -> String {
         }
     }
     out
+}
+
+/// Shared content Markdown body renderer for `TheoremSite` and `SpaceSite`.
+///
+/// Renders `body` with `tbe_kernels::md::convert_links(..., shift)`, resolves relative links via
+/// `content_url`, lints & restores math spans, and falls back to `host.content_body` for anything
+/// outside the native subset. Excluded links record `(body_name, rel)` matching `Site.body`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn render_content_body(
+    body: &str,
+    path: &str,
+    body_name: &str,
+    base_rel: &str,
+    root: &str,
+    shift: usize,
+    content_url: &FxHashMap<String, Option<String>>,
+    valid_tex: &FxHashSet<String>,
+    host: &dyn Host,
+) -> Result<(String, Vec<(String, String)>), RenderError> {
+    if body.trim().is_empty() {
+        return Ok((String::new(), Vec::new()));
+    }
+    let (stripped, spans) = if body.contains('$') {
+        extract_math(body, path)?
+    } else {
+        (body.to_string(), Vec::new())
+    };
+    let Some(mut html) = tbe_kernels::md::convert_links(&stripped, shift) else {
+        return host
+            .content_body(body, path, root, shift)
+            .map_err(RenderError::Host);
+    };
+    let mut excluded: Vec<(String, String)> = Vec::new();
+    if html.contains(LINK_OPEN) {
+        let mut out = String::with_capacity(html.len() + 64);
+        let mut rest = html.as_str();
+        let mut fallback = false;
+        while let Some(at) = rest.find(LINK_OPEN) {
+            out.push_str(&rest[..at]);
+            let link = &rest[at + 1..];
+            let (Some(sep), Some(end)) = (link.find(LINK_SEP), link.find(LINK_OPEN)) else {
+                fallback = true;
+                break;
+            };
+            if sep == 0 || end < sep || !link[end + 1..].starts_with(LINK_SEP) {
+                fallback = true;
+                break;
+            }
+            let (target, inner) = (&link[..sep], &link[sep + 1..end]);
+            if is_abs_url(target) {
+                out.push_str("<a href=\"");
+                escape_attr_into(&mut out, target);
+                out.push_str("\">");
+                out.push_str(inner);
+                out.push_str("</a>");
+            } else if let Some(rel) = posix_normpath_rel(base_rel, target) {
+                match content_url.get(&rel) {
+                    Some(Some(page)) => {
+                        out.push_str("<a href=\"");
+                        escape_attr_into(&mut out, root);
+                        escape_attr_into(&mut out, page);
+                        out.push_str("\">");
+                        out.push_str(inner);
+                        out.push_str("</a>");
+                    }
+                    Some(None) => {
+                        let pair = (body_name.to_string(), rel);
+                        if !excluded.contains(&pair) {
+                            excluded.push(pair);
+                        }
+                        out.push_str("<span class=\"excluded-ref\">");
+                        out.push_str(inner);
+                        out.push_str("</span>");
+                    }
+                    None => {
+                        fallback = true;
+                        break;
+                    }
+                }
+            } else {
+                fallback = true;
+                break;
+            }
+            rest = &link[end + 2..];
+        }
+        if fallback {
+            return host
+                .content_body(body, path, root, shift)
+                .map_err(RenderError::Host);
+        }
+        out.push_str(rest);
+        html = out;
+    }
+    if spans.is_empty() && !html.contains("@@TBXMATH") {
+        return Ok((html, excluded));
+    }
+    if !plain_tokens(&html, spans.len()) {
+        return host
+            .content_body(body, path, root, shift)
+            .map_err(RenderError::Host);
+    }
+    let mut lint_fn = |latex: &str| -> Result<(), RenderError> {
+        if valid_tex.contains(latex) || tbe_kernels::texlint::plain_tex(latex) {
+            return Ok(());
+        }
+        host.lint_tex(latex, path).map_err(RenderError::Host)
+    };
+    match restore_math_with(&html, &spans, path, &mut lint_fn) {
+        Ok(out) => Ok((out, excluded)),
+        Err(_) => host
+            .content_body(body, path, root, shift)
+            .map_err(RenderError::Host),
+    }
 }
 
 impl TheoremSite {
@@ -754,97 +869,17 @@ impl TheoremSite {
         root: &str,
         host: &dyn Host,
     ) -> Result<(String, Vec<(String, String)>), RenderError> {
-        let (stripped, spans) = if t.body.contains('$') {
-            extract_math(&t.body, &t.path)?
-        } else {
-            (t.body.clone(), Vec::new())
-        };
-        let Some(mut html) = tbe_kernels::md::convert_links(&stripped, 0) else {
-            return host
-                .content_body(&t.body, &t.path, root)
-                .map_err(RenderError::Host);
-        };
-        let mut excluded: Vec<(String, String)> = Vec::new();
-        if html.contains(LINK_OPEN) {
-            let mut out = String::with_capacity(html.len() + 64);
-            let mut rest = html.as_str();
-            let mut fallback = false;
-            while let Some(at) = rest.find(LINK_OPEN) {
-                out.push_str(&rest[..at]);
-                let link = &rest[at + 1..];
-                let (Some(sep), Some(end)) = (link.find(LINK_SEP), link.find(LINK_OPEN)) else {
-                    fallback = true;
-                    break;
-                };
-                if sep == 0 || end < sep || !link[end + 1..].starts_with(LINK_SEP) {
-                    fallback = true;
-                    break;
-                }
-                let (target, inner) = (&link[..sep], &link[sep + 1..end]);
-                if is_abs_url(target) {
-                    out.push_str("<a href=\"");
-                    escape_attr_into(&mut out, target);
-                    out.push_str("\">");
-                    out.push_str(inner);
-                    out.push_str("</a>");
-                } else if let Some(rel) = posix_normpath_rel(&t.base_rel, target) {
-                    match self.content_url.get(&rel) {
-                        Some(Some(page)) => {
-                            out.push_str("<a href=\"");
-                            escape_attr_into(&mut out, root);
-                            escape_attr_into(&mut out, page);
-                            out.push_str("\">");
-                            out.push_str(inner);
-                            out.push_str("</a>");
-                        }
-                        Some(None) => {
-                            let pair = (t.path.clone(), rel);
-                            if !excluded.contains(&pair) {
-                                excluded.push(pair);
-                            }
-                            out.push_str("<span class=\"excluded-ref\">");
-                            out.push_str(inner);
-                            out.push_str("</span>");
-                        }
-                        None => {
-                            fallback = true;
-                            break;
-                        }
-                    }
-                } else {
-                    fallback = true;
-                    break;
-                }
-                rest = &link[end + 2..];
-            }
-            if fallback {
-                return host
-                    .content_body(&t.body, &t.path, root)
-                    .map_err(RenderError::Host);
-            }
-            out.push_str(rest);
-            html = out;
-        }
-        if spans.is_empty() && !html.contains("@@TBXMATH") {
-            return Ok((html, excluded));
-        }
-        if !plain_tokens(&html, spans.len()) {
-            return host
-                .content_body(&t.body, &t.path, root)
-                .map_err(RenderError::Host);
-        }
-        let mut lint_fn = |latex: &str| -> Result<(), RenderError> {
-            if self.valid_tex.contains(latex) || tbe_kernels::texlint::plain_tex(latex) {
-                return Ok(());
-            }
-            host.lint_tex(latex, &t.path).map_err(RenderError::Host)
-        };
-        match restore_math_with(&html, &spans, &t.path, &mut lint_fn) {
-            Ok(out) => Ok((out, excluded)),
-            Err(_) => host
-                .content_body(&t.body, &t.path, root)
-                .map_err(RenderError::Host),
-        }
+        render_content_body(
+            &t.body,
+            &t.path,
+            &t.body_name,
+            &t.base_rel,
+            root,
+            0,
+            &self.content_url,
+            &self.valid_tex,
+            host,
+        )
     }
 
     fn render_one(

@@ -205,6 +205,8 @@ NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
 NATIVE_CATALOGUE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "CataloguePages")
 #: render theorem pages natively in Rust (`tbe_site::theorem`)
 NATIVE_THEOREM_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "TheoremPages")
+#: render standalone space pages natively in Rust (`tbe_site::space`)
+NATIVE_SPACE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "SpacePages")
 #: whether the Rust renderer also renders the templates that read the builder itself, asking it
 #: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
 #: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
@@ -2009,7 +2011,7 @@ class Site:
 
     # ----- citations: which shown prose links to which record
 
-    def _citing_places(self) -> Iterable[tuple[Callable[[], Citation], str, Path, tuple[str, str] | None]]:
+    def _citing_places(self, only: dict[tuple[int, int], Any] | None = None) -> Iterable[tuple[Callable[[], Citation], str, Path, tuple[str, str] | None]]:
         """Every body this build shows, as (a function that makes the place, its text, its file,
         the record it belongs to when that record can be cited): space pages (the description, each
         result, each proof shown), theorem pages, then the other pages; each group in the order the
@@ -2019,12 +2021,14 @@ class Site:
         for sid in self.space_order:
             sp = c.spaces[sid]
             sname = None
-            if "](" in sp.body or "]:" in sp.body:
+            if (only is None or (id(sp.body), id(sp.path)) in only) and ("](" in sp.body or "]:" in sp.body):
                 sname = self.name("space", sid)
                 yield ((lambda sid=sid, sname=sname: Citation(
                             "space", self.href("space", sid), sname, sid, Markup("the description of the space"))),
                        sp.body, sp.path, None)
             for r in sp.results.values():
+                if only is not None and (id(r.body), id(r.path)) not in only:
+                    continue
                 if "](" not in r.body and "]:" not in r.body:
                     continue
                 if sname is None:
@@ -2036,7 +2040,10 @@ class Site:
 
                 yield result_place, r.body, r.path, ("result", r.key)
             if sp.values:
-                val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
+                if only is not None:
+                    val_links = {p: v for p, v in sp.values.items() if (id(v.body), id(v.path)) in only}
+                else:
+                    val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
                 if val_links:
                     if prop_rank is None:
                         prop_rank = {p: i for i, p in enumerate(self.property_order)}
@@ -2087,12 +2094,14 @@ class Site:
         for fid in self.family_order:
             f = c.families[fid]
             fname = None
-            if "](" in f.body or "]:" in f.body:
+            if (only is None or (id(f.body), id(f.path)) in only) and ("](" in f.body or "]:" in f.body):
                 fname = self.name("family", fid)
                 yield ((lambda fid=fid, fname=fname: Citation(
                             "space", self.href("family", fid), fname, fid, Markup("the description of the family"))),
                        f.body, f.path, None)
             for r in f.results.values():
+                if only is not None and (id(r.body), id(r.path)) not in only:
+                    continue
                 if "](" not in r.body and "]:" not in r.body:
                     continue
                 if fname is None:
@@ -2104,6 +2113,8 @@ class Site:
 
                 yield family_result_place, r.body, r.path, ("result", r.key)
             for v in f.values.values():
+                if only is not None and (id(v.body), id(v.path)) not in only:
+                    continue
                 if "](" not in v.body and "]:" not in v.body:
                     continue
                 if fname is None:
@@ -2116,7 +2127,7 @@ class Site:
 
                 yield family_value_place, v.body, v.path, None
         for t in self.sorted_theorems():
-            if "](" in t.body or "]:" in t.body:
+            if (only is None or (id(t.body), id(t.path)) in only) and ("](" in t.body or "]:" in t.body):
                 yield ((lambda t=t: Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id))),
                        t.body, t.path, ("theorem", t.id))
         others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
@@ -2126,7 +2137,7 @@ class Site:
                   + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)]
                   + [("glossary", "Concept", g, c.glossary[g]) for g in sorted(c.glossary)])
         for kind, word, rid, rec in others:
-            if "](" in rec.body or "]:" in rec.body:
+            if (only is None or (id(rec.body), id(rec.path)) in only) and ("](" in rec.body or "]:" in rec.body):
                 yield ((lambda kind=kind, word=word, rid=rid: Citation(
                             "other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid)))),
                        rec.body, rec.path, (kind, rid))
@@ -2228,30 +2239,26 @@ class Site:
                 )
             if mode == "keys":
                 # Only bodies with non-empty citation keys or fallback (None) are present in found;
-                # all other bodies in `bodies` are known to have zero citation keys.
-                known_bodies = {(id(text), id(path)) for text, path in bodies}
+                # every body in `_citing_places()` is a subset of `bodies`, so bodies absent from
+                # `keys_by_obj` are known to have zero citation keys.
                 keys_by_obj: dict[tuple[int, int], list[tuple[str, str]] | None] = {}
                 for idx, val in found:
                     text_i, path_i = bodies[idx]
                     keys_by_obj[(id(text_i), id(path_i))] = val
                 fallback_links = self.renderer.content_links
-                for make, text, path, own in self._citing_places():
-                    oid = (id(text), id(path))
-                    if oid in keys_by_obj:
-                        keys = keys_by_obj[oid]
-                        if keys is not None:
-                            place = None
-                            for key in keys:
-                                if key == own:
-                                    continue
-                                if place is None:
-                                    place = make()
-                                seen = listed.setdefault(key, set())
-                                if place not in seen:
-                                    seen.add(place)
-                                    self._citations.setdefault(key, []).append(place)
-                            continue
-                    elif oid in known_bodies:
+                for make, text, path, own in self._citing_places(only=keys_by_obj):
+                    keys = keys_by_obj[(id(text), id(path))]
+                    if keys is not None:
+                        place = None
+                        for key in keys:
+                            if key == own:
+                                continue
+                            if place is None:
+                                place = make()
+                            seen = listed.setdefault(key, set())
+                            if place not in seen:
+                                seen.add(place)
+                                self._citations.setdefault(key, []).append(place)
                         continue
                     place = None
                     for rel in fallback_links(text, path):
@@ -7283,11 +7290,21 @@ class Site:
             and len(self.c.theorems) >= 64
         )
 
+    def _use_native_spaces(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_SPACE_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and sum(1 for sp in self.c.spaces.values() if sp.family is None) >= 64
+        )
+
     def _has_native_pages(self) -> bool:
         return (
             self.__dict__.get("_native_lean_proofs") is not None
             or self._use_native_catalogue()
             or self._use_native_theorems()
+            or self._use_native_spaces()
         )
 
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
@@ -7300,6 +7317,8 @@ class Site:
             skip.add("catalogue_problem.html")
         if self._use_native_theorems():
             skip.add("theorem.html")
+        if self._use_native_spaces():
+            skip.add("space.html")
         if skip:
             specs = [s for s in specs if s[1] not in skip]
         return specs
@@ -7326,7 +7345,8 @@ class Site:
         include_lean = self.__dict__.get("_native_lean_proofs") is not None
         include_catalogue = self._use_native_catalogue()
         include_theorems = self._use_native_theorems()
-        if not include_lean and not include_catalogue and not include_theorems:
+        include_spaces = self._use_native_spaces()
+        if not include_lean and not include_catalogue and not include_theorems and not include_spaces:
             return lambda: None
         rendered = native.start_native_pages(
             self,
@@ -7335,6 +7355,7 @@ class Site:
             include_lean=include_lean,
             include_catalogue=include_catalogue,
             include_theorems=include_theorems,
+            include_spaces=include_spaces,
         )
 
         def finish() -> None:

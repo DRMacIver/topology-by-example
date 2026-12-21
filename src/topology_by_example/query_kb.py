@@ -910,6 +910,9 @@ class _LazyDeclModules:
         return self._ensure()[name]
 
 
+_NATIVE_RESOLVE_MEMO: dict[int, tuple[Any, dict[str, list[str]], dict[tuple[str, tuple[str, ...]], list[str]]]] = {}
+
+
 def _make_mod_resolver():
     """``(resolve, decl_to_mods)``: the function giving the modules a Lean expression needs, and
     the modules of each declaration (asked by ``get``).
@@ -919,6 +922,7 @@ def _make_mod_resolver():
     leaves to Python (a letter of another script directly before a name), the tables of
     ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
     state: list[Any] = []
+    fast_plain: list[dict[str, list[str]]] = []
 
     def _init():
         if state:
@@ -932,11 +936,32 @@ def _make_mod_resolver():
         else:
             reference: list[Any] = []
             native = index.resolve
-            memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+            idx_key = id(index)
+            held = _NATIVE_RESOLVE_MEMO.get(idx_key)
+            if held is not None and held[0] is index:
+                plain_memo, extra_memo = held[1], held[2]
+            else:
+                if len(_NATIVE_RESOLVE_MEMO) >= 16:
+                    _NATIVE_RESOLVE_MEMO.clear()
+                plain_memo, extra_memo = {}, {}
+                _NATIVE_RESOLVE_MEMO[idx_key] = (index, plain_memo, extra_memo)
+            fast_plain.append(plain_memo)
 
             def _resolve_native(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+                if not extra:
+                    hit = plain_memo.get(text)
+                    if hit is not None:
+                        return hit
+                    found = native(text, ())
+                    if found is None:
+                        if not reference:
+                            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                            reference.append(_python_mod_resolver(decl_to_mods, space_ext))
+                        found = reference[0](text, ())
+                    plain_memo[text] = found
+                    return found
                 key = (text, extra)
-                hit = memo.get(key)
+                hit = extra_memo.get(key)
                 if hit is not None:
                     return hit
                 found = native(text, extra)
@@ -945,7 +970,7 @@ def _make_mod_resolver():
                         decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
                         reference.append(_python_mod_resolver(decl_to_mods, space_ext))
                     found = reference[0](text, extra)
-                memo[key] = found
+                extra_memo[key] = found
                 return found
 
             pair = (_resolve_native, _DeclModules(index))
@@ -955,6 +980,10 @@ def _make_mod_resolver():
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
         if not text and not extra:
             return []
+        if not extra and fast_plain:
+            hit = fast_plain[0].get(text)
+            if hit is not None:
+                return hit
         return _init()[0](text, extra)
 
     return resolve, _LazyDeclModules(_init)

@@ -96,11 +96,11 @@ class _Host:
     def unescape_attr(s: str) -> str:
         return _UNESCAPE_ATTR(s)
 
-    def content_body(self, text: str, path: str, root: str) -> tuple[str, list[tuple[str, str]]]:
+    def content_body(self, text: str, path: str, root: str, shift: int = 0) -> tuple[str, list[tuple[str, str]]]:
         with HOST_LOCK:
             ex = self.site.exclusions.links
             before = len(ex)
-            html = str(self.site.body(text, Path(path), root))
+            html = str(self.site.body(text, Path(path), root, shift=shift))
             added = list(ex[before:])
             if len(ex) > before:
                 del ex[before:]
@@ -523,9 +523,276 @@ def theorem_pages(site: Site) -> Any:
     )
 
 
+def space_pages(site: Site) -> Any:
+    """Prepare the native Rust renderer for all standalone space pages (``_query.SpacePages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import KIND_DIRS, KIND_INDEX_PAGES, _is_url, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    standalone = [sp for sp in c.spaces.values() if sp.family is None]
+    standalone_ids = [sp.id for sp in standalone]
+
+    cells = views.cell_table(site)
+    examples = views.example_table(site)
+    assert cells is not None, "SpacePages requires native CellTable"
+
+    general = views.macros(site, "_macros.html", root)
+    legend_html = str(views._legend(site, general, False, 2, root))
+
+    axiom_keys = set(c.axioms)
+    for sp in standalone:
+        axiom_keys.update(site.space_requirements(sp.id))
+        for r in sp.results.values():
+            axiom_keys.update(r.axioms)
+    axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
+
+    content_url: dict[str, str | None] = {
+        f"{KIND_DIRS[k]}/index.md": page for k, page in KIND_INDEX_PAGES.items()
+    }
+    for kind, table_name in (
+        ("property", "properties"),
+        ("operator", "operators"),
+        ("axiom", "axioms"),
+        ("slice", "slices"),
+        ("problem", "open_problems"),
+        ("glossary", "glossary"),
+    ):
+        kdir = KIND_DIRS[kind]
+        listed = getattr(c, table_name)
+        for rid in listed:
+            content_url[f"{kdir}/{rid}.md"] = site.href(kind, rid)
+        for rid in getattr(site.all, table_name):
+            if rid not in listed:
+                content_url[f"{kdir}/{rid}.md"] = None
+    for tid in c.theorems:
+        content_url[f"theorems/{tid}.md"] = f"theorems/{tid}.html"
+    for tid in site.all.theorems:
+        if tid not in c.theorems:
+            content_url[f"theorems/{tid}.md"] = None
+    for fid, f in c.families.items():
+        content_url[f"families/{fid}/index.md"] = site.href("family", fid)
+        for vid in f.values:
+            content_url[f"families/{fid}/values/{vid}.md"] = site.href("family", fid, site.family_value_anchor(vid))
+        for rid in f.results:
+            content_url[f"families/{fid}/results/{rid}.md"] = site.href("family", fid, site.result_anchor(rid))
+    for sid, sp in c.spaces.items():
+        if sp.family is not None:
+            content_url[f"spaces/{sid}/index.md"] = site.href("space", sid)
+            for pid in sp.values:
+                content_url[f"spaces/{sid}/{pid}.md"] = site.href("space", sid, f"p-{pid}")
+            for rid in sp.results:
+                content_url[f"spaces/{sid}/results/{rid}.md"] = site.href("space", sid, site.result_anchor(rid))
+    for sid in site.all.spaces:
+        if sid not in c.spaces:
+            content_url[f"spaces/{sid}/index.md"] = None
+
+    # Pre-build deduplicated cardinal rows & tails
+    ct = site.cardinals
+    cardinal_rows: list[str] = []
+    cardinal_row_map: dict[Any, int] = {}
+    default_cardinal_tail = ""
+    if ct is not None:
+        card_macros = None
+        for sp in standalone:
+            sid = sp.id
+            if not (ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)):
+                default_cardinal_tail = str(
+                    views._held(
+                        site,
+                        ("cardinal-tail", root),
+                        lambda sid=sid: views.macros(site, "_cardinal_macros.html", root).values_tail(sid, False, "", None),
+                    )
+                )
+                break
+
+    # Precompute special _how HTML only for the ~145 independent/case cells
+    special_by_space: dict[str, dict[str, str]] = {}
+    cell_map = site.cell
+    for sid, pid in cells.special_how_cells(standalone_ids):
+        sp = c.spaces[sid]
+        sc = views._SpaceCells(site, sid, root)
+        how = sc._how(cell_map[(sid, pid)], sp.values.get(pid))
+        if how is not None:
+            special_by_space.setdefault(sid, {})[pid] = how
+
+    # Map "sid/pid" -> "../lean/...#..." for value Lean links
+    value_lean_hrefs = {
+        rid: root + page + (f"#{fragment(anchor)}" if anchor else "")
+        for (kind, rid), (page, anchor) in site.lean_links.items()
+        if kind == "value"
+    }
+
+    ex_holder = site.__dict__.get("_example_table")[1] if examples is not None else None
+    ex_places: dict[str, dict[int, int]] = {}
+
+    def _html_s(x: Any) -> str:
+        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+
+    link, inline, draft = site.link, site.renderer.inline, site.draft_html
+    space_meta: list[tuple[Any, ...]] = []
+    for sp in standalone:
+        sid = sp.id
+        title_text = site.plain("space", sid)
+        name_html = _html_s(site.name("space", sid))
+        aliases_html = [_html_s(inline(x, sid)) for x in site.shown_aliases(sp.name, sp.aliases)] if sp.aliases else []
+        construction_html = (
+            _html_s(site.construction_html(sp.operator, sp.args, root, initial=True))
+            if sp.operator
+            else None
+        )
+        requirements = list(site.space_requirements(sid))
+        sl_href = site.lean_href("space", sid, root)
+        see_lean_html = str(site.see_lean("space", sid, root)) if sl_href else None
+
+        card_tuple: tuple[bool, list[int], str | None] | None = None
+        if ct is not None:
+            raw = ct.unfloored.get(sid)
+            t1 = (sid, "t1") in ct.used
+            rids: list[int] = []
+            for k, value in ct.profiles[sid].values.items():
+                key = (
+                    k,
+                    value,
+                    raw is not None,
+                    raw.values[k] if raw else None,
+                    (sid, k) in ct.ch,
+                    (sid, k) in ct.witness,
+                    bool(value.domain) and t1,
+                )
+                idx = cardinal_row_map.get(key)
+                if idx is None:
+                    idx = len(cardinal_rows)
+                    cardinal_row_map[key] = idx
+                    if views.CARDINAL_ROWS:
+                        cardinal_rows.append(views._cardinal_row(site, sid, "", k, value, raw, root))
+                    else:
+                        if card_macros is None:
+                            card_macros = views.macros(site, "_cardinal_macros.html", root)
+                        cardinal_rows.append(str(card_macros.value_row(sid, "", k, value, raw)))
+                rids.append(idx)
+            if views.CARDINAL_ROWS and not (
+                ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)
+            ):
+                tail_override = None
+            else:
+                if card_macros is None:
+                    card_macros = views.macros(site, "_cardinal_macros.html", root)
+                tail_override = str(card_macros.values_tail(sid, False, "", raw))
+            card_tuple = (bool(raw), rids, tail_override)
+
+        chars_html = [
+            f'{sentence} ({link("theorem", tid, root, text="theorem")}'
+            + (f'; {site.see_lean("theorem", tid, root)}' if site.lean_href("theorem", tid, root) else "")
+            + ")"
+            for tid, sentence in site.characterisations_of(sid, root)
+        ]
+
+        results_meta: list[tuple[Any, ...]] = []
+        if sp.results:
+            for r in sp.results.values():
+                r_sl = str(site.see_lean("result", r.key, root)) if site.lean_href("result", r.key, root) else None
+                results_meta.append((
+                    site.result_anchor(r.id),
+                    _html_s(site.result_name(r)),
+                    _html_s(draft(r.status)),
+                    list(r.axioms),
+                    r_sl,
+                    str(general.used_in(site.citations("result", r.key), sid)),
+                    views._proof_references(site, r, root),
+                ))
+
+        value_refs: dict[str, str] | None = None
+        for pid, v in sp.values.items():
+            if v.references or getattr(v, "sources", ()) or getattr(v, "cross_ids", None):
+                pr = views._proof_references(site, v, root)
+                if pr:
+                    if value_refs is None:
+                        value_refs = {}
+                    value_refs[pid] = pr
+
+        uses = site.space_uses(sid)
+        uses_tuple: tuple[list[str], list[str], list[tuple[str, int, str, str, list[int]]]] | None = None
+        if uses["slices"] or uses["built"] or uses["examples"]:
+            u_slices = [_html_s(link("slice", s, root)) for s in uses["slices"]]
+            u_built = [_html_s(link("space", b, root)) for b in uses["built"]]
+            u_examples: list[tuple[str, int, str, str, list[int]]] = []
+            for x, os_list in uses["examples"]:
+                place = ex_places.get(x)
+                if place is None:
+                    place = ex_places[x] = ex_holder.place(x)
+                u_examples.append((
+                    _html_s(site.combine_words(x)["part"]),
+                    len(os_list),
+                    _html_s(link("slice", x, root)),
+                    x,
+                    [place[id(o)] for o in os_list],
+                ))
+            uses_tuple = (u_slices, u_built, u_examples)
+
+        similar_html = [
+            f'{link("space", o, root)}: {site.difference_html(diff, root)}'
+            for o, diff in site.similar_spaces(sid)
+        ]
+        if sp.references or getattr(sp, "sources", ()) or getattr(sp, "cross_ids", None):
+            references_html = [str(site.reference_html(r, root)) for r in site.references(sp)]
+        else:
+            references_html = []
+
+        space_meta.append((
+            title_text,
+            name_html,
+            aliases_html,
+            construction_html,
+            requirements,
+            see_lean_html,
+            card_tuple,
+            chars_html,
+            results_meta,
+            special_by_space.get(sid),
+            value_refs,
+            uses_tuple,
+            similar_html,
+            references_html,
+        ))
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "legend_html": legend_html,
+        "default_cardinal_tail": default_cardinal_tail,
+        "axioms": axioms_map,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    return _query.SpacePages(
+        head,
+        standalone,
+        space_meta,
+        cardinal_rows,
+        value_lean_hrefs,
+        str(site.renderer.content_root),
+        cells,
+        examples,
+    )
+
+
 def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
-                       include_theorems: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
+                       include_theorems: bool = False,
+                       include_spaces: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
@@ -577,6 +844,12 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         with HOST_LOCK:
             thm_obj = theorem_pages(site)
         t = launch("theorem-pages", thm_obj, prev, has_excluded=True)
+        if serialize_pools:
+            prev = t
+    if include_spaces:
+        with HOST_LOCK:
+            sp_obj = space_pages(site)
+        t = launch("space-pages", sp_obj, prev, has_excluded=True)
         if serialize_pools:
             prev = t
 

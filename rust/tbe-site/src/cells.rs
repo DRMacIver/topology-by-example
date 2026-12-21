@@ -207,6 +207,13 @@ impl Supplied {
     }
 }
 
+/// What the builder supplies for a missing cell reason in [`Table::supply_with_aliases`].
+pub enum ReasonSupply {
+    Known(u32),
+    Alias(usize),
+    New([String; 2], Option<Box<[u32]>>),
+}
+
 /// What a page needs that the builder has not supplied.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Missing {
@@ -424,13 +431,32 @@ impl Table {
         self.supplied.read().unwrap().reasons.get(key).copied()
     }
 
-    /// Record what the builder supplied: slots; reasons of cells, each a known one (its number)
-    /// or its text (inside a sentence, and with a capital) and what names it for other spaces.
+    /// Record what the builder supplied: slots; reasons of cells, each a known one (its number),
+    /// a reference to an earlier entry in this same `reasons` slice (`Ok(Err(idx))`), or its text
+    /// (inside a sentence, and with a capital) and what names it for other spaces.
     pub fn supply(
         &self,
         slots: Vec<(Slot, String)>,
         reasons: Vec<(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>)>,
     ) {
+        self.supply_with_aliases(
+            slots,
+            reasons
+                .into_iter()
+                .map(|(c, r)| {
+                    (
+                        c,
+                        match r {
+                            Ok(n) => ReasonSupply::Known(n),
+                            Err((words, key)) => ReasonSupply::New(words, key),
+                        },
+                    )
+                })
+                .collect(),
+        );
+    }
+
+    pub fn supply_with_aliases(&self, slots: Vec<(Slot, String)>, reasons: Vec<(u32, ReasonSupply)>) {
         if slots.is_empty() && reasons.is_empty() {
             return;
         }
@@ -456,10 +482,12 @@ impl Table {
                 },
             );
         }
+        let mut assigned: Vec<u32> = Vec::with_capacity(reasons.len());
         for (cell, reason) in reasons {
             let n = match reason {
-                Ok(n) => n,
-                Err(([plain, capital], key)) => {
+                ReasonSupply::Known(n) => n,
+                ReasonSupply::Alias(idx) => assigned[idx],
+                ReasonSupply::New([plain, capital], key) => {
                     // (one text for every cell with these words)
                     let joined: Box<str> = format!("{plain}\u{0}{capital}").into();
                     let n = match supplied.how_numbers.get(&joined) {
@@ -488,6 +516,7 @@ impl Table {
                     n
                 }
             };
+            assigned.push(n);
             supplied.cell_how[cell as usize] = n + 1;
         }
     }
@@ -498,6 +527,17 @@ impl Table {
         let supplied = self.supplied.read().unwrap();
         let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
         self.emit(spec, root, &mut needs);
+        needs.missing
+    }
+
+    /// What every spec in `specs` needs, on a page with this root, deduplicated in one pass
+    /// under a single read lock.
+    pub fn missing_batch(&self, specs: &[Spec], root: u8) -> Vec<Missing> {
+        let supplied = self.supplied.read().unwrap();
+        let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
+        for spec in specs {
+            self.emit(spec, root, &mut needs);
+        }
         needs.missing
     }
 

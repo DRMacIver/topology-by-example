@@ -20,6 +20,7 @@ pub mod mathtext;
 pub mod notation;
 pub mod pages;
 pub mod reasons;
+pub mod space;
 pub mod theorem;
 
 /// What the native renderer asks of the Python builder. Every call may fail with the Python
@@ -56,6 +57,7 @@ pub trait Host: Send + Sync {
         _text: &str,
         _path: &str,
         _root: &str,
+        _shift: usize,
     ) -> Result<(String, Vec<(String, String)>), String> {
         Err("content_body not implemented on host".into())
     }
