@@ -29,7 +29,9 @@ namespace TopologyByExample.CWComplexes.CyclicChains
 /-- Sum the coefficients of a finitely supported integral chain. -/
 def augmentation (A : Type*) : (A →₀ ℤ) →ₗ[ℤ] ℤ := Finsupp.lsum ℤ fun _ ↦ LinearMap.id
 
-variable {G A B : Type*} [CommGroup G] [MulAction G A] {H K : Subgroup G} {g : G}
+section
+
+variable {G A B : Type*} [Group G] [MulAction G A] {H K : Subgroup G} {g : G}
 
 /-- Adjoin one independent generator to a subgroup. -/
 structure BasisStep (H K : Subgroup G) (g : G) : Prop where
@@ -125,6 +127,10 @@ theorem project_eq_zero_iff (π : A → B) (hs : Function.Surjective π)
     simp only [diff, LinearMap.sub_apply, LinearMap.id_apply, map_sub,
       project, translate, Finsupp.lmapDomain_apply, ← Finsupp.mapDomain_comp, he, sub_self]
   exact fun hx ↦ hl hx
+
+end
+
+variable {G A B : Type*} [CommGroup G] [MulAction G A] {H K : Subgroup G} {g : G}
 
 private theorem diff_zpow (z : ℤ) (x : A →₀ ℤ) :
     translate (g ^ z) x - x ∈ LinearMap.range (diff g) := by

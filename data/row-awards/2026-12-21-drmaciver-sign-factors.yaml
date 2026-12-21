@@ -1,0 +1,16 @@
+id: 2026-12-21-drmaciver-sign-factors
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1521-6d7a56a5e
+head_snapshot: 2026-12-21-1609-e9b8f7347
+delta_bits_mature: 0.11303519353990055
+points: 339
+commit: e9b8f7347
+pr: 1472
+notes: >-
+  The sign spaces, incidence fan, antipodal constructions and transfer theorems
+  from #1472 landed in #1474. The solution records, validation changes and
+  forcing notes in #1473 left the counting inputs unchanged.

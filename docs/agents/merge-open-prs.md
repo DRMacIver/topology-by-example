@@ -203,6 +203,9 @@ If any local or CI check fails, fix the issue, commit, and push so CI restarts p
 1. Monitor the unified PR's CI checks until every required check is green (use `schedule` timers or periodic
    checks rather than tight polling loops; if a check fails, investigate, push a fix, and keep monitoring).
    If cold Lean workers time out waiting for a wave, check whether sibling workers are still queued.
+   If several workers report HTTP 403 or 429 while listing artifacts, inspect the failed logs for
+   the first error and check for overlapping cold builds. Cancel redundant Checks on superseded
+   heads as in Section 5. A successful upload can precede a failed listing of the same artifact.
    Once runners are available, rerun the full Checks workflow for that commit. The workers calibrate
    and redistribute modules together, so retrying individual failed workers can mix assignments.
 2. Once all CI checks and local verification pass, merge the unified PR manually with `--merge` so commit

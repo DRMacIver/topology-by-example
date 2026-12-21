@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from collections.abc import Collection
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import heapq
@@ -2541,12 +2542,10 @@ def _github_api_json(
                 etag = resp.headers.get("ETag")
                 if etag_cache is not None and etag:
                     etag_cache[url] = (etag, data)
-                rem_hdr = resp.headers.get("X-RateLimit-Remaining")
-                remaining = int(rem_hdr) if rem_hdr and rem_hdr.isdigit() else None
-                return data, remaining
+                return data, _remaining_requests(resp.headers)
         except urllib.error.HTTPError as exc:
             if exc.code == 304 and etag_cache is not None and url in etag_cache:
-                return etag_cache[url][1], None
+                return etag_cache[url][1], _remaining_requests(exc.headers)
             last_err = exc
             if exc.code in (403, 429) and attempt + 1 < retries:
                 wait_s = min(60.0, 5.0 * (2**attempt))
@@ -2574,11 +2573,44 @@ def _github_api_json(
     raise RuntimeError(f"GitHub API GET failed for {url}: {last_err}")
 
 
+def _remaining_requests(headers) -> int | None:
+    value = headers.get("X-RateLimit-Remaining") if headers else None
+    return int(value) if value and value.isdigit() else None
+
+
+class _ArtifactPoll:
+    """Back off together when the shared Actions quota is low or a wave stalls."""
+
+    def __init__(self, interval: float):
+        self.interval = interval
+        self.count = -1
+        self.delay = interval
+        self.remaining: int | None = None
+
+    def next_delay(self, count: int, remaining: int | None) -> float:
+        # All workers watch the same uploads. A queued sibling can leave them
+        # waiting for minutes. Resume short polls as soon as uploads progress.
+        if count > self.count:
+            self.delay = self.interval
+        else:
+            self.delay = min(max(self.interval, 12.0), 2 * self.delay)
+        self.count = count
+        # A 304 without rate headers does not mean the quota has recovered.
+        if remaining is not None:
+            self.remaining = remaining
+        delay = self.delay
+        if self.remaining is not None and self.remaining < 200:
+            delay = max(delay, 12.0)
+        return delay + random.uniform(0.0, 0.5)
+
+
 def _list_run_artifacts(
     repo: str,
     run_id: str,
     token: str,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
+    *,
+    expected: Collection[str] | None = None,
 ) -> tuple[dict[str, int], int | None]:
     """List unexpired artifacts of this plan, keyed by their unprefixed names."""
     # A full rerun shares the run ID with earlier attempts. The assignment of
@@ -2600,6 +2632,9 @@ def _list_run_artifacts(
             name = str(a["name"])
             if name.startswith(prefix) and not a.get("expired", False):
                 out[name.removeprefix(prefix)] = int(a["id"])
+        # A rerun can have many pages belonging to earlier attempts.
+        if expected and all(name in out for name in expected):
+            break
         total_count = int(data.get("total_count", len(arts)))
         if len(arts) < 100 or page * 100 >= total_count:
             break
@@ -2660,7 +2695,7 @@ def wait_wave(
     wave_idx: int | None = None,
     silo: bool = False,
     timeout_s: int = 1500,
-    poll_s: float = 1.0,
+    poll_s: float = 2.5,
     job_check_s: float = 60.0,
 ) -> float:
     """Wait (using ETag-cached polling) until all artifacts for wave/silo are uploaded."""
@@ -2679,10 +2714,13 @@ def wait_wave(
     last_job_check = t0
     etag_cache: dict[str, tuple[str, dict]] = {}
     polls = 0
+    poll = _ArtifactPoll(poll_s)
 
     while True:
         polls += 1
-        arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
+        arts, min_rem = _list_run_artifacts(
+            repo, run_id, token, etag_cache=etag_cache, expected=expected
+        )
         found = {name: arts[name] for name in expected if name in arts}
         if len(found) == len(expected):
             if polls > 1:
@@ -2698,8 +2736,7 @@ def wait_wave(
         if now - last_job_check >= job_check_s:
             _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
             last_job_check = now
-        base_sleep = 12.0 if (min_rem is not None and min_rem < 200) else poll_s
-        time.sleep(base_sleep + random.uniform(0.0, 0.5))
+        time.sleep(min(deadline - now, poll.next_delay(len(found), min_rem)))
 
     wait_s = time.monotonic() - t0
     print(
@@ -2922,9 +2959,12 @@ def sync_wave(
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         polls = 0
+        poll = _ArtifactPoll(1.5)
         while True:
             polls += 1
-            arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
+            arts, min_rem = _list_run_artifacts(
+                repo, run_id, token, etag_cache=etag_cache, expected=expected
+            )
             found = {name: arts[name] for name in expected if name in arts}
             for name, aid in sorted(found.items()):
                 if name not in submitted and expected[name] != skip_shard:
@@ -2945,8 +2985,7 @@ def sync_wave(
             if now - last_job_check >= 60.0:
                 _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
                 last_job_check = now
-            base_sleep = 6.0 if (min_rem is not None and min_rem < 200) else 1.5
-            time.sleep(base_sleep + random.uniform(0.0, 0.5))
+            time.sleep(min(deadline - now, poll.next_delay(len(found), min_rem)))
 
         wait_s = time.monotonic() - t0
         t_tail = time.monotonic()
@@ -3125,7 +3164,7 @@ def main(argv: list[str] | None = None) -> int:
     p_wait.add_argument("--wave", type=int, default=None)
     p_wait.add_argument("--silo", action="store_true")
     p_wait.add_argument("--timeout", type=int, default=1500)
-    p_wait.add_argument("--poll", type=float, default=1.0)
+    p_wait.add_argument("--poll", type=float, default=2.5)
 
     p_unpack = sub.add_parser(
         "unpack-wave", help="Unpack downloaded .tar.zst archives for a wave or silo"

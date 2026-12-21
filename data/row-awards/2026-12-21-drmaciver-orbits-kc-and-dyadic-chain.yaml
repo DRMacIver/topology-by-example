@@ -1,0 +1,46 @@
+id: 2026-12-21-drmaciver-orbits-kc-and-dyadic-chain
+date: '2026-12-21'
+scope: all
+base_snapshot: 2026-12-21-1344-5aa574793
+head_snapshot: 2026-12-21-1426-c8090755a
+delta_bits_mature: 0.04083980514098329
+points: 122
+steps:
+- number: 1462
+  createdAt: '2026-12-21T13:20:29Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  after:
+    commit: 82e464bcf
+    n_props: 312
+    u_zfc: 6480818242056652830
+    u_cons: 1573181714158925480
+    l_zfc: 355554156727
+    l_cons: 458153331814
+  points: 77
+- number: 1463
+  createdAt: '2026-12-21T13:44:26Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini
+  after:
+    commit: 1b0431425
+    n_props: 312
+    u_zfc: 6448445671743967459
+    u_cons: 1566648944382080540
+    l_zfc: 355554156346
+    l_cons: 458153364073
+  points: 20
+- number: 1465
+  createdAt: '2026-12-21T13:49:41Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  depends_on:
+  - 1462
+  points: 25
+notes: 'The cumulative count at 82e464bcf includes the finite-orbit cubes from #1462. The count at 1b0431425
+  adds the strongly KC criteria and sequentiality results from #1463. The published endpoint at c8090755a
+  also includes the dyadic chains from #1465.'

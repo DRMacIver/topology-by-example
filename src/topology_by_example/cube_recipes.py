@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from functools import cache, cached_property
 
-from .content import parse_expr, space_requirements, space_row
+from .content import established_conditions, parse_expr, space_requirements, space_row
 from .finite_sums import (
     EMPTY, EULER, FG, GROUP_SIZES, GROUPS, HFPP, _finite_clopens, _moves_clopens, forced_rows,
     sum_laws,
 )
+from .profile_dag import SIDE_CONDITION_LITERAL
 from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
 from .recipe_validation import validate_unconditional_recipe
 from .reuse_evidence import named_facts
@@ -29,26 +30,35 @@ GROUP_AXES = {
 
 def _marker(row, *, euler=False):
     return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
-                and (not euler or row.get("rationally-acyclic")))
+                and (not euler or _finite_rational(row)))
 
 
 def _finite_rational(row):
     return row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
 
 
-def _correction_row(engine):
+def _correction_row(engine, *, signed=False):
+    if signed:
+        # IndependentProjection.aspherical_corrections gives these hypotheses
+        # simultaneously on both connected corrections of characteristics ±1.
+        hypotheses = {"compact": True, "cw-complex": True, "path-connected": True,
+                      "torsion-free-homology": True, "subsingleton": False,
+                      "finitely-many-orbits": True, EULER: False, "aspherical": True,
+                      "trivial-first-homology": True, "abelian-fundamental-group": False}
+        return next(forced_rows(engine.theory, [hypotheses]))
     # The corrections in MarkedEuler are iterated suspensions of finite sets.
     # Finiteness of the orbit set follows at every suspension, independently
-    # of the other CW hypotheses (ProjectionNegative).
+    # of the other CW hypotheses (ProjectionNegative). All three Euler
+    # characteristics avoid 0, 1 and the marker's own characteristic.
     hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
                   "torsion-free-homology": True, "subsingleton": False,
-                  "finitely-many-orbits": True}
+                  "finitely-many-orbits": True, EULER: False, "rationally-acyclic": False}
     return next(forced_rows(engine.theory, [hypotheses]))
 
 
-def correction_laws(engine, laws):
-    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
-    row = _correction_row(engine)
+def correction_laws(engine, laws, *, signed=False):
+    """Signs forced on both corrections in the chosen marked sum theorem."""
+    row = _correction_row(engine, signed=signed)
     return {p: b for p, b in laws.items() if row.get(p) == b}
 
 
@@ -129,6 +139,48 @@ def _operator(engine, name):
         raise ValueError(f"no verified transfer for {name}")
 
 
+def _conditional_result(engine, op, args, operands, row):
+    """Apply extra transfers guarded by verified conditions on named inputs.
+
+    The operator SAT instance only sees the property bits. For example the
+    sizes of the inseparability classes are evidence about a specific space,
+    and must not be inferred for another input with the same profile.
+    """
+    rules = getattr(engine, "_cube_conditional", None)
+    if rules is None:
+        rules = engine._cube_conditional = {}
+    if op not in rules:
+        rules[op] = [t for t in engine.content.transfers(op) if t.status == "lean"
+                     and any(c not in SIDE_CONDITION_LITERAL for _, c in t.conditions)]
+    if not rules[op]:
+        return row
+    subjects = {f"arg{i}": established_conditions(engine.content, name)
+                for i, name in enumerate(args, 1) if isinstance(name, str)}
+    known = {f"arg{i}": r for i, r in enumerate(operands, 1)}
+
+    def established(role, condition):
+        if condition in SIDE_CONDITION_LITERAL:
+            p, v = SIDE_CONDITION_LITERAL[condition]
+            return known.get(role, {}).get(p) == v
+        return subjects.get(role, {}).get(condition) == "lean"
+
+    extra = {}
+    for rule in rules[op]:
+        if not all(established(role, c) for role, c in rule.conditions):
+            continue
+        for clause in rule.clauses:
+            outputs = [(p, v) for role, p, v in clause if role == "result"]
+            if len(outputs) == 1 and all(known[role].get(p) == (not v)
+                                         for role, p, v in clause if role != "result"):
+                supplement(extra, *outputs[0], rule.id)
+    if not extra:
+        return row
+    combined = row.copy()
+    for p, v in extra.items():
+        supplement(combined, p, v, op)
+    return next(forced_rows(engine.theory, [combined]))
+
+
 def _evaluate(engine, named, expr):
     if isinstance(expr, str):
         return named[expr], False, False
@@ -145,6 +197,7 @@ def _evaluate(engine, named, expr):
     row = engine.forced_result_literals(op, *operands, full_sat_backbone=True)
     if row is None:
         raise ValueError(f"inconsistent transfer for {expr}")
+    row = _conditional_result(engine, op, args, operands, row)
     moves = op == "product" and any(_moves_clopens(x) for x in operands)
     absorbs_double = (op == "product" and operands[0].get("discrete") is True
                       and operands[0].get("finite") is False)
@@ -239,6 +292,10 @@ class _Evidence:
     def correction(self):
         return _correction_row(self.engine)
 
+    @cached_property
+    def signed_correction(self):
+        return _correction_row(self.engine, signed=True)
+
     def sum_laws(self, props):
         missing = set(props) - self.laws.keys()
         if missing:
@@ -274,7 +331,9 @@ def _replay_sum(engine, certificate, extras, evidence=None):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
     euler = "euler" in certificate
-    if euler and (not marked or certificate["euler"] is not True or EULER not in engine.theory.var):
+    signed = certificate.get("euler") == "signed"
+    if euler and (not marked or (not signed and certificate["euler"] is not True)
+                  or EULER not in engine.theory.var):
         raise ValueError("Euler correction requires a marker and the Euler coordinate")
     if (set(certificate) - {"preserve", "euler"} != {base, "changes"}
             or not isinstance(certificate["changes"], dict)):
@@ -294,8 +353,10 @@ def _replay_sum(engine, certificate, extras, evidence=None):
         laws.update(dict.fromkeys(restricted, True))
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
-    if euler and (EULER in props or any(evidence.correction.get(p) != v for p, v in laws.items())):
-        raise ValueError("Euler corrections must be neutral on every sum coordinate")
+    if euler:
+        correction = evidence.signed_correction if signed else evidence.correction
+        if EULER in props or any(correction.get(p) != v for p, v in laws.items()):
+            raise ValueError("Euler corrections must be neutral on every sum coordinate")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
@@ -318,6 +379,8 @@ def _replay_sum(engine, certificate, extras, evidence=None):
             repeated = expr
         if euler and not _finite_rational(row):
             raise ValueError(f"missing finite rational homology: {recipe}")
+        if marker and signed and not row.get(EULER):
+            raise ValueError("signed corrections require an Euler-zero marker")
         if marked and not (_marker(row, euler=euler) if marker else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
         return row
@@ -429,7 +492,7 @@ def additional_suppliers(engine, recipes):
             yield name, row, moves
 
 
-def replay_euler_matrix(engine, certificate):
+def _euler_rows(engine, certificate, *, signed=False):
     """Recover a ternary matrix of marked sums with both independent switches.
 
     The same marker works at every leaf, including the all-neutral one.
@@ -437,8 +500,6 @@ def replay_euler_matrix(engine, certificate):
     invariant, so the usual marker avoidance argument applies even when
     different leaves observe different coordinates.
     """
-    from .finite_sums import _compact
-
     if set(certificate) != {"marker", "axes", "suppliers"}:
         raise ValueError("expected a marker, axes and suppliers")
     _operator(engine, "sum")
@@ -450,14 +511,53 @@ def replay_euler_matrix(engine, certificate):
         raise ValueError("expected distinct invariant axes separate from both switches")
     laws = sum_laws(engine, axes)
     laws.update(dict.fromkeys(set(axes).intersection(CLOPEN_AXES) - laws.keys(), True))
-    if correction_laws(engine, laws).keys() != set(axes):
+    if correction_laws(engine, laws, signed=signed).keys() != set(axes):
         raise ValueError("need sum laws with neutral Euler corrections")
     names = [certificate["marker"], *certificate["suppliers"]]
     rows, labels = matrix(engine, {p: laws[p] for p in axes}, marked=True, expanded=True,
-                          euler=True, sources=additional_suppliers(engine, names))
+                          euler=True, signed=signed, sources=additional_suppliers(engine, names))
     if not rows or labels[0] != names[0] or rows[0] != "0" * len(axes) + "1":
-        raise ValueError("expected a neutral rationally acyclic marker")
-    return _compact({r[:-1] for r in rows}), len(rows)
+        raise ValueError("expected a neutral marker with finite rational homology")
+    return {r[:-1] for r in rows}, len(rows)
+
+
+def replay_euler_matrix(engine, certificate):
+    """Compress the verified rows after removing the marker eligibility bit."""
+    from .finite_sums import _compact
+
+    rows, inputs = _euler_rows(engine, certificate)
+    return _compact(rows), inputs
+
+
+def replay_euler_split(engine, family, cube, factors=()):
+    """Extend a family with the suppliers and marker of a cube adding one axis.
+
+    On the neutral side every summand must preserve the extra coordinate.
+    On the changed side a singleton change supplies it unconditionally. Other
+    summands may have either sign or an unknown there. Drop the coordinate
+    only after separating the two sides, so adaptive counting cannot forget
+    the distinction between their leaves.
+    """
+    from .finite_sums import _compact
+
+    if set(cube) != {"marker", "changes", "euler"}:
+        raise ValueError("expected a marked Euler cube")
+    replay(engine, cube)
+    additions = cube["changes"].keys() - set(family["axes"])
+    if len(additions) != 1:
+        raise ValueError("expected one new sum coordinate")
+    axis, = additions
+    names = [*cube["changes"].values(), family["marker"], *family["suppliers"]]
+    names.extend(f"product({s},{f})" for s in family["suppliers"] for f in factors)
+    axes = [*family["axes"], axis]
+    rows, inputs = _euler_rows(engine, {"marker": cube["marker"], "axes": axes,
+                                       "suppliers": list(dict.fromkeys(names))},
+                               signed=cube["euler"] == "signed")
+    if "0" * (len(axes) - 1) + "1" not in rows:
+        raise ValueError(f"no singleton change of {axis} on the whole family")
+    neutral = _compact({r[:-1] for r in rows if r[-1] == "0"})
+    changed = _compact({r[:-1] for r in rows})
+    return axis, (neutral, changed), inputs
 
 
 def suppliers(engine, expanded, *, exact=False, extra=()):
@@ -544,10 +644,12 @@ def relaxed_matrices(engine):
 
 
 def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=(), sources=None,
-           euler=False):
+           euler=False, signed=False):
     """Keep the first recipe per row with the requested fixed neutral signs."""
     if euler and (not marked or groups):
         raise ValueError("Euler correction needs the fixed point marker construction")
+    if signed and not euler:
+        raise ValueError("signed corrections need the Euler switch")
 
     def eligible():
         restricted = set(CLOPEN_AXES).intersection(laws.keys() | (preserve or {}).keys())
@@ -579,6 +681,7 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
                        for p, v in laws.items())
         if marked:
-            bits += "1" if _marker(row, euler=euler) else "0"
+            eligible_marker = _marker(row, euler=euler) and (not signed or row.get(EULER))
+            bits += "1" if eligible_marker else "0"
         labels.setdefault(bits, name)
     return tuple(labels), tuple(labels.values())

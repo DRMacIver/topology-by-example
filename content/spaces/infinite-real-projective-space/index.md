@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.InfiniteRealProjectiveSpace.nonempty}
 lean:
   type: TopologyByExample.InfiniteRealProjectiveSpace
-  module: TopologyByExample.Spaces.LeafBundle003
+  module: TopologyByExample.Spaces.ProjectiveDimension
 forms:
   subject: infinite real projective space
 ---
