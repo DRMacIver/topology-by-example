@@ -1,7 +1,11 @@
 # Bottom-up growth of full cubes
 
-The largest replayed cubes have dimension **28**. The current global
-interval over the 312 properties is **28 through 47**. The [forest
+The largest replayed cubes have dimension **29**. The current global
+interval over the 312 properties is **29 through 47**. Three examples
+are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
+and [Euler with the cylinder](euler-grown29.json). All three have the
+homeomorphism fixed point and compact-open group coordinates.
+The [forest
 cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
 countable dimension, coherence and the compact-open group property.
 [Another 28-cube](grown28.json) has both weak infinite dimensionality and
@@ -24,7 +28,7 @@ uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple
     --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
-            euler28 euler-forest28; do
+            euler28 euler-forest28 euler29 euler-forest29 euler-grown29; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -134,7 +138,7 @@ uses a model to choose a large set of coordinates.
   27. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 26.
+  optimum is 27 on the 9,849 inputs including the telescope.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -146,10 +150,11 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,009 signatures and 170
-  columns gives 26, to which we add at most two for the switches.
+  use direct rows. Otherwise the singleton test on 8,021 signatures and 170
+  columns gives 27, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
-  The maximum across these cases is 28.
+  The maximum across these cases is 29. Each of the three examples
+  attains this bound.
 
 Both bounds are specific to their inputs and rules. Adding a theorem,
 a supplier or a new way of combining spaces can change them.
@@ -157,14 +162,15 @@ a supplier or a new way of combining spaces can change them.
 ## Checkpoints over 312 properties
 
 Of 48,516 pairs, 39,862 have witnesses, 8,526 are excluded and 128
-are unresolved. After 10,000 child attempts there are 25 untried prefixes.
+are unresolved. After 10,000 child attempts there are 27 untried prefixes.
 The coarse bound from the remaining branches is 81 with or without
 deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
 signatures before adding ordinal intervals, then 33,105 signatures with
 the additional spaces, including the tagged chain, and nested extension,
 and 33,117 with the two forest examples. The pseudocompact extension below
 brings this to 33,133, and indexing the restricted sets of signs for
-Euler corrections gives 41,121 signatures.
+Euler corrections gives 41,121 signatures. Including the dyadic telescope
+raises the total to 41,155.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -304,12 +310,45 @@ many disjoint lines to switch off finite generation. Its rational homology
 in degree zero then has infinite dimension, precluding vanishing Euler
 characteristic. These counts concern this projection alone.
 
-After another 10,000 steps from the root with the two optional deferrals,
-184 branches lack a space with vanishing Euler characteristic and
+Before the telescope, after 10,000 steps from the root with the two optional
+deferrals, 184 branches lacked a space with vanishing Euler characteristic and
 torsion-free integral homology that is not finitely generated.
 The other seven assignments and all three pairs have constructions.
-This is the most frequent remaining gap in that run. Without deferrals
-the earlier question on $\alpha_3$ still comes first.
+This was the most frequent gap in that run. Without deferrals
+the earlier question on $\alpha_3$ came first.
+
+## A third independent homology coordinate
+
+Take the [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
+of a degree-two map on the five-sphere. Each finite stage retracts by
+homotopy to its last sphere. Every cycle and every chain witnessing a
+boundary has compact support inside such a stage. In degree five this gives
+an increasing union of infinite cyclic groups, each of index two in its
+successor. This group is torsion-free and cannot be finitely generated.
+Rationally the only nonzero Betti numbers are one in degrees zero and five.
+This fills precisely the missing assignment of the three-property cube.
+
+In each of the two Euler 28-cubes above, turn finite generation from a
+preserved sign into a coordinate by using the telescope to change it.
+It leaves every other sum coordinate neutral. It is connected and the
+changed sign distinguishes it from the marker. This gives the forest
+and cylinder certificates. A separate greedy walk retains $\alpha_3$,
+pseudoradiality, semilocal contractibility and weak local compactness.
+Each certificate gives $2^{29}=536{,}870{,}912$ different profiles.
+The projections overlap, so the counts cannot simply be added.
+
+~~~sh
+uv run python tools/grow_cubes.py --steps 15 --within euler-characteristic-zero \
+    torsion-free-homology finitely-generated-homology
+uv run python tools/full_cubes.py --grow --expanded --marked --euler \
+    --require compact-open-homeo-group --restarts 10 --swaps 60
+~~~
+
+With the new incumbent, 288 branches in the next 10,000 attempts await
+a semiregular, well-filtered, locally connected pseudoradial space failing
+the $k_2$ property. A further question is whether a meta-Lindelöf, weakly
+locally compact example can supply uncountable extent while preserving
+the other signs of the first 29-cube.
 
 ## Following the missing faces
 

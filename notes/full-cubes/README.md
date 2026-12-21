@@ -1,6 +1,16 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
+The [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
+gives three full 29-cubes, each with **536,870,912** assignments.
+The [first](euler29.json) includes pseudoradiality and $\alpha_3$,
+the [second](euler-forest29.json) includes pseudoradiality and containing
+a copy of $\beta\mathbb N$, and the [third](euler-grown29.json) includes
+$\alpha_3$ and containing that copy. All retain semilocal contractibility.
+Dimension 29 is optimal for the indexed constructions. The global upper
+bound is 47. See [bottom-up growth](growth.md) for both calculations.
+
+The earlier cubes use different coordinates.
 The [27-cube](cube27.json) extends the [26-cube](cube26.json) by the
 compact-open group property. [A 28-cube](cube28.json) extends it again
 by semilocal contractibility and gives **268,435,456** distinct profiles.

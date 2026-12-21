@@ -1,0 +1,33 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-3": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(chain-grid)",
+    "cardinality-at-most-2-to-c": "open-extension(product(closed-extension-discrete-supercontinuum,unit-interval))",
+    "coherent": "open-extension(circle-two-origins)",
+    "collectionwise-normal": "product(four-point-y-poset,unit-interval)",
+    "compact-open-homeo-group": "open-extension(countable-metric-hedgehog)",
+    "countable-dimensional": "open-extension(countable-power-circle)",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-paracompact": "extended-comb-product",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(fortissimo-chain)",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "long-line",
+    "pseudoradial": "open-extension(split-chain)",
+    "semilocally-contractible": "pinched-long-strip",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "chain-hedgehog",
+    "weakly-locally-simply-connected": "earring-torus",
+    "well-filtered": "product(nat-two-tops-alexandrov,unit-interval)"
+  },
+  "euler": true
+}
