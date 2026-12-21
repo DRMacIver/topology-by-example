@@ -56,6 +56,8 @@ def test_mixing_recipes_and_sums():
     assert w.catalogue_bound()["upper_dimension"] == 2
     with frontier("ab") as f:
         g = Growth(w, f)
+        g.greedy(1)
+        assert g.best.bit_count() == 1
         g.advance(10)
         assert g.report()["lower"] == 2
         rows = g.valid[3]["rows"]
@@ -176,6 +178,29 @@ def test_full_and_incomplete_catalogues_against_brute_force():
                 assert r["lower"] <= expected <= r["rigorous_upper"]
                 if inputs is rows:
                     assert r["lower"] == r["rigorous_upper"]
+
+
+def test_greedy_witnessed_prefixes_without_seeds(tmp_path):
+    axes = ("a", "b", HFPP, EULER)
+    sums = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+                ("marker", "a", "b"), dict.fromkeys("ab", True), euler=True)
+    w = Witnesses(axes, [], sums=[sums])
+    with frontier(axes) as f:
+        g = Growth(w, f)
+        g.pairs()
+        with pytest.raises(ValueError):
+            g.greedy(0)
+        g.greedy(1)
+        assert g.steps == 0 and g.best == 15
+        assert all(mask in g.valid for mask in (3, 7, 15))
+        assert g.valid[15]["sum"] == {"marker": "marker", "changes": {"a": "a", "b": "b"},
+                                      "euler": True}
+        path = tmp_path / "state"
+        g.save(path)
+        other = Growth(w, f)
+        assert other.resume(path)
+        other.advance(1)
+        assert other.report()["lower"] == other.report()["rigorous_upper"] == 4
 
 
 def test_complete_pair_layer_and_checkpoint(tmp_path):

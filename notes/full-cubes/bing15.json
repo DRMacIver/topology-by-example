@@ -1,0 +1,20 @@
+{
+  "base": "alexandroff-duplicate-cantor",
+  "changes": {
+    "coherent": "poset-two-zeros",
+    "connected-quasicomponents": "compact-clopen-transversal",
+    "contains-beta-nat": "beta-nat-identified-pair",
+    "countable-dimensional": "open-extension(arcless-pol-compactum)",
+    "finite-dimensional": "countable-dimensional-erdos-star",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "meta-lindelof": "bing-example-g",
+    "pseudonormal": "four-point-y-poset",
+    "quasi-sober": "closed-ray-bounded-rationals",
+    "strongly-choquet": "arcless-dense-comb",
+    "t-d": "indiscrete-pair-open-extension",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "van-douwen-d-space": "closed-extension-descending-comb"
+  }
+}

@@ -362,6 +362,32 @@ class Growth:
             else:
                 self._rows(mask)
 
+    def greedy(self, restarts=16):
+        """Improve the incumbent by constructive walks before exhaustive branching.
+
+        Each pool adds one axis at a time while retaining simultaneous
+        witnesses. Recheck the resulting prefixes through the normal face
+        validator. No pool-specific conflict affects the global queue.
+        """
+        if restarts < 1:
+            raise ValueError("greedy growth needs a positive restart count")
+        for sums in self.w.sums:
+            cube, _, _ = sums.pool.search(restarts=restarts, swaps=100)
+            axes = [p for p in cube.properties if p in self.bit]
+            if not axes:
+                continue
+            if sums.pool.marked and HFPP in self.bit:
+                axes.append(HFPP)
+            if sums.euler and EULER in self.bit:
+                axes.append(EULER)
+            if len(axes) <= self.best.bit_count():
+                continue
+            mask = 0
+            for p in axes:
+                mask |= self.bit[p]
+                if self.require(mask) is not None:
+                    break
+
     def _partition(self):
         """Disjoint pair-conflict cliques. At most one axis per class."""
         conflicts = self.edges
