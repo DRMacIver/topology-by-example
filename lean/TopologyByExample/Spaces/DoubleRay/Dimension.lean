@@ -30,12 +30,12 @@ namespace TopologyByExample.DoubleRay
 
 open Space
 
-variable {X : Type}
+variable {X W : Type} [TopologicalSpace X] [TopologicalSpace W] {q : Link W X}
 
 open Cardinal in
 /-- Three copies and four poles preserve the cardinal bound by the continuum. -/
-theorem size (h : #X ≤ 𝔠) : #(Space X) ≤ 𝔠 := by
-  let f : X ⊕ (Bool × X) ⊕ (Bool × Bool) → Space X :=
+theorem size (h : #X ≤ 𝔠) (k : #W ≤ 𝔠) : #(Space q) ≤ 𝔠 := by
+  let f : X ⊕ (Bool × W) ⊕ (Bool × Bool) → Space q :=
     Sum.elim base (Sum.elim (fun z ↦ wing z.1 z.2) (fun z ↦ pole z.1 z.2))
   have hs : Function.Surjective f := by
     rintro (x | ⟨b, x⟩ | ⟨b, i⟩)
@@ -43,21 +43,19 @@ theorem size (h : #X ≤ 𝔠) : #(Space X) ≤ 𝔠 := by
     · exact ⟨.inr (.inl (b, x)), rfl⟩
     · exact ⟨.inr (.inr (b, i)), rfl⟩
   refine (mk_le_of_surjective hs).trans ?_
-  have hw : #(Bool × X) ≤ 𝔠 := by
+  have hw : #(Bool × W) ≤ 𝔠 := by
     rw [mk_prod, lift_id, lift_id]
     have hb : #Bool ≤ 𝔠 := mk_le_aleph0.trans aleph0_le_continuum
-    exact (mul_le_mul' hb h).trans_eq continuum_mul_self
+    exact (mul_le_mul' hb k).trans_eq continuum_mul_self
   have hp : #(Bool × Bool) ≤ 𝔠 := mk_le_aleph0.trans aleph0_le_continuum
   simp only [mk_sum, lift_id]
   exact (add_le_add h ((add_le_add hw hp).trans_eq continuum_add_self)).trans_eq continuum_add_self
 
-variable [TopologicalSpace X]
-
 /-- The three copies and the four singleton poles give a finite cover
 by countable-dimensional subspaces. -/
-theorem countableDimensional (h : CountableDimensionalSpace X) :
-    CountableDimensionalSpace (Space X) := by
-  let U : Option Bool ⊕ (Bool × Bool) → Set (Space X)
+theorem countableDimensional (h : CountableDimensionalSpace X) (k : CountableDimensionalSpace W) :
+    CountableDimensionalSpace (Space q) := by
+  let U : Option Bool ⊕ (Bool × Bool) → Set (Space q)
     | .inl none => range base
     | .inl (some b) => range (wing b)
     | .inr (b, i) => {pole b i}
@@ -70,12 +68,12 @@ theorem countableDimensional (h : CountableDimensionalSpace X) :
   · rintro ((_ | b) | ⟨b, i⟩)
     · exact (Homeomorph.countableDimensionalSpace_iff base_emb.isEmbedding.toHomeomorph).mp h
     · exact (Homeomorph.countableDimensionalSpace_iff
-        (wing_emb b).isEmbedding.toHomeomorph).mp h
-    · change CountableDimensionalSpace ({pole b i} : Set (Space X))
+        (wing_emb b).isEmbedding.toHomeomorph).mp k
+    · change CountableDimensionalSpace ({pole b i} : Set (Space q))
       exact PolishSpaces.countableDimensional_of_subsingleton
 
 /-- Adding the wings and poles increases the covering dimension by at most one. -/
-theorem coveringDimLe {n : ℕ} (h : CoveringDimLe X n) : CoveringDimLe (Space X) (n + 1) := by
+theorem coveringDimLe {n : ℕ} (h : CoveringDimLe X n) : CoveringDimLe (Space q) (n + 1) := by
   intro m U ho hc
   have ht : (⋃ i, base ⁻¹' U i) = univ := by rw [← preimage_iUnion, hc, preimage_univ]
   obtain ⟨V, hv, hs, hc', hm⟩ := h m _ (fun i ↦ (ho i).preimage base_cont) ht
@@ -83,8 +81,8 @@ theorem coveringDimLe {n : ℕ} (h : CoveringDimLe X n) : CoveringDimLe (Space X
     obtain ⟨i, hi⟩ := mem_iUnion.mp (show pole b false ∈ ⋃ i, U i by rw [hc]; trivial)
     exact ⟨i, cap_sub (ho i) hi⟩
   choose j hj using hp
-  let P (i : Fin m) : Set (Space X) := ⋃ b, ⋃ (_ : j b = i), cap b
-  refine ⟨fun i ↦ band (V i) ∪ P i, ?_, ?_, ?_, ?_⟩
+  let P (i : Fin m) : Set (Space q) := ⋃ b, ⋃ (_ : j b = i), cap b
+  refine ⟨fun i ↦ band q (V i) ∪ P i, ?_, ?_, ?_, ?_⟩
   · exact fun i ↦ (band_open (hv i)).union
       (isOpen_iUnion fun b ↦ isOpen_iUnion fun _ ↦ cap_open b)
   · intro i
@@ -100,10 +98,10 @@ theorem coveringDimLe {n : ℕ} (h : CoveringDimLe X n) : CoveringDimLe (Space X
     · exact mem_iUnion.mpr ⟨j b, Or.inr (mem_iUnion₂.mpr ⟨b, rfl, wing_mem_cap.mpr rfl⟩)⟩
     · exact mem_iUnion.mpr ⟨j b, Or.inr (mem_iUnion₂.mpr ⟨b, rfl, pole_mem_cap.mpr rfl⟩)⟩
   · intro z
-    have hb : {i | z ∈ band (V i)}.ncard ≤ n + 1 := by
+    have hb : {i | z ∈ band q (V i)}.ncard ≤ n + 1 := by
       cases z with
       | base x => simpa using hm x
-      | wing b x => simpa using hm x
+      | wing b x => simpa using hm (q.map x)
       | pole b k => simp
     have hsingle : {i | z ∈ P i}.ncard ≤ 1 := by
       apply ncard_le_one_iff_subsingleton.mpr
@@ -115,7 +113,7 @@ theorem coveringDimLe {n : ℕ} (h : CoveringDimLe X n) : CoveringDimLe (Space X
     exact (ncard_union_le _ _).trans (Nat.add_le_add hb hsingle)
 
 /-- Finite covering dimension passes to the space with wings and poles. -/
-theorem finiteDimensional (h : FiniteDimensionalSpace X) : FiniteDimensionalSpace (Space X) := by
+theorem finiteDimensional (h : FiniteDimensionalSpace X) : FiniteDimensionalSpace (Space q) := by
   obtain ⟨n, hn⟩ := h.out
   exact ⟨n + 1, coveringDimLe hn⟩
 

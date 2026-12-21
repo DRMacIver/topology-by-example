@@ -12,11 +12,12 @@ import all TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.SpecializationContractions
 
 /-!
-# Weak and semilocal contractibility of the doubled long ray
+# Contractions of the double ray with identical wings
 
-Any map whose image meets the base in a bounded set is nullhomotopic. The parts
-of the two sides beyond the bound can first be sent to poles. The remaining
-ray coordinates then move together towards the minimum of the long ray.
+A motion of the base contracts all three copies together. If only an open
+part of the base needs to move, the remaining wing points can first be
+sent to the poles. In particular, any map whose image meets the long ray
+base in a bounded set is nullhomotopic.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -31,72 +32,73 @@ namespace TopologyByExample.DoubleRay
 
 open Space SpecializationContractions
 
-/-- Clip the three copies at the moving point `p`, sending both tails to their
-corresponding poles. We use this only on sets whose base points lie below `a`. -/
-private def move (a p : LongRay) : Space LongRay → Space LongRay
-  | base x => base (min x p)
-  | wing b x => if x < a then wing b (min x p) else pole b false
-  | pole b _ => pole b false
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem move_cap (a p : LongRay) {b : Bool} {z : Space LongRay} (hz : z ∈ cap b) :
-    move a p z ∈ cap b := by
+/-- Use a common motion on the three copies of the open set. Outside it
+the two wings are collapsed to their respective poles. -/
+private def move (D : Set X) (u : C(I × X, X)) (t : I) :
+    Space (Link.refl X) → Space (Link.refl X) := by
+  classical
+  exact fun
+    | base x => base (u (t, x))
+    | wing b x => if x ∈ D then wing b (u (t, x)) else pole b false
+    | pole b _ => pole b false
+
+private theorem move_cap (D : Set X) (u : C(I × X, X)) (t : I) {b : Bool}
+    {z : Space (Link.refl X)} (hz : z ∈ cap b) : move D u t z ∈ cap b := by
   cases z with
   | base _ => exact (base_notMem_cap hz).elim
-  | wing c x => by_cases h : x < a <;> simpa [move, h] using hz
+  | wing c x => by_cases h : x ∈ D <;> simpa [move, h] using hz
   | pole _ _ => simpa [move] using hz
 
-private theorem rectangle {a : LongRay} (u : Path a ⊥) (t : I) {x : LongRay} (hx : x < a)
-    {V : Set LongRay} (hV : IsOpen V) (h : min x (u t) ∈ V) :
+private theorem rectangle {D : Set X} (hd : IsOpen D) (u : C(I × X, X)) (t : I)
+    {x : X} (hx : x ∈ D) {V : Set X} (hv : IsOpen V) (h : u (t, x) ∈ V) :
     ∃ T U, IsOpen T ∧ t ∈ T ∧ IsOpen U ∧ x ∈ U ∧
-      ∀ s ∈ T, ∀ w ∈ U, w < a ∧ min w (u s) ∈ V := by
-  have hc : Continuous (fun z : I × LongRay ↦ min z.2 (u z.1)) :=
-    continuous_snd.min (u.continuous.comp continuous_fst)
-  have ho : IsOpen {z : I × LongRay | z.2 < a ∧ min z.2 (u z.1) ∈ V} :=
-    (isOpen_Iio.preimage continuous_snd).inter (hV.preimage hc)
+      ∀ s ∈ T, ∀ w ∈ U, w ∈ D ∧ u (s, w) ∈ V := by
+  have ho := (hd.preimage (continuous_snd (X := I))).inter (hv.preimage u.continuous)
   obtain ⟨T, U, ht, ht', hu, hu', hsub⟩ :=
     mem_nhds_prod_iff'.mp (ho.mem_nhds (x := (t, x)) ⟨hx, h⟩)
   exact ⟨T, U, ht, ht', hu, hu', fun s hs w hw ↦ hsub (a := (s, w)) ⟨hs, hw⟩⟩
 
-variable {Y : Type} [TopologicalSpace Y] (f : C(Y, Space LongRay)) {a : LongRay}
-
-private theorem move_cont (u : Path a ⊥) (hb : ∀ y x, f y = base x → x < a) :
-    Continuous (fun z : I × Y ↦ move a (u z.1) (f z.2)) := by
+private theorem move_cont (f : C(Y, Space (Link.refl X))) {D : Set X} (hd : IsOpen D)
+    (u : C(I × X, X)) (hb : ∀ y x, f y = base x → x ∈ D) :
+    Continuous (fun z : I × Y ↦ move D u z.1 (f z.2)) := by
   refine continuous_def.mpr fun W hw ↦ isOpen_prod_iff.mpr ?_
   intro t y hy
-  change move a (u t) (f y) ∈ W at hy
+  change move D u t (f y) ∈ W at hy
   by_cases hc : ∃ b, f y ∈ cap b ∧ pole b false ∈ W
   · obtain ⟨b, h, hp⟩ := hc
     refine ⟨univ, f ⁻¹' cap b, isOpen_univ, (cap_open b).preimage f.continuous,
       mem_univ _, h, ?_⟩
     rintro ⟨s, w⟩ ⟨-, hz⟩
-    exact cap_sub hw hp (move_cap a (u s) hz)
+    exact cap_sub hw hp (move_cap D u s hz)
   cases he : f y with
   | base x =>
     rw [he, move] at hy
-    obtain ⟨T, U, ht, ht', hu, hu', hsub⟩ := rectangle u t (hb y x he) hw.1 hy
-    refine ⟨T, f ⁻¹' band U, ht, (band_open hu).preimage f.continuous, ht',
+    obtain ⟨T, U, ht, ht', hu, hu', hsub⟩ := rectangle hd u t (hb y x he) hw.1 hy
+    refine ⟨T, f ⁻¹' band (Link.refl X) U, ht, (band_open hu).preimage f.continuous, ht',
       by simpa [he] using hu', ?_⟩
     rintro ⟨s, w⟩ ⟨hs, hz⟩
-    change f w ∈ band U at hz
-    change move a (u s) (f w) ∈ W
+    change f w ∈ band (Link.refl X) U at hz
+    change move D u s (f w) ∈ W
     revert hz
     cases f w <;> intro hz
     case base v => exact (hsub s hs v (base_mem_band.mp hz)).2
     case wing b v =>
       obtain ⟨hv, hv'⟩ := hsub s hs v (wing_mem_band.mp hz)
       rw [move, ite_eq_left hv]
-      exact hw.2.2.1 _ hv' b
+      exact hw.2.2.1 (u (s, v)) hv' b
     case pole => exact (pole_notMem_band hz).elim
   | wing b x =>
     rw [he, move] at hy
-    by_cases hx : x < a
+    by_cases hx : x ∈ D
     · rw [ite_eq_left hx] at hy
-      obtain ⟨T, U, ht, ht', hu, hu', hsub⟩ := rectangle u t hx (hw.2.1 b) hy
+      obtain ⟨T, U, ht, ht', hu, hu', hsub⟩ := rectangle hd u t hx (hw.2.1 b) hy
       refine ⟨T, f ⁻¹' (wing b '' U), ht, (wing_open b _ hu).preimage f.continuous,
         ht', ⟨x, hu', he.symm⟩, ?_⟩
       rintro ⟨s, w⟩ ⟨hs, v, hv, hv'⟩
       change wing b v = f w at hv'
-      change move a (u s) (f w) ∈ W
+      change move D u s (f w) ∈ W
       rw [← hv', move, ite_eq_left (hsub s hs v hv).1]
       exact (hsub s hs v hv).2
     · rw [ite_eq_right hx] at hy
@@ -105,74 +107,92 @@ private theorem move_cont (u : Path a ⊥) (hb : ∀ y x, f y = base x → x < a
     rw [he, move] at hy
     exact (hc ⟨b, by simp [he], hy⟩).elim
 
-/-- At the end of the motion, the poles can move back to their wing minima. -/
-private def floorMap : Space LongRay → Space LongRay
-  | base _ => base ⊥
-  | wing b _ | pole b _ => wing b ⊥
+/-- At the end of the motion the poles can move to the chosen wing points. -/
+private def floorMap (c : X) : Space (Link.refl X) → Space (Link.refl X)
+  | base _ => base c
+  | wing b _ | pole b _ => wing b c
 
-private theorem floorMap_cont : Continuous floorMap := by
-  refine continuous_def.mpr fun W hw ↦ ⟨?_, fun b ↦ ?_, fun x hx b ↦ hw.2.2.1 ⊥ hx b, ?_⟩
-  · exact hw.preimage (continuous_const (y := base (⊥ : LongRay)))
-  · exact hw.preimage (continuous_const (y := wing b (⊥ : LongRay)))
+private theorem floorMap_cont (c : X) : Continuous (floorMap c) := by
+  refine continuous_def.mpr fun W hw ↦ ⟨?_, fun b ↦ ?_, fun x hx b ↦ hw.2.2.1 c hx b, ?_⟩
+  · exact hw.preimage (continuous_const (y := base c))
+  · exact hw.preimage (continuous_const (y := wing b c))
   · rintro b i h _ (⟨x, rfl⟩ | ⟨j, rfl⟩) <;> exact h
 
-private theorem move_start (x : Space LongRay) (hx : ∀ w, x = base w → w < a) :
-    x ⤳ move a a x := by
+private theorem move_start {D : Set X} {u : C(I × X, X)} (h : ∀ w ∈ D, u (0, w) = w)
+    (x : Space (Link.refl X)) (hx : ∀ w, x = base w → w ∈ D) : x ⤳ move D u 0 x := by
   cases x with
   | base w =>
-    rw [move, min_eq_left (hx w rfl).le]
+    rw [move, h w (hx w rfl)]
   | wing b w =>
-    by_cases h : w < a
-    · rw [move, ite_eq_left h, min_eq_left h.le]
-    · rw [move, ite_eq_right h]
+    by_cases hw : w ∈ D
+    · rw [move, ite_eq_left hw, h w hw]
+    · rw [move, ite_eq_right hw]
       exact spec_pole (wing_mem_cap.mpr rfl) _
   | pole b i => exact spec_pole (pole_mem_cap.mpr rfl) _
 
-private theorem move_end (a : LongRay) (x : Space LongRay) : floorMap x ⤳ move a ⊥ x := by
+private theorem move_end (D : Set X) {u : C(I × X, X)} {c : X} (h : ∀ w, u (1, w) = c)
+    (x : Space (Link.refl X)) : floorMap c x ⤳ move D u 1 x := by
   cases x with
   | base w =>
-    rw [move, min_eq_right bot_le]
+    rw [move, h w]
     exact specializes_refl _
   | wing b w =>
-    by_cases h : w < a
-    · rw [move, ite_eq_left h, min_eq_right bot_le]
+    by_cases hw : w ∈ D
+    · rw [move, ite_eq_left hw, h w]
       exact specializes_refl _
-    · rw [move, ite_eq_right h]
+    · rw [move, ite_eq_right hw]
       exact spec_pole (wing_mem_cap.mpr rfl) _
   | pole b i => exact spec_pole (wing_mem_cap.mpr rfl) _
 
-/-- A bound on just the base points suffices to contract a map. -/
-private theorem null_of_bound (a : LongRay) (hb : ∀ y x, f y = base x → x < a) :
+private theorem null_of_motion (f : C(Y, Space (Link.refl X))) {D : Set X}
+    (hd : IsOpen D) (hb : ∀ y x, f y = base x → x ∈ D)
+    (u : C(I × X, X)) (c : X) (hs : ∀ w ∈ D, u (0, w) = w) (ht : ∀ w, u (1, w) = c) :
     f.Nullhomotopic := by
-  obtain ⟨u⟩ := PathPreconnectedSpace.joined a (⊥ : LongRay)
-  have hm := move_cont f u hb
-  let m (t : I) : C(Y, Space LongRay) := ⟨fun y ↦ move a (u t) (f y),
+  have hm := move_cont f hd u hb
+  let m (t : I) : C(Y, Space (Link.refl X)) := ⟨fun y ↦ move D u t (f y),
     hm.comp (continuous_const.prodMk continuous_id)⟩
-  let g : C(Y, Space LongRay) := ⟨floorMap ∘ f, floorMap_cont.comp f.continuous⟩
-  have h₀ : f.Homotopic (m 0) := by
-    refine homotopic_of_specializes fun y ↦ ?_
-    change f y ⤳ move a (u 0) (f y)
-    rw [u.source]
-    exact move_start _ (hb y)
+  let g : C(Y, Space (Link.refl X)) := ⟨floorMap c ∘ f, (floorMap_cont c).comp f.continuous⟩
+  have h₀ : f.Homotopic (m 0) :=
+    homotopic_of_specializes fun y ↦ move_start hs _ (hb y)
   have h : (m 0).Homotopic (m 1) := ⟨{
-    toFun := fun z ↦ move a (u z.1) (f z.2)
+    toFun := fun z ↦ move D u z.1 (f z.2)
     continuous_toFun := hm
     map_zero_left := fun _ ↦ rfl
     map_one_left := fun _ ↦ rfl }⟩
-  have h₁ : g.Homotopic (m 1) := by
-    refine homotopic_of_specializes fun y ↦ ?_
-    change floorMap (f y) ⤳ move a (u 1) (f y)
-    rw [u.target]
-    exact move_end _ _
-  refine ⟨base ⊥, ((h₀.trans h).trans h₁.symm).trans (homotopic_of_specializes ?_)⟩
+  have h₁ : g.Homotopic (m 1) :=
+    homotopic_of_specializes fun y ↦ move_end D ht (f y)
+  refine ⟨base c, ((h₀.trans h).trans h₁.symm).trans (homotopic_of_specializes ?_)⟩
   intro y
-  change floorMap (f y) ⤳ base ⊥
+  change floorMap c (f y) ⤳ base c
   cases f y with
   | base _ => exact specializes_refl _
-  | wing b _ | pole b _ => exact wing_base b ⊥
+  | wing b _ | pole b _ => exact wing_base b c
+
+/-- A contraction of the original space lifts to all three copies and
+then contracts the two caps onto the chosen base point. -/
+theorem contractible (X : Type) [TopologicalSpace X] [ContractibleSpace X] :
+    ContractibleSpace (Space (Link.refl X)) := by
+  obtain ⟨c, ⟨H⟩⟩ := id_nullhomotopic X
+  exact (contractible_iff_id_nullhomotopic _).mpr
+    (null_of_motion (ContinuousMap.id _) isOpen_univ (fun _ _ _ ↦ trivial)
+      H.toContinuousMap c (fun x _ ↦ H.map_zero_left x) H.map_one_left)
+
+/-- A bound on just the base points suffices to contract a map. -/
+private theorem null_of_bound (f : C(Y, Space (Link.refl LongRay))) (a : LongRay)
+    (hb : ∀ y x, f y = base x → x < a) : f.Nullhomotopic := by
+  obtain ⟨u⟩ := PathPreconnectedSpace.joined a (⊥ : LongRay)
+  let H : C(I × LongRay, LongRay) :=
+    ⟨fun z ↦ min z.2 (u z.1), continuous_snd.min (u.continuous.comp continuous_fst)⟩
+  refine null_of_motion f (isOpen_Iio (a := a)) hb H ⊥ ?_ ?_
+  · intro x hx
+    change min x (u 0) = x
+    rw [u.source, min_eq_left (le_of_lt hx)]
+  · intro x
+    change min x (u 1) = ⊥
+    rw [u.target, min_eq_right bot_le]
 
 /-- Sphere maps contract since the base points in their images form bounded sets. -/
-theorem weak : LocalHomotopy.WeakContractible (Space LongRay) := by
+theorem weak : LocalHomotopy.WeakContractible (Space (Link.refl LongRay)) := by
   refine ⟨inferInstance, fun _ g ↦ ?_⟩
   obtain ⟨b, hb⟩ := (base_emb.isCompact_preimage (isCompact_range g.continuous)).bddAbove
   obtain ⟨a, ha⟩ := exists_gt b
@@ -181,9 +201,9 @@ theorem weak : LocalHomotopy.WeakContractible (Space LongRay) := by
 
 /-- The open sets consisting of both caps and a bounded open initial interval
 of the base cover the space, and each inclusion is nullhomotopic. -/
-theorem semi : LocalHomotopy.SemiContractible (Space LongRay) := by
+theorem semi : LocalHomotopy.SemiContractible (Space (Link.refl LongRay)) := by
   intro z
-  let U (a : LongRay) := band (Iio a) ∪ ⋃ b, cap b
+  let U (a : LongRay) := band (Link.refl LongRay) (Iio a) ∪ ⋃ b, cap b
   obtain ⟨a, ha⟩ : ∃ a, z ∈ U a := by
     cases z with
     | base x =>
