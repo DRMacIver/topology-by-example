@@ -8,7 +8,7 @@ the [second](euler-forest29.json) includes pseudoradiality and containing
 a copy of $\beta\mathbb N$, and the [third](euler-grown29.json) includes
 $\alpha_3$ and containing that copy. All retain semilocal contractibility.
 Dimension 29 is optimal for the indexed constructions. The global upper
-bound is 44. See [bottom-up growth](growth.md) for both calculations.
+bound is 42. See [bottom-up growth](growth.md) for both calculations.
 
 The earlier cubes use different coordinates.
 The [27-cube](cube27.json) extends the [26-cube](cube26.json) by the
