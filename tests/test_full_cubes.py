@@ -69,6 +69,9 @@ def test_search_and_bound_agree_with_all_sums():
         assert brute(rows, cube.properties)
         ties, _ = pool.maxima(restarts=1, swaps=0)
         assert ties == [s for s in subsets(props) if len(s) == best and brute(rows, s)]
+        for size in range(len(props) + 2):
+            layer, _ = pool.layer(size)
+            assert layer == [s for s in combinations(props, size) if brute(rows, s)]
 
 
 def test_branch_visits_only_constructible_prefixes():
@@ -86,6 +89,12 @@ def test_branch_visits_only_constructible_prefixes():
     cube, visited, complete = pool.grow(restarts=1, swaps=0)
     assert visited and complete and len(cube.properties) == 3
     assert pool.maxima()[0] == list(combinations("abcd", 3))
+    assert pool.layer(2)[0] == list(combinations("abcd", 2))
+    assert pool.layer(4)[0] == []
+    with pytest.raises(ValueError, match="smaller"):
+        pool.layer(1, required="ab")
+    with pytest.raises(ValueError, match="witnesses"):
+        pool.layer(4, required="abcd")
 
 
 def test_growth_respects_required_axes_and_a_common_marker():
@@ -105,6 +114,9 @@ def test_growth_respects_required_axes_and_a_common_marker():
         assert set(required) <= set(cube.properties) and all(cube.witnesses)
         ties, _ = pool.maxima(required=required, restarts=1, swaps=0)
         assert ties == [s for s in feasible if len(s) == best and set(required) <= set(s)]
+        for size in range(len(required), best + 1):
+            layer, _ = pool.layer(size, required=required)
+            assert layer == [s for s in feasible if len(s) == size and set(required) <= set(s)]
 
 
 def test_swaps_markers_and_required_properties():
@@ -331,13 +343,13 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
-def test_interval_refinements_and_maxima(real_content):
+def test_doubled_star_refinements_and_maxima(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    joint = json.loads((directory / "covers/intervals43.json").read_text())
+    joint = json.loads((directory / "covers/doubled45.json").read_text())
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         axes = joint["axes"]
         laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
-        assert len(laws) == len(axes) == 41 and set(axes) == laws.keys()
+        assert len(laws) == len(axes) == 43 and set(axes) == laws.keys()
         assert all(real_content.properties[p].lean_invariant for p in axes)
         names = [joint["marker"], *joint["suppliers"]]
         rows, labels = matrix(engine, laws, marked=True, expanded=True, euler=True,
@@ -348,9 +360,14 @@ def test_interval_refinements_and_maxima(real_content):
         maxima, _ = pool.maxima(restarts=2, swaps=4)
         proofs = [dict(pool.build(ps).certificate(labels, marked=True), euler=True) for ps in maxima]
         verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
-        assert len(verified) == len(maxima) == 236
+        assert len(verified) == len(maxima) == 256
         assert all(len(ps) == 30 for ps in verified)
-        assert sum("semiregular" in ps for ps in verified) == 100
+        assert sum("semiregular" in ps for ps in verified) == 120
+        new = [ps for ps in verified if ps.intersection({"metacompact", "submetacompact"})]
+        assert len(new) == 20 and all("weakly-lindelof" in ps for ps in new)
+        sample = json.loads((directory / "doubled30.json").read_text())
+        assert sample["changes"]["weakly-lindelof"] == "doubled-star"
+        assert frozenset(replay(engine, sample)) in new
         assert set.union(set(), *verified) == set(axes) | {HFPP, EULER}
 
         # Count every fine output and one witness for each coarse
@@ -362,8 +379,8 @@ def test_interval_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (8_894_637_056, 8_731_472_896, 7_956_526_080)
-        assert coarse_count + fine_count - overlap == 9_669_583_872
+        assert (coarse_count, fine_count, overlap) == (10_311_217_152, 10_362_847_232, 9_362_853_888)
+        assert coarse_count + fine_count - overlap == 11_311_210_496
 
 
 @pytest.mark.integration
