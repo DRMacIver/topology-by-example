@@ -17,8 +17,10 @@ Every zero set is a closed [$G_\delta$ set](g-delta-and-f-sigma-sets.md) (since 
 
 Two subsets $A, B \subseteq X$ are **completely separated** (or *functionally separated*) if there is a continuous function $f : X \to [0, 1]$ with $f(A) \subseteq \{0\}$ and $f(B) \subseteq \{1\}$; equivalently, $A$ and $B$ are contained in disjoint zero sets.
 
-Cozero and zero sets characterise several important classes of spaces:
+Several separation and covering properties can be expressed in terms of these sets.
 
 - A space is [completely regular](../properties/completely-regular.md) if and only if its cozero sets form a base.
-- A space is an [$F$-space](../properties/f-space.md) if disjoint cozero sets are completely separated, and [basically disconnected](../properties/basically-disconnected.md) if the closure of every cozero set is open.
-- A space is a [$P$-space](../properties/p-space.md) if every zero set is open, and [cozero complemented](../properties/cozero-complemented.md) if every cozero set has a disjoint cozero set whose union with it is dense.
+- In an [$F$-space](../properties/f-space.md), disjoint cozero sets have disjoint closures. The [$F$-space property in the zero-set sense](../properties/zero-set-f-space.md) requires them to be completely separated.
+- A space is [basically disconnected](../properties/basically-disconnected.md) if the closure of every cozero set is open.
+- In a [$P$-space](../properties/p-space.md) every zero set is open, since every countable intersection of open sets is open.
+- A space is [cozero complemented](../properties/cozero-complemented.md) if every cozero set has a disjoint cozero set whose union with it is dense.

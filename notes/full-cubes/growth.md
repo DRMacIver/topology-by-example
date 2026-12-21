@@ -2697,6 +2697,63 @@ uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --euler-layer 33 --layer-joins --extension-faces 4 --addition torsion-homeomorphism-group
 ~~~
 
+### Private leaves and rigid extensions
+
+The first missing triple in the remaining direct extension required
+a Baire space with a torsion homeomorphism group and failure of
+cozero complementation. Use the private extension of the
+[rigid square](../../content/spaces/rigid-square/index.md).
+The leaves are isolated and dense, and any homeomorphism fixes the
+original square pointwise and can only swap leaves over each point.
+Every dense union of cozero sets contains every leaf and hence its
+original point. Thus cozero complementation would force
+[every cozero set of the square to be closed](../../content/theorems/private-extension-cozero-criterion.md).
+
+The rigid extensions of the
+[countable bouquet](../../content/spaces/rigid-countable-bouquet/index.md)
+and [integer-punctured plane](../../content/spaces/rigid-punctured-plane/index.md)
+also have dense isolated points, and their fundamental groups are
+infinitely generated. With the additional properties of these
+extensions, the preceding replay validates **707 of 768** triples
+and **6,739 of 9,444** quadruples. The remaining 61 triples lack 63
+assignments. Of these, 27 require Euler characteristic zero.
+
+### A five-point Euler correction
+
+Let $N$ be the [two-pole extension of three discrete points](../../content/spaces/two-pole-three-point-discrete/index.md).
+Each open patch obtained by deleting one pole is contractible.
+The patches meet in the three original points, so
+[Mayer–Vietoris](../../content/theorems/two-pole-euler-characteristic.md)
+gives $\chi(N)=1+1-3=-1$. The space is finite and connected.
+Its maximal points form an antichain of size three, and the two
+poles are the closed points. An antichain meeting either level lies
+entirely in that level.
+
+For a rationally acyclic $X$ with a torsion homeomorphism group,
+$X\sqcup N$ has [Euler characteristic zero](../../content/theorems/sum-euler-minus-one.md)
+and [a torsion homeomorphism group](../../content/theorems/sum-connected-torsion-homeomorphism-group.md).
+The sum rule uses the proved value $-1$ as a side condition. Merely
+knowing that the Euler characteristic is nonzero would not suffice.
+This leaves the vocabulary of 312 properties unchanged.
+
+Here are six choices of $X$. Each entry lists the third signs used
+to fill the 27 gaps above, counting each newly covered assignment once.
+
+| First summand | Third property true | Third properties false |
+| --- | --- | --- |
+| `open-extension(hg-sum-471a61c5ee)` | H-space | Baire, coherent, compact-open topological homeomorphism group, countable π-character, $k_2$-space, locally connected, radial |
+| `closed-extension(hg-sum-0753e9e332)` | | Countably metacompact, finite dimensional, meta-Lindelöf, weakly locally compact, countable extent, limit point compact |
+| `opposite-ordinal-product` | | Countable dimensional, density at most the continuum, quasi-sober, well-filtered |
+| `chain-hedgehog` | | Pseudocompact |
+| `projective-plane-face-order` | | Torsion-free homology |
+| `private-extension(rigid-square)` | | Cozero complemented |
+
+This covers **21 of the 27**. Replaying from the empty cube now
+validates **728 of 768** triples and **6,745 of 9,444** quadruples.
+Of the latter, 1,348 await a smaller face and 1,351 have passed the
+face check but still lack witnesses. The [search notes](frontier.md)
+record all remaining triple assignments and the commands for replay.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and

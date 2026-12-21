@@ -770,6 +770,48 @@ def test_countable_subsets_local_homotopy_faces(real_content):
 
 
 @pytest.mark.integration
+def test_private_extensions_with_torsion_homeomorphism_group(real_content):
+    names = ("private-extension(rigid-square)", "rigid-countable-bouquet", "rigid-punctured-plane",
+             "private-extension(rigid-countable-bouquet)", "private-extension(rigid-antipodal)")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        square, bouquet, plane, leaves, pairs = (
+            row for _, row, _ in additional_suppliers(engine, names))
+    for row in (square, bouquet, plane, leaves, pairs):
+        assert row["torsion-homeomorphism-group"] and row["baire"]
+    for row in (square, bouquet, plane, leaves):
+        assert not row["cozero-complemented"]
+        assert row["countable-dimensional"] and row["semilocally-contractible"]
+        assert row["weakly-locally-simply-connected"]
+    for row in (bouquet, plane, leaves):
+        assert not row["finitely-generated-fundamental-group"]
+    assert plane["weakly-locally-compact"] and plane["coherent"]
+    assert leaves["semiregular"] and leaves["finite-dimensional"]
+    assert pairs["semiregular"] and not pairs["torsion-free-fundamental-group"]
+
+
+@pytest.mark.integration
+def test_finite_euler_correction_with_torsion_homeomorphisms(real_content):
+    correction = "two-pole-three-point-discrete"
+    names = (correction, f"sum(projective-plane-face-order,{correction})",
+             f"sum(private-extension(rigid-square),{correction})")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        finite, plane, leaves = (r for _, r, _ in additional_suppliers(engine, names))
+        assert finite["finite"] and finite["connected"] and not finite[EULER]
+        for row in (plane, leaves):
+            assert row[EULER] and row["torsion-homeomorphism-group"]
+        assert not plane["torsion-free-homology"] and not leaves["cozero-complemented"]
+
+        # The nonvanishing bit alone does not certify the value minus one.
+        def apply(right, left):
+            return _conditional_result(engine, "sum", ("one-point-space", right),
+                                       [left, {EULER: False}], {})
+
+        assert apply(correction, {"rationally-acyclic": True})[EULER]
+        assert EULER not in apply("one-point-space", {"rationally-acyclic": True})
+        assert EULER not in apply(correction, {})
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:

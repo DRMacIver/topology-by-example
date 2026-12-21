@@ -141,7 +141,16 @@ ADDITIONAL += tuple(f"private-extension({x})" for x in (
     "marked-higman-order", "partial-alternating-labels", "repeated-signs", "shift-labels",
     "stage-shift-labels", "upper-signs", "zigzag-of-circles", "step-dyadic-labels",
     "eventual-dyadic-labels", "numbered-dyadic-labels", "step-dyadic-tip",
+    "rigid-square", "rigid-countable-bouquet", "rigid-punctured-plane",
+    "rigid-fan-earring-extension", "rigid-antipodal",
 )) + ("product(private-extension(antipodal-sequences-with-cocountable-point),indiscrete-pair)",)
+# Each first summand is rationally acyclic. The second has Euler characteristic
+# minus one and is connected, so the torsion group sum law applies.
+ADDITIONAL += tuple(f"sum({x},two-pole-three-point-discrete)" for x in (
+    "open-extension(hg-sum-471a61c5ee)", "closed-extension(hg-sum-0753e9e332)",
+    "opposite-ordinal-product", "chain-hedgehog", "projective-plane-face-order",
+    "private-extension(rigid-square)",
+))
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),
