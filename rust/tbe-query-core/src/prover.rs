@@ -2278,13 +2278,13 @@ impl<'a> ProverState<'a> {
         // 2. Empty space embeds (clopen) into every space (except dense unless target is empty).
         if matches!(source, SpaceExpr::Named { id } if id == "empty-space") && !quals.dense {
             let lean = if quals.closed && quals.open {
-                "⟨Empty.elim, isClosedEmbedding_of_isEmpty, isOpenEmbedding_of_isEmpty⟩"
+                "⟨Empty.elim, ⟨Topology.IsEmbedding.of_subsingleton _, by rw [Set.range_eq_empty]; exact isClosed_empty⟩, Topology.IsOpenEmbedding.of_isEmpty _⟩"
             } else if quals.closed {
-                "⟨Empty.elim, isClosedEmbedding_of_isEmpty⟩"
+                "⟨Empty.elim, ⟨Topology.IsEmbedding.of_subsingleton _, by rw [Set.range_eq_empty]; exact isClosed_empty⟩⟩"
             } else if quals.open {
-                "⟨Empty.elim, isOpenEmbedding_of_isEmpty⟩"
+                "⟨Empty.elim, Topology.IsOpenEmbedding.of_isEmpty _⟩"
             } else {
-                "⟨Empty.elim, Topology.IsEmbedding.of_subsingleton⟩"
+                "⟨Empty.elim, Topology.IsEmbedding.of_subsingleton _⟩"
             };
             return Some(ProofNode::DirectAtom {
                 atom: format!("{source} embeds in {target}"),
