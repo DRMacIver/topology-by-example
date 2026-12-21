@@ -168,13 +168,29 @@ class Pool:
         suppliers of every face, so the marker and the old witnesses may
         change. A missing supplier excludes a set only in this pool.
         """
+        return self._grow(required, seed, restarts, swaps, nodes, ties=None)
+
+    def maxima(self, *, required=(), seed=0, restarts=8, swaps=40):
+        """Exhaust all largest witnessed sets of axes, including equal-size siblings."""
+        ties = set()
+        _, visited, complete = self._grow(required, seed, restarts, swaps, None, ties)
+        assert complete
+        return sorted(ties), visited
+
+    def _grow(self, required, seed, restarts, swaps, nodes, ties):
         if nodes is not None and nodes < 0:
             raise ValueError("invalid search budget")
         required = tuple(required)
         best, _, _ = self.search(required=required, seed=seed, restarts=restarts, swaps=swaps)
+        if ties is not None:
+            ties.add(tuple(sorted(best.properties)))
+
+        def target():
+            return len(best.properties) + int(ties is None)
+
         root = self.build(required)
         axes = self.candidates(root, self.properties)
-        if len(root.properties) + len(axes) <= len(best.properties):
+        if not axes or len(root.properties) + len(axes) < target():
             return best, 0, True
         common = self.suppliers
         for p in required:
@@ -197,7 +213,7 @@ class Pool:
                 sat.add_clause([-flag, *(i + 1 for i in group)])
 
             def improve():
-                need = len(best.properties) + 1 - len(required)
+                need = target() - len(required)
                 if need > len(bins):
                     sat.add_clause([])
                 else:
@@ -225,7 +241,11 @@ class Pool:
                 if size > len(best.properties):
                     best = cube
                     improve()
-                if size + len(remaining) <= len(best.properties):
+                    if ties is not None:
+                        ties.clear()
+                if ties is not None and size == len(best.properties):
+                    ties.add(tuple(sorted(cube.properties)))
+                if not remaining or size + len(remaining) < target():
                     return True
                 if visited == nodes:
                     return False
@@ -241,7 +261,7 @@ class Pool:
                 # children. Never read a model or expand an unverified set.
                 assumptions = [i + 1 for i in chosen]
                 assumptions.extend(-i - 1 for i in set(range(len(axes))).difference(chosen, children))
-                while size + len(children) > len(best.properties):
+                while children and size + len(children) >= target():
                     if not sat.solve(assumptions=assumptions):
                         break
                     i = children.pop()

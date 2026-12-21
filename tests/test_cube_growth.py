@@ -101,6 +101,13 @@ def test_euler_and_marker_switches_require_correction_suppliers():
     assert not w.row({"b": False, EULER: True})
     assert w.catalogue_bound()["upper_dimension"] == 3
     with frontier(props) as sat:
+        face = w.catalogue_bound(extensions=sat)["euler_zero_face"]
+        assert face["relaxed_maxima"] == [("a",)] and face["verified_with_switches"] == 1
+        # The only neutral supplier lacks permission to serve as a marker.
+        invalid = Sums(Pool("a", ["00", "11"], marked=True), ("x", "m"), {"a": True}, euler=True)
+        bad = Witnesses(props, [], sums=[invalid])
+        face = bad.catalogue_bound(extensions=sat)["euler_zero_face"]
+        assert face["relaxed_maxima"] == [("a",)] and face["verified_with_switches"] == 0
         search = Growth(w, sat)
         search.pairs()
         search.advance(100)
@@ -178,6 +185,24 @@ def test_full_and_incomplete_catalogues_against_brute_force():
                 assert r["lower"] <= expected <= r["rigorous_upper"]
                 if inputs is rows:
                     assert r["lower"] == r["rigorous_upper"]
+
+
+def test_one_more_signature_requires_neutral_old_witnesses_and_both_switches():
+    props = (*"abcde", HFPP, EULER)
+    pool = Pool("abcde", ["000001", "100?00", "010000"], marked=True)
+    sums = Sums(pool, ("m", "x", "y"), dict.fromkeys("abcde", True), euler=True)
+    w = Witnesses(props, [], sums=[sums])
+    # d lacks a neutral a-supplier. Changing e is impossible only with
+    # Euler zero, HFPP false and the additional assumption.
+    with frontier(props, guards=[(("H",), [(5, 6, -7)])]) as sat:
+        face = w.catalogue_bound(extensions=sat)["euler_zero_face"]
+    assert face["relaxed_maxima"] == [("a", "b")]
+    assert face["one_signature"] == {
+        "pending": [{"maximum_index": 0, "change": "c",
+                     "required": {"a": True, "b": True, "c": False, EULER: True}}],
+        "excluded": [{"maximum_index": 0, "change": "e", "assumptions": ["H"],
+                      "forbidden": {"e": False, HFPP: False, EULER: True}}],
+    }
 
 
 def test_greedy_witnessed_prefixes_without_seeds(tmp_path):
