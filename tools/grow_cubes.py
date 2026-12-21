@@ -67,7 +67,7 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
 # or when the first factor has doubled points.
 SIGN_FACTORS = (
     "open-extension(countable-bouquet-of-circles)", "open-extension(saturated-rational-grid)",
-    "indiscrete-supercontinuum", "product(rooted-fork,unit-interval)",
+    "incidence-fan", "indiscrete-supercontinuum", "product(rooted-fork,unit-interval)",
     "open-extension(countable-metric-hedgehog)", "open-extension(countable-power-circle)",
     "open-extension(closed-long-ray)", "scott-leaves", "wedge-cylinder",
     "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
