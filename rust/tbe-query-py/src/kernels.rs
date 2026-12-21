@@ -1592,10 +1592,12 @@ pub fn todd_coxeter(
 type RecordFields = Option<std::rc::Rc<Vec<(Vec<u8>, Py<pyo3::types::PyString>)>>>;
 
 struct MathematicalJson<'a, 'py> {
+    py: Python<'py>,
     out: Vec<u8>,
     fields_of: &'a Bound<'py, PyAny>,
     /// by the address of a type (the values hold their types for the length of the call)
     records: rustc_hash::FxHashMap<usize, RecordFields>,
+    scratch: Vec<(*const u8, usize, *mut pyo3::ffi::PyObject)>,
 }
 
 /// A string as ``json.dumps(..., ensure_ascii=False)`` writes it.
@@ -1624,99 +1626,212 @@ fn json_string(text: &str, out: &mut Vec<u8>) {
     out.push(b'"');
 }
 
+#[inline]
+fn push_i64_dec(out: &mut Vec<u8>, n: i64) {
+    let mut buf = [0u8; 24];
+    let neg = n < 0;
+    let mut v = n.unsigned_abs();
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (v % 10) as u8;
+        v /= 10;
+        if v == 0 {
+            break;
+        }
+    }
+    if neg {
+        i -= 1;
+        buf[i] = b'-';
+    }
+    out.extend_from_slice(&buf[i..]);
+}
+
 impl MathematicalJson<'_, '_> {
     /// Write the value; false for one that is left to the reference.
-    fn write(&mut self, value: &Bound<'_, PyAny>, depth: usize) -> PyResult<bool> {
-        use pyo3::types::{PyBool, PyDict, PyInt, PyList, PyString};
+    fn write_ptr(&mut self, ptr: *mut pyo3::ffi::PyObject, depth: usize) -> PyResult<bool> {
+        use pyo3::ffi;
+        use pyo3::types::PyString;
         if depth > 64 {
             return Ok(false);
         }
-        if value.is_none() {
+        if ptr == unsafe { ffi::Py_None() } {
             self.out.extend_from_slice(b"null");
-        } else if value.is_exact_instance_of::<PyString>() {
-            let Ok(text) = value.cast::<PyString>()?.to_str() else { return Ok(false) };
-            json_string(text, &mut self.out);
-        } else if value.is_exact_instance_of::<PyBool>() {
-            self.out.extend_from_slice(if value.is_truthy()? { b"true" } else { b"false" });
-        } else if value.is_exact_instance_of::<PyInt>() {
-            match value.extract::<i64>() {
-                Ok(n) => self.out.extend_from_slice(n.to_string().as_bytes()),
-                Err(_) => self.out.extend_from_slice(value.str()?.to_str()?.as_bytes()),
+            return Ok(true);
+        }
+        let ty = unsafe { ffi::Py_TYPE(ptr) };
+        if ty == &raw mut ffi::PyUnicode_Type {
+            let mut len: ffi::Py_ssize_t = 0;
+            let data = unsafe { ffi::PyUnicode_AsUTF8AndSize(ptr, &mut len) };
+            if data.is_null() {
+                unsafe { ffi::PyErr_Clear() };
+                return Ok(false);
             }
-        } else if value.is_exact_instance_of::<PyList>() || value.is_exact_instance_of::<PyTuple>() {
+            let text = unsafe {
+                std::str::from_utf8_unchecked(std::slice::from_raw_parts(data as *const u8, len as usize))
+            };
+            json_string(text, &mut self.out);
+            return Ok(true);
+        }
+        if ty == &raw mut ffi::PyBool_Type {
+            self.out.extend_from_slice(if ptr == unsafe { ffi::Py_True() } { b"true" } else { b"false" });
+            return Ok(true);
+        }
+        if ty == &raw mut ffi::PyLong_Type {
+            let mut overflow: std::ffi::c_int = 0;
+            let v = unsafe { ffi::PyLong_AsLongLongAndOverflow(ptr, &mut overflow) };
+            if overflow == 0 && !(v == -1 && unsafe { !ffi::PyErr_Occurred().is_null() }) {
+                push_i64_dec(&mut self.out, v);
+            } else {
+                unsafe {
+                    if !ffi::PyErr_Occurred().is_null() {
+                        return Err(PyErr::fetch(self.py));
+                    }
+                    let s = ffi::PyObject_Str(ptr);
+                    if s.is_null() {
+                        return Err(PyErr::fetch(self.py));
+                    }
+                    let mut len: ffi::Py_ssize_t = 0;
+                    let data = ffi::PyUnicode_AsUTF8AndSize(s, &mut len);
+                    if data.is_null() {
+                        ffi::Py_DECREF(s);
+                        return Err(PyErr::fetch(self.py));
+                    }
+                    self.out.extend_from_slice(std::slice::from_raw_parts(data as *const u8, len as usize));
+                    ffi::Py_DECREF(s);
+                }
+            }
+            return Ok(true);
+        }
+        if ty == &raw mut ffi::PyList_Type {
             self.out.push(b'[');
-            for (i, item) in value.try_iter()?.enumerate() {
+            let n = unsafe { ffi::PyList_GET_SIZE(ptr) };
+            for i in 0..n {
                 if i > 0 {
                     self.out.push(b',');
                 }
-                if !self.write(&item?, depth + 1)? {
+                let item = unsafe { ffi::PyList_GET_ITEM(ptr, i) };
+                if !self.write_ptr(item, depth + 1)? {
                     return Ok(false);
                 }
             }
             self.out.push(b']');
-        } else if value.is_exact_instance_of::<PyDict>() {
-            let mut items = Vec::new();
-            for (key, item) in value.cast::<PyDict>()?.iter() {
-                if !key.is_exact_instance_of::<PyString>() {
-                    return Ok(false);
-                }
-                let Ok(text) = key.cast::<PyString>()?.to_str() else { return Ok(false) };
-                items.push((text.to_owned(), item));
-            }
-            items.sort_by(|a, b| a.0.cmp(&b.0));
-            self.out.push(b'{');
-            for (i, (key, item)) in items.iter().enumerate() {
-                if i > 0 {
-                    self.out.push(b',');
-                }
-                json_string(key, &mut self.out);
-                self.out.push(b':');
-                if !self.write(item, depth + 1)? {
-                    return Ok(false);
-                }
-            }
-            self.out.push(b'}');
-        } else {
-            let kind = value.get_type();
-            let known = match self.records.get(&(kind.as_ptr() as usize)) {
-                Some(known) => known.clone(),
-                None => {
-                    let names = self.fields_of.call1((value,))?;
-                    let known = if names.is_none() {
-                        None
-                    } else {
-                        let mut fields = Vec::new();
-                        for name in names.try_iter()? {
-                            let name = name?.cast_into::<PyString>()?;
-                            let Ok(text) = name.to_str() else { return Ok(false) };
-                            let mut key = Vec::new();
-                            json_string(text, &mut key);
-                            fields.push((text.to_owned(), key, name.unbind()));
-                        }
-                        fields.sort_by(|a, b| a.0.cmp(&b.0));
-                        if fields.windows(2).any(|w| w[0].0 == w[1].0) {
-                            return Ok(false);
-                        }
-                        Some(std::rc::Rc::new(fields.into_iter().map(|(_, key, name)| (key, name)).collect()))
-                    };
-                    self.records.insert(kind.as_ptr() as usize, known.clone());
-                    known
-                }
-            };
-            let Some(fields) = known else { return Ok(false) };
-            self.out.push(b'{');
-            for (i, (key, name)) in fields.iter().enumerate() {
-                if i > 0 {
-                    self.out.push(b',');
-                }
-                self.out.extend_from_slice(key);
-                self.out.push(b':');
-                if !self.write(&value.getattr(name.bind(value.py()))?, depth + 1)? {
-                    return Ok(false);
-                }
-            }
-            self.out.push(b'}');
+            return Ok(true);
         }
+        if ty == &raw mut ffi::PyTuple_Type {
+            self.out.push(b'[');
+            let n = unsafe { ffi::PyTuple_GET_SIZE(ptr) };
+            for i in 0..n {
+                if i > 0 {
+                    self.out.push(b',');
+                }
+                let item = unsafe { ffi::PyTuple_GET_ITEM(ptr, i) };
+                if !self.write_ptr(item, depth + 1)? {
+                    return Ok(false);
+                }
+            }
+            self.out.push(b']');
+            return Ok(true);
+        }
+        if ty == &raw mut ffi::PyDict_Type {
+            let base = self.scratch.len();
+            let mut pos: ffi::Py_ssize_t = 0;
+            let mut key: *mut ffi::PyObject = std::ptr::null_mut();
+            let mut val: *mut ffi::PyObject = std::ptr::null_mut();
+            let mut sorted = true;
+            let mut prev: Option<&[u8]> = None;
+            while unsafe { ffi::PyDict_Next(ptr, &mut pos, &mut key, &mut val) } != 0 {
+                if unsafe { ffi::Py_TYPE(key) } != &raw mut ffi::PyUnicode_Type {
+                    self.scratch.truncate(base);
+                    return Ok(false);
+                }
+                let mut len: ffi::Py_ssize_t = 0;
+                let data = unsafe { ffi::PyUnicode_AsUTF8AndSize(key, &mut len) };
+                if data.is_null() {
+                    unsafe { ffi::PyErr_Clear() };
+                    self.scratch.truncate(base);
+                    return Ok(false);
+                }
+                let kb = unsafe { std::slice::from_raw_parts(data as *const u8, len as usize) };
+                if let Some(p) = prev {
+                    if kb < p {
+                        sorted = false;
+                    }
+                }
+                prev = Some(kb);
+                self.scratch.push((kb.as_ptr(), kb.len(), val));
+            }
+            let end = self.scratch.len();
+            if !sorted && end - base > 1 {
+                self.scratch[base..end].sort_unstable_by(|a, b| {
+                    let sa = unsafe { std::slice::from_raw_parts(a.0, a.1) };
+                    let sb = unsafe { std::slice::from_raw_parts(b.0, b.1) };
+                    sa.cmp(sb)
+                });
+            }
+            self.out.push(b'{');
+            for idx in base..end {
+                if idx > base {
+                    self.out.push(b',');
+                }
+                let (kp, kl, vp) = self.scratch[idx];
+                let ks = unsafe { std::str::from_utf8_unchecked(std::slice::from_raw_parts(kp, kl)) };
+                json_string(ks, &mut self.out);
+                self.out.push(b':');
+                if !self.write_ptr(vp, depth + 1)? {
+                    self.scratch.truncate(base);
+                    return Ok(false);
+                }
+            }
+            self.scratch.truncate(base);
+            self.out.push(b'}');
+            return Ok(true);
+        }
+        let known = match self.records.get(&(ty as usize)) {
+            Some(known) => known.clone(),
+            None => {
+                let value = unsafe { Bound::from_borrowed_ptr(self.py, ptr) };
+                let names = self.fields_of.call1((&value,))?;
+                let known = if names.is_none() {
+                    None
+                } else {
+                    let mut fields = Vec::new();
+                    for name in names.try_iter()? {
+                        let name = name?.cast_into::<PyString>()?;
+                        let Ok(text) = name.to_str() else { return Ok(false) };
+                        let mut key = Vec::new();
+                        json_string(text, &mut key);
+                        fields.push((text.to_owned(), key, name.unbind()));
+                    }
+                    fields.sort_by(|a, b| a.0.cmp(&b.0));
+                    if fields.windows(2).any(|w| w[0].0 == w[1].0) {
+                        return Ok(false);
+                    }
+                    Some(std::rc::Rc::new(fields.into_iter().map(|(_, key, name)| (key, name)).collect()))
+                };
+                self.records.insert(ty as usize, known.clone());
+                known
+            }
+        };
+        let Some(fields) = known else { return Ok(false) };
+        self.out.push(b'{');
+        for (i, (key, name)) in fields.iter().enumerate() {
+            if i > 0 {
+                self.out.push(b',');
+            }
+            self.out.extend_from_slice(key);
+            self.out.push(b':');
+            let attr = unsafe { ffi::PyObject_GetAttr(ptr, name.as_ptr()) };
+            if attr.is_null() {
+                return Err(PyErr::fetch(self.py));
+            }
+            let res = self.write_ptr(attr, depth + 1);
+            unsafe { ffi::Py_DECREF(attr) };
+            if !res? {
+                return Ok(false);
+            }
+        }
+        self.out.push(b'}');
         Ok(true)
     }
 }
@@ -1733,9 +1848,14 @@ pub fn mathematical_json<'py>(
     value: &Bound<'py, PyAny>,
     fields_of: &Bound<'py, PyAny>,
 ) -> PyResult<Option<Bound<'py, pyo3::types::PyBytes>>> {
-    let mut writer =
-        MathematicalJson { out: Vec::with_capacity(1 << 16), fields_of, records: Default::default() };
-    Ok(if writer.write(value, 0)? { Some(pyo3::types::PyBytes::new(py, &writer.out)) } else { None })
+    let mut writer = MathematicalJson {
+        py,
+        out: Vec::with_capacity(1 << 18),
+        fields_of,
+        records: Default::default(),
+        scratch: Vec::with_capacity(64),
+    };
+    Ok(if writer.write_ptr(value.as_ptr(), 0)? { Some(pyo3::types::PyBytes::new(py, &writer.out)) } else { None })
 }
 
 fn biguint_to_py(py: Python<'_>, n: &tbe_kernels::modelcount::BigUint) -> PyResult<Py<PyAny>> {

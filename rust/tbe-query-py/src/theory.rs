@@ -398,10 +398,14 @@ impl Gathered<'_> {
         &self,
         set: &tbe_kernels::propagate::ClauseSet,
     ) -> Result<tbe_kernels::propagate::Propagation, tbe_kernels::propagate::UnknownStatus> {
-        match self.present {
-            Some(present) => set.propagate_present(&self.facts, &self.role_rank, present),
-            None => set.propagate(&self.facts, &self.role_rank),
+        thread_local! {
+            static SCRATCH: std::cell::RefCell<tbe_kernels::propagate::PropagateScratch> =
+                std::cell::RefCell::new(tbe_kernels::propagate::PropagateScratch::default());
         }
+        SCRATCH.with(|cell| {
+            let mut scratch = cell.borrow_mut();
+            self.propagate_with_scratch(set, &mut scratch)
+        })
     }
 
     fn propagate_with_scratch(
@@ -602,6 +606,38 @@ impl PyGrounding {
             }
         }
         if let Some(arg_rows) = &rows.rows {
+            // Fast path: when there are no explicit facts and all arg_rows have distinct roles
+            // and are PyRowResult objects, (role, prop) keys are guaranteed unique across all inputs
+            // (a PyRowResult's `given` and `derived` are disjoint per property).
+            let disjoint_native = facts.is_empty()
+                && arg_rows.iter().all(|(_, d)| d.is_instance_of::<PyRowResult>())
+                && (arg_rows.len() <= 1
+                    || (arg_rows.len() == 2 && arg_rows[0].0 != arg_rows[1].0));
+            if disjoint_native {
+                for (role, derivations) in arg_rows {
+                    if *role >= self.n_roles {
+                        return Err(PyValueError::new_err("a row names a role out of range"));
+                    }
+                    let result = derivations.cast::<PyRowResult>()?.get();
+                    if !Arc::ptr_eq(&result.grounding.get().names, &self.names) {
+                        return Err(PyValueError::new_err("a row is of another table"));
+                    }
+                    let base = role * g.n_props;
+                    facts.reserve(result.given.len() + result.derived.len());
+                    for &(prop, value, rank) in &result.given {
+                        let k = g.key_of[base + prop as usize];
+                        if k != u32::MAX {
+                            facts.push((k, value, rank));
+                        }
+                    }
+                    for &(prop, value, rank, _) in &result.derived {
+                        let k = g.key_of[base + prop as usize];
+                        if k != u32::MAX {
+                            facts.push((k, value, rank));
+                        }
+                    }
+                }
+            } else {
             let mut seen = vec![false; g.keys.len()];
             for &(k, _, _) in &facts {
                 seen[k as usize] = true;
@@ -658,15 +694,21 @@ impl PyGrounding {
                     facts.push((k, value.is_truthy()?, rank));
                 }
             }
+            }
         }
         // the subjects' ranks, as their names sort
         let role_rank = match subjects.len() {
             0 => Vec::new(),
             1 => vec![0],
             2 => {
-                let a: String = subjects[0].extract()?;
-                let b: String = subjects[1].extract()?;
-                match a.cmp(&b) {
+                let ord = if let (Ok(sa), Ok(sb)) = (subjects[0].cast::<PyString>(), subjects[1].cast::<PyString>()) {
+                    sa.to_str()?.cmp(sb.to_str()?)
+                } else {
+                    let a: String = subjects[0].extract()?;
+                    let b: String = subjects[1].extract()?;
+                    a.cmp(&b)
+                };
+                match ord {
                     std::cmp::Ordering::Less => vec![0, 1],
                     std::cmp::Ordering::Equal => vec![0, 0],
                     std::cmp::Ordering::Greater => vec![1, 0],

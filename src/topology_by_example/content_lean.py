@@ -53,7 +53,16 @@ def _list_hand_written_modules_tuple(lean_dir: Path) -> tuple[str, ...]:
     import os
     import time
 
+    if _HW_LISTED is not None:
+        listed = _HW_LISTED.get(lean_dir)
+        if listed is not None:
+            return listed
     root = lean_dir.resolve()
+    if _HW_LISTED is not None:
+        listed = _HW_LISTED.get(root)
+        if listed is not None:
+            _HW_LISTED[lean_dir] = listed
+            return listed
     tbe = root / "TopologyByExample"
     bases = [tbe / d for d in HAND_WRITTEN_DIRS]
     present = tuple(os.path.isdir(base) for base in bases)
@@ -64,6 +73,8 @@ def _list_hand_written_modules_tuple(lean_dir: Path) -> tuple[str, ...]:
         # changed.
         try:
             if all(os.stat(dirpath).st_mtime_ns == mtime for dirpath, mtime in cached[1]):
+                if _HW_LISTED is not None:
+                    _HW_LISTED[lean_dir] = _HW_LISTED[root] = cached[2]
                 return cached[2]
         except OSError:
             pass
@@ -100,6 +111,8 @@ def _list_hand_written_modules_tuple(lean_dir: Path) -> tuple[str, ...]:
         _HW_MODULES_CACHE[root] = (present, tuple(dir_mtimes), res)
     else:
         _HW_MODULES_CACHE.pop(root, None)
+    if _HW_LISTED is not None:
+        _HW_LISTED[lean_dir] = _HW_LISTED[root] = res
     return res
 
 

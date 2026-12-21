@@ -617,11 +617,11 @@ def external_resources(out: Path) -> list[str]:
     local resource a page names that is missing. Empty for a self-contained site."""
     out = out.resolve()
     problems: list[str] = []
+    cache: dict[tuple[str, str], bool] = {}
     for path in sorted(out.rglob("*.html")):
-        p = _Resources()
-        p.feed(path.read_text(encoding="utf-8"))
-        p.close()
-        problems += _resource_problems(out, path, p)
+        text = path.read_text(encoding="utf-8")
+        scan = scan_text(text, resources=True)
+        problems += _resource_problems(out, path, scan, _cache=cache)
     return problems + _css_problems(out)
 
 

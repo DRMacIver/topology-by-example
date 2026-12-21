@@ -1011,6 +1011,53 @@ def _make_mod_resolver():
             return state[0][0](text, extra)
         return _init()[0](text, extra)
 
+    def prewarm(pairs: list[tuple[str, tuple[str, ...]]]) -> None:
+        if not pairs:
+            return
+        _init()
+        if not fast_plain:
+            return
+        from .content_lean import native_index
+
+        index = native_index(LEAN_DIR)
+        if index is None or not hasattr(index, "resolve_many_pairs"):
+            return
+        held = _NATIVE_RESOLVE_MEMO.get(id(index))
+        if held is None or held[0] is not index:
+            return
+        plain_memo, extra_memo = held[1], held[2]
+        todo_plain: list[str] = []
+        seen_plain: set[str] = set()
+        todo_extra: list[tuple[str, tuple[str, ...]]] = []
+        seen_extra: set[tuple[str, tuple[str, ...]]] = set()
+        for text, extra in pairs:
+            if not text and not extra:
+                continue
+            if not extra or not any(extra):
+                if text not in plain_memo and text not in seen_plain:
+                    seen_plain.add(text)
+                    todo_plain.append(text)
+            else:
+                key = (text, extra)
+                if key not in extra_memo and key not in seen_extra:
+                    seen_extra.add(key)
+                    todo_extra.append(key)
+        batch: list[tuple[str, list[str]]] = [(t, []) for t in todo_plain]
+        batch.extend((t, list(ex)) for t, ex in todo_extra)
+        if not batch:
+            return
+        results = index.resolve_many_pairs(batch)
+        n_plain = len(todo_plain)
+        for i in range(n_plain):
+            found = results[i]
+            if found is not None:
+                plain_memo[todo_plain[i]] = found
+        for i, key in enumerate(todo_extra):
+            found = results[n_plain + i]
+            if found is not None:
+                extra_memo[key] = found
+
+    resolve.prewarm = prewarm  # type: ignore[attr-defined]
     return resolve, _LazyDeclModules(_init)
 
 
@@ -1843,6 +1890,21 @@ def compile_kb(
     _mods_for, decl_to_mods = _make_mod_resolver()
     _member_proof_cache: dict[str, Any] = {}
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
+    if hasattr(_mods_for, "prewarm") and not kb_reference():
+        prewarm_pairs: list[tuple[str, tuple[str, ...]]] = []
+        for sp in content.spaces.values():
+            if lean_only and not sp.lean:
+                continue
+            sp_mod = sp.lean.get("module", "") if sp.lean else ""
+            ex_t = (sp_mod,) if sp_mod else ()
+            for val_rec in sp.values.values():
+                if val_rec.bool_value is not None and val_rec.status in allowed_statuses:
+                    prewarm_pairs.append((_proof(val_rec.lean or "instance", val_rec.lean_proof), ex_t))
+        for th in content.theorems.values():
+            if th.status in allowed_statuses and th.lean:
+                prewarm_pairs.append((_proof(th.lean, th.lean_proof), ()))
+        if len(prewarm_pairs) >= 128:
+            _mods_for.prewarm(prewarm_pairs)
 
     properties = [
         {

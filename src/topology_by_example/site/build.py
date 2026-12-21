@@ -3765,9 +3765,24 @@ class Site:
         if ctx_cache is None:
             ctx_cache = sub_cache[(axioms, root)] = {}
 
-        esc_root = escape(root)
+        esc_root = str(escape(root))
         theorems = self.c.theorems
         rows_cache: dict[str, Any] = {}
+        subj_cache = self.__dict__.get("_cond_subj_cache")
+        if subj_cache is None:
+            subj_cache = self.__dict__["_cond_subj_cache"] = {}
+        subj_root = subj_cache.get(root)
+        if subj_root is None:
+            subj_root = subj_cache[root] = {}
+        pred_cache = self.__dict__.get("_cond_pred_cache")
+        if pred_cache is None:
+            pred_cache = self.__dict__["_cond_pred_cache"] = {}
+        thm_link_cache = self.__dict__.get("_cond_thm_link_cache")
+        if thm_link_cache is None:
+            thm_link_cache = self.__dict__["_cond_thm_link_cache"] = {}
+        thm_root = thm_link_cache.get(root)
+        if thm_root is None:
+            thm_root = thm_link_cache[root] = {}
 
         def proof(space, prop, seen):
             key = (space, prop)
@@ -3782,9 +3797,14 @@ class Site:
             d = row.derivation(prop)
             if d is None:
                 raise KeyError(prop)
-            # (markup throughout: what is not markup already is escaped here)
-            assertion = (f'{escape(self.arg_subject_link(space, root))} '
-                         f'{escape(self.predicate(prop, d.value, subject=""))}')
+            sl = subj_root.get(space)
+            if sl is None:
+                sl = subj_root[space] = str(escape(self.arg_subject_link(space, root)))
+            pkey = (prop, d.value)
+            pr = pred_cache.get(pkey)
+            if pr is None:
+                pr = pred_cache[pkey] = str(escape(self.predicate(prop, d.value, subject="")))
+            assertion = f"{sl} {pr}"
             if d.asserted:
                 out = (f'{assertion} (<a href="{esc_root}{escape(self.href("space", space, "p-" + prop))}">'
                        f'the proof</a>)')
@@ -3798,8 +3818,10 @@ class Site:
                                    d, False, {}, [])
                 for subj, cid in self.step_conditions(branch_cell):
                     steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
-            out = (f'{assertion} by “{escape(self.link("theorem", d.theorem, root))}”'
-                   f'<ul>{"".join(steps)}</ul>')
+            tl = thm_root.get(d.theorem)
+            if tl is None:
+                tl = thm_root[d.theorem] = str(escape(self.link("theorem", d.theorem, root)))
+            out = f'{assertion} by “{tl}”<ul>{"".join(steps)}</ul>'
             ctx_cache[key] = out
             return out
 

@@ -434,88 +434,260 @@ impl PyCellTable {
         let theorem_attr = intern!(py, "theorem");
         let family_attr = intern!(py, "family");
         let premises_attr = intern!(py, "premises");
-        let s_true = intern!(py, "true");
-        let s_false = intern!(py, "false");
-        let s_ind = intern!(py, "independent");
-        let s_unk = intern!(py, "unknown");
-        let s_lean = intern!(py, "lean");
-        for (k, x) in cells.iter() {
-            let tup = k.cast::<PyTuple>()?;
-            let (Some(&s), Some(&p)) = (
-                space_index.get(text(&tup.get_item(0)?)?),
-                property_index.get(text(&tup.get_item(1)?)?),
-            ) else {
+        let s_true_ptr = intern!(py, "true").as_ptr();
+        let s_false_ptr = intern!(py, "false").as_ptr();
+        let s_ind_ptr = intern!(py, "independent").as_ptr();
+        let s_unk_ptr = intern!(py, "unknown").as_ptr();
+        let s_lean_ptr = intern!(py, "lean").as_ptr();
+        let py_none = unsafe { pyo3::ffi::Py_None() };
+        let py_true = unsafe { pyo3::ffi::Py_True() };
+        let py_false = unsafe { pyo3::ffi::Py_False() };
+        let value_ptr = value_attr.as_ptr();
+        let status_ptr = status_attr.as_ptr();
+        let rec_unk_ptr = rec_unk_attr.as_ptr();
+        let problem_ptr = problem_attr.as_ptr();
+        let witness_only_ptr = witness_only_attr.as_ptr();
+        let cases_ptr = cases_attr.as_ptr();
+        let derivation_ptr = derivation_attr.as_ptr();
+        let theorem_ptr = theorem_attr.as_ptr();
+        let family_ptr = family_attr.as_ptr();
+        let premises_ptr = premises_attr.as_ptr();
+
+        #[inline]
+        unsafe fn fast_str<'a>(py: Python<'a>, ptr: *mut pyo3::ffi::PyObject) -> PyResult<&'a str> {
+            let mut len: pyo3::ffi::Py_ssize_t = 0;
+            let data = unsafe { pyo3::ffi::PyUnicode_AsUTF8AndSize(ptr, &mut len) };
+            if data.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            Ok(unsafe { std::str::from_utf8_unchecked(std::slice::from_raw_parts(data as *const u8, len as usize)) })
+        }
+
+        #[inline]
+        unsafe fn fast_truthy(py: Python<'_>, ptr: *mut pyo3::ffi::PyObject, py_true: *mut pyo3::ffi::PyObject, py_false: *mut pyo3::ffi::PyObject, py_none: *mut pyo3::ffi::PyObject) -> PyResult<bool> {
+            if ptr == py_true {
+                return Ok(true);
+            }
+            if ptr == py_false || ptr == py_none {
+                return Ok(false);
+            }
+            let r = unsafe { pyo3::ffi::PyObject_IsTrue(ptr) };
+            if r < 0 {
+                Err(PyErr::fetch(py))
+            } else {
+                Ok(r != 0)
+            }
+        }
+
+        #[inline]
+        unsafe fn fast_getattr(py: Python<'_>, obj: *mut pyo3::ffi::PyObject, attr: *mut pyo3::ffi::PyObject) -> PyResult<*mut pyo3::ffi::PyObject> {
+            let p = unsafe { pyo3::ffi::PyObject_GetAttr(obj, attr) };
+            if p.is_null() {
+                Err(PyErr::fetch(py))
+            } else {
+                Ok(p)
+            }
+        }
+
+        let cells_ptr = cells.as_ptr();
+        let mut pos: pyo3::ffi::Py_ssize_t = 0;
+        let mut k_ptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        let mut x_ptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        while unsafe { pyo3::ffi::PyDict_Next(cells_ptr, &mut pos, &mut k_ptr, &mut x_ptr) } != 0 {
+            if unsafe { pyo3::ffi::PyTuple_Check(k_ptr) } == 0 || unsafe { pyo3::ffi::PyTuple_GET_SIZE(k_ptr) } < 2 {
+                return Err(PyValueError::new_err("cell key must be a 2-tuple"));
+            }
+            let s_str = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(k_ptr, 0))? };
+            let p_str = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(k_ptr, 1))? };
+            let (Some(&s), Some(&p)) = (space_index.get(s_str), property_index.get(p_str)) else {
                 continue; // (no page shows it)
             };
             let index = s as usize * n + p as usize;
             if !sectioned[index] {
                 continue; // (unsectioned secondary cell: never shown in rows, facts, proofs, or derived)
             }
-            let value_obj = x.getattr(value_attr)?;
-            let value = if value_obj.is(s_true) {
+            let value_obj = unsafe { fast_getattr(py, x_ptr, value_ptr)? };
+            let value = if value_obj == s_true_ptr {
                 cells::TRUE
-            } else if value_obj.is(s_false) {
+            } else if value_obj == s_false_ptr {
                 cells::FALSE
-            } else if value_obj.is(s_unk) {
+            } else if value_obj == s_unk_ptr {
                 cells::UNKNOWN
-            } else if value_obj.is(s_ind) {
+            } else if value_obj == s_ind_ptr {
                 cells::INDEPENDENT
             } else {
-                match text(&value_obj)? {
-                    "true" => cells::TRUE,
-                    "false" => cells::FALSE,
-                    "independent" => cells::INDEPENDENT,
-                    "unknown" => cells::UNKNOWN,
-                    other => return Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
-                }
+                let res = unsafe { fast_str(py, value_obj) };
+                let parsed = match res {
+                    Ok("true") => Ok(cells::TRUE),
+                    Ok("false") => Ok(cells::FALSE),
+                    Ok("independent") => Ok(cells::INDEPENDENT),
+                    Ok("unknown") => Ok(cells::UNKNOWN),
+                    Ok(other) => Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
+                    Err(e) => Err(e),
+                };
+                unsafe { pyo3::ffi::Py_DECREF(value_obj) };
+                parsed?
             };
-            let mut flags = cells::PRESENT;
-            let status = x.getattr(status_attr)?;
-            if !status.is_none() && (status.is(s_lean) || text(&status)? == "lean") {
-                flags |= cells::LEAN;
+            if value_obj == s_true_ptr || value_obj == s_false_ptr || value_obj == s_unk_ptr || value_obj == s_ind_ptr {
+                unsafe { pyo3::ffi::Py_DECREF(value_obj) };
             }
-            let explained = value == cells::UNKNOWN
-                && x.getattr(rec_unk_attr)?.is_truthy()?
-                && !x.getattr(problem_attr)?.is_none();
+            let mut flags = cells::PRESENT;
+            let status_obj = unsafe { fast_getattr(py, x_ptr, status_ptr)? };
+            if status_obj == s_lean_ptr {
+                flags |= cells::LEAN;
+                unsafe { pyo3::ffi::Py_DECREF(status_obj) };
+            } else if status_obj != py_none {
+                let is_lean = unsafe { fast_str(py, status_obj) }.map(|s| s == "lean");
+                unsafe { pyo3::ffi::Py_DECREF(status_obj) };
+                if is_lean? {
+                    flags |= cells::LEAN;
+                }
+            } else {
+                unsafe { pyo3::ffi::Py_DECREF(status_obj) };
+            }
+            let explained = if value == cells::UNKNOWN {
+                let ru = unsafe { fast_getattr(py, x_ptr, rec_unk_ptr)? };
+                let ru_t = unsafe { fast_truthy(py, ru, py_true, py_false, py_none) };
+                unsafe { pyo3::ffi::Py_DECREF(ru) };
+                if ru_t? {
+                    let pr = unsafe { fast_getattr(py, x_ptr, problem_ptr)? };
+                    let has_pr = pr != py_none;
+                    unsafe { pyo3::ffi::Py_DECREF(pr) };
+                    has_pr
+                } else {
+                    false
+                }
+            } else {
+                false
+            };
             if explained {
                 flags |= cells::EXPLAINED;
             }
-            if x.getattr(witness_only_attr)?.is_truthy()? {
+            let wo = unsafe { fast_getattr(py, x_ptr, witness_only_ptr)? };
+            let wo_t = unsafe { fast_truthy(py, wo, py_true, py_false, py_none) };
+            unsafe { pyo3::ffi::Py_DECREF(wo) };
+            if wo_t? {
                 flags |= cells::WITNESS_ONLY;
             }
-            if x.getattr(cases_attr)?.is_truthy()? {
+            let ca = unsafe { fast_getattr(py, x_ptr, cases_ptr)? };
+            let ca_t = unsafe { fast_truthy(py, ca, py_true, py_false, py_none) };
+            unsafe { pyo3::ffi::Py_DECREF(ca) };
+            if ca_t? {
                 flags |= cells::CASES;
             }
             let mut theorem = cells::NONE;
             let mut range = (0u32, 0u32);
             let mut how = if explained { cells::HOW_OPEN } else { cells::HOW_UNKNOWN };
-            let d = x.getattr(derivation_attr)?;
-            if !d.is_none() {
+            let d_obj = unsafe { fast_getattr(py, x_ptr, derivation_ptr)? };
+            if d_obj != py_none {
                 flags |= cells::DERIVATION;
-                let t = d.getattr(theorem_attr)?;
-                if t.is_none() {
+                let t_obj = unsafe { fast_getattr(py, d_obj, theorem_ptr) };
+                let t_obj = match t_obj {
+                    Ok(v) => v,
+                    Err(e) => {
+                        unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                        return Err(e);
+                    }
+                };
+                if t_obj == py_none {
+                    unsafe { pyo3::ffi::Py_DECREF(t_obj) };
                     flags |= cells::ASSERTED;
-                    how = if d.getattr(family_attr)?.is_none() { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
+                    let f_obj = unsafe { fast_getattr(py, d_obj, family_ptr) };
+                    unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                    let f_obj = f_obj?;
+                    how = if f_obj == py_none { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
+                    unsafe { pyo3::ffi::Py_DECREF(f_obj) };
                 } else {
-                    let t = text(&t)?;
-                    theorem = *theorem_index
-                        .get(t)
-                        .ok_or_else(|| PyKeyError::new_err(format!("theorem {t}")))?;
+                    let t_res = unsafe { fast_str(py, t_obj) }.and_then(|ts| {
+                        theorem_index
+                            .get(ts)
+                            .copied()
+                            .ok_or_else(|| PyKeyError::new_err(format!("theorem {ts}")))
+                    });
+                    unsafe { pyo3::ffi::Py_DECREF(t_obj) };
+                    theorem = match t_res {
+                        Ok(tid) => tid,
+                        Err(e) => {
+                            unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                            return Err(e);
+                        }
+                    };
                     how = cells::NONE;
                     let start = premises.len();
-                    let ps = d.getattr(premises_attr)?;
+                    let ps_obj = unsafe { fast_getattr(py, d_obj, premises_ptr) };
+                    unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                    let ps_obj = ps_obj?;
                     let mut whole = true;
-                    for premise in ps.try_iter()? {
-                        let premise = premise?;
-                        let premise = premise.cast::<PyTuple>()?;
-                        let (ps, pp) = (premise.get_item(0)?, premise.get_item(1)?);
-                        match (space_index.get(text(&ps)?), property_index.get(text(&pp)?)) {
-                            (Some(&ps), Some(&pp)) => premises.push(Premise {
-                                space: ps,
-                                property: pp,
-                                value: premise.get_item(2)?.is_truthy()?,
-                            }),
-                            _ => whole = false,
+                    if unsafe { pyo3::ffi::PyTuple_Check(ps_obj) } != 0 {
+                        let pn = unsafe { pyo3::ffi::PyTuple_GET_SIZE(ps_obj) };
+                        for i in 0..pn {
+                            let pr = unsafe { pyo3::ffi::PyTuple_GET_ITEM(ps_obj, i) };
+                            let pr_res: PyResult<bool> = (|| {
+                                if unsafe { pyo3::ffi::PyTuple_Check(pr) } == 0 || unsafe { pyo3::ffi::PyTuple_GET_SIZE(pr) } < 3 {
+                                    return Err(PyValueError::new_err("premise must be a 3-tuple"));
+                                }
+                                let ps_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 0))? };
+                                let pp_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 1))? };
+                                let pv = unsafe { fast_truthy(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 2), py_true, py_false, py_none)? };
+                                match (space_index.get(ps_s), property_index.get(pp_s)) {
+                                    (Some(&ps_i), Some(&pp_i)) => {
+                                        premises.push(Premise { space: ps_i, property: pp_i, value: pv });
+                                        Ok(true)
+                                    }
+                                    _ => Ok(false),
+                                }
+                            })();
+                            match pr_res {
+                                Ok(ok) => whole &= ok,
+                                Err(e) => {
+                                    unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                                    return Err(e);
+                                }
+                            }
+                        }
+                        unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                    } else if unsafe { pyo3::ffi::PyList_Check(ps_obj) } != 0 {
+                        let pn = unsafe { pyo3::ffi::PyList_GET_SIZE(ps_obj) };
+                        for i in 0..pn {
+                            let pr = unsafe { pyo3::ffi::PyList_GET_ITEM(ps_obj, i) };
+                            let pr_res: PyResult<bool> = (|| {
+                                if unsafe { pyo3::ffi::PyTuple_Check(pr) } == 0 || unsafe { pyo3::ffi::PyTuple_GET_SIZE(pr) } < 3 {
+                                    return Err(PyValueError::new_err("premise must be a 3-tuple"));
+                                }
+                                let ps_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 0))? };
+                                let pp_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 1))? };
+                                let pv = unsafe { fast_truthy(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 2), py_true, py_false, py_none)? };
+                                match (space_index.get(ps_s), property_index.get(pp_s)) {
+                                    (Some(&ps_i), Some(&pp_i)) => {
+                                        premises.push(Premise { space: ps_i, property: pp_i, value: pv });
+                                        Ok(true)
+                                    }
+                                    _ => Ok(false),
+                                }
+                            })();
+                            match pr_res {
+                                Ok(ok) => whole &= ok,
+                                Err(e) => {
+                                    unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                                    return Err(e);
+                                }
+                            }
+                        }
+                        unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                    } else {
+                        let ps_bound = unsafe { Bound::from_owned_ptr(py, ps_obj) };
+                        for premise in ps_bound.try_iter()? {
+                            let premise = premise?;
+                            let premise = premise.cast::<PyTuple>()?;
+                            let (ps_b, pp_b) = (premise.get_item(0)?, premise.get_item(1)?);
+                            match (space_index.get(text(&ps_b)?), property_index.get(text(&pp_b)?)) {
+                                (Some(&ps_i), Some(&pp_i)) => premises.push(Premise {
+                                    space: ps_i,
+                                    property: pp_i,
+                                    value: premise.get_item(2)?.is_truthy()?,
+                                }),
+                                _ => whole = false,
+                            }
                         }
                     }
                     if !whole {
@@ -526,6 +698,8 @@ impl PyCellTable {
                     }
                     range = (start as u32, (premises.len() - start) as u32);
                 }
+            } else {
+                unsafe { pyo3::ffi::Py_DECREF(d_obj) };
             }
             if value == cells::INDEPENDENT {
                 how = cells::HOW_CASES;

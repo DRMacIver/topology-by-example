@@ -222,9 +222,11 @@ fn is_ascii_word_non_dot(b: u8) -> bool {
 }
 
 #[inline]
-fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool) -> bool {
+fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool, eff_min_len: usize) -> bool {
     let len = tb.len();
     let mut prev = 0u8;
+    let mut word_len = 0usize;
+    let mut word_trig = false;
     let mut i = 0;
     while i < len {
         let b = tb[i];
@@ -240,23 +242,36 @@ fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool) -> boo
                 return true;
             }
             prev = 0;
+            word_len = 0;
+            word_trig = false;
             i += 1;
             continue;
         }
-        if (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
-            || (prev.is_ascii_uppercase() && b.is_ascii_digit())
-            || (b == b'.'
-                && is_ascii_word_non_dot(prev)
-                && i + 1 < len
-                && (if has_non_ascii_names {
-                    tb[i + 1] >= 0x80 || is_ascii_word_non_dot(tb[i + 1])
-                } else {
-                    is_ascii_word_non_dot(tb[i + 1])
-                }))
-        {
-            return true;
+        if is_ascii_word_byte(b) {
+            word_len += 1;
+            if !word_trig
+                && ((prev.is_ascii_lowercase() && b.is_ascii_uppercase())
+                    || (prev.is_ascii_uppercase() && b.is_ascii_digit())
+                    || (b == b'.'
+                        && is_ascii_word_non_dot(prev)
+                        && i + 1 < len
+                        && (if has_non_ascii_names {
+                            tb[i + 1] >= 0x80 || is_ascii_word_non_dot(tb[i + 1])
+                        } else {
+                            is_ascii_word_non_dot(tb[i + 1])
+                        })))
+            {
+                word_trig = true;
+            }
+            if word_trig && word_len >= eff_min_len {
+                return true;
+            }
+            prev = b;
+        } else {
+            prev = 0;
+            word_len = 0;
+            word_trig = false;
         }
-        prev = b;
         i += 1;
     }
     false
@@ -287,7 +302,7 @@ fn scan_segment(
         }
         return;
     }
-    if all_triggered && !seg_has_any_trigger_or_non_ascii(tb, has_non_ascii_names) {
+    if all_triggered && !seg_has_any_trigger_or_non_ascii(tb, has_non_ascii_names, min_len.min(16)) {
         return;
     }
     let mut i = 0;

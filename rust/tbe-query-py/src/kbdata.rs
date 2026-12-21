@@ -51,6 +51,16 @@ impl PyLeanIndex {
     /// (`query_kb._make_mod_resolver`). None for a text that Python must read itself.
     #[pyo3(signature = (text, extra=None))]
     fn resolve(&self, text: &str, extra: Option<&Bound<'_, PyAny>>) -> PyResult<Option<Vec<String>>> {
+        match extra {
+            None => return Ok(self.inner.resolve(text, &[])),
+            Some(ex) => {
+                if let Ok(tup) = ex.cast_exact::<PyTuple>() {
+                    if tup.is_empty() {
+                        return Ok(self.inner.resolve(text, &[]));
+                    }
+                }
+            }
+        }
         let held: Vec<Bound<'_, PyString>> = match extra {
             None => Vec::new(),
             Some(extra) => {
@@ -70,6 +80,66 @@ impl PyLeanIndex {
             names.push(item.to_str()?);
         }
         Ok(self.inner.resolve(text, &names))
+    }
+
+    /// Batch version of [`resolve`] with no extra modules, parallelized across threads.
+    fn resolve_many(
+        &self,
+        py: Python<'_>,
+        texts: Vec<pyo3::pybacked::PyBackedStr>,
+    ) -> Vec<Option<Vec<String>>> {
+        py.detach(|| {
+            let n = texts.len();
+            let nthreads = tbe_kernels::par::thread_count(n, 0, 256);
+            if nthreads <= 1 {
+                return texts.iter().map(|t| self.inner.resolve(t, &[])).collect();
+            }
+            let chunk = n.div_ceil(nthreads);
+            std::thread::scope(|s| {
+                let handles: Vec<_> = texts
+                    .chunks(chunk)
+                    .map(|part| s.spawn(|| part.iter().map(|t| self.inner.resolve(t, &[])).collect::<Vec<_>>()))
+                    .collect();
+                handles
+                    .into_iter()
+                    .flat_map(|h| h.join().expect("resolve_many worker panicked"))
+                    .collect()
+            })
+        })
+    }
+
+    /// Batch version of [`resolve`] for `(text, extra)` pairs, parallelized across threads.
+    fn resolve_many_pairs(
+        &self,
+        py: Python<'_>,
+        items: Vec<(pyo3::pybacked::PyBackedStr, Vec<pyo3::pybacked::PyBackedStr>)>,
+    ) -> Vec<Option<Vec<String>>> {
+        py.detach(|| {
+            let n = items.len();
+            let resolve_item = |(t, ex): &(pyo3::pybacked::PyBackedStr, Vec<pyo3::pybacked::PyBackedStr>)| {
+                if ex.is_empty() {
+                    self.inner.resolve(t, &[])
+                } else {
+                    let refs: Vec<&str> = ex.iter().map(|s| s.as_ref()).filter(|s: &&str| !s.is_empty()).collect();
+                    self.inner.resolve(t, &refs)
+                }
+            };
+            let nthreads = tbe_kernels::par::thread_count(n, 0, 256);
+            if nthreads <= 1 {
+                return items.iter().map(resolve_item).collect();
+            }
+            let chunk = n.div_ceil(nthreads);
+            std::thread::scope(|s| {
+                let handles: Vec<_> = items
+                    .chunks(chunk)
+                    .map(|part| s.spawn(|| part.iter().map(resolve_item).collect::<Vec<_>>()))
+                    .collect();
+                handles
+                    .into_iter()
+                    .flat_map(|h| h.join().expect("resolve_many_pairs worker panicked"))
+                    .collect()
+            })
+        })
     }
 
     /// What `content_lean._hand_written_index` is made from: the modules of each declaration,
@@ -371,98 +441,228 @@ fn push_i64(out: &mut Vec<u8>, n: i64) {
     out.extend_from_slice(&buf[i..]);
 }
 
-fn push_json(out: &mut Vec<u8>, value: &Bound<'_, PyAny>, style: &JsonStyle, depth: usize) -> Result<(), JsonError> {
+type SortScratch = Vec<(*const u8, usize, *mut pyo3::ffi::PyObject)>;
+
+#[inline]
+unsafe fn py_str_bytes<'a>(ptr: *mut pyo3::ffi::PyObject) -> Result<&'a str, JsonError> {
+    let mut len: pyo3::ffi::Py_ssize_t = 0;
+    let data = unsafe { pyo3::ffi::PyUnicode_AsUTF8AndSize(ptr, &mut len) };
+    if data.is_null() {
+        unsafe { pyo3::ffi::PyErr_Clear() };
+        return Err(Unsupported.into());
+    }
+    let slice = unsafe { std::slice::from_raw_parts(data as *const u8, len as usize) };
+    Ok(unsafe { std::str::from_utf8_unchecked(slice) })
+}
+
+fn push_json_raw(
+    py: Python<'_>,
+    out: &mut Vec<u8>,
+    ptr: *mut pyo3::ffi::PyObject,
+    style: &JsonStyle,
+    depth: usize,
+    scratch: &mut SortScratch,
+) -> Result<(), JsonError> {
+    use pyo3::ffi;
     if depth > 200 {
         return Err(Unsupported.into()); // (json.dumps says what is wrong with it)
     }
-    if value.is_none() {
+    if ptr == unsafe { ffi::Py_None() } {
         out.extend_from_slice(b"null");
-    } else if let Ok(text) = value.cast::<PyString>() {
-        // (a string that is not Unicode text, a lone surrogate, is json.dumps's to write)
-        push_json_string(out, text.to_str().map_err(|_| Unsupported)?, style);
-    } else if let Ok(flag) = value.cast_exact::<PyBool>() {
-        out.extend_from_slice(if flag.is_true() { b"true" } else { b"false" });
-    } else if value.is_exact_instance_of::<pyo3::types::PyInt>() {
-        match value.extract::<i64>() {
-            Ok(n) => push_i64(out, n),
-            Err(_) => out.extend_from_slice(value.repr()?.to_str()?.as_bytes()),
+        return Ok(());
+    }
+    let ty = unsafe { ffi::Py_TYPE(ptr) };
+    if ty == &raw mut ffi::PyUnicode_Type {
+        let text = unsafe { py_str_bytes(ptr)? };
+        push_json_string(out, text, style);
+        return Ok(());
+    }
+    if ty == &raw mut ffi::PyBool_Type {
+        out.extend_from_slice(if ptr == unsafe { ffi::Py_True() } { b"true" } else { b"false" });
+        return Ok(());
+    }
+    if ty == &raw mut ffi::PyLong_Type {
+        let mut overflow: std::ffi::c_int = 0;
+        let v = unsafe { ffi::PyLong_AsLongLongAndOverflow(ptr, &mut overflow) };
+        if overflow == 0 && !(v == -1 && unsafe { !ffi::PyErr_Occurred().is_null() }) {
+            push_i64(out, v);
+        } else {
+            unsafe {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py).into());
+                }
+                let repr = ffi::PyObject_Repr(ptr);
+                if repr.is_null() {
+                    return Err(PyErr::fetch(py).into());
+                }
+                let res = py_str_bytes(repr);
+                if let Ok(s) = res {
+                    out.extend_from_slice(s.as_bytes());
+                }
+                ffi::Py_DECREF(repr);
+                res?;
+            }
         }
-    } else if let Ok(number) = value.cast_exact::<pyo3::types::PyFloat>() {
-        if !number.value().is_finite() {
-            return Err(Unsupported.into());
-        }
-        // (the shortest text that reads back as the number, laid out as Python lays it out)
-        out.extend_from_slice(value.repr()?.to_str()?.as_bytes());
-    } else if let Ok(items) = value.cast::<PyList>() {
-        push_json_items(out, items.iter(), style, depth)?;
-    } else if let Ok(items) = value.cast::<PyTuple>() {
-        push_json_items(out, items.iter(), style, depth)?;
-    } else if let Ok(dict) = value.cast_exact::<PyDict>() {
-        // (a dict itself: another mapping may list its items in a way of its own)
-        out.push(b'{');
-        let mut first = true;
-        let mut entry = |out: &mut Vec<u8>, key: &str, item: &Bound<'_, PyAny>| -> Result<(), JsonError> {
-            if !first {
+        return Ok(());
+    }
+    if ty == &raw mut ffi::PyList_Type {
+        out.push(b'[');
+        let n = unsafe { ffi::PyList_GET_SIZE(ptr) };
+        for i in 0..n {
+            if i > 0 {
                 out.extend_from_slice(style.item_separator.as_bytes());
             }
-            first = false;
-            push_json_string(out, key, style);
-            out.extend_from_slice(style.key_separator.as_bytes());
-            push_json(out, item, style, depth + 1)
-        };
-        if style.sort_keys && dict.len() > 1 {
-            let pairs: Vec<(Bound<'_, PyAny>, Bound<'_, PyAny>)> = dict.iter().collect();
-            let mut keyed: Vec<(&str, &Bound<'_, PyAny>)> = Vec::with_capacity(pairs.len());
+            let item = unsafe { ffi::PyList_GET_ITEM(ptr, i) };
+            push_json_raw(py, out, item, style, depth + 1, scratch)?;
+        }
+        out.push(b']');
+        return Ok(());
+    }
+    if ty == &raw mut ffi::PyDict_Type {
+        out.push(b'{');
+        let n = unsafe { ffi::PyDict_Size(ptr) };
+        if !style.sort_keys || n <= 1 {
+            let mut pos: ffi::Py_ssize_t = 0;
+            let mut key: *mut ffi::PyObject = std::ptr::null_mut();
+            let mut val: *mut ffi::PyObject = std::ptr::null_mut();
+            let mut first = true;
+            while unsafe { ffi::PyDict_Next(ptr, &mut pos, &mut key, &mut val) } != 0 {
+                if unsafe { ffi::PyUnicode_Check(key) } == 0 {
+                    return Err(Unsupported.into());
+                }
+                let ks = unsafe { py_str_bytes(key)? };
+                if !first {
+                    out.extend_from_slice(style.item_separator.as_bytes());
+                }
+                first = false;
+                push_json_string(out, ks, style);
+                out.extend_from_slice(style.key_separator.as_bytes());
+                push_json_raw(py, out, val, style, depth + 1, scratch)?;
+            }
+        } else {
+            let base = scratch.len();
+            let mut pos: ffi::Py_ssize_t = 0;
+            let mut key: *mut ffi::PyObject = std::ptr::null_mut();
+            let mut val: *mut ffi::PyObject = std::ptr::null_mut();
             let mut sorted = true;
-            let mut prev: Option<&str> = None;
-            for (key, item) in &pairs {
-                let key = key.cast::<PyString>().map_err(|_| Unsupported)?;
-                let ks = key.to_str().map_err(|_| Unsupported)?;
+            let mut prev: Option<&[u8]> = None;
+            while unsafe { ffi::PyDict_Next(ptr, &mut pos, &mut key, &mut val) } != 0 {
+                if unsafe { ffi::PyUnicode_Check(key) } == 0 {
+                    scratch.truncate(base);
+                    return Err(Unsupported.into());
+                }
+                let ks = match unsafe { py_str_bytes(key) } {
+                    Ok(s) => s,
+                    Err(e) => {
+                        scratch.truncate(base);
+                        return Err(e);
+                    }
+                };
+                let kb = ks.as_bytes();
                 if let Some(p) = prev {
-                    if ks < p {
+                    if kb < p {
                         sorted = false;
                     }
                 }
-                prev = Some(ks);
-                keyed.push((ks, item));
+                prev = Some(kb);
+                scratch.push((kb.as_ptr(), kb.len(), val));
             }
+            let end = scratch.len();
             if !sorted {
-                // (as Python orders strings: by code point, which is the order of their UTF-8)
-                keyed.sort_unstable_by(|a, b| a.0.cmp(b.0));
+                scratch[base..end].sort_unstable_by(|a, b| {
+                    let sa = unsafe { std::slice::from_raw_parts(a.0, a.1) };
+                    let sb = unsafe { std::slice::from_raw_parts(b.0, b.1) };
+                    sa.cmp(sb)
+                });
             }
-            for (key, item) in keyed {
-                entry(out, key, item)?;
+            for idx in base..end {
+                if idx > base {
+                    out.extend_from_slice(style.item_separator.as_bytes());
+                }
+                let (kp, kl, vp) = scratch[idx];
+                let ks = unsafe { std::str::from_utf8_unchecked(std::slice::from_raw_parts(kp, kl)) };
+                push_json_string(out, ks, style);
+                out.extend_from_slice(style.key_separator.as_bytes());
+                if let Err(e) = push_json_raw(py, out, vp, style, depth + 1, scratch) {
+                    scratch.truncate(base);
+                    return Err(e);
+                }
             }
-        } else {
-            for (key, item) in dict.iter() {
-                let key = key.cast::<PyString>().map_err(|_| Unsupported)?;
-                entry(out, key.to_str().map_err(|_| Unsupported)?, &item)?;
-            }
+            scratch.truncate(base);
         }
         out.push(b'}');
-    } else {
-        return Err(Unsupported.into());
+        return Ok(());
     }
-    Ok(())
+    if ty == &raw mut ffi::PyTuple_Type {
+        out.push(b'[');
+        let n = unsafe { ffi::PyTuple_GET_SIZE(ptr) };
+        for i in 0..n {
+            if i > 0 {
+                out.extend_from_slice(style.item_separator.as_bytes());
+            }
+            let item = unsafe { ffi::PyTuple_GET_ITEM(ptr, i) };
+            push_json_raw(py, out, item, style, depth + 1, scratch)?;
+        }
+        out.push(b']');
+        return Ok(());
+    }
+    if ty == &raw mut ffi::PyFloat_Type {
+        let f = unsafe { ffi::PyFloat_AS_DOUBLE(ptr) };
+        if !f.is_finite() {
+            return Err(Unsupported.into());
+        }
+        unsafe {
+            let repr = ffi::PyObject_Repr(ptr);
+            if repr.is_null() {
+                return Err(PyErr::fetch(py).into());
+            }
+            let res = py_str_bytes(repr);
+            if let Ok(s) = res {
+                out.extend_from_slice(s.as_bytes());
+            }
+            ffi::Py_DECREF(repr);
+            res?;
+        }
+        return Ok(());
+    }
+    // Subclasses of str / list / tuple (e.g. markupsafe.Markup)
+    if unsafe { ffi::PyUnicode_Check(ptr) } != 0 {
+        let text = unsafe { py_str_bytes(ptr)? };
+        push_json_string(out, text, style);
+        return Ok(());
+    }
+    if unsafe { ffi::PyList_Check(ptr) } != 0 {
+        out.push(b'[');
+        let n = unsafe { ffi::PyList_GET_SIZE(ptr) };
+        for i in 0..n {
+            if i > 0 {
+                out.extend_from_slice(style.item_separator.as_bytes());
+            }
+            let item = unsafe { ffi::PyList_GET_ITEM(ptr, i) };
+            push_json_raw(py, out, item, style, depth + 1, scratch)?;
+        }
+        out.push(b']');
+        return Ok(());
+    }
+    if unsafe { ffi::PyTuple_Check(ptr) } != 0 {
+        out.push(b'[');
+        let n = unsafe { ffi::PyTuple_GET_SIZE(ptr) };
+        for i in 0..n {
+            if i > 0 {
+                out.extend_from_slice(style.item_separator.as_bytes());
+            }
+            let item = unsafe { ffi::PyTuple_GET_ITEM(ptr, i) };
+            push_json_raw(py, out, item, style, depth + 1, scratch)?;
+        }
+        out.push(b']');
+        return Ok(());
+    }
+    Err(Unsupported.into())
 }
 
-fn push_json_items<'py>(
-    out: &mut Vec<u8>,
-    items: impl Iterator<Item = Bound<'py, PyAny>>,
-    style: &JsonStyle,
-    depth: usize,
-) -> Result<(), JsonError> {
-    out.push(b'[');
-    let mut first = true;
-    for item in items {
-        if !first {
-            out.extend_from_slice(style.item_separator.as_bytes());
-        }
-        first = false;
-        push_json(out, &item, style, depth + 1)?;
-    }
-    out.push(b']');
-    Ok(())
+fn push_json(out: &mut Vec<u8>, value: &Bound<'_, PyAny>, style: &JsonStyle, depth: usize) -> Result<(), JsonError> {
+    let mut scratch = SortScratch::with_capacity(64);
+    push_json_raw(value.py(), out, value.as_ptr(), style, depth, &mut scratch)
 }
 
 /// ``json.dumps(value, sort_keys=..., ensure_ascii=..., separators=...)``, the same text, for a
