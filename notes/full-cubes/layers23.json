@@ -1,0 +1,27 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "baire": "open-extension(bernstein-connected-set)",
+    "collectionwise-normal": "four-point-y-poset",
+    "contains-beta-nat": "open-extension(closed-extension(radial-layers))",
+    "countable-dimensional": "power-nat-scott",
+    "countable-pi-character": "open-extension-many-chains-top-scott",
+    "countably-paracompact": "closed-extension-descending-comb",
+    "cozero-complemented": "real-line-sierpinski-wedge",
+    "density-at-most-c": "open-extension(circle-plus-discrete-power-set-reals)",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "discrete-naturals",
+    "k-omega-1-space": "long-line",
+    "locally-connected": "closed-infinite-broom",
+    "pseudoradial": "open-extension(closed-extension-rigid-tree-layer)",
+    "semilocally-contractible": "pinched-long-strip",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "countable-star",
+    "weakly-locally-simply-connected": "earring-torus",
+    "well-filtered": "closed-ray-bounded-rationals"
+  }
+}

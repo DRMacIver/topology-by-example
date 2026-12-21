@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import cache
 
 from .content import parse_expr, space_requirements, space_row
-from .finite_sums import EMPTY, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
+from .finite_sums import EMPTY, EULER, FG, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
 from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
 from .recipe_validation import validate_unconditional_recipe
 from .reuse_evidence import named_facts
@@ -21,8 +21,21 @@ GROUP_AXES = {
 }
 
 
-def _marker(row):
-    return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP))
+def _marker(row, *, euler=False):
+    return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
+                and (not euler or row.get("rationally-acyclic")))
+
+
+def _finite_rational(row):
+    return row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
+
+
+def correction_laws(engine, laws):
+    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
+    hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
+                  "torsion-free-homology": True, "subsingleton": False}
+    row = next(forced_rows(engine.theory, [hypotheses]))
+    return {p: b for p, b in laws.items() if row.get(p) == b}
 
 
 def _usable(row, moves):
@@ -202,7 +215,11 @@ def replay(engine, certificate):
 def _replay_sum(engine, certificate, extras):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
-    if set(certificate) - {"preserve"} != {base, "changes"} or not isinstance(certificate["changes"], dict):
+    euler = "euler" in certificate
+    if euler and (not marked or certificate["euler"] is not True or EULER not in engine.theory.var):
+        raise ValueError("Euler correction requires a marker and the Euler coordinate")
+    if (set(certificate) - {"preserve", "euler"} != {base, "changes"}
+            or not isinstance(certificate["changes"], dict)):
         raise ValueError("expected a base or marker and a dictionary of changes")
     if not certificate["changes"]:
         raise ValueError("empty certificate")
@@ -217,6 +234,8 @@ def _replay_sum(engine, certificate, extras):
         laws[COMPACT_OPEN] = True
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
+    if euler and (EULER in props or correction_laws(engine, laws) != laws):
+        raise ValueError("Euler corrections must be neutral on every sum coordinate")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
@@ -236,7 +255,9 @@ def _replay_sum(engine, certificate, extras):
             if not absorbs_double or (repeated is not None and expr != repeated):
                 raise ValueError(f"missing compact-open sum evidence: {recipe}")
             repeated = expr
-        if marked and not (_marker(row) if marker else _usable(row, moves)):
+        if euler and not _finite_rational(row):
+            raise ValueError(f"missing finite rational homology: {recipe}")
+        if marked and not (_marker(row, euler=euler) if marker else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
         return row
 
@@ -248,15 +269,17 @@ def _replay_sum(engine, certificate, extras):
     costs = {}
     for recipe in extras:
         row = checked_row(recipe)
-        if not laws.keys() <= row.keys():
-            raise ValueError(f"incomplete signs for {recipe}")
         axis = preserve[0]
-        if row[axis] == laws[axis]:
+        if row.get(axis) != (not laws[axis]):
             raise ValueError(f"{recipe} does not change {axis}")
-        costs[recipe] = frozenset(p for p in certificate["changes"] if row[p] != laws[p])
+        # An unknown sign is safe only on the changed side. Include the
+        # ordinary supplier as well, so it forces that sign on the sum.
+        costs[recipe] = frozenset(p for p in certificate["changes"] if row.get(p) != laws[p])
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
+    if euler:
+        result[EULER] = True
     return result, costs
 
 
@@ -278,10 +301,10 @@ def _upward_count(dimension, costs):
 def replay_cover(engine, certificate, extras):
     """Check the part of the opposite face reached by extra summands.
 
-    Each extra changes the preserved sign. Its other changes are compulsory,
-    and the original singleton suppliers add any further changes. Taking
-    multiple extras cannot reach anything beyond this union. HFPP, when
-    present, remains free by the same marker argument on both faces.
+    Each extra changes the preserved sign. On any axis where it lacks
+    evidence of neutrality, include the ordinary singleton supplier for
+    that change. This counts a certified union even with partial profiles.
+    HFPP remains free by the same marker argument on both faces.
     """
     if not extras or "group_axes" in certificate:
         raise ValueError("expected extra suppliers for a sum certificate")
@@ -305,8 +328,19 @@ def _close(theory, inputs):
     return {n: v for n, v in zip(names.values(), closed, strict=True) if v.get(EMPTY) is False}
 
 
-def suppliers(engine, expanded):
-    """Short labelled recipes. Preserve the operator order and each fixed factor."""
+def additional_suppliers(engine, recipes):
+    """Replay selected nested expressions before admitting their signs to the index."""
+    if recipes:
+        named = _inputs(engine, recipes)
+        for name in recipes:
+            row, moves, _ = _evaluate(engine, named, parse_expr(name))
+            if row.get(EMPTY) is not False:
+                raise ValueError(f"unconfirmed nonempty supplier: {name}")
+            yield name, row, moves
+
+
+def suppliers(engine, expanded, *, exact=False, extra=()):
+    """Short labelled recipes. Optionally compute the full backbone at every step."""
     original = _named(engine)
     named = _close(engine.theory, original.items())
     for name, row in named.items():
@@ -320,7 +354,7 @@ def suppliers(engine, expanded):
         # therefore have been removed by _close.
         right = None
         if partner:
-            right = next(forced_rows(engine.theory, [original[partner]]))
+            right = dict(sorted(next(forced_rows(engine.theory, [original[partner]])).items()))
             if right.get(EMPTY) is not False:
                 raise ValueError(f"unconfirmed nonempty partner: {partner}")
         # Solver propagation omits level-zero literals. They are common
@@ -329,11 +363,12 @@ def suppliers(engine, expanded):
         if fixed is None:
             raise ValueError(f"inconsistent operator {op}")
         for name, left in inputs.items():
-            row = engine.forced_result_literals(op, left, right)
+            left = dict(sorted(left.items()))
+            row = engine.forced_result_literals(op, left, right, full_sat_backbone=exact)
             if row is None or any(row.get(p, v) != v for p, v in fixed.items()):
                 raise ValueError(f"inconsistent {op} for {name}")
             args = name if partner is None else f"{name},{partner}"
-            moves = partner is not None and (_moves_clopens(left) or _moves_clopens(right))
+            moves = op == "product" and (_moves_clopens(left) or _moves_clopens(right))
             yield f"{op}({args})", row | fixed, moves
 
     for op, partner in (("open-extension", None), ("closed-extension", None),
@@ -344,10 +379,55 @@ def suppliers(engine, expanded):
         if op == "countable-power" or partner == "unit-interval":
             prefix = _close(engine.theory, ((name, row) for name, row, _ in batch))
             yield from apply("open-extension", prefix)
+    for op, partner in extra:
+        yield from apply(op, named, partner)
 
 
-def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=()):
+def relaxed_matrices(engine):
+    """Upper bounds only. Give each marker construction every neutral marker for free.
+
+    In the ordinary matrix allow the compact-open column even without
+    checking the clopen restrictions, and allow every supplier regardless
+    of marker compatibility. HFPP can contribute at most one more axis.
+    In the group matrix, selecting any group column requires its positive
+    sign on all the connected suppliers. Artificial singleton rows let the
+    marker change each group sign independently. No marker from either
+    relaxation is evidence for the actual existence of a space.
+    """
+    laws = sum_laws(engine, engine.theory.all_props)
+    if HFPP in laws or laws.keys() & GROUP_AXES.keys():
+        raise ValueError("review marker bounds after changes to the sum laws")
+    width = len(laws)
+    ordinary = {"0" * (width + 1)}
+    groups = {"0" * (width + len(GROUP_AXES))}
+    for i in range(len(GROUP_AXES)):
+        groups.add("0" * (width + i) + "1" + "0" * (len(GROUP_AXES) - i - 1))
+
+    def record(row):
+        if row.get(EMPTY) is not False:
+            return
+        bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
+                       for p, v in laws.items())
+        ordinary.add(bits + ("?" if COMPACT_OPEN not in row else "0" if row[COMPACT_OPEN] else "1"))
+        if row.get("connected"):
+            groups.add(bits + "".join("0" if row.get(p) else "?" for p in GROUP_AXES))
+
+    for _, row, _ in suppliers(engine, expanded=True, exact=True):
+        record(row)
+    repeat = "product(discrete-naturals,real-line)"
+    record(_evaluate(engine, _inputs(engine, [repeat]), parse_expr(repeat))[0])
+    return {
+        "ordinary": ((*laws, COMPACT_OPEN), sorted(ordinary)),
+        "groups": ((*laws, *GROUP_AXES), sorted(groups)),
+    }
+
+
+def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=(), sources=None,
+           euler=False):
     """Keep the first recipe per row with the requested fixed neutral signs."""
+    if euler and (not marked or groups):
+        raise ValueError("Euler correction needs the fixed point marker construction")
+
     def eligible():
         restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
         if repeat:
@@ -358,7 +438,7 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
             if not absorbs_double:
                 raise ValueError("expected a product with an infinite discrete first factor")
             yield repeat, row, moves
-        for name, row, moves in suppliers(engine, expanded):
+        for name, row, moves in (suppliers(engine, expanded) if sources is None else sources):
             if not restricted or _finite_clopens(row):
                 yield name, row, moves
 
@@ -368,6 +448,8 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
     for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
             continue
+        if euler and not _finite_rational(row):
+            continue
         if groups and (not row.get("connected") or not all(row.get(p) for p in groups)):
             continue
         if preserve and any(row.get(p) != v for p, v in preserve.items()):
@@ -375,6 +457,6 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
                        for p, v in laws.items())
         if marked:
-            bits += "1" if _marker(row) else "0"
+            bits += "1" if _marker(row, euler=euler) else "0"
         labels.setdefault(bits, name)
     return tuple(labels), tuple(labels.values())

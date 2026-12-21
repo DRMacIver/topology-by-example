@@ -1,0 +1,262 @@
+"""Check persistent growth against small exhaustively enumerable theories."""
+
+from itertools import combinations, product
+from random import Random
+
+import pytest
+
+from topology_by_example.cube_growth import Growth, Sums, Witnesses
+from topology_by_example.finite_sums import EULER, HFPP
+from topology_by_example.full_cubes import Frontier, Pool
+from topology_by_example.profile_dag import TheoryCNF
+
+
+def frontier(props, clauses=(), guards=()):
+    t = TheoryCNF(tuple(props), {p: i for i, p in enumerate(props, 1)}, tuple(clauses), {})
+    return Frontier(t, [((), t.zfc_clauses), *guards])
+
+
+def assignments(props):
+    return [dict(zip(props, bits)) for bits in product([False, True], repeat=len(props))]
+
+
+def test_all_faces_required_and_no_sample_as_proof():
+    class Checked(Growth):
+        def _rows(self, mask):
+            assert all(mask ^ self.bit[p] in self.valid for p in self.names(mask))
+            return super()._rows(mask)
+
+    with frontier("abcd") as f:
+        w = Witnesses("abcd", enumerate(assignments("abcd")[:-1]))
+        g = Checked(w, f)
+        g.advance(100)
+        r = g.report()
+        assert (r["lower"], r["working_upper"], r["rigorous_upper"]) == (3, 4, 4)
+        assert r["gaps"][0]["missing"] == [dict.fromkeys("abcd", True)]
+        g = Checked(Witnesses("abcd", enumerate(assignments("abcd"))), f, samples=0, limit=2)
+        assert g.require(15) == 15
+        assert g.gaps[15] == {"missing": [], "sampled": 10, "exhaustive": False}
+
+
+def test_demand_stops_at_first_missing_projection():
+    with frontier("abcd") as f:
+        w = Witnesses("abcd", [("all no", dict.fromkeys("abcd", False))],
+                      seeds={"abc": "abc", "bd": "bd"})
+        g = Growth(w, f)
+        assert g.require(15) == g.mask("cd")
+        assert 15 in g.waiting and set(g.gaps) == {12}
+        assert not g.learned
+
+
+def test_mixing_recipes_and_sums():
+    sums = Sums(Pool("ab", ["00", "11"]), ("neutral", "both"), dict.fromkeys("ab", False))
+    w = Witnesses("ab", [("left", {"a": True, "b": False}), ("right", {"a": False, "b": True})],
+                  sums=[sums])
+    assert not w.compressed("ab")
+    assert w.catalogue_bound()["upper_dimension"] == 2
+    with frontier("ab") as f:
+        g = Growth(w, f)
+        g.advance(10)
+        assert g.report()["lower"] == 2
+        rows = g.valid[3]["rows"]
+        assert rows["1"] == "left" and rows["2"] == "right"
+        assert set(rows["3"]["summands"]) == {"both"}
+    no = Sums(Pool("a", ["11", "00"], marked=True), ("wrong", "plain"), {"a": False})
+    assert not no.row({"a": True, HFPP: True})
+    yes = Sums(Pool("a", ["01", "10"], marked=True), ("marker", "changed"), {"a": False})
+    assert yes.row({"a": True, HFPP: False})["double"]
+
+
+def test_catalogue_bound_counts_markers_seeds_and_direct_only_coordinates():
+    s = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+             ("marker", "a", "b"), {"a": True, "b": False})
+    w = Witnesses(("a", "b", HFPP), [], sums=[s])
+    assert w.catalogue_bound()["upper_dimension"] == 3
+    assert Witnesses("abcd", [], {"seed": "abcde"}, [s]).catalogue_bound()["upper_dimension"] == 4
+    direct = Witnesses("abcd", enumerate(assignments("abcd")), sums=[s])
+    assert direct.catalogue_bound()["upper_dimension"] == 4
+    # Pool and direct witness can each supply just one of the two changes.
+    partial = Sums(Pool("ab", ["01"]), ("b",), {"a": True, "b": False})
+    mixed = Witnesses("ab", [("a", {"a": False, "b": False})], sums=[partial])
+    assert mixed.catalogue_bound()["relaxed_dimension"] == 2
+    with pytest.raises(ValueError, match="conventions"):
+        partial.laws["b"] = True
+        Witnesses("ab", [], sums=[s, partial]).catalogue_bound()
+
+
+def test_euler_and_marker_switches_require_correction_suppliers():
+    props = ("a", "b", HFPP, EULER)
+    corrected = Sums(Pool("a", ["01", "10"], marked=True), ("m", "x"), {"a": True}, euler=True)
+    ordinary = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+                    ("m", "x", "y"), {"a": True, "b": False})
+    w = Witnesses(props, [], sums=[ordinary, corrected])
+    assert w.compressed(("a", HFPP, EULER)) == {
+        "sum": {"marker": "m", "changes": {"a": "x"}, "euler": True}}
+    for f, e in product([False, True], repeat=2):
+        recipe = w.row({"a": False, HFPP: f, EULER: e})
+        assert recipe == {"marked": True, "summands": ["m", "x"],
+                          "euler_zero": e, "double": not f}
+    assert not w.row({"b": False, EULER: True})
+    assert w.catalogue_bound()["upper_dimension"] == 3
+    with frontier(props) as sat:
+        search = Growth(w, sat)
+        search.pairs()
+        search.advance(100)
+        assert search.report()["lower"] == 3
+    # All eight direct witnesses on the positive face suffice for four
+    # dimensions if only the opposite face is covered by a different method.
+    rows = [{**row, EULER: True} for row in assignments(props[:-1])]
+    assert Witnesses(props, enumerate(rows), sums=[corrected]).catalogue_bound()["upper_dimension"] == 4
+    with pytest.raises(ValueError, match="marked"):
+        Sums(Pool("a", ["0"]), ("x",), {"a": True}, euler=True)
+
+
+def test_resume_reopen_and_defer(tmp_path):
+    w = Witnesses("abc", enumerate(assignments("abc")[:-1]))
+    path = tmp_path / "checkpoint.json"
+    with frontier("abc") as f:
+        deferred = [{"row": dict.fromkeys("abc", True), "reason": "test"}]
+        g = Growth(w, f, deferred=deferred)
+        g.advance(2)
+        g.save(path)
+        h = Growth(w, f, deferred=deferred)
+        assert h.resume(path)
+        h.advance(20)
+        g.advance(20)
+        assert g.report() == h.report()
+        r = h.report()
+        assert (r["lower"], r["working_upper"], r["rigorous_upper"]) == (2, 2, 3)
+        assert not r["gaps"]
+        assert not Growth(w, f).resume(path)
+        full = Witnesses("abc", enumerate(assignments("abc")))
+        assert not Growth(full, f, deferred=deferred).resume(path)
+        h = Growth(full, f)
+        h.advance(20)
+        assert h.report()["lower"] == 3
+        with pytest.raises(ValueError, match="deferred"):
+            Growth(Witnesses("abc", [], {"all": "abc"}), f, deferred=deferred)
+
+
+def test_learned_cores_exclude_all_supersets():
+    # The hidden property z is forced both ways in just one consistent regime.
+    w = Witnesses("abc", enumerate([r for r in assignments("abc") if not r["a"] or not r["b"]]))
+    with frontier("abcz", guards=[(("ch",), [(-1, 4), (-2, -4)])]) as f:
+        g = Growth(w, f)
+        g.advance(100)
+        assert g.learned == {3: {"assumptions": ["ch"], "forbidden": {"a": True, "b": True}}}
+        assert g.candidates(1, 6) == 4 and g.candidates(5, 2) == 0
+        assert g.report()["lower"] == g.report()["rigorous_upper"] == 2
+
+
+def test_full_and_incomplete_catalogues_against_brute_force():
+    rng = Random(194)
+    axes = "abcdef"
+    for _ in range(60):
+        clauses = [tuple(i * rng.choice([-1, 1]) for i in rng.sample(range(1, 7), 3))
+                   for _ in range(7)]
+        rows = [r for r in assignments(axes) if all(
+            any(r[axes[abs(i)-1]] == (i > 0) for i in c) for c in clauses)]
+        expected = max(k for k in range(7) for s in combinations(axes, k)
+                       if len({tuple(r[p] for p in s) for r in rows}) == 1 << k)
+        with frontier(axes, clauses) as f:
+            for inputs in (rows[::3], rows):
+                g = Growth(Witnesses(axes, enumerate(inputs)), f)
+                for budget in (3, 5, 80):
+                    g.advance(budget)
+                    r = g.report()
+                    assert r["lower"] <= expected <= r["rigorous_upper"]
+                if inputs is rows:
+                    assert r["lower"] == r["rigorous_upper"]
+                g = Growth(Witnesses(axes, enumerate(inputs)), f)
+                g.pairs()
+                g.strengthen(1000)
+                g.advance(80)
+                r = g.report()
+                assert r["lower"] <= expected <= r["rigorous_upper"]
+                if inputs is rows:
+                    assert r["lower"] == r["rigorous_upper"]
+
+
+def test_complete_pair_layer_and_checkpoint(tmp_path):
+    w = Witnesses("abcd", enumerate([r for r in assignments("abcd")
+                                    if r["a"] and not (r["b"] and r["c"])]))
+    # b,c is unresolved. The other three pairs involving a are impossible.
+    with frontier("abcd", [(1,), (1, 2)]) as f:
+        g = Growth(w, f)
+        g.pairs()
+        assert g.report()["pairs"] == {"validated": 2, "excluded": 3, "gaps": 1}
+        assert g.names(g.candidates(0, 15)) == list("bcd")
+        g.advance(1)
+        path = tmp_path / "state"
+        g.save(path)
+        other = Growth(w, f)
+        assert other.resume(path)
+        other.advance(50)
+        g.advance(50)
+        assert g.report() == other.report()
+        assert (g.report()["lower"], g.report()["rigorous_upper"]) == (2, 3)
+    with frontier("abcd", [(1,), (-2, -3)]) as f:
+        g = Growth(w, f)
+        assert not g.resume(path)
+        g.pairs()
+        g.advance(50)
+        assert g.report()["lower"] == g.report()["rigorous_upper"] == 2
+        assert not g.report()["gaps"]
+
+
+def test_guarded_pair_exclusions_survive_resume(tmp_path):
+    w = Witnesses("ab", enumerate(assignments("ab")[:-1]))
+    with frontier("abz", guards=[(("ch",), [(-1, 3), (-2, -3)])]) as f:
+        g = Growth(w, f)
+        g.pairs()
+        assert g.report()["pairs"] == {"excluded": 1}
+        path = tmp_path / "two"
+        g.save(path)
+        h = Growth(w, f)
+        assert h.resume(path)
+        assert h.candidates(1, 2) == 0
+        assert h.report()["rigorous_upper"] == 1
+
+
+def test_root_bound_propagates_only_constructed_pairs(tmp_path):
+    # ab forces the hidden variable d, which in turn rules out c.
+    rows = assignments("abc")[:-1]
+    w = Witnesses("abc", enumerate(rows))
+    with frontier("abcd", [(-1, -2, 4), (-4, -3)]) as f:
+        g = Growth(w, f)
+        g.pairs()
+        assert g.report()["rigorous_upper"] == 3
+        with pytest.raises(ValueError, match="budget"):
+            g.strengthen(0)
+        g.strengthen(100)
+        assert g.report()["propagated_triples"] == 1
+        assert g.implications == [[1, 2, g.mask("c"), 0]]
+        assert g.report()["rigorous_upper"] == 2
+        assert g.require(7) == 7 and not g.gaps
+        for pair in combinations("abc", 2):
+            assert g.candidates(g.mask(pair), 7) == 0
+        path = tmp_path / "triples"
+        g.save(path)
+        h = Growth(w, f)
+        assert h.resume(path)
+        h.strengthen(100)
+        assert h.report() == g.report() and h.thirds == g.thirds
+        h.advance(100)
+        assert h.report()["steps"] == 0
+        # Remove every witness for a and c together. Skip the triple
+        # until the missing pair is constructed.
+        partial = Witnesses("abc", enumerate([r for r in rows if not (r["a"] and r["c"])]))
+        k = Growth(partial, f)
+        k.pairs()
+        k.strengthen(100)
+        assert not k.implications and k.report()["rigorous_upper"] == 3
+
+
+def test_pair_bound_tracks_polarities_and_noncontiguous_axes():
+    with frontier("abcde", [(2, -3, 4), (-4, 5)]) as f:
+        rows = [r for r in assignments("ecb") if r["b"] or not r["c"] or r["e"]]
+        g = Growth(Witnesses("ecb", enumerate(rows)), f)
+        g.pairs()
+        g.strengthen(100)
+        assert g.implications == [[-2, 3, 0, g.mask("e")]]
+        assert g.report()["rigorous_upper"] == 2

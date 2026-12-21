@@ -1,0 +1,409 @@
+# Bottom-up growth of full cubes
+
+The largest replayed cubes have dimension **29**. The current global
+interval over the 312 properties is **29 through 47**. Three examples
+are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
+and [Euler with the cylinder](euler-grown29.json). All three have the
+homeomorphism fixed point and compact-open group coordinates.
+The [forest
+cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
+countable dimension, coherence and the compact-open group property.
+[Another 28-cube](grown28.json) has both weak infinite dimensionality and
+torsion freeness of the fundamental group.
+The [Euler construction](euler28.json) has vanishing Euler characteristic
+and the fixed point property for homeomorphisms as independent coordinates.
+The bound on the current stock of recipes below tells us when we need new
+mathematics to make progress.
+
+## Reproduction
+
+From the repository root with an empty checkpoint path, run
+
+```sh
+mkdir -p work
+uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catalogue-bound
+uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
+uv run python tools/grow_cubes.py --state work/triples.json --steps 10000 --triple-bound 250000
+uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple-bound 250000 \
+    --defer notes/full-cubes/deferred/alpha.json
+uv run python tools/grow_cubes.py --sum-bounds
+for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
+            euler28 euler-forest28 euler29 euler-forest29 euler-grown29; do
+    uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
+done
+```
+
+The second invocation takes **additional** steps. The checkpoint is a local
+cache. A change of property order, input profiles, available constructions,
+theory, deferrals or sampling budget causes a fresh search. Replay published
+certificates from the original claims independently of this cache.
+
+### Search invariant
+
+1. Begin with the empty cube. Replay the existing certificates and use their
+   projections on demand. Construct all singletons and pairs before branching.
+   A property whose negative sign is ruled out in a certified consistency
+   regime cannot even give a singleton full in ZFC.
+2. For a validated set $C$, remove from $E(C)$ each property $p$ for which
+   $C \cup \{p\}$ contains the support of a known forbidden row. Keep the
+   entire signed row and the applicable assumptions for learned obstructions.
+   The clause sets under different extra assumptions are tested separately.
+3. Try one extension. A single sum certificate or a projection of a replayed
+   cube proves every deletion by restriction. Otherwise demand every immediate
+   deletion recursively before testing the new assignments. Suspend a branch
+   at the first unresolved face. Store its dependency and keep its siblings.
+4. Try direct examples and then sums separately for each assignment. One
+   summand may supply several changes. Each unchanged coordinate must be
+   neutral on every summand. A marked sum needs an admissible neutral marker
+   and the changed signs distinguish its connected suppliers from the marker.
+   The compact-open group coordinate uses the same clopen restrictions as
+   the replay checker.
+5. Try the constant patterns, one-bit changes, complements and a reproducible
+   random sample. Enumerate the remaining patterns through `--limit` (default
+   10). A successful sample in higher dimensions leaves a pending obligation.
+   Missing constructions trigger a search for a smaller signed obstruction.
+   If that fails, record the actual missing assignments.
+6. The depth-first stack partitions extensions by the first selected property.
+   At a prefix with $t$ remaining candidates, $|C|+t$ bounds the dimension.
+   Partition candidates into classes of pairwise conflicts to count at most
+   one addition per class. Discard a whole branch only when its bound cannot
+   improve the incumbent or when a forbidden support is present.
+
+The report includes untried and suspended branches in `rigorous_upper`.
+A reviewed list of signed rows with a nonempty reason for each
+(`--defer`, JSON objects with `row` and `reason`) can additionally remove
+branches from `working_upper`. No deferrals are supplied by default.
+An unanswered search query has no mathematical force. Rank the unresolved
+faces by the number of live branches waiting on them. Prove obstructions as
+soon as possible and feed them into the theory. For positive results first
+check informally that the proposed examples cover a full face, then verify
+the new inputs and replay. Use `--first` to explore another order without
+restricting the universe. The `--within` option changes the universe itself.
+
+## A global upper bound from witnessed pairs
+
+With `--triple-bound`, propagate each of the four assignments to each
+validated pair using the unconditional clauses. If setting $p$ and $q$
+forces a sign of $r$, the opposite sign cannot occur on that row. Keep
+the triple only if all three pairs already have witnesses. Group the
+forbidden conclusions of each signed pair into two masks according to
+their polarity. Index every such triple by all three of its pairs to
+update the candidates of any extension immediately.
+
+For the root bound use one Boolean variable per property. A forbidden
+support rules out selecting all its properties. This holds also for a
+support forbidden under a certified additional assumption, since a ZFC
+construction would have to work under that assumption. The reduction
+forgets the signs only after deriving each obstruction in its own regime.
+
+Partition the properties into 81 classes of pairwise conflicts. An
+indicator for a class implies that at least one property from the class
+is selected. Any full cube of size $k$ gives a solution with $k$ indicators
+true, since its coordinates belong to distinct classes. A negative
+decision for a threshold therefore bounds every branch, including
+suspended and unvisited ones. A positive or interrupted decision stops
+the tightening. No solver model supplies a candidate cube. The argument
+does not require exhausting the construction catalogue.
+
+At this checkpoint the pair pass gave 556,032 distinct forbidden triples
+by propagation. Requiring at least 48 occupied classes was unsatisfiable.
+The result was cross-checked with CaDiCaL on the original clause sets,
+rechecking the learned signed rows and all propagated triples and then
+the occupancy bound. This is a computational upper bound using the
+checked theory. The solver budget can affect the last threshold ruled
+out. With no deferrals the two reported upper bounds are both 47.
+
+## What the finite bounds mean
+
+For a fixed pool of summands, write the conjunction coordinates with true
+neutral and the disjunction coordinates with false neutral. In a sum the
+set of changes is the union of the changes in the summands. To realise a
+singleton change one needs some summand that makes this change while
+keeping all other selected coordinates neutral. A missing sign cannot
+serve as evidence. Conversely a neutral base and a supplier for each
+singleton suffice, subject to the marker and group conditions.
+
+`Pool.grow` extends the current set by one coordinate at a time, retaining
+all possible suppliers in bit sets. It starts with greedy walks and exchanges.
+It checks pairs and only then triples whose pairs work. When a witness set
+becomes empty, shrink the failed intersection to a smaller set of coordinates.
+Use these conflicts in a SAT decision asking whether the remaining children
+can still beat the incumbent. Only a negative answer prunes. Search never
+uses a model to choose a large set of coordinates.
+
+* `--sum-bounds` uses the expanded supplier list in `cube_recipes.suppliers`
+  with full sign closure plus the repeatable product of the discrete naturals
+  and the real line. Give a neutral base for free, ignore clopen restrictions
+  and include the compact-open coordinate. The optimum of this relaxation is
+  27. A homeomorphism fixed point marker adds at most one. For the separate
+  group-marker method allow a free switch on each group property and require
+  all selected positive group signs on each connected supplier. The relaxed
+  optimum is 27 on the 9,849 inputs including the telescope.
+* `--catalogue-bound` also considers the extra products, sums and nested
+  extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
+  A proof by projection has size bounded by the largest seed. For a cube
+  outside the sum coordinates and the two switches, every assignment needs a direct
+  recipe, so $2^k$ cannot exceed the number of direct inputs. Otherwise
+  forget the marker, include the direct profiles as potential summands, and
+  allow all the pools to mix freely. Even a different construction for each
+  row must pass the singleton test in this larger pool. Without Euler, add
+  at most one for the marker. With Euler, restrict to the Euler-zero face.
+  Only direct rows with that sign and corrected sums can contribute on this
+  face. Outside the corrected sum laws and the marker the whole face must
+  use direct rows. Otherwise the singleton test on 8,021 signatures and 170
+  columns gives 27, to which we add at most two for the switches.
+  This argument applies even with unlimited enumeration.
+  The maximum across these cases is 29. Each of the three examples
+  attains this bound.
+
+Both bounds are specific to their inputs and rules. Adding a theorem,
+a supplier or a new way of combining spaces can change them.
+
+## Checkpoints over 312 properties
+
+Of 48,516 pairs, 39,862 have witnesses, 8,526 are excluded and 128
+are unresolved. After 10,000 child attempts there are 27 untried prefixes.
+The coarse bound from the remaining branches is 81 with or without
+deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
+signatures before adding ordinal intervals, then 33,105 signatures with
+the additional spaces, including the tagged chain, and nested extension,
+and 33,117 with the two forest examples. The pseudocompact extension below
+brings this to 33,133, and indexing the restricted sets of signs for
+Euler corrections gives 41,121 signatures. Including the dyadic telescope
+raises the total to 41,155.
+The direct-input count gives at most
+15 dimensions outside the sum and marker coordinates.
+
+The most frequent obstruction to progress at the first checkpoint was a missing
+construction, with 308 branches waiting for a compactly generated space
+that is simultaneously countable-dimensional, pseudoradial and contains
+a copy of $\beta\mathbb N$. The next was a non-Lindelöf subparacompact
+weakly locally compact space with finitely generated integral homology
+(178 branches). These counts depend on the branch order and the stock
+of constructions.
+
+The [extension by ordinal intervals](../../content/spaces/ordinal-layers/index.md)
+fills the first gap. The four deletions already had witnesses. Of the
+16 assignments only the all-positive row was missing. On repeating the
+search with this example, 160 branches needed the same signs together
+with quasi-sobriety. Again just the all-positive assignment was missing,
+this time out of 32. The least cardinality of a label and then the
+least index within its interval give a way to find a generic point.
+This completes the five-property cube and leads to a
+[24-cube](ordinal24.json).
+
+Another 148 branches needed the original triple with no isolated point.
+Putting the ordinal layers [below a Scott chain](../../content/spaces/ordinal-layer-chain/index.md)
+removes all isolated points. The resulting [25-cube](ordinal25.json)
+includes all five properties above and the isolated-point coordinate.
+After replay and another 10,000 steps the most frequent gap was the
+original triple together with the compact-open homeomorphism group
+property (308 branches). The global lower bound remained 28.
+
+The cardinality coordinate offered another face with 15 of 16 assignments
+covered. Instead of keeping every interval, start with the neighbourhood
+families of the ultrafilters. At each further depth retain just the
+intervals for labels reached at the preceding depth. The retained part
+is open and contains every original point. Each test is an open set of
+the original compactum, so there are at most $2^{\mathfrak c}$ tests.
+Counting intervals one depth at a time gives the same bound on the
+resulting space. Applying the Scott chain construction to this restriction
+adds the cardinality coordinate to the 25-cube with every previous
+supplier unchanged. The [26-cube](ordinal26.json) covers 67,108,864 profiles.
+
+For the compact-open group property, add [two layers of tags](../../content/spaces/tagged-ordinal-chain/index.md)
+before putting the chain on top. Their specializations encode a well-order
+of the retained part. Thus every homeomorphism fixes the lower space
+pointwise. This fills the missing all-positive assignment on the original
+triple together with the group property. The [27-cube](ordinal27.json)
+keeps the five coordinates of the 24-cube identified above, the isolated
+point and cardinality coordinates, and adds the group coordinate. It
+covers 134,217,728 assignments. Other coordinates change, since requiring
+every coordinate of the 26-cube together with the group coordinate
+leaves missing suppliers. After another 10,000 steps from the root the
+most frequent gap is the original triple together with coherence, with
+308 branches waiting for the all-positive assignment.
+
+The [forest construction](../../content/spaces/ordinal-forest-chain/index.md)
+fills that assignment. Each child belongs to a single parent, making
+each copy Hausdorff. Clopen tests let us separate the trace of a compact
+saturated set from any missing original point. After covering the common
+trace of two such sets, a choice of one uncovered point from each
+remaining copy is closed and discrete, hence finite. This gives
+[coherence](../../content/spaces/ordinal-forest-chain/coherent.md) and
+a [second 27-cube](forest27.json).
+
+The next 308 branches needed the same four properties together with the
+compact-open group property. All 31 other assignments had witnesses.
+Encode the well-order using [one point for each comparison](../../content/spaces/tagged-ordinal-forest/index.md).
+It forces just two tags into its neighbourhoods. A compact set has only
+finitely many points in the new layers, so coherence is preserved.
+This gives the [28-cube](forest28.json) and covers another $2^{25}$
+assignments on the [combined 29 coordinates](README.md#counting-on-all-29-coordinates).
+
+With both forests in the catalogue and triple propagation enabled, the
+first 10,000 steps left 26 untried prefixes and 901 distinct missing
+faces on improving branches. The most frequent has 555 branches waiting
+on the all-positive assignment to $\alpha_3$, pseudoradiality and
+containing $\beta\mathbb N$. All three pairs and the other seven
+assignments have constructions. Neither countable dimension nor coherence
+is needed for that first question.
+
+A witness for this row would also settle
+[TBE-OP-11337](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean#L596)
+by [the implication from $\alpha_3$ to $\alpha_4$](../../content/theorems/alpha-3-implies-alpha-4.md).
+The [optional deferrals](deferred/alpha.json) set aside those two signed
+questions in the working search. The rigorous search retains them as
+unresolved. Both upper bounds remain 47. With the deferrals, the most
+frequent gap after 10,000 steps was a pseudocompact space with finitely
+generated homology and a fundamental group that is not finitely
+generated (208 branches). Only this assignment was missing on that triple.
+
+The [pseudocompact extension of the Higman ray](../../content/spaces/pseudocompact-higman-ray/index.md)
+fills it. Add uncountably many isolated points to the ray, requiring all
+of them in every neighbourhood of the basepoint and all but countably many
+in every open set meeting the ray. Every continuous real function is
+constant. Maps from separable spaces still lift when the second condition
+is dropped, making the ray a deformation retract in that finer topology.
+The two topologies therefore have identical singular simplices, paths and
+homotopies of paths.
+
+## Two switches on the same sum
+
+The next construction starts with the missing combination of trivial
+first homology, failure of weak local simple connectivity and vanishing
+Euler characteristic. Use the [pinched earring](../../content/spaces/earring-torus/index.md)
+and adjust the Euler characteristic with simply connected summands.
+
+The [general theorem](../../lean/TopologyByExample/Theorems/MarkedEuler.lean)
+uses a rationally acyclic marker $M$ and suppliers with finite total
+rational homology. Require all nontrivial simply connected compact CW
+complexes with torsion-free homology to be neutral. Replay checks the
+consequences of those hypotheses separately from the named examples.
+Start the sum $X$ of the requested changes with a neutral component of
+Euler characteristic $-1$. To give $M\sqcup X$ Euler characteristic $z$
+after correction, set $d=z-1-\chi(X)$. Add two
+[suspension examples](../../lean/TopologyByExample/Theorems/ProjectionNegative.lean)
+of Euler characteristics $2+\max(d,0)$ and $-2-\max(-d,0)$.
+Neither can be homeomorphic to $M$, whose Euler characteristic is one.
+Thus $M$ stays invariant and gives the fixed point property for
+homeomorphisms. Doubling removes it while preserving the vanishing or
+nonvanishing of the Euler characteristic.
+
+The [first Euler cube](euler28.json) keeps finite generation of integral
+homology true and otherwise has the coordinates of [grown28](grown28.json),
+adding vanishing Euler characteristic. The [second](euler-forest28.json)
+uses the forest and includes pseudoradiality and semilocal contractibility.
+To reproduce the latter from the empty set, require the compact-open
+coordinate and use
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --marked --euler \
+    --preserve finitely-generated-homology --require compact-open-homeo-group \
+    --restarts 10 --swaps 60
+~~~
+
+The first Euler cube and grown28 together cover at least $3\cdot2^{27}$
+assignments on their 29 coordinates. The former covers both Euler signs
+when integral homology is finitely generated. The latter uses infinitely
+many disjoint lines to switch off finite generation. Its rational homology
+in degree zero then has infinite dimension, precluding vanishing Euler
+characteristic. These counts concern this projection alone.
+
+Before the telescope, after 10,000 steps from the root with the two optional
+deferrals, 184 branches lacked a space with vanishing Euler characteristic and
+torsion-free integral homology that is not finitely generated.
+The other seven assignments and all three pairs have constructions.
+This was the most frequent gap in that run. Without deferrals
+the earlier question on $\alpha_3$ came first.
+
+## A third independent homology coordinate
+
+Take the [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
+of a degree-two map on the five-sphere. Each finite stage retracts by
+homotopy to its last sphere. Every cycle and every chain witnessing a
+boundary has compact support inside such a stage. In degree five this gives
+an increasing union of infinite cyclic groups, each of index two in its
+successor. This group is torsion-free and cannot be finitely generated.
+Rationally the only nonzero Betti numbers are one in degrees zero and five.
+This fills precisely the missing assignment of the three-property cube.
+
+In each of the two Euler 28-cubes above, turn finite generation from a
+preserved sign into a coordinate by using the telescope to change it.
+It leaves every other sum coordinate neutral. It is connected and the
+changed sign distinguishes it from the marker. This gives the forest
+and cylinder certificates. A separate greedy walk retains $\alpha_3$,
+pseudoradiality, semilocal contractibility and weak local compactness.
+Each certificate gives $2^{29}=536{,}870{,}912$ different profiles.
+The projections overlap, so the counts cannot simply be added.
+
+~~~sh
+uv run python tools/grow_cubes.py --steps 15 --within euler-characteristic-zero \
+    torsion-free-homology finitely-generated-homology
+uv run python tools/full_cubes.py --grow --expanded --marked --euler \
+    --require compact-open-homeo-group --restarts 10 --swaps 60
+~~~
+
+With the new incumbent, 288 branches in the next 10,000 attempts await
+a semiregular, well-filtered, locally connected pseudoradial space failing
+the $k_2$ property. A further question is whether a meta-Lindelöf, weakly
+locally compact example can supply uncountable extent while preserving
+the other signs of the first 29-cube.
+
+## Following the missing faces
+
+The positive signs of containing a copy of $\beta\mathbb N$, pseudoradiality
+and countable dimensionality were missing together. All three pairs and
+the other seven assignments had witnesses. The
+[radial layers construction](../../content/spaces/radial-layers/index.md)
+embeds any zero-dimensional space in a countable-dimensional pseudoradial
+space. Applying it to $\beta\mathbb N$ fills that gap. The construction also
+allows $T_0$ and quasi-sobriety. Transport through the closed extension gives
+a [19-cube](layers19.json) including local connectedness and these two
+separation properties. An additional open extension gives a different
+[23-cube](layers23.json) on the original triple. These are alternative
+projections, with different sets of coordinates.
+
+```sh
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat pseudoradial countable-dimensional t0 quasi-sober locally-connected
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat pseudoradial countable-dimensional \
+    --supplier 'open-extension(closed-extension(radial-layers))'
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat pseudoradial countable-dimensional k2-space quasi-sober \
+    --supplier 'open-extension(closed-extension(ordinal-layers))'
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat pseudoradial countable-dimensional k2-space quasi-sober has-isolated-point
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c compact-open-homeo-group \
+    --repeat 'product(discrete-naturals,real-line)'
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c coherent
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c coherent compact-open-homeo-group \
+    --repeat 'product(discrete-naturals,real-line)'
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 8 --swaps 60 \
+    --require compact-open-homeo-group --repeat 'product(discrete-naturals,real-line)'
+```
+
+In another branch, finitely generated integral homology gives finitely
+many path components. In a weakly locally compact para-Lindelöf space,
+refine a cover by interiors of compact neighbourhoods to a locally
+countable open cover. Each member meets at most countably many other
+members, by compactness of its enclosing neighbourhood. Finite chains
+from a single member suffice on each path component. This gives a
+countable subcover, and enlarging back to the compact neighbourhoods
+gives $\sigma$-compactness. The
+[Lean results](../../lean/TopologyByExample/Theorems/ParaLindelofComponents.lean)
+also give Lindelöfness under strong paracompactness or under core compactness
+and para-Lindelöfness. Replacing para-Lindelöfness by meta-Lindelöfness
+requires a separate argument.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

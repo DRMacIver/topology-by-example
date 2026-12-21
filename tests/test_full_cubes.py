@@ -10,7 +10,7 @@ import pytest
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _upward_count, group_laws, matrix, replay, replay_cover,
 )
-from topology_by_example.finite_sums import HFPP
+from topology_by_example.finite_sums import EULER, FG, HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
 
@@ -51,6 +51,42 @@ def test_search_and_bound_agree_with_all_sums():
         cube, _, done = pool.search(restarts=1, swaps=0, nodes=1000)
         assert done and len(cube.properties) == best
         assert not pool.candidates(cube, props)
+        cube, _, done = pool.grow(restarts=1, swaps=0)
+        assert done and len(cube.properties) == best
+        assert brute(rows, cube.properties)
+
+
+def test_branch_visits_only_constructible_prefixes():
+    class CheckedPool(Pool):
+        def append(self, cube, p):
+            assert all(cube.witnesses)
+            return super().append(cube, p)
+
+    # Every triple works. The a-supplier has to change one other bit.
+    rows = ["0000", "1100", "1010", "1001", "0100", "0010", "0001"]
+    pool = CheckedPool("abcd", rows)
+    with pytest.raises(ValueError, match="budget"):
+        pool.grow(nodes=-1)
+    assert not pool.grow(nodes=0, restarts=1, swaps=0)[2]
+    cube, visited, complete = pool.grow(restarts=1, swaps=0)
+    assert visited and complete and len(cube.properties) == 3
+
+
+def test_growth_respects_required_axes_and_a_common_marker():
+    rng = Random(372)
+    for _ in range(80):
+        props = tuple(range(7))
+        rows = ["00000001"] + [
+            "".join(rng.choices("01?", weights=(5, 3, 1), k=7)) + rng.choice("01")
+            for _ in range(15)
+        ]
+        pool = Pool(props, rows, marked=True)
+        feasible = [s for s in subsets(props) if all(pool.build(s).witnesses)]
+        required = rng.choice(feasible)
+        best = max(len(s) for s in feasible if set(required) <= set(s))
+        cube, _, done = pool.grow(required=required, restarts=1, swaps=0)
+        assert done and len(cube.properties) == best
+        assert set(required) <= set(cube.properties) and all(cube.witnesses)
 
 
 def test_swaps_markers_and_required_properties():
@@ -229,6 +265,74 @@ def test_catalogue_cube_replays(real_content):
         assert {p for p, v in neutral.items() if not v} == {"has-isolated-point", "contains-beta-nat"}
         extended = json.loads((directory / "cube27.json").read_text())
         assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
+        grown = json.loads((directory / "grown28.json").read_text())
+        old = replay(engine, grown)
+        assert len(old) == 28
+        assert {"weakly-infinite-dimensional", "torsion-free-fundamental-group"} <= grown["changes"].keys()
+        corrected = json.loads((directory / "euler28.json").read_text())
+        assert corrected["preserve"] == [FG]
+        assert replay(engine, corrected) == {p: v for p, v in old.items() if p != FG} | {EULER: True}
+        other = json.loads((directory / "euler-forest28.json").read_text())
+        axes = replay(engine, other)
+        assert len(axes) == 28 and all(axes[p] for p in (EULER, HFPP, "pseudoradial"))
+        for label, parent in (("euler-grown29", corrected), ("euler-forest29", other)):
+            proof = json.loads((directory / f"{label}.json").read_text())
+            assert proof == {"marker": parent["marker"], "euler": True,
+                             "changes": parent["changes"] | {FG: "dyadic-telescope"}}
+            assert replay(engine, proof) == replay(engine, parent) | {FG: True}
+        proof = json.loads((directory / "euler29.json").read_text())
+        axes = replay(engine, proof)
+        assert len(axes) == 29 and proof["changes"][FG] == "dyadic-telescope"
+        assert all(axes[p] for p in (FG, EULER, HFPP, "torsion-free-homology",
+                                     "semilocally-contractible", "pseudoradial", "alpha-3"))
+        with pytest.raises(ValueError, match="finite rational"):
+            replay(engine, grown | {"euler": True})
+        with pytest.raises(ValueError, match="corrections must be neutral"):
+            replay(engine, extended | {"euler": True})
+        with pytest.raises(ValueError, match="requires a marker"):
+            replay(engine, corrected | {"euler": 1})
+        with pytest.raises(ValueError, match="marker evidence"):
+            replay(engine, corrected | {"marker": "sphere"})
+        layers = json.loads((directory / "layers19.json").read_text())
+        axes = replay(engine, layers)
+        assert len(axes) == 19
+        assert {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "t0", "quasi-sober", "locally-connected"} <= axes.keys()
+        assert layers["changes"]["contains-beta-nat"] == "closed-extension(radial-layers)"
+        nested = json.loads((directory / "layers23.json").read_text())
+        assert len(replay(engine, nested)) == 23
+        assert nested["changes"]["contains-beta-nat"] == "open-extension(closed-extension(radial-layers))"
+        ordinal = json.loads((directory / "ordinal24.json").read_text())
+        chain = json.loads((directory / "ordinal25.json").read_text())
+        core = {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "k2-space", "quasi-sober"}
+        small = replay(engine, ordinal)
+        large = replay(engine, chain)
+        assert len(small) == 24 and core <= small.keys()
+        assert len(large) == 25 and core | {"has-isolated-point"} <= large.keys()
+        assert not large["has-isolated-point"]
+        assert chain["changes"]["contains-beta-nat"] == "open-extension(ordinal-layer-chain)"
+        limited = json.loads((directory / "ordinal26.json").read_text())
+        assert replay(engine, limited) == large | {"cardinality-at-most-2-to-c": True}
+        tagged = json.loads((directory / "ordinal27.json").read_text())
+        axes = replay(engine, tagged)
+        assert len(axes) == 27 and core <= axes.keys()
+        assert axes[COMPACT_OPEN] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert tagged["changes"]["contains-beta-nat"] == "open-extension(tagged-ordinal-chain)"
+        forest = json.loads((directory / "forest27.json").read_text())
+        axes = replay(engine, forest)
+        assert len(axes) == 27 and core <= axes.keys()
+        assert axes["coherent"] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert forest["changes"]["contains-beta-nat"] == "open-extension(ordinal-forest-chain)"
+        rigid = json.loads((directory / "forest28.json").read_text())
+        axes = replay(engine, rigid)
+        assert len(axes) == 28 and core <= axes.keys()
+        assert all(axes[p] for p in ("coherent", COMPACT_OPEN, "semilocally-contractible",
+                                     "cardinality-at-most-2-to-c", HFPP))
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert rigid["changes"]["contains-beta-nat"] == "open-extension(tagged-ordinal-forest)"
         semilocal = json.loads((directory / "cube28.json").read_text())
         assert replay(engine, semilocal) == neutral | {
             COMPACT_OPEN: True, "semilocally-contractible": True,
@@ -248,6 +352,15 @@ def test_catalogue_cube_replays(real_content):
                 cylinder: ["pseudoradial"], power: ["alpha-3", "countable-dimensional"],
             },
             "covered": 13 * 2**25, "uncovered": 3 * 2**25,
+        }
+        # The forest has no alpha-3 sign. The bouquet forces its failure
+        # independently, and all the remaining neutral signs are checked.
+        tree = rigid["changes"]["contains-beta-nat"]
+        _, more = replay_cover(engine, radial, [cylinder, tree])
+        assert more == {
+            "axis": "contains-beta-nat",
+            "required_changes": {cylinder: ["pseudoradial"], tree: ["alpha-3"]},
+            "covered": 14 * 2**25, "uncovered": 2 * 2**25,
         }
         with pytest.raises(ValueError, match="does not change contains-beta-nat"):
             replay_cover(engine, radial, ["closed-square"])

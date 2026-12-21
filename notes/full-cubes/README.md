@@ -1,13 +1,25 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
+The [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
+gives three full 29-cubes, each with **536,870,912** assignments.
+The [first](euler29.json) includes pseudoradiality and $\alpha_3$,
+the [second](euler-forest29.json) includes pseudoradiality and containing
+a copy of $\beta\mathbb N$, and the [third](euler-grown29.json) includes
+$\alpha_3$ and containing that copy. All retain semilocal contractibility.
+Dimension 29 is optimal for the indexed constructions. The global upper
+bound is 47. See [bottom-up growth](growth.md) for both calculations.
+
+The earlier cubes use different coordinates.
 The [27-cube](cube27.json) extends the [26-cube](cube26.json) by the
 compact-open group property. [A 28-cube](cube28.json) extends it again
 by semilocal contractibility and gives **268,435,456** distinct profiles.
 [A second 28-cube](radial28.json) includes both semilocal contractibility
 and pseudoradiality by giving up the coordinate for containing
-$\beta\mathbb N$. Together with a further construction we cover
-**436,207,616 of 536,870,912** assignments to the combined 29 coordinates.
+$\beta\mathbb N$. The [tagged ordinal forest](../../content/spaces/tagged-ordinal-forest/index.md)
+lets us keep both of these signs when $\alpha_3$ fails. We cover
+**469,762,048 of 536,870,912** assignments to the combined 29 coordinates.
+See the [bottom-up search](growth.md) for the construction and global bounds.
 
 Keeping the original 26 coordinates and adding only homeomorphism group
 properties gives **at most 30** dimensions. This is a mathematical
@@ -22,6 +34,9 @@ externally. There is no generated Lean statement enumerating the rows.
 The [SAT experiments](../cube-shattering/README.md) concern the weaker
 requirement that every assignment be compatible with the recorded clauses.
 
+See [Bottom-up growth](growth.md) for the search through constructed faces,
+the two projections using radial layers, and the scope of the optimality checks.
+
 ## Reproduce the certificates
 
 After `uv sync`, run from the repository root
@@ -32,7 +47,7 @@ for name in cube26 cube27 cube28 radial28; do
         --frontier --pairs --samples 256 --exact-bound
 done
 uv run python tools/full_cubes.py --replay notes/full-cubes/radial28.json \
-    --cover 'open-extension(stone-cech-extension-cylinder)' 'open-extension(scott-power-chain)'
+    --cover 'open-extension(stone-cech-extension-cylinder)' 'open-extension(tagged-ordinal-forest)'
 axes() {
     uv run python -c 'import json, sys; print(*json.load(open(sys.argv[1]))["changes"])' "$1"
 }
@@ -293,27 +308,31 @@ contractibility.
 | --- | ---: | --- |
 | $\neg B$ | 8 | The second 28-cube |
 | $B\land\neg P$ | 4 | Add the open extension of the Stone–Čech cylinder |
-| $B\land P\land\neg A\land\neg D$ | 1 | Add the open extension of the Sierpiński power with the Scott chain |
+| $B\land P\land\neg A$ | 2 | Add the open extension of the tagged forest and the supplier for failure of $\alpha_3$ |
 
-In the last case omit the independent failures of $P,A,D$. The power
-contains $\beta\mathbb N$ and is pseudoradial. It fails $\alpha_4$ and its
-specialization order contains an uncountable chain, ruling out countable
-dimension. Both additional summands are connected and distinguished from
-the square by $B$. The marker and doubling arguments still apply.
+The Sierpiński power with the Scott chain previously supplied the case
+$B\land P\land\neg A\land\neg D$. The tagged forest is countable-dimensional.
+Its open extension supplies $B$ while keeping both $P$ and $D$. Its sign
+on $A$ is unnecessary, since the open extension of the countable bouquet
+of circles forces failure of $A$ on the sum. Failure of $D$ can be added
+independently. Both suppliers of $B$ in the table are connected and
+distinguished from the square by $B$. The marker and doubling arguments
+still apply.
 
 The general replay option `--cover` checks extra summands that switch the
-one preserved property of a certificate. Read each extra's other changes
-as a set $S$. Every superset of $S$ is achievable by adding single changes.
-Using multiple extras cannot enlarge this union, since every resulting
-change set contains the changes of each extra used. Count the union by
+one preserved property of a certificate. Let $S$ consist of every other
+coordinate where the extra lacks a verified neutral sign. Every superset
+of $S$ is achievable by including the corresponding single changes.
+On a coordinate with an unknown sign the independent supplier forces
+the change regardless of the extra's value. Count the union by
 splitting on a required coordinate. When it is neutral discard all sets
 requiring it. When changed remove it from all requirements. An empty
 requirement covers the entire remaining face.
 
-This gives **436,207,616** patterns, or $13\cdot 2^{25}$. This is a lower
+This gives **469,762,048** patterns, or $14\cdot 2^{25}$. This is a lower
 bound on the 29-coordinate projection. Adding it to a separate lower bound
-would require controlling overlap with that other family. The **100,663,296**
-patterns left over have $B\land P\land(A\lor D)$. Their status in ZFC
+would require controlling overlap with that other family. The **67,108,864**
+patterns left over have $B\land P\land A$. Their status in ZFC
 does not follow from this count.
 
 ## Why the group properties alone cannot give 31
@@ -532,10 +551,10 @@ The search through [cube28](cube28.json) excludes 195 further sum
 coordinates by signed obstructions. Three remain.
 
 * **Pseudoradiality** lacks just one change, the positive $B,P,A,D$ case
-  with the other sum signs neutral. In the current matrix all six rows
-  with $B$ and $P$ true fail both $A$ and $D$. One row changing only $B$
-  would complete the 29-cube. Getting either $A$ or $D$ alone would
-  already settle another $2^{25}$ assignments if the other signs hold.
+  with the other sum signs neutral. The tagged forest supplies $B,P,D$.
+  The first unresolved face has $B,P,A$ positive, with the sign of $D$
+  unrestricted. A supplier for that face with the other signs neutral
+  would settle at least another $2^{25}$ assignments.
 * **Semiregularity** needs 11 suppliers with this method. The two local
   replacements add work here. The pinched strip itself has an extra
   interval whose points specialize onto the long edge.
@@ -568,11 +587,12 @@ of countable subsets of a directed set.
 A further necessary test is that in a pseudoradial space every copy $Y$
 of $\beta\mathbb N$ has a [discrete set of size continuum](../../content/theorems/pseudoradial-beta-nat-exterior.md)
 in $\overline Y\setminus Y$. In particular putting extra layers around a
-closed copy will not suffice. One approach to investigate is to select a
-smaller family of subsets of $\mathcal P(\mathbb N)$ in the Sierpiński
-power. Keep all the ultrafilters and enough intermediate limits for
-pseudoradiality. The two obstructions above constrain which intermediate
-points to use. A first test would be the projection to $B,P,D$ alone.
+closed copy will not suffice. In the ordinal forest, look first at a
+vertex with an infinite family of clopen tests. A sequence of original
+points converges there exactly when it is eventually in each test,
+by the open lifts and the finite intersection argument. The question
+for $\alpha_3$ is whether one can diagonalize all such families of
+convergent sets. Sequences of vertices also have to be considered.
 
 Dropping $B$ gives another direction. Through [radial28](radial28.json)
 the search finds four missing changes for countable tightness and five

@@ -1,0 +1,595 @@
+"""Construction-first search for full cubes across different kinds of witnesses.
+
+The search tree contains only full cubes. A job on the boundary is either
+an untried child or a child waiting for a specific smaller construction.
+All axis sets are masks in a fixed property order. Witness masks, in
+contrast, index rows of the catalogue or of an individual sum pool.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass
+from hashlib import sha256
+from itertools import combinations
+import json
+from random import Random
+
+from pysat.card import CardEnc
+from pysat.solvers import Solver
+
+from .finite_sums import EULER, HFPP
+from .full_cubes import Pool
+
+
+def _bits(mask):
+    while mask:
+        bit = mask & -mask
+        yield bit
+        mask -= bit
+
+
+def _first(mask):
+    return (mask & -mask).bit_length() - 1
+
+
+@dataclass
+class Sums:
+    pool: Pool
+    labels: tuple
+    laws: dict
+    euler: bool = False
+
+    def __post_init__(self):
+        if self.euler and not self.pool.marked:
+            raise ValueError("Euler correction requires a marked pool")
+
+    def cube(self, axes):
+        """A simultaneous proof for all faces, including the empty one."""
+        props = [p for p in axes if not (p == HFPP and self.pool.marked or p == EULER and self.euler)]
+        if not props or any(p not in self.laws for p in props):
+            return None
+        cube = self.pool.root
+        for p in props:
+            cube = self.pool.append(cube, p)
+            if not all(cube.witnesses):
+                return None
+        proof = cube.certificate(self.labels, marked=self.pool.marked)
+        if self.euler:
+            proof["euler"] = True
+        return proof
+
+    def row(self, assignment):
+        """Realise one sign pattern, allowing a supplier to change several bits."""
+        eligible = self.pool.suppliers
+        changes = []
+        for p, value in assignment.items():
+            if p == HFPP and self.pool.marked or p == EULER and self.euler:
+                continue
+            if p not in self.laws:
+                return None
+            if value == self.laws[p]:
+                eligible &= self.pool.neutral[p]
+            else:
+                changes.append(p)
+        # A neutral marker differs from every selected supplier on an
+        # invariant coordinate, so no supplier introduces a second copy.
+        masks = [eligible & self.pool.changed[p] for p in changes]
+        if self.pool.marked or not changes:
+            base = eligible & self.pool.root.witnesses[0]
+            if self.pool.marked:
+                for p in changes:
+                    base &= self.pool.neutral[p]
+            masks.insert(0, base)
+        if all(masks):
+            proof = {"summands": [self.labels[_first(m)] for m in masks],
+                     "marked": self.pool.marked,
+                     "double": self.pool.marked and assignment.get(HFPP) is False}
+            if self.euler:
+                proof["euler_zero"] = assignment.get(EULER, True)
+            return proof
+        return None
+
+
+class Witnesses:
+    """Checked recipes, replayed cubes and sum constructions, all reusable by restriction."""
+
+    def __init__(self, props, rows, seeds=None, sums=()):
+        self.props = tuple(props)
+        self.seeds = seeds or {}
+        self.sums = sums
+        self.masks = {(p, v): 0 for p in self.props for v in (False, True)}
+        self.names = []
+        for i, (name, row) in enumerate(rows):
+            self.names.append(name)
+            bit = 1 << i
+            for p, v in row.items():
+                if (p, v) in self.masks:
+                    self.masks[p, v] |= bit
+        self.all_rows = (1 << len(self.names)) - 1
+
+    def compressed(self, props):
+        for name, axes in self.seeds.items():
+            if all(p in axes for p in props):
+                return {"projection": name}
+        for sums in self.sums:
+            if certificate := sums.cube(props):
+                return {"sum": certificate}
+        return None
+
+    def row(self, assignment):
+        possible = self.all_rows
+        for key in assignment.items():
+            possible &= self.masks[key]
+            if not possible:
+                break
+        if possible:
+            return self.names[_first(possible)]
+        for sums in self.sums:
+            if witness := sums.row(assignment):
+                return witness
+        return None
+
+    def catalogue_bound(self):
+        """Bound all mixtures of these row algorithms, ignoring the enumeration limit.
+
+        Outside the sum laws and independent switches, only direct rows or
+        a whole seed work. Project away HFPP. Each singleton change must be supplied
+        by a direct row or one summand with all the other signs neutral.
+        Drop all restrictions on the base, markers and mixing between pools.
+        For a cube containing Euler, restrict to the Euler-zero face. Only
+        direct witnesses with that sign and corrected sums can supply it.
+        """
+        bound = max((len(set(self.props).intersection(s)) for s in self.seeds.values()), default=0)
+        direct = max(0, len(self.names).bit_length() - 1)
+        ordinary = self._singleton_bound(False)
+        upper = max(bound, direct, ordinary["relaxed_dimension"] + int(HFPP in self.props))
+        if EULER in self.props and any(s.euler for s in self.sums):
+            corrected = self._singleton_bound(True)
+            ordinary["euler_zero_face"] = corrected
+            # Outside the corrected laws the entire positive face needs
+            # distinct direct inputs, even if the opposite face uses sums.
+            count = self.masks[EULER, True].bit_count()
+            corrected["direct_upper"] = max(0, count.bit_length() - 1)
+            upper = max(upper, corrected["direct_upper"] + 1,
+                        corrected["relaxed_dimension"] + 1 + int(HFPP in self.props))
+        return {**ordinary, "direct_upper": direct, "seed_upper": bound, "upper_dimension": upper}
+
+    def _singleton_bound(self, euler):
+        pools = [s for s in self.sums if not euler or s.euler]
+        laws = {}
+        for s in pools:
+            for p, v in s.laws.items():
+                if p in (HFPP, EULER) or laws.setdefault(p, v) != v:
+                    raise ValueError("incompatible sum conventions")
+        if not laws:
+            return {"relaxed_dimension": 0}
+        rows = {"0" * len(laws)}
+
+        def include(n, neutral, changed):
+            # A column missing from a pool cannot prove either sign.
+            if not n:
+                return
+            columns = []
+            for p in laws:
+                zero = f"{neutral.get(p, 0):0{n}b}"
+                one = f"{changed.get(p, 0):0{n}b}"
+                columns.append("".join("0" if a == "1" else "1" if b == "1" else "?"
+                                       for a, b in zip(zero, one, strict=True)))
+            rows.update("".join(bits) for bits in zip(*columns, strict=True))
+
+        allowed = self.masks[EULER, True] if euler else self.all_rows
+        include(len(self.names), {p: self.masks[p, v] & allowed for p, v in laws.items()},
+                {p: self.masks[p, not v] & allowed for p, v in laws.items()})
+        for s in pools:
+            include(len(s.labels), s.pool.neutral, s.pool.changed)
+        cube, nodes, complete = Pool(tuple(laws), sorted(rows)).grow(restarts=8, swaps=60)
+        assert complete
+        return {"columns": len(laws), "inputs": len(rows), "nodes": nodes,
+                "relaxed_dimension": len(cube.properties)}
+
+    def fingerprint(self):
+        h = sha256()
+        h.update(repr((self.props, self.names, self.seeds)).encode())
+        for mask in self.masks.values():
+            h.update(mask.to_bytes((len(self.names) + 7) // 8))
+        for s in self.sums:
+            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler)).encode())
+            for m in (s.pool.root.witnesses[0], *s.pool.neutral.values(), *s.pool.changed.values()):
+                h.update(m.to_bytes((len(s.labels) + 7) // 8))
+        return h.hexdigest()
+
+
+class Growth:
+    """Depth-first branch and bound with a separate queue of suspended branches.
+
+    'deferred' is a list of reviewed signed rows with reasons. Never infer
+    a mathematical obstruction from a missing construction or a deferral.
+    """
+
+    def __init__(self, witnesses, frontier, *, deferred=(), samples=16, limit=10):
+        self.w = witnesses
+        self.sat = frontier
+        self.props = witnesses.props
+        self.bit = {p: 1 << i for i, p in enumerate(self.props)}
+        if (len(self.props) != len(self.bit) or not self.bit.keys() <= frontier.theory.var.keys()
+                or min(samples, limit) < 0):
+            raise ValueError("invalid axis order or search budget")
+        self.universe = (1 << len(self.props)) - 1
+        self.limit, self.samples = limit, samples
+        self.parked = {}
+        for entry in deferred:
+            row = entry["row"]
+            if not entry["reason"] or not row or any(type(v) is not bool for v in row.values()):
+                raise ValueError("need a reviewed signed row and a reason")
+            if not row.keys() <= frontier.theory.var.keys():
+                raise ValueError("unknown deferred property")
+            if row.keys() <= self.bit.keys():
+                self.parked[self.mask(row)] = entry
+        # Each clause forbids one assignment on its support. All regimes
+        # have separate consistency certificates. Never conjoin the regimes.
+        self.cuts = {}
+        for guard, clauses in frontier.regimes:
+            for clause in clauses:
+                if any(-i in clause for i in clause):
+                    continue
+                row = {frontier.theory.all_props[abs(i)-1]: i < 0 for i in clause}
+                if row.keys() <= self.bit.keys():
+                    self.cuts.setdefault(self.mask(row), {"assumptions": list(guard), "forbidden": row})
+        self.learned = {}
+        self.edges = {b: 0 for b in _bits(self.universe)}
+        self.other = set()
+        for cut in self.cuts:
+            self._index(cut)
+        self.valid = {0: {"empty": True}}
+        self.gaps = {}
+        self.waiting = {}
+        self.stack = [[0, self.universe]]
+        self.suspended = []
+        self.thirds = {}
+        self.implications = []
+        self.cap = len(self.props)
+        self.bound_budget = 0
+        self.steps = 0
+        self.best = 0
+        for name, axes in witnesses.seeds.items():
+            mask = self.mask(self.bit.keys() & set(axes))
+            if self.candidates(mask, 0) is None:
+                raise ValueError("a seed contradicts the theory")
+            self._accept(mask, {"projection": name})
+
+    def mask(self, props):
+        return sum(self.bit[p] for p in set(props))
+
+    def names(self, mask):
+        return [self.props[_first(b)] for b in _bits(mask)]
+
+    def _accept(self, mask, proof):
+        if any(mask & c == c for c in self.parked):
+            raise ValueError("a construction settles a deferred row, review the deferral")
+        self.valid[mask] = proof
+        if mask.bit_count() > self.best.bit_count():
+            self.best = mask
+
+    def _index(self, cut):
+        if cut.bit_count() == 2:
+            a, b = _bits(cut)
+            self.edges[a] |= b
+            self.edges[b] |= a
+        else:
+            self.other.add(cut)
+
+    def _learn(self, result):
+        cut = self.mask(result["forbidden"])
+        if cut in self.valid or any(all(p in axes for p in result["forbidden"])
+                                    for axes in self.w.seeds.values()):
+            raise ValueError("an obstruction contradicts a construction")
+        self._index(cut)
+        self.learned[cut] = self.cuts[cut] = result
+        return cut
+
+    def _patterns(self, axes):
+        n = len(axes)
+        full = (1 << n) - 1
+        if n <= 3:
+            yield from range(full + 1)
+            return
+        rng = Random(repr(axes))
+        first = [0, full, *(1 << i for i in range(n)), *(full ^ (1 << i) for i in range(n))]
+        first.extend(rng.getrandbits(n) for _ in range(self.samples))
+        seen = set(first)
+        yield from dict.fromkeys(first)
+        if n <= self.limit:
+            yield from (i for i in range(full + 1) if i not in seen)
+
+    def _rows(self, mask):
+        axes = self.names(mask)
+        recipes, missing = {}, []
+        for bits in self._patterns(axes):
+            row = {p: bool(bits & (1 << j)) for j, p in enumerate(axes)}
+            recipe = self.w.row(row)
+            if recipe is not None:
+                recipes[str(bits)] = recipe
+            elif bad := self.sat.obstruction(row):
+                return self._learn(bad)
+            else:
+                missing.append(row)
+        if not missing and len(recipes) == 1 << len(axes):
+            self._accept(mask, {"rows": recipes})
+            return None
+        self.gaps[mask] = {"missing": missing, "sampled": len(missing) + len(recipes),
+                           "exhaustive": len(missing) + len(recipes) == 1 << len(axes)}
+        return mask
+
+    def require(self, mask):
+        """Return a blocking face, or None after constructing all assignments.
+
+        A single replayed family can discharge the entire down-set at once.
+        Otherwise no row of the new cube is tried until every deletion works.
+        """
+        if mask in self.valid:
+            return None
+        for b in _bits(mask):
+            if conflict := self.edges[b] & mask:
+                return b | (conflict & -conflict)
+        if self.thirds:
+            for a, b in combinations(_bits(mask), 2):
+                if conflict := self.thirds.get(a | b, 0) & mask:
+                    return a | b | (conflict & -conflict)
+        for cut in (self.other, self.parked, self.gaps):
+            if block := next((c for c in cut if mask & c == c), None):
+                return block
+        if proof := self.w.compressed(self.names(mask)):
+            self._accept(mask, proof)
+            return None
+        for bit in _bits(mask):
+            child = mask ^ bit
+            if block := self.require(child):
+                self.waiting[mask] = child
+                return block
+        return self._rows(mask)
+
+    def pairs(self):
+        """Construct the first two layers before choosing a branch order."""
+        singles = [b for b in _bits(self.universe) if self.require(b) is None]
+        for a, b in combinations(singles, 2):
+            mask = a | b
+            if self.edges[a] & b or mask in self.valid or mask in self.parked:
+                continue
+            if proof := self.w.compressed(self.names(mask)):
+                self._accept(mask, proof)
+            else:
+                self._rows(mask)
+
+    def _partition(self):
+        """Disjoint pair-conflict cliques. At most one axis per class."""
+        conflicts = self.edges
+        left = self.universe
+        while left:
+            # Give the most constrained vertex first choice of partners,
+            # then retain as many common neighbours as possible.
+            group = min(_bits(left), key=lambda b: (conflicts[b] & left).bit_count())
+            left ^= group
+            choices = left & conflicts[group]
+            while choices:
+                bit = max(_bits(choices), key=lambda b: ((conflicts[b] & choices).bit_count(),
+                                                         -(conflicts[b] & left).bit_count()))
+                group |= bit
+                left ^= bit
+                choices &= conflicts[bit]
+            yield group
+
+    def _triples(self):
+        """Propagate the four rows of each constructed pair in the unconditional theory.
+
+        A forced sign forbids the opposite sign. Store the signed premises and two
+        bit sets of forbidden conclusions. Every triple has three witnessed pairs
+        and is indexed from all three sides, though only one proof is needed.
+        """
+        var = self.sat.theory.var
+        bits = {var[p]: b for p, b in self.bit.items()}
+        adjacent = dict.fromkeys(bits.values(), 0)
+        for m in self.valid:
+            if m.bit_count() == 2:
+                a, b = _bits(m)
+                adjacent[a] |= b
+                adjacent[b] |= a
+        with Solver(name="g4", bootstrap_with=self.sat.theory.zfc_clauses) as sat:
+            for i, j in combinations(sorted(bits), 2):
+                a, b = bits[i], bits[j]
+                if not adjacent[a] & b:
+                    continue
+                left = adjacent[a] & adjacent[b] & ~self.thirds.get(a | b, 0)
+                for x, y in ((i, j), (i, -j), (-i, j), (-i, -j)):
+                    if not left:
+                        break
+                    ok, forced = sat.propagate(assumptions=[x, y])
+                    if not ok:
+                        raise ValueError("a constructed pair contradicts the theory")
+                    yes = no = 0
+                    for z in forced:
+                        c = bits.get(abs(z), 0)
+                        if not left & c:
+                            continue
+                        left ^= c
+                        if z > 0:
+                            no |= c
+                        else:
+                            yes |= c
+                        self.thirds[a | c] = self.thirds.get(a | c, 0) | b
+                        self.thirds[b | c] = self.thirds.get(b | c, 0) | a
+                    if yes or no:
+                        self.thirds[a | b] = self.thirds.get(a | b, 0) | yes | no
+                        self.implications.append([x, y, yes, no])
+
+    def strengthen(self, conflicts):
+        """Tighten the root bound using only negative decisions on occupied classes.
+
+        No model is read. A satisfiable or interrupted call leaves the last
+        proved bound in force. A deferral or missing witness never yields a clause.
+        """
+        if conflicts <= 0:
+            raise ValueError("expected a positive conflict budget")
+        if conflicts <= self.bound_budget:
+            return
+        if not self.bound_budget:
+            self._triples()
+            for mask in self.valid:
+                if mask.bit_count() >= 3 and self._forbidden_thirds(mask) & mask:
+                    raise ValueError("a triple contradicts a construction")
+        ids = {b: self.sat.theory.var[p] for p, b in self.bit.items()}
+        groups = list(self._partition())
+        start = self.sat.theory.nvars + 1
+        flags = list(range(start, start + len(groups)))
+        with Solver(name="g4") as sat:
+            for flag, group in zip(flags, groups, strict=True):
+                sat.add_clause([-flag, *(ids[b] for b in _bits(group))])
+            for cut in self.cuts:
+                sat.add_clause([-ids[b] for b in _bits(cut)])
+            for x, y, yes, no in self.implications:
+                for b in _bits(yes | no):
+                    sat.add_clause([-abs(x), -abs(y), -ids[b]])
+            self.cap = min(self.cap, len(flags))
+            top = start + len(flags)
+            while self.cap > self.best.bit_count():
+                # An extension of this size must occupy at least this many
+                # disjoint classes. Activate just the current threshold.
+                enc = CardEnc.atleast(flags, self.cap, top_id=top)
+                top = enc.nv + 1
+                for clause in enc.clauses:
+                    sat.add_clause([*clause, -top])
+                sat.conf_budget(conflicts)
+                if sat.solve_limited(assumptions=[top]) is not False:
+                    break
+                self.cap -= 1
+        self.bound_budget = conflicts
+
+    def _forbidden_thirds(self, mask):
+        excluded = 0
+        if self.thirds:
+            for a, b in combinations(_bits(mask), 2):
+                excluded |= self.thirds.get(a | b, 0)
+        return excluded
+
+    def candidates(self, mask, remaining, *, working=False):
+        """Recompute E(C) against the current theory, including learned cores."""
+        remaining &= self.universe ^ mask
+        excluded = self._forbidden_thirds(mask)
+        if excluded & mask:
+            return None
+        remaining &= ~excluded
+        for b in _bits(mask):
+            if self.edges[b] & mask:
+                return None
+            remaining &= ~self.edges[b]
+        for cuts in (self.other, self.parked if working else ()):
+            for c in cuts:
+                need = c & ~mask
+                if not need:
+                    return None
+                if need & (need - 1) == 0:
+                    remaining &= ~need
+        return remaining
+
+    def _bound(self, mask, tail, groups):
+        return min(self.cap, mask.bit_count() + sum(bool(g & tail) for g in groups))
+
+    def advance(self, steps):
+        """Visit up to 'steps' improving children, retaining untried siblings.
+
+        The first child inherits all later possible additions. Siblings
+        exclude the earlier ones. A gap suspends the entire child interval
+        including all later choices, even if the gap is on a proper face.
+        """
+        if steps < 0:
+            raise ValueError("negative step count")
+        groups = tuple(self._partition())
+        end = self.steps + steps
+        while self.stack and self.steps < end:
+            mask, rest = self.stack.pop()
+            tail = self.candidates(mask, rest)
+            if not tail or self._bound(mask, tail, groups) <= self.best.bit_count():
+                continue
+            bit = tail & -tail
+            self.stack.append([mask, tail ^ bit])
+            child = mask | bit
+            self.steps += 1
+            block = self.require(child)
+            if block is None:
+                self.stack.append([child, tail ^ bit])
+            elif block in self.gaps or block in self.parked:
+                self.suspended.append([child, tail ^ bit, block])
+
+    def report(self):
+        groups = tuple(self._partition())
+        lower = self.best.bit_count()
+        rigorous = working = lower
+        hits = Counter()
+        for jobs in (self.stack, self.suspended):
+            for mask, rest, *block in jobs:
+                tail = self.candidates(mask, rest)
+                if tail is None:
+                    continue
+                upper = self._bound(mask, tail, groups)
+                rigorous = max(rigorous, upper)
+                if upper <= lower:
+                    continue
+                if self.parked:
+                    tail = self.candidates(mask, tail, working=True)
+                    if tail is None:
+                        continue
+                    upper = self._bound(mask, tail, groups)
+                working = max(working, upper)
+                if block and upper > lower:
+                    hits[block[0]] += 1
+        # Count a pair containing a forbidden singleton just once.
+        pairs = Counter()
+        for a, b in combinations(self.bit.values(), 2):
+            m = a | b
+            if a in self.cuts or b in self.cuts or m in self.cuts:
+                pairs["excluded"] += 1
+            elif m in self.valid:
+                pairs["validated"] += 1
+            elif a in self.parked or b in self.parked or m in self.parked:
+                pairs["deferred"] += 1
+            elif a in self.gaps or b in self.gaps or m in self.gaps:
+                pairs["gaps"] += 1
+            else:
+                pairs["untried"] += 1
+        return {
+            "properties": len(self.props), "steps": self.steps, "lower": lower,
+            "axes": self.names(self.best), "certificate": self.valid[self.best],
+            "rigorous_upper": rigorous, "working_upper": working,
+            "propagated_triples": sum((yes | no).bit_count() for _, _, yes, no in self.implications),
+            "untried_prefixes": len(self.stack), "learned": len(self.learned),
+            "pairs": dict(pairs),
+            "gaps": [{"axes": self.names(mask), "branches": count, **self.gaps[mask]}
+                     for mask, count in hits.most_common()],
+        }
+
+    def _key(self):
+        return sha256(repr((3, self.w.fingerprint(), self.sat.regimes, self.parked,
+                            self.limit, self.samples)).encode()).hexdigest()
+
+    def save(self, path):
+        """Atomic local checkpoint. The evidence and queues have the same input key."""
+        data = {k: getattr(self, k) for k in ("steps", "best", "stack", "suspended", "learned",
+                                             "valid", "gaps", "waiting", "cap", "bound_budget",
+                                             "thirds", "implications")}
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps({"inputs": self._key(), "order": self.props, **data}) + "\n")
+        tmp.replace(path)
+
+    def resume(self, path):
+        """Restart stale searches, so new evidence reopens previously suspended branches."""
+        state = json.loads(path.read_text())
+        if state["inputs"] != self._key():
+            return False
+        for k in ("steps", "best", "stack", "suspended", "cap", "bound_budget", "implications"):
+            setattr(self, k, state[k])
+        for k in ("learned", "valid", "gaps", "waiting", "thirds"):
+            setattr(self, k, {int(i): v for i, v in state[k].items()})
+        self.cuts.update(self.learned)
+        for cut in self.learned:
+            self._index(cut)
+        return True

@@ -65,6 +65,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Scott spaces of trees
+
+* `Spaces.SupportScottTree` defines labels and nested supports.
+  `Spaces.SupportScottCodes` proves compactness for finite observations, and
+  `Spaces.SupportScottTopology` proves coherence and failure of well-filteredness.
+  `Spaces.SupportScott` identifies the topology as the Scott topology of a dcpo
+  and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
+  and the Baire property independently.
+
 ### Compact tests and homeomorphism actions
 
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to
@@ -113,6 +122,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
   finite-sum count.
+  `Theorems/MarkedEuler` adjusts the Euler characteristic while preserving the
+  fixed point property for homeomorphisms on a distinguished component.
   For the homeomorphism group study, see the independent modules
   `Theorems/ClopenCompression` (compact-open inversion),
   `Theorems/CountableActions`, `Theorems/LocalActions` and `Theorems/LocalActionsSwaps`
@@ -1007,6 +1018,20 @@ and have a non-Menger square.
     disc topology. `DeletedDiscs.lean` (discs with part of a horizontal diameter deleted),
     `DeletedDiameter.lean`, `DeletedRadius.lean`: the deleted diameter and deleted radius
     topologies. `HalfDisc.lean`: the half-disc topology. `RadialPlane.lean`: the radial plane.
+  - `RadialLayers.lean` embeds a zero-dimensional space in a countable-dimensional pseudoradial
+    extension and applies the construction to the Stone–Čech compactification of the naturals.
+    `OrdinalLayers.lean` uses ordinal intervals in the layers to obtain compact generation too.
+    `UpperChain/OrdinalLayers.lean` removes isolated points by placing a Scott chain above them.
+    `OrderedTags.lean` makes a space rigid with two discrete layers.
+    `UpperChain/Tagged.lean` uses this construction below the chain for the compact-open group.
+    `OrdinalTree/` separates the intervals by parent and uses clopen tests to obtain coherence.
+    `UpperChain/Forest.lean` puts this extension below a Scott chain.
+    `IncidenceTags.lean` uses finite incidences to preserve coherence while making the space rigid.
+    `UpperChain/TaggedForest.lean` combines this with the compact-open group construction.
+  - `SeparableExtension/` forces continuous real functions to be constant while preserving
+    singular homology and fundamental groups. `PseudoRay.lean` applies this to the Higman ray.
+  - `DyadicTelescope/` embeds the telescope of a degree-two map on the five-sphere in
+    Euclidean space. Compact supports detect the strict growth of integral homology.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,

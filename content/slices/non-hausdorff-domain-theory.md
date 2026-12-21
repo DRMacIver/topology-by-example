@@ -58,7 +58,7 @@ combinations.
 
 ## Examples in ZFC
 
-In ZFC, 1,486 of the 1,506 candidate combinations are realised by the examples listed below,
+In ZFC, 1,494 of the 1,506 candidate combinations are realised by the examples listed below,
 including individual $T_0$ spaces and constructions using [disjoint sums](../operators/sum.md),
 [open extensions](../operators/open-extension.md),
 [closed extensions](../operators/closed-extension.md), [products](../operators/product.md),
@@ -87,28 +87,37 @@ Both the [original space](../spaces/lift-hull/baire.md) and its
 [cofinite layer](../operators/cofinite-layer.md) gives Baire examples
 with the same compactness properties.
 
-The 20 remaining combinations all require the Scott topology of a
+In the [Scott space of trees with nested supports](../spaces/support-scott/index.md),
+a sequence of maximal points converges to every point. Its tails are
+[compact and saturated but have empty intersection](../spaces/support-scott/well-filtered.md).
+This [coherent](../spaces/support-scott/coherent.md)
+[dcpo](../spaces/support-scott/d-space.md) has a
+[countable base](../spaces/support-scott/second-countable.md) and
+[fails the Baire property](../spaces/support-scott/baire.md).
+It cannot be core-compact, since for a dcpo with its Scott topology,
+coherence, first countability and core-compactness together
+[force sobriety](../theorems/first-countable-coherent-core-compact-scott-d-space-implies-sober.md),
+and [sober spaces are well-filtered](../theorems/sober-implies-well-filtered.md).
+
+This gives eight combinations. Take the [sum](../operators/sum.md) with
+a [countably infinite discrete space](../spaces/discrete-naturals/index.md)
+or an [uncountable discrete space](../spaces/discrete-reals/index.md).
+Both sums are noncompact, and only the first has a countable base.
+To obtain the Baire property, adjoin an isolated greatest point by the
+[closed extension](../operators/closed-extension.md). To obtain compactness,
+adjoin a least point by the [open extension](../operators/open-extension.md).
+
+The twelve remaining combinations all require the Scott topology of a
 directed complete partial order and failure of well-filteredness.
 
-- Eight require coherence and first countability but fail core-compactness.
 - Four require coherence and core-compactness but fail local compactness.
-- Eight require local compactness. Four of these require coherence and
-  four require first countability.
+- Four require local compactness and coherence but fail first countability.
+- Four require local compactness and first countability but fail coherence.
 
-For a dcpo with its Scott topology, coherence, first countability and
-core-compactness together [force sobriety](../theorems/first-countable-coherent-core-compact-scott-d-space-implies-sober.md).
-
-These questions are related even when no single example can answer two of them.
-Among the first eight combinations, an example with a countable base
-would also give one without a countable base. Take its
-[sum](../operators/sum.md) with an [uncountable discrete space](../spaces/discrete-reals/index.md)
-and, if compactness is required, adjoin a least point by the
-[open extension](../operators/open-extension.md).
-
-Among the other twelve, a non-Baire example would give a Baire example
+In each group a non-Baire example would give a Baire example
 with all other answers unchanged. In the
 [closed extension](../operators/closed-extension.md) the added point is
 open and dense, so the space is [Baire](../theorems/closed-extension-baire.md).
 The extension preserves the [Scott topology](../theorems/closed-extension-scott.md)
 of a dcpo and reflects [well-filteredness](../theorems/closed-extension-well-filtered.md).
-These twenty gaps in the classification may have answers in the literature.
+These twelve gaps in the classification may have answers in the literature.
