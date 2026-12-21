@@ -2,9 +2,10 @@
 
 The [30-cube](window30.json) and its [43 variants](#the-30-cube) reach
 the maximum for the indexed constructions. The current global interval
-over the 312 properties is **30 through 42**. The remaining gap on one
-31-coordinate projection is exactly one eighth of its assignments for
-the union described below.
+over the 312 properties is **30 through 42**. On the union of the 44
+coordinate sets the [joint count](#counting-on-the-union-of-the-44-coordinate-sets)
+gives at least **2,940,272,640** distinct profiles. On one 31-coordinate
+projection the constructions below miss one eighth of the assignments.
 
 Earlier 29-dimensional examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
@@ -69,8 +70,8 @@ certificates from the original claims independently of this cache.
    summand may supply several changes. Each unchanged coordinate must be
    neutral on every summand. A marked sum needs an admissible neutral marker
    and the changed signs distinguish its connected suppliers from the marker.
-   The compact-open group coordinate uses the same clopen restrictions as
-   the replay checker.
+   Use the same restrictions on clopen subsets for the group coordinates
+   as in the replay checker.
 5. Try the constant patterns, one-bit changes, complements and a reproducible
    random sample. Enumerate the remaining patterns through `--limit` (default
    10). A successful sample in higher dimensions leaves a pending obligation.
@@ -223,6 +224,9 @@ extension bring it to 41,212. The incidence star and its interval product
 bring it to 41,291. With the window cone there are 41,337 and the two
 D-space faces below bring the count to 41,338. The product rule for
 $\aleph$-spaces and the scatteredness of the incidence chain give 41,339.
+Adding the four group coordinates under the finite clopen hypothesis
+brings the ordinary relaxation to 61,577 signatures on 232 columns.
+The maximum there is still 28 before adding the marker.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -636,6 +640,30 @@ $2^{28}=268{,}435{,}456$ outside the union. A full cube on exactly these
 coordinates would solve [TBE-OP-11337](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean#L596).
 This observation gives no obstruction to other choices of 31 properties.
 
+### Counting on the union of the 44 coordinate sets
+
+The union has 37 coordinates, including the two independent switches.
+Use the closed square as a neutral marker on the other 35 coordinates.
+The [list of 57 further inputs](covers/window37.json) lets us count
+distinct outputs even when several sums give the same assignment.
+
+For each input let $S$ be the coordinates with a known change and $R$
+all coordinates on which neutrality has not been proved. Thus
+$S\subseteq R$. To realise a set $D$ of changes, we can use this input
+if $R\subseteq D$. For every $i\in D$ require some such input with
+$i\in S$. Choose one for each $i$. Together these summands supply every
+change in $D$ and preserve all signs outside it. In particular an unknown
+sign is harmless only if another summand supplies the required change.
+
+The [replay test](../../tests/test_full_cubes.py) checks the marker,
+admissibility of all inputs, and neutrality of the Euler corrections.
+For each input the counting formula makes an auxiliary variable
+equivalent to $R\subseteq D$. These variables are determined by $D$,
+so the count does not multiply by the number of choices of witnesses.
+There are 735,068,160 sets $D$. The two switches give four profiles
+for each, or 2,940,272,640 in total. This exceeds $2^{31}$ while
+leaving the question of a full 31-cube open.
+
 ### Starting without a preferred set of coordinates
 
 The search can rediscover dimension 30 with the entire vocabulary in
@@ -808,6 +836,43 @@ choices. The test below replays both sizes for each choice.
 
 ~~~sh
 uv run pytest -n 0 tests/test_full_cubes.py -k incidence_faces
+~~~
+
+### Orbits and sizes of homeomorphism groups
+
+The two most frequent missing faces after the small-cover result were
+triples with the $\aleph$-space property and finitely many homeomorphism
+orbits. The third coordinate was $\alpha_1$ or $\alpha_{1.5}$.
+The missing assignment required an $\aleph$-space with infinitely many
+orbits failing the indicated diagonal property.
+
+Use a disjoint sum of spaces with finitely many clopen subsets each.
+This hypothesis is closed under finite sums. On these inputs the
+[orbit law](../../lean/TopologyByExample/Theorems/ProjectionGroups.lean)
+and the [three group laws](../../lean/TopologyByExample/Theorems/ProjectionGroupSizes.lean)
+are conjunctions. They test finitely many orbits, finiteness of the
+homeomorphism group, countability of the group and whether every element
+has finite order. Abelian groups still need the separate test that
+controls permutations of summands. The repeated product used for the
+compact-open law is ineligible here.
+
+For the two triples, start with the circle. The upper-set space of a
+rational affine group changes the
+$\aleph$-space sign, the countable bouquet of circles changes the
+diagonal sign, and the Cayley network for the Boolean sequence group changes the
+orbit sign. Testing the new sums against the 10,000-step checkpoint
+from 47e88bf3f fills 40 previously missing faces on which 301 branches
+were waiting. This count refers to the first outstanding obligation of
+each branch. Further extensions can have additional gaps.
+
+With a different choice of summands each triple grows to a
+[12-cube](orbits12.json). The countable star changes the diagonal
+property, and the same construction works for $\alpha_2,\alpha_3$
+and $\alpha_4$. The test replays all five choices, including the
+independent homeomorphism fixed point coordinate.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k finite_clopen_orbit
 ~~~
 
 ## Following the missing faces
