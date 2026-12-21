@@ -34,6 +34,9 @@ instance : Nonempty Space := ⟨.old base⟩
 /-- Distinct points are distinguished by open sets. -/
 theorem t0 : T0Space Space := SeparableExtension.t0 base false
 
+/-- The original points form a Hausdorff subspace and the added points are isolated. -/
+theorem quasiSober : QuasiSober Space := SeparableExtension.quasiSober base false
+
 /-- Each new point is isolated. -/
 theorem isolated : HasIsolatedPoint Space :=
   ⟨⟨.extra 0, SeparableExtension.open_extra 0⟩⟩

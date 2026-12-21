@@ -1026,6 +1026,7 @@ public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
 public import TopologyByExample.Spaces.FixedPointLoops
 public import TopologyByExample.Spaces.FixedFreeGroup
 public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.ForkGroup
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
@@ -2033,6 +2034,10 @@ public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SharedContraction
+public import TopologyByExample.Spaces.SharedFort
+public import TopologyByExample.Spaces.SharedInterval
+public import TopologyByExample.Spaces.SharedSize
 public import TopologyByExample.Spaces.SharedUltrafilter
 public import TopologyByExample.Spaces.SharedUnbounded
 public import TopologyByExample.Spaces.SheetQuotient

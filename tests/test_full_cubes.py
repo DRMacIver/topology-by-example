@@ -331,6 +331,33 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
+def test_shared_intervals_and_telescope(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    faces = [
+        ("fork26", 26, {"cardinality-at-most-2-to-c", "coherent", COMPACT_OPEN, "semiregular"}),
+        ("private27", 27, {"alpha-1", "baire", "has-isolated-point", "k2-space", "quasi-sober",
+                           "semiregular"}),
+        ("shared20", 20, {"density-at-most-c", "k2-space", "locally-connected", "radial",
+                          "semilocally-contractible", "semiregular"}),
+        ("shared23", 23, {"cardinality-at-most-2-to-c", "countable-pi-character",
+                          "density-at-most-c", "semiregular", "t0"}),
+        ("shared-beta23", 23, {"contains-beta-nat", "countable-pi-character", "locally-connected",
+                               "semiregular"}),
+    ]
+    proofs = [json.loads((directory / f"{name}.json").read_text()) for name, _, _ in faces]
+    telescope = json.loads((directory / "telescope14.json").read_text())
+    for q in ("quasi-sober", "well-filtered"):
+        changes = telescope["changes"].copy()
+        changes[q] = changes.pop("quasi-sober")
+        proofs.append(dict(telescope, changes=changes))
+        faces.append(("telescope14", 14, {q, "finitely-generated-homology", "pseudocompact",
+                                          "trivial-first-homology", "weakly-locally-simply-connected"}))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for axes, (name, size, face) in zip(replay_many(engine, proofs), faces, strict=True):
+            assert len(axes) == size and face | {HFPP, EULER} <= axes.keys(), name
+
+
+@pytest.mark.integration
 def test_rigid_retractions_and_local_contractions(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:

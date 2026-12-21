@@ -29,6 +29,16 @@ open Point
 
 variable {X : Type} [TopologicalSpace X] (o : X)
 
+private def patch (fine : Bool) (U : Set X) : Set (Point o fine) :=
+  {p | match p with
+    | old a => a ∈ U
+    | extra _ => True}
+
+private theorem open_patch (fine : Bool) {U : Set X} (h : IsOpen U) :
+    IsOpen (patch o fine U) := by
+  refine ⟨h, fun _ _ ↦ trivial, fun _ _ _ ↦ ?_⟩
+  exact countable_empty.mono fun _ h ↦ h trivial
+
 /-- Adjoining all extra points extends each original open set. -/
 theorem t0 [T0Space X] (fine : Bool) : T0Space (Point o fine) := by
   refine (t0Space_iff_inseparable _).mpr fun x y h ↦ ?_
@@ -43,13 +53,37 @@ theorem t0 [T0Space X] (fine : Bool) : T0Space (Point o fine) := by
       apply congrArg old
       apply (t0Space_iff_inseparable X).mp inferInstance
       refine inseparable_iff_forall_isOpen.mpr fun U hu ↦ ?_
-      let V : Set (Point o fine) := {p | match p with
-        | old a => a ∈ U
-        | extra _ => True}
-      have hv : IsOpen V := by
-        refine ⟨hu, fun _ _ ↦ trivial, fun _ _ _ ↦ ?_⟩
-        exact countable_empty.mono fun _ h ↦ h trivial
-      exact eq V hv
+      exact eq _ (open_patch o fine hu)
+
+/-- An irreducible closed set meeting the added points has an isolated generic
+point. Otherwise irreducibility is tested in the Hausdorff subspace. -/
+theorem quasiSober [T2Space X] (fine : Bool) : QuasiSober (Point o fine) := by
+  constructor
+  intro F hi hc
+  by_cases h : ∃ r, extra r ∈ F
+  · obtain ⟨r, hr⟩ := h
+    refine ⟨extra r, (isGenericPoint_iff_forall_closed hc hr).mpr ?_⟩
+    intro T ht he z hz
+    by_contra hn
+    obtain ⟨w, _, hw, hw'⟩ := hi.2 _ _ (open_extra r) ht.isOpen_compl
+      ⟨_, hr, rfl⟩ ⟨_, hz, hn⟩
+    exact hw' ((show w = extra r from hw).symm ▸ he)
+  have sub (z : Point o fine) (hz : z ∈ F) : ∃ x, old x = z := by
+    cases z with
+    | old x => exact ⟨x, rfl⟩
+    | extra r => exact (h ⟨r, hz⟩).elim
+  obtain ⟨z, hz⟩ := hi.nonempty
+  obtain ⟨x, rfl⟩ := sub z hz
+  refine ⟨old x, (isGenericPoint_iff_forall_closed hc hz).mpr ?_⟩
+  intro T _ hx y hy
+  obtain ⟨b, rfl⟩ := sub y hy
+  by_cases e : x = b
+  · exact e ▸ hx
+  obtain ⟨A, B, ha, hb, hxa, hbb, hd⟩ := t2_separation e
+  obtain ⟨w, hw, wa, wb⟩ := hi.2 _ _ (open_patch o fine ha) (open_patch o fine hb)
+    ⟨_, hz, hxa⟩ ⟨_, hy, hbb⟩
+  obtain ⟨a, rfl⟩ := sub w hw
+  exact (disjoint_left.mp hd (show a ∈ A from wa) wb).elim
 
 /-- Simple connectivity passes to the strongly connected extension. -/
 theorem simplyConnected (h : SimplyConnectedSpace X) : SimplyConnectedSpace (Point o false) := by
