@@ -331,6 +331,71 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
+def test_interval_refinements_and_maxima(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    joint = json.loads((directory / "covers/intervals43.json").read_text())
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        axes = joint["axes"]
+        laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
+        assert len(laws) == len(axes) == 41 and set(axes) == laws.keys()
+        assert all(real_content.properties[p].lean_invariant for p in axes)
+        names = [joint["marker"], *joint["suppliers"]]
+        rows, labels = matrix(engine, laws, marked=True, expanded=True, euler=True,
+                              sources=additional_suppliers(engine, names))
+        assert list(labels) == names
+        assert rows[0] == "0" * len(axes) + "1"
+        pool = Pool(tuple(laws), rows, marked=True)
+        maxima, _ = pool.maxima(restarts=2, swaps=4)
+        proofs = [dict(pool.build(ps).certificate(labels, marked=True), euler=True) for ps in maxima]
+        verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
+        assert len(verified) == len(maxima) == 236
+        assert all(len(ps) == 30 for ps in verified)
+        assert sum("semiregular" in ps for ps in verified) == 100
+        assert set.union(set(), *verified) == set(axes) | {HFPP, EULER}
+
+        # Count every fine output and one witness for each coarse
+        # assignment not already represented by a fine output.
+        extra = {"cardinality-at-most-c", "cardinality-less-than-2-to-c"}
+        keep = [i for i, p in enumerate(laws) if p not in extra]
+        fine = {row[:-1] for row in rows}
+        coarse = {"".join(row[i] for i in keep) for row in fine}
+        coarse_count = 4 * count_cnf(coarse, 0)
+        fine_count = 4 * count_cnf(fine, 0)
+        overlap = 4 * count_cnf(fine, 0, project=keep)
+        assert (coarse_count, fine_count, overlap) == (8_894_637_056, 8_731_472_896, 7_956_526_080)
+        assert coarse_count + fine_count - overlap == 9_669_583_872
+
+
+@pytest.mark.integration
+def test_descending_and_fortissimo_intervals(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    proof = json.loads((directory / "intervals30.json").read_text())
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        axes = replay(engine, proof)
+        assert len(axes) == 30
+        assert {COMPACT_OPEN, EULER, HFPP, "has-isolated-point", "radial", "baire", "semiregular",
+                "finite-dimensional", "t0", "countably-metacompact", "k2-space",
+                "quasi-sober"} <= axes.keys()
+        assert proof["changes"]["countably-metacompact"] == "descending-intervals"
+        assert proof["changes"]["k2-space"] == "open-extension(shared-fortissimo-interval)"
+        assert proof["changes"]["quasi-sober"] == (
+            "product(private-extension(nat-upper-alexandrov),unit-interval)"
+        )
+        # On adjoining the cardinal bound, several summands can still
+        # cover the new negative sign in combination with other changes.
+        extra = "cardinality-at-most-2-to-c"
+        near = [*proof["changes"], extra]
+        joint = json.loads((directory / "covers/intervals43.json").read_text())
+        names = [joint["marker"], *joint["suppliers"]]
+        laws = correction_laws(engine, sum_laws(engine, near) | {COMPACT_OPEN: True})
+        assert set(laws) == set(near)
+        rows, _ = matrix(engine, laws, marked=True, expanded=True, euler=True,
+                         sources=additional_suppliers(engine, names))
+        assert rows[0] == "0" * 29 + "1"
+        assert 4 * count_cnf({row[:-1] for row in rows}, 0) == 2_034_499_584
+
+
+@pytest.mark.integration
 def test_connected_sheets_and_telescope_covers(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     sheets = {"alpha-4", "baire", COMPACT_OPEN, "countable-dimensional", "countable-pi-character",
