@@ -1069,6 +1069,8 @@ class Content:
         from, qualifies)."""
         for name in ("_rows", "_combine_cache", "_induced", "_char_by_space"):
             self.__dict__[name] = getattr(other, name)
+        if self.root == other.root and other._symlink_free_root is not None:
+            self._symlink_free_root = other._symlink_free_root
 
     def scratch_copy(self) -> Content:
         """An independent copy of the recorded content, with empty memo caches.
@@ -5009,9 +5011,8 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]],
     levels: list[list[int]] = []  # per depth: the indices of its nodes in ``order``
     zfc_leaves: list[str] = []
     zfc_leaves_seen: set[str] = set()
-    ax_leaves: dict[str, list[str]] = {}
-    other_leaves: list[tuple[str, tuple[str, ...]]] = []
-    other_leaves_seen: set[tuple[str, tuple[str, ...]]] = set()
+    ax_leaves: dict[tuple[str, ...], list[str]] = {}
+    ax_leaves_seen: set[tuple[str, tuple[str, ...]]] = set()
     known_spaces = c.spaces
 
     def visit(e: Expr, axioms: tuple[str, ...]) -> tuple[int, tuple | None]:
@@ -5022,13 +5023,12 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]],
                         zfc_leaves_seen.add(e)
                         if (e, (), True) not in rows:
                             zfc_leaves.append(e)
-                elif len(axioms) == 1:
-                    ax_leaves.setdefault(axioms[0], []).append(e)
                 else:
                     lk = (e, axioms)
-                    if lk not in other_leaves_seen:
-                        other_leaves_seen.add(lk)
-                        other_leaves.append(lk)
+                    if lk not in ax_leaves_seen:
+                        ax_leaves_seen.add(lk)
+                        if (e, axioms, True) not in rows:
+                            ax_leaves.setdefault(axioms, []).append(e)
             return 0, None
         key = _evaluation_key(c, e, axioms, memo)
         axioms = key[1]
@@ -5053,16 +5053,64 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]],
             continue
     if zfc_leaves:
         prefetch_space_rows(c, zfc_leaves)
-    if ax_leaves:
-        prefetch_axiom_rows(c, ax_leaves)
-    for sid, ax in other_leaves:
-        try:
-            space_row(c, sid, ax)
-        except Exception:  # noqa: BLE001
-            continue
-    done: dict[tuple, Row] = {}
     if threads is None:
         threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    if ax_leaves:
+        single_ax: dict[str, list[str]] = {}
+        multi_ax: list[tuple[tuple[str, ...], list[str]]] = []
+        for ax, sids in ax_leaves.items():
+            if len(ax) == 1:
+                single_ax[ax[0]] = sids
+            else:
+                multi_ax.append((ax, sids))
+        if single_ax:
+            prefetch_axiom_rows(c, single_ax)
+        for ax, sids in multi_ax:
+            # Batch multi-axiom closed leaf closures level-by-level via _derive_deferred.
+            ldepth: dict[str, int] = {}
+            for start in sids:
+                if start in ldepth or start not in known_spaces:
+                    continue
+                stack = [(start, iter(known_spaces[start].args))]
+                ldepth[start] = -1
+                while stack:
+                    sid_, sargs = stack[-1]
+                    for a in sargs:
+                        if a in known_spaces and a not in ldepth:
+                            ldepth[a] = -1
+                            stack.append((a, iter(known_spaces[a].args)))
+                            break
+                    else:
+                        stack.pop()
+                        below = [ldepth[a] for a in known_spaces[sid_].args if a in known_spaces]
+                        ldepth[sid_] = -2 if any(d < 0 for d in below) else 1 + max(below, default=-1)
+            llevels: list[list[str]] = []
+            for sid_, d in ldepth.items():
+                if d >= 0:
+                    while len(llevels) <= d:
+                        llevels.append([])
+                    llevels[d].append(sid_)
+            for llevel in llevels:
+                ljobs = []
+                for sid_ in llevel:
+                    try:
+                        full_ax = tuple(sorted(axiom_closure(c, set(ax) | space_requirements(c, sid_))))
+                        lkey = (sid_, full_ax, True)
+                        if lkey in rows or any("~" + a in full_ax for a in full_ax if not a.startswith("~")):
+                            continue
+                        sp = known_spaces[sid_]
+                        largs = [space_row(c, a, full_ax) for a in sp.args if a in known_spaces]
+                        out = _combine(sid_, _asserted_facts(sp, full_ax, c), largs, sp.operator, c, full_ax, True, defer=True)
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if type(out) is tuple:
+                        ljobs.append((lkey, out))
+                    else:
+                        rows[lkey] = out
+                for (lkey, _), lrow in zip(ljobs, _derive_deferred([job for _, job in ljobs], threads)):
+                    if lrow is not None:
+                        rows[lkey] = lrow
+    done: dict[tuple, Row] = {}
     for level in levels:
         jobs = []
         for i in level:
@@ -6234,7 +6282,7 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     plain = plain_cache.get(sid)
     if plain is None:
         plain = plain_cache[sid] = _COPY_SUFFIX_RE.sub("", sid)
-    base_native = base.__dict__.get("_native") if "derivations" not in base.__dict__ else None
+    base_native = base.__dict__.get("_native")
     if base_native is not None and implications:
         _, base_res, prop_index, _ = base_native
         idx_key = (lit, id(prop_index))

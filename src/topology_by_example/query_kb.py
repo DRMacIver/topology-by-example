@@ -607,9 +607,20 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
       ``∀ (X : Type) [TopologicalSpace X] ..., H1 → ... → (C1 ∨ C2)``
     * ``"cell"``, negated, the property's head, the space's type: ``[¬] PropHead SpaceType``
     """
-    def atom(raw: str, var_re: re.Pattern[str]) -> _Atom:
-        sx = var_re.sub("X", raw.strip("() "))
+    var_res: dict[str, re.Pattern[str]] = {}
+
+    def atom(raw: str, var_re: re.Pattern[str] | None) -> _Atom:
+        s = raw.strip("() ")
+        sx = s if var_re is None else var_re.sub("X", s)
         return sx, sx[1:].strip("() ") if sx.startswith("¬") else None
+
+    def get_var_re(var: str) -> re.Pattern[str] | None:
+        if var == "X":
+            return None
+        pat = var_res.get(var)
+        if pat is None:
+            pat = var_res[var] = re.compile(rf"\b{re.escape(var)}\b")
+        return pat
 
     shapes: list[tuple] = []
     for qid, meta in sorted(meta_by_id.items()):
@@ -621,7 +632,7 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
         if m_ex:
             var, rest = m_ex.group(1), m_ex.group(2)
             if not any(tok in rest for tok in ("∀", "∃", "∨", "→")):
-                var_re = re.compile(rf"\b{re.escape(var)}\b")
+                var_re = get_var_re(var)
                 shapes.append((qid, meta, "exists", [atom(part, var_re) for part in rest.split("∧")]))
             continue
         m_all = _FORALL_SHAPE_RE.match(b)
@@ -631,7 +642,7 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
                 arrows = [seg.strip() for seg in rest.split("→")]
                 # (a disjunction among the hypotheses is not read)
                 if len(arrows) >= 2 and not any("∨" in seg for seg in arrows[:-1]):
-                    var_re = re.compile(rf"\b{re.escape(var)}\b")
+                    var_re = get_var_re(var)
                     hyps = [atom(ib, var_re) for ib in _INSTANCE_BINDER_RE.findall(inst_binders)]
                     hyps += [atom(sub, var_re) for seg in arrows[:-1] for sub in seg.split("∧")]
                     shapes.append((qid, meta, "forall", hyps,
@@ -974,7 +985,30 @@ def _make_mod_resolver():
         index = native_index(LEAN_DIR)
         if index is None:
             decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
-            pair = (_python_mod_resolver(decl_to_mods, space_ext), decl_to_mods)
+            py_resolve = _python_mod_resolver(decl_to_mods, space_ext)
+            plain_memo: dict[str, list[str]] = {}
+            extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+            fast_plain.append(plain_memo)
+
+            def _resolve_py(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+                if extra and not any(extra):
+                    extra = ()
+                if not extra:
+                    hit = plain_memo.get(text)
+                    if hit is not None:
+                        return hit
+                    found = py_resolve(text, ())
+                    plain_memo[text] = found
+                    return found
+                key = (text, extra)
+                hit = extra_memo.get(key)
+                if hit is not None:
+                    return hit
+                found = py_resolve(text, extra)
+                extra_memo[key] = found
+                return found
+
+            pair = (_resolve_py, decl_to_mods)
         else:
             reference: list[Any] = []
             native = index.resolve

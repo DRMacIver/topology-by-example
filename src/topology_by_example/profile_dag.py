@@ -718,11 +718,16 @@ class OperatorEngine:
         self.close()
 
     def _compile_all(self, only: set[str] | None) -> None:
-        by_op: dict[str, list[Theorem]] = defaultdict(list)
-        for t in self.content.theorems.values():
-            if t.kind == "transfer" and t.status == "lean" and not t.axioms and t.operator:
-                by_op[t.operator].append(t)
+        c = self.content
+        op_cache_key = (id(c), len(c.theorems), len(c.properties), len(c.operators))
+        theory_dict = self.theory.__dict__
+        cached_bucket = theory_dict.get("_compiled_ops_cache")
+        if cached_bucket is None or cached_bucket[0] != op_cache_key or cached_bucket[1] is not c:
+            cached_bucket = (op_cache_key, c, {})
+            theory_dict["_compiled_ops_cache"] = cached_bucket
+        op_cache: dict[str, CompiledOperator | None] = cached_bucket[2]
 
+        by_op: dict[str, list[Theorem]] | None = None
         n = self.theory.nvars
         # the theory about each argument and the result, shared by the operators of an arity:
         # arity -> (its clauses, the same in order)
@@ -776,11 +781,25 @@ class OperatorEngine:
         for op_id, op in sorted(self.content.operators.items()):
             if only is not None and op_id not in only:
                 continue
+            if op_id in op_cache:
+                cached_op = op_cache[op_id]
+                if cached_op is not None:
+                    self.operators[op_id] = cached_op
+                    if cached_op.arity not in self._theory_copies:
+                        self._theory_copies[cached_op.arity] = theory_at(cached_op.arity)[1]
+                continue
+            if by_op is None:
+                by_op = defaultdict(list)
+                for t in self.content.theorems.values():
+                    if t.kind == "transfer" and t.status == "lean" and not t.axioms and t.operator:
+                        by_op[t.operator].append(t)
             theorems = by_op.get(op_id, [])
             if not theorems:
+                op_cache[op_id] = None
                 continue
             arity = op.arity
             if arity not in (1, 2):
+                op_cache[op_id] = None
                 continue
             arg1_off = 0
             arg2_off = n if arity == 2 else None
@@ -877,7 +896,7 @@ class OperatorEngine:
                                 clauses.add(cl)
 
             if used:
-                self.operators[op_id] = CompiledOperator(
+                compiled_op = CompiledOperator(
                     operator_id=op_id,
                     arity=arity,
                     n_props=n,
@@ -889,9 +908,13 @@ class OperatorEngine:
                     result_offset=res_off,
                     theorem_count=used,
                 )
+                self.operators[op_id] = compiled_op
+                op_cache[op_id] = compiled_op
+            else:
+                op_cache[op_id] = None
 
     def _theory_solver(self, arity: int) -> Any:
-        solvers = self.__dict__.setdefault("_theory_solvers", {})
+        solvers = self.theory.__dict__.setdefault("_theory_solvers", {})
         s = solvers.get(arity)
         if s is None:
             s = solvers[arity] = _NATIVE_SAT([list(cl) for cl in self._theory_copies[arity]])

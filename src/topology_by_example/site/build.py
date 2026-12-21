@@ -1274,8 +1274,11 @@ class Site:
                         ex.rows_open.append((sid, v.row))
                     if isinstance(res, Open):
                         ex.rows_explained.append((sid, v.row, res.problem))
-            # The rows of this study's examples are not wanted again until its pages render,
-            # which derives the few it shows.
+            # If recipes were not prefetched in one shared batch across studies, trim after each study.
+            if shared_sparse_checked is None:
+                for content in (full, self.pub, c):
+                    content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+        if shared_sparse_checked is not None:
             for content in (full, self.pub, c):
                 content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
 
@@ -1470,7 +1473,7 @@ class Site:
                 _bodies = list(self._bodies(c))
                 _texts = [text for text, _ in _bodies]
                 _paths = [str(path) for _, path in _bodies]
-                _sf = getattr(c, "_symlink_free_root", None)
+                _sf = getattr(c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
                 _symlink_free = _sf is not None and str(_sf) == _links_root
                 _links_box: list[Any] = []
                 _links_err: list[BaseException] = []
@@ -2229,7 +2232,7 @@ class Site:
                                            min(LINK_THREADS, os.process_cpu_count() or 1))
             else:
                 bodies = list(self._bodies(self.c))
-                _sf = getattr(self.c, "_symlink_free_root", None)
+                _sf = getattr(self.c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
                 symlink_free = _sf is not None and str(_sf) == root
                 found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
                                        min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free)
@@ -2271,7 +2274,7 @@ class Site:
                 mode, found = box[0]
             else:
                 bodies = list(self._bodies(self.c))
-                _sf = getattr(self.c, "_symlink_free_root", None)
+                _sf = getattr(self.c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
                 symlink_free = _sf is not None and str(_sf) == root
                 mode = "keys"
                 found = _CONTENT_CITATION_KEYS(
