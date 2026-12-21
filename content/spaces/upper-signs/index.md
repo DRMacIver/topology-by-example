@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.UpperSigns.nonempty}
 lean:
   type: TopologyByExample.UpperSigns.Space
-  module: TopologyByExample.Spaces.UpperSigns
+  module: TopologyByExample.Spaces.UpperSignsMore
 forms:
   subject: the space of partial signs with the upper topology
 ---
