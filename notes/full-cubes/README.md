@@ -7,6 +7,11 @@ The [first](euler29.json) includes pseudoradiality and $\alpha_3$,
 the [second](euler-forest29.json) includes pseudoradiality and containing
 a copy of $\beta\mathbb N$, and the [third](euler-grown29.json) includes
 $\alpha_3$ and containing that copy. All retain semilocal contractibility.
+A [fourth](extent29.json) keeps countable extent true, and a
+[fifth](star29.json) varies it independently. On the combined 31 coordinates
+of the last two together with containing a copy of $\beta\mathbb N$,
+the [joint count](growth.md#counting-on-31-coordinates) gives
+**1,501,560,832** distinct assignments.
 Dimension 29 is optimal for the indexed constructions. The global upper
 bound is 42. See [bottom-up growth](growth.md) for both calculations.
 

@@ -21,7 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=Path, help="verify a certificate without search")
     parser.add_argument("--cover", nargs="+", metavar="RECIPE",
-                        help="use extra summands to cover the opposite face of one preserved axis")
+                        help="use extra summands to cover faces on preserved axes")
     parser.add_argument("--save", type=Path, help="save a verified construction certificate")
     parser.add_argument("--expanded", action="store_true", help="include short compositions")
     parser.add_argument("--supplier", action="append", default=[], help="also replay this summand")
