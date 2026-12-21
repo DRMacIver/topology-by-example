@@ -1,0 +1,20 @@
+{
+  "base": "alexandroff-duplicate-cantor",
+  "changes": {
+    "coherent": "rooted-fork",
+    "connected-quasicomponents": "compact-clopen-transversal",
+    "contains-beta-nat": "beta-nat-identified-pair",
+    "countable-dimensional": "arcless-pol-compactum",
+    "countably-metacompact": "marked-balogh",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "meta-lindelof": "bing-example-g",
+    "quasi-sober": "binary-prefix",
+    "semiregular": "countable-sum-sierpinski",
+    "t-d": "open-extension(alexandroff-duplicate-indiscrete-reals)",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "van-douwen-d-space": "oscillating-supports",
+    "weakly-infinite-dimensional": "aronszajn-window-cone"
+  }
+}

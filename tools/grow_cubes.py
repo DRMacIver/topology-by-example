@@ -85,6 +85,8 @@ def main():
     parser.add_argument("--seed", type=Path, action="append", default=[], help="extra cube to replay")
     parser.add_argument("--no-seeds", action="store_true",
                         help="start from the empty cube without replaying existing certificates")
+    parser.add_argument("--greedy", type=int, default=0, metavar="RESTARTS",
+                        help="run constructive walks in each pool before branching")
     parser.add_argument("--supplier", action="append", default=[], help="extra nonempty recipe")
     parser.add_argument("--defer", type=Path, help="JSON list of signed rows with reasons")
     parser.add_argument("--state", type=Path, help="resume and save a local checkpoint")
@@ -94,6 +96,8 @@ def main():
     args = parser.parse_args()
     if args.no_seeds and (args.seed or args.sum_bounds):
         parser.error("--no-seeds cannot be combined with --seed or --sum-bounds")
+    if args.greedy < 0 or (args.greedy and args.sum_bounds):
+        parser.error("--greedy needs a positive budget and a growth search")
     if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
         parser.error("--bound-rows requires --triple-bound and a nonnegative count")
     c = load_content(study_manifests=False)
@@ -130,6 +134,8 @@ def main():
         resumed = bool(args.state and args.state.exists() and search.resume(args.state))
         if not resumed:
             search.pairs()
+        if args.greedy:
+            search.greedy(args.greedy)
         if args.triple_bound is not None:
             search.strengthen(args.triple_bound, rows=args.bound_rows)
         search.advance(args.steps)
