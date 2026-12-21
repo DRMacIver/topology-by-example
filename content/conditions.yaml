@@ -63,3 +63,11 @@
     plural: have a point whose open neighbourhoods are dense
     plural_negation: have no point whose open neighbourhoods are dense
   lean: TopologyByExample.HasInseparablePoint X
+- id: distinct-class-sizes
+  forms:
+    adjective: with pairwise distinct sizes of topological indistinguishability classes
+    predicate: has topological indistinguishability classes of pairwise distinct sizes
+    negation: has two topological indistinguishability classes of the same size
+    plural: have topological indistinguishability classes of pairwise distinct sizes
+    plural_negation: have two topological indistinguishability classes of the same size
+  lean: TopologyByExample.ClassSize.Distinct (X)

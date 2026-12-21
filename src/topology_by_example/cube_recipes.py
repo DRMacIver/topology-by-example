@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from functools import cache, cached_property
 
-from .content import parse_expr, space_requirements, space_row
+from .content import established_conditions, parse_expr, space_requirements, space_row
 from .finite_sums import (
     EMPTY, EULER, FG, GROUP_SIZES, GROUPS, HFPP, _finite_clopens, _moves_clopens, forced_rows,
     sum_laws,
 )
+from .profile_dag import SIDE_CONDITION_LITERAL
 from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
 from .recipe_validation import validate_unconditional_recipe
 from .reuse_evidence import named_facts
@@ -29,7 +30,7 @@ GROUP_AXES = {
 
 def _marker(row, *, euler=False):
     return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
-                and (not euler or row.get("rationally-acyclic")))
+                and (not euler or _finite_rational(row)))
 
 
 def _finite_rational(row):
@@ -39,10 +40,11 @@ def _finite_rational(row):
 def _correction_row(engine):
     # The corrections in MarkedEuler are iterated suspensions of finite sets.
     # Finiteness of the orbit set follows at every suspension, independently
-    # of the other CW hypotheses (ProjectionNegative).
+    # of the other CW hypotheses (ProjectionNegative). All three Euler
+    # characteristics avoid 0, 1 and the marker's own characteristic.
     hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
                   "torsion-free-homology": True, "subsingleton": False,
-                  "finitely-many-orbits": True}
+                  "finitely-many-orbits": True, EULER: False, "rationally-acyclic": False}
     return next(forced_rows(engine.theory, [hypotheses]))
 
 
@@ -129,6 +131,41 @@ def _operator(engine, name):
         raise ValueError(f"no verified transfer for {name}")
 
 
+def _conditional_result(engine, op, args, operands, row):
+    """Apply extra transfers guarded by verified conditions on named inputs.
+
+    The operator SAT instance only sees the property bits. For example the
+    sizes of the inseparability classes are evidence about a specific space,
+    and must not be inferred for another input with the same profile.
+    """
+    rules = getattr(engine, "_cube_conditional", None)
+    if rules is None:
+        rules = engine._cube_conditional = {}
+    if op not in rules:
+        rules[op] = [t for t in engine.content.transfers(op) if t.status == "lean"
+                     and any(c not in SIDE_CONDITION_LITERAL for _, c in t.conditions)]
+    if not rules[op]:
+        return row
+    subjects = {f"arg{i}": established_conditions(engine.content, name)
+                for i, name in enumerate(args, 1) if isinstance(name, str)}
+    known = {f"arg{i}": r for i, r in enumerate(operands, 1)}
+    extra = {}
+    for rule in rules[op]:
+        if not all(subjects.get(role, {}).get(c) == "lean" for role, c in rule.conditions):
+            continue
+        for clause in rule.clauses:
+            outputs = [(p, v) for role, p, v in clause if role == "result"]
+            if len(outputs) == 1 and all(known[role].get(p) == (not v)
+                                         for role, p, v in clause if role != "result"):
+                supplement(extra, *outputs[0], rule.id)
+    if not extra:
+        return row
+    combined = row.copy()
+    for p, v in extra.items():
+        supplement(combined, p, v, op)
+    return next(forced_rows(engine.theory, [combined]))
+
+
 def _evaluate(engine, named, expr):
     if isinstance(expr, str):
         return named[expr], False, False
@@ -145,6 +182,7 @@ def _evaluate(engine, named, expr):
     row = engine.forced_result_literals(op, *operands, full_sat_backbone=True)
     if row is None:
         raise ValueError(f"inconsistent transfer for {expr}")
+    row = _conditional_result(engine, op, args, operands, row)
     moves = op == "product" and any(_moves_clopens(x) for x in operands)
     absorbs_double = (op == "product" and operands[0].get("discrete") is True
                       and operands[0].get("finite") is False)
@@ -456,7 +494,7 @@ def replay_euler_matrix(engine, certificate):
     rows, labels = matrix(engine, {p: laws[p] for p in axes}, marked=True, expanded=True,
                           euler=True, sources=additional_suppliers(engine, names))
     if not rows or labels[0] != names[0] or rows[0] != "0" * len(axes) + "1":
-        raise ValueError("expected a neutral rationally acyclic marker")
+        raise ValueError("expected a neutral marker with finite rational homology")
     return _compact({r[:-1] for r in rows}), len(rows)
 
 
