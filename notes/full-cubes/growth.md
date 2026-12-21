@@ -51,7 +51,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
             orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
             orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31 stage29 stage30 \
-            induced30 induced31; do
+            induced30 induced31 aspherical-h33; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
