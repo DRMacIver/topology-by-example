@@ -18,7 +18,7 @@ from random import Random
 from pysat.card import CardEnc
 from pysat.solvers import Solver
 
-from .finite_sums import HFPP
+from .finite_sums import EULER, HFPP
 from .full_cubes import Pool
 
 
@@ -38,10 +38,15 @@ class Sums:
     pool: Pool
     labels: tuple
     laws: dict
+    euler: bool = False
+
+    def __post_init__(self):
+        if self.euler and not self.pool.marked:
+            raise ValueError("Euler correction requires a marked pool")
 
     def cube(self, axes):
         """A simultaneous proof for all faces, including the empty one."""
-        props = [p for p in axes if p != HFPP or not self.pool.marked]
+        props = [p for p in axes if not (p == HFPP and self.pool.marked or p == EULER and self.euler)]
         if not props or any(p not in self.laws for p in props):
             return None
         cube = self.pool.root
@@ -49,14 +54,17 @@ class Sums:
             cube = self.pool.append(cube, p)
             if not all(cube.witnesses):
                 return None
-        return cube.certificate(self.labels, marked=self.pool.marked)
+        proof = cube.certificate(self.labels, marked=self.pool.marked)
+        if self.euler:
+            proof["euler"] = True
+        return proof
 
     def row(self, assignment):
         """Realise one sign pattern, allowing a supplier to change several bits."""
         eligible = self.pool.suppliers
         changes = []
         for p, value in assignment.items():
-            if p == HFPP and self.pool.marked:
+            if p == HFPP and self.pool.marked or p == EULER and self.euler:
                 continue
             if p not in self.laws:
                 return None
@@ -74,9 +82,12 @@ class Sums:
                     base &= self.pool.neutral[p]
             masks.insert(0, base)
         if all(masks):
-            return {"summands": [self.labels[_first(m)] for m in masks],
-                    "marked": self.pool.marked,
-                    "double": self.pool.marked and assignment.get(HFPP) is False}
+            proof = {"summands": [self.labels[_first(m)] for m in masks],
+                     "marked": self.pool.marked,
+                     "double": self.pool.marked and assignment.get(HFPP) is False}
+            if self.euler:
+                proof["euler_zero"] = assignment.get(EULER, True)
+            return proof
         return None
 
 
@@ -122,20 +133,37 @@ class Witnesses:
     def catalogue_bound(self):
         """Bound all mixtures of these row algorithms, ignoring the enumeration limit.
 
-        Outside the sum laws and HFPP, only direct rows or a whole seed work.
-        Inside, project away HFPP. Each singleton change has to be supplied
+        Outside the sum laws and independent switches, only direct rows or
+        a whole seed work. Project away HFPP. Each singleton change must be supplied
         by a direct row or one summand with all the other signs neutral.
         Drop all restrictions on the base, markers and mixing between pools.
+        For a cube containing Euler, restrict to the Euler-zero face. Only
+        direct witnesses with that sign and corrected sums can supply it.
         """
         bound = max((len(set(self.props).intersection(s)) for s in self.seeds.values()), default=0)
         direct = max(0, len(self.names).bit_length() - 1)
+        ordinary = self._singleton_bound(False)
+        upper = max(bound, direct, ordinary["relaxed_dimension"] + int(HFPP in self.props))
+        if EULER in self.props and any(s.euler for s in self.sums):
+            corrected = self._singleton_bound(True)
+            ordinary["euler_zero_face"] = corrected
+            # Outside the corrected laws the entire positive face needs
+            # distinct direct inputs, even if the opposite face uses sums.
+            count = self.masks[EULER, True].bit_count()
+            corrected["direct_upper"] = max(0, count.bit_length() - 1)
+            upper = max(upper, corrected["direct_upper"] + 1,
+                        corrected["relaxed_dimension"] + 1 + int(HFPP in self.props))
+        return {**ordinary, "direct_upper": direct, "seed_upper": bound, "upper_dimension": upper}
+
+    def _singleton_bound(self, euler):
+        pools = [s for s in self.sums if not euler or s.euler]
         laws = {}
-        for s in self.sums:
+        for s in pools:
             for p, v in s.laws.items():
-                if p == HFPP or laws.setdefault(p, v) != v:
+                if p in (HFPP, EULER) or laws.setdefault(p, v) != v:
                     raise ValueError("incompatible sum conventions")
         if not laws:
-            return {"upper_dimension": max(bound, direct)}
+            return {"relaxed_dimension": 0}
         rows = {"0" * len(laws)}
 
         def include(n, neutral, changed):
@@ -150,16 +178,15 @@ class Witnesses:
                                        for a, b in zip(zero, one, strict=True)))
             rows.update("".join(bits) for bits in zip(*columns, strict=True))
 
-        include(len(self.names), {p: self.masks[p, v] for p, v in laws.items()},
-                {p: self.masks[p, not v] for p, v in laws.items()})
-        for s in self.sums:
+        allowed = self.masks[EULER, True] if euler else self.all_rows
+        include(len(self.names), {p: self.masks[p, v] & allowed for p, v in laws.items()},
+                {p: self.masks[p, not v] & allowed for p, v in laws.items()})
+        for s in pools:
             include(len(s.labels), s.pool.neutral, s.pool.changed)
         cube, nodes, complete = Pool(tuple(laws), sorted(rows)).grow(restarts=8, swaps=60)
         assert complete
-        relaxed = len(cube.properties)
         return {"columns": len(laws), "inputs": len(rows), "nodes": nodes,
-                "direct_upper": direct, "seed_upper": bound, "relaxed_dimension": relaxed,
-                "upper_dimension": max(bound, direct, relaxed + int(HFPP in self.props))}
+                "relaxed_dimension": len(cube.properties)}
 
     def fingerprint(self):
         h = sha256()
@@ -167,7 +194,7 @@ class Witnesses:
         for mask in self.masks.values():
             h.update(mask.to_bytes((len(self.names) + 7) // 8))
         for s in self.sums:
-            h.update(repr((s.laws, s.labels, s.pool.marked)).encode())
+            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler)).encode())
             for m in (s.pool.root.witnesses[0], *s.pool.neutral.values(), *s.pool.changed.values()):
                 h.update(m.to_bytes((len(s.labels) + 7) // 8))
         return h.hexdigest()

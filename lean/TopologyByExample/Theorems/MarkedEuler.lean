@@ -1,0 +1,138 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Theorems.EulerCorrection
+public import TopologyByExample.Theorems.ProjectionNegative
+import all TopologyByExample.Theorems.FiniteSumMarker
+import TopologyByExample.Theorems.CWComplexExclusionsBase
+
+/-!
+# Euler characteristic and the homeomorphism fixed point property on sums
+
+Use a rationally acyclic marker and simply connected compact CW complexes
+of positive and negative Euler characteristic. The corrections avoid the
+marker because none has Euler characteristic one. This leaves trivial
+first homology available as an independent choice.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public section
+
+namespace TopologyByExample.IndependentProjection.SumCoordinates
+
+open CWComplexes
+
+variable {ι : Type*} (p : SumCoordinates ι) (t : Finset ι)
+  {M : Type} [TopologicalSpace M] [ConnectedSpace M] [RationallyAcyclicSpace M]
+
+private theorem correction {z : ℤ} (hz : z ≠ 1) (ht : z < 0 ∨ 2 ≤ z)
+    (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X],
+      p.admissible X ∧ p.Fits t X) :
+    ∃ (X : Type) (_ : TopologicalSpace X), Nonempty X ∧ p.admissible X ∧ p.Fits t X ∧
+      MarkerAvoids M X ∧ HasEuler X z := by
+  have h : ∃ (X : Type) (_ : TopologicalSpace X), CWComplexSpace X ∧ CompactSpace X ∧
+      SimplyConnectedSpace X ∧ TorsionFreeHomologySpace X ∧ HasEuler X z := by
+    rcases ht with h | h
+    · simpa only [show -(((-z - 1).toNat : ℕ) : ℤ) - 1 = z by omega] using
+        negative_cw (-z - 1).toNat
+    · simpa only [show (((z - 2).toNat : ℕ) : ℤ) + 2 = z by omega] using
+        positive_cw (z - 2).toNat
+  obtain ⟨X, tx, cw, k, sc, tf, he⟩ := h
+  have : Nontrivial X := by
+    rcases subsingleton_or_nontrivial X with hs | hn
+    · have : ContractibleSpace X := nonempty_subsingleton_contractible
+      have := contractible_acyclic (X := X)
+      have := acyclic_rationallyAcyclic (X := X)
+      exact (hz (he.unique (hasEuler_iff_over_rat.mpr HasEulerOver.of_acyclic))).elim
+    · exact hn
+  refine ⟨X, tx, inferInstance, (neutral X).1, (neutral X).2, ?_, he⟩
+  apply MarkerAvoids.of_connected
+  rintro ⟨e⟩
+  exact hz (((hasEuler_iff_over_rat.mp he).of_homeomorph e).unique HasEulerOver.of_acyclic)
+
+private theorem adjust [Nontrivial M] [HomeomorphismFixedPointProperty M]
+    (hm : p.admissible M) (fit : p.Fits t M)
+    (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X],
+      p.admissible X ∧ p.Fits t X)
+    (supply : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
+      Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧
+        (ConnectedSpace X ∨ TotallyDisconnectedSpace X ∨ MarkerAvoids M X) ∧
+        ¬ p.changed M i ∧ p.Fits t X ∧ p.changed X i) (z : ℤ) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), Nonempty Y ∧ p.admissible Y ∧
+      HomeomorphismFixedPointProperty Y ∧
+      HasEuler Y z ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
+  let C := fun (X : Type) [TopologicalSpace X] ↦
+    p.admissible X ∧ FiniteRationalHomology X ∧ MarkerAvoids M X
+  obtain ⟨B, tb, nb, ab, fb, mb, eb⟩ :=
+    p.correction t (M := M) (z := -1) (by decide) (by decide) neutral
+  have hb : C B := ⟨ab, exists_hasEuler_iff.mp ⟨_, eb⟩, mb⟩
+  have hs : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
+      Nonempty X ∧ C X ∧ p.Fits t X ∧ p.changed X i := by
+    intro i hi
+    obtain ⟨X, tx, nx, ax, rx, h, neg, fx, cx⟩ := supply i hi
+    refine ⟨X, tx, nx, ⟨ax, rx, ?_⟩, fx, cx⟩
+    rcases h with hc | hd | ha
+    · apply MarkerAvoids.of_connected
+      rintro ⟨e⟩
+      exact neg ((p.invariant e i).mpr cx)
+    · exact MarkerAvoids.of_totallyDisconnected
+    · exact ha
+  obtain ⟨X, tx, nx, ⟨ax, rx, mx⟩, fx, cx⟩ :=
+    p.cover t C (fun _ _ h ↦ h.1) (fun X Y _ _ a b ↦ ⟨p.closed X Y a.1 b.1,
+      sum_finiteRationalHomology_iff.mpr ⟨a.2.1, b.2.1⟩, a.2.2.sum b.2.2⟩) hb fb t hs
+  obtain ⟨a, ea⟩ := exists_hasEuler_iff.mpr rx
+  let b := max (z - 1 - a) 0 + 2
+  obtain ⟨P, tp, np, ap, fp, mp, ep⟩ :=
+    p.correction t (M := M) (z := b) (by unfold b; omega) (by unfold b; omega) neutral
+  obtain ⟨N, tn, nn, an, fn', mn, en⟩ :=
+    p.correction t (M := M) (z := z - 1 - a - b) (by unfold b; omega)
+      (by unfold b; omega) neutral
+  have ac := p.closed _ _ ap an
+  have ay := p.closed _ _ ax ac
+  refine ⟨M ⊕ (X ⊕ (P ⊕ N)), inferInstance, inferInstance, p.closed _ _ hm ay,
+    HomeoGroups.sum_hfpp_of_left_of_inv (mx.sum (mp.sum mn)).invariant, ?_, fun i ↦ ?_⟩
+  · have em : HasEuler M 1 := hasEuler_iff_over_rat.mpr HasEulerOver.of_acyclic
+    convert em.sum (ea.sum (ep.sum en)) using 1
+    omega
+  · rw [p.sum_iff _ _ hm ay, p.sum_iff _ _ ax ac, p.sum_iff _ _ ap an]
+    exact ⟨fun h ↦ h.elim (fit i) (fun g ↦ g.elim (fx i) (Or.rec (fp i) (fn' i))),
+      fun h ↦ Or.inr (Or.inl (cx i h))⟩
+
+/-- Choose both the homeomorphism fixed point property and vanishing Euler
+characteristic independently of all the sum coordinates. -/
+theorem realise_marked_euler [Nontrivial M] [HomeomorphismFixedPointProperty M]
+    (hm : p.admissible M) (fit : p.Fits t M)
+    (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X],
+      p.admissible X ∧ p.Fits t X)
+    (supply : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
+      Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧
+        (ConnectedSpace X ∨ TotallyDisconnectedSpace X ∨ MarkerAvoids M X) ∧
+        ¬ p.changed M i ∧ p.Fits t X ∧ p.changed X i) (F E : Prop) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), (HomeomorphismFixedPointProperty Y ↔ F) ∧
+      (EulerCharacteristicZeroSpace Y ↔ E) ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
+  classical
+  obtain ⟨X, tx, nx, ax, hx, ex, cx⟩ := p.adjust t hm fit neutral supply (if E then 0 else 1)
+  have e : EulerCharacteristicZeroSpace X ↔ E := by
+    rw [← hasEuler_zero_iff]
+    constructor
+    · intro he
+      by_contra hn
+      exact one_ne_zero ((ite_eq_right hn).symm.trans (ex.unique he))
+    · intro h
+      rwa [ite_eq_left h] at ex
+  by_cases h : F
+  · exact ⟨X, tx, iff_of_true hx h, e, cx⟩
+  · refine ⟨X ⊕ X, inferInstance, iff_of_false (not_hfpp_double X) h,
+      (euler_double_iff _).trans e, fun i ↦ ?_⟩
+    rw [p.sum_iff _ _ ax ax, or_self, cx]
+
+end TopologyByExample.IndependentProjection.SumCoordinates

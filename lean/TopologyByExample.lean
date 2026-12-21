@@ -1561,6 +1561,7 @@ public import TopologyByExample.Operators.CofiniteLayerMaps
 public import TopologyByExample.Operators.CofiniteLayerTransfers
 public import TopologyByExample.Spaces.CofinitePointSwapChains
 public import TopologyByExample.Theorems.EulerCorrection
+public import TopologyByExample.Theorems.MarkedEuler
 public import TopologyByExample.Theorems.FiniteClopenTests
 public import TopologyByExample.Theorems.ProjectionGroupSupports
 public import TopologyByExample.Theorems.ProjectionGroupConnectedOperations
@@ -1844,6 +1845,7 @@ public import TopologyByExample.Spaces.PrincipalUltrafilters
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PseudoArcSquares
+public import TopologyByExample.Spaces.PseudoRay
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PseudocircleAspherical
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
@@ -1994,6 +1996,8 @@ public import TopologyByExample.Spaces.ScottLadder
 public import TopologyByExample.Spaces.ScottReduction
 public import TopologyByExample.Spaces.ScottRows
 public import TopologyByExample.Spaces.SectionIdeal
+public import TopologyByExample.Spaces.SeparableExtension.Algebra
+public import TopologyByExample.Spaces.SeparableExtension.Base
 public import TopologyByExample.Spaces.SeparableLevelsConnected
 public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SeqBridge

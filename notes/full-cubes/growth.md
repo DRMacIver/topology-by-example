@@ -6,6 +6,8 @@ cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
 countable dimension, coherence and the compact-open group property.
 [Another 28-cube](grown28.json) has both weak infinite dimensionality and
 torsion freeness of the fundamental group.
+The [Euler construction](euler28.json) has vanishing Euler characteristic
+and the fixed point property for homeomorphisms as independent coordinates.
 The bound on the current stock of recipes below tells us when we need new
 mathematics to make progress.
 
@@ -21,7 +23,8 @@ uv run python tools/grow_cubes.py --state work/triples.json --steps 10000 --trip
 uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple-bound 250000 \
     --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --sum-bounds
-for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28; do
+for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
+            euler28 euler-forest28; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -135,12 +138,17 @@ uses a model to choose a large set of coordinates.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
-  outside the sum coordinates and the marker, every assignment needs a direct
+  outside the sum coordinates and the two switches, every assignment needs a direct
   recipe, so $2^k$ cannot exceed the number of direct inputs. Otherwise
   forget the marker, include the direct profiles as potential summands, and
   allow all the pools to mix freely. Even a different construction for each
-  row must pass the singleton test in this larger pool. Add at most one for
-  the marker. This argument applies even with unlimited enumeration.
+  row must pass the singleton test in this larger pool. Without Euler, add
+  at most one for the marker. With Euler, restrict to the Euler-zero face.
+  Only direct rows with that sign and corrected sums can contribute on this
+  face. Outside the corrected sum laws and the marker the whole face must
+  use direct rows. Otherwise the singleton test on 8,009 signatures and 170
+  columns gives 26, to which we add at most two for the switches.
+  This argument applies even with unlimited enumeration.
   The maximum across these cases is 28.
 
 Both bounds are specific to their inputs and rules. Adding a theorem,
@@ -154,7 +162,9 @@ The coarse bound from the remaining branches is 81 with or without
 deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
 signatures before adding ordinal intervals, then 33,105 signatures with
 the additional spaces, including the tagged chain, and nested extension,
-and 33,117 with the two forest examples.
+and 33,117 with the two forest examples. The pseudocompact extension below
+brings this to 33,133, and indexing the restricted sets of signs for
+Euler corrections gives 41,121 signatures.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -239,9 +249,67 @@ by [the implication from $\alpha_3$ to $\alpha_4$](../../content/theorems/alpha-
 The [optional deferrals](deferred/alpha.json) set aside those two signed
 questions in the working search. The rigorous search retains them as
 unresolved. Both upper bounds remain 47. With the deferrals, the most
-frequent gap after 10,000 steps is a pseudocompact space with finitely
+frequent gap after 10,000 steps was a pseudocompact space with finitely
 generated homology and a fundamental group that is not finitely
-generated (208 branches). Only this assignment is missing on that triple.
+generated (208 branches). Only this assignment was missing on that triple.
+
+The [pseudocompact extension of the Higman ray](../../content/spaces/pseudocompact-higman-ray/index.md)
+fills it. Add uncountably many isolated points to the ray, requiring all
+of them in every neighbourhood of the basepoint and all but countably many
+in every open set meeting the ray. Every continuous real function is
+constant. Maps from separable spaces still lift when the second condition
+is dropped, making the ray a deformation retract in that finer topology.
+The two topologies therefore have identical singular simplices, paths and
+homotopies of paths.
+
+## Two switches on the same sum
+
+The next construction starts with the missing combination of trivial
+first homology, failure of weak local simple connectivity and vanishing
+Euler characteristic. Use the [pinched earring](../../content/spaces/earring-torus/index.md)
+and adjust the Euler characteristic with simply connected summands.
+
+The [general theorem](../../lean/TopologyByExample/Theorems/MarkedEuler.lean)
+uses a rationally acyclic marker $M$ and suppliers with finite total
+rational homology. Require all nontrivial simply connected compact CW
+complexes with torsion-free homology to be neutral. Replay checks the
+consequences of those hypotheses separately from the named examples.
+Start the sum $X$ of the requested changes with a neutral component of
+Euler characteristic $-1$. To give $M\sqcup X$ Euler characteristic $z$
+after correction, set $d=z-1-\chi(X)$. Add two
+[suspension examples](../../lean/TopologyByExample/Theorems/ProjectionNegative.lean)
+of Euler characteristics $2+\max(d,0)$ and $-2-\max(-d,0)$.
+Neither can be homeomorphic to $M$, whose Euler characteristic is one.
+Thus $M$ stays invariant and gives the fixed point property for
+homeomorphisms. Doubling removes it while preserving the vanishing or
+nonvanishing of the Euler characteristic.
+
+The [first Euler cube](euler28.json) keeps finite generation of integral
+homology true and otherwise has the coordinates of [grown28](grown28.json),
+adding vanishing Euler characteristic. The [second](euler-forest28.json)
+uses the forest and includes pseudoradiality and semilocal contractibility.
+To reproduce the latter from the empty set, require the compact-open
+coordinate and use
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --marked --euler \
+    --preserve finitely-generated-homology --require compact-open-homeo-group \
+    --restarts 10 --swaps 60
+~~~
+
+The first Euler cube and grown28 together cover at least $3\cdot2^{27}$
+assignments on their 29 coordinates. The former covers both Euler signs
+when integral homology is finitely generated. The latter uses infinitely
+many disjoint lines to switch off finite generation. Its rational homology
+in degree zero then has infinite dimension, precluding vanishing Euler
+characteristic. These counts concern this projection alone.
+
+After another 10,000 steps from the root with the two optional deferrals,
+184 branches lack a space with vanishing Euler characteristic and
+torsion-free integral homology that is not finitely generated.
+The other seven assignments and all three pairs have constructions.
+This is the most frequent remaining gap in that run. Without deferrals
+the earlier question on $\alpha_3$ still comes first.
 
 ## Following the missing faces
 
