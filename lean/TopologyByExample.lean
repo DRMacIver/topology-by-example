@@ -1743,6 +1743,7 @@ public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.NegativeSplit
 public import TopologyByExample.Spaces.NegativeSplit.Chain
+public import TopologyByExample.Spaces.NegativeSplit.Examples
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NetworkAttachment
 public import TopologyByExample.Spaces.NetworkPorcupine
