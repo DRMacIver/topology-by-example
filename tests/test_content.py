@@ -1804,6 +1804,15 @@ def test_fact_closure_follows_the_premises(toy):
     assert found == shown
 
 
+@pytest.mark.skipif(not hasattr(_query, "compute_facts"), reason="the extension has no compute_facts")
+def test_compute_facts_checks_premise_shape():
+    from types import SimpleNamespace
+
+    derivation = SimpleNamespace(theorem="example", premises=(("space",),))
+    with pytest.raises(IndexError):
+        _query.compute_facts([], [SimpleNamespace(derivation=derivation)], {}, [], set(), [])
+
+
 def _prefetched_and_not(monkeypatch, make, expressions):
     """The rows of the expressions (each with its axioms), derived together and one by one, and
     the keys of the rows each way kept."""
