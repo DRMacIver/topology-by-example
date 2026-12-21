@@ -508,13 +508,10 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert len(init_plan["silos"]) == 2
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
-    # Two speed groups leave headroom for HSFormal to rejoin. With a continuous
-    # spread, small changes to the live tree can put it on a slower worker that
-    # finishes in time for Merge but misses the Wave 6 cutoff.
-    speeds = [
-        0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90,
-        1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.30,
-    ]
+    # Keep most workers in the fast group so the estimated wave budget
+    # leaves the slow group well outside the HSFormal placement threshold.
+    # A worker that just meets the Merge deadline can miss the Wave 6 cutoff.
+    speeds = [0.80] * 12 + [1.30] * 5
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"
     speeds_dir.mkdir(parents=True)
