@@ -41,7 +41,7 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29 star29 window30; do
+            prefix-graph10 presentation8 extent29 star29 window30 marked15 bing15; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -196,7 +196,7 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,095 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,096 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -220,7 +220,8 @@ raises the total to 41,155. The graph and transfer rules below give
 41,181 signatures on 228 columns. With the homology of the closed long ray
 the total is 41,190. The product with the binary tree and the presentation
 extension bring it to 41,212. The incidence star and its interval product
-bring it to 41,291. With the window cone there are 41,337.
+bring it to 41,291. With the window cone there are 41,337 and the two
+D-space faces below bring the count to 41,338.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -633,6 +634,55 @@ $7\cdot2^{28}=1{,}879{,}048{,}192$ distinct profiles, leaving
 $2^{28}=268{,}435{,}456$ outside the union. A full cube on exactly these
 coordinates would solve [TBE-OP-11337](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean#L596).
 This observation gives no obstruction to other choices of 31 properties.
+
+### Starting without a preferred set of coordinates
+
+The search can rediscover dimension 30 with the entire vocabulary in
+its original order. Start with a fresh state file.
+
+~~~sh
+uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --greedy 16 --steps 0
+uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --steps 10000 --catalogue-bound
+~~~
+
+After the singleton and pair passes, each greedy walk starts with the
+empty cube in one sum pool. An addition must preserve a neutral witness
+and every previous single change and supply the new change. A walk can
+drop one to four coordinates and grow again. Whenever a walk improves
+the incumbent, replay its prefixes with the usual validator, including
+the two switches where available. The first command reached 30 using
+$\alpha_2$ and containing a copy of $\beta\mathbb N$. The second
+continues the general search with the improved lower bound. The step
+budget counts only trials from that search. Failure to extend a walk
+in any one pool eliminates no branch from it.
+
+### Two D-space faces
+
+The search found two triples with seven witnessed assignments each.
+For the first it needed a weakly infinite-dimensional D-space that fails
+countable metacompactness. The horizontal layers of the
+[marked Balogh space](../../content/spaces/marked-balogh/weakly-infinite-dimensional.md)
+are discrete, so the countable cover theorem supplies the dimension
+condition. This resolves [TBE-OP-11400](../../data/open-problems/solutions/TBE-OP-11400.yaml).
+The second needed a finite-dimensional D-space that fails
+meta-Lindelöfness. In [Bing's Example G](../../content/spaces/bing-example-g/index.md)
+the principal points form a closed discrete set and all remaining
+points are isolated. The principal points together with the points
+missed by their assigned neighbourhoods give a closed discrete kernel.
+The spike argument from Example H rules out a point-countable refinement
+of the cover separating the principal points.
+
+Both triples now grow to dimension 15 in the ordinary expanded pool.
+The [first certificate](marked15.json) also uses Example G, so the
+two covering properties vary independently there. The
+[second certificate](bing15.json) varies finite dimensionality.
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --require van-douwen-d-space \
+    meta-lindelof weakly-infinite-dimensional countably-metacompact
+uv run python tools/full_cubes.py --grow --expanded --require van-douwen-d-space \
+    meta-lindelof finite-dimensional
+~~~
 
 ## Following the missing faces
 

@@ -258,6 +258,16 @@ def test_catalogue_cube_replays(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     operators = {"sum", "product", "open-extension", "closed-extension", "countable-power"}
     with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        for name, dimension in (("marked15", "weakly-infinite-dimensional"),
+                                ("bing15", "finite-dimensional")):
+            proof = json.loads((directory / f"{name}.json").read_text())
+            axes = replay(engine, proof)
+            assert len(axes) == 15
+            assert all(axes[p] for p in (dimension, "van-douwen-d-space", "meta-lindelof"))
+            assert proof["changes"]["meta-lindelof"] == "bing-example-g"
+            if name == "marked15":
+                assert axes["countably-metacompact"]
+                assert proof["changes"]["countably-metacompact"] == "marked-balogh"
         for separation in ("well-filtered", "quasi-sober"):
             proof = json.loads((directory / f"graph-{separation}9.json").read_text())
             axes = replay(engine, proof)
