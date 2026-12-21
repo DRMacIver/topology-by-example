@@ -812,6 +812,28 @@ def test_finite_euler_correction_with_torsion_homeomorphisms(real_content):
 
 
 @pytest.mark.integration
+def test_torsion_homeomorphisms_without_an_h_space_structure(real_content):
+    torsion = "torsion-homeomorphism-group"
+    factors = {
+        "nonseparable-rigid-cw-complex": ("cardinality-at-most-2-to-c", "density-at-most-c",
+                                          "weakly-lindelof", "countable-extent"),
+        "t2-torsion-non-compact-open-space": (COMPACT_OPEN,),
+        "rigid-dowker": ("countably-metacompact",),
+        "rigid-rational-sequence-space": ("meta-lindelof",),
+        "incidence-boolean": ("quasi-sober", "well-filtered"),
+    }
+    assert sum(map(len, factors.values())) == 9
+    names = [f"product(acyclic-higman-order,{x})" for x in factors]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {n: r for n, r, _ in additional_suppliers(engine, [*names, "acyclic-higman-order"])}
+    higman = rows["acyclic-higman-order"]
+    assert higman["rigid"] and higman["connected"] and higman["h-space"] is False
+    for name, missing in zip(names, factors.values(), strict=True):
+        assert rows[name][torsion] and rows[name]["h-space"] is False
+        assert all(rows[name][p] is False for p in missing)
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
