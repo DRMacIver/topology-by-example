@@ -8,9 +8,10 @@ from pathlib import Path
 from topology_by_example.content import load_content
 from topology_by_example.cube_growth import Growth, Sums, Witnesses
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _inputs, additional_suppliers, matrix, relaxed_matrices, replay, suppliers,
+    COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix, relaxed_matrices, replay,
+    suppliers,
 )
-from topology_by_example.finite_sums import HFPP, sum_laws
+from topology_by_example.finite_sums import EULER, HFPP, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_clauses import irredundant_prefix
 from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
@@ -48,17 +49,22 @@ def catalogue(engine, props, seeds, recipes):
     for restricted in (False, True):
         if restricted and COMPACT_OPEN not in props:
             continue
-        for marked in (False, True):
-            if marked and HFPP not in props:
+        for marked, euler in ((False, False), (True, False), (True, True)):
+            if marked and not euler and HFPP not in props:
+                continue
+            if euler and EULER not in props:
                 continue
             usable = {p: b for p, b in laws.items()
                       if not marked or engine.content.properties[p].lean_invariant}
             if restricted:
                 usable[COMPACT_OPEN] = True
+            if euler:
+                usable = correction_laws(engine, usable)
             if usable:
                 rows, labels = matrix(engine, usable, marked=marked, expanded=True,
-                                      repeat=REPEAT if restricted else None, sources=sources)
-                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable))
+                                      repeat=REPEAT if restricted else None, sources=sources,
+                                      euler=euler)
+                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable, euler))
     direct = [(name, r) for name, r, _ in sources]
     direct.extend(_inputs(engine, ["empty-space"]).items())
     direct.extend((n, r) for n, r, _ in additional_suppliers(engine, [REPEAT]))

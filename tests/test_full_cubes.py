@@ -10,7 +10,7 @@ import pytest
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _upward_count, group_laws, matrix, replay, replay_cover,
 )
-from topology_by_example.finite_sums import HFPP
+from topology_by_example.finite_sums import EULER, FG, HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
 
@@ -266,8 +266,23 @@ def test_catalogue_cube_replays(real_content):
         extended = json.loads((directory / "cube27.json").read_text())
         assert replay(engine, extended) == neutral | {COMPACT_OPEN: True}
         grown = json.loads((directory / "grown28.json").read_text())
-        assert len(replay(engine, grown)) == 28
+        old = replay(engine, grown)
+        assert len(old) == 28
         assert {"weakly-infinite-dimensional", "torsion-free-fundamental-group"} <= grown["changes"].keys()
+        corrected = json.loads((directory / "euler28.json").read_text())
+        assert corrected["preserve"] == [FG]
+        assert replay(engine, corrected) == {p: v for p, v in old.items() if p != FG} | {EULER: True}
+        other = json.loads((directory / "euler-forest28.json").read_text())
+        axes = replay(engine, other)
+        assert len(axes) == 28 and all(axes[p] for p in (EULER, HFPP, "pseudoradial"))
+        with pytest.raises(ValueError, match="finite rational"):
+            replay(engine, grown | {"euler": True})
+        with pytest.raises(ValueError, match="corrections must be neutral"):
+            replay(engine, extended | {"euler": True})
+        with pytest.raises(ValueError, match="requires a marker"):
+            replay(engine, corrected | {"euler": 1})
+        with pytest.raises(ValueError, match="marker evidence"):
+            replay(engine, corrected | {"marker": "sphere"})
         layers = json.loads((directory / "layers19.json").read_text())
         axes = replay(engine, layers)
         assert len(axes) == 19

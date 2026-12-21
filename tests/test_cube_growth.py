@@ -6,7 +6,7 @@ from random import Random
 import pytest
 
 from topology_by_example.cube_growth import Growth, Sums, Witnesses
-from topology_by_example.finite_sums import HFPP
+from topology_by_example.finite_sums import EULER, HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import TheoryCNF
 
@@ -82,6 +82,33 @@ def test_catalogue_bound_counts_markers_seeds_and_direct_only_coordinates():
     with pytest.raises(ValueError, match="conventions"):
         partial.laws["b"] = True
         Witnesses("ab", [], sums=[s, partial]).catalogue_bound()
+
+
+def test_euler_and_marker_switches_require_correction_suppliers():
+    props = ("a", "b", HFPP, EULER)
+    corrected = Sums(Pool("a", ["01", "10"], marked=True), ("m", "x"), {"a": True}, euler=True)
+    ordinary = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+                    ("m", "x", "y"), {"a": True, "b": False})
+    w = Witnesses(props, [], sums=[ordinary, corrected])
+    assert w.compressed(("a", HFPP, EULER)) == {
+        "sum": {"marker": "m", "changes": {"a": "x"}, "euler": True}}
+    for f, e in product([False, True], repeat=2):
+        recipe = w.row({"a": False, HFPP: f, EULER: e})
+        assert recipe == {"marked": True, "summands": ["m", "x"],
+                          "euler_zero": e, "double": not f}
+    assert not w.row({"b": False, EULER: True})
+    assert w.catalogue_bound()["upper_dimension"] == 3
+    with frontier(props) as sat:
+        search = Growth(w, sat)
+        search.pairs()
+        search.advance(100)
+        assert search.report()["lower"] == 3
+    # All eight direct witnesses on the positive face suffice for four
+    # dimensions if only the opposite face is covered by a different method.
+    rows = [{**row, EULER: True} for row in assignments(props[:-1])]
+    assert Witnesses(props, enumerate(rows), sums=[corrected]).catalogue_bound()["upper_dimension"] == 4
+    with pytest.raises(ValueError, match="marked"):
+        Sums(Pool("a", ["0"]), ("x",), {"a": True}, euler=True)
 
 
 def test_resume_reopen_and_defer(tmp_path):

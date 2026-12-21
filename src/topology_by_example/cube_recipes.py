@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import cache
 
 from .content import parse_expr
-from .finite_sums import EMPTY, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
+from .finite_sums import EMPTY, EULER, FG, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
 from .profile_seeds import named_rows
 from .recipe_validation import validate_unconditional_recipe
 
@@ -20,8 +20,21 @@ GROUP_AXES = {
 }
 
 
-def _marker(row):
-    return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP))
+def _marker(row, *, euler=False):
+    return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
+                and (not euler or row.get("rationally-acyclic")))
+
+
+def _finite_rational(row):
+    return row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
+
+
+def correction_laws(engine, laws):
+    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
+    hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
+                  "torsion-free-homology": True, "subsingleton": False}
+    row = next(forced_rows(engine.theory, [hypotheses]))
+    return {p: b for p, b in laws.items() if row.get(p) == b}
 
 
 def _usable(row, moves):
@@ -152,7 +165,11 @@ def replay(engine, certificate):
 def _replay_sum(engine, certificate, extras):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
-    if set(certificate) - {"preserve"} != {base, "changes"} or not isinstance(certificate["changes"], dict):
+    euler = "euler" in certificate
+    if euler and (not marked or certificate["euler"] is not True or EULER not in engine.theory.var):
+        raise ValueError("Euler correction requires a marker and the Euler coordinate")
+    if (set(certificate) - {"preserve", "euler"} != {base, "changes"}
+            or not isinstance(certificate["changes"], dict)):
         raise ValueError("expected a base or marker and a dictionary of changes")
     if not certificate["changes"]:
         raise ValueError("empty certificate")
@@ -167,6 +184,8 @@ def _replay_sum(engine, certificate, extras):
         laws[COMPACT_OPEN] = True
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
+    if euler and (EULER in props or correction_laws(engine, laws) != laws):
+        raise ValueError("Euler corrections must be neutral on every sum coordinate")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
@@ -186,7 +205,9 @@ def _replay_sum(engine, certificate, extras):
             if not absorbs_double or (repeated is not None and expr != repeated):
                 raise ValueError(f"missing compact-open sum evidence: {recipe}")
             repeated = expr
-        if marked and not (_marker(row) if marker else _usable(row, moves)):
+        if euler and not _finite_rational(row):
+            raise ValueError(f"missing finite rational homology: {recipe}")
+        if marked and not (_marker(row, euler=euler) if marker else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
         return row
 
@@ -207,6 +228,8 @@ def _replay_sum(engine, certificate, extras):
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
+    if euler:
+        result[EULER] = True
     return result, costs
 
 
@@ -349,8 +372,12 @@ def relaxed_matrices(engine):
     }
 
 
-def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=(), sources=None):
+def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups=(), sources=None,
+           euler=False):
     """Keep the first recipe per row with the requested fixed neutral signs."""
+    if euler and (not marked or groups):
+        raise ValueError("Euler correction needs the fixed point marker construction")
+
     def eligible():
         restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
         if repeat:
@@ -371,6 +398,8 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
     for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
             continue
+        if euler and not _finite_rational(row):
+            continue
         if groups and (not row.get("connected") or not all(row.get(p) for p in groups)):
             continue
         if preserve and any(row.get(p) != v for p, v in preserve.items()):
@@ -378,6 +407,6 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
                        for p, v in laws.items())
         if marked:
-            bits += "1" if _marker(row) else "0"
+            bits += "1" if _marker(row, euler=euler) else "0"
         labels.setdefault(bits, name)
     return tuple(labels), tuple(labels.values())

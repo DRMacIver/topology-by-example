@@ -1561,6 +1561,7 @@ public import TopologyByExample.Operators.CofiniteLayerMaps
 public import TopologyByExample.Operators.CofiniteLayerTransfers
 public import TopologyByExample.Spaces.CofinitePointSwapChains
 public import TopologyByExample.Theorems.EulerCorrection
+public import TopologyByExample.Theorems.MarkedEuler
 public import TopologyByExample.Theorems.FiniteClopenTests
 public import TopologyByExample.Theorems.ProjectionGroupSupports
 public import TopologyByExample.Theorems.ProjectionGroupConnectedOperations
