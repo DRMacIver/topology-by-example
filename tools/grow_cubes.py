@@ -139,7 +139,8 @@ ADDITIONAL += tuple(f"product({x},odd-higman-order)" for x in (
 ADDITIONAL += tuple(f"private-extension({x})" for x in (
     "block-alternating-labels", "circle-tower", "eventual-permutation-labels", "eventual-signs",
     "marked-higman-order", "partial-alternating-labels", "repeated-signs", "shift-labels",
-    "stage-shift-labels", "upper-signs", "zigzag-of-circles",
+    "stage-shift-labels", "upper-signs", "zigzag-of-circles", "step-dyadic-labels",
+    "eventual-dyadic-labels", "numbered-dyadic-labels", "step-dyadic-tip",
 )) + ("product(private-extension(antipodal-sequences-with-cocountable-point),indiscrete-pair)",)
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),

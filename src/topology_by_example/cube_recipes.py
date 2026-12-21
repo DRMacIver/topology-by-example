@@ -33,6 +33,15 @@ def _marker(row):
 
 
 def _rational_certificate(engine, name):
+    # PrivateExtension.finiteRational transfers the side condition through
+    # projection. Ordinary property rows need not imply it in either space.
+    if name.startswith("private-extension("):
+        name = parse_expr(name)
+        while isinstance(name, tuple):
+            op, args = name
+            if op != "private-extension" or len(args) != 1:
+                return False
+            name = args[0]
     space = engine.content.spaces.get(name)
     proof = space and space.conditions.get("finite-rational-homology")
     return proof is not None and proof.status == "lean"
