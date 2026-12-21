@@ -103,7 +103,7 @@ ADDITIONAL += tuple(f"product({x},marked-sign-triples)" for x in SIGN_FACTORS) +
 # On aspherical faces the Higman complex forces failure of the H-space
 # property while keeping trivial first homology.
 ADDITIONAL += tuple(f"product({x},higman-four-block-complex)" for x in (
-    "product(rooted-fork,unit-interval)", "paired-fan-wings",
+    "product(rooted-fork,unit-interval)", "paired-fan-wings", "private-extension(four-point-y-poset)",
     "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
     "five-point-diamond-with-leaf-times-indiscrete-pair",
     "product(private-extension(open-extension(right-order-integers)),unit-interval)",
@@ -125,6 +125,16 @@ ADDITIONAL += tuple(f"product({x},marked-higman-order)" for x in (
     "private-extension(branched-integer-spine)", "private-extension(zigzag-of-circles)",
     "product(rooted-fork,unit-interval)",
     "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+))
+# A single closed point keeps closed discrete subspaces in the product.
+# The private leaves also give a regular open basis in the finite factor.
+ADDITIONAL += tuple(f"product({x},pointed-higman-order)" for x in (
+    *SIGN_FACTORS, "paired-fan-wings", "double-ray", "fortissimo-two-to-c", "rigid-tree-layer",
+))
+# Without a closed point the product has no nonempty closed discrete subspace.
+ADDITIONAL += tuple(f"product({x},odd-higman-order)" for x in (
+    "scott-leaves", "private-extension(closed-extension(opc-discrete-naturals))",
+    "private-extension(branched-integer-spine)", "real-line",
 ))
 ADDITIONAL += tuple(f"private-extension({x})" for x in (
     "block-alternating-labels", "circle-tower", "eventual-permutation-labels", "eventual-signs",

@@ -2405,6 +2405,43 @@ Euler characteristic with failure of finite generation of homology.
 uv run pytest -n 0 tests/test_full_cubes.py -k step_function_torsion_faces
 ~~~
 
+### Varying asphericity and the H-space property together
+
+The thirteen assignments excluding H-space structures can all use
+the same nonabelian fundamental group. Reverse the finite Higman
+order and give every point two private leaves. This ensures
+semiregularity and preserves the homotopy type up to weak equivalence.
+Give the 483 points distinct odd multiplicities. Starting at one gives
+[one closed point](../../content/spaces/pointed-higman-order/index.md),
+which lets us carry a closed discrete subspace across a product.
+Starting at three gives
+[no closed point](../../content/spaces/odd-higman-order/index.md),
+so every product with this factor is limit point compact and
+collectionwise Hausdorff. The resulting products bring the number
+of witnessed five-property faces to **83,683 of 83,700**. Thirteen
+of the outstanding assignments require torsion in the fundamental
+group and four require non-finitely generated homology.
+
+The [33-property recipe](aspherical-h33.json) extends the signed
+32-cube by using the closed square to switch on the H-space property.
+The same five diagonal choices, two order choices and two extent
+choices give twenty full 33-cubes. Compared with the twenty 34-cubes,
+these vary asphericity in place of the two coordinates for finite
+generation of homology and torsion freedom of the fundamental group.
+
+Growing each of these twenty variants from the empty face and testing
+its immediate extensions leaves 60 of 5,520 candidates. Each parent
+can still add either of the two omitted coordinates or torsion of the
+homeomorphism group. For each of the first two additions all 39 pairs,
+729 triples and 8,715 four-property faces containing it have witnesses.
+Of 74,985 five-property faces, 74,983 have witnesses for finite
+generation of homology and 74,972 for torsion freedom of the fundamental
+group. The remaining assignments are construction questions.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_euler_corrections
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
