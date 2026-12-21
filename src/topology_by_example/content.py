@@ -6391,6 +6391,7 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
     if max_depth < 0:
         return
     ax_closures: dict[str, tuple[str, ...]] = {}
+    req_cache: dict[str, tuple[str, ...]] = {}
     level_tasks: list[list[tuple[str, tuple[str, ...]]]] = [[] for _ in range(max_depth + 1)]
     seen_tasks: set[tuple[str, tuple[str, ...]]] = set()
     for a, sids_for_ax in targets_by_ax.items():
@@ -6404,7 +6405,9 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             sid = stack.pop()
             if sid not in known or depth.get(sid, -1) < 0:
                 continue
-            req = space_requirements(c, sid)
+            req = req_cache.get(sid)
+            if req is None:
+                req = req_cache[sid] = space_requirements(c, sid)
             axioms = base_ax if not req else tuple(sorted(axiom_closure(c, (*req, a))))
             if (sid, axioms) in seen_tasks or (sid, axioms, True) in rows:
                 continue

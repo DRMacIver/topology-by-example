@@ -863,6 +863,169 @@ pub struct YamlDirEntry {
 /// Entries whose `(name, blake3_hash)` is present in `known` skip YAML parsing and Python
 /// object construction (`cached = true`). Any file that is not valid UTF-8 or fails to read
 /// returns an `Err` so the caller can let Python raise the standard error.
+/// Like [`read_yaml_dir`], but reuses per-thread read buffers and runs `extract` inside the
+/// worker threads so parsed `Node` trees are dropped immediately when `extract` succeeds.
+pub fn read_yaml_dir_mapped<T, F>(
+    dir: &std::path::Path,
+    known: &rustc_hash::FxHashMap<String, [u8; 32]>,
+    extract: F,
+) -> Result<Vec<(YamlDirEntry, Option<T>)>, String>
+where
+    T: Send,
+    F: Fn(&Node, &str) -> Option<T> + Sync,
+{
+    use std::io::Read;
+    let entries = std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let mut names: Vec<String> = Vec::new();
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("{}: {e}", dir.display()))?;
+        let fname = entry.file_name();
+        let Some(name) = fname.to_str() else { continue };
+        if !(name.ends_with(".yaml") || name.ends_with(".yml")) {
+            continue;
+        }
+        let Ok(ty) = entry.file_type() else { continue };
+        let is_file = if ty.is_symlink() {
+            entry.path().is_file()
+        } else {
+            ty.is_file()
+        };
+        if is_file {
+            names.push(name.to_string());
+        }
+    }
+    names.sort();
+    let n = names.len();
+    let nthreads = crate::par::thread_count(n, 0, 32);
+    let read_one = |name: &String, buf: &mut Vec<u8>| -> Result<(YamlDirEntry, Option<T>), String> {
+        let path = dir.join(name);
+        let mut file = std::fs::File::open(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let meta = file.metadata().map_err(|e| format!("{}: {e}", path.display()))?;
+        let size = meta.len();
+        let mtime_ns = meta
+            .modified()
+            .ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map_or(0, |d| d.as_nanos() as i128);
+        buf.clear();
+        file.read_to_end(buf).map_err(|e| format!("{}: {e}", path.display()))?;
+        let text = std::str::from_utf8(buf)
+            .map_err(|e| format!("{}: invalid UTF-8: {e}", path.display()))?;
+        let hash = *blake3::hash(text.as_bytes()).as_bytes();
+        let closes = !(text.contains("side: consistent") && !text.contains("awards:"));
+        if known.get(name).is_some_and(|h| *h == hash) {
+            return Ok((
+                YamlDirEntry {
+                    name: name.clone(),
+                    mtime_ns,
+                    size,
+                    hash,
+                    closes,
+                    cached: true,
+                    node: None,
+                    raw_text: None,
+                },
+                None,
+            ));
+        }
+        match parse(text) {
+            Ok(node) => {
+                let stem = std::path::Path::new(name)
+                    .file_stem()
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("");
+                if let Some(parsed) = extract(&node, stem) {
+                    Ok((
+                        YamlDirEntry {
+                            name: name.clone(),
+                            mtime_ns,
+                            size,
+                            hash,
+                            closes,
+                            cached: false,
+                            node: None,
+                            raw_text: None,
+                        },
+                        Some(parsed),
+                    ))
+                } else {
+                    Ok((
+                        YamlDirEntry {
+                            name: name.clone(),
+                            mtime_ns,
+                            size,
+                            hash,
+                            closes,
+                            cached: false,
+                            node: Some(node),
+                            raw_text: None,
+                        },
+                        None,
+                    ))
+                }
+            }
+            Err(_) => Ok((
+                YamlDirEntry {
+                    name: name.clone(),
+                    mtime_ns,
+                    size,
+                    hash,
+                    closes,
+                    cached: false,
+                    node: None,
+                    raw_text: Some(text.to_string()),
+                },
+                None,
+            )),
+        }
+    };
+    if nthreads <= 1 {
+        let mut buf = Vec::with_capacity(4096);
+        let mut out = Vec::with_capacity(n);
+        for name in &names {
+            out.push(read_one(name, &mut buf)?);
+        }
+        return Ok(out);
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let batch = 32usize;
+    let names_ref = &names;
+    let extract_ref = &extract;
+    let read_ref = &read_one;
+    let _ = extract_ref;
+    let per_thread: Vec<Result<Vec<(usize, (YamlDirEntry, Option<T>))>, String>> =
+        std::thread::scope(|scope| {
+            let next_ref = &next;
+            let handles: Vec<_> = (0..nthreads)
+                .map(|_| {
+                    scope.spawn(move || {
+                        let mut buf = Vec::with_capacity(4096);
+                        let mut local = Vec::with_capacity(n / nthreads + batch);
+                        loop {
+                            let start = next_ref.fetch_add(batch, std::sync::atomic::Ordering::Relaxed);
+                            if start >= n {
+                                break;
+                            }
+                            let end = (start + batch).min(n);
+                            for i in start..end {
+                                local.push((i, read_ref(&names_ref[i], &mut buf)?));
+                            }
+                        }
+                        Ok(local)
+                    })
+                })
+                .collect();
+            handles.into_iter().map(|h| h.join().expect("read_yaml_dir_mapped panicked")).collect()
+        });
+    let mut out: Vec<Option<(YamlDirEntry, Option<T>)>> = (0..n).map(|_| None).collect();
+    for part in per_thread {
+        for (i, item) in part? {
+            out[i] = Some(item);
+        }
+    }
+    Ok(out.into_iter().map(|v| v.expect("missing yaml dir entry")).collect())
+}
+
 pub fn read_yaml_dir(
     dir: &std::path::Path,
     known: &rustc_hash::FxHashMap<String, [u8; 32]>,

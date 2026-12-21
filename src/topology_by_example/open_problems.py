@@ -352,6 +352,10 @@ class OpenProblemEntry:
     @property
     def paid(self) -> int:
         """The total already paid on the problem by its awards (bonuses excluded)."""
+        if not self.awards:
+            return 0
+        if len(self.awards) == 1:
+            return self.award_points(self.awards[0])
         return sum(self.award_points(a) for a in self.awards)
 
     @property
@@ -359,6 +363,8 @@ class OpenProblemEntry:
         """Points still on offer: the current rating minus what was paid (0 once closed)."""
         if self.is_solved:
             return 0
+        if not self.awards:
+            return self.rating
         return completion_points(self.rating, self.paid)
 
     @property

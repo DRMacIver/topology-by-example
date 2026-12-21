@@ -846,7 +846,7 @@ def estimate_warm_rebuild(
         }
 
     mod_to_path, root_globs, reachable, deps, rdeps, lines_map = _load_graph(lean_dir)
-    path_to_mod = {p.resolve(): m for m, p in mod_to_path.items()}
+    path_to_mod = {p: m for m, p in mod_to_path.items()}
     timings = _load_timings(timings_path)
 
     direct_mods: set[str] = set()
@@ -854,6 +854,10 @@ def estimate_warm_rebuild(
     for status, rel_path in changed_entries:
         abs_p = (root / rel_path).resolve()
         mod = path_to_mod.get(abs_p)
+        if mod is None:
+            # Fallback if any symlink caused mod_to_path paths to differ from resolved abs_p.
+            path_to_mod = {p.resolve(): m for m, p in mod_to_path.items()}
+            mod = path_to_mod.get(abs_p)
         if mod is None or mod not in reachable:
             continue
         direct_mods.add(mod)

@@ -1116,20 +1116,65 @@ pub fn scan_lean_headers(
     paths: &[String],
     need_lines: Option<&[bool]>,
 ) -> Result<Vec<(Vec<String>, usize)>, String> {
-    let indices: Vec<usize> = (0..paths.len()).collect();
-    crate::par::try_map_indexed(&indices, 0, 16, |&i| {
+    use std::io::Read;
+    let n = paths.len();
+    let nthreads = crate::par::thread_count(n, 0, 16);
+    let scan_one = |i: usize, buf: &mut Vec<u8>| -> Result<(Vec<String>, usize), String> {
         let p = &paths[i];
         let want_lines = need_lines.map_or(true, |nl| nl[i]);
         if want_lines {
-            let raw = fs::read(p).map_err(|e| format!("{p}: {e}"))?;
-            let lines_count = memchr::memchr_iter(b'\n', &raw).count() + 1;
-            let imports = scan_header_imports_bytes(&raw);
+            buf.clear();
+            let mut f = fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+            f.read_to_end(buf).map_err(|e| format!("{p}: {e}"))?;
+            let lines_count = memchr::memchr_iter(b'\n', buf).count() + 1;
+            let imports = scan_header_imports_bytes(buf);
             Ok((imports, lines_count))
         } else {
             let imports = scan_header_imports_prefix(std::path::Path::new(p))?;
             Ok((imports, 0))
         }
-    })
+    };
+    if nthreads <= 1 {
+        let mut buf = Vec::with_capacity(16384);
+        let mut out = Vec::with_capacity(n);
+        for i in 0..n {
+            out.push(scan_one(i, &mut buf)?);
+        }
+        return Ok(out);
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let batch = 16usize;
+    let per_thread: Vec<Result<Vec<(usize, (Vec<String>, usize))>, String>> =
+        std::thread::scope(|scope| {
+            let next_ref = &next;
+            let handles: Vec<_> = (0..nthreads)
+                .map(|_| {
+                    scope.spawn(move || {
+                        let mut buf = Vec::with_capacity(16384);
+                        let mut local = Vec::with_capacity(n / nthreads + batch);
+                        loop {
+                            let start = next_ref.fetch_add(batch, std::sync::atomic::Ordering::Relaxed);
+                            if start >= n {
+                                break;
+                            }
+                            let end = (start + batch).min(n);
+                            for i in start..end {
+                                local.push((i, scan_one(i, &mut buf)?));
+                            }
+                        }
+                        Ok(local)
+                    })
+                })
+                .collect();
+            handles.into_iter().map(|h| h.join().expect("scan_lean_headers panicked")).collect()
+        });
+    let mut out: Vec<Option<(Vec<String>, usize)>> = vec![None; n];
+    for part in per_thread {
+        for (i, v) in part? {
+            out[i] = Some(v);
+        }
+    }
+    Ok(out.into_iter().map(|v| v.expect("missing scan entry")).collect())
 }
 
 /// Read only the header prefix of a `.lean` file in 4KB chunks using the exact same

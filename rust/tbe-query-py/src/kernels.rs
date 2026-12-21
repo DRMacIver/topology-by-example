@@ -2556,23 +2556,9 @@ pub fn load_solutions_dir<'py>(
     let dir_path = std::path::PathBuf::from(dir);
     let processed = py
         .detach(|| {
-            let entries = tbe_kernels::yamlsubset::read_yaml_dir(&dir_path, &known_map)?;
-            let out: Vec<_> = entries
-                .into_iter()
-                .map(|e| {
-                    let stem = std::path::Path::new(&e.name)
-                        .file_stem()
-                        .and_then(|s| s.to_str())
-                        .unwrap_or("");
-                    let parsed = if !e.cached {
-                        e.node.as_ref().and_then(|n| extract_solution_file(n, stem))
-                    } else {
-                        None
-                    };
-                    (e, parsed)
-                })
-                .collect();
-            Ok::<_, String>(out)
+            tbe_kernels::yamlsubset::read_yaml_dir_mapped(&dir_path, &known_map, |n, stem| {
+                extract_solution_file(n, stem)
+            })
         })
         .map_err(PyValueError::new_err)?;
 

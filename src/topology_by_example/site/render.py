@@ -751,11 +751,18 @@ def _notation_arg(s: str, i: int) -> tuple[str, int] | None:
     return None
 
 
+_NOTATION_OPS_BY_CH: dict[str, tuple[tuple[str, str], ...]] = {}
+for _op in _NOTATION_OPS:
+    _NOTATION_OPS_BY_CH.setdefault(_op[0][0], ())
+    _NOTATION_OPS_BY_CH[_op[0][0]] += (_op,)
+
+
 def _notation(s: str, html: bool) -> str:
     out: list[str] = []
     i, n = 0, len(s)
     esc = (lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")) \
         if html else (lambda t: t)
+    ops_by_ch = _NOTATION_OPS_BY_CH
     while i < n:
         ch = s[i]
         prev = s[i - 1] if i else " "
@@ -792,11 +799,17 @@ def _notation(s: str, html: bool) -> str:
                 out.append(esc(m.group(0)))
                 i = m.end()
                 continue
-        op = next((o for o in _NOTATION_OPS if s.startswith(o[0], i)), None)
-        if op is not None:
-            out.append(op[1])
-            i += len(op[0])
-            continue
+        cands = ops_by_ch.get(ch)
+        if cands is not None:
+            matched_op = None
+            for o in cands:
+                if s.startswith(o[0], i):
+                    matched_op = o
+                    break
+            if matched_op is not None:
+                out.append(matched_op[1])
+                i += len(matched_op[0])
+                continue
         if ch.isalpha() and not prev.isalnum():
             m = _NOTATION_WORD.match(s, i)
             if m:

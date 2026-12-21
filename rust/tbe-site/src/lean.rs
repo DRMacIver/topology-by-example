@@ -13,10 +13,11 @@ use serde::Deserialize;
 use tbe_kernels::htmlscan::Region;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
+use crate::direct::write_base_footer;
 use crate::engine::{
-    can_dedup_dir, dedup_want_href, ensure_parent_dirs, escape, escape_into, has_math, page_dir, recycle,
-    with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir, Code, MathJax, NavCache,
-    Written,
+    can_dedup_dir, ensure_parent_dirs, escape, escape_into, has_math, page_dir, recycle,
+    with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir, MathJax, NavCache,
+    VouchedNav, Written,
 };
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
@@ -188,37 +189,44 @@ impl Ctx {
         thread_local! {
             static SESSION: std::cell::RefCell<leanhl::Session> = Default::default();
         }
-        let got = SESSION.with_borrow_mut(|session| {
-            with_active_dedup_dir(|d| session.set_dedup_dir(d));
-            self.highlighter
-                .highlight_links(Code::buffer(), session, code, root, ns, opens, self_href, &self.chars)
-        });
-        let (html, links) = match got {
-            Ok((html, links)) => (html, links.plain.then_some(links.at)),
-            Err(buffer) => {
-                drop(Code::new(buffer, None));
-                let html = self
-                    .host
-                    .highlight(code, root, ns, opens, self_href)
-                    .map_err(RenderError::Host)?;
-                (html, None)
-            }
-        };
         let start = out.len();
-        out.push_str(&html);
-        if !html.is_empty() {
-            if let Some(links) = links {
+        let mut links = leanhl::Links {
+            at: Vec::new(),
+            plain: true,
+        };
+        let ok = SESSION.with_borrow_mut(|session| {
+            with_active_dedup_dir(|d| session.set_dedup_dir(d));
+            self.highlighter.highlight_into(
+                out,
+                session,
+                code,
+                root,
+                ns,
+                opens,
+                self_href,
+                &self.chars,
+                Some(&mut links),
+            )
+        });
+        if ok {
+            let end = out.len();
+            if end > start && links.plain {
                 regions.push(Region {
                     start,
-                    end: out.len(),
-                    links,
+                    end,
+                    links: links.at,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
                     whole: false,
                 });
             }
+        } else {
+            let html = self
+                .host
+                .highlight(code, root, ns, opens, self_href)
+                .map_err(RenderError::Host)?;
+            out.push_str(&html);
         }
-        drop(Code::new(html, None)); // recycle buffer into thread-local SPARE
         Ok(())
     }
 
@@ -260,19 +268,34 @@ impl Ctx {
         nav: &crate::engine::VouchedNav,
         mathjax: &MathJax,
         uses_map: &FxHashMap<String, FxHashMap<String, Vec<(Text, String)>>>,
-    ) -> Result<(String, Vec<Region>), RenderError> {
+    ) -> Result<(String, usize, Vec<Region>), RenderError> {
         let title_plain = self.title_plain.get(&m.title).ok_or_else(|| {
             RenderError::Site(format!("{}: lean_doc_plain of an unknown title", m.page))
         })?;
-        let title_inline_html = self.lean_doc(&m.title, root, "", &[], false)?;
-        let h_stripped = py_strip(&title_inline_html);
-        let title_inline = if h_stripped.len() >= 7
-            && h_stripped.starts_with("<p>")
-            && h_stripped.ends_with("</p>")
-        {
-            &h_stripped[3..h_stripped.len() - 4]
+        let title_is_plain = !m.title.is_empty()
+            && !m.title.starts_with(py_space)
+            && !m.title.ends_with(py_space)
+            && !m.title.bytes().any(|b| {
+                matches!(
+                    b,
+                    b'$' | b'\\' | b'[' | b']' | b'`' | b'*' | b'_' | b'&' | b'<' | b'>' | b'#'
+                        | b'\n' | b'\r' | b'~' | b'^' | b'"' | b'\'' | b'!' | b'@'
+                )
+            });
+        let title_inline_owned;
+        let title_inline: &str = if title_is_plain {
+            m.title.as_str()
         } else {
-            h_stripped
+            title_inline_owned = self.lean_doc(&m.title, root, "", &[], false)?;
+            let h_stripped = py_strip(&title_inline_owned);
+            if h_stripped.len() >= 7
+                && h_stripped.starts_with("<p>")
+                && h_stripped.ends_with("</p>")
+            {
+                &h_stripped[3..h_stripped.len() - 4]
+            } else {
+                h_stripped
+            }
         };
         let mut page_has_math = nav.has_math || has_math(title_plain) || has_math(title_inline);
 
@@ -284,7 +307,13 @@ impl Ctx {
         };
         let has_endpoints = m.compact && m.decls.iter().any(&is_endpoint);
 
-        let mut out = crate::engine::take_buffer(8192 + m.decls.len() * 512);
+        let body_start = nav.html.len() + self.title.len() * 2 + 2048;
+        let mut out = crate::engine::take_buffer(body_start + 8192 + m.decls.len() * 512);
+        // Reserve leading ASCII spaces for zero-copy prefix prepending.
+        // Safety: 0x20 is valid single-byte UTF-8.
+        unsafe {
+            out.as_mut_vec().resize(body_start, b' ');
+        }
         let mut body_regions: Vec<Region> = Vec::new();
         let page_uses = uses_map.get(&m.page);
 
@@ -599,118 +628,104 @@ impl Ctx {
         }
 
         // base.html footer (vouched)
-        out.push_str("</main>\n");
-        let f_start = out.len();
-        out.push_str("<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. ");
-        let a1 = (out.len() - f_start) as u32;
-        out.push_str("<a href=\"");
-        out.push_str(root);
-        out.push_str("about.html\">About the project, verification boundaries, and sources</a>.</p>\n  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on ");
-        let a2 = (out.len() - f_start) as u32;
-        out.push_str("<a href=\"");
-        out.push_str(root);
-        out.push_str("about.html#pi-base-credit\">π-Base</a>, a community database of topological spaces, and includes material from it under ");
-        let a3 = (out.len() - f_start) as u32;
-        out.push_str("<a href=\"");
-        out.push_str(root);
-        out.push_str("about.html#pi-base\">CC BY 4.0</a>.</p>\n</footer>");
-        let f_end = out.len();
+        write_base_footer(&mut out, &mut body_regions, root);
+
+        // Prepend <head>, header, and nav into the reserved leading bytes of `out` (zero-copy!).
+        let (mj_head, mj_note) = mathjax.head_and_note(root, page_has_math);
         let root_clean = !root
             .bytes()
             .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'));
-        if root_clean {
-            let mut links = Vec::with_capacity(3);
-            for (suffix, off) in [
-                ("about.html", a1),
-                ("about.html#pi-base-credit", a2),
-                ("about.html#pi-base", a3),
-            ] {
-                let mut h = String::with_capacity(root.len() + suffix.len());
-                h.push_str(root);
-                h.push_str(suffix);
-                if dedup_want_href(&h) {
-                    links.push((h, off));
+        thread_local! {
+            static LEAN_PREFIX_BUF: std::cell::RefCell<String> =
+                std::cell::RefCell::new(String::with_capacity(4096));
+        }
+        let (buf, start, regions) = LEAN_PREFIX_BUF.with_borrow_mut(|prefix| {
+            prefix.clear();
+            let mut regions = Vec::with_capacity(body_regions.len() + 3);
+            prefix.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+            prefix.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+            prefix.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
+            escape_into(prefix, title_plain);
+            prefix.push_str(" (Lean) · ");
+            escape_into(prefix, &self.title);
+            prefix.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
+            prefix.push_str("<link rel=\"stylesheet\" href=\"");
+            prefix.push_str(root);
+            prefix.push_str("static/style.css\">\n<script src=\"");
+            prefix.push_str(root);
+            prefix.push_str("static/site.js\" defer></script>\n");
+            prefix.push_str(&mj_head);
+            prefix.push_str("\n</head>\n<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
+            let hdr_start = prefix.len();
+            prefix.push_str("<header class=\"site-header\">\n  ");
+            let brand_off = (prefix.len() - hdr_start) as u32;
+            prefix.push_str("<a class=\"brand\" href=\"");
+            prefix.push_str(root);
+            prefix.push_str("index.html\">");
+            let title_start = prefix.len();
+            escape_into(prefix, &self.title);
+            let title_clean = !prefix[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+            prefix.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
+            let menu_off = (prefix.len() - hdr_start) as u32;
+            prefix.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
+            let hdr_end = prefix.len();
+            if title_clean && root_clean {
+                let mut links = Vec::with_capacity(2);
+                let mut brand_href = String::with_capacity(root.len() + 10);
+                brand_href.push_str(root);
+                brand_href.push_str("index.html");
+                if crate::engine::dedup_want_href(&brand_href) {
+                    links.push((brand_href, brand_off));
                 }
+                links.push(("#site-nav".to_string(), menu_off));
+                regions.push(Region {
+                    start: hdr_start,
+                    end: hdr_end,
+                    links,
+                    ids: Vec::new(),
+                    landmarks: Vec::new(),
+                    whole: true,
+                });
             }
-            body_regions.push(Region {
-                start: f_start,
-                end: f_end,
-                links,
-                ids: Vec::new(),
-                landmarks: Vec::new(),
-                whole: true,
-            });
-        }
-        out.push_str("\n</div>\n</div>\n</body>\n</html>");
-
-        // Assemble full page once with final MathJax head/note (avoids scanning & shifting 828 MB).
-        let (mj_head, mj_note) = mathjax.head_and_note(root, page_has_math);
-        let mut full = crate::engine::take_buffer(out.len() + nav.html.len() + mj_head.len() + 1024);
-        let mut regions = Vec::with_capacity(body_regions.len() + 2);
-        full.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
-        full.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
-        full.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
-        escape_into(&mut full, title_plain);
-        full.push_str(" (Lean) · ");
-        escape_into(&mut full, &self.title);
-        full.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
-        full.push_str("<link rel=\"stylesheet\" href=\"");
-        full.push_str(root);
-        full.push_str("static/style.css\">\n<script src=\"");
-        full.push_str(root);
-        full.push_str("static/site.js\" defer></script>\n");
-        full.push_str(&mj_head);
-        full.push_str("\n</head>\n<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
-        let hdr_start = full.len();
-        full.push_str("<header class=\"site-header\">\n  ");
-        let brand_off = (full.len() - hdr_start) as u32;
-        full.push_str("<a class=\"brand\" href=\"");
-        full.push_str(root);
-        full.push_str("index.html\">");
-        let title_start = full.len();
-        escape_into(&mut full, &self.title);
-        let title_clean = !full[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
-        full.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
-        let menu_off = (full.len() - hdr_start) as u32;
-        full.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
-        let hdr_end = full.len();
-        if title_clean && root_clean {
-            let mut links = Vec::with_capacity(2);
-            let mut brand_href = String::with_capacity(root.len() + 10);
-            brand_href.push_str(root);
-            brand_href.push_str("index.html");
-            if dedup_want_href(&brand_href) {
-                links.push((brand_href, brand_off));
+            prefix.push('\n');
+            if self.drafts {
+                prefix.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
             }
-            links.push(("#site-nav".to_string(), menu_off));
-            regions.push(Region {
-                start: hdr_start,
-                end: hdr_end,
-                links,
-                ids: Vec::new(),
-                landmarks: Vec::new(),
-                whole: true,
-            });
-        }
-        full.push('\n');
-        if self.drafts {
-            full.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
-        }
-        full.push_str("<div class=\"layout\">\n");
-        with_active_dedup(|dedup| nav.write_into_dedup(&mut full, &mut regions, dedup));
-        full.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
-        full.push_str(mj_note);
-        full.push('\n');
-        let prefix_len = full.len();
-        full.push_str(&out);
-        for r in &mut body_regions {
-            r.start += prefix_len;
-            r.end += prefix_len;
-        }
-        regions.extend(body_regions);
-        recycle(out);
+            prefix.push_str("<div class=\"layout\">\n");
+            with_active_dedup(|dedup| nav.write_into_dedup(prefix, &mut regions, dedup));
+            prefix.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
+            prefix.push_str(mj_note);
+            prefix.push('\n');
 
-        Ok((full, regions))
+            let prefix_len = prefix.len();
+            if prefix_len <= body_start {
+                let start = body_start - prefix_len;
+                // Safety: `prefix` is valid UTF-8 and `[0..body_start]` consists of ASCII spaces.
+                unsafe {
+                    out.as_mut_vec()[start..body_start].copy_from_slice(prefix.as_bytes());
+                }
+                for r in &mut body_regions {
+                    r.start -= start;
+                    r.end -= start;
+                }
+                regions.extend(body_regions);
+                (out, start, regions)
+            } else {
+                let body_len = out.len() - body_start;
+                let mut full = crate::engine::take_buffer(prefix_len + body_len);
+                full.push_str(prefix);
+                full.push_str(&out[body_start..]);
+                for r in &mut body_regions {
+                    r.start = r.start - body_start + prefix_len;
+                    r.end = r.end - body_start + prefix_len;
+                }
+                regions.extend(body_regions);
+                recycle(out);
+                (full, 0, regions)
+            }
+        });
+
+        Ok((buf, start, regions))
     }
 
     /// `Site.lean_doc`; `None` where the native port leaves the docstring to Python.
@@ -1082,14 +1097,51 @@ pub fn render_with_compact(
     let env: Environment<'static> = crate::engine::environment(templates.to_path_buf());
     let site_value = Value::from_object(SiteObj(ctx.clone()));
     ensure_parent_dirs(out, site.modules.iter().map(|m| m.page.as_str()))?;
+    // Pre-render the shared Lean nav for every `lean/...` depth seen so threads do zero NavCache locking.
+    let mut lean_nav_by_depth: [Option<(String, Arc<VouchedNav>)>; 8] = Default::default();
+    for m in &site.modules {
+        if m.page.starts_with("lean/") {
+            let depth = m.page.bytes().filter(|&b| b == b'/').count();
+            if depth < lean_nav_by_depth.len() && lean_nav_by_depth[depth].is_none() {
+                let root = "../".repeat(depth);
+                let (nav, _) = nav_cache.get_or_render_arc(&env, &site_value, &root, &m.page)?;
+                lean_nav_by_depth[depth] = Some((root, nav));
+            }
+        }
+    }
+    let lean_nav_ref = &lean_nav_by_depth;
     tbe_kernels::par::try_map_owned(site.modules, 0, 8, |m| {
         let page = &m.page;
         let dedup_dir = can_dedup_dir(page, compact_links, check_scan).then(|| page_dir(page));
         with_dir_dedup(dedup_dir, || {
-            let root = "../".repeat(page.matches('/').count());
-            let (nav, _) = nav_cache.get_or_render_arc(&env, &site_value, &root, page)?;
-            let (html, mut regions) = ctx.render_module_direct(&m, &root, &nav, &mathjax, &uses_map)?;
-            let written = write_and_scan_in_dir(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
+            let depth = page.bytes().filter(|&b| b == b'/').count();
+            let (root_owned, nav_owned);
+            let (root, nav): (&str, &VouchedNav) = if page.starts_with("lean/")
+                && depth < lean_nav_ref.len()
+            {
+                if let Some((ref r, ref n)) = lean_nav_ref[depth] {
+                    (r.as_str(), n.as_ref())
+                } else {
+                    root_owned = "../".repeat(depth);
+                    nav_owned = nav_cache.get_or_render_arc(&env, &site_value, &root_owned, page)?.0;
+                    (root_owned.as_str(), nav_owned.as_ref())
+                }
+            } else {
+                root_owned = "../".repeat(depth);
+                nav_owned = nav_cache.get_or_render_arc(&env, &site_value, &root_owned, page)?.0;
+                (root_owned.as_str(), nav_owned.as_ref())
+            };
+            let (html, start, mut regions) =
+                ctx.render_module_direct(&m, root, nav, &mathjax, &uses_map)?;
+            let written = write_and_scan_in_dir(
+                out,
+                page,
+                &html[start..],
+                resources,
+                &*ctx.host,
+                &mut regions,
+                check_scan,
+            );
             recycle(html);
             written
         })
