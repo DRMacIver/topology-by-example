@@ -11,7 +11,7 @@ from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _face_counts, _upward_count, group_laws, matrix, replay, replay_cover, replay_many,
 )
 from topology_by_example.finite_sums import EULER, FG, HFPP
-from topology_by_example.full_cubes import Frontier, Pool
+from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
 
 
@@ -256,6 +256,21 @@ def test_only_the_last_corner_of_a_triple_is_missing():
         assert result["pending"]["c"] == {
             "missing": [{"a": True, "b": True, "c": True}], "minimal": ("a", "b", "c")}
         assert not result["excluded"]
+
+
+@pytest.mark.integration
+def test_small_cover_obstruction_in_its_own_consistency_regime(real_content):
+    th = extract_theory_cnf(real_content)
+    common = {"weakly-locally-compact": True, "density-at-most-c": True,
+              "meta-lindelof": True, "collectionwise-hausdorff": False}
+    guard = "diamond-for-stationary-systems"
+    guarded = [(g, clauses) for g, clauses in contexts(real_content, th) if guard in g]
+    with Frontier(th, guarded) as sat:
+        for p in ("normal", "weakly-infinite-dimensional"):
+            row = common | {p: True}
+            obstruction = sat.obstruction(row)
+            assert obstruction and guard in obstruction["assumptions"]
+            assert obstruction["forbidden"].items() <= row.items()
 
 
 @pytest.mark.integration
@@ -505,14 +520,27 @@ def test_window_exchanges(real_content):
     for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
         choices.append({p: alpha, "contains-beta-nat": cylinder})
         choices.append({p: alpha, "pseudoradial": split if p in ("alpha-3", "alpha-4") else cylinder})
-    proofs = []
+    proofs, extensions = [], []
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         for pair, cover, sober in product(choices, ("weakly-lindelof", "meta-lindelof"),
                                          ("well-filtered", "quasi-sober")):
             changes = core | pair | {cover: line, sober: tops}
             proofs.append({"changes": changes, "marker": window["marker"], "euler": True})
-        seen = {frozenset(axes) for axes in replay_many(engine, proofs)}
+            # With normality or weak infinite dimension, either covering
+            # coordinate can be added separately. See the small cover test
+            # for the obstruction to adjoining both together with CWH.
+            smaller = changes.copy()
+            del smaller["collectionwise-hausdorff"]
+            cone = smaller.pop("countable-extent")
+            for p in ("normal", "weakly-infinite-dimensional"):
+                extensions.append({"changes": smaller | {p: cone},
+                                   "marker": window["marker"], "euler": True})
+        verified = list(replay_many(engine, proofs + extensions))
+        seen = {frozenset(axes) for axes in verified[:len(proofs)]}
         assert len(seen) == 44 and all(len(axes) == 30 for axes in seen)
+        sides = {frozenset(axes) for axes in verified[len(proofs):]}
+        assert len(sides) == 88 and all(len(axes) == 29 for axes in sides)
+        assert len({s - {"weakly-lindelof", "meta-lindelof"} for s in sides}) == 44
         # Reusing a recipe under another label must recheck its signs.
         bad = dict(window, changes=window["changes"] | {"alpha-3": line})
         with pytest.raises(ValueError, match="sign"):

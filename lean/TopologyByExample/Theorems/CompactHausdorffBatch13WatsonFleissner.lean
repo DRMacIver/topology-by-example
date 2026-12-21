@@ -218,7 +218,7 @@ private lemma locallyFinite_finite_inter_compact_wf {X : Type u} [TopologicalSpa
 
 /-- In a normal space, any countable discrete family of closed sets admits pairwise disjoint open
 neighborhoods (ZFC). -/
-theorem normal_cwnClosed_countable {X : Type u} [TopologicalSpace X] [NormalSpace X]
+theorem normal_cwnClosed_countable {X : Type v} [TopologicalSpace X] [NormalSpace X]
     {α : Type u} (hα : #α ≤ (ℵ₀ : Cardinal.{u})) {K : α → Set X}
     (hKc : ∀ a, IsClosed (K a))
     (hKdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
@@ -456,12 +456,12 @@ private lemma cwnCompact_regular_character_reduction
 /-- Helper (Fleissner's `◇_stat(κ)` contradiction): if the obstruction system `S` is stationary
 for every neighborhood choice `p`, `DiamondForStationarySystemsAt κ` yields a contradiction with
 normality. -/
-lemma cwnCompact_regular_stationary_contradiction
+lemma cwnClosed_regular_stationary_contradiction
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ) (hreg : κ.IsRegular)
     (hdiam : DiamondForStationarySystemsAt κ)
-    {X : Type u} [TopologicalSpace X] [NormalSpace X] [T2Space X]
+    {X : Type v} [TopologicalSpace X] [NormalSpace X]
     {C : κ.ord.ToType → Set X} {N : κ.ord.ToType → κ.ord.ToType → Set X}
-    (hCc : ∀ β, IsCompact (C β))
+    (hCc : ∀ β, IsClosed (C β))
     (hCdisj : Pairwise fun β₁ β₂ ↦ Disjoint (C β₁) (C β₂))
     (hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
       {β : κ.ord.ToType | (C β ∩ W).Nonempty}.Subsingleton)
@@ -597,10 +597,10 @@ lemma cwnCompact_regular_stationary_contradiction
         simpa only [hfalse, Bool.not_false] using h2
   let F₀ : Set X := ⋃ (β : {β : I // col β = false}), C β.val
   let F₁ : Set X := ⋃ (β : {β : I // col β = true}), C β.val
-  have hF₀c : IsClosed F₀ := isClosed_iUnion_of_discrete (fun β ↦ (hCc β.val).isClosed) fun x ↦ by
+  have hF₀c : IsClosed F₀ := isClosed_iUnion_of_discrete (fun β ↦ hCc β.val) fun x ↦ by
     obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
     exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩
-  have hF₁c : IsClosed F₁ := isClosed_iUnion_of_discrete (fun β ↦ (hCc β.val).isClosed) fun x ↦ by
+  have hF₁c : IsClosed F₁ := isClosed_iUnion_of_discrete (fun β ↦ hCc β.val) fun x ↦ by
     obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
     exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩
   have hFdisj : Disjoint F₀ F₁ := by
@@ -638,11 +638,29 @@ lemma cwnCompact_regular_stationary_contradiction
   have hyOpp : y ∈ Ucol (!(col (γ α))) := hβcol ▸ hp β.val hyN
   exact disjoint_left.1 (hUcol_disj (col (γ α))) hyU hyOpp
 
+/-- The compact Hausdorff version follows since compact sets are closed. -/
+lemma cwnCompact_regular_stationary_contradiction
+    {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ) (hreg : κ.IsRegular)
+    (hdiam : DiamondForStationarySystemsAt κ)
+    {X : Type u} [TopologicalSpace X] [NormalSpace X] [T2Space X]
+    {C : κ.ord.ToType → Set X} {N : κ.ord.ToType → κ.ord.ToType → Set X}
+    (hCc : ∀ β, IsCompact (C β))
+    (hCdisj : Pairwise fun β₁ β₂ ↦ Disjoint (C β₁) (C β₂))
+    (hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
+      {β : κ.ord.ToType | (C β ∩ W).Nonempty}.Subsingleton)
+    (hNbase : ∀ (β : κ.ord.ToType) (O : Set X), IsOpen O → C β ⊆ O → ∃ ξ, N β ξ ⊆ O)
+    (hSstat : ∀ p : κ.ord.ToType → κ.ord.ToType, IsStationary
+      {α : κ.ord.ToType | (closure (⋃ β : Iio α, N β.val (p β.val)) ∩
+        ⋃ γ : Ici α, C γ.val).Nonempty}) :
+    False :=
+  cwnClosed_regular_stationary_contradiction hκinf hreg hdiam
+    (fun β ↦ (hCc β).isClosed) hCdisj hCdisc hNbase hSstat
+
 /-- Helper (nonstationary case): if `S p` is nonstationary, separate `C` in `< κ`-blocks along a
 club `E` disjoint from `S p`. -/
 lemma cwnCompact_regular_nonstationary_sep
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ)
-    {X : Type u} [TopologicalSpace X]
+    {X : Type v} [TopologicalSpace X]
     {C : κ.ord.ToType → Set X} {N : κ.ord.ToType → κ.ord.ToType → Set X}
     (h_lt : ∀ s : Set κ.ord.ToType, #s < κ →
       ∃ P : s → Set X, (∀ β, IsOpen (P β)) ∧ (∀ β, C β.val ⊆ P β) ∧
