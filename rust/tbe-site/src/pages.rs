@@ -8,14 +8,13 @@
 
 use std::collections::BTreeMap;
 use std::path::Path;
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 
 use minijinja::value::Value;
 use minijinja::{Error, ErrorKind};
-use rayon::prelude::*;
 use serde::Deserialize;
 
-use crate::engine::{write_and_scan_with, MathJax, Written};
+use crate::engine::{ensure_parent_dirs, write_and_scan_in_dir, MathJax, NavCache, Written};
 use crate::mathtext::TexLint;
 use crate::notation::{notation_html, Tables};
 use crate::{Host, RenderError};
@@ -182,12 +181,41 @@ pub fn value(v: &serde_json::Value, strings: &Strings) -> Value {
     }
 }
 
+/// Lazy Lean syntax-highlighted code spec (`views.LeanCode`), highlighted directly in Rust
+/// with a vouched HTML scan region instead of per-page Python highlighter calls.
+#[derive(Debug)]
+pub struct LeanCode {
+    pub code: String,
+    pub root: String,
+    pub namespace: String,
+    pub opens: Vec<String>,
+    pub self_href: Option<String>,
+}
+
+impl minijinja::value::Object for LeanCode {
+    fn is_true(self: &Arc<Self>) -> bool {
+        !self.code.is_empty()
+    }
+
+    fn render(self: &Arc<Self>, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.code)
+    }
+}
+
+/// Shared native Lean highlighter and its character classification table.
+pub type SharedHighlighter = (
+    Arc<tbe_kernels::leanhl::Highlighter>,
+    Arc<std::sync::RwLock<tbe_kernels::leanhl::CharTable>>,
+);
+
 struct Shared {
     tables: Tables,
     lint: TexLint,
     host: Arc<dyn Host>,
     /// the view strings (`PIECES_KEY`)
     strings: Strings,
+    /// optional native Lean highlighter shared with the Python builder
+    highlighter: Option<SharedHighlighter>,
     /// the first failure of a filter (the template engine sees only that one failed)
     failure: Mutex<Option<RenderError>>,
 }
@@ -198,20 +226,28 @@ pub struct Renderer {
     shared: Arc<Shared>,
     mathjax: MathJax,
     site: Value,
-    /// The threads that render the batches: the renderer's own, for the pool every parallel
-    /// loop shares takes work given to it from outside only when it has none of its own, and
-    /// the Lean library's pages, which wait on the builder for much of their time, are in it
-    /// for as long as the builder makes the views.
-    pool: OnceLock<rayon::ThreadPool>,
+    site_title: String,
+    drafts: bool,
+    nav_cache: NavCache,
 }
 
 impl Renderer {
     pub fn new(head: Head, templates: &Path, host: Arc<dyn Host>) -> Renderer {
+        Self::new_with_highlighter(head, templates, host, None)
+    }
+
+    pub fn new_with_highlighter(
+        head: Head,
+        templates: &Path,
+        host: Arc<dyn Host>,
+        highlighter: Option<SharedHighlighter>,
+    ) -> Renderer {
         let shared = Arc::new(Shared {
             tables: head.notation,
             lint: TexLint::default(),
             host,
             strings: Default::default(),
+            highlighter,
             failure: Mutex::new(None),
         });
         let mut env = crate::engine::environment(templates.to_path_buf());
@@ -226,6 +262,40 @@ impl Renderer {
                 }
             }
         });
+        let nav_items: Vec<(&str, &str, bool, Vec<&str>)> = head
+            .site
+            .get("nav_groups")
+            .and_then(|v| v.as_array())
+            .into_iter()
+            .flatten()
+            .filter_map(|g| g.as_array()?.get(1)?.as_array())
+            .flatten()
+            .filter_map(|item| {
+                let path = item.get("path")?.as_str()?;
+                let section = item.get("section")?.as_str()?;
+                let children: Vec<&str> = item
+                    .get("children")
+                    .and_then(|c| c.as_array())
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|pair| pair.as_array()?.first()?.as_str())
+                    .collect();
+                Some((path, section, !children.is_empty(), children))
+            })
+            .collect();
+        let nav_cache = NavCache::from_items(nav_items.into_iter());
+        let site_title = head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = head
+            .site
+            .get("drafts")
+            .and_then(|d| d.as_bool())
+            .unwrap_or(false);
         Renderer {
             env,
             shared,
@@ -236,31 +306,147 @@ impl Renderer {
                 sri: head.mathjax.sri,
             },
             site: value(&head.site, &Default::default()),
-            pool: OnceLock::new(),
+            site_title,
+            drafts,
+            nav_cache,
         }
     }
 
-    fn page(&self, page: &Page, out: &Path, resources: bool, check: bool) -> Result<Written, RenderError> {
-        let root = "../".repeat(page.path.matches('/').count());
+    fn page(
+        &self,
+        page: &Page,
+        out: &Path,
+        resources: bool,
+        check: bool,
+        compact_links: u8,
+    ) -> Result<Written, RenderError> {
+        let dedup_dir = crate::engine::can_dedup_dir(&page.path, compact_links, check)
+            .then(|| crate::engine::page_dir(&page.path));
+        crate::engine::with_dir_dedup(dedup_dir, || {
+            let root = "../".repeat(page.path.matches('/').count());
+            let (nav, nav_val) = self.nav_cache.get_or_render_arc(&self.env, &self.site, &root, &page.path)?;
+            let (html, html_start, mut regions, mathjax_done) = if page.template == "theorem.html" {
+                if let Some(view) = page.context.get("view") {
+                    let (h, s, r) = crate::direct::render_theorem(
+                        view,
+                        &self.site_title,
+                        self.drafts,
+                        &root,
+                        &nav,
+                        &self.mathjax,
+                    )?;
+                    (h, s, r, true)
+                } else {
+                    let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                    (h, 0, r, false)
+                }
+            } else if page.template == "catalogue_problem.html" {
+                if let Some(view) = page.context.get("view") {
+                    let (h, s, r) = crate::direct::render_catalogue_problem(
+                        view,
+                        &self.site_title,
+                        self.drafts,
+                        &root,
+                        &nav,
+                        &self.mathjax,
+                        &self.shared.tables,
+                        &self.shared.lint,
+                        &*self.shared.host,
+                        self.shared.highlighter.as_ref(),
+                    )?;
+                    (h, s, r, true)
+                } else {
+                    let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                    (h, 0, r, false)
+                }
+            } else if page.template == "space.html" {
+                if let Some(v) = page.context.get("v") {
+                    let (h, s, r) = crate::direct::render_space(
+                        v,
+                        &self.site_title,
+                        self.drafts,
+                        &root,
+                        &nav,
+                        &self.mathjax,
+                    )?;
+                    (h, s, r, true)
+                } else {
+                    let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                    (h, 0, r, false)
+                }
+            } else if page.template == "family.html" {
+                if let Some(view) = page.context.get("view") {
+                    let (h, s, r) = crate::direct::render_family(
+                        view,
+                        &self.site_title,
+                        self.drafts,
+                        &root,
+                        &nav,
+                        &self.mathjax,
+                    )?;
+                    (h, s, r, true)
+                } else {
+                    let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                    (h, 0, r, false)
+                }
+            } else if page.template == "property.html" {
+                if let Some(view) = page.context.get("view") {
+                    let (h, s, r) = crate::direct::render_property(
+                        view,
+                        &self.site_title,
+                        self.drafts,
+                        &root,
+                        &nav,
+                        &self.mathjax,
+                    )?;
+                    (h, s, r, true)
+                } else {
+                    let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                    (h, 0, r, false)
+                }
+            } else {
+                let (h, r) = self.render_minijinja(page, &root, nav_val)?;
+                (h, 0, r, false)
+            };
+            let (html, html_start) = if mathjax_done {
+                (html, html_start)
+            } else {
+                (self.mathjax.apply_to(html, &root, false, &mut regions)?, 0)
+            };
+            let written = write_and_scan_in_dir(
+                out,
+                &page.path,
+                &html[html_start..],
+                resources,
+                &*self.shared.host,
+                &mut regions,
+                check,
+            );
+            crate::engine::recycle(html);
+            written
+        })
+    }
+
+    fn render_minijinja(
+        &self,
+        page: &Page,
+        root: &str,
+        nav_html: Value,
+    ) -> Result<(String, Vec<tbe_kernels::htmlscan::Region>), RenderError> {
         let mut ctx = page.context.clone();
         ctx.insert("site".into(), self.site.clone());
-        ctx.insert("root".into(), Value::from(root.as_str()));
+        ctx.insert("root".into(), Value::from(root));
         ctx.insert("page_path".into(), Value::from(page.path.as_str()));
+        ctx.insert("_nav_html".into(), nav_html);
         let tmpl = self
             .env
             .get_template(&page.template)
             .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
-        let rendered = crate::engine::render_page(&tmpl, Value::from(ctx));
-        let (html, mut regions) = rendered.map_err(|e| {
+        crate::engine::render_page(&tmpl, Value::from(ctx)).map_err(|e| {
             self.shared.failure.lock().unwrap().take().unwrap_or_else(|| {
                 RenderError::Site(format!("{}: template {}: {e:#}", page.path, page.template))
             })
-        })?;
-        let html = self.mathjax.apply_to(html, &root, false, &mut regions)?;
-        let written =
-            write_and_scan_with(out, &page.path, &html, resources, &*self.shared.host, &mut regions, check);
-        crate::engine::recycle(html);
-        written
+        })
     }
 
     /// The view strings, for the [`Pieces`] of this renderer's pages.
@@ -271,6 +457,11 @@ impl Renderer {
     /// The characters beyond ASCII whose classification (`Batch::chars`) is known.
     pub fn knows_char(&self, c: char) -> bool {
         self.shared.tables.chars.read().unwrap().contains_key(&c)
+    }
+
+    /// The MathJax configuration for this build.
+    pub fn mathjax(&self) -> &MathJax {
+        &self.mathjax
     }
 
     /// Add to the view strings: the next numbers are theirs.
@@ -289,7 +480,20 @@ impl Renderer {
         parallel: bool,
         check: bool,
     ) -> Result<Vec<Written>, RenderError> {
+        self.render_with_compact(batch, out, resources, parallel, check, 0)
+    }
+
+    pub fn render_with_compact(
+        &self,
+        batch: Batch,
+        out: &Path,
+        resources: bool,
+        parallel: bool,
+        check: bool,
+        compact_links: u8,
+    ) -> Result<Vec<Written>, RenderError> {
         self.shared.tables.chars.write().unwrap().extend(batch.chars);
+        ensure_parent_dirs(out, batch.pages.iter().map(|p| p.path.as_str()))?;
         if parallel {
             // every template is compiled before the threads start
             for page in &batch.pages {
@@ -297,15 +501,15 @@ impl Renderer {
                     .get_template(&page.template)
                     .map_err(|e| RenderError::Site(format!("{}: {e:#}", page.template)))?;
             }
-            let pool = self.pool.get_or_init(|| {
-                rayon::ThreadPoolBuilder::new()
-                    .thread_name(|i| format!("view-pages-{i}"))
-                    .build()
-                    .expect("the threads that render the view pages")
-            });
-            pool.install(|| batch.pages.par_iter().map(|page| self.page(page, out, resources, check)).collect())
+            tbe_kernels::par::try_map_indexed(&batch.pages, 0, 8, |page| {
+                self.page(page, out, resources, check, compact_links)
+            })
         } else {
-            batch.pages.iter().map(|page| self.page(page, out, resources, check)).collect()
+            batch
+                .pages
+                .iter()
+                .map(|page| self.page(page, out, resources, check, compact_links))
+                .collect()
         }
     }
 }

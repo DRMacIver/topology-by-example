@@ -575,6 +575,8 @@ pub struct CompiledImplication {
     pub concl: Option<(usize, bool)>,
     pub has_conditions: bool,
     pub axioms: Vec<String>,
+    /// Bitmask into `KbIndex::imp_axiom_names` when `imp_axiom_names.len() <= 64` (0 when empty or >64).
+    pub axiom_mask: u64,
 }
 
 /// Pre-compiled integer-indexed transfer clause for fast bitset forward evaluation & backward search.
@@ -592,19 +594,71 @@ pub struct CompiledTransferClause {
     pub hypothetical: bool,
 }
 
-/// What `research::propagate_single_space_bits` returned for the inputs it has seen on one
-/// index: per key (axiom set, the bits it was given) whether the propagation succeeded and the
-/// bits it left. A copy of an index starts with an empty memo.
-#[derive(Default)]
-pub struct ClosureMemo {
-    inner: std::sync::Mutex<ClosureTable>,
+#[derive(Default, Clone, Copy)]
+struct FxHasher(u64);
+
+impl std::hash::Hasher for FxHasher {
+    #[inline]
+    fn finish(&self) -> u64 {
+        self.0
+    }
+    #[inline]
+    fn write(&mut self, bytes: &[u8]) {
+        let mut h = self.0;
+        let mut chunks = bytes.chunks_exact(8);
+        for c in chunks.by_ref() {
+            let v = u64::from_ne_bytes([c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]]);
+            h = (h.rotate_left(5) ^ v).wrapping_mul(0x517cc1b727220a95);
+        }
+        for &b in chunks.remainder() {
+            h = (h.rotate_left(5) ^ (b as u64)).wrapping_mul(0x517cc1b727220a95);
+        }
+        self.0 = h;
+    }
+    #[inline]
+    fn write_u64(&mut self, i: u64) {
+        self.0 = (self.0.rotate_left(5) ^ i).wrapping_mul(0x517cc1b727220a95);
+    }
 }
 
-#[derive(Default)]
-struct ClosureTable {
-    /// Each axiom set met (sorted), in the order met; its position is the key's first word.
-    axiom_sets: Vec<Vec<String>>,
-    results: HashMap<Vec<u64>, (bool, u64, Box<[u64]>)>,
+#[derive(Default, Clone, Copy)]
+struct FxBuildHasher;
+
+impl std::hash::BuildHasher for FxBuildHasher {
+    type Hasher = FxHasher;
+    #[inline]
+    fn build_hasher(&self) -> Self::Hasher {
+        FxHasher(0)
+    }
+}
+
+#[inline]
+fn hash_u64_slice(words: &[u64]) -> u64 {
+    let mut h = 0u64;
+    for &w in words {
+        h = (h.rotate_left(5) ^ w).wrapping_mul(0x517cc1b727220a95);
+    }
+    h
+}
+
+type ClosureShard = HashMap<Box<[u64]>, (bool, u64, Box<[u64]>), FxBuildHasher>;
+
+/// What `research::propagate_single_space_bits` returned for the inputs it has seen on one
+/// index: per key (axiom mask/slot, the bits it was given) whether the propagation succeeded and
+/// the bits it left. Sharded across 32 buckets to avoid lock contention during parallel axiom
+/// sweeps. A copy of an index starts with an empty memo.
+pub struct ClosureMemo {
+    axiom_sets: std::sync::Mutex<Vec<Vec<String>>>,
+    shards: [std::sync::Mutex<ClosureShard>; 32],
+}
+
+impl Default for ClosureMemo {
+    fn default() -> Self {
+        Self {
+            axiom_sets: std::sync::Mutex::new(Vec::new()),
+            shards: std::array::from_fn(|_| std::sync::Mutex::new(HashMap::with_hasher(FxBuildHasher))),
+        }
+    }
 }
 
 impl Clone for ClosureMemo {
@@ -614,35 +668,38 @@ impl Clone for ClosureMemo {
 }
 
 impl ClosureMemo {
-    /// The closures kept before the table starts again (some megabytes).
-    const CAPACITY: usize = 1 << 16;
+    /// Per-shard capacity (32 * 2048 = 65536 total entries before a shard clears).
+    const SHARD_CAPACITY: usize = 1 << 11;
 
-    fn table(&self) -> std::sync::MutexGuard<'_, ClosureTable> {
-        self.inner.lock().unwrap_or_else(|e| e.into_inner())
-    }
-
-    /// The key word of an axiom set (0 for the empty set).
+    /// Fallback key word of an axiom set when `imp_axiom_names.len() > 64` (0 for empty).
     pub(crate) fn axiom_slot(&self, axioms: &std::collections::HashSet<String>) -> u64 {
         if axioms.is_empty() {
             return 0;
         }
         let mut sorted: Vec<String> = axioms.iter().cloned().collect();
         sorted.sort_unstable();
-        let mut table = self.table();
-        let at = match table.axiom_sets.iter().position(|s| *s == sorted) {
+        let mut sets = self.axiom_sets.lock().unwrap_or_else(|e| e.into_inner());
+        let at = match sets.iter().position(|s| *s == sorted) {
             Some(at) => at,
             None => {
-                table.axiom_sets.push(sorted);
-                table.axiom_sets.len() - 1
+                sets.push(sorted);
+                sets.len() - 1
             }
         };
         at as u64 + 1
     }
 
+    #[inline]
+    fn shard_for(&self, key: &[u64]) -> &std::sync::Mutex<ClosureShard> {
+        let h = hash_u64_slice(key);
+        let idx = ((h ^ (h >> 32)) as usize) & 31;
+        &self.shards[idx]
+    }
+
     /// Write a remembered result into the bits; `None` if the key is new.
     pub(crate) fn get(&self, key: &[u64], pos: &mut [u64], neg: &mut [u64], conds: &mut u64) -> Option<bool> {
-        let table = self.table();
-        let (ok, c, bits) = table.results.get(key)?;
+        let table = self.shard_for(key).lock().unwrap_or_else(|e| e.into_inner());
+        let (ok, c, bits) = table.get(key)?;
         let (p, n) = bits.split_at(pos.len());
         pos.copy_from_slice(p);
         neg.copy_from_slice(n);
@@ -650,14 +707,58 @@ impl ClosureMemo {
         Some(*ok)
     }
 
-    pub(crate) fn insert(&self, key: Vec<u64>, ok: bool, pos: &[u64], neg: &[u64], conds: u64) {
-        let mut table = self.table();
-        if table.results.len() >= Self::CAPACITY {
-            table.results.clear();
+    pub(crate) fn insert(&self, key: &[u64], ok: bool, pos: &[u64], neg: &[u64], conds: u64) {
+        let mut table = self.shard_for(key).lock().unwrap_or_else(|e| e.into_inner());
+        if table.len() >= Self::SHARD_CAPACITY {
+            table.clear();
         }
         let bits: Box<[u64]> = pos.iter().chain(neg.iter()).copied().collect();
-        table.results.insert(key, (ok, conds, bits));
+        table.insert(key.into(), (ok, conds, bits));
     }
+}
+
+/// Pre-compiled cardinal bridge for zero-allocation evaluation in `DpllEnv::check_consistency`.
+#[derive(Clone)]
+pub struct CompiledCardinalBridge {
+    pub domain_pi: Option<usize>,
+    pub has_unknown_domain: bool,
+    pub prop_pi: Option<usize>,
+    pub left: crate::cardinal::CardSym,
+    pub right: crate::cardinal::CardSym,
+    pub op: crate::ast::CmpOp,
+}
+
+/// Pre-compiled cardinal rule for zero-allocation evaluation in `CardinalGraph::propagate_space_rules_bits`.
+#[derive(Clone)]
+pub struct CompiledCardinalRule {
+    pub valid: bool,
+    pub needs_t1: bool,
+    pub guard_pis: Vec<usize>,
+    pub needs: Vec<(crate::cardinal::CardSym, crate::cardinal::CardSym)>,
+    pub left: crate::cardinal::CardSym,
+    pub right: crate::cardinal::CardSym,
+}
+
+/// Pre-compiled relational cardinal law guards `(is_source, prop_idx)` (valid iff all guards are positive & known).
+#[derive(Clone)]
+pub struct CompiledRelCardLaw {
+    pub valid: bool,
+    pub guards: Vec<(bool, usize)>,
+}
+
+/// Pre-compiled construction cardinal law guards `(arg_role: None => result, Some(i) => arg_i; prop_idx; positive)`.
+#[derive(Clone)]
+pub struct CompiledConstrCardLaw {
+    pub valid: bool,
+    pub guards: Vec<(Option<usize>, usize, bool)>,
+}
+
+/// Lazily computed bank of up to 128 diverse ZFC SAT models used by `impact::simulate_consequences`
+/// to filter out open problems that remain satisfiable under an added exclusion clause in O(1) bit ops.
+pub struct ZfcImpactModels {
+    pub model_pos: Vec<[u64; 2]>,
+    pub model_neg: Vec<[u64; 2]>,
+    pub problem_sat_mask: Vec<[u64; 2]>,
 }
 
 /// Fast indexed view over a `KnowledgeBase`.
@@ -687,11 +788,22 @@ pub struct KbIndex {
     pub trigger_props: Vec<usize>,
     /// Pre-compiled implications (zero HashMap lookups / zero String clones during space interning!).
     pub compiled_implications: Vec<CompiledImplication>,
+    /// Distinct axiom strings referenced by any `compiled_implications[i].axioms` (sorted).
+    /// When `len() <= 64`, bit `k` represents `imp_axiom_names[k]` in `CompiledImplication::axiom_mask`
+    /// and `ClosureMemo` keys.
+    pub imp_axiom_names: Vec<String>,
     /// Pre-compiled `(cond_idx, prop_idx, positive)` pairs from `conditions[ci].implied_by`.
     pub compiled_cond_implied_by: Vec<(usize, usize, bool)>,
     /// Trigger index: `imp_by_falsified_lit[pi * 2 + usize::from(val)]` lists indices into
     /// `compiled_implications` whose clause contains `(pi, !val)` (so setting `pi = val` falsifies it).
     pub imp_by_falsified_lit: Vec<Vec<usize>>,
+    /// Direct binary implication edges for unconditional ZFC 2-literal clauses:
+    /// setting literal `lit` immediately forces every literal in `binary_zfc_edges[lit]`.
+    pub binary_zfc_edges: Vec<Vec<usize>>,
+    /// Subset of `imp_by_falsified_lit` excluding clauses already handled by `binary_zfc_edges`.
+    pub non_binary_imp_by_falsified_lit: Vec<Vec<usize>>,
+    /// Distinct literal count for each clause in `compiled_implications` (used by false-count unit propagation).
+    pub compiled_imp_distinct_len: Vec<u16>,
     /// Trigger index: `imp_by_cond[ci]` lists indices into `compiled_implications` guarded by condition `ci`.
     pub imp_by_cond: Vec<Vec<usize>>,
     /// Indices into `compiled_implications` with `clause.len() <= 1`.
@@ -720,6 +832,33 @@ pub struct KbIndex {
     pub zfc_sorted_spaces: Vec<usize>,
     /// Pre-built base ZFC implication SAT solver (cloned by `impact.rs` instead of rebuilding from 3,000+ implications).
     pub zfc_implication_sat: crate::sat::SatSolver,
+    /// Indices into `compiled_implications` that require at least one axiom.
+    pub compiled_axiom_implications: Vec<usize>,
+    /// Pre-built guarded ZFC implication template for Space 0 in `DpllEnv::intern_space`.
+    pub zfc_space0_sat: crate::sat::SatSolver,
+    pub zfc_space0_selectors: Vec<crate::sat::Lit>,
+    pub zfc_space0_labels: Vec<crate::env::StoredLabel>,
+    pub zfc_space0_sel_map: Vec<u32>,
+    /// Pre-indexed unresolved profile open problems `(open_problem_idx, necessary_only, lits)`.
+    pub unresolved_profile_problems: Vec<(usize, bool, Vec<crate::sat::Lit>)>,
+    /// Distinct property indices referenced by any unresolved profile open problem.
+    pub open_problem_probe_vars: Vec<usize>,
+    /// Pre-built base ZFC `CardinalGraph` template (cloned per `DpllEnv::new` instead of reseeding constants).
+    pub zfc_cardinal_graph: crate::cardinal::CardinalGraph,
+    /// Pre-resolved indices for hot properties used in relation/cardinal closure.
+    pub prop_compact: Option<usize>,
+    pub prop_t1: Option<usize>,
+    pub prop_t2: Option<usize>,
+    /// Pre-compiled cardinal bridges, cardinal rules, relational cardinal laws, and construction cardinal laws.
+    pub compiled_cardinal_bridges: Vec<CompiledCardinalBridge>,
+    pub compiled_cardinal_rules: Vec<CompiledCardinalRule>,
+    pub compiled_rel_card_laws: Vec<CompiledRelCardLaw>,
+    pub compiled_constr_card_laws: Vec<CompiledConstrCardLaw>,
+    /// Pre-closed candidate extensions `(extra_lits, closed_axioms, large_cardinal)` for single axioms
+    /// and consistency regimes, sorted in canonical sweep priority order.
+    pub precomputed_extensions: Vec<(Vec<String>, std::collections::HashSet<String>, bool)>,
+    /// Lazily populated bank of diverse ZFC models for fast `impact::simulate_consequences`.
+    pub zfc_impact_models: std::sync::Arc<std::sync::OnceLock<ZfcImpactModels>>,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -1019,7 +1158,25 @@ impl KbIndex {
                     concl,
                     has_conditions: !imp.conditions.is_empty(),
                     axioms: imp.axioms.clone(),
+                    axiom_mask: 0,
                 });
+            }
+        }
+        let mut imp_axiom_names: Vec<String> = compiled_implications
+            .iter()
+            .flat_map(|cimp| cimp.axioms.iter().cloned())
+            .collect();
+        imp_axiom_names.sort_unstable();
+        imp_axiom_names.dedup();
+        if imp_axiom_names.len() <= 64 {
+            for cimp in &mut compiled_implications {
+                let mut m = 0u64;
+                for a in &cimp.axioms {
+                    if let Ok(bit) = imp_axiom_names.binary_search(a) {
+                        m |= 1u64 << bit;
+                    }
+                }
+                cimp.axiom_mask = m;
             }
         }
         let mut compiled_cond_implied_by = Vec::new();
@@ -1039,22 +1196,69 @@ impl KbIndex {
 
         // Build literal/condition trigger index for O(touched) bitset unit propagation.
         let mut imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
+        let mut binary_zfc_edges = vec![Vec::new(); num_props * 2];
+        let mut non_binary_imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
+        let mut compiled_imp_distinct_len = vec![0u16; compiled_implications.len()];
         let mut imp_by_cond = vec![Vec::new(); kb.conditions.len()];
         let mut unit_implications = Vec::new();
         for (cidx, cimp) in compiled_implications.iter().enumerate() {
             if cimp.clause.len() <= 1 {
                 unit_implications.push(cidx);
             }
+            let mut distinct = 0u16;
+            for (i, &lit) in cimp.clause.iter().enumerate() {
+                if !cimp.clause[..i].contains(&lit) {
+                    distinct = distinct.saturating_add(1);
+                }
+            }
+            compiled_imp_distinct_len[cidx] = distinct;
+            let is_binary_zfc = cimp.axioms.is_empty()
+                && !cimp.has_conditions
+                && cimp.clause.len() == 2
+                && cimp.clause[0].0 < num_props
+                && cimp.clause[1].0 < num_props;
+            if is_binary_zfc {
+                let (p0, v0) = cimp.clause[0];
+                let (p1, v1) = cimp.clause[1];
+                let f0 = p0 * 2 + usize::from(!v0);
+                let t1 = p1 * 2 + usize::from(v1);
+                let f1 = p1 * 2 + usize::from(!v1);
+                let t0 = p0 * 2 + usize::from(v0);
+                binary_zfc_edges[f0].push(t1);
+                binary_zfc_edges[f1].push(t0);
+            }
             for &(off, lpos) in &cimp.clause {
                 if off < num_props {
                     // Clause literal `(off, lpos)` is falsified when `off` takes value `!lpos`.
-                    imp_by_falsified_lit[off * 2 + usize::from(!lpos)].push(cidx);
+                    let flit = off * 2 + usize::from(!lpos);
+                    imp_by_falsified_lit[flit].push(cidx);
+                    if !is_binary_zfc {
+                        non_binary_imp_by_falsified_lit[flit].push(cidx);
+                    }
                 } else {
                     let ci = off - num_props;
                     if ci < imp_by_cond.len() {
                         imp_by_cond[ci].push(cidx);
                     }
                 }
+            }
+        }
+        for edges in &mut binary_zfc_edges {
+            if edges.len() > 1 {
+                edges.sort_unstable();
+                edges.dedup();
+            }
+        }
+        for list in &mut non_binary_imp_by_falsified_lit {
+            if list.len() > 1 {
+                list.sort_unstable();
+                list.dedup();
+            }
+        }
+        for list in &mut imp_by_cond {
+            if list.len() > 1 {
+                list.sort_unstable();
+                list.dedup();
             }
         }
 
@@ -1463,6 +1667,193 @@ impl KbIndex {
             ]);
         }
 
+        let mut compiled_axiom_implications: Vec<usize> = Vec::new();
+        let mut zfc_space0_sat = crate::sat::SatSolver::new();
+        zfc_space0_sat.ensure_vars(num_props_sat + num_conds_sat);
+        let zfc_imp_count = compiled_implications
+            .iter()
+            .filter(|c| c.axioms.is_empty())
+            .count();
+        zfc_space0_sat.reserve_vars(zfc_imp_count);
+        let mut zfc_space0_selectors: Vec<crate::sat::Lit> = Vec::with_capacity(zfc_imp_count);
+        let mut zfc_space0_labels: Vec<crate::env::StoredLabel> = Vec::with_capacity(zfc_imp_count);
+        let mut zfc_space0_sel_map: Vec<u32> =
+            vec![u32::MAX; num_props_sat + num_conds_sat + zfc_imp_count];
+        let mut s0_src: Vec<crate::sat::Lit> = Vec::with_capacity(8);
+        let mut s0_buf: Vec<crate::sat::Lit> = Vec::with_capacity(9);
+        for (ci, cimp) in compiled_implications.iter().enumerate() {
+            if !cimp.axioms.is_empty() {
+                compiled_axiom_implications.push(ci);
+                continue;
+            }
+            s0_src.clear();
+            s0_src.extend(
+                cimp.clause
+                    .iter()
+                    .map(|&(off, pos)| crate::sat::Lit::from_signed(off, pos)),
+            );
+            let sel = zfc_space0_sat.add_guarded_clause_buf(&s0_src, &mut s0_buf);
+            let idx = zfc_space0_labels.len() as u32;
+            zfc_space0_selectors.push(sel);
+            zfc_space0_labels.push(crate::env::StoredLabel::Implication {
+                space: 0,
+                imp_idx: cimp.imp_idx,
+            });
+            let v = sel.var();
+            if zfc_space0_sel_map.len() <= v {
+                zfc_space0_sel_map.resize(v + 1, u32::MAX);
+            }
+            zfc_space0_sel_map[v] = idx;
+        }
+
+        let mut unresolved_profile_problems = Vec::new();
+        let mut open_prop_seen = vec![false; num_props];
+        for (p_idx, p) in kb.open_problems.iter().enumerate() {
+            if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
+                continue;
+            }
+            let mut lits = Vec::with_capacity(p.facts.len());
+            let mut ok = true;
+            for (pid, pos) in &p.facts {
+                if let Some(&pi) = prop_idx.get(pid) {
+                    lits.push(crate::sat::Lit::from_signed(pi, *pos));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                for &lit in &lits {
+                    open_prop_seen[lit.var()] = true;
+                }
+                unresolved_profile_problems.push((p_idx, p.necessary_only, lits));
+            }
+        }
+        let open_problem_probe_vars: Vec<usize> = open_prop_seen
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &used)| used.then_some(i))
+            .collect();
+
+        let zfc_cardinal_graph = crate::cardinal::CardinalGraph::new_zfc();
+        let compile_sym = |sym: &str| -> crate::cardinal::CardSym {
+            if let Some(fi) = crate::cardinal::card_func_id(sym) {
+                crate::cardinal::CardSym::Func(fi)
+            } else if let Some(cid) = zfc_cardinal_graph.lookup_const(sym) {
+                crate::cardinal::CardSym::Const(cid)
+            } else {
+                crate::cardinal::CardSym::Other(sym.to_string())
+            }
+        };
+        let prop_compact = prop_idx.get("compact").copied();
+        let prop_t1 = prop_idx.get("t1").copied();
+        let prop_t2 = prop_idx.get("t2").copied();
+
+        let compiled_cardinal_bridges: Vec<CompiledCardinalBridge> = kb
+            .cardinal_bridges
+            .iter()
+            .map(|b| {
+                let op = match b.op.as_str() {
+                    "=" => Some(crate::ast::CmpOp::Eq),
+                    "<=" | "≤" => Some(crate::ast::CmpOp::Le),
+                    "<" => Some(crate::ast::CmpOp::Lt),
+                    _ => None,
+                };
+                let (domain_pi, has_unknown_domain) = match &b.domain {
+                    Some(d) => match prop_idx.get(d).copied() {
+                        Some(pi) => (Some(pi), false),
+                        None => (None, true),
+                    },
+                    None => (None, false),
+                };
+                CompiledCardinalBridge {
+                    domain_pi,
+                    has_unknown_domain,
+                    prop_pi: op.and_then(|_| prop_idx.get(&b.property).copied()),
+                    left: compile_sym(&b.left),
+                    right: compile_sym(&b.right),
+                    op: op.unwrap_or(crate::ast::CmpOp::Eq),
+                }
+            })
+            .collect();
+
+        let compiled_cardinal_rules: Vec<CompiledCardinalRule> = kb
+            .cardinal_rules
+            .iter()
+            .map(|r| {
+                let mut valid = true;
+                let mut guard_pis = Vec::with_capacity(r.guards.len());
+                for g in &r.guards {
+                    if let Some(&pi) = prop_idx.get(g) {
+                        guard_pis.push(pi);
+                    } else {
+                        valid = false;
+                        break;
+                    }
+                }
+                let needs = r
+                    .needs
+                    .iter()
+                    .map(|(a, b)| (compile_sym(a), compile_sym(b)))
+                    .collect();
+                CompiledCardinalRule {
+                    valid,
+                    needs_t1: r.left == "pseudocharacter" || r.right == "pseudocharacter",
+                    guard_pis,
+                    needs,
+                    left: compile_sym(&r.left),
+                    right: compile_sym(&r.right),
+                }
+            })
+            .collect();
+
+        let compiled_rel_card_laws: Vec<CompiledRelCardLaw> = kb
+            .relational_cardinal_laws
+            .iter()
+            .map(|law| {
+                let mut valid = true;
+                let mut guards = Vec::with_capacity(law.guards.len());
+                for (role, prop, pos) in &law.guards {
+                    if !*pos {
+                        valid = false;
+                        break;
+                    }
+                    if let Some(&pi) = prop_idx.get(prop) {
+                        guards.push((role == "source", pi));
+                    } else {
+                        valid = false;
+                        break;
+                    }
+                }
+                CompiledRelCardLaw { valid, guards }
+            })
+            .collect();
+
+        let compiled_constr_card_laws: Vec<CompiledConstrCardLaw> = kb
+            .construction_cardinal_laws
+            .iter()
+            .map(|law| {
+                let mut valid = true;
+                let mut guards = Vec::with_capacity(law.guards.len());
+                for (role, prop, pos) in &law.guards {
+                    let target = if role == "result" {
+                        Some(None)
+                    } else if let Some(rest) = role.strip_prefix("arg") {
+                        rest.parse::<usize>().ok().map(Some)
+                    } else {
+                        None
+                    };
+                    if let (Some(t), Some(&pi)) = (target, prop_idx.get(prop)) {
+                        guards.push((t, pi, *pos));
+                    } else {
+                        valid = false;
+                        break;
+                    }
+                }
+                CompiledConstrCardLaw { valid, guards }
+            })
+            .collect();
+
         let mut idx = Self {
             closure_memo: ClosureMemo::default(),
             kb,
@@ -1483,8 +1874,12 @@ impl KbIndex {
             prop_words,
             trigger_props,
             compiled_implications,
+            imp_axiom_names,
             compiled_cond_implied_by,
             imp_by_falsified_lit,
+            binary_zfc_edges,
+            non_binary_imp_by_falsified_lit,
+            compiled_imp_distinct_len,
             imp_by_cond,
             unit_implications,
             cond_by_lit,
@@ -1500,7 +1895,64 @@ impl KbIndex {
             axiom_gated_ind_cases,
             zfc_sorted_spaces,
             zfc_implication_sat,
+            compiled_axiom_implications,
+            zfc_space0_sat,
+            zfc_space0_selectors,
+            zfc_space0_labels,
+            zfc_space0_sel_map,
+            unresolved_profile_problems,
+            open_problem_probe_vars,
+            zfc_cardinal_graph,
+            prop_compact,
+            prop_t1,
+            prop_t2,
+            compiled_cardinal_bridges,
+            compiled_cardinal_rules,
+            compiled_rel_card_laws,
+            compiled_constr_card_laws,
+            precomputed_extensions: Vec::new(),
+            zfc_impact_models: std::sync::Arc::new(std::sync::OnceLock::new()),
         };
+        // Precompute closed axiom sets for all single certified-consistent axiom literals and
+        // recorded joint-consistency regimes once so `candidate_extensions` never repeats `close_axioms`.
+        {
+            let mut raw_ext: Vec<(Vec<String>, std::collections::HashSet<String>, bool)> = Vec::new();
+            let mut seen_closed: std::collections::HashSet<Vec<String>> =
+                std::collections::HashSet::new();
+            for ax in &idx.kb.axioms {
+                let large = ax.id == "pfa" || ax.id == "oca";
+                for (lit, ok) in [
+                    (ax.id.clone(), ax.consistent_pos),
+                    (format!("~{}", ax.id), ax.consistent_neg),
+                ] {
+                    if !ok {
+                        continue;
+                    }
+                    if let Ok(closed) = crate::env::close_axioms(&idx, std::slice::from_ref(&lit)) {
+                        let mut key: Vec<String> = closed.iter().cloned().collect();
+                        key.sort();
+                        if seen_closed.insert(key) {
+                            raw_ext.push((vec![lit], closed, large));
+                        }
+                    }
+                }
+            }
+            for reg in &idx.kb.consistency_regimes {
+                if let Ok(closed) = crate::env::close_axioms(&idx, &reg.axioms) {
+                    let mut key: Vec<String> = closed.iter().cloned().collect();
+                    key.sort();
+                    if seen_closed.insert(key) {
+                        raw_ext.push((reg.axioms.clone(), closed, reg.large_cardinal));
+                    }
+                }
+            }
+            raw_ext.sort_by(|a, b| {
+                a.2.cmp(&b.2)
+                    .then_with(|| a.0.len().cmp(&b.0.len()))
+                    .then_with(|| a.0.cmp(&b.0))
+            });
+            idx.precomputed_extensions = raw_ext;
+        }
         let empty_ax: std::collections::HashSet<String> = std::collections::HashSet::new();
         let empty_p = vec![0u64; idx.prop_words];
         let empty_n = vec![0u64; idx.prop_words];

@@ -248,6 +248,16 @@ def reduced_homology(simplices: set[int]) -> list[tuple[int, list[int]]]:
     chain complex that removes an acyclic summand ℤ → ℤ), then a Smith form of
     what is left.
     """
+    if simplices:
+        try:
+            from topology_by_example import _query
+            fn = getattr(_query, "simplices_reduced_homology", None)
+        except ImportError:
+            fn = None
+        if fn is not None and max(simplices).bit_length() <= 128:
+            res = fn(list(simplices))
+            if res is not None:
+                return [(int(r), [int(d) for d in t]) for r, t in res]
     simplices = set(simplices)
     top = max(s.bit_count() for s in simplices) - 1
     # Augmented: the empty simplex in degree -1.
@@ -342,6 +352,23 @@ def poset_homology(order: Order) -> list[tuple[int, list[int]]]:
     n = len(order)
     up = upper_sets(order)
     core = beat_core((1 << n) - 1, order, up)
+    if core:
+        try:
+            from topology_by_example import _query
+        except ImportError:
+            _query = None
+        if _query is not None:
+            if n <= 128 and hasattr(_query, "poset_reduced_homology"):
+                res = _query.poset_reduced_homology(list(order), core)
+                if res is not None:
+                    return [(int(r), [int(d) for d in t]) for r, t in res[1:]]
+            elif hasattr(_query, "poset_reduced_homology_adj"):
+                pts = list(bits(core))
+                idx = {x: i for i, x in enumerate(pts)}
+                adj = [[idx[y] for y in bits(order[x] & core & ~(1 << x))] for x in pts]
+                res = _query.poset_reduced_homology_adj(adj)
+                if res is not None:
+                    return [(int(r), [int(d) for d in t]) for r, t in res[1:]]
     return reduced_homology(order_complex(core, order))[1:]
 
 

@@ -110,6 +110,8 @@ impl PyTheoryTable {
                 }
                 out.push(TransferClause { needs_conditions, lits });
             }
+            let idx = table.inner.transfers.len();
+            table.inner.transfers_by_op.entry(operator.clone()).or_default().push(idx);
             table.inner.transfers.push(Transfer { tid, operator, axioms, status, conditions, clauses: out });
         }
         for id in deferred {
@@ -118,6 +120,27 @@ impl PyTheoryTable {
         }
         table.inner.tid_rank = Theory::rank(&table.inner.tids);
         Ok(table)
+    }
+
+    /// Clone this table's base theorems (with empty `induced`), sharing the interned `Names`.
+    fn clone_base(&self) -> Self {
+        let mut inner = self.inner.clone();
+        inner.induced.clear();
+        inner.generation = 0;
+        Self {
+            inner,
+            tid_index: self.tid_index.clone(),
+            names: self.names.clone(),
+        }
+    }
+
+    /// Clone this table including any installed `induced` clauses, sharing the interned `Names`.
+    fn clone_full(&self) -> Self {
+        Self {
+            inner: self.inner.clone(),
+            tid_index: self.tid_index.clone(),
+            names: self.names.clone(),
+        }
     }
 
     /// Set the implications the characterisations induce: ``(id, axioms, status rank,
@@ -138,13 +161,39 @@ impl PyTheoryTable {
     /// The ids of the theorems of a set of bits (``RowResult.theorem_bits``), sorted; a theorem
     /// whose id is empty is left out.
     fn theorem_ids<'py>(&self, py: Python<'py>, bits: &[u8]) -> PyResult<Vec<Bound<'py, PyString>>> {
-        if bits.len() != self.inner.tids.len().div_ceil(8) {
+        let n_tids = self.inner.tids.len();
+        if bits.len() != n_tids.div_ceil(8) {
             return Err(PyValueError::new_err("the bits are not of this table's theorems"));
         }
-        let mut tids: Vec<usize> = (0..self.inner.tids.len())
-            .filter(|&t| bits[t / 8] >> (t % 8) & 1 != 0 && !self.inner.tids[t].is_empty())
-            .collect();
-        tids.sort_by(|&a, &b| self.inner.tids[a].cmp(&self.inner.tids[b]));
+        let mut tids: Vec<usize> = Vec::new();
+        let mut base = 0usize;
+        let chunks = bits.chunks_exact(8);
+        let rem = chunks.remainder();
+        for chunk in chunks {
+            let mut w = u64::from_le_bytes(chunk.try_into().unwrap());
+            while w != 0 {
+                let bit = w.trailing_zeros() as usize;
+                let t = base + bit;
+                if t < n_tids && !self.inner.tids[t].is_empty() {
+                    tids.push(t);
+                }
+                w &= w - 1;
+            }
+            base += 64;
+        }
+        for &byte in rem {
+            let mut b = byte;
+            while b != 0 {
+                let bit = b.trailing_zeros() as usize;
+                let t = base + bit;
+                if t < n_tids && !self.inner.tids[t].is_empty() {
+                    tids.push(t);
+                }
+                b &= b - 1;
+            }
+            base += 8;
+        }
+        tids.sort_unstable_by_key(|&t| self.inner.tid_rank[t]);
         Ok(tids.into_iter().map(|t| self.names.tids[t].bind(py).clone()).collect())
     }
 
@@ -349,9 +398,24 @@ impl Gathered<'_> {
         &self,
         set: &tbe_kernels::propagate::ClauseSet,
     ) -> Result<tbe_kernels::propagate::Propagation, tbe_kernels::propagate::UnknownStatus> {
+        thread_local! {
+            static SCRATCH: std::cell::RefCell<tbe_kernels::propagate::PropagateScratch> =
+                std::cell::RefCell::new(tbe_kernels::propagate::PropagateScratch::default());
+        }
+        SCRATCH.with(|cell| {
+            let mut scratch = cell.borrow_mut();
+            self.propagate_with_scratch(set, &mut scratch)
+        })
+    }
+
+    fn propagate_with_scratch(
+        &self,
+        set: &tbe_kernels::propagate::ClauseSet,
+        scratch: &mut tbe_kernels::propagate::PropagateScratch,
+    ) -> Result<tbe_kernels::propagate::Propagation, tbe_kernels::propagate::UnknownStatus> {
         match self.present {
-            Some(present) => set.propagate_present(&self.facts, &self.role_rank, present),
-            None => set.propagate(&self.facts, &self.role_rank),
+            Some(present) => set.propagate_present_with_scratch(&self.facts, &self.role_rank, present, scratch),
+            None => set.propagate_with_scratch(&self.facts, &self.role_rank, scratch),
         }
     }
 }
@@ -412,23 +476,26 @@ pub fn derive_rows<'py>(
     let threads = threads.clamp(1, n.max(1));
     let work: Vec<(&tbe_kernels::propagate::ClauseSet, &Gathered<'_>)> = sets.iter().copied().zip(&gathered).collect();
     let propagated: Vec<Option<tbe_kernels::propagate::Propagation>> = py.detach(|| {
-        let run = |i: usize| work[i].1.propagate(work[i].0).ok();
         if threads == 1 {
-            return (0..n).map(run).collect();
+            let mut scratch = tbe_kernels::propagate::PropagateScratch::default();
+            return (0..n)
+                .map(|i| work[i].1.propagate_with_scratch(work[i].0, &mut scratch).ok())
+                .collect();
         }
-        // each thread takes the next row not yet taken
+        // each thread takes the next row not yet taken, reusing its own scratch buffers
         let next = std::sync::atomic::AtomicUsize::new(0);
         let mut parts: Vec<Vec<(usize, Option<tbe_kernels::propagate::Propagation>)>> = std::thread::scope(|scope| {
             let handles: Vec<_> = (0..threads)
                 .map(|_| {
                     scope.spawn(|| {
+                        let mut scratch = tbe_kernels::propagate::PropagateScratch::default();
                         let mut out = Vec::new();
                         loop {
                             let i = next.fetch_add(1, Ordering::Relaxed);
                             if i >= n {
                                 return out;
                             }
-                            out.push((i, run(i)));
+                            out.push((i, work[i].1.propagate_with_scratch(work[i].0, &mut scratch).ok()));
                         }
                     })
                 })
@@ -539,6 +606,38 @@ impl PyGrounding {
             }
         }
         if let Some(arg_rows) = &rows.rows {
+            // Fast path: when there are no explicit facts and all arg_rows have distinct roles
+            // and are PyRowResult objects, (role, prop) keys are guaranteed unique across all inputs
+            // (a PyRowResult's `given` and `derived` are disjoint per property).
+            let disjoint_native = facts.is_empty()
+                && arg_rows.iter().all(|(_, d)| d.is_instance_of::<PyRowResult>())
+                && (arg_rows.len() <= 1
+                    || (arg_rows.len() == 2 && arg_rows[0].0 != arg_rows[1].0));
+            if disjoint_native {
+                for (role, derivations) in arg_rows {
+                    if *role >= self.n_roles {
+                        return Err(PyValueError::new_err("a row names a role out of range"));
+                    }
+                    let result = derivations.cast::<PyRowResult>()?.get();
+                    if !Arc::ptr_eq(&result.grounding.get().names, &self.names) {
+                        return Err(PyValueError::new_err("a row is of another table"));
+                    }
+                    let base = role * g.n_props;
+                    facts.reserve(result.given.len() + result.derived.len());
+                    for &(prop, value, rank) in &result.given {
+                        let k = g.key_of[base + prop as usize];
+                        if k != u32::MAX {
+                            facts.push((k, value, rank));
+                        }
+                    }
+                    for &(prop, value, rank, _) in &result.derived {
+                        let k = g.key_of[base + prop as usize];
+                        if k != u32::MAX {
+                            facts.push((k, value, rank));
+                        }
+                    }
+                }
+            } else {
             let mut seen = vec![false; g.keys.len()];
             for &(k, _, _) in &facts {
                 seen[k as usize] = true;
@@ -595,10 +694,31 @@ impl PyGrounding {
                     facts.push((k, value.is_truthy()?, rank));
                 }
             }
+            }
         }
         // the subjects' ranks, as their names sort
-        let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
-        let role_rank = Theory::rank(&names);
+        let role_rank = match subjects.len() {
+            0 => Vec::new(),
+            1 => vec![0],
+            2 => {
+                let ord = if let (Ok(sa), Ok(sb)) = (subjects[0].cast::<PyString>(), subjects[1].cast::<PyString>()) {
+                    sa.to_str()?.cmp(sb.to_str()?)
+                } else {
+                    let a: String = subjects[0].extract()?;
+                    let b: String = subjects[1].extract()?;
+                    a.cmp(&b)
+                };
+                match ord {
+                    std::cmp::Ordering::Less => vec![0, 1],
+                    std::cmp::Ordering::Equal => vec![0, 0],
+                    std::cmp::Ordering::Greater => vec![1, 0],
+                }
+            }
+            _ => {
+                let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
+                Theory::rank(&names)
+            }
+        };
         Ok(Gathered { facts, own, role_rank, present })
     }
 
@@ -773,6 +893,72 @@ impl PyRowResult {
         props.into_iter().map(|p| p.and_then(|p| self.at(p))).collect()
     }
 
+    /// Pack derived values for ``props`` into little-endian bitmask bytes matching
+    /// ``frontier._Bits.of`` / ``_CandidateEvaluator._input``: bit ``2*i + (0 if val else 1)``
+    /// is set for every property with status rank >= ``min_rank``. If ``reject_below`` is true
+    /// and any property has a value with status rank < ``min_rank``, returns ``None``.
+    fn frontier_mask<'py>(
+        &self,
+        py: Python<'py>,
+        props: Vec<Option<usize>>,
+        min_rank: i8,
+        reject_below: bool,
+    ) -> Option<Bound<'py, PyBytes>> {
+        let mut bytes = vec![0u8; (2 * props.len()).div_ceil(8).max(1)];
+        for (i, p) in props.into_iter().enumerate() {
+            if let Some(code) = p.and_then(|p| self.at(p)) {
+                let rank = code >> 1;
+                if rank < min_rank {
+                    if reject_below {
+                        return None;
+                    }
+                    continue;
+                }
+                let bit = 2 * i + usize::from((code & 1) == 0);
+                bytes[bit / 8] |= 1 << (bit % 8);
+            }
+        }
+        Some(PyBytes::new(py, &bytes))
+    }
+
+    /// Return `(pos_bytes, neg_bytes)` little-endian bitsets over `prop_map[table_prop] -> out_idx`
+    /// for all derived (and non-overridden given) facts with `status >= min_rank`.
+    fn frontier_pos_neg<'py>(
+        &self,
+        py: Python<'py>,
+        prop_map: Vec<Option<usize>>,
+        n_out: usize,
+        min_rank: i8,
+    ) -> (Bound<'py, PyBytes>, Bound<'py, PyBytes>) {
+        let nbytes = n_out.div_ceil(8).max(1);
+        let mut pos = vec![0u8; nbytes];
+        let mut neg = vec![0u8; nbytes];
+        for (p, &x) in self.at.iter().enumerate() {
+            if x != NO_VALUE && (x >> 1) >= min_rank {
+                if let Some(Some(out_i)) = prop_map.get(p) {
+                    if (x & 1) != 0 {
+                        pos[out_i >> 3] |= 1u8 << (out_i & 7);
+                    } else {
+                        neg[out_i >> 3] |= 1u8 << (out_i & 7);
+                    }
+                }
+            }
+        }
+        for &(prop, value, status) in &self.given {
+            let p = prop as usize;
+            if self.at.get(p).copied().unwrap_or(NO_VALUE) == NO_VALUE && status >= min_rank {
+                if let Some(Some(out_i)) = prop_map.get(p) {
+                    if value {
+                        pos[out_i >> 3] |= 1u8 << (out_i & 7);
+                    } else {
+                        neg[out_i >> 3] |= 1u8 << (out_i & 7);
+                    }
+                }
+            }
+        }
+        (PyBytes::new(py, &pos), PyBytes::new(py, &neg))
+    }
+
     /// How many of the facts the row was given are kept here (those about a property of the
     /// table).
     #[getter]
@@ -832,6 +1018,154 @@ impl PyRowResult {
             }
         }
         out
+    }
+
+    /// Return `{prop_id: bool}` for all facts (derived, plus given facts not overridden by
+    /// derived) whose status rank is at least `min_rank`, without constructing Python `Derivation`
+    /// objects.
+    fn min_status_values<'py>(&self, py: Python<'py>, min_rank: i8) -> PyResult<Bound<'py, PyDict>> {
+        let names = &self.grounding.get().names;
+        let dict = PyDict::new(py);
+        for &(prop, value, status, _) in &self.derived {
+            if status >= min_rank {
+                dict.set_item(names.props[prop as usize].bind(py), value)?;
+            }
+        }
+        for &(prop, value, status) in &self.given {
+            if self.at[prop as usize] == NO_VALUE && status >= min_rank {
+                dict.set_item(names.props[prop as usize].bind(py), value)?;
+            }
+        }
+        Ok(dict)
+    }
+
+    /// Return `{prop_id: bool}` for all facts (given and derived) whose status rank equals
+    /// `exact_rank` (or `>= 0` when `exact_rank < 0`), without constructing Python `Derivation` objects.
+    #[pyo3(signature = (exact_rank=-1))]
+    fn status_values<'py>(&self, py: Python<'py>, exact_rank: i8) -> PyResult<Bound<'py, PyDict>> {
+        let names = &self.grounding.get().names;
+        let dict = PyDict::new(py);
+        // Derived values match `Row.derivations` (where asserted/given facts are also in `derived`
+        // or already present; mirror exact semantics: `derived` has all derived entries, and
+        // `given` has asserted facts on role 0).
+        for &(prop, value, status, _) in &self.derived {
+            if exact_rank < 0 || status == exact_rank {
+                dict.set_item(names.props[prop as usize].bind(py), value)?;
+            }
+        }
+        for &(prop, value, status) in &self.given {
+            let key = names.props[prop as usize].bind(py);
+            if !dict.contains(key)? && (exact_rank < 0 || status == exact_rank) {
+                dict.set_item(key, value)?;
+            }
+        }
+        Ok(dict)
+    }
+
+    /// Return `(pos_props, neg_props)` for derived facts whose status rank is in `allowed_mask`
+    /// (bit `rank`), mapped through `prop_map[table_prop_idx] -> Option<kb_prop_idx>`, preserving
+    /// exact `derived` insertion order without materializing Python `Derivation` objects.
+    fn kb_derived_props(&self, prop_map: Vec<Option<usize>>, allowed_mask: u8) -> (Vec<usize>, Vec<usize>) {
+        let mut pos = Vec::new();
+        let mut neg = Vec::new();
+        for &(prop, value, status, _) in &self.derived {
+            if status >= 0 && (allowed_mask & (1u8 << (status as u8))) != 0 {
+                if let Some(Some(pi)) = prop_map.get(prop as usize) {
+                    if value {
+                        pos.push(*pi);
+                    } else {
+                        neg.push(*pi);
+                    }
+                }
+            }
+        }
+        (pos, neg)
+    }
+
+    /// Construct the single derived `Derivation` for property number ``prop`` without filling the
+    /// whole row, or None if ``prop`` was not derived in this row.
+    #[pyo3(signature = (prop, make, statuses, fields=None))]
+    fn derivation_at<'py>(
+        &self,
+        py: Python<'py>,
+        prop: usize,
+        make: Bound<'py, PyAny>,
+        statuses: Vec<Bound<'py, PyAny>>,
+        fields: Option<DerivationFields<'py>>,
+    ) -> PyResult<Option<Bound<'py, PyAny>>> {
+        if self.at.get(prop).copied().unwrap_or(NO_VALUE) == NO_VALUE {
+            return Ok(None);
+        }
+        let Some(&entry) = self.derived.iter().rev().find(|&&(p, _, _, _)| p as usize == prop) else {
+            return Ok(None);
+        };
+        let into = PyDict::new(py);
+        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
+        let subjects: Vec<Bound<'py, PyAny>> = self.subjects.iter().map(|s| s.bind(py).clone()).collect();
+        self.grounding.get().fill(
+            py,
+            &subjects,
+            &[entry],
+            &into,
+            &make,
+            &statuses,
+            fields.as_ref(),
+            slots.as_ref(),
+        )?;
+        Ok(into.get_item(self.grounding.get().names.props[prop].bind(py))?)
+    }
+
+    /// Return True if every clause in ``clauses`` (each a list of ``(prop_idx, value)``) is
+    /// satisfied by this row or has at least two undecided literals (used by ``_plain_branch``).
+    fn clauses_quiet(&self, clauses: Vec<Vec<(usize, bool)>>) -> bool {
+        let truth = self.truth();
+        for clause in &clauses {
+            let mut open = 0usize;
+            let mut sat = false;
+            for &(p, v) in clause {
+                let tv = truth.get(p).copied().unwrap_or(-1);
+                if tv < 0 {
+                    open += 1;
+                    if open >= 2 {
+                        sat = true;
+                        break;
+                    }
+                } else if tv == v as i8 {
+                    sat = true;
+                    break;
+                }
+            }
+            if !sat {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// Like [`Self::clauses_quiet`], taking a pre-compiled [`PyQuietClauses`] object.
+    fn clauses_quiet_compiled(&self, compiled: &PyQuietClauses) -> bool {
+        let truth = self.truth();
+        for w in compiled.starts.windows(2) {
+            let mut open = 0usize;
+            let mut sat = false;
+            for &(p, v) in &compiled.lits[w[0] as usize..w[1] as usize] {
+                let tv = truth.get(p as usize).copied().unwrap_or(-1);
+                if tv < 0 {
+                    open += 1;
+                    if open >= 2 {
+                        sat = true;
+                        break;
+                    }
+                } else if tv == v as i8 {
+                    sat = true;
+                    break;
+                }
+            }
+            if !sat {
+                return false;
+            }
+        }
+        true
     }
 
     /// Add the derived values to the dict ``into`` by property id, in order, each a derivation
@@ -970,5 +1304,33 @@ impl Slots {
             };
             Some((slot(0)?, slot(1)?))
         }
+    }
+}
+
+/// Pre-compiled flat clause list for [`PyRowResult::clauses_quiet_compiled`].
+#[pyclass(name = "QuietClauses", module = "topology_by_example._query", frozen)]
+pub struct PyQuietClauses {
+    starts: Vec<u32>,
+    lits: Vec<(u32, bool)>,
+}
+
+#[pymethods]
+impl PyQuietClauses {
+    #[new]
+    fn new(clauses: Vec<Vec<(usize, bool)>>) -> Self {
+        let mut starts = Vec::with_capacity(clauses.len() + 1);
+        let mut lits = Vec::new();
+        starts.push(0);
+        for cl in clauses {
+            for (p, v) in cl {
+                lits.push((p as u32, v));
+            }
+            starts.push(lits.len() as u32);
+        }
+        PyQuietClauses { starts, lits }
+    }
+
+    fn __bool__(&self) -> bool {
+        self.starts.len() > 1
     }
 }

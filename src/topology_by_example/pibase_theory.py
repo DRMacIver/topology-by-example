@@ -65,7 +65,12 @@ def replays(c: Content, pb: PiBase) -> list[Replay]:
     selectors = {i: tid for i, tid in enumerate(rules.values(), len(numbers) + 1)}
     clauses = [[-i, *(-v for v in rule)] for i, rule in zip(selectors, rules, strict=True)]
     result = []
-    with Solver(bootstrap_with=clauses) as sat:
+    try:
+        from ._query import SatSolver as _NativeSat
+    except ImportError:
+        _NativeSat = None
+    ctx = _NativeSat(clauses) if _NativeSat is not None else Solver(bootstrap_with=clauses)
+    with ctx as sat:
         for uid, t in sorted(pb.theorems.items()):
             hypotheses = tuple(map(translate, t.when.subs if isinstance(t.when, And) else [t.when]))
             p, v = translate(t.then)

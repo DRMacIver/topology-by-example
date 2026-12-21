@@ -186,6 +186,27 @@ class Simplified:
 
 
 def simplify(p: gc.Pres) -> Simplified:
+    try:
+        from topology_by_example._query import simplify_presentation as _native_simplify
+    except ImportError:
+        _native_simplify = None
+    if _native_simplify is not None:
+        lt, lf, kept, full_pairs, fl_pairs, final_rels = _native_simplify(
+            p.gens, [list(r) for r in p.rels]
+        )
+        d = gc.Derivation(
+            p,
+            lemma_targets=[tuple(w) for w in lt],
+            lemma_factors=[[(tuple(c), src, neg) for c, src, neg in fs] for fs in lf],
+        )
+        full = {g: tuple(w) for g, w in full_pairs}
+        full_lemma = dict(fl_pairs)
+        final = [tuple(r) for r in final_rels]
+        return Simplified(
+            p, d, kept, full, full_lemma, final,
+            {"eliminated": len(full_lemma), "lemmas": len(d.lemma_targets),
+             "max_full": max((len(w) for w in full.values()), default=0)},
+        )
     d = gc.Derivation(p)
     table = d.table()
     cur: dict[int, tuple[Word, int]] = {}

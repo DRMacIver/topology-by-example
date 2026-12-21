@@ -1067,10 +1067,11 @@ def permutation_reps(gens: int, rels: Sequence[Word], degrees: Sequence[int] = (
                 by_max[max(x >> 1 for x in w)].append(w)
         images: list = [None] * (2 * gens)
         nodes = [0]
+        ident = tuple(range(k))
 
         def holds(g: int) -> bool:
             for w in by_max.get(g, ()):
-                if perm_word(images, w, k) != tuple(range(k)):
+                if perm_word(images, w, k) != ident:
                     return False
             return True
 

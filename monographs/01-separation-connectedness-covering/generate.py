@@ -136,12 +136,8 @@ def display_space_name(sid: str, fallback: str) -> str:
     return SPACE_NAME_OVERRIDES.get(sid, fallback)
 
 
-def tex_escape(text: str) -> str:
-    """Escape plain prose/identifiers for LaTeX outside math mode."""
-    # Preserve inline $...$ segments untouched
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {
         "–": "--",
         "—": "---",
         "’": "'",
@@ -189,19 +185,26 @@ def tex_escape(text: str) -> str:
         "≥": r"$\ge$",
         "≠": r"$\ne$",
     }
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+
+
+def tex_escape(text: str) -> str:
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+        return res
+    parts = _TEX_MATH_SPLIT_RE.split(text)
+    out = []
     for i, part in enumerate(parts):
-        if i % 2 == 1:
+        if i & 1:
             out.append(part)
             continue
-        s = part
-        s = s.replace("\\", r"\textbackslash{}")
-        for ch, rep in [("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"),
-                        ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"),
-                        ("^", r"\textasciicircum{}")]:
-            s = s.replace(ch, rep)
-        for ch, rep in unicode_map.items():
-            s = s.replace(ch, rep)
-        out.append(s)
+        p = part.translate(_TEX_TEXT_TRANS)
+        out.append(p)
     return "".join(out)
 
 
@@ -763,13 +766,13 @@ def generate_appendix_spaces(content, props: list[str],
                 for cand_ax in (("diamond",), ("ch",), ("binary-souslin-tree",)):
                     try:
                         r = evaluate(content, sid, cand_ax)
-                        if all(isinstance(r.values.get(p), bool) for p in props):
+                        if all(isinstance(r.get(p), bool) for p in props):
                             ax = cand_ax
                             break
                     except Exception:
                         pass
             r = evaluate(content, sid, ax)
-            pat = "".join("1" if r.values.get(p) is True else ("0" if r.values.get(p) is False else "?") for p in props)
+            pat = "".join("1" if r.get(p) is True else ("0" if r.get(p) is False else "?") for p in props)
             bc = f"\\texttt{{{format_bitcode(pat)}}}"
             lean_mod = ""
             if isinstance(sp.lean, dict) and sp.lean.get("module"):

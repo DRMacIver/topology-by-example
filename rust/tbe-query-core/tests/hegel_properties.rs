@@ -664,6 +664,29 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
 }
 
 #[test]
+fn empty_space_embeddings_compile_with_each_qualifier() {
+    for relation in ["embeds", "open_embeds", "closed_embeds", "clopen_embeds"] {
+        let query = format!("forall(x, {relation}(empty-space, x))");
+        let result = load_engine().run(&query, SearchBudget::default(), false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "{result:?}");
+        verify_result_lean(&result, &query);
+    }
+}
+
+#[test]
+fn implication_queries_bind_the_catalogue_topology() {
+    let query = "~forall(x, (dim-at-most-one(x) & semilocally-contractible(x) & r0(x) & \
+                 finitely-generated-fundamental-group(x) & trivial-first-homology(x)) -> \
+                 finite-fundamental-group(x))";
+    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::No { proof, .. } = result else {
+        panic!("Expected a refutation of {query}");
+    };
+    assert!(proof.lean.contains("intro X t "), "{}", proof.lean);
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
 fn implication_queries_preserve_bound_point_names() {
     let engine = load_engine();
     for query in [

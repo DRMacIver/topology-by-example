@@ -375,7 +375,12 @@ def _missing_projection(theory, clauses, axes):
     freq = Counter(abs(x) for clause in clauses for x in clause)
     encoded = [[n - x if -x in projected else x for x in clause] for clause in clauses]
     calls = 0
-    with Solver(name="g4", bootstrap_with=encoded) as sat:
+    try:
+        from ._query import SatSolver as _NativeSat
+    except ImportError:
+        _NativeSat = None
+    ctx = _NativeSat(encoded) if _NativeSat is not None else Solver(name="g4", bootstrap_with=encoded)
+    with ctx as sat:
         def visit(free, fixed):
             nonlocal calls
             calls += 1
@@ -404,9 +409,16 @@ class Frontier(ExitStack):
         self.regimes = [(guard, tuple(clauses)) for guard, clauses in regimes]
         self.solvers = []
         self.cores = {}
+        try:
+            from ._query import SatSolver as _NativeSat
+        except ImportError:
+            _NativeSat = None
         with ExitStack() as stack:
             for guard, clauses in self.regimes:
-                solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
+                if _NativeSat is not None:
+                    solver = stack.enter_context(_NativeSat([list(c) for c in clauses]))
+                else:
+                    solver = stack.enter_context(Solver(name="g4", bootstrap_with=clauses))
                 if not solver.solve():
                     raise ValueError(f"inconsistent theory under {guard}")
                 self.solvers.append((guard, solver))

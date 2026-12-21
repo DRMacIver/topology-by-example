@@ -193,7 +193,7 @@ def _implication_lean_expr(content: Content, th) -> str | None:
     return proof
 
 
-def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
+def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, Any] | None = None) -> str | None:
     """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness."""
     sp = content.spaces[sid]
     if not sp.family or sp.family not in content.families:
@@ -201,19 +201,28 @@ def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
     fam = content.families[sp.family]
     if not fam.lean or not sp.witness:
         return None
-    closure = condition_closure(fam, sp.hypothesis)
-    lines: list[str] = []
-    # Bind member's witness conditions
-    for cid in sp.hypothesis:
-        cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
-        wproof = sp.witness_proofs.get(cid, "inferInstance")
-        cname = _cond_name(cid)
-        if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
-            lines.append(f"have {cname} : {cond_expr} := {wproof}")
-            lines.append(f"let := {cname}")
-        else:
-            lines.append(f"have {cname} : {cond_expr} := {wproof}")
+    cached = None if _cache is None else _cache.get(sid)
+    if cached is None:
+        closure = condition_closure(fam, sp.hypothesis)
+        base_lines: list[str] = []
+        # Bind member's witness conditions
+        for cid in sp.hypothesis:
+            cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
+            wproof = sp.witness_proofs.get(cid, "inferInstance")
+            cname = _cond_name(cid)
+            if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
+                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+                base_lines.append(f"let := {cname}")
+            else:
+                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+        step_lines: dict[str, list[str]] = {}
+        cached = (closure, base_lines, step_lines)
+        if _cache is not None:
+            _cache[sid] = cached
+    else:
+        closure, base_lines, step_lines = cached
 
+    lines = list(base_lines)
     need: list[str] = []
 
     def add(x: str) -> None:
@@ -226,13 +235,17 @@ def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
         add(x)
 
     for x in need:
-        parent = fam.conditions[closure[x]]
-        cond_expr = substitute(fam.conditions[x].lean, sp.witness)
-        imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
-        cname = _cond_name(x)
-        lines.append(f"have {cname} : {cond_expr} := {imp_p}")
-        if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
-            lines.append(f"let := {cname}")
+        sl = step_lines.get(x)
+        if sl is None:
+            parent = fam.conditions[closure[x]]
+            cond_expr = substitute(fam.conditions[x].lean, sp.witness)
+            imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
+            cname = _cond_name(x)
+            sl = [f"have {cname} : {cond_expr} := {imp_p}"]
+            if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
+                sl.append(f"let := {cname}")
+            step_lines[x] = sl
+        lines.extend(sl)
 
     body_proof = substitute(_family_value_proof(fam, fv), sp.witness)
     if not lines:
@@ -251,20 +264,52 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
     """The problems with a solution file that fully resolves them (a half award leaves one open)."""
     import os
 
+    if not sol_dir.is_dir():
+        return frozenset()
+    directory = os.path.abspath(str(sol_dir))
+    from .open_problems import _NATIVE_STAT_FP, _SOLUTION_TEXTS, load_solutions, solution_closes
+
+    if _NATIVE_STAT_FP is not None:
+        try:
+            fp = _NATIVE_STAT_FP("solutions-dir", [directory])
+        except OSError:
+            fp = None
+        if fp is not None:
+            sig = ("fp", directory, fp)
+            known = _READ.get("solutions")
+            if known is not None and known[0] == sig:
+                return known[1]
+            # Try loading via Rust parallel YAML reader (also warms _SOLUTION_TEXTS and _SOLUTION_DIR_FP_CACHE).
+            try:
+                load_solutions(sol_dir)
+            except ValueError:
+                pass
+            else:
+                seen = _SOLUTION_TEXTS.get(directory)
+                if seen is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (sig, result)
+                    return result
     try:
         with os.scandir(sol_dir) as entries:
             files = sorted((e.name, (st := e.stat()).st_mtime_ns, st.st_size) for e in entries
                            if e.name.endswith(".yaml"))
     except OSError:
         return frozenset()
-    signature = (str(sol_dir), tuple(files))
+    signature = (directory, tuple(files))
     known = _READ.get("solutions")
     if known is not None and known[0] == signature:
         return known[1]
-    from .open_problems import solution_closes
 
     resolved: set[str] = set()
-    directory = str(sol_dir)
+    if len(files) >= 50:
+        first = files[0]
+        if solution_closes(directory, first[0], first[1], first[2]) is None:
+            load_solutions(sol_dir)
     for name, mtime_ns, size in files:
         stem = name[:-len(".yaml")]
         # (what the catalogue's loader read of the file, if it read it as it is now)
@@ -298,13 +343,18 @@ def _catalogue_meta(catalogue_path: Path) -> dict[str, dict[str, Any]]:
         return known[1]
     meta_by_id: dict[str, dict[str, Any]] = {}
     try:
-        # (the parse the site's own catalogue was built from, where this process made it)
-        from .open_problems import read_catalogue_json_digest
+        from .content_lean import kb_reference
+        from .open_problems import read_catalogue_json_digest, read_catalogue_meta_fast
 
-        cat, digest = read_catalogue_json_digest(catalogue_path)
-        for item in cat.get("problems", ()):
-            meta_by_id[item["id"]] = item
-        _READ["catalogue-digest"] = (meta_by_id, digest)
+        fast_res = None if kb_reference() else read_catalogue_meta_fast(catalogue_path)
+        if fast_res is not None:
+            meta_by_id, digest = fast_res
+            _READ["catalogue-digest"] = (meta_by_id, digest)
+        else:
+            cat, digest = read_catalogue_json_digest(catalogue_path)
+            for item in cat.get("problems", ()):
+                meta_by_id[item["id"]] = item
+            _READ["catalogue-digest"] = (meta_by_id, digest)
     except Exception:
         pass
     _READ["catalogue"] = (signature, meta_by_id)
@@ -323,6 +373,22 @@ def _statement_files(meta_by_id: dict[str, dict[str, Any]]) -> list[str]:
 def _catalogue_bodies(meta_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
     """The right-hand side of each catalogue problem's Lean statement, on one line, by problem id
     (the problems whose statement is not found are left out)."""
+    from .content_lean import kb_reference
+
+    if not kb_reference():
+        try:
+            from ._query import extract_catalogue_bodies
+        except ImportError:
+            extract_catalogue_bodies = None
+        if extract_catalogue_bodies is not None:
+            by_file: dict[str, list[tuple[str, int]]] = {}
+            for qid, meta in meta_by_id.items():
+                lf = meta.get("lean_file")
+                if lf:
+                    by_file.setdefault(lf, []).append((qid, int(meta.get("lean_line", 1))))
+            if not by_file:
+                return {}
+            return dict(extract_catalogue_bodies(str(REPO_ROOT), list(by_file.items())))
     file_cache: dict[str, list[str]] = {}
     bodies: dict[str, str] = {}
     for qid, meta in meta_by_id.items():
@@ -342,9 +408,10 @@ def _catalogue_bodies(meta_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
             if i > ln and line.startswith(("def ", "theorem ", "/--", "end ", "section ", "noncomputable def ")):
                 break
             out_lines.append(line)
-        m_body = re.search(r":=\s*(.*)", "\n".join(out_lines), re.S)
-        if m_body:
-            bodies[qid] = " ".join(m_body.group(1).split())
+        joined = "\n".join(out_lines)
+        pos = joined.find(":=")
+        if pos >= 0:
+            bodies[qid] = " ".join(joined[pos + 2:].split())
     return bodies
 
 
@@ -816,26 +883,76 @@ class _DeclSignatures:
 
 def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     """The reference for ``LeanIndex.resolve``: the modules a Lean expression needs."""
+    plain_memo: dict[str, list[str]] = {}
+    extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+    tbe_findall = _TBE_REF_RE.findall
+    dotted_findall = _DOTTED_REF_RE.findall
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+        if not extra:
+            hit = plain_memo.get(text)
+            if hit is not None:
+                return hit
+        else:
+            key = (text, extra)
+            hit = extra_memo.get(key)
+            if hit is not None:
+                return hit
         selected: set[str] = {m for m in extra if m}
         if text:
-            for ref in _TBE_REF_RE.findall(text):
-                parts = ref.split(".")
-                for k in range(len(parts), 1, -1):
-                    pref = ".".join(parts[:k])
-                    if pref in decl_to_mods:
-                        selected.update(decl_to_mods[pref])
-                        break
-            for ref in _DOTTED_REF_RE.findall(text):
-                if ref in decl_to_mods:
-                    selected.update(decl_to_mods[ref])
+            if "TopologyByExample." in text:
+                for ref in tbe_findall(text):
+                    parts = ref.split(".")
+                    for k in range(len(parts), 1, -1):
+                        pref = ".".join(parts[:k])
+                        if pref in decl_to_mods:
+                            selected.update(decl_to_mods[pref])
+                            break
+            if "." in text:
+                for ref in dotted_findall(text):
+                    if ref in decl_to_mods:
+                        selected.update(decl_to_mods[ref])
         for mod in list(selected):
             if mod in space_ext:
                 selected.update(space_ext[mod])
-        return sorted(selected)
+        out = sorted(selected)
+        if not extra:
+            plain_memo[text] = out
+        else:
+            extra_memo[(text, extra)] = out
+        return out
 
     return resolve
+
+
+class _LazyDeclModules:
+    """Lazy wrapper around `_DeclModules` / `decl_to_mods` so synthetic KBs with no Lean
+    declarations never walk `lean/` to build the hand-written index."""
+
+    __slots__ = ("_init", "_target")
+
+    def __init__(self, init) -> None:
+        self._init = init
+        self._target = None
+
+    def _ensure(self):
+        t = self._target
+        if t is None:
+            _, t = self._init()
+            self._target = t
+        return t
+
+    def get(self, name: str, default=None):
+        return self._ensure().get(name, default)
+
+    def __contains__(self, name: str) -> bool:
+        return name in self._ensure()
+
+    def __getitem__(self, name: str):
+        return self._ensure()[name]
+
+
+_NATIVE_RESOLVE_MEMO: dict[int, tuple[Any, dict[str, list[str]], dict[tuple[str, tuple[str, ...]], list[str]]]] = {}
 
 
 def _make_mod_resolver():
@@ -845,26 +962,124 @@ def _make_mod_resolver():
     Both read the index the Rust kernel holds (:func:`.content_lean.native_index`), which
     answers without the Python tables being made; where it is not available, or for a text it
     leaves to Python (a letter of another script directly before a name), the tables of
-    ``_hand_written_index`` are read by the reference above."""
-    from .content_lean import native_index
+    ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
+    state: list[Any] = []
+    fast_plain: list[dict[str, list[str]]] = []
 
-    index = native_index(LEAN_DIR)
-    if index is None:
-        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
-        return _python_mod_resolver(decl_to_mods, space_ext), decl_to_mods
-    reference: list[Any] = []
-    native = index.resolve
+    def _init():
+        if state:
+            return state[0]
+        from .content_lean import native_index
+
+        index = native_index(LEAN_DIR)
+        if index is None:
+            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+            pair = (_python_mod_resolver(decl_to_mods, space_ext), decl_to_mods)
+        else:
+            reference: list[Any] = []
+            native = index.resolve
+            idx_key = id(index)
+            held = _NATIVE_RESOLVE_MEMO.get(idx_key)
+            if held is not None and held[0] is index:
+                plain_memo, extra_memo = held[1], held[2]
+            else:
+                if len(_NATIVE_RESOLVE_MEMO) >= 16:
+                    _NATIVE_RESOLVE_MEMO.clear()
+                plain_memo, extra_memo = {}, {}
+                _NATIVE_RESOLVE_MEMO[idx_key] = (index, plain_memo, extra_memo)
+            fast_plain.append(plain_memo)
+
+            def _resolve_native(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+                if extra and not any(extra):
+                    extra = ()
+                if not extra:
+                    hit = plain_memo.get(text)
+                    if hit is not None:
+                        return hit
+                    found = native(text, ())
+                    if found is None:
+                        if not reference:
+                            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                            reference.append(_python_mod_resolver(decl_to_mods, space_ext))
+                        found = reference[0](text, ())
+                    plain_memo[text] = found
+                    return found
+                key = (text, extra)
+                hit = extra_memo.get(key)
+                if hit is not None:
+                    return hit
+                found = native(text, extra)
+                if found is None:
+                    if not reference:
+                        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                        reference.append(_python_mod_resolver(decl_to_mods, space_ext))
+                    found = reference[0](text, extra)
+                extra_memo[key] = found
+                return found
+
+            pair = (_resolve_native, _DeclModules(index))
+        state.append(pair)
+        return pair
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
-        found = native(text, extra)
-        if found is None:
-            if not reference:
-                decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
-                reference.append(_python_mod_resolver(decl_to_mods, space_ext))
-            found = reference[0](text, extra)
-        return found
+        if not text and not extra:
+            return []
+        if fast_plain:
+            if not extra or not any(extra):
+                hit = fast_plain[0].get(text)
+                if hit is not None:
+                    return hit
+            return state[0][0](text, extra)
+        return _init()[0](text, extra)
 
-    return resolve, _DeclModules(index)
+    def prewarm(pairs: list[tuple[str, tuple[str, ...]]]) -> None:
+        if not pairs:
+            return
+        _init()
+        if not fast_plain:
+            return
+        from .content_lean import native_index
+
+        index = native_index(LEAN_DIR)
+        if index is None or not hasattr(index, "resolve_many_pairs"):
+            return
+        held = _NATIVE_RESOLVE_MEMO.get(id(index))
+        if held is None or held[0] is not index:
+            return
+        plain_memo, extra_memo = held[1], held[2]
+        todo_plain: list[str] = []
+        seen_plain: set[str] = set()
+        todo_extra: list[tuple[str, tuple[str, ...]]] = []
+        seen_extra: set[tuple[str, tuple[str, ...]]] = set()
+        for text, extra in pairs:
+            if not text and not extra:
+                continue
+            if not extra or not any(extra):
+                if text not in plain_memo and text not in seen_plain:
+                    seen_plain.add(text)
+                    todo_plain.append(text)
+            else:
+                key = (text, extra)
+                if key not in extra_memo and key not in seen_extra:
+                    seen_extra.add(key)
+                    todo_extra.append(key)
+        batch: list[tuple[str, list[str]]] = [(t, []) for t in todo_plain]
+        batch.extend((t, list(ex)) for t, ex in todo_extra)
+        if not batch:
+            return
+        results = index.resolve_many_pairs(batch)
+        n_plain = len(todo_plain)
+        for i in range(n_plain):
+            found = results[i]
+            if found is not None:
+                plain_memo[todo_plain[i]] = found
+        for i, key in enumerate(todo_extra):
+            found = results[n_plain + i]
+            if found is not None:
+                extra_memo[key] = found
+
+    resolve.prewarm = prewarm  # type: ignore[attr-defined]
+    return resolve, _LazyDeclModules(_init)
 
 
 _LEAN_DECL_START_RE = re.compile(
@@ -1055,7 +1270,7 @@ def _merge_discovered_relational_transfers(
     out = list(base_transfers)
     seen = {sig_key(tr) for tr in out}
 
-    decl_sigs = _decl_sigs()
+    decl_sigs = None
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -1063,6 +1278,8 @@ def _merge_discovered_relational_transfers(
         mods = decl_to_mods.get(decl, set())
         if not mods:
             continue
+        if decl_sigs is None:
+            decl_sigs = _decl_sigs()
         mod = sorted(mods)[0]
         sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
@@ -1390,7 +1607,7 @@ def _discover_operator_relations(
                 op_by_head[full_h] = (oid, full_h)
                 op_by_head[full_h.split(".")[-1]] = (oid, full_h)
 
-    decl_sigs = _decl_sigs()
+    decl_sigs = None
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -1398,6 +1615,8 @@ def _discover_operator_relations(
         mods = decl_to_mods.get(decl, set())
         if not mods:
             continue
+        if decl_sigs is None:
+            decl_sigs = _decl_sigs()
         mod = sorted(mods)[0]
         sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
@@ -1683,13 +1902,30 @@ def compile_kb(
     *,
     lean_only: bool = True,
     include_open_problems: bool = True,
-) -> dict[str, Any]:
+    _return_json: bool = False,
+) -> Any:
     """Compile `content/` into a JSON-serializable Knowledge Base dictionary."""
     if content is None:
         content = load_content(CONTENT_DIR)
 
     _mods_for, decl_to_mods = _make_mod_resolver()
+    _member_proof_cache: dict[str, Any] = {}
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
+    if hasattr(_mods_for, "prewarm") and not kb_reference():
+        prewarm_pairs: list[tuple[str, tuple[str, ...]]] = []
+        for sp in content.spaces.values():
+            if lean_only and not sp.lean:
+                continue
+            sp_mod = sp.lean.get("module", "") if sp.lean else ""
+            ex_t = (sp_mod,) if sp_mod else ()
+            for val_rec in sp.values.values():
+                if val_rec.bool_value is not None and val_rec.status in allowed_statuses:
+                    prewarm_pairs.append((_proof(val_rec.lean or "instance", val_rec.lean_proof), ex_t))
+        for th in content.theorems.values():
+            if th.status in allowed_statuses and th.lean:
+                prewarm_pairs.append((_proof(th.lean, th.lean_proof), ()))
+        if len(prewarm_pairs) >= 128:
+            _mods_for.prewarm(prewarm_pairs)
 
     properties = [
         {
@@ -1856,6 +2092,21 @@ def compile_kb(
         except ImportError:
             pass
 
+    from .content import STATUS_RANK, prefetch_space_rows
+
+    # Prefetch all ZFC space rows in parallel Rust threads before iterating.
+    zfc_sids = [
+        sid for sid, sp in content.spaces.items()
+        if (not lean_only or sp.lean) and not space_requirements(content, sid)
+    ]
+    prefetch_space_rows(content, zfc_sids)
+    allowed_mask = 0
+    for st in allowed_statuses:
+        r = STATUS_RANK.get(st, -1)
+        if r >= 0:
+            allowed_mask |= 1 << r
+    table_prop_maps: dict[int, list[int | None]] = {}
+
     spaces = []
     for sid, sp in content.spaces.items():
         if lean_only and not sp.lean:
@@ -1873,7 +2124,25 @@ def compile_kb(
         sp_lean_text_parts = [sp.lean.get("type", "") if sp.lean else ""]
 
         if row is not None:
-            if row_props is not None:
+            native = None if kb_reference() else row.__dict__.get("_native")
+            if native is not None and hasattr(native[1], "kb_derived_props") and "derivations" not in row.__dict__:
+                given, result, tbl_prop_index, table = native
+                for pid, deriv in given.items():
+                    if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
+                        pi = prop_index.get(pid)
+                        if pi is not None:
+                            (pos_props if deriv.value else neg_props).append(pi)
+                tid = id(table)
+                pmap = table_prop_maps.get(tid)
+                if pmap is None:
+                    pmap = [None] * len(tbl_prop_index)
+                    for pid, idx in tbl_prop_index.items():
+                        pmap[idx] = prop_index.get(pid)
+                    table_prop_maps[tid] = pmap
+                dpos, dneg = result.kb_derived_props(pmap, allowed_mask)
+                pos_props.extend(dpos)
+                neg_props.extend(dneg)
+            elif row_props is not None:
                 pos_props, neg_props = row_props(row.derivations, prop_index, allowed_statuses)
             else:
                 for pid, deriv in row.derivations.items():
@@ -1900,13 +2169,15 @@ def compile_kb(
                 })
 
         # 2. Inherited family values for family members (compiled with member witness proofs!)
+        app_fvs = None
         if sp.family and sp.family in content.families:
             fam = content.families[sp.family]
             fam_mod = fam.lean.get("module", "") if fam.lean else ""
-            for fv in applicable_family_values(content, sid):
+            app_fvs = applicable_family_values(content, sid)
+            for fv in app_fvs:
                 if fv.status not in allowed_statuses or not fv.property or fv.property in direct_prop_set:
                     continue
-                inh_expr = _member_inherited_proof(content, sid, fv)
+                inh_expr = _member_inherited_proof(content, sid, fv, _member_proof_cache)
                 if inh_expr:
                     sp_lean_text_parts.append(inh_expr)
                     direct_prop_set.add(fv.property)
@@ -1949,11 +2220,11 @@ def compile_kb(
                     "lean_expr": cexpr,
                 })
         # Also include inherited family side conditions (e.g. `nonempty`)!
-        if sp.family and sp.family in content.families:
+        if app_fvs is not None:
             existing_cids = {c["condition"] for c in sp_conds}
-            for fv in applicable_family_values(content, sid):
+            for fv in app_fvs:
                 if fv.status in allowed_statuses and fv.condition and fv.value and fv.condition not in existing_cids:
-                    inh_expr = _member_inherited_proof(content, sid, fv)
+                    inh_expr = _member_inherited_proof(content, sid, fv, _member_proof_cache)
                     if inh_expr:
                         sp_lean_text_parts.append(inh_expr)
                         sp_conds.append({
@@ -2205,11 +2476,40 @@ def compile_kb(
         "open_problems": open_problems,
         "problem_links": problem_links,
     }
-    digest = hashlib.sha256(
-        _json_text(payload, sort_keys=True, ensure_ascii=True).encode("utf-8")
-    ).hexdigest()[:16]
+    if _return_json:
+        if not kb_reference():
+            try:
+                from ._query import json_dumps_fingerprinted
+            except ImportError:
+                pass
+            else:
+                res = json_dumps_fingerprinted(payload, ensure_ascii=True, compact=True)
+                if res is not None:
+                    text, digest = res
+                    payload["fingerprint"] = digest
+                    return text
+        digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
+        payload["fingerprint"] = digest
+        return _json_text(payload, sort_keys=True, ensure_ascii=True)
+    digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
     payload["fingerprint"] = digest
     return payload
+
+
+def _json_sha256(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:
+    """SHA-256 hex digest of ``_json_text(payload, ...).encode('utf-8')`` without Python buffer copies."""
+    if not kb_reference():
+        try:
+            from ._query import json_sha256
+        except ImportError:
+            pass
+        else:
+            digest = json_sha256(payload, sort_keys=sort_keys, ensure_ascii=ensure_ascii, compact=True)
+            if digest is not None:
+                return digest
+    return hashlib.sha256(
+        _json_text(payload, sort_keys=sort_keys, ensure_ascii=ensure_ascii).encode("utf-8")
+    ).hexdigest()
 
 
 def _json_text(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:
@@ -2278,14 +2578,11 @@ def compile_kb_json(
         except OSError:
             cache_path = None
 
-    raw = _json_text(
-        compile_kb(
-            content,
-            lean_only=lean_only,
-            include_open_problems=include_open_problems,
-        ),
-        sort_keys=False,
-        ensure_ascii=False,
+    raw = compile_kb(
+        content,
+        lean_only=lean_only,
+        include_open_problems=include_open_problems,
+        _return_json=True,
     )
     if cache_path is not None:
         try:

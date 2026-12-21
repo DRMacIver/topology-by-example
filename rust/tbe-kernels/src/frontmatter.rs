@@ -38,47 +38,288 @@ pub fn python_space(c: char) -> bool {
 /// The front matter (a mapping) and the body of a file's text, or `None` for a text the
 /// reference must read itself.
 pub fn split(text: &str) -> Option<(Node, String)> {
-    if !text.starts_with("---\n") || text.contains('\r') {
+    let bytes = text.as_bytes();
+    if !bytes.starts_with(b"---\n") || memchr::memchr(b'\r', bytes).is_some() {
         return None;
     }
     // Python: `text.find("\n---\n", 3)`, so the opening line's own break may close an empty block
-    let end = 3 + text[3..].find("\n---\n")?;
+    let end = 3 + memchr::memmem::find(&bytes[3..], b"\n---\n")?;
     let front = if end > 4 { &text[4..end] } else { "" };
     let node = match yamlsubset::parse(front) {
         Ok(node @ Node::Map(_)) => node,
         _ => return None,
     };
-    let mut body = text[end + 5..].trim_matches(python_space).to_string();
-    body.push('\n');
+    let rest = text[end + 5..].trim_matches(python_space);
+    let body = if rest.is_empty() {
+        "\n".to_string()
+    } else {
+        let mut s = String::with_capacity(rest.len() + 1);
+        s.push_str(rest);
+        s.push('\n');
+        s
+    };
     Some((node, body))
 }
 
-fn collect(dir: &Path, prefix: &str, out: &mut Vec<String>) {
+/// Result of [`read_tree_with_dirs`]: parsed front matter & bodies, per-directory sorted
+/// `(all_names, dir_names)` matching Python's `content._scan`, and whether any symlink was seen.
+pub struct TreeRead {
+    pub files: Vec<(String, Node, String)>,
+    pub dirs: Vec<(String, Vec<String>, Vec<String>)>,
+    pub has_symlinks: bool,
+}
+
+fn collect_with_dirs(
+    dir: &Path,
+    dir_key: String,
+    prefix: &str,
+    out: &mut Vec<String>,
+    dirs_out: &mut Vec<(String, Vec<String>, Vec<String>)>,
+    has_symlinks: &mut bool,
+) {
     let Ok(entries) = fs::read_dir(dir) else { return };
+    let mut all_names = Vec::new();
+    let mut dir_names = Vec::new();
+    let mut all_utf8 = true;
     for entry in entries.flatten() {
         let name = entry.file_name();
-        let Some(name) = name.to_str() else { continue };
-        let Ok(ty) = entry.file_type() else { continue };
+        let Some(name) = name.to_str() else {
+            all_utf8 = false;
+            continue;
+        };
+        let Ok(ty) = entry.file_type() else {
+            all_utf8 = false;
+            continue;
+        };
+        let is_sym = ty.is_symlink();
+        if is_sym {
+            *has_symlinks = true;
+        }
+        all_names.push(name.to_string());
         let path = format!("{prefix}{name}");
         if ty.is_dir() {
-            collect(&entry.path(), &format!("{path}/"), out);
-        } else if name.ends_with(".md") {
-            out.push(path); // (a link is read through; one to a directory fails to read)
+            dir_names.push(name.to_string());
+            collect_with_dirs(
+                &entry.path(),
+                path.clone(),
+                &format!("{path}/"),
+                out,
+                dirs_out,
+                has_symlinks,
+            );
+        } else {
+            if is_sym && entry.path().is_dir() {
+                dir_names.push(name.to_string());
+            } else if name.ends_with(".md") {
+                out.push(path); // (a link is read through; one to a directory fails to read)
+            }
         }
+    }
+    if all_utf8 {
+        all_names.sort();
+        dir_names.sort();
+        dirs_out.push((dir_key, all_names, dir_names));
     }
 }
 
-fn read(path: String) -> Option<(String, Node, String)> {
-    let text = String::from_utf8(fs::read(&path).ok()?).ok()?;
-    let (node, body) = split(&text)?;
+fn read_with_buf(path: String, buf: &mut Vec<u8>) -> Option<(String, Node, String)> {
+    buf.clear();
+    let mut f = fs::File::open(&path).ok()?;
+    std::io::Read::read_to_end(&mut f, buf).ok()?;
+    let text = std::str::from_utf8(buf).ok()?;
+    let (node, body) = split(text)?;
     Some((path, node, body))
 }
 
 /// The most threads `read_tree` reads with, and the fewest files it starts them for.
-const THREADS: usize = 4;
+const THREADS: usize = 8;
 const FILES_FOR_THREADS: usize = 512;
 /// How many files a thread takes at a time.
 const BLOCK: usize = 64;
+
+/// Like [`read_tree`], also returning each visited directory's sorted `(names, dirs)` (as Python's
+/// `content._scan` gives) and whether any symbolic link appeared under `root`.
+pub fn read_tree_with_dirs(root: &str) -> TreeRead {
+    let prefix = match root {
+        "" | "." => String::new(),
+        r if r.ends_with('/') => r.to_string(),
+        r => format!("{r}/"),
+    };
+    let root_key = match root {
+        "" => ".".to_string(),
+        "/" => "/".to_string(),
+        r => r.trim_end_matches('/').to_string(),
+    };
+    let root_path = Path::new(if root.is_empty() { "." } else { root });
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(THREADS);
+    let mut top_dirs: Vec<(std::path::PathBuf, String, String)> = Vec::new();
+    let mut paths = Vec::new();
+    let mut dirs_out: Vec<(String, Vec<String>, Vec<String>)> = Vec::new();
+    let mut has_symlinks = false;
+    if let Ok(entries) = fs::read_dir(root_path) {
+        let mut all_names = Vec::new();
+        let mut dir_names = Vec::new();
+        let mut all_utf8 = true;
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else {
+                all_utf8 = false;
+                continue;
+            };
+            let Ok(ty) = entry.file_type() else {
+                all_utf8 = false;
+                continue;
+            };
+            let is_sym = ty.is_symlink();
+            if is_sym {
+                has_symlinks = true;
+            }
+            all_names.push(name.to_string());
+            let path = format!("{prefix}{name}");
+            if ty.is_dir() {
+                dir_names.push(name.to_string());
+                top_dirs.push((entry.path(), path.clone(), format!("{path}/")));
+            } else if is_sym && entry.path().is_dir() {
+                dir_names.push(name.to_string());
+            } else if name.ends_with(".md") {
+                paths.push(path);
+            }
+        }
+        if all_utf8 {
+            all_names.sort();
+            dir_names.sort();
+            dirs_out.push((root_key, all_names, dir_names));
+        }
+    }
+    // Expand second-level directories (e.g. spaces/<2500 dirs>) into a parallel work queue when
+    // walking a large tree with multiple threads.
+    if threads >= 2 && !top_dirs.is_empty() {
+        let mut sub_dirs: Vec<(std::path::PathBuf, String, String)> = Vec::new();
+        for (d, dkey, pfx) in top_dirs {
+            if let Ok(entries) = fs::read_dir(&d) {
+                let mut all_names = Vec::new();
+                let mut dir_names = Vec::new();
+                let mut all_utf8 = true;
+                for entry in entries.flatten() {
+                    let name = entry.file_name();
+                    let Some(name) = name.to_str() else {
+                        all_utf8 = false;
+                        continue;
+                    };
+                    let Ok(ty) = entry.file_type() else {
+                        all_utf8 = false;
+                        continue;
+                    };
+                    let is_sym = ty.is_symlink();
+                    if is_sym {
+                        has_symlinks = true;
+                    }
+                    all_names.push(name.to_string());
+                    let path = format!("{pfx}{name}");
+                    if ty.is_dir() {
+                        dir_names.push(name.to_string());
+                        sub_dirs.push((entry.path(), path.clone(), format!("{path}/")));
+                    } else if is_sym && entry.path().is_dir() {
+                        dir_names.push(name.to_string());
+                    } else if name.ends_with(".md") {
+                        paths.push(path);
+                    }
+                }
+                if all_utf8 {
+                    all_names.sort();
+                    dir_names.sort();
+                    dirs_out.push((dkey, all_names, dir_names));
+                }
+            }
+        }
+        if sub_dirs.len() >= 64 {
+            let next_d = AtomicUsize::new(0);
+            let sub_ref = &sub_dirs;
+            let extra: Vec<(Vec<String>, Vec<(String, Vec<String>, Vec<String>)>, bool)> =
+                std::thread::scope(|scope| {
+                    let handles: Vec<_> = (0..threads)
+                        .map(|_| {
+                            scope.spawn(|| {
+                                let mut local_paths = Vec::new();
+                                let mut local_dirs = Vec::new();
+                                let mut local_sym = false;
+                                loop {
+                                    let from = next_d.fetch_add(32, Ordering::Relaxed);
+                                    if from >= sub_ref.len() {
+                                        return (local_paths, local_dirs, local_sym);
+                                    }
+                                    let to = (from + 32).min(sub_ref.len());
+                                    for (d, dkey, pfx) in &sub_ref[from..to] {
+                                        collect_with_dirs(
+                                            d,
+                                            dkey.clone(),
+                                            pfx,
+                                            &mut local_paths,
+                                            &mut local_dirs,
+                                            &mut local_sym,
+                                        );
+                                    }
+                                }
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("dir walk does not panic"))
+                        .collect()
+                });
+            for (v_paths, v_dirs, v_sym) in extra {
+                paths.extend(v_paths);
+                dirs_out.extend(v_dirs);
+                has_symlinks |= v_sym;
+            }
+        } else {
+            for (d, dkey, pfx) in sub_dirs {
+                collect_with_dirs(&d, dkey, &pfx, &mut paths, &mut dirs_out, &mut has_symlinks);
+            }
+        }
+    } else {
+        for (d, dkey, pfx) in top_dirs {
+            collect_with_dirs(&d, dkey, &pfx, &mut paths, &mut dirs_out, &mut has_symlinks);
+        }
+    }
+    let files = if threads < 2 || paths.len() < FILES_FOR_THREADS {
+        let mut buf = Vec::with_capacity(4096);
+        paths.into_iter().filter_map(|p| read_with_buf(p, &mut buf)).collect()
+    } else {
+        let next = AtomicUsize::new(0);
+        let paths = &paths;
+        std::thread::scope(|scope| {
+            let workers: Vec<_> = (0..threads)
+                .map(|_| {
+                    scope.spawn(|| {
+                        let mut out = Vec::new();
+                        let mut buf = Vec::with_capacity(4096);
+                        loop {
+                            let from = next.fetch_add(BLOCK, Ordering::Relaxed);
+                            if from >= paths.len() {
+                                return out;
+                            }
+                            let to = (from + BLOCK).min(paths.len());
+                            out.extend(
+                                paths[from..to]
+                                    .iter()
+                                    .cloned()
+                                    .filter_map(|p| read_with_buf(p, &mut buf)),
+                            );
+                        }
+                    })
+                })
+                .collect();
+            workers.into_iter().flat_map(|w| w.join().expect("a reader does not panic")).collect()
+        })
+    };
+    TreeRead {
+        files,
+        dirs: dirs_out,
+        has_symlinks,
+    }
+}
 
 /// Every `*.md` file under `root` that `split` reads: `(path, front matter, body)`, the path
 /// being `root`, a slash and the names below it (as `pathlib` writes it), in no particular
@@ -87,37 +328,7 @@ const BLOCK: usize = 64;
 /// A large tree is read by a few threads that live only for the call (not a thread pool: the
 /// Python process may fork afterwards, and a forked process has none of a pool's threads).
 pub fn read_tree(root: &str) -> Vec<(String, Node, String)> {
-    let prefix = match root {
-        "" | "." => String::new(),
-        r if r.ends_with('/') => r.to_string(),
-        r => format!("{r}/"),
-    };
-    let mut paths = Vec::new();
-    collect(Path::new(if root.is_empty() { "." } else { root }), &prefix, &mut paths);
-    let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(THREADS);
-    if threads < 2 || paths.len() < FILES_FOR_THREADS {
-        return paths.into_iter().filter_map(read).collect();
-    }
-    let next = AtomicUsize::new(0);
-    let paths = &paths;
-    std::thread::scope(|scope| {
-        let workers: Vec<_> = (0..threads)
-            .map(|_| {
-                scope.spawn(|| {
-                    let mut out = Vec::new();
-                    loop {
-                        let from = next.fetch_add(BLOCK, Ordering::Relaxed);
-                        if from >= paths.len() {
-                            return out;
-                        }
-                        let to = (from + BLOCK).min(paths.len());
-                        out.extend(paths[from..to].iter().cloned().filter_map(read));
-                    }
-                })
-            })
-            .collect();
-        workers.into_iter().flat_map(|w| w.join().expect("a reader does not panic")).collect()
-    })
+    read_tree_with_dirs(root).files
 }
 
 #[cfg(test)]

@@ -71,7 +71,7 @@ jobs:
         run: uv sync --locked
 
       - name: Rust unit tests
-        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels -p tbe-site
 
       # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
       # commit (it skips without one). Only that commit is fetched; nothing in it is executed.
@@ -83,19 +83,11 @@ jobs:
           git -C work/pi-base/data checkout -q FETCH_HEAD
 
       # Includes canonical content/prose/grid/studies, witness replay and SAT enumeration,
-      # and strict published + draft site builds. Do not repeat those same checks as standalone
-      # CLI commands. Tests requiring Mathlib or compiled modules run in the Lean job.
-      # Keep wall-clock query deadlines independent of the site builds and
-      # catalogue enumerations. Report slow cases even if another step fails.
-      - name: Query engine tests
-        run: uv run pytest -n 0 tests/test_query_engine.py --durations=10
-
-      - name: Tests
-        run: uv run pytest -n 2 --ignore=tests/test_query_engine.py --durations=20
-        # Each worker can retain a complete catalogue. Limit concurrent copies
-        # while the site renderer and native solvers are also using memory.
-        env:
-          TBX_SITE_JOBS: "1"
+      # query engine tests, and strict published site build in one complete serial run.
+      # Do not repeat those same checks as standalone CLI commands. Tests requiring Mathlib
+      # or compiled modules run in the Lean job.
+      - name: Tests (serial)
+        run: uv run pytest -n 0 --durations=30
 
       - name: Check no non-Wip imports of Wip
         run: uv run tools/check_no_wip_imports.py

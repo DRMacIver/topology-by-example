@@ -66,9 +66,16 @@ def make_clone(root: Path) -> Path:
     return clone
 
 
+@pytest.fixture(scope="module")
+def _base_clone(tmp_path_factory):
+    return make_clone(tmp_path_factory.mktemp("pibase-base"))
+
+
 @pytest.fixture
-def clone(tmp_path):
-    return make_clone(tmp_path)
+def clone(_base_clone, tmp_path):
+    dst = tmp_path / "clone"
+    shutil.copytree(_base_clone, dst)
+    return dst
 
 
 def test_import_converts_faithfully(clone, tmp_path):

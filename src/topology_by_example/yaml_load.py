@@ -46,6 +46,11 @@ try:
 except ImportError:  # the extension is not built, or is an older one: files are read one by one
     _NATIVE_TREE = None
 
+try:
+    from ._query import front_matter_tree_with_dirs as _NATIVE_TREE_DIRS
+except ImportError:
+    _NATIVE_TREE_DIRS = None
+
 #: texts on which the C and pure-Python parsers are known to differ, whatever their structure
 _DIVERGENT = re.compile(r"[\t\ufeff]|[|>][-+0-9]*#")
 
@@ -152,3 +157,16 @@ def front_matter_tree(root: Any) -> dict[str, tuple[dict, str]]:
         return _NATIVE_TREE(str(root))
     except (OSError, UnicodeError, ValueError):
         return {}
+
+
+def front_matter_tree_with_dirs(
+    root: Any,
+) -> tuple[dict[str, tuple[dict, str]], dict[str, tuple[list[str], list[str]]], bool]:
+    """Like :func:`front_matter_tree`, also returning per-directory ``(sorted_names, sorted_dirs)``
+    and whether any symbolic link was seen under ``root``."""
+    if _NATIVE_TREE_DIRS is None or _NATIVE_SUBSET is None:
+        return front_matter_tree(root), {}, True
+    try:
+        return _NATIVE_TREE_DIRS(str(root))
+    except (OSError, UnicodeError, ValueError):
+        return {}, {}, True

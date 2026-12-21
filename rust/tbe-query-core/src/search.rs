@@ -657,6 +657,8 @@ pub fn generate_space_candidates(
     }
     let mut card_sep_pairs = Vec::new();
     collect_card_sep_pairs(var, body, &mut card_sep_pairs);
+    let mut card_const_bounds: Vec<(String, String, bool)> = Vec::new();
+    collect_card_const_lower_bounds(var, body, &mut card_const_bounds);
     let op_var_targets = extract_op_var_targets(var, body, kb);
     let mut candidates: Vec<SpaceExpr> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
@@ -1377,10 +1379,10 @@ pub fn generate_space_candidates(
     let active_axiom_imps: Vec<(Vec<(usize, bool)>, Option<(usize, bool)>)> = if env.axioms.is_empty() {
         Vec::new()
     } else {
-        kb.kb
-            .implications
+        kb.axiom_gated_implications
             .iter()
-            .filter(|t| !t.axioms.is_empty() && t.axioms.iter().all(|a| env.axioms.contains(a)))
+            .map(|&i| &kb.kb.implications[i])
+            .filter(|t| t.axioms.iter().all(|a| env.axioms.contains(a)))
             .map(|t| {
                 let hyps: Vec<(usize, bool)> = t
                     .hypotheses
@@ -1496,10 +1498,22 @@ pub fn generate_space_candidates(
             .map(|&si| (si, space_separates_card_pairs(si, env, &card_sep_pairs, kb)))
             .collect()
     };
+    let countable_pi = kb.prop_idx.get("countable").copied();
     exact_spaces.sort_by_key(|&si| {
         let sp = &kb.kb.spaces[si];
         let bridge_sep = bridge_sep_flags.get(&si).copied().unwrap_or(false);
-        let card_priority = if card_funcs.is_empty() || bridge_sep {
+        let const_match = !card_const_bounds.is_empty()
+            && card_const_bounds.iter().all(|(func, bound, strict)| {
+                space_matches_card_const_lower(
+                    sp,
+                    &kb.space_neg_bits[si],
+                    countable_pi,
+                    func,
+                    bound,
+                    *strict,
+                )
+            });
+        let card_priority = if card_funcs.is_empty() || bridge_sep || const_match {
             0u8
         } else if sp
             .cardinals
@@ -1576,8 +1590,22 @@ pub fn generate_space_candidates(
 
     // 5. Generic transfer-driven backward construction search across ALL registered operators
     //    when no named space satisfies the target (or we have fewer than 4 total candidates)!
+    //    Skip when an exact named space already satisfies a pure property-literal conjunction on `var`.
+    fn formula_only_var_props(var: &str, f: &Formula) -> bool {
+        match f {
+            Formula::And(items) => items.iter().all(|it| formula_only_var_props(var, it)),
+            Formula::Atom(Atom::Prop { space: SpaceExpr::Var { name }, .. }) => name == var,
+            Formula::Not(inner) => matches!(
+                inner.as_ref(),
+                Formula::Atom(Atom::Prop { space: SpaceExpr::Var { name }, .. }) if name == var
+            ),
+            _ => false,
+        }
+    }
+    let pure_exact_hit = exact_count > 0 && formula_only_var_props(var, body);
     let req_contradictory = (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0);
     if !req_contradictory
+        && !pure_exact_hit
         && (exact_count == 0 || candidates.len() < 4.min(budget.max_candidates_per_var))
         && op_var_targets.is_empty()
         && budget.max_construction_depth > 0
@@ -1656,6 +1684,87 @@ pub fn generate_card_candidates(bound_card_vars: &[String], bound_space_vars: &[
         });
     }
     out
+}
+
+fn collect_card_const_lower_bounds(
+    var: &str,
+    formula: &Formula,
+    out: &mut Vec<(String, String, bool)>,
+) {
+    fn var_func<'a>(c: &'a CardExpr, var: &str) -> Option<&'a str> {
+        match c {
+            CardExpr::Func { func, space }
+                if matches!(space.as_ref(), SpaceExpr::Var { name } if name == var) =>
+            {
+                Some(func.as_str())
+            }
+            _ => None,
+        }
+    }
+    match formula {
+        Formula::And(fs) => {
+            for f in fs {
+                collect_card_const_lower_bounds(var, f, out);
+            }
+        }
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            if let (Some(f), CardExpr::Const { id }) = (var_func(left, var), right) {
+                match op {
+                    CmpOp::Gt => out.push((f.to_string(), id.clone(), true)),
+                    CmpOp::Ge | CmpOp::Eq => out.push((f.to_string(), id.clone(), false)),
+                    _ => {}
+                }
+            } else if let (CardExpr::Const { id }, Some(f)) = (left, var_func(right, var)) {
+                match op {
+                    CmpOp::Lt => out.push((f.to_string(), id.clone(), true)),
+                    CmpOp::Le | CmpOp::Eq => out.push((f.to_string(), id.clone(), false)),
+                    _ => {}
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+fn card_const_satisfies_lower(rhs: &str, bound: &str, strict: bool) -> bool {
+    if !strict && rhs == bound {
+        return true;
+    }
+    match bound {
+        "aleph0" => matches!(rhs, "aleph1" | "aleph2" | "c" | "powerOne" | "power" | "doublePower"),
+        "aleph1" => matches!(rhs, "aleph2" | "powerOne" | "power" | "doublePower"),
+        "aleph2" => matches!(rhs, "doublePower"),
+        "c" => matches!(rhs, "power" | "doublePower"),
+        "powerOne" => matches!(rhs, "power" | "doublePower"),
+        "power" => matches!(rhs, "doublePower"),
+        _ => false,
+    }
+}
+
+fn space_matches_card_const_lower(
+    sp: &crate::kb::SpaceDef,
+    neg_bits: &[u64],
+    countable_pi: Option<usize>,
+    func: &str,
+    bound: &str,
+    strict: bool,
+) -> bool {
+    if func == "size" && bound == "aleph0" {
+        if let Some(cpi) = countable_pi {
+            if (neg_bits[cpi / 64] & (1u64 << (cpi % 64))) != 0 {
+                return true;
+            }
+        }
+    }
+    sp.cardinals.iter().any(|cf| {
+        if cf.left == func && matches!(cf.op.as_str(), "=" | ">=" | ">") {
+            card_const_satisfies_lower(&cf.right, bound, strict && cf.op != ">")
+        } else if cf.right == func && matches!(cf.op.as_str(), "=" | "<=" | "<") {
+            card_const_satisfies_lower(&cf.left, bound, strict && cf.op != "<")
+        } else {
+            false
+        }
+    })
 }
 
 fn collect_card_upper_bounds_for_var(formula: &Formula, var: &str, out: &mut Vec<CardExpr>) {
@@ -2040,7 +2149,7 @@ fn extract_universal_role_candidates(
         }
         let mut probe = env.clone();
         let sid = probe.intern_space(expr, kb);
-        if probe.check_consistency(kb).is_err() {
+        if probe.check_consistency_ok(kb).is_err() {
             return None;
         }
         let (sp_pos, sp_neg) = probe.forced_bitmasks(sid, kb)?;

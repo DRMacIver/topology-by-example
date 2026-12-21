@@ -10,7 +10,9 @@
 pub use minijinja;
 pub use minijinja_contrib;
 
+pub mod catalogue;
 pub mod cells;
+pub mod direct;
 pub mod engine;
 pub mod examples;
 pub mod lean;
@@ -18,6 +20,8 @@ pub mod mathtext;
 pub mod notation;
 pub mod pages;
 pub mod reasons;
+pub mod space;
+pub mod theorem;
 
 /// What the native renderer asks of the Python builder. Every call may fail with the Python
 /// error, which stops the build; the binding keeps the error and raises it.
@@ -46,6 +50,17 @@ pub trait Host: Send + Sync {
     ) -> Result<String, String>;
     /// `html.unescape` (``attr``: the attribute-value variant `html.parser` uses).
     fn unescape(&self, s: &str, attr: bool) -> Result<String, String>;
+    /// `Site.body`, for a content body outside the native markdown/link subset.
+    /// Returns `(html, excluded_links)` where `excluded_links` are `(source, rel)` pairs.
+    fn content_body(
+        &self,
+        _text: &str,
+        _path: &str,
+        _root: &str,
+        _shift: usize,
+    ) -> Result<(String, Vec<(String, String)>), String> {
+        Err("content_body not implemented on host".into())
+    }
 }
 
 /// An error of the native renderer: a Python error kept by the host, or the build's own error

@@ -190,6 +190,7 @@ def shadow(monkeypatch):
         calls.append(native.subject)
         return native
 
+    monkeypatch.setattr(content_mod, "BATCH_ROWS", False)
     monkeypatch.setattr(content_mod, "_combine", both)
     return calls
 
@@ -236,14 +237,11 @@ def plain_clause_sets(monkeypatch):
 
 
 @pytest.mark.integration
-def test_real_content_rows_agree(shadow, plain_clause_sets):
-    shadow.every = 15  # (before loading, which derives rows too)
-    # (a content of its own, not the session's ``real_content``: on that one the rows may have
-    # been derived already, and the comparison is made as rows are derived)
-    c = load_content(CONTENT_DIR)
-    validate_content(c)
-    # The reference propagation in Python is what takes the time (30 ms a row): one row in fifteen
-    # is compared, of those of validation, of every space in ZFC and of a sample under an axiom
+def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
+    shadow.every = 15
+    c = real_content.scratch_copy()
+    # The reference propagation in Python is what takes the time (30 ms a row): a representative
+    # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
     # (the random clause sets above and the toy content compare every row).
     for i, sid in enumerate(c.spaces):
         space_row(c, sid)
@@ -336,7 +334,7 @@ def test_lazy_row_pickles_and_copies():
 
 @pytest.mark.integration
 @pytest.mark.skipif(not content_mod.LAZY_ROWS, reason="the extension has no RowResult")
-def test_real_content_lazy_rows_agree(monkeypatch):
+def test_real_content_lazy_rows_agree(real_content, monkeypatch):
     from topology_by_example.content import evaluate, parse_expr
 
     def ask(c):
@@ -356,7 +354,11 @@ def test_real_content_lazy_rows_agree(monkeypatch):
                 rows += [evaluate(c, parse_expr(r)) for r in recipes[::25]]
         return rows
 
-    lazy, eager = _rows_both_ways(monkeypatch, CONTENT_DIR, ask)
+    out = []
+    for lazy in (True, False):
+        monkeypatch.setattr(content_mod, "LAZY_ROWS", lazy)
+        out.append(ask(real_content.scratch_copy()))
+    lazy, eager = out
     assert sum("(" in row.subject for row in lazy) > 50
     properties = list(dict.fromkeys(p for row in eager[:20] for p in row.derivations))
     _same_rows(lazy, eager, [*properties, "no-such-property"])

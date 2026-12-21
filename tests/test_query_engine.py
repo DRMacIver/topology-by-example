@@ -1,7 +1,6 @@
 """Tests for the Rust-backed Topological Space Query Engine."""
 from __future__ import annotations
 
-from functools import lru_cache
 import json
 import pytest
 
@@ -431,14 +430,14 @@ def test_describe_and_search(synth_engine: QueryEngine) -> None:
     assert any(h["kind"] == "property" and h["id"] == "compact" for h in hits)
 
 
-@lru_cache(maxsize=2)
-def _real_kb_engine(*, include_open_problems: bool = True) -> QueryEngine:
-    return QueryEngine(compile_kb_json(lean_only=True, include_open_problems=include_open_problems))
+@pytest.fixture(scope="module")
+def real_kb_engine(real_content) -> QueryEngine:
+    return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
 
 
 @pytest.mark.integration
-def test_timeout_raises_timeout_error() -> None:
-    engine = _real_kb_engine(include_open_problems=False)
+def test_timeout_raises_timeout_error(real_kb_engine: QueryEngine) -> None:
+    engine = real_kb_engine
     with pytest.raises(TimeoutError, match="query timed out after 1ms"):
         engine.run(
             "exists(x, y, ~connected(x) & compact(y) & surjects(x, y))",
@@ -447,8 +446,8 @@ def test_timeout_raises_timeout_error() -> None:
 
 
 @pytest.mark.integration
-def test_real_content_kb_queries() -> None:
-    engine = _real_kb_engine(include_open_problems=True)
+def test_real_content_kb_queries(real_kb_engine: QueryEngine) -> None:
+    engine = real_kb_engine
     stats = engine.stats()
     assert stats["spaces"] > 500
     assert stats["properties"] > 200
@@ -1087,9 +1086,9 @@ def test_desideratum2_and_5_profiles_batch_and_hypothetical_separation() -> None
 
 
 @pytest.mark.integration
-def test_real_kb_research_workflows() -> None:
+def test_real_kb_research_workflows(real_kb_engine: QueryEngine) -> None:
     """End-to-end verification of all 5 desiderata on the full real Knowledge Base."""
-    engine = _real_kb_engine(include_open_problems=True)
+    engine = real_kb_engine
     main_props = engine.properties(role="main")
     assert len(main_props) >= 60
     ops = engine.operators()
@@ -1261,10 +1260,10 @@ def test_binary_transfer_lean_binders_and_cp_shorthand() -> None:
 
 
 @pytest.mark.integration
-def test_real_kb_bugfix_regressions() -> None:
+def test_real_kb_bugfix_regressions(real_kb_engine: QueryEngine) -> None:
     """Regression suite for open-problem refresh fixes: binary transfer binders, timeouts,
     product-family refutations, surjection refutations, `cp(x)` shorthand, and β(2^c) universality."""
-    engine = _real_kb_engine(include_open_problems=True)
+    engine = real_kb_engine
 
     # 1. Binary transfer Lean binders (`X`, `Y`, never `X1`/`X2`)
     r_wedge = engine.run(

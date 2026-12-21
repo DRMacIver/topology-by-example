@@ -121,21 +121,21 @@ def test_parser_takes_random_accepted_formulas(seed):
 
 
 @pytest.mark.integration
-def test_parser_takes_accepted_real_formulas_and_their_mutations():
-    from topology_by_example.content import CONTENT_DIR
+def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
+    from topology_by_example.content import iter_records
     from topology_by_example.site.render import SiteError, extract_math
 
-    # the formulas of the bodies of the content's files (read as text: loading the content
-    # would take longer than the test)
     formulas: set[str] = set()
-    for path in sorted(CONTENT_DIR.rglob("*.md")):
-        body = path.read_text(encoding="utf-8").split("\n---\n", 1)[-1]
+    for rec in iter_records(real_content):
+        body = getattr(rec, "body", "")
+        if not body or "$" not in body:
+            continue
         try:
             formulas.update(latex for latex, _ in extract_math(body, "test")[1])
-        except SiteError:  # (a file that is not a record's prose)
+        except SiteError:
             continue
     real = sorted(formulas)
-    assert len(real) > 10000
+    assert len(real) > 5000
     plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)

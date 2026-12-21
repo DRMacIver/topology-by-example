@@ -36,6 +36,7 @@ import hashlib
 import heapq
 import io
 import json
+import marshal
 import math
 import os
 from pathlib import Path
@@ -45,12 +46,41 @@ import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+
+try:
+    from topology_by_example import _query as _NATIVE_QUERY
+except Exception:
+    _NATIVE_QUERY = None
+
+_NATIVE_SCAN_HEADERS = getattr(_NATIVE_QUERY, "scan_lean_headers", None)
+_NATIVE_PLAN_WAVES = getattr(_NATIVE_QUERY, "plan_ci_waves", None)
+_NATIVE_PACK_WAVE = getattr(_NATIVE_QUERY, "pack_ci_wave", None)
+_NATIVE_TOPO_ORDER = getattr(_NATIVE_QUERY, "topo_order_ci", None)
+_NATIVE_WAVE_RECORDS = getattr(_NATIVE_QUERY, "wave_records_ci", None)
+_NATIVE_STAT_FP = getattr(_NATIVE_QUERY, "stat_fingerprint", None)
+_SHARED_STATE = sys.modules.get("_tbx_lean_ci_shards_state")
+if _SHARED_STATE is None:
+    import types as _types
+
+    _SHARED_STATE = _types.ModuleType("_tbx_lean_ci_shards_state")
+    _SHARED_STATE.graph_cache = {}
+    _SHARED_STATE.graph_index_cache = {}
+    _SHARED_STATE.topo_cache = {}
+    _SHARED_STATE.file_scans = {}
+    sys.modules["_tbx_lean_ci_shards_state"] = _SHARED_STATE
+
+_GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = _SHARED_STATE.graph_cache
+_GRAPH_INDEX_CACHE: dict[int, tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]] = _SHARED_STATE.graph_index_cache
+_CPU_INDEX_CACHE: dict[tuple[int, int, int], list[float]] = getattr(_SHARED_STATE, "cpu_index_cache", {})
+_SHARED_STATE.cpu_index_cache = _CPU_INDEX_CACHE
+_TOPO_CACHE: dict[tuple[int, int], list[str]] = _SHARED_STATE.topo_cache
 
 IMPORT_LINE_RE = re.compile(
     rb"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)"
@@ -143,21 +173,30 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
     for sd in src_dirs:
         if not sd.is_dir():
             continue
-        # The files in the order of their sorted paths, without entering hidden top-level
+        # Walk with os.scandir in sorted name order without entering hidden top-level
         # directories (the build directory) or ``Wip``.
-        found: list[tuple[str, ...]] = []
-        top = str(sd)
-        for dirpath, dirnames, filenames in os.walk(top):
-            here = tuple(Path(dirpath).relative_to(sd).parts)
-            dirnames[:] = [d for d in dirnames if d != "Wip" and not (not here and d.startswith("."))]
-            found.extend(here + (f,) for f in filenames if f.endswith(".lean"))
-        for rel in sorted(found):
-            name = rel[-1]
-            parts = [*rel[:-1], name if name == ".lean" else name[:-5]]
-            if parts[0].startswith(".") or "Wip" in parts:
-                continue
-            mod = ".".join(parts)
-            mod_to_path.setdefault(mod, sd.joinpath(*rel))
+        top = os.fspath(sd)
+
+        def _walk_lean(dirpath: str, parts: tuple[str, ...]) -> None:
+            with os.scandir(dirpath) as it:
+                entries = sorted(it, key=lambda e: e.name)
+            subdirs: list[tuple[str, tuple[str, ...]]] = []
+            for entry in entries:
+                ename = entry.name
+                if entry.is_dir(follow_symlinks=False):
+                    if ename == "Wip" or (not parts and ename.startswith(".")):
+                        continue
+                    subdirs.append((entry.path, (*parts, ename)))
+                elif ename.endswith(".lean"):
+                    stem = ename if ename == ".lean" else ename[:-5]
+                    if (not parts and stem.startswith(".")) or stem == "Wip":
+                        continue
+                    mod = ".".join((*parts, stem)) if parts else stem
+                    mod_to_path.setdefault(mod, Path(entry.path))
+            for sp, sparts in subdirs:
+                _walk_lean(sp, sparts)
+
+        _walk_lean(top, ())
 
     default_set = set(default_targets)
     root_globs: set[str] = set()
@@ -219,7 +258,7 @@ def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
 
 #: path -> (its modification time and size, its imports, its line count): a file read once is
 #: not read again by a later plan of the same process while it is unchanged
-_FILE_SCANS: dict[str, tuple[tuple[int, int], frozenset[str], int]] = {}
+_FILE_SCANS: dict[str, tuple[tuple[int, int], frozenset[str], int]] = _SHARED_STATE.file_scans
 
 
 def _file_imports_and_lines(p: Path) -> tuple[frozenset[str], int]:
@@ -243,9 +282,33 @@ def _build_graph(
     lines_map: dict[str, int] = {}
     timings = known_timings or {}
 
-    for m, p in mod_to_path.items():
-        imps, lines_map[m] = _file_imports_and_lines(p)
-        raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
+    if _NATIVE_SCAN_HEADERS is not None and len(mod_to_path) >= 32:
+        uncached: list[tuple[str, str, tuple[int, int], bool]] = []
+        for m, p in mod_to_path.items():
+            key = os.fspath(p)
+            st = os.stat(key)
+            stamp = (st.st_mtime_ns, st.st_size)
+            need_lines = m not in timings
+            hit = _FILE_SCANS.get(key)
+            if hit is not None and hit[0] == stamp and (not need_lines or hit[2] > 0):
+                imps, lines_map[m] = hit[1], hit[2]
+                raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
+            else:
+                uncached.append((m, key, stamp, need_lines))
+        if uncached:
+            scanned = _NATIVE_SCAN_HEADERS(
+                [key for _, key, _, _ in uncached],
+                [nl for _, _, _, nl in uncached],
+            )
+            for (m, key, stamp, _), (imps_list, nlines) in zip(uncached, scanned):
+                imps_f = frozenset(imps_list)
+                _FILE_SCANS[key] = (stamp, imps_f, nlines)
+                lines_map[m] = nlines
+                raw_deps[m] = {imp for imp in imps_f if imp in mod_to_path and imp != m}
+    else:
+        for m, p in mod_to_path.items():
+            imps, lines_map[m] = _file_imports_and_lines(p)
+            raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
 
     reachable: set[str] = set()
     stack = [m for m in root_globs if m in raw_deps]
@@ -264,6 +327,153 @@ def _build_graph(
         for v in ds:
             rdeps[v].add(u)
     return reachable, deps, rdeps, {u: lines_map[u] for u in reachable}
+
+
+def _graph_disk_cache_path(cache_key: str) -> Path:
+    h = hashlib.sha256(cache_key.encode("utf-8")).hexdigest()[:16]
+    return Path(tempfile.gettempdir()) / f"tbe-lean-graph-v1-{h}.marshal"
+
+
+def _load_graph_disk_cache(
+    cache_key: str,
+    fp: str,
+) -> tuple[dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]] | None:
+    p = _graph_disk_cache_path(cache_key)
+    try:
+        raw = p.read_bytes()
+        data = marshal.loads(raw)
+        if not isinstance(data, tuple) or len(data) != 7 or data[0] != fp:
+            return None
+        _, m2p_raw, rglobs_raw, reach_raw, deps_raw, rdeps_raw, lmap = data
+        m2p = {k: Path(v) for k, v in m2p_raw.items()}
+        rglobs = set(rglobs_raw)
+        reach = set(reach_raw)
+        deps = {k: set(v) for k, v in deps_raw.items()}
+        rdeps = {k: set(v) for k, v in rdeps_raw.items()}
+        return m2p, rglobs, reach, deps, rdeps, dict(lmap)
+    except Exception:
+        return None
+
+
+def _save_graph_disk_cache(
+    cache_key: str,
+    fp: str,
+    mod_to_path: dict[str, Path],
+    root_globs: set[str],
+    reachable: set[str],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    lines_map: dict[str, int],
+) -> None:
+    p = _graph_disk_cache_path(cache_key)
+    tmp = p.with_suffix(f".marshal.tmp.{os.getpid()}")
+    try:
+        payload = (
+            fp,
+            {k: os.fspath(v) for k, v in mod_to_path.items()},
+            tuple(root_globs),
+            tuple(reachable),
+            {k: tuple(v) for k, v in deps.items()},
+            {k: tuple(v) for k, v in rdeps.items()},
+            dict(lines_map),
+        )
+        tmp.write_bytes(marshal.dumps(payload))
+        os.replace(tmp, p)
+    except Exception:
+        try:
+            tmp.unlink(missing_ok=True)
+        except Exception:
+            pass
+
+
+def _load_graph(
+    lean_dir: Path,
+    known_timings: dict[str, float] | None = None,
+) -> tuple[dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]:
+    """Discover modules and build the import graph, caching unchanged large trees by stat fingerprint."""
+    fp: str | None = None
+    cache_key = os.fspath(lean_dir.resolve())
+    if _NATIVE_STAT_FP is not None:
+        lakefile = lean_dir / "lakefile.toml"
+        if lakefile.is_file():
+            try:
+                libs, _ = _load_lake_libs(lean_dir)
+                roots = [os.fspath(lakefile)]
+                seen: set[str] = set()
+                for lib in libs:
+                    src_root = (lean_dir / lib.get("srcDir", ".")).resolve()
+                    name = lib.get("name", "")
+                    candidates = [src_root / name, src_root / f"{name}.lean"] if name else [src_root]
+                    for cand in candidates:
+                        sc = os.fspath(cand)
+                        if sc not in seen and cand.exists():
+                            seen.add(sc)
+                            roots.append(sc)
+                fp = _NATIVE_STAT_FP("lean-graph", roots)
+            except OSError:
+                fp = None
+    if fp is not None:
+        hit = _GRAPH_CACHE.get(cache_key)
+        if hit is not None and hit[0] == fp:
+            _, m2p, rglobs, reach, deps, rdeps, lmap = hit
+            timings = known_timings or {}
+            missing_lines = [m for m in reach if lmap.get(m, 0) <= 0 and m not in timings]
+            if missing_lines:
+                for m in missing_lines:
+                    _, nl = _file_imports_and_lines(m2p[m])
+                    lmap[m] = nl
+            return (
+                dict(m2p),
+                set(rglobs),
+                set(reach),
+                deps,
+                rdeps,
+                dict(lmap),
+            )
+        disk_hit = _load_graph_disk_cache(cache_key, fp)
+        if disk_hit is not None:
+            m2p, rglobs, reach, deps, rdeps, lmap = disk_hit
+            timings = known_timings or {}
+            missing_lines = [m for m in reach if lmap.get(m, 0) <= 0 and m not in timings]
+            if missing_lines:
+                for m in missing_lines:
+                    _, nl = _file_imports_and_lines(m2p[m])
+                    lmap[m] = nl
+            if len(_GRAPH_CACHE) >= 4:
+                _GRAPH_CACHE.clear()
+            _GRAPH_CACHE[cache_key] = (
+                fp,
+                dict(m2p),
+                set(rglobs),
+                set(reach),
+                deps,
+                rdeps,
+                dict(lmap),
+            )
+            return (
+                dict(m2p),
+                set(rglobs),
+                set(reach),
+                deps,
+                rdeps,
+                dict(lmap),
+            )
+    mod_to_path, root_globs = _discover_modules(lean_dir)
+    reachable, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, known_timings)
+    if fp is not None and len(mod_to_path) >= 100:
+        if len(_GRAPH_CACHE) >= 4:
+            _GRAPH_CACHE.clear()
+        _GRAPH_CACHE[cache_key] = (
+            fp,
+            dict(mod_to_path),
+            set(root_globs),
+            set(reachable),
+            deps,
+            rdeps,
+            dict(lines_map),
+        )
+        _save_graph_disk_cache(cache_key, fp, mod_to_path, root_globs, reachable, deps, rdeps, lines_map)
+    return mod_to_path, root_globs, reachable, deps, rdeps, lines_map
 
 
 def _load_timings(timings_path: Path | None) -> dict[str, float]:
@@ -303,7 +513,50 @@ def _closure(
     return out
 
 
+def _graph_index(
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]] | None = None,
+) -> tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]:
+    """Cached integer index for a full ``deps`` graph (for native kernels)."""
+    key = id(deps)
+    hit = _GRAPH_INDEX_CACHE.get(key)
+    if hit is not None and len(hit[0]) == len(deps):
+        all_names, idx_of, deps_i, rdeps_i = hit
+        if rdeps is not None and rdeps_i is None:
+            rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+            _GRAPH_INDEX_CACHE[key] = (all_names, idx_of, deps_i, rdeps_i)
+        return all_names, idx_of, deps_i, rdeps_i
+    all_names = sorted(deps)
+    idx_of = {u: i for i, u in enumerate(all_names)}
+    deps_i = [[idx_of[v] for v in deps[u] if v in idx_of] for u in all_names]
+    rdeps_i = (
+        [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+        if rdeps is not None
+        else None
+    )
+    if len(all_names) >= 100:
+        if len(_GRAPH_INDEX_CACHE) >= 8:
+            _GRAPH_INDEX_CACHE.clear()
+        _GRAPH_INDEX_CACHE[key] = (all_names, idx_of, deps_i, rdeps_i)
+    return all_names, idx_of, deps_i, rdeps_i
+
+
 def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
+    if len(nodes) == len(deps) and len(nodes) >= 100:
+        ck = (id(deps), len(nodes))
+        cached = _TOPO_CACHE.get(ck)
+        if cached is not None and len(cached) == len(nodes):
+            return list(cached)
+    if _NATIVE_TOPO_ORDER is not None and len(nodes) >= 100 and len(deps) >= len(nodes):
+        all_names, idx_of, deps_i, _ = _graph_index(deps)
+        if all(u in idx_of for u in nodes):
+            order_i = _NATIVE_TOPO_ORDER(deps_i, [idx_of[u] for u in nodes])
+            order = [all_names[i] for i in order_i]
+            if len(nodes) == len(deps):
+                if len(_TOPO_CACHE) >= 8:
+                    _TOPO_CACHE.clear()
+                _TOPO_CACHE[(id(deps), len(nodes))] = list(order)
+            return order
     # (the order of a node's dependants does not matter: the heap orders the free nodes by name)
     indeg: dict[str, int] = {}
     rev: dict[str, list[str]] = defaultdict(list)
@@ -324,6 +577,10 @@ def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
                 heapq.heappush(q, w)
     if len(order) != len(nodes):
         raise ValueError("Cycle detected in Lean module import graph")
+    if len(nodes) == len(deps) and len(nodes) >= 100:
+        if len(_TOPO_CACHE) >= 8:
+            _TOPO_CACHE.clear()
+        _TOPO_CACHE[(id(deps), len(nodes))] = list(order)
     return order
 
 
@@ -601,9 +858,8 @@ def estimate_warm_rebuild(
             "top_fanout": [],
         }
 
-    mod_to_path, root_globs = _discover_modules(lean_dir)
-    reachable, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
-    path_to_mod = {p.resolve(): m for m, p in mod_to_path.items()}
+    mod_to_path, root_globs, reachable, deps, rdeps, lines_map = _load_graph(lean_dir)
+    path_to_mod = {p: m for m, p in mod_to_path.items()}
     timings = _load_timings(timings_path)
 
     direct_mods: set[str] = set()
@@ -611,6 +867,10 @@ def estimate_warm_rebuild(
     for status, rel_path in changed_entries:
         abs_p = (root / rel_path).resolve()
         mod = path_to_mod.get(abs_p)
+        if mod is None:
+            # Fallback if any symlink caused mod_to_path paths to differ from resolved abs_p.
+            path_to_mod = {p.resolve(): m for m, p in mod_to_path.items()}
+            mod = path_to_mod.get(abs_p)
         if mod is None or mod not in reachable:
             continue
         direct_mods.add(mod)
@@ -866,11 +1126,45 @@ def _ordered_targets(
     cpu: dict[str, float],
 ) -> list[str]:
     """Order sink targets longest-in-shard-CP first so Lake starts heavy chains at t=0."""
-    order = _topo_order(nodes, deps)
+    if not nodes:
+        return []
+    # fcp[u] depends only on the DAG, not on which topological order is used, so plain Kahn's
+    # algorithm (no heap) gives the exact same forward critical paths as _topo_order.
+    indeg: dict[str, int] = {}
+    rev: dict[str, list[str]] = {}
+    sinks: list[str] = []
+    for u in nodes:
+        d = 0
+        for v in deps[u]:
+            if v in nodes:
+                d += 1
+                lst = rev.get(v)
+                if lst is None:
+                    rev[v] = [u]
+                else:
+                    lst.append(u)
+        indeg[u] = d
+    order = [u for u, d in indeg.items() if d == 0]
+    for u in order:
+        ch = rev.get(u)
+        if ch:
+            for w in ch:
+                nd = indeg[w] - 1
+                indeg[w] = nd
+                if nd == 0:
+                    order.append(w)
+        else:
+            sinks.append(u)
+    if len(order) != len(nodes):
+        raise ValueError("Cycle detected in Lean module import graph")
     fcp: dict[str, float] = {}
     for u in order:
-        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in fcp), default=0.0)
-    sinks = [u for u in nodes if not (rdeps[u] & nodes)]
+        best = 0.0
+        for v in deps[u]:
+            fv = fcp.get(v)
+            if fv is not None and fv > best:
+                best = fv
+        fcp[u] = cpu[u] + best
     sinks.sort(key=lambda u: (-fcp[u], -cpu[u], u))
     return sinks
 
@@ -920,6 +1214,25 @@ def _pack_wave_cp_first(
     topo_rank: dict[str, int] | None = None,
 ) -> tuple[list[set[str]], set[str]]:
     """Pack one wave using critical-path-first bounded-overlap scheduling."""
+    if (
+        _NATIVE_PACK_WAVE is not None
+        and eff_cores == EFF_CORES_PER_RUNNER
+        and topo_rank is None
+        and len(rem) >= 100
+        and len(deps) >= len(rem)
+    ):
+        all_names, idx_of, deps_i, rdeps_i = _graph_index(deps, rdeps)
+        assert rdeps_i is not None
+        if all(u in idx_of for u in rem) and all(u in idx_of for u in done):
+            cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+            rcp_i = [float(rcp.get(u, 0.0)) for u in all_names]
+            rem_i = [idx_of[u] for u in rem]
+            done_i = [idx_of[u] for u in done]
+            wn_i, wd_i = _NATIVE_PACK_WAVE(
+                deps_i, rdeps_i, cpu_i, rcp_i, rem_i, done_i,
+                [float(s) for s in speeds], float(budget), float(max_dup),
+            )
+            return [{all_names[x] for x in w} for w in wn_i], {all_names[x] for x in wd_i}
     if topo_rank is None:
         topo_rank = {u: idx for idx, u in enumerate(_topo_order(rem, deps))}
     k = len(speeds)
@@ -1089,7 +1402,15 @@ def _assign_disjoint_owners(
         key=lambda m: (len(builders[m]), -cpu[m], m),
     )
     for m in ordered_mods:
-        chosen = min(builders[m], key=lambda sid: (owner_load[sid], sid))
+        b = builders[m]
+        chosen = b[0]
+        if len(b) > 1:
+            best_load = owner_load[chosen]
+            for sid in b[1:]:
+                ld = owner_load[sid]
+                if ld < best_load or (ld == best_load and sid < chosen):
+                    best_load = ld
+                    chosen = sid
         shard_uploads[chosen].append(m)
         owner_load[chosen] += cpu[m]
         owned.add(m)
@@ -1114,7 +1435,43 @@ def _make_wave_records(
     cpu: dict[str, float],
 ) -> list[dict]:
     """Build shard records for wave ``wi`` from per-worker node sets."""
-    records: list[dict] = []
+    if _NATIVE_WAVE_RECORDS is not None:
+        nonempty = [(i, nodes) for i, nodes in enumerate(wnodes) if nodes]
+        if not nonempty:
+            return []
+        all_names, idx_of, deps_i, _ = _graph_index(deps, rdeps)
+        cpu_key = (id(deps), id(cpu), len(cpu))
+        cpu_i = _CPU_INDEX_CACHE.get(cpu_key)
+        if cpu_i is None or len(cpu_i) != len(all_names):
+            cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+            if len(_CPU_INDEX_CACHE) >= 16:
+                _CPU_INDEX_CACHE.clear()
+            _CPU_INDEX_CACHE[cpu_key] = cpu_i
+        try:
+            shards_i = [[idx_of[u] for u in nodes] for _, nodes in nonempty]
+        except KeyError:
+            shards_i = None
+        if shards_i is not None:
+            metrics = _NATIVE_WAVE_RECORDS(deps_i, cpu_i, shards_i)
+            records: list[dict] = []
+            for (i, nodes), (t_idx, tot, mcp, wall) in zip(nonempty, metrics):
+                wid = worker_ids[i]
+                eff_wall = wall * speeds[i]
+                records.append({
+                    "id": f"w{wi}-{wid}",
+                    "wave": f"w{wi}",
+                    "wave_index": wi,
+                    "worker": wid,
+                    "targets": [all_names[u] for u in t_idx],
+                    "build_count": len(nodes),
+                    "est_cpu_s": round(tot, 1),
+                    "est_cp_s": round(mcp, 1),
+                    "est_wall_s": round(eff_wall, 1),
+                    "vm_speed": round(speeds[i], 4),
+                    "_nodes": nodes,
+                })
+            return records
+    records = []
     for i, nodes in enumerate(wnodes):
         if not nodes:
             continue
@@ -1194,6 +1551,69 @@ def _plan_remaining_waves(
     """Auto-tune Waves ``start_wave .. W-1`` (up to ``max_waves`` total) for live ``speeds``."""
     if not rem0:
         return [], set(), {"mode": "empty_tail", "budget_s": 0.0, "md1": 0.0, "md": 0.0}
+
+    if _NATIVE_PLAN_WAVES is not None:
+        all_set = rem0 | done0 | base_merge_set
+        if len(deps) >= len(all_set) and all_set <= deps.keys():
+            all_names, idx_of, deps_i, rdeps_i = _graph_index(deps, rdeps)
+            assert rdeps_i is not None
+        else:
+            all_names = sorted(all_set)
+            idx_of = {u: i for i, u in enumerate(all_names)}
+            deps_i = [[idx_of[v] for v in deps.get(u, ()) if v in idx_of] for u in all_names]
+            rdeps_i = [[idx_of[v] for v in rdeps.get(u, ()) if v in idx_of] for u in all_names]
+        cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+        rcp_i = [float(rcp.get(u, 0.0)) for u in all_names]
+        rem0_i = [idx_of[u] for u in rem0]
+        done0_i = [idx_of[u] for u in done0]
+        base_merge_i = [idx_of[u] for u in base_merge_set]
+        k = len(worker_ids)
+        avg_s = sum(speeds) / max(k, 1)
+        budgets = [round(b_base * avg_s, 1) for b_base in (58.0, 62.0, 65.0, 68.0, 71.0, 74.0)]
+        fallback_b = round(90.0 * avg_s, 1)
+        rejoin_cands = list(silo_rejoin_candidates or ())
+        (
+            raw_waves,
+            raw_extra,
+            mode,
+            budget_s,
+            md1,
+            md,
+            est_score,
+            rejoin_pairs,
+            wave_rosters,
+        ) = _NATIVE_PLAN_WAVES(
+            deps_i,
+            rdeps_i,
+            cpu_i,
+            rcp_i,
+            rem0_i,
+            done0_i,
+            base_merge_i,
+            list(worker_ids),
+            [float(s) for s in speeds],
+            start_wave,
+            max_waves,
+            budgets,
+            fallback_b,
+            rejoin_cands,
+            float(elapsed_before_start),
+        )
+        waves_out = [
+            ([{all_names[x] for x in w} for w in wn], {all_names[x] for x in wd})
+            for wn, wd in raw_waves
+        ]
+        extra_merge = {all_names[x] for x in raw_extra}
+        meta: dict = {"mode": mode, "budget_s": budget_s}
+        if mode != "cp_first_fallback":
+            meta["md1"] = md1
+            meta["md"] = md
+        if est_score is not None:
+            meta["est_rem_score_s"] = est_score
+        if rejoin_pairs:
+            meta["silo_rejoin"] = dict(rejoin_pairs)
+            meta["_wave_rosters"] = wave_rosters
+        return waves_out, extra_merge, meta
 
     k = len(worker_ids)
     avg_s = sum(speeds) / max(k, 1)
@@ -1505,9 +1925,8 @@ def compute_plan(
     worker_speeds: list[float] | None = None,
 ) -> dict:
     """Compute a complete, verified persistent multi-wave shard plan."""
-    mod_to_path, root_globs = _discover_modules(lean_dir)
     timings = _load_timings(timings_path)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, timings)
+    mod_to_path, root_globs, all_mods, deps, rdeps, lines_map = _load_graph(lean_dir, timings)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
 
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
@@ -1782,9 +2201,8 @@ def rebalance_plan(
 
     speeds, measured_count = _load_worker_speeds(build_dir, worker_ids, after_wave)
 
-    mod_to_path, root_globs = _discover_modules(lean_dir)
     timings = _load_timings(timings_path)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, timings)
+    mod_to_path, root_globs, all_mods, deps, rdeps, lines_map = _load_graph(lean_dir, timings)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
     old_params = old_plan.get("chosen_params") or {}
@@ -1943,9 +2361,10 @@ def verify_plan(
                 raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
             seen[m] = sid
             this_silo.add(m)
+        silo_allowed = this_silo | w0_set
         for m in this_silo:
-            bad = deps[m] - (this_silo | w0_set)
-            if bad:
+            if not deps[m].issubset(silo_allowed):
+                bad = deps[m] - silo_allowed
                 raise AssertionError(
                     f"Silo module {m} depends outside {sid}+w0: {sorted(bad)[:5]}"
                 )
@@ -1966,8 +2385,8 @@ def verify_plan(
     for wi in range(num_waves):
         cum |= wave_mods[wi]
         for m in wave_mods[wi]:
-            bad = deps[m] - cum
-            if bad:
+            if not deps[m].issubset(cum):
+                bad = deps[m] - cum
                 raise AssertionError(
                     f"Wave {wi} module {m} depends outside waves 0..{wi}: {sorted(bad)[:5]}"
                 )

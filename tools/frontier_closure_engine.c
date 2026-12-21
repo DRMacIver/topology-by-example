@@ -116,6 +116,7 @@ static Program *progs;
 static void load_data(const char *path) {
     FILE *f = fopen(path, "rb");
     if (!f) { perror("fopen data"); exit(1); }
+    setvbuf(f, NULL, _IOFBF, 1 << 20);
     uint32_t hdr[6];
     if (fread(hdr, sizeof(uint32_t), 6, f) != 6) exit(1);
     n_props = hdr[0]; n_conds = hdr[1]; n_base = hdr[2]; n_ops = hdr[3]; n_progs = hdr[4]; nw_file = hdr[5];
@@ -183,9 +184,29 @@ static void build_arg_cache(const Program *p, int slot, const State *s, ArgCache
             const uint64_t *bc = p->bin_closure + (size_t)idx * nw;
             const uint64_t *sc = p->sat_closure + (size_t)idx * nc;
             const uint64_t *wc = p->wake_closure + (size_t)idx * nc;
-            for (uint32_t k = 0; k < nw; k++) out->ck[k] |= bc[k];
-            for (uint32_t k = 0; k < nc; k++) out->cs[k] |= sc[k];
-            for (uint32_t k = 0; k < nc; k++) out->cw[k] |= wc[k];
+            uint32_t k = 0;
+            for (; k + 4 <= nw; k += 4) {
+                out->ck[k] |= bc[k];
+                out->ck[k + 1] |= bc[k + 1];
+                out->ck[k + 2] |= bc[k + 2];
+                out->ck[k + 3] |= bc[k + 3];
+            }
+            for (; k < nw; k++) out->ck[k] |= bc[k];
+            k = 0;
+            for (; k + 4 <= nc; k += 4) {
+                out->cs[k] |= sc[k];
+                out->cs[k + 1] |= sc[k + 1];
+                out->cs[k + 2] |= sc[k + 2];
+                out->cs[k + 3] |= sc[k + 3];
+                out->cw[k] |= wc[k];
+                out->cw[k + 1] |= wc[k + 1];
+                out->cw[k + 2] |= wc[k + 2];
+                out->cw[k + 3] |= wc[k + 3];
+            }
+            for (; k < nc; k++) {
+                out->cs[k] |= sc[k];
+                out->cw[k] |= wc[k];
+            }
         }
     }
 }
@@ -217,13 +238,15 @@ static inline int eval_prog(const Program *p, const ArgCache *a0, const ArgCache
         conflict |= (known[k] & f);
     }
     if (conflict) return 0;
+    uint32_t scan_k = 0;
     for (;;) {
         int found = -1;
-        for (uint32_t k = 0; k < nc; k++) {
+        for (uint32_t k = scan_k; k < nc; k++) {
             if (pending[k]) {
                 int b = __builtin_ctzll(pending[k]);
                 pending[k] &= pending[k] - 1;
                 found = (int)(k * 64 + b);
+                scan_k = k;
                 break;
             }
         }
@@ -254,10 +277,15 @@ static inline int eval_prog(const Program *p, const ArgCache *a0, const ArgCache
         if (!changed) continue;
         const uint64_t *sc = p->sat_closure + (size_t)unit_lit * nc;
         const uint64_t *wc = p->wake_closure + (size_t)unit_lit * nc;
+        uint32_t new_min = scan_k;
         for (uint32_t k = 0; k < nc; k++) {
-            satisfied[k] |= sc[k];
-            pending[k] = (pending[k] | wc[k]) & ~satisfied[k];
+            uint64_t sat = satisfied[k] | sc[k];
+            uint64_t pend = (pending[k] | wc[k]) & ~sat;
+            satisfied[k] = sat;
+            pending[k] = pend;
+            if (pend && k < new_min) new_min = k;
         }
+        scan_k = new_min;
     }
     for (int k = 0; k < NW_LITS - 1; k++) out->w[k] = known[k];
     out->w[NW_LITS - 1] = known[NW_LITS - 1] & LIT_LAST_MASK;
@@ -460,18 +488,49 @@ static void run_verify(void) {
                 }
             }
         } else {
-            for (uint32_t a_i = 0; a_i < n_base; a_i++) {
-                if (a_i >= 3 && a_i != first[state_cm(&base_states[a_i])]) continue;
-                for (uint32_t b_i = 0; b_i < n_base; b_i++) {
-                    if (b_i >= 3 && b_i != first[state_cm(&base_states[b_i])]) continue;
-                    uint32_t cm0 = state_cm(&base_states[a_i]), cm1 = state_cm(&base_states[b_i]);
+            uint32_t idxs[32];
+            uint32_t n_idx = 0;
+            for (uint32_t i = 0; i < n_base && n_idx < 32; i++) {
+                if (i < 3 || i == first[state_cm(&base_states[i])]) idxs[n_idx++] = i;
+            }
+            /* Cache ArgCache by (pid, slot, sample index) so each input is built once instead of n_idx times. */
+            typedef struct { uint32_t pid, slot, idx; ArgCache ac; } CacheEntry;
+            uint32_t cap = 64, n_cache = 0;
+            CacheEntry *cache = malloc(cap * sizeof(CacheEntry));
+            for (uint32_t ia = 0; ia < n_idx; ia++) {
+                uint32_t a_i = idxs[ia];
+                uint32_t cm0 = state_cm(&base_states[a_i]);
+                for (uint32_t ib = 0; ib < n_idx; ib++) {
+                    uint32_t b_i = idxs[ib];
+                    uint32_t cm1 = state_cm(&base_states[b_i]);
                     uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
-                    ArgCache a1, a2;
-                    build_arg_cache(&progs[pid], 1, &base_states[a_i], &a1);
-                    build_arg_cache(&progs[pid], 2, &base_states[b_i], &a2);
+                    const ArgCache *pa1 = NULL, *pa2 = NULL;
+                    for (uint32_t c = 0; c < n_cache; c++) {
+                        if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) pa1 = &cache[c].ac;
+                        if (cache[c].pid == pid && cache[c].slot == 2 && cache[c].idx == b_i) pa2 = &cache[c].ac;
+                    }
+                    if (!pa1) {
+                        if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
+                        cache[n_cache].pid = pid; cache[n_cache].slot = 1; cache[n_cache].idx = a_i;
+                        build_arg_cache(&progs[pid], 1, &base_states[a_i], &cache[n_cache].ac);
+                        pa1 = &cache[n_cache].ac;
+                        n_cache++;
+                    }
+                    if (!pa2) {
+                        if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
+                        cache[n_cache].pid = pid; cache[n_cache].slot = 2; cache[n_cache].idx = b_i;
+                        build_arg_cache(&progs[pid], 2, &base_states[b_i], &cache[n_cache].ac);
+                        /* Re-resolve pa1 in case realloc moved cache. */
+                        pa1 = NULL;
+                        for (uint32_t c = 0; c < n_cache; c++) {
+                            if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) { pa1 = &cache[c].ac; break; }
+                        }
+                        pa2 = &cache[n_cache].ac;
+                        n_cache++;
+                    }
                     State out;
                     printf("%u %u %u", op_i, a_i, b_i);
-                    if (eval_prog(&progs[pid], &a1, &a2, &out)) {
+                    if (eval_prog(&progs[pid], pa1, pa2, &out)) {
                         for (int k = 0; k < NW - 1; k++) printf(" %llu", (unsigned long long)out.w[k]);
                         printf(" %llu %u\n", (unsigned long long)(out.w[NW - 1] & LAST_MASK), state_cm(&out));
                     } else {
@@ -479,6 +538,7 @@ static void run_verify(void) {
                     }
                 }
             }
+            free(cache);
         }
     }
 }

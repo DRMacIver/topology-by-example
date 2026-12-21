@@ -166,12 +166,15 @@ _EXTRA_TEX_PLAIN = {
 def _summary_plain_text(tex: str, where: str) -> str:
     """Convert a summary string (possibly containing arbitrary prose LaTeX) into clean plain text
     for glossary search indexing, without failing on prose-only LaTeX commands."""
+    if "$" not in tex and "*" not in tex and "_" not in tex and "`" not in tex and "\\" not in tex:
+        return " ".join(tex.split())
     try:
         return plain_text(tex, where)
     except SiteError:
         pass
     stripped, spans = extract_math(tex, where)
-    stripped = re.sub(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)", r"\1", stripped)
+    if "*" in stripped or "_" in stripped:
+        stripped = re.sub(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)", r"\1", stripped)
 
     def _span_plain(m: re.Match[str]) -> str:
         raw = spans[int(m.group(1))][0]
@@ -180,20 +183,27 @@ def _summary_plain_text(tex: str, where: str) -> str:
         except SiteError:
             s = _TEX_CMD_RE.sub(lambda cm: _EXTRA_TEX_PLAIN.get(cm.group(1), cm.group(1) if cm.group(1).isalpha() else ""), raw)
             s = s.replace("{", "").replace("}", "")
-            return _WS_RE.sub(" ", s).strip()
+            return " ".join(s.split())
 
     out = re.sub(r"\x00MATH(\d+)\x00", _span_plain, stripped)
-    return _WS_RE.sub(" ", out).strip()
+    return " ".join(out.split())
 
 
 def _strip_markdown(text: str) -> str:
     """Turn a short Markdown+TeX paragraph into inline Markdown-free TeX text."""
-    s = _DISPLAY_MATH_RE.sub(" ", text)
-    while True:
-        nxt = _MD_LINK_RE.sub(r"\1", s)
-        if nxt == s:
-            break
-        s = nxt
+    s = _DISPLAY_MATH_RE.sub(" ", text) if "$$" in text else text
+    if "](" in s:
+        while True:
+            nxt = _MD_LINK_RE.sub(r"\1", s)
+            if nxt == s:
+                break
+            s = nxt
+    if "$" not in s:
+        if "*" in s:
+            s = _MD_EMPH_RE.sub(lambda m: m.group(1) or m.group(2), s)
+        if "`" in s:
+            s = s.replace("`", "")
+        return " ".join(s.split())
     # Strip bold/italic outside math spans so asterisks inside TeX (like C*-algebra or X^*) survive
     parts = re.split(r"(\$[^$]+\$)", s)
     cleaned = []
@@ -201,10 +211,16 @@ def _strip_markdown(text: str) -> str:
         if i % 2 == 1:
             cleaned.append(part)
         else:
-            p = _MD_EMPH_RE.sub(lambda m: m.group(1) or m.group(2), part)
-            p = p.replace("`", "")
+            p = _MD_EMPH_RE.sub(lambda m: m.group(1) or m.group(2), part) if "*" in part else part
+            if "`" in p:
+                p = p.replace("`", "")
             cleaned.append(p)
-    return _WS_RE.sub(" ", "".join(cleaned)).strip()
+    return " ".join("".join(cleaned).split())
+
+
+_DEF_SEC_RE = re.compile(r"^##\s+(?:Definition|Statement)\s*\n+(.*?)(?:\n##\s+|\Z)", re.M | re.S)
+_PARA_SPLIT_RE = re.compile(r"\n\s*\n")
+_ABBREV_RE = re.compile(r"(?:\b(?:e\.g|i\.e|cf|vs|etc|Dr|Mr|Jr|No|St)|\b[A-Z])$")
 
 
 def _first_sentence_tex(body: str, max_len: int = 210) -> str:
@@ -213,16 +229,18 @@ def _first_sentence_tex(body: str, max_len: int = 210) -> str:
         return ""
     # Prefer the ## Definition or ## Statement section if present
     sec = body
-    m = re.search(r"^##\s+(?:Definition|Statement)\s*\n+(.*?)(?:\n##\s+|\Z)", body, re.M | re.S)
-    if m:
-        sec = m.group(1)
+    if "## " in body:
+        m = _DEF_SEC_RE.search(body)
+        if m:
+            sec = m.group(1)
     # Take the first non-heading, non-list paragraph
-    paras = [p.strip() for p in re.split(r"\n\s*\n", sec) if p.strip()]
     para = ""
-    for p in paras:
-        if p.startswith("#") or p.startswith("$$"):
+    for raw in _PARA_SPLIT_RE.split(sec):
+        p = raw.strip()
+        if not p or p.startswith("#") or p.startswith("$$"):
             continue
-        p = _HEADING_RE.sub("", p).strip()
+        if "#" in p:
+            p = _HEADING_RE.sub("", p).strip()
         if p:
             para = p
             break
@@ -232,31 +250,42 @@ def _first_sentence_tex(body: str, max_len: int = 210) -> str:
     if not flat:
         return ""
     # Find sentence boundary outside $...$ math spans
-    in_math = False
     end = len(flat)
-    for i, ch in enumerate(flat):
-        if ch == "$" and (i == 0 or flat[i - 1] != "\\"):
-            in_math = not in_math
-        elif not in_math and ch == "." and (i + 1 == len(flat) or flat[i + 1] == " "):
-            # Avoid breaking on common abbreviations like "e.g." or "i.e." or single initials
-            prefix = flat[:i]
-            if re.search(r"(?:\b(?:e\.g|i\.e|cf|vs|etc|Dr|Mr|Jr|No|St)|\b[A-Z])$", prefix):
-                continue
-            end = i + 1
-            break
+    if "$" not in flat:
+        pos = flat.find(".")
+        while pos != -1:
+            if pos + 1 == end or flat[pos + 1] == " ":
+                if not _ABBREV_RE.search(flat, 0, pos):
+                    end = pos + 1
+                    break
+            pos = flat.find(".", pos + 1)
+    else:
+        in_math = False
+        for i, ch in enumerate(flat):
+            if ch == "$" and (i == 0 or flat[i - 1] != "\\"):
+                in_math = not in_math
+            elif not in_math and ch == "." and (i + 1 == end or flat[i + 1] == " "):
+                # Avoid breaking on common abbreviations like "e.g." or "i.e." or single initials
+                if _ABBREV_RE.search(flat, 0, i):
+                    continue
+                end = i + 1
+                break
     sent = flat[:end].strip()
     if len(sent) <= max_len:
         return sent
     # Truncate cleanly outside math mode at a word boundary
-    in_math = False
-    last_safe = 0
-    for i, ch in enumerate(sent):
-        if i >= max_len - 1:
-            break
-        if ch == "$" and (i == 0 or sent[i - 1] != "\\"):
-            in_math = not in_math
-        elif not in_math and ch == " ":
-            last_safe = i
+    if "$" not in sent:
+        last_safe = sent.rfind(" ", 0, max_len - 1)
+    else:
+        in_math = False
+        last_safe = 0
+        for i, ch in enumerate(sent):
+            if i >= max_len - 1:
+                break
+            if ch == "$" and (i == 0 or sent[i - 1] != "\\"):
+                in_math = not in_math
+            elif not in_math and ch == " ":
+                last_safe = i
     if last_safe > 40:
         return sent[:last_safe].rstrip(",;:") + "…"
     return sent

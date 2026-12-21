@@ -29,7 +29,7 @@ import heapq
 import os
 import re
 from copy import deepcopy
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field, fields, replace
 from functools import cached_property
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -42,7 +42,7 @@ except ImportError:  # standalone runs (e.g. Python 3.13 + pyganak) without the 
     _query = None  # type: ignore[assignment]
 from . import REPO_ROOT, SOURCES_DIR
 from .records import compact
-from .yaml_load import front_matter_tree, safe_load_yaml
+from .yaml_load import front_matter_tree, front_matter_tree_with_dirs, safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -743,17 +743,27 @@ class Theorem:
 
     def implication_clause(self) -> tuple[Literal, ...]:
         """The implication as a disjunction of literals."""
+        cached = self.__dict__.get("_imp_clause")
+        if cached is not None:
+            return cached
         out = [(p, not v) for p, v in self.hypotheses]
         if self.conclusion is not None:
             out.append(self.conclusion)
-        return tuple(out)
+        res = tuple(out)
+        self.__dict__["_imp_clause"] = res
+        return res
 
     def forbidden(self) -> frozenset[Literal]:
         """The assignment the implication rules out."""
+        cached = self.__dict__.get("_forbidden")
+        if cached is not None:
+            return cached
         out = set(self.hypotheses)
         if self.conclusion is not None:
             out.add((self.conclusion[0], not self.conclusion[1]))
-        return frozenset(out)
+        res = frozenset(out)
+        self.__dict__["_forbidden"] = res
+        return res
 
     def properties(self) -> set[str]:
         if self.kind == "implication":
@@ -999,6 +1009,10 @@ class Content:
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
     #: while :func:`load_content` runs: the files read ahead (:func:`_front_matter`)
     _front: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: while :func:`load_content` runs: per-directory (names, dirs) read ahead
+    _dirs: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: resolved root if the content tree was verified symlink-free during load_content
+    _symlink_free_root: Path | None = field(default=None, init=False, repr=False, compare=False)
     #: ``sparse_studies.laws_of``: the projection laws last made of this content, with the
     #: digest of the content they were made of
     _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
@@ -1009,6 +1023,7 @@ class Content:
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_front"] = {}
+        state["_dirs"] = {}
         return state
 
     @property
@@ -1052,19 +1067,67 @@ class Content:
         operators and axioms, and the same recorded values, conditions and arguments for each
         space the two have in common (a view that drops slices, or spaces nothing else is built
         from, qualifies)."""
-        for name in ("_rows", "_combine_cache"):
+        for name in ("_rows", "_combine_cache", "_induced", "_char_by_space"):
             self.__dict__[name] = getattr(other, name)
 
     def scratch_copy(self) -> Content:
-        """An independent deep copy of the recorded content, with empty memo caches.
+        """An independent copy of the recorded content, with empty memo caches.
 
-        Every initialisable field is deep-copied; the caches derived from them (``_rows``,
+        Every initialisable container and mutable record container is copied so edits to either
+        content are isolated from the other; the caches derived from them (``_rows``,
         ``_induced`` and ``_derived_case_cache``) start empty on the copy and are recomputed on
-        demand. Edits to either content are isolated from the other. This is much cheaper than
-        ``deepcopy`` of a content whose rows have been computed.
+        demand. This is much cheaper than ``deepcopy`` of a content whose rows have been computed.
         """
-        recorded = {f.name: getattr(self, f.name) for f in fields(self) if f.init}
-        return type(self)(**deepcopy(recorded))
+        spaces = {
+            sid: replace(
+                sp,
+                cross_ids=dict(sp.cross_ids),
+                lean=dict(sp.lean) if sp.lean is not None else None,
+                values=dict(sp.values),
+                conditions=dict(sp.conditions),
+                results=dict(sp.results),
+                witness=dict(sp.witness),
+                witness_proofs=dict(sp.witness_proofs),
+            )
+            for sid, sp in self.spaces.items()
+        }
+        families = {
+            fid: replace(
+                fam,
+                conditions=dict(fam.conditions),
+                lean=dict(fam.lean) if fam.lean is not None else None,
+                values=dict(fam.values),
+                results=dict(fam.results),
+            )
+            for fid, fam in self.families.items()
+        }
+        highlights = Highlights(
+            themes=list(self.highlights.themes),
+            theorems=list(self.highlights.theorems),
+            monograph_highlights={k: list(v) for k, v in self.highlights.monograph_highlights.items()},
+        )
+        home = replace(self.home) if self.home is not None else None
+        return type(self)(
+            root=self.root,
+            properties=dict(self.properties),
+            operators=dict(self.operators),
+            axioms=dict(self.axioms),
+            spaces=spaces,
+            theorems=dict(self.theorems),
+            slices=dict(self.slices),
+            problems=list(self.problems),
+            conditions=dict(self.conditions),
+            open_problems=dict(self.open_problems),
+            consistency=list(self.consistency),
+            property_order=list(self.property_order),
+            property_groups=list(self.property_groups),
+            space_groups=list(self.space_groups),
+            highlights=highlights,
+            home=home,
+            families=families,
+            profile_families=dict(self.profile_families),
+            glossary=dict(self.glossary),
+        )
 
 
 
@@ -1134,9 +1197,13 @@ def _dir_prefix(d: Path) -> str:
     return "" if text == "." else text if text.endswith("/") else text + "/"
 
 
-def _md_names(d: Path) -> list[str]:
+def _md_names(d: Path, c: Content | None = None) -> list[str]:
     """The names of ``sorted(d.glob("*.md"))`` (a sorted list of paths in one directory is in the
     order of their names; like ``glob``, nothing for a directory that cannot be listed)."""
+    if c is not None and c._dirs:
+        hit = c._dirs.get(str(d))
+        if hit is not None:
+            return [n for n in hit[0] if n.endswith(".md")]
     try:
         names = os.listdir(d)
     except OSError:
@@ -1150,9 +1217,14 @@ def _md_stem(name: str) -> str:
     return stem if stem.lstrip(".") else name
 
 
-def _scan(d: Path) -> tuple[list[str], list[str]]:
+def _scan(d: Path, c: Content | None = None) -> tuple[list[str], list[str]]:
     """The entries of a directory, as ``sorted(d.iterdir())`` has them: (the names of all of
     them, the names of those that are directories), each in order."""
+    if c is not None and c._dirs:
+        hit = c._dirs.get(str(d))
+        if hit is not None:
+            return hit
+
     def is_dir(entry: os.DirEntry) -> bool:  # as Path.is_dir: false for what cannot be examined
         try:
             return entry.is_dir()
@@ -1334,10 +1406,13 @@ def expand_rule(rule: str, prop: str, arity: int) -> tuple[tuple[RoleLiteral, ..
 
 def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
     d = root / sub
-    if not d.is_dir():
+    if content._dirs:
+        if str(d) not in content._dirs and not d.is_dir():
+            return
+    elif not d.is_dir():
         return
     prefix = _dir_prefix(d)
-    for name in _md_names(d):
+    for name in _md_names(d, content):
         if name == "README.md":
             continue
         path = d / name
@@ -1353,11 +1428,16 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
     c = Content(root)
-    c._front = front_matter_tree(root)
+    front, dirs, has_symlinks = front_matter_tree_with_dirs(root)
+    c._front = front
+    c._dirs = dirs
+    if not has_symlinks and dirs:
+        c._symlink_free_root = root.resolve()
     try:
         _load_content(c, root, study_manifests)
     finally:
         c._front = {}
+        c._dirs = {}
     return c
 
 
@@ -1704,8 +1784,8 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             t.clauses = expand_rule(t.rule, t.rule_property, arity)
 
     fdir = root / FAMILIES_DIR
-    if fdir.is_dir():
-        names, dirs = _scan(fdir)
+    if str(fdir) in c._dirs or fdir.is_dir():
+        names, dirs = _scan(fdir, c)
         for name in dirs:
             if not name.startswith("."):
                 _load_family(c, fdir / name)
@@ -1713,8 +1793,8 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             if name.endswith(".md") and name != "README.md":
                 c.problems.append(f"{(fdir / name).relative_to(root)}: a family is a directory {FAMILIES_DIR}/<id>/ with index.md")
     sdir = root / "spaces"
-    if sdir.is_dir():
-        names, dirs = _scan(sdir)
+    if str(sdir) in c._dirs or sdir.is_dir():
+        names, dirs = _scan(sdir, c)
         for name in dirs:
             _load_space(c, sdir / name)
         for name in names:
@@ -1752,13 +1832,18 @@ def family_parameters(f: Family) -> list[str]:
     return [n for names in re.findall(r"\(([^():]+?)\s*:", f.lean["binders"]) for n in names.split()]
 
 
+@functools.lru_cache(maxsize=256)
+def _substitute_pattern(keys: tuple[str, ...]) -> re.Pattern[str]:
+    return re.compile(r"(?<![\w.'])(" + "|".join(re.escape(k) for k in sorted(keys, key=len, reverse=True))
+                      + r")(?![\w'])")
+
+
 def substitute(expr: str, mapping: Mapping[str, str]) -> str:
     """``expr`` with each parameter name (a whole Lean identifier) replaced by its term (wrapped in
     parentheses unless it is a single identifier)."""
     if not mapping:
         return expr
-    pat = re.compile(r"(?<![\w.'])(" + "|".join(re.escape(k) for k in sorted(mapping, key=len, reverse=True))
-                     + r")(?![\w'])")
+    pat = _substitute_pattern(tuple(mapping))
 
     def wrap(t: str) -> str:
         return t if re.fullmatch(r"[\w.]+", t) else f"({t})"
@@ -2317,7 +2402,12 @@ def _load_space(c: Content, d: Path) -> None:
     root = c.root
     index = d / "index.md"
     sid = d.name
-    if not index.is_file():
+    cached_scan = c._dirs.get(str(d)) if c._dirs else None
+    if cached_scan is not None and c._symlink_free_root is not None:
+        has_index = "index.md" in cached_scan[0] and "index.md" not in cached_scan[1]
+    else:
+        has_index = index.is_file()
+    if not has_index:
         c.problems.append(f"{_rel(d, root)}: no index.md")
         return
     prefix = _dir_prefix(d)
@@ -2378,7 +2468,7 @@ def _load_space(c: Content, d: Path) -> None:
         c.problems.append(f"{_rel(index, root)}: {exc}")
         return
     c.spaces[sid] = sp
-    names, dirs = _scan(d)
+    names, dirs = cached_scan if cached_scan is not None else _scan(d, c)
     for name in names:
         if not name.endswith(".md") or name == "index.md":
             continue
@@ -2432,7 +2522,7 @@ def _load_results(c: Content, sp: Space, d: Path, prefix: str) -> None:
     """``spaces/<id>/results/*.md`` (``d``, a directory, and :func:`_dir_prefix` of it): the
     results about the space, in page order."""
     found: list[SpaceResult] = []
-    names, dirs = _scan(d)
+    names, dirs = _scan(d, c)
     for name in names:
         if name.startswith("."):
             continue
@@ -2518,6 +2608,15 @@ class RowCache(dict):
             self._expressions -= 1
 
     def update(self, *args, **kwargs) -> None:
+        if len(args) == 1 and not kwargs and isinstance(args[0], RowCache):
+            other = args[0]
+            if not self:
+                super().update(other)
+                self._expressions = other._expressions
+                return
+            if other._expressions == 0:
+                super().update(other)
+                return
         super().update(*args, **kwargs)
         self._expressions = sum(1 for k in self if _expression_key(k))
 
@@ -2533,8 +2632,45 @@ class RowCache(dict):
             del self[k]
 
 
+_SENTINEL = object()
+
+
+class _OverlayRowCache(RowCache):
+    """Read-through overlay over a parent ``_RowCache``: writes stay local and never copy or
+    mutate the parent cache (used by ``catalogue_recipes.with_carriers``)."""
+
+    def __init__(self, parent: Mapping[Any, Any]):
+        super().__init__()
+        self._parent = parent
+
+    def __contains__(self, key: object) -> bool:
+        return super().__contains__(key) or key in self._parent
+
+    def __getitem__(self, key: Any) -> Any:
+        try:
+            return super().__getitem__(key)
+        except KeyError:
+            return self._parent[key]
+
+    def get(self, key: Any, default: Any = None) -> Any:
+        hit = super().get(key, _SENTINEL)
+        if hit is not _SENTINEL:
+            return hit
+        return self._parent.get(key, default)
+
+    def __bool__(self) -> bool:
+        return super().__len__() > 0 or bool(self._parent)
+
+    def clear_local(self) -> None:
+        super().clear()
+
+
 def _expression_key(key) -> bool:
     return isinstance(key, tuple) and len(key) == 3 and key[2] == "expression"
+
+
+#: Cached property-index lists for ``Row.known_each`` keyed by ``(id(prop_index), props_tuple)``.
+_KNOWN_EACH_IDX: dict[tuple[int, tuple[str, ...]], list[int | None]] = {}
 
 
 @dataclass
@@ -2590,11 +2726,33 @@ class Row:
 
     @property
     def values(self) -> dict[str, bool]:
-        return {p: d.value for p, d in self.derivations.items()}
+        state = self.__dict__
+        derivations = state.get("derivations")
+        if derivations is not None:
+            return {p: d.value for p, d in derivations.items()}
+        given, result, _, _ = state["_native"]
+        out = {p: d.value for p, d in given.items()}
+        out.update(result.min_status_values(-128))
+        return out
 
     def get(self, prop: str) -> bool | None:
         known = self.known(prop)
         return None if known is None else known[0]
+
+    def derivation(self, prop: str) -> Derivation | None:
+        """The :class:`Derivation` of ``prop`` in this row, or None, without materializing all
+        other derivations of a lazy native row."""
+        state = self.__dict__
+        derivations = state.get("derivations")
+        if derivations is not None:
+            return derivations.get(prop)
+        given, result, prop_index, _ = state["_native"]
+        i = prop_index.get(prop)
+        if i is not None and result.at(i) is not None:
+            d = result.derivation_at(i, Derivation, STATUSES, _DERIVATION_FIELDS)
+            if d is not None:
+                return d
+        return given.get(prop)
 
     def known(self, prop: str) -> tuple[bool, str] | None:
         """The value of ``prop`` and its status, None if the row gives it none (what its
@@ -2614,11 +2772,75 @@ class Row:
         derivations = state.get("derivations")
         if derivations is None:
             given, result, prop_index, _ = state["_native"]
+            idx_key = (id(prop_index), props if type(props) is tuple else tuple(props))
+            indices = _KNOWN_EACH_IDX.get(idx_key)
+            if indices is None:
+                indices = [prop_index.get(p) for p in props]
+                if len(_KNOWN_EACH_IDX) >= 64:
+                    _KNOWN_EACH_IDX.clear()
+                _KNOWN_EACH_IDX[idx_key] = indices
+            raw = result.at_each(indices)
             if not given:
-                return [None if x is None else (bool(x & 1), STATUSES[x >> 1])
-                        for x in result.at_each([prop_index.get(p) for p in props])]
-            return [self.known(p) for p in props]
+                return [None if x is None else (bool(x & 1), STATUSES[x >> 1]) for x in raw]
+            out: list[tuple[bool, str] | None] = []
+            for p, x in zip(props, raw):
+                if x is not None:
+                    out.append((bool(x & 1), STATUSES[x >> 1]))
+                else:
+                    d = given.get(p)
+                    out.append(None if d is None else (d.value, d.status))
+            return out
         return [None if (d := derivations.get(p)) is None else (d.value, d.status) for p in props]
+
+    def frontier_mask(
+        self,
+        props: Sequence[str],
+        prop_to_idx: Mapping[str, int],
+        min_rank: int,
+        reject_below: bool = False,
+    ) -> int | None:
+        """Pack known values for ``props`` into a 2-bit-per-property integer mask
+        (bit ``2*i + (0 if val else 1)``) using ``RowResult.frontier_mask`` when available."""
+        state = self.__dict__
+        derivations = state.get("derivations")
+        if derivations is None:
+            given, result, prop_index, _ = state["_native"]
+            idx_key = (id(prop_index), props if type(props) is tuple else tuple(props))
+            indices = _KNOWN_EACH_IDX.get(idx_key)
+            if indices is None:
+                indices = [prop_index.get(p) for p in props]
+                if len(_KNOWN_EACH_IDX) >= 64:
+                    _KNOWN_EACH_IDX.clear()
+                _KNOWN_EACH_IDX[idx_key] = indices
+            fn = getattr(result, "frontier_mask", None)
+            if fn is not None:
+                raw = fn(indices, min_rank, reject_below)
+                if raw is None:
+                    return None
+                mask = int.from_bytes(raw, "little")
+                if given:
+                    for p, d in given.items():
+                        pi = prop_to_idx.get(p)
+                        if pi is None:
+                            continue
+                        ni = prop_index.get(p)
+                        if ni is not None and result.at(ni) is not None:
+                            continue
+                        if STATUS_RANK[d.status] < min_rank:
+                            if reject_below:
+                                return None
+                            continue
+                        mask |= 1 << (2 * pi + (0 if d.value else 1))
+                return mask
+        mask = 0
+        for i, kv in enumerate(self.known_each(props)):
+            if kv is not None:
+                if STATUS_RANK[kv[1]] < min_rank:
+                    if reject_below:
+                        return None
+                    continue
+                mask |= 1 << (2 * i + (0 if kv[0] else 1))
+        return mask
 
     def theorems(self) -> set[str | None]:
         """The theorems of the row's derivations (with None, if a value is asserted)."""
@@ -2740,6 +2962,31 @@ def _occurrences(clauses: Sequence[GroundClause]) -> dict[tuple[str, str], list[
     return occurs
 
 
+def _occurrences_split(
+    clauses: Sequence[GroundClause],
+) -> tuple[dict[tuple[str, str], list[int]], dict[tuple[str, str], list[int]]]:
+    """Where each (subject, property) occurs positively vs negatively: clause indices in order."""
+    pos: dict[tuple[str, str], list[int]] = {}
+    neg: dict[tuple[str, str], list[int]] = {}
+    pget, nget = pos.get, neg.get
+    for j, (_, _, lits) in enumerate(clauses):
+        for s, p, v in lits:
+            k = (s, p)
+            if v:
+                at = pget(k)
+                if at is None:
+                    pos[k] = [j]
+                else:
+                    at.append(j)
+            else:
+                at = nget(k)
+                if at is None:
+                    neg[k] = [j]
+                else:
+                    at.append(j)
+    return pos, neg
+
+
 def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
                            target: Mapping[tuple[str, str], Derivation],
                            secondary: frozenset[str],
@@ -2749,8 +2996,12 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                            *,
                            clause_lens: Sequence[int] | None = None,
                            phase_blocked: Mapping[tuple[str, int], list[bool]] | None = None,
+                           phase_overrides: tuple[dict[int, GroundClause], list[int]] | None = None,
                            position: Mapping[str, int] | None = None,
                            subj_of: Mapping[str, str] | None = None,
+                           occurs_split: tuple[Mapping[tuple[str, str], Sequence[int]],
+                                               Mapping[tuple[str, str], Sequence[int]]] | None = None,
+                           unit_init: Sequence[int] | None = None,
                            ) -> dict[tuple[str, str], Derivation]:
     """A preferred derivation of each value of ``target`` (the result of unit propagation).
 
@@ -2772,14 +3023,23 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     (:func:`_occurrences` of ``clauses``) keeps count of that, so that a round looks only at the
     clauses whose values have just been assigned. The steps, and so the choices, are those of the
     full scans; values are assigned in the order a scan would first meet them.)"""
-    if occurs is None:
-        occurs = _occurrences(clauses)
+    if occurs_split is None and occurs is None:
+        occurs_split = _occurrences_split(clauses)
     if position is None:
         position = {p: i for i, p in enumerate(order)}
     n_pos = len(position)
     pos_get = position.get
     if clause_lens is None:
         clause_lens = [len(cl[2]) for cl in clauses]
+    if unit_init is None:
+        unit_init = [j for j, u in enumerate(clause_lens) if u == 1]
+
+    occ_pos = occurs_split[0] if occurs_split is not None else None
+    occ_neg = occurs_split[1] if occurs_split is not None else None
+    occ_pos_get = occ_pos.get if occ_pos is not None else None
+    occ_neg_get = occ_neg.get if occ_neg is not None else None
+    rank_get = STATUS_RANK.get
+    restated_ov, absent_ov = phase_overrides if phase_overrides is not None else (None, None)
 
     known: dict[tuple[str, str], Derivation] = dict(facts)
     depth: dict[tuple[str, str], int] = {k: 0 for k in facts}
@@ -2798,19 +3058,63 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
         unknown = list(clause_lens)
         if phase_blocked is not None:
             blocked = list(phase_blocked[(level, phase)])
+            if restated_ov:
+                ranks = STATUS_RANK
+                if phase:
+                    for j, clause in restated_ov.items():
+                        st = clause[1]
+                        blocked[j] = not (st in ranks and ranks[st] >= threshold)
+                else:
+                    for j, clause in restated_ov.items():
+                        st = clause[1]
+                        blocked[j] = not (st in ranks and ranks[st] >= threshold and clause[0] not in deferred)
+            if absent_ov:
+                for j in absent_ov:
+                    blocked[j] = True
         else:
             blocked = [
                 not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold and (phase or cl[0] not in deferred))
                 for cl in clauses
             ]
-        for k, d in known.items():
-            low = STATUS_RANK.get(d.status, -1) < threshold
-            for j, v in occurs.get(k, ()):
-                if not blocked[j]:
-                    if low or d.value == v:
+        init_ready: list[int] = list(unit_init)
+        init_append = init_ready.append
+        if occ_pos_get is not None:
+            for k, d in known.items():
+                if rank_get(d.status, -1) < threshold:
+                    for j in occ_pos_get(k, ()):
                         blocked[j] = True
-                    else:
-                        unknown[j] -= 1
+                    for j in occ_neg_get(k, ()):
+                        blocked[j] = True
+                elif d.value:
+                    for j in occ_pos_get(k, ()):
+                        blocked[j] = True
+                    for j in occ_neg_get(k, ()):
+                        if not blocked[j]:
+                            u = unknown[j] - 1
+                            unknown[j] = u
+                            if u == 1:
+                                init_append(j)
+                else:
+                    for j in occ_neg_get(k, ()):
+                        blocked[j] = True
+                    for j in occ_pos_get(k, ()):
+                        if not blocked[j]:
+                            u = unknown[j] - 1
+                            unknown[j] = u
+                            if u == 1:
+                                init_append(j)
+        else:
+            for k, d in known.items():
+                low = rank_get(d.status, -1) < threshold
+                for j, v in occurs.get(k, ()):
+                    if not blocked[j]:
+                        if low or d.value == v:
+                            blocked[j] = True
+                        else:
+                            u = unknown[j] - 1
+                            unknown[j] = u
+                            if u == 1:
+                                init_append(j)
         # for each value some step can assign: the least (key, clause index) with its derivation,
         # and the first clause giving such a step
         best: dict[tuple[str, str], tuple[tuple, int, Derivation]] = {}
@@ -2819,6 +3123,49 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
         def consider(j: int) -> None:
             """Clause ``j`` has one literal without a value and is not blocked: record its step."""
             tid, status, lits = clauses[j]
+            n_lits = len(lits)
+            if n_lits == 2:
+                s0, p0, v0 = lits[0]
+                s1, p1, v1 = lits[1]
+                k0 = (s0, p0)
+                if k0 not in known:
+                    k = k0
+                    target_v = v0
+                    ps, pp, pv = s1, p1, not v1
+                    pk = (s1, p1)
+                else:
+                    k = (s1, p1)
+                    target_v = v1
+                    ps, pp, pv = s0, p0, not v0
+                    pk = k0
+                t = target.get(k)
+                if t is None or t.value != target_v:
+                    return
+                if k not in first or j < first[k]:
+                    first[k] = j
+                dp = 1 + depth[pk]
+                old = best.get(k)
+                is_def = tid in deferred
+                n_sec = 1 if pp in secondary else 0
+                if old is not None:
+                    old_key = old[0]
+                    if dp > old_key[0]:
+                        return
+                    if dp == old_key[0]:
+                        if is_def > old_key[1]:
+                            return
+                        if is_def == old_key[1]:
+                            if n_sec > old_key[2]:
+                                return
+                            if n_sec == old_key[2] and 1 > old_key[3]:
+                                return
+                premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
+                key = (dp, is_def, n_sec, 1, (pos_get(pp, n_pos),), tid, premises)
+                if old is None or key < old[0] or (key == old[0] and j < old[1]):
+                    p_st = known[pk].status
+                    st = status if rank_get(status, -1) <= rank_get(p_st, -1) else p_st
+                    best[k] = (key, j, Derivation(target_v, st, tid, premises))
+                return
             target_s = ""
             target_p = ""
             target_v = False
@@ -2843,7 +3190,7 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             dp = 1 + max_dp
             old = best.get(k)
             is_def = tid in deferred
-            n_prem = len(lits) - 1
+            n_prem = n_lits - 1
             if old is not None:
                 old_key = old[0]
                 if dp > old_key[0]:
@@ -2864,11 +3211,18 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             key = (dp, is_def, n_sec, n_prem,
                    tuple(sorted(pos_get(b, n_pos) for _, b, _ in raw_premises)), tid, premises)
             if old is None or key < old[0] or (key == old[0] and j < old[1]):
-                st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
+                st = status
+                st_r = rank_get(st, -1)
+                for a, b, _ in raw_premises:
+                    pst = known[(a, b)].status
+                    pr = rank_get(pst, -1)
+                    if pr < st_r:
+                        st = pst
+                        st_r = pr
                 best[k] = (key, j, Derivation(target_v, st, tid, premises))
 
-        for j, u in enumerate(unknown):
-            if u == 1 and not blocked[j]:
+        for j in init_ready:
+            if not blocked[j] and unknown[j] == 1:
                 consider(j)
         while True:
             if len(known) == len(target):
@@ -2879,20 +3233,52 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             # in the order a scan of the clauses would first meet each value
             chosen = sorted((first[k], k) for k, (key, _, _) in best.items() if key[0] == least)
             ready: list[int] = []
-            for _, k in chosen:
-                _, _, d = best.pop(k)
-                del first[k]
-                known[k] = d
-                depth[k] = least
-                low = STATUS_RANK.get(d.status, -1) < threshold
-                for j, v in occurs.get(k, ()):
-                    if not blocked[j]:
-                        if low or d.value == v:
+            ready_append = ready.append
+            if occ_pos_get is not None:
+                for _, k in chosen:
+                    _, _, d = best.pop(k)
+                    del first[k]
+                    known[k] = d
+                    depth[k] = least
+                    if rank_get(d.status, -1) < threshold:
+                        for j in occ_pos_get(k, ()):
                             blocked[j] = True
-                        else:
-                            unknown[j] -= 1
-                            if unknown[j] == 1:
-                                ready.append(j)
+                        for j in occ_neg_get(k, ()):
+                            blocked[j] = True
+                    elif d.value:
+                        for j in occ_pos_get(k, ()):
+                            blocked[j] = True
+                        for j in occ_neg_get(k, ()):
+                            if not blocked[j]:
+                                u = unknown[j] - 1
+                                unknown[j] = u
+                                if u == 1:
+                                    ready_append(j)
+                    else:
+                        for j in occ_neg_get(k, ()):
+                            blocked[j] = True
+                        for j in occ_pos_get(k, ()):
+                            if not blocked[j]:
+                                u = unknown[j] - 1
+                                unknown[j] = u
+                                if u == 1:
+                                    ready_append(j)
+            else:
+                for _, k in chosen:
+                    _, _, d = best.pop(k)
+                    del first[k]
+                    known[k] = d
+                    depth[k] = least
+                    low = rank_get(d.status, -1) < threshold
+                    for j, v in occurs.get(k, ()):
+                        if not blocked[j]:
+                            if low or d.value == v:
+                                blocked[j] = True
+                            else:
+                                u = unknown[j] - 1
+                                unknown[j] = u
+                                if u == 1:
+                                    ready_append(j)
             for j in ready:
                 if not blocked[j] and unknown[j] == 1:
                     consider(j)
@@ -2905,6 +3291,9 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                     clause_lens: Sequence[int] | None = None,
                     subj_of: Mapping[str, str] | None = None,
                     packed_lits: Sequence[tuple[tuple[tuple[str, str], bool], ...]] | None = None,
+                    occurs_split: tuple[Mapping[tuple[str, str], Sequence[int]],
+                                        Mapping[tuple[str, str], Sequence[int]]] | None = None,
+                    unit_init: Sequence[int] | None = None,
                     ) -> tuple[dict, list[str]]:
     """Plain unit propagation in clause order: the derived values and the violated clauses.
 
@@ -2914,22 +3303,52 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
     its values is assigned; so only such clauses are visited, at the point the sweeps would reach
     them next (``occurs``, :func:`_occurrences` of ``clauses``, keeps the counts). The other visits
     would do nothing."""
-    if occurs is None:
-        occurs = _occurrences(clauses)
+    if occurs_split is None and occurs is None:
+        occurs_split = _occurrences_split(clauses)
     known: dict[tuple[str, str], Derivation] = dict(facts)
     problems: list[str] = []
     unknown = list(clause_lens) if clause_lens is not None else [len(cl[2]) for cl in clauses]
     satisfied = [False] * len(clauses)
-    occurs_get = occurs.get
-    for k, d in known.items():
-        dv = d.value
-        for j, v in occurs_get(k, ()):
-            if dv == v:
-                satisfied[j] = True
+    occ_pos = occurs_split[0] if occurs_split is not None else None
+    occ_neg = occurs_split[1] if occurs_split is not None else None
+    occ_pos_get = occ_pos.get if occ_pos is not None else None
+    occ_neg_get = occ_neg.get if occ_neg is not None else None
+    cand_pending: list[int] = list(unit_init) if unit_init is not None else [j for j, u in enumerate(unknown) if u <= 1]
+    cand_append = cand_pending.append
+    if occ_pos_get is not None:
+        for k, d in known.items():
+            if d.value:
+                for j in occ_pos_get(k, ()):
+                    satisfied[j] = True
+                for j in occ_neg_get(k, ()):
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
             else:
-                unknown[j] -= 1
+                for j in occ_neg_get(k, ()):
+                    satisfied[j] = True
+                for j in occ_pos_get(k, ()):
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
+    else:
+        occurs_get = occurs.get
+        for k, d in known.items():
+            dv = d.value
+            for j, v in occurs_get(k, ()):
+                if dv == v:
+                    satisfied[j] = True
+                else:
+                    u = unknown[j] - 1
+                    unknown[j] = u
+                    if u <= 1:
+                        cand_append(j)
     # this sweep's clauses still to visit (a heap of clause indices) and those of the next sweep
-    pending = [j for j, u in enumerate(unknown) if u <= 1 and not satisfied[j]]
+    pending = sorted({j for j in cand_pending if not satisfied[j] and unknown[j] <= 1})
     queued = set(pending)
     later: set[int] = set()
     known_get = known.get
@@ -2966,27 +3385,62 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                     elif n_open == 1:
                         satisfied[j] = True
                         tid, status, lits = clauses[j]
-                        s, p = open_k
-                        raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, open_v))
-                        premises = (
-                            tuple((subj_of[a], b, w) for a, b, w in raw_premises)
-                            if subj_of is not None else raw_premises
-                        )
-                        st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
+                        if len(lits) == 2:
+                            s0, p0, v0 = lits[0]
+                            s1, p1, v1 = lits[1]
+                            if (s0, p0) == open_k and v0 == open_v:
+                                ps, pp, pv = s1, p1, not v1
+                            else:
+                                ps, pp, pv = s0, p0, not v0
+                            premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
+                            p_st = known[(ps, pp)].status
+                            st = status if STATUS_RANK.get(status, -1) <= STATUS_RANK.get(p_st, -1) else p_st
+                        else:
+                            s, p = open_k
+                            raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, open_v))
+                            premises = (
+                                tuple((subj_of[a], b, w) for a, b, w in raw_premises)
+                                if subj_of is not None else raw_premises
+                            )
+                            st = status
+                            st_r = STATUS_RANK.get(st, -1)
+                            for a, b, _ in raw_premises:
+                                pst = known[(a, b)].status
+                                pr = STATUS_RANK.get(pst, -1)
+                                if pr < st_r:
+                                    st = pst
+                                    st_r = pr
                         known[open_k] = Derivation(open_v, st, tid, premises)
-                        for q, w in occurs[open_k]:
-                            if satisfied[q]:
-                                continue
-                            if w == open_v:
+                        if occ_pos_get is not None:
+                            sat_list = occ_pos_get(open_k, ()) if open_v else occ_neg_get(open_k, ())
+                            dec_list = occ_neg_get(open_k, ()) if open_v else occ_pos_get(open_k, ())
+                            for q in sat_list:
                                 satisfied[q] = True
-                                continue
-                            unknown[q] -= 1
-                            if unknown[q] <= 1:
-                                if q <= j:
-                                    later.add(q)
-                                elif q not in queued:
-                                    queued.add(q)
-                                    heappush(pending, q)
+                            for q in dec_list:
+                                if not satisfied[q]:
+                                    u = unknown[q] - 1
+                                    unknown[q] = u
+                                    if u <= 1:
+                                        if q <= j:
+                                            later.add(q)
+                                        elif q not in queued:
+                                            queued.add(q)
+                                            heappush(pending, q)
+                        else:
+                            for q, w in occurs[open_k]:
+                                if satisfied[q]:
+                                    continue
+                                if w == open_v:
+                                    satisfied[q] = True
+                                    continue
+                                u = unknown[q] - 1
+                                unknown[q] = u
+                                if u <= 1:
+                                    if q <= j:
+                                        later.add(q)
+                                    elif q not in queued:
+                                        queued.add(q)
+                                        heappush(pending, q)
                 continue
             tid, status, lits = clauses[j]
             open_lit = None
@@ -3017,20 +3471,38 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                         if subj_of is not None else raw_premises
                     )
                     st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
-                    known[(s, p)] = Derivation(v, st, tid, premises)
-                    for q, w in occurs[(s, p)]:
-                        if satisfied[q]:
-                            continue
-                        if w == v:
+                    open_k = (s, p)
+                    known[open_k] = Derivation(v, st, tid, premises)
+                    if occ_pos_get is not None:
+                        sat_list = occ_pos_get(open_k, ()) if v else occ_neg_get(open_k, ())
+                        dec_list = occ_neg_get(open_k, ()) if v else occ_pos_get(open_k, ())
+                        for q in sat_list:
                             satisfied[q] = True
-                            continue
-                        unknown[q] -= 1
-                        if unknown[q] <= 1:
-                            if q <= j:
-                                later.add(q)
-                            elif q not in queued:
-                                queued.add(q)
-                                heappush(pending, q)
+                        for q in dec_list:
+                            if not satisfied[q]:
+                                u = unknown[q] - 1
+                                unknown[q] = u
+                                if u <= 1:
+                                    if q <= j:
+                                        later.add(q)
+                                    elif q not in queued:
+                                        queued.add(q)
+                                        heappush(pending, q)
+                    else:
+                        for q, w in occurs[open_k]:
+                            if satisfied[q]:
+                                continue
+                            if w == v:
+                                satisfied[q] = True
+                                continue
+                            u = unknown[q] - 1
+                            unknown[q] = u
+                            if u <= 1:
+                                if q <= j:
+                                    later.add(q)
+                                elif q not in queued:
+                                    queued.add(q)
+                                    heappush(pending, q)
         pending = sorted(later)
         queued = set(pending)
         later = set()
@@ -3214,22 +3686,59 @@ def _asserted_facts(sp: Space, axioms: Iterable[str] = (), c: Content | None = N
     return out
 
 
+_ROLE_GROUND_KEYS = {"_r": ("_imp_ground_r", "_imp_clause_r"), "_a0": ("_imp_ground_a0", "_imp_clause_a0"), "_a1": ("_imp_ground_a1", "_imp_clause_a1")}
+
+
 def _implication_ground_with_est(theorems: Iterable[Theorem], subject: str,
                                  established: Mapping[str, str] | None) -> list[GroundClause]:
     out = []
+    append = out.append
+    ranks = STATUS_RANK
+    est_get = None if established is None else established.get
+    rkeys = _ROLE_GROUND_KEYS.get(subject)
     for t in theorems:
-        statuses = []
-        for role, cid in t.conditions:
-            if role is not None or established is None:
-                break
-            st = established.get(cid)
-            if st is None:
-                break
-            statuses.append(st)
+        conds = t.conditions
+        if not conds:
+            if rkeys is not None:
+                gk, ck = rkeys
+                td = t.__dict__
+                g = td.get(gk)
+                if g is None:
+                    st = t.status
+                    status = st if st in ranks else weakest([st, weakest([])])
+                    lits = td.get(ck)
+                    if lits is None:
+                        lits = td[ck] = tuple((subject, p, v) for p, v in t.implication_clause())
+                    g = td[gk] = (t.id, status, lits)
+                append(g)
+                continue
+            st = t.status
+            status = st if st in ranks else weakest([st, weakest([])])
         else:
-            status = (t.status if not statuses and t.status in STATUS_RANK
-                      else weakest([t.status, weakest(statuses)]))
-            out.append((t.id, status, tuple([(subject, p, v) for p, v in t.implication_clause()])))
+            if est_get is None:
+                continue
+            statuses = []
+            for role, cid in conds:
+                if role is not None:
+                    break
+                st = est_get(cid)
+                if st is None:
+                    break
+                statuses.append(st)
+            else:
+                status = (t.status if not statuses and t.status in ranks
+                          else weakest([t.status, weakest(statuses)]))
+            if len(statuses) != len(conds):
+                continue
+        if rkeys is not None:
+            ck = rkeys[1]
+            td = t.__dict__
+            lits = td.get(ck)
+            if lits is None:
+                lits = td[ck] = tuple((subject, p, v) for p, v in t.implication_clause())
+        else:
+            lits = tuple((subject, p, v) for p, v in t.implication_clause())
+        append((t.id, status, lits))
     return out
 
 
@@ -3313,26 +3822,6 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
             axioms = memo["axioms", given] = tuple(sorted(axiom_closure(c, given)))
     else:
         axioms = ()
-    role_of = {subject: "_r"}
-    subj_of = {"_r": subject}
-    arg_roles: list[str] = []
-    for i, a in enumerate(args):
-        tag = role_of.get(a.subject)
-        if tag is None:
-            tag = f"_a{i}"
-            role_of[a.subject] = tag
-            subj_of[tag] = a.subject
-        arg_roles.append(tag)
-    facts: dict[tuple[str, str], Derivation] = {
-        (role_of.get(s, s), p): d for (s, p), d in own.items()
-    }
-    # the arguments' rows are facts too, where the space's own facts do not say otherwise: the
-    # Rust kernel reads them from the rows (unless an argument is the subject itself)
-    rows_apart = NATIVE_PROPAGATION and "_r" not in arg_roles
-    if not rows_apart:
-        for a, tag in zip(args, arg_roles):
-            for p, d in a.derivations.items():
-                facts.setdefault((tag, p), d)
     if c._char_by_space is None:
         cbs: dict[str, list[str]] = {}
         for t in c.theorems.values():
@@ -3342,81 +3831,146 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         c._char_by_space = {sid: tuple(tids) for sid, tids in cbs.items()}
     excluded = c._char_by_space.get(subject, ()) if induced else ()
     est_r, est_r_key = _established(c, subject, memo)
-    if operator is not None:
-        est_by_role: dict[str, dict[str, str]] = {"_r": est_r}
-        est_keys = {"_r": est_r_key}
-        for a, tag in zip(args, arg_roles):
-            if tag not in est_by_role:
-                est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
-        est_args_key = tuple([est_keys[tag] for tag in arg_roles])
-    else:
-        est_by_role = {"_r": est_r}
-        est_args_key = ()
-    cache_key = (
-        len(c.theorems), len(c.properties), axioms, operator, tuple(arg_roles),
-        est_r_key, est_args_key, induced, excluded,
-    )
-    if NATIVE_PROPAGATION:
-        groundings = c._combine_cache.get("groundings")
-        if groundings is None:
-            groundings = c._combine_cache["groundings"] = {}
-        # one grounding serves every subject of a kind (operator, roles of the arguments); what
-        # the axioms, the side conditions and the subject change is which of its conditional
-        # clauses are there (``present``)
-        kind = cache_key[:2] + (operator, cache_key[4], induced)
-        entry = groundings.pop(kind, None)
-        if entry is None:
-            if len(groundings) >= _GROUNDINGS_KEPT:
-                del groundings[next(iter(groundings))]  # the least recently used
-            table, prop_index = _theory_table(c, induced)
-            roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
-            role_index = {r: i for i, r in enumerate(roles)}
-            grounding = table.ground(operator, [role_index[r] for r in arg_roles], len(roles), induced)
-            entry = (grounding, roles, role_index, prop_index, table, {})
-        groundings[kind] = entry
-        grounding, roles, role_index, prop_index, table, presents = entry
-        present_key = (axioms, est_r_key, est_args_key, excluded)
-        present = presents.get(present_key)
-        if present is None:
-            established = [
-                None if (est := est_by_role.get(r)) is None else {cid: STATUS_RANK[st] for cid, st in est.items()}
-                for r in roles
-            ]
-            present = presents[present_key] = table.present(grounding, list(axioms), established,
-                                                            _COPY_SUFFIX_RE.sub("", subject))
-        arg_rows = None
-        if rows_apart and args:
-            # (a row the kernel derived from this table is read from the kernel's result)
-            arg_rows = list({
-                tag: (role_index[tag],
-                      native[1] if (native := a.__dict__.get("_native")) is not None and native[3] is table
-                      else a.derivations)
-                for a, tag in zip(args, arg_roles)}.values())
-            if defer and not facts and LAZY_ROWS and not any(type(x[1]) is dict for x in arg_rows):
-                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
-                        table, {})
-            if defer and LAZY_ROWS and ROW_FACTS and not any(type(x[1]) is dict for x in arg_rows):
+    if not args:
+        arg_roles_t: tuple[str, ...] = ()
+        est_args_key: tuple = ()
+        if NATIVE_PROPAGATION:
+            groundings = c._combine_cache.get("groundings")
+            if groundings is None:
+                groundings = c._combine_cache["groundings"] = {}
+            kind = (len(c.theorems), len(c.properties), operator, (), induced)
+            entry = groundings.get(kind)
+            if entry is None:
+                if len(groundings) >= _GROUNDINGS_KEPT:
+                    del groundings[next(iter(groundings))]
+                table, prop_index = _theory_table(c, induced)
+                roles = ("_r",)
+                role_index = {"_r": 0}
+                grounding = table.ground(operator, [], 1, induced)
+                entry = (grounding, roles, role_index, prop_index, table, {})
+                groundings[kind] = entry
+            grounding, roles, role_index, prop_index, table, presents = entry
+            present_key = (axioms, est_r_key, (), excluded)
+            present = presents.get(present_key)
+            if present is None:
+                established = [{cid: STATUS_RANK[st] for cid, st in est_r.items()}]
+                present = presents[present_key] = table.present(grounding, list(axioms), established,
+                                                                _COPY_SUFFIX_RE.sub("", subject))
+            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+            if defer and LAZY_ROWS and ROW_FACTS:
                 lists, derivations = _fact_lists(facts, role_index, prop_index)
-                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
-                        table, derivations)
-        elif defer and not args and LAZY_ROWS and ROW_FACTS:
-            lists, derivations = _fact_lists(facts, role_index, prop_index)
-            return (subject, grounding, [subj_of[r] for r in roles], [], present, lists, prop_index, table,
-                    derivations)
-        return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
-                               arg_rows=arg_rows, table=table)
+                return (subject, grounding, [subject], [], present, lists, prop_index, table, derivations)
+            return _combine_native(subject, facts, {"_r": subject}, grounding, roles, role_index, prop_index, present,
+                                   arg_rows=None, table=table)
+        role_of = {subject: "_r"}
+        subj_of = {"_r": subject}
+        arg_roles: list[str] = []
+        facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+        est_by_role = {"_r": est_r}
+        cache_key = (
+            len(c.theorems), len(c.properties), axioms, operator, (),
+            est_r_key, (), induced, excluded,
+        )
+    else:
+        role_of = {subject: "_r"}
+        subj_of = {"_r": subject}
+        arg_roles = []
+        for i, a in enumerate(args):
+            asubj = a.subject
+            tag = role_of.get(asubj)
+            if tag is None:
+                tag = f"_a{i}"
+                role_of[asubj] = tag
+                subj_of[tag] = asubj
+            arg_roles.append(tag)
+        arg_roles_t = tuple(arg_roles)
+        rows_apart = NATIVE_PROPAGATION and "_r" not in arg_roles_t
+        if own:
+            facts = {(role_of.get(s, s), p): d for (s, p), d in own.items()}
+        else:
+            facts = {}
+        if not rows_apart:
+            for a, tag in zip(args, arg_roles):
+                for p, d in a.derivations.items():
+                    facts.setdefault((tag, p), d)
+        if operator is not None:
+            est_by_role = {"_r": est_r}
+            est_keys = {"_r": est_r_key}
+            for a, tag in zip(args, arg_roles):
+                if tag not in est_by_role:
+                    est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
+            est_args_key = tuple([est_keys[tag] for tag in arg_roles])
+        else:
+            est_by_role = {"_r": est_r}
+            est_args_key = ()
+        if NATIVE_PROPAGATION:
+            groundings = c._combine_cache.get("groundings")
+            if groundings is None:
+                groundings = c._combine_cache["groundings"] = {}
+            kind = (len(c.theorems), len(c.properties), operator, arg_roles_t, induced)
+            entry = groundings.get(kind)
+            if entry is None:
+                if len(groundings) >= _GROUNDINGS_KEPT:
+                    del groundings[next(iter(groundings))]
+                table, prop_index = _theory_table(c, induced)
+                roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
+                role_index = {r: i for i, r in enumerate(roles)}
+                grounding = table.ground(operator, [role_index[r] for r in arg_roles], len(roles), induced)
+                entry = (grounding, roles, role_index, prop_index, table, {})
+                groundings[kind] = entry
+            grounding, roles, role_index, prop_index, table, presents = entry
+            present_key = (axioms, est_r_key, est_args_key, excluded)
+            present = presents.get(present_key)
+            if present is None:
+                established = [
+                    None if (est := est_by_role.get(r)) is None else {cid: STATUS_RANK[st] for cid, st in est.items()}
+                    for r in roles
+                ]
+                present = presents[present_key] = table.present(grounding, list(axioms), established,
+                                                                _COPY_SUFFIX_RE.sub("", subject))
+            arg_rows = None
+            if rows_apart:
+                seen_tags: dict[str, tuple[int, Any]] = {}
+                all_native = True
+                for a, tag in zip(args, arg_roles):
+                    if tag not in seen_tags:
+                        native = a.__dict__.get("_native")
+                        if native is not None and native[3] is table:
+                            seen_tags[tag] = (role_index[tag], native[1])
+                        else:
+                            all_native = False
+                            seen_tags[tag] = (role_index[tag], a.derivations)
+                arg_rows = list(seen_tags.values())
+                if defer and LAZY_ROWS and all_native:
+                    if not facts:
+                        return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
+                                table, {})
+                    if ROW_FACTS:
+                        lists, derivations = _fact_lists(facts, role_index, prop_index)
+                        return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
+                                table, derivations)
+            return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
+                                   arg_rows=arg_rows, table=table)
+        cache_key = (
+            len(c.theorems), len(c.properties), axioms, operator, arg_roles_t,
+            est_r_key, est_args_key, induced, excluded,
+        )
     cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
         entry = c._combine_cache[cache_key] = _python_clause_set(
             c, axioms, operator, arg_roles, induced, subject, est_r, est_by_role)
-    clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
+    clauses, occ_bundle, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
+    occurs_split = (occ_bundle[0], occ_bundle[1])
+    unit_init = occ_bundle[2]
     known, problems = _unit_propagate(
-        facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
+        facts, clauses, None, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
+        occurs_split=occurs_split, unit_init=unit_init,
     )
     best = _preferred_derivations(
-        facts, clauses, known, secondary, (), deferred, occurs,
-        clause_lens=clause_lens, phase_blocked=phase_blocked, position=position, subj_of=subj_of,
+        facts, clauses, known, secondary, (), deferred, None,
+        clause_lens=clause_lens, phase_blocked=phase_blocked,
+        position=position, subj_of=subj_of, occurs_split=occurs_split, unit_init=unit_init,
     )
     row = Row(subject)
     for (s, p), d in known.items():
@@ -3438,16 +3992,21 @@ LAZY_ROWS = hasattr(_query, "RowResult")
 
 def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
     """The structures the reference implementation uses for these clauses."""
-    occurs = _occurrences(clauses)
+    occurs_split = _occurrences_split(clauses)
     clause_lens = [len(cl[2]) for cl in clauses]
+    unit_init = [j for j, u in enumerate(clause_lens) if u <= 1]
     packed_lits = [tuple([((s, p), v) for s, p, v in cl[2]]) for cl in clauses]
     secondary = frozenset(c.secondary_properties)
     position = {p: i for i, p in enumerate(c.property_order)}
-    phase_blocked = {
-        (level, phase): [_phase_blocks(cl, STATUS_RANK[level], phase, deferred) for cl in clauses]
-        for level in STATUS_RANK for phase in (0, 1)
-    }
-    return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+    rank_get = STATUS_RANK.get
+    ranks = [rank_get(cl[1], -1) for cl in clauses]
+    in_deferred = [cl[0] in deferred for cl in clauses]
+    phase_blocked = {}
+    for level, threshold in STATUS_RANK.items():
+        by_rank = [r < threshold for r in ranks]
+        phase_blocked[(level, 1)] = by_rank
+        phase_blocked[(level, 0)] = [b or d for b, d in zip(by_rank, in_deferred)]
+    return occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, secondary, deferred, position
 
 
 def _phase_blocks(clause: GroundClause, threshold: int, phase: int, deferred: frozenset[str]) -> bool:
@@ -3508,18 +4067,36 @@ def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, ar
             own = len(theorems)
             if induced:
                 theorems += induced_implications(c, axioms)
+            ranks = STATUS_RANK
+            gk, ck = _ROLE_GROUND_KEYS["_r"]
             for i, t in enumerate(theorems):
-                ground = _implication_ground_with_est((t,), "_r", everything)
-                if t.conditions:
+                conds = t.conditions
+                if not conds:
+                    td = t.__dict__
+                    g = td.get(gk)
+                    if g is None:
+                        st = t.status
+                        status = st if st in ranks else weakest([st, weakest([])])
+                        lits = td.get(ck)
+                        if lits is None:
+                            lits = td[ck] = tuple([("_r", p, v) for p, v in t.implication_clause()])
+                        g = td[gk] = (t.id, status, lits)
+                    if i >= own:
+                        cl_idx = len(clauses)
+                        for sid in t.spaces:
+                            of_space.setdefault(sid, []).append(cl_idx)
+                    clauses.append(g)
+                else:
+                    ground = _implication_ground_with_est((t,), "_r", everything)
                     varying.append((t, False, len(clauses), len(ground)))
-                if i >= own:
-                    for sid in t.spaces:
-                        of_space.setdefault(sid, []).extend(range(len(clauses), len(clauses) + len(ground)))
-                clauses += ground
+                    if i >= own:
+                        for sid in t.spaces:
+                            of_space.setdefault(sid, []).extend(range(len(clauses), len(clauses) + len(ground)))
+                    clauses += ground
             cache[of_all] = (clauses, varying, of_space, *_python_structures(c, clauses, deferred))
         shared = cache[of_all]
         if operator is not None and shared is not None:
-            clauses, varying, of_space, occurs, clause_lens, packed_lits, phase_blocked, *rest = shared
+            clauses, varying, of_space, occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, *rest = shared
             more: list[GroundClause] = []
             varying = list(varying)
             all_established = {role: everything for role in ("_r", *arg_roles)}
@@ -3528,18 +4105,63 @@ def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, ar
                 if t.conditions:
                     varying.append((t, True, len(clauses) + len(more), len(ground)))
                 more += ground
-            occurs_more, lens_more, packed_more, blocked_more, *_ = _python_structures(c, more, deferred)
-            occurs = dict(occurs)
+            (pos_more, neg_more), lens_more, packed_more, blocked_more, unit_more, *_ = _python_structures(c, more, deferred)
             n = len(clauses)
-            for k, ats in occurs_more.items():
-                occurs[k] = occurs.get(k, []) + [(n + j, v) for j, v in ats]
-            shared = (clauses + more, varying, of_space, occurs, clause_lens + lens_more,
+            occ_pos = dict(occurs_split[0])
+            for k, js in pos_more.items():
+                occ_pos[k] = occ_pos.get(k, []) + [n + j for j in js]
+            occ_neg = dict(occurs_split[1])
+            for k, js in neg_more.items():
+                occ_neg[k] = occ_neg.get(k, []) + [n + j for j in js]
+            shared = (clauses + more, varying, of_space, (occ_pos, occ_neg), clause_lens + lens_more,
                       packed_lits + packed_more,
-                      {at: blocked + blocked_more[at] for at, blocked in phase_blocked.items()}, *rest)
+                      {at: blocked + blocked_more[at] for at, blocked in phase_blocked.items()},
+                      unit_init + [n + j for j in unit_more], *rest)
     except KeyError:
         shared = None
     cache[key] = shared
     return shared
+
+
+class _LazyPhaseBlocked:
+    """Per-(level, phase) blocked-clause vectors derived lazily from a shared base + small overrides."""
+
+    __slots__ = ("_base", "_restated", "_absent", "_deferred", "_cache")
+
+    def __init__(self, base: Mapping[tuple[str, int], list[bool]], restated: dict[int, GroundClause],
+                 absent: list[int], deferred: frozenset[str]) -> None:
+        self._base = base
+        self._restated = restated
+        self._absent = absent
+        self._deferred = deferred
+        self._cache: dict[tuple[str, int], list[bool]] = {}
+
+    def __getitem__(self, key: tuple[str, int]) -> list[bool]:
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        level, phase = key
+        threshold = STATUS_RANK[level]
+        blocked = list(self._base[key])
+        if self._restated:
+            deferred = self._deferred
+            ranks = STATUS_RANK
+            if phase:
+                for j, clause in self._restated.items():
+                    st = clause[1]
+                    blocked[j] = not (st in ranks and ranks[st] >= threshold)
+            else:
+                for j, clause in self._restated.items():
+                    st = clause[1]
+                    blocked[j] = not (st in ranks and ranks[st] >= threshold and clause[0] not in deferred)
+        if self._absent:
+            for j in self._absent:
+                blocked[j] = True
+        self._cache[key] = blocked
+        return blocked
+
+    def items(self):
+        return [(key, self[key]) for key in self._base]
 
 
 def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None, arg_roles: Sequence[str],
@@ -3554,8 +4176,11 @@ def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None
     if shared is None:
         clauses = _python_ground(c, axioms, operator, arg_roles, induced, subject, est_r, est_by_role)
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
-        return (clauses, *_python_structures(c, clauses, deferred))
-    clauses, varying, of_space, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = shared
+        occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, secondary, deferred, position = (
+            _python_structures(c, clauses, deferred)
+        )
+        return clauses, (*occurs_split, unit_init), clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+    clauses, varying, of_space, occurs_split, clause_lens, packed_lits, phase_blocked, unit_init, secondary, deferred, position = shared
     absent: list[int] = []
     restated: dict[int, GroundClause] = {}
     for t, transfer, start, n in varying:
@@ -3578,24 +4203,111 @@ def _python_clause_set(c: Content, axioms: tuple[str, ...], operator: str | None
             absent.append(j)
             restated.pop(j, None)
     if absent or restated:
-        clauses = list(clauses)
-        clause_lens = list(clause_lens)
-        phase_blocked = {at: list(blocked) for at, blocked in phase_blocked.items()}
-        for j, clause in restated.items():
-            clauses[j] = clause
-            for (level, phase), blocked in phase_blocked.items():
-                blocked[j] = _phase_blocks(clause, STATUS_RANK[level], phase, deferred)
-        for j in absent:
-            clause_lens[j] = _NO_CLAUSE
-            for blocked in phase_blocked.values():
-                blocked[j] = True
-    return clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+        if restated:
+            clauses = list(clauses)
+            for j, clause in restated.items():
+                clauses[j] = clause
+        if absent:
+            clause_lens = list(clause_lens)
+            for j in absent:
+                clause_lens[j] = _NO_CLAUSE
+            if unit_init:
+                absent_set = set(absent)
+                unit_init = [j for j in unit_init if j not in absent_set]
+        phase_blocked = _LazyPhaseBlocked(phase_blocked, restated, absent, deferred)
+    return clauses, (*occurs_split, unit_init), clause_lens, packed_lits, phase_blocked, secondary, deferred, position
 
 
 #: how many grounded theories :func:`_combine` keeps (each is a few megabytes, and grounding one
 #: takes milliseconds): one for each kind of subject, an operator with the roles of its
 #: arguments, of which a content has a few dozen
-_GROUNDINGS_KEPT = 64
+_GROUNDINGS_KEPT = 512
+
+
+#: Process-wide base `TheoryTable` cache keyed by `(id(theorems), len(theorems), id(properties),
+#: len(properties), id(property_order), len(property_order))` so `dataclasses.replace(content)`
+#: clones the compiled Rust base table in ~0.3ms instead of rebuilding from 10k theorems.
+_THEORY_TABLE_BASE_CACHE: dict[tuple, tuple] = {}
+#: Process-wide induced-table cache (when theorems, properties, property_order, and every
+#: characterisation space + its transitive construction arguments are unchanged by identity).
+_THEORY_TABLE_INDUCED_CACHE: dict[tuple, tuple] = {}
+
+
+def _char_dep_space_ids(c: Content) -> tuple[str, ...]:
+    """Space ids whose definitions affect `induced_clauses(c)` (characterisation spaces and
+    their transitive construction argument spaces)."""
+    seen: dict[str, None] = {}
+    stack = [
+        s
+        for t in c.theorems.values()
+        if t.kind == "characterisation" and t.status in STATUS_RANK and t.spaces
+        for s in t.spaces
+    ]
+    while stack:
+        sid = stack.pop()
+        if sid in seen:
+            continue
+        seen[sid] = None
+        sp = c.spaces.get(sid)
+        if sp is not None and sp.args:
+            for a in sp.args:
+                if a not in seen:
+                    stack.append(a)
+    return tuple(seen)
+
+
+def _char_dep_snapshot(c: Content, dep_ids: tuple[str, ...]) -> tuple:
+    return tuple(
+        (
+            sid,
+            sp,
+            dict(sp.values) if sp is not None else None,
+            dict(sp.conditions) if sp is not None else None,
+            sp.operator if sp is not None else None,
+            sp.args if sp is not None else None,
+            sp.family if sp is not None else None,
+            sp.requires if sp is not None else None,
+        )
+        for sid in dep_ids
+        for sp in (c.spaces.get(sid),)
+    )
+
+
+def _char_dep_matches(c: Content, snap: tuple) -> bool:
+    for sid, sp, vals, conds, op, args, fam, reqs in snap:
+        cur = c.spaces.get(sid)
+        if cur is sp:
+            if cur is not None and (len(cur.values) != len(vals) or cur.values != vals
+                                    or len(cur.conditions) != len(conds) or cur.conditions != conds):
+                return False
+            continue
+        if cur is None or sp is None or fam is not None or cur.family is not None:
+            return False
+        if (cur.operator != op or cur.args != args or cur.requires != reqs
+                or cur.values != vals or cur.conditions != conds):
+            return False
+    return True
+
+
+_SAME_MISSING = object()
+
+
+def _dict_same_entries(a: Mapping, b: Mapping) -> bool:
+    if a is b:
+        return True
+    if len(a) != len(b):
+        return False
+    if type(a) is dict and type(b) is dict:
+        b_get = b.get
+        missing = _SAME_MISSING
+        for k, v in a.items():
+            bv = b_get(k, missing)
+            if bv is v:
+                continue
+            if bv is missing or bv != v:
+                return False
+        return True
+    return a == b
 
 
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
@@ -3606,38 +4318,82 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
         raise AssertionError("the propagation kernel assumes three statuses")
     key = ("table", len(c.theorems), len(c.properties))
     entry = c._combine_cache.get(key)
+    size_key = (len(c.theorems), len(c.properties), len(c.property_order))
+    if entry is None and induced:
+        ihit = _THEORY_TABLE_INDUCED_CACHE.get(size_key)
+        if (ihit is not None and _dict_same_entries(c.theorems, ihit[0])
+                and _dict_same_entries(c.properties, ihit[1])
+                and c.property_order == ihit[2]
+                and _dict_same_entries(c.axioms, ihit[8])
+                and _dict_same_entries(c.operators, ihit[9])
+                and _char_dep_matches(c, ihit[3])):
+            ind_clauses, ind_table, prop_index, shared_groundings = ihit[4], ihit[5], ihit[6], ihit[7]
+            if c._induced is None:
+                c._induced = ind_clauses
+            if c._induced is ind_clauses:
+                c._combine_cache[key] = [ind_table, prop_index, ind_clauses]
+                if shared_groundings is not None and "groundings" not in c._combine_cache:
+                    c._combine_cache["groundings"] = dict(shared_groundings)
+                return ind_table, prop_index
     if entry is None:
-        prop_index = {p: i for i, p in enumerate(c.properties)}
-        index = prop_index.setdefault  # a theorem of an invalid content may name an unknown property
+        hit = _THEORY_TABLE_BASE_CACHE.get(size_key)
+        if (hit is not None and _dict_same_entries(c.theorems, hit[0])
+                and _dict_same_entries(c.properties, hit[1])
+                and c.property_order == hit[2] and hasattr(hit[3], "clone_base")):
+            table = hit[3].clone_base()
+            prop_index = hit[4]
+        else:
+            prop_index = {p: i for i, p in enumerate(c.properties)}
+            index = prop_index.setdefault  # a theorem of an invalid content may name an unknown property
 
-        def lits(clause: Iterable[Literal]) -> list[tuple[int, bool]]:
-            return [(index(p, len(prop_index)), v) for p, v in clause]
+            def lits(clause: Iterable[Literal]) -> list[tuple[int, bool]]:
+                return [(index(p, len(prop_index)), v) for p, v in clause]
 
-        implications, transfers = [], []
-        for t in c.theorems.values():
-            if t.kind == "implication":
-                implications.append((t.id, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
-                                     lits(t.implication_clause())))
-            elif t.kind == "transfer":
-                transfers.append((
-                    t.id, t.operator, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
-                    [(bool(t.clause_conditions(cl)),
-                      [(0 if role == "result" else int(role[3:]), index(p, len(prop_index)), v)
-                       for role, p, v in cl])
-                     for cl in t.clauses],
-                ))
-        secondary = c.secondary_properties
-        position = {p: i for i, p in enumerate(c.property_order)}
-        table = _query.TheoryTable(
-            list(prop_index), [p in secondary for p in prop_index],
-            [position.get(p, len(position)) for p in prop_index], implications, transfers,
-            [t.id for t in c.theorems.values() if t.kind == "characterisation"],
-        )
+            implications, transfers = [], []
+            for t in c.theorems.values():
+                if t.kind == "implication":
+                    implications.append((t.id, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
+                                         lits(t.implication_clause())))
+                elif t.kind == "transfer":
+                    transfers.append((
+                        t.id, t.operator, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
+                        [(bool(t.clause_conditions(cl)),
+                          [(0 if role == "result" else int(role[3:]), index(p, len(prop_index)), v)
+                           for role, p, v in cl])
+                         for cl in t.clauses],
+                    ))
+            secondary = c.secondary_properties
+            position = {p: i for i, p in enumerate(c.property_order)}
+            table = _query.TheoryTable(
+                list(prop_index), [p in secondary for p in prop_index],
+                [position.get(p, len(position)) for p in prop_index], implications, transfers,
+                [t.id for t in c.theorems.values() if t.kind == "characterisation"],
+            )
+            if len(c.theorems) >= 100 and hasattr(table, "clone_base"):
+                if len(_THEORY_TABLE_BASE_CACHE) >= 8:
+                    _THEORY_TABLE_BASE_CACHE.clear()
+                _THEORY_TABLE_BASE_CACHE[size_key] = (
+                    dict(c.theorems), dict(c.properties), tuple(c.property_order), table.clone_base(), prop_index
+                )
         entry = c._combine_cache[key] = [table, prop_index, None]
     table, prop_index, has_induced = entry
     if induced:
         clauses = induced_clauses(c)  # (derives rows without the induced implications)
         if has_induced is not clauses:
+            ihit = _THEORY_TABLE_INDUCED_CACHE.get(size_key)
+            if (ihit is not None and _dict_same_entries(c.theorems, ihit[0])
+                    and _dict_same_entries(c.properties, ihit[1])
+                    and c.property_order == ihit[2]
+                    and _dict_same_entries(c.axioms, ihit[8])
+                    and _dict_same_entries(c.operators, ihit[9])
+                    and ihit[4] is clauses
+                    and _char_dep_matches(c, ihit[3])):
+                table = ihit[5]
+                entry[0] = table
+                entry[2] = clauses
+                if ihit[7] is not None:
+                    c._combine_cache["groundings"] = dict(ihit[7])
+                return table, prop_index
             index = prop_index.get
             table.set_induced([
                 (x.theorem.id, list(x.theorem.axioms), STATUS_RANK.get(x.theorem.status, -1),
@@ -3648,6 +4404,16 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
             entry[2] = clauses
             if (groundings := c._combine_cache.get("groundings")) is not None:
                 groundings.clear()  # (they are of the table as it was)
+            if len(c.theorems) >= 100:
+                dep_ids = _char_dep_space_ids(c)
+                snap = _char_dep_snapshot(c, dep_ids)
+                if len(_THEORY_TABLE_INDUCED_CACHE) >= 8:
+                    _THEORY_TABLE_INDUCED_CACHE.clear()
+                g_dict = c._combine_cache.setdefault("groundings", {})
+                _THEORY_TABLE_INDUCED_CACHE[size_key] = (
+                    dict(c.theorems), dict(c.properties), tuple(c.property_order), snap, clauses, table, prop_index,
+                    g_dict, dict(c.axioms), dict(c.operators),
+                )
     return table, prop_index
 
 
@@ -3724,8 +4490,19 @@ def space_requirements(c: Content, sid: str) -> tuple[str, ...]:
     space = spaces.get(sid)
     if space is None:
         return ()
-    if not space.args:
+    args = space.args
+    if not args:
         return tuple(sorted(set(space.requires))) if space.requires else ()
+    if not space.requires:
+        # Fast path for the common case: shallow ZFC constructions with no requirements.
+        simple = True
+        for arg in args:
+            below = spaces.get(arg)
+            if below is not None and (below.args or below.requires):
+                simple = False
+                break
+        if simple:
+            return ()
     # (asked a hundred thousand times in a build: a loop, where a recursive local function
     # would leave a cycle for the collector at every call)
     requirements: set[str] = set()
@@ -3733,13 +4510,14 @@ def space_requirements(c: Content, sid: str) -> tuple[str, ...]:
     todo = [space]
     while todo:
         space = todo.pop()
-        requirements.update(space.requires)
+        if space.requires:
+            requirements.update(space.requires)
         for arg in space.args:
             if arg not in seen:
                 seen.add(arg)
                 if (below := spaces.get(arg)) is not None:
                     todo.append(below)
-    return tuple(sorted(requirements))
+    return tuple(sorted(requirements)) if requirements else ()
 
 
 def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = (),
@@ -3753,20 +4531,39 @@ def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[st
     those of a characterisation that lists the space itself; ``induced=False`` gives the row from
     the content's own implications and transfer theorems only, from which the induced clauses are
     computed (so there is no circularity)."""
-    axioms = tuple(sorted(axiom_closure(c, (*axioms, *space_requirements(c, sid)))))
     cache = c._rows
-    key = (sid, axioms, induced)
-    if key in cache:
-        return cache[key]
+    sp = c.spaces.get(sid)
+    if not axioms and sp is not None and not sp.requires and not sp.args:
+        key = (sid, (), induced)
+        row = cache.get(key)
+        if row is not None:
+            return row
+        axioms_t: tuple[str, ...] = ()
+    else:
+        raw_reqs = () if (sp is not None and not sp.requires and not sp.args) else space_requirements(c, sid)
+        if not axioms and not raw_reqs:
+            axioms_t = ()
+        else:
+            raw_tuple = (axioms if type(axioms) is tuple else tuple(axioms)) if not raw_reqs else (*axioms, *raw_reqs)
+            acache = _axiom_cache(c)
+            ctbl = acache["closure_of"]
+            cached_t = ctbl.get(raw_tuple)
+            if cached_t is None:
+                cached_t = ctbl[raw_tuple] = tuple(sorted(axiom_closure(c, raw_tuple)))
+            axioms_t = cached_t
+        key = (sid, axioms_t, induced)
+        row = cache.get(key)
+        if row is not None:
+            return row
     if sid in _stack:
         raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
-    if any("~" + a in axioms for a in axioms if not a.startswith("~")):
+    if any("~" + a in axioms_t for a in axioms_t if not a.startswith("~")):
         row = Row(sid, contradictions=["construction requirements contradict the supplied axioms"])
         cache[key] = row
         return row
     sp = c.spaces[sid]
-    args = [space_row(c, a, axioms, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
-    row = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, induced)
+    args = [space_row(c, a, axioms_t, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
+    row = _combine(sid, _asserted_facts(sp, axioms_t, c), args, sp.operator, c, axioms_t, induced)
     cache[key] = row
     return row
 
@@ -3779,7 +4576,7 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
     of them or on a side condition recorded for the member itself, is about the witness. Empty for a
     space that is not a member (its row is about that space)."""
     sp = c.spaces[sid]
-    if sp.family is None:
+    if sp.family is None or (not sp.values and not sp.conditions and sp.operator is None):
         return set()
     row = space_row(c, sid, axioms)
     # (asked of each member for the grid and again for its facts: kept with the row's identity,
@@ -3796,7 +4593,7 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
         if p in memo:
             return memo[p]
         memo[p] = False  # no cycles in a derivation, but be safe
-        d = row.derivations.get(p)
+        d = row.derivation(p)
         if d is None:
             ok = False
         elif d.asserted:
@@ -3831,12 +4628,38 @@ class InducedClause:
     property: str
     value: bool
     status: str
-    derivations: tuple[tuple[str, Derivation], ...]
+    derivations: tuple[tuple[str, Derivation], ...] | None
     theorem: Theorem
+    _lazy_rows: tuple[tuple[str, Row], ...] | None = field(default=None, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        if self.derivations is None and self._lazy_rows is not None:
+            del self.__dict__["derivations"]
+
+    def __getattr__(self, name: str):
+        if name == "derivations":
+            lazy = self._lazy_rows
+            if lazy is not None:
+                pid = self.property
+                val = tuple((s, r.derivation(pid)) for s, r in lazy)
+                self.__dict__["derivations"] = val
+                self._lazy_rows = None
+                return val
+            return None
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
 
     @property
     def spaces(self) -> tuple[str, ...]:
-        return tuple(s for s, _ in self.derivations)
+        tspaces = self.theorem.spaces
+        lazy = self._lazy_rows
+        if lazy is not None:
+            if len(tspaces) == len(lazy):
+                return tspaces if isinstance(tspaces, tuple) else tuple(tspaces)
+            return tuple(s for s, _ in lazy)
+        ds = self.derivations
+        if len(tspaces) == len(ds):
+            return tspaces if isinstance(tspaces, tuple) else tuple(tspaces)
+        return tuple(s for s, _ in ds)
 
 
 def characterisation_rows(c: Content, t: Theorem) -> list[Row]:
@@ -3851,28 +4674,91 @@ def induced_clauses(c: Content) -> list[InducedClause]:
     property (derived without characterisations), the clause "hypotheses ⇒ that value"."""
     if c._induced is not None:
         return c._induced
-    out: list[InducedClause] = []
-    for t in list(c.theorems.values()):
-        if t.kind != "characterisation" or t.status not in STATUS_RANK or not t.spaces \
-                or any(s not in c.spaces or space_requirements(c, s) for s in t.spaces):
-            continue
+    if len(c.theorems) >= 100:
+        size_key = (len(c.theorems), len(c.properties), len(c.property_order))
+        ihit = _THEORY_TABLE_INDUCED_CACHE.get(size_key)
+        if (ihit is not None and _dict_same_entries(c.theorems, ihit[0])
+                and _dict_same_entries(c.properties, ihit[1])
+                and c.property_order == ihit[2]
+                and _dict_same_entries(c.axioms, ihit[8])
+                and _dict_same_entries(c.operators, ihit[9])
+                and _char_dep_matches(c, ihit[3])):
+            c._induced = ihit[4]
+            return c._induced
+    chars = [
+        t for t in c.theorems.values()
+        if t.kind == "characterisation" and t.status in STATUS_RANK and t.spaces
+        and not any(s not in c.spaces or space_requirements(c, s) for s in t.spaces)
+    ]
+    if not chars:
+        c._induced = []
+        return c._induced
+    inv_pids = [pid for pid, p in c.properties.items() if p.lean_invariant is not None and p.lean is not None]
+    if not inv_pids:
+        c._induced = []
+        return c._induced
+    unique_spaces = list(dict.fromkeys(s for t in chars for s in t.spaces))
+    prefetch_space_rows(c, unique_spaces, induced=False)
+    row_by_space: dict[str, Row | None] = {}
+    known_by_space: dict[str, list[tuple[bool, str] | None]] = {}
+    for s in unique_spaces:
         try:
-            rows = characterisation_rows(c, t)
+            r = space_row(c, s, induced=False)
         except ValueError:
+            row_by_space[s] = None
             continue
+        row_by_space[s] = r
+        known_by_space[s] = r.known_each(inv_pids)
+    out: list[InducedClause] = []
+    for t in chars:
+        rows = [row_by_space.get(s) for s in t.spaces]
+        if any(r is None for r in rows):
+            continue
+        krows = [known_by_space[s] for s in t.spaces]
         hyp = {p for p, _ in t.hypotheses}
-        for pid, p in c.properties.items():
-            if pid in hyp or p.lean_invariant is None or p.lean is None:
-                continue
-            ds = [r.derivations.get(pid) for r in rows]
-            if any(d is None for d in ds) or len({d.value for d in ds}) != 1:
-                continue
-            value = ds[0].value
-            status = weakest([t.status] + [d.status for d in ds])
-            th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
-                         hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
-                         induced_by=t.id, spaces=t.spaces)
-            out.append(InducedClause(t.id, pid, value, status, tuple(zip(t.spaces, ds)), th))
+        n_rows = len(rows)
+        if n_rows == 1:
+            r0, k0 = rows[0], krows[0]
+            s0 = t.spaces[0]
+            lazy_pair = ((s0, r0),)
+            for idx, pid in enumerate(inv_pids):
+                if pid in hyp:
+                    continue
+                kv = k0[idx]
+                if kv is None:
+                    continue
+                value, st = kv
+                status = weakest((t.status, st))
+                th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
+                             hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
+                             induced_by=t.id, spaces=t.spaces)
+                out.append(InducedClause(t.id, pid, value, status, None, th, lazy_pair))
+        else:
+            k0 = krows[0]
+            rest_k = krows[1:]
+            lazy_pairs = tuple(zip(t.spaces, rows))
+            for idx, pid in enumerate(inv_pids):
+                if pid in hyp:
+                    continue
+                kv0 = k0[idx]
+                if kv0 is None:
+                    continue
+                value = kv0[0]
+                st_list = [t.status, kv0[1]]
+                same = True
+                for kr in rest_k:
+                    kv = kr[idx]
+                    if kv is None or kv[0] != value:
+                        same = False
+                        break
+                    st_list.append(kv[1])
+                if not same:
+                    continue
+                status = weakest(st_list)
+                th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
+                             hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
+                             induced_by=t.id, spaces=t.spaces)
+                out.append(InducedClause(t.id, pid, value, status, None, th, lazy_pairs))
     c._induced = out
     return out
 
@@ -3883,8 +4769,11 @@ def induced_implications(c: Content, axioms: Iterable[str] = (), subject: str | 
     (whose clauses rest on its own values)."""
     allowed = set(axioms)
     base = None if subject is None else _COPY_SUFFIX_RE.sub("", subject)
+    if base is None:
+        return [x.theorem for x in induced_clauses(c)
+                if not x.theorem.axioms or allowed.issuperset(x.theorem.axioms)]
     return [x.theorem for x in induced_clauses(c)
-            if set(x.theorem.axioms) <= allowed and base not in x.spaces]
+            if (not x.theorem.axioms or allowed.issuperset(x.theorem.axioms)) and base not in x.theorem.spaces]
 
 
 # ---------------------------------------------------------------------------
@@ -4035,9 +4924,9 @@ def _derive_deferred(jobs: Sequence[tuple], threads: int) -> list[Row | None]:
     return rows
 
 
-def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
+def prefetch_space_rows(c: Content, spaces: Iterable[str], *, induced: bool = True) -> None:
     """Derive together the rows :func:`space_row` would derive for these spaces (with no axioms
-    but those each requires, and the induced clauses), and keep them as it does:
+    but those each requires, and the induced clauses when ``induced`` is True), and keep them as it does:
     :func:`space_row` then finds them. The spaces that are built from no other are derived at
     once by the Rust kernel, on several threads, then those built from them, and so on; a row
     that cannot be derived so is left to :func:`space_row`."""
@@ -4076,12 +4965,12 @@ def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
         for sid in level:
             try:
                 axioms = tuple(sorted(axiom_closure(c, space_requirements(c, sid))))
-                key = (sid, axioms, True)
+                key = (sid, axioms, induced)
                 if key in rows or any("~" + a in axioms for a in axioms if not a.startswith("~")):
                     continue
                 sp = known[sid]
-                args = [space_row(c, a, axioms) for a in sp.args if a in known]
-                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+                args = [space_row(c, a, axioms, induced=induced) for a in sp.args if a in known]
+                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, induced, defer=True)
             except Exception:  # noqa: BLE001 (space_row raises it where it is asked for the row)
                 continue
             if type(out) is tuple:
@@ -4093,7 +4982,7 @@ def prefetch_space_rows(c: Content, spaces: Iterable[str]) -> None:
                 rows[key] = row
 
 
-def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]]) -> None:
+def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]], *, threads: int | None = None) -> None:
     """Derive together the rows :func:`evaluate` would derive for these expressions, each with
     its axioms, and keep them as it does: :func:`evaluate` then finds them. The rows of the
     spaces are derived as usual; those of the operator nodes that depend on no other are derived
@@ -4133,7 +5022,8 @@ def prefetch_rows(c: Content, expressions: Iterable[tuple[Expr, Iterable[str]]])
         except Exception:  # noqa: BLE001 (evaluate raises it where it is asked for the row)
             continue
     done: dict[tuple, Row] = {}
-    threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    if threads is None:
+        threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
     for level in levels:
         jobs = []
         for i in level:
@@ -4296,8 +5186,10 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     problems = list(c.problems)
     problems += space_group_problems(c)
     problems += highlight_problems(c)
+    if len(c.spaces) >= 32:
+        prefetch_space_rows(c, c.spaces)
     if (c.root / "cardinals.yaml").exists():
-        from .cardinals import INPUTS, premises, profile, read_computations
+        from .cardinals import INPUTS, prefetch_profiles, premises, profile, read_computations
 
         for pid in sorted(INPUTS):
             if pid not in c.properties or not c.properties[pid].lean:
@@ -4305,19 +5197,28 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if not problems:
             try:
                 direct = read_computations(c)
-                for sid, items in direct.items():
-                    profile(premises(c, sid), items)
+                contexts = [(premises(c, sid), items) for sid, items in direct.items()]
+                prefetch_profiles(contexts)
+                for facts, items in contexts:
+                    profile(facts, items)
             except (ValueError, yaml.YAMLError) as exc:
                 problems.append(f"cardinals.yaml: {exc}")
     root_prefix = str(c.root) + os.sep
+    root_type = type(c.root)
 
-    def rel(p: Path) -> str:
-        # (asked for every record, and its answer mostly unused: a path under the root, as nearly
-        # all are, is told by its text, which is the root's, a separator and the relative path)
-        text = str(p)
-        if text.startswith(root_prefix) and type(p) is type(c.root):
-            return text[len(root_prefix):]
-        return str(_rel(p, c.root))
+    class _LazyRel:
+        __slots__ = ("p",)
+
+        def __init__(self, p: Path):
+            self.p = p
+
+        def __str__(self) -> str:
+            text = str(self.p)
+            if text.startswith(root_prefix) and type(self.p) is root_type:
+                return text[len(root_prefix):]
+            return str(_rel(self.p, c.root))
+
+    rel = _LazyRel
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),
@@ -4606,12 +5507,14 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for msg in row.contradictions:
             problems.append(f"spaces/{sid}: asserted values contradict the theorems: {msg}")
         for pid, v in c.spaces[sid].values.items():
-            d = row.derivations.get(pid)
-            if v.value == "unknown" and d is not None:
-                problems.append(f"spaces/{sid}/{pid}.md: recorded as unknown, but {d.theorem} derives it")
-            if v.value == "independent" and d is not None:
-                problems.append(f"spaces/{sid}/{pid}.md: independent, but {d.theorem} derives it in ZFC")
-            if v.value == "independent":
+            if v.value == "unknown":
+                d = row.derivation(pid)
+                if d is not None:
+                    problems.append(f"spaces/{sid}/{pid}.md: recorded as unknown, but {d.theorem} derives it")
+            elif v.value == "independent":
+                d = row.derivation(pid)
+                if d is not None:
+                    problems.append(f"spaces/{sid}/{pid}.md: independent, but {d.theorem} derives it in ZFC")
                 for k, cs in enumerate(v.cases, start=1):
                     if not cs.axioms or _contradictory(c, cs.axioms):
                         continue
@@ -4643,13 +5546,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         if s.sparse is not None:
-            from .sparse_studies import input_digest, laws_of, proof_problems
+            from .sparse_studies import input_digest, laws_of, prefetch_projections, proof_problems
             if sparse_digest is None:
                 sparse_digest = input_digest(c)
                 try:
                     sparse_laws = laws_of(c, sparse_digest)
                 except (ValueError, IndexError, KeyError, TypeError):
                     sparse_laws = None  # each study then reports what is wrong with them
+                if sparse_laws is not None:
+                    prefetch_projections(c, [sl for sl in c.slices.values() if sl.sparse is not None], sparse_laws)
             problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest, laws=sparse_laws)]
             for entry in s.sparse.conditional_recipes:
                 _axiom_refs(c, entry.axioms, where, problems)
@@ -5035,14 +5940,13 @@ def _axiom_cache(c: Content) -> dict:
     row_tok = next(iter(rows.values()), None) if rows else None
     cache = c.__dict__.get("_axiom_cache")
     if cache is not None:
-        # (asked hundreds of thousands of times in a build. The key holds the records themselves:
-        # lists compare by identity first, and a record replaced by an equal one changes nothing)
-        n_theorems, n_axioms, token, axioms, consistency = cache["key"]
+        # (asked hundreds of thousands of times in a build. CPython's dict/list equality checks
+        # element identity first in C with zero allocations.)
+        n_theorems, n_axioms, token, axioms_snap, consistency_snap = cache["key"]
         if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and token is row_tok
-                and len(consistency) == len(c.consistency) and consistency == c.consistency
-                and axioms == list(c.axioms.values())):
+                and consistency_snap == c.consistency and axioms_snap == c.axioms):
             return cache
-    key = (len(c.theorems), len(c.axioms), row_tok, list(c.axioms.values()), list(c.consistency))
+    key = (len(c.theorems), len(c.axioms), row_tok, dict(c.axioms), list(c.consistency))
     impl = [t.axiom_implication for t in c.theorems.values()
             if t.kind == "general" and t.axiom_implication is not None and t.status == "lean"]
     thm_axiom_sets = [frozenset(t.axioms) for t in c.theorems.values()
@@ -5052,6 +5956,7 @@ def _axiom_cache(c: Content) -> dict:
         "key": key,
         "impl": impl,
         "consequences": {},
+        "closure_of": {},
         "consistent_reaches": None,
         "consistency_results": {},
         "thm_axiom_sets": thm_axiom_sets,
@@ -5222,7 +6127,7 @@ class DerivedCase:
     derivation: Derivation
 
 
-def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
+def _branch_adds_nothing(c: Content, sid: str, lit: str, ac: dict | None = None) -> bool:
     """Is it plain that the row of ``sid`` under the axiom literal ``lit`` decides exactly what its
     row in ZFC decides? A sufficient test, made without deriving the row under ``lit``, for a
     space with no requirements: the same holds of its arguments, none of its independent values
@@ -5232,8 +6137,11 @@ def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
     ``lit``, so the two rows have the same values (their derivations may differ). Every clause of
     such a theorem is tested, whether or not its side conditions are established, and anything
     unusual answers False: the caller then derives the row."""
-    base = space_row(c, sid)
-    ac = _axiom_cache(c)
+    base = c._rows.get((sid, (), True))
+    if base is None:
+        base = space_row(c, sid)
+    if ac is None:
+        ac = _axiom_cache(c)
     known = ac.setdefault("adds_nothing", {})
     hit = known.get((sid, lit))
     if hit is not None and hit[0] is base:
@@ -5246,13 +6154,19 @@ def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
 
 def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     sp = c.spaces[sid]
-    if base.contradictions or space_requirements(c, sid) or any(a not in c.spaces or a == sid for a in sp.args):
+    if base.contradictions:
+        return False
+    reqs_cache = ac.setdefault("space_reqs", {})
+    reqs = reqs_cache.get(sid)
+    if reqs is None:
+        reqs = reqs_cache[sid] = space_requirements(c, sid)
+    if reqs or any(a not in c.spaces or a == sid for a in sp.args):
         return False
     extra = ac.setdefault("branch_theorems", {}).get(lit)
     if extra is None:
         allowed = axiom_consequences(c, lit)
-        implications = [(t, ()) for t in c.implications(allowed) if t.axioms]
-        implications += [(x.theorem, x.spaces) for x in induced_clauses(c)
+        implications = [(t.implication_clause(), ()) for t in c.implications(allowed) if t.axioms]
+        implications += [(x.theorem.implication_clause(), x.spaces) for x in induced_clauses(c)
                          if x.theorem.axioms and set(x.theorem.axioms) <= allowed]
         transfers: dict[str, list[Theorem]] = {}
         for t in c.theorems.values():
@@ -5260,38 +6174,134 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
                 transfers.setdefault(t.operator, []).append(t)
         extra = ac["branch_theorems"][lit] = (allowed, implications, transfers)
     allowed, implications, transfers = extra
-    for v in sp.values.values():
-        if v.value == "independent" and any(cs.axioms and set(cs.axioms) <= allowed for cs in v.cases):
-            return False
-    if not all(_branch_adds_nothing(c, a, lit) for a in sp.args):
+    ind_cache = ac.setdefault("ind_case_axioms", {})
+    ind_ax = ind_cache.get(sid)
+    if ind_ax is None:
+        ind_ax = tuple(
+            frozenset(cs.axioms)
+            for v in sp.values.values()
+            if v.value == "independent"
+            for cs in v.cases
+            if cs.axioms
+        )
+        ind_cache[sid] = ind_ax
+    if ind_ax and any(ax <= allowed for ax in ind_ax):
         return False
-    rows = {"result": (sid, base.derivations)}
-    for i, a in enumerate(sp.args, start=1):
-        rows[f"arg{i}"] = (a, space_row(c, a).derivations)
-
-    def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
-        """Is some literal of the clause true, or are two of them undecided? (Two roles may be
-        the same space: the literals are counted by space.)"""
-        open_literals = set()
-        for role, p, v in clause:
-            if role not in rows:
-                return False
-            subject, derivations = rows[role]
-            d = derivations.get(p)
-            if d is None:
-                open_literals.add((subject, p, v))
-            elif d.value == v:
-                return True
-        return len(open_literals) >= 2
-
-    plain = _COPY_SUFFIX_RE.sub("", sid)
-    for t, spaces in implications:
-        if plain not in spaces and not quiet(("result", p, v) for p, v in t.implication_clause()):
-            return False
+    if not all(_branch_adds_nothing(c, a, lit, ac) for a in sp.args):
+        return False
+    plain_cache = ac.setdefault("plain_id", {})
+    plain = plain_cache.get(sid)
+    if plain is None:
+        plain = plain_cache[sid] = _COPY_SUFFIX_RE.sub("", sid)
+    base_native = base.__dict__.get("_native") if "derivations" not in base.__dict__ else None
+    if base_native is not None and implications:
+        _, base_res, prop_index, _ = base_native
+        idx_key = (lit, id(prop_index))
+        compiled = ac.setdefault("branch_compiled", {}).get(idx_key)
+        if compiled is None:
+            all_idx: list[list[tuple[int, bool]]] = []
+            scoped: list[tuple[list[tuple[int, bool]], tuple[str, ...]]] = []
+            ok = True
+            for clause, spaces in implications:
+                cl_idx = []
+                for p, v in clause:
+                    pi = prop_index.get(p)
+                    if pi is None:
+                        ok = False
+                        break
+                    cl_idx.append((pi, v))
+                if not ok:
+                    break
+                if not spaces:
+                    all_idx.append(cl_idx)
+                else:
+                    scoped.append((cl_idx, spaces))
+            if ok:
+                qc_cls = getattr(_query, "QuietClauses", None)
+                all_compiled = qc_cls(all_idx) if (qc_cls is not None and all_idx) else all_idx
+                compiled = (all_compiled, scoped, qc_cls is not None)
+            else:
+                compiled = False
+            ac["branch_compiled"][idx_key] = compiled
+        if compiled is not False:
+            all_compiled, scoped, is_native_qc = compiled
+            if all_compiled:
+                quiet = (
+                    base_res.clauses_quiet_compiled(all_compiled)
+                    if is_native_qc
+                    else base_res.clauses_quiet(all_compiled)
+                )
+                if not quiet:
+                    return False
+            if scoped:
+                active = [cl for cl, spaces in scoped if plain not in spaces]
+                if active and not base_res.clauses_quiet(active):
+                    return False
+        else:
+            base_known = base.known
+            for clause, spaces in implications:
+                if plain not in spaces:
+                    open_count = 0
+                    sat = False
+                    for p, v in clause:
+                        k = base_known(p)
+                        if k is None:
+                            open_count += 1
+                            if open_count >= 2:
+                                sat = True
+                                break
+                        elif k[0] == v:
+                            sat = True
+                            break
+                    if not sat:
+                        return False
+    else:
+        base_known = base.known
+        for clause, spaces in implications:
+            if plain not in spaces:
+                open_count = 0
+                sat = False
+                for p, v in clause:
+                    k = base_known(p)
+                    if k is None:
+                        open_count += 1
+                        if open_count >= 2:
+                            sat = True
+                            break
+                    elif k[0] == v:
+                        sat = True
+                        break
+                if not sat:
+                    return False
     if sp.operator is not None:
-        for t in transfers.get(sp.operator, ()):
-            if not all(quiet(cl) for cl in t.clauses):
-                return False
+        op_transfers = transfers.get(sp.operator)
+        if op_transfers:
+            rows = {"result": (sid, base)}
+            for i, a in enumerate(sp.args, start=1):
+                arow = c._rows.get((a, (), True))
+                if arow is None:
+                    arow = space_row(c, a)
+                rows[f"arg{i}"] = (a, arow)
+
+            def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
+                """Is some literal of the clause true, or are two of them undecided? (Two roles may be
+                the same space: the literals are counted by space.)"""
+                open_literals = set()
+                for role, p, v in clause:
+                    entry = rows.get(role)
+                    if entry is None:
+                        return False
+                    subject, r = entry
+                    k = r.known(p)
+                    if k is None:
+                        open_literals.add((subject, p, v))
+                    elif k[0] == v:
+                        return True
+                return len(open_literals) >= 2
+
+            for t in op_transfers:
+                if not all(quiet(cl) for cl in t.clauses):
+                    return False
     return True
 
 
@@ -5305,7 +6315,7 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     cached with the ordinary row's identity so clearing the row cache also invalidates them.
     """
     row = space_row(c, sid)
-    if pid in row.derivations or pid in c.spaces[sid].values:
+    if row.known(pid) is not None or pid in c.spaces[sid].values:
         return ()
     if NATIVE_GRID:
         return _space_cases(c, sid, row).get(pid, ())
@@ -5313,24 +6323,48 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
 
 
 def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...], minimum: int,
-                     seen: frozenset = frozenset()) -> bool:
+                     seen: frozenset = frozenset(), memo: dict | None = None,
+                     closed_ax: tuple[str, ...] | None = None) -> bool:
     """Is the value of ``prop`` in the row of ``space`` under ``axioms`` derived, at status rank
     ``minimum`` at least, by implications and transfer theorems from recorded values?"""
     key = space, prop
     if key in seen or space not in c.spaces:
         return False
-    branch = space_row(c, space, axioms)
-    d = branch.derivations.get(prop)
+    rows_cache = c._rows
+    branch = rows_cache.get((space, closed_ax, True)) if closed_ax is not None else None
+    if branch is None:
+        branch = space_row(c, space, axioms)
+    if memo is not None:
+        mkey = (space, prop, axioms, minimum)
+        hit = memo.get(mkey)
+        if hit is not None and hit[0] is branch:
+            return hit[1]
+    d = branch.derivation(prop)
     if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
-        return False
-    if d.asserted:
-        return True
-    theorem = c.theorems.get(d.theorem)
-    if theorem is None or theorem.kind not in ("implication", "transfer"):
-        return False
-    return all(_reconstructible(c, subj, p, axioms, minimum, seen | {key})
-               and space_row(c, subj, axioms).derivations[p].value == value
-               for subj, p, value in d.premises)
+        ok = False
+    elif d.asserted:
+        ok = True
+    else:
+        theorem = c.theorems.get(d.theorem)
+        if theorem is None or theorem.kind not in ("implication", "transfer"):
+            ok = False
+        else:
+            next_seen = seen | {key}
+            ok = True
+            for subj, p, value in d.premises:
+                if not _reconstructible(c, subj, p, axioms, minimum, next_seen, memo, closed_ax):
+                    ok = False
+                    break
+                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                if sub_row is None:
+                    sub_row = space_row(c, subj, axioms)
+                k = sub_row.known(p)
+                if k is None or k[0] != value:
+                    ok = False
+                    break
+    if memo is not None and (ok or not seen):
+        memo[(space, prop, axioms, minimum)] = (branch, ok)
+    return ok
 
 
 def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[DerivedCase, ...]:
@@ -5363,7 +6397,7 @@ def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[D
         known = [branch.known(pid) for branch in branches]
         if known[0] is None or known[1] is None or known[0][0] == known[1][0]:
             continue
-        ds = [branch.derivations[pid] for branch in branches]
+        ds = [branch.derivation(pid) for branch in branches]
         if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status])
                    for a, d in zip(literals, ds)):
             continue
@@ -5377,13 +6411,13 @@ def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[D
     return answer
 
 
-def _branches(c: Content, sid: str, aid: str, branch_rows: dict) -> list[Row] | None:
+def _branches(c: Content, sid: str, aid: str, branch_rows: dict, ac: dict | None = None) -> list[Row] | None:
     """The rows of ``sid`` under the axiom ``aid`` and under its negation, or None where the
     pair decides nothing: kept in ``branch_rows``, the space's (:func:`_case_axioms`)."""
     branches = branch_rows.get(aid, branch_rows)
     if branches is branch_rows:  # not asked yet, for any property of the space
         literals = (aid, '~' + aid)
-        if any(_branch_adds_nothing(c, sid, a) for a in literals):
+        if any(_branch_adds_nothing(c, sid, a, ac) for a in literals):
             branches = None  # (a branch that decides nothing new leaves every property undecided)
         else:
             branches = [space_row(c, sid, (a,)) for a in literals]
@@ -5419,7 +6453,7 @@ def _differing(c: Content, a: Row, b: Row) -> list[str]:
     return out
 
 
-def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase, ...]]:
+def _space_cases(c: Content, sid: str, row: Row, ac: dict | None = None) -> dict[str, tuple[DerivedCase, ...]]:
     """:func:`_row_cases` of every property that ``row``, the row of ``sid`` in ZFC, gives no
     value, the space recording none: those that have cases, in content order. Kept with the
     row's identity (under ``(sid, None)``, with the cases :func:`_row_cases` keeps)."""
@@ -5427,22 +6461,33 @@ def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase,
     hit = cache.get((sid, None))
     if hit is not None and hit[0] is row:
         return hit[1]
-    viable_aids, branch_rows = _case_axioms(c, sid, row)[1:3]
+    if ac is None:
+        ac = _axiom_cache(c)
+    viable_aids, branch_rows = _case_axioms(c, sid, row, ac)[1:3]
     table: dict[str, tuple[DerivedCase, ...]] = {}
     settled: set[str] = set()  # the properties with a pair of cases verified in Lean
     values = c.spaces[sid].values
     for aid in viable_aids:
-        branches = _branches(c, sid, aid, branch_rows)
+        branches = _branches(c, sid, aid, branch_rows, ac)
         if branches is None:
             continue
         literals = (aid, '~' + aid)
+        recon_memo = ac.setdefault("reconstructible", {})
+        ctbl = ac["closure_of"]
+        closed_lits = []
+        for a in literals:
+            at = (a,)
+            ca = ctbl.get(at)
+            if ca is None:
+                ca = ctbl[at] = tuple(sorted(axiom_closure(c, at)))
+            closed_lits.append(ca)
         # (the properties the two rows decide differently: few, of hundreds)
         for pid in _differing(c, *branches):
             if pid in settled or pid in values or row.known(pid) is not None:
                 continue
-            ds = [branch.derivations[pid] for branch in branches]
-            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status])
-                       for a, d in zip(literals, ds)):
+            ds = [branch.derivation(pid) for branch in branches]
+            if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status], memo=recon_memo, closed_ax=ca)
+                       for a, ca, d in zip(literals, closed_lits, ds)):
                 continue
             pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))
             if all(cs.status == "lean" for cs in pair):
@@ -5456,12 +6501,13 @@ def _space_cases(c: Content, sid: str, row: Row) -> dict[str, tuple[DerivedCase,
     return table
 
 
-def _case_axioms(c: Content, sid: str, row: Row) -> tuple:
+def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tuple:
     """``(row, axioms, rows)`` for ``row``, the row of ``sid`` in ZFC: the axioms that, with
     their negations, may decide a property the row leaves open, and for those of them asked
     so far (by :func:`_row_cases`) the rows under the axiom and under its negation, or None
     where the pair decides nothing. Kept with the row's identity, as the cases themselves."""
-    ac = _axiom_cache(c)
+    if ac is None:
+        ac = _axiom_cache(c)
     sp_info = ac["space_info"].get(sid)
     if sp_info is None or sp_info[0] is not row:
         seen = set()
@@ -5533,13 +6579,130 @@ def _undetermined(c: Content, sid: str) -> tuple[Row, list[str]]:
     return row, [pid for pid in c.properties if pid not in row.derivations and pid not in values]
 
 
+def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) -> None:
+    """Derive in parallel (via Rust threads) the ``(sid, axiom_literal)`` space rows listed in
+    ``targets_by_ax`` (mapping ``axiom_literal -> sids``), respecting space construction depth."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS) or not targets_by_ax:
+        return
+    rows = c._rows
+    known = c.spaces
+    threads = ROW_THREADS or min(os.process_cpu_count() or 1, 8)
+    depth: dict[str, int] = {}
+    for sids_for_ax in targets_by_ax.values():
+        for start in sids_for_ax:
+            if start in depth or start not in known:
+                continue
+            stack = [(start, iter(known[start].args))]
+            depth[start] = -1
+            while stack:
+                sid, args = stack[-1]
+                for a in args:
+                    if a in known and a not in depth:
+                        depth[a] = -1
+                        stack.append((a, iter(known[a].args)))
+                        break
+                else:
+                    stack.pop()
+                    below = [depth[a] for a in known[sid].args if a in known]
+                    depth[sid] = -2 if any(d < 0 for d in below) else 1 + max(below, default=-1)
+    max_depth = max((d for d in depth.values() if d >= 0), default=-1)
+    if max_depth < 0:
+        return
+    ax_closures: dict[str, tuple[str, ...]] = {}
+    req_cache: dict[str, tuple[str, ...]] = {}
+    level_tasks: list[list[tuple[str, tuple[str, ...]]]] = [[] for _ in range(max_depth + 1)]
+    seen_tasks: set[tuple[str, tuple[str, ...]]] = set()
+    for a, sids_for_ax in targets_by_ax.items():
+        base_ax = ax_closures.get(a)
+        if base_ax is None:
+            base_ax = ax_closures[a] = tuple(sorted(axiom_closure(c, (a,))))
+        if any("~" + x in base_ax for x in base_ax if not x.startswith("~")):
+            continue
+        stack = list(sids_for_ax)
+        while stack:
+            sid = stack.pop()
+            if sid not in known or depth.get(sid, -1) < 0:
+                continue
+            req = req_cache.get(sid)
+            if req is None:
+                req = req_cache[sid] = space_requirements(c, sid)
+            axioms = base_ax if not req else tuple(sorted(axiom_closure(c, (*req, a))))
+            if (sid, axioms) in seen_tasks or (sid, axioms, True) in rows:
+                continue
+            if req and any("~" + x in axioms for x in axioms if not x.startswith("~")):
+                continue
+            seen_tasks.add((sid, axioms))
+            level_tasks[depth[sid]].append((sid, axioms))
+            for arg in known[sid].args:
+                if arg in known:
+                    stack.append(arg)
+    for tasks in level_tasks:
+        if not tasks:
+            continue
+        jobs = []
+        for sid, axioms in tasks:
+            key = (sid, axioms, True)
+            if key in rows:
+                continue
+            try:
+                sp = known[sid]
+                args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
+                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+            except Exception:  # noqa: BLE001
+                continue
+            if type(out) is tuple:
+                jobs.append((key, out))
+            else:
+                rows[key] = out
+        if jobs:
+            for (key, _), row in zip(jobs, _derive_deferred([job for _, job in jobs], threads)):
+                if row is not None:
+                    rows[key] = row
+
+
+def prefetch_case_branches(c: Content, sids: Iterable[str]) -> None:
+    """Derive in parallel (via Rust threads) the non-skipped axiom-branch rows that
+    :func:`_space_cases` / :func:`derived_case_table` / :func:`grid` will ask for."""
+    if not (BATCH_ROWS and NATIVE_PROPAGATION and LAZY_ROWS and ROW_FACTS):
+        return
+    sids_list = list(sids)
+    if len(sids_list) < 16:
+        return
+    prefetch_space_rows(c, sids_list)
+    known = c.spaces
+    rows_cache = c._rows
+    case_cache = c.__dict__.get("_derived_case_cache")
+    ac = _axiom_cache(c)
+    targets_by_ax: dict[str, list[str]] = {}
+    for sid in sids_list:
+        if sid not in known:
+            continue
+        row = rows_cache.get((sid, (), True))
+        if row is None:
+            row = space_row(c, sid)
+        if case_cache is not None:
+            cached = case_cache.get((sid, None))
+            if cached is not None and cached[0] is row:
+                continue
+        viable_aids = _case_axioms(c, sid, row, ac)[1]
+        for aid in viable_aids:
+            literals = (aid, '~' + aid)
+            if any(_branch_adds_nothing(c, sid, a, ac) for a in literals):
+                continue
+            for a in literals:
+                targets_by_ax.setdefault(a, []).append(sid)
+    prefetch_axiom_rows(c, targets_by_ax)
+
+
 @_without_collection
 def derived_case_table(c: Content, sids: Iterable[str]) -> dict[tuple[str, str], tuple[DerivedCase, ...]]:
     """:func:`derived_cases` of every property of these spaces without a value, where there are
     any: what :func:`adopt_derived_cases` takes, so that the rows under each axiom (most of the
     work of :func:`grid` and :func:`all_facts`) can be derived in other processes."""
+    sids_list = list(sids)
+    prefetch_case_branches(c, sids_list)
     out = {}
-    for sid in sids:
+    for sid in sids_list:
         if NATIVE_GRID:
             for pid, cases in _space_cases(c, sid, space_row(c, sid)).items():
                 out[sid, pid] = cases
@@ -5650,14 +6813,16 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     deductions: dict = {}
     cells = []
     main_properties = c.main_properties
-    listed = c.spaces.items() if spaces is None else [(sid, c.spaces[sid]) for sid in spaces]
+    listed = list(c.spaces.items()) if spaces is None else [(sid, c.spaces[sid]) for sid in spaces]
     if NATIVE_GRID:
+        prefetch_case_branches(c, [sid for sid, _ in listed])
+        ac = _axiom_cache(c)
         pids, properties = list(main_properties), list(main_properties.values())
         book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
         for sid, sp in listed:
             row = space_row(c, sid)
             made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
-                                    _case_statuses(_space_cases(c, sid, row)), witness_only(c, sid),
+                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
                                     sp.family is not None, False, _VALUE_NAMES)
             # what the sources say, for a space that some source has
             pibase = sp.pibase_ids if refs.pibase is not None else ()
@@ -5779,8 +6944,8 @@ def book_notion(c: Content, row: Any, p: Property, value: str) -> str:
         return value
     vals = [value]
     for q in p.book_bundles:
-        d = row.derivations.get(q)
-        vals.append("unknown" if d is None else ("true" if d.value else "false"))
+        known = row.known(q)
+        vals.append("unknown" if known is None else ("true" if known[0] else "false"))
     if "false" in vals:
         return "false"
     return "true" if all(v == "true" for v in vals) else "unknown"

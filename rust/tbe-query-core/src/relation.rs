@@ -120,6 +120,260 @@ impl RelationGraph {
     /// - `embeds(X, Y) ∧ compact(X) ∧ t2(Y) => closed embeds(X, Y)`
     /// - `closed(X, Y) ∧ dense(X, Y) => homeo(X, Y)`
     /// - `surjects(X, Y) ∧ compact(X) ∧ t2(Y) => closed surjects(X, Y)` (and `perfect` if `t2(X)`)
+    /// Bitset variant of `close`: checks `compact` / `t2` via O(1) bit tests and short-circuits
+    /// immediately when no embedding or surjection edges exist.
+    pub fn close_bits(
+        &mut self,
+        known_props: &[Vec<u64>],
+        compact_pi: Option<usize>,
+        t2_pi: Option<usize>,
+    ) -> bool {
+        if self.embeds.is_empty() && self.surjects.is_empty() {
+            return false;
+        }
+        #[inline]
+        fn has_opt(known: &[Vec<u64>], sid: usize, pi: Option<usize>) -> bool {
+            let Some(pi) = pi else { return false };
+            known
+                .get(sid)
+                .is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
+        }
+        let mut any = false;
+        loop {
+            let mut changed = false;
+
+            if !self.embeds.is_empty() {
+                let embed_list: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
+                for e in &embed_list {
+                    if !e.quals.closed
+                        && has_opt(known_props, e.source, compact_pi)
+                        && has_opt(known_props, e.target, t2_pi)
+                    {
+                        changed |= self.add_embed(
+                            e.source,
+                            e.target,
+                            e.quals.union(EmbedQuals::CLOSED),
+                            RelProvenance::Upgrade {
+                                desc: "embedding from compact space into Hausdorff space is closed".to_string(),
+                                lean: "Continuous.isClosedEmbedding".to_string(),
+                            },
+                        );
+                    }
+                    if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
+                        changed |= self.add_homeo(
+                            e.source,
+                            e.target,
+                            RelProvenance::Upgrade {
+                                desc: "closed dense embedding is a homeomorphism".to_string(),
+                                lean: "IsClosedEmbedding.homeomorphOfDenseRange".to_string(),
+                            },
+                        );
+                    }
+                }
+            }
+
+            if !self.surjects.is_empty() {
+                let surj_list: Vec<SurjEdge> = self.surjects.values().cloned().collect();
+                for e in &surj_list {
+                    if has_opt(known_props, e.source, compact_pi)
+                        && has_opt(known_props, e.target, t2_pi)
+                    {
+                        let mut q = e.quals;
+                        q.closed = true;
+                        if has_opt(known_props, e.source, t2_pi) {
+                            q.perfect = true;
+                        }
+                        changed |= self.add_surject(
+                            e.source,
+                            e.target,
+                            q,
+                            RelProvenance::Upgrade {
+                                desc: "continuous surjection from compact space onto Hausdorff space is closed".to_string(),
+                                lean: "Continuous.isClosedMap".to_string(),
+                            },
+                        );
+                    }
+                }
+            }
+
+            if self.embeds.len() >= 2 {
+                let embeds_now: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
+                for e1 in &embeds_now {
+                    for e2 in &embeds_now {
+                        if e1.target == e2.source && e1.source != e2.target {
+                            let q = e1.quals.intersect(e2.quals);
+                            changed |= self.add_embed(
+                                e1.source,
+                                e2.target,
+                                q,
+                                RelProvenance::Composed { via: e1.target },
+                            );
+                        }
+                    }
+                }
+            }
+
+            if self.surjects.len() >= 2 {
+                let surjs_now: Vec<SurjEdge> = self.surjects.values().cloned().collect();
+                for e1 in &surjs_now {
+                    for e2 in &surjs_now {
+                        if e1.target == e2.source && e1.source != e2.target {
+                            let q = MapQuals {
+                                open: e1.quals.open && e2.quals.open,
+                                closed: e1.quals.closed && e2.quals.closed,
+                                quotient: e1.quals.quotient && e2.quals.quotient,
+                                perfect: e1.quals.perfect && e2.quals.perfect,
+                                proper: e1.quals.proper && e2.quals.proper,
+                                monotone: e1.quals.monotone && e2.quals.monotone,
+                                cell_like: e1.quals.cell_like && e2.quals.cell_like,
+                                light: e1.quals.light && e2.quals.light,
+                                finite_to_one: e1.quals.finite_to_one && e2.quals.finite_to_one,
+                            }
+                            .close();
+                            changed |= self.add_surject(
+                                e1.source,
+                                e2.target,
+                                q,
+                                RelProvenance::Composed { via: e1.target },
+                            );
+                        }
+                    }
+                }
+            }
+
+            if !changed {
+                break;
+            }
+            any = true;
+        }
+        any
+    }
+
+    /// Bitset variant of `propagate_cardinals`: short-circuits when no relational edges exist
+    /// and checks pre-compiled guards via bitsets.
+    pub fn propagate_cardinals_bits(
+        &self,
+        cards: &mut CardinalGraph,
+        known_props: &[Vec<u64>],
+        kb: &crate::kb::KbIndex,
+    ) -> Result<bool, CardConflict> {
+        if self.embeds.is_empty() && self.surjects.is_empty() {
+            return Ok(false);
+        }
+        let mut changed = false;
+        if !kb.kb.relational_cardinal_laws.is_empty() {
+            #[inline]
+            fn check_guards(
+                known: &[Vec<u64>],
+                src: usize,
+                tgt: usize,
+                cl: &crate::kb::CompiledRelCardLaw,
+            ) -> bool {
+                if !cl.valid {
+                    return false;
+                }
+                cl.guards.iter().all(|&(is_src, pi)| {
+                    let id = if is_src { src } else { tgt };
+                    known
+                        .get(id)
+                        .is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
+                })
+            }
+            for (li, law) in kb.kb.relational_cardinal_laws.iter().enumerate() {
+                let cl = &kb.compiled_rel_card_laws[li];
+                if law.relation == "embeds" && !self.embeds.is_empty() {
+                    for e in self.embeds.values() {
+                        if !e.quals.entails(law.embed_quals) || !check_guards(known_props, e.source, e.target, cl) {
+                            continue;
+                        }
+                        let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
+                        let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let reason = || CardReason::RelationalRule {
+                            source: e.source,
+                            target: e.target,
+                            relation: "embeds".to_string(),
+                            edge_embed_quals: e.quals,
+                            edge_map_quals: MapQuals::CONTINUOUS,
+                            req_embed_quals: law.embed_quals,
+                            func: law.func.clone(),
+                            direction: law.direction.clone(),
+                            guards: law.guards.clone(),
+                            desc: law.desc.clone(),
+                            lean: law.lean.clone(),
+                            lean_module: law.lean_module.clone(),
+                        };
+                        match law.direction.as_str() {
+                            "source_le_target" => {
+                                if !cards.is_le(u, v) {
+                                    changed |= cards.add_edge(u, v, false, reason())?;
+                                }
+                            }
+                            "target_le_source" => {
+                                if !cards.is_le(v, u) {
+                                    changed |= cards.add_edge(v, u, false, reason())?;
+                                }
+                            }
+                            "eq" => {
+                                if !cards.is_le(u, v) {
+                                    changed |= cards.add_edge(u, v, false, reason())?;
+                                }
+                                if !cards.is_le(v, u) {
+                                    changed |= cards.add_edge(v, u, false, reason())?;
+                                }
+                            }
+                            _ => {}
+                        }
+                    }
+                } else if law.relation == "surjects" && !self.surjects.is_empty() {
+                    for e in self.surjects.values() {
+                        if !e.quals.entails(law.map_quals) || !check_guards(known_props, e.source, e.target, cl) {
+                            continue;
+                        }
+                        let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
+                        let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let reason = || CardReason::RelationalRule {
+                            source: e.source,
+                            target: e.target,
+                            relation: "surjects".to_string(),
+                            edge_embed_quals: EmbedQuals::BARE,
+                            edge_map_quals: e.quals,
+                            req_embed_quals: EmbedQuals::BARE,
+                            func: law.func.clone(),
+                            direction: law.direction.clone(),
+                            guards: law.guards.clone(),
+                            desc: law.desc.clone(),
+                            lean: law.lean.clone(),
+                            lean_module: law.lean_module.clone(),
+                        };
+                        match law.direction.as_str() {
+                            "target_le_source" => {
+                                if !cards.is_le(v, u) {
+                                    changed |= cards.add_edge(v, u, false, reason())?;
+                                }
+                            }
+                            "source_le_target" => {
+                                if !cards.is_le(u, v) {
+                                    changed |= cards.add_edge(u, v, false, reason())?;
+                                }
+                            }
+                            "eq" => {
+                                if !cards.is_le(u, v) {
+                                    changed |= cards.add_edge(u, v, false, reason())?;
+                                }
+                                if !cards.is_le(v, u) {
+                                    changed |= cards.add_edge(v, u, false, reason())?;
+                                }
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+            }
+            return Ok(changed);
+        }
+        self.propagate_cardinals(cards, &[], kb)
+    }
+
     pub fn close(&mut self, known_props: &[HashSet<String>]) -> bool {
         let mut any = false;
         loop {

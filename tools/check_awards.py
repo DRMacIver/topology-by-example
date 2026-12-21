@@ -102,13 +102,16 @@ class Record:
 
 
 def load_records(catalogue: Path = CATALOGUE, solutions: Path = SOLUTIONS) -> list[Record]:
-    problems = {p["id"]: p for p in json.loads(catalogue.read_text(encoding="utf-8"))["problems"]}
-    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    from topology_by_example.open_problems import load_solutions, read_catalogue_json
+
+    problems = {p["id"]: p for p in read_catalogue_json(catalogue)["problems"]}
     out = []
-    for path in sorted(solutions.glob("*.yaml")):
-        raw = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
-        awards = parse_solution_file(raw, source=str(path), expected_pid=path.stem)
-        problem = problems[path.stem]
+    by_pid: dict[str, list] = defaultdict(list)
+    for award in load_solutions(solutions):
+        by_pid[award.problem_id].append(award)
+    for pid in sorted(by_pid):
+        awards = by_pid[pid]
+        problem = problems[pid]
         for i, a in enumerate(awards, 1):
             other = problems.get(a.equivalent_to, {}) if a.equivalent_to else {}
             out.append(Record(

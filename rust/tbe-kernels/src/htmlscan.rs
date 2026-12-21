@@ -82,14 +82,71 @@ pub struct Region {
     /// each link's address (as a scan decodes it) and the offset of its tag in the stretch, in
     /// order
     pub links: Vec<(String, u32)>,
+    /// each non-empty `id` attribute value and the offset of its tag in the stretch, in order
+    pub ids: Vec<(String, u32)>,
+    /// each landmark `(tag, id, aria-label, class)` in the stretch, in order
+    pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
     /// whether the stretch is one that [`vouch`] answered for (or several, one after another)
     pub whole: bool,
 }
 
+/// A vouched balanced HTML block (such as `_nav.html`) that may contain links, ids, and landmarks,
+/// but no resources, problems, or template-syntax boundaries.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VouchedBlock {
+    pub links: Vec<(String, u32)>,
+    pub ids: Vec<(String, u32)>,
+    pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+}
+
+/// Vouch a balanced HTML block (like `<nav>...</nav>`) that begins and ends with a tag, has no
+/// problems, no resources, no unrendered template syntax, and no `{`, `%`, `\r`, or `&#`.
+pub fn vouch_block(fragment: &str) -> Option<VouchedBlock> {
+    let b = fragment.as_bytes();
+    if b.first() != Some(&b'<') || b.last() != Some(&b'>') || memchr::memchr3(b'{', b'%', b'\r', b).is_some() {
+        return None;
+    }
+    if memchr::memmem::find(b, b"&#").is_some() {
+        return None;
+    }
+    let odd = std::cell::Cell::new(false);
+    let un = |raw: &str| {
+        fast_unescape(raw).unwrap_or_else(|| {
+            odd.set(true);
+            String::new()
+        })
+    };
+    let scan = scan(fragment, true, un, un)?;
+    if odd.get() || scan.unrendered || !scan.problems.is_empty() || !scan.resources.is_empty() {
+        return None;
+    }
+    let mut starts = vec![0u32];
+    starts.extend(memchr::memchr_iter(b'\n', b).map(|i| i as u32 + 1));
+    let links = scan
+        .links
+        .into_iter()
+        .map(|(href, line)| (href, starts[line as usize - 1]))
+        .collect();
+    let mut ids = Vec::with_capacity(scan.ids.len());
+    let mut cursor = 0usize;
+    for id in scan.ids {
+        let needle = format!("id=\"{id}\"");
+        let pos = fragment[cursor..].find(&needle)?;
+        let abs = cursor + pos;
+        ids.push((id, abs as u32));
+        cursor = abs + needle.len();
+    }
+    Some(VouchedBlock {
+        links,
+        ids,
+        landmarks: scan.landmarks,
+    })
+}
+
 /// The links of `fragment` (as [`Region::links`] has them) where it may be a [`Region`] that is
 /// `whole`: markup that begins and ends with a tag, in which every element is closed and
-/// nothing but links is found (no id, no landmark, no problem), and whose text can neither
-/// begin nor be part of an unrendered template expression. `None` for any other.
+/// nothing but links is found (no id, no landmark, no resource, no problem), and whose text can
+/// neither begin nor be part of an unrendered template expression. `None` for any other.
 pub fn vouch(fragment: &str) -> Option<Vec<(String, u32)>> {
     let b = fragment.as_bytes();
     if b.first() != Some(&b'<') || b.last() != Some(&b'>') || memchr::memchr3(b'{', b'%', b'\r', b).is_some() {
@@ -107,11 +164,76 @@ pub fn vouch(fragment: &str) -> Option<Vec<(String, u32)>> {
             String::new()
         })
     };
-    let scan = scan(fragment, false, un, un)?;
-    if odd.get() || scan.unrendered || !(scan.ids.is_empty() && scan.problems.is_empty() && scan.landmarks.is_empty()) {
+    let scan = scan(fragment, true, un, un)?;
+    if odd.get()
+        || scan.unrendered
+        || !(scan.ids.is_empty()
+            && scan.problems.is_empty()
+            && scan.landmarks.is_empty()
+            && scan.resources.is_empty())
+    {
         return None;
     }
     // a link's line, as the offset the line begins at (the lines before it are the same)
+    let mut starts = vec![0u32];
+    starts.extend(memchr::memchr_iter(b'\n', b).map(|i| i as u32 + 1));
+    Some(scan.links.into_iter().map(|(href, line)| (href, starts[line as usize - 1])).collect())
+}
+
+/// Like [`vouch`], for inline HTML/text slots composed inside a balanced tag structure (e.g.
+/// `cells::Table`): permits MathJax `{...}` and `&#39;`/`&#34;` entities while verifying the slot
+/// itself has balanced tags, no id, no landmark, no resource, no problem, no unrendered template
+/// syntax, no `\r`, and no decoded `{`/`%`/`}` from entities or boundary text that could combine
+/// across tags to form `{{`, `{%`, or `%}`.
+pub fn vouch_inline(fragment: &str) -> Option<Vec<(String, u32)>> {
+    let b = fragment.as_bytes();
+    if memchr::memchr(b'\r', b).is_some() {
+        return None;
+    }
+    if b.first().is_some_and(|&c| matches!(c, b'{' | b'%' | b'}'))
+        || b.last().is_some_and(|&c| matches!(c, b'{' | b'%' | b'}'))
+    {
+        return None;
+    }
+    // Fast path for plain text without tags or entities.
+    if memchr::memchr3(b'<', b'>', b'&', b).is_none() {
+        if memchr::memmem::find(b, b"{{").is_some()
+            || memchr::memmem::find(b, b"{%").is_some()
+            || memchr::memmem::find(b, b"%}").is_some()
+        {
+            return None;
+        }
+        return Some(Vec::new());
+    }
+    let odd = std::cell::Cell::new(false);
+    let un = |raw: &str| {
+        fast_unescape(raw)
+            .filter(|dec| !dec.bytes().any(|c| matches!(c, b'{' | b'%' | b'}')))
+            .unwrap_or_else(|| {
+                odd.set(true);
+                String::new()
+            })
+    };
+    let scan = scan(fragment, true, un, un)?;
+    if odd.get()
+        || scan.unrendered
+        || !(scan.ids.is_empty()
+            && scan.problems.is_empty()
+            && scan.landmarks.is_empty()
+            && scan.resources.is_empty())
+    {
+        return None;
+    }
+    // Also ensure a `{` or `%` right before a closing tag (e.g. `<span>{</span>`) or right after
+    // an opening tag cannot combine across tag boundaries with adjacent text.
+    if memchr::memmem::find(b, b"{<").is_some()
+        || memchr::memmem::find(b, b"%<").is_some()
+        || memchr::memmem::find(b, b">{").is_some()
+        || memchr::memmem::find(b, b">%").is_some()
+        || memchr::memmem::find(b, b">}").is_some()
+    {
+        return None;
+    }
     let mut starts = vec![0u32];
     starts.extend(memchr::memchr_iter(b'\n', b).map(|i| i as u32 + 1));
     Some(scan.links.into_iter().map(|(href, line)| (href, starts[line as usize - 1])).collect())
@@ -578,15 +700,14 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
         }
         // _Resources (the same for a self-closing tag)
         if self.resources {
-            let line = self.line_at(at);
-            self.resource_tag(&tag, attrs, line);
+            self.resource_tag(&tag, attrs, at);
         }
         if !selfclosing && !is_void(&tag) {
             self.stack.push((tag, at));
         }
     }
 
-    fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, line: u32) {
+    fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, at: usize) {
         if !attrs.is_empty() {
             let res_keys = resource_attrs(tag);
             if res_keys.is_some() || tag == "script" {
@@ -605,6 +726,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     for k in keys {
                         if let Some(v) = attr_str(attrs, k) {
                             if !v.is_empty() && !rels_not_loaded {
+                                let line = self.line_at(at);
                                 self.scan.resources.push(Resource::Url {
                                     line,
                                     url: v.to_string(),
@@ -615,6 +737,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     }
                 }
                 if let Some(style) = attr_str(attrs, "style").filter(|s| !s.is_empty()) {
+                    let line = self.line_at(at);
                     self.scan.resources.push(Resource::Css {
                         line,
                         css: style.to_string(),
@@ -631,6 +754,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                 return;
             }
             if let Some(style) = attr_str(attrs, "style").filter(|s| !s.is_empty()) {
+                let line = self.line_at(at);
                 self.scan.resources.push(Resource::Css {
                     line,
                     css: style.to_string(),
@@ -703,26 +827,43 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                 self.behind += 1;
                 let end = self.regions[k].end;
                 // (a stretch vouched for whole: as a scan of it alone began, between tags with
-                // no template expression half open, or where its text is not looked at)
+                // no template expression half open, or where its text is not looked at; vouched
+                // stretches have zero resources so they are safe with `self.resources` too)
                 let whole = self.regions[k].whole
                     && cdata.is_none()
-                    && !self.resources
                     && (self.in_script
                         || self.in_code > 0
                         || self.scan.unrendered
                         || (!self.text_open && self.text_last != '{' && self.text_last != '%'));
                 if ((unread && !self.regions[k].whole) || whole) && end > i && end <= n && src.is_char_boundary(end) {
-                    // its links, each at its line; the rest of it changes nothing
-                    let mut line = self.line_at(i);
-                    let mut at = i;
-                    for (href, offset) in self.regions[k].links.drain(..) {
-                        let tag = i + offset as usize;
-                        line += memchr::memchr_iter(b'\n', &b[at..tag]).count() as u32;
-                        at = tag;
-                        self.scan.links.push((href, line));
+                    // its ids, landmarks and links, each at its line; lines are counted lazily
+                    if !self.regions[k].ids.is_empty() {
+                        for (id, offset) in self.regions[k].ids.drain(..) {
+                            if !self.seen_ids.insert(id.clone()) {
+                                let id_line = 1 + memchr::memchr_iter(b'\n', &b[..i + offset as usize]).count() as u32;
+                                self.scan.problems.push(Problem::DuplicateId {
+                                    line: id_line,
+                                    id: id.clone(),
+                                });
+                            }
+                            self.scan.ids.push(id);
+                        }
                     }
-                    self.line = line + memchr::memchr_iter(b'\n', &b[at..end]).count() as u32;
-                    self.pos_line_at = end;
+                    if !self.regions[k].landmarks.is_empty() {
+                        self.scan.landmarks.extend(self.regions[k].landmarks.drain(..));
+                    }
+                    if !self.regions[k].links.is_empty() {
+                        let mut line = self.line_at(i);
+                        let mut at = i;
+                        for (href, offset) in self.regions[k].links.drain(..) {
+                            let tag = i + offset as usize;
+                            line += memchr::memchr_iter(b'\n', &b[at..tag]).count() as u32;
+                            at = tag;
+                            self.scan.links.push((href, line));
+                        }
+                        self.line = line;
+                        self.pos_line_at = at;
+                    }
                     i = end;
                     continue;
                 }
@@ -903,6 +1044,18 @@ pub fn scan_with<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
     if memchr::memchr(b'\r', src.as_bytes()).is_some() {
         return None;
     }
+    scan_with_no_cr(src, resources, unescape, unescape_attr, regions)
+}
+
+/// Like [`scan_with`], when the caller has already guaranteed `src` contains no `\r`.
+pub fn scan_with_no_cr<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
+    src: &str,
+    resources: bool,
+    unescape: U,
+    unescape_attr: A,
+    regions: &mut [Region],
+) -> Option<Scan> {
+    debug_assert!(memchr::memchr(b'\r', src.as_bytes()).is_none());
     Scanner {
         src,
         bytes: src.as_bytes(),
@@ -1012,7 +1165,7 @@ mod tests {
             let page = format!("{before}{code}{after}{before}{code}{after}");
             let mut regions: Vec<Region> = [before.len(), before.len() * 2 + code.len() + after.len()]
                 .iter()
-                .map(|&start| Region { start, end: start + code.len(), links: links(code), whole: false })
+                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), whole: false })
                 .collect();
             let un = |t: &str| t.replace("&#39;", "'").replace("&amp;", "&");
             let plain = scan(&page, true, un, un);
@@ -1024,7 +1177,7 @@ mod tests {
         let page = format!("<pre><code>{code}</code></pre>");
         let plain = scan(&page, true, |t| t.to_string(), |t| t.to_string());
         for (start, end) in [(0, 5), (3, 9), (11, 10_000), (11, 11)] {
-            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], whole: false }];
+            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), whole: false }];
             let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions);
             assert_eq!(got, plain, "{start} {end}");
         }
@@ -1035,14 +1188,14 @@ mod tests {
         let items = [
             "<li><a href=\"../s.html#c-1\">A &amp; B ⊔ C</a></li>",
             "<li><a href=\"x?a=1&amp;b=2\">one</a>\n<a href=\"y\">two</a>\n</li>",
-            "<li><code>x</code><br><img src=\"i.png\"></li>",
+            "<li><code>x</code><br><span class=\"x\">y</span></li>",
         ];
         let un = |t: &str| t.replace("&amp;", "&");
         // what may not be passed over is refused: text at either end, an element left open or
-        // closed twice, an id, a landmark, and what could be (part of) a template expression
+        // closed twice, an id, a landmark, a resource, and what could be (part of) a template expression
         for refused in [
             "a<li>b</li>", "<li>b</li>c", "<li><b>x</li>", "<li>x</li></ul>", "<li id=\"a\">x</li>",
-            "<nav>x</nav>", "<li>{</li>", "<li>50%</li>", "<li>&#123;</li>", "<li>&lbrace;</li>", "<li>x\r\n</li>", "",
+            "<nav>x</nav>", "<li><img src=\"i.png\"></li>", "<li>{</li>", "<li>50%</li>", "<li>&#123;</li>", "<li>&lbrace;</li>", "<li>x\r\n</li>", "",
         ] {
             assert_eq!(vouch(refused), None, "{refused}");
         }
@@ -1067,7 +1220,7 @@ mod tests {
                 for round in 0..3 {
                     for item in &items[round..] {
                         let links = vouch(item).unwrap();
-                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, whole: true });
+                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: true });
                         page.push_str(item);
                     }
                     page.push_str("<li>{\n</li>");

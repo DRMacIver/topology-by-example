@@ -90,10 +90,8 @@ OP_DISPLAY = {
 }
 
 
-def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {
         "\u2013": "--",
         "\u2014": "---",
         "\u2019": "'",
@@ -196,22 +194,24 @@ def tex_escape(text: str) -> str:
         "\U0001d531": r"$\mathfrak{t}$",
         "\u25c7": r"$\diamondsuit$",
     }
-    for i, part in enumerate(parts):
-        if i % 2 == 1:
-            for u, rep in unicode_map.items():
-                if u in part:
-                    part = part.replace(u, rep.strip("$"))
-            out.append(part)
-        else:
-            s = part
-            s = s.replace("\\", r"\textbackslash{}")
-            s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")
-            s = s.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
-            s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
-            for u, rep in unicode_map.items():
-                s = s.replace(u, rep)
-            out.append(s)
-    res = "".join(out)
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+_TEX_MATH_TRANS = str.maketrans({u: rep.strip("$") for u, rep in _TEX_UNICODE_MAP.items()})
+
+
+def tex_escape(text: str) -> str:
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+    else:
+        parts = _TEX_MATH_SPLIT_RE.split(text)
+        res = "".join(
+            part.translate(_TEX_MATH_TRANS if i & 1 else _TEX_TEXT_TRANS)
+            for i, part in enumerate(parts)
+        )
     assert res.isascii(), f"Non-ASCII remained in tex_escape: {res!r}"
     return res
 
@@ -690,8 +690,15 @@ def count_table(c, m, direct) -> list[str]:
         return mask, value
 
     rules = {masks(t.forbidden()) for t in direct if t.unconditional} - {None}
-    remaining = [x for x in range(1 << len(props))
-                 if all(x & mask != value for mask, value in rules)]
+    try:
+        from topology_by_example._query import sieve_cube as _native_sieve_cube
+    except ImportError:
+        _native_sieve_cube = None
+    if _native_sieve_cube is not None:
+        remaining = _native_sieve_cube(len(props), list(rules))
+    else:
+        remaining = [x for x in range(1 << len(props))
+                     if all(x & mask != value for mask, value in rules)]
     rows = [rf"Direct implications without side conditions & {len(remaining):,} \\"]
     for chain in CHAINS:
         if any(not c.theorems[t].zfc or c.theorems[t].status != "lean" for t in chain):
