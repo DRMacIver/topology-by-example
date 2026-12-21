@@ -569,15 +569,19 @@ def test_window_exchanges(real_content):
         changes = tight["changes"].copy()
         changes["pseudoradial"] = changes.pop("k2-space")
         changes["countable-tightness"] = "open-extension(fortissimo-chain)"
-        left, right = replay_many(engine, [tight, dict(tight, changes=changes)])
-        assert len(left) == len(right) == 29
+        triple = json.loads((path.parent / "triple29.json").read_text())
+        left, right, both = replay_many(engine, [tight, dict(tight, changes=changes), triple])
+        assert len(left) == len(right) == len(both) == 29
         assert left.keys() ^ right.keys() == {"k2-space", "pseudoradial"}
+        assert both.keys() == (left.keys() | right.keys()) - {"countable-dimensional"}
+        assert triple["changes"]["pseudoradial"] == "open-extension(tagged-negative-split)"
+        assert triple["changes"]["k2-space"] == "open-extension(tagged-cocountable-point)"
         assert tight["changes"]["countable-pi-character"] == "open-extension(tagged-tight-sigma)"
         union = set.union(set(), *seen)
         assert (left.keys() | right.keys()) - union == {"countable-tightness"}
         for filename, projection, expected in (
             ("window37.json", union, 2_940_272_640),
-            ("tight38.json", union | left.keys(), 3_601_802_240),
+            ("tight38.json", union | left.keys(), 3_830_720_000),
         ):
             joint = json.loads((path.parent / "covers" / filename).read_text())
             axes = joint["axes"]

@@ -3,6 +3,15 @@ value: true
 status: lean
 lean: TopologyByExample.MediumCluster10.realsCocountablePoint_coherentSpace
 ---
-## Proof
+For each compact $K\subseteq X$, its real trace $K\cap\mathbb R$
+is compact in the line. Otherwise there would be a sequence in the
+trace with no subsequence converging there. Pass to a subsequence
+converging in the extended real line. Its range is infinite and
+discrete in $K$, with any finite limit outside $K$. Its closure
+in $\mathbb R$ is countable and hence closed in $X$ by the
+[definition](index.md). Intersecting that closure with $K$ shows
+that the range is closed in $K$, contradicting compactness.
 
-For every compact subset $K \subseteq X$, the real part $K \cap \mathbb{R}$ is compact in $\mathbb{R}$: otherwise some sequence in $K \cap \mathbb{R}$ would have no subsequence converging in $K \cap \mathbb{R}$, and passing to a subsequence whose $\arctan$ converges yields a countable closed discrete subset of $K$ in $X$, contradicting compactness of $K$. Consequently, if $K$ and $L$ are compact in $X$, then $(K \cap \mathbb{R}) \cap (L \cap \mathbb{R})$ is compact in $\mathbb{R}$, and adding $\infty$ if it lies in $K \cap L$ preserves compactness. Hence $K \cap L$ is compact. $\blacksquare$
+Thus the intersection of two compact sets has a compact real trace,
+being the intersection of two compact subsets of the line. Adding
+$\infty$ if necessary preserves compactness. $\blacksquare$
