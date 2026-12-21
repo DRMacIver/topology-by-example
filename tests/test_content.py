@@ -1770,13 +1770,13 @@ def test_native_cells_agree_on_real_content(real_content, monkeypatch):
     # what the kernel's cells keep of their derived cases is not what another test left)
     c = dataclasses.replace(real_content)
     c.__dict__["_rows"] = real_content._rows
-    sample = list(c.spaces)[::60]
+    sample = list(c.spaces)[::12]
     secondary = list(c.secondary_properties)
 
     def ask(c):
         return (_cell_tuples(grid(c, spaces=sample)),
                 [_cell_tuples(facts(c, sid, _secondary=secondary)) for sid in sample],
-                [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::5]],
+                [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::10]],
                 list(content_mod.derived_case_table(c, sample).items()))
 
     native, reference = _cells_both_ways(monkeypatch, c, ask)
@@ -1882,9 +1882,9 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
 
             # (a recipe that names a solution is evaluated on a content with its carrier)
             recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_ids(w["recipe"])]
-            expressions += [(parse_expr(r), ()) for r in recipes[::120]]
-            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::30]]
-    assert len(expressions) > 30
+            expressions += [(parse_expr(r), ()) for r in recipes[::40]]
+            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
+    assert len(expressions) > 100
 
     def make():  # (the records of the session's content, with rows of its own)
         return dataclasses.replace(real_content)
@@ -1892,7 +1892,7 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
     monkeypatch.setattr(content_mod, "ROW_THREADS", 2)
     monkeypatch.setattr(content_mod, "_THREADED_ROWS_MIN", 8)
     (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, make, expressions)
-    _same_derived_rows(together[::3], alone[::3])
+    _same_derived_rows(together[::5], alone[::5])
     assert kept == kept_alone
     # the theorems of the rows, as the kernel's bits and as the rows say them
     compared = 0
@@ -1901,4 +1901,4 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
         if "(" in x.subject and not x.contradictions:  # (a row the kernel derived, given no fact)
             assert tuple(bits[1].theorem_ids(bits[0])) == tuple(sorted(y.derived_theorems()))
             compared += 1
-    assert compared > 30
+    assert compared > 100

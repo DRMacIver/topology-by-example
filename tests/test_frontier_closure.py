@@ -80,8 +80,8 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content) -> Non
     # A few operators of each arity exercise every code path of the engine; exporting all of
     # them writes several gigabytes.
     ops = sorted(o.id for o in content.operators.values() if not o.stub)
-    unary = [o for o in ops if content.operators[o].arity == 1][:2]
-    binary = [o for o in ops if content.operators[o].arity == 2][:1]
+    unary = [o for o in ops if content.operators[o].arity == 1][:3]
+    binary = [o for o in ops if content.operators[o].arity == 2][:2]
     data_path, meta_path = fc.export_closure_data(content, tmp_path, operators={*unary, *binary})
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     engine_path = fc.compile_engine(

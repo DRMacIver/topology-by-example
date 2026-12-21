@@ -359,13 +359,6 @@ def test_native_kernels_of_the_loader_agree_with_their_references(content, diges
     monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
     assert sparse_studies.input_digest(content) == digest
     theory = sparse_studies.candidate_theory(content)
-    # Check a representative subset (smallest, ambient, and largest) against the slow Python SAT reference.
-    by_size = sorted(studies, key=lambda s: len(s.sparse.manifest["candidate_patterns"]))
-    ambient_studies = [s for s in by_size if s.ambient]
-    sample: list = []
-    for cand in (by_size[0], *(ambient_studies[:1]), by_size[-1]):
-        if cand not in sample:
-            sample.append(cand)
-    for s in sample:
+    for s in studies:
         assert sparse_studies.enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
             == s.sparse.manifest["candidate_patterns"], s.id

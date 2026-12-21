@@ -82,7 +82,7 @@ def _documents(seed, count):
 
 def test_differential_fuzz():
     """Random small documents (as text and as UTF-8 bytes) load alike, or fail alike."""
-    for document in _documents(20261204, 300):
+    for document in _documents(20261204, 1000):
         for form in (document, document.encode("utf-8")):
             assert outcome(safe_load_yaml, form) == outcome(yaml.safe_load, form), form
 
@@ -185,17 +185,17 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
     content's front matter (nearly all of which it reads) and on texts made from them by random
     edits (a good half of which are still in its subset, most of the rest being errors)."""
     native = yaml_load._NATIVE_SUBSET
-    documents = list(_front_matters(500))
+    documents = list(_front_matters(60))
     read = 0
     for document in documents:
         value = native(document)
         if value is not NotImplemented:
             read += 1
             assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
-    assert read > 0.9 * len(documents) > 40
+    assert read > 0.9 * len(documents) > 300
     rng = random.Random(20261219)
     read = 0
-    for _ in range(150):
+    for _ in range(1500):
         d = rng.choice(documents)[:600]
         for _ in range(rng.randint(1, 3)):
             i = rng.randrange(len(d) + 1)
@@ -204,7 +204,7 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
         if value is not NotImplemented:
             read += 1
             assert ("value", repr(value)) == outcome(yaml.safe_load, d), d
-    assert read > 30
+    assert read > 300
 
 
 # ---------------------------------------------------------------------------
@@ -285,7 +285,7 @@ def test_front_matter_tree_fuzz(tmp_path):
     none that the reference rejects."""
     rng = random.Random(20261220)
     paths = []
-    for i in range(350):
+    for i in range(1200):
         lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
         if rng.random() < 0.25:
             lines.insert(rng.randrange(len(lines) + 1), rng.choice(_ODD_LINES))
@@ -305,7 +305,7 @@ def test_front_matter_tree_fuzz(tmp_path):
         if str(path) in tree:
             taken += 1
             assert expected == ("value", tree[str(path)]), path.read_bytes()
-    assert taken > 80 and errors > 30
+    assert taken > 300 and errors > 100
 
 
 @needs_tree
@@ -323,7 +323,7 @@ def test_front_matter_tree_agrees_on_the_content():
     files.sort()
     assert set(tree) <= set(files)
     assert len(tree) > 0.95 * len(files) > 1000
-    for path in files[::80]:
+    for path in files:
         if path in tree:
             assert tree[path] == split_front_matter(Path(path).read_text(encoding="utf-8")), path
 

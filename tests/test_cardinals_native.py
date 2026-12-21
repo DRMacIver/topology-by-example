@@ -89,13 +89,15 @@ def _random_context(rng: random.Random) -> tuple[frozenset[str], tuple]:
     return frozenset(facts), tuple(direct)
 
 
-@pytest.mark.parametrize("seed", range(2))
+@pytest.mark.parametrize("seed", range(8))
 def test_random_contexts_agree(seed):
     rng = random.Random(seed)
     consistent = 0
-    for k in range(50):
+    # (pickling is compared on one context in four, 300 in all, and on every documented one: a
+    # round trip makes the native paths twice more, which costs more than the reference does)
+    for k in range(150):
         consistent += _agree(*_random_context(rng), pickles=k % 4 == 0)
-    assert 5 < consistent < 50
+    assert 10 < consistent < 150
 
 
 def test_base_order_agrees():
@@ -130,5 +132,5 @@ def test_real_content_profiles_agree(monkeypatch, real_content):
     # (one context in three: the reference takes the time, and the random contexts above and
     # the documented ones compare every one)
     for k, (facts, direct) in enumerate(contexts):
-        if k % 35 == 0:
-            assert _agree(facts, direct, pickles=k % 70 == 0)
+        if k % 3 == 0:
+            assert _agree(facts, direct, pickles=k % 24 == 0)

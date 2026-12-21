@@ -96,7 +96,7 @@ def _mechanical(gens, rels):
 def test_random_presentations_agree_with_mechanical_checks():
     rng = random.Random(7)
     checked = 0
-    for _ in range(18):
+    for _ in range(40):
         gens = rng.choice([2, 2, 3])
         rels = [A.letters(T.random_word(rng, gens, rng.randint(3, 9)))
                 for _ in range(rng.choice([1, 2, 2, 3]))]

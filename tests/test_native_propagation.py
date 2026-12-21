@@ -145,10 +145,10 @@ def _outcome(f, *args):
         return "KeyError"
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(20))
 def test_random_clause_sets_agree(seed):
     rng = random.Random(seed)
-    for _ in range(200):
+    for _ in range(500):
         facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
         expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
         got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
@@ -216,7 +216,7 @@ def plain_clause_sets(monkeypatch):
     def checked(c, *args):
         entry = original(c, *args)
         seen["sets"] += 1
-        if seen["sets"] % 2 == 1:
+        if seen["sets"] % 6 == 1:
             clauses, _, clause_lens, _, phase_blocked, _, deferred, _ = entry
             shared = content_mod._python_shared(c, *args[:4])[0]
             there = [n != content_mod._NO_CLAUSE for n in clause_lens]
@@ -238,17 +238,16 @@ def plain_clause_sets(monkeypatch):
 
 @pytest.mark.integration
 def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
-    shadow.every = 4
+    shadow.every = 15
     c = real_content.scratch_copy()
     # The reference propagation in Python is what takes the time (30 ms a row): a representative
     # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
     # (the random clause sets above and the toy content compare every row).
-    spaces = list(c.spaces)
-    for i, sid in enumerate(spaces[::60]):
+    for i, sid in enumerate(c.spaces):
         space_row(c, sid)
-        if i % 3 == 0:
+        if i % 5 == 0:
             space_row(c, sid, ("ch",))
-    assert len(shadow) >= 12
+    assert len(shadow) > 100
     assert plain_clause_sets["compared"] > 3 and plain_clause_sets["absent"], plain_clause_sets
 
 
@@ -341,9 +340,9 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
     def ask(c):
         rows = []
         for i, sid in enumerate(c.spaces):
-            if i % 160 == 0:
+            if i % 7 == 0:
                 rows.append(space_row(c, sid))
-            if i % 480 == 0:
+            if i % 40 == 0:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
         for s in c.slices.values():
             if s.sparse is not None:
@@ -352,7 +351,7 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
                 # (a recipe that names a solution is evaluated on a content with its carrier)
                 recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
                            if "(" in w["recipe"] and not solution_ids(w["recipe"])]
-                rows += [evaluate(c, parse_expr(r)) for r in recipes[::250]]
+                rows += [evaluate(c, parse_expr(r)) for r in recipes[::25]]
         return rows
 
     out = []
@@ -360,6 +359,6 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
         monkeypatch.setattr(content_mod, "LAZY_ROWS", lazy)
         out.append(ask(real_content.scratch_copy()))
     lazy, eager = out
-    assert sum("(" in row.subject for row in lazy) >= 10
+    assert sum("(" in row.subject for row in lazy) > 50
     properties = list(dict.fromkeys(p for row in eager[:20] for p in row.derivations))
     _same_rows(lazy, eager, [*properties, "no-such-property"])

@@ -108,16 +108,16 @@ def test_refuses_what_the_parser_refuses():
         assert not _query.plain_tex(latex), latex
 
 
-@pytest.mark.parametrize("seed", range(2))
+@pytest.mark.parametrize("seed", range(4))
 def test_parser_takes_random_accepted_formulas(seed):
     formulas = Formulas(seed)
     accepted = 0
-    for _ in range(500):
+    for _ in range(2500):
         latex = formulas.sequence()
         if _query.plain_tex(latex):
             accepted += 1
             assert parses(latex), latex
-    assert accepted > 150  # (the random formulas are mostly of the grammar)
+    assert accepted > 800  # (the random formulas are mostly of the grammar)
 
 
 @pytest.mark.integration
@@ -139,15 +139,15 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
     plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
-    for latex in rng.sample(plain, 400):
+    for latex in rng.sample(plain, 4000):
         assert parses(latex), latex
     pieces = ["_", "^", "{", "}", "\\", "'", " ", "x", "1", "\\in", "(", "_x", "^2", "12"]
     taken = 0
-    for _ in range(1500):
+    for _ in range(12000):
         f = rng.choice(real)
         k = rng.randrange(len(f) + 1)
         mutated = f[:k] + rng.choice(pieces) + f[k if rng.random() < 0.5 else min(len(f), k + 1):]
         if _query.plain_tex(mutated):
             taken += 1
             assert parses(mutated), mutated
-    assert taken > 100
+    assert taken > 1000
