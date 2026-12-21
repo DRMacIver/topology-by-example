@@ -1,0 +1,21 @@
+{
+  "marker": "closed-ray-omega-one",
+  "changes": {
+    "alpha-4": "open-extension(tagged-rational-fan)",
+    "aspherical": "antipodal-sign-triples",
+    "coherent": "open-extension(cofinite-point-integer-shift-rigid-space)",
+    "compact-open-homeo-group": "open-extension(cofinite-refinement-gap-grid)",
+    "countable-chain-condition": "open-extension(punctured-rigid-square-sum)",
+    "countable-homeomorphism-group": "cofinite-double-power-set-reals",
+    "countable-tightness": "closed-extension(omega-one-top-noetherian)",
+    "density-at-most-c": "upper-set-supercontinuum-ordinal",
+    "finite-fundamental-group": "pseudocircle",
+    "lindelof": "closed-extension(punctured-rigid-square-sum)",
+    "pseudoradial": "open-extension-rigid-tree-layer",
+    "t0": "indiscrete-pair-open-extension",
+    "van-douwen-d-space": "right-order-reverse-naturals",
+    "weakly-locally-compact": "closed-extension(chain-hedgehog)",
+    "weakly-locally-simply-connected": "incidence-abelian-nontorsion",
+    "zero-set-f-space": "open-rigid-dendrite"
+  }
+}

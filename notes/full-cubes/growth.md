@@ -925,6 +925,78 @@ and failure of finite generation of integral homology.
 uv run pytest -n 0 tests/test_full_cubes.py -k catalogue_cube_replays
 ~~~
 
+### Closed points on the sequential branches
+
+Ten of the parents choose countable dimension, countable tightness,
+radiality and weak Lindelöfness. Radiality and countable tightness
+give sequentiality. Together with $T_0$, countable metacompactness,
+collectionwise Hausdorffness and weak local compactness this gives
+[compact neighbourhood closures](../../content/theorems/sequential-closed-points-compact-closures.md).
+The key is that taking the unique closed specialisation of each point
+is continuous. To check preimages of closed sets it suffices to test
+convergent sequences. The closure of the range together with the
+limit is countably compact, so the closed specialisations of the terms
+have a cluster point there.
+
+Request cozero complementation and an isolated point. With semilocal
+contractibility the path components are open. This forces an
+[H-space structure](../../content/theorems/isolated-retraction-h-space.md),
+eliminating the negative sign. If we additionally require connectedness
+we obtain path connectedness and hence a
+[focal point](../../content/theorems/isolated-retraction-focal.md).
+This conflicts with vanishing Euler characteristic. The same row
+works for path connectedness, σ-connectedness or having a cut point.
+The five exclusions on ten parents give 50 further exclusions in ZFC.
+
+### Filling the first missing triples
+
+The [pseudocompact extension of the dyadic telescope](../../content/spaces/pseudocompact-dyadic-telescope/index.md)
+has vanishing Euler characteristic and infinitely generated integral
+homology. The finer topology used to retract onto the telescope has
+exactly the same singular simplices. This fills the triple on which
+all 136 pseudocompact extensions were waiting. It grows to a
+[12-cube](telescope12.json) including torsion freeness of homology
+and weak local simple connectivity.
+
+The [tagged sum of the rationals and the sequential fan](../../content/spaces/tagged-rational-fan/index.md)
+is rigid. The open summands witness failure of the Baire property
+and of $\alpha_4$. For each of the five diagonal properties it fills
+the negative sign on three triples. The table gives the other two
+signs needed in each case. The growth column is for $\alpha_4$.
+
+| Group condition | Other sign | Witnessed dimension |
+| --- | --- | ---: |
+| Abelian | Failure of Baire | 3 |
+| Countable | Coherent | [17](rigid17.json) |
+| Torsion | Cardinality at most $2^{\mathfrak c}$ | [15](rigid15.json) |
+
+The first line uses eight direct recipes. The others use sums with
+finitely many clopens in each summand. Together the 15 triples were
+the first gaps on 384 proposed extensions.
+
+The [private extension](../../content/operators/private-extension.md)
+of the upper-set naturals is semiregular and
+[Baire](../../content/theorems/private-extension-baire.md).
+It [cannot be a $d$-space](../../content/theorems/private-extension-d-space.md)
+since the original chain has no supremum. It is $T_0$, so both
+quasi-sobriety and well-filteredness fail. This fills the two triples
+blocking 64 proposals. Using the same rules with the private extension
+of the binary tree with a generic tip yields a [27-cube](leaves27.json)
+for either choice of the last property.
+
+Repeating the all-additions pass on these inputs still gives 136
+parents and 37,760 children. There are now 36,618 exclusions and
+1,142 pending children. The 18 filled triples had been the first
+gaps for 584 children. The new list has 96 distinct first gaps.
+For instance, the pseudocompact case has advanced to five properties,
+adding the requirements of $T_0$, trivial first homology and weak
+local simple connectivity to pseudocompactness and failure of finite
+generation. The Euler sign is free on this particular face.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'tagged_fan or private_extension or sequential_retraction'
+~~~
+
 ### A consistent obstruction found by growing another family
 
 There is another way to get 44 starting sets of 28 coordinates.
