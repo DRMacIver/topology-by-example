@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11659
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 30
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparableCubeExamples.op11659
+notes: >-
+  The regular nonnormal product of a countably compact convex subspace with the
+  continuum cube cannot be σ-compact. Its compact cube factor fails sequential
+  compactness and therefore first countability.
