@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11593
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RailwayIntervalAttachment.exists_attachment"
+points: 180
+notes: >-
+  Attach the rigid one-point extension of the marked railway tree to a dense
+  sequence in the interval. Use distinct roots away from the dispersion point.
+  The interval is the unique nonsingleton path component. A homeomorphism
+  permutes the attached spaces, but their distinct roots and rigidity force
+  every point to stay fixed. The attachment inherits the fixed-point property
+  from its factors and is nowhere locally compact.
