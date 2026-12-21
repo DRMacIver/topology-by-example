@@ -1041,11 +1041,39 @@ impl PyTheoremPages {
         let mut records: Vec<ThmRecord> = Vec::with_capacity(theorems.len().unwrap_or(0));
         let mut content_url = parsed_head.content_url;
 
+        let id_attr = intern!(py, "id");
+        let kind_attr = intern!(py, "kind");
+        let path_attr = intern!(py, "path");
+        let name_attr = intern!(py, "name");
+        let body_attr = intern!(py, "body");
+        let status_attr = intern!(py, "status");
+        let axioms_attr = intern!(py, "axioms");
+        let operator_attr = intern!(py, "operator");
+        let concerns_attr = intern!(py, "concerns");
+        let properties_attr = intern!(py, "properties");
+        let operators_attr = intern!(py, "operators");
+        let conditions_attr = intern!(py, "conditions");
+        let hypotheses_attr = intern!(py, "hypotheses");
+        let conclusion_attr = intern!(py, "conclusion");
+        let rule_attr = intern!(py, "rule");
+        let rule_property_attr = intern!(py, "rule_property");
+        let clauses_attr = intern!(py, "clauses");
+
+        let has_see_lean = !see_lean_hrefs.is_empty();
+        let has_title_ov = !title_overrides.is_empty();
+        let has_stmt_ov = !statement_overrides.is_empty();
+        let has_conseq = !consequences_by_id.is_empty();
+        let has_imp = !impossible_by_id.is_empty();
+        let has_cited = !cited_by_id.is_empty();
+        let has_refs = !references_by_id.is_empty();
+
         for item in theorems.try_iter()? {
             let t = item?;
-            let id: String = t.getattr(intern!(py, "id"))?.extract()?;
-            let kind_str: String = t.getattr(intern!(py, "kind"))?.extract()?;
-            let kind = match kind_str.as_str() {
+            let id_obj = t.getattr(id_attr)?;
+            let id_str = id_obj.cast::<PyString>()?.to_str()?;
+            let id = id_str.to_owned();
+            let kind_obj = t.getattr(kind_attr)?;
+            let kind = match kind_obj.cast::<PyString>()?.to_str()? {
                 "implication" => ThmKind::Implication,
                 "transfer" => ThmKind::Transfer,
                 "characterisation" => ThmKind::Characterisation,
@@ -1054,7 +1082,7 @@ impl PyTheoremPages {
             let page_path = format!("theorems/{id}.html");
             content_url.insert(format!("theorems/{id}.md"), Some(page_path.clone()));
 
-            let path_obj = t.getattr(intern!(py, "path"))?;
+            let path_obj = t.getattr(path_attr)?;
             let path: String = path_obj.str()?.extract()?;
             let (body_name, base_rel) = if let Some(rest) = path.strip_prefix(&root_prefix) {
                 let base = match rest.rfind('/') {
@@ -1066,22 +1094,22 @@ impl PyTheoremPages {
                 (path.clone(), "theorems".to_string())
             };
 
-            let name_raw: String = t.getattr(intern!(py, "name"))?.extract()?;
-            let body: String = t.getattr(intern!(py, "body"))?.extract()?;
-            let status: String = t.getattr(intern!(py, "status"))?.extract()?;
-            let axioms: Vec<String> = t.getattr(intern!(py, "axioms"))?.extract()?;
-            let operator: Option<String> = t.getattr(intern!(py, "operator"))?.extract()?;
+            let name_raw: String = t.getattr(name_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+            let body: String = t.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+            let status: String = t.getattr(status_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+            let axioms: Vec<String> = t.getattr(axioms_attr)?.extract()?;
+            let operator: Option<String> = t.getattr(operator_attr)?.extract()?;
 
             let mut concerns_props = Vec::new();
             let mut concerns_ops = Vec::new();
             let mut has_concerns_ops_raw = false;
             if kind == ThmKind::General {
-                let concerns_obj = t.getattr(intern!(py, "concerns"))?;
+                let concerns_obj = t.getattr(concerns_attr)?;
                 if let Ok(d) = concerns_obj.cast::<PyDict>() {
-                    if let Some(ps) = d.get_item(intern!(py, "properties"))? {
+                    if let Some(ps) = d.get_item(properties_attr)? {
                         concerns_props = ps.extract()?;
                     }
-                    if let Some(ops) = d.get_item(intern!(py, "operators"))? {
+                    if let Some(ops) = d.get_item(operators_attr)? {
                         let raw_ops: Vec<String> = ops.extract()?;
                         has_concerns_ops_raw = !raw_ops.is_empty();
                         for o in raw_ops {
@@ -1093,22 +1121,26 @@ impl PyTheoremPages {
                 }
             }
 
-            let see_lean_href: Option<String> = see_lean_hrefs
-                .get_item(&id)?
-                .map(|v| v.extract())
-                .transpose()?;
-            let title_text_override: Option<String> = title_overrides
-                .get_item(&id)?
-                .map(|v| v.extract())
-                .transpose()?;
-            let mut statement_override: Option<String> = statement_overrides
-                .get_item(&id)?
-                .map(|v| v.extract())
-                .transpose()?;
-            let consequences_html: Option<String> = consequences_by_id
-                .get_item(&id)?
-                .map(|v| v.extract())
-                .transpose()?;
+            let see_lean_href: Option<String> = if has_see_lean {
+                see_lean_hrefs.get_item(&id_obj)?.map(|v| v.extract()).transpose()?
+            } else {
+                None
+            };
+            let title_text_override: Option<String> = if has_title_ov {
+                title_overrides.get_item(&id_obj)?.map(|v| v.extract()).transpose()?
+            } else {
+                None
+            };
+            let mut statement_override: Option<String> = if has_stmt_ov {
+                statement_overrides.get_item(&id_obj)?.map(|v| v.extract()).transpose()?
+            } else {
+                None
+            };
+            let consequences_html: Option<String> = if has_conseq {
+                consequences_by_id.get_item(&id_obj)?.map(|v| v.extract()).transpose()?
+            } else {
+                None
+            };
 
             let mut hypotheses = Vec::new();
             let mut conditions = Vec::new();
@@ -1120,53 +1152,81 @@ impl PyTheoremPages {
             if statement_override.is_none() {
                 match kind {
                     ThmKind::Implication => {
-                        let raw_conds: Vec<(Option<String>, String)> =
-                            t.getattr(intern!(py, "conditions"))?.extract()?;
-                        for (r, cid) in raw_conds {
-                            let role = parse_role(r.as_deref())?;
-                            let &cidx = cond_index.get(&cid).ok_or_else(|| {
-                                PyValueError::new_err(format!("unknown condition {cid}"))
-                            })?;
-                            conditions.push((role, cidx));
+                        let conds_obj = t.getattr(conditions_attr)?;
+                        if conds_obj.len().unwrap_or(0) > 0 {
+                            let raw_conds: Vec<(Option<String>, String)> = conds_obj.extract()?;
+                            for (r, cid) in raw_conds {
+                                let role = parse_role(r.as_deref())?;
+                                let &cidx = cond_index.get(&cid).ok_or_else(|| {
+                                    PyValueError::new_err(format!("unknown condition {cid}"))
+                                })?;
+                                conditions.push((role, cidx));
+                            }
                         }
-                        let raw_hyps: Vec<(String, bool)> =
-                            t.getattr(intern!(py, "hypotheses"))?.extract()?;
-                        for (pid, val) in raw_hyps {
-                            let &pidx = prop_index.get(&pid).ok_or_else(|| {
-                                PyValueError::new_err(format!("unknown property {pid}"))
-                            })?;
-                            hypotheses.push((pidx, val));
+                        let hyps_obj = t.getattr(hypotheses_attr)?;
+                        if let Ok(htup) = hyps_obj.cast::<PyTuple>() {
+                            hypotheses.reserve(htup.len());
+                            for h_item in htup.iter() {
+                                let pair = h_item.cast::<PyTuple>()?;
+                                let pid = pair.get_item(0)?;
+                                let pid_s = pid.cast::<PyString>()?.to_str()?;
+                                let val: bool = pair.get_item(1)?.extract()?;
+                                let &pidx = prop_index.get(pid_s).ok_or_else(|| {
+                                    PyValueError::new_err(format!("unknown property {pid_s}"))
+                                })?;
+                                hypotheses.push((pidx, val));
+                            }
+                        } else {
+                            let raw_hyps: Vec<(String, bool)> = hyps_obj.extract()?;
+                            for (pid, val) in raw_hyps {
+                                let &pidx = prop_index.get(&pid).ok_or_else(|| {
+                                    PyValueError::new_err(format!("unknown property {pid}"))
+                                })?;
+                                hypotheses.push((pidx, val));
+                            }
                         }
-                        let raw_concl: Option<(String, bool)> =
-                            t.getattr(intern!(py, "conclusion"))?.extract()?;
-                        if let Some((pid, val)) = raw_concl {
-                            let &pidx = prop_index.get(&pid).ok_or_else(|| {
-                                PyValueError::new_err(format!("unknown property {pid}"))
-                            })?;
-                            conclusion = Some((pidx, val));
+                        let concl_obj = t.getattr(conclusion_attr)?;
+                        if !concl_obj.is_none() {
+                            if let Ok(pair) = concl_obj.cast::<PyTuple>() {
+                                let pid_obj = pair.get_item(0)?;
+                                let pid_s = pid_obj.cast::<PyString>()?.to_str()?;
+                                let val: bool = pair.get_item(1)?.extract()?;
+                                let &pidx = prop_index.get(pid_s).ok_or_else(|| {
+                                    PyValueError::new_err(format!("unknown property {pid_s}"))
+                                })?;
+                                conclusion = Some((pidx, val));
+                            } else {
+                                let (pid, val): (String, bool) = concl_obj.extract()?;
+                                let &pidx = prop_index.get(&pid).ok_or_else(|| {
+                                    PyValueError::new_err(format!("unknown property {pid}"))
+                                })?;
+                                conclusion = Some((pidx, val));
+                            }
                         }
                     }
                     ThmKind::Transfer => {
-                        let raw_conds: Vec<(Option<String>, String)> =
-                            t.getattr(intern!(py, "conditions"))?.extract()?;
-                        for (r, cid) in raw_conds {
-                            let role = parse_role(r.as_deref())?;
-                            let &cidx = cond_index.get(&cid).ok_or_else(|| {
-                                PyValueError::new_err(format!("unknown condition {cid}"))
-                            })?;
-                            conditions.push((role, cidx));
+                        let conds_obj = t.getattr(conditions_attr)?;
+                        if conds_obj.len().unwrap_or(0) > 0 {
+                            let raw_conds: Vec<(Option<String>, String)> = conds_obj.extract()?;
+                            for (r, cid) in raw_conds {
+                                let role = parse_role(r.as_deref())?;
+                                let &cidx = cond_index.get(&cid).ok_or_else(|| {
+                                    PyValueError::new_err(format!("unknown condition {cid}"))
+                                })?;
+                                conditions.push((role, cidx));
+                            }
                         }
-                        rule = t.getattr(intern!(py, "rule"))?.extract()?;
+                        rule = t.getattr(rule_attr)?.extract()?;
                         if rule.is_some() {
-                            let rp: String =
-                                t.getattr(intern!(py, "rule_property"))?.extract()?;
-                            let &pidx = prop_index.get(&rp).ok_or_else(|| {
+                            let rp_obj = t.getattr(rule_property_attr)?;
+                            let rp = rp_obj.cast::<PyString>()?.to_str()?;
+                            let &pidx = prop_index.get(rp).ok_or_else(|| {
                                 PyValueError::new_err(format!("unknown property {rp}"))
                             })?;
                             rule_property = Some(pidx);
                         } else {
                             let raw_clauses: Vec<Vec<(Option<String>, String, bool)>> =
-                                t.getattr(intern!(py, "clauses"))?.extract()?;
+                                t.getattr(clauses_attr)?.extract()?;
                             for cl in raw_clauses {
                                 let mut out_cl = Vec::with_capacity(cl.len());
                                 for (r, pid, val) in cl {
@@ -1187,27 +1247,39 @@ impl PyTheoremPages {
                 }
             }
 
-            let impossible: Vec<ThmImpossible> = match impossible_by_id.get_item(&id)? {
-                Some(v) => {
-                    let raw: Vec<(String, Vec<String>)> = v.extract()?;
-                    raw.into_iter()
-                        .map(|(slice_link, entries)| ThmImpossible { slice_link, entries })
-                        .collect()
+            let impossible: Vec<ThmImpossible> = if has_imp {
+                match impossible_by_id.get_item(&id_obj)? {
+                    Some(v) => {
+                        let raw: Vec<(String, Vec<String>)> = v.extract()?;
+                        raw.into_iter()
+                            .map(|(slice_link, entries)| ThmImpossible { slice_link, entries })
+                            .collect()
+                    }
+                    None => Vec::new(),
                 }
-                None => Vec::new(),
+            } else {
+                Vec::new()
             };
-            let cited: Vec<ThmCitedGroup> = match cited_by_id.get_item(&id)? {
-                Some(v) => {
-                    let raw: Vec<(String, Vec<(String, String)>)> = v.extract()?;
-                    raw.into_iter()
-                        .map(|(heading, places)| ThmCitedGroup { heading, places })
-                        .collect()
+            let cited: Vec<ThmCitedGroup> = if has_cited {
+                match cited_by_id.get_item(&id_obj)? {
+                    Some(v) => {
+                        let raw: Vec<(String, Vec<(String, String)>)> = v.extract()?;
+                        raw.into_iter()
+                            .map(|(heading, places)| ThmCitedGroup { heading, places })
+                            .collect()
+                    }
+                    None => Vec::new(),
                 }
-                None => Vec::new(),
+            } else {
+                Vec::new()
             };
-            let references: Vec<String> = match references_by_id.get_item(&id)? {
-                Some(v) => v.extract()?,
-                None => Vec::new(),
+            let references: Vec<String> = if has_refs {
+                match references_by_id.get_item(&id_obj)? {
+                    Some(v) => v.extract()?,
+                    None => Vec::new(),
+                }
+            } else {
+                Vec::new()
             };
 
             let derived_thm_idx = cell_table.as_ref().and_then(|ct| ct.derived_theorem_idx(&id));
@@ -1408,7 +1480,34 @@ impl PySpacePages {
         let values_attr = intern!(py, "values");
         let results_attr = intern!(py, "results");
 
+        // Pre-extract value_lean_hrefs into a pure-Rust FxHashMap once so the inner loop
+        // does zero PyString allocations or Python dict lookups.
+        let mut vlh_map: rustc_hash::FxHashMap<String, String> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(value_lean_hrefs.len(), Default::default());
+        {
+            let mut pos: pyo3::ffi::Py_ssize_t = 0;
+            let mut kptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+            let mut vptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+            let dptr = value_lean_hrefs.as_ptr();
+            unsafe {
+                while pyo3::ffi::PyDict_Next(dptr, &mut pos, &mut kptr, &mut vptr) != 0 {
+                    let mut klen: pyo3::ffi::Py_ssize_t = 0;
+                    let ks = pyo3::ffi::PyUnicode_AsUTF8AndSize(kptr, &mut klen);
+                    let mut vlen: pyo3::ffi::Py_ssize_t = 0;
+                    let vs = pyo3::ffi::PyUnicode_AsUTF8AndSize(vptr, &mut vlen);
+                    if !ks.is_null() && !vs.is_null() {
+                        let kstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(ks as *const u8, klen as usize));
+                        let vstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(vs as *const u8, vlen as usize));
+                        vlh_map.insert(kstr.to_owned(), vstr.to_owned());
+                    }
+                }
+            }
+        }
+
         let mut key_buf = String::with_capacity(96);
+        let mut sp_val_map: rustc_hash::FxHashMap<u32, SpaceValueBody> = Default::default();
+        let mut sh_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+        let mut vr_map: rustc_hash::FxHashMap<u32, String> = Default::default();
 
         for (sp_obj, meta_obj) in spaces.try_iter()?.zip(space_meta.iter()) {
             let sp = sp_obj?;
@@ -1489,45 +1588,100 @@ impl PySpacePages {
             // Values + own proof sections
             let sp_values_obj = sp.getattr(values_attr)?;
             let sp_values_dict = sp_values_obj.cast::<PyDict>()?;
-            for (vk, _) in sp_values_dict.iter() {
-                let pid = vk.cast::<PyString>()?.to_str()?;
-                content_url.insert(
-                    format!("spaces/{id}/{pid}.md"),
-                    Some(format!("{page_path}#p-{pid}")),
-                );
-            }
 
             let special_hows_obj = meta.get_item(9)?;
-            let special_hows: Option<&Bound<'_, PyDict>> = if special_hows_obj.is_none() {
-                None
-            } else {
-                Some(special_hows_obj.cast::<PyDict>()?)
-            };
+            sh_map.clear();
+            if !special_hows_obj.is_none() {
+                let sh_dict = special_hows_obj.cast::<PyDict>()?;
+                let mut pos: pyo3::ffi::Py_ssize_t = 0;
+                let mut kptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+                let mut vptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+                unsafe {
+                    while pyo3::ffi::PyDict_Next(sh_dict.as_ptr(), &mut pos, &mut kptr, &mut vptr) != 0 {
+                        let mut klen: pyo3::ffi::Py_ssize_t = 0;
+                        let ks = pyo3::ffi::PyUnicode_AsUTF8AndSize(kptr, &mut klen);
+                        let mut vlen: pyo3::ffi::Py_ssize_t = 0;
+                        let vs = pyo3::ffi::PyUnicode_AsUTF8AndSize(vptr, &mut vlen);
+                        if !ks.is_null() && !vs.is_null() {
+                            let kstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(ks as *const u8, klen as usize));
+                            if let Some(pidx) = cell_table.property_idx(kstr) {
+                                let vstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(vs as *const u8, vlen as usize));
+                                sh_map.insert(pidx, vstr.to_owned());
+                            }
+                        }
+                    }
+                }
+            }
+
             let value_refs_obj = meta.get_item(10)?;
-            let value_refs: Option<&Bound<'_, PyDict>> = if value_refs_obj.is_none() {
-                None
-            } else {
-                Some(value_refs_obj.cast::<PyDict>()?)
-            };
+            vr_map.clear();
+            if !value_refs_obj.is_none() {
+                let vr_dict = value_refs_obj.cast::<PyDict>()?;
+                let mut pos: pyo3::ffi::Py_ssize_t = 0;
+                let mut kptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+                let mut vptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+                unsafe {
+                    while pyo3::ffi::PyDict_Next(vr_dict.as_ptr(), &mut pos, &mut kptr, &mut vptr) != 0 {
+                        let mut klen: pyo3::ffi::Py_ssize_t = 0;
+                        let ks = pyo3::ffi::PyUnicode_AsUTF8AndSize(kptr, &mut klen);
+                        let mut vlen: pyo3::ffi::Py_ssize_t = 0;
+                        let vs = pyo3::ffi::PyUnicode_AsUTF8AndSize(vptr, &mut vlen);
+                        if !ks.is_null() && !vs.is_null() {
+                            let kstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(ks as *const u8, klen as usize));
+                            if let Some(pidx) = cell_table.property_idx(kstr) {
+                                let vstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(vs as *const u8, vlen as usize));
+                                vr_map.insert(pidx, vstr.to_owned());
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Iterate sp.values ONCE (~10 entries per space instead of 312 lookups per space).
+            sp_val_map.clear();
+            if !sp_values_dict.is_empty() {
+                for (vk, v_obj) in sp_values_dict.iter() {
+                    let pid = vk.cast::<PyString>()?.to_str()?;
+                    content_url.insert(
+                        format!("spaces/{id}/{pid}.md"),
+                        Some(format!("{page_path}#p-{pid}")),
+                    );
+                    if let Some(pidx) = cell_table.property_idx(pid) {
+                        let v_path: String = v_obj.getattr(path_attr)?.str()?.extract()?;
+                        let (v_body_name, v_base_rel) = rel_paths(&v_path, "spaces");
+                        let v_body: String = v_obj.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                        let refs_html = vr_map.remove(&pidx).unwrap_or_default();
+                        sp_val_map.insert(
+                            pidx,
+                            SpaceValueBody {
+                                body: v_body,
+                                path: v_path,
+                                body_name: v_body_name,
+                                base_rel: v_base_rel,
+                                refs_html,
+                            },
+                        );
+                    }
+                }
+            }
 
             let mut own: Vec<SpaceOwnEntry> = Vec::new();
             let mut how_places: Vec<u32> = Vec::new();
+            let has_sh = !sh_map.is_empty();
+            let has_vals = !sp_val_map.is_empty();
             for (place, p) in ct_arc.sections(space_idx).enumerate() {
                 let cell = ct_arc.cell(space_idx, p);
-                let prop_id = cell_table.property_name(p);
-                let how = if let Some(sh) = special_hows {
-                    if let Some(html) = sh.get_item(prop_id)? {
-                        SpaceHow::Custom(html.extract()?)
+                let how = if has_sh {
+                    if let Some(html) = sh_map.remove(&p) {
+                        SpaceHow::Custom(html)
                     } else if cell.flags & cells::ASSERTED != 0 {
                         key_buf.clear();
                         key_buf.push_str(&id);
                         key_buf.push('/');
-                        key_buf.push_str(prop_id);
-                        let lean_href: Option<String> = value_lean_hrefs
-                            .get_item(&key_buf)?
-                            .map(|v| v.extract())
-                            .transpose()?;
-                        SpaceHow::Direct { lean_href }
+                        key_buf.push_str(cell_table.property_name(p));
+                        SpaceHow::Direct {
+                            lean_href: vlh_map.get(&key_buf).cloned(),
+                        }
                     } else {
                         SpaceHow::None
                     }
@@ -1535,37 +1689,15 @@ impl PySpacePages {
                     key_buf.clear();
                     key_buf.push_str(&id);
                     key_buf.push('/');
-                    key_buf.push_str(prop_id);
-                    let lean_href: Option<String> = value_lean_hrefs
-                        .get_item(&key_buf)?
-                        .map(|v| v.extract())
-                        .transpose()?;
-                    SpaceHow::Direct { lean_href }
+                    key_buf.push_str(cell_table.property_name(p));
+                    SpaceHow::Direct {
+                        lean_href: vlh_map.get(&key_buf).cloned(),
+                    }
                 } else {
                     SpaceHow::None
                 };
 
-                let value_body = if let Some(v_obj) = sp_values_dict.get_item(prop_id)? {
-                    let v_path: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                    let (v_body_name, v_base_rel) = rel_paths(&v_path, "spaces");
-                    let v_body: String = v_obj.getattr(body_attr)?.extract()?;
-                    let refs_html: String = match value_refs {
-                        Some(vr) => match vr.get_item(prop_id)? {
-                            Some(s) => s.extract()?,
-                            None => String::new(),
-                        },
-                        None => String::new(),
-                    };
-                    Some(SpaceValueBody {
-                        body: v_body,
-                        path: v_path,
-                        body_name: v_body_name,
-                        base_rel: v_base_rel,
-                        refs_html,
-                    })
-                } else {
-                    None
-                };
+                let value_body = if has_vals { sp_val_map.remove(&p) } else { None };
 
                 if !matches!(how, SpaceHow::None) {
                     how_places.push(place as u32);

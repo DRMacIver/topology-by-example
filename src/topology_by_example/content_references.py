@@ -49,13 +49,33 @@ def load_bibliography(path: Path = SOURCES_DIR / "index.yaml") -> dict[str, dict
     return {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
 
 
+_REF_CTX_CACHE: dict[tuple[str, str], tuple[tuple[int, int, int, int], ReferenceContext]] = {}
+
+
 def load_reference_context() -> ReferenceContext:
     """The real bibliography and the second edition's property index."""
-    from .sources import load_source
+    import os
+    from .sources import PROPERTIES_FILE, Source, _load_entries, _parse_property
 
-    book = load_source(SOURCES_DIR / BOOK_2E)
-    pages = {p.id: p.defined.page for p in book.properties if p.defined is not None}
-    return ReferenceContext(load_bibliography(), pages)
+    bib_path = SOURCES_DIR / "index.yaml"
+    props_path = SOURCES_DIR / BOOK_2E / PROPERTIES_FILE
+    cache_key = (str(bib_path), str(props_path))
+    try:
+        st_b = os.stat(bib_path)
+        st_p = os.stat(props_path)
+        stamp = (st_b.st_mtime_ns, st_b.st_size, st_p.st_mtime_ns, st_p.st_size)
+        hit = _REF_CTX_CACHE.get(cache_key)
+        if hit is not None and hit[0] == stamp:
+            return hit[1]
+    except OSError:
+        stamp = None
+    dummy = Source(id=BOOK_2E, path=SOURCES_DIR / BOOK_2E)
+    props = _load_entries(props_path, _parse_property, dummy)
+    pages = {p.id: p.defined.page for p in props if p.defined is not None}
+    ctx = ReferenceContext(load_bibliography(bib_path), pages)
+    if stamp is not None:
+        _REF_CTX_CACHE[cache_key] = (stamp, ctx)
+    return ctx
 
 
 @dataclass(frozen=True)

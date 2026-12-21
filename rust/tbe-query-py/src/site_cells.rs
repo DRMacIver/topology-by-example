@@ -307,6 +307,10 @@ impl PyCellTable {
         &self.properties[p as usize]
     }
 
+    pub(crate) fn property_idx(&self, prop: &str) -> Option<u32> {
+        self.property_index.get(prop).copied()
+    }
+
     pub(crate) fn warm_spaces_root(
         &self,
         py: Python<'_>,

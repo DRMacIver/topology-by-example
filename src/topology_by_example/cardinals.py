@@ -684,12 +684,17 @@ _TRAIL_SUCC_LE = Trail(results=("Order.succ_le_iff",))
 _TRAIL_LT_SUCC = Trail(results=("Order.lt_succ_iff",))
 
 
+_SYM_BIT = {k: 1 << i for i, k in enumerate(SYMBOLS)}
+
+
 class Order:
     """Incremental transitive closure. A strict path beats any weak path."""
     def __init__(self):
         self.paths = {(k, k): (False, Trail()) for k in SYMBOLS}
         self.before = {k: [k] for k in SYMBOLS}
         self.after = {k: [k] for k in SYMBOLS}
+        self._reach = {k: 1 << i for i, k in enumerate(SYMBOLS)}
+        self._strict = {k: 0 for k in SYMBOLS}
         self._strict_count = 0
 
     def copy(self) -> Order:
@@ -697,69 +702,115 @@ class Order:
         new.paths = dict(self.paths)
         new.before = {k: list(v) for k, v in self.before.items()}
         new.after = {k: list(v) for k, v in self.after.items()}
+        new._reach = dict(self._reach)
+        new._strict = dict(self._strict)
         new._strict_count = self._strict_count
         return new
 
+    def _init_bits(self) -> None:
+        bit = _SYM_BIT
+        reach = {k: 0 for k in SYMBOLS}
+        strict_m = {k: 0 for k in SYMBOLS}
+        for (a, b), (s, _) in self.paths.items():
+            bm = bit[b]
+            reach[a] |= bm
+            if s:
+                strict_m[a] |= bm
+        self._reach = reach
+        self._strict = strict_m
+
     def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
-        paths = self.paths
-        old = paths.get((a, b))
-        if old is not None and old[0] >= strict:
+        reach = self._reach
+        if reach is None:
+            self._init_bits()
+            reach = self._reach
+        strict_m = self._strict
+        bit = _SYM_BIT
+        b_bit = bit[b]
+        if (strict_m[a] if strict else reach[a]) & b_bit:
             return
-        rev = paths.get((b, a))
-        if rev is not None and (strict or rev[0]):
-            raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {rev}")
-        # (the hot loop of the cardinal tables: the lists are read as they grow)
+        a_bit = bit[a]
+        if reach[b] & a_bit:
+            if strict or (strict_m[b] & a_bit):
+                rev = self.paths[b, a]
+                raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {rev}")
+        paths = self.paths
         before = self.before
-        get = paths.get
-        after_b_items = [(y, *paths[b, y]) for y in self.after[b]]
+        after = self.after
+        after_b_mask = reach[b]
+        after_b_strict = strict_m[b]
+        after_b_items = [(y, bit[y], *paths[b, y]) for y in after[b]]
         added_strict = 0
         for x in tuple(before[a]):
-            sx, px = paths[x, a]
-            after_x = self.after[x]
-            base = strict or sx
-            px_proof = None
+            rx = reach[x]
+            stx = strict_m[x]
+            base = strict or bool(stx & a_bit)
             if base:
-                for y, _sy, py in after_b_items:
-                    old = get((x, y))
-                    if old is None:
+                need = after_b_mask & ~stx
+                if not need:
+                    continue
+                px_proof = paths[x, a][1] + proof
+                after_x = after[x]
+                for y, y_bit, _sy, py in after_b_items:
+                    if not (need & y_bit):
+                        continue
+                    if not (rx & y_bit):
                         before[y].append(x)
                         after_x.append(y)
-                        added_strict += 1
-                    elif old[0]:
-                        continue
-                    else:
-                        added_strict += 1
-                    if px_proof is None:
-                        px_proof = px + proof
-                    paths[x, y] = True, px_proof + py
+                        rx |= y_bit
+                    stx |= y_bit
+                    added_strict += 1
+                    paths[x, y] = (True, px_proof + py)
+                reach[x] = rx
+                strict_m[x] = stx
             else:
-                for y, sy, py in after_b_items:
-                    old = get((x, y))
-                    if old is None:
+                need = (after_b_mask & ~rx) | (after_b_strict & ~stx)
+                if not need:
+                    continue
+                px_proof = paths[x, a][1] + proof
+                after_x = after[x]
+                for y, y_bit, sy, py in after_b_items:
+                    if not (need & y_bit):
+                        continue
+                    if not (rx & y_bit):
                         before[y].append(x)
                         after_x.append(y)
-                        if sy:
-                            added_strict += 1
-                    elif old[0] >= sy:
-                        continue
-                    else:
+                        rx |= y_bit
+                    if sy:
+                        stx |= y_bit
                         added_strict += 1
-                    if px_proof is None:
-                        px_proof = px + proof
-                    paths[x, y] = sy, px_proof + py
+                    paths[x, y] = (sy, px_proof + py)
+                reach[x] = rx
+                strict_m[x] = stx
         if added_strict:
             self._strict_count += added_strict
 
-    def compare(self, a: str, b: str) -> str:
-        paths = self.paths
-        ab = paths.get((a, b))
-        ba = paths.get((b, a))
-        if ab is not None:
+    def compare(self, a: str, b: str, _bit=_SYM_BIT) -> str:
+        reach = self._reach
+        if reach is None:
+            paths = self.paths
+            ab = paths.get((a, b))
+            ba = paths.get((b, a))
+            if ab is not None:
+                if ba is not None:
+                    return "="
+                return "<" if ab[0] else "≤"
             if ba is not None:
+                return ">" if ba[0] else "≥"
+            return "?"
+        bm = _bit.get(b)
+        if bm is None:
+            return "?"
+        ra = reach.get(a)
+        if ra is None:
+            return "?"
+        am = _bit[a]
+        if ra & bm:
+            if reach[b] & am:
                 return "="
-            return "<" if ab[0] else "≤"
-        if ba is not None:
-            return ">" if ba[0] else "≥"
+            return "<" if (self._strict[a] & bm) else "≤"
+        if reach[b] & am:
+            return ">" if (self._strict[b] & am) else "≥"
         return "?"
 
     def value(self, key: str) -> Value:
@@ -1039,11 +1090,16 @@ class NativeOrder(Order):
         if name not in ("paths", "before", "after"):
             raise AttributeError(name)
         closure = self._closure
-        names, pairs, n = _NAMES, _PAIRS, _N
-        trails = [Trail(*closure.trail(t)) for t in range(closure.n_trails)]
-        self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
-        self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
-        self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
+        if hasattr(closure, "materialize"):
+            self.paths, self.before, self.after = closure.materialize(Trail, _NAMES, _PAIRS)
+        else:
+            names, pairs, n = _NAMES, _PAIRS, _N
+            trails = [Trail(*closure.trail(t)) for t in range(closure.n_trails)]
+            self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
+            self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
+            self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
+        self._reach = None
+        self._strict = None
         self._live = True
         return self.__dict__[name]
 
@@ -1065,6 +1121,8 @@ class NativeOrder(Order):
 def _plain_order(paths: dict, before: dict, after: dict) -> Order:
     new = Order.__new__(Order)
     new.paths, new.before, new.after = paths, before, after
+    new._reach = None
+    new._strict = None
     return new
 
 

@@ -185,7 +185,23 @@ struct HowEntry {
 /// What the builder has supplied so far.
 #[derive(Default)]
 pub struct Supplied {
-    slots: FxHashMap<Slot, SlotEntry>,
+    slots: FxHashMap<Slot, u32>,
+    slot_entries: Vec<SlotEntry>,
+    /// Flat O(1) lookup tables (1-based index into `slot_entries`, 0 = absent) for high-frequency
+    /// slots at root 0 (and root-independent slots), avoiding millions of FxHashMap lookups.
+    flat_prop_name: Vec<u32>,
+    flat_pred_this: Vec<u32>,
+    flat_pred_bare: Vec<u32>,
+    flat_pred_it: Vec<u32>,
+    flat_space_name: Vec<u32>,
+    flat_space_filter: Vec<u32>,
+    flat_prop_link_r0: Vec<u32>,
+    flat_pred_it_linked_r0: Vec<u32>,
+    flat_pred_initial_r0: Vec<u32>,
+    flat_space_link_r0: Vec<u32>,
+    flat_space_proofs_r0: Vec<u32>,
+    flat_arg_link_r0: Vec<u32>,
+    prop_plain_attr: Vec<bool>,
     /// how values are known: the text inside a sentence, and with a capital
     hows: Vec<HowEntry>,
     /// for each cell, the number of how it is known, plus one (0: not asked yet)
@@ -204,6 +220,67 @@ impl Supplied {
     /// How many texts of how values are known, and how many slots, are held.
     pub fn counts(&self) -> (usize, usize) {
         (self.hows.len(), self.slots.len())
+    }
+
+    #[inline]
+    fn flat_index(&self, slot: Slot) -> Option<u32> {
+        let kind = slot.kind();
+        let a = slot.a() as usize;
+        let idx = match kind {
+            PROP_NAME => self.flat_prop_name.get(a).copied(),
+            PRED_THIS => self.flat_pred_this.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            PRED_BARE => self.flat_pred_bare.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            PRED_IT => self.flat_pred_it.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            SPACE_NAME => self.flat_space_name.get(a).copied(),
+            SPACE_FILTER => self.flat_space_filter.get(a).copied(),
+            PROP_LINK if slot.root() == 0 => self.flat_prop_link_r0.get(a).copied(),
+            PRED_IT_LINKED if slot.root() == 0 => self.flat_pred_it_linked_r0.get(a).copied(),
+            PRED_INITIAL if slot.root() == 0 => self.flat_pred_initial_r0.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            SPACE_LINK if slot.root() == 0 => self.flat_space_link_r0.get(a).copied(),
+            SPACE_PROOFS if slot.root() == 0 => self.flat_space_proofs_r0.get(a).copied(),
+            ARG_LINK if slot.root() == 0 => self.flat_arg_link_r0.get(a).copied(),
+            _ => None,
+        };
+        idx
+    }
+
+    #[inline]
+    fn get_slot(&self, slot: Slot) -> Option<&SlotEntry> {
+        if let Some(i) = self.flat_index(slot) {
+            return if i > 0 { Some(&self.slot_entries[i as usize - 1]) } else { None };
+        }
+        self.slots.get(&slot).map(|&i| &self.slot_entries[i as usize - 1])
+    }
+
+    #[inline]
+    fn has_slot(&self, slot: Slot) -> bool {
+        if let Some(i) = self.flat_index(slot) {
+            return i > 0;
+        }
+        self.slots.contains_key(&slot)
+    }
+
+    fn set_flat(&mut self, slot: Slot, id1: u32) {
+        let kind = slot.kind();
+        let a = slot.a() as usize;
+        let slot_mut = match kind {
+            PROP_NAME => self.flat_prop_name.get_mut(a),
+            PRED_THIS => self.flat_pred_this.get_mut((a << 1) | (slot.b() as usize & 1)),
+            PRED_BARE => self.flat_pred_bare.get_mut((a << 1) | (slot.b() as usize & 1)),
+            PRED_IT => self.flat_pred_it.get_mut((a << 1) | (slot.b() as usize & 1)),
+            SPACE_NAME => self.flat_space_name.get_mut(a),
+            SPACE_FILTER => self.flat_space_filter.get_mut(a),
+            PROP_LINK if slot.root() == 0 => self.flat_prop_link_r0.get_mut(a),
+            PRED_IT_LINKED if slot.root() == 0 => self.flat_pred_it_linked_r0.get_mut(a),
+            PRED_INITIAL if slot.root() == 0 => self.flat_pred_initial_r0.get_mut((a << 1) | (slot.b() as usize & 1)),
+            SPACE_LINK if slot.root() == 0 => self.flat_space_link_r0.get_mut(a),
+            SPACE_PROOFS if slot.root() == 0 => self.flat_space_proofs_r0.get_mut(a),
+            ARG_LINK if slot.root() == 0 => self.flat_arg_link_r0.get_mut(a),
+            _ => None,
+        };
+        if let Some(cell) = slot_mut {
+            *cell = id1;
+        }
     }
 }
 
@@ -291,7 +368,7 @@ impl<W: Write> Sink for Writer<'_, W> {
         }
     }
     fn slot(&mut self, slot: Slot) {
-        if let Some(entry) = self.supplied.slots.get(&slot) {
+        if let Some(entry) = self.supplied.get_slot(slot) {
             self.wrote_math |= entry.has_math;
             self.text(&entry.html);
         }
@@ -315,7 +392,7 @@ struct Needs<'a> {
 impl Sink for Needs<'_> {
     fn text(&mut self, _: &str) {}
     fn slot(&mut self, slot: Slot) {
-        if !self.supplied.slots.contains_key(&slot) && self.seen.insert(Missing::Slot(slot)) {
+        if !self.supplied.has_slot(slot) && self.seen.insert(Missing::Slot(slot)) {
             self.missing.push(Missing::Slot(slot));
         }
     }
@@ -373,6 +450,21 @@ impl Table {
             .collect();
         supplied.any_math = any_math;
         supplied.cell_how = cell_how.into_iter().map(|n| if n == NONE { 0 } else { n + 1 }).collect();
+        let np = self.properties.len();
+        let ns = self.spaces.len();
+        supplied.flat_prop_name = vec![0; np];
+        supplied.flat_pred_this = vec![0; np * 2];
+        supplied.flat_pred_bare = vec![0; np * 2];
+        supplied.flat_pred_it = vec![0; np * 2];
+        supplied.flat_space_name = vec![0; ns];
+        supplied.flat_space_filter = vec![0; ns];
+        supplied.flat_prop_link_r0 = vec![0; np];
+        supplied.flat_pred_it_linked_r0 = vec![0; np];
+        supplied.flat_pred_initial_r0 = vec![0; np * 2];
+        supplied.flat_space_link_r0 = vec![0; ns];
+        supplied.flat_space_proofs_r0 = vec![0; ns];
+        supplied.flat_arg_link_r0 = vec![0; ns];
+        supplied.prop_plain_attr = self.properties.iter().map(|p| is_plain_attr(p)).collect();
         supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
         supplied.fixed_draft_links = vouch_links(&self.fixed.draft);
         supplied.fixed_witness_links = vouch_links(&self.fixed.witness_only);
@@ -472,15 +564,20 @@ impl Table {
                 ls.iter()
                     .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
             });
-            supplied.slots.insert(
-                slot,
-                SlotEntry {
-                    html: s.into(),
-                    links: v,
-                    has_math: sm,
-                    all_dedup,
-                },
-            );
+            let entry = SlotEntry {
+                html: s.into(),
+                links: v,
+                has_math: sm,
+                all_dedup,
+            };
+            if let Some(&existing) = supplied.slots.get(&slot) {
+                supplied.slot_entries[existing as usize - 1] = entry;
+            } else {
+                let id1 = (supplied.slot_entries.len() + 1) as u32;
+                supplied.slot_entries.push(entry);
+                supplied.slots.insert(slot, id1);
+                supplied.set_flat(slot, id1);
+            }
         }
         let mut assigned: Vec<u32> = Vec::with_capacity(reasons.len());
         for (cell, reason) in reasons {
@@ -1146,7 +1243,7 @@ impl<'a> Noter<'a> {
 
     fn slot(&mut self, slot: Slot) {
         let base = self.off();
-        if let Some(entry) = self.supplied.slots.get(&slot) {
+        if let Some(entry) = self.supplied.get_slot(slot) {
             self.wrote_math |= entry.has_math;
             self.out.push_str(&entry.html);
             if let Some(d) = self.dedup.as_deref_mut() {
@@ -1175,7 +1272,7 @@ impl<'a> Noter<'a> {
     }
 
     fn attr_slot(&mut self, slot: Slot) -> Option<&'a str> {
-        if let Some(entry) = self.supplied.slots.get(&slot) {
+        if let Some(entry) = self.supplied.get_slot(slot) {
             self.wrote_math |= entry.has_math;
             self.out.push_str(&entry.html);
             if entry.links.is_none() {
@@ -1548,13 +1645,21 @@ impl<'a> Noter<'a> {
     fn derived_items(&mut self, theorem: u32, root: u8) {
         let items = &self.table.derived[theorem as usize];
         self.out.reserve(items.len() * 140);
+        let prop_plain = &self.supplied.prop_plain_attr;
+        let n_cells_words = self.table.cells.len().div_ceil(64);
+        let table_ptr = self.table_ptr;
+        if let Some(d) = self.dedup.as_deref_mut() {
+            d.derived_cells
+                .entry((table_ptr, root))
+                .or_insert_with(|| vec![0u64; n_cells_words]);
+        }
         for &index in items {
             let (space, p) = self.table.cell_of(index);
             let cell = &self.table.cells[index as usize];
             let pid = &self.table.properties[p as usize];
             self.out.push_str("    ");
             self.begin_item();
-            if !is_plain_attr(pid) {
+            if !prop_plain.get(p as usize).copied().unwrap_or_else(|| is_plain_attr(pid)) {
                 self.item_ok = false;
             }
             self.out.push_str("<li>");
@@ -1569,10 +1674,7 @@ impl<'a> Noter<'a> {
                 let mut skip = false;
                 if let Some(d) = self.dedup.as_deref_mut() {
                     if !pref.is_empty() && !pref.starts_with('#') && !pref.starts_with('?') {
-                        let bits = d
-                            .derived_cells
-                            .entry((self.table_ptr, root))
-                            .or_insert_with(|| vec![0u64; self.table.cells.len().div_ceil(64)]);
+                        let bits = d.derived_cells.get_mut(&(table_ptr, root)).unwrap();
                         let word = (index as usize) >> 6;
                         let mask = 1u64 << (index & 63);
                         if bits[word] & mask != 0 {

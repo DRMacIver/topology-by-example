@@ -487,8 +487,13 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
         t_conds = site._step_theorem_conditions(cell)
         if not t_conds:
             return ""
-        thm_cache = None
-        thm_key = None
+        thm_cache = sd.get("_view_cond_thm")
+        if thm_cache is None:
+            thm_cache = sd["_view_cond_thm"] = {}
+        thm_key = (sid, d.theorem, root)
+        hit = thm_cache.get(thm_key)
+        if hit is not None:
+            return hit
     sp = full.spaces[sid]
     drafts = bool(site.drafts)
     out = []

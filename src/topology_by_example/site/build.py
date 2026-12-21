@@ -2257,13 +2257,26 @@ class Site:
                                 continue
                             if place is None:
                                 place = make()
-                            seen = listed.get(key)
-                            if seen is None:
-                                listed[key] = {place}
+                            lst = citations.get(key)
+                            if lst is None:
                                 citations[key] = [place]
-                            elif place not in seen:
-                                seen.add(place)
-                                citations[key].append(place)
+                            elif lst[-1] == place:
+                                continue
+                            else:
+                                seen = listed.get(key)
+                                if seen is None:
+                                    if len(lst) < 4:
+                                        if place in lst:
+                                            continue
+                                        lst.append(place)
+                                    else:
+                                        seen = listed[key] = set(lst)
+                                        if place not in seen:
+                                            seen.add(place)
+                                            lst.append(place)
+                                elif place not in seen:
+                                    seen.add(place)
+                                    lst.append(place)
                         continue
                     place = None
                     for rel in fallback_links(text, path):
@@ -2278,13 +2291,26 @@ class Site:
                             continue
                         if place is None:
                             place = make()
-                        seen = listed.get(key)
-                        if seen is None:
-                            listed[key] = {place}
+                        lst = citations.get(key)
+                        if lst is None:
                             citations[key] = [place]
-                        elif place not in seen:
-                            seen.add(place)
-                            citations[key].append(place)
+                        elif lst[-1] == place:
+                            continue
+                        else:
+                            seen = listed.get(key)
+                            if seen is None:
+                                if len(lst) < 4:
+                                    if place in lst:
+                                        continue
+                                    lst.append(place)
+                                else:
+                                    seen = listed[key] = set(lst)
+                                    if place not in seen:
+                                        seen.add(place)
+                                        lst.append(place)
+                            elif place not in seen:
+                                seen.add(place)
+                                lst.append(place)
                 return
         content_links = self._body_links()
         for make, text, path, own in self._citing_places():
@@ -3241,7 +3267,7 @@ class Site:
         d = cell.derivation
         t = self.full.theorems[d.theorem]
         sp = self.full.spaces.get(cell.space)
-        if t.kind != "transfer" or t.forward_lean is None or sp is None or sp.operator != t.operator:
+        if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
             return t.conditions
         roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
         step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}

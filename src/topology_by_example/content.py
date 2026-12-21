@@ -3686,25 +3686,30 @@ def _asserted_facts(sp: Space, axioms: Iterable[str] = (), c: Content | None = N
     return out
 
 
+_ROLE_GROUND_KEYS = {"_r": ("_imp_ground_r", "_imp_clause_r"), "_a0": ("_imp_ground_a0", "_imp_clause_a0"), "_a1": ("_imp_ground_a1", "_imp_clause_a1")}
+
+
 def _implication_ground_with_est(theorems: Iterable[Theorem], subject: str,
                                  established: Mapping[str, str] | None) -> list[GroundClause]:
     out = []
     append = out.append
     ranks = STATUS_RANK
     est_get = None if established is None else established.get
+    rkeys = _ROLE_GROUND_KEYS.get(subject)
     for t in theorems:
         conds = t.conditions
         if not conds:
-            if subject == "_r":
+            if rkeys is not None:
+                gk, ck = rkeys
                 td = t.__dict__
-                g = td.get("_imp_ground_r")
+                g = td.get(gk)
                 if g is None:
                     st = t.status
                     status = st if st in ranks else weakest([st, weakest([])])
-                    lits = td.get("_imp_clause_r")
+                    lits = td.get(ck)
                     if lits is None:
-                        lits = td["_imp_clause_r"] = tuple(("_r", p, v) for p, v in t.implication_clause())
-                    g = td["_imp_ground_r"] = (t.id, status, lits)
+                        lits = td[ck] = tuple((subject, p, v) for p, v in t.implication_clause())
+                    g = td[gk] = (t.id, status, lits)
                 append(g)
                 continue
             st = t.status
@@ -3725,10 +3730,12 @@ def _implication_ground_with_est(theorems: Iterable[Theorem], subject: str,
                           else weakest([t.status, weakest(statuses)]))
             if len(statuses) != len(conds):
                 continue
-        if subject == "_r":
-            lits = t.__dict__.get("_imp_clause_r")
+        if rkeys is not None:
+            ck = rkeys[1]
+            td = t.__dict__
+            lits = td.get(ck)
             if lits is None:
-                lits = t.__dict__["_imp_clause_r"] = tuple(("_r", p, v) for p, v in t.implication_clause())
+                lits = td[ck] = tuple((subject, p, v) for p, v in t.implication_clause())
         else:
             lits = tuple((subject, p, v) for p, v in t.implication_clause())
         append((t.id, status, lits))
@@ -4264,8 +4271,25 @@ def _char_dep_matches(c: Content, snap: tuple) -> bool:
     return True
 
 
+_SAME_MISSING = object()
+
+
 def _dict_same_entries(a: Mapping, b: Mapping) -> bool:
-    return a is b or (len(a) == len(b) and a == b)
+    if a is b:
+        return True
+    if len(a) != len(b):
+        return False
+    if type(a) is dict and type(b) is dict:
+        b_get = b.get
+        missing = _SAME_MISSING
+        for k, v in a.items():
+            bv = b_get(k, missing)
+            if bv is v:
+                continue
+            if bv is missing or bv != v:
+                return False
+        return True
+    return a == b
 
 
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:

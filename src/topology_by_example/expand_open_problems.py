@@ -411,6 +411,31 @@ def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
     return out
 
 
+_SPLIT_AND_RE = re.compile(r"[()\[\]{}∧]")
+_SPLIT_ARR_RE = re.compile(r"[()\[\]{}→]")
+
+
+def _split_top_level(text: str, sep: str, pat: re.Pattern[str]) -> list[str]:
+    if "(" not in text and "[" not in text and "{" not in text:
+        return [p.strip() for p in text.split(sep)] if text else []
+    parts: list[str] = []
+    depth = 0
+    start = 0
+    for m in pat.finditer(text):
+        ch = m.group(0)
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth > 0:
+                depth -= 1
+        elif depth == 0:
+            parts.append(text[start:m.start()].strip())
+            start = m.end()
+    if start < len(text):
+        parts.append(text[start:].strip())
+    return parts
+
+
 def _extract_query_from_lean_body(
     expressions: Mapping[str, str],
     body: str,
@@ -478,23 +503,7 @@ def _extract_query_from_lean_body(
 
     if is_exists:
         # Split on top-level `∧` (ignoring `∧` inside parentheses, e.g. expanded ccc).
-        parts = []
-        depth = 0
-        buf: list[str] = []
-        for ch in inner:
-            if ch in "([{":
-                depth += 1
-                buf.append(ch)
-            elif ch in ")]}":
-                depth = max(0, depth - 1)
-                buf.append(ch)
-            elif ch == "∧" and depth == 0:
-                parts.append("".join(buf).strip())
-                buf = []
-            else:
-                buf.append(ch)
-        if buf:
-            parts.append("".join(buf).strip())
+        parts = _split_top_level(inner, "∧", _SPLIT_AND_RE)
         lits: list[tuple[str, bool]] = []
         for part in parts:
             m = _match_atom(part)
@@ -505,26 +514,7 @@ def _extract_query_from_lean_body(
 
     # ∀ X, H1 → H2 → ... → C  maps to counterexample query H1 ∧ H2 ∧ ... ∧ ¬C
     # Ignore arrows inside parentheses
-    parts = []
-    depth = 0
-    buf: list[str] = []
-    idx = 0
-    while idx < len(inner):
-        ch = inner[idx]
-        if ch in "([{":
-            depth += 1
-            buf.append(ch)
-        elif ch in ")]}":
-            depth = max(0, depth - 1)
-            buf.append(ch)
-        elif ch == "→" and depth == 0:
-            parts.append("".join(buf).strip())
-            buf = []
-        else:
-            buf.append(ch)
-        idx += 1
-    if buf:
-        parts.append("".join(buf).strip())
+    parts = _split_top_level(inner, "→", _SPLIT_ARR_RE)
     if len(parts) < 2:
         return None
 
