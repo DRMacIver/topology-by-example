@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4681
+resolution: equivalent
+equivalent_to: TBE-OP-4439
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CurveQuestionEquivalences.grace"
+points: 20
+notes: >-
+  The same curves, surjection and monotone approximations work in both formulations by symmetry of distance.

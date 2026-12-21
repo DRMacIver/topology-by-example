@@ -1,12 +1,27 @@
 problem_id: TBE-OP-7587
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7587"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7587"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 30
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7006
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TallCovering.equivalent
+    points: 30
+    notes: >-
+      The Kolmogorov quotient preserves local compactness, perfect normality,
+      metacompactness and paracompactness. Compact neighbourhoods in it are
+      hereditarily Lindelöf, so Tall's locally ccc theorem gives paracompactness
+      from metacompactness. Nonexistence remains open under TBE-OP-7006.

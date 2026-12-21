@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6557
+resolution: equivalent
+equivalent_to: TBE-OP-6548
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PolishTree.op6557"
+points: 60
+notes: >-
+  A closed subspace away from the dispersion point retains weak infinite
+  dimension and fails countable dimension. Accumulate the sheets of a
+  marked tree on this subspace, adjoin infinity and take a self-wedge for
+  a nonrigid witness with the fixed-point property. Conversely a wedge
+  with the oscillating fan gives a fixed-point-free map.

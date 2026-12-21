@@ -1,0 +1,10 @@
+problem_id: TBE-OP-6281
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PeriodicBooleanGraph.op6281"
+notes: "Take a graph over a periodic Boolean group with values in a connected Boolean plane. Every clopen set descends to the original group, preserving periodicity while preventing a clopen basis. Map the large core onto the plane and keep the complementary summand in the kernel to realize every countable coordinate pattern in every fibre. Projection onto the nonseparable group ensures countable dense homogeneity holds vacuously."
+points: 120

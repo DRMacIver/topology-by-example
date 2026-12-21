@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10104
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideFibers.lindelof
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  The CH example for TBE-OP-8976 is Lindelöf, giving the positive consistency direction. The ZFC question remains open.

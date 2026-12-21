@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1629
+resolution: equivalent
+equivalent_to: TBE-OP-1227
+negated: true
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ContractibleCylinderDimension.lyskoManka"
+points: 60
+notes: >-
+  A lower-dimensional counterexample yields one in exact dimension two by taking a cylinder and extending the homeomorphism trivially. An open refinement of product covers has multiplicity at most three by excluding oppositely ordered pairs.

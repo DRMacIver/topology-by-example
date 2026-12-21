@@ -1,17 +1,30 @@
 problem_id: TBE-OP-0731
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.EscapePowers.op0731
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Under CH use the Boolean cube construction in Solutions.Escape for the example of
-  Vaughan (1976). The full product fails countable compactness by the diagonal sequence.
-  Take the Σ-product of the factors. Each sequence is supported in countably many
-  coordinates, hence has a convergent subsequence. A power indexed by the families of
-  subsets of ℕ maps continuously onto the full product by evaluation.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.EscapePowers.op0731
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Under CH use the Boolean cube construction in Solutions.Escape for the example of
+      Vaughan (1976). The full product fails countable compactness by the diagonal sequence.
+      Take the Σ-product of the factors. Each sequence is supported in countably many
+      coordinates, hence has a convergent subsequence. A power indexed by the families of
+      subsets of ℕ maps continuously onto the full product by evaluation.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0011
+    negated: true
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CountablyCompactPowerTransfer.scarboroughStone"
+    points: 90
+    notes: >-
+      From a sequence without a cluster point retain one obstructing coordinate per free ultrafilter. The smaller product remains bad and is a continuous image of the indicated power of the countable-support product, using the support and transfer lemmas of EscapePowers.

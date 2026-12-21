@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4070
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinRows.exists_large
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a nonseparable set of rows in the Cantor cube on the first
+  uncountable ordinal meets each closed nowhere dense set in countably
+  many points. Adjoining a countable dense subset of the cube ensures
+  every closed subspace is separable. Under diamond take the topological
+  sum with the large hereditarily separable compactum from TBE-OP-4844.
+  The ZFC existence question remains open.
