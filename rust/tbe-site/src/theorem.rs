@@ -904,10 +904,19 @@ impl TheoremSite {
                 &root_owned
             }
         };
-        let est_cap = 4096
-            + t.body.len() * 2
-            + if t.derived_thm_idx.is_some() { 32768 } else { 0 }
-            + if t.example_thm_idx.is_some() { 16384 } else { 0 };
+        let derived_est = match (t.derived_thm_idx, &self.cell_table) {
+            (Some(idx), Some(ct)) => ct.derived.get(idx as usize).map_or(0, |v| v.len() * 220),
+            _ => 0,
+        };
+        let example_est = match (t.example_thm_idx, &self.example_table) {
+            (Some(idx), Some(et)) => et
+                .studies
+                .iter()
+                .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len() * 140))
+                .sum(),
+            _ => 0,
+        };
+        let est_cap = 4096 + t.body.len() * 2 + derived_est + example_est;
         let (mut out, body_start) = take_body_buffer(est_cap, nav, &self.site_title);
         let mut regions: Vec<Region> = Vec::new();
 
