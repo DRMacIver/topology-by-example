@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11529
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AffineLineTests.Refined.op11529
+points: 10
+notes: >-
+  The real plane with cocountable tests on lines is connected and doubly
+  transitive. Its homeomorphisms preserve lines, so local motions fail.
+  Countable dense homogeneity holds vacuously because every countable
+  subset is closed.
