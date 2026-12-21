@@ -545,22 +545,27 @@ def test_aspherical_faces_over_the_twenty_h_space_cubes(real_content, size, file
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("size", [29, 30])
-def test_aspherical_stage_cubes(real_content, size):
+@pytest.mark.parametrize(("family", "size"), [
+    ("stage", 29), ("stage", 30), ("induced", 30), ("induced", 31),
+])
+def test_aspherical_stage_cubes(real_content, family, size):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    sample = json.loads((directory / f"stage{size}.json").read_text())
+    sample = json.loads((directory / f"{family}{size}.json").read_text())
     diagonals = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
     if size == 29:
         diagonals = diagonals[-2:]
+    elif "contains-beta-nat" in sample["changes"]:
+        diagonals = ("contains-beta-nat",)
+    orders = ("quasi-sober", "well-filtered")
+    extents = ("countable-extent", "limit-point-compact")
     variants = []
-    for alpha, order, extent in product(
-            diagonals, ("quasi-sober", "well-filtered"), ("countable-extent", "limit-point-compact")):
+    for alpha, order, extent in product(diagonals, orders, extents):
         changes = sample["changes"].copy()
-        changes[alpha] = changes.pop("alpha-4" if size == 29 else "alpha-1")
-        changes[order] = changes.pop("quasi-sober")
-        changes[extent] = changes.pop("countable-extent")
-        if extent == "limit-point-compact":
-            changes["pseudocompact"] = "double-pointed-reals"
+        for options, axis in ((diagonals, alpha), (orders, order), (extents, extent)):
+            original, = changes.keys() & set(options)
+            changes[axis] = changes.pop(original)
+        changes["pseudocompact"] = ("double-pointed-reals" if extent == "limit-point-compact"
+                                    else "closed-half-plane")
         variants.append(dict(sample, changes=changes))
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         cubes = list(replay_many(engine, variants))
@@ -569,7 +574,13 @@ def test_aspherical_stage_cubes(real_content, size):
             assert len(cube) == size and all(cube[p] for p in (
                 "aspherical", "torsion-free-fundamental-group", "torsion-free-homology",
                 "countably-metacompact", "semilocally-contractible", EULER, HFPP))
-            if size == 29:
+            if family == "induced":
+                assert cube["trivial-first-homology"] and cube["finitely-generated-fundamental-group"]
+                if size == 30:
+                    assert cube["pseudoradial"] and not cube["contains-beta-nat"]
+                else:
+                    assert cube["radial"]
+            elif size == 29:
                 assert cube["pseudoradial"] and cube["finitely-generated-fundamental-group"]
             else:
                 assert cube[FG] and cube["radial"]

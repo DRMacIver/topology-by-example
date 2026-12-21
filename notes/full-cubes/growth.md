@@ -50,7 +50,8 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
             orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
-            orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31 stage29 stage30; do
+            orbit-h34 aspherical32 labelled27 labelled28 alternating28 zigzag31 stage29 stage30 \
+            induced30 induced31; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -2299,6 +2300,36 @@ left open by the obstruction checks.
 ~~~sh
 uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_stage_cubes
 ~~~
+
+### Making first homology trivial without losing the involution
+
+One missing five-property face asked for asphericity, torsion in a
+finitely generated fundamental group, trivial first homology and
+torsion-free integral homology. The shift supplies an infinite cyclic
+first homology group. Keep its kernel and induce the shift action along
+an infinite cyclic subgroup of Higman's group. The restricted direct
+product of the kernel copies still admits the conjugations used to fill
+cycles, and the quotient now has an acyclic classifying space.
+The [split extension proof](../../content/spaces/stage-induced-labels/acyclic.md)
+shows that all positive homology vanishes. Conjugating two generators
+at a single coset by the four-generator acting group generates the
+whole kernel.
+
+Use the [incidence ray](../../content/spaces/stage-induced-labels/index.md)
+and [eventual labels](../../content/spaces/eventual-induced-labels/index.md)
+for the same group. Both are countable and the latter is homogeneous.
+The ray, multiplied by the indiscrete pair, supplies the torsion switch
+for the [30-cube](induced30.json). With private leaves first, it does
+the same for the [31-cube](induced31.json). Both cubes vary asphericity,
+semilocal contractibility, finite generation and torsion freeness of
+the fundamental group, trivial first homology and torsion freeness of
+homology. The former also varies pseudoradiality and containment of
+βℕ. The latter varies radiality and a diagonal property.
+
+The stage replay above checks all four choices of order and extent
+in the first family and all twenty choices of diagonal, order and
+extent in the second. The families change several coordinates at
+once from the preceding examples. Neither extends a full 34-cube.
 
 ### Counting the marked sums on 101 properties
 
