@@ -1,0 +1,28 @@
+{
+  "marker": "closed-infinite-broom",
+  "changes": {
+    "alpha-1-5": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(saturated-rational-grid)",
+    "coherent": "open-extension(branching-line)",
+    "collectionwise-hausdorff": "khalimsky-line",
+    "compact-open-homeo-group": "sorgenfrey-plane-open-extension",
+    "contains-beta-nat": "open-extension(stone-cech-naturals)",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "descending-comb",
+    "cozero-complemented": "long-circle",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "k2-space": "open-extension(appert-space)",
+    "meta-lindelof": "long-line",
+    "open-path-components": "closed-topologists-sine-curve",
+    "quasi-sober": "private-extension(nat-upper-alexandrov)",
+    "semiregular": "five-point-diamond-with-leaf",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "rigid-real-power"
+  },
+  "euler": true
+}
