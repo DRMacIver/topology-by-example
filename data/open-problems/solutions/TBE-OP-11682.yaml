@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11682
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalLongWedges.sine"
+points: 20
+notes: >-
+  Wedge the Sierpiński space, the closed topologist's sine curve and the long ray at
+  closed points. The summands are completely normal. They obstruct regularity, local
+  connectedness and sigma compactness respectively, and the sine curve obstructs path
+  connectedness.
