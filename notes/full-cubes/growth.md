@@ -2331,6 +2331,38 @@ in the first family and all twenty choices of diagonal, order and
 extent in the second. The families change several coordinates at
 once from the preceding examples. Neither extends a full 34-cube.
 
+### Finite dimension and torsion on the five-property faces
+
+The countable homogeneous spaces and the contractions of block
+neighbourhoods bring the asphericity search to 83,633 of the 83,700
+five-property faces across the twenty extensions. Two more constructions
+give 83,650. Each of the remaining fifty lacks just one sign assignment.
+
+* [Bounded ranks](../../content/spaces/ranked-alternating-labels/index.md)
+  give eight of the missing assignments. Two interleaved monotone
+  sequences of ranks control the changes of label. A finite prescription
+  bounds the possible levels, so its open set upstairs is compact.
+  Erasing the initial segment and filling in positions successively
+  contracts it while preserving all the prescribed entries.
+* [Distinct multiplicities](../../content/spaces/numbered-induced-labels/index.md)
+  give nine more. Replace each point in the bounded ratio model of
+  the induced group by a different number of indistinguishable copies.
+  Every homeomorphism then preserves all opens. This makes the
+  compact-open topology on the homeomorphism group indiscrete while
+  leaving the homotopy type unchanged.
+
+For the other extension, collapsing the chains on the
+[rigid bouquet](../../content/spaces/rigid-countable-bouquet/index.md)
+gives a homotopy equivalence with the countable bouquet. Its fundamental
+group is infinitely generated. The number of validated triples for
+torsion of the homeomorphism group rises from 660 to 676 out of 768.
+The other 92 lack 98 assignments between them. A missing assignment
+leaves the corresponding branch open.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'finite_dimensional_aspherical_torsion_faces or rigid_bouquet_fundamental_group'
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
