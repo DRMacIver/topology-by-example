@@ -92,28 +92,30 @@ private theorem shrink :
 
 /-- A path-connected second summand allows the inclusion of the first
 to be deformed into a pointed homotopy section. -/
-theorem join_noH (hc : PathConnectedSpace c.X) (hb : ¬AdmitsHSpaceStructure b.X) :
-    ¬AdmitsHSpaceStructure (b.join c).X := by
+theorem wedge_noH {Y : Type} [TopologicalSpace Y] [PathConnectedSpace Y] (y₀ : Y)
+    (hb : ¬AdmitsHSpaceStructure b.X) :
+    ¬AdmitsHSpaceStructure (WedgeAt b.X Y b.pt y₀) := by
   classical
   intro h
   obtain ⟨m⟩ := h.out
-  let r : C((b.join c).X, b.X) := ⟨retractLeft, continuous_retractLeft⟩
-  let i : C(b.X, (b.join c).X) := ⟨inl, WedgeAt.continuous_inl⟩
+  let r : C(WedgeAt b.X Y b.pt y₀, b.X) := ⟨retractLeft, continuous_retractLeft⟩
+  let i : C(b.X, WedgeAt b.X Y b.pt y₀) := ⟨inl, WedgeAt.continuous_inl⟩
   have hi (x : b.X) : r (i x) = x := retractLeft_inl x
   apply hb
   by_cases he : i (r m.e) = m.e
   · refine hSpace_of_pointed_domination m r i (r m.e) rfl he ?_
     rw [show r.comp i = ContinuousMap.id b.X from ContinuousMap.ext hi]
     exact ContinuousMap.HomotopyRel.refl _ _
-  have hm : m.e ∈ range i ∪ range (inr (x₀ := b.pt) (y₀ := c.pt)) := by
+  have hm : m.e ∈ range i ∪ range (inr (x₀ := b.pt) (y₀ := y₀)) := by
     exact Set.eq_univ_iff_forall.mp (WedgeAt.range_inl_union_range_inr
-      (x₀ := b.pt) (y₀ := c.pt)) m.e
+      (x₀ := b.pt) (y₀ := y₀)) m.e
   obtain ⟨y, hy⟩ := hm.resolve_left (by
     rintro ⟨x, hx⟩
     apply he
     rw [← hx, hi])
-  obtain ⟨p⟩ := PathConnectedSpace.joined c.pt y
-  let γ : C(I, (b.join c).X) := ⟨fun t ↦ inr (p t), WedgeAt.continuous_inr.comp p.continuous⟩
+  obtain ⟨p⟩ := PathConnectedSpace.joined y₀ y
+  let γ : C(I, WedgeAt b.X Y b.pt y₀) :=
+    ⟨fun t ↦ inr (p t), WedgeAt.continuous_inr.comp p.continuous⟩
   have hγ₀ : γ 0 = i b.pt := by
     change inr (p 0) = inl b.pt
     rw [p.source, inl_base, inr_base]
@@ -123,7 +125,7 @@ theorem join_noH (hc : PathConnectedSpace c.X) (hb : ¬AdmitsHSpaceStructure b.X
   have hγr (t) : r (γ t) = b.pt := retractLeft_inr _
   obtain ⟨H, s, h0, hfix, hs, hps⟩ := b.shrink
   let q : C(b.X, b.X) := ⟨fun x ↦ H (1, x), by fun_prop⟩
-  let j : C(b.X, (b.join c).X) := ⟨fun x ↦ if s x = 0 then i (q x) else γ (s x), by
+  let j : C(b.X, WedgeAt b.X Y b.pt y₀) := ⟨fun x ↦ if s x = 0 then i (q x) else γ (s x), by
     have hcover : {x | s x = 0} ∪ {x | q x = b.pt} = univ := eq_univ_of_forall hps
     rw [← continuousOn_univ, ← hcover]
     refine ContinuousOn.union_of_isClosed ?_ ?_ (isClosed_eq s.continuous continuous_const)
@@ -150,5 +152,10 @@ theorem join_noH (hc : PathConnectedSpace c.X) (hb : ¬AdmitsHSpaceStructure b.X
           map_zero_left := h0
           map_one_left := fun _ ↦ rfl
           prop' := fun t x hx ↦ by rw [show x = b.pt from hx]; exact hfix t }
+
+/-- Apply pointed domination to a pair of based complexes. -/
+theorem join_noH (hc : PathConnectedSpace c.X) (hb : ¬AdmitsHSpaceStructure b.X) :
+    ¬AdmitsHSpaceStructure (b.join c).X :=
+  b.wedge_noH c.pt hb
 
 end TopologyByExample.CWFrame.Wedge.Based
