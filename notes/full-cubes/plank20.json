@@ -1,0 +1,24 @@
+{
+  "marker": "bucket-handle",
+  "changes": {
+    "alpha-1": "franklin-rajagopalan-plus-compactification",
+    "aspherical": "circle-cross-sphere",
+    "baire": "open-extension-rationals-sum-arens-space",
+    "cardinality-at-most-2-to-c": "open-extension(closed-extension-discrete-supercontinuum)",
+    "coherent": "poset-two-zeros",
+    "collectionwise-hausdorff": "closed-extension-stone-cech-naturals",
+    "countable-dimensional": "arcless-pol-compactum",
+    "countable-extent": "fort-ultrafilter-plank",
+    "countable-pi-character": "closed-long-ray",
+    "countably-metacompact": "closed-extension-descending-comb",
+    "density-at-most-c": "fort-two-to-c",
+    "finitely-generated-fundamental-group": "hawaiian-earring",
+    "k2-space": "open-extension(appert-space)",
+    "pseudocompact": "cantor-set-times-naturals",
+    "sober": "closed-ray-bounded-rationals",
+    "t-d": "nat-top-scott",
+    "torsion-free-homology": "klein-bottle",
+    "weakly-lindelof": "long-line",
+    "weakly-locally-compact": "bell-ladder-bounded-space"
+  }
+}

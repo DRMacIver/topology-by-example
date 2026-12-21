@@ -86,6 +86,8 @@ def main():
     parser.add_argument("--catalogue-bound", action="store_true", help="also bound mixed row witnesses")
     parser.add_argument("--euler-maxima", action="store_true",
                         help="list all ties in the Euler-zero catalogue bound and check their witnesses")
+    parser.add_argument("--extend-maxima", action="store_true",
+                        help="grow all verified Euler ties by one axis across the search vocabulary")
     parser.add_argument("--triple-bound", type=int, metavar="CONFLICTS",
                         help="propagate witnessed pairs and cap decisions at this many conflicts each")
     parser.add_argument("--bound-rows", type=int, default=0, metavar="N",
@@ -108,6 +110,8 @@ def main():
         parser.error("--no-seeds cannot be combined with --seed or --sum-bounds")
     if args.euler_maxima and (not args.catalogue_bound or args.sum_bounds):
         parser.error("--euler-maxima requires --catalogue-bound and a growth search")
+    if args.extend_maxima and not args.euler_maxima:
+        parser.error("--extend-maxima requires --euler-maxima")
     if args.greedy < 0 or (args.greedy and args.sum_bounds):
         parser.error("--greedy needs a positive budget and a growth search")
     if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
@@ -151,11 +155,27 @@ def main():
         if args.triple_bound is not None:
             search.strengthen(args.triple_bound, rows=args.bound_rows)
         search.advance(args.steps)
+        extra = {}
+        if args.catalogue_bound:
+            extra["catalogue"] = w.catalogue_bound(extensions=sat if args.euler_maxima else None)
+        if args.extend_maxima:
+            ties = extra["catalogue"].get("euler_zero_face", {}).get("relaxed_maxima", ())
+            switches = [p for p in (HFPP, EULER) if p in search.bit]
+            parents = []
+            for axes in ties:
+                cube = (*axes, *switches)
+                if w.compressed(cube) is None:
+                    continue
+                mask = 0
+                for p in cube:
+                    mask |= search.bit[p]
+                    if search.require(mask) is not None:
+                        raise ValueError("a verified sum contradicts a previous decision")
+                parents.append(mask)
+            extra["extensions"] = search.extend(parents)
         if args.state:
             search.save(args.state)
-        report = {"resumed": resumed, **search.report()}
-        if args.catalogue_bound:
-            report["catalogue"] = w.catalogue_bound(extensions=sat if args.euler_maxima else None)
+        report = {"resumed": resumed, **search.report(), **extra}
         print(json.dumps(report, indent=2))
 
 
