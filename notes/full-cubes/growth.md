@@ -2300,8 +2300,10 @@ Use the 99 sum coordinates of the previous calculation together with the
 H-space coordinate. The marker is the complex projective plane. Pool the
 old suppliers and marker, the new cube changes, and products of the old
 suppliers with each of the two finite sign spaces. Check every expression
-before counting. There are 1,180 distinct input signatures including the
-marker eligibility bit.
+before counting. There are 1,187 distinct input signatures including the
+marker eligibility bit. The acyclic factor rules distinguish seven more
+signatures than before. After the split and compression the two families
+of terms are unchanged.
 
 Keep the H-space coordinate until the first split. On the negative side,
 admit only summands known to lack an H-space structure. On the positive

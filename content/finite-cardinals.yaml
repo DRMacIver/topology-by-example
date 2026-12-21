@@ -35,6 +35,7 @@
 - [indiscrete-three, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree]
 - [indiscrete-three-closed-extension, 2, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension]
 - [indiscrete-three-open-extension, 2, 1, 1, 1, 1, TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension]
+- [marked-higman-order, 161, 17, 32, 72, 0, TopologyByExample.Cardinals.Unfloored.Examples.markedHigman]
 - [marked-sign-triples, 26, 8, 6, 12, 0, TopologyByExample.Cardinals.Unfloored.Examples.markedSheet]
 - [nonzero-sign-triples, 26, 8, 6, 12, 6, TopologyByExample.Cardinals.Unfloored.SignRanks.sheet]
 - [one-point-open-extension, 2, 1, 1, 1, 1, TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension]
