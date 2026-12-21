@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11714
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.OrdinalSquareHalfCorkscrew.op11714"
+notes: >-
+  The closed upper half of the ordinal square corkscrew inherits regularity and
+  countable compactness. Compact scattered neighbourhoods at ordinary points
+  give clopen separation of every pair. A continuous function constant on the
+  middle layer extends by the same constant to the lower half and therefore
+  takes that value at the upper end, ruling out complete regularity.
+points: 10

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11681
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.IntervalWithCombs.op11681"
+points: 20
+notes: >-
+  Attach a comb by its origin at each point of the unit interval using
+  the stalk duplicate. The space is compact Hausdorff, completely normal
+  and path connected. Projection and individual comb retractions show
+  that all points are G-delta, giving first countability. The punctured
+  combs violate the countable chain condition, ruling out perfect normality.
+  The comb retract obstructs local path connectedness. The existential
+  proposition holds in ZFC, so the proposed model excluding witnesses is
+  impossible.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11609
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PolCubeRetract.op11609
+points: 120
+notes: >-
+  Wedge the compact retract from TBE-OP-11603 with the pseudo-arc. Both
+  summands have the fixed-point property and weak infinite dimension.
+  The first excludes countable dimension, and the second rules out
+  path connectedness.

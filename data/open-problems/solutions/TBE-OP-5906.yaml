@@ -1,13 +1,28 @@
 problem_id: TBE-OP-5906
-resolution: consistent
-side: consistent_not
-date: "2026-12-15"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5906"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 60
-notes: >-
-  Under MA(ℵ₁), every ccc Corson compactum is metrizable (Šapirovskiĭ's theorem), contradicting the failure of first-countability. Half-award for consistent nonexistence.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Antigravity"
+    model: "Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5906"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 60
+    notes: >-
+      Under MA(ℵ₁), every ccc Corson compactum is metrizable (Šapirovskiĭ's theorem), contradicting the failure of first-countability. Half-award for consistent nonexistence.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CorsonAnswers.op5906"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 60
+    notes: >-
+      Use constant labels on the one-point compactification in the ray construction. The
+      resulting Corson compactum is connected and completely normal, fails first countability and
+      contains a nonparacompact subspace. This proves existence in Model 7a.
