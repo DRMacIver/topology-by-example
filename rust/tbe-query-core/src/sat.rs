@@ -984,6 +984,11 @@ impl SatSolver {
         let mut i = 0;
         while i < candidate.len() {
             let (v, val) = candidate[i];
+            if self.assigns[v] != Val::Unassigned {
+                forced.push((v, self.assigns[v] == Val::True));
+                i += 1;
+                continue;
+            }
             if self.solve_under_level1(assumptions, Some(Lit::from_signed(v, !val))) {
                 // Any remaining candidate whose value flipped in this model is also NOT forced!
                 let mut j = i + 1;

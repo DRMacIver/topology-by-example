@@ -147,7 +147,7 @@ impl<'a> ProverState<'a> {
             Formula::True => Ok(Some(ProofNode::Trivial)),
             Formula::False => {
                 let mut check = env.clone();
-                if let Err(c) = check.check_consistency(self.kb) {
+                if let Err(c) = check.check_consistency_ok(self.kb) {
                     Ok(Some(proof_from_contradiction("false".to_string(), &c, self.kb)))
                 } else {
                     Ok(None)
@@ -231,7 +231,7 @@ impl<'a> ProverState<'a> {
                             let mut extended = env.clone();
                             let neg_g = items[guard_idx].negate_nnf();
                             extended.assert_qf_nnf(&neg_g, self.kb, false);
-                            if let Err(c) = extended.check_consistency(self.kb) {
+                            if let Err(c) = extended.check_consistency_ok(self.kb) {
                                 return Ok(Some(proof_from_contradiction(
                                     goal.to_string(),
                                     &c,
@@ -1000,7 +1000,7 @@ impl<'a> ProverState<'a> {
         let mut check = env.clone();
         let neg = goal.negate_nnf();
         check.assert_qf_nnf(&neg, self.kb, true);
-        match check.check_consistency(self.kb) {
+        match check.check_consistency_ok(self.kb) {
             Err(c) => Some(proof_from_contradiction(goal.to_string(), &c, self.kb)),
             Ok(_) => None,
         }
@@ -1601,10 +1601,15 @@ impl<'a> ProverState<'a> {
 
             let mut probe = env.clone();
             let t_id = probe.intern_space(target_expr, self.kb);
-            let Ok(known) = probe.check_consistency(self.kb) else {
+            let Ok(known) = probe.check_consistency_bits(self.kb) else {
                 continue;
             };
-            if !law.required_props.iter().all(|p| known[t_id].contains(p)) {
+            if !law.required_props.iter().all(|p| {
+                self.kb
+                    .prop_idx
+                    .get(p)
+                    .is_some_and(|&pi| (known[t_id][pi / 64] >> (pi % 64)) & 1 != 0)
+            }) {
                 continue;
             }
 
@@ -2239,7 +2244,7 @@ impl<'a> ProverState<'a> {
             if !has_product && !probe.rels.embeds.contains_key(&(s_id, t_id)) {
                 return None;
             }
-            if let Ok(_) = probe.check_consistency(self.kb) {
+            if probe.check_consistency_ok(self.kb).is_ok() {
                 if let Some(edge) = probe.rels.embeds.get(&(s_id, t_id)) {
                     if edge.quals.entails(quals) {
                         let (eng, lean) = match &edge.prov {
@@ -3241,58 +3246,6 @@ fn candidate_extensions(
     include_card_axioms: bool,
     include_small_card_axioms: bool,
 ) -> Vec<(Vec<String>, HashSet<String>, bool)> {
-    let mut raw: Vec<(Vec<String>, HashSet<String>, bool)> = Vec::new();
-    let mut seen_closed: HashSet<Vec<String>> = HashSet::new();
-
-    // 1. Single certified-consistent axiom literals whose closure implies `base_closed` and `card_assumptions`.
-    for ax in &kb.kb.axioms {
-        let large = ax.id == "pfa" || ax.id == "oca";
-        for (lit, ok) in [
-            (ax.id.clone(), ax.consistent_pos),
-            (format!("~{}", ax.id), ax.consistent_neg),
-        ] {
-            if !ok || base_closed.contains(&lit) || base_closed.contains(&negate_lit(&lit)) {
-                continue;
-            }
-            if let Ok(closed) = close_axioms(kb, std::slice::from_ref(&lit)) {
-                if !base_closed.is_subset(&closed)
-                    || !axioms_imply_card_assumptions(&closed, card_assumptions, kb)
-                {
-                    continue;
-                }
-                let mut key: Vec<String> = closed.iter().cloned().collect();
-                key.sort();
-                if seen_closed.insert(key) {
-                    raw.push((vec![lit], closed, large));
-                }
-            }
-        }
-    }
-
-    // 2. Recorded joint-consistency regimes from `consistency.yaml` whose closure implies `base_closed` and `card_assumptions`.
-    for reg in &kb.kb.consistency_regimes {
-        if let Ok(closed) = close_axioms(kb, &reg.axioms) {
-            if !base_closed.is_subset(&closed)
-                || !axioms_imply_card_assumptions(&closed, card_assumptions, kb)
-            {
-                continue;
-            }
-            let mut key: Vec<String> = closed.iter().cloned().collect();
-            key.sort();
-            if seen_closed.insert(key) {
-                raw.push((reg.axioms.clone(), closed, reg.large_cardinal));
-            }
-        }
-    }
-
-    // Sort: non-large-cardinal first, then fewest extra axioms, then canonical order.
-    raw.sort_by(|a, b| {
-        a.2.cmp(&b.2)
-            .then_with(|| a.0.len().cmp(&b.0.len()))
-            .then_with(|| a.0.cmp(&b.0))
-    });
-
-    // Keep only regimes with strictly new effective KB items (deduplicated by signature).
     let mut seen_sigs = HashSet::new();
     seen_sigs.insert(effective_theory_signature(
         kb,
@@ -3303,17 +3256,27 @@ fn candidate_extensions(
         None,
     ));
     let mut regimes = Vec::new();
-    for (lits, closed, large) in raw {
+    for (lits, closed, large) in &kb.precomputed_extensions {
+        if lits.len() == 1
+            && (base_closed.contains(&lits[0]) || base_closed.contains(&negate_lit(&lits[0])))
+        {
+            continue;
+        }
+        if !base_closed.is_subset(closed)
+            || !axioms_imply_card_assumptions(closed, card_assumptions, kb)
+        {
+            continue;
+        }
         let sig = effective_theory_signature(
             kb,
-            &closed,
+            closed,
             query_axioms,
             include_card_axioms,
             include_small_card_axioms,
             None,
         );
         if seen_sigs.insert(sig) {
-            regimes.push((lits, closed, large));
+            regimes.push((lits.clone(), closed.clone(), *large));
         }
     }
     regimes

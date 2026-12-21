@@ -378,6 +378,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyFrontierProgram>()?;
     m.add_class::<kernels::PySatSolver>()?;
     m.add_function(wrap_pyfunction!(kernels::check_conditional_exclusions, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::match_row_bitsets, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::lean_decl_hrefs, m)?)?;
     m.add_class::<kernels::PyBitsetFrontier>()?;
     m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;

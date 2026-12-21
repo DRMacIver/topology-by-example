@@ -1284,6 +1284,215 @@ impl PyRewriteTrie {
         let out = self.inner.normal_form(&word, &after).map_err(rewrite_refused)?;
         pyo3::types::PyTuple::new(py, out)
     }
+
+    /// Enumerate short words and find all `(word, n)` with `nf(word) != ()` and `nf(word^n) == ()`.
+    fn find_torsion_candidates<'py>(
+        &self,
+        py: Python<'py>,
+        gens: usize,
+        max_len: usize,
+        max_power: usize,
+    ) -> PyResult<Vec<(Bound<'py, pyo3::types::PyTuple>, usize)>> {
+        let hits = self
+            .inner
+            .find_torsion_candidates(gens, max_len, max_power)
+            .map_err(rewrite_refused)?;
+        hits.into_iter()
+            .map(|(w, n)| Ok((pyo3::types::PyTuple::new(py, w)?, n)))
+            .collect()
+    }
+}
+
+/// Fast Rust bitset matcher for `conditional_row_witnesses.match_rows`.
+///
+/// Takes `rows: list[list[(prop, bool)]]` (one literal list per row) and an iterable of
+/// `(name, values_dict, requires)` candidates. Returns `(row_idx, name, requires)` for each
+/// first match of `(row_idx, name)`.
+#[pyfunction]
+pub fn match_row_bitsets(
+    py: Python<'_>,
+    rows: Vec<Vec<(String, bool)>>,
+    candidates: &Bound<'_, PyAny>,
+) -> PyResult<Vec<(usize, String, Py<PyAny>)>> {
+    use pyo3::types::{PyDict, PyString};
+    use rustc_hash::{FxHashMap, FxHashSet};
+
+    let mut prop_index: FxHashMap<String, usize> = FxHashMap::default();
+    let mut prop_names: Vec<String> = Vec::new();
+    let mut lit_freq: FxHashMap<(usize, bool), usize> = FxHashMap::default();
+    let mut row_lits: Vec<Vec<(usize, bool)>> = Vec::with_capacity(rows.len());
+
+    for lits in &rows {
+        let mut parsed = Vec::with_capacity(lits.len());
+        for (p, v) in lits {
+            let pi = match prop_index.get(p) {
+                Some(&idx) => idx,
+                None => {
+                    let idx = prop_names.len();
+                    prop_index.insert(p.clone(), idx);
+                    prop_names.push(p.clone());
+                    idx
+                }
+            };
+            *lit_freq.entry((pi, *v)).or_insert(0) += 1;
+            parsed.push((pi, *v));
+        }
+        row_lits.push(parsed);
+    }
+
+    let n_props = prop_names.len();
+    let words = n_props.div_ceil(64);
+    let mut row_masks: Vec<(Vec<u64>, Vec<u64>)> = Vec::with_capacity(rows.len());
+    let mut always_rows: Vec<usize> = Vec::new();
+    let mut buckets: Vec<Vec<usize>> = vec![Vec::new(); n_props * 2];
+
+    for (ri, lits) in row_lits.iter().enumerate() {
+        let mut tmask = vec![0u64; words];
+        let mut fmask = vec![0u64; words];
+        for &(pi, v) in lits {
+            let w = pi / 64;
+            let bit = 1u64 << (pi % 64);
+            if v {
+                tmask[w] |= bit;
+            } else {
+                fmask[w] |= bit;
+            }
+        }
+        row_masks.push((tmask, fmask));
+        if lits.is_empty() {
+            always_rows.push(ri);
+        } else {
+            let best = *lits
+                .iter()
+                .min_by_key(|lit| lit_freq[*lit])
+                .expect("non-empty lits");
+            let bidx = best.0 * 2 + (best.1 as usize);
+            buckets[bidx].push(ri);
+        }
+    }
+
+    let py_prop_keys: Vec<Py<PyString>> = prop_names
+        .iter()
+        .map(|s| PyString::new(py, s).unbind())
+        .collect();
+
+    let mut seen: FxHashSet<(usize, String)> = FxHashSet::default();
+    let mut out: Vec<(usize, String, Py<PyAny>)> = Vec::new();
+    let mut cand_t = vec![0u64; words];
+    let mut cand_f = vec![0u64; words];
+    let mut active_buckets: Vec<usize> = Vec::with_capacity(n_props);
+
+    for item in candidates.try_iter()? {
+        let item = item?;
+        let name: String = item.get_item(0)?.extract()?;
+        let values = item.get_item(1)?;
+        let requires = item.get_item(2)?.unbind();
+
+        cand_t.fill(0);
+        cand_f.fill(0);
+        active_buckets.clear();
+
+        if let Ok(dict) = values.cast::<PyDict>() {
+            if dict.len() > n_props {
+                for (pi, key) in py_prop_keys.iter().enumerate() {
+                    if let Some(val) = dict.get_item(key.bind(py))? {
+                        let flag = if let Ok(b) = val.extract::<bool>() {
+                            Some(b)
+                        } else if let Ok(i) = val.extract::<i64>() {
+                            if i == 1 { Some(true) } else if i == 0 { Some(false) } else { None }
+                        } else {
+                            None
+                        };
+                        if let Some(v) = flag {
+                            let w = pi / 64;
+                            let bit = 1u64 << (pi % 64);
+                            if v {
+                                cand_t[w] |= bit;
+                            } else {
+                                cand_f[w] |= bit;
+                            }
+                            let bidx = pi * 2 + (v as usize);
+                            if !buckets[bidx].is_empty() {
+                                active_buckets.push(bidx);
+                            }
+                        }
+                    }
+                }
+            } else {
+                for (k, val) in dict.iter() {
+                    let Ok(ks) = k.cast::<PyString>() else { continue };
+                    let Ok(kstr) = ks.to_str() else { continue };
+                    let Some(&pi) = prop_index.get(kstr) else { continue };
+                    let flag = if let Ok(b) = val.extract::<bool>() {
+                        Some(b)
+                    } else if let Ok(i) = val.extract::<i64>() {
+                        if i == 1 { Some(true) } else if i == 0 { Some(false) } else { None }
+                    } else {
+                        None
+                    };
+                    if let Some(v) = flag {
+                        let w = pi / 64;
+                        let bit = 1u64 << (pi % 64);
+                        if v {
+                            cand_t[w] |= bit;
+                        } else {
+                            cand_f[w] |= bit;
+                        }
+                        let bidx = pi * 2 + (v as usize);
+                        if !buckets[bidx].is_empty() {
+                            active_buckets.push(bidx);
+                        }
+                    }
+                }
+            }
+        } else {
+            // Generic Mapping fallback
+            for (pi, key) in py_prop_keys.iter().enumerate() {
+                if let Ok(val) = values.call_method1("get", (key.bind(py),)) {
+                    if !val.is_none() {
+                        let flag = if let Ok(b) = val.extract::<bool>() {
+                            Some(b)
+                        } else if let Ok(i) = val.extract::<i64>() {
+                            if i == 1 { Some(true) } else if i == 0 { Some(false) } else { None }
+                        } else {
+                            None
+                        };
+                        if let Some(v) = flag {
+                            let w = pi / 64;
+                            let bit = 1u64 << (pi % 64);
+                            if v {
+                                cand_t[w] |= bit;
+                            } else {
+                                cand_f[w] |= bit;
+                            }
+                            let bidx = pi * 2 + (v as usize);
+                            if !buckets[bidx].is_empty() {
+                                active_buckets.push(bidx);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        for &bidx in &active_buckets {
+            for &ri in &buckets[bidx] {
+                let (ref need_t, ref need_f) = row_masks[ri];
+                let ok = (0..words)
+                    .all(|w| (need_t[w] & cand_t[w]) == need_t[w] && (need_f[w] & cand_f[w]) == need_f[w]);
+                if ok && seen.insert((ri, name.clone())) {
+                    out.push((ri, name.clone(), requires.clone_ref(py)));
+                }
+            }
+        }
+        for &ri in &always_rows {
+            if seen.insert((ri, name.clone())) {
+                out.push((ri, name.clone(), requires.clone_ref(py)));
+            }
+        }
+    }
+
+    Ok(out)
 }
 
 /// Todd–Coxeter enumeration of the cosets of the subgroup generated by the words ``subgens``

@@ -438,39 +438,47 @@ def rule_torsion_witness(gens: int, rels: Sequence[Word], f: Facts, label: str, 
         return
     if kb is None:
         kb, _ = kb_system(gens, rels)
-    for w in short_words(gens, max_len):
-        if len(w) > 1 and w[0] == w[-1] ^ 1:
-            continue    # a conjugate of a shorter word has the same order
-        power = kb.normal_form(w)
-        if power == ():
-            continue
-        for n in range(2, max_power + 1):
-            power = kb.normal_form(w, power)  # (the normal form of wⁿ, from that of wⁿ⁻¹)
+    trie = getattr(kb, "_native", None)
+    if trie is not None and hasattr(trie, "find_torsion_candidates"):
+        cand_pairs = trie.find_torsion_candidates(gens, max_len, max_power)
+    else:
+        cand_pairs = []
+        for w in short_words(gens, max_len):
+            if len(w) > 1 and w[0] == w[-1] ^ 1:
+                continue    # a conjugate of a shorter word has the same order
+            power = kb.normal_form(w)
             if power == ():
-                why_ne = nontrivial_by(gens, rels, w, reps)
-                if why_ne is None:
+                continue
+            for n in range(2, max_power + 1):
+                power = kb.normal_form(w, power)  # (the normal form of wⁿ, from that of wⁿ⁻¹)
+                if power == ():
+                    cand_pairs.append((w, n))
                     break
-                import finite_t0_group_certificates as gc
-                if kb.proofs:
-                    _, proof = kb.reduce(w * n)  # (the derivation, wanted only for a power that is trivial)
-                    deriv = kb.deriv
-                else:
-                    kb_p = gc.KnuthBendix(kb.pres, max_rules=kb.max_rules, proofs=True)
-                    try:
-                        kb_p.complete(until=(w * n,))
-                    except RuntimeError:
-                        pass
-                    nf_p, proof = kb_p.reduce(w * n)
-                    if nf_p != ():
-                        break
-                    deriv = kb_p.deriv
-                if not gc.proves(deriv, w * n, proof):
-                    break    # the derivation must check (`finite_t0_group_certificates.proves`)
-                why = (f"{label}: w = {list(w)} has wⁿ = 1 for n = {n} (Knuth–Bendix "
-                       f"derivation) and w ≠ 1 ({why_ne})")
-                f.set(TF, False, why)
-                f.set(SC, False, why)
-                return
+    for w, n in cand_pairs:
+        why_ne = nontrivial_by(gens, rels, w, reps)
+        if why_ne is None:
+            continue
+        import finite_t0_group_certificates as gc
+        if kb.proofs:
+            _, proof = kb.reduce(w * n)  # (the derivation, wanted only for a power that is trivial)
+            deriv = kb.deriv
+        else:
+            kb_p = gc.KnuthBendix(kb.pres, max_rules=kb.max_rules, proofs=True)
+            try:
+                kb_p.complete(until=(w * n,))
+            except RuntimeError:
+                pass
+            nf_p, proof = kb_p.reduce(w * n)
+            if nf_p != ():
+                continue
+            deriv = kb_p.deriv
+        if not gc.proves(deriv, w * n, proof):
+            continue    # the derivation must check (`finite_t0_group_certificates.proves`)
+        why = (f"{label}: w = {list(w)} has wⁿ = 1 for n = {n} (Knuth–Bendix "
+               f"derivation) and w ≠ 1 ({why_ne})")
+        f.set(TF, False, why)
+        f.set(SC, False, why)
+        return
 
 
 def rule_kb_abelian(gens: int, rels: Sequence[Word], f: Facts, label: str, kb=None) -> None:

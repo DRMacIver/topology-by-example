@@ -58,6 +58,24 @@ def match_rows(rows: Mapping[str, Sequence[Literal]], states: Mapping[str, str],
     for a problem is kept, so give the weaker requirements first."""
     # Every candidate is tried against every row, so the rows' literals and each candidate's values
     # are compared as bitsets over the rows' properties, bucketed by each row's rarest literal.
+    try:
+        from . import _query
+        _native_match = getattr(_query, "match_row_bitsets", None)
+    except Exception:
+        _native_match = None
+    if _native_match is not None:
+        pids = list(rows.keys())
+        row_lits = [list(rows[pid]) for pid in pids]
+        hits = _native_match(row_lits, candidates)
+        lit_strs: dict[str, tuple[str, ...]] = {}
+        out_list = []
+        for ri, name, requires in hits:
+            pid = pids[ri]
+            ls = lit_strs.get(pid)
+            if ls is None:
+                ls = lit_strs[pid] = tuple(literal_str(x) for x in rows[pid])
+            out_list.append(Witness(pid, states.get(pid, "open"), name, tuple(sorted(requires)), ls))
+        return sorted(out_list, key=lambda w: (w.problem, not w.zfc, w.witness))
     bit: dict[str, int] = {}
     lit_freq: dict[tuple[str, bool], int] = {}
     for lits in rows.values():

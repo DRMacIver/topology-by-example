@@ -1003,6 +1003,24 @@ _AXIOM_CS_ANCHORS: dict[str, tuple[str, ...]] = {
     "sigma-centred-nsv-tower": ("NSV",),
 }
 
+_SMALL_CARD_AXIOMS: frozenset[str] = frozenset({
+    "bounding-number-aleph-one",
+    "tower-number-aleph-one",
+    "tower-number-continuum",
+    "splitting-number-aleph-one",
+    "pseudo-intersection-number-continuum",
+    "dominating-number-aleph-one",
+})
+
+_SMALL_CARD_GATE = re.compile(
+    r"(?:\b[btspd]\s*[=<>≤≥]|[𝔟𝔱𝔰𝔭𝔡]|\\mathfrak\{[btspd]\}|bounding|tower|splitting|pseudo|dominating)",
+    re.IGNORECASE,
+)
+
+_V_EQ_L_GATE = re.compile(r"\bV\s*=\s*L\b", re.IGNORECASE)
+_CICHON_GATE = re.compile(r"\b(?:add|cov|non|cof)\s*\(", re.IGNORECASE)
+_ULTRA_CARD_GATE = re.compile(r"\b[uira]\s*<", re.IGNORECASE)
+
 _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "ch": ("continuum hypothesis", "aleph_1"),
     "continuum-aleph-two": ("aleph_2", "ℵ", "aleph 2", "omega_2"),
@@ -1021,7 +1039,7 @@ _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "oca": ("open coloring axiom", "open colouring axiom"),
     "pfa": ("proper forcing axiom",),
     "diamond": ("diamond", "◊", "◇"),
-    "diamond-for-stationary-systems": ("diamond", "◊(s)", "="),
+    "diamond-for-stationary-systems": ("diamond", "◊(s)"),
     "binary-souslin-tree": ("souslin", "suslin"),
     "club-guessing-star": ("club", "♣", "ostaszewski"),
     "nsv-tower": ("nyikos",),
@@ -1043,10 +1061,16 @@ _MISSING_ANCHORS: dict[str, tuple[str, ...]] = {
     "hechler-model": ("hechler",),
     "shelah-no-ppoints": ("no p", "ncf", "near coherence"),
     "mm-bpfa": ("mm", "martin", "bpfa", "bmm"),
-    "cichon-measure-category": ("(", "cicho"),
+    "cichon-measure-category": ("cicho",),
     "suslin-free-ch": (),
-    "large-cardinal-weakly-strongly-compact": ("compact", "measurable", "woodin"),
-    "ultrafilter-cardinals-u-i-a-r": ("<", "mathfrak{"),
+    "large-cardinal-weakly-strongly-compact": (
+        "weakly compact",
+        "strongly compact",
+        "supercompact",
+        "measurable cardinal",
+        "woodin cardinal",
+    ),
+    "ultrafilter-cardinals-u-i-a-r": ("mathfrak{",),
     "determinacy-ad": ("determinacy",),
 }
 
@@ -1091,6 +1115,13 @@ class ProblemForcingProfile:
     rationale: str
 
 
+_SMALL_CARD_WORDS = ("bounding", "tower", "splitting", "pseudo", "dominating", "mathfrak{")
+_SMALL_CARD_CHARS = "=<>≤≥𝔟𝔱𝔰𝔭𝔡"
+_CICHON_WORDS = ("add", "cov", "non", "cof")
+_POS_CLUE_WORDS = ("consistent", "under", "assuming")
+_NEG_CLUE_WORDS = ("refuted", "fail", "under", "ruled", "consistent")
+
+
 @functools.lru_cache(maxsize=16384)
 def detect_axioms_in_text(text: str) -> tuple[str, ...]:
     """Return sorted axiom IDs mentioned in ``text``.
@@ -1099,8 +1130,18 @@ def detect_axioms_in_text(text: str) -> tuple[str, ...]:
     more than once sees the same texts again: the answers for the latest texts are kept.)"""
     low = text.lower()
     out: list[str] = []
+    small_checked: bool | None = None
     for aid, cs_anchors, ci_anchors, rx in _AXIOM_SCAN:
-        if cs_anchors or ci_anchors:
+        if aid in _SMALL_CARD_AXIOMS:
+            if small_checked is None:
+                has_hint = any(ch in text for ch in _SMALL_CARD_CHARS) or any(w in low for w in _SMALL_CARD_WORDS)
+                small_checked = has_hint and (_SMALL_CARD_GATE.search(text) is not None)
+            if not small_checked:
+                continue
+        elif aid == "diamond-for-stationary-systems":
+            if "diamond" not in low and "◊(s)" not in low and ("=" not in text or "v" not in low or "l" not in low or _V_EQ_L_GATE.search(text) is None):
+                continue
+        elif cs_anchors or ci_anchors:
             hit = False
             for tok in cs_anchors:
                 if tok in text:
@@ -1124,7 +1165,17 @@ def detect_missing_models_in_text(text: str) -> tuple[str, ...]:
     low = text.lower()
     out: list[str] = []
     for mid, cs_anchors, ci_anchors, rx in _MISSING_SCAN:
-        if cs_anchors or ci_anchors:
+        if mid == "cichon-measure-category":
+            if "cicho" not in low and (
+                "(" not in text
+                or not any(w in low for w in _CICHON_WORDS)
+                or _CICHON_GATE.search(text) is None
+            ):
+                continue
+        elif mid == "ultrafilter-cardinals-u-i-a-r":
+            if "mathfrak{" not in low and ("<" not in text or _ULTRA_CARD_GATE.search(text) is None):
+                continue
+        elif cs_anchors or ci_anchors:
             hit = False
             for tok in cs_anchors:
                 if tok in text:

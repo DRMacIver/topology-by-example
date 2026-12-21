@@ -240,7 +240,7 @@ pub fn negate_lit(s: &str) -> String {
 
 impl DpllEnv {
     pub fn new(kb: &KbIndex, axioms: HashSet<String>) -> Self {
-        let cards = CardinalGraph::new(&axioms);
+        let cards = CardinalGraph::from_zfc_template(&kb.zfc_cardinal_graph, &axioms);
         Self {
             axioms,
             num_props: kb.kb.properties.len(),
@@ -1060,8 +1060,8 @@ impl DpllEnv {
         op_id: &str,
         arg_ids: &[usize],
         exp_expr: Option<&CardExpr>,
-        known_true: Option<&[HashSet<String>]>,
-        known_false: Option<&[HashSet<String>]>,
+        known_true: Option<&[Vec<u64>]>,
+        known_false: Option<&[Vec<u64>]>,
         kb: &KbIndex,
     ) -> Result<bool, CardConflict> {
         let mut changed = false;
@@ -1077,23 +1077,24 @@ impl DpllEnv {
                 let (Some(kt), Some(kf)) = (known_true, known_false) else {
                     continue;
                 };
+                let cl = &kb.compiled_constr_card_laws[law_idx];
+                if !cl.valid {
+                    continue;
+                }
                 let mut guards_ok = true;
-                for (role, prop_id, positive) in &law.guards {
-                    let target_sid = if role == "result" {
-                        Some(sid)
-                    } else if let Some(rest) = role.strip_prefix("arg") {
-                        rest.parse::<usize>().ok().and_then(|i| arg_ids.get(i).copied())
-                    } else {
-                        None
+                for &(role, pi, positive) in &cl.guards {
+                    let target_sid = match role {
+                        None => Some(sid),
+                        Some(i) => arg_ids.get(i).copied(),
                     };
                     let Some(ts) = target_sid else {
                         guards_ok = false;
                         break;
                     };
-                    let held = if *positive {
-                        kt.get(ts).is_some_and(|s| s.contains(prop_id))
+                    let held = if positive {
+                        kt.get(ts).is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
                     } else {
-                        kf.get(ts).is_some_and(|s| s.contains(prop_id))
+                        kf.get(ts).is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
                     };
                     if !held {
                         guards_ok = false;
@@ -1541,9 +1542,24 @@ impl DpllEnv {
         Some(lits)
     }
 
-    /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals.
-    /// Returns `Err(Contradiction)` if unsatisfiable, or `Ok(known_props_per_space)` if consistent!
-    pub fn check_consistency(&mut self, kb: &KbIndex) -> Result<Vec<HashSet<String>>, Contradiction> {
+    /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals, returning
+    /// per-space known-true property bitsets (zero `HashSet<String>` allocations).
+    pub fn check_consistency_bits(&mut self, kb: &KbIndex) -> Result<Vec<Vec<u64>>, Contradiction> {
+        #[inline]
+        fn has_bit(bits: &[u64], pi: usize) -> bool {
+            (bits[pi / 64] >> (pi % 64)) & 1 != 0
+        }
+        #[inline]
+        fn set_bit(bits: &mut [u64], pi: usize) -> bool {
+            let mask = 1u64 << (pi % 64);
+            let slot = &mut bits[pi / 64];
+            if (*slot & mask) != 0 {
+                false
+            } else {
+                *slot |= mask;
+                true
+            }
+        }
         if let Some(c) = self.eager_conflict.clone() {
             if c.labels.is_empty() {
                 if let Some(cc) = c.cardinal_conflict {
@@ -1553,10 +1569,13 @@ impl DpllEnv {
             return Err(c);
         }
 
-        let mut known_true: Vec<HashSet<String>> = vec![HashSet::new(); self.spaces.len()];
-        let mut known_false: Vec<HashSet<String>> = vec![HashSet::new(); self.spaces.len()];
+        let pw = kb.prop_words;
+        let n_spaces = self.spaces.len();
+        let mut known_true: Vec<Vec<u64>> = vec![vec![0u64; pw]; n_spaces];
+        let mut known_false: Vec<Vec<u64>> = vec![vec![0u64; pw]; n_spaces];
 
         let mut sat_verified = false;
+        let mut probe_vars = Vec::new();
         for _round in 0..16 {
             let mut changed = false;
 
@@ -1585,16 +1604,15 @@ impl DpllEnv {
                 }
                 Ok(up) => {
                     for (v, val) in up {
-                        for sid in 0..self.spaces.len() {
+                        for sid in 0..n_spaces {
                             let base = self.spaces[sid].sat_base;
                             if v >= base && v < base + self.num_props {
                                 let pi = v - base;
-                                let pid = kb.kb.properties[pi].id.clone();
                                 if val {
-                                    if known_true[sid].insert(pid) {
+                                    if set_bit(&mut known_true[sid], pi) {
                                         changed = true;
                                     }
-                                } else if known_false[sid].insert(pid) {
+                                } else if set_bit(&mut known_false[sid], pi) {
                                     changed = true;
                                 }
                                 break;
@@ -1606,19 +1624,19 @@ impl DpllEnv {
 
             // 3. Close relation upgrades (compact + t2 => closed, closed + dense => homeo) & transitivity.
             //    Also wire product structural embeddings when other factor is known nonempty!
-            if self.rels.close(&known_true) {
+            if self.rels.close_bits(&known_true, kb.prop_compact, kb.prop_t2) {
                 changed = true;
             }
             // Check product structural relations (`A ↪ A × B` and `A × B ↠ A` when `B` is nonempty)
             if let Some(&ne_ci) = kb.cond_idx.get("nonempty") {
-                for sid in 0..self.spaces.len() {
+                for sid in 0..n_spaces {
                     if let Some((ref op, ref args)) = self.spaces[sid].op.clone() {
                         if op == "product" && args.len() == 2 {
                             let (a, b) = (args[0], args[1]);
                             let a_ne = self.is_cond_forced(a, ne_ci);
                             let b_ne = self.is_cond_forced(b, ne_ci);
                             if b_ne {
-                                let quals = if known_true[b].contains("t1") {
+                                let quals = if kb.prop_t1.is_some_and(|pi| has_bit(&known_true[b], pi)) {
                                     EmbedQuals::CLOSED
                                 } else {
                                     EmbedQuals::BARE
@@ -1643,7 +1661,7 @@ impl DpllEnv {
                                 );
                             }
                             if a_ne {
-                                let quals = if known_true[a].contains("t1") {
+                                let quals = if kb.prop_t1.is_some_and(|pi| has_bit(&known_true[a], pi)) {
                                     EmbedQuals::CLOSED
                                 } else {
                                     EmbedQuals::BARE
@@ -1673,7 +1691,10 @@ impl DpllEnv {
             }
 
             // Check nonzero-exponent power reflection (`k >= 1` / `k > 0` / `k != 0` => `X ↪ X^k` and `X^k ↠ X`)
-            {
+            if self.spaces.iter().enumerate().any(|(sid, node)| {
+                !self.wired_power_nonzero.contains(&sid)
+                    && matches!(&node.expr, SpaceExpr::Power { .. })
+            }) {
                 let zero_node = self.cards.intern(CardKey::Nat(0));
                 let one_node = self.cards.intern(CardKey::Nat(1));
                 let open_map = MapQuals {
@@ -1757,32 +1778,30 @@ impl DpllEnv {
             }
 
             // 4. Push SAT binary facts into CardinalGraph via BRIDGES, propagate RULES & relational cardinals!
-            for sid in 0..self.spaces.len() {
-                for b in &kb.kb.cardinal_bridges {
-                    if let Some(ref dom) = b.domain {
-                        if !known_true[sid].contains(dom) {
+            for sid in 0..n_spaces {
+                for (bi, cb) in kb.compiled_cardinal_bridges.iter().enumerate() {
+                    let Some(prop_pi) = cb.prop_pi else { continue };
+                    if let Some(dom_pi) = cb.domain_pi {
+                        if !has_bit(&known_true[sid], dom_pi) {
                             continue;
                         }
+                    } else if cb.has_unknown_domain {
+                        continue;
                     }
-                    let known_val = if known_true[sid].contains(&b.property) {
+                    let known_val = if has_bit(&known_true[sid], prop_pi) {
                         Some(true)
-                    } else if known_false[sid].contains(&b.property) {
+                    } else if has_bit(&known_false[sid], prop_pi) {
                         Some(false)
                     } else {
                         None
                     };
                     let Some(val) = known_val else { continue };
-                    let nl = self.cards.intern_space_symbol(sid, &b.left);
-                    let nr = self.cards.intern_space_symbol(sid, &b.right);
-                    let base_op = match b.op.as_str() {
-                        "=" => CmpOp::Eq,
-                        "<=" | "≤" => CmpOp::Le,
-                        "<" => CmpOp::Lt,
-                        _ => continue,
-                    };
-                    let eff_op = if val { base_op } else { base_op.negate() };
+                    let nl = self.cards.resolve_sym(sid, &cb.left);
+                    let nr = self.cards.resolve_sym(sid, &cb.right);
+                    let eff_op = if val { cb.op } else { cb.op.negate() };
                     let prev_known = self.cards.check_cmp(nl, eff_op, nr);
                     if prev_known != Some(true) {
+                        let b = &kb.kb.cardinal_bridges[bi];
                         let space_name = match &self.spaces[sid].expr {
                             SpaceExpr::Named { id } => Some(id.clone()),
                             _ => None,
@@ -1804,7 +1823,7 @@ impl DpllEnv {
                         changed = true;
                     }
                 }
-                match self.cards.propagate_space_rules(sid, kb, &known_true[sid]) {
+                match self.cards.propagate_space_rules_bits(sid, kb, &known_true[sid]) {
                     Ok(true) => changed = true,
                     Ok(false) => {}
                     Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
@@ -1830,7 +1849,7 @@ impl DpllEnv {
                 }
             }
 
-            match self.rels.propagate_cardinals(&mut self.cards, &known_true, kb) {
+            match self.rels.propagate_cardinals_bits(&mut self.cards, &known_true, kb) {
                 Ok(true) => changed = true,
                 Ok(false) => {}
                 Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
@@ -1842,23 +1861,22 @@ impl DpllEnv {
             }
 
             // 5. Push cardinal-implied binary properties back into SAT!
-            for sid in 0..self.spaces.len() {
-                let implied = self.cards.implied_bridges(sid, kb, &known_true[sid]);
-                for (prop_id, val, lean) in implied {
-                    if let Some(&pi) = kb.prop_idx.get(&prop_id) {
-                        if self.asserted_bridges.insert((sid, pi, val)) {
-                            self.add_labelled(
-                                vec![Lit::from_signed(self.prop_var(sid, pi), val)],
-                                ClauseLabel::CardinalBridge {
-                                    space: sid,
-                                    space_expr: self.spaces[sid].expr.clone(),
-                                    prop_id,
-                                    value: val,
-                                    lean,
-                                },
-                            );
-                            changed = true;
-                        }
+            for sid in 0..n_spaces {
+                let implied = self.cards.implied_bridges_bits(sid, kb, &known_true[sid]);
+                for (bi, pi, val) in implied {
+                    if self.asserted_bridges.insert((sid, pi, val)) {
+                        let b = &kb.kb.cardinal_bridges[bi];
+                        self.add_labelled(
+                            vec![Lit::from_signed(self.prop_var(sid, pi), val)],
+                            ClauseLabel::CardinalBridge {
+                                space: sid,
+                                space_expr: self.spaces[sid].expr.clone(),
+                                prop_id: b.property.clone(),
+                                value: val,
+                                lean: b.lean.clone(),
+                            },
+                        );
+                        changed = true;
                     }
                 }
             }
@@ -1873,18 +1891,15 @@ impl DpllEnv {
             if sat_verified {
                 break;
             }
-            let mut probe_vars = Vec::new();
-            let mut probe_map = Vec::new();
-            for sid in 0..self.spaces.len() {
+            probe_vars.clear();
+            for sid in 0..n_spaces {
                 // Skip spaces homeomorphic to an earlier space: all their topological properties are identical.
                 if (0..sid).any(|prev| self.rels.homeos.contains(&(prev, sid))) {
                     continue;
                 }
                 for &pi in &kb.trigger_props {
-                    let prop = &kb.kb.properties[pi];
-                    if !known_true[sid].contains(&prop.id) && !known_false[sid].contains(&prop.id) {
+                    if !has_bit(&known_true[sid], pi) && !has_bit(&known_false[sid], pi) {
                         probe_vars.push(self.prop_var(sid, pi));
-                        probe_map.push((sid, pi));
                     }
                 }
             }
@@ -1906,20 +1921,19 @@ impl DpllEnv {
                         });
                     }
                     Ok(forced) => {
-                        let var_to_sp: HashMap<usize, (usize, usize)> = probe_vars
-                            .iter()
-                            .copied()
-                            .zip(probe_map.iter().copied())
-                            .collect();
                         for (v, val) in forced {
-                            if let Some(&(sid, pi)) = var_to_sp.get(&v) {
-                                let pid = kb.kb.properties[pi].id.clone();
-                                if val {
-                                    if known_true[sid].insert(pid) {
+                            for sid in 0..n_spaces {
+                                let base = self.spaces[sid].sat_base;
+                                if v >= base && v < base + self.num_props {
+                                    let pi = v - base;
+                                    if val {
+                                        if set_bit(&mut known_true[sid], pi) {
+                                            changed = true;
+                                        }
+                                    } else if set_bit(&mut known_false[sid], pi) {
                                         changed = true;
                                     }
-                                } else if known_false[sid].insert(pid) {
-                                    changed = true;
+                                    break;
                                 }
                             }
                         }
@@ -1947,6 +1961,34 @@ impl DpllEnv {
         }
 
         Ok(known_true)
+    }
+
+    /// Run DPLL(T) fixed-point propagation and discard per-space property sets.
+    pub fn check_consistency_ok(&mut self, kb: &KbIndex) -> Result<(), Contradiction> {
+        self.check_consistency_bits(kb).map(|_| ())
+    }
+
+    /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals.
+    /// Returns `Err(Contradiction)` if unsatisfiable, or `Ok(known_props_per_space)` if consistent!
+    pub fn check_consistency(&mut self, kb: &KbIndex) -> Result<Vec<HashSet<String>>, Contradiction> {
+        let bits = self.check_consistency_bits(kb)?;
+        let mut out = Vec::with_capacity(bits.len());
+        for space_bits in bits {
+            let mut set = HashSet::new();
+            for (wi, &word) in space_bits.iter().enumerate() {
+                let mut w = word;
+                while w != 0 {
+                    let b = w.trailing_zeros() as usize;
+                    let pi = wi * 64 + b;
+                    if let Some(p) = kb.kb.properties.get(pi) {
+                        set.insert(p.id.clone());
+                    }
+                    w &= w - 1;
+                }
+            }
+            out.push(set);
+        }
+        Ok(out)
     }
 
     /// Minimize an UNSAT core while preferring to drop implications/transfers before direct space facts.

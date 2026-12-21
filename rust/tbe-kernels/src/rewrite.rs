@@ -200,6 +200,72 @@ impl RewriteTrie {
         self.normal_form_into(word, after, &mut out, &mut todo)?;
         Ok(out)
     }
+
+    /// Enumerate freely reduced short words of length `1..=max_len` (excluding conjugates
+    /// `w[0] == w[-1] ^ 1`) in exact `short_words(gens, max_len)` order and return every
+    /// `(w, n)` with `2 <= n <= max_power` where `nf(w) != []` and `nf(w^n) == []` (stopping
+    /// at the smallest such `n` per word).
+    pub fn find_torsion_candidates(
+        &self,
+        gens: usize,
+        max_len: usize,
+        max_power: usize,
+    ) -> Result<Vec<(Vec<u32>, usize)>, Refused> {
+        let alpha = (2 * gens) as u32;
+        if alpha as usize > self.alphabet {
+            return Err(Refused::Letter);
+        }
+        let mut words: Vec<Vec<u32>> = Vec::new();
+        let mut frontier: Vec<Vec<u32>> = vec![Vec::new()];
+        for _ in 0..max_len {
+            let mut nxt: Vec<Vec<u32>> = Vec::new();
+            for w in &frontier {
+                for x in 0..alpha {
+                    if w.last().copied() == Some(x ^ 1) {
+                        continue;
+                    }
+                    let mut nw = Vec::with_capacity(w.len() + 1);
+                    nw.extend_from_slice(w);
+                    nw.push(x);
+                    nxt.push(nw);
+                }
+            }
+            words.extend(nxt.iter().cloned());
+            frontier = nxt;
+        }
+        let mut out: Vec<(Vec<u32>, usize)> = Vec::new();
+        let mut cur: Vec<u32> = Vec::with_capacity(64);
+        let mut next: Vec<u32> = Vec::with_capacity(64);
+        let mut todo: Vec<u32> = Vec::with_capacity(64);
+        for w in words {
+            if w.len() > 1 && w[0] == (w[w.len() - 1] ^ 1) {
+                continue;
+            }
+            self.normal_form_into(&w, &[], &mut cur, &mut todo)?;
+            if cur.is_empty() {
+                continue;
+            }
+            for n in 2..=max_power {
+                self.normal_form_into(&w, &cur, &mut next, &mut todo)?;
+                if next.is_empty() {
+                    out.push((w, n));
+                    break;
+                }
+                std::mem::swap(&mut cur, &mut next);
+            }
+        }
+        Ok(out)
+    }
+}
+
+#[inline]
+fn hash_slice_u32(xs: &[u32]) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for &x in xs {
+        h ^= x as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h
 }
 
 /// Proof-free Knuth-Bendix completion (`tools/finite_t0_group_certificates.py::KnuthBendix.complete`
@@ -247,9 +313,9 @@ pub fn kb_complete(
     let mut live_ids: Vec<usize> = Vec::new();
     let mut active_count = 0usize;
     let mut peak_rules = 0usize;
-    // Exact prefix/suffix inverted indexes over active rule slots for O(L) overlap discovery.
-    let mut by_prefix: FxHashMap<Box<[u32]>, Vec<usize>> = FxHashMap::default();
-    let mut by_suffix: FxHashMap<Box<[u32]>, Vec<usize>> = FxHashMap::default();
+    // Hash-indexed prefix/suffix tables over active rule slots (zero Box<[u32]> heap allocs).
+    let mut by_prefix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
+    let mut by_suffix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
 
     let add_rule = |lhs: Vec<u32>,
                     rhs: Vec<u32>,
@@ -257,21 +323,21 @@ pub fn kb_complete(
                     slots: &mut Vec<RuleSlot>,
                     live_ids: &mut Vec<usize>,
                     active_count: &mut usize,
-                    by_prefix: &mut FxHashMap<Box<[u32]>, Vec<usize>>,
-                    by_suffix: &mut FxHashMap<Box<[u32]>, Vec<usize>>|
+                    by_prefix: &mut FxHashMap<u64, Vec<usize>>,
+                    by_suffix: &mut FxHashMap<u64, Vec<usize>>|
      -> Result<usize, String> {
         trie.set(&lhs, &rhs).map_err(|e| format!("trie set: {e:?}"))?;
         let id = slots.len();
         let l = lhs.len();
+        let mut hp: u64 = 0xcbf29ce484222325;
+        for &x in &lhs[..l.saturating_sub(1)] {
+            hp ^= x as u64;
+            hp = hp.wrapping_mul(0x100000001b3);
+            by_prefix.entry(hp).or_default().push(id);
+        }
         for ov in 1..l {
-            by_prefix
-                .entry(lhs[..ov].into())
-                .or_default()
-                .push(id);
-            by_suffix
-                .entry(lhs[l - ov..].into())
-                .or_default()
-                .push(id);
+            let hs = hash_slice_u32(&lhs[l - ov..]);
+            by_suffix.entry(hs).or_default().push(id);
         }
         slots.push(RuleSlot { lhs, rhs, alive: true });
         live_ids.push(id);
@@ -403,19 +469,30 @@ pub fn kb_complete(
         // then `other+lhs` shortest ov first.
         matches.clear();
         let lhs_len = slots[new_id].lhs.len();
+        let mut hp: u64 = 0xcbf29ce484222325;
         for ov in 1..lhs_len {
             let suf = &slots[new_id].lhs[lhs_len - ov..];
-            if let Some(bucket) = by_prefix.get_mut(suf) {
+            let hs = hash_slice_u32(suf);
+            if let Some(bucket) = by_prefix.get_mut(&hs) {
                 bucket.retain(|&oid| slots[oid].alive);
                 for &oid in bucket.iter() {
-                    matches.push((oid, 0, ov));
+                    let other_lhs = &slots[oid].lhs;
+                    if other_lhs.len() > ov && &other_lhs[..ov] == suf {
+                        matches.push((oid, 0, ov));
+                    }
                 }
             }
+            hp ^= slots[new_id].lhs[ov - 1] as u64;
+            hp = hp.wrapping_mul(0x100000001b3);
             let pre = &slots[new_id].lhs[..ov];
-            if let Some(bucket) = by_suffix.get_mut(pre) {
+            if let Some(bucket) = by_suffix.get_mut(&hp) {
                 bucket.retain(|&oid| slots[oid].alive);
                 for &oid in bucket.iter() {
-                    matches.push((oid, 1, ov));
+                    let other_lhs = &slots[oid].lhs;
+                    let ol = other_lhs.len();
+                    if ol > ov && &other_lhs[ol - ov..] == pre {
+                        matches.push((oid, 1, ov));
+                    }
                 }
             }
         }

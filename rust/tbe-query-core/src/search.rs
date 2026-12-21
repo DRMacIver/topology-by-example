@@ -2135,7 +2135,7 @@ fn extract_universal_role_candidates(
         }
         let mut probe = env.clone();
         let sid = probe.intern_space(expr, kb);
-        if probe.check_consistency(kb).is_err() {
+        if probe.check_consistency_ok(kb).is_err() {
             return None;
         }
         let (sp_pos, sp_neg) = probe.forced_bitmasks(sid, kb)?;

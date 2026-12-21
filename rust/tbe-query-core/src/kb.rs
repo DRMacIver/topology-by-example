@@ -717,6 +717,42 @@ impl ClosureMemo {
     }
 }
 
+/// Pre-compiled cardinal bridge for zero-allocation evaluation in `DpllEnv::check_consistency`.
+#[derive(Clone)]
+pub struct CompiledCardinalBridge {
+    pub domain_pi: Option<usize>,
+    pub has_unknown_domain: bool,
+    pub prop_pi: Option<usize>,
+    pub left: crate::cardinal::CardSym,
+    pub right: crate::cardinal::CardSym,
+    pub op: crate::ast::CmpOp,
+}
+
+/// Pre-compiled cardinal rule for zero-allocation evaluation in `CardinalGraph::propagate_space_rules_bits`.
+#[derive(Clone)]
+pub struct CompiledCardinalRule {
+    pub valid: bool,
+    pub needs_t1: bool,
+    pub guard_pis: Vec<usize>,
+    pub needs: Vec<(crate::cardinal::CardSym, crate::cardinal::CardSym)>,
+    pub left: crate::cardinal::CardSym,
+    pub right: crate::cardinal::CardSym,
+}
+
+/// Pre-compiled relational cardinal law guards `(is_source, prop_idx)` (valid iff all guards are positive & known).
+#[derive(Clone)]
+pub struct CompiledRelCardLaw {
+    pub valid: bool,
+    pub guards: Vec<(bool, usize)>,
+}
+
+/// Pre-compiled construction cardinal law guards `(arg_role: None => result, Some(i) => arg_i; prop_idx; positive)`.
+#[derive(Clone)]
+pub struct CompiledConstrCardLaw {
+    pub valid: bool,
+    pub guards: Vec<(Option<usize>, usize, bool)>,
+}
+
 /// Fast indexed view over a `KnowledgeBase`.
 #[derive(Clone)]
 pub struct KbIndex {
@@ -797,6 +833,20 @@ pub struct KbIndex {
     pub unresolved_profile_problems: Vec<(usize, bool, Vec<crate::sat::Lit>)>,
     /// Distinct property indices referenced by any unresolved profile open problem.
     pub open_problem_probe_vars: Vec<usize>,
+    /// Pre-built base ZFC `CardinalGraph` template (cloned per `DpllEnv::new` instead of reseeding constants).
+    pub zfc_cardinal_graph: crate::cardinal::CardinalGraph,
+    /// Pre-resolved indices for hot properties used in relation/cardinal closure.
+    pub prop_compact: Option<usize>,
+    pub prop_t1: Option<usize>,
+    pub prop_t2: Option<usize>,
+    /// Pre-compiled cardinal bridges, cardinal rules, relational cardinal laws, and construction cardinal laws.
+    pub compiled_cardinal_bridges: Vec<CompiledCardinalBridge>,
+    pub compiled_cardinal_rules: Vec<CompiledCardinalRule>,
+    pub compiled_rel_card_laws: Vec<CompiledRelCardLaw>,
+    pub compiled_constr_card_laws: Vec<CompiledConstrCardLaw>,
+    /// Pre-closed candidate extensions `(extra_lits, closed_axioms, large_cardinal)` for single axioms
+    /// and consistency regimes, sorted in canonical sweep priority order.
+    pub precomputed_extensions: Vec<(Vec<String>, std::collections::HashSet<String>, bool)>,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -1653,6 +1703,125 @@ impl KbIndex {
             .filter_map(|(i, &used)| used.then_some(i))
             .collect();
 
+        let zfc_cardinal_graph = crate::cardinal::CardinalGraph::new_zfc();
+        let compile_sym = |sym: &str| -> crate::cardinal::CardSym {
+            if let Some(fi) = crate::cardinal::card_func_id(sym) {
+                crate::cardinal::CardSym::Func(fi)
+            } else if let Some(cid) = zfc_cardinal_graph.lookup_const(sym) {
+                crate::cardinal::CardSym::Const(cid)
+            } else {
+                crate::cardinal::CardSym::Other(sym.to_string())
+            }
+        };
+        let prop_compact = prop_idx.get("compact").copied();
+        let prop_t1 = prop_idx.get("t1").copied();
+        let prop_t2 = prop_idx.get("t2").copied();
+
+        let compiled_cardinal_bridges: Vec<CompiledCardinalBridge> = kb
+            .cardinal_bridges
+            .iter()
+            .map(|b| {
+                let op = match b.op.as_str() {
+                    "=" => Some(crate::ast::CmpOp::Eq),
+                    "<=" | "≤" => Some(crate::ast::CmpOp::Le),
+                    "<" => Some(crate::ast::CmpOp::Lt),
+                    _ => None,
+                };
+                let (domain_pi, has_unknown_domain) = match &b.domain {
+                    Some(d) => match prop_idx.get(d).copied() {
+                        Some(pi) => (Some(pi), false),
+                        None => (None, true),
+                    },
+                    None => (None, false),
+                };
+                CompiledCardinalBridge {
+                    domain_pi,
+                    has_unknown_domain,
+                    prop_pi: op.and_then(|_| prop_idx.get(&b.property).copied()),
+                    left: compile_sym(&b.left),
+                    right: compile_sym(&b.right),
+                    op: op.unwrap_or(crate::ast::CmpOp::Eq),
+                }
+            })
+            .collect();
+
+        let compiled_cardinal_rules: Vec<CompiledCardinalRule> = kb
+            .cardinal_rules
+            .iter()
+            .map(|r| {
+                let mut valid = true;
+                let mut guard_pis = Vec::with_capacity(r.guards.len());
+                for g in &r.guards {
+                    if let Some(&pi) = prop_idx.get(g) {
+                        guard_pis.push(pi);
+                    } else {
+                        valid = false;
+                        break;
+                    }
+                }
+                let needs = r
+                    .needs
+                    .iter()
+                    .map(|(a, b)| (compile_sym(a), compile_sym(b)))
+                    .collect();
+                CompiledCardinalRule {
+                    valid,
+                    needs_t1: r.left == "pseudocharacter" || r.right == "pseudocharacter",
+                    guard_pis,
+                    needs,
+                    left: compile_sym(&r.left),
+                    right: compile_sym(&r.right),
+                }
+            })
+            .collect();
+
+        let compiled_rel_card_laws: Vec<CompiledRelCardLaw> = kb
+            .relational_cardinal_laws
+            .iter()
+            .map(|law| {
+                let mut valid = true;
+                let mut guards = Vec::with_capacity(law.guards.len());
+                for (role, prop, pos) in &law.guards {
+                    if !*pos {
+                        valid = false;
+                        break;
+                    }
+                    if let Some(&pi) = prop_idx.get(prop) {
+                        guards.push((role == "source", pi));
+                    } else {
+                        valid = false;
+                        break;
+                    }
+                }
+                CompiledRelCardLaw { valid, guards }
+            })
+            .collect();
+
+        let compiled_constr_card_laws: Vec<CompiledConstrCardLaw> = kb
+            .construction_cardinal_laws
+            .iter()
+            .map(|law| {
+                let mut valid = true;
+                let mut guards = Vec::with_capacity(law.guards.len());
+                for (role, prop, pos) in &law.guards {
+                    let target = if role == "result" {
+                        Some(None)
+                    } else if let Some(rest) = role.strip_prefix("arg") {
+                        rest.parse::<usize>().ok().map(Some)
+                    } else {
+                        None
+                    };
+                    if let (Some(t), Some(&pi)) = (target, prop_idx.get(prop)) {
+                        guards.push((t, pi, *pos));
+                    } else {
+                        valid = false;
+                        break;
+                    }
+                }
+                CompiledConstrCardLaw { valid, guards }
+            })
+            .collect();
+
         let mut idx = Self {
             closure_memo: ClosureMemo::default(),
             kb,
@@ -1700,7 +1869,56 @@ impl KbIndex {
             zfc_space0_sel_map,
             unresolved_profile_problems,
             open_problem_probe_vars,
+            zfc_cardinal_graph,
+            prop_compact,
+            prop_t1,
+            prop_t2,
+            compiled_cardinal_bridges,
+            compiled_cardinal_rules,
+            compiled_rel_card_laws,
+            compiled_constr_card_laws,
+            precomputed_extensions: Vec::new(),
         };
+        // Precompute closed axiom sets for all single certified-consistent axiom literals and
+        // recorded joint-consistency regimes once so `candidate_extensions` never repeats `close_axioms`.
+        {
+            let mut raw_ext: Vec<(Vec<String>, std::collections::HashSet<String>, bool)> = Vec::new();
+            let mut seen_closed: std::collections::HashSet<Vec<String>> =
+                std::collections::HashSet::new();
+            for ax in &idx.kb.axioms {
+                let large = ax.id == "pfa" || ax.id == "oca";
+                for (lit, ok) in [
+                    (ax.id.clone(), ax.consistent_pos),
+                    (format!("~{}", ax.id), ax.consistent_neg),
+                ] {
+                    if !ok {
+                        continue;
+                    }
+                    if let Ok(closed) = crate::env::close_axioms(&idx, std::slice::from_ref(&lit)) {
+                        let mut key: Vec<String> = closed.iter().cloned().collect();
+                        key.sort();
+                        if seen_closed.insert(key) {
+                            raw_ext.push((vec![lit], closed, large));
+                        }
+                    }
+                }
+            }
+            for reg in &idx.kb.consistency_regimes {
+                if let Ok(closed) = crate::env::close_axioms(&idx, &reg.axioms) {
+                    let mut key: Vec<String> = closed.iter().cloned().collect();
+                    key.sort();
+                    if seen_closed.insert(key) {
+                        raw_ext.push((reg.axioms.clone(), closed, reg.large_cardinal));
+                    }
+                }
+            }
+            raw_ext.sort_by(|a, b| {
+                a.2.cmp(&b.2)
+                    .then_with(|| a.0.len().cmp(&b.0.len()))
+                    .then_with(|| a.0.cmp(&b.0))
+            });
+            idx.precomputed_extensions = raw_ext;
+        }
         let empty_ax: std::collections::HashSet<String> = std::collections::HashSet::new();
         let empty_p = vec![0u64; idx.prop_words];
         let empty_n = vec![0u64; idx.prop_words];

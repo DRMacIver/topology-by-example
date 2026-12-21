@@ -527,18 +527,22 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
                        include_theorems: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
-    pages, open-problem catalogue pages, and/or theorem pages) in background threads so Python
-    preparation of later groups overlaps with Rust rendering of earlier ones."""
+    pages, open-problem catalogue pages, and/or theorem pages) in background threads.
+
+    Overlaps Python preparation of group N+1 with Rust rendering of group N, while ensuring at
+    most one Rust thread pool renders at a time (avoiding 12+ thread oversubscription on 4-vCPU CI)."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
     threads: list[threading.Thread] = []
     results: list[dict[str, Any]] = []
 
-    def launch(name: str, obj: Any, *, has_excluded: bool = False) -> None:
+    def launch(name: str, obj: Any, prev: threading.Thread | None, *, has_excluded: bool = False) -> threading.Thread:
         box: dict[str, Any] = {}
         results.append(box)
 
         def run() -> None:
+            if prev is not None:
+                prev.join()
             try:
                 if has_excluded:
                     w, ex = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact)
@@ -552,20 +556,29 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         t = threading.Thread(target=run, name=name)
         t.start()
         threads.append(t)
+        return t
 
+    serialize_pools = (os.cpu_count() or 4) <= 6
+    prev: threading.Thread | None = None
     if include_lean:
         proofs = site.__dict__.get("_native_lean_proofs")
         if proofs is None:
             raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-        launch("lean-pages", lean_pages(site, proofs))
+        t = launch("lean-pages", lean_pages(site, proofs), prev)
+        if serialize_pools:
+            prev = t
     if include_catalogue:
         with HOST_LOCK:
             cat_obj = catalogue_pages(site)
-        launch("catalogue-pages", cat_obj)
+        t = launch("catalogue-pages", cat_obj, prev)
+        if serialize_pools:
+            prev = t
     if include_theorems:
         with HOST_LOCK:
             thm_obj = theorem_pages(site)
-        launch("theorem-pages", thm_obj, has_excluded=True)
+        t = launch("theorem-pages", thm_obj, prev, has_excluded=True)
+        if serialize_pools:
+            prev = t
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:
