@@ -1,12 +1,13 @@
 # Bottom-up growth of full cubes
 
-The [long ray with two wings](ray31.json) gives a full **31-cube**.
-There are [ten choices of coordinates](#growing-the-30-dimensional-layer)
+The [two-wing construction](wings32.json) gives a full **32-cube**.
+There are [ten choices of coordinates](#growing-the-31-dimensional-layer)
 at this dimension, the maximum for the indexed constructions.
-The global interval over the 312 properties is **31 through 42**.
-The joint count on 45 coordinates gives at least **11,944,501,248**
+The global interval over the 312 properties is **32 through 42**.
+The joint count on 45 coordinates gives at least **18,359,738,112**
 distinct profiles.
 
+The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
 [interval extensions](intervals30.json) give earlier full 30-cubes.
 
@@ -46,7 +47,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
-            doubled30 ray31; do
+            doubled30 ray31 wings32; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1357,6 +1358,88 @@ remaining coarse profile gives at least
 $$
 10{,}996{,}137{,}984 + 10{,}845{,}351{,}936 - 9{,}896{,}988{,}672
 =11{,}944{,}501{,}248
+$$
+distinct profiles.
+
+### Growing the 31-dimensional layer
+
+For the missing four-coordinate assignment above, start with the
+dyadic telescope. Traverse it by a proper continuous surjection
+$q\colon[0,\infty)\to X$. Between successive integer heights take
+a Peano curve with the prescribed endpoints. The stage curves fit
+together on a locally finite closed cover, and bounded height has
+bounded preimage. Use the same construction on the Higman ray.
+
+Adjoin [two open half-lines and two pairs of poles](../../content/families/peano-wings/index.md).
+Each half-line specialises to its pole pair and each point over $x$
+specialises to $x$. Surjectivity therefore forces every real-valued
+continuous function to be constant. Removing the poles leaves a
+space that retracts by specialisation onto $X$. Adjoining each cap
+in turn adds a contractible open set along a contractible open
+half-line. Mayer–Vietoris and van Kampen preserve homology and the
+fundamental group. We get failure of finite generation separately for
+[homology](../../content/spaces/telescope-wings/index.md) and for
+[the fundamental group](../../content/spaces/higman-wings/index.md).
+
+Two other changes use the identity map in place of $q$. Take the
+[window cone with wings](../../content/spaces/window-wings/index.md)
+for uncountable extent and the
+[hedgehog with sheets and wings](../../content/spaces/sheet-wings/index.md)
+for failure of weak local compactness. Both spaces are contractible.
+The [closed half-plane](../../content/spaces/closed-half-plane/index.md)
+changes pseudocompactness itself. This gives the
+[32-cube](wings32.json). Its certificate restricts to all 32 immediate
+faces. Deleting pseudocompactness recovers each of the previous ten
+coordinate sets as the diagonal and sobriety choices vary.
+
+With an empty checkpoint path, run
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 31 --state work/wings.json
+uv run pytest -n 0 tests/test_full_cubes.py -k doubled_star
+~~~
+
+From 39,865 witnessed pairs, 8,526 exclusions and 125 unresolved
+pairs, the layer search visits 7,384 nodes and finds 423 witnessed
+31-cubes. Requiring the old marker and each old singleton change to
+remain available leaves 68 distinct children after initial exclusions.
+Ten are full and 58 wait on nine smaller faces. The ordinary
+relaxation (62,629 inputs on 232 columns) and Euler relaxation
+(8,386 inputs on 173 columns) both stop at 30. Together with the
+two switches this proves optimality for this stock of constructions.
+
+Without restricting the new suppliers, there are 2,775 distinct ways
+to add a coordinate to the ten full 32-cubes. We tried both signs of
+each switch independently on the constant rows and their single
+changes on the other coordinates. Earlier runs above varied only
+one coordinate at a time from the two constant rows. The extra tests
+rule out adding nontrivial point stabilisers in all ten cases.
+For example, the unconditional theory excludes
+
+* collectionwise Hausdorff, countably metacompact, cozero complemented,
+  meta-Lindelöf, semilocally contractible, weakly locally compact,
+  with an isolated point, together with
+* failure of the compact-open group property, the homeomorphism fixed
+  point property and nontrivial point stabilisers.
+
+There are 2,715 exclusions. The remaining 60 children wait on 22
+distinct faces. Each parent still admits six possibilities for further
+investigation, namely asphericity, the H-space property, finitely many
+orbits and the abelian, countable and torsion conditions on the
+homeomorphism group. No deferrals enter this calculation.
+
+For the joint count, add the five inputs above to the preceding 149
+and pseudocompactness to the 45 coordinates. Omit the strict bound
+$|X|<2^{\mathfrak c}$ so that we can also use summands whose sign
+there is unknown. This gives 18,326,251,264 assignments on 45
+coordinates. Omitting $|X|\le\mathfrak c$ as well gives 15,945,627,648
+assignments on 44 coordinates, of which 15,912,140,800 occur as
+projections of the finer assignments. Thus we have at least
+$$
+18{,}326{,}251{,}264+15{,}945{,}627{,}648-15{,}912{,}140{,}800
+=18{,}359{,}738{,}112
 $$
 distinct profiles.
 

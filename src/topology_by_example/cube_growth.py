@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
-from itertools import combinations
+from itertools import combinations, product
 import json
 from random import Random
 
@@ -345,19 +345,23 @@ class Growth:
         self.learned[cut] = self.cuts[cut] = result
         return cut
 
-    def _patterns(self, axes):
-        n = len(axes)
+    @staticmethod
+    def _patterns_near_constants(n):
         full = (1 << n) - 1
         if n <= 3:
-            yield from range(full + 1)
-            return
+            return list(range(full + 1))
+        return [0, full, *(1 << i for i in range(n)), *(full ^ (1 << i) for i in range(n))]
+
+    def _patterns(self, axes):
+        n = len(axes)
         rng = Random(repr(axes))
-        first = [0, full, *(1 << i for i in range(n)), *(full ^ (1 << i) for i in range(n))]
-        first.extend(rng.getrandbits(n) for _ in range(self.samples))
+        first = self._patterns_near_constants(n)
+        if n > 3:
+            first.extend(rng.getrandbits(n) for _ in range(self.samples))
         seen = set(first)
         yield from dict.fromkeys(first)
         if n <= self.limit:
-            yield from (i for i in range(full + 1) if i not in seen)
+            yield from (i for i in range(1 << n) if i not in seen)
 
     def _rows(self, mask):
         axes = self.names(mask)
@@ -419,14 +423,17 @@ class Growth:
                 self._rows(mask)
 
     def _forced_extension(self, axes, p):
-        """Use the constant rows and single changes on a witnessed parent.
+        """Try the constant rows and single changes for each choice of switches.
 
         Only a forced sign can exclude an addition. A satisfiable call
         gives no evidence for the construction of any new face.
         """
-        for flip in (None, *axes):
-            for sign in (True, False):
-                row = {q: sign != (q == flip) for q in axes}
+        switches = [q for q in (HFPP, EULER) if q in axes]
+        ordinary = [q for q in axes if q not in switches]
+        for bits in self._patterns_near_constants(len(ordinary)):
+            row = {q: bool(bits & (1 << j)) for j, q in enumerate(ordinary)}
+            for signs in product((True, False), repeat=len(switches)):
+                row.update(zip(switches, signs))
                 cut = (self.sat.obstruction({**row, p: True}) or
                        self.sat.obstruction({**row, p: False}))
                 if cut:

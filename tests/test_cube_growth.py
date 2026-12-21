@@ -70,6 +70,21 @@ def test_extend_validated_cubes_shares_faces_and_keeps_global_queue(tmp_path):
         assert h.resume(path) and h.extend(parents) == r
 
 
+def test_witnessed_extension_checks_switches_independently_of_single_changes():
+    # The obstruction needs the pattern +a +b +c -d, a negative fixed
+    # point switch and a positive Euler switch. Neither bit is forced
+    # if the switches are tied to the constant part of the row.
+    parent = (*"abcd", HFPP, EULER)
+    props = (*parent, "p")
+    with frontier((*props, "hidden"), [(-1, -2, -3, 4, 5, -6, 8), (7, -8)]) as f:
+        g = Growth(Witnesses(props, [], seeds={"full": parent}), f)
+        report = g.extend([g.mask(parent)])
+        assert report["excluded"] == 1 and not report["pending"]
+        assert g.learned[g.mask(props)]["forbidden"] == {
+            "a": True, "b": True, "c": True, "d": False, HFPP: False, EULER: True, "p": False}
+        assert not g.gaps
+
+
 def test_extension_screen_learns_only_obstructions_and_accepts_mixed_rows():
     # abc forces a hidden variable and d forbids it in one certified regime.
     with frontier("abcdefg", guards=[(("ch",), [(-1, -2, -3, 7), (-4, -7)])]) as f:
