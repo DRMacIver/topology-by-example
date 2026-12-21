@@ -8,7 +8,7 @@ from random import Random
 import pytest
 
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _face_counts, _upward_count, group_laws, matrix, replay, replay_cover,
+    COMPACT_OPEN, _face_counts, _upward_count, group_laws, matrix, replay, replay_cover, replay_many,
 )
 from topology_by_example.finite_sums import EULER, FG, HFPP
 from topology_by_example.full_cubes import Frontier, Pool
@@ -426,6 +426,15 @@ def test_catalogue_cube_replays(real_content):
         assert replay(engine, fifth) == {
             p: v for p, v in free.items() if p != "collectionwise-hausdorff"
         } | {"countable-extent": True}
+        window = json.loads((directory / "window30.json").read_text())
+        larger, almost = replay_cover(engine, window, [cylinder, tree])
+        assert larger == free | {"countable-extent": True}
+        assert window["changes"] == extent["changes"] | {"countable-extent": "aronszajn-window-cone"}
+        assert almost == {
+            "axis": "contains-beta-nat",
+            "required_changes": {cylinder: ["pseudoradial"], tree: ["alpha-3"]},
+            "covered": 7 * 2**28, "uncovered": 2**28,
+        }
         with pytest.raises(ValueError, match="must switch one"):
             replay_cover(engine, radial, ["closed-square"])
         with pytest.raises(ValueError, match="distinct preserved"):
@@ -442,6 +451,35 @@ def test_catalogue_cube_replays(real_content):
             replay(engine, full)
         with pytest.raises(ValueError, match="sign"):
             replay(engine, {"base": "circle", "changes": {"finite-fundamental-group": "circle"}})
+
+
+@pytest.mark.integration
+def test_window_exchanges(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/window30.json"
+    window = json.loads(path.read_text())
+    core = window["changes"].copy()
+    alpha = core.pop("alpha-3")
+    split = core.pop("pseudoradial")
+    line = core.pop("weakly-lindelof")
+    tops = core.pop("well-filtered")
+    cylinder = "open-extension(stone-cech-extension-cylinder)"
+    forest = "open-extension(tagged-ordinal-forest)"
+    choices = [{"pseudoradial": split, "contains-beta-nat": forest}]
+    for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+        choices.append({p: alpha, "contains-beta-nat": cylinder})
+        choices.append({p: alpha, "pseudoradial": split if p in ("alpha-3", "alpha-4") else cylinder})
+    proofs = []
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for pair, cover, sober in product(choices, ("weakly-lindelof", "meta-lindelof"),
+                                         ("well-filtered", "quasi-sober")):
+            changes = core | pair | {cover: line, sober: tops}
+            proofs.append({"changes": changes, "marker": window["marker"], "euler": True})
+        seen = {frozenset(axes) for axes in replay_many(engine, proofs)}
+        assert len(seen) == 44 and all(len(axes) == 30 for axes in seen)
+        # Reusing a recipe under another label must recheck its signs.
+        bad = dict(window, changes=window["changes"] | {"alpha-3": line})
+        with pytest.raises(ValueError, match="sign"):
+            list(replay_many(engine, [window, bad]))
 
 
 @pytest.mark.integration

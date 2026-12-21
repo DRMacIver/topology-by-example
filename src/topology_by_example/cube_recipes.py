@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from functools import cache
+from functools import cache, cached_property
 
 from .content import parse_expr
 from .finite_sums import EMPTY, EULER, FG, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
@@ -29,11 +29,15 @@ def _finite_rational(row):
     return row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
 
 
-def correction_laws(engine, laws):
-    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
+def _correction_row(engine):
     hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
                   "torsion-free-homology": True, "subsingleton": False}
-    row = next(forced_rows(engine.theory, [hypotheses]))
+    return next(forced_rows(engine.theory, [hypotheses]))
+
+
+def correction_laws(engine, laws):
+    """Signs forced on every correction in SumCoordinates.realise_marked_euler."""
+    row = _correction_row(engine)
     return {p: b for p, b in laws.items() if row.get(p) == b}
 
 
@@ -162,7 +166,50 @@ def replay(engine, certificate):
     return _replay_sum(engine, certificate, ())[0]
 
 
-def _replay_sum(engine, certificate, extras):
+class _Evidence:
+    """Facts independent of the chosen axes, scoped to one replay batch."""
+
+    def __init__(self, engine):
+        self.engine = engine
+        self.laws = {}
+        self.inputs = {}
+
+    @cached_property
+    def correction(self):
+        return _correction_row(self.engine)
+
+    def sum_laws(self, props):
+        missing = set(props) - self.laws.keys()
+        if missing:
+            self.laws.update(sum_laws(self.engine, sorted(missing)))
+        # Some certificates enable the restricted compact-open law locally.
+        return {p: self.laws[p] for p in props if p in self.laws}
+
+    def prepare(self, recipes):
+        missing = dict.fromkeys(r for r in recipes if r not in self.inputs)
+        if missing:
+            named = _inputs(self.engine, missing)
+            for recipe in missing:
+                expr = parse_expr(recipe)
+                self.inputs[recipe] = expr, _evaluate(self.engine, named, expr)
+
+
+def replay_many(engine, certificates):
+    """Replay a batch against one theory, evaluating each sum input once.
+
+    Share the facts about spaces and the unconditional sum laws. Recheck
+    all required signs, marker requirements and repeated-factor restrictions
+    for every certificate.
+    """
+    evidence = _Evidence(engine)
+    for certificate in certificates:
+        if "group_axes" in certificate:
+            yield _replay_groups(engine, certificate)
+        else:
+            yield _replay_sum(engine, certificate, (), evidence)[0]
+
+
+def _replay_sum(engine, certificate, extras, evidence=None):
     marked = "marker" in certificate
     base = "marker" if marked else "base"
     euler = "euler" in certificate
@@ -177,28 +224,29 @@ def _replay_sum(engine, certificate, extras):
     if not isinstance(preserve, list) or set(preserve).intersection(certificate["changes"]):
         raise ValueError("preserved properties must be separate from the changes")
     props = (*certificate["changes"], *preserve)
-    laws = sum_laws(engine, props)
+    if evidence is None:
+        evidence = _Evidence(engine)
+    laws = evidence.sum_laws(props)
     restricted = COMPACT_OPEN in props and COMPACT_OPEN not in laws
     if restricted:
         _operator(engine, "sum")
         laws[COMPACT_OPEN] = True
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
-    if euler and (EULER in props or correction_laws(engine, laws) != laws):
+    if euler and (EULER in props or any(evidence.correction.get(p) != v for p, v in laws.items())):
         raise ValueError("Euler corrections must be neutral on every sum coordinate")
     if marked and (HFPP not in engine.theory.var or HFPP in props or
                    any(not engine.content.properties[p].lean_invariant for p in props)):
         raise ValueError("marker needs a separate HFPP coordinate and invariant signs")
     if extras and (not preserve or len(set(preserve)) != len(preserve)):
         raise ValueError("extra suppliers require distinct preserved coordinates")
-    named = _inputs(engine, [certificate[base], *certificate["changes"].values(), *extras])
+    evidence.prepare([certificate[base], *certificate["changes"].values(), *extras])
 
     repeated = None
 
     def checked_row(recipe, *, marker=False):
         nonlocal repeated
-        expr = parse_expr(recipe)
-        row, moves, absorbs_double = _evaluate(engine, named, expr)
+        expr, (row, moves, absorbs_double) = evidence.inputs[recipe]
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")
         if restricted and not _finite_clopens(row):
