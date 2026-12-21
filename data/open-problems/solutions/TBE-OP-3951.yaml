@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3951
+resolution: equivalent
+equivalent_to: TBE-OP-2812
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NarrowFactors.equivalent
+points: 60
+notes: >-
+  Both formulations ask for a surjective factorization of each real-valued
+  continuous function through a Hausdorff group of weight at most the continuum.
+  The question remains open under TBE-OP-2812.

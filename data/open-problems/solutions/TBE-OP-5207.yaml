@@ -1,12 +1,28 @@
 problem_id: TBE-OP-5207
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_5207"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `(franklin-rajagopalan-space × franklin-rajagopalan-space)`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_5207"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `(franklin-rajagopalan-space × franklin-rajagopalan-space)`)."
+    points: 10
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0008
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.NyikosRegularNonLindelof.op5207_iff_op0008"
+    points: 10
+    notes: >-
+      Equivalent to Nyikos's Problem 1. A first countable countably compact Hausdorff space is
+      regular, and a regular Lindelöf countably compact space is compact, so a Nyikos witness is
+      regular and not Lindelöf. Conversely the Kolmogorov quotient of a regular, first countable,
+      separable, countably compact, non-Lindelöf space is Hausdorff with the same properties and is
+      not compact.

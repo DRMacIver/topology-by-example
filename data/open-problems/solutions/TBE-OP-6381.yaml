@@ -1,0 +1,10 @@
+problem_id: TBE-OP-6381
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ProjectiveBlockTranslations.op6381"
+notes: "On a product of projective lines use the ultrafilter block topology. Vary the pole and translate by a generic point. Every evaluation tends to all points and compact sets are finite, excluding continuous group operations."
+points: 120

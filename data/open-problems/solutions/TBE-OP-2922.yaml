@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2922
+resolution: equivalent
+equivalent_to: TBE-OP-1601
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KuperbergPseudoContraction.kuperberg"
+points: 60
+notes: >-
+  Compose the pseudo-contraction with the inverse of the initial homeomorphism to normalize its first slice to the identity.
