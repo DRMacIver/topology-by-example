@@ -1638,6 +1638,62 @@ survive, with 2,715 of their 2,775 single extensions excluded.
 The 423 parents of size 31 again give 65 joint candidates under
 the retention test, of which the same ten remain undecided.
 
+### Completing the finite-orbit quadruples
+
+The [two-sided circle tower](../../content/spaces/circle-tower/index.md)
+realises the first missing assignment. Its integer levels are interchangeable
+by translation, and compatible rotations act transitively on each circle.
+Each finite chain in singular homology lies below some level. Passing up
+one level multiplies the first homology class by two. This gives a
+strictly increasing union of infinite cyclic groups, with rational rank
+one and Euler characteristic zero.
+
+For the other assignment, [pinch the earring over a loop in a finite
+space](../../content/spaces/pinched-finite-order/index.md). The loop is
+essential but dies in first homology. It has a representative constant
+on the complementary intervals of a finite set of parameters. This
+allows reparametrisation on each interval while keeping the finite
+space fixed, which gives the required orbit bound.
+
+At `dc45976dd` these two constructions complete **all 7,405** quadruples
+containing the orbit property and three coordinates from one of the
+ten 32-cubes. The search found a uniform sum construction for 7,393
+of them. For the remaining twelve it gave witnesses separately for
+all sixteen assignments. The [190 inputs](rows/orbit-quadruples.json)
+suffice for the replay in `tests/test_full_cubes.py`.
+
+With every immediate face now available we can test all 60,175
+five-property candidates. Initially 540 lacked witnesses, with 596
+missing assignments. Of these assignments 332 required uncountable
+extent. The [fan with paired tips and two open wings](../../content/spaces/paired-fan-wings/index.md)
+has an uncountable closed discrete set of endpoints. Permuting the arms
+in all three copies together gives finitely many orbits. The two caps
+cover a dense set, and the bands at the endpoints are pairwise disjoint.
+
+At `7992a72f5` the search verifies **59,956** of the five-property
+candidates. The remaining 219 lack 266 assignments, of which 150
+require failure of countable metacompactness. Reproduce the run
+from an empty state with the following command.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 31 --layer-joins --extension-faces 5 \
+    --addition finitely-many-orbits --state work/fan.state >work/wing-faces.json
+~~~
+
+In the [restricted search above](#rebuilding-with-finitely-many-orbits),
+the three maxima become 27, 27 and 24 with 160, 20 and 40 choices.
+For explicit 27- and 24-cubes, add `"countable-extent": "paired-fan-wings"`
+to the changes in [the local homotopy cube](orbit-euler26.json) and
+[the generation cube](orbit-generation23.json) respectively. Every
+previous choice of summand still works.
+
+The wider search now has 65,756 ordinary signatures and 10,928 in the
+Euler calculation. Its ten 32-cubes still have 60 surviving single
+extensions across six properties. The five-property calculation tests
+only the finite-orbit addition. The global interval remains 32 through 42.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and

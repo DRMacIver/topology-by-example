@@ -332,6 +332,12 @@ def test_native_edge_evaluation_is_the_reference(real, monkeypatch):
     amb = {(a[1:] if a.startswith("~") else a): not a.startswith("~") for a in s.ambient}
     partial = [{**amb, **decode_profile(rng.randrange(1 << len(s.properties)), s.properties)}
                for _ in range(8)]
+    # The random spaces change with the catalogue and can all have partial profiles.
+    # Keep examples with enough known signs to exercise successful propagation too.
+    full.extend(dict(space_row(c, sid).values) for sid in (
+        "one-point-space", "indiscrete-pair", "sierpinski-space", "discrete-naturals",
+        "cofinite-naturals", "unit-interval", "real-line", "opc-discrete-naturals",
+    ))
     rows = full + partial
     unary = [o for o, op in engine.operators.items() if op.arity == 1]
     binary = [o for o, op in engine.operators.items() if op.arity == 2]

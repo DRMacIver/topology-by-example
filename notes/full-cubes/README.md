@@ -4,10 +4,15 @@ A set of properties is **full** if every assignment on it has a ZFC witness.
 There are [ten choices of 32 coordinates](growth.md#growing-the-31-dimensional-layer).
 Each gives **4,294,967,296** distinct assignments. The
 [marked sums](growth.md#counting-the-marked-sums-on-101-properties)
-give **141,791,672,068** profiles on a fixed set of 101 properties and
-at least **198,619,395,764** when different branches may use different
+give **152,333,235,408** profiles on a fixed set of 101 properties and
+at least **211,806,777,184** when different branches may use different
 subsets. The global maximum over the 312 properties lies
 between **32 and 42**. Dimension 32 is optimal for the indexed constructions.
+
+The [finite-orbit search](growth.md#completing-the-finite-orbit-quadruples)
+gives a 27-cube with both local homotopy conditions. All 7,405 quadruples
+adding the orbit property to three coordinates from one of the ten
+32-cubes have constructions.
 
 Deleting pseudocompactness from the [32-cube](wings32.json) gives
 the coordinates of the [31-cube](ray31.json) with both weak
