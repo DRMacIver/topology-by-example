@@ -1,6 +1,7 @@
 
 module
 public import TopologyByExample.Axioms.BinarySouslinTree
+public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
@@ -173,6 +174,7 @@ public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.DiamondStat
 public import TopologyByExample.Forcing.Examples.BucketDGCH
+public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
@@ -1421,6 +1423,7 @@ public import TopologyByExample.Theorems.NetworkIntersections
 public import TopologyByExample.Theorems.PPointStars
 public import TopologyByExample.Theorems.NormalCovers
 public import TopologyByExample.Theorems.LocalGDelta
+public import TopologyByExample.Theorems.CohenAndRandomTopology
 public import TopologyByExample.Theorems.CohenConeNormal
 public import TopologyByExample.Theorems.CoherentGap
 public import TopologyByExample.Theorems.CoherentGapWedge
