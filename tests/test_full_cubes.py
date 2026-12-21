@@ -280,6 +280,23 @@ def test_small_cover_obstruction_in_its_own_consistency_regime(real_content):
 
 
 @pytest.mark.integration
+def test_sequential_retraction_excludes_five_additions(real_content):
+    th = extract_theory_cnf(real_content)
+    common = dict.fromkeys((
+        "t0", "collectionwise-hausdorff", "countable-dimensional", "countably-metacompact",
+        "radial", "countable-tightness", "weakly-locally-compact", "has-isolated-point",
+        "cozero-complemented", "semilocally-contractible",
+    ), True)
+    with Frontier(th, contexts(real_content, th)) as sat:
+        assert sat.obstruction(common | {EULER: True}) is None
+        for p in ("connected", "path-connected", "sigma-connected", "has-cut-point", "h-space"):
+            row = common | ({p: False} if p == "h-space" else {p: True, EULER: True})
+            obstruction = sat.obstruction(row)
+            assert obstruction and not obstruction["assumptions"]
+            assert obstruction["forbidden"].items() <= row.items()
+
+
+@pytest.mark.integration
 def test_incidence_faces(real_content):
     path = Path(__file__).parents[1] / "notes/full-cubes/incidence9.json"
     proof = json.loads(path.read_text())

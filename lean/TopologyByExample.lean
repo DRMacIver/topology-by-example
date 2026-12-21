@@ -3106,6 +3106,7 @@ public import TopologyByExample.Theorems.InseparableStabilizers
 public import TopologyByExample.Theorems.IrregularLatticeLayers
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.IsolatedHSpace
+public import TopologyByExample.Theorems.IsolatedRetraction
 public import TopologyByExample.Theorems.IsolatedUnit
 public import TopologyByExample.Theorems.IsolatedInjectivePaths
 public import TopologyByExample.Theorems.K2Patch
@@ -3753,6 +3754,7 @@ public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationPairs
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
+public import TopologyByExample.Theorems.SequenceClosed
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SequentialProduct
