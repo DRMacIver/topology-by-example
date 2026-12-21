@@ -1,12 +1,13 @@
 # Bottom-up growth of full cubes
 
-The [window cone](window30.json) and [two joined cones](twin30.json)
-give examples of full 30-cubes. The maximum for the indexed constructions
-is 30, with [136 choices of coordinates](#counting-all-maximum-coordinate-sets-in-the-catalogue).
+The [window cone](window30.json), [two joined cones](twin30.json) and
+[interval extensions](intervals30.json) give examples of full 30-cubes.
+The maximum for the indexed constructions is 30, with
+[236 choices of coordinates](#descending-and-fortissimo-intervals).
 The global interval over the 312 properties is **30 through 42**.
-The [joint count](#two-cones-and-countable-tightness) on the union of
-the 136 sets gives **6,665,404,416** distinct profiles. On a fixed
-31-coordinate projection we cover **15/16** of the assignments.
+The [joint count](#counting-two-cardinality-refinements) on the union of
+the 236 sets gives at least **9,669,583,872** distinct profiles. On a fixed
+31-coordinate projection we cover **7,761/8,192** of the assignments.
 
 Earlier 29-dimensional examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
@@ -804,7 +805,7 @@ incumbent. Each branch still grows one column at a time with witnesses
 for the neutral row and every single change in this relaxation. Keep all
 ties at the current best dimension and discard them whenever it increases.
 
-The search finds exactly 136 sets of 28 columns and verifies all of
+At the joined-cones checkpoint the search found exactly 136 sets of 28 columns and verified all of
 them against the original sum pools with both switches restored. The
 [exchange test](../../tests/test_full_cubes.py) independently finds and
 replays the same number with just the 83 inputs above. This exhausts
@@ -1148,6 +1149,71 @@ or [weak Lindelöfness in dimension 16](telescope-weak16.json).
 ~~~sh
 uv run pytest -n 0 tests/test_full_cubes.py -k connected_sheets
 ~~~
+
+### Descending and Fortissimo intervals
+
+The next three minimal gaps involve semiregularity, a topological
+compact-open homeomorphism group and absence of isolated points.
+Each has a single missing assignment.
+
+| Additional requirements | Witness |
+| --- | --- |
+| Baire, failure of compact generation | Open extension of the [Fortissimo space with a shared interval](../../content/spaces/shared-fortissimo-interval/index.md) |
+| Failure of quasi-sobriety | Product of the [private extension](../../content/theorems/private-extension-alexandrov.md) of the upper-set naturals with the unit interval |
+| $T_0$, finite dimensional, failure of countable metacompactness | [Descending chain with a shared interval](../../content/spaces/descending-intervals/index.md) |
+
+For the two shared-interval spaces, first restrict the homeomorphisms
+to the open sum of intervals. Each compact set meets the original
+points in a finite set. Removing all generalisations of those points
+leaves a compact set in the open sum. Thus tests there and point
+evaluations on the original points suffice to control the group
+operations. The proofs use [different](../../content/spaces/shared-fortissimo-interval/compact-open-homeo-group.md)
+[arguments](../../content/spaces/descending-intervals/compact-open-homeo-group.md)
+for the compact remainder.
+
+The [resulting 30-cube](intervals30.json) includes all three faces.
+Adding $|X|\le 2^{\mathfrak c}$ leaves a missing assignment already
+on five coordinates. It asks for a radial semiregular $T_0$ space
+with density at most $\mathfrak c$ and cardinality greater than
+$2^{\mathfrak c}$. This is a construction gap. There is no exclusion
+in the search from failing to find such a space.
+
+There are 100 additional 30-cubes. They share 25 coordinates, including
+the two switches, semiregularity, radiality and countable dimension.
+Choose an $\alpha$ property, one of weak Lindelöfness and
+meta-Lindelöfness, one of quasi-sobriety and well-filteredness, and a
+pair in the following list.
+
+* $T_0$ and one of $|X|\le\mathfrak c$, $|X|<2^{\mathfrak c}$,
+  $|X|\le 2^{\mathfrak c}$ and $d(X)\le\mathfrak c$.
+* $|X|\le 2^{\mathfrak c}$ and $d(X)\le\mathfrak c$.
+
+This gives $5\cdot 2\cdot 2\cdot 5=100$. All use the fixed point
+marker and Euler correction. The [replay test](../../tests/test_full_cubes.py)
+reconstructs the full family of 236 cubes from the listed inputs.
+
+### Counting two cardinality refinements
+
+Use the [closed square and 137 further inputs](covers/intervals43.json)
+on the 43 coordinates of these cubes. First omit the two properties
+$|X|\le\mathfrak c$ and $|X|<2^{\mathfrak c}$. This gives 8,894,637,056
+certified assignments on 41 coordinates. Using all 43 coordinates
+gives 8,731,472,896 certified assignments. Projecting these fully
+certified assignments back to 41 coordinates gives 7,956,526,080
+distinct assignments. Every one of these was counted in the first
+pass. The first pass also allowed witnesses with unknown signs on
+the two omitted coordinates.
+
+For each coarse assignment missing from the projection, choose one
+of its witnesses. Its full profile differs from every fully certified
+assignment in a coarse coordinate. This gives the lower bound
+$$
+8{,}731{,}472{,}896 + 8{,}894{,}637{,}056 - 7{,}956{,}526{,}080
+= 9{,}669{,}583{,}872.
+$$
+All three counts include the two independent switches. Restricting
+the inputs instead to the 30 interval coordinates and the property
+$|X|\le 2^{\mathfrak c}$ gives 2,034,499,584 assignments.
 
 ### A consistent obstruction found by growing another family
 

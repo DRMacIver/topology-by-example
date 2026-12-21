@@ -2037,6 +2037,18 @@ public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SharedContraction
 public import TopologyByExample.Spaces.SharedFort
 public import TopologyByExample.Spaces.SharedInterval
+public import TopologyByExample.Spaces.SharedInterval.FortCompact
+public import TopologyByExample.Spaces.SharedInterval.FortGroup
+public import TopologyByExample.Spaces.SharedInterval.FortProperties
+public import TopologyByExample.Spaces.SharedInterval.LowerCovers
+public import TopologyByExample.Spaces.SharedInterval.LowerGroup
+public import TopologyByExample.Spaces.SharedInterval.LowerLimits
+public import TopologyByExample.Spaces.SharedInterval.LowerLocals
+public import TopologyByExample.Spaces.SharedInterval.LowerProperties
+public import TopologyByExample.Spaces.SharedInterval.LowerSeparation
+public import TopologyByExample.Spaces.SharedInterval.LowerStrips
+public import TopologyByExample.Spaces.SharedInterval.StripLimits
+public import TopologyByExample.Spaces.SharedInterval.StripUnion
 public import TopologyByExample.Spaces.SharedSize
 public import TopologyByExample.Spaces.SharedUltrafilter
 public import TopologyByExample.Spaces.SharedUnbounded
@@ -2845,6 +2857,7 @@ public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
 public import TopologyByExample.Theorems.PolishSpacesPlaneValues
 public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
+public import TopologyByExample.Theorems.PrivateAlex
 public import TopologyByExample.Theorems.PrivateBaire
 public import TopologyByExample.Theorems.PrivateGroup
 public import TopologyByExample.Theorems.PrivateRay
@@ -4034,6 +4047,7 @@ public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TrivialStabilizers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoDiscreteLayers
+public import TopologyByExample.Theorems.TwoLayerGroup
 public import TopologyByExample.Theorems.UltraHomotopy
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints

@@ -44,6 +44,20 @@ def test_cnf_agrees_with_all_nonempty_subsets():
     assert sums.count_matrices(examples, native=False) == [brute(*case) for case in examples]
 
 
+def test_cnf_projection_after_certification():
+    for rows, marker in small_examples():
+        if not rows:
+            continue
+        keep = range(0, len(next(iter(rows))), 2)
+        projected = {out[::2] for out in brute_outputs(rows, marker)}
+        assert sums.count_cnf(rows, marker, project=keep) == len(projected)
+    assert sums.count_cnf({"00", "1?"}, 0, project=[0]) == 1
+    assert sums.count_cnf({"0", "1"}, 0) == 2
+    for bad in ([], [-1], [2]):
+        with pytest.raises(ValueError, match="projection"):
+            sums.count_cnf({"00"}, 0, project=bad)
+
+
 @pytest.mark.skipif(not which("g++"), reason="optional native counter needs g++")
 def test_native_agrees_with_all_nonempty_subsets_and_large_cases():
     examples = list(small_examples())
