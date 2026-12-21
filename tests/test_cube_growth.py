@@ -170,6 +170,7 @@ def test_full_and_incomplete_catalogues_against_brute_force():
                 g = Growth(Witnesses(axes, enumerate(inputs)), f)
                 g.pairs()
                 g.strengthen(1000)
+                g.strengthen(1000, rows=8)
                 g.advance(80)
                 r = g.report()
                 assert r["lower"] <= expected <= r["rigorous_upper"]
@@ -260,3 +261,38 @@ def test_pair_bound_tracks_polarities_and_noncontiguous_axes():
         g.strengthen(100)
         assert g.implications == [[-2, 3, 0, g.mask("e")]]
         assert g.report()["rigorous_upper"] == 2
+
+
+def test_bound_rows_combine_disjoint_pairs_without_growing_them(tmp_path):
+    # a,b true requires x. c,d true requires its negation. Each triple works.
+    with frontier("axbcd", [(-1, -3, 2), (-4, -5, -2)]) as f:
+        w = Witnesses("abcd", enumerate(assignments("abcd")[:-1]))
+        g = Growth(w, f)
+        g.pairs()
+        g.strengthen(500)
+        assert g.cap == 4
+        with pytest.raises(ValueError, match="row count"):
+            g.strengthen(500, rows=-1)
+        g.strengthen(500, rows=2)
+        assert g.cap == 3 and g.report()["bound_rows"] == 2
+        assert g.best.bit_count() == 2 and not g.gaps
+        g.save(tmp_path / "rows")
+        resumed = Growth(w, f)
+        assert resumed.resume(tmp_path / "rows")
+        resumed.strengthen(100)
+        assert resumed.report() == g.report()
+        resumed.advance(100)
+        assert resumed.best.bit_count() == 3
+
+
+def test_bound_rows_keep_completions_independent_and_gaps_live():
+    # The hidden variable x must follow a. The two constant rows need
+    # different values, even though x is outside the search vocabulary.
+    with frontier("abxc", [(-1, 3), (1, -3)]) as f:
+        w = Witnesses("cba", enumerate(assignments("cba")[:-1]))
+        g = Growth(w, f)
+        g.pairs()
+        g.strengthen(500, rows=16)
+        g.advance(100)
+        assert g.cap == 3 and g.best.bit_count() == 2
+        assert g.report()["gaps"][0]["missing"] == [dict.fromkeys("abc", True)]

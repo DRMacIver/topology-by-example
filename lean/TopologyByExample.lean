@@ -3099,6 +3099,7 @@ public import TopologyByExample.Theorems.InseparableStabilizers
 public import TopologyByExample.Theorems.IrregularLatticeLayers
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.IsolatedHSpace
+public import TopologyByExample.Theorems.IsolatedUnit
 public import TopologyByExample.Theorems.IsolatedInjectivePaths
 public import TopologyByExample.Theorems.K2Patch
 public import TopologyByExample.Theorems.K2Products

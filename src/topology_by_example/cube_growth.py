@@ -250,6 +250,7 @@ class Growth:
         self.implications = []
         self.cap = len(self.props)
         self.bound_budget = 0
+        self.bound_rows = 0
         self.steps = 0
         self.best = 0
         for name, axes in witnesses.seeds.items():
@@ -422,16 +423,36 @@ class Growth:
                         self.thirds[a | b] = self.thirds.get(a | b, 0) | yes | no
                         self.implications.append([x, y, yes, no])
 
-    def strengthen(self, conflicts):
+    def _pattern_constraints(self, sat, ids, top, count):
+        """Every full cube realises the restriction of each fixed ambient pattern.
+
+        Use separate variables for every profile, including its unselected
+        coordinates. Two rows may need different completions even on a
+        property outside the search vocabulary.
+        """
+        rng = Random(0)
+        theory = self.sat.theory
+        for row in range(count):
+            for clause in theory.zfc_clauses:
+                sat.add_clause([i + top if i > 0 else i - top for i in clause])
+            for i in sorted(ids.values()):
+                positive = row == 0 if row < 2 else rng.random() < 0.5
+                sat.add_clause([-i, top + i if positive else -top - i])
+            top += theory.nvars
+        return top
+
+    def strengthen(self, conflicts, *, rows=0):
         """Tighten the root bound using only negative decisions on occupied classes.
 
         No model is read. A satisfiable or interrupted call leaves the last
         proved bound in force. A deferral or missing witness never yields a clause.
         """
-        if conflicts <= 0:
-            raise ValueError("expected a positive conflict budget")
-        if conflicts <= self.bound_budget:
+        if conflicts <= 0 or rows < 0:
+            raise ValueError("expected a positive conflict budget and nonnegative row count")
+        if conflicts <= self.bound_budget and rows <= self.bound_rows:
             return
+        conflicts = max(conflicts, self.bound_budget)
+        rows = max(rows, self.bound_rows)
         if not self.bound_budget:
             self._triples()
             for mask in self.valid:
@@ -450,7 +471,7 @@ class Growth:
                 for b in _bits(yes | no):
                     sat.add_clause([-abs(x), -abs(y), -ids[b]])
             self.cap = min(self.cap, len(flags))
-            top = start + len(flags)
+            top = self._pattern_constraints(sat, ids, start + len(flags), rows)
             while self.cap > self.best.bit_count():
                 # An extension of this size must occupy at least this many
                 # disjoint classes. Activate just the current threshold.
@@ -463,6 +484,7 @@ class Growth:
                     break
                 self.cap -= 1
         self.bound_budget = conflicts
+        self.bound_rows = rows
 
     def _forbidden_thirds(self, mask):
         excluded = 0
@@ -561,6 +583,7 @@ class Growth:
             "axes": self.names(self.best), "certificate": self.valid[self.best],
             "rigorous_upper": rigorous, "working_upper": working,
             "propagated_triples": sum((yes | no).bit_count() for _, _, yes, no in self.implications),
+            "bound_rows": self.bound_rows,
             "untried_prefixes": len(self.stack), "learned": len(self.learned),
             "pairs": dict(pairs),
             "gaps": [{"axes": self.names(mask), "branches": count, **self.gaps[mask]}
@@ -568,14 +591,14 @@ class Growth:
         }
 
     def _key(self):
-        return sha256(repr((3, self.w.fingerprint(), self.sat.regimes, self.parked,
+        return sha256(repr((4, self.w.fingerprint(), self.sat.regimes, self.parked,
                             self.limit, self.samples)).encode()).hexdigest()
 
     def save(self, path):
         """Atomic local checkpoint. The evidence and queues have the same input key."""
         data = {k: getattr(self, k) for k in ("steps", "best", "stack", "suspended", "learned",
                                              "valid", "gaps", "waiting", "cap", "bound_budget",
-                                             "thirds", "implications")}
+                                             "thirds", "implications", "bound_rows")}
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps({"inputs": self._key(), "order": self.props, **data}) + "\n")
         tmp.replace(path)
@@ -585,7 +608,8 @@ class Growth:
         state = json.loads(path.read_text())
         if state["inputs"] != self._key():
             return False
-        for k in ("steps", "best", "stack", "suspended", "cap", "bound_budget", "implications"):
+        for k in ("steps", "best", "stack", "suspended", "cap", "bound_budget", "implications",
+                  "bound_rows"):
             setattr(self, k, state[k])
         for k in ("learned", "valid", "gaps", "waiting", "thirds"):
             setattr(self, k, {int(i): v for i, v in state[k].items()})

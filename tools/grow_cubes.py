@@ -77,6 +77,8 @@ def main():
     parser.add_argument("--catalogue-bound", action="store_true", help="also bound mixed row witnesses")
     parser.add_argument("--triple-bound", type=int, metavar="CONFLICTS",
                         help="propagate witnessed pairs and cap decisions at this many conflicts each")
+    parser.add_argument("--bound-rows", type=int, default=0, metavar="N",
+                        help="add N necessary row tests to the triple bound (constant signs first)")
     parser.add_argument("--within", nargs="+", help="restrict the property universe")
     parser.add_argument("--first", nargs="+", default=[], help="order branches without requiring axes")
     parser.add_argument("--seed", type=Path, action="append", default=[], help="extra cube to replay")
@@ -87,6 +89,8 @@ def main():
     parser.add_argument("--limit", type=int, default=10, help="enumerate rows through this dimension")
     parser.add_argument("--samples", type=int, default=16)
     args = parser.parse_args()
+    if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
+        parser.error("--bound-rows requires --triple-bound and a nonnegative count")
     c = load_content(study_manifests=False)
     if c.problems:
         raise ValueError(c.problems)
@@ -119,7 +123,7 @@ def main():
         if not resumed:
             search.pairs()
         if args.triple_bound is not None:
-            search.strengthen(args.triple_bound)
+            search.strengthen(args.triple_bound, rows=args.bound_rows)
         search.advance(args.steps)
         if args.state:
             search.save(args.state)

@@ -1,7 +1,7 @@
 # Bottom-up growth of full cubes
 
 The largest replayed cubes have dimension **29**. The current global
-interval over the 312 properties is **29 through 47**. Three examples
+interval over the 312 properties is **29 through 44**. Three examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
 and [Euler with the cylinder](euler-grown29.json). All three have the
 homeomorphism fixed point and compact-open group coordinates.
@@ -24,6 +24,8 @@ mkdir -p work
 uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catalogue-bound
 uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
 uv run python tools/grow_cubes.py --state work/triples.json --steps 10000 --triple-bound 250000
+uv run python tools/grow_cubes.py --state work/rows.json --steps 10000 \
+    --triple-bound 900000 --bound-rows 16
 uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple-bound 250000 \
     --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --sum-bounds
@@ -105,13 +107,41 @@ suspended and unvisited ones. A positive or interrupted decision stops
 the tightening. No solver model supplies a candidate cube. The argument
 does not require exhausting the construction catalogue.
 
-At this checkpoint the pair pass gave 556,032 distinct forbidden triples
+The pair pass gave 556,032 distinct forbidden triples
 by propagation. Requiring at least 48 occupied classes was unsatisfiable.
 The result was cross-checked with CaDiCaL on the original clause sets,
 rechecking the learned signed rows and all propagated triples and then
 the occupancy bound. This is a computational upper bound using the
 checked theory. The solver budget can affect the last threshold ruled
-out. With no deferrals the two reported upper bounds are both 47.
+out. This first bound gave 47.
+
+### Testing necessary rows
+
+The same selection must admit every assignment. Even two pairs of
+coordinates with witnesses can force opposite signs of a property
+outside the selection. We can test many such conflicts together.
+Fix several assignments $r$ on the entire vocabulary before testing
+the bound. For each $r$ take a fresh copy of the unconditional theory,
+and for each property $p$ add
+
+$$
+  p\text{ selected} \ \Longrightarrow\ p\text{ has sign }r(p)
+  \text{ in this copy}.
+$$
+
+Any full cube passes. For each $r$, take the profile of a witness
+for the restriction of $r$ to the cube. A property outside the cube
+may have a different sign in every copy. The random choices affect
+the strength of this test alone. A satisfying decision supplies no
+witness and never adds a cube to the search.
+
+With the two constant patterns and 14 reproducible random ones,
+45 occupied classes were impossible. This gives the upper bound **44**
+without deferring any assignments. A separate check with CaDiCaL used
+the two constant patterns and 30 random ones. It rechecked each learned
+row and each of the 556,032 triples against the original clauses,
+verified the pair conflicts in the partition and ruled out 45 as well.
+The numerical bound comes from these external solver decisions.
 
 ## What the finite bounds mean
 
@@ -349,6 +379,20 @@ a semiregular, well-filtered, locally connected pseudoradial space failing
 the $k_2$ property. A further question is whether a meta-Lindelöf, weakly
 locally compact example can supply uncountable extent while preserving
 the other signs of the first 29-cube.
+
+### An obstruction to adjoining the H-space coordinate
+
+The first 29-cube cannot extend by this coordinate. Require an isolated
+point, cozero complementation, collectionwise normality, countable
+paracompactness, meta-Lindelöfness and semilocal contractibility.
+The path components are open. The isolated point has compact closure,
+and all continuous real functions are constant on its path component.
+The [homotopy unit criterion](../../content/theorems/isolated-cozero-meta-h-space.md)
+forces the positive sign. The same argument applies under
+[submetacompactness](../../content/theorems/isolated-cozero-submetacompact-h-space.md)
+or [local relative compactness](../../content/theorems/isolated-cozero-locally-relatively-compact-h-space.md)
+in place of the two covering assumptions. These are signed obstructions
+in the theory, independent of the witness catalogue.
 
 ## Following the missing faces
 
