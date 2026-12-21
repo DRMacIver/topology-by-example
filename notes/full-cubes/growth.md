@@ -2617,7 +2617,36 @@ Contracting each individual sphere gives no contraction of the
 neighbourhood as a whole.
 
 ~~~sh
-uv run pytest -n 0 tests/test_full_cubes.py -k countable_subsets_simply_connected_neighbourhoods
+uv run pytest -n 0 tests/test_full_cubes.py -k countable_subsets_local_homotopy_faces
+~~~
+
+### All five-property faces for asphericity
+
+Extend the double covering to the spaces with points for countable
+subsets by taking direct images of the indices. The extended map has
+local sections. In its [cone](../../content/spaces/hilbert-cube-pairs-cone/index.md)
+each section gives a contraction of a whole neighbourhood in the
+ambient space. To move a map from a metrizable space off the apex,
+separate the inverse images of the base and apex by a continuous
+function. Across an intermediate band use a contraction in the
+extended ordered pairs. The deformation preserves values already
+in the base, so it gives both vanishing of higher homotopy groups
+and injectivity on fundamental groups.
+
+Starting without seeds, the search now validates all **83,700**
+five-property faces containing asphericity in the twenty proposed
+extensions. The corresponding six-property layer has **569,786 of
+570,276** faces validated. All their immediate subfaces pass. The
+remaining 490 faces lack 566 assignments, each requiring asphericity
+and torsion in a fundamental group. Of these, 460 require finite
+dimension and 332 require countable metacompactness, with overlap.
+No six-property face was excluded. The global interval remains
+**34 through 42**.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 33 --layer-joins --extension-faces 6 --addition aspherical
 ~~~
 
 ### Counting the marked sums on 101 properties
